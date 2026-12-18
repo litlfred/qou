@@ -742,7 +742,7 @@
     "QOU.SkeinResolutionObstruction": {
       "skipped": "decl-not-found",
       "ref_decl": "SkeinResolutionObstruction",
-      "lean_path": "folio/quantum-observable-universe/stochastic-mechanics/skein-resolution-obstruction.lean"
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/skein-resolution-obstruction.lean"
     },
     "QOU.su2_emergence_rank_forced": {
       "skipped": "decl-not-found",
@@ -2393,7 +2393,7 @@
     },
     "QOU.BraidKnot.PolynomialBarInvolution.barPoly_involutive": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.lean",
       "checked_at": "2026-11-21T20:09:03.150Z"
     },
     "QOU.BraidKnot.proton_tower_residual_frobenius": {
@@ -3632,7 +3632,7 @@
     },
     "QOU.Information.OneDimChannel": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.lean",
       "checked_at": "2026-11-21T21:12:58.582Z"
     },
     "QOU.Information.OneDimChannel.ParallelNonInteraction.parallel_noninteraction": {

@@ -1523,7 +1523,7 @@
   "QOUBlocks:BraidsAndKnots.SkeinResolutionObstruction": {
    "library": "QOUBlocks",
    "module": "BraidsAndKnots.SkeinResolutionObstruction",
-   "source": "folio/quantum-observable-universe/stochastic-mechanics/skein-resolution-obstruction.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/skein-resolution-obstruction.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2777,7 +2777,7 @@
   "QOUBlocks:InformationTheory.OneDimQouChannel": {
    "library": "QOUBlocks",
    "module": "InformationTheory.OneDimQouChannel",
-   "source": "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -10935,7 +10935,7 @@
   "QOUBlocks:StochasticMechanics.ClassicalRiemannZeta": {
    "library": "QOUBlocks",
    "module": "StochasticMechanics.ClassicalRiemannZeta",
-   "source": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -10990,7 +10990,7 @@
   "QOUBlocks:StochasticMechanics.PolynomialBarInvolution": {
    "library": "QOUBlocks",
    "module": "StochasticMechanics.PolynomialBarInvolution",
-   "source": "folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
