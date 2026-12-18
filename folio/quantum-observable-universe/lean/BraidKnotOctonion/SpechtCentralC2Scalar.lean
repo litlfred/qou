@@ -2,6 +2,9 @@ import BraidKnotOctonion.CentralC2Transport
 import BraidKnotOctonion.JucysMurphyOV
 import HeckeTemperleyLieb.SpechtActionInjective
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidKnot.SpechtCentralC2Scalar — `C₂` acts on every Specht block by a scalar
 
@@ -46,7 +49,7 @@ theorem asAlgebraHom_comp {G H V : Type} [Monoid G] [Monoid H] [AddCommMonoid V]
       = ρ.asAlgebraHom (MonoidAlgebra.mapDomainAlgHom k k φ a) := by
   have h : Representation.asAlgebraHom (k := k) (G := G) (V := V) (ρ.comp φ)
       = ρ.asAlgebraHom.comp (MonoidAlgebra.mapDomainAlgHom k k φ) := by
-    refine MonoidAlgebra.algHom_ext (fun g => ?_)
+    refine MonoidAlgebra.algHom_ext (fun g => ?_) (Subsingleton.elim _ _)
     simp [Representation.asAlgebraHom_single, MonoidHom.comp_apply,
       MonoidAlgebra.mapDomainAlgHom_apply]
   rw [h]
@@ -60,7 +63,7 @@ theorem spechtRep_asAlgebraHom_coe (μ : YoungDiagram) (a : MonoidAlgebra k (Per
     (((spechtRep (k := k) μ).asAlgebraHom a) x : Mtab (k := k) μ)
       = (Mtab.rep (k := k) μ).asAlgebraHom a (x : Mtab (k := k) μ) := by
   refine MonoidAlgebra.induction_on
-    (p := fun b => (((spechtRep (k := k) μ).asAlgebraHom b) x : Mtab (k := k) μ)
+    (motive := fun b => (((spechtRep (k := k) μ).asAlgebraHom b) x : Mtab (k := k) μ)
       = (Mtab.rep (k := k) μ).asAlgebraHom b (x : Mtab (k := k) μ))
     a (fun g => ?_) (fun p q hp hq => ?_) (fun r p hp => ?_)
   · simp only [MonoidAlgebra.of_apply, Representation.asAlgebraHom_single, one_smul]
@@ -80,6 +83,14 @@ theorem spechtProduct_centralC2 (n : ℕ) (i : PartitionIndex n) :
   rw [spechtRep_asAlgebraHom_coe, ← JucysMurphy.centralC2_eq_sum_jucysMurphy_sq,
     JucysMurphy.centralC2_acts_by_contentSqSum (k := k) _ _ x.2]
   rfl
+
+/-- Lean v4.35 port: instance search no longer finds the additive group of `End` of a Specht
+module (the `Finsupp` module and group structures on `Mtab` meet only after unfolding), so it is
+supplied by hand; it is Mathlib's `LinearMap.addCommGroup`. -/
+noncomputable local instance instAddCommGroupEndSpecht (μ : YoungDiagram) :
+    AddCommGroup (Module.End k (SpechtSubmodule (k := k) μ)) :=
+  @LinearMap.addCommGroup k k (SpechtSubmodule (k := k) μ) (SpechtSubmodule (k := k) μ) _ _ _
+    (Submodule.addCommGroup _) _ (Submodule.module _) (RingHom.id k)
 
 /-- The difference between the Specht product action of `centralC2 n` and the content-square scalar endomorphism vanishes on each block `i`. -/
 theorem spechtProduct_centralC2_sub_eq_zero (n : ℕ) (i : PartitionIndex n) :

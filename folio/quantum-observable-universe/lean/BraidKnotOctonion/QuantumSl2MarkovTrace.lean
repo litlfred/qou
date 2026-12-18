@@ -271,7 +271,7 @@ theorem ptrScalar_of_ptr (M : Matrix (Fin (d + 1) × Fin (d + 1)) (Fin (d + 1) �
     PtrScalar (qWt s d) M t := by
   intro x y
   have := congrFun (congrFun h x) y
-  simpa [ptr, smul_apply, one_apply, qWt] using this
+  simpa [ptr, smul_apply (A := _), one_apply, qWt] using this
 
 /-- The quantum trace `τ_n(β) = tr(K^{⊗(n+1)} ρ_n(β))` on the whole tower. -/
 noncomputable def qtrace (p : Tot BraidGroupN) : 𝕜 :=

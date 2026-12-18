@@ -1,6 +1,7 @@
 import BraidKnotOctonion.QuantumSl2RMatrixEnd
 import BraidKnotOctonion.QuantumSl2YangBaxterRing
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # Hexagon, Yang–Baxter and the braid relation for `Ř`, as endomorphisms, over a commutative ring
@@ -85,11 +86,11 @@ noncomputable def leg12 : Module.End R (V R m ⊗[R] V R m) →ₐ[R] Module.End
 
 /-- `f ↦ α⁻¹ (1 ⊗ f) α`. -/
 noncomputable def leg23 : Module.End R (V R m ⊗[R] V R m) →ₐ[R] Module.End R (V3 R m) :=
-  (((assocV m).symm.algConj R).toAlgHom).comp (Module.End.lTensorAlgHom R (V R m ⊗[R] V R m) (V R m))
+  (((assocV m).symm.conjAlgEquiv R).toAlgHom).comp (Module.End.lTensorAlgHom R (V R m ⊗[R] V R m) (V R m))
 
 /-- `f ↦ τ₂₃ (f ⊗ 1) τ₂₃`. -/
 noncomputable def leg13 : Module.End R (V R m ⊗[R] V R m) →ₐ[R] Module.End R (V3 R m) :=
-  (((swap23 m).algConj R).toAlgHom).comp (leg12 m)
+  (((swap23 m).conjAlgEquiv R).toAlgHom).comp (leg12 m)
 
 theorem leg12_apply (f : Module.End R (V R m ⊗[R] V R m)) (x y z : V R m) :
     leg12 m f ((x ⊗ₜ y) ⊗ₜ z) = f (x ⊗ₜ y) ⊗ₜ z := rfl
@@ -129,21 +130,21 @@ noncomputable abbrev ι23 : Module.End R (V R m) ⊗[R] Module.End R (V R m) →
 
 theorem leg12_emb (X : Module.End R (V R m) ⊗[R] Module.End R (V R m)) :
     leg12 m (emb m m X) = emb3 m (ι12 m X) := by
-  have : (leg12 (R := R) m).comp (emb m m) = (emb3 m).comp (ι12 m) := by
+  have : (leg12 (R := R) m).comp (emb m m) = (emb3 (R := R) m).comp (ι12 (R := R) m) := by
     refine Algebra.TensorProduct.ext' fun a b => ?_
     exact ext3 m fun x y z => rfl
   exact DFunLike.congr_fun this X
 
 theorem leg13_emb (X : Module.End R (V R m) ⊗[R] Module.End R (V R m)) :
     leg13 m (emb m m X) = emb3 m (ι13 m X) := by
-  have : (leg13 (R := R) m).comp (emb m m) = (emb3 m).comp (ι13 m) := by
+  have : (leg13 (R := R) m).comp (emb m m) = (emb3 (R := R) m).comp (ι13 (R := R) m) := by
     refine Algebra.TensorProduct.ext' fun a b => ?_
     exact ext3 m fun x y z => rfl
   exact DFunLike.congr_fun this X
 
 theorem leg23_emb (X : Module.End R (V R m) ⊗[R] Module.End R (V R m)) :
     leg23 m (emb m m X) = emb3 m (ι23 m X) := by
-  have : (leg23 (R := R) m).comp (emb m m) = (emb3 m).comp (ι23 m) := by
+  have : (leg23 (R := R) m).comp (emb m m) = (emb3 (R := R) m).comp (ι23 (R := R) m) := by
     refine Algebra.TensorProduct.ext' fun a b => ?_
     exact ext3 m fun x y z => rfl
   exact DFunLike.congr_fun this X
@@ -557,7 +558,7 @@ theorem T3_add_mid (a a' b b' c' : Module.End R (V R m)) :
     T3 m a b c' + T3 m a' b' c' = emb3 m (emb m m (a ⊗ₜ b + a' ⊗ₜ b') ⊗ₜ c') := by
   rw [T3, T3, show emb m m (a ⊗ₜ b + a' ⊗ₜ b') = emb m m (a ⊗ₜ b) + emb m m (a' ⊗ₜ b') from
     (emb m m).toRingHom.map_add _ _, TensorProduct.add_tmul]
-  exact ((emb3 m).toRingHom.map_add _ _).symm
+  exact ((emb3 (R := R) m).toRingHom.map_add _ _).symm
 
 /-- `R₁₂` moves `Δ(E) ⊗ F` to `Δ^{op}(E) ⊗ F`. -/
 theorem leg12_rMat_semiconj (hu : IsUnit (s ^ 2 - si ^ 2))

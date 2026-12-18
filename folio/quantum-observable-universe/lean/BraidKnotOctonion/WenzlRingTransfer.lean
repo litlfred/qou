@@ -122,7 +122,7 @@ end Units
 def gens : Set ℤ[X] := insert X (Set.range fun m : ℕ => (1 - X ^ (m + 1) : ℤ[X]))
 
 /-- The multiplicative set they generate. -/
-def S : Submonoid ℤ[X] := Submonoid.closure gens
+noncomputable def S : Submonoid ℤ[X] := Submonoid.closure gens
 
 theorem S_le_nonZeroDivisors : S ≤ nonZeroDivisors ℤ[X] := by
   refine Submonoid.closure_le.mpr fun g hg => mem_nonZeroDivisors_of_ne_zero ?_
