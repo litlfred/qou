@@ -339,7 +339,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/a4a3a011516f7bb1f0abb00b4c6958b4dd66a794}{\texttt{a4a3a0115}})}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/fc4ce86201c25c227e43dc37b2b1ad5ba135731f}{\texttt{fc4ce8620}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/a4a3a011516f7bb1f0abb00b4c6958b4dd66a794}{\texttt{a4a3a0115}})}
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/fc4ce86201c25c227e43dc37b2b1ad5ba135731f}{\texttt{fc4ce8620}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4684,6 +4684,42 @@ the adjoint section measures its argument against $\psi$, the result is used as 
 
 \emph{The sum.} The category is $R$-linear, so $\mathrm{End}_{\mathbf{C}}(A)$ is an $R$-module and two endomorphisms of $A$ can be added. Hence $\mathcal{L}_q(\nabla, \psi) =\allowbreak{} \mathcal{D}_\nabla^2 +\allowbreak{} \psi^* \otimes \mathcal{D}_\nabla \psi$ is a well-defined element of $\mathrm{End}_{\mathbf{C}}(A)$. $\square$
 \end{proof}
+
+\section{The action on the jet tower}
+\label{sec:vacuum-action}
+\sectionannot{sec:vacuum-action}
+\phantomsection\label{sec:vacuum-action-intro}
+An action is a trace, and a trace needs a dual. The vacuum has duals only on the Frobenius truncations $A_{\le J}$, so the action of an endomorphism of $A$ is read one jet order at a time, as the \hyperref[def:truncated-action]{truncated action} $\mathfrak{S}_J$. One more order adds the trace on the new jet piece and nothing else (\hyperref[prop:categorical-action-jet-sequence]{jet sequence}), so the sequence settles only when $\Phi$ is traceless on all higher pieces.
+
+\begin{definition}[{Truncated action on the jet tower}]
+  \label{def:truncated-action}
+  \blockannot[drafted]{def:truncated-action}{QOU.TruncatedAction}{quantum-observable-universe/dynamics-of-the-vacuum/truncated-action.md}
+  \uses{def:quantum-universe, def:snake-identity}
+Let $(\mathbf{C}, A)$ be a \hyperref[def:quantum-universe]{quantum universe} whose category is preadditive with biadditive $\otimes$, with $R :=\allowbreak{} \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, and let $A_{\le 0} \subseteq A_{\le 1} \subseteq \cdots$ be its symmetric Frobenius truncations, each carrying an evaluation and coevaluation with the \hyperref[def:snake-identity]{snake identities}. Let $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ preserve the truncations: for each $J$ there is $\Phi_J \in \mathrm{End}_{\mathbf{C}}(A_{\le J})$ with $\Phi \circ \iota_J =\allowbreak{} \iota_J \circ \Phi_J$, where $\iota_J \colon A_{\le J} \to A$ is the inclusion. The \textbf{\defterm{truncated-action}{truncated action}} of $\Phi$ at jet order $J$ is the categorical trace
+
+\[
+  \mathfrak{S}_J(\Phi) \;=\; \mathrm{ev}_{A_{\le J}} \circ \mathrm{swap} \circ (\Phi_J \otimes \mathrm{id}_{A_{\le J}^{\vee}}) \circ \mathrm{coev}_{A_{\le J}} \;\in\; R .
+\]
+
+The action of $\Phi$ on the vacuum is the sequence $\bigl(\mathfrak{S}_J(\Phi)\bigr)_{J \ge 0}$. When $A$ is itself dualizable and equal to some $A_{\le J}$, the last term is the \hyperref[def:categorical-action]{categorical action} of $\Phi$.
+\end{definition}
+
+\begin{proposition}[{The truncated action changes by the trace on each new jet piece}]
+  \label{prop:categorical-action-jet-sequence}
+  \blockannot[compiled]{prop:categorical-action-jet-sequence}{QOU.DynamicsOfTheVacuum.ActionJet.trace_blockTri}{quantum-observable-universe/dynamics-of-the-vacuum/categorical-action-jet-sequence.md}
+  \uses{def:truncated-action}
+\emph{In the setting of the \hyperref[def:truncated-action]{truncated action}, suppose that $A_{\le J+1}$ is a biproduct $A_{\le J} \oplus G_{J+1}$ in which $\iota_{J+1}^{-1}\iota_J$ is the inclusion of the first summand, and let $\bar\Phi_{J+1} =\allowbreak{} p_G \circ \Phi_{J+1} \circ i_G \in \mathrm{End}_{\mathbf{C}}(G_{J+1})$ be the map induced on the new piece. Then $G_{J+1}$ is dualizable and}
+
+\[
+  \mathfrak{S}_{J+1}(\Phi) \;=\; \mathfrak{S}_J(\Phi) + \mathrm{tr}\bigl(\bar\Phi_{J+1}\bigr) .
+\]
+
+\emph{In particular the sequence $\mathfrak{S}_J(\Phi)$ is constant from $J_0$ on if and only if $\mathrm{tr}(\bar\Phi_{J+1}) = 0$ for every $J \ge J_0$; it is not independent of $J$ in general.}
+
+\textbf{Proof.} A summand of a dualizable object is dualizable: with $i_G$, $p_G$ the biproduct maps, $(p_G \otimes \mathrm{id}) \circ \mathrm{coev}$ and $\mathrm{ev} \circ (\mathrm{id} \otimes i_G)$ with the dual summand satisfy the snake identities. Because $\otimes$ is biadditive, the evaluation and coevaluation of a biproduct are the sums of those of its summands, so the trace is additive in the sense $\mathrm{tr}(f) =\allowbreak{} \mathrm{tr}(p_1 f i_1) +\allowbreak{} \mathrm{tr}(p_2 f i_2)$ for every endomorphism $f$ of $X_1 \oplus X_2$. Apply this to $f = \Phi_{J+1}$. Since $\Phi$ preserves $A_{\le J}$, the first diagonal block $p_1 \Phi_{J+1} i_1$ is $\Phi_J$, whose trace is $\mathfrak{S}_J(\Phi)$, and the second is $\bar\Phi_{J+1}$. The off-diagonal blocks do not enter the trace. $\square$
+
+For a filtered $\Phi$ the off-diagonal block $p_1 \Phi_{J+1} i_2$ can be nonzero; it carries how $\Phi$ moves the new jet piece into the old ones, and it is invisible to every $\mathfrak{S}_J$.
+\end{proposition}
  \clearpage
 \chapter{Quantum Observable Universes}
 \label{chap:qou}
@@ -13343,6 +13379,27 @@ This system has determinant $4 - 4c^{2} = 2(2 - 2c^{2})$, and $2 -\allowbreak{} 
 \emph{Distinctness.} Let $i \neq j$. Then $f_i(\alpha_i) = -\alpha_i$, while $f_j(\alpha_i) =\allowbreak{} \alpha_i -\allowbreak{} 2\langle \alpha_j, \alpha_i \rangle \alpha_j$ has coefficient $+1$ on the basis vector $\alpha_i$. Since $-1 \neq 1$ in a field of characteristic zero, $f_i \neq f_j$. As $\sigma(s_i) =\allowbreak{} f_i \neq\allowbreak{} f_j =\allowbreak{} \sigma(s_j)$, it follows that $s_i \neq s_j$ in $W$. $\square$
 \end{proof}
 
+\begin{proposition}[{The real geometric representation of a Coxeter system}]
+  \label{prop:coxeter-geometric-representation-real}
+  \blockannot[compiled]{prop:coxeter-geometric-representation-real}{QOU.Core.CoxeterGeometricGeneric.coxeter_geometric_representation_real}{quantum-observable-universe/braids-and-knots/coxeter-geometric-representation-real.md}
+  \uses{prop:coxeter-geometric-representation}
+\emph{Let $(W, S)$ be a Coxeter system with Coxeter matrix $(m_{ij})$, and let $V$ be the real vector space with basis $\{\alpha_i\}_{i \in S}$. Put}
+
+\[
+\langle \alpha_i, \alpha_i \rangle = 1, \qquad \langle \alpha_i, \alpha_j \rangle = -\cos\frac{\pi}{m_{ij}} \ (m_{ij} < \infty), \qquad \langle \alpha_i, \alpha_j \rangle = -1 \ (m_{ij} = \infty),
+\]
+
+\emph{and $f_i(v) =\allowbreak{} v -\allowbreak{} 2\langle \alpha_i, v\rangle \alpha_i$. Then the $f_i$ satisfy every Coxeter relation, $f_i^2 = 1$ and $(f_i f_j)^{m_{ij}} = 1$, so $\sigma_i \mapsto f_i$ defines a representation $W \to \mathrm{GL}(V)$ \cite{humphreys1990}. On each plane $\mathbb{R}\alpha_i \oplus\allowbreak{} \mathbb{R}\alpha_j$ with $i \neq j$ and $m_{ij} < \infty$ the form is positive definite.}
+
+\textbf{Proof.} The argument is the one of prop, with the cyclotomic root replaced by a cosine; it uses only two facts about the coefficient $c =\allowbreak{} \langle \alpha_i, \alpha_j\rangle$ at a bond, so it is carried out over any commutative ring and then applied to these real numbers.
+
+\emph{Involutions and commuting pairs.} Since $\langle \alpha_i, \alpha_i\rangle =\allowbreak{} 1$, $f_i$ sends $\alpha_i$ to $-\alpha_i$ and $\langle \alpha_i, f_i v\rangle =\allowbreak{} -\langle \alpha_i, v\rangle$, so $f_i^2 = 1$. At $m_{ij} = 2$, $c = -\cos(\pi/2) = 0$, the two corrections do not interact and $f_i f_j = f_j f_i$. At $m_{ij} = \infty$ there is no relation to check.
+
+\emph{A bond $m = m_{ij} \ge 3$.} Let $g = f_i f_j$ and follow a vector $w$ under the powers of $g$. The pair $x_k =\allowbreak{} \langle \alpha_i, g^k w\rangle$, $y_k =\allowbreak{} \langle \alpha_j, g^k w\rangle$ changes by a fixed $2 \times 2$ rule with trace $4c^2 - 2$ and determinant $1$, so each of $x_k$, $y_k$ satisfies the recursion $u_{k+2} = (4c^2 - 2)u_{k+1} - u_k$, and $g^k w$ differs from $w$ only by multiples of $\alpha_i$ and $\alpha_j$ whose coefficients are partial sums of $x$ and $y$. Here $c = -\cos(\pi/m)$, so $4c^2 - 2 = 2\cos\theta$ with $\theta = 2\pi/m$, and the solutions of the recursion are $u_k = A\cos k\theta + B\sin k\theta$ (the addition formulas give the recursion, and $\sin\theta \neq 0$ because $0 < \theta < \pi$ fixes $A, B$ from $u_0, u_1$). At $k = m$, $k\theta = 2\pi$, so $u_m = u_0$: the pair returns after $m$ steps. Summing the rule over one period shows that the accumulated sums $X = \sum_{k<m} x_k$ and $Y = \sum_{k<m} y_k$ satisfy $2X - 2cY = 0$ and $(2 - 2c^2)Y = 0$ after elimination. Since $2 - 2c^2 = 2\sin^2(\pi/m) > 0$, both sums vanish, the corrections cancel, and $g^m w = w$.
+
+\emph{Positivity on a plane.} For $m_{ij} \ge 2$ finite, $0 < \pi/m_{ij} \le \pi/2$, so $0 \le \cos(\pi/m_{ij}) < 1$ and $c^2 < 1$. Then $x^2 +\allowbreak{} 2cxy +\allowbreak{} y^2 =\allowbreak{} (x +\allowbreak{} cy)^2 +\allowbreak{} (1 -\allowbreak{} c^2)y^2$, which is positive unless $y = 0$ and $x = 0$. $\square$
+\end{proposition}
+
 \phantomsection\label{rem:coxeter-geometric-representation-real-form}\begin{proposition}[{The $\tau$-assignment tower square: $H_3 \hookrightarrow H_4$ compatibility}]
   \label{prop:tau-assignment-tower-square}
   \blockannot[compiled]{prop:tau-assignment-tower-square}{QOU.Machinery.HeckeGeneral.tauAssignment_tower_square}{quantum-observable-universe/braids-and-knots/tau-assignment-tower-square.md}
@@ -15439,6 +15496,55 @@ Dividing, $(1 -\allowbreak{} c_k)/(1 +\allowbreak{} c_k) =\allowbreak{} Q(Q^{k}-
 \]
 and the second factor is positive, so $x = x'$. At $y = 0$ the condition is $2x^{2} = m^{2}$, the square strip of item 5 with $x = t$. Setting $x = y$ gives $8x^{2} = m^{2}(1 - x^{2})$, that is, $x^{2}(8 + m^{2}) = m^{2}$.
 \end{proof}
+
+\begin{proposition}[{The decaying Green function of the massive chain on Z is unique}]
+  \label{prop:colour-ladder-green-function-unique}
+  \blockannot[compiled]{prop:colour-ladder-green-function-unique}{QOU.MassTheory.MTower.KenyonChainGreen.green_unique}{quantum-observable-universe/braids-and-knots/colour-ladder-green-function-unique.md}
+  \uses{prop:colour-ladder-massive-kenyon-chain}
+\emph{Let $q > 1$ in an archimedean ordered commutative ring in which $q$ is a unit, and $h = q - q^{-1}$. If $g : \mathbb Z \to R$ is bounded and solves the massive chain equation}
+
+\[
+[2]\,g(x) - g(x-1) - g(x+1) = \delta_0(x) \qquad (x \in \mathbb Z),
+\]
+
+\emph{then $h\,g(x) = q^{-\vert x\vert }$ for every $x$. So $g(x) = q^{-\vert x\vert }/h$ of item 1 of prop is the only bounded Green function on $\mathbb Z$, in particular the only decaying one.}
+
+\textbf{Proof.} Two Green functions differ by a solution of the homogeneous equation, and the point is that no bounded homogeneous solution is nonzero.
+
+\emph{The known solution.} The function $e(x) = q^{-\vert x\vert }$ satisfies $[2]e(x) -\allowbreak{} e(x-\allowbreak{}1) -\allowbreak{} e(x+\allowbreak{}1) =\allowbreak{} h\,\delta_0(x)$: at $x = 0$ the left side is $q + q^{-1} - 2q^{-1} = h$, and away from $0$ the three powers of $q^{-1}$ satisfy the recurrence because $q \cdot q^{-1} = 1$. So $d = h\,g - e$ solves the homogeneous equation $d(x+1) + d(x-1) = [2]\,d(x)$ on all of $\mathbb Z$, and $d$ is bounded because $g$ is and $0 < q^{-1} < 1$.
+
+\emph{Homogeneous solutions.} The characteristic roots of the recurrence are $q$ and $q^{-1}$. With $\alpha = d(1) - q^{-1}d(0)$ and $\beta = d(1) - q\,d(0)$, induction gives, for $n \ge 0$,
+
+\[
+h\,d(n) = q^{n}\alpha - q^{-n}\beta, \qquad h\,d(-n) = q^{-n}\alpha - q^{n}\beta ,
+\]
+since both sides agree at $n = 0, 1$ and obey the same recurrence. No division is needed; this holds over any commutative ring in which $q$ is a unit.
+
+\emph{Boundedness kills both coefficients.} On the right half-line, $q^{n}\alpha = h\,d(n) + q^{-n}\beta$ is bounded. But $q^{n} \ge 1 + n(q - 1)$ (Bernoulli), so if $\alpha \ne 0$ then $q^{n}\vert \alpha\vert \ge\allowbreak{} n\,(q-\allowbreak{}1)\vert \alpha\vert$, which by the archimedean property exceeds every bound. Hence $\alpha = 0$; the left half-line gives $\beta = 0$ in the same way. Then $h\,d(n) = h\,d(-n) = 0$, and $h > 0$, so $d = 0$ and $h\,g(x) = q^{-\vert x\vert }$. $\square$
+\end{proposition}
+
+\begin{proposition}[{The colour-ladder number c\_k is the cosine of a hyperbolic right-triangle angle}]
+  \label{prop:colour-ladder-hyperbolic-right-triangle}
+  \blockannot[compiled]{prop:colour-ladder-hyperbolic-right-triangle}{QOU.MassTheory.MTower.KenyonChainGreen.colour_ladder_hyperbolic_right_triangle}{quantum-observable-universe/braids-and-knots/colour-ladder-hyperbolic-right-triangle.md}
+  \uses{prop:colour-ladder-massive-kenyon-chain}
+\emph{Let $\lambda > 0$, $q = e^{\lambda}$, $Q = q^{2}$ and $k \ge 1$, and let $c_k =\allowbreak{} (Q-\allowbreak{}1)(Q^{k+1}+\allowbreak{}1)/((Q+\allowbreak{}1)(Q^{k+1}-\allowbreak{}1))$ be the number of prop. Then}
+
+\[
+c_k = \frac{\tanh\lambda}{\tanh((k+1)\lambda)}, \qquad 0 < c_k < 1 ,
+\]
+
+\emph{so $\beta_k = \arccos c_k$ lies in $(0, \pi/2)$. In the hyperboloid model of the hyperbolic plane there is a right triangle with a leg of length $\lambda$ and hypotenuse $(k+1)\lambda$ whose angle at the end of that leg (away from the right angle) is $\beta_k$.}
+
+\textbf{Proof.} \emph{The number.} At $q = e^{\lambda}$ one has $\tanh y = (e^{2y} - 1)/(e^{2y} + 1)$, so $\tanh\lambda = (Q-1)/(Q+1)$ and $\tanh((k+\allowbreak{}1)\lambda) =\allowbreak{} (Q^{k+1}-\allowbreak{}1)/(Q^{k+1}+\allowbreak{}1)$; their quotient is $c_k$. Since $Q > 1$ and $k \ge 1$, $Q^{k+1} > Q$; the numerator and denominator of $c_k$ are positive and their difference is $2(Q^{k+1} - Q) > 0$, so $0 < c_k < 1$ and $\arccos c_k \in (0, \pi/2)$.
+
+\emph{The triangle.} Work in $\mathbb R^{3}$ with the Minkowski form $\langle x, y\rangle =\allowbreak{} x_0y_0 -\allowbreak{} x_1y_1 -\allowbreak{} x_2y_2$; the hyperbolic plane is the sheet $\langle x, x\rangle = 1$, $x_0 > 0$, the distance satisfies $\cosh d(x,y) = \langle x, y\rangle$, and the angle at a point $p$ between the directions to $x$ and $y$ is measured by the tangent vectors $t_x = x - \langle x, p\rangle p$, $t_y = y - \langle y, p\rangle p$, which have $\langle t, t\rangle < 0$: its cosine is $-\langle t_x, t_y\rangle / \sqrt{\langle t_x, t_x\rangle\langle t_y, t_y\rangle}$. Take $C = (1, 0, 0)$, $B = (\cosh\lambda, \sinh\lambda, 0)$, so $d(C, B) = \lambda$, and $A = (a_0, 0, \sqrt{a_0^{2} - 1})$ with $a_0 =\allowbreak{} \cosh((k+\allowbreak{}1)\lambda)/\cosh\lambda \ge\allowbreak{} 1$. A direct computation, valid over any commutative ring once $\cosh^{2} - \sinh^{2} = 1$ is imposed, shows that the tangents at $C$ towards $B$ and $A$ are orthogonal (the right angle), that $\langle A, B\rangle =\allowbreak{} a_0\cosh\lambda =\allowbreak{} \cosh((k+\allowbreak{}1)\lambda)$ (Pythagoras, $\cosh c = \cosh a\cosh b$, so the hypotenuse is $(k+1)\lambda$), and that at $B$
+
+\[
+-\langle t_C, t_A\rangle = a_0 \sinh^{2}\lambda, \qquad \langle t_C, t_C\rangle\langle t_A, t_A\rangle = \sinh^{2}\lambda\,\sinh^{2}((k+1)\lambda).
+\]
+
+The cosine of the angle at $B$ is therefore $a_0\sinh\lambda/\sinh((k+\allowbreak{}1)\lambda) =\allowbreak{} \tanh\lambda/\tanh((k+\allowbreak{}1)\lambda) =\allowbreak{} c_k$, which is the classical law $\cos B =\allowbreak{} \tanh(\text{adjacent leg})/\tanh(\text{hypotenuse})$ for hyperbolic right triangles. $\square$
+\end{proposition}
 
 \phantomsection\label{rem:colour-ladder-massive-kenyon-chain-geometry}\begin{proposition}[{Stiffness, damping and dissipation in the braid operations}]
   \label{prop:braid-stiffness-damping}
@@ -33874,6 +33980,34 @@ polynomial is the generating polynomial of the decided exponent multiset. For
 $n = 3$, for example, $(2 +\allowbreak{} q +\allowbreak{} q^{-1})\,q^{3} =\allowbreak{} q^{2} +\allowbreak{} 2q^{3} +\allowbreak{} q^{4}$,
 matching the exponents $\{2, 3, 3, 4\}$ of the involutions
 $123, 213, 132, 321$. $\blacksquare$
+\end{proposition}
+
+\begin{proposition}[{The minimal total hook length of a partition of $n$}]
+  \label{prop:binding-period-involution-statistic-hook-minimum}
+  \blockannot[compiled]{prop:binding-period-involution-statistic-hook-minimum}{QOU.MassTheory.InvolutionStatisticHookMinimum.involution_statistic_hook_minimum}{quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic-hook-minimum.md}
+  \uses{prop:binding-period-involution-statistic-small-n}
+\emph{For a partition $\lambda \vdash n$ write $\sum_{c \in \lambda} h(c)$ for its total hook length, and let $H_{\min}(n)$ be the minimum of this over $\lambda \vdash n$. Write $T_k = k(k+1)/2$. Then}
+
+\[
+H_{\min}(n) \;=\; \sum_{k \ge 0,\; T_k \le n-1} (n - T_k) \;=\; 2n - 1 + \sum_{k \ge 2,\; T_k \le n-1} (n - T_k) \qquad (n \ge 1),
+\]
+
+\emph{attained by the staircase $(k, k-1, \dots, 1)$ with $T_k \le n$ maximal together with $n - T_k$ further cells on its outer diagonal, taken from the top. When $n = T_k$ is triangular the staircase attains the minimum and $H_{\min}(n) = k(k+1)(2k+1)/6$, the square pyramidal number. For $n = 2, 3, 4, 5$, $n^2 - H_{\min}(n) = 1, 4, 8, 14$.}
+
+For $n = 3, 4, 5$ these are the largest exponents in the decided multisets of prop.
+
+\textbf{Proof.} \emph{Hooks are levels.} Number rows and columns from $1$. The hook of the cell $(i, j)$ is its arm (cells to its right in row $i$), its leg (cells below it in column $j$) and the cell itself. Reversing each row, $j \mapsto \lambda_i + 1 - j$, matches the arm length of a cell with the number of cells to the left of the reversed cell, which is its column index minus one; so the arm lengths add up to $\sum_{(i,j)}(j - 1)$. Reversing each column does the same for legs, with $\sum (i - 1)$. Hence
+
+\[
+\sum_{c \in \lambda} h(c) = \sum_{(i,j) \in \lambda} (i + j - 1),
+\]
+and we call $i + j - 1$ the level of the cell.
+
+\emph{A lower bound for any $n$ cells.} The whole quadrant has exactly $d$ cells of level $d$, so at most $T_k$ cells of level at most $k$. Write the level of a cell as the number of $k \ge 0$ below it, and sum over the cells: the total level of a set $s$ of $n$ cells is at least $\sum_{0 \le k < n} \#\{c \in s : \text{level}(c) >\allowbreak{} k\}$, and each term is at least $n - T_k$ (or $0$). So any $n$ cells, in a Young diagram or not, have total level at least $\sum_{k \ge 0} \max(n - T_k, 0)$; the terms with $k \ge n$ vanish because $T_k \ge k$.
+
+\emph{The bound is attained.} Choose $k$ with $T_k \le n < T_{k+1}$ and put $r = n - T_k \le k$. The cells of level at most $k$ form the staircase, and adding $r$ cells of level $k+1$ from the top of the next diagonal keeps a Young diagram, because any cell above or to the left of a new cell has smaller level, hence lies in the staircase, or is the new cell itself. In this diagram the number of cells of level at most $j$ is $T_j$ for $j \le k$ and $n$ for $j > k$, which is $\min(T_j, n)$ in both cases, and every cell has level at most $k + 1 \le n$; so every inequality of the lower bound is an equality. The terms $k = 0, 1$ of the sum are $n$ and $n - 1$, which gives the second form.
+
+\emph{Staircase and small $n$.} For $n = T_k$ the diagram above is the staircase ($r = 0$), whose $d$ cells of level $d$ contribute $d^2$, and $\sum_{d \le k} d^2 = k(k+1)(2k+1)/6$. Finally $H_{\min}(2), \dots, H_{\min}(5) =\allowbreak{} 3, 5, 8, 11$, so $n^2 - H_{\min}(n) = 1, 4, 8, 14$. $\square$
 \end{proposition}
 
 \begin{proposition}[{The content generating function $C_n(q) = \sum_\lambda f^\lambda q^{\mathrm{content}(\lambda)}$ is palindromic and bar-even}]
@@ -100005,7 +100139,7 @@ Label & Title & Chapter & Lean \\
 \end{adjustbox}
 
 \phantomsection\label{prose:volume-index-i}
-This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:dynamics-of-the-vacuum]{Dynamics of the Vacuum}, \hyperref[chap:qou]{Quantum Observable Universes}, \hyperref[chap:models-qou]{Models of QOUs}, \hyperref[chap:torsion]{Lifting and Descent}, \hyperref[app:surreals]{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations}. It has 104 definitions and 10 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
+This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:dynamics-of-the-vacuum]{Dynamics of the Vacuum}, \hyperref[chap:qou]{Quantum Observable Universes}, \hyperref[chap:models-qou]{Models of QOUs}, \hyperref[chap:torsion]{Lifting and Descent}, \hyperref[app:surreals]{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations}. It has 105 definitions and 10 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
 
 \subparagraph{Definitions}\mbox{}\par
 
@@ -100115,6 +100249,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:frobenius-hopf-aether]{def} & The quantum vacuum as a Frobenius--Hopf algebra & Quantum Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.FrobeniusHopfSubstrate/QOU.AlgebraicSubstrate.FrobeniusHopfAether}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Frobenius\allowbreak{}Hopf\allowbreak{}Aether}} \\
 \hyperref[def:reeb-epsilon]{def} & The Reeb infinitesimal $\varepsilon$ & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.ReebEpsilon}{\texttt{QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Reeb\allowbreak{}Epsilon}} \\
 \hyperref[def:reeb-thermal-circle]{def} & Thermal circle of the Reeb grading & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.ReebStepReadings/QOU.Core.ReebStepReadings.thermalStep}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Reeb\allowbreak{}Step\allowbreak{}Readings.\allowbreak{}thermal\allowbreak{}Step}} \\
+\hyperref[def:truncated-action]{def} & Truncated action on the jet tower & Dynamics of the Vacuum & \texttt{QOU.\allowbreak{}Truncated\allowbreak{}Action} \\
 \hyperref[def:vertex-operator]{def} & Vertex operator on the exceptional divisor & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.QuantumObservableUniverses.VertexOperatorModes/QOU.QuantumObservableUniverses.VertexOperatorModes.mode}{\texttt{QOU.\allowbreak{}Quantum\allowbreak{}Observable\allowbreak{}Universes.\allowbreak{}Vertex\allowbreak{}Operator\allowbreak{}Modes.\allowbreak{}mode}} \\
 \hyperref[def:weight-decomposition]{def} & Weight decomposition & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalReebExists/QOU.WeightDecomposition}{\texttt{QOU.\allowbreak{}Weight\allowbreak{}Decomposition}} \\
 \hyperref[def:witt-vector-lift]{def} & Witt vector lift of a formal group & Models of QOUs & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ModelsOfQous.WittVectorLift/QOU.WittVectorLift}{\texttt{QOU.\allowbreak{}Witt\allowbreak{}Vector\allowbreak{}Lift}} \\
@@ -104766,7 +104901,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (336 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (337 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -105108,6 +105243,7 @@ Every definition in the text, alphabetically (336 entries). Each term links to i
 \hangindent=1em\hyperref[def:torsion-knot-flow]{Torsion-driven knot flow}\dotfill\ref{def:torsion-knot-flow}, p.\,\pageref{def:torsion-knot-flow}\,\folioleanhref{QOU.ParticleState}{$\forall$}\par
 \hangindent=1em\hyperref[def:transfer-matrix-operator]{Transfer Matrix Operator for Nuclear Braid Interactions}\dotfill\ref{def:transfer-matrix-operator}, p.\,\pageref{def:transfer-matrix-operator}\,\folioleanhref{QOU.MassTheory.TransferMatrixOperator}{$\forall$}\par
 \hangindent=1em\hyperref[def:triton]{Triton}\dotfill\ref{def:triton}, p.\,\pageref{def:triton}\,\folioleanhref{QOU.StandardModel.Particles.triton}{$\forall$}\par
+\hangindent=1em\hyperref[def:truncated-action]{Truncated action on the jet tower}\dotfill\ref{def:truncated-action}, p.\,\pageref{def:truncated-action}\par
 \hangindent=1em\hyperref[def:two-row-projection]{Two-row projection $\pi_{\mathrm{2-row}}$ onto the two-row Wedderburn subalgebra}\dotfill\ref{def:two-row-projection}, p.\,\pageref{def:two-row-projection}\,\folioleanhref{QOU.BraidKnot.TwoRowStratum.HasTwoRowProjection}{$\forall$}\par
 \hangindent=1em\hyperref[def:two-row-stratum]{Two-row Wedderburn stratum $\Lambda^2(n) := \{\lambda \vdash n : \ell(\lambda) \le 2\}$}\dotfill\ref{def:two-row-stratum}, p.\,\pageref{def:two-row-stratum}\,\folioleanhref{QOU.BraidKnot.TwoRowStratum.TwoRowStratum}{$\forall$}\par
 \hangindent=1em\hyperref[def:typed-crossing-operator]{Typed crossing operator}\dotfill\ref{def:typed-crossing-operator}, p.\,\pageref{def:typed-crossing-operator}\,\folioleanhref{TypedCrossingOperator}{$\forall$}\par
