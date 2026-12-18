@@ -1,4 +1,4 @@
-Let $A$ be a :refterm[Frobenius--Hopf aether]{#frobenius-hopf-aether} in a :refterm[rigid monoidal category]{#rigid-monoidal-category} $\mathbf{C}$, with multiplication $\mu$, unit $\eta$ and contact form $\varTheta \colon A \to \mathbf{1}$.
+Let $A$ be a :refterm[Frobenius--Hopf aether]{#frobenius-hopf-aether} in a :refterm[rigid monoidal category]{#rigid-monoidal-category} $\mathbf{C}$, with multiplication $\mu$, unit $\eta$, contact form $\varTheta \colon A \to \mathbf{1}$, and a $\mathbb{Z}$-grading $A = \bigoplus_n A_n$ by algebra morphisms, the *weight grading*.
 
 A **Reeb step** is a morphism $\varphi_u \colon A \to A$ such that:
 
