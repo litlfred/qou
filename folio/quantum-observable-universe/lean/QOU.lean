@@ -2654,6 +2654,7 @@ import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
 import QOU.StandardModel.HiggsSplitLinkBond
 import QOU.StandardModel.HiggsCPSymmetryTypes
+import QOU.StandardModel.HiggsCPReadings
 import QOU.StandardModel.EWBringDifferentialsExact
 import QOU.StandardModel.EWQuotientFibreTilingN12
 import QOU.StandardModel.EWGenusBudgetCandidates
