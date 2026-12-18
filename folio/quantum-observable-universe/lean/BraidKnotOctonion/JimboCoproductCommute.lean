@@ -6,13 +6,16 @@ import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 Serves `prop:jimbo-braiding-commutes-with-coproducts` (bean `qou-o6n0`).
 
 `GeneralNOcneanuMarkovTraceTower.jimboHeckeHom` makes `H_{n+1}(q)` act on
-`V^{⊗(n+1)}`, `V = R^d`, through the Jimbo braiding `Ř_k` on the strands `k, k+1` (`jimboGen`).
-This file proves that the action commutes with the `(n+1)`-fold coproducts of the generators of
+`V^{⊗(n+1)}`, `V = R^d`, through the Jimbo braiding `Ř_k` on the strands `k, k+1` (`jimboGen`),
+in coordinates. Here the action is read as linear maps, `jimboEnd : H_{n+1}(q) →ₐ End_R(V^{⊗(n+1)})`
+(skills/local/matrix-to-end.md): `jimboEnd` is `jimboHeckeHom` under Mathlib's coordinate
+isomorphism `LinearMap.toMatrixAlgEquiv'` (`toMatrixAlgEquiv'_jimboEnd`), and it sends `σ_k` to the
+linear map `braidOpₗ k` (`jimboEnd_σ`). Every statement below is about linear maps. This file proves that the action commutes with the `(n+1)`-fold coproducts of the generators of
 `U_q(𝔤𝔩_d)`, for every `n` and `d`, over a commutative ring `R` with `q·qi = 1`.
 
 **Conventions.** Vectors of `V^{⊗(n+1)}` are functions on colourings `c : Fin (n+1) → Fin d`.
 `jimboGen` acts by `(Ř_k w)(c) = j(c_k, c_{k+1})·w(c) + [c_k ≠ c_{k+1}]·w(c ∘ (k k+1))`, with
-`j(a, a) = q`, `j(a, b) = q − qi` for `a < b` and `0` for `a > b` (`braidOp`, `jimboGen_mulVec`).
+`j(a, a) = q`, `j(a, b) = q − qi` for `a < b` and `0` for `a > b` (`braidOp`, `toMatrixAlgEquiv'_braidOpₗ`).
 For colours `b, a = b + 1` the Chevalley generators act on `V` by `E = e_{a b}` (`e_b ↦ e_a`),
 `F = e_{b a}`, `K = q^{e_{aa} − e_{bb}}`, with `ΔE = E ⊗ K + 1 ⊗ E`, `ΔF = F ⊗ 1 + K⁻¹ ⊗ F`, `ΔK = K ⊗ K`,
 iterated coassociatively: `Δ^{(n)}E` puts `E` on one strand `m`, `K` on the strands after it and
@@ -22,8 +25,8 @@ iterated coassociatively: `Δ^{(n)}E` puts `E` on one strand `m`, `K` on the str
 
 * `braidOp_coprodE`, `braidOp_coprodF`, `braidOp_diagOp` — `Ř_k` commutes with `Δ^{(n)}E`,
   `Δ^{(n)}F` and with every group-like diagonal `Δ^{(n)}h = h ⊗ ⋯ ⊗ h` (so with `K` and the `L_x`);
-* `jimboHeckeHom_mulVec_comm` — hence every element of `H_{n+1}(q)` commutes with them;
-* `jimboHeckeHom_preserves_invariants` — so the Hecke action preserves the joint kernel of the
+* `jimboEnd_commute` — hence every element of `H_{n+1}(q)` commutes with them;
+* `jimboEnd_preserves_invariants` — so the Hecke action preserves the joint kernel of the
   `Δ^{(n)}E`, `Δ^{(n)}F`: the `U_q(𝔰𝔩_d)`-invariants (for `d = 3`, the colour singlets).
 
 The proof: `Δ^{(n)}E` is a sum over the strand `m` carrying `E`. For `m ∉ {k, k+1}` the term is a
@@ -88,6 +91,18 @@ def coprodE (q qi : R) (a b : Fin d) : Vec R n d → Vec R n d :=
 def coprodF (q qi : R) (a b : Fin d) : Vec R n d → Vec R n d :=
   tailOp (kF q qi a b) (fun _ => 1) b a
 
+/-- The braiding `Ř_k` as an element of `Module.End R (V^{⊗(n+1)})`. -/
+def braidOpₗ (q qi : R) (k : Fin n) : Module.End R (Vec R n d) where
+  toFun := braidOp q qi k
+  map_add' w w' := by
+    funext c
+    simp only [braidOp, Pi.add_apply]
+    split_ifs <;> ring
+  map_smul' r w := by
+    funext c
+    simp only [braidOp, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+    split_ifs <;> ring
+
 /-! ## 1. `jimboGen` acts by `braidOp` -/
 
 section Gen
@@ -114,7 +129,14 @@ theorem jimboGen_apply (q qi : R) (c c' : ColorConfig n d) :
       = (if c' = c then jimboDiag q qi (c k.castSucc) (c k.succ) else 0)
         + (if c' = swapAt k c then (if c k.castSucc = c k.succ then 0 else 1) else 0) := by
   unfold jimboGen liftLocal2AlgHom jimboLocal2
-  simp only [AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, Matrix.of_apply]
+  classical
+  simp only [AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
+  -- the entry of the lifted two-strand braiding, by definition
+  change (if AgreeOffPair k c c' then
+      (if (c' k.castSucc, c' k.succ) = (c k.castSucc, c k.succ) then
+          jimboDiag q qi (c k.castSucc) (c k.succ)
+        else if (c' k.castSucc, c' k.succ) = (c k.castSucc, c k.succ).swap then 1 else 0)
+      else 0) = _
   have hne := castSucc_ne_succ k
   by_cases hcc : c' = c
   · subst hcc
@@ -149,13 +171,26 @@ theorem jimboGen_apply (q qi : R) (c c' : ColorConfig n d) :
         intro h; exact hoff (h ▸ agreeOffPair_swapAt k c)
       rw [if_neg hcs]
 
-/-- **`jimboGen` acts by `braidOp`.** -/
-theorem jimboGen_mulVec (q qi : R) (w : Vec R n d) :
-    (jimboGen R q qi d n k).mulVec w = braidOp q qi k w := by
-  funext c
-  simp only [Matrix.mulVec, dotProduct, jimboGen_apply, add_mul, ite_mul, zero_mul,
-    Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true, braidOp]
-  split_ifs <;> ring
+/-- **The library's generator `jimboGen k` is the coordinate form of `Ř_k`**: under Mathlib's
+coordinate isomorphism `Module.End R (R^C) ≃ₐ (C × C)-arrays` (`LinearMap.toMatrixAlgEquiv'`,
+`C` the colourings), `braidOpₗ k` corresponds to `jimboGen k`. -/
+theorem toMatrixAlgEquiv'_braidOpₗ (q qi : R) :
+    LinearMap.toMatrixAlgEquiv' (braidOpₗ (d := d) q qi k) = jimboGen R q qi d n k := by
+  ext c c'
+  rw [LinearMap.toMatrixAlgEquiv'_apply, jimboGen_apply]
+  simp only [braidOpₗ, LinearMap.coe_mk, AddHom.coe_mk, braidOp]
+  by_cases h1 : c' = c
+  · subst h1
+    by_cases h2 : c' = swapAt k c'
+    · have heq : c' k.castSucc = c' k.succ := by
+        conv_lhs => rw [h2]
+        simp [swapAt_apply]
+      simp [← h2, heq]
+    · simp [Ne.symm h2, h2]
+  · by_cases h2 : c' = swapAt k c
+    · subst h2
+      simp [Ne.symm h1, h1]
+    · simp [Ne.symm h1, h1, Ne.symm h2, h2]
 
 end Gen
 
@@ -488,69 +523,83 @@ def diagOpₗ (h : Fin d → R) : Vec R n d →ₗ[R] Vec R n d where
   map_add' w w' := by funext c; simp only [diagOp, Pi.add_apply]; ring
   map_smul' r w := by funext c; simp only [diagOp, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
-/-- **Every element of `H_{n+1}(q)` commutes with an `R`-linear operator that commutes with each
-`Ř_k`**, acting through `jimboHeckeHom`: the elements commuting with `Φ` form a subalgebra, and it
+/-- **The Jimbo action of `H_{n+1}(q)` on `V^{⊗(n+1)}` by linear maps.** The library's coordinate
+action `jimboHeckeHom` read through Mathlib's coordinate isomorphism `LinearMap.toMatrixAlgEquiv'`
+(`toMatrixAlgEquiv'_jimboEnd`); it sends `σ_k` to the braiding `Ř_k` (`jimboEnd_σ`). -/
+noncomputable def jimboEnd (hqi : q * qi = 1) : Hecke R q qi n →ₐ[R] Module.End R (Vec R n d) :=
+  AlgHom.comp (LinearMap.toMatrixAlgEquiv'.symm.toAlgHom) (jimboHeckeHom R hqi d n)
+
+/-- `jimboEnd` is `jimboHeckeHom` in coordinates. -/
+theorem toMatrixAlgEquiv'_jimboEnd (hqi : q * qi = 1) (x : Hecke R q qi n) :
+    LinearMap.toMatrixAlgEquiv' (jimboEnd (d := d) hqi x) = jimboHeckeHom R hqi d n x :=
+  AlgEquiv.apply_symm_apply _ _
+
+/-- **`jimboEnd` sends `σ_k` to the braiding `Ř_k`.** -/
+theorem jimboEnd_σ (hqi : q * qi = 1) (k : Fin n) :
+    jimboEnd (d := d) hqi (Hecke.σ R q qi n k) = braidOpₗ q qi k := by
+  apply LinearMap.toMatrixAlgEquiv'.injective
+  rw [toMatrixAlgEquiv'_jimboEnd, jimboHeckeHom_σ, toMatrixAlgEquiv'_braidOpₗ]
+
+/-- **Every element of `H_{n+1}(q)` commutes with a linear operator that commutes with each
+`Ř_k`**, acting through `jimboEnd`: the elements commuting with `Φ` form a subalgebra, and it
 contains the generators. -/
-theorem jimboHeckeHom_mulVec_comm (hqi : q * qi = 1) (Φ : Vec R n d →ₗ[R] Vec R n d)
-    (hΦ : ∀ (k : Fin n) (w : Vec R n d), braidOp q qi k (Φ w) = Φ (braidOp q qi k w))
-    (x : Hecke R q qi n) (w : Vec R n d) :
-    (jimboHeckeHom R hqi d n x).mulVec (Φ w) = Φ ((jimboHeckeHom R hqi d n x).mulVec w) := by
+theorem jimboEnd_commute (hqi : q * qi = 1) (Φ : Module.End R (Vec R n d))
+    (hΦ : ∀ k : Fin n, Commute (braidOpₗ q qi k) Φ) (x : Hecke R q qi n) :
+    Commute (jimboEnd hqi x) Φ := by
   obtain ⟨y, rfl⟩ := RingQuot.mkAlgHom_surjective R (HeckeRel R q qi n) x
-  revert w
   induction y using FreeAlgebra.induction with
   | grade0 r =>
-      intro w
-      have h : RingQuot.mkAlgHom R (HeckeRel R q qi n) (algebraMap R _ r)
+      have h : jimboEnd (d := d) hqi (algebraMap R (Hecke R q qi n) r) = algebraMap R _ r :=
+        AlgHom.commutes _ r
+      have h0 : RingQuot.mkAlgHom R (HeckeRel R q qi n) (algebraMap R _ r)
           = algebraMap R (Hecke R q qi n) r := AlgHom.commutes _ r
-      rw [h, AlgHom.commutes, Algebra.algebraMap_eq_smul_one, Matrix.smul_mulVec,
-        Matrix.one_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, map_smul]
+      rw [h0, h]
+      exact Algebra.commute_algebraMap_left r Φ
   | grade1 i =>
-      intro w
       have h : RingQuot.mkAlgHom R (HeckeRel R q qi n) (FreeAlgebra.ι R i)
           = Hecke.σ R q qi n i := rfl
-      rw [h, jimboHeckeHom_σ, jimboGen_mulVec, jimboGen_mulVec, hΦ]
+      rw [h, jimboEnd_σ]
+      exact hΦ i
   | mul a b ha hb =>
-      intro w
-      rw [map_mul, map_mul, ← Matrix.mulVec_mulVec, hb, ha, Matrix.mulVec_mulVec]
+      rw [map_mul, map_mul]
+      exact ha.mul_left hb
   | add a b ha hb =>
-      intro w
-      rw [map_add, map_add, Matrix.add_mulVec, Matrix.add_mulVec, ha, hb, map_add]
+      rw [map_add, map_add]
+      exact ha.add_left hb
 
 /-- **The Jimbo braiding on `n` strands commutes with the `U_q(𝔤𝔩_d)` coproducts**
 (`prop:jimbo-braiding-commutes-with-coproducts`). Over a commutative ring with `q·qi = 1`, for every
-`n`, `d`, every pair of adjacent colours `b, a = b + 1`, and every element `x` of `H_{n+1}(q)`
-acting on `V^{⊗(n+1)}` through `jimboHeckeHom`: `x` commutes with `Δ^{(n)}E`, `Δ^{(n)}F` and with
-every group-like diagonal `Δ^{(n)}h = h ⊗ ⋯ ⊗ h` (in particular `Δ^{(n)}K` and `Δ^{(n)}L_x`). -/
+`n`, `d`: the action `jimboEnd` of `H_{n+1}(q)` on `V^{⊗(n+1)}` by linear maps sends `σ_k` to the
+braiding `Ř_k`, and for every pair of adjacent colours `b, a = b + 1` and every `x ∈ H_{n+1}(q)`,
+`x` commutes with `Δ^{(n)}E`, `Δ^{(n)}F` and with every group-like diagonal `Δ^{(n)}h = h ⊗ ⋯ ⊗ h`
+(in particular `Δ^{(n)}K` and `Δ^{(n)}L_x`). -/
 theorem jimbo_braiding_commutes_with_coproducts (hqi : q * qi = 1) (x : Hecke R q qi n) :
+    (∀ k : Fin n, jimboEnd (d := d) hqi (Hecke.σ R q qi n k) = braidOpₗ q qi k) ∧
     (∀ (a b : Fin d), b.val + 1 = a.val → ∀ w : Vec R n d,
-        (jimboHeckeHom R hqi d n x).mulVec (coprodE q qi a b w)
-          = coprodE q qi a b ((jimboHeckeHom R hqi d n x).mulVec w)) ∧
+        jimboEnd hqi x (coprodE q qi a b w) = coprodE q qi a b (jimboEnd hqi x w)) ∧
       (∀ (a b : Fin d), b.val + 1 = a.val → ∀ w : Vec R n d,
-        (jimboHeckeHom R hqi d n x).mulVec (coprodF q qi a b w)
-          = coprodF q qi a b ((jimboHeckeHom R hqi d n x).mulVec w)) ∧
+        jimboEnd hqi x (coprodF q qi a b w) = coprodF q qi a b (jimboEnd hqi x w)) ∧
       (∀ (h : Fin d → R) (w : Vec R n d),
-        (jimboHeckeHom R hqi d n x).mulVec (diagOp h w)
-          = diagOp h ((jimboHeckeHom R hqi d n x).mulVec w)) := by
-  refine ⟨fun a b hab w => ?_, fun a b hab w => ?_, fun h w => ?_⟩
-  · exact jimboHeckeHom_mulVec_comm hqi (tailOpₗ _ _ a b) (fun k w => braidOp_coprodE hqi hab k w)
-      x w
-  · exact jimboHeckeHom_mulVec_comm hqi (tailOpₗ _ _ b a) (fun k w => braidOp_coprodF hqi hab k w)
-      x w
-  · exact jimboHeckeHom_mulVec_comm hqi (diagOpₗ h) (fun k w => braidOp_diagOp h k w) x w
+        jimboEnd hqi x (diagOp h w) = diagOp h (jimboEnd hqi x w)) := by
+  refine ⟨jimboEnd_σ hqi, fun a b hab w => ?_, fun a b hab w => ?_, fun h w => ?_⟩
+  · exact LinearMap.congr_fun (jimboEnd_commute hqi (tailOpₗ _ _ a b)
+      (fun k => LinearMap.ext fun w => braidOp_coprodE hqi hab k w) x).eq w
+  · exact LinearMap.congr_fun (jimboEnd_commute hqi (tailOpₗ _ _ b a)
+      (fun k => LinearMap.ext fun w => braidOp_coprodF hqi hab k w) x).eq w
+  · exact LinearMap.congr_fun (jimboEnd_commute hqi (diagOpₗ h)
+      (fun k => LinearMap.ext fun w => braidOp_diagOp h k w) x).eq w
 
 /-- **The Hecke action preserves the invariants.** If `w` is killed by every `Δ^{(n)}E` and
 `Δ^{(n)}F`, so is `x·w` for every `x ∈ H_{n+1}(q)`: the braid group acts on the colour singlets. -/
-theorem jimboHeckeHom_preserves_invariants (hqi : q * qi = 1) (w : Vec R n d)
+theorem jimboEnd_preserves_invariants (hqi : q * qi = 1) (w : Vec R n d)
     (hE : ∀ a b : Fin d, b.val + 1 = a.val → coprodE q qi a b w = 0)
     (hF : ∀ a b : Fin d, b.val + 1 = a.val → coprodF q qi a b w = 0) (x : Hecke R q qi n) :
-    (∀ a b : Fin d, b.val + 1 = a.val →
-        coprodE q qi a b ((jimboHeckeHom R hqi d n x).mulVec w) = 0) ∧
-      (∀ a b : Fin d, b.val + 1 = a.val →
-        coprodF q qi a b ((jimboHeckeHom R hqi d n x).mulVec w) = 0) := by
-  obtain ⟨hcE, hcF, -⟩ := jimbo_braiding_commutes_with_coproducts hqi x
+    (∀ a b : Fin d, b.val + 1 = a.val → coprodE q qi a b (jimboEnd hqi x w) = 0) ∧
+      (∀ a b : Fin d, b.val + 1 = a.val → coprodF q qi a b (jimboEnd hqi x w) = 0) := by
+  obtain ⟨-, hcE, hcF, -⟩ := jimbo_braiding_commutes_with_coproducts hqi x
   refine ⟨fun a b hab => ?_, fun a b hab => ?_⟩
-  · rw [← hcE a b hab w, hE a b hab, Matrix.mulVec_zero]
-  · rw [← hcF a b hab w, hF a b hab, Matrix.mulVec_zero]
+  · rw [← hcE a b hab w, hE a b hab, map_zero]
+  · rw [← hcF a b hab w, hF a b hab, map_zero]
 
 end Commute
 

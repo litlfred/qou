@@ -425,6 +425,12 @@ theorem pairW_mul_repOf_dag_apply (x : Hecke K q qi n) (T' T : StandardYoungTabl
   have h := congrFun (congrFun (diag_mul_repOf_dag q qi hqi hq2 n hN x) T') T
   rwa [diagonal_mul, mul_diagonal, transpose_apply] at h
 
+/-- `tr(ρ(X)·ρ(Y)) = Σ_{T,T'} ρ(X)_{T T'}·ρ(Y)_{T' T}`, by definition of the trace and the product. -/
+theorem trace_repOf_mul_eq_sum (x y : Hecke K q qi n) :
+    (seminormalRepOf q qi hqi hq2 n hN x * seminormalRepOf q qi hqi hq2 n hN y).trace
+      = ∑ T, ∑ T', seminormalRepOf q qi hqi hq2 n hN x T T'
+          * seminormalRepOf q qi hqi hq2 n hN y T' T := rfl
+
 section Ordered
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
@@ -462,9 +468,8 @@ theorem repOf_mul_dag_term_nonneg (hq : 1 < q) (x : Hecke K q qi n)
 theorem trace_repOf_mul_dag_nonneg (hq : 1 < q) (x : Hecke K q qi n) :
     0 ≤ (seminormalRepOf q qi hqi hq2 n hN x
       * seminormalRepOf q qi hqi hq2 n hN (Hecke.dag K q qi n x)).trace := by
-  unfold Matrix.trace
+  rw [trace_repOf_mul_eq_sum]
   refine Finset.sum_nonneg fun T _ => ?_
-  simp only [Matrix.diag_apply, Matrix.mul_apply]
   exact Finset.sum_nonneg fun T' _ => repOf_mul_dag_term_nonneg q qi hqi hq2 n hN hq x T T'
 
 /-- **The null cone of one block.** `tr(ρ(Y)·ρ(Y†)) = 0` exactly when `ρ(Y) = 0`: the trace is
@@ -481,8 +486,7 @@ theorem trace_repOf_mul_dag_eq_zero_iff (hq : 1 < q) (x : Hecke K q qi n) :
     repOf_mul_dag_term_nonneg q qi hqi hq2 n hN hq x
   constructor
   · intro h0
-    unfold Matrix.trace at h0
-    simp only [Matrix.diag_apply, Matrix.mul_apply] at h0
+    rw [trace_repOf_mul_eq_sum] at h0
     have hrow := (Finset.sum_eq_zero_iff_of_nonneg fun T _ =>
       Finset.sum_nonneg fun T' _ => hnn T T').mp h0
     funext T T'
@@ -498,7 +502,9 @@ theorem trace_repOf_mul_dag_eq_zero_iff (hq : 1 < q) (x : Hecke K q qi n) :
       (mul_eq_zero.mp hsq).resolve_right (pairW_pos_of_isUnit q hq hu hq2 T).ne'
     exact mul_self_eq_zero.mp hA
   · intro h0
-    rw [h0, Matrix.zero_mul, Matrix.trace_zero]
+    have h0' : seminormalRepOf q qi hqi hq2 n hN x = 0 := h0
+    rw [trace_repOf_mul_eq_sum, h0']
+    simp
 
 /-- **The null cone of a non-negatively weighted sum of blocks.** For weights `y_ν ≥ 0` on any
 finite family of shapes `ν ⊢ n+1`, `Σ_ν y_ν·tr(ρ_ν(Y)ρ_ν(Y†)) = 0` iff `ρ_ν(Y) = 0` on every block
