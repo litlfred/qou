@@ -152,6 +152,7 @@ noncomputable def heckeTower (hq : q * qi = 1) : JMTower R (Hecke R q qi n) wher
   quad := gen_quad hq
   bound := n
   braid := fun _ h => gen_braid h
+  far := fun _ _ h => gen_far h
   L0 := rfl
   Lsucc := fun _ => rfl
   Lcomm := jm_comm

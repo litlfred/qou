@@ -48,6 +48,7 @@ structure JMTower (R : Type*) [CommRing R] (B : Type*) [Ring B] [Algebra R B] wh
   quad : ∀ i, s i * s i = (q - qi) • s i + 1
   bound : ℕ
   braid : ∀ i, i + 1 < bound → s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1)
+  far : ∀ i j, i + 2 ≤ j → s i * s j = s j * s i
   L0 : L 0 = 1
   Lsucc : ∀ i, L (i + 1) = s i * L i * s i
   Lcomm : ∀ i j, L i * L j = L j * L i
