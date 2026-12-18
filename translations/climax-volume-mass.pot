@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.374Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -42,4 +42,14 @@ msgstr ""
 #: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
 msgctxt "title"
 msgid "Braiding Relations and the Spectral Filter"
+msgstr ""
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Задачи: trefoil crossing energy and building-block $q$-momenta"
+msgstr ""
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Notes et remarques: crossing weights and the three energy terms"
 msgstr ""

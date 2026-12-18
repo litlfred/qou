@@ -15,7 +15,7 @@
   "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-inner-gamma-w-radiative-box-beta-shift",
-    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-vev-fixed-point",
     "papers/quantum-observable-universe/blocks/conj-weak-axial-cabibbo-cayley",
     "papers/quantum-observable-universe/blocks/conj-neutron-lifetime-weak-bridge",
     "papers/quantum-observable-universe/blocks/conj-neutron-outer-radiative-dressing",

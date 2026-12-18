@@ -1,0 +1,30 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "es",
+ "official": false,
+ "note": "Refresh 2026-12-17 (Max Born epigraph attribution shortened to '— Max Born \\cite{born1978}' in intro.md:1, issue #15396, 1 segment). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro.md",
+   "line": 1,
+   "segment": "S01",
+   "locale": "es",
+   "backTranslation": "\"I am now convinced that theoretical physics is true philosophy.\"   — Max Born \\cite{born1978}",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "The Born epigraph quotation ('I am now convinced that theoretical physics is actual philosophy.') and shortened attribution '— Max Born \\cite{born1978}' (with the explicit book title and year omitted in prose and carried by \\cite{born1978}) survive the blind round trip intact.",
+   "uncertainties": []
+  }
+ ]
+}

@@ -15,6 +15,7 @@
   "title": "The $q$-Collatz conjecture on domain-stable Laurent polynomials",
   "uses": [
     "papers/speculative-open-problems/blocks/sec-collatz-intro",
+    "papers/speculative-open-problems/blocks/rem-collatz-substrate-and-kummer-clearance",
     "papers/quantum-observable-universe/blocks/rem-aether-gm-torsion",
     "papers/quantum-observable-universe/blocks/def-reeb-bundle",
     "papers/quantum-observable-universe/blocks/prop-q-syracuse-lift",
@@ -34,7 +35,7 @@
     "syracuse",
     "conjecture"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.CollatzSyracuseLift.QCollatzConvergence",
+  "leanRef": "qou:QOU.Observations.collatz_syracuse_lift",
   "text": "q-collatz-conjecture.md",
   "provenance": "authored"
 }

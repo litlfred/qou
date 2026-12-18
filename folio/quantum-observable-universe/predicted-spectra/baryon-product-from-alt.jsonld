@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "The baryon integrand is the $\\mathrm{Alt}^3$ Vandermonde of the color-sheet velocities",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation"
+    "papers/quantum-observable-universe/blocks/conj-atom-word-mass-derivation"
   ],
   "cites": [
     "references/fulton1997",

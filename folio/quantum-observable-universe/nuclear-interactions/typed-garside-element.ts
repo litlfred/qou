@@ -18,11 +18,15 @@ export default definition({
     "staircase",
   ],
   lean: { ref: "qou:QOU.MassTheory.TypedGarsideElement",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:typed-crossing-operator",
     "prop:braiding-induced-ordering",
     "prop:nuclear-groebner-reduction",
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/typed-garside-element-0.svg", blockIndex: 0, hash: "64277fd9d210" },
+  ],
+
 });

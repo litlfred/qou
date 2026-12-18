@@ -57,6 +57,7 @@ from pathlib import Path as _Path
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 from fractions import Fraction  # noqa: E402
 
@@ -334,12 +335,7 @@ def _lockstep_build(Z: int, N: int) -> int:
 # The measurement
 # ══════════════════════════════════════════════════════════════════════════════
 
-NUCLEI = [
-    ("1H", 1, 0), ("n", 0, 1), ("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1),
-    ("4He", 2, 2), ("6Li", 3, 3), ("7Li", 3, 4), ("9Be", 4, 5), ("12C", 6, 6),
-    ("14N", 7, 7), ("16O", 8, 8), ("20Ne", 10, 10), ("24Mg", 12, 12),
-    ("28Si", 14, 14), ("32S", 16, 16), ("40Ca", 20, 20),
-]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("1H", "n", "2H", "3H", "3He", "4He", "6Li", "7Li", "9Be", "12C", "14N", "16O", "20Ne", "24Mg", "28Si", "32S", "40Ca")]
 
 
 def predicted_steps(Z: int, N: int) -> int:

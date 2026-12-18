@@ -14,7 +14,8 @@ $$
 
 The identity holds whether $(i,j)$ are adjacent ($j = i+1$)
 or non-adjacent ($j \ge i+2$).
-## Operator interpretation
+
+**Operator interpretation**
 
 The value $z^2 = \mathrm{tr}_M(\sigma_i\sigma_j)$ is not a Hopf-link invariant,
 for three separate reasons.

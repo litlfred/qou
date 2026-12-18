@@ -58,6 +58,13 @@ scope-(a); no fit; nothing wired; no c_k; L2 unchanged.  Gap qou-k5r5 OPEN.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -220,9 +227,7 @@ def main() -> int:
         print(f"  {n:>4} {dt:>9.1f} {mp.nstr(kap, 20):>22} {mp.nstr(diff, 6):>16} {sgn:>5}")
         sys.stdout.flush()
         if out:                      # write incrementally: a long run stays usable
-            with open(out, "w") as fh:
-                json.dump({"rows": rows}, fh, indent=2)
-                fh.write("\n")
+            atomic_write_json(out, {"rows": rows}, indent=2, ensure_ascii=True)
 
     allpos = all(r["sign"] == "+" for r in rows)
 

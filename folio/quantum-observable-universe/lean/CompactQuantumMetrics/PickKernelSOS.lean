@@ -112,13 +112,12 @@ theorem one : IsWSOS s fun (_ _ : ι) => (1 : 𝕜) :=
 /-- Finite products of weighted sums of squares. -/
 theorem prod {κ : Type*} (u : Finset κ) {F : κ → ι → ι → 𝕜} (hF : ∀ m ∈ u, IsWSOS s (F m)) :
     IsWSOS s fun i j => ∏ m ∈ u, F m i j := by
-  classical
-  induction u using Finset.induction_on with
+  induction u using Finset.cons_induction with
   | empty => simpa using (one (s := s) (𝕜 := 𝕜))
-  | insert a u ha ih =>
-    have h1 := hF a (mem_insert_self a u)
-    have h2 := ih fun m hm => hF m (mem_insert_of_mem hm)
-    exact (h1.mul h2).congr_on fun i _ j _ => by rw [prod_insert ha]
+  | cons a u ha ih =>
+    have h1 := hF a (mem_cons_self a u)
+    have h2 := ih fun m hm => hF m (mem_cons.2 (Or.inr hm))
+    exact (h1.mul h2).congr_on fun i _ j _ => by rw [prod_cons]
 
 end IsWSOS
 
@@ -132,12 +131,11 @@ theorem mul_lt_one_of_abs {x y : 𝕜} (hx : |x| < 1) (hy : |y| < 1) : x * y < 1
 points in `(-1, 1)`. -/
 theorem isWSOS_pick (x : ι → 𝕜) (s : Finset ι) (hx : ∀ i ∈ s, |x i| < 1) :
     IsWSOS s fun i j => 1 / (1 - x i * x j) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => exact ⟨0, Fin.elim0, Fin.elim0, fun t => t.elim0, fun i hi => by simp at hi⟩
-  | insert a s ha ih =>
-    obtain ⟨n, w, g, hw, hK⟩ := ih fun i hi => hx i (mem_insert_of_mem hi)
-    have hxa := hx a (mem_insert_self a s)
+  | cons a s ha ih =>
+    obtain ⟨n, w, g, hw, hK⟩ := ih fun i hi => hx i (mem_cons.2 (Or.inr hi))
+    have hxa := hx a (mem_cons_self a s)
     let φ : ι → 𝕜 := fun i => (x i - x a) / (1 - x i * x a)
     refine ⟨n + 1, Fin.cons (1 - x a ^ 2) w,
       Fin.cons (fun i => 1 / (1 - x i * x a)) fun t i => φ i * g t i,
@@ -154,11 +152,11 @@ theorem isWSOS_pick (x : ι → 𝕜) (s : Finset ι) (hx : ∀ i ∈ s, |x i| <
       field_simp
       ring
     have rest : φ i * φ j * (1 / (1 - x i * x j)) = ∑ t, w t * (φ i * g t i * (φ j * g t j)) := by
-      by_cases hi' : i = a
-      · subst hi'; simp [φ]
-      by_cases hj' : j = a
-      · subst hj'; simp [φ]
-      have := hK i ((mem_insert.1 hi).resolve_left hi') j ((mem_insert.1 hj).resolve_left hj')
+      rcases mem_cons.1 hi with rfl | hi'
+      · simp [φ]
+      rcases mem_cons.1 hj with rfl | hj'
+      · simp [φ]
+      have := hK i hi' j hj'
       simp only at this
       rw [this, mul_sum]
       exact sum_congr rfl fun t _ => by ring

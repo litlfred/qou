@@ -25,7 +25,8 @@
     "difference-equation",
     "cayley-hamilton"
   ],
-  "leanRef": "qou:QOU.TransferMatrixLie.transfer_pow_recurrence",
+  "leanRef": "qou:QOU.TransferMatrixLie.transfer_matrix_difference_equation",
   "text": "transfer-matrix-difference-equation.md",
+  "leanSource": "transfer-matrix-difference-equation.lean",
   "provenance": "authored"
 }

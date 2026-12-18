@@ -6,7 +6,7 @@ This visualization frames the valley of stability as a Diophantine approximation
 
 **Display:**
 - **Blue curve:** Continuous beta-stability line $p^*(A) = A/(2 + cA^{2/3})$ from the :refterm[Skein binding Lagrangian]{#skein-binding-lagrangian}.
-- **Green dots:** Integer lattice points $(p_{\mathrm{stab}}, n_{\mathrm{stab}})$ for observed stable :refterm[isotopes]{#isotope-knot}.
+- **Green dots:** Integer lattice points $(p_{\mathrm{stab}}, n_{\mathrm{stab}})$ for observed stable :refterm[isotopes]{#isotope-word}.
 - **Red segments:** Diophantine error $\varepsilon(A)$ (vertical distance from each lattice point to the curve).
 - **Gold diamonds:** Stability pairs (shell closures).
 - **Shaded band:** Valley width (range of $p$ values within one beta-decay half-life of the stable isotope).

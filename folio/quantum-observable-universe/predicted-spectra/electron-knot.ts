@@ -5,11 +5,12 @@ export default definition({
   defines: ["electron-knot"],
   title: "Electron",
   tags: ["electron", "lepton", "hopf-link", "braid-word", "fermion"],
-  lean: { ref: "qou:QOU.Archimedean.Electron",
+  lean: { ref: "qou:QOU.StandardModel.Particles.electronWord",
     validation: "not_checked",
   },
   uses: ["def:up-quark", "rem:knot-particle-dictionary"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Lean now points at `QOU.StandardModel.Particles.electronWord` (owner card 2026-12-14, verbatim \"StandardModel.Particles only\"). The former target `QOU.Archimedean.Electron` and this block's sibling `.lean` are in fsh-guts at `retired-lean/particle-knots/2026-12-14/`." },
     {
       kind: "note",
       date: "2026-11-21",

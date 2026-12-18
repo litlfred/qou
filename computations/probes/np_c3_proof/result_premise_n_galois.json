@@ -1,0 +1,19 @@
+{
+  "T_factored": "q**2/(2*q - 1)",
+  "N1_exponents_a_with_q^a_T_bar_even": [],
+  "N1_holds_(no_such_a)": true,
+  "N2_hbar^2=q^-1([2]-2)": true,
+  "N2_[2]-2_bar_even": true,
+  "N2_[2]-2=(r-1/r)^2_at_q=r^2": true,
+  "N3_Tsym=sum([2]-2)^k_closed_form": "-q/(q**2 - 3*q + 1)",
+  "N3_Tsym_classical": "1",
+  "N3_Tsym_bar_even": true,
+  "cell_with_T_(production)": {
+    "np_MeV_at_q0": "1.276089436",
+    "vs_CODATA_%_(comparison)": "-1.33319"
+  },
+  "cell_with_Tsym_(exploratory, not adopted)": {
+    "np_MeV_at_q0": "1.277482383",
+    "vs_CODATA_%_(comparison)": "-1.22549"
+  }
+}

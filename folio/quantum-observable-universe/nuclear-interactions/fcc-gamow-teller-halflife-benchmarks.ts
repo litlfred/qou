@@ -29,6 +29,7 @@ export default remark({
     "benchmark",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Sector label `mirrorHalf` (Lean constructor) written as *mirror half*." },
     {
       kind: "status",
       date: "2026-12-08",

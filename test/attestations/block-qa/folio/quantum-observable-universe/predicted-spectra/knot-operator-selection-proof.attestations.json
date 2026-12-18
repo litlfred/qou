@@ -200,6 +200,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Earlier non-sequitur stands. Diff since last review renamed 'mirror trefoil' to 'positron word' and 'Hopf' to 'L+-', but line 31 still reads 'T_{2,3} (trefoil, e-)', which conflicts with the electron ruling (sigma0 sigma1 sigma0 in B3, Hopf closure; trefoil is backup). The proof is now internally inconsistent about which word is the electron."
+      },
+      {
+        "field_hash": {
+          "md": "83612988d6b0",
+          "ts": "49989d228aec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:58Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The objection (line 31 'T_{2,3} (trefoil, e-)' against the electron ruling) no longer applies: the current proof names no particle knot. Each part follows from what it cites: (i) Wedderburn decomposition for semisimple H_r(q) with Markov block weights d_lambda, the torus-knot labelling stated as not proved; (ii) linearity of tr; (iii) kernel of the Markov pairing is the zero-weight sign block (1^3), the line through the q-antisymmetriser, so G x = c is solvable iff c is orthogonal to v, unique modulo v; (iv) is stated as a postulate and not proved, matching the statement. Added: a direct rank-5 check from the 5x5 minor."
+      },
+      {
+        "field_hash": {
+          "md": "d2aaadbd39a9",
+          "ts": "d5e435febf27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:00:55.861Z",
+        "reviewed_sha": "2a113c26045f6777a98a6070332327108b90b729",
+        "notes": "The objection (line 31 'T_{2,3} (trefoil, e-)' against the electron ruling) no longer applies: the current proof names no particle knot. Each part follows from what it cites: (i) Wedderburn decomposition for semisimple H_r(q) with Markov block weights d_lambda, the torus-knot labelling stated as not proved; (ii) linearity of tr; (iii) kernel of the Markov pairing is the zero-weight sign block (1^3), the line through the q-antisymmetriser, so G x = c is solvable iff c is orthogonal to v, unique modulo v; (iv) is stated as a postulate and not proved, matching the statement. Added: a direct rank-5 check from the 5x5 minor. [Re-stamped after wording fix (no bare not-proved-here line); mathematics unchanged.]"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -515,6 +545,40 @@
         "reviewed_sha": "5c28c86622bed6f4a44b0773b63c00c6654055b4",
         "evidence": "Full read of the 4-part proof sketch plus the explicit dual construction. Register is proof prose; no manufactured emphasis, no aphorism (the block ends on a computed cost, [2]_q approx 2.011), no warmth, no triples reflex. Recomputed [2]_q = q+1/q at 40 dps: 2.010897 at the proton pin, 2.010897 at the muon pin, 2.010844 at 1.1097 — all four round to 2.011, so the quoted value discriminates no q0 pin.",
         "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "83612988d6b0",
+          "ts": "49989d228aec"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:58Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Partial. Part (iii) is now backed by the new sibling knot-operator-selection.lean (verified exit 0, sorry-free): gramMatrixD_ker_eq_span (radical = line through v), gramMatrixD_supply_iff (G x = c solvable iff c . v = 0), gramMatrixD_supply_unique. lean.ref QOU.MassTheory.knot_operator_selection is an unproved Prop-valued def over free data; parts (i)-(ii) (Wedderburn decomposition of H_r(q) with Markov weights for general r) are not formal, and (iv) is a postulate with nothing to prove.",
+        "notes": "Partial. Part (iii) is now backed by the new sibling knot-operator-selection.lean (verified exit 0, sorry-free): gramMatrixD_ker_eq_span (radical = line through v), gramMatrixD_supply_iff (G x = c solvable iff c . v = 0), gramMatrixD_supply_unique. lean.ref QOU.MassTheory.knot_operator_selection is an unproved Prop-valued def over free data; parts (i)-(ii) (Wedderburn decomposition of H_r(q) with Markov weights for general r) are not formal, and (iv) is a postulate with nothing to prove."
+      },
+      {
+        "field_hash": {
+          "md": "d2aaadbd39a9",
+          "ts": "d5e435febf27"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:00:55.897Z",
+        "reviewed_sha": "2a113c26045f6777a98a6070332327108b90b729",
+        "severity": "major",
+        "evidence": "Partial. Part (iii) is now backed by the new sibling knot-operator-selection.lean (verified exit 0, sorry-free): gramMatrixD_ker_eq_span (radical = line through v), gramMatrixD_supply_iff (G x = c solvable iff c . v = 0), gramMatrixD_supply_unique. lean.ref QOU.MassTheory.knot_operator_selection is an unproved Prop-valued def over free data; parts (i)-(ii) (Wedderburn decomposition of H_r(q) with Markov weights for general r) are not formal, and (iv) is a postulate with nothing to prove. [Re-stamped after wording fix (no bare not-proved-here line); mathematics unchanged.]"
       }
     ]
   }
