@@ -482,12 +482,21 @@ Results:
   test (det `1, 5, 9, 13, 25, 37, 45`).
 
 **So there is one non-split, two-component, `lk = 0`, Jones-symmetric candidate up to 11
-crossings:** a square knot with an unknotted loop clasped through it. A loop around the band of the
+crossings:** a square-knot-type component with an unknotted loop clasped through it (identified as L10n36 below). A loop around the band of the
 connected sum, separating `3₁` from `3₁*`, has exactly this crossing pattern. That
 "belted square knot" would be amphichiral, because the mirror of the square knot swaps its two
 summands and keeps the belt. This identification is a reading, not a proved isotopy, and
 amphichirality is not proved. As a Higgs reading it is a trefoil and its mirror (a particle–antiparticle
 pair), joined, with a neutral loop bound between them topologically rather than only in the word.
+**Correction (2026-12-18, `claude/n12-higgs-symmetry-2026-12-18`).** SnapPy identifies the closure
+as **L10n36**, with a hyperbolic complement of volume 7.32772 = 2 × vol(Whitehead). It is
+amphichiral and invertible: its symmetry group is `ℤ/2 ⊕ ℤ/2`, made of reversal, mirror and both,
+with exact isometry certificates. In Lean (`HiggsCPSymmetryTypes.lean`) the word is conjugate to its
+own mirror in `B₄`. It is **not** a belt around the connected-sum band, because its `1/n` fillings
+are hyperbolic, which rests on numerical volumes. So the "trefoil plus anti-trefoil" picture above is
+withdrawn. Under the CP antiparticle (mirror word plus dual weights) the word side of L10n36 is
+self-conjugate. T(2,2k), by contrast, is not self-conjugate for any `k ≥ 1`.
+
 **Research lead; `4₁` and `T(2,8)` stay open (Carl's tap, 2026-12-04).**
 
 **Six strands, length 10 (complete, `higgs_lk0_tl_search.n6l10.txt`).** 50 two-component `lk = 0`
