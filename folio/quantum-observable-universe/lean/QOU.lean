@@ -2604,6 +2604,7 @@ import QOU.QuantumGroup.PodlesSpinorModule
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.QuantumGroup.PodlesStrongGrading
 import QOU.QuantumGroup.QuantumPlaneFrobenius
+import QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
 import QOU.QuantumObservableUniverses.HqGapAndHeckeSeries
