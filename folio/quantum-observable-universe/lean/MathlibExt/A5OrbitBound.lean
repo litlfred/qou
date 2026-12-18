@@ -39,7 +39,7 @@ theorem card_A5 : Fintype.card (alternatingGroup (Fin 5)) = 60 := by
 theorem hom_eq_one_of_card_lt {H : Type*} [Group H] [Fintype H]
     (hH : Fintype.card H < 60) (φ : alternatingGroup (Fin 5) →* H) : φ = 1 := by
   have hs : IsSimpleGroup (alternatingGroup (Fin 5)) := alternatingGroup.isSimpleGroup_five
-  rcases hs.eq_bot_or_eq_top_of_normal φ.ker inferInstance with h | h
+  rcases hs.eq_bot_or_eq_top_of_normal φ.ker with h | h
   · exfalso
     have hinj : Function.Injective φ := (MonoidHom.ker_eq_bot_iff φ).1 h
     have := Fintype.card_le_of_injective φ hinj

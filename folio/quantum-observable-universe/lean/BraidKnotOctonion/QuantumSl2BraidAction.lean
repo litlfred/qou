@@ -466,7 +466,7 @@ variable {𝕜 : Type*} [Field 𝕜] (s : 𝕜) (hs : s ≠ 0) (d : ℕ)
 
 private theorem IsUnit.of_mul_eq_one (a := ') {κ : Type*} [Fintype κ] [DecidableEq κ]
     {A B : Matrix κ κ 𝕜} (h : A * B = 1) : IsUnit A :=
-  ⟨⟨A, B, h, Matrix.mul_eq_one_comm.mp h⟩, rfl⟩
+  ⟨⟨A, B, h, mul_eq_one_comm.mp h⟩, rfl⟩
 
 /-- The polynomial part `Σ_{n ≤ d} c_n Eⁿ ⊗ Fⁿ` is unipotent, hence invertible. -/
 theorem isUnit_rSum :

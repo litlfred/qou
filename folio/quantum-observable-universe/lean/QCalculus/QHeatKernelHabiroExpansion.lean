@@ -154,7 +154,7 @@ theorem triangular_solve_order3_unique {α a0 a1 a2 a3 : ℚ}
     a1 = heatKernelHabiroCoeff α 1 ∧
     a2 = heatKernelHabiroCoeff α 2 ∧
     a3 = heatKernelHabiroCoeff α 3 := by
-  dsimp only [heatKernelHabiroCoeff]
+  simp only [heatKernelHabiroCoeff]
   refine ⟨h0, h1, ?_, ?_⟩
   · linarith
   · linarith
@@ -285,8 +285,7 @@ theorem dp_heatKernel_coeffs_specialize_rat (α : ℚ) :
       (α ^ 2 / 2) / 2 = heatKernelHabiroCoeff α 2 ∧
       (2 * (α ^ 3 / 6) + α ^ 2 / 2) / 12 = heatKernelHabiroCoeff α 3 ∧
       (4 * (α ^ 4 / 24) + 6 * (α ^ 3 / 6) + 3 * (α ^ 2 / 2)) / 96 = heatKernelHabiroCoeff α 4 := by
-  unfold heatKernelHabiroCoeff
-  refine ⟨rfl, rfl, by ring, by ring, by ring⟩
+  refine ⟨rfl, rfl, ?_, ?_, ?_⟩ <;> simp only [heatKernelHabiroCoeff] <;> ring
 
 end DividedPowerHeatKernel
 

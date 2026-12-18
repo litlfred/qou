@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Tactic.Module
+import Mathlib.Tactic.LinearCombination
 
 -- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
 set_option backward.isDefEq.respectTransparency false
@@ -93,7 +94,7 @@ theorem bordered_mul_borderedInv (M : Matrix n n K) (c : n → K) (g : K)
 theorem borderedInv_mul_bordered (M : Matrix n n K) (c : n → K) (g : K)
     (hM : IsUnit M.det) (hsym : Mᵀ = M) (hk : IsUnit (schur M c g)) :
     borderedInv M c g * bordered M c g = 1 :=
-  Matrix.mul_eq_one_comm.1 (bordered_mul_borderedInv M c g hM hsym hk)
+  mul_eq_one_comm.1 (bordered_mul_borderedInv M c g hM hsym hk)
 
 /-- The bordered matrix is invertible with the stated inverse (`Matrix.inv` form). -/
 theorem bordered_inv_eq (M : Matrix n n K) (c : n → K) (g : K)

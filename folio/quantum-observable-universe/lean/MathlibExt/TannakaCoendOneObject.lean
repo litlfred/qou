@@ -175,7 +175,8 @@ omit [DecidableEq n] in
 theorem coendMat_intertwines : Intertwines D (coendMat D) := by
   intro f w w'
   have h := RingQuot.mkAlgHom_rel R (CoendRel.intertwine (D := D) f w w')
-  simpa [map_sum, map_smul, map_tpow, coendMk, coendMat, uMat] using h
+  simp only [map_sum, map_smul, map_tpow] at h
+  exact h
 
 variable {D}
 
@@ -213,7 +214,8 @@ omit [DecidableEq n] in
 theorem pointMatrix_intertwines (φ : Coend D →ₐ[R] B) : Intertwines D (pointMatrix φ) := by
   intro f w w'
   have h := congrArg φ (coendMat_intertwines D f w w')
-  simpa [map_sum, map_smul, map_tpow, pointMatrix] using h
+  simp only [map_sum, map_smul, map_tpow] at h
+  exact h
 
 variable (D B)
 

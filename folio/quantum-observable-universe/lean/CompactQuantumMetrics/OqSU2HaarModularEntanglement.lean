@@ -503,7 +503,8 @@ theorem n_strand_haar_extensivity {K : Type*} [Field K] {q : K} (hu : 1 + q ^ 2 
   induction n with
   | zero =>
     refine ⟨?_, ?_⟩
-    · simp [StrandConfig, strandHaarProb]
+    · have hc : (Finset.univ : Finset (StrandConfig 0)).card = 1 := rfl
+      simp [strandHaarProb, hc]
     · simp [StrandConfig, entropyFunctional, strandHaarProb, strandHaarLog]
   | succ m ih =>
     have hadd := tensor_product_entropy_additive

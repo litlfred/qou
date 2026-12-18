@@ -103,7 +103,7 @@ theorem decomposition_proved_part {R : Type*} [CommRing R] (q qi : R) (m : ℕ) 
     (twoRowPartitions (m + 1)).card = (m + 1) / 2 + 1 :=
   ⟨σop_quadratic q qi, σop_braid q qi, fun i j h f => σop_comm q qi i j h f,
     σword_comm_Uq q qi,
-    fun i _ _ hf => slotOp_preserves_weight q qi (Fin.castSucc_lt_succ i).ne hf,
+    fun i _ _ hf => slotOp_preserves_weight q qi (Fin.castSucc_lt_succ (i := i)).ne hf,
     card_weightWords (m + 1), card_twoRowPartitions (m + 1)⟩
 
 end QOU.FeynmanEigenbasis
