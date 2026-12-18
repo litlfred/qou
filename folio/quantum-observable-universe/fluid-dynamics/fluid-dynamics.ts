@@ -33,6 +33,7 @@ export default chapter({
         "quantum-pressure-interpretation",
         "reeb-pressure-braided-monodromy",
         "fusion-graph-reeb-laplacian",
+        "kesten-fusion-gap",
         "tower-quantum-pressure",
         "aether-shunt-forced",
         "field-sum-quantum-pressure",
