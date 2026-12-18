@@ -11,10 +11,13 @@ print('R1: D + [3](1-h^2) =',sp.simplify(D+br3*(1-h**2)))
 c=-D  # J = -D ; step of iterate is D itself; compare to -h^2
 print('step c = D =',sp.factor(D),' ; D/(-h^2) =',sp.factor(sp.simplify(D/(-h**2))))
 print('[3]-(h^2+3) =',sp.simplify(br3-(h**2+3)))
-import numpy as np
-qs=np.linspace(1.0001,1.5,5000)
-f=sp.lambdify(q,D+h**2)
-print('R3 min |D + h^2| on (1,1.5] =',float(min(abs(f(x)) for x in qs)))
+from fractions import Fraction
+# exact rational grid q = k/10^4, k = 10001..15000 (step 1/10^4 on (1,1.5])
+qs=[Fraction(k,10**4) for k in range(10001,15001)]
+num,den=[sp.Poly(e,q).all_coeffs() for e in sp.fraction(sp.cancel(D+h**2))]
+ev=lambda cs,x: sum(Fraction(int(c))*x**(len(cs)-1-i) for i,c in enumerate(cs))
+m=min(abs(ev(num,x)/ev(den,x)) for x in qs)
+print('R3 min |D + h^2| on (1,1.5] =',sp.N(sp.Rational(m.numerator,m.denominator),17),'=',m)
 # R4: scale vertex by g: (g v - (g v)^-1)^2 vs 1-h^2 alpha
 Dg=sp.simplify(((g*v-(g*v).inv())**2)[0,0])
 print('R4 Dg =',sp.factor(Dg))
