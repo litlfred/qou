@@ -1290,7 +1290,7 @@
    "field-tactic": 8
   },
   "HeckeTemperleyLieb/QHookDimensionBalanced.lean": {
-   "field-class": 9
+   "field-class": 1
   },
   "HeckeTemperleyLieb/QHookDimensionDiagram.lean": {
    "field-class": 1
@@ -1313,7 +1313,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QJucysMurphyEigen.lean": {
-   "field-class": 19
+   "field-class": 1
   },
   "HeckeTemperleyLieb/QPartitionCombinatorics.lean": {
    "field-class": 1
@@ -1363,7 +1363,7 @@
    "field-tactic": 3
   },
   "HeckeTemperleyLieb/SeminormalInequivalence.lean": {
-   "field-class": 13
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalParam.lean": {
    "field-class": 1
