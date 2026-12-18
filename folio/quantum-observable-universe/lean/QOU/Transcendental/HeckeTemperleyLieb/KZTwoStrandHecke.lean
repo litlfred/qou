@@ -1,7 +1,7 @@
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep
 import HeckeTemperleyLieb.BraidHeckeFactor
+import QOU.Core.KZTwoStrandHecke
 import Mathlib.Tactic.Module
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # The two-strand KZ holonomy satisfies the Hecke quadratic, exactly
@@ -42,76 +42,11 @@ open Set Complex _root_.KZHolonomy QOU.MathlibExt.Braid QOU.Mass.BraidHeckeFacto
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-/-! ## The eigenprojections of an involution -/
+/-! ## The eigenprojections of an involution
 
-section Involution
-
-/-- `e₊ = (1 + P)/2`. -/
-noncomputable def eP (P : A) : A := (1 / 2 : ℂ) • (1 + P)
-
-/-- `e₋ = (1 − P)/2`. -/
-noncomputable def eM (P : A) : A := (1 / 2 : ℂ) • (1 - P)
-
-variable {P : A}
-
-lemma P_mul_eP (hP : P * P = 1) : P * eP P = eP P := by
-  unfold eP
-  rw [mul_smul_comm, mul_add, mul_one, hP, add_comm]
-
-lemma P_mul_eM (hP : P * P = 1) : P * eM P = -eM P := by
-  unfold eM
-  rw [mul_smul_comm, mul_sub, mul_one, hP, ← smul_neg, neg_sub]
-
-lemma eP_add_eM : eP P + eM P = 1 := by
-  unfold eP eM
-  module
-
-lemma eP_mul_eP (hP : P * P = 1) : eP P * eP P = eP P := by
-  unfold eP
-  rw [smul_mul_smul_comm, add_mul, mul_add, mul_add, one_mul, mul_one, one_mul, hP]
-  module
-
-lemma eM_mul_eM (hP : P * P = 1) : eM P * eM P = eM P := by
-  unfold eM
-  rw [smul_mul_smul_comm, sub_mul, mul_sub, mul_sub, one_mul, mul_one, one_mul, hP]
-  module
-
-lemma eP_mul_eM (hP : P * P = 1) : eP P * eM P = 0 := by
-  unfold eP eM
-  rw [smul_mul_smul_comm, add_mul, mul_sub, mul_sub, one_mul, mul_one, one_mul, hP]
-  module
-
-lemma eM_mul_eP (hP : P * P = 1) : eM P * eP P = 0 := by
-  unfold eP eM
-  rw [smul_mul_smul_comm, sub_mul, mul_add, mul_add, one_mul, mul_one, one_mul, hP]
-  module
-
-/-- **The Hecke quadratic on the split involution.** `β = q e₊ − q⁻¹ e₋` satisfies
-`β² = (q − q⁻¹)β + q q⁻¹`. -/
-theorem split_hecke (hP : P * P = 1) {q : ℂ} (hq : q ≠ 0) :
-    (q • eP P - q⁻¹ • eM P) * (q • eP P - q⁻¹ • eM P) =
-      (q - q⁻¹) • (q • eP P - q⁻¹ • eM P) + (q * q⁻¹) • (1 : A) := by
-  rw [← eP_add_eM (P := P)]
-  simp only [sub_mul, mul_sub, smul_mul_smul_comm, eP_mul_eP hP, eM_mul_eM hP, eP_mul_eM hP,
-    eM_mul_eP hP, smul_zero, sub_zero, zero_sub, sub_neg_eq_add]
-  rw [mul_inv_cancel₀ hq]
-  match_scalars <;> field_simp <;> ring
-
-/-- The KZ residue `θ (P − c)` acts on `e₊` by `θ(1 − c)`. -/
-lemma resid_mul_eP (hP : P * P = 1) (θ c : ℂ) :
-    (θ • (P - algebraMap ℂ A c)) * eP P = (θ * (1 - c)) • eP P := by
-  rw [smul_mul_assoc, sub_mul, P_mul_eP hP, Algebra.algebraMap_eq_smul_one, smul_mul_assoc,
-    one_mul]
-  module
-
-/-- The KZ residue `θ (P − c)` acts on `e₋` by `−θ(1 + c)`. -/
-lemma resid_mul_eM (hP : P * P = 1) (θ c : ℂ) :
-    (θ • (P - algebraMap ℂ A c)) * eM P = (-(θ * (1 + c))) • eM P := by
-  rw [smul_mul_assoc, sub_mul, P_mul_eM hP, Algebra.algebraMap_eq_smul_one, smul_mul_assoc,
-    one_mul]
-  module
-
-end Involution
+`eP`, `eM`, their idempotent relations, `split_hecke` and `resid_mul_eP`/`resid_mul_eM` are
+ring-level and live in `QOU.Core.KZTwoStrandHecke` (same namespace), stated for an algebra over a
+commutative ring in which `2` is a unit; here they are used at `R = ℂ`. -/
 
 /-! ## The explicit fundamental solution -/
 
@@ -121,7 +56,7 @@ variable (P : A) (θ c : ℂ)
 
 /-- `U(t) = e^{tθ(1−c)} e₊ + e^{−tθ(1+c)} e₋`. -/
 noncomputable def Usol (t : ℝ) : A :=
-  Complex.exp (t * (θ * (1 - c))) • eP P + Complex.exp (t * (-(θ * (1 + c)))) • eM P
+  Complex.exp (t * (θ * (1 - c))) • eP ℂ P + Complex.exp (t * (-(θ * (1 + c)))) • eM ℂ P
 
 lemma hasDerivAt_cexp_mul (a : ℂ) (t : ℝ) :
     HasDerivAt (fun s : ℝ => Complex.exp (s * a)) (a * Complex.exp (t * a)) t := by
@@ -136,10 +71,10 @@ theorem usol_isFundSol (hP : P * P = 1) :
     IsFundSol (fun _ : ℝ => θ • (P - algebraMap ℂ A c)) (Usol P θ c) := by
   refine ⟨?_, fun t _ => ?_⟩
   · simp only [Usol, ofReal_zero, zero_mul, Complex.exp_zero, one_smul]
-    exact eP_add_eM
+    exact eP_add_eM (two_ne_zero (α := ℂ)).isUnit
   · refine HasDerivAt.hasDerivWithinAt ?_
-    have h := ((hasDerivAt_cexp_mul (θ * (1 - c)) t).smul_const (eP P)).add
-      ((hasDerivAt_cexp_mul (-(θ * (1 + c))) t).smul_const (eM P))
+    have h := ((hasDerivAt_cexp_mul (θ * (1 - c)) t).smul_const (eP ℂ P)).add
+      ((hasDerivAt_cexp_mul (-(θ * (1 + c))) t).smul_const (eM ℂ P))
     convert h using 1
     simp only [Usol, mul_add, mul_smul_comm, resid_mul_eP hP, resid_mul_eM hP, smul_smul]
     congr 1 <;> rw [mul_comm]
@@ -196,10 +131,6 @@ theorem kzForm_genPath_two (t : ℝ) :
 
 variable [CompleteSpace A]
 
-omit [NormedAlgebra ℂ A] [CompleteSpace A] in
-lemma rho_adjSwap_sq : ρ (adjSwap (0 : Fin 1)) * ρ (adjSwap (0 : Fin 1)) = 1 := by
-  rw [← map_mul, adjSwap, Equiv.swap_mul_self, map_one]
-
 /-- **The two-strand KZ transport in closed form** (at time `1`). -/
 theorem genFund_two_one :
     genFund ρ κ c (0 : Fin 1) 1 = Usol (ρ (adjSwap (0 : Fin 1))) (2 * κ * (Real.pi * I)) c 1 := by
@@ -216,8 +147,8 @@ theorem genFund_two_one :
 `θ(σ₀) = e^{θ(1−c)} e₊ − e^{−θ(1+c)} e₋`. -/
 theorem kzBraidRep_two_σ :
     ((kzBraidRep ρ κ c (σ (0 : Fin 1)) : Aˣ) : A) =
-      Complex.exp (2 * κ * (Real.pi * I) * (1 - c)) • eP (ρ (adjSwap (0 : Fin 1))) -
-        Complex.exp (-(2 * κ * (Real.pi * I) * (1 + c))) • eM (ρ (adjSwap (0 : Fin 1))) := by
+      Complex.exp (2 * κ * (Real.pi * I) * (1 - c)) • eP ℂ (ρ (adjSwap (0 : Fin 1))) -
+        Complex.exp (-(2 * κ * (Real.pi * I) * (1 + c))) • eM ℂ (ρ (adjSwap (0 : Fin 1))) := by
   have hP := rho_adjSwap_sq ρ
   rw [kzBraidRep_σ, genFund_two_one, Usol, mul_add, mul_smul_comm, mul_smul_comm, P_mul_eP hP,
     P_mul_eM hP, smul_neg, ← sub_eq_add_neg]
@@ -233,14 +164,14 @@ theorem kzTwoStrand_isHeckeQuad :
   set θ := 2 * κ * (Real.pi * I)
   have hP := rho_adjSwap_sq ρ
   have hβ : Complex.exp (θ * c) • ((kzBraidRep ρ κ c (σ (0 : Fin 1)) : Aˣ) : A) =
-      Complex.exp θ • eP (ρ (adjSwap (0 : Fin 1))) -
-        (Complex.exp θ)⁻¹ • eM (ρ (adjSwap (0 : Fin 1))) := by
+      Complex.exp θ • eP ℂ (ρ (adjSwap (0 : Fin 1))) -
+        (Complex.exp θ)⁻¹ • eM ℂ (ρ (adjSwap (0 : Fin 1))) := by
     rw [kzBraidRep_two_σ, smul_sub, smul_smul, smul_smul, ← Complex.exp_add, ← Complex.exp_add,
       ← Complex.exp_neg]
     congr 3 <;> ring
   unfold IsHeckeQuad
   rw [hβ]
-  exact split_hecke hP (Complex.exp_ne_zero θ)
+  exact split_hecke (two_ne_zero (α := ℂ)).isUnit hP _ _
 
 /-- **The two-strand KZ representation factors through `H₁(q)`**, `q = e^{2πiκ}`:
 `σ₀ ↦ e^{2πiκc} • θ(σ₀)`. -/

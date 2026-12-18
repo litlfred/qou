@@ -189,7 +189,7 @@ def main() -> int:
         "KLR canonical-basis). Tests three composition rules — additive, "
         "multiplicative, bring-only — at q_0 against CODATA m_p, m_n."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_parameter("q_0", mp.nstr(Q0, 50))
     w.add_parameter("z_1", mp.nstr(z1, 30))

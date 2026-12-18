@@ -9,6 +9,13 @@ computed value; CODATA is read only in the last section, for comparison.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
@@ -174,6 +181,6 @@ OUT["numbers"].update({"Q_beta": nz(Qb, 20), "F_required": nz(F, 12),
                        "classical_coefficient_needed": nz(c_needed, 12)})
 from q0_stamp import stamp_q0_anchor  # noqa: E402
 stamp_q0_anchor(OUT, __file__)
-(_HERE / "qbeta-error-budget.witness.json").write_text(json.dumps(OUT, indent=2, ensure_ascii=False) + "\n")
+atomic_write_json(_HERE / "qbeta-error-budget.witness.json", OUT, indent=2, ensure_ascii=False)
 print(f"\n{len(OUT['checks']) - len(FAILED)}/{len(OUT['checks'])} checks pass")
 sys.exit(1 if FAILED else 0)

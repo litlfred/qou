@@ -1,4 +1,4 @@
-The [length spectral sequence](#prop:gb-spectral-sequence) has a natural description of its first page, which this remark records with its argument; it is not formalised and is not used by any proved result.
+The [length spectral sequence](#prop:gb-spectral-sequence) has a natural description of its first page, which this remark records with its argument; it lies outside the proved statements and is not used by any proved result.
 
 *Claim.* $E_1^{p,k}$ is the weight-$p$ part of $HH^k\bigl(\operatorname{gr}_L H_n, \operatorname{gr}_L H_n\bigr)$, where $\operatorname{gr}_L H_n$ is the nil-Coxeter algebra: basis $\{\bar T_w\}$ with $\bar T_u \bar T_w = \bar T_{uw}$ if $\ell(uw) = \ell(u) + \ell(w)$ and $0$ otherwise.
 

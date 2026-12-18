@@ -1,5 +1,6 @@
 import QOU.BringsSurface.BringReflectionParity
 import QOU.Core.BringMaassTypes
+import QOU.BringsSurface.BringMapAutomorphisms
 
 /-!
 # Reflection parity of Bring's surface: the full statement
@@ -10,9 +11,11 @@ the boundary conditions, `H¹`, the vertex functions, the fourteen types) and in
 `QOU/Core/BringMaassTypes.lean` (recovery of the fourteen multiplicities from the fourteen
 quotient spectra). All finite; no empirical input.
 
-What is **not** here, and is stated as a cited input in the block: that the conformal
-automorphism group of Bring's curve is `S₅` (Riera–Rodríguez 1992, after González–Rodríguez),
-from which `S₅ × ⟨c⟩` is the full isometry group, and that `c` is complex conjugation on the curve.
+The automorphism group of the *map* is proved to be `S₅ × ⟨c⟩` (`BringMapAutomorphisms.lean`,
+`map_automorphisms`). What is **not** here, and is stated as a cited input in the block: that the
+conformal automorphism group of Bring's *curve* is `S₅` (Riera–Rodríguez 1992, after
+González–Rodríguez), from which `S₅ × ⟨c⟩` is the full isometry group, and that `c` is complex
+conjugation on the curve.
 -/
 
 namespace QOU.Brings.ReflectionParity
@@ -23,8 +26,22 @@ set_option maxRecDepth 100000
 
 /-- **`prop:bring-reflection-parity`, the finite part.** -/
 theorem reflection_parity_statement :
+    -- the map automorphisms: `x ↦ g x` and `x ↦ g x T`, the group `S₅ × ⟨c⟩` of order `240`
+    ((∀ f : Perm QOU.BringsSurface.BringMapChain.Dart,
+        (f * QOU.BringsSurface.BringMapChain.σ = QOU.BringsSurface.BringMapChain.σ * f ∧
+          f * QOU.BringsSurface.BringMapChain.α = QOU.BringsSurface.BringMapChain.α * f) ↔
+        ∃ g, f = Equiv.mulLeft g)
+      ∧ (∀ f : Perm QOU.BringsSurface.BringMapChain.Dart,
+        f * QOU.BringsSurface.BringMapChain.σ = QOU.BringsSurface.BringMapChain.σ⁻¹ * f →
+        f * QOU.BringsSurface.BringMapChain.α = QOU.BringsSurface.BringMapChain.α * f →
+          ∃ g : Perm (Fin 5), ∀ x, f x = g * x * T)
+      ∧ (Equiv.mulRight T * QOU.BringsSurface.BringMapChain.σ =
+            QOU.BringsSurface.BringMapChain.σ⁻¹ * Equiv.mulRight T ∧
+          Equiv.mulRight T * QOU.BringsSurface.BringMapChain.α =
+            QOU.BringsSurface.BringMapChain.α * Equiv.mulRight T)
+      ∧ Fintype.card QOU.BringsSurface.BringMapChain.Dart * 2 = 240)
     -- `T` and its uniqueness
-    (T * S * T⁻¹ = S⁻¹ ∧ T * A * T⁻¹ = A ∧ T * T = 1 ∧
+    ∧ (T * S * T⁻¹ = S⁻¹ ∧ T * A * T⁻¹ = A ∧ T * T = 1 ∧
       ∀ t : Perm (Fin 5), t * S * t⁻¹ = S⁻¹ → t * A * t⁻¹ = A → t * t = 1 → t = T)
     -- 1. `c` fixes no cell; `χ(B/c) = −3`; no real point
     ∧ (T ∉ vStab ∧ (T ≠ 1 ∧ T ≠ A) ∧ T * A ∉ fStab)
@@ -52,7 +69,8 @@ theorem reflection_parity_statement :
             = D.plus l ∧
           recoveryMatrix.mulVec
             (D.orientableMult l - D.nonorientableMult l) = D.minus l) :=
-  ⟨⟨T_inverts_S, T_fixes_A, T_involutive, T_unique⟩,
+  ⟨QOU.BringsSurface.BringMapAutomorphisms.map_automorphisms,
+    ⟨T_inverts_S, T_fixes_A, T_involutive, T_unique⟩,
     ⟨c_fixes_no_vertex, c_fixes_no_edge, c_fixes_no_face⟩, quotient_by_c_euler,
     no_real_points, triangle_reflections, triangle_parities, hopf_trace_h1_reversing,
     hopf_trace_h1, vertex_functions_decomposition, vertex_parity, parity_split, parity_unique,

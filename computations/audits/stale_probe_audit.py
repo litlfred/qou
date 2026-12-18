@@ -61,6 +61,7 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 
 REPO_ROOT = HERE.parent.parent
 CONTENT_ROOT = REPO_ROOT / "folio"
@@ -234,7 +235,7 @@ def main() -> int:
         .add_parameter("total_fields_audited", len(all_rows))
         .add_parameter("registered_labels_count", len(label_index))
         .add_data("by_result", {k: len(v) for k, v in buckets.items()})
-        .add_data("rows", all_rows)
+        .add_data("rows", f64_repr_strings(all_rows))  # file-mtime deltas: float64 by construction
         .add_assertion(
             name="no_stale_probes",
             computed=1.0 if "stale" not in buckets else 0.0,

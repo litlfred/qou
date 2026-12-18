@@ -611,9 +611,10 @@ def ewBareTreeUnit {R : Type*} [CommRing R] (q : Rˣ) : R :=
   (q : R) * qFourUnit q * qSixUnit q * qEightUnit q
 
 /-- Division-free cleared Bring–Schwinger electroweak VEV fixed-point cubic over `[CommRing R]`:
-`8 p · ewFixedPointCubicP(p, q, α_v) = ħ_q² [2]_q α_v³ - [2]_q α_v² + (4 p N_bare [2]_q + 8) α_v - 8 p`. -/
+`8 p · ewFixedPointCubicP(p, q, α_v) = h² [2]_q α_v³ - [2]_q α_v² + (4 p N_bare [2]_q + 8) α_v - 8 p`,
+with loop contraction `h² = (q - q⁻¹)²` (owner ruling 2026-12-18; formerly `ħ_q²`). -/
 def ewClearedFixedPointCubicUnit {R : Type*} [CommRing R] (p : R) (q : Rˣ) (α_v : R) : R :=
-  (hbarQUnit q) ^ 2 * qTwoUnit q * α_v ^ 3 - qTwoUnit q * α_v ^ 2 +
+  (hSkeinUnit q) ^ 2 * qTwoUnit q * α_v ^ 3 - qTwoUnit q * α_v ^ 2 +
     (4 * p * ewBareTreeUnit q * qTwoUnit q + 8) * α_v - 8 * p
 
 /-- **`§3b-cond` Hypothesis Class for the `Table 3.4a` Transfer-Matrix Per-Quark Scale (`0` instances):**
@@ -774,7 +775,7 @@ def trivialModelFccGamowTellerSelection :
       FccGamowTellerSelectionClass ℚ p q α_v m_e m_p bEff phaseSpace hbar ln2 t_half gamma_beta := by
   let q : ℚˣ := Units.mk0 2 (by norm_num)
   let α_v : ℚ := 1 / 1000000
-  let numP : ℚ := (hbarQUnit q) ^ 2 * qTwoUnit q * α_v ^ 3 - qTwoUnit q * α_v ^ 2 + 8 * α_v
+  let numP : ℚ := (hSkeinUnit q) ^ 2 * qTwoUnit q * α_v ^ 3 - qTwoUnit q * α_v ^ 2 + 8 * α_v
   let denP : ℚ := 8 - 4 * ewBareTreeUnit q * qTwoUnit q * α_v
   let p : ℚ := numP / denP
   let lhsFac : ℚ := α_v ^ 4 * 1 ^ 5 * (qTwoUnit q) ^ 2 * 2 * 1
@@ -785,13 +786,13 @@ def trivialModelFccGamowTellerSelection :
   refine
     { period_pos := by
         dsimp only [p, numP, denP, α_v, q]
-        unfold hbarQUnit qTwoUnit ewBareTreeUnit qFourUnit qSixUnit qEightUnit
+        unfold hSkeinUnit qTwoUnit ewBareTreeUnit qFourUnit qSixUnit qEightUnit
         norm_num
       q_pos := by dsimp only [q]; norm_num
       alpha_v_pos := by dsimp only [α_v]; norm_num
       ew_fixed_point_cubic := by
         dsimp only [p, numP, denP, α_v, q]
-        unfold ewClearedFixedPointCubicUnit hbarQUnit qTwoUnit ewBareTreeUnit
+        unfold ewClearedFixedPointCubicUnit hSkeinUnit qTwoUnit ewBareTreeUnit
           qFourUnit qSixUnit qEightUnit
         norm_num
       me_pos := one_pos
@@ -802,12 +803,12 @@ def trivialModelFccGamowTellerSelection :
       ln2_pos := one_pos
       composite_halflife_cleared_law := by
         dsimp only [t_half, lhsFac, rhsVal, p, numP, denP, α_v, q]
-        unfold cabibboCayleyDen hSkeinUnit hbarQUnit qTwoUnit ewBareTreeUnit
+        unfold cabibboCayleyDen hSkeinUnit qTwoUnit ewBareTreeUnit
           qFourUnit qSixUnit qEightUnit
         norm_num
       width_halflife_ln2 := by
         dsimp only [gamma_beta, t_half, lhsFac, rhsVal, p, numP, denP, α_v, q]
-        unfold cabibboCayleyDen hSkeinUnit hbarQUnit qTwoUnit ewBareTreeUnit
+        unfold cabibboCayleyDen hSkeinUnit qTwoUnit ewBareTreeUnit
           qFourUnit qSixUnit qEightUnit
         norm_num }
 

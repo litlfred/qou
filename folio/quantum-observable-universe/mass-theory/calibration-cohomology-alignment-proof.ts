@@ -8,4 +8,7 @@ export default remark({
   title: "Alignment of the three calibration inputs with cohomological invariants (sketch)",
   interprets: "conj:calibration-cohomology-alignment",
   uses: ["conj:calibration-cohomology-alignment", "prop:meson-scale-independence"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"and is not formalised.\"" },
+  ],
 });

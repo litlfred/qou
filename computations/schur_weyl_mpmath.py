@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# polynomial_q_not_applicable: direct numerical mpmath evaluation at q_0.
 """
 P2.2b-MN — direct mpmath path for Schur-Weyl at high A.
 
@@ -40,7 +41,8 @@ from murnaghan_nakayama import (
     mn_character,
     permutation_from_braid_word,
 )
-from q_parameter import Q_MP, Q_50_DIGIT_STR
+from q_parameter import Q_MP, Q_50_DIGIT_STR, q_at
+from qou_substrate.precision import fmt, set_compute_dps
 
 
 def q_int_mp(k, q):
@@ -106,51 +108,55 @@ def length_le_2_partitions_of(n):
             yield (a, b)
 
 
-def markov_trace_mpmath(Z, N, *, q_val=None, precision=50,
+def markov_trace_mpmath(Z, N, *, q_val=None, precision=85,
                          include_inter=True):
     """tr_M of an atomic braid via length-≤-2 Schur-Weyl sum, mpmath path.
 
-    Returns (value, partitions_used).  precision = mpmath dps.
+    Returns (value, partitions_used, cyc).  precision = output mpmath dps.
     """
-    mpmath.mp.dps = precision
-    if q_val is None:
-        q = mpmath.mpf(Q_50_DIGIT_STR)
-    elif isinstance(q_val, mpmath.mpf):
-        q = q_val
-    else:
-        q = mpmath.mpf(str(q_val))
+    work_dps = max(int(precision) + 10, mpmath.mp.dps, 65)
+    with mpmath.workdps(work_dps):
+        if q_val is None:
+            q = q_at(work_dps)
+        elif isinstance(q_val, mpmath.mpf):
+            q = +q_val
+        else:
+            q = mpmath.mpf(str(q_val))
 
-    A = Z + N
-    n_strands = 3 * A
-    word = atomic_braid_word(Z, N, include_inter=include_inter)
-    perm = permutation_from_braid_word(word, n_strands)
-    cyc = cycle_type_of_permutation(perm)
+        A = Z + N
+        n_strands = 3 * A
+        word = atomic_braid_word(Z, N, include_inter=include_inter)
+        perm = permutation_from_braid_word(word, n_strands)
+        cyc = cycle_type_of_permutation(perm)
 
-    total = mpmath.mpf(0)
-    partitions_used = []
-    for lam in length_le_2_partitions_of(n_strands):
-        chi = mn_character(lam, cyc)
-        if chi == 0:
-            continue
-        w = schur_weyl_weight_mp(lam, q)
-        if w == 0:
-            continue
-        contrib = w * mpmath.mpf(chi)
-        total += contrib
-        partitions_used.append({
-            "partition": list(lam),
-            "weight": str(w),
-            "character": chi,
-            "contribution": str(contrib),
-        })
-    return total, partitions_used, cyc
+        total = mpmath.mpf(0)
+        partitions_used = []
+        for lam in length_le_2_partitions_of(n_strands):
+            chi = mn_character(lam, cyc)
+            if chi == 0:
+                continue
+            w = schur_weyl_weight_mp(lam, q)
+            if w == 0:
+                continue
+            contrib = w * mpmath.mpf(int(chi))
+            total += contrib
+            partitions_used.append({
+                "partition": list(lam),
+                "weight": fmt(w, dps=precision),
+                "character": int(chi),
+                "contribution": fmt(contrib, dps=precision),
+            })
+        return +total, partitions_used, cyc
 
 
 # ─── Witness + comparison ─────────────────────────────────────────
 
 if __name__ == "__main__":
+    t_script_ns = time.perf_counter_ns()
+    set_compute_dps(95)
+    q0_mp = q_at(95)
     print("=" * 80)
-    print("P2.2b-MN — direct mpmath Schur-Weyl path")
+    print("P2.2b-MN — direct mpmath Schur-Weyl path (85 dps)")
     print("=" * 80)
 
     ATOMS = [
@@ -165,62 +171,58 @@ if __name__ == "__main__":
     results = []
     for name, Z, N, A in ATOMS:
         print(f"\n=== {name} (Z={Z}, N={N}, A={A}, n=3A={3*A}) ===")
-        t0 = time.time()
-        try:
-            total, parts, cyc = markov_trace_mpmath(Z, N, precision=50)
-            t = time.time() - t0
-            mag = abs(total)
-            print(f"  cycle type: {cyc}")
-            print(f"  |Σ_λ w_λ χ^λ| = {mag}")
-            print(f"  {len(parts)} non-zero partitions")
-            print(f"  time: {t:.3f}s")
-            convergent = bool(mag < Q_MP)
-            print(f"  Φ_q convergence (|·| < q_0={mpmath.nstr(Q_MP, 5)}):  → {'✅' if convergent else '🔴'}")
-            results.append({
-                "atom": name,
-                "Z": Z, "N": N, "A": A,
-                "n_strands": 3 * A,
-                "cycle_type": list(cyc),
-                "n_partitions_used": len(parts),
-                "abs_value_at_q0": str(mag),
-                "phi_q_convergent": convergent,
-                "time_seconds": t,
-                "partitions": parts,
-            })
-        except Exception as e:
-            t = time.time() - t0
-            import traceback
-            traceback.print_exc()
-            results.append({"atom": name, "error": str(e), "time_seconds": t})
+        t0_ns = time.perf_counter_ns()
+        total, parts, cyc = markov_trace_mpmath(Z, N, q_val=q0_mp, precision=85)
+        elapsed_ns = time.perf_counter_ns() - t0_ns
+        t_mp = mpmath.mpf(elapsed_ns) / mpmath.mpf(10 ** 9)
+        t_str = mpmath.nstr(t_mp, 6)
+        mag = abs(total)
+        print(f"  cycle type: {cyc}")
+        print(f"  |Σ_λ w_λ χ^λ| = {mpmath.nstr(mag, 25)}")
+        print(f"  {len(parts)} non-zero partitions")
+        print(f"  time: {t_str}s")
+        convergent = bool(mag < q0_mp)
+        print(f"  Φ_q convergence (|·| < q_0={mpmath.nstr(q0_mp, 6)}):  → {'✅' if convergent else '🔴'}")
+        results.append({
+            "atom": name,
+            "Z": Z, "N": N, "A": A,
+            "n_strands": 3 * A,
+            "cycle_type": list(cyc),
+            "n_partitions_used": len(parts),
+            "abs_value_at_q0": fmt(mag, dps=85),
+            "phi_q_convergent": convergent,
+            "time_seconds": t_str,
+            "partitions": parts,
+        })
 
     witness = {
         "audit": "P2.2b-MN — direct mpmath Schur-Weyl path",
         "generated": datetime.now(timezone.utc).isoformat(),
-        "q_0": Q_50_DIGIT_STR,
-        # P2.5 marker — pure mpmath numerical path (no symbolic q),
-        # so polynomial exposure does not apply. The sibling
-        # schur_weyl_optimised.py is the symbolic-q path.
+        "q_0": fmt(q0_mp, dps=85),
         "polynomial_q_not_applicable": True,
         "atoms": results,
         "interpretation": (
             "Bypasses sympy's symbolic GCD path entirely by computing "
-            "the Schur-Weyl sum directly at q_0 in mpmath. Per-atom "
+            "the Schur-Weyl sum directly at q_0 in mpmath at 85 dps. Per-atom "
             "time drops from ~minutes (sympy) to ~ms (mpmath). For the "
-            "polynomial-in-q form (P2.5 Tier B), use the sympy path "
-            "(schur_weyl_optimised.py). For mass-tower production "
-            "compute at q_0, use this module."
+            "polynomial-in-q form (P2.5 Tier B), use the sympy path. "
+            "For mass-tower production compute at q_0, use this module."
         ),
     }
 
     out_path = Path(__file__).parent.parent / "docs/audits/2026-05-01-p2-2b-mn-mpmath.witness.json"
     if not out_path.parent.exists():
         out_path = Path(__file__).parent.parent.parent / "docs/audits/2026-05-01-p2-2b-mn-mpmath.witness.json"
-    # Provenance stamp (bean qou-4un2) + atomic write (bean qou-lz8f):
     import os as _os  # noqa: E402 -- provenance stamp
     from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
     witness.setdefault("scriptFile", _os.path.basename(__file__))
+    witness["durationMs"] = int((time.perf_counter_ns() - t_script_ns) // 1_000_000)
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=None)
-    atomic_write_json(out_path, witness, indent=2, default=str)
+        witness,
+        script_path=__file__,
+        engine="mpmath",
+        q0_anchor="proton",
+    )
+    atomic_write_json(out_path, witness, indent=2)
     print()
     print(f"Witness: {out_path}")

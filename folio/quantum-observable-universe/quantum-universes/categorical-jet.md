@@ -1,4 +1,4 @@
-A jet object packages an element of $A$ together with its infinitesimal variation. Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) over a commutative ring $R$ with connection $\nabla$ ([categorical connection](#def:categorical-connection)), and assume $A$ is commutative, so that $I = \ker(\mu \colon A \otimes A \to A)$ is an ideal of $A \otimes A$. The **:defterm[jet object]{#categorical-jet}** is the first-jet module
+A jet object packages an element of $A$ together with its infinitesimal variation. Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\mathbf{C}$ is preadditive with biadditive $\otimes$, and let $R := \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, a commutative ring, with connection $\nabla$ ([categorical connection](#def:categorical-connection)), and assume $A$ is commutative, so that $I = \ker(\mu \colon A \otimes A \to A)$ is an ideal of $A \otimes A$. The **:defterm[jet object]{#categorical-jet}** is the first-jet module
 
 $$
   J^1(A) := (A \otimes A)/I^2 .

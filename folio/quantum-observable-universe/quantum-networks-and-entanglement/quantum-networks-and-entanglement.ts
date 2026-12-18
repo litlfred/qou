@@ -27,6 +27,10 @@ export default chapter({
         "cellular-dirac-bridge-proof",
         "kron-reduction",
         "kron-reduction-proof",
+        "incoherent-transmission-composition",
+        "incoherent-transmission-composition-proof",
+        "incoherent-transmission-premise",
+        "transport-material-boundary",
         "kennelly-stellar-exact",
         "kennelly-stellar-exact-proof",
         "facet-stellar-area-split",
@@ -101,7 +105,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: Kron reductions and Huygens $q$-geodesics",
       label: "sec:quantum-networks-complements",
       blocks: [
         "facet-stellar-area-split-reading",

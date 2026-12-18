@@ -1,0 +1,30 @@
+{
+  "q0Anchor": "proton",
+  "c_MeV": "[5.10527170662283 +/- 1.24e-15]",
+  "x_nn": "1.50000000000000",
+  "S_same": "[1.7871500359228 +/- 4.56e-14]",
+  "S_same_central_Y": "[-0.363735896745539 +/- 1.49e-16]",
+  "S_same_tensor_T": "[2.15088593266833 +/- 4.14e-15]",
+  "S_cross": "[+/- 3.26e-14]",
+  "S_cross_central_Y": "[+/- 8.22e-100]",
+  "S_cross_tensor_T": "[+/- 1.41e-99]",
+  "tail_bound": "[3.25493645384914e-14 +/- 7.25e-30]",
+  "a_T_reading_D_MeV": "[9.123886513887 +/- 5.86e-13]",
+  "wigner_linear_reading_D_MeV": "[9.123886513887 +/- 7.52e-13]",
+  "a_T_reading_U_MeV": "[4.561943256943 +/- 4.57e-13]",
+  "chiral_ope_derived": {
+    "lean_theorem": "QOU.Nuclear.ChiralOpeFccTensorSymmetryStiffness.chiral_ope_delocalized_stiffness_cleared_identity",
+    "g_A_zero_q0": "[1.25450352208661 +/- 9.98e-16]",
+    "f_pi_reeb_MeV": "[92.9656087368913 +/- 3.37e-14]",
+    "V_0_ope_MeV": "[3.28312865167771 +/- 3.54e-15]",
+    "a_T_chiral_ope_reading_D_MeV": "[5.867443487785 +/- 1.50e-13]",
+    "a_T_chiral_ope_reading_U_MeV": "[2.933721743892 +/- 5.86e-13]",
+    "V_0_ope_midpoint_85dps": "3.283128651677713530611262131045595936386048084799183251315146962873458934017703760958",
+    "S_same_R40_midpoint_85dps": "1.787150035922787017860864694078973250434336370942550084808709300181549914746204388042",
+    "a_T_chiral_ope_U_R40_midpoint_85dps": "2.933721743892478521343564772767031459593612577385226392463603592773357719253700898421",
+    "cleared_identity_zero_enclosed": true,
+    "cross_layer_S_cross_zero_enclosed": true
+  },
+  "target_MeV_A208": "2.2",
+  "target_MeV_bulk": "2.9"
+}

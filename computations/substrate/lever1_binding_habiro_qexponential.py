@@ -27,7 +27,7 @@ DIFFERENT, gated object (SW-residue / jet-prolongation keystone conj:qdifference
 prolongation-symbol; fitting Φ₂ is the forbidden 'seventh ansatz' — 2026-06-09 scope doc). This
 constructs the binding-side Habiro element from exact data, which the noise-limited c_k cannot.
 """
-import json, os, sys
+import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path_bridge  # noqa: F401,E402 — wires tools/qou-substrate + tools/pyhecke
@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sympy as sp
 import mpmath as mp
 from qou_substrate import constants as C
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 # Shared, cached Young-diagram / symmetric quantum-dimension machinery (bean z3a2; PR #2952).
 # Replaces the formerly inline qint/qfact/partitions/hooks/dim_q/S — same symbolic results,
@@ -140,9 +141,7 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "lever1-binding-habiro-qexponential.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
 print(f"\n  classical limit exp(x+x²/2)? {classical_ok}   log truncates at z²? {truncates_at_2}")
 print(f"  higher L_(≥3) all vanish at q=1 (carry q-1)? {higher_all_vanish_at_q1}")

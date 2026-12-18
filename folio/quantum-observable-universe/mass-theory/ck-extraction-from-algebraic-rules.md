@@ -15,11 +15,11 @@ coupling). The claim recorded here is that these closed forms
 are **derivable outputs** of four algebraic reduction rules, not
 phenomenological identifications.
 
-## The four reduction rules
+**The four reduction rules**
 
 See [Table 1](#tbl:ck-extraction-from-algebraic-rules-table1-data).
 
-## The extraction function
+**The extraction function**
 
 The extraction function $k \mapsto c_k^{\mathrm{red}}(q)$ returns the
 closed-form scalar value that Rules 1-4 jointly
@@ -28,7 +28,7 @@ word:
 
 See [Table 2](#tbl:ck-extraction-from-algebraic-rules-table2-data).
 
-## Per-order agreement
+**Per-order agreement**
 
 For $k = 1, \ldots, 4$ the extracted value agrees with the coefficient
 used in the corresponding rung factor of the precision ladder. The agreement
@@ -39,7 +39,7 @@ the closed forms from the rules.
 The joint statement is recorded conditionally on all four rules, taken as
 hypotheses.
 
-## Significance of the reframing
+**Significance of the reframing**
 
 The earlier framing (alternating Kashiwara $\times$ Jones at even/odd $k$)
 captured the *empirical pattern* but underspecified the *derivation*.
@@ -58,7 +58,7 @@ Taking each rule as a **separate hypothesis** to discharge turns the
 $c_k$ extraction into a structured programme of separate verifications
 rather than a single open conjecture.
 
-## What remains open
+**What remains open**
 
 - Connect Rules 1 and 3 to the substantive matrix identities they
   encode (Rule 1 $\leftarrow$ the Hoefsmit Yang–Baxter cubic; Rule 3

@@ -47,7 +47,6 @@ in this same PR, which is what put `cs.length` within reach of `Equiv.Perm` in
 the first place.
 -/
 
-open Classical
 namespace QOU.Hecke.TwBasis
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)

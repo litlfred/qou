@@ -31,12 +31,13 @@ export default chapter({
         // Quark defs + properties re-homed to particle-interactions (Ch9)
         // per the cross-chapter triage — the nucleons there depend on them,
         // so the quark definitions are logically prior. This section is now
-        // the lepton sector.
+        // the lepton sector. neutrino-knot, borromean-quark and its table moved
+        // to mass-theory sec:borromean-nucleon-pair-skein-flavor (2026-12-14,
+        // reading order, #14479): the nucleon skein links them first.
         "electron-knot",
         "electron-knot-example",
         "electron-braid-closure-figure",
         "positron-knot",
-        "neutrino-knot",
         "antineutrino-knot",
         "linking-relations-table",
         "linking-relations-table-table1-data",
@@ -44,8 +45,6 @@ export default chapter({
         "linking-relations-table-table3-data",
         "linking-relations-table-table4-data",
         "linking-relations-table-table5-data",
-        "borromean-quark",
-        "borromean-quark-table-data",
       ],
     }),
     section({
@@ -137,8 +136,6 @@ export default chapter({
         "em-coupling-projection-interpretation",
         "em-coupling-chern-simons",
         "cs-gram-determinant-ratio",
-        "gram-determinant-plancherel-ratio",
-        "gram-kappa-spectral-interpretation",
         "chern-simons-as-knot-invariant",
       ],
     }),

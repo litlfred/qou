@@ -46,8 +46,8 @@ namespace QOU.MassDerivation
     arises from evaluating the nonabelian multiplicative integral over
     the exceptional divisors of the knot's blow-up sequence.
 
-    This is a consequence of Theorem `topological_mass_decomposition`
-    (Torsion.lean): the baseline holonomy is `Vol(K)` and the
+    This rests on the hypothesis `TopologicalMassDecomposition.decomposition`
+    (TopologicalMass.lean; not derived there): the baseline holonomy is `Vol(K)` and the
     exceptional contributions sum to the quantum dilogarithm terms
     `Φ_q(zᵢ)`, yielding `m = Vol(K) / ℏ_q²` after evaluation in the
     spectral coordinates of the Briggs–Klein chart.

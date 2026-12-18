@@ -84,6 +84,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import importlib.util  # noqa: E402
 
@@ -94,8 +95,7 @@ _spec = importlib.util.spec_from_file_location(
 tc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(tc)
 
-ISOTOPES = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"), (3, 3, "6Li"),
-            (4, 4, "8Be"), (5, 5, "10B"), (6, 6, "12C")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be", "10B", "12C")]
 CHEAP = {"2H", "3H", "3He", "4He"}          # exact bracket affordable here
 
 

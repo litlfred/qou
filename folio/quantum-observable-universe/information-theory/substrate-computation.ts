@@ -13,6 +13,11 @@ export default remark({
     "substrate-parameter",
     "classical-limit",
   ],
-  uses: ["rem:toffoli-q-and"],
+  uses: [
+    "rem:toffoli-q-and",
+    "prop:toffoli-lp-stability",
+    "prop:q-game-of-life",
+    "prop:reeb-turing-completeness-classical",
+  ],
   cites: ["thooft2016"],
 });

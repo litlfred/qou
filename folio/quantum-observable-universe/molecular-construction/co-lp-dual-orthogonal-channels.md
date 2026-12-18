@@ -1,14 +1,14 @@
 This remark records the derivation behind [LP dual for $CO$: covalent active-set $2$ ($+$ dative $=$ triple)](#prop:co-lp-dual-binding): why the multiple bond decomposes into orthogonal channels, why a single-chain model fails, and how the active-set cardinality reproduces the bond order.
 
-## Orthogonal channels, not one chain
+**Orthogonal channels, not one chain**
 
 A multiple bond is not one braid chain made "tighter" by stacking shared pairs into a common orbital. Each bond is an independent covalent channel — the reduced $4$-strand $[\mathfrak{p}_A,\, e_B,\, e_A,\, \mathfrak{p}_B]$ channel of [$H_2$](#conj:h2-lp-dual-binding) — sitting in its own orthogonal orbital ($\sigma$ head-on, $\pi_x, \pi_y$ lateral). Because distinct orbitals are orthogonal, electrons in different channels share no $e$–$e$ crossing. The channels bind independently and additively. The single $\sigma$ channel binds at ${{ qou.computations.co-bond-order-active-set.data.sigma_channel_eV | precision: 4 }}\;\text{eV}$ (the $H_2$-scale covalent channel).
 
-## Failure of a single chain
+**Failure of a single chain**
 
 Modelling the shared pairs as one interleaved $(2k{+}2)$-strand chain is computationally refuted. Only the first ($\sigma$) pair binds. The second and third pairs anti-bind because forcing every bonding electron into one orbital accumulates $e$–$e$ repulsion — the braid-model expression of orbital exclusion. The bond-selection LP on that single-chain model has an active set of cardinality $1$, not $3$. The triple bond requires the orthogonal decomposition. A "decreasing-but-positive marginal in one chain" does not occur.
 
-## Bond order is occupied orthogonal channels
+**Bond order is occupied orthogonal channels**
 
 The bond-selection LP ranges over the orthogonal channels:
 

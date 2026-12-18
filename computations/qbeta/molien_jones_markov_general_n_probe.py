@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""molien_jones_markov_general_n_probe.py — the Jones-Markov weights are
+r"""molien_jones_markov_general_n_probe.py — the Jones-Markov weights are
 Webster-Williamson Molien series for GENERAL n (qou-3quc; extends the n=3
 identification of molien_jones_markov_n3_identification_probe.py).
 
@@ -39,10 +39,17 @@ import mpmath as mp
 import sympy as sp
 
 _COMP = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(_COMP / "qbeta"), str(_COMP), str(_COMP / "substrate")]
+sys.path[:0] = [
+    str(_COMP / "qbeta"),
+    str(_COMP),
+    str(_COMP / "substrate"),
+    str(_COMP.parent / "tools" / "qou-substrate" / "python"),
+]
 import _path_bridge  # noqa: F401,E402
-
-mp.mp.dps = 40
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 def s4_molien():
@@ -80,7 +87,7 @@ def main() -> int:
     norm_ok = sp.simplify(norm - 1) == 0
     print(f"[{'PASS' if norm_ok else 'FAIL'}] n=4 Markov normalisation Sum f^lam y_lam = 1  (got {norm})")
 
-    q0 = mp.mpf("1.1099785827513808")
+    q0 = q_at(85)
     zD = q0 ** 3 / (q0 ** 2 + 1)
     yf = {nm: sp.lambdify((q, z), y[nm], "mpmath") for nm in Ms}
     cmap = {"(4)": (4,), "(3,1)": (3, 1), "(2,2)": (2, 2),
@@ -96,10 +103,10 @@ def main() -> int:
         cv = corpus.get(cmap[nm])
         cvm = mp.mpf(str(cv)) if cv is not None else mp.mpf("nan")
         if nm in ("(2,1,1)", "(1^4)"):
-            ok = abs(pv) < mp.mpf("1e-30")
+            ok = abs(pv) < mp.mpf(10) ** (-30)
             rowcap_ok = rowcap_ok and ok
         else:
-            ok = abs(pv - cvm) < mp.mpf("1e-14")
+            ok = abs(pv - cvm) < mp.mpf(10) ** (-14)
             survivor_ok = survivor_ok and ok
         print(f"  {nm:>8} {mp.nstr(pv, 14):>28} {mp.nstr(cvm, 12):>22} {'YES' if ok else 'NO':>7}")
 
@@ -133,21 +140,13 @@ def main() -> int:
                     source="y_(2,1,1), y_(1^4) -> 0 at z=z_D")
     w.add_assertion("n4_survivors_match_su2_qdims", 1 if survivor_ok else 0, 1,
                     source="predicted y(q0,zD) == corpus y_lambda_su_n(4,q0,2)")
-    # q0Anchor DECLARED, not defaulted. `resolve_q0_anchor` returns "proton" for
-    # any stem absent from the manifest -- the runtime DEFAULT, not evidence -- so
-    # an undeclared witness goes out asserting a pin it never used, and
-    # `q0_anchor_ratchet --strict` counts it as unstamped. Declared 2026-08-29,
-    # bean `qou-6u53`, on an import-cone trace plus the absence of any q_0 value
-    # in the payload.
-    out = w.save({
-        "q0Anchor": "independent",
-        "q0AnchorReason": (
-            "q0-independent: EXACT SYMBOLIC in q and z (sp.symbols), as this file's "
-            "own docstring states. q_0 is reachable through the Hecke machinery it "
-            "imports but is never evaluated at -- nothing substitutes a pin, and no "
-            "q_0 value reaches the payload."
-        ),
-    })
+    _payload = w.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    out = atomic_write_json(
+        Path(__file__).with_name("molien-jones-markov-general-n.witness.json"),
+        _payload,
+    )
     print(f"witness -> {out}")
     return 0 if ok else 1
 

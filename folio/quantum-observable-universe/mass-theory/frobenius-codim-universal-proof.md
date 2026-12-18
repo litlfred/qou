@@ -163,7 +163,7 @@ three tiers:*
    the Hecke relation $\sigma_i^2 = (q - q^{-1}) \sigma_i + 1$ admitting
    two eigenvalues $(q, -q^{-1})$.*
 
-## Explicit closures by partition count $n$
+**Explicit closures by partition count $n$**
 
 For each $n$, the Frobenius co-Casimir trace
 $\tau(C_{\dim_q}^{(n)}) = \sum_{\lambda \vdash n} 1/\dim_q(\lambda)$

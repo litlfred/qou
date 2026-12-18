@@ -31,10 +31,11 @@ theorem transcendental_linear_shift {K : Type*} [CommRing K] [Algebra ℚ K] {x 
     apply h
     rw [hP, map_zero]
   set φ : MvPolynomial (Fin 2) ℚ →ₐ[ℚ] Polynomial ℚ :=
-    MvPolynomial.aeval ![0, Polynomial.C c⁻¹ * Polynomial.X] with hφ
+    MvPolynomial.aeval (fun i : Fin 2 => if i = 0 then 0 else Polynomial.C c⁻¹ * Polynomial.X)
+    with hφ
   have hφL : φ L = Polynomial.X := by
     simp only [hφ, hL, map_add, map_mul, MvPolynomial.aeval_C, MvPolynomial.aeval_X,
-      Matrix.cons_val_zero, Matrix.cons_val_one, mul_zero, add_zero,
+      Fin.isValue, one_ne_zero, ↓reduceIte, mul_zero, add_zero,
       Polynomial.algebraMap_eq]
     rw [← mul_assoc, ← Polynomial.C_mul, mul_inv_cancel₀ hc, Polynomial.C_1, one_mul]
   have : φ (Polynomial.aeval L p) = p := by
