@@ -9,6 +9,7 @@ export default remark({
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
     "prop:even-strand-generation",
     "rem:lepton-word-gauge-ledger",
+    "conj:majorana-condensate-scale",
   ],
   cites: [
     "minkowski1977",
