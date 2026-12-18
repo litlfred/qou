@@ -79,6 +79,8 @@ ALPHA_GRID = [mpf(a) for a in
 
 
 def q_int(n, q):
+    """Unbalanced (classical) q-integer [n]_q = (q^n - 1)/(q - 1), n at q = 1;
+    the same bracket as the qlift_doorIII/IV/V sibling probes."""
     if q == 1:
         return mpf(n)
     return (q ** n - 1) / (q - 1)

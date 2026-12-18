@@ -9,4 +9,8 @@ export default definition({
     validation: "not_checked",
   },
   uses: [],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/contact-affine-chart-0.svg", blockIndex: 0, hash: "3081f2a1b61e" },
+  ],
+
 });

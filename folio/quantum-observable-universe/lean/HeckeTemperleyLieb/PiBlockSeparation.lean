@@ -36,7 +36,7 @@ LaTeX label: `lem:pi-block-separation`
 namespace QOU.SchurWeyl
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 variable {B : ι → Type*} [∀ i, Ring (B i)] [∀ i, Algebra R (B i)]
 variable {V : Type*} [Nonempty V]
 
@@ -52,24 +52,25 @@ omit [Fintype ι] [DecidableEq ι] in
 /-- **Separating scalar tuples put every block idempotent in the subalgebra.**  Finite Lagrange
 interpolation: for each `j ≠ i` pick a tuple separating `i` from `j`, and multiply the normalised
 differences.  The product is `1` in block `i` and `0` in every other block. -/
-theorem piSingle_one_mem_of_separating (A : Subalgebra R (∀ i, B i)) (c : ι → V → R)
+theorem piSingle_one_mem_of_separating_of_isUnit (A : Subalgebra R (∀ i, B i)) (c : ι → V → R)
     (hz : ∀ v : V, piScalarHom (B := B) (fun i => c i v) ∈ A)
-    (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, c i v ≠ c j v) (i : ι) :
+    (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, IsUnit (c i v - c j v)) (i : ι) :
     Pi.single i (1 : B i) ∈ A := by
   classical
-  have htot : ∀ j : ι, ∃ v : V, j ≠ i → c i v ≠ c j v := by
+  have htot : ∀ j : ι, ∃ v : V, j ≠ i → IsUnit (c i v - c j v) := by
     intro j
     by_cases h : j = i
     · exact ⟨Classical.arbitrary V, fun hne => absurd h hne⟩
     · obtain ⟨v, hv⟩ := hsep i j (Ne.symm h)
       exact ⟨v, fun _ => hv⟩
   choose w hw using htot
-  set g : ι → ι → R := fun j U => (c i (w j) - c j (w j))⁻¹ * (c U (w j) - c j (w j)) with hg
+  set g : ι → ι → R := fun j U => Ring.inverse (c i (w j) - c j (w j)) * (c U (w j) - c j (w j))
+    with hg
   -- each factor is in `A`: a scalar multiple of (separating tuple − constant tuple)
   have hfactor : ∀ j : ι, piScalarHom (B := B) (fun U => g j U) ∈ A := by
     intro j
     have hrw : piScalarHom (B := B) (fun U => g j U)
-        = (c i (w j) - c j (w j))⁻¹ •
+        = Ring.inverse (c i (w j) - c j (w j)) •
             (piScalarHom (B := B) (fun U => c U (w j))
               - (c j (w j)) • (1 : ∀ i, B i)) := by
       funext U
@@ -94,14 +95,13 @@ theorem piSingle_one_mem_of_separating (A : Subalgebra R (∀ i, B i)) (c : ι �
     rw [Finset.prod_apply]
     refine Finset.prod_eq_one (fun j hj => ?_)
     have hji : j ≠ i := (Finset.mem_erase.mp hj).1
-    have hne : c i (w j) - c j (w j) ≠ 0 := sub_ne_zero_of_ne (hw j hji)
-    show (c i (w j) - c j (w j))⁻¹ * (c i (w j) - c j (w j)) = 1
-    exact inv_mul_cancel₀ hne
+    show Ring.inverse (c i (w j) - c j (w j)) * (c i (w j) - c j (w j)) = 1
+    exact Ring.inverse_mul_cancel _ (hw j hji)
   have hval_ne : ∀ U : ι, U ≠ i → (∏ j ∈ Finset.univ.erase i, (fun U => g j U)) U = 0 := by
     intro U hU
     rw [Finset.prod_apply]
     refine Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hU, Finset.mem_univ U⟩) ?_
-    show (c i (w U) - c U (w U))⁻¹ * (c U (w U) - c U (w U)) = 0
+    show Ring.inverse (c i (w U) - c U (w U)) * (c U (w U) - c U (w U)) = 0
     rw [sub_self, mul_zero]
   have heq : piScalarHom (B := B) (∏ j ∈ Finset.univ.erase i, (fun U => g j U))
       = Pi.single i (1 : B i) := by
@@ -135,11 +135,35 @@ theorem eq_top_of_piSingle_of_blockSurj (A : Subalgebra R (∀ i, B i))
 
 /-- **The packaged criterion.**  A subalgebra whose scalar tuples separate the blocks and whose
 block projections are surjective is the whole product. -/
-theorem eq_top_of_separating_of_blockSurj (A : Subalgebra R (∀ i, B i)) (c : ι → V → R)
+theorem eq_top_of_separating_of_blockSurj_of_isUnit (A : Subalgebra R (∀ i, B i)) (c : ι → V → R)
+    (hz : ∀ v : V, piScalarHom (B := B) (fun i => c i v) ∈ A)
+    (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, IsUnit (c i v - c j v))
+    (hsurj : ∀ (i : ι) (x : B i), ∃ a ∈ A, a i = x) : A = ⊤ :=
+  eq_top_of_piSingle_of_blockSurj A
+    (fun i => piSingle_one_mem_of_separating_of_isUnit A c hz hsep i) hsurj
+
+/-! ### Over a field: separation is `c i v ≠ c j v` -/
+
+section Field
+
+variable {K : Type*} [Field K] {B : ι → Type*} [∀ i, Ring (B i)] [∀ i, Algebra K (B i)]
+
+/-- Field form of `piSingle_one_mem_of_separating_of_isUnit`. -/
+theorem piSingle_one_mem_of_separating (A : Subalgebra K (∀ i, B i)) (c : ι → V → K)
+    (hz : ∀ v : V, piScalarHom (B := B) (fun i => c i v) ∈ A)
+    (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, c i v ≠ c j v) (i : ι) :
+    Pi.single i (1 : B i) ∈ A :=
+  piSingle_one_mem_of_separating_of_isUnit A c hz (fun i j hij =>
+    (hsep i j hij).imp fun _ h => (sub_ne_zero.mpr h).isUnit) i
+
+/-- Field form of `eq_top_of_separating_of_blockSurj_of_isUnit`. -/
+theorem eq_top_of_separating_of_blockSurj (A : Subalgebra K (∀ i, B i)) (c : ι → V → K)
     (hz : ∀ v : V, piScalarHom (B := B) (fun i => c i v) ∈ A)
     (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, c i v ≠ c j v)
     (hsurj : ∀ (i : ι) (x : B i), ∃ a ∈ A, a i = x) : A = ⊤ :=
   eq_top_of_piSingle_of_blockSurj A
     (fun i => piSingle_one_mem_of_separating A c hz hsep i) hsurj
+
+end Field
 
 end QOU.SchurWeyl

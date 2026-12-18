@@ -1,4 +1,4 @@
-**Proposition.** *Let $5 = C \oplus V$ with $C$ a colour triple (indices $0,1,2$) and $V$ an
+*Let $5 = C \oplus V$ with $C$ a colour triple (indices $0,1,2$) and $V$ an
 isospin doublet (indices $3,4$), and let $Q(\alpha) = T_3 + \alpha\,Y_0$ with
 $Y_0 = \mathrm{diag}(-2,-2,-2,3,3)$ the generator of the traceless commutant of
 $\mathfrak{sl}_3 \oplus \mathfrak{sl}_2$. On the matter content $\bar 5 \oplus \Lambda^2 5$:*

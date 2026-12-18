@@ -200,6 +200,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: removed the deprecated-witness line. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The block's own 2026-08-22 caveat records that (i)'s mechanism is false (independently confirmed: t_j=G_{0j}, so t·x=(Gx)₀≥0 when feasible) and that (iii) is refuted (5460-word re-run, not re-run here) and circular (target_net is B₃'s own). (ii) has no proof. q fixed at the data-pinned q₀. Witness deprecated"
+      },
+      {
+        "field_hash": {
+          "md": "93cd7af8eb68",
+          "ts": "de6c220e9a5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Statement narrowed to the matrix inequality; the proof computes L_pm, their squares by Cayley-Hamilton and L_+L_- (all entries checked) and compares the t^4 coefficient of the (0,0) entry. No LP descent, enumeration or q0 remains."
       }
     ],
     "da-lean-narrative-divergence": [

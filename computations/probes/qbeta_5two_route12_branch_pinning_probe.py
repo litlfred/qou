@@ -29,7 +29,7 @@ TWO ERRORS MADE GETTING HERE, recorded in the bean so they are not repeated:
 STILL OPEN: the envelope theorem itself (differentiability of V along the path,
 plus the implicit function theorem for y_j(x)). See `qou-trns`.
 """
-from mpmath import mp,mpf,mpc,polyroots,log,pi,exp,fabs,nstr,arg
+from mpmath import mp,mpf,mpc,log,pi,exp,fabs,nstr,arg
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -39,7 +39,32 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
-def roots_x(x): return list(polyroots([x,-(x**2+1),x**2+x+1,-x],maxsteps=400,extraprec=800))
+
+
+def roots_x(x):
+    """Exact Cardano radical roots of x*y^3 - (x^2+1)*y^2 + (x^2+x+1)*y - x = 0."""
+    orig = int(mp.dps)
+    work = max(orig, 85) + 20
+    a3, a2, a1, a0 = x, -(x ** 2 + 1), x ** 2 + x + 1, -x
+    with mp.workdps(work):
+        A3, A2, A1, A0 = mpc(a3), mpc(a2), mpc(a1), mpc(a0)
+        B, C_, D = A2 / A3, A1 / A3, A0 / A3
+        third = mpf(1) / 3
+        p = C_ - B * B * third
+        q = (2 * B * B * B) / 27 - (B * C_) * third + D
+        hq, tp = q / 2, p * third
+        s = mp.sqrt(hq * hq + tp * tp * tp)
+        cp, cm = -hq + s, -hq - s
+        W = cp if abs(cp) >= abs(cm) else cm
+        u = mpc(0) if W == 0 else W ** third
+        v = mpc(0) if W == 0 else -tp / u
+        om = mpc(-1, mp.sqrt(mpf(3))) / 2
+        om2 = mp.conj(om)
+        sh = -B * third
+        raw = [sh + u + v, sh + om * u + om2 * v, sh + om2 * u + om * v]
+        for r in raw:
+            assert abs(((A3 * r + A2) * r + A1) * r + A0) < mpf("1e-70")
+    return [+mpc(mp.re(r), mp.im(r)) for r in raw]
 TWOPI=2*pi
 print("Compare g against the CONTINUOUS branch log x = i*phi (not mpmath's principal Log,")
 print("which jumps at phi = pi -- that jump was my error, not the mathematics.\n")

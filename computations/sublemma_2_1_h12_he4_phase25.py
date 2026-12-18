@@ -30,12 +30,16 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps  # noqa: E402
 from sublemma_2_1_h12_he4_branching import (  # noqa: E402
     path_b_chi_h12, he4_braid_canonical,
 )
 from lr_coefficients import partitions_of  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 
 def _quoting_tolerance(quoted: str) -> float:

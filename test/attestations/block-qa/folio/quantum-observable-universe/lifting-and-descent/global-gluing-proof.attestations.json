@@ -1,0 +1,525 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/global-gluing-proof",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/global-gluing-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "dc9d60eb16f8",
+          "ts": "4b18035dd083"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:13.262Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] library ref `global_gluing` is an `instance` returning the `instGlobalRing` field: it says only that a supplied ring is a ring. \"Uniqueness\" is encoded as `numPatches > 0`; the gluing condition is \"each local-to-global map is injective\" (overlaps never appear); the vacuum's existence is a `Nonempty` field. S↔P: \\cite{yekutieli2008, yekutieli2015} construct *twisted* deformation quantizations of Poisson structures on algebraic varieties, whose global object is in general a stack/gerbe of algebroids, not a sheaf of algebras; the proof's conclusion \"patch together into a global sheaf of algebras\" is exactly what \"twisted\" says can fail, and \"Hom(𝟏,Ad A)=0 ⇒ the band is trivial\" is a non-sequitur (the band of a gerbe is a sheaf of groups, not a Hom-space). 𝒪_q(SU(2)) as a \"pronilpotent deformation in ħ_q = 1−q⁻¹\" needs a formal parameter; q(p) is a point value"
+      },
+      {
+        "field_hash": {
+          "md": "bdf6d6da73a8",
+          "ts": "6acc35c05c4d"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:27:13.000Z",
+        "reviewed_sha": "7ce3ed0f74776cece25986566045b076d6503273",
+        "notes": "Non-sequiturs removed: the proof no longer claims Hom(1,Ad A)=0 trivialises the band, distinguishes twisted deformations (stacks of algebroids) from sheaves (not really twisted = gauge gerbe has a global object, which holds in the smooth setting), and reads uniqueness as uniqueness up to twisted gauge equivalence via the twisted quantization bijection. Warn: conditional on the pointwise family O_q(p)(SU(2)) forming a formal twisted deformation and on A_infinity being its global sections; Lean global_gluing only reads a ring field."
+      },
+      {
+        "field_hash": {
+          "md": "fbb9246bb503",
+          "ts": "6acc35c05c4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Statement now assumes the twisted-deformation input and the smooth setting, asserts uniqueness up to twisted gauge equivalence, and makes the A_infinity identification conditional; gluing follows from absence of really twisted deformations in the smooth setting, uniqueness from the twisted quantization bijection."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formal deduction securely tracking explicit coordinate patch definitions correctly into proper continuous sheaves.",
+        "reviewed_at": "2026-07-08T13:59:13.000Z",
+        "reviewed_sha": "6c333ec5b01c0065d36ee88bb610b4e78a1b7fe8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:30.786Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no negation-contrast construction present."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:30.827Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no rhetorical setup-then-reframe pivot present."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:30.869Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no load-bearing em-dash overuse present."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:30.910Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no compulsive three-item list present."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:30.950Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no closing aphorism present."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:30.990Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no meta-commentary narrating emphasis present."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:31.031Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no block-final thesis restatement present."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:31.071Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no performed-warmth register present."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:31.111Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no unqualified maximum-strength claim present."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "cd3fd4a7c2ed",
+          "ts": "bdb432feb59d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:31.151Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no non-speakable noun-chain syntax present."
+      }
+    ]
+  }
+}

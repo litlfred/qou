@@ -87,8 +87,9 @@ def qFactThreeBalanced (q : K) : K := (q + q⁻¹) * (q ^ 2 + 1 + (q⁻¹) ^ 2)
 theorem balanced_is_already_centered (q : K) (hq : q ≠ 0) :
     qFactThreeBalanced q = poincareS3 q / q ^ 3 := by
   unfold qFactThreeBalanced poincareS3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*q⁻¹^2 - q^4*q⁻¹ - 2*q^3*q⁻¹^2 - q^3 - 2*q^2*q⁻¹ - 2*q*q⁻¹^2 - q
+      - q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- **The code's object is centered twice.**
 
@@ -97,15 +98,16 @@ theorem balanced_is_already_centered (q : K) (hq : q ≠ 0) :
 theorem code_form_is_doubly_centered (q : K) (hq : q ≠ 0) :
     qFactThreeBalanced q / q ^ 3 = poincareS3 q / q ^ 6 := by
   rw [balanced_is_already_centered q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **The once-centered form is bar-symmetric**: `[3]_q!^bal` is invariant under
 `q ↦ q⁻¹`. This is the symmetry the second division destroys. -/
 theorem balanced_is_bar_symmetric (q : K) (hq : q ≠ 0) :
     qFactThreeBalanced q = qFactThreeBalanced q⁻¹ := by
   unfold qFactThreeBalanced
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **`n = 3` is the degenerate strand count.**
 
@@ -142,8 +144,9 @@ theorem code_form_eq_poincare_bar (q : K) (hq : q ≠ 0) :
     qFactThreeBalanced q / q ^ 3 = poincareS3 q⁻¹ := by
   rw [code_form_is_doubly_centered q hq]
   unfold poincareS3
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*q⁻¹ + 1)*(q^4*q⁻¹^4 + 2*q^2*q⁻¹^4 + q^2*q⁻¹^2 + 2*q⁻¹^4 + 2*q⁻¹^2
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-- A braid word as a list of signed generators; only the **sign** of each entry
 matters for the writhe (`+i` is `σᵢ`, `−i` is `σᵢ⁻¹`). -/
@@ -228,8 +231,8 @@ theorem trM_bar_invariant (q : K) (hq : q ≠ 0) :
     trMBorromean q⁻¹ = trMBorromean q := by
   unfold trMBorromean
   simp only [inv_inv]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- `F_Bor` as the code computes it. -/
 def fBor (q : K) : K := trMBorromean q * qFactThreeBalanced q / q ^ 3
@@ -242,7 +245,9 @@ theorem fbor_mirror_ratio (q : K) (hq : q ≠ 0) :
     fBor q⁻¹ = q ^ 6 * fBor q := by
   unfold fBor
   rw [trM_bar_invariant q hq, ← balanced_is_bar_symmetric q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(trMBorromean q)*(qFactThreeBalanced q)*(q^2*q⁻¹^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **`q⁻³` is bar-invariant only in the degenerate case.**  So no reading of it
 as a state-attached factor escapes the asymmetry except at `q⁶ = 1`. -/

@@ -1,4 +1,5 @@
 import QOU.Core.BracketCut
+import QOU.Transcendental.Realisation.DividedPowerRatRealisation
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
@@ -27,20 +28,17 @@ evaluation of a divided-power series, T3 geometric/measure step); speculations r
 `rem:rh-adelic-split`.
 
 Sorry-free, axiom-free.
+
+The other archimedean statements of this file are one per module in the `ArchimedeanExpCut/` chain; import `QOU.Transcendental.Zeta.ArchimedeanExpCut.ExpMemDpCut` for all of them.
 -/
 
 namespace QOU.Transcendental.Zeta.ArchimedeanExpCut
-
 open QOU.Core.LawvereCut QOU.Core.BracketCut
 open Filter Topology
 open scoped Nat
 
-/-- Over the reals the divided power is `x^j / j!`.  This is the archimedean reading of the
-divided power `dpK`; it lives here, behind the cut, because it inverts `j!`. -/
-lemma dpK_eq_div (j : ℕ) (x : ℝ) : (dpK ℝ).dpow j x = x ^ j / (j.factorial : ℝ) := by
-  have hf : (j.factorial : ℝ) ≠ 0 := by exact_mod_cast j.factorial_ne_zero
-  rw [eq_div_iff hf, mul_comm]
-  exact dpK_fact j x
+/- `dpK_eq_div` lives in `QOU.Transcendental.Realisation.DividedPowerRatRealisation`
+(same namespace, re-exported here). -/
 
 /-- **T2: the archimedean value lies in the divided-power cut.** If `Σ c_j x^j / j!` sums to `v`
 in `ℝ`, then `v` is contained in the located cut `dpCut` of its partial sums. -/
@@ -72,15 +70,5 @@ theorem dpCut_contains_of_hasSum (c : ℕ → ℝ) (C x : ℝ) (hc : ∀ j, |c j
     have h3 := abs_le.mp h1
     constructor <;> linarith [h3.1, h3.2]
   exact isClosed_Icc.mem_of_tendsto hlim hmem
-
-/-- **`e^x` as a located cut.** For real `x` and `2|x| ≤ n₀ + 2`, `Real.exp x` lies in the
-divided-power cut of `Σ x^j / j!` (coefficients `1`, bound `1`), which is located. -/
-theorem exp_mem_dpCut (x : ℝ) (n₀ : ℕ) (hx : 2 * |x| ≤ n₀ + 2) :
-    (dpCut (fun _ => (1 : ℝ)) 1 x (fun _ => by simp) n₀ hx).Contains (Real.exp x) ∧
-      (dpCut (fun _ => (1 : ℝ)) 1 x (fun _ => by simp) n₀ hx).Located := by
-  refine ⟨dpCut_contains_of_hasSum _ _ _ _ _ _ ?_, located_dpCut _ _ _ _ _ _⟩
-  have h := NormedSpace.expSeries_div_hasSum_exp ℝ x
-  rw [← Real.exp_eq_exp_ℝ] at h
-  simpa using h
 
 end QOU.Transcendental.Zeta.ArchimedeanExpCut

@@ -1,0 +1,7 @@
+{
+  "R1_split": "0",
+  "R2_split": "0",
+  "R2_block_value": "-(q**4 - q**2 + 1)*(q**8 - 2*q**6 - 2*q**2 + 1)/(2*q**6)",
+  "R3_defect_identity_per_sector": true,
+  "R3_split_equals_ht/3": true
+}

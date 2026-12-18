@@ -48,7 +48,7 @@ export default conjecture({
     "q-dilogarithm",
     "li2q",
     "brane-tower",
-    "CAL-3",
+    "cal-pi",
     "open-conjecture",
     "open-rd-item-6",
   ],

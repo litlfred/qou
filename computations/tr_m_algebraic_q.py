@@ -217,7 +217,7 @@ def main() -> int:
         ta_q = tr_M_algebraic(Z, N, q, include_inter=True)
         tf_q = tr_M_algebraic(Z, N, q, include_inter=False)
         ta0, tf0 = _at_q0(ta_q), _at_q0(tf_q)
-        ta_ref, tf_ref, _, _ = tr_m_atom_zn(Z, N, dps=50)
+        ta_ref, tf_ref, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         ta_ref, tf_ref = mp.mpf(ta_ref), mp.mpf(tf_ref)
         d_atom, d_free = abs(ta0 - ta_ref), abs(tf0 - tf_ref)
         rows.append({"atom": nm, "Z": Z, "N": N,

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/nuclear-interactions/t-from-trace-cyclicity",
-    "path": "folio/quantum-observable-universe/nuclear-interactions/t-from-trace-cyclicity"
+    "id": "folio/quantum-observable-universe/mass-endomorphism/t-from-trace-cyclicity",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/t-from-trace-cyclicity"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -604,6 +604,37 @@
         },
         "reviewed_tree": "21782905082711ac0b35d0316e139ce3c6e54214",
         "evidence": "1-to-1 statement and proof equivalence verified: t-from-trace-cyclicity.md and its inline Proof match QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package (QOU/BraidsAndKnots/TFromTraceCyclicityAll.lean:82-91, lean-library-sweep --package QOU --only-exact QOU.BraidsAndKnots.TFromTraceCyclicityAll VERDICT: GREEN 19/19 ok, 0 sorry), proving Markov-trace/character word-reversal invariance across all strand counts n and dimensions d alongside orientationReversal involutivity (R^2 = id), crossing-length preservation, and signed-generator multiset permutation."
+      },
+      {
+        "field_hash": {
+          "md": "bc2730cbe6ad",
+          "ts": "8e2c47c440b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:finish-pr13323",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T17:22:12.963Z",
+        "reviewed_sha": "282c799bfb9e913710282746aef049690dcfc32b",
+        "evidence": "Verified 1-to-1 correspondence between prop:t-from-trace-cyclicity (inline Proof) and QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package (Markov trace word-reversal invariance, involution R^2 = id, crossing length preservation, and signed generator multiset Perm)."
+      },
+      {
+        "field_hash": {
+          "md": "6de7361f1b1b",
+          "ts": "8e2c47c440b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:08.738Z",
+        "reviewed_sha": "14b428b4b00ed8003b14a3ac69a14d9eb53ca85e",
+        "evidence": "Statement unchanged; the word-reversal proof moved to the prf block. t_from_trace_cyclicity_package proves markovTrace ρ (orientationReversal w) = markovTrace ρ w for every Hecke representation and braid word, plus involutivity, length and permutation facts of the reversal, matching the statement.",
+        "notes": "Re-review for PR #13037 (one proof per block), 2026-12-11."
       }
     ],
     "milnor-amalgamated-flow": [

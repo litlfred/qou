@@ -1,0 +1,126 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0863",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "A narrative proof that clears a `no-narrative-proof` finding but leaves the block's narrative–Lean agreement unreviewed, stale or disagreeing is admitted as a result-completeness…",
+  "decides": "A narrative proof that clears a `no-narrative-proof` finding but leaves the block's narrative–Lean agreement unreviewed, stale or disagreeing is admitted as a result-completeness…",
+  "statement": "A narrative proof that clears a `no-narrative-proof` finding but leaves the block's narrative–Lean agreement unreviewed, stale or disagreeing is admitted as a result-completeness key swap.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "transcendental",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Admit as a key swap",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L928",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L928",
+      "quote": "Admit as a key swap … How should #12906 pass the new result-completeness check?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8dqZXDCBc6H2mZXsJJwQHp"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12906",
+      "url": "https://github.com/litlfred/qou/pull/12906"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12935",
+      "url": "https://github.com/litlfred/qou/pull/12935"
+    },
+    {
+      "kind": "file",
+      "ref": "`skills/local/result-completeness.md`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 928"
+    }
+  ],
+  "summary": "A narrative proof that clears a `no-narrative-proof` finding but leaves the block's narrative–Lean agreement unreviewed, stale or disagreeing is admitted as a result-completeness…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L928",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12906",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12935",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -12,7 +12,7 @@
   ],
   "label": "prop:electron-period-base",
   "kind": "proposition",
-  "title": "CAL-1 ($m_e$) is the $n=0$ base period of the prolongation tower",
+  "title": "$\\mathrm{Cal}_e$ ($m_e$) is the $n=0$ base period of the prolongation tower",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sl2-prolongation-recurrence",
     "papers/quantum-observable-universe/blocks/prop-jet-sw-tau-decomposition"

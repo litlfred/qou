@@ -14,7 +14,7 @@ export default conjecture({
   ],
   lean: {
     ref: "qou:QOU.AtomicMass.magic_numbers_from_q",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
   authorNotes: [

@@ -1,4 +1,4 @@
-Evaluating the dimensionless diffusivity ratio and simplicial kinetic invariants of [the equatorial polar kinetic and simplicial Hodge theorem](#thm:equatorial-polar-kinetic-and-simplicial-hodge) at the proton-calibrated substrate parameter $q_0 = 1.10997858275\dots$ ($m_e$, $m_{\mathfrak{p}}/m_e$ [@codata2022], and $m_{\pi^\pm}$ [@pdg2024]) yields three quantitative comparisons:
+Evaluating the dimensionless diffusivity ratio and simplicial kinetic invariants of [the equatorial polar kinetic and simplicial Hodge theorem](#thm:equatorial-polar-kinetic-and-simplicial-hodge) at the proton-calibrated aether parameter $q_0 = 1.10997858275\dots$ ($m_e$, $m_{\mathfrak{p}}/m_e$ [@codata2022], and $m_{\pi^\pm}$ [@pdg2024]) yields three quantitative comparisons:
 
 1. *Equatorial polar diffusivity lock and kinetic symmetry cube ratio.* The ratio of the Stokes-transport diffusivity $(q_0 + q_0^{-1})(\ln q_0)^2 / 2$ to the Jackson-step kinetic factor $q_0(1 - q_0^{-1})^2$ evaluates to
    $$

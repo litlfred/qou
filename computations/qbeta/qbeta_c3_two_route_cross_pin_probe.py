@@ -149,7 +149,10 @@ def main() -> int:
     ]
     # Consumed sibling reference (cited, NOT recomputed): #3826's exact-integer
     # 3d-index engine reports the substrate tetrahedron index I_Δ(0,0)(e^{-t}).
-    consumed_3826_I_Delta_0_0 = mp.mpf("0.192278982353")
+    import json as _json_c3
+    from pathlib import Path as _Path_c3
+    _tet_wit = _json_c3.loads((_Path_c3(__file__).resolve().parents[1] / "probes" / "qbeta-g3-tetrahedron-index-exact.witness.json").read_text(encoding="utf-8"))
+    consumed_3826_I_Delta_0_0 = mp.mpf(str(_tet_wit["data"]["substrate"]["I_delta_00"]))
 
     # The ONLY fit-free datum computable here with in-repo infra is the LOCAL
     # scale-invariant quasi-period readout qpRatio (proved solution-independent

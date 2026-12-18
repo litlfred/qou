@@ -1,25 +1,25 @@
 {
   "engine": "python3/mpmath + pyhecke_native(rust)",
-  "engineVersion": "50dps",
+  "engineVersion": "85dps",
   "computation": "option-e-a4-full-reconciliation",
   "scriptFile": "option_e_a4_full_reconciliation.py",
-  "description": "Full A=4 (\u2074He/S\u2081\u2082) Option-E binding: B=m_e\u00b7|\u03a3_\u03bb y\u00b7\u03c7\u00b7sgn\u00b7M_\u03bb|, M_\u03bb\u2208{f^\u03bb, KL-Betti B_\u03bb}. \u03c7 77/77 (chi_q_via_gp), B_\u03bb via kl_betti_sum_rust cheapest-cell-first under a wall budget; f^\u03bb fallback for uncomputed deep cells. Tests #2839's single-scalar 'closure' against the full signed sum.",
+  "description": "Full A=4 (⁴He/S₁₂) Option-E binding: B=m_e·|Σ_λ y·χ·sgn·M_λ|, M_λ∈{f^λ, KL-Betti B_λ}. χ 77/77 (chi_q_via_gp), B_λ via kl_betti_sum_rust cheapest-cell-first under a wall budget; f^λ fallback for uncomputed deep cells. Tests #2839's single-scalar 'closure' against the full signed sum.",
   "data": {
     "nucleus": "4He (H_12/S_12)",
-    "sum_f_lambda": "-1.611882595747172821977486496073394827200505200356535542960081312228487",
-    "B_he4_f_lambda_MeV": "0.8236703150622787685645817702971495619255320276200778763362909671058354",
-    "B_he4_f_err_pct": -97.0890580209132,
-    "sum_betti_partial": "-1.611882595747172821977486496073394827200505200356535542960081312228487",
-    "B_he4_betti_partial_MeV": "0.8236703150622787685645817702971495619255320276200778763362909671058354",
-    "B_he4_betti_err_pct": -97.0890580209132,
+    "sum_f_lambda": "-1.61188254443310124868292575682948969636989769722483120220847",
+    "B_he4_f_lambda_MeV": "0.823670288840842038979503806259043336093184425384536069340901",
+    "B_he4_f_err_pct": "-97.0890581135826597967202782068143301847806028906234898061941",
+    "sum_betti_partial": "-1.61188254443310124868292575682948969636989769722483120220847",
+    "B_he4_betti_partial_MeV": "0.823670288840842038979503806259043336093184425384536069340901",
+    "B_he4_betti_err_pct": "-97.0890581135826597967202782068143301847806028906234898061941",
     "betti_shapes_computed": 2,
-    "betti_weight_coverage_pct": 5.149868965152767,
+    "betti_weight_coverage_pct": "5.14986880787693004292296365429008766716388081243494557409540",
     "B_lambda_computed": {
       "12": 1,
       "11,1": 11
     },
-    "AME_he4_MeV": "28.2956623999999999999999999999999999999999999999999915823563342238137",
-    "factor_needed_close": 34.35314091398393
+    "AME_he4_MeV": "28.2956624",
+    "factor_needed_close": "34.3531420076117083744646696110280940610809077646095026206936"
   },
   "assertions": [
     {
@@ -28,10 +28,10 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "cad06b03d9c0",
-  "scriptCommitSha": "70ae502091a8812b80e72e2a7b49aac0fc2b4e7a",
-  "commitSha": "cbbd5df960e97f7f96b46b0bfbfabe8281bfb8c5",
-  "computedAt": "2026-09-06T13:17:54.221427+00:00",
+  "scriptHash": "2c6982f092e0",
+  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "computedAt": "2026-12-16T03:39:22.650584+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

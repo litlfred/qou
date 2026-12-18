@@ -12,6 +12,13 @@
   ],
   "label": "prose:chapter-overview",
   "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-fixed-point",
+    "papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger"
+  ],
+  "cites": [
+    "references/codata2022"
+  ],
   "text": "chapter-overview.md",
   "provenance": "authored"
 }

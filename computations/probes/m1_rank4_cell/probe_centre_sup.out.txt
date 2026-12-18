@@ -1,0 +1,19 @@
+E0 = [4.227483356 +/- 3.71e-10] MeV; blocks r = 0..6 (J = (12-2r)/2)
+[over] total network B = [15.77159107 +/- 4.29e-10] MeV (PR 13472: 15.77)
+  J=6.0: free weight 0 (block absent under P_(2,1)); bonded [+/- 5.66e-599]
+  J=5.0: free weight 0 (block absent under P_(2,1)); bonded [+/- 4.46e-302]
+  J=4.0: free weight 0 (block absent under P_(2,1)); bonded [+/- 7.20e-182]
+  J=3.0: free weight 0 (block absent under P_(2,1)); bonded [+/- 1.13e-62]
+  J=2.0: pi=[+/- 2.90e-57] nu=[0.31926258 +/- 4.55e-9] pi/nu=[+/- 9.08e-57]  shift -E0 ln = nan MeV
+  J=1.0: pi=[-0.029430594 +/- 2.19e-10] nu=[0.55842493 +/- 4.13e-9] pi/nu=[-0.052702866 +/- 4.63e-10]  shift -E0 ln = n/a (pi/nu <= 0)
+  J=0.0: pi=[1.0294306 +/- 6.23e-9] nu=[0.12231249 +/- 4.21e-10] pi/nu=[8.4163980 +/- 9.04e-9]  shift -E0 ln = [-9.0053087 +/- 2.47e-8] MeV
+  some pi_J/nu_J <= 0: cone reading is not a log on those blocks (stated, not used)
+[under] total network B = [15.77159107 +/- 4.29e-10] MeV (PR 13472: 15.77)
+  J=6.0: free weight 0 (block absent under P_(2,1)); bonded [+/- 5.66e-599]
+  J=5.0: free weight 0 (block absent under P_(2,1)); bonded [+/- 1.27e-301]
+  J=4.0: free weight 0 (block absent under P_(2,1)); bonded [+/- 2.34e-181]
+  J=3.0: free weight 0 (block absent under P_(2,1)); bonded [+/- 5.65e-62]
+  J=2.0: pi=[+/- 6.36e-57] nu=[0.31926258 +/- 4.55e-9] pi/nu=[+/- 1.99e-56]  shift -E0 ln = n/a (pi/nu <= 0)
+  J=1.0: pi=[-0.029430594 +/- 2.19e-10] nu=[0.55842493 +/- 4.13e-9] pi/nu=[-0.052702866 +/- 4.63e-10]  shift -E0 ln = n/a (pi/nu <= 0)
+  J=0.0: pi=[1.0294306 +/- 6.23e-9] nu=[0.12231249 +/- 4.21e-10] pi/nu=[8.4163980 +/- 9.04e-9]  shift -E0 ln = [-9.0053087 +/- 2.47e-8] MeV
+  some pi_J/nu_J <= 0: cone reading is not a log on those blocks (stated, not used)

@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring, $M$ an $R$-module, $d$ an $R$-linear endomorphism of $M$ with $d^2 = 0$, $\pi_V$ any $R$-linear endomorphism of $M$, and $q \in R^\times$. The :refterm[$q$-deformed exterior derivative]{#categorical-q-ext-deriv} $d_q = q^{-1} d + (1 - q^{-1})\,\pi_V d$ satisfies, for every $\alpha \in M$,
+Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$), let $M$ be an $R$-module, let $d$ be an $R$-linear endomorphism of $M$ with $d^2 = 0$, and let $\pi_V$ be any $R$-linear endomorphism of $M$. The :refterm[$q$-deformed exterior derivative]{#categorical-q-ext-deriv} $d_q = q^{-1} d + (1 - q^{-1})\,\pi_V d$ satisfies, for every $\alpha \in M$,
 
 $$
   d_q^2\alpha = (1 - q^{-1})\bigl(q^{-1}\, d\beta + (1 - q^{-1})\, \pi_V d\beta\bigr), \qquad \beta = \pi_V d\alpha .

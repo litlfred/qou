@@ -16,7 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
-    "papers/quantum-observable-universe/blocks/rem-vol-as-motivic-period"
+    "papers/quantum-observable-universe/blocks/rem-vol-as-motivic-period",
+    "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve",
+    "papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element",
+    "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture"
   ],
   "cites": [
     "references/garoufalidis2013",

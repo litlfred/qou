@@ -35,7 +35,7 @@ number:
   weights are positive and `μ_G > 1`, **at least one** channel is unbound
   (`some_channel_unbound_of_bare_unbound`).
 
-Both are linear algebra over a generic ring / ordered field (§7c); `ℝ` enters only where
+Both are linear algebra over a generic commutative ring / ordered commutative ring (§7c); `ℝ` enters only where
 `Real.log` does. Nothing here asserts a value of any trace.
 
 ## What the probe measured (recorded for context; not used by any proof)
@@ -88,27 +88,32 @@ end Linear
 
 section Ratios
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- **The C1 sum rule.** Dividing `trace_splits` by the free trace: the `T = 1` and `T = 0`
-ratios of composition C1 sum to the bare γγ ratio `μ_G = tr(W·G)/tr(W)`. -/
+ratios of composition C1 sum to the bare γγ ratio `μ_G = tr(W·G)/tr(W)`. Over a commutative
+ring, division by `tr(W)` is multiplication by `Ring.inverse tr(W)` (`= tr(W)⁻¹` over a field). -/
 theorem channel_ratio_sum (tPlus tMinus tG tW : F) (hsplit : tPlus + tMinus = tG) :
-    tPlus / tW + tMinus / tW = tG / tW := by
-  rw [← add_div, hsplit]
+    tPlus * Ring.inverse tW + tMinus * Ring.inverse tW = tG * Ring.inverse tW := by
+  rw [← add_mul, hsplit]
 
 /-- **The C4/C5 average.** With channel weights `w_T = tr(W·P_T)/tr(W)` and relative ratios
-`μ_Tʳᵉˡ = tr(W·G·P_T)/tr(W·P_T)`, the bare ratio is their weighted sum. -/
+`μ_Tʳᵉˡ = tr(W·G·P_T)/tr(W·P_T)`, the bare ratio is their weighted sum. The channel traces
+`tr(W·P_T)` are units (over a field: nonzero). -/
 theorem relative_channel_average (tPlus tMinus tWPlus tWMinus tW : F)
-    (hWp : tWPlus ≠ 0) (hWm : tWMinus ≠ 0) :
-    (tWPlus / tW) * (tPlus / tWPlus) + (tWMinus / tW) * (tMinus / tWMinus)
-      = (tPlus + tMinus) / tW := by
-  field_simp
+    (hWp : IsUnit tWPlus) (hWm : IsUnit tWMinus) :
+    (tWPlus * Ring.inverse tW) * (tPlus * Ring.inverse tWPlus)
+        + (tWMinus * Ring.inverse tW) * (tMinus * Ring.inverse tWMinus)
+      = (tPlus + tMinus) * Ring.inverse tW := by
+  have ep := Ring.mul_inverse_cancel _ hWp
+  have em := Ring.mul_inverse_cancel _ hWm
+  linear_combination tPlus * Ring.inverse tW * ep + tMinus * Ring.inverse tW * em
 
 end Ratios
 
 section Order
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- In a sum rule `μ₊ + μ₋ = μ_G`, the `T = 1` channel is unbound and the `T = 0` channel
 has positive ratio only if `μ₋ < μ_G − 1`. -/

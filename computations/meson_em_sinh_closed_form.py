@@ -409,7 +409,10 @@ def main():
                     computed=1 if abs(miss_ppm) < 1 else 0,
                     expected=1, tolerance=0,
                     source="full m_K²/m_π² closure < 1 ppm with closed form")
-    print(f"  Witness: {w.save()}")
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    print(f"  Witness: {w.save(_Q0_STAMP)}")
 
 
 if __name__ == "__main__":

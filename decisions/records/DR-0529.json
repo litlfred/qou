@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0529",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "A length counts each crossing as one step of holonomy q, whatever its sign (unsigned rule); the Coulomb cell stays c = q₀²",
+  "decides": "A length counts each crossing as one step of holonomy q, whatever its sign (unsigned rule); the Coulomb cell stays c = q₀²",
+  "statement": "A length counts each crossing as one step of holonomy q, whatever its sign (unsigned rule); the Coulomb cell stays c = q₀².",
+  "topics": [
+    "nuclear",
+    "q0",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Signed, c = 1",
+      "chosen": false
+    },
+    {
+      "label": "Leave it open",
+      "chosen": false
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L137",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L137",
+      "quote": "1 … Unsigned, keep c = q₀² … Signed, c = 1 … Leave it open"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11013",
+      "url": "https://github.com/litlfred/qou/pull/11013"
+    },
+    {
+      "kind": "file",
+      "ref": "thread 'Derive light-nuclei binding differences'; PR #11013; `docs/audits/2026-12-03-coulomb-cell-radius-routes.md` §5"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 137"
+    }
+  ],
+  "summary": "A length counts each crossing as one step of holonomy q, whatever its sign (unsigned rule); the Coulomb cell stays c = q₀²",
+  "createdAt": "2026-12-03",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L137",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11013",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

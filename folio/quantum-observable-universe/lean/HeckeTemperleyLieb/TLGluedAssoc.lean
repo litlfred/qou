@@ -29,7 +29,7 @@ open QOU.HeckeTemperleyLieb.TLZigzag QOU.HeckeTemperleyLieb.TLGluedTensor
 
 section Words
 
-variable {K : Type*} [Field K] {δ : K}
+variable {K : Type*} [CommRing K] {δ : K}
 
 theorem slideU_base (a m : ℕ) (y : TLFin K δ m) : slideU δ a m y a = tens δ (1 : TLFin K δ a) y := by
   rw [slideU_self, pl_zero_self]
@@ -37,46 +37,52 @@ theorem slideU_base (a m : ℕ) (y : TLFin K δ m) : slideU δ a m y a = tens δ
 theorem slideV_base (a m : ℕ) (y : TLFin K δ m) : slideV δ a m y a = tens δ (1 : TLFin K δ a) y := by
   rw [slideV_self, pl_zero_self]
 
-theorem P_two (a : ℕ) : P δ a (a + 1 + 1) = δ⁻¹ • gen δ (a + 1 + 1) (a + 1) := by
+theorem P_two (a : ℕ) : P δ a (a + 1 + 1) = Ring.inverse δ • gen δ (a + 1 + 1) (a + 1) := by
   rw [P_succ_succ δ (by omega), P_self, capEmb, map_one, map_one, one_mul, gen_of_lt (by omega)]
   rfl
 
 theorem pl_zero_one_cap {N L : ℕ} (h : 0 + (L + 1 + 1) ≤ N) :
-    pl δ 0 (L + 1 + 1) h (capEmb δ L 1) = δ⁻¹ • gen δ N (L + 1) := by
+    pl δ 0 (L + 1 + 1) h (capEmb δ L 1) = Ring.inverse δ • gen δ N (L + 1) := by
   rw [pl_capEmb, map_one, one_mul, Nat.zero_add]
 
-theorem slideU_one (hδ : δ ≠ 0) (a b : ℕ) :
-    slideU δ a b (1 : TLFin K δ b) (a + 2) = δ⁻¹ • zig δ (a + 2 + b + 1) (a + 1) (b + 2) := by
+/-- `δ⁻¹ δ⁻¹ δ = δ⁻¹` for the ring inverse, with no hypothesis on `δ`. -/
+theorem inverse_mul_inverse_mul_self (δ : K) : Ring.inverse δ * Ring.inverse δ * δ = Ring.inverse δ := by
+  by_cases h : IsUnit δ
+  · rw [mul_assoc, Ring.inverse_mul_cancel δ h, mul_one]
+  · rw [Ring.inverse_non_unit δ h, zero_mul, zero_mul]
+
+theorem slideU_one (hδ : IsUnit δ) (a b : ℕ) :
+    slideU δ a b (1 : TLFin K δ b) (a + 2) = Ring.inverse δ • zig δ (a + 2 + b + 1) (a + 1) (b + 2) := by
   rw [slideU_step _ le_rfl, slideU_base, tens_one, pl_zero_one_cap, mul_smul_comm, smul_smul,
     show a + b + 1 + 1 = (a + 1) + (b + 1) by omega, show b + 2 = (b + 1) + 1 from rfl,
     zig_mul_gen (by omega), smul_smul]
   congr 1
-  field_simp
+  linear_combination (Ring.inverse δ) * (Ring.inverse_mul_cancel δ hδ)
 
-theorem slideV_one (hδ : δ ≠ 0) (a b : ℕ) :
-    slideV δ a b (1 : TLFin K δ b) (a + 2) = δ⁻¹ • zag δ (a + 2 + b + 1) (a + 1) (b + 2) := by
+theorem slideV_one (hδ : IsUnit δ) (a b : ℕ) :
+    slideV δ a b (1 : TLFin K δ b) (a + 2) = Ring.inverse δ • zag δ (a + 2 + b + 1) (a + 1) (b + 2) := by
   rw [slideV_step _ le_rfl, slideV_base, tens_one, pl_zero_one_cap, smul_mul_assoc, smul_smul,
     show a + b + 1 + 1 = (a + 1) + (b + 1) by omega, show b + 2 = (b + 1) + 1 from rfl,
     gen_mul_zag (by omega), smul_smul]
   congr 1
-  field_simp
+  linear_combination (Ring.inverse δ) * (Ring.inverse_mul_cancel δ hδ)
 
 theorem tens_P_two_one (a m : ℕ) :
-    tens δ (P δ a (a + 1 + 1)) (1 : TLFin K δ m) = δ⁻¹ • gen δ (a + 1 + 1 + m + 1) (a + 1) := by
+    tens δ (P δ a (a + 1 + 1)) (1 : TLFin K δ m) = Ring.inverse δ • gen δ (a + 1 + 1 + m + 1) (a + 1) := by
   rw [TLQuotientBraiding.tens_eq_pl, map_one, mul_one, P_two, map_smul, pl_gen _ (by omega),
     Nat.zero_add]
 
 theorem tens_one_P_two (a b : ℕ) :
     tens δ (1 : TLFin K δ a) (P δ b (b + 1 + 1)) =
-      δ⁻¹ • gen δ (a + (b + 1 + 1) + 1) (a + 1 + (b + 1)) := by
+      Ring.inverse δ • gen δ (a + (b + 1 + 1) + 1) (a + 1 + (b + 1)) := by
   rw [TLQuotientBraiding.tens_eq_pl, map_one, one_mul, P_two, map_smul, pl_gen _ (by omega)]
 
-theorem slideU_one' (hδ : δ ≠ 0) {a b n : ℕ} (hn : n = a + 2) :
-    slideU δ a b (1 : TLFin K δ b) n = δ⁻¹ • zig δ (n + b + 1) (a + 1) (b + 2) := by
+theorem slideU_one' (hδ : IsUnit δ) {a b n : ℕ} (hn : n = a + 2) :
+    slideU δ a b (1 : TLFin K δ b) n = Ring.inverse δ • zig δ (n + b + 1) (a + 1) (b + 2) := by
   subst hn; exact slideU_one hδ a b
 
-theorem slideV_one' (hδ : δ ≠ 0) {a b n : ℕ} (hn : n = a + 2) :
-    slideV δ a b (1 : TLFin K δ b) n = δ⁻¹ • zag δ (n + b + 1) (a + 1) (b + 2) := by
+theorem slideV_one' (hδ : IsUnit δ) {a b n : ℕ} (hn : n = a + 2) :
+    slideV δ a b (1 : TLFin K δ b) n = Ring.inverse δ • zag δ (n + b + 1) (a + 1) (b + 2) := by
   subst hn; exact slideV_one hδ a b
 
 theorem recast_zig {N N' : ℕ} (h : N = N') (p k : ℕ) : recast δ h (zig δ N p k) = zig δ N' p k := by
@@ -95,11 +101,11 @@ theorem tens_one_left {n m : ℕ} (y : TLFin K δ m) :
 
 /-- A cup followed by its slide past `m + 1` strands. -/
 theorem cup_mul_zig (a m : ℕ) :
-    tens δ (P δ a (a + 1 + 1)) (1 : TLFin K δ m) * (δ⁻¹ • zig δ (a + 1 + 1 + m + 1) (a + 1) (m + 2)) =
-      δ⁻¹ • zig δ (a + 1 + 1 + m + 1) (a + 1) (m + 2) := by
+    tens δ (P δ a (a + 1 + 1)) (1 : TLFin K δ m) * (Ring.inverse δ • zig δ (a + 1 + 1 + m + 1) (a + 1) (m + 2)) =
+      Ring.inverse δ • zig δ (a + 1 + 1 + m + 1) (a + 1) (m + 2) := by
   rw [tens_P_two_one, smul_mul_smul_comm, gen_mul_zig (by omega), smul_smul]
   congr 1
-  field_simp
+  exact inverse_mul_inverse_mul_self δ
 
 theorem zig_congr {n p p' k k' : ℕ} (hp : p = p') (hk : k = k') : zig δ n p k = zig δ n p' k' := by
   subst hp hk; rfl
@@ -109,16 +115,16 @@ theorem zag_congr {n p p' k k' : ℕ} (hp : p = p') (hk : k = k') : zag δ n p k
 
 /-- A cap after its slide past `m + 1` strands. -/
 theorem zag_mul_cap (a m : ℕ) :
-    (δ⁻¹ • zag δ (a + 1 + 1 + m + 1) (a + 1) (m + 2)) * tens δ (P δ a (a + 1 + 1)) (1 : TLFin K δ m) =
-      δ⁻¹ • zag δ (a + 1 + 1 + m + 1) (a + 1) (m + 2) := by
+    (Ring.inverse δ • zag δ (a + 1 + 1 + m + 1) (a + 1) (m + 2)) * tens δ (P δ a (a + 1 + 1)) (1 : TLFin K δ m) =
+      Ring.inverse δ • zag δ (a + 1 + 1 + m + 1) (a + 1) (m + 2) := by
   rw [tens_P_two_one, smul_mul_smul_comm, zag_mul_gen (by omega), smul_smul]
   congr 1
-  field_simp
+  exact inverse_mul_inverse_mul_self δ
 
 /-- **Two cup slides in a row are one slide**, past both blocks. -/
 theorem zig_zig_slide {N : ℕ} (p b c : ℕ) (hN : p + b + c + 3 < N + 1) :
-    (δ⁻¹ • zig δ N p (b + 2)) * (δ⁻¹ • zig δ N (p + b + 1) (c + 2)) =
-      δ⁻¹ • zig δ N p (b + c + 1 + 2) := by
+    (Ring.inverse δ • zig δ N p (b + 2)) * (Ring.inverse δ • zig δ N (p + b + 1) (c + 2)) =
+      Ring.inverse δ • zig δ N p (b + c + 1 + 2) := by
   rw [show zig δ N (p + b + 1) (c + 2) = gen δ N (p + (b + 1)) * zig δ N (p + (b + 2)) (c + 1) by
       rw [show c + 2 = 1 + (c + 1) by omega, zig_add, zig_one]
       exact congrArg₂ _ (congrArg _ (by omega)) (zig_congr (by omega) rfl),
@@ -126,12 +132,12 @@ theorem zig_zig_slide {N : ℕ} (p b c : ℕ) (hN : p + b + c + 3 < N + 1) :
     zig_mul_gen (by omega), smul_mul_assoc, smul_smul, ← zig_add,
     show b + 1 + 1 + (c + 1) = b + c + 1 + 2 by omega]
   congr 1
-  field_simp
+  exact inverse_mul_inverse_mul_self δ
 
 /-- **Two cap slides in a row are one slide.** -/
 theorem zag_zag_slide {N : ℕ} (p b c : ℕ) (hN : p + b + c + 3 < N + 1) :
-    (δ⁻¹ • zag δ N (p + b + 1) (c + 2)) * (δ⁻¹ • zag δ N p (b + 2)) =
-      δ⁻¹ • zag δ N p (b + c + 1 + 2) := by
+    (Ring.inverse δ • zag δ N (p + b + 1) (c + 2)) * (Ring.inverse δ • zag δ N p (b + 2)) =
+      Ring.inverse δ • zag δ N p (b + c + 1 + 2) := by
   rw [show zag δ N (p + b + 1) (c + 2) = zag δ N (p + (b + 2)) (c + 1) * gen δ N (p + (b + 1)) by
       rw [show c + 2 = 1 + (c + 1) by omega, zag_add, zag_one]
       exact congrArg₂ _ (zag_congr (by omega) rfl) (congrArg _ (by omega)),
@@ -139,7 +145,7 @@ theorem zag_zag_slide {N : ℕ} (p b c : ℕ) (hN : p + b + c + 3 < N + 1) :
     gen_mul_zag (by omega), mul_smul_comm, smul_smul, ← zag_add,
     show b + 1 + 1 + (c + 1) = b + c + 1 + 2 by omega]
   congr 1
-  field_simp
+  exact inverse_mul_inverse_mul_self δ
 
 end Words
 
@@ -147,7 +153,7 @@ end Words
 
 section LevelGen
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε) (hε : δ * ε = 1)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε) (hε : δ * ε = 1)
 
 theorem PQ_self (a : ℕ) : PQ T a a = 1 := by
   rw [PQ, P_self, RingCon.coe_one]
@@ -163,20 +169,20 @@ include hε in
 /-- The level tensor of a morphism one level above its source with an identity. -/
 theorem tensLvl_cup {A c n : ℕ} (hn : n = A + 2) (x : TLFin K δ n) :
     tensLvl T A c n c (x : Q T n) (1 : Q T c) =
-      ((tens δ x (1 : TLFin K δ c) * (δ⁻¹ • zig δ (n + c + 1) (A + 1) (c + 2)) : TLFin K δ _) :
+      ((tens δ x (1 : TLFin K δ c) * (Ring.inverse δ • zig δ (n + c + 1) (A + 1) (c + 2)) : TLFin K δ _) :
         Q T (n + c + 1)) := by
   unfold tensLvl sUQ sVQ
-  rw [P_self, slideV_base, tens_one, slideU_one' (left_ne_zero_of_mul_eq_one hε) hn,
+  rw [P_self, slideV_base, tens_one, slideU_one' (isUnit_of_mul_eq_one δ ε hε) hn,
     ← RingCon.coe_one, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, one_mul]
 
 include hε in
 /-- The level tensor of a morphism one level above its target with an identity. -/
 theorem tensLvl_cap {A c n : ℕ} (hn : n = A + 2) (x : TLFin K δ n) :
     tensLvl T n c A c (x : Q T n) (1 : Q T c) =
-      (((δ⁻¹ • zag δ (n + c + 1) (A + 1) (c + 2)) * tens δ x (1 : TLFin K δ c) : TLFin K δ _) :
+      (((Ring.inverse δ • zag δ (n + c + 1) (A + 1) (c + 2)) * tens δ x (1 : TLFin K δ c) : TLFin K δ _) :
         Q T (n + c + 1)) := by
   unfold tensLvl sUQ sVQ
-  rw [P_self, slideU_base, tens_one, slideV_one' (left_ne_zero_of_mul_eq_one hε) hn,
+  rw [P_self, slideU_base, tens_one, slideV_one' (isUnit_of_mul_eq_one δ ε hε) hn,
     ← RingCon.coe_one, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, mul_one]
 
 include hε in
@@ -212,15 +218,15 @@ theorem assoc_cup_second (a b c : ℕ) :
       (tensQ T (1 : Q T a) (PQ T b (b + 1 + 1))) (1 : Q T c)) =
       tensQ T (1 : Q T a) (tensLvl T b c (b + 1 + 1) c (PQ T b (b + 1 + 1)) (1 : Q T c)) := by
   have hx : tens δ (tens δ (1 : TLFin K δ a) (P δ b (b + 1 + 1))) (1 : TLFin K δ c) =
-      δ⁻¹ • gen δ (a + (b + 1 + 1) + 1 + c + 1) (a + 1 + (b + 1)) := by
+      Ring.inverse δ • gen δ (a + (b + 1 + 1) + 1 + c + 1) (a + 1 + (b + 1)) := by
     rw [tens_one_P_two, tens_one_right, map_smul, pl_gen _ (by omega), Nat.zero_add]
   rw [PQ, tensQ_one_coe, tensLvl_cup T hε (A := a + b + 1) (by omega), hx,
     zig_congr (show a + b + 1 + 1 = a + 1 + (b + 1) by omega) (show c + 2 = (c + 1) + 1 from rfl),
     smul_mul_smul_comm, gen_mul_zig (by omega), smul_smul, tensLvl_cup T hε rfl, cup_mul_zig,
     tensQ_one_coe, tens_one_left, map_smul, pl_zig _ (c + 2) (by omega), recastQ_coe, map_smul,
     recast_zig]
-  have hδ : δ ≠ 0 := left_ne_zero_of_mul_eq_one hε
-  rw [show δ⁻¹ * δ⁻¹ * δ = δ⁻¹ by field_simp]
+  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  rw [show Ring.inverse δ * Ring.inverse δ * δ = Ring.inverse δ by linear_combination (Ring.inverse δ) * (Ring.inverse_mul_cancel δ hδ)]
 
 include hε in
 /-- **Associativity on a single cap in the second slot.** -/
@@ -229,15 +235,15 @@ theorem assoc_cap_second (a b c : ℕ) :
       (tensQ T (1 : Q T a) (PQ T b (b + 1 + 1))) (1 : Q T c)) =
       tensQ T (1 : Q T a) (tensLvl T (b + 1 + 1) c b c (PQ T b (b + 1 + 1)) (1 : Q T c)) := by
   have hx : tens δ (tens δ (1 : TLFin K δ a) (P δ b (b + 1 + 1))) (1 : TLFin K δ c) =
-      δ⁻¹ • gen δ (a + (b + 1 + 1) + 1 + c + 1) (a + 1 + (b + 1)) := by
+      Ring.inverse δ • gen δ (a + (b + 1 + 1) + 1 + c + 1) (a + 1 + (b + 1)) := by
     rw [tens_one_P_two, tens_one_right, map_smul, pl_gen _ (by omega), Nat.zero_add]
   rw [PQ, tensQ_one_coe, tensLvl_cap T hε (A := a + b + 1) (by omega), hx,
     zag_congr (show a + b + 1 + 1 = a + 1 + (b + 1) by omega) (show c + 2 = (c + 1) + 1 from rfl),
     smul_mul_smul_comm, zag_mul_gen (by omega), smul_smul, tensLvl_cap T hε rfl, zag_mul_cap,
     tensQ_one_coe, tens_one_left, map_smul, pl_zag _ (c + 2) (by omega), recastQ_coe, map_smul,
     recast_zag]
-  have hδ : δ ≠ 0 := left_ne_zero_of_mul_eq_one hε
-  rw [show δ⁻¹ * δ⁻¹ * δ = δ⁻¹ by field_simp]
+  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  rw [show Ring.inverse δ * Ring.inverse δ * δ = Ring.inverse δ by linear_combination (Ring.inverse δ) * (Ring.inverse_mul_cancel δ hδ)]
 
 theorem one_mem_HomSp (c : ℕ) : (1 : Q T c) ∈ HomSp T c c c := by
   rw [mem_Hom, PQ_self, one_mul, one_mul]
@@ -273,7 +279,7 @@ end LevelGen
 
 section Glued
 
-variable {K : Type*} [Field K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
+variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
 
 variable (T hε) in
 /-- **The glued morphism of a level element.** -/

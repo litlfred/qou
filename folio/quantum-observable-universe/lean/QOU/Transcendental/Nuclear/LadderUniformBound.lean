@@ -8,40 +8,13 @@ import QOU.Core.LadderUniformBound
 The algebraic part of this module lives in `QOU.Core.LadderUniformBound` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `ladder_lt_of_sum_bound` (kept with it, because their statements or proofs are analytic or use it: `prod_one_add_mul_le_one`, `sum_bound_of_ladder_ge`, `ladder_lt_of_sum_bound_exp`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `ladder_lt_of_sum_bound` (kept with it, because their statements or proofs are analytic or use it: `sum_bound_of_ladder_ge`, `ladder_lt_of_sum_bound_exp`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 ladder_lt_of_sum_bound
 -/
 set_option autoImplicit false
 
 namespace QOU.QBeta.LadderUniformBound
-
-/-- **Weierstrass product bound, division-free form.**  A finite product
-`∏(1 + xᵢ)` whose terms have total absolute weight `S < 1` satisfies
-`∏(1 + xᵢ) · (1 - S) ≤ 1`.  No sign hypothesis on the `xᵢ`, and no division
-anywhere — the `1/(1-S)` reading is the immediate consequence and is stated in
-the docstring of `ladder_lt_of_sum_bound` rather than in a type. -/
-theorem prod_one_add_mul_le_one (l : List ℝ) (h : (l.map abs).sum < 1) :
-    (l.map (fun x => 1 + x)).prod * (1 - (l.map abs).sum) ≤ 1 := by
-  induction l with
-  | nil => simp
-  | cons a t ih =>
-      have hsplit : ((a :: t).map abs).sum = |a| + (t.map abs).sum := by simp
-      rw [hsplit] at h ⊢
-      have ht0 := sum_abs_nonneg t
-      have haa := abs_nonneg a
-      have htsum : (t.map abs).sum < 1 := by linarith
-      have hIH := ih htsum
-      have hPt := prod_one_add_pos t htsum
-      have hupper : (1 + a) ≤ 1 + |a| := by
-        have := le_abs_self a; linarith
-      have h1a : 0 < 1 + a := by
-        have := neg_abs_le a; linarith
-      have hrest : (0:ℝ) ≤ 1 - (|a| + (t.map abs).sum) := by linarith
-      simp only [List.map_cons, List.prod_cons]
-      nlinarith [mul_nonneg (le_of_lt hPt) hrest, sq_nonneg |a|,
-        mul_nonneg haa ht0, mul_nonneg (le_of_lt hPt) (mul_nonneg haa ht0),
-        mul_nonneg (le_of_lt hPt) (sq_nonneg |a|)]
 
 /-- **The sign-independent ladder exclusion.**  With the cosine cap and a
 uniform bound `S` on the total absolute rung weight, the ladder is strictly

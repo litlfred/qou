@@ -1,0 +1,23 @@
+{
+ "$schema": "folio-reference/v1",
+ "id": "gautheron1996",
+ "type": "article-journal",
+ "title": "Some remarks concerning Nambu mechanics",
+ "author": [
+  {
+   "family": "Gautheron",
+   "given": "Philippe"
+  }
+ ],
+ "container-title": "Letters in Mathematical Physics",
+ "volume": "37",
+ "page": "103-116",
+ "issued": {
+  "date-parts": [
+   [
+    1996
+   ]
+  ]
+ },
+ "note": "Added 2026-12-15 for the corrected Lemma 3.6 of fothleitner2003 (decomposability of Nambu-Poisson tensors of order at least 3). Bibliographic data from the publisher's listing; review status stays unreviewed until a human validates it."
+}

@@ -1,6 +1,6 @@
 Two balls glued across a shared facet pair a state $x$ on one side with its star $x^\dagger$ on the other, where the star reverses a word and keeps each generator, $(\sigma_{i_1}\cdots\sigma_{i_k})^\dagger = \sigma_{i_k}\cdots\sigma_{i_1}$. The paired states, and the cone they span, are fixed by four facts.
 
-**Paired states are positive in every block.** For real $q > 0$ and every word $w$, $\chi(w\,w^\dagger) > 0$ on the four-strand weight-one module and $\mathrm{tr}_D(W W^\dagger) \geq 0$ on the three-channel photon block. In each seminormal block $\rho_\lambda$ with a positive diagonal symmetrizer $G_\lambda$ ($G_\lambda \rho_\lambda(\sigma_k) = \rho_\lambda(\sigma_k)^{\mathsf T} G_\lambda$), the star is $X^\dagger = G_\lambda^{-1} X^{\mathsf T} G_\lambda$ and
+**Paired states are positive in every block.** For real $q > 0$ and every word $w$, $\chi(w\,w^\dagger) > 0$ on the four-strand weight-one module and $\mathrm{tr}_M(W W^\dagger) \geq 0$ on the three-channel photon block. In each seminormal block $\rho_\lambda$ with a positive diagonal symmetrizer $G_\lambda$ ($G_\lambda \rho_\lambda(\sigma_k) = \rho_\lambda(\sigma_k)^{\mathsf T} G_\lambda$), the star is $X^\dagger = G_\lambda^{-1} X^{\mathsf T} G_\lambda$ and
 $$
   \chi_\lambda(x\,x^\dagger) = \sum_{i,j} \frac{g_i}{g_j}\, \rho_\lambda(x)_{ij}^2 \;>\; 0 \qquad (\rho_\lambda(x) \neq 0),
 $$
