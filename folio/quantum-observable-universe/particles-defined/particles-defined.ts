@@ -1,7 +1,7 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter: The Particles, Defined. Opens Volume II, Elements.
+ * Chapter: Particles. Opens Volume II, Elements.
  *
  * Owner ruling 2026-12-18 (17:31Z): "Vol II section begins with section that
  * is essentially definitions... photon, hadron, electron, neutron, etc...";
@@ -11,7 +11,7 @@ import { chapter, section } from "../../schema/builders";
  * reader with only a passing acquaintance with the Standard Model.
  */
 export default chapter({
-  title: "The Particles, Defined",
+  title: "Particles",
   label: "chap:particles-defined",
   sections: [
     section({
@@ -30,6 +30,11 @@ export default chapter({
       blocks: ["pd-photon-guide", "photon"],
     }),
     section({
+      title: "Pilot waves",
+      label: "sec:particles-defined-pilot-waves",
+      blocks: ["pilot-wave-scope"],
+    }),
+    section({
       title: "Leptons",
       label: "sec:particles-defined-leptons",
       blocks: [
@@ -37,12 +42,14 @@ export default chapter({
         "lepton",
         "pd-electron-guide",
         "electron-knot",
+        "positron-knot",
         "pd-muon-tau-guide",
         "muon",
         "tau-lepton",
         "pd-neutrino-guide",
         "neutrino-knot",
         "antineutrino-knot",
+        "beta-decay-skein",
       ],
     }),
     section({
