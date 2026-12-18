@@ -110,3 +110,30 @@ indistinguishable and the 12 stays a fitted input.
 `computations/probes/proton_twelve_arithmetic_index/check_humbert.py` recomputes Vol(O₃) by Humbert's formula and the
 ratios above with mpmath at 40 digits. It checks a classical identity; it does not test the mass law and uses no
 measured value.
+
+## 7. The three readings against def:mass-identity and qou-kpja (owner tap 14:43:51Z, "Compare all three readings first")
+
+Inputs, not redone: `2026-12-07-proton-identity-second-functional` (pole orders; vacua V_E, V_J, V_K forced by each
+double-pole mechanism, all refuted; Option B statement), `2026-12-07-proton-identity-vs-ruled-tower`, the Dec 11 pole-two
+note (any ℚ-linear normalisation of the pole term gives r·Vol(4₁)). Lean now on PR #15470: the index is 12
+(`relIndex_riley_bianchi`), M_{V³} has 12 regular tetrahedra (`gluing3_holds`). Analysis only; no probe, no number moves.
+
+**A structural test with no measured value: the muon.** def:mass-identity gives the muon the same volume class with no
+constant, m_μ/m_e = Vol(4₁)/ħ_q² (c_μ = 0). A mechanism that subtracts c·m_e from the proton must subtract nothing from the
+muon. This tests each reading by the model's own definitions, not by data.
+
+| reading | mechanism it needs | muon test | other notes |
+|---|---|---|---|
+| R1, cover sheets (12 = [PSL(2,ℤ[ω]) : Γ(4₁)]) | per-sheet vacuum: m_p = Σ over the 12 sheets of (2F_Bor·m_e·u/ħ² − m_e), u = Vol(O₃) | **fails**: the muon lives on the same 12-sheeted cover (m_μ = 12·m_e·u/ħ²), so a per-sheet vacuum would give it −12 m_e as well | the 12 is a property of 4₁, not of the proton word, so it cannot tell hadron from lepton |
+| R2, tetrahedra of M_{β_Bor} = closure(V³) ∪ braid axis | per-tetrahedron vacuum on the word's mapping torus: m_p = Σ over the 12 tetrahedra of (E_tet − m_e), E_tet = v₃F_Bor·m_e/(3ħ²) | **passes**: the muon's object is the knot 4₁ (no braid axis, no mapping torus), so there is nothing to subtract | the only reading that separates hadron from lepton, through the braid axis. It is consistent with the a = 2 named reading (volume factor = Vol(M_V)), so the law becomes m_p = Σ_letters Σ_tet (v₃F_Bor/(3ħ²) − 1)·m_e. Open: a reason for a vacuum m_e per ideal tetrahedron |
+| R3, 2F_Bor(1) | the V_E electron vacuum frozen at q = 1: m_p = 2F_Bor(q)·m_μ − 2F_Bor(1)·m_e | **unclear**: the muon has no Borromean factor (F = 1 would give it −2 m_e unless the muon is exempt as the CAL-2 pin) | equivalent to "the number of electrons subtracted is the classical (q → 1) number of muon units", since m_p/m_μ → 2F_Bor(1) = 12 for any c. Freezing at q = 1 is the step that is not supplied: V_E at q gives 8.94, refuted |
+
+**Chern–Simons (the "Im part").** CS = 0 to 10⁻¹⁵ on 4₁, m203, M_{V²}, M_{V³} and the Borromean complement (SnapPy 3.3.2),
+so the imaginary part of the complex volume carries nothing here.
+
+**Verdict.** No reading is derived. R1 fails the muon test as a mechanism, although the index stays a true fact about Vol(4₁).
+R2 is the only reading whose mechanism tells the proton from the muon. Its missing piece is a single rule: one electron
+vacuum per ideal tetrahedron of a hadron's mapping torus. R3 needs a reason to evaluate the dressing classically.
+qou-kpja's Option B (second functional, 12 Selected) stays the honest statement until one of these rules is adopted.
+Adopting a rule is a model choice for the owner. A rule can become evidence only through a hadron word w ≠ V³, fixed in
+advance, where R2 predicts c_w = Vol(M_w)/v₃.
