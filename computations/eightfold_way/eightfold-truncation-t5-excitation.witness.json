@@ -1,0 +1,232 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:31:27.977718+00:00",
+  "commitSha": "7a557b1f3287eff31778feb83b672bee95dde22f",
+  "assertions": [
+    {
+      "name": "qou_ny41_sm_gauge_carrier_anomaly_factorisation_and_single_fibre_su2_refutation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GaugeTruncationNoFreeParamAndExcitationGsWords.sm_truncation_carrier_nonvacuous_refutable_and_satisfiable"
+    },
+    {
+      "name": "qou_s16e_closed_cal123_dag_rigidity_and_a_omega_cramer_nullspace_95dps",
+      "computed": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "GaugeTruncationNoFreeParamAndExcitationGsWords.theta_channel_two_anchors_three_unknowns_underdetermined"
+    },
+    {
+      "name": "qou_xc7g_hopf_stabilised_strictly_coxeter_reduced_vs_same_strand_nonreduced",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GaugeTruncationNoFreeParamAndExcitationGsWords.hopf_stabilised_strictly_reduced_vs_sameStrand_nonreduced"
+    },
+    {
+      "name": "qou_xc7g_general_n_writhe_index_character_and_non_balmer_affine_annihilator_95dps",
+      "computed": "5.992545734006013858759487249739106009491229873656554644911558980941290594142719551343e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "GaugeTruncationNoFreeParamAndExcitationGsWords.affine_sequence_cannot_match_balmer_inv_sq"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 36,
+  "computation": "eightfold-truncation-t5-excitation",
+  "scriptFile": "eightfold_truncation_t5_excitation_probe.py",
+  "scriptHash": "52ec4f895863",
+  "scriptCommitSha": "7a557b1f3287eff31778feb83b672bee95dde22f",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_truncation_t5_excitation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_truncation_t5_excitation_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 SM gauge-containment carrier & chiral anomaly factorisation (qou-ny41), T5 closed calibration-DAG rigidity & facade provenance guard (qou-s16e), and general-n Hecke writhe character, Hopf +1 Bruhat stabilisation vs non-reduced sigma^(2k+3), & scope-(a) non-Balmer theorem (qou-xc7g).",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-truncation-t5-excitation.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "beans_addressed": [
+      "qou-ny41",
+      "qou-s16e",
+      "qou-xc7g"
+    ],
+    "epic": "qou-8lxd",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/GaugeTruncationNoFreeParamAndExcitationGsWords.lean",
+    "audit_report": "docs/audits/2026-12-16-eightfold-truncation-t5-excitation.md",
+    "anti_fit_declaration": {
+      "policy": "NO FITTING, EXCEPT CAL-1/2/3",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_q_patch_note": "q(x) > 1 varies locally across spacetime patches; q_0 = q_at(95) is evaluated strictly as our local proton-pinned ambient patch benchmark."
+    },
+    "substrate_benchmark_q0": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0_step_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "d0_loop_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "z_convD_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482"
+    },
+    "section1_sm_gauge_carrier_qou_ny41": {
+      "selected": "none",
+      "single_fibre_su2_rank1_dim3_refuted": true,
+      "admissible_tong_global_quotients_Gamma_in_Z6": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "chiral_anomaly_cubic_factorisation": "18 * y_Q * (2 * y_Q - y_u) * (4 * y_Q + y_u)",
+      "sm_6x_hypercharges": {
+        "yQ": 1,
+        "yu": -4,
+        "yd": 2,
+        "yL": -3,
+        "ye": 6
+      }
+    },
+    "section2_t5_closed_dag_and_provenance_qou_s16e": {
+      "admissible_calibrations": [
+        "CAL-1",
+        "CAL-2",
+        "CAL-3"
+      ],
+      "dag_rigidity_residual_85dps": "0.0",
+      "theta_channel_a_omega_cramer_nullspace_residual_85dps": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+      "facade_zero_literal_warning": "0 literals in a pure lookup facade (qou_mass.api.predict) does not prove calibration; soundness requires recordedProducerHash == liveHash of a closed CalibratedExprDAG."
+    },
+    "section3_hecke_writhe_char_and_gs_excitation_qou_xc7g": {
+      "selected": "none",
+      "owner_2026_11_21_ruling": "Ground electron is sigma_0 sigma_1 sigma_0 (Hopf closure); strand-adding stabilisation keeps every excited state strictly Coxeter-reduced (+1 Bruhat length per strand).",
+      "hopf_base_trM_convD_at_q0_85dps": "0.6911664783584445261477195309790462066142411186780995347696930553188189330789845369877",
+      "neg_ln_z_convD_per_curl_step_85dps": "0.4898993842551348514065501674946219482304339678606170672812232656923510405436124492590",
+      "max_chi_nf_minus_q0_pow_writhe_residual_85dps": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "non_balmer_affine_annihilator_residual_85dps": "5.992545734006013858759487249739106009491229873656554644911558980941290594142719551343e-95",
+      "stabilisation_vs_same_strand_table": [
+        {
+          "k_curls": 0,
+          "strands": 3,
+          "hopf_word_length": 3,
+          "hopf_bruhat_inversions": 3,
+          "hopf_is_coxeter_reduced": true,
+          "hopf_permutation": [
+            2,
+            1,
+            0
+          ],
+          "hopf_trM_convD_at_q0_85dps": "0.6911664783584445261477195309790462066142411186780995347696930553188189330789845369877",
+          "same_strand_odd_length": 3,
+          "same_strand_bruhat_inversions": 1,
+          "same_strand_is_coxeter_reduced": false
+        },
+        {
+          "k_curls": 1,
+          "strands": 4,
+          "hopf_word_length": 4,
+          "hopf_bruhat_inversions": 4,
+          "hopf_is_coxeter_reduced": true,
+          "hopf_permutation": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "hopf_trM_convD_at_q0_85dps": "0.4234694329668702312462147257181926316931641616139126100976214998077327505567159761137",
+          "same_strand_odd_length": 5,
+          "same_strand_bruhat_inversions": 1,
+          "same_strand_is_coxeter_reduced": false
+        },
+        {
+          "k_curls": 2,
+          "strands": 5,
+          "hopf_word_length": 5,
+          "hopf_bruhat_inversions": 5,
+          "hopf_is_coxeter_reduced": true,
+          "hopf_permutation": [
+            2,
+            1,
+            3,
+            4,
+            0
+          ],
+          "hopf_trM_convD_at_q0_85dps": "0.2594546556759983650586154217145751329298601751577615939585093850040114682137005363998",
+          "same_strand_odd_length": 7,
+          "same_strand_bruhat_inversions": 1,
+          "same_strand_is_coxeter_reduced": false
+        },
+        {
+          "k_curls": 3,
+          "strands": 6,
+          "hopf_word_length": 6,
+          "hopf_bruhat_inversions": 6,
+          "hopf_is_coxeter_reduced": true,
+          "hopf_permutation": [
+            2,
+            1,
+            3,
+            4,
+            5,
+            0
+          ],
+          "hopf_trM_convD_at_q0_85dps": "0.1589647637146394377242669800736901918796566201225859060023489325153213916906183459034",
+          "same_strand_odd_length": 9,
+          "same_strand_bruhat_inversions": 1,
+          "same_strand_is_coxeter_reduced": false
+        },
+        {
+          "k_curls": 4,
+          "strands": 7,
+          "hopf_word_length": 7,
+          "hopf_bruhat_inversions": 7,
+          "hopf_is_coxeter_reduced": true,
+          "hopf_permutation": [
+            2,
+            1,
+            3,
+            4,
+            5,
+            6,
+            0
+          ],
+          "hopf_trM_convD_at_q0_85dps": "0.09739580905577407937440119444233662877040945175978488899796405143666863185493806516094",
+          "same_strand_odd_length": 11,
+          "same_strand_bruhat_inversions": 1,
+          "same_strand_is_coxeter_reduced": false
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

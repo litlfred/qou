@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:q-oper-hecke",
+  proofs: ["prf:q-oper-hecke-sketch"],
   lean: { ref: "qou:HeckeTemperleyLieb.q_oper_hecke", validation: "not_checked" },
   title: "$q$-Opers are $q$-Hecke eigensheaves",
   uses: [

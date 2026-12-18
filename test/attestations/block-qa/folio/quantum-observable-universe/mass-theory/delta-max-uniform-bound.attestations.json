@@ -20,6 +20,78 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "3dd70a9ce9e8",
+          "ts": "1ff8e029e877",
+          "lean": "65d5542ae62f",
+          "lean_statement": "830492dd08ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:05:55.900Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New delta_max_uniform_bound: on a finite-dim inner product space W over R or C, for operators xFree n, xAtom n with op-norm <= normRho for n>=1, |Tr xFree n - Tr xAtom n| <= 2 * dim W * normRho for every n>=1 (via |Tr x| <= dim W * ||x||). The old ref was a structure field carrying a different (conjectural) bound."
+      },
+      {
+        "field_hash": {
+          "md": "3dd70a9ce9e8",
+          "ts": "fbbc8cbec517",
+          "lean": "30bbd0247646",
+          "lean_statement": "ca8f7e59795f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:15:39.357Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "QOU.Transcendental...DeltaMaxUniformBound.delta_max_uniform_bound: on a finite-dim inner product space over R or C, |Tr x_free n - Tr x_atom n| <= 2 d_q normRho for all n >= 1 given the per-level operator-norm hypothesis (trace <= dim * op-norm via an orthonormal basis inline); moved behind the transcendental boundary, statement unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "f7a1a69328f0",
+          "ts": "fbbc8cbec517",
+          "lean": "30bbd0247646",
+          "lean_statement": "ca8f7e59795f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:19.526Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "09a03c8d2b13",
+          "ts": "fbbc8cbec517"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:agreement-rereview-14284 at 2026-12-14T17:04:19.526Z (md hash f7a1a69328f0) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:agreement-rereview-14284",
+          "reviewed_at": "2026-12-14T17:04:19.526Z",
+          "md": "f7a1a69328f0"
+        }
       }
     ],
     "proof-statement-integrity": [

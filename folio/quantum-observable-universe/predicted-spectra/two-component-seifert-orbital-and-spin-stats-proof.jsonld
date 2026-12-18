@@ -23,6 +23,7 @@
     "references/kassel1995"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.electron_hopf_and_excited_shells_fermionic",
+  "leanVerified": true,
   "text": "two-component-seifert-orbital-and-spin-stats-proof.md",
   "provenance": "authored"
 }

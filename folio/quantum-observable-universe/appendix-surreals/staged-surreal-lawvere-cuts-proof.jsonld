@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-staged-surreal-lawvere-cuts"
   ],
+  "leanVerified": true,
   "text": "staged-surreal-lawvere-cuts-proof.md",
   "provenance": "authored"
 }

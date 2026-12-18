@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a0b9ef4b7617",
+          "ts": "f6400b4fedc8",
+          "lean": "ddedc08dffae",
+          "lean_statement": "11e9e98a2e2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w1-info-theory-spine",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:15:33.817Z",
+        "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
+        "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "a0b9ef4b7617",
+          "ts": "f6400b4fedc8",
+          "lean": "ddedc08dffae",
+          "lean_statement": "11e9e98a2e2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w1-info-theory-spine",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:20:05.889Z",
+        "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
+        "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      }
+    ]
+  },
+  "updated_at": "2026-12-16T13:20:05.889Z"
+}

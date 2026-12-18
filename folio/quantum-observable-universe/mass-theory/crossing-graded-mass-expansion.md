@@ -1,4 +1,4 @@
-## Crossing-graded mass expansion
+**Crossing-graded mass expansion**
 
 *Let $\mathcal{K}$ be an atomic braid of $c$ crossings. Fix the universal shape parameter $z_q$ from the Descartes elliptic curve and define the depth scalar $\xi(q) = D(z_q)/\hbar_q^2$. The categorical mass endomorphism admits the crossing-graded expansion:*
 
@@ -11,7 +11,7 @@ $$
 
 *The coefficient $\mathfrak{m}^{(n)}_{\mathrm{GB}}$ sums the Gröbner-Shirshov masses over all configurations where exactly $n$ crossings carry volume (lifted) and the remainder are flat.*
 
-## Locality corollary
+**Locality corollary**
 
 If lifted-crossing contributions factorize independently—the locality hypothesis—the graded sum collapses exponentially:
 

@@ -81,7 +81,7 @@ def galois_L(coeffs):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     gates = []
 
     # ---- G1: the closed form is NOT general --------------------------------
@@ -151,13 +151,15 @@ def main() -> int:
     # ---- G4: target unmoved -------------------------------------------------
     A = re(sum(polylog(2, z) for z in
                polyroots([1, -2, 3, -1], maxsteps=900, extraprec=3500)))
+    _r70 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "qbeta-5two-route70-sum-rule-proved.witness.json").read_text(encoding="utf-8"))
+    _A_ref = mpf(str(_r70["gates"][1]["A_recorded_in_corpus"]))
     gates.append({
         "gate": "G4",
         "claim": "the target is unmoved. A = sum Li2(y_j) still has no proof; G1 is a negative, "
                  "G2 is two unexplained values, G3 is a fourth failure. This gate exists so none "
                  "of it can be read as progress toward the theorem",
         "A": nstr(A, 30),
-        "pass": bool(fabs(A - mpf("0.9717306814686482591277741699")) < mpf(10) ** -25),
+        "pass": bool(fabs(A - _A_ref) < mpf(10) ** -25),
     })
 
     out = {
@@ -182,11 +184,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    _atomic_write_json(dest, out)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:72]}")
     print(f"\nwitness -> {dest}")

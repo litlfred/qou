@@ -12,7 +12,7 @@
   ],
   "label": "conj:gibbs-vertex-state",
   "kind": "conjecture",
-  "title": "The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs",
+  "title": "The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs (conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation"
   ],

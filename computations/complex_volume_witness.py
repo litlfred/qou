@@ -30,7 +30,8 @@ Run:  python3 -u computations/complex_volume_witness.py 2>&1 | tee /tmp/cv.log
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — substrate/ subdir bridge
-from _precision import set_compute_dps, fmt  # noqa: E402 — raise dps before any mpmath value
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402 — raise dps before any mpmath value
 import sys
 
 import mpmath as mp
@@ -38,7 +39,7 @@ import mpmath as mp
 # `set_compute_dps()` must run BEFORE any module-level mpf is built: `mp.mpf`
 # rounds to the current `mp.dps` at construction, and `_E0` below is built at
 # module scope.
-set_compute_dps()
+set_compute_dps(85)
 
 from witness_base import WitnessBuilder  # noqa: E402
 from binding_canonical import binding_canonical  # noqa: E402
@@ -58,10 +59,11 @@ from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDA
 _E0 = mp.mpf(str(_ME)) / (mp.mpf(Q0) * (mp.mpf(Q0) - 1))
 
 # bound states to package (Re channel needs the bound-knot trace → A small)
-ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
 
+_AME_SIG = {"2H": 8, "3H": 8, "3He": 9, "4He": 9}
 # AME binding ground truth (MeV) for the Re cross-check
-B_AME = {"2H": mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)), "3H": mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)), "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)), "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION))}
+B_AME = {"2H": mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)), "3H": mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)), "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)), "4He": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9))}
 
 
 # The header block that stood here said this producer's numbers were
@@ -81,7 +83,7 @@ def complex_volume(Z: int, N: int):
     linear-defect form E₀·(tr_free−tr_atom) (binding_canonical, Q_β-scaled)
     is retained as `re_linear_MeV` for comparison — it under-predicts 5–40×
     and is NOT used for the polar quantities."""
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=85, max_rows=2)
     # bar-involution conjugate trace: tr̆_M = tr_M(q₀⁻¹). The principled
     # mass-modulus is the BAR-NORM ‖tr_M‖² = tr_M(q₀)·tr_M(q₀⁻¹) (bar-even,
     # the cosh / binding channel), NOT the usual |tr_M(q₀)|² = tr_M(q₀)².
@@ -114,7 +116,7 @@ def complex_volume(Z: int, N: int):
     mass_mod_bar = None
     try:
         q_inv = mp.mpf(1) / mp.mpf(Q0)
-        ta_i, _, _, _ = tr_m_atom_zn(Z, N, q=q_inv, dps=50)
+        ta_i, _, _, _ = tr_m_atom_zn(Z, N, q=q_inv, dps=85, max_rows=2)
         bar_prod = ta * ta_i
         mass_mod_bar = mp.sqrt(bar_prod) if bar_prod > 0 else None
     except Exception:
@@ -208,8 +210,8 @@ def main() -> int:
     )
     w.set_content_block("conj:binding-qbeta-complex-volume")
     w.add_parameter("q_0", fmt(mp.mpf(Q0)))
-    w.add_parameter("m_e_MeV", fmt(mp.mpf(str(_ME))))
-    w.add_parameter("Q_beta_codata_MeV", fmt(qbeta_codata))
+    w.add_parameter("m_e_MeV", fmt_datum(_ME, 11))
+    w.add_parameter("Q_beta_codata_MeV", fmt_datum(qbeta_codata, 11))
     w.add_data("im_qbeta_pred_MeV", fmt(im_pred))
     w.add_data("im_qbeta_rel_err", fmt(im_err))
     w.add_data("fibre_caveat", "Im(q_0)=0; complex structure is fibre-level (pre-tau)")
@@ -226,7 +228,7 @@ def main() -> int:
     # the single-frakV descent asserted — it is the open conjecture.
     w.add_assertion(
         "im_qbeta_matches_codata",
-        computed=fmt(im_pred), expected=fmt(qbeta_codata),
+        computed=fmt(im_pred), expected=fmt_datum(qbeta_codata, 11),
         tolerance=fmt(mp.mpf("0.002") * qbeta_codata), unit="MeV",
         source="CODATA neutron beta-decay Q-value")
     im_spread = max(abs(r[3]["im_qbeta_MeV"] - im_pred) for r in rows)
@@ -262,7 +264,7 @@ def main() -> int:
             "im_qbeta_MeV": _f(cv["im_qbeta_MeV"]),
             "modulus_MeV": _f(cv["modulus_MeV"]),
             "arg_rad": _f(cv["arg_rad"]),
-            "B_AME_MeV": _f(b_ame),
+            "B_AME_MeV": fmt_datum(b_ame, _AME_SIG[name]),
             "re_rel_err": _f(re_err),
             "tr_M_atom_q0": _f(cv["tr_M_atom"]),
             "tr_M_atom_q0_inv": _f(cv["tr_M_atom_qinv"]),

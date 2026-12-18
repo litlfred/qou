@@ -1,6 +1,6 @@
 The Breit--Wheeler polarisation selection rule ([the Breit–Wheeler polarisation vertex](#rem:breit-wheeler-vertex)) is a model statement: in the model, only distinct generators ($\sigma_0 \neq \sigma_1$) contribute to pair production. What follows compares its implications against experimental data.
 
-## Model consequences
+**Model consequences**
 
 For two photons with polarisation mixing parameters $\phi_1,\phi_2\in[0,1]$, the Hecke normal form yields the same-mode amplitude $S = \phi_1\phi_2 + (1-\phi_1)(1-\phi_2)$ and the pair-production amplitude $C_+ + C_- = 1 - S$. The pair-production threshold energy scale is
 
@@ -22,7 +22,7 @@ Evaluate the limits:
 
 For unpolarised beams, the cross-section averages over $\phi_1,\phi_2$ and develops a $\cos(2\phi)$ azimuthal modulation in the $e^-e^+$ opening-angle distribution. The amplitude is proportional to $\langle C_+ - C_- \rangle = \langle \phi_1 - \phi_2 \rangle^2$.
 
-## Comparison with observation
+**Comparison with observation**
 
 Ultra-peripheral heavy-ion collisions provide colliding quasi-real photons that are linearly polarised transverse to the beam axis. STAR \cite{star2021bw} reports a fourth-order azimuthal modulation $\cos 4\Delta\phi = (16.8 \pm 2.5)\%$ of $e^-e^+$ pairs in Au+Au collisions at $\sqrt{s_{NN}} = 200\,\mathrm{GeV}$, where $\Delta\phi$ is the angle between the pair transverse momentum and that of one lepton. Lowest-order QED predicts $16.5\%$. ATLAS \cite{atlas2021bw} reports the azimuthal anisotropy of $e^-e^+$ pairs in Pb+Pb collisions at $\sqrt{s_{NN}} = 5.02\,\mathrm{TeV}$.
 

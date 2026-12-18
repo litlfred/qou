@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum universe]{#quantum-universe} whose spectral surface is the two-torus $\Sigma_1$ of genus $g = 1$. Its Euler characteristic is
+Let $(\mathbf{C}, A)$ be a :refterm[quantum universe]{#quantum-universe} whose spectral surface is the two-torus $\Sigma_1$ of genus $g = 1$. Its Euler characteristic is
 
 $$
   \chi(A) = 2 - 2g = 0.

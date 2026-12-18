@@ -1,15 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1113",
-  "status": "raised",
+  "status": "closed",
   "kind": "named-choice",
   "milestone": "qou-nt00",
-  "title": "N51: The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons, $2g_{9/2}$–$1i_{11/2}$) above ²⁰⁸Pb…",
+  "title": "N51: Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the…",
   "decides": "Can named choice N51 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N51: The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons, $2g_{9/2}$–$1i_{11/2}$) above ²⁰⁸Pb, read at the chamber point $(\\omega, C, D) = (400, 26, 10)$; the point $(400, 27, 10)$ lies in the same chamber (framing spin–orbit shell) and is not used. This point has $D/\\omega = \\tfrac{1}{40}$, not N50. It moves no compared median; the α half-life spread moves from $1.003$ to $0.991$ dex.",
+  "statement": "N51: Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the chamber point $(\\omega, C, D) = (400, 26, 10)$. The point $(400, 27, 10)$ lies in the same chamber (framing spin–orbit shell) and moves no compared median (the α half-life spread goes from $1.003$ to $0.991$ dex), so the choice between the two is a selected constant of the production arm, not a derivation, listed here and no longer counted as a choice.",
   "topics": [
     "named-choices",
-    "production-nuclear-arm"
+    "retired"
   ],
   "participants": [
     {
@@ -28,8 +28,12 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L18",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L18"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L58",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L58"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
     }
   ],
   "history": [
@@ -43,28 +47,28 @@
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 13,
+    "order": 53,
     "groupCell": "",
-    "group": "Production nuclear arm (selected constants)",
+    "group": "Retired",
     "idCell": ":defterm[N51]{#named-choice-n51}",
-    "statementCell": "The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons, $2g_{9/2}$–$1i_{11/2}$) above ²⁰⁸Pb, read at the chamber point $(\\omega, C, D) = (400, 26, 10)$; the point $(400, 27, 10)$ lies in the same chamber ([framing spin–orbit shell](#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb)) and is not used. This point has $D/\\omega = \\tfrac{1}{40}$, not :refterm[N50]{#named-choice-n50}. It moves no compared median; the α half-life spread moves from $1.003$ to $0.991$ dex.",
-    "restsOnCell": ":refterm[N50]{#named-choice-n50}",
+    "statementCell": "Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the chamber point $(\\omega, C, D) = (400, 26, 10)$. The point $(400, 27, 10)$ lies in the same chamber ([framing spin–orbit shell](#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb)) and moves no compared median (the α half-life spread goes from $1.003$ to $0.991$ dex), so the choice between the two is a selected constant of the production arm, not a derivation, listed here and no longer counted as a choice.",
+    "restsOnCell": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
     "ids": [
       "N51"
     ],
-    "counted": true,
-    "epic": "qou-nt14",
-    "blockedBy": [
-      "qou-nq50"
-    ]
+    "counted": false,
+    "epic": "qou-nt00"
   },
-  "context": "Rests on or refers to N50.",
+  "outcome": "relabelled",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N43, N47.",
   "workItem": "qou-nq51",
-  "summary": "N51: The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons, $2g_{9/2}$–$1i_{11/2}$) above ²⁰⁸Pb…",
+  "summary": "N51: Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L18",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L58",
   "tags": {
     "roles": [
       "adjudicator",

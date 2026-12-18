@@ -1,0 +1,92 @@
+{
+ "B_H1_torsion": [],
+ "B_betti": [
+  1,
+  8,
+  1
+ ],
+ "B_cells_V_E_F": [
+  30,
+  60,
+  24
+ ],
+ "B_d1_d2_zero": true,
+ "H1_character_by_class": {
+  "(1, 1, 1, 1, 1)": 8,
+  "(2, 1, 1, 1)": -4,
+  "(2, 2, 1)": 0,
+  "(3, 1, 1)": 2,
+  "(3, 2)": 2,
+  "(4, 1)": 0,
+  "(5,)": -2
+ },
+ "H1_dim_from_trace": 8,
+ "H1_rank": 8,
+ "T12": {
+  "A5_stable_quotient_dims_of_H1": [
+   0,
+   4,
+   8
+  ],
+  "V4_is_irreducible": true,
+  "mult_V4_in_H1_restricted_A5": "2"
+ },
+ "T2": {
+  "1": {
+   "coinvariants_free_rank": 0,
+   "coinvariants_torsion": [],
+   "twisted_norm_kills_H1": true
+  },
+  "sgn": {
+   "coinvariants_free_rank": 0,
+   "coinvariants_torsion": [
+    5
+   ],
+   "twisted_norm_kills_H1": true
+  }
+ },
+ "T3": {
+  "A4_standard": {
+   "coboundary_dim": 1,
+   "cocycle_space_dim": 1,
+   "rank_character": "0",
+   "rank_frobenius": 0
+  },
+  "A4_x_sgn": {
+   "coboundary_dim": 1,
+   "cocycle_space_dim": 3,
+   "rank_character": "2",
+   "rank_frobenius": 2
+  },
+  "Z5_permutation": {
+   "coboundary_dim": 1,
+   "cocycle_space_dim": 1,
+   "rank_character": "0",
+   "rank_frobenius": 0
+  },
+  "Z5_signed_perm": {
+   "coboundary_dim": 1,
+   "cocycle_space_dim": 3,
+   "rank_character": "2",
+   "rank_frobenius": 2
+  },
+  "Z_sgn": {
+   "coboundary_dim": 0,
+   "cocycle_space_dim": 0,
+   "rank_character": "0",
+   "rank_frobenius": 0
+  },
+  "Z_trivial": {
+   "coboundary_dim": 0,
+   "cocycle_space_dim": 0,
+   "rank_character": "0",
+   "rank_frobenius": 0
+  }
+ },
+ "T3_matches_T2": true,
+ "T8": {
+  "A5_norm_kills_H1": true,
+  "H1_A5_inner_product_with_itself": "4",
+  "trivial_multiplicity_H1_restricted_A5": "0"
+ }
+}

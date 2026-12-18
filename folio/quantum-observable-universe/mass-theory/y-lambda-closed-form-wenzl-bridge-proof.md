@@ -22,7 +22,7 @@ $$
 
 normalised so $\mathrm{tr}_M(1) = \sum_\lambda y_\lambda d_\lambda = 1$.
 
-## Specialisation at $z = q^3/(q^2+1)$
+**Specialisation at $z = q^3/(q^2+1)$**
 
 At the Markov parameter $z = q^3/(q^2+1)$, so $z_{\mathrm{GL}} = qz = Q^2/(1+Q)$
 with $Q = q^2$, and the defining equation

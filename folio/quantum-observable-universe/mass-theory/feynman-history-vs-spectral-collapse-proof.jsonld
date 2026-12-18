@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/lem-feynman-markov-identification"
   ],
   "leanRef": "qou:QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package",
+  "leanVerified": true,
   "text": "feynman-history-vs-spectral-collapse-proof.md",
   "provenance": "authored"
 }

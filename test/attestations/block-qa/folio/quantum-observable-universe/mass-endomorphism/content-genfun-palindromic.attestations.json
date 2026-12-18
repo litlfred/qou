@@ -1,0 +1,300 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/content-genfun-palindromic",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/content-genfun-palindromic"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:56.985Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. no assert-by-denying-the-opposite construction."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.024Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. no setup-then-reframe pivot."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.058Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Two dash pairs, both true parentheticals setting off an apposition ('the content-only face of the binding statistic --- the object obtained by retaining the RSK shape ...'; 'a single structural fact --- partition conjugation ... --- which is proved for every n')."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.091Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. no reflex three-item list; enumerations are substantive."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.124Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. final line is technical/cross-reference, not a quotable closer."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.157Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. no narrating of own emphasis."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.191Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. no block-final restatement of what the text established."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:54:18.913Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy + bar-even rigidity of C_n(q)). Institutional register throughout; no personal register, no gratitude/journey vocabulary."
+      },
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.225Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. institutional register; no personal warmth vocabulary."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.258Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. claims are qualified; no maximum-strength inflation."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T14:57:57.292Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "evidence": "Full read of the proposition (palindromy and bar-even rigidity of C_n(q)); C_4(q) recomputed from hook lengths and contents, and C_4(1) = I(4) = 10 checked. prose parses aloud; noun chains stay within technical necessity."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "83e3ed57a669",
+          "ts": "6ae493241109",
+          "lean": "7594948a8d7c",
+          "lean_statement": "d7066e7e693c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:28.715Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "Lean proves only n=4: content-genfun-palindromic.lean:51-52 `def C4 (q : Rˣ) : R := ↑(q ^ (6 : ℤ)) + 3 * ↑(q ^ (2 : ℤ)) + 2 + …` and :57 `theorem C4_palindromic`; statement .md:3 'For n ≥ 1' and .md:17-20 bar-even claim for all n; .md:39-40 'The Lean sibling here records the fully machine-checked n=4 instance'",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "5e1aaefa4c50",
+          "ts": "a5ce5e6daf47",
+          "lean": "7594948a8d7c",
+          "lean_statement": "d7066e7e693c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:17:16.125Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "Full review 2026-11-21. Statement is for all n >= 1 (md:3-22); lean.ref QOU.Mass.ContentGenfun.C4_palindromic proves only the n = 4 instance (C4 written out explicitly, content-genfun-palindromic.lean:51-57). The md now says the conjugation fact 'is proved for every n' (md:31-34). What exists is the abstract lemma pair QOU/Common/AntiInvolutionPalindrome.lean:42 palindromic_sum_of_antiInvolution and :60 first_moment_zero_of_antiInvolution over an arbitrary Finset with an involution sigma satisfying w(sigma i) = w i and e(sigma i) = -e i as HYPOTHESES. No file instantiates it at partitions of n with sigma = conjugation (grep: only its own file references it), and f^{lambda'} = f^lambda is not proved anywhere in QOU (MathlibExt/ContentSumNStatistic gives contentSum = n(lambda') - n(lambda), which yields the content half only). The O((q-1)^2) bar-even claim and C_n(1) = I(n) are not encoded. So the general-n proposition is unformalised and md:31-34 overstates what is proved; improvement since the last review is the pointer to a real abstract lemma. No ruling conflicts."
+      },
+      {
+        "field_hash": {
+          "md": "b1ef17764a89",
+          "ts": "40fddfcc8ca3",
+          "lean": "dc25b7f17861",
+          "lean_statement": "d7066e7e693c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:59:48.548Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Lean proves only the n=4 instance (C4 palindromic, first moment 0). General n needs f^(lambda')=f^lambda via transpose of standard tableaux, and C_n(1)=I(n) needs RSK; neither is instantiated."
+      },
+      {
+        "field_hash": {
+          "md": "60c215822c2f",
+          "ts": "d38fe948c887",
+          "lean": "c1b0e00a7233",
+          "lean_statement": "1a506918a7d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b4-indep-review-2026-12-14b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:28:21.592Z",
+        "reviewed_sha": "7ff6907b8039a6acfa5c25e354ac213cd2ce86e5",
+        "evidence": "content-genfun-palindromic.lean:48 content_transpose, :104 numSYT_transpose (IsStd :60 = injective + strictly increasing in componentwise cell order = SYT), :160 C_palindromic, :168 first_moment_zero, :213 C_sub_C_one_sq_dvd over any CommRing with q:Rˣ; compiles, axioms propext/choice/Quot.sound only; no hypothesis carries the conclusion. Proof.md steps match Lean (q^m(q^-m-1+m(q-1)) = -X_m + m(q-1)(q^m-1) checked). C_n(1)=I(n) cited, marked in statement and provedIn (Stanley EC2 Cor 7.13.9).",
+        "notes": "Pass. Minor: .ts 2026-11-20 note is stale (says Lean records only n=4); .jsonld leanRef still C4_palindromic (regenerate)."
+      },
+      {
+        "field_hash": {
+          "md": "60c215822c2f",
+          "ts": "c72aa739aa45",
+          "lean": "be0e8623e6af",
+          "lean_statement": "fa6af625db2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:formalize-cited-indep-review-2026-12-14a",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T16:57:20.485Z",
+        "reviewed_sha": "8f52faea2e8650a1197d1ee9483e2136a185ff02",
+        "evidence": "content-genfun-palindromic.lean:76 IsStd (injective, strictly increasing in componentwise order) with numSYT=stdCount mu |mu| faithfully counts SYT; :61 content = sum (j-i); :172 C over SizeN n with q a unit; :999 content_genfun_palindromic bundles C_palindromic, first_moment_zero, C_sub_C_one_sq_dvd, C_one (numInvolutions = #{s : s*s=1}); C_one via recurrence totalSYT_succ_succ (numSYT_branch, card_addRows, up_down_ne, sum_up_numSYT) mirroring proof.md facts 1-3; compiled, standard axioms only",
+        "notes": "Pass: all four claims proved for all n, narrative explains each step; RSK only in Remarks."
+      }
+    ]
+  }
+}

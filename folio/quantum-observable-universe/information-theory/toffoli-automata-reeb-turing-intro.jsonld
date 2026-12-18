@@ -13,7 +13,9 @@
   "label": "prose:toffoli-automata-reeb-turing-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability"
+    "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability",
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
   ],
   "text": "toffoli-automata-reeb-turing-intro.md",
   "provenance": "authored"

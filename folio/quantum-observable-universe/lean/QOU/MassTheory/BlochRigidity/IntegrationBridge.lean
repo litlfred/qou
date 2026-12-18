@@ -1,4 +1,4 @@
-import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -6,7 +6,7 @@ import Mathlib.Tactic.LinearCombination
 
 The `const` axiom of `DolbeaultStructure` ("`d f = 0` on a connected open set makes `f`
 constant") is the dual of an integration statement, in the shape of the QOU axiom of
-non-degenerate integration. This file proves the duality as pure linear algebra over a
+non-degenerate integration. This file proves the duality as pre-fibre algebra over a
 commutative ring.
 
 Data: functions `F` with a constant `one`, compactly supported top forms `Ω`, the pairing
@@ -26,12 +26,26 @@ Then `f` orthogonal to every exact form is the constant `(P f ω₀) • one`
 
 namespace QOU.Archimedean.BlochRigidity
 
-variable {R F Ω₁ Ω : Type*} [CommRing R] [AddCommGroup F] [Module R F]
-  [AddCommGroup Ω₁] [Module R Ω₁] [AddCommGroup Ω] [Module R Ω]
+/-- Pre-fibre `R`-bilinear integration pairing `X → Y → R`, stated without passing through
+the post-transcription `R-Mod` fibre. -/
+structure IntegrationPairing (R X Y : Type*) [CommRing R]
+    [AddCommGroup X] [SMul R X] [AddCommGroup Y] [SMul R Y] where
+  eval : X → Y → R
+  sub_left : ∀ x₁ x₂ y, eval (x₁ - x₂) y = eval x₁ y - eval x₂ y
+  smul_left : ∀ (r : R) x y, eval (r • x) y = r * eval x y
+  sub_right : ∀ x y₁ y₂, eval x (y₁ - y₂) = eval x y₁ - eval x y₂
+  smul_right : ∀ x (r : R) y, eval x (r • y) = r * eval x y
+
+instance {R X Y : Type*} [CommRing R] [AddCommGroup X] [SMul R X] [AddCommGroup Y] [SMul R Y] :
+    CoeFun (IntegrationPairing R X Y) (fun _ => X → Y → R) :=
+  ⟨IntegrationPairing.eval⟩
+
+variable {R F Ω₁ Ω : Type*} [CommRing R] [AddCommGroup F] [SMul R F]
+  [AddCommGroup Ω] [SMul R Ω]
 
 /-- **Bridge lemma.** Non-degenerate integration plus exactness: a function orthogonal to all
 exact top forms is constant. -/
-theorem eq_smul_one_of_integration (P : F →ₗ[R] Ω →ₗ[R] R) (one : F) (dc : Ω₁ →ₗ[R] Ω)
+theorem eq_smul_one_of_integration (P : IntegrationPairing R F Ω) (one : F) (dc : Ω₁ → Ω)
     (hnd : ∀ f : F, (∀ ω, P f ω = 0) → f = 0)
     (hexact : ∀ ω : Ω, P one ω = 0 → ∃ η, dc η = ω)
     {ω₀ : Ω} (hω₀ : P one ω₀ = 1)
@@ -40,17 +54,19 @@ theorem eq_smul_one_of_integration (P : F →ₗ[R] Ω →ₗ[R] R) (one : F) (d
   apply sub_eq_zero.1
   apply hnd
   intro ω
-  obtain ⟨η, hη⟩ := hexact (ω - P one ω • ω₀) (by simp [hω₀])
+  obtain ⟨η, hη⟩ := hexact (ω - P one ω • ω₀) (by
+    rw [P.sub_right, P.smul_right, hω₀, mul_one, sub_self])
   have h := hflat η
-  rw [hη, map_sub, map_smul, smul_eq_mul] at h
-  simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul]
+  rw [hη, P.sub_right, P.smul_right] at h
+  rw [P.sub_left, P.smul_left]
   linear_combination h
 
 /-- **Bridge lemma, with Stokes.** If integration by parts holds,
 `∫ f · dc η = -⟪d f, η⟫`, then `d f = 0` makes `f` constant. -/
-theorem eq_smul_one_of_stokes {Ω₁' : Type*} [AddCommGroup Ω₁'] [Module R Ω₁']
-    (P : F →ₗ[R] Ω →ₗ[R] R) (one : F) (dc : Ω₁ →ₗ[R] Ω)
-    (d : F →ₗ[R] Ω₁') (Q : Ω₁' →ₗ[R] Ω₁ →ₗ[R] R)
+theorem eq_smul_one_of_stokes {Ω₁' : Type*} [Zero Ω₁']
+    (P : IntegrationPairing R F Ω) (one : F) (dc : Ω₁ → Ω)
+    (d : F → Ω₁') (Q : Ω₁' → Ω₁ → R)
+    (hQ0 : ∀ η, Q 0 η = 0)
     (hstokes : ∀ f η, P f (dc η) = -Q (d f) η)
     (hnd : ∀ f : F, (∀ ω, P f ω = 0) → f = 0)
     (hexact : ∀ ω : Ω, P one ω = 0 → ∃ η, dc η = ω)
@@ -58,6 +74,6 @@ theorem eq_smul_one_of_stokes {Ω₁' : Type*} [AddCommGroup Ω₁'] [Module R �
     {f : F} (hdf : d f = 0) :
     f = P f ω₀ • one :=
   eq_smul_one_of_integration P one dc hnd hexact hω₀ fun η => by
-    rw [hstokes, hdf, map_zero, LinearMap.zero_apply, neg_zero]
+    rw [hstokes, hdf, hQ0, neg_zero]
 
 end QOU.Archimedean.BlochRigidity

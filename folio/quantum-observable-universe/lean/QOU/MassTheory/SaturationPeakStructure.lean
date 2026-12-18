@@ -81,8 +81,10 @@ theorem perNucleon_sub (aV aS aC u₁ u₂ : ℝ) (h₁ : u₁ ≠ 0) (h₂ : u�
     perNucleon aV aS aC u₁ - perNucleon aV aS aC u₂
       = (u₂ - u₁) * (aC * (u₁ + u₂) - aS / (u₁ * u₂)) := by
   unfold perNucleon
-  field_simp
-  ring
+  have haS : aS / u₂ - aS / u₁ = (u₁ - u₂) * (aS / (u₁ * u₂)) := by
+    rw [div_sub_div _ _ h₂ h₁, mul_comm u₂ u₁]
+    ring
+  linear_combination haS
 
 /-- **Rising branch.** While the Coulomb cost is small against the surface cost
 (`a_C(u₁+u₂)u₁u₂ < a_S`), the per-nucleon binding INCREASES with mass number. -/

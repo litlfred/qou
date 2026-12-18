@@ -14,7 +14,11 @@
   "kind": "proof",
   "title": "Proof of eigenbasis decomposition for the Feynman amplitude",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition"
+    "papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+  ],
+  "cites": [
+    "references/jimbo1986"
   ],
   "text": "feynman-eigenbasis-decomposition-proof.md",
   "provenance": "authored"

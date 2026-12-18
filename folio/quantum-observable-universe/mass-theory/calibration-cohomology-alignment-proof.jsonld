@@ -5,19 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/rem-calibration-cohomology-alignment-sketch",
+  "@id": "papers/quantum-observable-universe/blocks/prf-calibration-cohomology-alignment-sketch",
   "@type": [
-    "folio-assistant-core:Remark",
+    "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "rem:calibration-cohomology-alignment-sketch",
-  "kind": "remark",
+  "label": "prf:calibration-cohomology-alignment-sketch",
+  "kind": "proof",
   "title": "Alignment of the three calibration inputs with cohomological invariants (sketch)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-calibration-cohomology-alignment",
     "papers/quantum-observable-universe/blocks/prop-meson-scale-independence"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-calibration-cohomology-alignment",
+  "proofSketch": true,
   "text": "calibration-cohomology-alignment-proof.md",
   "provenance": "authored"
 }

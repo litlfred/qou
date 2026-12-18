@@ -30,53 +30,62 @@ namespace QOU.MassTheory.NeutronSectorQTraceConstant
 
 open Matrix QOU.BraidsAndKnots.NucleonWeightSpaceTraces QOU.BraidsAndKnots.NucleonIsospinExclusions
 
-section Field
+section CommRing
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Word by word, the neutron's own-sector quantum trace is `q⁻²` times the proton's. -/
-theorem neutron_constant_ratio (q κ : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Letter) :
-    κ * Tn q w = q⁻¹ ^ 2 * (κ * Tp q w) := by
-  rw [restrictedTrace_ratio q hq.isUnit hq2.isUnit w]
-  field_simp
+theorem neutron_constant_ratio (q : Rˣ) (κ : R) (hq2 : IsUnit ((q : R) ^ 2 + 1))
+    (w : List Letter) :
+    κ * Tn (q : R) w = (↑q⁻¹ : R) ^ 2 * (κ * Tp (q : R) w) := by
+  rw [restrictedTrace_ratio (q : R) q.isUnit hq2 w]
+  linear_combination -(κ * Tn (q : R) w * ((↑q⁻¹ : R) * (q : R) + 1)) * q.inv_mul
 
 /-- Fixing the proton's constant to `12 mₑ` fixes the neutron's to `12 q⁻² mₑ`. -/
-theorem neutron_constant_of_proton (q κ me : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (w : List Letter) (hp : κ * Tp q w = 12 * me) :
-    κ * Tn q w = 12 * q⁻¹ ^ 2 * me := by
-  rw [neutron_constant_ratio q κ hq hq2 w, hp]
+theorem neutron_constant_of_proton (q : Rˣ) (κ me : R) (hq2 : IsUnit ((q : R) ^ 2 + 1))
+    (w : List Letter) (hp : κ * Tp (q : R) w = 12 * me) :
+    κ * Tn (q : R) w = 12 * (↑q⁻¹ : R) ^ 2 * me := by
+  rw [neutron_constant_ratio q κ hq2 w, hp]
   ring
 
 /-- The split: same volume term `v` for both, constants from the own-sector quantum trace. -/
-theorem split_of_sector_qtrace (q κ me v : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (w : List Letter) (hp : κ * Tp q w = 12 * me) :
-    (v - κ * Tn q w) - (v - κ * Tp q w) = 12 * (1 - q⁻¹ ^ 2) * me := by
-  rw [neutron_constant_of_proton q κ me hq hq2 w hp, hp]
+theorem split_of_sector_qtrace (q : Rˣ) (κ me v : R) (hq2 : IsUnit ((q : R) ^ 2 + 1))
+    (w : List Letter) (hp : κ * Tp (q : R) w = 12 * me) :
+    (v - κ * Tn (q : R) w) - (v - κ * Tp (q : R) w) = 12 * (1 - (↑q⁻¹ : R) ^ 2) * me := by
+  rw [neutron_constant_of_proton q κ me hq2 w hp, hp]
   ring
 
 /-- With the bare sector trace (no Cartan weight) the constants agree: no split. -/
-theorem bare_sector_constant_no_split (q κ : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem bare_sector_constant_no_split (q : Rˣ) (κ : R) (hq2 : IsUnit ((q : R) ^ 2 + 1))
     (w : List Letter) :
-    κ * trace (sword q (A₁ q) (A₂ q) w) = κ * trace (sword q (B₁ q) (B₂ q) w) := by
-  rw [trace_sword_eq q hq.isUnit hq2.isUnit w]
+    κ * trace (sword (q : R) (A₁ (q : R)) (A₂ (q : R)) w) =
+      κ * trace (sword (q : R) (B₁ (q : R)) (B₂ (q : R)) w) := by
+  rw [trace_sword_eq (q : R) q.isUnit hq2 w]
 
-end Field
+end CommRing
 
 section Ordered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- For `q > 1` and `mₑ > 0` the neutron is heavier under the own-sector premise. -/
-theorem neutron_heavier_of_sector_qtrace (q κ me v : R) (hq : 1 < q) (hme : 0 < me)
-    (w : List Letter) (hp : κ * Tp q w = 12 * me) :
-    v - κ * Tp q w < v - κ * Tn q w := by
-  have hq0 : q ≠ 0 := (lt_trans zero_lt_one hq).ne'
-  have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hs := split_of_sector_qtrace q κ me v hq0 hq2 w hp
-  have hinv : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hinv0 : 0 < q⁻¹ := inv_pos.mpr (lt_trans zero_lt_one hq)
-  have hsq : q⁻¹ ^ 2 < 1 := by nlinarith
-  have : 0 < 12 * (1 - q⁻¹ ^ 2) * me := by
+theorem neutron_heavier_of_sector_qtrace (q : Rˣ) (κ me v : R) (hq : 1 < (q : R))
+    (hq2 : IsUnit ((q : R) ^ 2 + 1)) (hme : 0 < me)
+    (w : List Letter) (hp : κ * Tp (q : R) w = 12 * me) :
+    v - κ * Tp (q : R) w < v - κ * Tn (q : R) w := by
+  have hqpos : 0 < (q : R) := lt_trans zero_lt_one hq
+  have hmul : (q : R) * (↑q⁻¹ : R) = 1 := q.val_inv
+  have hinv0 : 0 < (↑q⁻¹ : R) := by
+    by_contra hle
+    push_neg at hle
+    have : (q : R) * (↑q⁻¹ : R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
+    linarith
+  have hinv : (↑q⁻¹ : R) < 1 := by
+    have := mul_lt_mul_of_pos_right hq hinv0
+    linarith
+  have hs := split_of_sector_qtrace q κ me v hq2 w hp
+  have hsq : (↑q⁻¹ : R) ^ 2 < 1 := by nlinarith
+  have : 0 < 12 * (1 - (↑q⁻¹ : R) ^ 2) * me := by
     apply mul_pos _ hme
     linarith
   linarith

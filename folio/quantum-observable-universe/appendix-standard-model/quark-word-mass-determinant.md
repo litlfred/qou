@@ -1,4 +1,4 @@
-**Proposition.** *Let $R$ be a commutative ring. For generations $k = 0, \dots, n-1$, let $m_k \in R$ be the mass part of the generation-$k$ quark word, and let $w_+, w_- \in R$ be the parts of the weights $T_3 = \pm\tfrac12$. Put $M_u = \mathrm{diag}(m_k w_+)$ and $M_d = \mathrm{diag}(m_k w_-)$.*
+*Let $R$ be a commutative ring. For generations $k = 0, \dots, n-1$, let $m_k \in R$ be the mass part of the generation-$k$ quark word, and let $w_+, w_- \in R$ be the parts of the weights $T_3 = \pm\tfrac12$. Put $M_u = \mathrm{diag}(m_k w_+)$ and $M_d = \mathrm{diag}(m_k w_-)$.*
 
 1. *$\det M_u \cdot \det M_d = \bigl(\prod_k m_k\bigr)^2 (w_+ w_-)^n$.*
 2. *For the Cartan weights $K = q^{\pm 1}$, $w_+ w_- = 1$, so $\det M_u \cdot \det M_d = \bigl(\prod_k m_k\bigr)^2$ is a perfect square in $R$.*

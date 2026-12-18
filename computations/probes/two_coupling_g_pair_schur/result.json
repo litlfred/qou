@@ -1,0 +1,43 @@
+{
+ "label": "comparison only; scope (a); nothing wired",
+ "bands_A": [
+  28,
+  65,
+  120,
+  200
+ ],
+ "weighted": {
+  "mean_C_eff": [
+   "1.5463436",
+   "1.5180336",
+   "1.5084889",
+   "1.5017029"
+  ],
+  "inv_mean_R": [
+   "1.5404191",
+   "1.5142687",
+   "1.5057153",
+   "1.4984551"
+  ],
+  "spread_g_over_Ceff": "2.57135",
+  "spread_g_over_inv_mean_R": "2.57565"
+ },
+ "unweighted_control": {
+  "mean_C_eff": [
+   "3.6775156",
+   "4.3059007",
+   "4.6335507",
+   "4.8255285"
+  ],
+  "inv_mean_R": [
+   "3.5555556",
+   "4.15625",
+   "4.4705882",
+   "4.6281407"
+  ],
+  "spread_g_over_Ceff": "3.47434",
+  "spread_g_over_inv_mean_R": "3.44653"
+ },
+ "control_1_over_Aminus1_spread": "2.83805",
+ "pass_bar_1.3": false
+}

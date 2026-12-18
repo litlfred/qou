@@ -54,6 +54,7 @@ from pathlib import Path
 import sys as _sys, pathlib as _pl  # noqa: E402
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp  # noqa: E402
 
 _COMP = Path(__file__).resolve().parent.parent
@@ -92,7 +93,7 @@ LARGE_A_ATOM = {
     "5Li": "chi-lithium-5-h15-at-q0-50dps-matrix-m.witness.json",
     "6Li": "chi-lithium-6-h18-at-q0-50dps-matrix-m.witness.json",
 }
-LARGE_A_ZN = {"5Li": (3, 2), "6Li": (3, 3)}
+LARGE_A_ZN = {_lab: _nuclide(_lab).zn for _lab in ("5Li", "6Li")}
 B_AME["5Li"] = mp.mpf(str(AME_B_LI5_MEV_VALIDATION))
 B_AME["6Li"] = mp.mpf(str(AME_B_LI6_MEV_VALIDATION))
 

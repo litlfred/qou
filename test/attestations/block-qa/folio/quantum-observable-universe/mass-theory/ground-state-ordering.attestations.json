@@ -234,6 +234,61 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d3e7471aa4cc",
+          "ts": "37363ff67cb1",
+          "lean": "824d9c87fb32",
+          "lean_statement": "89d5ab8e6eae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:06:52.994Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New Backing theorem computes the readouts from the 2x2 transfer-matrix chain T(d)=[[h+d,1],[1,d]] (not from hand-entered eigen products) and proves: ordering 5 1 = n p n n n; Phi(pnnnn) < Phi(npnnn) at z=q^3/(q^2+1), 1<q<=6/5; the general window clause (in exp-Phi form); equality at q=1."
+      },
+      {
+        "field_hash": {
+          "md": "d3e7471aa4cc",
+          "ts": "c9b24604f457",
+          "lean": "425704823498",
+          "lean_statement": "daba01d5e947"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:15:43.182Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "QOU.Transcendental...ground_state_ordering: ordering 5 1 = n p n n n; Phi_q(p n n n n) < Phi_q(n p n n n) at z = q^3/(q^2+1), 1 < q <= 6/5; the general-window absProd clause; equality at q = 1. All readouts, the gap identity and the absProd comparisons are proved by ring arithmetic in QOU.MassTheory.Backing.GroundStateOrdering, Real.log only in the last step."
+      },
+      {
+        "field_hash": {
+          "md": "d6d0bcb9587c",
+          "ts": "c9b24604f457"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T20:15:43.182Z (md hash d3e7471aa4cc) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T20:15:43.182Z",
+          "md": "d3e7471aa4cc"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
