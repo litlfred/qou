@@ -10,6 +10,8 @@ $$
 
 The argument that $\mathcal{G}$ is a Gröbner basis is exactly as in
 \cite{mora1994} or \cite{degraaf2000} which makes use of
-([Theorem 8](#thm:buchberger)). As the leading terms
+the converse direction of Theorem 8 ([Conjecture](#conj:buchberger-converse)):
+that $S$-polynomials reducing to zero make $\mathcal{G}$ a Gröbner basis. As
+that direction is not proved here, the corollary is proved conditional on it. As the leading terms
 $\LT(g_{i,j}) = x_i x_j$ are monic and the basis is multiplicative we have that
 $\mathcal{G}$ is a unital Gröbner basis. The corollary follows.

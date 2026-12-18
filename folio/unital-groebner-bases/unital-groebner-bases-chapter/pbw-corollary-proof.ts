@@ -4,7 +4,7 @@ export default proof({
   label: "prf:pbw",
   of: "cor:pbw",
   title: "Proof of Corollary 9",
-  uses: ["cor:pbw", "thm:buchberger", "thm:ugb-main"],
+  uses: ["cor:pbw", "thm:buchberger", "conj:buchberger-converse", "thm:ugb-main"],
   cites: ["mora1994", "degraaf2000"],
   authorNotes: [
     {

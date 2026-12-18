@@ -15,7 +15,8 @@
   "title": "Corollary 9 (PBW)",
   "uses": [
     "papers/unital-groebner-bases/blocks/thm-ugb-main",
-    "papers/unital-groebner-bases/blocks/thm-buchberger"
+    "papers/unital-groebner-bases/blocks/thm-buchberger",
+    "papers/unital-groebner-bases/blocks/conj-buchberger-converse"
   ],
   "proofs": [
     "papers/unital-groebner-bases/blocks/prf-pbw"
