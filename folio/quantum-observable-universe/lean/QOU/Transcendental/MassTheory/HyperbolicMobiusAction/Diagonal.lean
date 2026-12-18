@@ -16,7 +16,7 @@ open MeasureTheory Set
 open QOU.Archimedean.HyperbolicVolume
 
 /-- The linear map of `Δ(c, c⁻¹)`, `(z, t) ↦ (c² z, |c|² t)`, as a continuous linear map. -/
-def diagLin (c : ℂ) : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
+noncomputable def diagLin (c : ℂ) : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
   LinearMap.toContinuousLinearMap (Matrix.toLin' !![c.re ^ 2 - c.im ^ 2, -(2 * c.re * c.im), 0;
     2 * c.re * c.im, c.re ^ 2 - c.im ^ 2, 0; 0, 0, c.re ^ 2 + c.im ^ 2])
 
