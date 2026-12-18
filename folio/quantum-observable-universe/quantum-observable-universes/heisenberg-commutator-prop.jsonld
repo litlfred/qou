@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "$q$-deformed Heisenberg commutator from the Reeb fibre",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-q-deformed-commutator",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
   ],

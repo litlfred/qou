@@ -400,8 +400,8 @@ theorem qIntBal_two {R : Type*} [Field R] (q : R) (h : q - q⁻¹ ≠ 0) :
 theorem qIntBal_three {R : Type*} [Field R] (q : R) (hq : q ≠ 0)
     (h : q - q⁻¹ ≠ 0) : qIntBal q 3 = q ^ 2 + 1 + q⁻¹ ^ 2 := by
   rw [qIntBal_def, div_eq_iff h]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- **Closed form of the guarded geometric bracket.**
 

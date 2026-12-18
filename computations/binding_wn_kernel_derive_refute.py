@@ -41,8 +41,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "substrate"))
 sys.path.insert(0, str(HERE))
 import _path_bridge  # noqa: F401,E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)               # canonical 85-dps compute precision
+
 from q_parameter import q_at  # noqa: E402 — canonical high-precision q₀ (NOT the f64 Q)
-from _precision import set_compute_dps  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_E_MEV, AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION)
@@ -53,10 +56,9 @@ try:
 except Exception:
     _HAVE_WB = False
 
-set_compute_dps()                 # canonical compute precision (sets mp.mp.dps)
 q = q_at(mp.mp.dps)               # q₀ at full compute precision (not f64 str-cast)
-M_E = mp.mpf(str(M_E_MEV))
-_NS = mp.mp.dps                   # serialization digits tied to global precision
+M_E = mp.mpf(fmt_datum(M_E_MEV, 11))
+_NS = 60                          # 60-dps output serialization (25 guard digits)
 
 
 # ── mean quantum dimension lw(c) = (1/(c+1)) Σ_{λ⊢c+1} dim_q V_λ  (exact reuse
@@ -125,10 +127,11 @@ def a_D(n):
 
 
 # AME bindings + (Z, A) for the Coulomb correction.
-AME_B = {"D": mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
-         "T": mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
-         "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
-         "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION))}
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
+AME_B = {"D": mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)),
+         "T": mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+         "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+         "4He": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9))}
 ZA = {"D": (1, 2), "T": (1, 3), "3He": (2, 3), "4He": (2, 4)}
 
 
@@ -304,7 +307,10 @@ def main() -> int:
             wb.add_parameter("q0_50dps", mp.nstr(q, _NS))
             wb.add_parameter("compute_dps", mp.mp.dps)
             wb.add_data("a_D_periods", {str(n): mp.nstr(aD[n], _NS) for n in aD})
-            wb.add_data("B_strong_coulomb_corrected", {K: mp.nstr(Bstrong[K], _NS) for K in Bstrong})
+            wb.add_data("B_strong_coulomb_corrected", {
+                K: (fmt_datum(Bstrong[K], AME_SIG[K]) if ZA[K][0] <= 1 else fmt(Bstrong[K]))
+                for K in Bstrong
+            })
             wb.add_data("csb_A3_mirror_residual", mp.nstr(csb, _NS))
             wb.add_data("w_universal", {str(n): mp.nstr(w[n], _NS) for n in w})
             wb.add_data("w_ratios", {"w3_over_w2": mp.nstr(r32, _NS), "w4_over_w3": mp.nstr(r43, _NS)})

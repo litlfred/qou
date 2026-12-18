@@ -24,6 +24,13 @@ Run:  python3 -u computations/crossing_covariant_qed_probe.py
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
@@ -280,7 +287,7 @@ def main() -> int:
         "diagnostic_even_term_kappa_needed_NOT_ADOPTED": fmt(kappa_needed, 30),
         "checks": checks,
     }
-    (COMPUTE_DIR / "crossing-covariant-qed.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(COMPUTE_DIR / "crossing-covariant-qed.witness.json", out, indent=2, ensure_ascii=True)
     return 0 if all(checks.values()) else 1
 
 

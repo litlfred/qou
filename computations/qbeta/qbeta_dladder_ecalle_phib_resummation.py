@@ -80,11 +80,17 @@ sys.argv = [sys.argv[0], str(ORD)]
 import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
 from qbeta_c3_barodd_gluing_newton_solve import vol_of_m  # noqa: E402
 
-mp.mp.dps = 60
-with mp.workdps(60):
+import json  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(85)
+with mp.workdps(85):
     VOL41 = +(2 * mp.clsin(2, mp.pi / 3))          # 2.0298832…
     KAPPA1 = +(11 * mp.sqrt(3) * mp.pi / 108)
-QSTAR = mp.mpf("1.109978593031523288402328")       # A2 (the S=0 decay-sector q₀)
+_QSTAR_WIT = json.loads(
+    (Path(__file__).resolve().parent / "qbeta-magnitude-taylor-qstar.witness.json").read_text(encoding="utf-8")
+)
+QSTAR = mp.mpf(str(_QSTAR_WIT["data"]["magnitude_taylor_qstar_readout"]["q_star"]))       # A2 (the S=0 decay-sector q₀)
 S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
 # The odd (S-carrier) / even Borel-plane radii measured by the merged conformal
 # probe (#3818, ζ² plane) — context, not re-computed here.
@@ -344,16 +350,16 @@ def main() -> int:
                                "compute the D-ladder / Φ_b expansion at the FIBRE saddle, not the substrate meridian."})
 
     wb.add_assertion(name="exact_dk_reproduced",
-                     computed=1.0 if (odd_ok and in_Qsqrt3) else 0.0, expected=1.0, tolerance=0.5,
+                     computed="1" if (odd_ok and in_Qsqrt3) else "0", expected="1", tolerance="0.5",
                      source="build_d_ladder reproduces the generating function through valid_top (odd_ok) and d_k∈ℚ(√3)")
     wb.add_assertion(name="parity_levels_distinct",
-                     computed=1.0 if parity_distinct else 0.0, expected=1.0, tolerance=0.5,
+                     computed="1" if parity_distinct else "0", expected="1", tolerance="0.5",
                      source="per-parity divergence classes C_odd, C_even differ by >0.01 (two critical times)")
     wb.add_assertion(name="borel_leroy_composition_collapses",
-                     computed=1.0 if comp_ok else 0.0, expected=1.0, tolerance=0.5,
+                     computed="1" if comp_ok else "0", expected="1", tolerance="0.5",
                      source="(k!)^{s1}(k!)^{s2}=(k!)^{s1+s2} to 1e-45: fixed-order iteration cannot reach a new critical time")
     wb.add_assertion(name="perturbative_resummation_anchor_blind",
-                     computed=1.0 if anchor_blind_pert else 0.0, expected=1.0, tolerance=0.5,
+                     computed="1" if anchor_blind_pert else "0", expected="1", tolerance="0.5",
                      source="optimal-truncation D(ũ) identical muon vs proton (<1e-6) while S sign-flips ⇒ anchor-dependence is non-perturbative (A_ω)")
     wb.save()
     print(" witness saved: qbeta-dladder-ecalle-phib-resummation.witness.json")

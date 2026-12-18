@@ -6,5 +6,7 @@ export default proposition({
   proofs: ["prf:spl1-to-fg1"],
   tags: ["morphisms", "functor"],
   uses: ["def:spl1", "def:fg1", "prop:integration", "lem:commutator-lemma"],
+  provedIn: { cite: "leitner2005", locator: "§6.3, Prop. 6.3.2" },
+  tracking: ["qou-l632", "qou-y5ov"],
   cites: ["leitner2005"],
 });

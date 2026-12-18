@@ -104,19 +104,29 @@ theorem lapX_mem (k : ℕ) : lapX q k ∈ degreeLT K (k + 1) := by
   | succ k =>
     exact Submodule.add_mem _ (CX_mem _ (by omega)) (CX_mem _ (by omega))
 
+private lemma degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
+    (h : ∀ k < n, (X : K[X]) ^ k ∈ W) : degreeLT K n ≤ W := by
+  intro P hP
+  have hsum : P = ∑ k ∈ Finset.range n, P.coeff k • (X : K[X]) ^ k := by
+    ext j
+    simp only [finset_sum_coeff, coeff_smul, coeff_X_pow, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_range]
+    split_ifs with hj
+    · rfl
+    · exact coeff_eq_zero_of_degree_lt
+        ((mem_degreeLT.mp hP).trans_le (by exact_mod_cast not_lt.mp hj))
+  rw [hsum]
+  exact W.sum_mem fun k hk => W.smul_mem _ (h k (Finset.mem_range.mp hk))
+
 /-- `(L − lam m)` maps degree `≤ m` into degree `< m`. -/
 theorem Lp_sub_mem (m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 1)) :
     Lp q P - lam q m • P ∈ degreeLT K m := by
-  classical
   let M : K[X] →ₗ[K] K[X] := Lp q - lam q m • LinearMap.id
   have hM : ∀ R, M R = Lp q R - lam q m • R := fun R => rfl
   suffices h : degreeLT K (m + 1) ≤ (degreeLT K m).comap M by
     have := h hP; rwa [Submodule.mem_comap, hM] at this
-  rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-  intro x hx
-  simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-  obtain ⟨k, hk, rfl⟩ := hx
-  rw [SetLike.mem_coe, Submodule.mem_comap, hM, Lp_X_pow]
+  refine degreeLT_le_of_X_pow fun k hk => ?_
+  rw [Submodule.mem_comap, hM, Lp_X_pow]
   rcases Nat.lt_or_ge k m with hkm | hkm
   · exact Submodule.sub_mem _ ((degreeLT_mono hkm) (lapX_mem q k))
       (Submodule.smul_mem _ _ (X_pow_mem hkm))
@@ -290,17 +300,13 @@ theorem lam_sub_isUnit (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) 
 /-- **The little q-Jacobi polynomials span `K[X]`.** -/
 theorem jacobiPoly_span (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) :
     Submodule.span K (Set.range (jacobiPoly q)) = ⊤ := by
-  classical
   set S := Submodule.span K (Set.range (jacobiPoly q))
   have hlt : ∀ n, degreeLT K n ≤ S := by
     intro n
     induction n with
     | zero => intro P hP; rw [eq_zero_of_mem_degreeLT_zero hP]; exact S.zero_mem
     | succ n ih =>
-      rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-      intro x hx
-      simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-      obtain ⟨k, hk, rfl⟩ := hx
+      refine degreeLT_le_of_X_pow fun k hk => ?_
       rcases Nat.lt_or_ge k n with hkn | hkn
       · exact ih (X_pow_mem hkn)
       · have hk' : k = n := by omega
@@ -322,7 +328,7 @@ theorem jacobiPoly_span (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
             rw [coeff_sub, coeff_smul, coeff_X_pow, if_pos rfl, smul_eq_mul, mul_one, sub_self]
         have hx : (X ^ k : K[X]) = ((hc.unit⁻¹ : Kˣ) : K) • (jacobiPoly q k - (jacobiPoly q k - c • X ^ k)) := by
           rw [sub_sub_cancel, smul_smul, IsUnit.val_inv_mul, one_smul]
-        rw [SetLike.mem_coe, hx]
+        rw [hx]
         exact S.smul_mem _ (S.sub_mem (Submodule.subset_span ⟨k, rfl⟩) (ih hrest))
   rw [eq_top_iff]
   intro P _

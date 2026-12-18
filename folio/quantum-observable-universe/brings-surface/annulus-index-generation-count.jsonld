@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-annulus-index-generation-count",
+  "@id": "papers/quantum-observable-universe/blocks/ident-annulus-index-generation-count",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Identification",
     "doco:Section"
   ],
-  "label": "conj:annulus-index-generation-count",
-  "kind": "conjecture",
+  "label": "ident:annulus-index-generation-count",
+  "kind": "identification",
   "title": "Candidate identification: a charged-lepton generation is an orientation-annulus index class",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-orientation-annulus-index",

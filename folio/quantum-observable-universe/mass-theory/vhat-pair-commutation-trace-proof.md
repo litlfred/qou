@@ -1,4 +1,4 @@
-**Proof.** The lemma is a statement about scalars, not operators: each
+The lemma is a statement about scalars, not operators: each
 traced volume is already the output of a trace, so it lives in a
 commutative ring, and commutation is automatic. The second display
 follows because a trace normalised by $\mathrm{tr}_M(\mathbf{1}) = 1$

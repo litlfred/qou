@@ -6,7 +6,7 @@ export default proposition({
   ],
   label: "prop:genus-maximal-descent",
   lean: { ref: "qou:QOU.Archimedean.genus_maximal_descent",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Genus of the one-complex-dimensional descent",
   tags: ["archimedean-universe", "genus", "riemann-roch"],

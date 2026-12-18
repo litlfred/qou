@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-bridge-a-factorizable-action",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bridge-a-factorizable-action",
+  "kind": "conjecture",
+  "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-hecke-monodromy-step-two"
+  ],
+  "cites": [
+    "references/kohno1987",
+    "references/drinfeld1990",
+    "references/deligne1970",
+    "references/kassel1995",
+    "references/jones1987"
+  ],
+  "tags": [
+    "tier:keystone",
+    "hecke-quadratic",
+    "monodromy",
+    "kz-connection",
+    "axiom-class",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+  "text": "bridge-a-factorizable-action.md",
+  "provenance": "authored"
+}

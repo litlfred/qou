@@ -1,8 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:q-dilogarithm-unique-argument",
-  renamedFrom: ["prf:q-dilogarithm-unique"],
+export default proof({
+  label: "prf:q-dilogarithm-unique-sketch",
+  sketch: true,
+  of: "conj:q-dilogarithm-unique",
+  renamedFrom: ["prf:q-dilogarithm-unique", "rem:q-dilogarithm-unique-argument"],
   title: "Uniqueness of the $q$-dilogarithm evaluation from the rank-one claim",
   uses: ["conj:q-dilogarithm-unique"],
   tags: ["partial-results", "conjecture-support"],

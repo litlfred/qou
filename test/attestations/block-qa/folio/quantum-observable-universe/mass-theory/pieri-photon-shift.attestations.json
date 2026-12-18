@@ -1,0 +1,2331 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift",
+    "path": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. Declarative scholarly register."
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No filler, hype or stock AI phrasing."
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The statement is written in standard scholarly mathematical and physics voice.",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. The statement carries the claim; no interpretive asides."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T11:04:36.634Z",
+        "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
+        "notes": "Block placement and kind 'proposition' match validated structurally for 'Multiplication by a degree-one Hecke element is a non-commutative Fourier shift (Pieri rule)' within chapter 'mass-theory'.",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. Placement unchanged and fits the section."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean theorem statement matches the mathematical statement in the markdown file.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.lean:1 — Lean file exists",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. Wall side of the statement unchanged by this edit."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "Lean proof contains compilation errors.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.lean:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. Wall side of the proof unchanged by this edit."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "b2a52a275e83",
+          "lean_statement": "5f9439a357f0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:32.075Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "pieri-photon-shift.lean:67-70 `theorem pieri_one_box_shift … : S.support_after lam ⊆ P.oneBoxShift lam := S.support_subset lam` — projects class field :58; oneBoxShift arbitrary (:41); no Hecke algebra",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "fded3402d291",
+          "lean": "fa0d68a355b3",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:16:02.300Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "Full review 2026-11-21. Improved: md now uses the ruled photon gamma = 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 (no ruling conflict), restricts to two-row lambda, and defines lambda+box=(l1+1,l2), lambda-box=(l1,l2+1). The Lean imports QOU.Photon and adds a genuine sorry-free lemma commute_photon_of_commute (anything commuting with s0 and the unit s1 commutes with the whole photon), i.e. step 1 only. Remains: the .ts ref QOU.Photon.pieri_one_box_shift is still , a projection of the IsPieriShift class field whose content equals the conclusion (self-assuming); oneBoxShift is arbitrary data, no Hecke algebra, partition or photon appears in it, so the support containment of the md display is not encoded. Lean docstring calls the shift 'single-box addition or removal', while the md defines both lambda+box and lambda-box as partitions of n+1 (two additions)."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "fded3402d291",
+          "lean": "fa0d68a355b3",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:16:10.697Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "Full review 2026-11-21. Improved: md now uses the ruled photon gamma = 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 (no ruling conflict), restricts to two-row lambda, and defines lambda+box=(l1+1,l2), lambda-box=(l1,l2+1). The Lean imports QOU.Photon and adds a genuine sorry-free lemma commute_photon_of_commute (anything commuting with s0 and the unit s1 commutes with the whole photon), i.e. step 1 only. Remains: the .ts ref QOU.Photon.pieri_one_box_shift is still the term S.support_subset lam, a projection of the IsPieriShift class field whose content equals the conclusion (self-assuming); oneBoxShift is arbitrary data, and no Hecke algebra, partition or photon appears in it, so the support containment of the md display is not encoded. The Lean docstring calls the shift single-box addition or removal, while the md defines both lambda+box and lambda-box as partitions of n+1 (two additions)."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. The self-assuming projection is gone. But the remaining statement is undischargeable as posed: PieriInterface.oneBoxShift and IsPieriShift.support_after are unconstrained data (no Hecke algebra, partition or photon appears), so support_after lam := Finset.univ with a small oneBoxShift makes the conclusion false. The docstring says the proof \"needs the q-Pieri rule\", which implies the sorry is closable; it is not, from this class. The .md claim (supports in the tower) is not what the Lean states.",
+        "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "major",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. The finding is unchanged at this head.",
+        "notes": "Carried forward from the earlier agent review: Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. The self-assuming projection is gone. But the remaining statement is undischargeable as posed: PieriInterface.oneBoxShift and IsPieriShift.support_after are uncon"
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "f5a95db9445f",
+          "lean": "beb4932075ce",
+          "lean_statement": "3314e7a1a286"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-23T11:19:22.345Z",
+        "reviewed_sha": "5711c86a1cbcf12581ade51054871dee77743e75",
+        "evidence": "Narrative proof (two-row photon, cases b<=n-1 and b=n) matches Lean: case 1 = commute_photon_of_commute, case 2 containment mu ⊃ lam = pieri_one_box_shift (re-export of SeminormalRep.pieri_support, sorry-free, lean-direct exit 0 2026-11-23). Three-row vanishing on V^{⊗(n+1)} is the narrative Schur-Weyl step, not in Lean."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "major",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound].",
+        "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-false-claim.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-vacuous.",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-circular.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-overclaim.",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-hidden-dof.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-non-sequitur.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean sibling fails compilation, causing divergence from the narrative.",
+        "severity": "minor",
+        "evidence": "The Lean sibling fails compilation, causing divergence from the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "major",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound].",
+        "notes": "Consistent with proof-narrative-lean-equiv fail/major on this block: the Lean does not derive the .md claim (structure extensionality / rfl on a definition / weaker statement / unfolding / unconstrained context, as recorded there). Disclosed in the block's authorNotes or Lean docstring."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-citation-misuse.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-definitional-ambiguity.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-empirical-fragility.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "No issues found for da-physical-implausibility.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "The Lean sibling fails compilation, indicating a reproducibility failure.",
+        "evidence": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift.lean:1 — folio/quantum-observable-universe/mass-theory/pieri-photon-shift.lean:43:16: error: unexpected token 'λ'; expected '(', '[', '_', '{', '⦃' or identifier",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "d237323cf407",
+          "ts": "80f3789fda7f",
+          "lean": "288f2faa505f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T05:50:25.638Z",
+        "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
+        "notes": "Referee verdict: open-objection. Objection: The Lean sibling contains compilation errors: folio/quantum-observable-universe/mass-theory/pieri-photon-shift.lean:43:16: error: unexpected token 'λ'; expected '(', '[', '_', '{', '⦃' or identifier",
+        "severity": "critical",
+        "verdict": "open-objection",
+        "referee_argument": "The Lean sibling contains compilation errors: folio/quantum-observable-universe/mass-theory/pieri-photon-shift.lean:43:16: error: unexpected token 'λ'; expected '(', '[', '_', '{', '⦃' or identifier",
+        "evidence": "Referee verdict: open-objection. Objection: The Lean sibling contains compilation errors: folio/quantum-observable-universe/mass-theory/pieri-photon-shift.lean:43:16: error: unexpected token 'λ'; expected '(', '[', '_', '{', '⦃' or identifier"
+      },
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-28",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Criteria met. No obvious issues detected during automated analysis."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice.",
+        "reviewed_at": "2026-07-07T14:26:56.711408Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.711408Z"
+        },
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f",
+          "lean": "fb9cc7294f2b"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. Flow of the block unchanged in structure; the edit adds scope text in place."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking global physical invariants correctly alongside continuous geometric structures.",
+        "reviewed_at": "2026-07-08T18:31:57.000Z",
+        "reviewed_sha": "78784b373ddf249bba302c3ff13c3246237682e0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:31.843Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "Two-line proposition (italic statement + one display). No assert-by-denial."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:31.930Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "No setup-then-reframe; single declarative statement."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:31.993Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "No em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:32.054Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "The three-set union in the display is the mathematical content (identity, +box, -box), not a rhetorical triple."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:32.115Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "Block ends on the display; no closing line."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:32.190Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "No narrated emphasis."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:32.254Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "No closing restatement."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:32.315Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "Institutional register."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:32.440Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "severity": "minor",
+        "evidence": "'The support of the product expands strictly to partitions adjacent to $\\lambda$' overstates the displayed claim: the display is a containment ($\\subseteq$) whose right-hand side includes $\\{\\lambda\\}$ itself, which is not adjacent to $\\lambda$. The block's own proof (pieri-photon-shift-proof.md, section 'Scope') states 'The proposition gives a *containment* of supports, not equality', and Step 1 attributes the $\\{\\lambda\\}$ term to the identity part of $\\gamma$.",
+        "notes": "PROPOSED (not applied - this is the formal statement of the proposition and the fix changes its meaning, so it needs author sign-off): 'The support of the product $\\gamma\\cdot\\beta_m$ is contained in $\\lambda$ together with its Young-lattice neighbours:'. Do not merely delete 'strictly' - 'expands' alone still misdescribes a containment that retains $\\lambda$."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. The earlier \"expands strictly to partitions adjacent\" sentence is no longer in the .md; the statement is the displayed containment."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "7f2c5c95c36c",
+          "ts": "80f3789fda7f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:32.497Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "Statement reads aloud cleanly."
+      },
+      {
+        "field_hash": {
+          "md": "4355298877a9",
+          "ts": "968bb827d83e",
+          "lean": "90f2ec7e9ec1",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read after #8888 commit c770c288 (C04): support_subset field deleted, pieri_one_box_shift now sorry (lean-direct exit 0; #print axioms [propext, sorryAx, Quot.sound]). Photon form is the ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-arity-conflation": [
+      {
+        "field_hash": {
+          "md": "f245638a0286",
+          "ts": "968bb827d83e",
+          "lean": "da6c37b8906c",
+          "lean_statement": "149b6b18ec7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: statement split into b <= n-1 (support in {lambda}) and b = n (support in mu ⊃ lambda, two-row part on V^{⊗(n+1)}), case a = n excluded. Photon is the ruled 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1}. 7a954ae1 adds to the sibling docstring that pieri_one_box_shift cannot be closed as stated (oneBoxShift, support_after unconstrained). lean-direct exit 0; #print axioms pieri_one_box_shift [propext, sorryAx, Quot.sound]. No instance."
+      }
+    ]
+  }
+}

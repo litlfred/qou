@@ -12,6 +12,7 @@ export default conjecture({
   tags: ["beta-decay"],
   uses: ["def:sector-labelled-mass"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Reading R2: \"owner 2026-12-07\"." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): class DecayEnergyScale in QOU/Nuclear/DecayConjectures.lean" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`qbeta_eq_of_split`) | (`r1_r2_conflict`) | Lean: class `NucleonSplitScale` in [`NucleonSplitScale.lean`](../lean/QOU/Nuclear/NucleonSplitScale.lean)." },
     {

@@ -10,6 +10,13 @@ series in t = q - 1 is reported with the sign of every partial sum at q0.
 
 No ranking, no Q_beta / CODATA / mass input. Exact arithmetic for verdicts; mpmath 60 dps for values.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
@@ -219,8 +226,8 @@ def main():
     checks["C4_joint_SplusAVG_reproduces_corpus_4_of_8"] = bool(ok4)
     out["tertiary_joint_k0"] = joint
     out["checks"] = checks
-    print(json.dumps(checks))
-    (HERE / "results.json").write_text(json.dumps(ser(out), indent=1) + "\n")
+    print(json.dumps(checks, default=_mpf_strict_json_default))
+    atomic_write_json(HERE / "results.json", ser(out), indent=1, ensure_ascii=True)
     sys.exit(0 if all(checks.values()) else 1)
 
 

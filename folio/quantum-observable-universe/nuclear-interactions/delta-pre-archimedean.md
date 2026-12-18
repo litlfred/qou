@@ -12,7 +12,7 @@ $$
   \;\neq\; \tau\bigl(x_{\mathfrak n} - x_{\mathfrak p}\bigr).
 $$
 
-## Fibre algebra vs nonlinear functors
+**Fibre algebra vs nonlinear functors**
 
 This establishes two theorems:
 
@@ -24,6 +24,6 @@ The choice of which order to use is an expository convention dictated by physics
 - **Difference observables** are computed via **delta-then-archimedean**. Form $\Delta(\mathrm{net})$ in the fibre, then apply $\tau$.
 - **Absolute observables** are computed via **archimedean-then-(no delta)**. Each is a full $\tau$-image of its own braid tower.
 
-## Necessity of the ordering for binding
+**Necessity of the ordering for binding**
 
 Folding works for binding precisely because binding is a pre-archimedean delta. Computing the absolute masses first and then subtracting would interleave the nonlinear $\tau$ with the subtraction, breaking fold-invariance.

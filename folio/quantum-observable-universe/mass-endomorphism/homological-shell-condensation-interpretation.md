@@ -1,4 +1,4 @@
-## Terminology: "condensation"
+**Terminology: "condensation"**
 
 The vanishing $E_\infty^{p, >0}(n) = 0$ dictates that every higher
 :refterm[descent]{#descent} residue collapses onto the diagonal. There are no
@@ -13,7 +13,7 @@ nucleon adds nearly-zero binding, and the shell is mathematically
 "full". The homological formulation identifies this directly in the spectral sequence,
 rather than via shell-model fitting.
 
-## Conditional content via the categorical-neutrality conjecture
+**Conditional content via the categorical-neutrality conjecture**
 
 Conditional on
 [Categorical neutrality of saturated shells: full-twist identity action on $\Phi_n$ at magic $n$](categorical-neutrality-saturated-shells.md),
@@ -33,7 +33,7 @@ content; the homological conjecture forms its brane-tower-side image
 under Yekutieli rigidity. A proof of either implies the other under
 the aether axioms.
 
-## Relation to the Hoefsmit / matrix-evaluation programme
+**Relation to the Hoefsmit / matrix-evaluation programme**
 
 Numerical verification at $k = 3, \dots, 10$
 ([the Wedderburn-weighted nuclear shell-structure conjecture](../observations/magic-numbers-from-q.md))
@@ -45,7 +45,7 @@ barrier by replacing per-partition matrix computation with
 spectral-sequence arithmetic
 ([homological bypass of the $k \geq 12$ matrix barrier](../observations/k12-barrier-bypass.md)).
 
-## Operator-level support (clarification)
+**Operator-level support (clarification)**
 
 The "Wedderburn support of $\Phi_n$ onto self-conjugate
 partitions" in §"Conditional content" above describes operator-level support.
@@ -58,7 +58,7 @@ The $E_\infty^{p, >0}(n) = 0$ collapse condition stated above is
 precisely operator-level (page collapse on the associated graded
 algebra). It remains consistent with this reading.
 
-## Discussion
+**Discussion**
 
 This remains conjectural. The supporting evidence comprises:
 

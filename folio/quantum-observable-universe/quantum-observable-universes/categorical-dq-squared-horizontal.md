@@ -1,4 +1,4 @@
-**Conjecture.** Let $\pi_V = \varTheta_A \wedge \iota_\xi$ be the :refterm[contact projection]{#contact-projection}, with $\xi$ the Reeb generator and $\varTheta_A(\xi) = 1$, and let $\alpha \in \Omega^k(A)$ be horizontal, $\iota_\xi\alpha = 0$. Then
+Let $\pi_V = \varTheta_A \wedge \iota_\xi$ be the :refterm[contact projection]{#contact-projection}, with $\xi$ the Reeb generator and $\varTheta_A(\xi) = 1$, and let $\alpha \in \Omega^k(A)$ be horizontal, $\iota_\xi\alpha = 0$. Then
 
 $$
   \pi_V d\alpha = \varTheta_A \wedge [\xi, \alpha],

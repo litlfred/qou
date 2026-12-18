@@ -5,6 +5,7 @@ onto relative 0s by symbolic Gaussian integrals). Numeric part: mpmath evaluatio
 resulting closed form at the touching radius, compared with S_req (comparison only)."""
 from __future__ import annotations
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -123,8 +124,8 @@ def main() -> int:
               "F2_in_literature_band": -2 <= d <= -1, "F3_kappa_derived": abs(d) <= mp.mpf("0.3")}
     print(json.dumps(out, indent=1), json.dumps(checks))
     (_HERE / "alpha-formation-amplitude.witness.json").write_text(json.dumps(
-        {"id": "alpha-formation-amplitude-212Po", "prereg": "PREREGISTRATION.md", "exact": res, "data": out,
-         "checks": {k: bool(v) for k, v in checks.items()}}, indent=1) + "\n")
+        q0_stamped({"id": "alpha-formation-amplitude-212Po", "prereg": "PREREGISTRATION.md", "exact": res, "data": out,
+         "checks": {k: bool(v) for k, v in checks.items()}}, "proton"), indent=1) + "\n")
     return 0
 
 

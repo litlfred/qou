@@ -28,7 +28,7 @@
     "convergence",
     "mass-tower"
   ],
-  "leanRef": "qou:QOU.BraidKnot.plancherel_weight_boundedness",
+  "leanRef": "qou:QOU.SchurWeyl.plancherel_weight_boundedness_hecke",
   "text": "plancherel-weight-boundedness.md",
   "provenance": "authored"
 }

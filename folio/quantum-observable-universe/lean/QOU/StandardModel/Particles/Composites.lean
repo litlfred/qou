@@ -48,9 +48,12 @@ def downQuark : Quark := ⟨-1, Or.inr rfl, 0, true⟩
 def strangeQuark : Quark := ⟨-1, Or.inr rfl, 1, true⟩
 /-- The charm quark: weight `+1`, generation 1. -/
 def charmQuark : Quark := ⟨1, Or.inl rfl, 1, true⟩
-/-- The bottom quark: weight `−1`, generation 2. Dictionary Table 4 lists no weight-`+1` quark in
-generation 2 (the `T_{3,4}` row is a force carrier; the top-quark label is deprecated there). -/
+/-- The bottom quark: weight `−1`, generation 2. -/
 def bottomQuark : Quark := ⟨-1, Or.inr rfl, 2, true⟩
+/-- The top quark: weight `+1`, generation 2 (owner card 2026-12-14, "Add all, statuses as
+ruled"). The `T_{3,4}` row of dictionary Table 4 stays a force carrier; this declaration records
+the quark's strand weight and generation only. -/
+def topQuark : Quark := ⟨1, Or.inl rfl, 2, true⟩
 
 /-- The antiquark: same strand weight and generation, reversed crossings. -/
 def Quark.anti (x : Quark) : Quark := { x with matter := !x.matter }
@@ -154,6 +157,32 @@ theorem Nucleus.weight_eq (X : Nucleus) : X.weight = (X.Z : ℤ) - X.N := by
   simp [Nucleus.weight, Nucleus.baryons, protonContent_weight, neutronContent_weight]
   ring
 
+/-- **Isotopes**: nuclides with the same proton number `Z`. -/
+def Nucleus.IsIsotope (X Y : Nucleus) : Prop := X.Z = Y.Z
+
+/-- **Isobars**: nuclides with the same mass number `A`. -/
+def Nucleus.IsIsobar (X Y : Nucleus) : Prop := X.A = Y.A
+
+/-- **Isotones**: nuclides with the same neutron number `N`. -/
+def Nucleus.IsIsotone (X Y : Nucleus) : Prop := X.N = Y.N
+
+instance (X Y : Nucleus) : Decidable (X.IsIsotope Y) := inferInstanceAs (Decidable (X.Z = Y.Z))
+instance (X Y : Nucleus) : Decidable (X.IsIsobar Y) := inferInstanceAs (Decidable (X.A = Y.A))
+instance (X Y : Nucleus) : Decidable (X.IsIsotone Y) := inferInstanceAs (Decidable (X.N = Y.N))
+
+/-- A nuclide is fixed by `Z` and `N`: two nuclides that are both isotopes and isotones are equal. -/
+theorem Nucleus.eq_of_isotope_of_isotone {X Y : Nucleus} (hZ : X.IsIsotope Y)
+    (hN : X.IsIsotone Y) : X = Y := by
+  cases X; cases Y; simp_all [Nucleus.IsIsotope, Nucleus.IsIsotone]
+
+/-- Isotopes that are isobars are the same nuclide. -/
+theorem Nucleus.eq_of_isotope_of_isobar {X Y : Nucleus} (hZ : X.IsIsotope Y)
+    (hA : X.IsIsobar Y) : X = Y := by
+  cases X; cases Y
+  simp only [Nucleus.IsIsotope, Nucleus.IsIsobar, Nucleus.A] at hZ hA
+  simp only [Nucleus.mk.injEq]
+  omega
+
 /-- **Deuteron**: one proton, one neutron. -/
 def deuteron : Nucleus := ⟨1, 1⟩
 /-- **Triton**: one proton, two neutrons. -/
@@ -177,6 +206,20 @@ theorem deuteron_freeWord :
 theorem triton_helion_mirror :
     triton.A = helion.A ∧ triton.weight = -1 ∧ helion.weight = 1 := by
   refine ⟨rfl, ?_, ?_⟩ <;> simp [Nucleus.weight_eq, triton, helion]
+
+/-- Isobars that are isotones are the same nuclide. -/
+theorem Nucleus.eq_of_isobar_of_isotone {X Y : Nucleus} (hA : X.IsIsobar Y)
+    (hN : X.IsIsotone Y) : X = Y := by
+  cases X; cases Y
+  simp only [Nucleus.IsIsobar, Nucleus.IsIsotone, Nucleus.A] at hA hN
+  simp only [Nucleus.mk.injEq]
+  omega
+
+/-- The triton and the helion are isobars and not isotopes. -/
+theorem triton_helion_isobar : triton.IsIsobar helion ∧ ¬ triton.IsIsotope helion := by decide
+
+/-- The deuteron and the triton are isotopes (hydrogen). -/
+theorem deuteron_triton_isotope : deuteron.IsIsotope triton := by decide
 
 /-- The alpha particle has weight 0. -/
 theorem alphaParticle_weight : alphaParticle.weight = 0 := by

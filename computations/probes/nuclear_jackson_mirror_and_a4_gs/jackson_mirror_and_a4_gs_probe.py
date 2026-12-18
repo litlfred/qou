@@ -291,7 +291,7 @@ def main() -> int:
         # Cross-check exact cut-bridge bond formula on deuteron (1 p-n bond) against tr_m_atom_zn(1, 1)
         from tr_m_atom_via_transfer import tr_m_atom_zn
 
-        tr_d_atom, tr_d_free = tr_m_atom_zn(1, 1, q=q0)[:2]
+        tr_d_atom, tr_d_free = tr_m_atom_zn(1, 1, q=q0, max_rows=2)[:2]
         wb.add_assertion(
             "cut_bridge_pn_bond_matches_deuteron_transfer_matrix",
             computed=abs(mpf(str(tr_d_atom)) / mpf(str(tr_d_free)) - r_pn),

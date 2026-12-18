@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+  "kind": "proof",
+  "title": "Laurent square-minus-two positivity, two-basis planar web idempotent multiplication, polynomial coend identities in $\\mathbb{Z}[q, q^{-1}]$, and integer Casimir arithmetic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge.kuperberg_end_v_vstar_and_v_v_projector_idempotents",
+  "text": "kuperberg-a2-spider-coend-and-qcd-scale-bridge-proof.md",
+  "provenance": "authored"
+}

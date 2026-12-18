@@ -11,4 +11,7 @@ export default remark({
     "prop:variational-equations",
     "sec:introduction-named-choices",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \" used for inertial mass in the [braid-boost conjecture](#conj:braid-boost-inertial-equivalence)\" (forward link to a later chapter.)" },
+  ],
 });

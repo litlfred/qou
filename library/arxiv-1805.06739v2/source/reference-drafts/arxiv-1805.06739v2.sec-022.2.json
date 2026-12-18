@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.2",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[ABS] M.F. Atiyah, R. Bott, A. Shapiro, Cliﬀord modules, Topology 3, Suppl. 1 (1964) 3-38.",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-19T12:29:21.676146+00:00",
-  "commitSha": "eb55c5d81705e47891b29a24c88a362c054217b7",
+  "computedAt": "2026-12-16T02:36:26.098308+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "offset_angle_is_not_an_invariant_under_D",
@@ -30,25 +30,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 6,
   "computation": "sdp-offset-quotient-reposing",
   "scriptFile": "sdp_offset_quotient_reposing_probe.py",
-  "scriptHash": "67e81848c98b",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "8c3a776fcdd4",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
-    "sympy": "1.12",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/sdp_offset_quotient_reposing_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/sdp_offset_quotient_reposing_probe.py"
   },
   "description": "Re-poses qbeta_braid_nf_sdp_offset's demand on the convention-D quotient H_3(q)/rad and finds the offset ANGLE IS NOT AN INVARIANT. Under D, G x = P(nf) has solution set x_0 + t*v for all real t (G v = 0), and the C-frame probe never imposed its net constraint as an input (it read the net off as an output), so t is free. Measured: the separation angle sweeps [0.000899, 2.10987] rad over t in [-1000, 1000] — essentially all of (0, pi). The committed C-frame value 0.355119 rad lies INSIDE that range, reachable by picking t ~ +/-2.2, so 'does D reproduce C' is not a meaningful question. A t-independent reading exists (project off v, then off the symmetric direction P(1): 2.10986587031 rad at every t out to 1e3) but only because projecting off v IS the min-norm selection — the choice restated, and a Euclidean one at that, on top of a metric the C-frame witness already listed under untried_not_excluded. D needs two choices where C needed none. Also measured: the nf vectors are convention-INDEPENDENT (they fold with h = q - 1/q, no z; committed C-frame nf matches the D recomputation to 8.5e-22), so what moved between frames is G alone. CONSEQUENCE: the C-frame homogeneity_broken=true at 0.355119 rad was well-defined ONLY because G is invertible under C. Scope-(a): the measurement stands in its own frame; what is withdrawn is its portability to D. NOT attempted: choosing a canonical metric (the G-induced form on the quotient is the natural candidate) — picking a metric to make an angle come out is a fit. No value wired, no tier moved.",
   "data": {

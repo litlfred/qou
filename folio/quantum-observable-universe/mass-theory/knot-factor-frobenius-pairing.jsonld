@@ -14,9 +14,9 @@
   "kind": "conjecture",
   "title": "Knot factor as Frobenius self-pairing ratio",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-nuclear-knot-classification",
+    "papers/quantum-observable-universe/blocks/conj-nuclear-word-classification",
     "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity",
-    "papers/quantum-observable-universe/blocks/conj-confinement-frobenius-reciprocity",
+    "papers/quantum-observable-universe/blocks/ident-confinement-frobenius-reciprocity",
     "papers/quantum-observable-universe/blocks/def-q-casimir",
     "papers/quantum-observable-universe/blocks/rem-adjoint-trace",
     "papers/quantum-observable-universe/blocks/def-q-heat-equation"
@@ -34,7 +34,7 @@
     "categorical-binding",
     "reciprocity"
   ],
-  "leanRef": "qou:QOU.BraidKnot.HeckeFunctional.markovKnotFactor",
+  "leanRef": "qou:QOU.BraidKnot.HeckeFunctional.Canonical.markovKnotFactorC",
   "text": "knot-factor-frobenius-pairing.md",
   "provenance": "authored"
 }

@@ -24,13 +24,22 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+
+_REPO = Path(__file__).resolve().parent.parent
+if str(_REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
+
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 
 import mpmath as mp
 
-from q_parameter import Q_MP as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from phase5_n8_dim_q_table import hook_lengths, partitions_of  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-DPS = 50
+DPS = 85
 N_MIN, N_MAX = 4, 20
 TOP_KS = (1, 5, 20)
 
@@ -48,8 +57,8 @@ def dim_q_numeric(lam: tuple[int, ...], q0: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
-    mp.mp.dps = DPS
-    q0 = mp.mpf(str(Q0))
+    set_compute_dps(DPS)
+    q0 = q_at(DPS)
 
     rows = {}
     print("    n |  p(n) |  top-1    top-5    top-20 |  K99  K99/p(n) | argmax shape (rows x cols)")
@@ -64,7 +73,7 @@ def main() -> int:
             cum += v
             if k in TOP_KS:
                 capture[k] = cum / T
-            if k99 is None and cum / T >= mp.mpf("0.99"):
+            if k99 is None and cum / T >= mp.mpf(99) / mp.mpf(100):
                 k99 = k
         for k in TOP_KS:
             if k not in capture:
@@ -85,7 +94,7 @@ def main() -> int:
 
     k99_ratio_falling = all(
         mp.mpf(rows[n + 1]["K99"]) / rows[n + 1]["p_n"]
-        <= mp.mpf(rows[n]["K99"]) / rows[n]["p_n"] + mp.mpf("0.02")
+        <= mp.mpf(rows[n]["K99"]) / rows[n]["p_n"] + mp.mpf(2) / mp.mpf(100)
         for n in range(max(N_MIN, 8), N_MAX))
 
     witness = {
@@ -102,16 +111,24 @@ def main() -> int:
         "per_n": {str(n): rows[n] for n in rows},
         "verdict": {
             "head_concentrated": bool(
-                mp.mpf(rows[N_MAX]["top_capture"]["20"]) > mp.mpf("0.5")),
+                mp.mpf(rows[N_MAX]["top_capture"]["20"]) > mp.mpf(1) / mp.mpf(2)),
             "K99_fraction_of_pn_nonincreasing": bool(k99_ratio_falling),
         },
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     from witness_base import WitnessBuilder  # noqa: E402
-    out = WitnessBuilder.wrap_legacy(
+    _payload = WitnessBuilder.wrap_legacy(
         "balanced-head-dominance-binding-period-probe", witness,
         script_path=__file__, engine="mpmath",
-    ).save()
+    ).build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    out = atomic_write_json(
+        Path(__file__).with_name("balanced-head-dominance-binding-period-probe.witness.json"),
+        _payload,
+    )
     print(f"\n  Witness: {out}")
     return 0
 

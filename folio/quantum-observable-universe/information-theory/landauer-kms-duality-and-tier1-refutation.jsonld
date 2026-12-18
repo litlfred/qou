@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-landauer-kms-duality-and-tier1-refutation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:landauer-kms-duality-and-tier1-refutation",
+  "kind": "remark",
+  "title": "Macroscopic KMS passivity and Landauer erasure work versus single-bond and single-crossing non-thermodynamic algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-entropy",
+    "papers/quantum-observable-universe/blocks/def-quantum-temperature",
+    "papers/quantum-observable-universe/blocks/def-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/rem-markov-trace-gibbs-free-energy",
+    "papers/quantum-observable-universe/blocks/thm-weak-kms-passivity-and-neutron-lifetime"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-quantum-entropy",
+  "cites": [
+    "references/landauer1970",
+    "references/bennett1973",
+    "references/pusz-woronowicz1978",
+    "references/jones1987",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "landauer-erasure",
+    "kms-passivity",
+    "quantum-entropy",
+    "free-energy",
+    "markov-trace",
+    "reversible-computation"
+  ],
+  "text": "landauer-kms-duality-and-tier1-refutation.md",
+  "provenance": "authored"
+}

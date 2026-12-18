@@ -52,16 +52,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from qbeta_utils import substrate_ladder_quantities  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
-
-ME = mp.mpf(str(C.M_E_MEV))
-QCOD = mp.mpf(str(C.Q_BETA_MEV))
+ME = C.M_E_MEV
+QCOD = C.Q_BETA_MEV
 C2 = mp.mpf(-1)  # hardcoded in the committed extraction
 
 
@@ -127,13 +126,14 @@ def analyse(q, label):
 
 
 def main() -> int:
+    set_compute_dps(85)
     print("=" * 78)
     print(" Q_β ladder: the phase it REQUIRES, vs what each convention supplies")
     print("=" * 78)
 
     results = []
-    for q, label in ((q_at(), "proton (experimental pin)"),
-                     (q_muon_at(), "muon (ideal CAL-2 pin)")):
+    for q, label in ((q_at(85), "proton (experimental pin)"),
+                     (q_muon_at(85), "muon (ideal CAL-2 pin)")):
         r = analyse(q, label)
         results.append(r)
         print(f"\n### {label}   q = {mp.nstr(r['q'], 20)}")
@@ -337,14 +337,14 @@ def main() -> int:
         "derived — the ladder inverts against CODATA and the eigenphase "
         "identification is axiomatised. No fit; nothing wired."
     )
-    wb.add_data("c2_hardcoded", C2)
+    wb.add_data("c2_hardcoded", -1)
     wb.add_data("anchors", [
         {
             "anchor": r["anchor"],
             "q": fmt(r["q"]),
             "u": fmt(r["u"]),
             "Q_A_MeV": fmt(r["Q_A_MeV"]),
-            "Q_codata_MeV": fmt(r["Q_codata_MeV"]),
+            "Q_codata_MeV": fmt_datum(r["Q_codata_MeV"], 11),
             "alpha_required": fmt(r["alpha_required"]),
             "alpha_window_for_c3_le_1": fmt(r["alpha_window_for_c3_le_1"]),
             "conventions": [
@@ -366,7 +366,7 @@ def main() -> int:
              / (QCOD / (ME * q_a_over_me(p["q"]) * mp.cos(cC["alpha"] - p["u"] / 2)
                         * (1 + C2 * p["u"] ** 2)) - 1))
         ),
-        tolerance=mp.mpf("1e-40"),
+        tolerance="1e-40",
         source="The 1/u³ divisor is identical for both conventions, so the c₃ "
                "ratio is exactly the ratio of the raw cosine residuals. This "
                "is what makes c₃ the wrong unit for comparing conventions.",
@@ -377,7 +377,7 @@ def main() -> int:
         computed=str(int(
             mp.fabs(cD["alpha_minus_required"]) >
             100 * p["alpha_window_for_c3_le_1"])),
-        expected="1", tolerance=0,
+        expected="1", tolerance="0",
         source=f"|α_D − α_req| = {mp.nstr(mp.fabs(cD['alpha_minus_required']), 6)} rad vs "
                f"window {mp.nstr(p['alpha_window_for_c3_le_1'], 6)} rad. Scope-(a): the "
                "one-parameter class α = (z−1)h/2 cannot supply a D-frame "
@@ -393,7 +393,7 @@ def main() -> int:
             name="alpha_required_and_alpha_C_slopes_have_opposite_sign",
             computed=str(int(
                 s["d_alpha_required_dq"] * s["d_alpha_C_dq"] < 0)),
-            expected="1", tolerance=0,
+            expected="1", tolerance="0",
             source=(
                 f"dα_req/dq = {mp.nstr(s['d_alpha_required_dq'], 8)}, "
                 f"dα_C/dq = {mp.nstr(s['d_alpha_C_dq'], 8)} (central difference, "
@@ -413,7 +413,7 @@ def main() -> int:
             name="cross_anchor_c3_swing_is_the_slope_mismatch",
             computed=fmt(swing["predicted_swing"]),
             expected=fmt(swing["observed_swing"]),
-            tolerance=mp.mpf("1e-3"),
+            tolerance="1e-3",
             source=(
                 "Predicted from the two slopes ALONE — "
                 "Δc₃ = [tan(α−u/2)/u³]·(dα_C/dq − dα_req/dq)·Δq — with no "

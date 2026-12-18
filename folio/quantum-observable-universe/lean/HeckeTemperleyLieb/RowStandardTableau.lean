@@ -99,7 +99,6 @@ why `span_murphySum_one_conjugates_eq_top` had to be phrased over conjugating pe
 instead of over tableaux. -/
 theorem card_eq_factorial_of_no_second_column (hμ : ((0 : ℕ), (1 : ℕ)) ∉ μ) :
     Fintype.card (QOU.BraidKnot.RowStandardTab μ) = (nOf μ).factorial := by
-  classical
   have hc : Fintype.card μ.cells = nOf μ := by
     simp [nOf, YoungDiagram.card]
   have e : Fin (nOf μ) ≃ μ.cells := (Fintype.equivFinOfCardEq hc).symm

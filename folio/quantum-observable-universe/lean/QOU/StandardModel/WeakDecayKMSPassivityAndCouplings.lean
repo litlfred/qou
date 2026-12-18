@@ -455,12 +455,12 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
       NeutronLifetimeWeakBridgeClass ℚ p q α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n := by
   let q : ℚˣ := Units.mk0 2 (by norm_num)
   let α_v : ℚ := 1 / 1000000
-  let numP : ℚ := 1 - α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / 8) * (1 - (hbarQ (q : ℚ)) ^ 2 * α_v)
+  let numP : ℚ := 1 - α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / 8) * (1 - ewLoopContraction (q : ℚ) * α_v)
   let denP : ℚ := 1 / α_v - ewDressedTreeComplexity (q : ℚ)
   let p : ℚ := numP / denP
   have hnumP_pos : 0 < numP := by
     dsimp only [numP, α_v, q]
-    unfold hbarQ QStep.stepBwd
+    unfold ewLoopContraction
     rw [QOU.QInteger.qIntBal_def, Ring.inverse_eq_inv']
     norm_num
   have hdenP_pos : 0 < denP := by
@@ -481,7 +481,7 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
       exact one_div_div numP denP
     have h1 :
         1 / p - α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
-            (1 - (hbarQ (q : ℚ)) ^ 2 * α_v) =
+            (1 - ewLoopContraction (q : ℚ) * α_v) =
           (1 / p) * numP := by
       dsimp only [numP]
       ring_nf
@@ -494,7 +494,7 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
         rw [← hdiv]
       _ = ewDressedTreeComplexity (q : ℚ) + 1 / p -
             α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
-              (1 - (hbarQ (q : ℚ)) ^ 2 * α_v) := by
+              (1 - ewLoopContraction (q : ℚ) * α_v) := by
         linarith [h1]
   let ewInst : ElectroweakVevFixedPointClassP p (q : ℚ) α_v :=
     { alpha_v_pos := by dsimp only [α_v]; norm_num

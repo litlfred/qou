@@ -18,9 +18,13 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 import mpmath as mp  # noqa: E402
 import mass_at_3A_proper as M  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 SCHEMES = (("mixture (retained)", "normalized_plancherel"), ("convention D", "jones_wenzl"))
-NUCLEI = {"p": (1, 0), "n": (0, 1), "2H": (1, 1), "3H": (1, 2), "3He": (2, 1)}  # the mixture has no closed form; A <= 3 keeps its H_{3A} sum cheap
+NUCLEI = {_lab: _nuclide(_lab).zn for _lab in ("p", "n", "2H", "3H", "3He")}  # the mixture has no closed form; A <= 3 keeps its H_{3A} sum cheap
 
 
 def vols(Z, N, ws):

@@ -15,8 +15,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T3 hasFDerivAt_dot
 -/
 
-open Matrix
-
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 /-- Space `ℝ³` as `Fin 3 → ℝ`. -/
