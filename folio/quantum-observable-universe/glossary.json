@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T23:23:51.904Z",
+  "generated": "2026-12-18T23:46:06.536Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -319,9 +319,9 @@
     },
     {
       "slug": "big-bang-state",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Jet horizons and aeon adjacency",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Gravity and horizons",
       "block": "def:big-bang-state",
       "kind": "definition",
       "lean": "qou:QOU.BigBangState"
@@ -1921,9 +1921,9 @@
     },
     {
       "slug": "gravitational-constant",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Gravity and horizons",
       "block": "def:gravitational-constant",
       "kind": "definition",
       "lean": "qou:QOU.Information.gravitationalConstant"
