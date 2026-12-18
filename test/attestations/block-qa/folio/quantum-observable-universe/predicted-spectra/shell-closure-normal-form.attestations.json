@@ -156,6 +156,23 @@
         "reviewed_at": "2026-12-11T21:08:17.219Z",
         "reviewed_sha": "b0b1fab9e43362b9c1c82863b80984b0e6e4afb1",
         "evidence": "R3 independent review after rebase onto 08e06d96. lean.ref QOU.SchurWeyl.HeckeGS.normalWords_basis_card (lean/HeckeTemperleyLieb/HeckeGroebnerShirshovNormalWords.lean:467) compiles, axioms propext/Classical.choice/Quot.sound; generic [CommRing K], any q, qi, σ²=(q-qi)σ+q·qi (block's q>1, qi=q⁻¹ is a special case). IsLead (:140) = exactly the leading words of the KLLO / Bokut-Shiao system: aa, ab with b+1<a, (i+1)i…j(i+1), j≤i, the same set and orientation as heckeCompleted's bsWord₁ under the deglex heckeOrder. Bundle: #normal words=(m+1)!, multiplying out is a bijection to S_{m+1}, every x∈H_{m+1} has exactly one normal-word expansion (gsBasis = reindexed stdBasisAny with gsBasis_apply = word product, so it really is the word basis), support ≤ (m+1)!; rule_quadratic/rule_far/rule_run show each reduction step is an equality in H. Together: a terminating reduction (termination by deglex, in the narrative only) ends in the unique normal-word expansion, which is the statement's 'N(p,n) in GS normal form with ≤A! terms' (H_A ↔ m=A-1). The confluence half heckeCompleted_isGrobnerShirshovBasis (QOU/GrobnerShirshov/HeckeCompletion.lean:18754) is over ℝ with q>0, q≠1 and is the same rule set; it is consistent with but not needed by the lean.ref, since basis-of-irreducible-words is the composition-diamond equivalent of GS-ness and the proof .md derives order-independence from linear independence. Proof .md is explanatory and tracks the Lean (run_extends, isNormal_append, coset words, regular representation). Minor follow-ups (not blocking): the 'Lean sibling: archimedean specialisation over ℝ' note in the .ts now describes the old sibling, not the lean.ref; the old sibling sequential_build_always_normal_form file is not retired."
+      },
+      {
+        "field_hash": {
+          "md": "ebd0ad14baaa",
+          "ts": "8ff4c12afe8e",
+          "lean": "ce23c9e636b3",
+          "lean_statement": "e9485de27725"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R10-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:34:51.423Z",
+        "reviewed_sha": "38139974a3a1171504478b7f5a99c6ba0a0f3fab",
+        "evidence": "R10 re-review on 38139974a3 (stale after main's narrative drain moved the palindrome sentence from .md to an authorNote and de-'we'd the proof; no math change; Lean file unchanged since R3). lean.ref QOU.SchurWeyl.HeckeGS.normalWords_basis_card (lean/HeckeTemperleyLieb/HeckeGroebnerShirshovNormalWords.lean:467) compiled with leanc, #print axioms = propext, Classical.choice, Quot.sound. [CommRing K], any q, qi (statement's q>1, qi=q^-1 is a special case). IsLead (:140) = aa, ab (b+1<a), (i+1)i..j(i+1) = KLLO Prop 4.3 leading words; NormalWord (:337) = words with no leading factor; bundle gives #normal words=(m+1)!, bijection to S_{m+1}, unique normal-word expansion of every x (existsUnique_normalForm, word products via wordElt :370), support <= (m+1)!. With A=m+1 this is the statement: N(p,n) in GS normal form, <= A! terms. Termination of the division algorithm is narrative-only and not needed (unique expansion exists by the basis). Not vacuous; no measured values."
       }
     ],
     "proof-statement-integrity": [
