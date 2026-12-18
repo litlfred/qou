@@ -491,6 +491,7 @@ import MathlibExt.Sl2ClebschGordan
 import MathlibExt.Sl2HighestWeight
 import MathlibExt.Sl2Modules
 import MathlibExt.Sl2SymSquareSpinOne
+import MathlibExt.SlotFockTrace
 import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
@@ -2830,6 +2831,7 @@ import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
 import QOU.StandardModel.N18MixedCableRecouplingDefect
+import QOU.StandardModel.SpinLiftKinematics
 import QOU.Transcendental.BirthdayAxiomAudit
 import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerNonneg

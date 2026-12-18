@@ -65,6 +65,24 @@ export default chapter({
     }),
 
     section({
+      title: "Covariance on the quantum plane",
+      label: "sec:vacuum-quantum-plane",
+      blocks: [
+        "vacuum-quantum-plane-intro",
+        "quantum-plane-covariant-action",
+        "quantum-plane-module-algebra",
+        "quantum-plane-module-algebra-proof",
+        "covariant-q-laplacian",
+        "covariant-q-laplacian-central",
+        "covariant-q-laplacian-central-proof",
+        "q-laplacian-diagonal-by-degree",
+        "q-laplacian-diagonal-by-degree-proof",
+        "transfer-commutes-q-laplacian",
+        "transfer-commutes-q-laplacian-proof",
+      ],
+    }),
+
+    section({
       title: "Calculus on the aether",
       label: "sec:vacuum-calculus",
       blocks: [
