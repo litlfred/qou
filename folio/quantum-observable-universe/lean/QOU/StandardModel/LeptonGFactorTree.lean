@@ -6,7 +6,7 @@
 
   The electron word `e = σ₀σ₁σ₀` and the chiral vertex `V = σ₀σ₁⁻¹` of the photon
   `γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹` satisfy `σ₁⁻¹ (e V) σ₁ = e` from the braid relation
-  alone. Hence for EVERY trace (any `R`-linear map with `tr (x y) = tr (y x)`), the `φ₀₁`
+  alone. Hence for EVERY trace (any additive map with `tr (x y) = tr (y x)`), the `φ₀₁`
   response of the electron equals its bare trace: `tr (e V) = tr e`. In the notation of
   `computations/probes/muon_g2_2026_12_18/attackA1/PREREGISTRATION.md` (D2) this is
   `ρ(e) = 1`, i.e. `g_e = 2` at tree level under D3,
@@ -17,7 +17,7 @@
 
 -/
 import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Group.Hom.Defs
 import Mathlib.Algebra.Group.Units.Basic
 
 set_option autoImplicit false
@@ -44,13 +44,13 @@ theorem electron_vertex_conj (s0 : A) (s1 : Aˣ)
     _ = s0 * (s1 : A) * s0 := by rw [h, Units.inv_mul, mul_one]
 
 /-- A trace is invariant under conjugation by a unit. -/
-theorem trace_conj_unit (tr : A →ₗ[R] R) (hcyc : ∀ x y : A, tr (x * y) = tr (y * x))
+theorem trace_conj_unit (tr : A →+ R) (hcyc : ∀ x y : A, tr (x * y) = tr (y * x))
     (u : Aˣ) (x : A) : tr (((u⁻¹ : Aˣ) : A) * x * (u : A)) = tr x := by
   rw [mul_assoc, hcyc, mul_assoc, Units.mul_inv, mul_one]
 
 /-- **Tree-level electron response (D2: `ρ(e) = 1`).** For every trace, the coefficient of
 `φ₀₁` in `tr (e · γ(φ))`, which is `tr (e V)`, equals the bare trace `tr e`. -/
-theorem electron_magnetic_response_eq_trace (tr : A →ₗ[R] R)
+theorem electron_magnetic_response_eq_trace (tr : A →+ R)
     (hcyc : ∀ x y : A, tr (x * y) = tr (y * x)) (s0 : A) (s1 : Aˣ)
     (braid : s0 * (s1 : A) * s0 = (s1 : A) * s0 * (s1 : A)) :
     tr ((s0 * (s1 : A) * s0) * (s0 * ((s1⁻¹ : Aˣ) : A))) = tr (s0 * (s1 : A) * s0) := by
