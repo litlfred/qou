@@ -414,3 +414,19 @@ By neutron number: N 126–127 ΔQ −0.88; N 128–133 −1.30 (shell −1.40);
 - **Mechanism M1, shell.** The loss comes from the shell term alone. c1bP's shell energy falls off faster than arm_4's as the daughter approaches N = 126, Z = 82, so the daughter gains too much shell binding and Q comes out about 1.3 MeV low for N = 128–139. M2 (boundary), M3 (Pauli and pairing) and M4 (stiffness) are all at or below 0.1 MeV in the median, except E_LD +0.5 in N 134–139, where shapes change.
 - 105 of the 337 parents are spherical in c1bP but deformed in arm_4 (θ₂² > 0). Above A = 250, c1bP beats arm_4 (16.1 % against 20.5 %).
 - **Reading.** arm_4 damps its spherical table with the selected k_skew = 4 second harmonic, while c1bP's Strutinsky correction on the oscillator has no such damping. The oscillator's N = 126 gap with l² at D_Thomas is too strong for the nuclides just past it. The oscillator is known to be poorest near ²⁰⁸Pb, where Nilsson–Strutinsky calculations use a folded-Yukawa or Woods–Saxon well (Möller et al. FRDM2012, in the library from PR 13633).
+
+## Stage 10 (exploratory, not preregistered): can arm_4's k_skew = 4 be derived?
+
+Carl tapped "Derive arm_4's k² damping" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMWRfbwi1btnYHnLSXe8a4wp). Reading the code: arm_4's table between closures m₀ < m₁ is `amp(f)·[(1 − 6f(1−f)) − k f(1−f)(1−2f)]`, with f = (M − m₀)/(m₁ − m₀) and k = 4 from N = 28 on. The k term is not a damping. It is an odd skew about mid-shell, which is a phase shift of the fundamental shell oscillation (f(1−f)(1−2f) has the zeros of sin 2πf). It makes the shell energy rise faster into a closure and fall faster after it.
+
+Two derived values of the same quantity, each obtained by projecting a curve onto the basis {1 − 6f(1−f), −f(1−f)(1−2f)} with a linear background (a projection of model output, no data):
+
+| shell | k from the Fermi-momentum variable u ∝ M^{1/3} | k_eff of c1bP's own spherical Strutinsky δe (D_Thomas) |
+|---|---|---|
+| 50–82 | +0.99 (phase −0.19 rad) | −1.66 |
+| 82–126 | +0.86 (−0.16 rad) | −0.02 |
+| 126–184 | +0.76 (−0.14 rad) | −2.11 (data only up to M = 160) |
+
+- **Neither gives 4.** Writing the shell oscillation as periodic in the Fermi momentum (k_F R ∝ M^{1/3}, the periodic-orbit variable) gives a skew of the right sign but 4–5 times too small. The derived oscillator levels give no skew, or a skew of the opposite sign.
+- So k_skew = 4 stays a selected constant: no derivation found here. It is also not something c1bP lacks, because c1bP computes its shell energy from levels and has no table to damp. The heavy Q_α gap between the two arms is the gap between arm_4's selected skew and what the derived levels give.
+- These runs were exploratory and were not preregistered. A scored use of the derived k ≈ 0.8 needs a preregistration first.
