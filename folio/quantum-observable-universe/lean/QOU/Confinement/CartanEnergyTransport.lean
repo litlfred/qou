@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Tactic
 
+
 /-!
 # Energies from `U_q(gl₂)` outside `H_n`: what separates `n` from `p`
 
@@ -58,7 +59,7 @@ theorem eigen_eq_of_commute (C E : M →ₗ[R] M) (hCE : C ∘ₗ E = E ∘ₗ C
     simp only [LinearMap.comp_apply] at this
     rw [this, hv, map_smul]
   have h2 : (a - b) • E v = 0 := by rw [sub_smul, ← h1, ← hEv, sub_self]
-  rcases smul_eq_zero.mp h2 with h | h
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h2 with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h hne
 

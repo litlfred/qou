@@ -7,6 +7,10 @@ import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import Mathlib.GroupTheory.PresentedGroup
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+
 /-!
 # `QOU.BringsSurface.HurwitzBoundAndTriangleGroups` — Triangle-Signature Classification, Von Dyck Groups `Δ⁺(p, q, r)`, Hurwitz's `84(g - 1)` Theorem, & Genus-4 Bring `120` Optimality
 
@@ -807,7 +811,6 @@ theorem exists_branchedRH_of_orientable_surface
     rcases hm with ⟨⟨ω, _, rfl⟩, _⟩
     refine ⟨ω.out, bary_vertices_cyclic hσ hα hfree ω.out, ?_⟩
     rw [Nat.card_eq_fintype_card]
-    exact Fintype.card_congr (Equiv.refl _)
 
 /-- For `1 ≤ N`, `2 ≤ m`, and `m ∣ N`, `1 ≤ N / m` and `N ≤ 2 * (N - N / m)`. -/
 private lemma branch_term_bounds {N m : ℕ} (hN : 1 ≤ N) (hm : 2 ≤ m) (hdvd : m ∣ N) :

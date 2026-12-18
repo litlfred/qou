@@ -6,6 +6,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import QOU.BraidsAndKnots.QSubstrate
 
+
 /-!
 # Pimsner–Popa constant of `TL₆ ⊂ TL₉` and the three-body gap
 
@@ -284,8 +285,10 @@ theorem neg_part_bound (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' 
   have hEp : E Xp = E X + E Xm := by rw [hX, map_sub]; abel
   rw [hEp, hX]
   have e : lam * lam⁻¹ = 1 := mul_inv_cancel₀ hlam.ne'
+  have hsm : ∀ (c : ℝ) (A : type_of% Xm) (i j : n), (c • A) i j = c * A i j :=
+    fun _ _ _ _ => rfl
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  simp only [add_apply (A := _), sub_apply (A := _), hsm, div_eq_mul_inv]
   linear_combination (Xm i j) * e
 
 /-- **Repair by mixing in a strictly confined state.** If `X + κ ⪰ 0` and
@@ -302,8 +305,10 @@ theorem repair_posSemidef {X S₀ : Matrix n n ℝ} {κ m₀ : ℝ} (hκ : 0 ≤
   convert hsum using 1
   set D := κ + m₀ with hD
   have e : D * D⁻¹ = 1 := mul_inv_cancel₀ hpos.ne'
+  have hsm : ∀ (c : ℝ) (A : type_of% X) (i j : n), (c • A) i j = c * A i j :=
+    fun _ _ _ _ => rfl
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  simp only [add_apply (A := _), sub_apply (A := _), hsm, div_eq_mul_inv]
   linear_combination (-(X i j)) * e + (X i j * D⁻¹) * hD
 
 /-- **The cost bound.** Mixing a chain-optimal mixture of cost `g_chain` with a state of
@@ -495,7 +500,7 @@ theorem gFull_le_repair {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ 
         Finset.sum_pi_single', Finset.mem_univ, if_true]
       ring
     · convert hpsd using 1
-      simp only [hw, add_smul, Finset.sum_add_distrib, MulAction.mul_smul, ← Finset.smul_sum]
+      simp only [hw, add_smul, Finset.sum_add_distrib, SemigroupAction.mul_smul, ← Finset.smul_sum]
       congr 2
       rw [Finset.sum_eq_single s₀]
       · simp
