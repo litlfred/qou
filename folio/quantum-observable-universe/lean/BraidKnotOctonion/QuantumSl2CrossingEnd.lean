@@ -607,6 +607,172 @@ theorem rotL_hom (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m))
 
 end Rot
 
+/-! ### Partial quantum traces -/
+
+section Trace
+
+variable {s si : R} (hsi : s * si = 1) (m : ℕ)
+
+/-- The right partial quantum trace `(1 ⊗ cap)(Z ⊗ 1)(1 ⊗ cup)` of an operator on `V ⊗ V`. -/
+noncomputable def trR (Z : V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m) : V R m →ₗ[R] V R m :=
+  (TensorProduct.rid R (V R m)).toLinearMap
+    ∘ₗ TensorProduct.map LinearMap.id (capL hsi m)
+    ∘ₗ (TensorProduct.assoc R (V R m) (V R m) (V R m)).toLinearMap
+    ∘ₗ TensorProduct.map Z LinearMap.id
+    ∘ₗ (TensorProduct.assoc R (V R m) (V R m) (V R m)).symm.toLinearMap
+    ∘ₗ TensorProduct.map LinearMap.id (cupL hsi m)
+    ∘ₗ (TensorProduct.rid R (V R m)).symm.toLinearMap
+
+/-- The left partial quantum trace `(cap ⊗ 1)(1 ⊗ Z)(cup ⊗ 1)` of an operator on `V ⊗ V`. -/
+noncomputable def trL (Z : V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m) : V R m →ₗ[R] V R m :=
+  (TensorProduct.lid R (V R m)).toLinearMap
+    ∘ₗ TensorProduct.map (capL hsi m) LinearMap.id
+    ∘ₗ (TensorProduct.assoc R (V R m) (V R m) (V R m)).symm.toLinearMap
+    ∘ₗ TensorProduct.map LinearMap.id Z
+    ∘ₗ (TensorProduct.assoc R (V R m) (V R m) (V R m)).toLinearMap
+    ∘ₗ TensorProduct.map (cupL hsi m) LinearMap.id
+    ∘ₗ (TensorProduct.lid R (V R m)).symm.toLinearMap
+
+theorem trR_hom (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m))
+    {Z : V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m} (hZ : FK.Hom (fkVV s si m) (fkVV s si m) Z) :
+    FK.Hom (fkV s si m) (fkV s si m) (trR hsi m Z) := by
+  have hV := FK.Hom.id (fkV s si m)
+  unfold trR
+  refine (FK.Hom.rid _).comp ?_
+  refine (FK.Hom.tensorMap hV (capL_hom hsi m hm)).comp ?_
+  refine (FK.Hom.assoc _ _ _).comp ?_
+  refine (FK.Hom.tensorMap hZ hV).comp ?_
+  refine (FK.Hom.symm (FK.Hom.assoc _ _ _)).comp ?_
+  refine (FK.Hom.tensorMap hV (cupL_hom hsi m)).comp ?_
+  exact FK.Hom.symm (FK.Hom.rid _)
+
+theorem trL_hom (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m))
+    {Z : V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m} (hZ : FK.Hom (fkVV s si m) (fkVV s si m) Z) :
+    FK.Hom (fkV s si m) (fkV s si m) (trL hsi m Z) := by
+  have hV := FK.Hom.id (fkV s si m)
+  unfold trL
+  refine (FK.Hom.lid _).comp ?_
+  refine (FK.Hom.tensorMap (capL_hom hsi m hm) hV).comp ?_
+  refine (FK.Hom.symm (FK.Hom.assoc _ _ _)).comp ?_
+  refine (FK.Hom.tensorMap hV hZ).comp ?_
+  refine (FK.Hom.assoc _ _ _).comp ?_
+  refine (FK.Hom.tensorMap (cupL_hom hsi m) hV).comp ?_
+  exact FK.Hom.symm (FK.Hom.lid _)
+
+theorem trR_vb (Z : Module.End R (V R m ⊗[R] V R m)) (y x : Fin (m + 1)) :
+    trR hsi m Z (vb m y) x = ∑ p : Fin (m + 1), cupA hsi m p * capB hsi m p * ent Z (x, p) (y, p) := by
+  have h1 : (TensorProduct.rid R (V R m)).symm (vb m y) = vb m y ⊗ₜ (1 : R) := rfl
+  simp only [trR, LinearMap.comp_apply, LinearEquiv.coe_coe, h1, TensorProduct.map_tmul,
+    LinearMap.id_apply, cupL, LinearMap.toSpanSingleton_apply, one_smul, cupV_fin,
+    TensorProduct.tmul_sum, map_sum, TensorProduct.tmul_smul, LinearEquiv.map_smul,
+    LinearMap.map_smul, TensorProduct.assoc_symm_tmul]
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  conv_lhs => rw [← (tbasis m m).sum_repr (Z (vb m y ⊗ₜ vb m p))]
+  simp only [TensorProduct.sum_tmul, map_sum, LinearMap.map_smul, TensorProduct.smul_tmul',
+    LinearEquiv.map_smul, tbasis_apply, TensorProduct.map_tmul, LinearMap.id_apply,
+    LinearEquiv.coe_coe, TensorProduct.assoc_tmul, TensorProduct.rid_tmul, Finset.sum_apply,
+    Pi.smul_apply, smul_eq_mul, capL_vb, vb_apply, Fintype.sum_prod_type]
+  rw [Fintype.sum_eq_single x (fun a ha => by simp [Ne.symm ha])]
+  rw [Fintype.sum_eq_single p (fun a ha => by
+    have h : ¬ p.rev = a.rev := fun h => ha (Fin.rev_inj.mp h).symm
+    simp [h])]
+  simp only [if_true, mul_one, ent, tbasis_apply]
+  ring
+
+theorem trL_vb (Z : Module.End R (V R m ⊗[R] V R m)) (y x : Fin (m + 1)) :
+    trL hsi m Z (vb m y) x
+      = ∑ p : Fin (m + 1), cupA hsi m p * capB hsi m p * ent Z (p.rev, x) (p.rev, y) := by
+  have h1 : (TensorProduct.lid R (V R m)).symm (vb m y) = (1 : R) ⊗ₜ vb m y := rfl
+  simp only [trL, LinearMap.comp_apply, LinearEquiv.coe_coe, h1, TensorProduct.map_tmul,
+    LinearMap.id_apply, cupL, LinearMap.toSpanSingleton_apply, one_smul, cupV_fin,
+    TensorProduct.sum_tmul, map_sum, TensorProduct.smul_tmul', LinearEquiv.map_smul,
+    LinearMap.map_smul, TensorProduct.assoc_tmul]
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  conv_lhs => rw [← (tbasis m m).sum_repr (Z (vb m p.rev ⊗ₜ vb m y))]
+  simp only [TensorProduct.tmul_sum, map_sum, LinearMap.map_smul, TensorProduct.tmul_smul,
+    LinearEquiv.map_smul, tbasis_apply, TensorProduct.map_tmul, LinearMap.id_apply,
+    LinearEquiv.coe_coe, TensorProduct.assoc_symm_tmul, TensorProduct.lid_tmul, Finset.sum_apply,
+    Pi.smul_apply, smul_eq_mul, capL_vb, vb_apply, Fintype.sum_prod_type]
+  simp only [← TensorProduct.smul_tmul', LinearMap.map_smul, capL_vb, smul_eq_mul]
+  rw [Fintype.sum_eq_single p.rev (fun a ha => by simp [ha])]
+  rw [Fintype.sum_eq_single x (fun a ha => by simp [Ne.symm ha])]
+  simp only [if_true, mul_one, ent, tbasis_apply]
+  ring
+
+end Trace
+
+/-! ### Schur's lemma on `V` -/
+
+section Schur
+
+variable {q qi : R} (m : ℕ)
+
+theorem irrepKm_apply (w : V R m) (k : Fin (m + 1)) :
+    irrepKm q qi m w k = (qi ^ (m - (k : ℕ)) * q ^ (k : ℕ)) * w k := by
+  unfold irrepKm opOn
+  rw [Module.Basis.constr_apply_fintype, Finset.sum_apply, Fintype.sum_eq_single k (fun j hj => by
+    simp [Pi.single_apply, Ne.symm hj])]
+  simp [Pi.single_apply, mul_comm]
+
+/-- **Schur's lemma on `V`**: an endomorphism commuting with `F` and `K⁻¹` that kills one `v_j`
+is zero, when `q − q⁻¹` and `[1], …, [m]` are units. -/
+theorem eq_zero_of_FK_comm (hqq : q * qi = 1) (hu : IsUnit (q - qi))
+    (hF : ∀ i < m, IsUnit (qintOf q qi (i + 1))) {g : V R m →ₗ[R] V R m}
+    (hgF : g ∘ₗ irrepF q qi m = irrepF q qi m ∘ₗ g)
+    (hgK : g ∘ₗ irrepKm q qi m = irrepKm q qi m ∘ₗ g) (j : Fin (m + 1)) (hj : g (vb m j) = 0) :
+    g = 0 := by
+  have hqi : IsUnit qi := isUnit_of_mul_eq_one_right q qi hqq
+  -- the components of `g v₀` off `v₀` vanish
+  have h0 : ∀ k : Fin (m + 1), k ≠ 0 → g (vb m 0) k = 0 := by
+    intro k hk
+    have h := congrArg (fun w : V R m => w k) (LinearMap.congr_fun hgK (vb m 0))
+    simp only [LinearMap.comp_apply, irrepKm_vb, LinearMap.map_smul, irrepKm_apply,
+      Pi.smul_apply, smul_eq_mul, Fin.val_zero, pow_zero, mul_one, Nat.sub_zero] at h
+    have hk1 : 1 ≤ (k : ℕ) := by
+      rcases Nat.eq_zero_or_pos (k : ℕ) with h' | h'
+      · exact absurd (Fin.ext h') hk
+      · exact h'
+    have hunit : IsUnit (qi ^ (m - (k : ℕ)) * (qintOf q qi k * (q - qi))) := by
+      refine (hqi.pow _).mul (IsUnit.mul ?_ hu)
+      have := hF ((k : ℕ) - 1) (by omega)
+      rwa [Nat.sub_add_cancel hk1] at this
+    have e : qi ^ (m - (k : ℕ)) * (qintOf q qi k * (q - qi)) * g (vb m 0) k = 0 := by
+      rw [qintOf_mul_sub]
+      have hm : qi ^ m = qi ^ (m - (k : ℕ)) * qi ^ (k : ℕ) := by
+        rw [← pow_add]; congr 1; omega
+      rw [hm] at h
+      linear_combination -h
+    exact (hunit.mul_right_eq_zero).mp e
+  set d := g (vb m 0) 0
+  have hv0 : g (vb m 0) = d • vb m 0 := by
+    funext k
+    by_cases hk : k = 0
+    · subst hk; simp [d]
+    · rw [h0 k hk]; simp [Pi.single_apply, hk]
+  have hall : ∀ i : ℕ, ∀ hi : i ≤ m, g (vb m ⟨i, by omega⟩) = d • vb m ⟨i, by omega⟩ := by
+    intro i
+    induction i with
+    | zero => intro _; exact hv0
+    | succ i ih =>
+      intro hi
+      have h := LinearMap.congr_fun hgF (vb m ⟨i, by omega⟩)
+      simp only [LinearMap.comp_apply, ih (by omega), LinearMap.map_smul] at h
+      rw [irrepF_vb m ⟨i, by omega⟩, dif_pos (show i < m by omega), LinearMap.map_smul,
+        smul_comm d] at h
+      exact ((hF i (by omega)).smul_left_cancel).mp h
+  have hd : d = 0 := by
+    have h := hall j (by omega)
+    rw [show (⟨(j : ℕ), _⟩ : Fin (m + 1)) = j from rfl, hj] at h
+    have := congrArg (fun w : V R m => w j) h
+    simpa using this.symm
+  refine ext_vb fun i => ?_
+  rw [show i = ⟨(i : ℕ), i.isLt⟩ from rfl, hall i (by omega), hd, zero_smul]
+  rfl
+
+end Schur
+
 /-! ### Crossing symmetry `rot Ř = Ř⁻¹` -/
 
 section Crossing
