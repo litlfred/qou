@@ -36,7 +36,7 @@ variable {n d : ℕ}
 
 theorem swapAt_eq_update (k : Fin n) (c : ColorConfig n d) :
     swapAt k c = Function.update (Function.update c k.castSucc (c k.succ)) k.succ (c k.castSucc) := by
-  have hne : k.succ ≠ k.castSucc := (Fin.castSucc_lt_succ k).ne'
+  have hne : k.succ ≠ k.castSucc := ((Fin.castSucc_lt_succ (i := k))).ne'
   ext m
   simp only [swapAt, updatePair, Function.update_apply]
   by_cases h1 : m = k.castSucc
@@ -51,7 +51,7 @@ theorem swapAt_apply_castSucc (k : Fin n) (c : ColorConfig n d) :
 
 theorem swapAt_apply_succ (k : Fin n) (c : ColorConfig n d) :
     swapAt k c k.succ = c k.castSucc := by
-  have hne : k.succ ≠ k.castSucc := (Fin.castSucc_lt_succ k).ne'
+  have hne : k.succ ≠ k.castSucc := ((Fin.castSucc_lt_succ (i := k))).ne'
   simp [swapAt, updatePair, hne]
 
 theorem swapAt_apply_of_ne (k : Fin n) (c : ColorConfig n d) (m : Fin (n + 1))
@@ -87,7 +87,7 @@ variable (i : Fin n) (hi : (i : ℕ) + 1 < n)
 theorem tri_pos : (⟨(i : ℕ) + 1, hi⟩ : Fin n).castSucc = i.succ := by
   ext; simp
 
-theorem tri_ne01 : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+theorem tri_ne01 : i.castSucc ≠ i.succ := ((Fin.castSucc_lt_succ (i := i))).ne
 theorem tri_ne02 : i.castSucc ≠ (⟨(i : ℕ) + 1, hi⟩ : Fin n).succ := by
   intro e; simp [Fin.ext_iff] at e; omega
 theorem tri_ne12 : i.succ ≠ (⟨(i : ℕ) + 1, hi⟩ : Fin n).succ := by
@@ -380,9 +380,9 @@ theorem wtPres_jHom (x : Hecke R q qi n) : WtPres R q (jHom R hqi n d x) := by
     · simp [Pi.single_apply, h]
   · change WtPres R q (jHom R hqi n d (Hecke.σ R q qi n k))
     rw [jHom_σ]; exact wtPres_jEnd R k
-  · dsimp only at ha hb ⊢
+  · try dsimp only at ha hb ⊢
     rw [map_mul, map_mul]; exact wtPres_mul R ha hb
-  · dsimp only at ha hb ⊢
+  · try dsimp only at ha hb ⊢
     intro b c
     simp only [map_add, LinearMap.add_apply, Pi.add_apply, mul_add, ha b c, hb b c]
 

@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.PermLength
 import HeckeTemperleyLieb.CoxeterBruhat
 import HeckeTemperleyLieb.BruhatReflection
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The rank matrix of a permutation, and the easy half of Ehresmann's criterion
 

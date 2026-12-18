@@ -127,7 +127,7 @@ theorem blockUnit_mul_blockUnitDual_sum_block (c : ι → K) (i : ι) :
         simp only [blockUnit_mul_blockUnitDual_block]
     _ = ∑ a : J i, ((Fintype.card (J i) : K) * (c i)⁻¹) • Matrix.single a a (1 : K) := by
         refine Finset.sum_congr rfl fun a _ => ?_
-        rw [Finset.sum_const, Finset.card_univ, MulAction.mul_smul,
+        rw [Finset.sum_const, Finset.card_univ, SemigroupAction.mul_smul,
           Nat.cast_smul_eq_nsmul]
     _ = ((Fintype.card (J i) : K) * (c i)⁻¹) • ∑ a : J i, Matrix.single a a (1 : K) := by
         rw [Finset.smul_sum]

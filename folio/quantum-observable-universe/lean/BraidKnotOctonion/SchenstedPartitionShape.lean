@@ -56,16 +56,16 @@ theorem sum_range_getD_nat : ∀ (l : List ℕ), ∑ i ∈ Finset.range l.length
 
 /-- **A Young diagram has as many cells as its row lengths sum to.** The cells are the disjoint
 union of the rows, and a row is a singleton times a range. -/
-theorem card_cells_ofRowLens (L : List ℕ) (hsort : L.Pairwise (· ≥ ·)) :
+theorem card_cells_ofRowLens (L : List ℕ) (hsort : L.SortedGE) :
     (ofRowLens L hsort).cells.card = L.sum := by
-  rw [Schensted.cells_biUnion L hsort,
+  rw [Schensted.cells_biUnion L (List.sortedGE_iff_pairwise.1 hsort),
     Finset.card_biUnion (fun i hi i' hi' hne =>
       Schensted.rows_pairwiseDisjoint _ L.length (by simpa using hi)
         (by simpa using hi') hne)]
   rw [← sum_range_getD_nat L]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [row_eq_prod, Finset.card_product, Finset.card_singleton, Finset.card_range, one_mul,
-    Schensted.rowLen_getD]
+    Schensted.rowLen_getD _ (List.sortedGE_iff_pairwise.1 hsort)]
 
 /-- A diagram's cell count is the sum of its own row lengths. -/
 theorem card_cells_eq_rowLens_sum (μ : YoungDiagram) : μ.cells.card = μ.rowLens.sum := by
@@ -75,7 +75,7 @@ theorem card_cells_eq_rowLens_sum (μ : YoungDiagram) : μ.cells.card = μ.rowLe
 /-- Sorting an already-sorted list returns it. -/
 theorem sort_coe_of_sorted {l : List ℕ} (h : l.Pairwise (· ≥ ·)) :
     (↑l : Multiset ℕ).sort (· ≥ ·) = l :=
-  (Multiset.coe_eq_coe.mp (Multiset.sort_eq (· ≥ ·) (↑l : Multiset ℕ))).eq_of_pairwise'
+  (Multiset.coe_eq_coe.mp (Multiset.sort_eq (↑l : Multiset ℕ) (· ≥ ·))).eq_of_pairwise'
     (Multiset.pairwise_sort _ _) h
 
 variable {n : ℕ}
@@ -83,8 +83,8 @@ variable {n : ℕ}
 /-- **A partition's shape has `n` cells.** -/
 theorem partitionShape_card (p : Nat.Partition n) : (partitionShape p).cells.card = n := by
   rw [partitionShape, card_cells_ofRowLens]
-  have hcoe : ((Multiset.sort (· ≥ ·) p.parts : List ℕ)).sum
-      = ((↑(Multiset.sort (· ≥ ·) p.parts) : Multiset ℕ)).sum := rfl
+  have hcoe : ((Multiset.sort p.parts (· ≥ ·) : List ℕ)).sum
+      = ((↑(Multiset.sort p.parts (· ≥ ·)) : Multiset ℕ)).sum := rfl
   rw [hcoe, Multiset.sort_eq, p.parts_sum]
 
 /-- **A partition is determined by its shape**: the shape returns the sorted parts, and sorting is
@@ -97,7 +97,7 @@ theorem partitionShape_injective : Function.Injective (partitionShape (n := n)) 
     rowLens_ofRowLens_eq_self (fun x hx => q.parts_pos ((Multiset.mem_sort _).mp hx))
   have hsort : p.parts.sort (· ≥ ·) = q.parts.sort (· ≥ ·) := by rw [← hp, ← hq, h]
   refine Nat.Partition.ext ?_
-  rw [← Multiset.sort_eq (· ≥ ·) p.parts, ← Multiset.sort_eq (· ≥ ·) q.parts, hsort]
+  rw [← Multiset.sort_eq p.parts (· ≥ ·), ← Multiset.sort_eq q.parts (· ≥ ·), hsort]
 
 /-- **Every diagram with `n` cells is a partition's shape**: its own row lengths are the parts. -/
 theorem exists_partitionShape_eq (μ : YoungDiagram) (h : μ.cells.card = n) :
@@ -107,7 +107,7 @@ theorem exists_partitionShape_eq (μ : YoungDiagram) (h : μ.cells.card = n) :
   · rw [show ((↑μ.rowLens : Multiset ℕ)).sum = μ.rowLens.sum from rfl,
       ← card_cells_eq_rowLens_sum, h]
   · exact (Schensted.ofRowLens_congr _ μ.rowLens_sorted
-      (sort_coe_of_sorted μ.rowLens_sorted)).trans ofRowLens_to_rowLens_eq_self
+      (sort_coe_of_sorted (List.sortedGE_iff_pairwise.1 μ.rowLens_sorted))).trans ofRowLens_to_rowLens_eq_self
 
 /-- **Partitions of `n` are exactly the Young diagrams with `n` cells.** -/
 noncomputable def partitionShapeEquiv (n : ℕ) :

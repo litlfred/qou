@@ -40,6 +40,7 @@ out either.
 -/
 import CompactQuantumMetrics.SDPRankEquality
 
+
 set_option autoImplicit false
 
 namespace QOU.MathlibExt.SDPUniquenessCounterexamples

@@ -76,7 +76,7 @@ theorem simple_ne_A3_12 : σ (1 : Fin 3) ≠ σ 2 :=
 /-! ## The witness state and the four evaluations -/
 
 /-- The indicator of the longest `(0,1)`-cell element `σ₀σ₁σ₀`. -/
-noncomputable def vPairWitness : (Aₙ 3).Group → ℂ :=
+noncomputable def vPairWitness : (CoxeterMatrix.A 3).Group → ℂ :=
   fun w => if w = π [(0 : Fin 3), 1, 0] then 1 else 0
 
 private lemma vPairWitness_self : vPairWitness (π [(0 : Fin 3), 1, 0]) = 1 := by

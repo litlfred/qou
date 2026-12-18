@@ -237,10 +237,10 @@ theorem card_SW_NE {R : Finset (SkewCell nu la)} (h : NoCorner R) :
   have e2 := card_split R (hasL R) (hasD R) h.2
   have e3 : (R.filter (hasR R)).card = (R.filter (hasL R)).card :=
     by
-    convert card_adj R Hor (fun _ _ _ => Hor.inj_right) (fun _ _ _ => Hor.inj_left)
+    convert card_adj R Hor (fun _ _ _ => Hor.inj_right) (fun _ _ _ => Hor.inj_left) <;> first | rfl | simp only [hasR, hasL, hasU, hasD]
   have e4 : (R.filter (hasD R)).card = (R.filter (hasU R)).card :=
     by
-    convert card_adj R Ver (fun _ _ _ => Ver.inj_right) (fun _ _ _ => Ver.inj_left)
+    convert card_adj R Ver (fun _ _ _ => Ver.inj_right) (fun _ _ _ => Ver.inj_left) <;> first | rfl | simp only [hasR, hasL, hasU, hasD]
   have hNE : NE R = R.filter fun c => ¬ hasR R c ∧ ¬ hasU R c := by
     unfold NE; congr 1
   have hSW : SW R = R.filter fun c => ¬ hasL R c ∧ ¬ hasD R c := by

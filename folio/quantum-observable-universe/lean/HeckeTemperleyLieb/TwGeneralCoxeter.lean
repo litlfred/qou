@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.Matsumoto
 import HeckeTemperleyLieb.TwIndependent
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The `T_w` of a general Coxeter system: well-defined, spanning, and a basis modulo one relation
 
@@ -194,7 +197,7 @@ theorem Rs_quadratic (i : B) :
       Module.algebraMap_end_apply, LinearMap.smul_apply, LinearMap.id_apply,
       Module.End.one_apply]
     module
-  rw [e, h, sub_self]
+  rw [e, h]; first | abel | module
 
 /-- The regular representation `H(W, q) → End_R (W →₀ R)`, `T_i ↦ Rs i`, given `RsBraid`. -/
 noncomputable def regRep (hb : RsBraid cs q) : H (M := M) q →ₐ[R] Module.End R (W →₀ R) :=

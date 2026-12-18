@@ -6,6 +6,7 @@ import MathlibExt.JetModuleSplitting
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Algebra.Polynomial.Derivative
 
+
 /-!
 # The jet module `(S ⊗ S)/I²` does not inherit a bialgebra structure
 

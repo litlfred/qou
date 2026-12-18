@@ -2,6 +2,7 @@ import MathlibExt.Sl2HighestWeight
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Clebsch–Gordan decomposition `V(m) ⊗ V(n) ≅ ⊕_{k ≤ min(m,n)} V(m + n − 2k)`

@@ -1,6 +1,7 @@
 import MathlibExt.Sl2HighestWeight
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Finite-dimensional simple `sl₂`-modules over a field of characteristic zero

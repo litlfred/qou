@@ -713,7 +713,7 @@ theorem bk_wt_after {k : ℕ} {x : Option (ℕ × ℕ)} {T : Filling n nu la}
   have conv : ∀ (U : Filling n nu la) (j : Fin n),
       (univ.filter fun c : SkewCell nu la => After x c.1 ∧ U c = j).card =
         (univ.filter fun c : SkewCell nu la => After x c.1 ∧ (U c : ℕ) = j).card := by
-    intro U j; congr 1; ext c; simp [Fin.ext_iff]
+    intro U j; congr 1; try (ext c; simp [Fin.ext_iff])
   rw [Equiv.swap_apply_def]
   split_ifs with h1 h2
   · rw [conv, conv, h1]; exact bk_wt_k h

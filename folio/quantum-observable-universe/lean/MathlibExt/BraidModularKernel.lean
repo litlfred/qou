@@ -248,20 +248,23 @@ theorem rhoP_eq_one_of_neg {w : B3} (hw : ((toSL w : SL(2, ℤ)) : Matrix (Fin 2
 theorem toSL_delta_coe :
     ((toSL Δb : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 1; -1, 0] := by
   simp only [map_mul, toSL_σ₁, toSL_σ₂]
+  push_cast [Matrix.SpecialLinearGroup.coe_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [coe_T, Lmat, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.coe_mul, coe_T, Lmat, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem toSL_beta_coe :
     ((toSL βb : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 1; -1, 1] := by
   simp only [map_mul, toSL_σ₁, toSL_σ₂]
+  push_cast [Matrix.SpecialLinearGroup.coe_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [coe_T, Lmat, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.coe_mul, coe_T, Lmat, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem toSL_beta_sq_coe :
     ((toSL (βb ^ 2) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![-1, 1; -1, 0] := by
   simp only [sq, map_mul, toSL_σ₁, toSL_σ₂]
+  push_cast [Matrix.SpecialLinearGroup.coe_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [coe_T, Lmat, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.coe_mul, coe_T, Lmat, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem toSL_delta_sq_coe :
     ((toSL (Δb ^ 2) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = -1 := by
@@ -409,7 +412,7 @@ theorem toSL_delta_four : toSL (Δb ^ 4) = 1 := by
 theorem toSL_delta_sq_ne_one : toSL (Δb ^ 2) ≠ 1 := by
   intro h
   have := congrArg (fun g : SL(2, ℤ) => (g : Matrix (Fin 2) (Fin 2) ℤ) 0 0) h
-  simp only at this
+  try simp only at this
   rw [toSL_delta_sq_coe] at this
   simp at this
 

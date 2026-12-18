@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.SpechtSchurDiagonal
 import MathlibExt.RegularHom
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
+
 /-!
 # QOU.BraidKnot.SpechtBlockDimension — the target side of the Wedderburn count
 
@@ -61,7 +62,7 @@ of the conjectured isomorphism, not about `k[S_n]`. -/
 theorem finrank_specht_blocks (n : ℕ) :
     finrank k (∀ i : PartitionIndex n, Module.End k (SpechtSubmodule (k := k) i.diagram))
       = ∑ i : PartitionIndex n, (finrank k (SpechtSubmodule (k := k) i.diagram)) ^ 2 :=
-  finrank_pi_end (k := k) _
+  finrank_pi_end (k := k) (fun i : PartitionIndex n => SpechtSubmodule (k := k) i.diagram)
 
 omit [CharZero k] in
 /-- **The source side.** `dim_k k[S_n] = n!`.
@@ -75,7 +76,8 @@ theorem finrank_group_algebra (n : ℕ) :
   -- rewrite the ℕ on the right; rewriting the carrier type on the left is not motive-correct
   -- (`MonoidAlgebra`'s `AddCommMonoid` instance does not transport through the equation).
   rw [show Nat.factorial n = Fintype.card (Equiv.Perm (Fin n)) from hcard.symm]
-  exact Module.finrank_finsupp_self (R := k) (ι := Equiv.Perm (Fin n))
+  exact (MonoidAlgebra.coeffLinearEquiv k).finrank_eq.trans
+    (Module.finrank_finsupp_self (R := k) (ι := Equiv.Perm (Fin n)))
 
 omit [CharZero k] in
 /-- Zero-subtracted difference between `dim_k k[S_n]` and `n!` vanishes. -/
