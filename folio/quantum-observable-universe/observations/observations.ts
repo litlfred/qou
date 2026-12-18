@@ -156,6 +156,8 @@ export default chapter({
         "electroweak-vev-tree-factor-pointer",
         "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
+        "heavy-quark-yukawa-boundary-locks",
+        "chiral-light-quark-mass-laws",
         "neutron-lifetime-weak-bridge",
         "nine-strand-saddle-factorises",
         "nine-strand-hopf-quantum",
