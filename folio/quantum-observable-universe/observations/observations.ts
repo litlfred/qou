@@ -149,6 +149,8 @@ export default chapter({
         "closes-only-on-zero-weight",
         "quartet-singlet-closure",
         "quartet-singlet-closure-proof",
+        "pauli-ladder-vacuum-scalar",
+        "pauli-ladder-vacuum-scalar-proof",
         "coulomb-radius-law-h",
         "coulomb-radius-law-l2",
         "edge-share-unknown-mechanism",

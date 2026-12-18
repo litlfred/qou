@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pauli-ladder-vacuum-scalar",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pauli-ladder-vacuum-scalar",
+  "kind": "proposition",
+  "title": "The Pauli ladder is the lowest exponent of a closed antisymmetric state",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "pauli"
+  ],
+  "leanRef": "qou:QOU.Nuclear.PauliLadderVacuumScalar.two_mul_sum_ge",
+  "text": "pauli-ladder-vacuum-scalar.md",
+  "provenance": "authored"
+}
