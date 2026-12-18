@@ -1,0 +1,27 @@
+"""Coulomb radius endpoint bracket of PREREGISTRATION-coulomb-radius.md (mpmath 50 digits)."""
+import json, os
+from statistics import median
+import mpmath as mp
+mp.mp.dps = 50
+H = os.path.dirname(os.path.abspath(__file__))
+from qou_substrate.constants import q_at
+q0 = q_at(30)
+c_fcc = mp.cbrt(mp.mpf(3) / (4 * mp.pi * mp.sqrt(2))) * mp.mpf(3) / 2
+k = q0 ** 2 / c_fcc - 1
+c = json.load(open(os.path.join(H, "..", "binding_error_budget", "rows_cache.json")))
+out = {"c_fcc": mp.nstr(c_fcc, 15), "q0sq": mp.nstr(q0 ** 2, 15), "extra_factor": mp.nstr(k, 15), "bands": {}}
+for lo, hi in [(21, 40), (41, 60), (61, 100), (101, 150), (151, 300)]:
+    P, F = [], []
+    for r in c["rows"]:
+        Z, N = r["Z"], r["N"]; A = Z + N; nq = min(Z // 2, N // 2)
+        if not (lo <= A <= hi) or nq == 0: continue
+        e, f, t, h, C, sh, B = (mp.mpf(r[x]) for x in ("edge_unc", "face", "tet", "hinge", "Cc", "shell", "Bame"))
+        R = B - (e / 2 + f + t + h - C + sh)
+        P.append(float(R / nq)); F.append(float((R + C * k) / nq))
+    out["bands"][f"{lo}-{hi}"] = {"n": len(P), "P_median": median(P), "F_median": median(F)}
+Pm = [b["P_median"] for b in out["bands"].values()]; Fm = [b["F_median"] for b in out["bands"].values()]
+out["pred1_F_rises"] = out["bands"]["151-300"]["F_median"] > out["bands"]["41-60"]["F_median"]
+out["pred2_flat_level_admitted"] = max(Pm) <= min(Fm)
+out["max_P"], out["min_F"] = max(Pm), min(Fm)
+json.dump(out, open(os.path.join(H, "coulomb-radius-bracket.witness.json"), "w"), indent=1)
+print(json.dumps(out, indent=1))
