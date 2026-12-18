@@ -206,6 +206,13 @@ namespace QOU.Core.FourOneEpsJet
 
 open QOU.Core.AllOrdersSaddleAndGenericKnotCuts
 
+/-- **The saddle is exact.** At `x₀ = 5/6` the cotangent is `c = −√3`, and
+`csc² = 1 + c² = 4`, so `4 sin²(πx₀) = 1`: the critical equation `g(x₀) = 2 log(2 sin πx₀) = 0`
+holds in closed form (`(−√3)² = 3` in `ℚ(√3)`). The ε-jet is expanded at this exact point. -/
+theorem saddle_cscSq_eq_four :
+    q3add (1, 0) (q3mul ((0 : ℚ), (-1 : ℚ)) ((0 : ℚ), (-1 : ℚ))) = ((4 : ℚ), (0 : ℚ)) := by
+  decide +kernel
+
 /-- **The ε-jet, orders 0–6.** -/
 theorem epsJetList_six :
     epsJetList 6 = [(1, 0), (0, 11 / 216), (697 / 31104, 0), (0, 724351 / 100776960),

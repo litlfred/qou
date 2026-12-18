@@ -38,6 +38,10 @@ method is announced in "Resummation of factorially divergent series" (in prepara
 
 Archimedean step: T2 kashaev_mem_epsJet_cut
 
+The other archimedean statements are one per module in the `KashaevEpsJetCut/` chain
+(`EpsConjDivEpsLead`, `AbsKashaevDivLeadSubLe`); import
+`QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.AbsKashaevDivLeadSubLe` for all of them.
+
 -- Ref: [garoufalidis-gu-marino2020] S. Garoufalidis, J. Gu, M. Mariño, The resurgent structure of quantum knot invariants, arXiv:2007.10190.
 -- Ref: [garoufalidis-zagier2021] S. Garoufalidis, D. Zagier, Knots, perturbative series and quantum modularity, arXiv:2111.06645.
 -- Ref: [andersen-hansen2006] J. E. Andersen, S. K. Hansen, Asymptotics of the quantum invariants for surgeries on the figure 8 knot, J. Knot Theory Ramifications 15 (2006) 479-548.
@@ -91,37 +95,5 @@ theorem kashaev_mem_epsJet_cut {C : ℝ} {N₀ : ℕ} (H : KashaevOptimalTruncat
     epsModel N - C * epsConj N ≤ kashaev N ∧ kashaev N ≤ epsModel N + C * epsConj N := by
   have h := abs_le.mp (H N hN)
   constructor <;> linarith [h.1, h.2]
-
-/-- `conj / lead = e^{−N·Vol/π}`. -/
-theorem epsConj_div_epsLead {N : ℕ} (hN : 0 < N) :
-    epsConj N / epsLead N = Real.exp (-((N : ℝ) * VOL_4_1 / π)) := by
-  have h3 : (0 : ℝ) < (3 : ℝ) ^ (-(1 : ℝ) / 4) := Real.rpow_pos_of_pos (by norm_num) _
-  have hNr : (0 : ℝ) < (N : ℝ) * Real.sqrt N := by
-    have : (0 : ℝ) < N := by exact_mod_cast hN
-    positivity
-  unfold epsConj epsLead
-  rw [mul_div_mul_left _ _ (ne_of_gt (mul_pos h3 hNr)), ← Real.exp_sub]
-  congr 1
-  field_simp
-  ring
-
-/-- **Relative form.** Under the hypothesis, for `N ≥ max N₀ 1`,
-`|⟨4₁⟩_N/lead − Φ₁^{<n₁} − Φ₀^{<n₀}/lead| ≤ C·e^{−N·Vol/π}`. -/
-theorem abs_kashaev_div_lead_sub_le {C : ℝ} {N₀ : ℕ} (H : KashaevOptimalTruncation41 C N₀)
-    {N : ℕ} (hN : N₀ ≤ N) (hN1 : 0 < N) :
-    |kashaev N / epsLead N - epsJetPartial (jetOrder N) (2 * π / N)
-        - trivialPartial (trivialOrder N) (2 * π / N) / epsLead N|
-      ≤ C * Real.exp (-((N : ℝ) * VOL_4_1 / π)) := by
-  have hL : 0 < epsLead N := by
-    have h3 : (0 : ℝ) < (3 : ℝ) ^ (-(1 : ℝ) / 4) := Real.rpow_pos_of_pos (by norm_num) _
-    have : (0 : ℝ) < N := by exact_mod_cast hN1
-    unfold epsLead; positivity
-  have key : kashaev N / epsLead N - epsJetPartial (jetOrder N) (2 * π / N)
-        - trivialPartial (trivialOrder N) (2 * π / N) / epsLead N
-      = (kashaev N - epsModel N) / epsLead N := by
-    unfold epsModel; field_simp; ring
-  rw [key, abs_div, abs_of_pos hL, div_le_iff₀ hL, ← epsConj_div_epsLead hN1]
-  calc |kashaev N - epsModel N| ≤ C * epsConj N := H N hN
-    _ = C * (epsConj N / epsLead N) * epsLead N := by field_simp
 
 end QOU.Knot.FigureEightVolume
