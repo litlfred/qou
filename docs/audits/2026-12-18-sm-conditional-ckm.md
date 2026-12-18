@@ -1,32 +1,225 @@
 # SM conditional B: `conj:common-scale-skew-cayley-ckm-texture` (S2 sibling, 2026-12-18)
 
-DRAFT: preregistration section only; filled in below after the attacks ran.
+- Branch `claude/sm-cond-ckm-2026-12-18` (no PR; a math PR needs Carl's tap).
+- Block: `folio/quantum-observable-universe/appendix-standard-model/common-scale-skew-cayley-ckm-texture.{md,ts}`;
+  theorem `thm:complex-skew-cayley-full-ckm-jarlskog`; Lean class
+  `ComplexSkewCayleyJarlskogClass` in `QOU/StandardModel/ComplexSkewCayleyJarlskog.lean`.
+- New Lean: `folio/quantum-observable-universe/lean/QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`.
+- Status words: **proved** (Lean, no sorry, axioms ⊆ {propext, Classical.choice, Quot.sound}),
+  **conditional** (from a named zero-instance class), **open**, **refuted**.
+  Tier: **standard** = true of any such structure, not evidence for the framework;
+  **framework** = uses a QOU identification.
+- No measured value enters any statement or proof below. No parameter was chosen
+  against data.
 
-## 0. Preregistration (written and committed before any Lean or probe ran)
+## 0. Preregistration (committed in `942113c3a` before any Lean ran)
 
-Attacks to run, with the outcome stated in advance. No measured value enters any of them.
+P1–P6 as listed in that commit: triangle lemma in any abelian group; no triangle in
+`ZMod 5`; unique connecting step in `ZMod 5` with `ZMod 3, 4, 6, 7` comparisons;
+selection-supported generator is nearest-neighbour; `Im det(I+K)` is the triangle flux;
+a zero-instance bridge implying the texture part of the class. All six outcomes came out
+as preregistered (§6).
 
-- P1 (Lean, standard). In any additive commutative group G, if three charges
-  a, b, c have all three pairwise differences in {s, −s}, then s = 0 or 3s = 0.
-  Expected: proved.
-- P2 (Lean `decide`, standard). In ZMod 5, for s ≠ 0, no three charges are
-  pairwise ±s-adjacent (the selection graph Cay(Z5, {±s}) is a 5-cycle, girth 5).
-  Expected: proved.
-- P3 (Lean `decide`, standard). In ZMod 5, every three distinct charges admit a
-  step s ≠ 0, unique up to sign, for which the ±s-graph on them is connected;
-  connected implies a path. Expected: proved. Comparison run for ZMod n,
-  n = 3, 4, 6, 7: expected n = 3 has a triangle; n = 4 behaves like 5;
-  n = 6, 7 have three-charge sets with no connecting step.
-- P4 (Lean, standard). Two sectors whose generators are both supported on
-  ±s-adjacent pairs of the same charges, and both connected, have the same
-  zero pattern; in the ordering with the middle vertex second, z13 = 0 and the
-  diagonal is 0 in both sectors. Expected: proved.
-- P5 (Lean, standard). For a zero-diagonal skew-Hermitian 3 × 3 generator,
-  Im det(I + K) = 2 Im(z13 · conj(z12 z23)): the tree-level θ̄ = 0 of the
-  conditional is a zero-flux statement on the triangle, automatic on a tree.
-  Expected: proved.
-- P6 (bridge, framework). A zero-instance class naming the C5 selection-rule
-  premise (generation charges in ZMod 5, one spurion step), proved to imply the
-  texture part (z13 = 0 in both sectors, common ordering) of
-  `ComplexSkewCayleyJarlskogClass`. Expected: conditional; the phase and
-  positivity parts not derived.
+## 1. Physics statement
+
+Quarks come in three generations. The weak interaction couples the up-type and down-type
+left-handed quarks through the CKM matrix `V = U_u† U_d`, where `U_u`, `U_d` rotate the
+weak (gauge) basis into the mass basis. The conditional says: at one common scale both
+rotations are Cayley transforms `U = (I+K)(I−K)⁻¹` of skew-Hermitian generators `K` that
+connect only neighbouring generations (1↔2, 2↔3; no direct 1↔3 step, zero diagonal), the
+up 1–2 step is purely imaginary (`w₁₂ = i a_u`), and the down steps are positive reals.
+From that it gets a unitary `V` with real positive determinant (tree-level `θ̄ = 0`) and
+non-zero CP violation (Jarlskog `J ≠ 0`). What is open: why the generators are
+nearest-neighbour and why the phase is `i`, from Bring's curve rather than by assumption
+(the Fritzsch–Xing texture).
+
+## 2. Mathematical framings
+
+**(a) Graph / gauge-connection framing.** A zero-diagonal skew-Hermitian `K` is a `U(1)`
+connection on a weighted graph Γ on the three generations: edge `ij` present iff
+`K_ij ≠ 0`. Nearest-neighbour ⇔ Γ is the path `P₃`. Two facts follow (both **standard**):
+- `Im det(I+K) = 2 Im(z₁₃ · conj(z₁₂ z₂₃))` — the flux of the triangle (proved, §6 R4).
+  `θ̄_tree = 0` is therefore "zero flux", automatic on a tree. On a tree every single-sector
+  phase is a gauge (diagonal rephasing); CP violation lives only in the *relative*
+  two-sector phases `arg(w₁₂ z̄₁₂)`, `arg(w₂₃ z̄₂₃)`.
+- So the problem "derive `z₁₃ = 0`" is "derive that the generation graph is a tree".
+
+**(b) Selection rule / representation theory (abelian grading).** Give generations
+charges `q_i` in an abelian group `G` (a subgroup of the flavour symmetry, e.g. the face
+rotation `C₅ ⊂ A₅ ⊂ S₅ = Aut(Bring)`). If `K` is a spurion of charge `±s`, then `K_ij ≠ 0`
+only if `q_i − q_j = ±s`: Γ is a subgraph of the Cayley graph `Cay(G, {±s})` induced on the
+charges. For `G = ℤ/5`, `Cay(ℤ/5, {±s})` is a 5-cycle (girth 5), so no triangle: the
+texture zero `z₁₃ = 0` and the zero diagonal are *forced*. Lie-algebra form: `K` lies in
+the `±s` weight spaces of `ad(diag(ζ^{q_i}))` on `𝔲(3)`.
+
+**(c) Algebraic geometry / ILP.** The texture is the coordinate subvariety `{z₁₃ = 0, d_i = 0}`
+of `𝔲(3)`; the selection rule is the integer programme "find `q ∈ (ℤ/n)³` injective, `s`,
+with `q₁−q₂, q₂−q₃ ∈ ±s`, `q₁−q₃ ∉ ±s`" — a finite search, done here by Lean `decide`
+for `n = 3…7`. The Jarlskog quartet is a polynomial on the texture variety
+(the existing file gives it in closed form); `J ≠ 0` is a Zariski-open condition, so the
+`J ≠ 0` field of the class is generic, not a constraint.
+
+**(d) Modular curves.** Bring's curve is the modular curve `X(Γ₀(2) ∩ Γ(5))`
+(Braden–Disney-Hogg 2022, §2, verified this session), a degree-3, non-Galois cover of
+`X(5)`, whose four holomorphic differentials are weight-2 cusp forms for `Γ₀(2)∩Γ(5)`.
+This places the problem squarely next to the modular-flavour programme (Feruglio 2017;
+`A₅ = Γ₅` models), where Yukawas are modular forms and texture zeros come from weight and
+representation counting.
+
+**(e) Hodge / complex-structure framing (for the phase).** `H¹(Bring; ℝ) ≅ 2(W⊗sgn)` as an
+`S₅`-module (proved in `QOU/BringsSurface/BringH1Standard.lean`); since `S₅` acts
+holomorphically, the Hodge star `J` (`J² = −1`) commutes with `S₅` and acts on the
+multiplicity space `ℝ² ≅ ℂ` as `i`. Candidate source of the `w₁₂ = i a_u` phase:
+"the up 1–2 step is the down step rotated by the Hodge `J`". Not proved here.
+
+## 3. Catalogue
+
+### 3a. What the corpus already has
+
+| Item | Where | Status / tier |
+|---|---|---|
+| Cleared unitarity, `det V = (D_u³D_d³, 0)`, `J₁₂ = J₂₃`, `sin φ₁` linearity, max at `φ₁ = π/2` | `ComplexSkewCayleyJarlskog.lean` | proved, **standard** (true of any nearest-neighbour Cayley pair; `J₁₂ = J₂₃` is unitarity; real det is the tree/no-flux fact) |
+| `ComplexSkewCayleyJarlskogClass` (texture + phase + positivity + `J ≠ 0`) | same, line 725 | conditional, zero instances; `ℤ` witness `(1,2,(1,0),3)` |
+| Scored CKM row 746 | `computations/standard_model/ckm_full_3gen_jarlskog_probe.py` | relabelled **Selected** in `docs/audits/2026-12-17-accuracy-conditional-rows-audit.md` |
+| `θ̄ = 0` row 631 | `strong_cp_su3_audit.py` | Identification; `z₁₃ ≠ 0` leaks (same audit) — consistent with the flux formula R4 |
+| `H¹(Bring) = 2(W⊗sgn)` | `QOU/BringsSurface/BringH1Standard.lean` | proved, standard |
+| Even-ladder `k = 1,2,3` generation count | `EvenLeptonLadderS5Equivariance.lean`, `EvenLadderEssentialCurves.lean` | proved test; generation bridge conditional |
+| Generic CKM texture algebra, `S₅↓S₄↓S₃` branching | `BringGenerationSplitAndCKMTexture.lean` (#9225; probe numbers scored before a derived basis — treat as unscored) | standard algebra |
+| `S₃⊂S₄⊂S₅` Löwdin fibre overlap, `4 = 3⊕1` | `EightfoldWay/BringThreeGenAndPmnsOverlapBridge.lean` (`docs/audits/2026-12-16-bring-ngen3-pmns-overlap-drain.md`) | standard algebra |
+| `ζ₅` Jarlskog dichotomy, slot windings `(3,5,7) mod 5 = (3,0,2)` | `EightfoldWay/ChiralQuarkB3SlotNoncommutativityAndJarlskogCp.lean` (#15336) | flagged unchecked by main review #15413; **not built on** here |
+| Lead (Dec 4): overlaps = intersection pairing on `H₁(Σ₄) = ℤ⁸` | gap maps 2026-12-04 | open, not attempted before |
+
+### 3b. Attack options (before literature)
+
+A1 abelian `C₅` selection rule on generation charges (graph girth). A2 `S₅`/`A₅`
+non-abelian selection (Clebsch zeros of `W⊗W→ρ`). A3 intersection pairing of a chain of
+curves on `Σ₄` (a Humphries-type chain has intersection graph a path). A4 Bring
+regular-map adjacency (faces/vertices as generation sites). A5 Hodge `J` for the phase.
+A6 Gröbner/ILP classification of all textures compatible with a given symmetry.
+A7 period-matrix overlaps (`τ_B = τ₀ M`, Riera–Rodríguez) as Yukawa magnitudes.
+
+## 4. Literature search and prior art
+
+Searched (WebSearch, this session): texture zeros from abelian symmetries; NNI from
+discrete symmetry; modular `A₅`/`A₅'` flavour incl. quarks; modular texture zeros;
+Bring as a modular curve; Cayley/exponential CKM parametrisations; Yukawas from
+wavefunction overlaps / theta functions / F-theory; complete texture-zero surveys;
+rephasing invariants.
+
+### Prior-art table
+
+| Ref | Covers | In bib? | Where it belongs |
+|---|---|---|---|
+| Grimus, Joshipura, Lavoura, Simões, *Symmetry realization of texture zeros*, EPJC 38 (2004) 227, hep-ph/0405016 | Every texture zero can be enforced by an abelian symmetry; the general method behind §2(b)/R1–R3 | **no** — propose `grimus-joshipura-lavoura-simoes2004` | conj block + new Lean header; **must cite**: R1–R3 are instances |
+| Branco, Emmanuel-Costa, Simões, *Nearest-neighbour interaction from an abelian symmetry and deviations from Hermiticity*, arXiv:1001.5065 (journal to confirm) | NNI quark texture from `ℤ₄` (minimal; `ℤ₂`, `ℤ₃` fail), 2HDM | **no** — propose `branco-emmanuel-costa-simoes2010` | **must cite**: closest prior art; our `ℤ/3` fails / `ℤ/4` works matches theirs |
+| Emmanuel-Costa, Simões, *NNI from a minimal discrete flavour symmetry within SU(5)*, arXiv:1102.3729 | `ℤ₄` NNI in SU(5) GUT | **no** — propose `emmanuel-costa-simoes2011` | remark |
+| Braden, Disney-Hogg, *Bring's curve: old and new*, arXiv:2208.13692 | Bring `= X(Γ₀(2)∩Γ(5))`; `Jac ~ E⁴`, `(50a)⁴` over ℚ; genus-2 quotient `= X₀(50)`; period matrix | yes (`braden-disney-hogg-2022`) | cite where Bring's modularity is used; corrects "Bring is X(5)": it is a cubic cover of `X(5)` |
+| Novichkov, Penedo, Petcov, Titov, *Modular A₅ symmetry for flavour model building*, JHEP 04 (2019) 174 | level-5 (`Γ₅ ≅ A₅`) modular forms, lepton models | yes | prior art for any "level-5 Yukawa" claim |
+| Ding, King, Liu, *Neutrino mass and mixing with A₅ modular symmetry*, PRD 100 (2019) 115005, arXiv:1903.12588 | level-5 lepton models | **no** — propose `ding-king-liu2019-a5` | remark |
+| Yao, Liu, Ding, *Fermion masses and mixing from the double cover and metaplectic cover of the A₅ modular group*, arXiv:2011.03501 | `A₅'` modular, **includes quark sector / CKM** | **no** — propose `yao-liu-ding2020-a5prime` | **must cite**: level-5 modular CKM exists; it is a fitted model, not a texture derivation |
+| Lu, Liu, Ding, *Modular symmetry origin of texture zeros and quark lepton unification*, PRD 101 (2020) 115020, arXiv:1912.07573 | texture zeros from modular weights (level 3, `T'`); six quark zero patterns; **no** NNI/Fritzsch | **no** — propose `lu-liu-ding2020` | **must cite** next to any modular-texture claim |
+| Feruglio, *Are neutrino masses modular forms?* (2017) | modular flavour | yes (`feruglio2017-modular-neutrinos`) | already present |
+| Ludl, Grimus, *A complete survey of texture zeros in general and symmetric quark mass matrices*, PLB 744 (2015), arXiv:1501.04942 | exhaustive texture-zero classification (framing c) | **no** — propose `ludl-grimus2015` | remark on texture landscape |
+| Fritzsch 1977/1979; Fritzsch–Xing 1995, 2000 | nearest-neighbour textures | yes | already cited |
+| Jarlskog 1985 | invariant | yes | already |
+| Cremades, Ibáñez, Marchesano, hep-th/0302105, hep-th/0404229 | Yukawas as theta-function overlaps (intersecting/magnetised branes) | **no** | prior art for "overlap on a Riemann surface" (A7) |
+| Heckman, Vafa, *Flavor hierarchy from F-theory*, arXiv:0811.2417 | Yukawas as local wavefunction overlaps; rank-one + hierarchy | **no** | prior art for A7 |
+| Froggatt–Nielsen 1979; Ramond–Roberts–Ross 1993 | abelian charges ⇒ textures/hierarchies | not checked this session (from memory) | remark |
+| Zhukovsky–Dattoli, exponential CKM parametrisation, arXiv:1301.5111 | generator (log) parametrisation of CKM | no | remark beside the Cayley parametrisation; no Cayley-specific CKM paper found |
+
+**Verdict on "does modular A₅ already give a CKM texture from a level-5 curve?"** Not
+the nearest-neighbour texture. Level-5 modular work (Novichkov et al.; Ding–King–Liu;
+Yao–Liu–Ding) fits quark/lepton data with modular-form Yukawas at a fitted modulus `τ`;
+modular texture zeros are derived at level 3 (Lu–Liu–Ding) and are block patterns, not
+NNI. NNI from an abelian `ℤ₄` is prior art (Branco et al. 2010). The specific combination
+here — `C₅ ⊂ Aut(Bring)` with Bring `= X(Γ₀(2)∩Γ(5))` — was not found in the literature.
+
+## 5. Re-ranked attacks (after literature)
+
+1. **A1 abelian `C₅` selection rule** — tractable; run (R1–R5). Now known to be an
+   instance of Grimus et al.; the framework content is only the identification of the
+   charges and spurion with Bring data.
+2. **A1′ which `C₅` charges?** `H^{1,0}(Bring)` restricted to `C₅` has charges
+   `{1,2,3,4}` (the four non-trivial characters of the standard rep). With step `±1` the
+   charge graph on `{1,2,3,4}` is the `A₄` Dynkin path; any three of the four eigenlines
+   form an arithmetic progression in `ℤ/5` (R2) and so give `P₃` for exactly one `±s`.
+   Open: a Bring reason to drop one eigenline and to put the spurion in one `C₅` rotation
+   plane of `W_ℝ` (the real 2-planes `P₁, P₂` carry charges `±1`, `±2`). Note: the corpus's
+   `S₄`-stabiliser `4 = 3⊕1` generation split is **incompatible** with a `C₅` grading
+   (`C₅ ∩ S₄ = 1`); a choice is needed (decision for Carl).
+3. **A5 Hodge `J` phase** — plausible, needs the period matrix (`τ_B = τ₀ M_S`) on the
+   multiplicity space; medium effort, next.
+4. **A3 intersection-pairing chain** — a chain of three curves with intersection graph
+   `P₃` gives `z₁₃ = 0` from `i(c₁, c₃) = 0`; needs a Bring-equivariant choice of chain.
+5. **A2 non-abelian `S₅` Clebsch zeros** — `W` is irreducible, so a generic `S₅`-covariant
+   `K` has no zeros; zeros only after breaking to an abelian residual group, which
+   reduces to A1.
+6. **A7 period/theta overlaps** (Cremades–Ibáñez–Marchesano style) for magnitudes
+   `a_u, a_d, c_d` — far; magnitudes are not attacked.
+7. **A4 regular-map adjacency** — blocked: no statement in the corpus of which map cells
+   are generations.
+8. **A6 Gröbner/ILP** — done in the finite form needed (R2 comparisons by `decide`).
+
+## 6. Results (pushed on `claude/sm-cond-ckm-2026-12-18`)
+
+All in `folio/quantum-observable-universe/lean/QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`
+(imports Mathlib `ZMod`, `abel`, and `ComplexSkewCayleyJarlskog`; no `ℝ`/`ℂ`/`Field`; no
+sorry; `#print axioms` checked: `propext, Classical.choice, Quot.sound`, the triangle lemma
+`propext` only).
+
+- **R1 proved, standard.** `triangle_forces_three_torsion`: in any `AddCommGroup`, three
+  pairwise `±s`-adjacent charges force `s = 0 ∨ 3s = 0`. `zmod5_no_triangle` (`decide`).
+- **R2 proved, standard.** `zmod5_unique_connecting_step`: every three distinct charges in
+  `ℤ/5` have a non-zero step, unique up to sign, making the selection graph connected;
+  `zmod5_connected_is_path`; `zmod5_common_adjacency` (two connecting steps have identical
+  adjacency). Comparisons: `zmod3_has_triangle`; `zmod4_unique_connecting_step`,
+  `zmod4_no_triangle`; `zmod6_no_connecting_step`, `zmod7_no_connecting_step` (charges
+  `(0,1,3)`). Among `n = 3…7`, exactly `n = 4, 5` make every injective three-charge set
+  connectable and triangle-free — `n = 4` is Branco et al.'s minimal NNI group, `n = 5` is
+  the Bring face rotation.
+- **R3 proved, standard.** `selection_supported_is_nearest_neighbour`: a selection-supported
+  generator with `s ≠ 0` and `1 ≁ 3` equals `skewNearest3 z₁₂ z₂₃` (zero diagonal, `z₁₃ = 0`).
+- **R4 proved, standard.** `det_one_add_skew_im_is_triangle_flux`:
+  `det(I+K) = (1 + |z₁₂|² + |z₁₃|² + |z₂₃|², 2 Im(z₁₃ · conj(z₁₂ z₂₃)))`;
+  `det_one_add_nearest_is_real`. Explains the corpus's `θ̄_tree = 0` and the row-631 leak.
+- **R5 conditional, framework.** `CyclicSpurionTextureBridge` (zero instances; integer
+  consistency witness `cyclicSpurionTextureBridge_consistent_int` at the class's own `ℤ`
+  point) ⇒ `cyclic_spurion_bridge_gives_common_texture`: both sectors nearest-neighbour in
+  a common ordering. The premise is now: *distinct `ℤ/5` generation charges and one common
+  spurion step with all hops non-zero* — strictly weaker-looking than "assume Fritzsch–Xing",
+  but not yet derived from Bring. **Not derived:** the phase `w₁₂ = i a_u`, positivity of
+  `a_d, c_d`, the magnitudes.
+- **Side observation (not built on).** #15336's slot charges `(3,0,2) mod 5` form an AP with
+  step `±2` and middle = generation 2, so with a `±2` spurion they also give the
+  nearest-neighbour path — but charge 0 is the trivial `C₅` character, which is not in
+  `H^{1,0}(Bring)`; and #15336 is flagged unchecked by #15413.
+
+Not changed: the conjecture block, the class, any `.ts`/`.md` content, ACCURACY rows.
+The new Lean module is imported from `QOU.lean`; no content block references it yet.
+
+## 7. Decisions only Carl can make
+
+1. Whether the generation basis is graded by the Bring face rotation `C₅` (needed for R5)
+   or by the `S₄` stabiliser (`4 = 3⊕1`, used in the PMNS drain) — they are incompatible.
+2. Whether to restate `conj:common-scale-skew-cayley-ckm-texture` so its premise is the
+   `C₅` spurion bridge (R5) plus the phase, with the texture as a theorem (math PR, needs
+   a tap).
+3. Whether to add the five "must cite" bib entries (Grimus et al. 2004; Branco et al.
+   2010; Yao–Liu–Ding 2020; Lu–Liu–Ding 2020; Ding–King–Liu 2019) and correct any corpus
+   wording that calls Bring "X(5)" (it is `X(Γ₀(2)∩Γ(5))`, a cubic cover of `X(5)`).
+
+## Sources
+
+- https://arxiv.org/abs/hep-ph/0405016
+- https://ar5iv.arxiv.org/html/1001.5065
+- https://arxiv.org/pdf/1102.3729
+- https://arxiv.org/pdf/2208.13692
+- https://arxiv.org/abs/1812.02158
+- https://arxiv.org/pdf/1903.12588
+- https://arxiv.org/pdf/2011.03501
+- https://arxiv.org/pdf/1912.07573
+- https://arxiv.org/pdf/1501.04942
+- https://arxiv.org/abs/hep-th/0302105
+- https://arxiv.org/abs/hep-th/0404229
+- https://arxiv.org/abs/0811.2417
+- https://arxiv.org/pdf/1301.5111
