@@ -1,0 +1,187 @@
+12/12/26, 3:00 PM                                                        Phosphorus mononitride
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                         NIST Chemistry WebBook, SRD 69
+
+
+
+     Phosphorus mononitride
+               Formula: NP
+               Molecular weight: 44.9805
+               IUPAC Standard InChI: InChI=1S/NP/c1-2
+
+               IUPAC Standard InChIKey: AOPJVJYWEDDOBI-UHFFFAOYSA-N
+               CAS Registry Number: 17739-47-8
+               Chemical structure:
+
+               This structure is also available as a 2d Mol file or as a computed 3d SD file
+               View 3d structure (requires JavaScript / HTML 5)
+               Permanent link for this species. Use this link for bookmarking this species for future reference.
+               Information on this page:
+                    Constants of diatomic molecules
+                    References
+                    Notes
+               Other data available:
+                    Gas phase thermochemistry data
+                    Gas phase ion energetics data
+               Data at other public NIST sites:
+                   Microwave spectra (on physics lab web site)
+                   Gas Phase Kinetics Database
+               Options:
+                   Switch to calorie-based units
+
+
+
+     Constants of diatomic molecules
+           Go To: Top, References, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+           Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C17739478&Mask=1000&Units=SI                                                 1/4
+12/12/26, 3:00 PM                                                        Phosphorus mononitride
+
+     Data collected through July, 1977
+
+                         Symbols used in the table of constants
+         Symbol                                  Meaning
+         State      electronic state and / or symmetry symbol
+         Te         minimum electronic energy (cm-1)
+         ωe         vibrational constant – first term (cm-1)
+         ω ex e     vibrational constant – second term (cm-1)
+         ω ey e     vibrational constant – third term (cm-1)
+         Be         rotational constant in equilibrium position (cm-1)
+         αe         rotational constant – first term (cm-1)
+         γe         rotation-vibration interaction constant (cm-1)
+         De         centrifugal distortion constant (cm-1)
+         βe         rotational constant – first term, centrifugal force (cm-1)
+         re         internuclear distance (Å)
+         Trans.     observed transition(s) corresponding to electronic state
+         ν00        position of 0-0 band (units noted in table)
+
+                                                   Diatomic constants for 31P14N
+      State         Te        ωe      ωe x e ωe y e       Be             αe      γe     De        βe      re       Trans.       ν00
+                          1103.09                                                                                           39688.52
+               39805.66              7.222            0.73071 1 0.00663               1.29E-6          1.5467     A↔X23R
+      A 1Π                Z                                                                                                 Z
+               ↳missing citation; Moureu, Rosen, et al., 1939
+                          1337.24                     0.7864854 0.0055364             1.091E-          1.490866
+               0                  6.983
+                          Z                           1         4                     6                5
+
+      X 1Σ+ ↳Hoeft, Tiemann, et al., 1972; Wyse, Manson, et al., 1972
+               Mol. beam rf el. reson. 6
+               ↳Raymonda and Klemperer, 1971
+
+
+     Notes
+      1 Potentia1 functions Singh and Rai, 1966.
+      2 Lifetime τ(v=0) = 0.23 μs [Hanle effect measurement Moeller, McKeever, et al., 1975].
+      3 Relative transition probabilities from the fluorescence spectrum, Franck-Condon factors Moeller and
+       Silvers, 1973; see also Smith, 1968.
+      4 αv= -6.40E-6(v+1/2)2 - 2.5E-7(v+1/2)3 Wyse, Manson, et al., 1972.
+      5 Microwave sp.
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C17739478&Mask=1000&Units=SI                                                                 2/4
+12/12/26, 3:00 PM                                                        Phosphorus mononitride
+
+      6 μel[D] = 2.7514 - 0.0086(v+1/2) Wyse, Manson, et al., 1972, as corrected by Wyse, Manson, et al., 1972 for
+        improved Bv values; (eqQ)N[kHz]= -5172.8 + 60.7(v+1/2) Raymonda and Klemperer, 1971 give also
+        magnetic hf coupling constants.
+      7 Latest thermochemical value (mass-spectrometry) Gingerich, 1969. Previous thermochemical value
+        7.57 eV Uy, Kohl, et al., 1968. The origin of the discrepancy is not clear. From ab initio calculations a
+       value of 6.43 eV is obtained; see Gingerich, 1969.
+      8 From the photoelectron spectrum Wu and Fehlner, 1975.
+      9 From D00(PN), I.P.(PN) and I.P.(P).
+
+
+
+     References
+           Go To: Top, Constants of diatomic molecules, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Moureu, Rosen, et al., 1939
+     Moureu, H.; Rosen, B.; Wetroff, G., L'equilibre entre le paranitrure de phosphore (PN) et les molecules
+     biatomiques PN, deduit du spectre de bandes, Compt. Rend., 1939, 209, 207. [all data]
+
+     Hoeft, Tiemann, et al., 1972
+     Hoeft, J.; Tiemann, E.; Torring, T., Rotationsspektrum des PN, Z. Naturforsch. A, 1972, 27, 703. [all data]
+
+     Wyse, Manson, et al., 1972
+     Wyse, F.C.; Manson, E.L.; Gordy, W., Millimeter wave rotational spectrum and molecular constants of
+     31 14
+       P N, J. Chem. Phys., 1972, 57, 1106. [all data]
+
+     Raymonda and Klemperer, 1971
+     Raymonda, J.; Klemperer, W., Molecular beam electric resonance spectrum of 31P14N, J. Chem. Phys.,
+     1971, 55, 232. [all data]
+
+     Singh and Rai, 1966
+     Singh, R.B.; Rai, D.K., Potential curves for some diatomic molecules: P2, PN, SiN, NBr, BaO, BeF, SiF & SnF,
+     Indian J. Pure Appl. Phys., 1966, 4, 102. [all data]
+
+     Moeller, McKeever, et al., 1975
+     Moeller, M.B.; McKeever, M.R.; Silvers, S.J., Hanle effect measurement of the lifetime of the A1Π state of PN,
+     Chem. Phys. Lett., 1975, 31, 398. [all data]
+
+     Moeller and Silvers, 1973
+     Moeller, M.B.; Silvers, S.J., Fluorescence spectra of PN and BF, Chem. Phys. Lett., 1973, 19, 78. [all data]
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C17739478&Mask=1000&Units=SI                                                 3/4
+12/12/26, 3:00 PM                                                        Phosphorus mononitride
+
+     Smith, 1968
+     Smith, W.L., Cancellation effects in Franck-Condon integrals, J. Phys. B:, 1968, 1, 89. [all data]
+
+     Gingerich, 1969
+     Gingerich, K.A., Gaseous phosphorus compounds. III. Mass spectrometric study of the reaction betweeii
+     diatomic nitrogen and phosphorus vapor and dissociation energy of phosphorus mononitride and
+     diatomic phosphorus, J. Phys. Chem., 1969, 73, 2734. [all data]
+
+     Uy, Kohl, et al., 1968
+     Uy, O.M.; Kohl, F.J.; Carlson, K.D., Dissociation energy of PN and other thermodynamic properties for the
+     vaporization of P3N5, J. Phys. Chem., 1968, 72, 1611. [all data]
+
+     Wu and Fehlner, 1975
+     Wu, M.; Fehlner, T.P., Photoelectron spectroscopy of unstable species. The PN molecule, Chem. Phys.
+     Lett., 1975, 36, 114. [all data]
+
+
+
+     Notes
+           Go To: Top, Constants of diatomic molecules, References
+
+               Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+               The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high
+               quality copy of the Database and to verify that the data contained therein have been selected on
+               the basis of sound scientific judgment. However, NIST makes no warranties to that effect, and
+               NIST shall not be liable for any damage that may result from errors or omissions in the Database.
+               Customer support for NIST Standard Reference Data products.
+
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+        Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+             Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                    Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C17739478&Mask=1000&Units=SI                                              4/4
+

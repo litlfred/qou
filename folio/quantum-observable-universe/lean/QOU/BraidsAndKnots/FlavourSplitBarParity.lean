@@ -68,7 +68,7 @@ invariant excluding a bar-odd `Q_β` in general.
 ## Base ring
 
 The parity identities are rational-function algebra and are stated over a
-generic `Field R` with `CharZero` where a statement divides by 3.  The
+generic `CommRing R` (`Ring.inverse`, `IsUnit`; `/3` is `Ring.inverse 3`).  The
 **uniqueness** of the framing weight needs an ordering (it turns on `q ≠ 1`) and
 lives in the `Archimedean` section over `ℝ`, after the §7c wall.
 
@@ -80,7 +80,7 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -88,43 +88,56 @@ import QOU.Core.QStep
 
 namespace QOU.Hecke.FlavourSplitBarParity
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+/-- `(q⁻¹)⁻¹ = q` when `q` is a unit or zero (over a field: always). -/
+theorem inverse_inverse_of_isUnit_or_zero {q : R} (hq : IsUnit q ∨ q = 0) :
+    Ring.inverse (Ring.inverse q) = q := by
+  rcases hq with hq | rfl
+  · have e := Ring.mul_inverse_cancel q hq
+    have et := Ring.mul_inverse_cancel _ (isUnit_ringInverse.2 hq)
+    linear_combination (-Ring.inverse (Ring.inverse q)) * e + q * et
+  · simp
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd (Ring.inverse q)
 /-- The `k = 2` crossing-reversal value `q² - q⁻²`. -/
-noncomputable def symValue (q : R) : R := q ^ 2 - (q ^ 2)⁻¹
+noncomputable def symValue (q : R) : R := q ^ 2 - Ring.inverse (q ^ 2)
 
 /-- The block's displayed baseline `X_baseline(q) = (q-1)²(1 - q⁻⁴)/3`. -/
-noncomputable def baselineX (q : R) : R := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
+noncomputable def baselineX (q : R) : R := (q - 1) ^ 2 * (1 - Ring.inverse (q ^ 4)) * Ring.inverse 3
 
 /-- `q² - q⁻²` is **bar-odd**: the bar involution `q ↦ q⁻¹` negates it. -/
-theorem symValue_bar_odd {q : R} (hq : q ≠ 0) :
-    symValue q⁻¹ = -symValue q := by
+theorem symValue_bar_odd {q : R} (hq : IsUnit q) :
+    symValue (Ring.inverse q) = -symValue q := by
   unfold symValue
-  field_simp
+  rw [← Ring.inverse_pow, inverse_inverse_of_isUnit_or_zero (Or.inl hq), Ring.inverse_pow]
   ring
 
 /-- `[2]_q = q + q⁻¹` is **bar-even** — the `cosh`-like partner shape. -/
-theorem pi_partner_bar_even (q : R) :
-    q⁻¹ + (q⁻¹)⁻¹ = q + q⁻¹ := by
-  rw [inv_inv]; ring
+theorem pi_partner_bar_even (q : R) (hq : IsUnit q ∨ q = 0) :
+    Ring.inverse q + Ring.inverse (Ring.inverse q) = q + Ring.inverse q := by
+  rw [inverse_inverse_of_isUnit_or_zero hq]; ring
 
 /-- **The prefactor is `q⁻¹` times the bar-norm of `ℏ_q`.**
 `q·ℏ_q² = (q-1)²/q = -ℏ_q·ℏ_{q⁻¹}`, exactly.  This is the sharpest positive
 statement in the file, and it is an identity, not a derivation. -/
-theorem q_mul_hbarSq_eq_barNorm {q : R} (hq : q ≠ 0) :
-    q * hbarQ q ^ 2 = -(hbarQ q * hbarQ q⁻¹) := by
+theorem q_mul_hbarSq_eq_barNorm {q : R} (hq : IsUnit q) :
+    q * hbarQ q ^ 2 = -(hbarQ q * hbarQ (Ring.inverse q)) := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold hbarQ
-  field_simp
-  ring
+  rw [inverse_inverse_of_isUnit_or_zero (Or.inl hq)]
+  simp only [QStep.stepBwd]
+  · linear_combination (Ring.inverse q - 1) * e
 
 /-- `q·ℏ_q²` is **bar-even**, which is the same fact stated on the prefactor. -/
-theorem q_mul_hbarSq_bar_even {q : R} (hq : q ≠ 0) :
-    q⁻¹ * hbarQ q⁻¹ ^ 2 = q * hbarQ q ^ 2 := by
+theorem q_mul_hbarSq_bar_even {q : R} (hq : IsUnit q) :
+    Ring.inverse q * hbarQ (Ring.inverse q) ^ 2 = q * hbarQ q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold hbarQ
-  field_simp
-  ring
+  rw [inverse_inverse_of_isUnit_or_zero (Or.inl hq)]
+  simp only [QStep.stepBwd]
+  · linear_combination (q - Ring.inverse q) * e
 
 /-! ### The bar-norm hypothesis: one structure that gives both constraints
 
@@ -153,59 +166,65 @@ well-posedness result about the search, not a closure of it.  The `/3` is
 untouched by this too. -/
 
 /-- The bar-norm of `f` at `q`: `-(f q · f q⁻¹)`. -/
-noncomputable def barNorm (f : R → R) (q : R) : R := -(f q * f q⁻¹)
+noncomputable def barNorm (f : R → R) (q : R) : R := -(f q * f (Ring.inverse q))
 
-/-- **A bar-norm is bar-even, for every `f`** — no hypothesis on `f` at all. -/
-theorem barNorm_bar_even (f : R → R) (q : R) :
-    barNorm f q⁻¹ = barNorm f q := by
+/-- **A bar-norm is bar-even, for every `f`** — no hypothesis on `f` at all (over a commutative
+ring, `q` a unit or zero; over a field this is every `q`). -/
+theorem barNorm_bar_even (f : R → R) (q : R) (hq : IsUnit q ∨ q = 0) :
+    barNorm f (Ring.inverse q) = barNorm f q := by
   unfold barNorm
-  rw [inv_inv]
+  rw [inverse_inverse_of_isUnit_or_zero hq]
   ring
 
 /-- **`q⁻¹` times a bar-norm satisfies the parity constraint automatically.**
 This is the structural content: the condition `C(q⁻¹) = q²·C(q)` that §1 measured
 of `ℏ_q²` is not special to `ℏ_q` — it holds of `q⁻¹ · barNorm f` for every `f`. -/
-theorem barNorm_scaled_parity (f : R → R) {q : R} (hq : q ≠ 0) :
-    (q⁻¹)⁻¹ * barNorm f q⁻¹ = q ^ 2 * (q⁻¹ * barNorm f q) := by
-  rw [barNorm_bar_even, inv_inv]
-  field_simp
+theorem barNorm_scaled_parity (f : R → R) {q : R} (hq : IsUnit q) :
+    Ring.inverse (Ring.inverse q) * barNorm f (Ring.inverse q) =
+      q ^ 2 * (Ring.inverse q * barNorm f q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [barNorm_bar_even f q (Or.inl hq), inverse_inverse_of_isUnit_or_zero (Or.inl hq)]
+  linear_combination (-(q * barNorm f q)) * e
 
 /-- **`ℏ_q²` is the instance at `f = ℏ`.**  `q⁻¹ · barNorm hbarOf q = ℏ_q²`,
 exactly — so the corpus's prefactor is `q⁻¹` times the bar-norm of `ℏ_q`, and its
 parity is then a corollary of `barNorm_scaled_parity` rather than a coincidence. -/
-theorem hbarSq_eq_scaled_barNorm {q : R} (hq : q ≠ 0) :
-    q⁻¹ * barNorm hbarQ q = hbarQ q ^ 2 := by
+theorem hbarSq_eq_scaled_barNorm {q : R} (hq : IsUnit q) :
+    Ring.inverse q * barNorm hbarQ q = hbarQ q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold barNorm hbarQ
-  field_simp
-  ring
-
-section CharZeroSection
-
-variable [CharZero R]
+  rw [inverse_inverse_of_isUnit_or_zero (Or.inl hq)]
+  simp only [QStep.stepBwd]
+  · linear_combination (1 - Ring.inverse q) * e
 
 /-- The displayed baseline is the `k = 2` form `ℏ_q²(q² - q⁻²)/3` — the identity
 that locates the prefactor as `ℏ_q²/3`. -/
-theorem baselineX_eq_prefactor_mul_symValue {q : R} (hq : q ≠ 0) :
-    baselineX q = hbarQ q ^ 2 * symValue q / 3 := by
+theorem baselineX_eq_prefactor_mul_symValue {q : R} (hq : IsUnit q) :
+    baselineX q = hbarQ q ^ 2 * symValue q * Ring.inverse 3 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold baselineX hbarQ symValue
-  field_simp
+  simp only [QStep.stepBwd, ← Ring.inverse_pow]
+  · linear_combination (-Ring.inverse 3*(Ring.inverse q - 1)*(q*Ring.inverse q^2
+      + q*Ring.inverse q + 2*q - 2*Ring.inverse q^2 - Ring.inverse q - 1)) * e
 
 /-- **The baseline is neither bar-even nor bar-odd**: the bar involution
 multiplies it by `-q²`. -/
-theorem baselineX_bar {q : R} (hq : q ≠ 0) :
-    baselineX q⁻¹ = -q ^ 2 * baselineX q := by
+theorem baselineX_bar {q : R} (hq : IsUnit q) :
+    baselineX (Ring.inverse q) = -q ^ 2 * baselineX q := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold baselineX
-  field_simp
-  ring
+  rw [← Ring.inverse_pow (Ring.inverse q), inverse_inverse_of_isUnit_or_zero (Or.inl hq)]
+  simp only [← Ring.inverse_pow]
+  · linear_combination (-Ring.inverse 3*(q - 1)*(Ring.inverse q - 1)*(q^2*Ring.inverse q^2
+      + q^2*Ring.inverse q + 2*q^2 - q*Ring.inverse q^2 + q - Ring.inverse q + 1)) * e
 
 /-- **One unit of framing makes it bar-odd.**  `q·X_baseline` satisfies the
 bar-odd law exactly. -/
-theorem q_mul_baselineX_bar_odd {q : R} (hq : q ≠ 0) :
-    q⁻¹ * baselineX q⁻¹ = -(q * baselineX q) := by
+theorem q_mul_baselineX_bar_odd {q : R} (hq : IsUnit q) :
+    Ring.inverse q * baselineX (Ring.inverse q) = -(q * baselineX q) := by
+  have e := Ring.mul_inverse_cancel q hq
   rw [baselineX_bar hq]
-  field_simp
-
-end CharZeroSection
+  linear_combination (-(q * baselineX q)) * e
 
 section Archimedean
 
@@ -240,6 +259,7 @@ theorem baselineX_pos {q : ℝ} (hq : 1 < q) : 0 < baselineX q := by
     have : q - 1 ≠ 0 := by linarith
     positivity
   unfold baselineX
+  simp only [Ring.inverse_eq_inv']
   have : (0 : ℝ) < 1 - (q ^ 4)⁻¹ := by linarith
   positivity
 

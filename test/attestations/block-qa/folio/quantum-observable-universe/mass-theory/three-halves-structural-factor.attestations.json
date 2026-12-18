@@ -108,6 +108,22 @@
         "reviewed_sha": "c2d2299f269eae19063a19d2184e2782c41c0862",
         "evidence": "Only change in #15037 commit c2d2299f2 for this block: the link text word 'conjecture' became 'identification' in 3 link(s) whose anchor is #ident:lepton-tower-h-n-plus-1-branching. No other word, statement, proof or Lean change; prior pass stands.",
         "notes": "Second re-review after PR #15037 link-text fix. Reviewer did not author #15037. Checked with git word-diff c9b8857cd..c2d2299f2."
+      },
+      {
+        "field_hash": {
+          "md": "12c6036c2c95",
+          "ts": "1b8c71f762df",
+          "lean": "3d5c1d7df8eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:43:09.330896Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Five identities in md vs three-halves-structural-factor.lean: three_plus_h_sq_eq_bracket3, two_plus_h_sq_times_bracket2_eq_bracket4, three_halves_factor_cross_mul, bracket6_eq_bracket2_bracket3_times_one_plus_h_sq, bracket5_bracket3_cross_mul over CommRing with q a unit; ratio forms over a field with the two nonvanishing hypotheses the md states (three_halves_factor_eq_q_brackets, bracket5_bracket3_div_bracket6). Brackets defined as the symmetric q-integers of the md. Narrative proof explains via balanced trinomials and difference of squares. Compiled clean 2026-12-18, no sorry. Note: 'Role in the framework' carries CODATA comparisons and mixed T(2,5)/T(2,4) muon wording - outside the proof, not an agreement issue."
       }
     ],
     "proof-statement-integrity": [

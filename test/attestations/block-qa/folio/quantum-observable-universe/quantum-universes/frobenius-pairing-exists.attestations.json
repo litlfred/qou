@@ -213,6 +213,22 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "minor",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: two cross-reference phrases reworded. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean builds `NonDegenerateFrobeniusPairing` from the `FrobeniusHopfData` snake fields: matches, honestly by axiom 2 (proof says so). Warn: statement says \"adjoint A → A^∨ is an isomorphism\", but QU has no A^∨ (not rigid); the content is self-duality via coev/ev. Reword \"A^∨\""
+      },
+      {
+        "field_hash": {
+          "md": "54ae6300d5d8",
+          "ts": "bc1a896d651a",
+          "lean": "dc1efe6d5341"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:45.220882Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on frobenius-pairing-exists.lean; pairing_bijective axioms [propext, Quot.sound]. Module reading of the md (R-algebra, Frobenius form ε, copairing γ with both snake identities Σε(aγ'_i)γ''_i=a [class field] and Σε(γ'_i b)γ''_i=b [snake2]) ⇒ a ↦ ε(a·) bijective = Lean. Categorical part (pairing μ≫∫ with coevaluation satisfying both snakes) is FrobeniusHopfData.nonDegeneratePairing/frobeniusForm_exists in the same file, and the md + prf say explicitly that the snakes are axiom 2 of a quantum universe, not derived. prf explains injectivity (read a back via snake 1) and surjectivity (a=Σφ(γ''_i)γ'_i via snake 2), matching the Lean construction."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation-real",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coxeter-geometric-representation-real",
+  "kind": "proposition",
+  "title": "The real geometric representation of a Coxeter system",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation"
+  ],
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "tags": [
+    "coxeter",
+    "geometric-representation",
+    "real-form"
+  ],
+  "leanRef": "qou:QOU.Core.CoxeterGeometricGeneric.coxeter_geometric_representation_real",
+  "text": "coxeter-geometric-representation-real.md",
+  "provenance": "authored"
+}

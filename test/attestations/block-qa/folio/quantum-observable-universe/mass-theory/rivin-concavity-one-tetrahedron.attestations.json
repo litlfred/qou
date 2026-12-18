@@ -351,6 +351,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.Knot.Rivin.strictConcaveOn_tetVolLine proves StrictConcaveOn on {t : all three angles > 0} of t -> Lob(a+tu)+Lob(b+tv)+Lob(c+tw), for a+b+c=pi, u+v+w=0, (u,v) != 0, with Lob = Cl_2(2t)/2 (Clausen series) and Lob' = -log(2 sin t), Lob'' = -cot t proved (hasDerivAt_Lob, deriv_deriv_Lob); sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "06bbdf908efa",
+          "ts": "232553292323"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:39:22.806Z (md hash eb5444f78d1b) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:39:22.806Z",
+          "md": "eb5444f78d1b"
+        }
       }
     ]
   }

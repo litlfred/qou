@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-line-bundle"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-observability-q-independent-sketch"
+  ],
   "cites": [
     "references/lusztig1989",
     "references/rosso1988",

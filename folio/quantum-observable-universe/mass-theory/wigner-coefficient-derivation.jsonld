@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/conj-q-integer-mass-formula",
     "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wigner-coefficient-derivation-sketch"
+  ],
   "tags": [
     "wigner",
     "isospin",

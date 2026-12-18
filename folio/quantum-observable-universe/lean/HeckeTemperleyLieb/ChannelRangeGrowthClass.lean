@@ -71,9 +71,9 @@ theorem tree_threshold_mul_iff {K : Type*} [Field K] [LinearOrder K] [IsStrictOr
     (d - 1) * b < 1 ↔ d - 1 < b⁻¹ := by
   rw [← one_div, lt_div_iff₀ hb]
 
-/-- Additive logarithmic form of the tree criterion over any ordered field equipped
+/-- Additive logarithmic form of the tree criterion over any ordered commutative ring equipped
 with an order-reflecting additive logarithm `L : K → K` on `(0, ∞)`. -/
-theorem tree_threshold_iff {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem tree_threshold_iff {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (L : K → K) (b : K) {d μ : K} (hd : 1 < d) (hb : 0 < b)
     (hL_mul : ∀ x y : K, 0 < x → 0 < y → L (x * y) = L x + L y)
     (hL_neg_iff : ∀ x : K, 0 < x → (L x < 0 ↔ x < 1))
@@ -108,8 +108,12 @@ theorem no_linear_bound_on_pairs {K : Type*} [Field K] [LinearOrder K] [IsStrict
 theorem inv_bond_product_pinned {K : Type*} [Field K] {bpp bnn t : K}
     (hpp : bpp ≠ 0) (hnn : bnn ≠ 0) (ht : t ≠ 0) (h : bpp * bnn = 1 / t ^ 2) :
     bpp⁻¹ * bnn⁻¹ = t ^ 2 := by
-  field_simp at h ⊢
-  linear_combination -h
+  have hpp' := mul_inv_cancel₀ hpp
+  have hnn' := mul_inv_cancel₀ hnn
+  have ht' := mul_inv_cancel₀ (pow_ne_zero 2 ht)
+  rw [one_div] at h
+  linear_combination (-(bpp⁻¹ * bnn⁻¹)) * ht' - (bpp⁻¹ * bnn⁻¹ * t ^ 2) * h
+    + (t ^ 2 * bpp⁻¹ * bpp) * hnn' + t ^ 2 * hpp'
 
 /-- Additive rate-sum pinning over any ordered field and additive logarithm `L : K → R`
 on `(0, ∞)`: if `b_pp · b_nn = 1 / t²`, then `-L(b_pp) + -L(b_nn) = 2 · L(t)`. -/
@@ -123,8 +127,7 @@ theorem rate_sum_pinned {K R : Type*} [Field K] [LinearOrder K] [IsStrictOrdered
   have ht2 : 0 < t ^ 2 := pow_pos ht 2
   have hprod_pos : 0 < bpp * bnn := mul_pos hpp hnn
   have h1 : (bpp * bnn) * t ^ 2 = 1 := by
-    rw [h]
-    field_simp [ne_of_gt ht]
+    rw [h, one_div, inv_mul_cancel₀ (ne_of_gt ht2)]
   have hsum1 : L (bpp * bnn) + L (t ^ 2) = 0 := by
     rw [← hL_mul (bpp * bnn) (t ^ 2) hprod_pos ht2, h1, hL1]
   have hsum_b : L (bpp * bnn) = L bpp + L bnn := hL_mul bpp bnn hpp hnn
