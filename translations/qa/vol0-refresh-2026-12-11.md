@@ -67,3 +67,19 @@ Cells give minor / major drift:
   - `T_β = S · 1_A` and `Li_{1,1}` sit outside `$…$`.
   - A stray `&` appears in "Multiplet & $N_g = 3$".
   - Most notation cells are generated (`scripts/gen-volume-indices.ts`), so these need fixing in the blocks they come from.
+
+
+## Addendum, 2026-12-18: catch-up with a week of main
+
+Main changed the source for a week after the first pass, and also refreshed some catalogues itself (titles, and for Vol 0 the introduction). The branch now merges main. Catalogues are re-extracted from the current source with the fixed extractor (cat-harness-tools PR 2658). Translations come from main first, then from this branch, so main's own Vol 0 introduction refresh wins.
+
+125 segments per locale were new or changed. Edited paragraphs were revised from their earlier translation, the rest translated in full. Every chunk passes the token gate with 0 problems.
+
+Blind round trip on a fresh sample (20 new segments per locale across Vol 0 and Vol I, back-translated blind and graded against the source): this volume's share is 6 ok, 0 minor, 1 major. Over both volumes: ar 15/3/2, es 18/2/0, fr 20/0/0, ru 16/3/1, zh 17/3/0 (ok/minor/major).
+
+- ar `introduction` (major): status "selected" became "selected from a finite scan" (clause added). Kept: مُختار من مسح منتهٍ is the existing Arabic rendering of the status word "selected" in the introduction catalogue (11 uses on main).
+
+Source notes from the translators (translated as written, for the author):
+- quantum-observable-universes, remark ending "The same bracket argument is step (3) of the proof of the fibre-adjoint involution": the remark has no bracket argument; the sentence looks misplaced.
+- quantum-observable-universes, "Slot totality": with $[k]_{q_0}\sim q_0^k/(q_0-1)$ and $q_0>1$ the series $\sum x^k/(k[k]_{q_0})$ has radius $q_0>1$ and converges at $x=1$; the source says radius $q_0^{-1}<1$ and divergence at $x=1$.
+- introduction, named-choices paragraph: says the active choices are "numbered N1 to N68" while the same sentence lists N1 and N68 as retired.
