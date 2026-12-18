@@ -574,4 +574,122 @@ theorem rotL_hom (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m))
 
 end Rot
 
+/-! ### Crossing symmetry `rot Ř = Ř⁻¹` -/
+
+section Crossing
+
+variable {s si : R} (hsi : s * si = 1) (m : ℕ)
+
+local notation "Ř" => rCheck s si hsi m
+
+/-- **The column of `Ř` at `v_0 ⊗ v_k`**: `Ř (v_0 ⊗ v_k) = s^{wt 0 · wt k} v_k ⊗ v_0`. -/
+theorem rCheck_vb0 (k : Fin (m + 1)) :
+    Ř (vb m 0 ⊗ₜ vb m k) = zpowOf s si hsi (wt m 0 * wt m k) • (vb m k ⊗ₜ vb m 0) := by
+  have hS : emb m m (rSum s si (irrepE (s ^ 2) (si ^ 2) m) (irrepF (s ^ 2) (si ^ 2) m) m)
+      (vb m 0 ⊗ₜ vb m k) = vb m 0 ⊗ₜ vb m k := by
+    unfold rSum
+    rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply, Finset.sum_eq_single 0]
+    · rw [rcoefOf_zero, one_smul, pow_zero, pow_zero, emb_tmul_apply, Module.End.one_apply,
+        Module.End.one_apply]
+    · intro n _ hn
+      rw [map_smul, LinearMap.smul_apply, emb_tmul_apply,
+        irrepE_pow_vb m n 0 (by simp; omega), TensorProduct.zero_tmul, smul_zero]
+    · simp
+  rw [rCheck, Module.End.mul_apply, rMat_eq hsi m, Module.End.mul_apply, hS, cartanTheta_tb,
+    LinearMap.map_smul, Fin.val_zero]
+  rfl
+
+theorem ent_rCheck_col0 (y : Fin (m + 1) × Fin (m + 1)) (k : Fin (m + 1)) :
+    ent Ř y (0, k) = if y = (k, 0) then zpowOf s si hsi (wt m 0 * wt m k) else 0 := by
+  unfold ent
+  rw [tbasis_apply, rCheck_vb0, LinearEquiv.map_smul, ← tbasis_apply m m (k, 0),
+    (tbasis m m).repr_self, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+  by_cases h : y = (k, 0)
+  · rw [if_pos h.symm, if_pos h, mul_one]
+  · rw [if_neg (Ne.symm h), if_neg h, mul_zero]
+
+theorem zpowOf_wt0_rev (k : Fin (m + 1)) :
+    zpowOf s si hsi (wt m 0 * wt m k) * zpowOf s si hsi (wt m 0 * wt m k.rev) = 1 := by
+  rw [← zpowOf_add, show wt m 0 * wt m k + wt m 0 * wt m k.rev = 0 by
+    unfold wt; rw [Fin.val_rev, show m + 1 - ((k : ℕ) + 1) = m - k by omega];
+    push_cast [Nat.cast_sub (show (k : ℕ) ≤ m by omega)]; ring]
+  simp [zpowOf]
+
+/-- `rot Ř (v_k ⊗ v_0) = b_k a_{m−k} s^{wt 0 · wt(m−k)} v_0 ⊗ v_k`. -/
+theorem rotL_rCheck_vbk0 (k : Fin (m + 1)) :
+    rotL hsi m Ř (vb m k ⊗ₜ vb m 0)
+      = (capB hsi m k * cupA hsi m k.rev * zpowOf s si hsi (wt m 0 * wt m k.rev))
+          • (vb m 0 ⊗ₜ vb m k) := by
+  apply (tbasis m m).repr.injective
+  ext ⟨y1, y2⟩
+  rw [show (tbasis m m).repr (rotL hsi m Ř (vb m k ⊗ₜ vb m 0)) (y1, y2)
+      = ent (rotL hsi m Ř) (y1, y2) (k, 0) by unfold ent; rw [tbasis_apply],
+    ent_rotL, ent_rCheck_col0 hsi m, LinearEquiv.map_smul, ← tbasis_apply m m (0, k),
+    (tbasis m m).repr_self, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+  by_cases hy : y1 = 0 ∧ y2 = k
+  · obtain ⟨rfl, rfl⟩ := hy
+    rw [if_pos rfl, if_pos rfl, mul_one]
+  · rw [if_neg, if_neg, mul_zero, mul_zero]
+    · intro h'; apply hy; simp only [Prod.mk.injEq] at h'; exact ⟨h'.1.symm, h'.2.symm⟩
+    · intro h'; apply hy; simp only [Prod.mk.injEq, Fin.rev_inj] at h'; exact ⟨h'.2, h'.1.symm⟩
+
+variable (hu : IsUnit (s ^ 2 - si ^ 2)) (hfact : IsUnit (qfactOf (s ^ 2) (si ^ 2) (2 * m)))
+include hu hfact
+
+theorem hint_of_hfact : ∀ k < rOrder m m, IsUnit (qfactOf (s ^ 2) (si ^ 2) (k + 1)) :=
+  fun k hk => isUnit_qfactOf_of_le (by rw [rOrder, max_self] at hk; omega) hfact
+
+theorem hm_of_hfact : IsUnit (qfactOf (s ^ 2) (si ^ 2) m) :=
+  isUnit_qfactOf_of_le (by omega) hfact
+
+theorem hF_of_hfact : ∀ i < m, IsUnit (qintOf (s ^ 2) (si ^ 2) (i + 1)) := fun i hi => by
+  have h := isUnit_qfactOf_of_le (show i + 1 ≤ 2 * m by omega) hfact
+  rw [qfactOf_succ] at h
+  exact isUnit_of_mul_isUnit_right h
+
+/-- **Crossing symmetry: `rot Ř · Ř = 1`.** -/
+theorem rotL_rCheck_mul : (rotL hsi m Ř : Module.End R (V R m ⊗[R] V R m)) * Ř = 1 := by
+  have hR := rCheck_hom m hsi hu (hint_of_hfact m hu hfact)
+  have hW := rotL_hom hsi m (hm_of_hfact m hu hfact) hR
+  rw [← sub_eq_zero]
+  refine eq_zero_of_dF_comm (s ^ 2) (si ^ 2) m (hF_of_hfact m hu hfact) _ ?_ ?_
+  · have h1 : (rotL hsi m Ř : Module.End R _) * dF (s ^ 2) (si ^ 2) m
+        = dF (s ^ 2) (si ^ 2) m * rotL hsi m Ř := by
+      rw [← fkVV_F s si m, Module.End.mul_eq_comp, Module.End.mul_eq_comp]; exact hW.1
+    have h2 : Ř * dF (s ^ 2) (si ^ 2) m = dF (s ^ 2) (si ^ 2) m * Ř := by
+      rw [← fkVV_F s si m, Module.End.mul_eq_comp, Module.End.mul_eq_comp]; exact hR.1
+    refine LinearMap.ext fun v => ?_
+    simp only [Module.End.mul_apply, LinearMap.sub_apply, Module.End.one_apply, LinearMap.map_sub]
+    rw [← Module.End.mul_apply Ř, h2, Module.End.mul_apply, ← Module.End.mul_apply (rotL hsi m Ř),
+      h1, Module.End.mul_apply]
+  · intro k
+    have e0 : (⟨0, by omega⟩ : Fin (m + 1)) = 0 := rfl
+    rw [e0, LinearMap.sub_apply, Module.End.mul_apply, rCheck_vb0, LinearMap.map_smul,
+      rotL_rCheck_vbk0, smul_smul, Module.End.one_apply]
+    have hab := cupA_capB hsi m (hm_of_hfact m hu hfact) k
+    have e : ((k.rev : Fin (m + 1)) : ℕ) = m - k := by rw [Fin.val_rev]; omega
+    rw [← e] at hab
+    have hz := zpowOf_wt0_rev hsi m k
+    rw [show zpowOf s si hsi (wt m 0 * wt m k)
+        * (capB hsi m k * cupA hsi m k.rev * zpowOf s si hsi (wt m 0 * wt m k.rev))
+        = (cupA hsi m k.rev * capB hsi m k)
+          * (zpowOf s si hsi (wt m 0 * wt m k) * zpowOf s si hsi (wt m 0 * wt m k.rev)) by ring,
+      hab, hz, one_mul, one_smul, sub_self]
+
+/-- **`rot Ř = Ř⁻¹`.** -/
+theorem rotL_rCheck_eq_inv : (rotL hsi m Ř : Module.End R (V R m ⊗[R] V R m)) = Ring.inverse Ř := by
+  have hR := isUnit_rCheck s si hsi m
+  calc (rotL hsi m Ř : Module.End R (V R m ⊗[R] V R m))
+      = rotL hsi m Ř * (Ř * Ring.inverse Ř) := by rw [Ring.mul_inverse_cancel _ hR, mul_one]
+    _ = Ring.inverse Ř := by rw [← mul_assoc, rotL_rCheck_mul hsi m hu hfact, one_mul]
+
+/-- **Crossing symmetry in coefficients**:
+`Ř⁻¹_{(y₁,y₂),(x₁,x₂)} = b_{x₁} a_{m−y₂} Ř_{(m−x₁,y₁),(x₂,m−y₂)}`. -/
+theorem ent_rCheckInv (y1 y2 x1 x2 : Fin (m + 1)) :
+    ent (Ring.inverse Ř) (y1, y2) (x1, x2)
+      = capB hsi m x1 * cupA hsi m y2.rev * ent Ř (x1.rev, y1) (x2, y2.rev) := by
+  rw [← rotL_rCheck_eq_inv hsi m hu hfact, ent_rotL]
+
+end Crossing
+
 end QOU.Mass.QuantumSl2.Alg
