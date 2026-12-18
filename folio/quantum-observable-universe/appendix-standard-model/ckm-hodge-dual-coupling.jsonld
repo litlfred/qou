@@ -12,11 +12,12 @@
   ],
   "label": "conj:ckm-hodge-dual-coupling",
   "kind": "conjecture",
-  "title": "Hodge-dual coupling: the map from the down-quark to the up-quark coupling is a CP-odd holomorphic map on Bring's curve",
+  "title": "Hodge-dual coupling: the up/down flip on Bring's cohomology is orientation-odd",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
     "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
-    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types"
+    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation"
   ],
   "cites": [
     "references/farkas-kra1992",
@@ -34,7 +35,7 @@
     "brings-surface",
     "hodge"
   ],
-  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.CpOddHolomorphicCouplingMap",
+  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.OrientationOddFlipPremise",
   "text": "ckm-hodge-dual-coupling.md",
   "leanSource": "ckm-hodge-dual-coupling.lean",
   "provenance": "authored"
