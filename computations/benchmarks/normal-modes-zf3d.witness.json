@@ -29,9 +29,9 @@
     {
       "obs": "B2_nu1_D2O_over_H2O",
       "blind": true,
-      "pred": "0.7225429",
-      "target": "0.7305758",
-      "rel": "-0.011",
+      "pred": "0.72254290",
+      "target": "0.73057580",
+      "rel": "-0.01100",
       "passed": true
     },
     {
@@ -44,7 +44,8 @@
     }
   ],
   "extra": {
-    "theta_h2o_deg": "104.71946"
+    "theta_h2o_deg": "104.71946",
+    "cos_theta": "-0.254086432333"
   },
   "blind_all_pass": true
 }
