@@ -119,3 +119,24 @@ Not added, because their fields were not verified in the reports: Froggatt–Nie
 unverified), the NPB 424 Kubo–Mondragón–Zoupanos paper (co-authors unverified), Donoghue–Holstein–Wyler
 1993 (no verified record), Manton 1979, Fairlie 1979, Hosotani 1983/1989, Hatanaka–Inami–Lim 1998, the
 Kähler–Dirac references of R5, and the prior-art lists of T3, R1, R4 and R6 (marked "verify before citing").
+
+## Addendum (2026-12-18, later): the strange half of P7 is derived, the postulate retired
+
+Owner card `cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG` (15:43Z), verbatim *"Replace with derived
+m_s"*. Basis: the D4-ms report. Leading-order GMOR and the kaon–pion core N40 on the isospin-averaged kaon
+give $B\bigl(2m_s - (2[3]_q[4]_q - 1)(m_u+m_d)\bigr) = 0$ over any commutative ring, so
+$2m_s = (2[3]_q[4]_q - 1)(m_u+m_d)$ when $B$ is a non-zero-divisor. Read on the charged pair, the core
+adds $m_d - m_u$. With the old postulate the same hypotheses give $B(m_u+m_d)(3[3]_q^2 - 2[3]_q[4]_q + 1) = 0$
+($4$ at $q = 1$), so the two cannot both hold at leading order.
+
+- New: `prop:strange-ratio-from-kaon-pion-core` (+ proof, block Lean); Lean
+  `QOU/StandardModel/StrangeRatioFromKaonPionCore.lean` (`[CommRing R]`, no ½, `0` sorry, not built here).
+- Conditional on N40 (Selected; relabelled a fit), LO GMOR (external) and the named identification
+  "bare core = QCD mass ratio". The ratio is a leading-order meson-scheme $m_s/\hat m$; at NLO only $Q^2$
+  is invariant (Kaplan–Manohar; Leutwyler 2009, arXiv:0911.1416).
+- Producer `weinberg_dim5_rg_and_chiral_ckm_alpha_probe.py`: the ellipse arm's `s_nlo_qou` changed from
+  `3 [3]^2` to `2 [3][4] - 1` (direct substitution). Scored values that move: ellipse-arm $m_u/m_d$
+  $0.46103 \to 0.56818$ ($-0.23\sigma \to +1.68\sigma$), $m_s/m_d$ $20.30 \to 18.83$,
+  $\overline m_u(2\,\mathrm{GeV})$ $1.869 \to 2.304$ MeV; the Georgi–Jarlskog + Kaplan–Manohar CKM arms
+  ($|V_{ub}|$, $J_{\mathrm{CP}}$, $\alpha$) move with it. The headline $m_u/m_d$ value ($\varepsilon = [2]_{q_0}$
+  arm) is unchanged. ACCURACY.md regenerated.

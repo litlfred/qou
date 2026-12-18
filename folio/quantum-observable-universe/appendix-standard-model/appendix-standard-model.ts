@@ -150,6 +150,8 @@ export default chapter({
         "sm-params-higgs-mass",
         "weinberg-dim5-rg-and-chiral-ckm-alpha",
         "weinberg-dim5-rg-and-chiral-ckm-alpha-proof",
+        "strange-ratio-from-kaon-pion-core",
+        "strange-ratio-from-kaon-pion-core-proof",
         "weinberg-dim5-rg-and-chiral-ckm-alpha-comparison",
       ],
     }),

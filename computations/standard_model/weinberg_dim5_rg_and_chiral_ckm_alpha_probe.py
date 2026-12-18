@@ -1381,12 +1381,15 @@ def run_probe() -> dict[str, Any]:
         }
 
     # Pure-q_0 zero-meson-input Kaplan-Manohar chiral arm:
-    #   - Strange-to-light ratio S_q0 = 3 * [3]_{q_0}^2 = 27.7890 (Georgi-Jarlskog 3 x [3]_q^2, within 2.0% of FLAG 27.23)
+    #   - Strange-to-light ratio S_q0 = 2 [3]_{q_0} [4]_{q_0} - 1 = 24.0173: derived from LO GMOR + the N40 kaon-pion
+    #     core [3]_q [4]_q (prop:strange-ratio-from-kaon-pion-core, Lean QOU.StandardModel.StrangeRatioFromKaonPionCore).
+    #     Owner card 2026-12-18 15:43Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG, "Replace with derived m_s"):
+    #     the former postulate S = 3 [3]_q^2 is retired (it is incompatible with N40 at LO GMOR, Corollary B).
     #   - Q_{KM}(q_0) = [3]_{q_0} * [4]_{q_0} * (q_0 + q_0^{-1} - 1/[4]_{q_0})? No! Use ZERO invented combinations:
     #     From #13303's pure-q_0 Hecke-skein step 2 a_u = 4 (h_0 / [2]_{q_0})^2 and 2 a_d = 2 q_0^{1/2} h_0 / [2]_{q_0},
     #     plus the three exact meson-anchored Weinberg / Kaplan-Manohar arms (LO Dashen eps=1, QOU Type-B eps=[3]_q/2,
-    #     QOU doublet eps=[2]_q, and Type-B Q_KM + QOU S = 3 [3]_q^2 NLO ellipse)!
-    s_nlo_qou = three * (q3 ** 2)
+    #     QOU doublet eps=[2]_q, and Type-B Q_KM + derived S = 2 [3]_q [4]_q - 1 NLO ellipse)!
+    s_nlo_qou = two * q3 * q4 - one
     chiral_arms = [
         _eval_chiral_meson_arm(
             "weinberg_1977_LO_dashen_eps_1",
@@ -1407,8 +1410,8 @@ def run_probe() -> dict[str, Any]:
             None,
         ),
         _eval_chiral_meson_arm(
-            "kaplan_manohar_NLO_ellipse_typeB_Q_and_3qDim3sq_S",
-            "NLO Kaplan-Manohar ellipse pairing Q_KM(eps_EM = [3]_{q_0}/2) = 22.8645 with QOU Georgi-Jarlskog S = m_s / m_hat = 3 [3]_{q_0}^2 = 27.7890.",
+            "kaplan_manohar_NLO_ellipse_typeB_Q_and_gmor_n40_S",
+            "NLO Kaplan-Manohar ellipse pairing Q_KM(eps_EM = [3]_{q_0}/2) = 22.8645 with S = m_s / m_hat = 2 [3]_{q_0} [4]_{q_0} - 1 = 24.0173 (LO GMOR + N40 core, prop:strange-ratio-from-kaon-pion-core; LO-meson scheme).",
             q3 / two,
             s_nlo_qou,
         ),
@@ -1473,7 +1476,7 @@ def run_probe() -> dict[str, Any]:
         ),
         _evaluate_ckm_chiral_arm(
             "chiral_kaplan_manohar_NLO_q0_framed_orth_pi2",
-            "NLO Kaplan-Manohar ellipse (m_u/m_d = 0.4610) with q_0-framed 2-3 step at orthogonal phases (+pi/2, -pi/2).",
+            "NLO Kaplan-Manohar ellipse (m_u/m_d = 0.5682, S = 2[3][4] - 1) with q_0-framed 2-3 step at orthogonal phases (+pi/2, -pi/2).",
             ch_km_nlo["_mu_md"],
             ch_km_nlo["_mu_2gev"],
             ch_km_nlo["_theta12_u"],
@@ -1506,7 +1509,7 @@ def run_probe() -> dict[str, Any]:
         ),
         _evaluate_ckm_chiral_arm(
             "chiral_kaplan_manohar_NLO_q0_framed_bring_Z5_pentagon",
-            "NLO Kaplan-Manohar ellipse (m_u/m_d = 0.4610) with q_0-framed 2-3 step and Bring Z_5 pentagon holonomy (+pi/2, -2*pi/5).",
+            "NLO Kaplan-Manohar ellipse (m_u/m_d = 0.5682, S = 2[3][4] - 1) with q_0-framed 2-3 step and Bring Z_5 pentagon holonomy (+pi/2, -2*pi/5).",
             ch_km_nlo["_mu_md"],
             ch_km_nlo["_mu_2gev"],
             ch_km_nlo["_theta12_u"],

@@ -13,6 +13,7 @@ export default remark({
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
     "conj:bar-even-vertex-conjugate-mass",
     "prop:charm-lock-coefficient-from-bar-even-mass",
+    "prop:strange-ratio-from-kaon-pion-core",
   ],
   cites: [
     "pendleton-ross1981",
@@ -77,6 +78,12 @@ export default remark({
       date: "2026-12-18",
       body:
         "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMYC4wdzs8kvnK8yzyuSXFK2 (15:43Z 2026-12-18), verbatim \"Adopt as named hypothesis\": P4 restated so that c10 = [3]_q^2 is derived from premise B (conj:bar-even-vertex-conjugate-mass; prop:charm-lock-coefficient-from-bar-even-mass; Lean QOU.StandardModel.BarEvenVertexConjugateMass.c10_eq_three_sq), not chosen; named factor F11 retired. The class HeavyQuarkYukawaBoundaryLocks of PR #15446 (field charm_lock: yb^2 yc = g^2 ys^2 yt) is not on this branch; under B its g^2 is replaced by the norm g * gbar = [3]_q^2. No number in the comparison changes.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG (15:43Z 2026-12-18), verbatim \"Replace with derived m_s\": the P7 postulate 2 m_s = 3[3]_q^2 (m_u + m_d) is retired; the strange ratio is now 2 m_s = (2[3]_q[4]_q - 1)(m_u + m_d), derived from leading-order GMOR and the N40 kaon-pion core (prop:strange-ratio-from-kaon-pion-core; Lean QOU.StandardModel.StrangeRatioFromKaonPionCore). With N40 and LO GMOR the old postulate would force B (m_u + m_d) = 0 (item 3 there). No number in this comparison changes; the ellipse arm of rem:weinberg-dim5-rg-and-chiral-ckm-alpha-comparison does.",
     },
   ],
 });

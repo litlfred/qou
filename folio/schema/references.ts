@@ -4241,6 +4241,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "finkelstein-cadavid2006" },
   { id: "leutwyler1996-ratios" },
   { id: "osipov2024-cubic" },
+  { id: "leutwyler2009-light-quark-masses" },
   { id: "basak-milc2019-em" },
   { id: "buttazzo-etal2013" },
   { id: "rivero2011-scb" },
