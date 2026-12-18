@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-13T16:34:31.324139+00:00",
-  "commitSha": "aa7470f8e7d66c8a6173c355723ba594437e047f",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:45:56.164977+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "ratio_10_of_12",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "diatomic-re-conditional-rows",
   "scriptFile": "diatomic_re_conditional_rows_witness.py",
   "scriptHash": "6862126e14cc",
-  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
+  "scriptCommitSha": "1151595be3de80c6813a573c743ed79975b54dcd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,12 +39,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

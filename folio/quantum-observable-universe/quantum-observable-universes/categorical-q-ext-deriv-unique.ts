@@ -9,7 +9,7 @@ export default proposition({
   lean: { ref: "qou:QOU.ContactProjection.q_ext_deriv_unique",
     validation: "not_checked",
   },
-  uses: ["prop:categorical-q-ext-deriv-exists", "def:categorical-q-ext-deriv", "def:categorical-reeb"],
+  uses: ["def:aether-parameter", "prop:categorical-q-ext-deriv-exists", "def:categorical-q-ext-deriv", "def:categorical-reeb"],
   proofs: ["prf:categorical-q-ext-deriv-unique"],
   tags: ["uniqueness", "q-ext-deriv"],
 });

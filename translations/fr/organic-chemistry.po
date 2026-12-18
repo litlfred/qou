@@ -23,5 +23,14 @@ msgstr "Chaînes et anneaux de Hopf moléculaires"
 
 #: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
-msgid "Carbon chains, benzene, and organic chain taxonomy"
-msgstr "Chaînes carbonées, benzène et taxonomie des chaînes organiques"
+msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
+msgstr "Le $\\mathrm{C}_6$ linéaire, le benzène et la barrière de cyclisation"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Organic chain taxonomy and the four-strand confinement toolbox"
+msgstr "Taxonomie des chaînes organiques et boîte à outils du confinement à quatre brins"
+
+#~ msgctxt "title"
+#~ msgid "Carbon chains, benzene, and organic chain taxonomy"
+#~ msgstr "Chaînes carbonées, benzène et taxonomie des chaînes organiques"

@@ -39,10 +39,10 @@ $h = 0$. The divisibility and the leading term $m\,h^6\,\mathrm{free}(0)^{|S|}$ 
 checked exactly in $\mathbb{Q}[h, z]$ at $A = 3$ (all orders) and at $A = 4$ (orders
 $ppnn$ and $pnpn$). Here $m$ is the number of pairs of bonds that share a receiving nucleon.
 
-Under convention D, $z_D = q^3/(q^2+1)$, the variance is
+At the two-row Markov parameter $z = q^3/(q^2+1)$, the variance is
 
 $$
-V(z_D) = \frac{q^4 + q^2 + 1}{(q^2+1)^2} = \frac{[3]_q}{[2]_q^2},
+V\bigl(q^3/(q^2+1)\bigr) = \frac{q^4 + q^2 + 1}{(q^2+1)^2} = \frac{[3]_q}{[2]_q^2},
 $$
 
 which is positive for every real $q$. So the defect is never killed by the trace itself. The

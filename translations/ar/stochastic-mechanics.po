@@ -13,13 +13,18 @@ msgstr "الميكانيكا العشوائية"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "مقدمة"
+msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
+msgstr "نوى ماركوف التصادفية، ونطاق الموجة الدليلة، وقاعدة السلسلة للمتوسط اللوغاريتمي"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Markov axioms and braid-link enumeration"
-msgstr "مسلّمات ماركوف وإحصاء الضفائر والوصلات"
+msgid "Markov braid-closure axioms and polynomial bar-involution tables"
+msgstr "موضوعات إغلاق الضفائر لماركوف وجداول التفاف الشريط لكثيرات الحدود"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
+msgstr "تفكيك الشريط للايبنتس للمعامل $c_5$ ومسيرات براتيلي لتمبرلي–ليب"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
@@ -28,8 +33,18 @@ msgstr "تطبيق انغلاق ماركوف واستخراج $c_k$"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical limit: construction"
-msgstr "النهاية الكلاسيكية: البناء"
+msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
+msgstr "دالّ النهاية الكلاسيكية، وانهيار الفجوة الكمومية، وبرج تشويه هوخشيلد"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Wigner obstruction reduction and twisted Hochschild tables"
+msgstr "اختزال عائق فيغنر وجداول هوخشيلد الملتوية"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
+msgstr "متناهي الصغر لريب وتبادل الضفائر الدافعي لغَالوا"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
@@ -38,5 +53,21 @@ msgstr "النهاية الكلاسيكية: التبعات"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical and reverse limits of the $q$-machinery"
-msgstr "النهايتان الكلاسيكية والعكسية لآليات $q$"
+msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
+msgstr "القاعدة القانونية للوستيغ، ومراسلة AJ، والنهاية العكسية"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "مقدمة"
+
+#~ msgctxt "title"
+#~ msgid "Markov axioms and braid-link enumeration"
+#~ msgstr "مسلّمات ماركوف وإحصاء الضفائر والوصلات"
+
+#~ msgctxt "title"
+#~ msgid "Classical limit: construction"
+#~ msgstr "النهاية الكلاسيكية: البناء"
+
+#~ msgctxt "title"
+#~ msgid "Classical and reverse limits of the $q$-machinery"
+#~ msgstr "النهايتان الكلاسيكية والعكسية لآليات $q$"

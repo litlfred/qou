@@ -30,23 +30,6 @@ export default chapter({
       ],
     }),
 
-    // ── The aether parameter ──────────────────────────────────────────
-    // Moved here from quantum-observable-universes (reading-order drain,
-    // owner card 2026-12-14 "Reorder blocks, one PR per chapter"): the
-    // ring-level definition needs only an R-linear category, and it now
-    // precedes the first block that uses q (sec:closed-diagrams). The QU
-    // and QOU axioms do not use it. The braiding-eigenvalue extraction and
-    // the rest of the former section stay in Chapter 2
-    // (sec:aether-braiding-eigenvalues).
-    section({
-      title: "The aether parameter",
-      label: "sec:aether-parameter",
-      renamedFrom: ["sec:substrate-parameter"],
-      blocks: [
-        "substrate-parameter",
-      ],
-    }),
-
     section({
       title: "Closed diagrams, traces and observers",
       label: "sec:closed-diagrams",
@@ -68,7 +51,6 @@ export default chapter({
         "markov-moves-trace-identities-proof",
         "markov-curl-twist",
         "universal-temperley-lieb-vacuum-ring",
-        "vacuum-ring-sqrt-q",
         "self-dual-loop-sign",
         "self-dual-loop-sign-proof",
         "full-twist-twists",

@@ -15,10 +15,10 @@ $$
 So $o$ is a coordinate on $\mathbb{G}_m$ for the **hyperbolic formal group law** $F(x, y) = (x+y)/(1+xy)$, with identity $o(1) = 0$ and logarithm $\operatorname{artanh}$ at real $q > 1$.
 2. *Cayley form.* $1 + o = q^2\,(1 - o)$, so $(1+o)/(1-o) = q^2$ whenever $1 - o$ is invertible.
 3. *Factorisations.* $1 + o = 2q/[2]$ and $1 - o = 2/(q[2])$.
-4. *The Markov parameter.* For $z_D = q^3/(q^2+1)$ one has $z_D = q\,(1+o)/2$.
+4. *The Markov parameter.* For $z = q^3/(q^2+1)$ one has $z = q\,(1+o)/2$.
 5. *Bar-odd.* $o(q^{-1}) = -o(q)$.
 6. *Relation to $\hbar$.* With $s = 1 - q^{-2} = \hbar_{q^2}$, one has $o = s/(2-s)$ and $s = 2o/(1+o)$. After inverting $2$ this change of coordinate carries the multiplicative law $s + t - st$ to the hyperbolic law, so the two formal group laws are isomorphic over $K[1/2]$.
 
 **Proof.** Each identity is a rational-function identity in $q$ cleared of denominators under the stated hypotheses; for (1), $1 + o(q)o(q') = 2(q^2q'^2+1)/((q^2+1)(q'^2+1))$. $\square$
 
-The bar-odd $o$ is a group-like coordinate, whereas $[n]_q$ is bar-even and has no single-valued addition law. The factor $z_D = q(1+o)/2$ is a group-like factor $q$ times a one-sided weight $(1+o)/2$; at $q = 1$ the weight is $1/2$. The reading of the one-sided weak-vertex factor as the Doppler factor of the rapidity $\ln q$ is the subject of PR 12509 and is cited here, not established.
+The bar-odd $o$ is a group-like coordinate, whereas $[n]_q$ is bar-even and has no single-valued addition law. The factor $z = q(1+o)/2$ is a group-like factor $q$ times a one-sided weight $(1+o)/2$; at $q = 1$ the weight is $1/2$. Reading the one-sided weak-vertex factor as the Doppler factor of the rapidity $\ln q$ is a separate geometric interpretation, not established here.

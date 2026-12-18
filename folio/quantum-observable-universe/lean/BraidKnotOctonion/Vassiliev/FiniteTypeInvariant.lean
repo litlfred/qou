@@ -42,7 +42,6 @@ proved here and **not** axiomatized.
 
 namespace QOU.KnotTheory.Vassiliev
 
-open scoped Classical
 open Finsupp
 
 universe u v

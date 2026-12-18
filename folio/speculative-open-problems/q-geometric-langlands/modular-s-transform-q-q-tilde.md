@@ -11,9 +11,9 @@ $$
   q  \;\longmapsto\;  \tilde q \;:=\; \exp\!\bigl(-2\pi i / \tau\bigr).
 $$
 
-The [aether](quantum-observable-universe:rem:glossary-aether) enters this picture through its bar image $q_0^{-1}$, not through $q_0$. Modular convergence requires $\mathrm{Im}\tau > 0$. Because $q_0 \approx 1.11 > 1$, the value $q_0 = e^{2\pi i\tau_0}$ has $\mathrm{Im}\tau_0 < 0$. Only $q_0^{-1} \approx 0.901 < 1$ lands in $\mathbb{H}$. The modular sector is intrinsically bar-symmetric. A proved instance of a $q \leftrightarrow \tilde q$ pairing of this kind: the Andersen--Kashaev state integral of the figure-eight knot is a bilinear combination of two $q$-hypergeometric series, each evaluated once at $q$ and once at the modular partner $\tilde q = e^{-2\pi i/\tau}$, with $\tau = b^2$ \cite[§1.3]{garoufalidis2013}.
+The [aether](#quantum-observable-universe:rem:glossary-aether) enters this picture through its bar image $q_0^{-1}$, not through $q_0$. Modular convergence requires $\mathrm{Im}\tau > 0$. Because $q_0 \approx 1.11 > 1$, the value $q_0 = e^{2\pi i\tau_0}$ has $\mathrm{Im}\tau_0 < 0$. Only $q_0^{-1} \approx 0.901 < 1$ lands in $\mathbb{H}$. The modular sector is intrinsically bar-symmetric. A proved instance of a $q \leftrightarrow \tilde q$ pairing of this kind: the Andersen--Kashaev state integral of the figure-eight knot is a bilinear combination of two $q$-hypergeometric series, each evaluated once at $q$ and once at the modular partner $\tilde q = e^{-2\pi i/\tau}$, with $\tau = b^2$ \cite[§1.3]{garoufalidis2013}.
 
-The $S$-transform provides a structural duality. The parameter $q$ admits a bar-symmetric real parameterisation ($q \in \mathbb{R}_{>0}$) and a modular parameterisation ($q = e^{2\pi i \tau}$). The analytic continuation of every Hecke quantity to the modular parameter is well-defined. The $S$-transform $\tau \mapsto -1/\tau$ provides a categorical duality complementing the [bar involution](quantum-observable-universe:def:bar-involution).
+The $S$-transform provides a structural duality. The parameter $q$ admits a bar-symmetric real parameterisation ($q \in \mathbb{R}_{>0}$) and a modular parameterisation ($q = e^{2\pi i \tau}$). The analytic continuation of every Hecke quantity to the modular parameter is well-defined. The $S$-transform $\tau \mapsto -1/\tau$ provides a categorical duality complementing the [bar involution](#quantum-observable-universe:def:bar-involution).
 
 **The structural duality**
 
@@ -35,7 +35,7 @@ bar.
 
 **Connection to TQFT / Volume Conjecture**
 
-The [Kashaev–Murakami–Murakami volume conjecture](quantum-observable-universe:conj:kashaev-volume-conjecture)
+The [Kashaev–Murakami–Murakami volume conjecture](#quantum-observable-universe:conj:kashaev-volume-conjecture)
 asymptotics are governed by the limit $q \to e^{2\pi i / k}$ as
 $k \to \infty$, that is $\tau \to 0$ along rationals $1/k$ on the real
 axis. The aether does not reach this limit. Writing the bar image
@@ -55,8 +55,8 @@ above is the established example.
 **Relationship to the complex-$q$ lift**
 
 The complex-$q$ extension
-([The pre-Archimedean aether is polymorphic in its base ring](quantum-observable-universe:prop:q-zero-complex-extension)
-+ [Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra](quantum-observable-universe:prop:lusztig-vs-hermitian-bar))
+([The pre-Archimedean aether is polymorphic in its base ring](#quantum-observable-universe:prop:q-zero-complex-extension)
++ [Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra](#quantum-observable-universe:prop:lusztig-vs-hermitian-bar))
 extends the framework's aether to complex $q$ with $|q| > 1$.
 The modular $S$-transform of this conjecture is the natural
 **continuation of bar** beyond the real axis:
@@ -100,7 +100,7 @@ parameter manifold:
    evaluation.
 3. **Do not conflate with the named elliptic curves.** The modular
    $\tau$ here is **not** the period $\tau$ of the Descartes/color curve
-   $\mathcal{E}_q$ ([The Descartes elliptic curve $\mathcal{E}_q$](../brings-surface/descartes-elliptic-curve.md)):
+   $\mathcal{E}_q$ ([The Descartes elliptic curve $\mathcal{E}_q$](#quantum-observable-universe:prop:descartes-elliptic-curve)):
    the modular nome is $q_0^{-1} \approx 0.90$ (near the cusp) while
    $\mathcal{E}_q$'s period nome is $\approx 0.0029$ (deep in the
    fundamental domain) — a $\sim\!312\times$ mismatch.
@@ -113,9 +113,9 @@ parameter manifold:
 
 **Cross-references**
 
-- The complex-$q$ lift: [The pre-Archimedean aether is polymorphic in its base ring](quantum-observable-universe:prop:q-zero-complex-extension) +
-  [Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra](quantum-observable-universe:prop:lusztig-vs-hermitian-bar)
-- Volume Conjecture: [Kashaev–Murakami–Murakami volume conjecture](quantum-observable-universe:conj:kashaev-volume-conjecture)
-- The Bloch-group route: [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](../mass-theory/borromean-bloch-group-element.md)
+- The complex-$q$ lift: [The pre-Archimedean aether is polymorphic in its base ring](#quantum-observable-universe:prop:q-zero-complex-extension) +
+  [Lusztig bar vs Hermitian-$\ast$ on the complex Hecke algebra](#quantum-observable-universe:prop:lusztig-vs-hermitian-bar)
+- Volume Conjecture: [Kashaev–Murakami–Murakami volume conjecture](#quantum-observable-universe:conj:kashaev-volume-conjecture)
+- The Bloch-group route: [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](#quantum-observable-universe:conj:borromean-bloch-group-element)
 
 **Archimedean specialisation.** Modular convergence is an archimedean statement: the estimates use $\mathrm{Im}\,\tau$ and $\exp$ over $\mathbb{R}$, so it sits on the archimedean side of the wall between algebraic and archimedean statements.

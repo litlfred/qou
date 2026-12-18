@@ -911,6 +911,35 @@
       ]
     },
     {
+      "ref": "sim:torus-at-q",
+      "title": "Torus at $q$: shears, traces and quantum traces of Bring's systole torus",
+      "page": "simulators/torus_at_q.html",
+      "block": "folio/quantum-observable-universe/brings-surface/torus-at-q-sim.ts",
+      "uses": [
+        "rem:bring-systole-torus-skein"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Bring's systole torus at $N = 5$",
+          "params": {
+            "N": 5,
+            "depth": 5
+          }
+        }
+      ],
+      "url": "simulators/torus_at_q.html?N=5&depth=5",
+      "contract": true,
+      "figure": "#disk",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/torus_at_q/torus_at_q_snapshot.py"
+      ]
+    },
+    {
       "ref": "sim:valley-stability",
       "title": "Valley of stability: beta-stability curve vs integer lattice",
       "page": "simulators/valley_stability.html",

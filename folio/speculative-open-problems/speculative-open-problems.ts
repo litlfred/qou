@@ -3,10 +3,11 @@ import { paper, chapterRef } from "../schema/builders";
 /**
  * Speculative Formulations of Classical Open Problems in the Quantum Observable Universe.
  *
- * Companion document recording speculative problem framings, dictionary
- * analogies, and surreal-number heuristics for the Yang--Mills, Riemann,
- * Birch--Swinnerton-Dyer, P versus NP, and Collatz problems, separated from
- * the proved algebra of The Mechanics and Elements of Quantum Observable Universes.
+ * Companion document recording the six-rung relational obstruction hierarchy,
+ * interpretive dictionary identifications, and classical bridge walls connecting
+ * the proved algebra of The Mechanics and Elements of Quantum Observable Universes
+ * to the Collatz, P versus NP, Riemann, Birch--Swinnerton-Dyer, figure-eight
+ * transcendence, q-geometric Langlands, Yang--Mills, and Navier--Stokes problems.
  */
 export default paper({
   title:
@@ -14,24 +15,29 @@ export default paper({
   authors: ["Frederick Leitner"],
   affiliations: [],
   emails: ["frederick.leitner@gmail.com"],
-  date: "2026-11-28",
+  date: "2026-12-16",
   abstract:
-    "This companion paper collects the speculative formulations of five classical " +
-    "open problems within the Quantum Observable Universe (QOU) framework: the " +
-    "Yang--Mills existence and mass gap problem, the Riemann hypothesis, the " +
-    "Birch and Swinnerton-Dyer conjecture, the P versus NP problem, and the " +
-    "Collatz problem, together with cross-problem surreal-number and " +
-    "Kummer-obstruction comparison tables, and a speculative $q$-deformed " +
-    "geometric Langlands chapter that contains no proved Langlands result. " +
-    "None of these formulations proves, " +
-    "settles, or reduces the corresponding classical problem. Proved algebraic " +
-    "identities---crossing-energy positivity, finite-field Hasse--Weil bounds, " +
-    "categorical Hom-group vanishing, matrix-word trace complexity, Laurent " +
-    "polynomial cycle classification, and surreal order inequalities---remain " +
-    "in the main monograph under neutral mathematical names. Each chapter here " +
-    "separates those established algebraic facts from the unproved dictionary " +
-    "identifications, cost-model choices, and standard-part hypotheses that " +
-    "would be needed to connect them to the classical open problems.",
+    "This companion paper organises the speculative formulations of classical open " +
+    "problems within the Quantum Observable Universe (QOU) framework into a six-rung " +
+    "relational obstruction hierarchy ordered by functor boundary stage, Hochschild " +
+    "and profinite cohomological degree, and arithmetical complexity: Rung 0 (causal " +
+    "writhe well-foundedness, finite-stage Tarski decidability, Lawvere diagonalisation, " +
+    "and stratified Gödel consistency reflection across accuracy stages), Rung 1a " +
+    "(Collatz Laurent orbit reachability and valuation-descent obstructions), Rung 1b " +
+    "(P versus NP split between Hochschild cocenter traces and root-of-unity outer " +
+    "derivations), Rung 2a (Riemann hypothesis profinite divided-power towers, integral " +
+    "Kummer derived limits, and archimedean Weil polarisation positivity), Rung 2b " +
+    "(Birch and Swinnerton-Dyer central-point evaluation of Bring's H¹ factor versus " +
+    "Galois Selmer torsors), together with figure-eight period transcendence and " +
+    "speculative q-geometric Langlands duality, Rung 3a (Yang--Mills mass gap, where " +
+    "the Clay problem assumes a classical q = 1 translation-invariant continuum on ℝ⁴ " +
+    "for every compact simple Lie group G whereas QOU derives a position-dependent " +
+    "local gap from n >= 2 Madelung bulk quantum pressure across spatially varying " +
+    "q(x) > 1 patches), and Rung 3b (the continuum degeneration bridge to the main " +
+    "monograph's q-Navier--Stokes model). None of these formulations proves, settles, " +
+    "or reduces the corresponding classical problem; each chapter separates proved " +
+    "commutative-ring algebra and obstruction theorems from interpretive identifications " +
+    "and named classical bridge walls.",
   macros: {
     nn:    { tex: "\\mathfrak{n}",  unicode: "$\\mathfrak{n}$" },
     frakr: { tex: "\\mathfrak{r}",  unicode: "𝔯" },
@@ -44,13 +50,13 @@ export default paper({
   },
   chapters: [
     chapterRef({ dir: "introduction" }),
-    chapterRef({ dir: "yang-mills-framing" }),
+    chapterRef({ dir: "collatz-framing" }),
+    chapterRef({ dir: "p-vs-np-framing" }),
     chapterRef({ dir: "riemann-hypothesis-framing" }),
     chapterRef({ dir: "birch-swinnerton-dyer-framing" }),
-    chapterRef({ dir: "p-vs-np-framing" }),
-    chapterRef({ dir: "collatz-framing" }),
-    chapterRef({ dir: "q-geometric-langlands" }),
     chapterRef({ dir: "vol41-transcendence-framing" }),
+    chapterRef({ dir: "q-geometric-langlands" }),
+    chapterRef({ dir: "yang-mills-framing" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });

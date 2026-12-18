@@ -12,6 +12,16 @@
   ],
   "label": "sec:p-vs-np-boundary-intro",
   "kind": "prose",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-graded-godel-consistency-reflection",
+    "papers/speculative-open-problems/blocks/rem-lacunary-qseries-logical-bridge",
+    "papers/speculative-open-problems/blocks/conj-q-collatz",
+    "papers/quantum-observable-universe/blocks/prop-block-rigidity",
+    "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost",
+    "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
+    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical",
+    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness"
+  ],
   "cites": [
     "references/cook1971",
     "references/jaeger1990",
@@ -21,6 +31,15 @@
     "references/geckpfeiffer2000",
     "references/leitner2026"
   ],
+  "tags": [
+    "P-vs-NP",
+    "computational-horizon",
+    "hochschild",
+    "rung-1b"
+  ],
   "text": "p-vs-np-framing-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

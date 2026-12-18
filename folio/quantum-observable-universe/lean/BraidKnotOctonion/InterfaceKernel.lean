@@ -25,10 +25,9 @@ grades, and `f (k-1)` is exactly the weight it carries: `promoCoeff = f k`
 rides at grade +1, `splitCoeff = f (k-1)` stays behind. Bounding that
 contribution was the open item; this computes it instead.
 -/
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 
 namespace QOU.Knot.InterfaceKernel
 
@@ -96,9 +95,9 @@ and no `q + q⁻¹ ≠ 0` hypothesis is needed. Over `ℤ[q,q⁻¹]` this is the
 alternating (balanced) q-integer, and the two `q`-powers appearing are the
 Hecke eigenvalues `q` and `-q⁻¹`. -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The closed form, for every `k`.** With `A = q - q⁻¹`,
+/-- **The closed form, for every `k`.** With `q : Kˣ` and `A = q - q⁻¹`,
 
     `f A k * (q + q⁻¹) = q^k - (-1)^k * (q⁻¹)^k`.
 
@@ -106,28 +105,31 @@ The two terms are the `k`-th powers of the Hecke eigenvalues `q` and `-q⁻¹`,
 which are exactly the roots of the recursion's characteristic polynomial
 `t^2 - A t - 1` -- `A^2 + 4 = (q + q⁻¹)^2` is what makes them come out
 rational in `q` rather than involving a genuine square root. -/
-theorem f_closed_form (q : K) (hq : q ≠ 0) :
-    ∀ k : ℕ, f (q - q⁻¹) k * (q + q⁻¹) = q ^ k - (-1) ^ k * (q⁻¹) ^ k
+theorem f_closed_form (q : Kˣ) :
+    ∀ k : ℕ,
+      f ((q : K) - (↑q⁻¹ : K)) k * ((q : K) + (↑q⁻¹ : K)) =
+        (q : K) ^ k - (-1 : K) ^ k * (↑q⁻¹ : K) ^ k
   | 0 => by simp
   | 1 => by simp [f]
   | (k + 2) => by
-      have ih1 := f_closed_form q hq (k + 1)
-      have ih0 := f_closed_form q hq k
-      have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+      have ih1 := f_closed_form q (k + 1)
+      have ih0 := f_closed_form q k
+      have hqq : (q : K) * (↑q⁻¹ : K) = 1 := q.mul_inv
       -- the two cancellations that make the alternating sum telescope
-      have h1 : q * q⁻¹ ^ (k + 1) = q⁻¹ ^ k := by
-        rw [pow_succ, ← mul_assoc, mul_comm q (q⁻¹ ^ k), mul_assoc, hqq, mul_one]
-      have h2 : q⁻¹ * q ^ (k + 1) = q ^ k := by
-        rw [pow_succ, ← mul_assoc, mul_comm q⁻¹ (q ^ k), mul_assoc, mul_comm q⁻¹ q,
-            hqq, mul_one]
+      have h1 : (q : K) * (↑q⁻¹ : K) ^ (k + 1) = (↑q⁻¹ : K) ^ k := by
+        rw [pow_succ, ← mul_assoc, mul_comm (q : K) ((↑q⁻¹ : K) ^ k), mul_assoc, hqq, mul_one]
+      have h2 : (↑q⁻¹ : K) * (q : K) ^ (k + 1) = (q : K) ^ k := by
+        rw [pow_succ, ← mul_assoc, mul_comm (↑q⁻¹ : K) ((q : K) ^ k), mul_assoc,
+          mul_comm (↑q⁻¹ : K) (q : K), hqq, mul_one]
       rw [f_succ_succ, add_mul, mul_assoc, ih1, ih0]
-      have expand : (q - q⁻¹) * (q ^ (k + 1) - (-1) ^ (k + 1) * q⁻¹ ^ (k + 1))
-                  + (q ^ k - (-1) ^ k * q⁻¹ ^ k)
-          = q * q ^ (k + 1) - (-1) ^ k * (q⁻¹ * q⁻¹ ^ (k + 1))
-            + ((-1) ^ k * (q * q⁻¹ ^ (k + 1)) - q⁻¹ * q ^ (k + 1))
-            + (q ^ k - (-1) ^ k * q⁻¹ ^ k) := by
+      have expand :
+          ((q : K) - (↑q⁻¹ : K)) * ((q : K) ^ (k + 1) - (-1 : K) ^ (k + 1) * (↑q⁻¹ : K) ^ (k + 1))
+            + ((q : K) ^ k - (-1 : K) ^ k * (↑q⁻¹ : K) ^ k)
+          = (q : K) * (q : K) ^ (k + 1) - (-1 : K) ^ k * ((↑q⁻¹ : K) * (↑q⁻¹ : K) ^ (k + 1))
+            + ((-1 : K) ^ k * ((q : K) * (↑q⁻¹ : K) ^ (k + 1)) - (↑q⁻¹ : K) * (q : K) ^ (k + 1))
+            + ((q : K) ^ k - (-1 : K) ^ k * (↑q⁻¹ : K) ^ k) := by
         rw [pow_succ ((-1 : K)) k]; ring
-      have hneg : ((-1 : K)) ^ (k + 2) = (-1) ^ k := by
+      have hneg : ((-1 : K)) ^ (k + 2) = (-1 : K) ^ k := by
         rw [pow_succ, pow_succ]; ring
       rw [expand, h1, h2, hneg]
       ring

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T19:57:05.836807+00:00",
-  "commitSha": "94ca93688f91da8392d4ff3b1e5bcfe5d2876ab1",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T21:40:03.176453+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,27 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
   "scriptHash": "78a92b37410b",
-  "scriptCommitSha": "94ca93688f91da8392d4ff3b1e5bcfe5d2876ab1",
+  "scriptCommitSha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

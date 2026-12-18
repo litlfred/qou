@@ -1,4 +1,4 @@
-*Let $k$ be a commutative ring and let $q \in k$ be a root of $x^2 - \delta x + 1$, so that $q$ is a unit with $q^{-1} = \delta - q$ and $\delta = [2]_q$. Put $h = q - q^{-1} = 2q - \delta$, and let $z \in k$ satisfy $z\,\delta = q^2$ (convention D). Let $\mathrm{tr}_M$ be the Markov trace on $H_3(q)$ with parameter $z$. For every [photon](#def:photon),*
+*Let $k$ be a commutative ring and let $q \in k$ be a root of $x^2 - \delta x + 1$, so that $q$ is a unit with $q^{-1} = \delta - q$ and $\delta = [2]_q$. Put $h = q - q^{-1} = 2q - \delta$, and let $z \in k$ satisfy the two-row Markov relation $z\,\delta = q^2$. Let $\mathrm{tr}_M$ be the Markov trace on $H_3(q)$ with parameter $z$. For every [photon](#def:photon),*
 
 $$
   \mathrm{tr}_M\,\gamma(\varphi_0, \varphi_1, \varphi_{01}) = 1 + z\,(\varphi_0 + \varphi_1) + z\,(z - h)\,\varphi_{01}.

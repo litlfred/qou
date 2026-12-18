@@ -10,7 +10,7 @@ export default proposition({
   lean: { ref: "qou:QOU.QExponentialExists.q_exponential_exists",
     validation: "not_checked",
   },
-  uses: ["def:q-exponential"],
+  uses: ["def:aether-parameter", "def:q-exponential"],
   proofs: ["prf:q-exponential-exists"],
   tags: ["existence", "q-exponential", "grouplike", "hopf-algebra"],
 });

@@ -1,39 +1,6 @@
 {
  "boundary": "QOU/Transcendental/",
  "quantities": {
-  "BraidKnotOctonion/CechDominantCover.lean": {
-   "IsOpenCover": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/CechNerveValues.lean": {
-   "nconstOneCochain": [
-    "classical-choice"
-   ],
-   "nval": [
-    "classical-choice"
-   ],
-   "nval1": [
-    "classical-choice"
-   ],
-   "ofNval": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
-   "Near": [
-    "classical-choice"
-   ],
-   "Polygon.withV": [
-    "classical-choice"
-   ],
-   "lk": [
-    "classical-choice"
-   ],
-   "lkConeV": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
    "BraidGeneric": [
     "classical-choice"
@@ -48,43 +15,8 @@
     "classical-choice"
    ]
   },
-  "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
-   "genFund": [
-    "classical-choice"
-   ]
-  },
-  "HyperrealLimitTransfer.lean": {
-   "surrealBaseHyperreal": [
-    "classical-choice"
-   ],
-   "surrealFieldHyperreal": [
-    "classical-choice"
-   ],
-   "surrealLimitTransferHyperreal": [
-    "classical-choice"
-   ]
-  },
-  "MathlibExt/CechChernGoodCoverLift.lean": {
-   "nullHomotopicRealLift": [
-    "classical-choice"
-   ]
-  },
   "MathlibExt/CechPrincipalCircleClassification.lean": {
    "paracompactCocycleChern": [
-    "classical-choice"
-   ]
-  },
-  "Observations/ConjecturesReal.lean": {
-   "ClassicalLimitIsStandardPart.instProvable": [
-    "classical-choice"
-   ],
-   "KashaevSurrealReal": [
-    "classical-choice"
-   ],
-   "surrealExp": [
-    "classical-choice"
-   ],
-   "surrealLog": [
     "classical-choice"
    ]
   }

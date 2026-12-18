@@ -1,4 +1,4 @@
-The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. It is the backup of convention U-1 stated below, whose unit is the electron's class unit $m_e/f = E_0/u$; every quantity scaled by either holds in that convention.
+The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from $\mathrm{Cal}_e$ ($m_e$) and $\mathrm{Cal}_q$ ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. It is the backup of convention U-1 stated below, whose unit is the electron's class unit $m_e/f = E_0/u$; every quantity scaled by either holds in that convention.
 
 **Candidate form**
 
@@ -16,7 +16,7 @@ $$
 
 At $q_0 \approx 1.110$, $E_0 \approx 4.186$ MeV.
 
-This form is not derived from CAL-1/2/3. In a linear energy chart calibrated by CAL-1, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline.
+This form is not derived from $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$. In a linear energy chart calibrated by $\mathrm{Cal}_e$, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline.
 
 **Convention U-1.** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its class mass splits into a rewrite part and a free part,
 
@@ -48,7 +48,7 @@ Two classical limits are recorded as readings, and which one is right is an open
 2. **Vanishing.** With the free-electron unit $m_e/\tau_e$, $\mathfrak{Q}_\beta/m_e = (q-1)(q+1)P/\bigl(q^7(q^2+1)(q^4+1)\bigr) \to 0$.
 
 **Input-error propagation.**
-The input errors are CAL-1 $\sigma_{m_e}/m_e \approx 0.3$ ppb and CAL-2 $\sigma_{q_0}/q_0 \approx 1.22$ ppb. The $q_0$ amplification factor is $\partial \ln E_0 / \partial \ln q_0 = (1 - 2q_0)/(q_0 - 1) \approx -11.09$ at $q_0 = 1.110$.
+The input errors are $\mathrm{Cal}_e$ $\sigma_{m_e}/m_e \approx 0.3$ ppb and $\mathrm{Cal}_q$ $\sigma_{q_0}/q_0 \approx 1.22$ ppb. The $q_0$ amplification factor is $\partial \ln E_0 / \partial \ln q_0 = (1 - 2q_0)/(q_0 - 1) \approx -11.09$ at $q_0 = 1.110$.
 
 $$
   \sigma_{E_0} / E_0
@@ -93,6 +93,6 @@ Using the three $q$-constants $c_q, \hbar_q, t_P$, the categorical three-calibra
 |-------|:-----------:|--------------|---------------------|
 | $m_e$ | $H^0$ | The mass unit | $E_0/(c_q^2 \hbar_q)$ (the size, in convention U-1) |
 | $m_\mu/m_e$ (proxy for $\mathfrak{D}_\beta$) | $H^1$ | $q_0$ | The shape (dimensionless) |
-| $\mathfrak{D}_\pi$ (proxy $m_\pi$) | $H^2$ | The orthogonal meson scale (CAL-3) | A ratio; fixes no unit |
+| $\mathfrak{D}_\pi$ (proxy $m_\pi$) | $H^2$ | The orthogonal meson scale ($\mathrm{Cal}_\pi$) | A ratio; fixes no unit |
 
-Once $q_0$ is fixed, $c_q$, $\hbar_q$, $t_P$, and $G_q$ are determined. A candidate scale such as $E_0$ would set the correspondence between the $q$-Planck system and SI units; which scale does so is not fixed by CAL-1/2/3, and convention U-1 selects the class unit $m_e/f$, with $E_0$ its backup. Reading the $1\%$ residual between the tower-summed and order-zero scales as the brane-tower contribution is an interpretation, not a derivation.
+Once $q_0$ is fixed, $c_q$, $\hbar_q$, $t_P$, and $G_q$ are determined. A candidate scale such as $E_0$ would set the correspondence between the $q$-Planck system and SI units; which scale does so is not fixed by $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$, and convention U-1 selects the class unit $m_e/f$, with $E_0$ its backup. Reading the $1\%$ residual between the tower-summed and order-zero scales as the brane-tower contribution is an interpretation, not a derivation.

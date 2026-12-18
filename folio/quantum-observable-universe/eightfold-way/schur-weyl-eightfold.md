@@ -94,7 +94,7 @@ proved rows of this chapter use.
 
 The conclusion is nonetheless correct, because the two cited inputs are
 textbook.  The eightfold-way classification is not "approximately available"
-at $N = 2$ --- it is structurally unavailable.  This is a scope-(b)
+at $N = 2$ --- it is structurally unavailable.  This is a structural
 exclusion, and the invariant justifying it is the Schur--Weyl row cap.
 
 **The $N = 2$ half of the duality is proved.**
@@ -118,7 +118,7 @@ QOU, this $N = 3$ cannot arise from a single fibre.  The remaining
 construction directions are:
 
 1. **Multi-fibre groupoid:** inequivalent fibre objects
-   whose interaction space is three-dimensional (T3b).
+   whose interaction space is three-dimensional.
 2. **Octonionic $G_2$ stabilizer:** the Günaydin--Gürsey
    $\mathbf{7} = \mathbf{1} \oplus \mathbf{3} \oplus \bar{\mathbf{3}}$
    provides a non-self-dual triple from $\mathrm{SU}(3)_{\mathrm{c}} \subset G_2$.

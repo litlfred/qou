@@ -7,6 +7,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
+    "def:aether-parameter",
     "def:categorical-q-connection",
     "prop:categorical-q-connection-exists",
   ],

@@ -620,7 +620,7 @@
       },
       {
         "witness": "computations/borromean-axial-coupling.witness.json",
-        "label": "conj:confinement-frobenius-reciprocity",
+        "label": "ident:confinement-frobenius-reciprocity",
         "witness_mtime_unix": 1797103007,
         "md": "folio/quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity.md",
         "md_mtime_unix": 1797103007,

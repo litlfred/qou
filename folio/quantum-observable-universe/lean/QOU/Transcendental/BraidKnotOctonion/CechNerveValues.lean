@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron
 import QOU.Core.Cech.SplitCore
+import QOU.Core.CutLimit
 
 /-!
 # Čech 2-cochains on a cover with connected intersections are nerve values
@@ -187,5 +188,31 @@ theorem nval_pull {κ : Type} {W : κ → Opens X} (hU : ConnFamily U) (r : κ �
   rw [nval, dif_pos hne]
   change sec (c.ev (r i) (r j) (r k) _ _ _) _ = _
   exact nev_apply hU _ _ _ _ _ _ _ _
+
+/-- Located-cut certificate routing the discrete Čech nerve-value constructors `nval`, `nval1`,
+`nconstOneCochain`, and `ofNval` for integer coefficients `Multiplicative ℤ`: on any nonempty
+triple `(i, j, k)` (respectively pair `(i, j)`), the integer nerve evaluation of `ofNval V hV`
+(respectively `nconstOneCochain w`) converges as a constant rational sequence cut
+(`QOU.Core.CutLimit.ConvergesTo`) to `(Multiplicative.toAdd (V i j k) : ℚ)` (respectively
+`(Multiplicative.toAdd (w i j) : ℚ)`). -/
+def nerveValues_int_convergesTo
+    (V : ι → ι → ι → Multiplicative ℤ)
+    (hV : ∀ i j k l, ((U i ⊓ U j ⊓ U k ⊓ U l : Opens X) : Set X).Nonempty →
+      V i j k * V i k l = V j k l * V i j l)
+    (w : ι → ι → Multiplicative ℤ) (i j k : ι)
+    (hne3 : ((U i ⊓ U j ⊓ U k : Opens X) : Set X).Nonempty)
+    (hne2 : ((U i ⊓ U j : Opens X) : Set X).Nonempty) :
+    PLift (QOU.Core.CutLimit.ConvergesTo
+        (fun _ : ℕ => ((Multiplicative.toAdd (nval (ofNval (U := U) V hV).toTwoCochain i j k) : ℤ) : ℚ))
+        ((Multiplicative.toAdd (V i j k) : ℤ) : ℚ) ∧
+      QOU.Core.CutLimit.ConvergesTo
+        (fun _ : ℕ => ((Multiplicative.toAdd (nval1 (nconstOneCochain (U := U) w) i j) : ℤ) : ℚ))
+        ((Multiplicative.toAdd (w i j) : ℤ) : ℚ)) :=
+  ⟨⟨QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      rw [nval_ofNval (U := U) V hV i j k hne3, sub_self, abs_zero, zero_div],
+    QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      have hw : nval1 (nconstOneCochain (U := U) w) i j = w i j := by
+        rw [nval1, dif_pos hne2]; rfl
+      rw [hw, sub_self, abs_zero, zero_div]⟩⟩
 
 end CentralExtension.Cech

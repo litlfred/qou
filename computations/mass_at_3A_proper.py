@@ -492,7 +492,7 @@ def _cached_seminormal(shape: tuple[int, ...], q):
                 "dim": int(dim),
                 "n_sigmas": len(dense),
                 "syts": [{str(k): int(v) for k, v in d.items()} for d in syts],
-            }))
+            }, default=str))
     except Exception:
         pass
     return data

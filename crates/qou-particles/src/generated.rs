@@ -32,6 +32,7 @@ pub const ELECTRON: Particle = Particle {
 ///
 /// defined-in: def:positron-knot
 /// lean-ref: qou:QOU.StandardModel.Particles.positronWord defines
+/// lean-ref: qou:QOU.StandardModel.Particles.positronWord
 /// lean-ref: qou:QOU.StandardModel.Particles.electronTimeReversedWord
 /// lean-ref: qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron
 /// data-ref: qou.library.codata-2022.electron-mass-energy-equivalent-in-mev
@@ -41,7 +42,7 @@ pub const POSITRON: Particle = Particle {
     symbol: "e⁺",
     kind: Kind::Lepton,
     lean_ref: "qou:QOU.StandardModel.Particles.positronWord",
-    lean_data: &["qou:QOU.StandardModel.Particles.electronTimeReversedWord", "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"],
+    lean_data: &["qou:QOU.StandardModel.Particles.positronWord", "qou:QOU.StandardModel.Particles.electronTimeReversedWord", "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"],
     word: Some(BraidWord { strands: 3, letters: &[-1, -2, -1] }),
     element: None,
     charge: Some(Charge { num: 1, den: 1 }),
@@ -71,7 +72,7 @@ pub const MUON: Particle = Particle {
     charge: None,
     isospin_weight: None,
     generation: Some(1),
-    antiparticle: None,
+    antiparticle: Some("antimuon"),
     content: &[],
     nuclide: None,
     comparison: &["qou.library.codata-2022.muon-mass-energy-equivalent-in-mev"],
@@ -95,7 +96,7 @@ pub const TAU: Particle = Particle {
     charge: None,
     isospin_weight: None,
     generation: Some(2),
-    antiparticle: None,
+    antiparticle: Some("antitau"),
     content: &[],
     nuclide: None,
     comparison: &["qou.library.pdg-2024.tau-mass"],
@@ -105,6 +106,7 @@ pub const TAU: Particle = Particle {
 ///
 /// defined-in: def:neutrino-knot
 /// lean-ref: qou:QOU.StandardModel.Particles.neutrinoWord defines
+/// lean-ref: qou:QOU.StandardModel.Particles.neutrinoWord
 /// lean-ref: qou:QOU.StandardModel.Particles.Lepton.word
 pub const NEUTRINO: Particle = Particle {
     id: "neutrino",
@@ -112,7 +114,7 @@ pub const NEUTRINO: Particle = Particle {
     symbol: "ν",
     kind: Kind::Lepton,
     lean_ref: "qou:QOU.StandardModel.Particles.neutrinoWord",
-    lean_data: &["qou:QOU.StandardModel.Particles.Lepton.word"],
+    lean_data: &["qou:QOU.StandardModel.Particles.neutrinoWord", "qou:QOU.StandardModel.Particles.Lepton.word"],
     word: Some(BraidWord { strands: 2, letters: &[1] }),
     element: None,
     charge: Some(Charge { num: 0, den: 1 }),
@@ -128,6 +130,7 @@ pub const NEUTRINO: Particle = Particle {
 ///
 /// defined-in: def:antineutrino-knot
 /// lean-ref: qou:QOU.StandardModel.Particles.antineutrinoWord defines
+/// lean-ref: qou:QOU.StandardModel.Particles.antineutrinoWord
 /// lean-ref: qou:QOU.Archimedean.Antineutrino
 pub const ANTINEUTRINO: Particle = Particle {
     id: "antineutrino",
@@ -135,8 +138,8 @@ pub const ANTINEUTRINO: Particle = Particle {
     symbol: "ν̄",
     kind: Kind::Lepton,
     lean_ref: "qou:QOU.StandardModel.Particles.antineutrinoWord",
-    lean_data: &["qou:QOU.Archimedean.Antineutrino"],
-    word: None,
+    lean_data: &["qou:QOU.StandardModel.Particles.antineutrinoWord", "qou:QOU.Archimedean.Antineutrino"],
+    word: Some(BraidWord { strands: 2, letters: &[-1] }),
     element: None,
     charge: None,
     isospin_weight: None,
@@ -221,14 +224,14 @@ pub const STRANGE_QUARK: Particle = Particle {
 /// γ (`photon`), defined in `def:photon`.
 ///
 /// defined-in: def:photon
-/// lean-ref: qou:QOU.Photon.photon defines
+/// lean-ref: qou:QOU.StandardModel.PhotonClass.photonClass defines
 /// lean-ref: qou:QOU.Photon.photon
 pub const PHOTON: Particle = Particle {
     id: "photon",
     label: "def:photon",
     symbol: "γ",
     kind: Kind::GaugeBoson,
-    lean_ref: "qou:QOU.Photon.photon",
+    lean_ref: "qou:QOU.StandardModel.PhotonClass.photonClass",
     lean_data: &["qou:QOU.Photon.photon"],
     word: None,
     element: Some("1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹"),
@@ -282,7 +285,7 @@ pub const W_BOSON: Particle = Particle {
     charge: None,
     isospin_weight: None,
     generation: None,
-    antiparticle: None,
+    antiparticle: Some("w-minus"),
     content: &[],
     nuclide: None,
     comparison: &["qou.library.pdg-2024.w-mass"],
@@ -334,6 +337,29 @@ pub const HIGGS_BOSON: Particle = Particle {
     content: &[],
     nuclide: None,
     comparison: &["qou.library.pdg-2024.h-mass"],
+};
+
+/// Φ (`higgs-field`), defined in `def:higgs-field`.
+///
+/// defined-in: def:higgs-field
+/// lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord defines
+/// lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord
+pub const HIGGS_FIELD: Particle = Particle {
+    id: "higgs-field",
+    label: "def:higgs-field",
+    symbol: "Φ",
+    kind: Kind::ScalarBoson,
+    lean_ref: "qou:QOU.StandardModel.Particles.higgsFieldWord",
+    lean_data: &["qou:QOU.StandardModel.Particles.higgsFieldWord"],
+    word: Some(BraidWord { strands: 3, letters: &[1, -2, 1, -2] }),
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: None,
+    antiparticle: None,
+    content: &[],
+    nuclide: None,
+    comparison: &[],
 };
 
 /// π⁺ (`pion-plus`), defined in `def:pion`.
@@ -429,7 +455,7 @@ pub const PROTON: Particle = Particle {
     charge: None,
     isospin_weight: Some(1),
     generation: None,
-    antiparticle: None,
+    antiparticle: Some("antiproton"),
     content: &["up-quark", "up-quark", "down-quark"],
     nuclide: None,
     comparison: &["qou.library.codata-2022.proton-mass-energy-equivalent-in-mev"],
@@ -454,7 +480,7 @@ pub const NEUTRON: Particle = Particle {
     charge: None,
     isospin_weight: Some(-1),
     generation: None,
-    antiparticle: None,
+    antiparticle: Some("antineutron"),
     content: &["up-quark", "down-quark", "down-quark"],
     nuclide: None,
     comparison: &["qou.library.codata-2022.neutron-mass-energy-equivalent-in-mev"],
@@ -556,6 +582,207 @@ pub const ALPHA_PARTICLE: Particle = Particle {
     comparison: &["qou.library.codata-2022.alpha-particle-mass-energy-equivalent-in-mev"],
 };
 
+/// W⁻ (`w-minus`), defined in `def:w-boson`.
+///
+/// defined-in: def:w-boson
+/// lean-ref: qou:QOU.StandardModel.Particles.wBosonWord defines
+pub const W_MINUS: Particle = Particle {
+    id: "w-minus",
+    label: "def:w-boson",
+    symbol: "W⁻",
+    kind: Kind::GaugeBoson,
+    lean_ref: "qou:QOU.StandardModel.Particles.wBosonWord",
+    lean_data: &[],
+    word: Some(BraidWord { strands: 2, letters: &[-1, -1, -1, -1] }),
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: None,
+    antiparticle: Some("w-boson"),
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
+/// μ⁺ (`antimuon`), defined in `def:antiparticle`.
+///
+/// defined-in: def:antiparticle
+/// lean-ref: qou:QOU.StandardModel.Particles.antiparticleCP defines
+pub const ANTIMUON: Particle = Particle {
+    id: "antimuon",
+    label: "def:antiparticle",
+    symbol: "μ⁺",
+    kind: Kind::Lepton,
+    lean_ref: "qou:QOU.StandardModel.Particles.antiparticleCP",
+    lean_data: &[],
+    word: Some(BraidWord { strands: 3, letters: &[-1, -1, -1, -1, 2] }),
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: None,
+    antiparticle: Some("muon"),
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
+/// τ⁺ (`antitau`), defined in `def:antiparticle`.
+///
+/// defined-in: def:antiparticle
+/// lean-ref: qou:QOU.StandardModel.Particles.antiparticleCP defines
+pub const ANTITAU: Particle = Particle {
+    id: "antitau",
+    label: "def:antiparticle",
+    symbol: "τ⁺",
+    kind: Kind::Lepton,
+    lean_ref: "qou:QOU.StandardModel.Particles.antiparticleCP",
+    lean_data: &[],
+    word: Some(BraidWord { strands: 3, letters: &[-1, -1, -1, -1, -1, -1, 2] }),
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: None,
+    antiparticle: Some("tau"),
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
+/// p̄ (`antiproton`), defined in `def:antiparticle`.
+///
+/// defined-in: def:antiparticle
+/// lean-ref: qou:QOU.StandardModel.Particles.antiparticleCP defines
+pub const ANTIPROTON: Particle = Particle {
+    id: "antiproton",
+    label: "def:antiparticle",
+    symbol: "p̄",
+    kind: Kind::Baryon,
+    lean_ref: "qou:QOU.StandardModel.Particles.antiparticleCP",
+    lean_data: &[],
+    word: Some(BraidWord { strands: 3, letters: &[-1, 2, -1, 2, -1, 2] }),
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: None,
+    antiparticle: Some("proton"),
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
+/// n̄ (`antineutron`), defined in `def:antiparticle`.
+///
+/// defined-in: def:antiparticle
+/// lean-ref: qou:QOU.StandardModel.Particles.antiparticleCP defines
+pub const ANTINEUTRON: Particle = Particle {
+    id: "antineutron",
+    label: "def:antiparticle",
+    symbol: "n̄",
+    kind: Kind::Baryon,
+    lean_ref: "qou:QOU.StandardModel.Particles.antiparticleCP",
+    lean_data: &[],
+    word: Some(BraidWord { strands: 3, letters: &[-1, 2, -1, 2, -1, 2] }),
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: None,
+    antiparticle: Some("neutron"),
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
+/// c (`charm-quark`), defined in `def:quark`.
+///
+/// defined-in: def:quark
+/// lean-ref: qou:QOU.StandardModel.Particles.Quark defines
+/// lean-ref: qou:QOU.StandardModel.Particles.charmQuark
+pub const CHARM_QUARK: Particle = Particle {
+    id: "charm-quark",
+    label: "def:quark",
+    symbol: "c",
+    kind: Kind::Quark,
+    lean_ref: "qou:QOU.StandardModel.Particles.Quark",
+    lean_data: &["qou:QOU.StandardModel.Particles.charmQuark"],
+    word: None,
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: Some(1),
+    antiparticle: None,
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
+/// b (`bottom-quark`), defined in `def:quark`.
+///
+/// defined-in: def:quark
+/// lean-ref: qou:QOU.StandardModel.Particles.Quark defines
+/// lean-ref: qou:QOU.StandardModel.Particles.bottomQuark
+pub const BOTTOM_QUARK: Particle = Particle {
+    id: "bottom-quark",
+    label: "def:quark",
+    symbol: "b",
+    kind: Kind::Quark,
+    lean_ref: "qou:QOU.StandardModel.Particles.Quark",
+    lean_data: &["qou:QOU.StandardModel.Particles.bottomQuark"],
+    word: None,
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: Some(2),
+    antiparticle: None,
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
+/// t (`top-quark`), defined in `def:quark`.
+///
+/// defined-in: def:quark
+/// lean-ref: qou:QOU.StandardModel.Particles.Quark defines
+/// lean-ref: qou:QOU.StandardModel.Particles.topQuark
+pub const TOP_QUARK: Particle = Particle {
+    id: "top-quark",
+    label: "def:quark",
+    symbol: "t",
+    kind: Kind::Quark,
+    lean_ref: "qou:QOU.StandardModel.Particles.Quark",
+    lean_data: &["qou:QOU.StandardModel.Particles.topQuark"],
+    word: None,
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: Some(2),
+    antiparticle: None,
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
+/// G (`graviton`), defined in `def:graviton`.
+///
+/// defined-in: def:graviton
+/// lean-ref: qou:QOU.StandardModel.Particles.IsGraviton defines
+pub const GRAVITON: Particle = Particle {
+    id: "graviton",
+    label: "def:graviton",
+    symbol: "G",
+    kind: Kind::GaugeBoson,
+    lean_ref: "qou:QOU.StandardModel.Particles.IsGraviton",
+    lean_data: &[],
+    word: None,
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: None,
+    antiparticle: None,
+    content: &[],
+    nuclide: None,
+    comparison: &[],
+};
+
 /// IUPAC element symbols for `Z = 0..=118` (`Z = 0` is the bare neutron `"n"`).
 pub const ELEMENT_SYMBOLS: [&str; 119] = [
     "n", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr", "Rb", "Sr", "Y", "Zr", "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I", "Xe", "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At", "Rn", "Fr", "Ra", "Ac", "Th", "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm", "Md", "No", "Lr", "Rf", "Db", "Sg", "Bh", "Hs", "Mt", "Ds", "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og",
@@ -565,7 +792,7 @@ pub const ELEMENT_SYMBOLS: [&str; 119] = [
 pub const LIGHT_NUCLEI: [&str; 4] = ["2H", "3H", "3He", "4He"];
 
 /// Every particle of the catalogue, in catalogue order.
-pub static PARTICLES: [Particle; 23] = [
+pub static PARTICLES: [Particle; 33] = [
     ELECTRON,
     POSITRON,
     MUON,
@@ -580,6 +807,7 @@ pub static PARTICLES: [Particle; 23] = [
     W_BOSON,
     Z_BOSON,
     HIGGS_BOSON,
+    HIGGS_FIELD,
     PION_PLUS,
     PION_MINUS,
     KAON_PLUS,
@@ -589,6 +817,15 @@ pub static PARTICLES: [Particle; 23] = [
     TRITON,
     HELION,
     ALPHA_PARTICLE,
+    W_MINUS,
+    ANTIMUON,
+    ANTITAU,
+    ANTIPROTON,
+    ANTINEUTRON,
+    CHARM_QUARK,
+    BOTTOM_QUARK,
+    TOP_QUARK,
+    GRAVITON,
 ];
 
 /// The definitions of a class of objects (atoms, molecules, …) that carry no single word.

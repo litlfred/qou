@@ -285,6 +285,21 @@
         "reviewed_at": "2026-12-14T21:13:48.707Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 changed only the status header at .md:1: link text `conj:fibre-rank-naturality` became 'rank-naturality conjecture', same anchor. The dependence on the rank-naturality hypothesis is still stated at .md:1. Statement, proof, .ts and Lean volume_from_rigidity_of_growth (lean/QOU/BraidsAndKnots/FibreRankGrowthDischarge.lean) are unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "ffae09fbbd02",
+          "ts": "8a5cc98c1556"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): edit strictly inside post-statement Remark (removing premature q symbol before sec:aether-parameter); proved statement (lines 1-6) untouched, prior agreement with volume-from-rigidity.lean preserved."
       }
     ],
     "proof-rater-strategy-clarity": [

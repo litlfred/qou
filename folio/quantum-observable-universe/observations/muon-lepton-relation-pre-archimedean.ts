@@ -10,7 +10,7 @@ export default proposition({
     "rem:vol41-from-connector",
   ],
   cites: ["neumann-zagier1985", "suslin1991", "zagier-dilogarithm"],
-  tags: ["muon", "cal-2", "bloch-group", "pre-archimedean", "ring-first"],
+  tags: ["muon", "cal-q", "bloch-group", "pre-archimedean", "ring-first"],
   proofs: ["prf:muon-lepton-relation-pre-archimedean"],
   authorNotes: [
     {

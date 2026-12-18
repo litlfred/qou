@@ -109,6 +109,7 @@ jobs:
       - name: Build and publish
         env:
           DIFF_BRANCH: ${{ inputs.diff_branch }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -122,18 +123,29 @@ jobs:
           # commit: a push per paper kept gh-pages moving for ten minutes and
           # the site publish lost its push race to it (2026-11-29).
           STAGE=$(mktemp -d)
+          RESULTS=$(mktemp)
           for f in folio/*/*.ts; do
             slug=$(basename "$(dirname "$f")")
             [ "$f" = "folio/$slug/$slug.ts" ] || continue
             echo "::group::paper $slug"
-            if bash scripts/publish-paper-pdf.sh --paper "$slug" --stage "$STAGE"; then
+            plog=$(mktemp)
+            if bash scripts/publish-paper-pdf.sh --paper "$slug" --stage "$STAGE" 2>&1 | tee "$plog"; [ "${PIPESTATUS[0]}" -eq 0 ]; then
               echo "::endgroup::"
+              printf '%s\tpublished\t\n' "$slug" >> "$RESULTS"
             else
               echo "::endgroup::"
-              echo "::warning::paper $slug did not build or publish; its site export has no PDF"
+              echo "::warning::paper $slug did not build or publish; gh-pages keeps its last good PDF (see papers/status.html)"
               failed="$failed $slug"
+              why=$(grep -E '^refusing to publish|^==> pages=' "$plog" | tail -1 | tr '\t' ' ')
+              printf '%s\tfailed\t%s\n' "$slug" "${why:-the build stopped before the PDF gate; see the build log}" >> "$RESULTS"
             fi
           done
+          # The site says which PDF is current and which build failed (qou-uist).
+          python3 -I scripts/paper-pdf-status.py --stage "$STAGE" --results "$RESULTS" \
+            --commit "$(git rev-parse HEAD)" --commit-date "$(git log -1 --format=%cI HEAD)" \
+            --repo "$GITHUB_REPOSITORY" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            || echo "::warning::paper-pdf-status.py failed; the status page is not updated"
           pairs=()
           while IFS= read -r rel; do pairs+=("$rel=$STAGE/$rel"); done < <(cd "$STAGE" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)
           if [ ${#pairs[@]} -gt 0 ]; then

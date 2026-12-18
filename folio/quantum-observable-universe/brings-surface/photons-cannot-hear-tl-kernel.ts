@@ -2,11 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:photons-cannot-hear-tl-kernel",
-  title: "Under convention D the photons cannot hear the Temperley–Lieb kernel",
+  title: "Under the two-row Markov trace the photons cannot hear the Temperley–Lieb kernel",
   lean: { ref: "qou:QOU.PhotonInaudibleTL.trace_factors_through_TL" },
   uses: ["def:photon", "prop:photon-response-determines-q", "prop:q-integers-over-vacuum-ring"],
   cites: ["jones1985", "goodman-delaharpe-jones1989"],
-  tags: ["photon", "markov-trace", "convention-d", "temperley-lieb", "isospectral", "vacuum-ring", "ring-first"],
+  tags: ["photon", "markov-trace", "two-row-markov-trace", "temperley-lieb", "isospectral", "vacuum-ring", "ring-first"],
   authorNotes: [
     {
       kind: "note",

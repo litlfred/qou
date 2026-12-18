@@ -1,4 +1,4 @@
-Let $\mathbf{C}$ be a preadditive category linear over a commutative ring $R$, let $q \in R$ be a unit, and let $d \colon X \to Y$ and $\pi_V \colon Y \to Y$ be morphisms of $\mathbf{C}$ with $\pi_V$ idempotent, $\pi_V \circ \pi_V = \pi_V$. Put $\pi_H = \mathrm{id}_Y - \pi_V$. Then
+Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$), let $\mathbf{C}$ be a preadditive $R$-linear category, and let $d \colon X \to Y$ and $\pi_V \colon Y \to Y$ be morphisms of $\mathbf{C}$ with $\pi_V$ idempotent, $\pi_V \circ \pi_V = \pi_V$. Put $\pi_H = \mathrm{id}_Y - \pi_V$. Then
 
 $$
   d_q \;=\; q^{-1} d + (1 - q^{-1})\, \pi_V \circ d
