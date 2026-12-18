@@ -214,6 +214,26 @@
         "reviewed_at": "2026-12-07T23:43:03.232Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean fiveTwo_stokes_unimodular: det S+(0)=det S-(0)=1, S+(0)^T S-(0)=1, det W_{-1}(0)=-2 over Q; matrices identical to the proof's. Rechecked the product, nilpotency of S-I (cube zero) and the cofactor expansion. The statement's 'several orders' is backed by inversion_coeff1..3. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "61176e6b0ec5",
+          "ts": "1d0ee58d5b9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:proof-drain-molecular-binding-2026-12-07 at 2026-12-07T23:43:03.232Z (md hash 5ee9009c948e) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:proof-drain-molecular-binding-2026-12-07",
+          "reviewed_at": "2026-12-07T23:43:03.232Z",
+          "md": "5ee9009c948e"
+        }
       }
     ]
   }

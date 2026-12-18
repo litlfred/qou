@@ -76,6 +76,21 @@
         "reviewed_sha": "0054b0ecb61cd3ecd23d16fd0d9392ac59d106a3",
         "evidence": "hbar_mul for the statement; classical_point (VacuumRingDescent.lean) for q(δ−2) = (q−1)²; 'A bar-invariant coordinate' wording.",
         "notes": "Fix applied verbatim from agent:independent-reviewer-14267's suggestion; no other change."
+      },
+      {
+        "field_hash": {
+          "md": "900c5db07972",
+          "ts": "52881f0d8184"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:45.158822Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on QOU/Core/PhotonDiscussionChecks.lean; hbar_mul axioms [propext, Quot.sound]. Statement 'for units q,q' of a commutative ring, ħ_{qq'} = ħ_q + ħ_q' - ħ_q ħ_q'' = hbar_mul exactly (1-(qq')^-1 with Units). Identity at q=1 is immediate; the logarithm remark is the standard formal-group logarithm -log(1-s) of s+t-st and follows from 1-ħ_q=q^-1 as the inline proof says. Inline proof gives the one-line mechanism 1-(qq')^-1 = 1-(1-ħ_q)(1-ħ_q')."
       }
     ]
   }
