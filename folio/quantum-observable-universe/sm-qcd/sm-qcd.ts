@@ -1,7 +1,7 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter: Colour: QCD. Volume II Standard Model conceptual guide (guide 3).
+ * Chapter: QCD. Volume II Standard Model conceptual guide (guide 3).
  *
  * Owner, 2026-12-18: Volume II explains the Standard Model for a reader with
  * only a passing acquaintance, as a tutorial in outline form that summarises
@@ -10,16 +10,16 @@ import { chapter, section } from "../../schema/builders";
  * Prose only: no statement block is added or changed.
  */
 export default chapter({
-  title: "Colour: QCD",
+  title: "QCD",
   label: "chap:sm-qcd",
   sections: [
     section({
-      title: "Reading this chapter",
+      title: "Reading guide",
       label: "sec:sm-qcd-reading-guide",
       blocks: ["sm-qcd-intro"],
     }),
     section({
-      title: "Colour and gluons",
+      title: "Colour",
       label: "sec:sm-qcd-colour",
       blocks: ["sm-qcd-colour"],
     }),

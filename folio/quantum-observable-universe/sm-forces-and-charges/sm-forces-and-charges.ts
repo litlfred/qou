@@ -14,17 +14,17 @@ export default chapter({
   label: "chap:sm-forces-and-charges",
   sections: [
     section({
-      title: "Reading this chapter",
+      title: "Reading guide",
       label: "sec:sm-fc-reading-guide",
       blocks: ["sm-fc-intro"],
     }),
     section({
-      title: "Forces and their carriers",
+      title: "Carriers",
       label: "sec:sm-fc-forces",
       blocks: ["sm-fc-forces"],
     }),
     section({
-      title: "Symmetry groups and charges",
+      title: "Charges",
       label: "sec:sm-fc-groups",
       blocks: ["sm-fc-groups", "sm-fc-example"],
     }),

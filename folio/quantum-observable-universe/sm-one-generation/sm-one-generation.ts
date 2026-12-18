@@ -1,7 +1,7 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter: One Generation of Matter. Volume II Standard Model conceptual guide (guide 5).
+ * Chapter: One Generation. Volume II Standard Model conceptual guide (guide 5).
  *
  * Owner, 2026-12-18: Volume II explains the Standard Model for a reader with
  * only a passing acquaintance, as a tutorial in outline form that summarises
@@ -10,11 +10,11 @@ import { chapter, section } from "../../schema/builders";
  * Prose only: no statement block is added or changed.
  */
 export default chapter({
-  title: "One Generation of Matter",
+  title: "One Generation",
   label: "chap:sm-one-generation",
   sections: [
     section({
-      title: "Reading this chapter",
+      title: "Reading guide",
       label: "sec:sm-og-reading-guide",
       blocks: ["sm-og-intro"],
     }),
@@ -24,7 +24,7 @@ export default chapter({
       blocks: ["sm-og-states"],
     }),
     section({
-      title: "Hypercharge and electric charge",
+      title: "Hypercharge",
       label: "sec:sm-og-hypercharge",
       blocks: ["sm-og-hypercharge", "sm-og-example"],
     }),

@@ -1,7 +1,7 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter: Light and Charge: QED. Volume II Standard Model conceptual guide (guide 2).
+ * Chapter: QED. Volume II Standard Model conceptual guide (guide 2).
  *
  * Owner, 2026-12-18: Volume II explains the Standard Model for a reader with
  * only a passing acquaintance, as a tutorial in outline form that summarises
@@ -10,16 +10,16 @@ import { chapter, section } from "../../schema/builders";
  * Prose only: no statement block is added or changed.
  */
 export default chapter({
-  title: "Light and Charge: QED",
+  title: "QED",
   label: "chap:sm-qed",
   sections: [
     section({
-      title: "Reading this chapter",
+      title: "Reading guide",
       label: "sec:sm-qed-reading-guide",
       blocks: ["sm-qed-intro"],
     }),
     section({
-      title: "Charge, phase and the photon",
+      title: "The photon",
       label: "sec:sm-qed-exchange",
       blocks: ["sm-qed-exchange"],
     }),
