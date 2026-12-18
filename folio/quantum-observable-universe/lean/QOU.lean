@@ -1267,6 +1267,7 @@ import QOU.Core.QGammaStep
 import QOU.Core.QGammaTower
 import QOU.Core.QHankelCasoratianCut
 import QOU.Core.QHankelEulerCut
+import QOU.Core.QHankelInversionCut
 import QOU.Core.QHankelLatticeBoundsCut
 import QOU.Core.QHankelLatticeBottomCut
 import QOU.Core.QHankelLatticeDarbouxCut
@@ -2094,6 +2095,7 @@ import QOU.MathlibExt.PL
 import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.Molecular.OrganicConfinementAndToolbox
+import QOU.Molecular.VibrationalLadder
 import QOU.Nuclear.A3AntiSelfAdjointLift
 import QOU.Nuclear.A3OffBlockDerivation
 import QOU.Nuclear.AdmissibleAgreementDeterminesClass
@@ -2707,6 +2709,8 @@ import QOU.StandardModel.KoideSingletDoubletEquipartition
 import QOU.StandardModel.KummerRootChoiceTorsor
 import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
+import QOU.StandardModel.LeptonGFactorClass
+import QOU.StandardModel.LeptonGFactorTree
 import QOU.StandardModel.LeptonLadderSeifertRibbonGenusCutoffN5
 import QOU.StandardModel.LeptonNumberBraidLevel
 import QOU.StandardModel.LeptonNumberCarrierChirality
@@ -2783,6 +2787,7 @@ import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
+import QOU.StandardModel.Sm36MobiusCumulant
 import QOU.StandardModel.Sm36FermionMultiplets
 import QOU.StandardModel.Sm36YangMillsNonAbelian
 import QOU.StandardModel.Sm36YangMillsU1

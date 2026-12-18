@@ -402,6 +402,8 @@ export default chapter({
         "type-b-folding-cpt",
         "type-b-folding-half-twist",
         "type-b-folding-half-twist-proof",
+        "bar-involution-plancherel",
+        "bar-involution-plancherel-proof",
         "bar-involution-invariance",
         "bar-involution-invariance-proof",
         "bar-involution-invariance-significance",

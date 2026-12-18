@@ -1194,7 +1194,7 @@
    "field-tactic": 1
   },
   "HeckeTemperleyLieb/OcneanuWeight.lean": {
-   "field-class": 10
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightAddCell.lean": {
    "field-class": 1
@@ -1255,7 +1255,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QIntegerCanonical.lean": {
-   "field-class": 7,
+   "field-class": 1,
    "field-tactic": 1
   },
   "HeckeTemperleyLieb/QIntegerFactorial.lean": {

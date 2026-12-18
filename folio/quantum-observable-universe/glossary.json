@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T19:15:24.812Z",
+  "generated": "2026-12-18T19:47:10.529Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -301,9 +301,9 @@
     },
     {
       "slug": "beta-decay-skein",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Beta-decay skein surgery and the lepton continuant tower",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:beta-decay-skein",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.BetaDecaySkein"
@@ -2164,9 +2164,9 @@
     },
     {
       "slug": "hopf-diquark",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Strangelet crossing energy and Hopf-diquark deconfinement",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Nucleon derivation from pair production",
       "block": "def:hopf-diquark",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.HopfDiquark"
@@ -3748,9 +3748,9 @@
     },
     {
       "slug": "positron-knot",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Fundamental fermions",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:positron-knot",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.positronWord"
