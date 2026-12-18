@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power",
+    "path": "folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a796d60d7519",
+          "ts": "8951dacf6a92"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-15154",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T11:43:02.177Z",
+        "reviewed_sha": "e15fae22cb4db4e591b5c991c3277db5d58867ef",
+        "evidence": "Statement (R comm ring, q unit, h = q - q^-1, sigma_1^n = a_n sigma_1 + b_n by the recursion; item 1: q^n = a_n q + b_n, q^n + (-q^-1)^n = a_n h + 2 b_n, (-q^-1)^n = -a_n q^-1 + b_n; item 2: for all W_(3), W_(2,1), W_(1,1,1) in R, W_(3) q^n + W_(2,1)(a_n h + 2 b_n) + W_(1,1,1)(-q^-1)^n = sum_lambda W_lambda chi_lambda(sigma_1^n)) matches QOU.BraidKnot.LeptonBringSurfaceH3.h3_character_sum_of_sigma_power: [CommRing R] (q : R units) (hh_def : h = q - q^-1) (n : N) (W3 W21 W111 : R), four conjuncts = chi_sym_pow, chi_std_pow, chi_alt_pow and the weighted identity, all n, free weights; the Plancherel case is an instance. Proof route matches: hecke_ab_correct (quadratic only) applied to the roots q and -q^-1 (q_root, neg_qinv_root), sum for the standard block, linear substitution for the weights. Reviewer read the e15fae22cb diff; the authoring thread reports lean-direct exit 0; the new theorem is a term-mode bundle of existing lemmas, no sorry/axiom introduced.",
+        "notes": "Non-blocking: that q and -q^-1 are the eigenvalues of sigma_1 on the seminormal blocks (so the scalars are the block characters) is cited (hoefsmit1974), not formalised; the narrative proof and status note both say so."
+      }
+    ]
+  }
+}

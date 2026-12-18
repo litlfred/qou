@@ -68,6 +68,13 @@ value it emits is checked against the committed `B_pp_strong_MeV` on every
 invocation, so a resumed run cannot silently drift.
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import hashlib
 import importlib.util
 import json
@@ -128,7 +135,7 @@ def load_ckpt(fresh):
 
 def save_ckpt(d):
     tmp = CKPT.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(d, indent=1) + "\n")
+    tmp.write_text(json.dumps(d, indent=1, default=_mpf_strict_json_default) + "\n")
     tmp.replace(CKPT)                      # atomic: a kill mid-write cannot
                                            # leave a truncated checkpoint
 
@@ -233,7 +240,7 @@ def load_or_build_sparse_cache(q, yt, n, *, use_disk=True):
             raw = {"n": n, "q": mp.nstr(q, 50),
                    "builder_fingerprint": _BUILDER_FP, "partitions": {}}
             for lam, (cols_by_gen, dim) in cache.items():
-                raw["partitions"][json.dumps(list(lam))] = {
+                raw["partitions"][json.dumps(list(lam), default=_mpf_strict_json_default)] = {
                     "dim": dim,
                     "cols_by_gen": [
                         [[[k, _mpf_to_j(v)] for k, v in col] for col in cols]
@@ -241,7 +248,7 @@ def load_or_build_sparse_cache(q, yt, n, *, use_disk=True):
                     ],
                 }
             tmp = path.with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(raw))
+            tmp.write_text(json.dumps(raw, default=_mpf_strict_json_default))
             tmp.replace(path)
             # Prune the same (n, q) under a SUPERSEDED fingerprint. Without
             # this the directory grows by one file per edit to the builder,
@@ -676,8 +683,7 @@ def main() -> int:
         },
         "checks_total": 1,
     }
-    (_COMP / f"b{label}-higher-a-resumable.witness.json").write_text(
-        json.dumps(payload, indent=2) + "\n")
+    atomic_write_json(_COMP / f"b{label}-higher-a-resumable.witness.json", payload, indent=2, ensure_ascii=True)
     print(f"  witness -> computations/b{label}-higher-a-resumable.witness.json")
 
     ok = True

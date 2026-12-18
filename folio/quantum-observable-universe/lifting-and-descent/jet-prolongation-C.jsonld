@@ -20,12 +20,14 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-jet-prolongation-C"
   ],
+  "cites": [
+    "references/kobayashi1963"
+  ],
   "tags": [
     "archimedean",
     "jet-bundle"
   ],
-  "leanRef": "qou:QOU.Torsion.jet_prolongation_C",
+  "leanRef": "qou:MathlibExt.DerivationConnection.jet_prolongation_metric",
   "text": "jet-prolongation-C.md",
-  "leanSource": "jet-prolongation-C.lean",
   "provenance": "authored"
 }

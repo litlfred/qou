@@ -4,7 +4,7 @@ export default remark({
   label: "rem:swampland-island-of-consistency",
   title: "Swampland correspondence: Bring rigidity and the island of consistency",
   interprets: "lem:brings-euler-characteristic",
-  uses: ["lem:brings-euler-characteristic", "def:brings-surface"],
+  uses: ["lem:brings-euler-characteristic", "def:brings-surface", "thm:descartes", "rem:brings-is-qou-passage"],
   tags: [
     "swampland",
     "island-of-consistency",

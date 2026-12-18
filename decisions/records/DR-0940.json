@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0940",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "No float64 and no search in the molecular bond-angle producer: the master angle table is recomputed from closed-form stationarity equations in mpmath (≥ 80 dps), with a…",
+  "decides": "No float64 and no search in the molecular bond-angle producer: the master angle table is recomputed from closed-form stationarity equations in mpmath (≥ 80 dps), with a…",
+  "statement": "No float64 and no search in the molecular bond-angle producer: the master angle table is recomputed from closed-form stationarity equations in mpmath (≥ 80 dps), with a full-problem Hessian check and an exploratory coarse search; no numpy/scipy, no random optimiser.",
+  "topics": [
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L977",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L977",
+      "quote": "wht floating point? no float64 … why search, not exact?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`computations/molecular_angle_master_table.py`; branch `claude/molecular-angles-mpmath-2026-12-11`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 977"
+    }
+  ],
+  "summary": "No float64 and no search in the molecular bond-angle producer: the master angle table is recomputed from closed-form stationarity equations in mpmath (≥ 80 dps), with a…",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L977",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

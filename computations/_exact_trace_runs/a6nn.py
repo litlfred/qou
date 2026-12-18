@@ -7,6 +7,13 @@ two traces at n=18.  Every L_k is written to OUT as soon as it lands.
 
     EXACT_BITS=128 EXACT_PROCS=4 python3 computations/_exact_trace_runs/a6nn.py OUTDIR
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import time
@@ -37,8 +44,7 @@ for k in range(2, 7):
     tb = E.trM(n, E.word(order, set(range(k))))
     Lk[k] = gmpy2.log(tf / tb)
     print(f"  L_{k} = {Lk[k]}   ({time.time() - t0:.0f}s)", flush=True)
-    json.dump({"bits": E.BITS, "L": {str(j): str(v) for j, v in Lk.items()}},
-              open(PART, "w"), indent=1)
+    atomic_write_json(PART, {"bits": E.BITS, "L": {str(j): str(v) for j, v in Lk.items()}}, indent=1, ensure_ascii=True)
 
 cs = {}
 for k in range(2, 7):
@@ -52,7 +58,6 @@ for k in range(2, 7):
           f"  c_k(total) {float(tot):>+15.9f}  MeV {float(ALPHA * tot):>+10.5f}"
           f"  ratio {('%.6f' % float(rt)) if rt is not None else '   -    '}", flush=True)
     prev = tot
-json.dump({"bits": E.BITS, "L": {str(k): str(v) for k, v in Lk.items()},
-           "c_single": {str(k): str(v) for k, v in cs.items()}},
-          open(OUTDIR / "exact_a6nn.json", "w"), indent=1)
+atomic_write_json(OUTDIR / "exact_a6nn.json", {"bits": E.BITS, "L": {str(k): str(v) for k, v in Lk.items()},
+           "c_single": {str(k): str(v) for k, v in cs.items()}}, indent=1, ensure_ascii=True)
 print("done", flush=True)

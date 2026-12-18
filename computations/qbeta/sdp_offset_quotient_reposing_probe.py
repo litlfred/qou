@@ -81,10 +81,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "pyhecke"
 from pyhecke import gram as g  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 DPS = 50
-#: The committed convention-C separation, from qbeta-braid-nf-sdp-offset.witness.json.
+#: The committed convention-C separation, from pre-D qbeta-braid-nf-sdp-offset.witness.json.
+# witness-copy-intentional: retired convention-C separation from pre-D qbeta-braid-nf-sdp-offset.witness.json, contrasted against the live convention-D quotient range
 C_FRAME_SEPARATION = mp.mpf("0.35511896745886595067")
 ANCHORS = {"muon 4_1": [1, -2, 1, -2], "proton B_3": [1, -2, 1, -2, 1, -2]}
 T_SWEEP = ["-1000", "-10", "-2", "-0.5", "0", "0.5", "2", "10", "1000"]

@@ -15,7 +15,7 @@
   "title": "Proof that the Seiberg–Witten period is an algebraic residue sum",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum",
-    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation"
+    "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation"
   ],
   "text": "sw-period-residue-sum-proof.md",
   "provenance": "authored"

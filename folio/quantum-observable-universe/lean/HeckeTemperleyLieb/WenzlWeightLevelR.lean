@@ -63,9 +63,11 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram Finset QOU.QBeta.WenzlWeight
 
-variable {R : Type*} [Field R] {r : ℕ}
+/-! ## The level bracket (over any commutative ring) -/
 
-/-! ## The level bracket -/
+section LevelBracket
+
+variable {R : Type*} [CommRing R]
 
 /-- `[r]_Q = 1 + Q + ⋯ + Q^{r−1}`.
 
@@ -86,6 +88,16 @@ theorem one_sub_pow_eq_mul_levelBracket (r : ℕ) (Q : R) :
       simp [levelBracket, Finset.sum_range_succ]
     rw [hstep, mul_add, ← ih]
     ring
+
+/-- **The normalised Wenzl weight over a commutative ring**:
+`s_μ(1, Q, …, Q^{r−1}) · ([r]_Q^{|μ|})⁻¹` with the ring inverse. Over a field it is `wenzlWeight`
+(`wenzlWeight_eq_wenzlWeightR`). -/
+noncomputable def wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) : R :=
+  schurPrincipal r Q mu * Ring.inverse (levelBracket r Q ^ mu.cells.card)
+
+end LevelBracket
+
+variable {R : Type*} [Field R] {r : ℕ}
 
 /-- A `Q` that is not a root of unity is not `1`. -/
 theorem ne_one_of_gen {Q : R} (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) : Q ≠ 1 :=
@@ -114,6 +126,11 @@ The normalisation is the one that makes `∑_{μ ⊢ n} f^μ w_μ = tr(1) = 1`: 
 contributes one factor of `[r]_Q`, which is exactly what the branching identity consumes. -/
 noncomputable def wenzlWeight (r : ℕ) (Q : R) (mu : YoungDiagram) : R :=
   schurPrincipal r Q mu / levelBracket r Q ^ mu.cells.card
+
+/-- Over a field the ring form of the weight is the displayed quotient. -/
+theorem wenzlWeight_eq_wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) :
+    wenzlWeight r Q mu = wenzlWeightR r Q mu := by
+  rw [wenzlWeight, wenzlWeightR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 theorem wenzlWeight_bot (r : ℕ) (Q : R) : wenzlWeight r Q (⊥ : YoungDiagram) = 1 := by
   simp [wenzlWeight, schurPrincipal_def, nPart]
@@ -155,7 +172,10 @@ stated in. -/
 theorem wenzlMarkovParam_eq (r : ℕ) (Q : R) (hbr : levelBracket r Q ≠ 0) (hQ1 : (1 : R) - Q ≠ 0) :
     Q ^ r * (1 - Q) / (1 - Q ^ r) = Q ^ r / levelBracket r Q := by
   rw [one_sub_pow_eq_mul_levelBracket r Q]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (Q^r*(levelBracket r Q)⁻¹*(Q*(1 - Q)⁻¹ - (1 - Q)⁻¹
+      + 1)) * (mul_inv_cancel₀ hbr)
+      + ((levelBracket r Q)*Q^r*(levelBracket r Q)⁻¹^2) * (mul_inv_cancel₀ hQ1)
 
 /-! ## Recovering the level from the parameter -/
 
@@ -164,7 +184,8 @@ theorem wenzlMarkovParam_eq (r : ℕ) (Q : R) (hbr : levelBracket r Q ≠ 0) (hQ
 theorem wenzlMarkovParam_spec {Q : R} {r : ℕ} (hbr : levelBracket r Q ≠ 0) :
     Q ^ r / levelBracket r Q * (1 - Q ^ r) = Q ^ r * (1 - Q) := by
   rw [one_sub_pow_eq_mul_levelBracket r Q]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-Q^r*(Q - 1)) * (mul_inv_cancel₀ hbr)
 
 /-- **Equal level-`r` Markov parameters force equal levels.**
 
@@ -208,8 +229,8 @@ theorem wenzlMarkovParam_conventionD (q : R) (hq21 : q ^ 2 + 1 ≠ 0) :
     (q ^ 2) ^ 2 / levelBracket 2 (q ^ 2) = q * (q ^ 3 / (q ^ 2 + 1)) := by
   have h1 : (1 : R) + q ^ 2 ≠ 0 := by rwa [add_comm]
   rw [levelBracket_two]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- The level-2 bracket is nonzero exactly under the hypothesis the convention-D chain already
 carries, so `wenzlWeight_eq_zero_iff` at `r = 2` needs nothing new. -/

@@ -1,4 +1,4 @@
-Evaluating [the closed-dihedral half-twist framing and pion-sphere ladder theorem](#thm:half-twist-dihedral-framing-and-pion-sphere-ladder) at the proton-calibrated substrate parameter $q_0 = 1.10997858275\dots$ ($q_0^{1/2} = 1.053555211\dots$, $m_e$ and $m_{\mathfrak{p}}/m_e$ [@codata2022], $m_{\pi^\pm}$ [@pdg2024]) yields three quantitative results:
+Evaluating [the closed-dihedral half-twist framing and pion-sphere ladder theorem](#thm:half-twist-dihedral-framing-and-pion-sphere-ladder) at the proton-calibrated aether parameter $q_0 = 1.10997858275\dots$ ($q_0^{1/2} = 1.053555211\dots$, $m_e$ and $m_{\mathfrak{p}}/m_e$ [@codata2022], $m_{\pi^\pm}$ [@pdg2024]) yields three quantitative results:
 
 1. *Five-class dihedral half-twist shares on the $\Lambda_{\mathrm{FCC}}$ tetrahedral-octahedral honeycomb.* Across the five edge-link cell counts $k = t_e + o_e \in \{0, 1, 2, 3, 4\}$ [@jones1987; @turaev-viro1992], the polynomial-denominator shares $s_k = q_0^{(6 - k)/2} / (q_0^2 + 1)$ descend monotonically from the isolated-edge Markov trace to the closed four-cell link weight:
    $$

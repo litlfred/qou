@@ -1,0 +1,82 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0607",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Every skill declares an I/O contract (`input:` and `output:` in its front matter); a skill without one is a defect, found by a QA check and backfilled across all harnesses",
+  "decides": "Every skill declares an I/O contract (`input:` and `output:` in its front matter); a skill without one is a defect, found by a QA check and backfilled across all harnesses",
+  "statement": "Every skill declares an I/O contract (`input:` and `output:` in its front matter); a skill without one is a defect, found by a QA check and backfilled across all harnesses.",
+  "topics": [
+    "pull-requests",
+    "knowledge-graph"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L744",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L744",
+      "quote": "The skill declares no I/O contract --> these are a problem and needs QA check and then backfill across all harneses"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 744"
+    }
+  ],
+  "summary": "Every skill declares an I/O contract (`input:` and `output:` in its front matter); a skill without one is a defect, found by a QA check and backfilled across all harnesses",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L744",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "n": 10,
+  "checks": {
+    "twists_commute": true,
+    "cabled_generators_permute_twists": true,
+    "cabled_generators_satisfy_braid_relations": true,
+    "twists_preserve_<x1,x2>": true,
+    "delta2_central": true,
+    "delta2_is_conjugation_by_P": true,
+    "Delta^(2m)(x1) leaves <x1,x2>, 1<=|m|<=3": true
+  },
+  "all_pass": true
+}

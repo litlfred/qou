@@ -4,7 +4,7 @@ See [Table](#tbl:sdp-regime-switch-table-data).
 
 *Key features observed*:
 
-1. **Sign flips**: each coupling changes sign multiple times across the isotope chain. The zero-crossings (marked $\approx 0$) correspond to specific :refterm[isotopes]{#isotope-knot}.
+1. **Sign flips**: each coupling changes sign multiple times across the isotope chain. The zero-crossings (marked $\approx 0$) correspond to specific :refterm[isotopes]{#isotope-word}.
 2. **Shell-closure signatures**: ${}^{3}\mathrm{He}$, ${}^{11}\mathrm{B}$, and ${}^{40}\mathrm{Ca}$ all sit at near-zero couplings — these are the SDP's markers for N=1 (trivial shell), N=6 (closed $p_{3/2}$), and Z=N=20 (double-magic $s\text{-}d$ shell closure).
 3. **Isoscalar vs isovector structure**: the $(3,1)$$\leftrightarrow$$(2,1,1)$ pair changes sign most frequently (sensitive to N vs Z parity); the $(3,2)$$\leftrightarrow$$(2,2,1)$ pair varies most smoothly (less sensitive to individual-nucleon structure).
 

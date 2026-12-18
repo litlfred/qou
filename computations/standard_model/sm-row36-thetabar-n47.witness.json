@@ -1,0 +1,164 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T16:20:02.385215+00:00",
+  "commitSha": "8a73c6afd1bac2da86222f2422dc82836e2edc39",
+  "assertions": [
+    {
+      "name": "row36_ker_gsm_fig_eight_cocenter_separation_and_biconsistency",
+      "computed": "1.404502906407659498146754824157602970974507001638254994901146636158114983002199894846e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range.row36_ir_dichotomy_characterization_and_biconsistency"
+    },
+    {
+      "name": "thetabar_deg_le_5_all_words_yukawa_trace_im_zero",
+      "computed": "1.116198624299096662320101121391934530714755854319139317592896331276984996002674019214e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range.yukawa_traces_im_zero_through_degree_five"
+    },
+    {
+      "name": "thetabar_deg6_ellis_gaillard_jarlskog_cubic_and_degeneracy",
+      "computed": "5.903171561710853889136452751509928603030347062044120516509637841478123714163218720320e-93",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range.commutator_cubic_trace_decomp_and_vandermonde"
+    },
+    {
+      "name": "n47_pion_compton_hierarchy_fcc_gap_and_homothety_bridge",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range.n47_spatial_homothety_invariance_vs_energy_scaling"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "sm-row36-thetabar-n47",
+  "scriptFile": "sm_row36_thetabar_n47_probe.py",
+  "scriptHash": "b0840a15073d",
+  "scriptCommitSha": "8a73c6afd1bac2da86222f2422dc82836e2edc39",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/sm_row36_thetabar_n47_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/sm_row36_thetabar_n47_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Standard Model and N-table derivation-gap beans qou-a43z (Row-36 flat-IR dichotomy characterization, balanced-writhe ker rho_{G_SM} figure-eight cocenter separation across locally varying patches q(x) > 1, and filtration bi-consistency), qou-hwuu (exact degree-<=5 Hermitian Yukawa trace vanishing through 2 electroweak loops and degree-6 Ellis-Gaillard-Jarlskog commutator cubic factorization), and qou-yqvk (named choice N47 pion-Compton Yukawa screening range from CAL-3, D3 FCC Vietoris-Rips contact gap, and spatial homothety dispersion bridge).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "substrate_field_and_anchor_scope": {
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "substrate_semantics": "q(x) > 1 varies locally across cosmic patches, gravitational cusps (q(x) > q_0), and horizon boundaries (q(x) -> 1+); q_0 is solely our local ambient patch benchmark.",
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_a43z_row36_ir_dichotomy_and_ker_gsm_cocenter": {
+      "symbolic_jones_cocenter_factorization_exact": true,
+      "classical_q1_boundary_gap_vanishes": true,
+      "ker_gsm_balanced_writhe_annihilation_exact": true,
+      "patch_cocenter_strictly_positive_and_monotone": true,
+      "row36_filtration_biconsistency_exact": true,
+      "max_95dps_factorization_residual": "1.404502906407659498146754824157602970974507001638254994901146636158114983002199894846e-96",
+      "varying_patch_cocenter_profiles_85dps": {
+        "near_horizon_38_over_37": {
+          "q_patch_85dps": "1.027027027027027027027027027027027027027027027027027027027027027027027027027027027027",
+          "V_4_1_laurent_85dps": "1.002134218518885734577881017949895691903627817380905649229374616811915606555121416243",
+          "cleared_cocenter_gap_q2_V41_minus_q2_85dps": "0.002251140643733382564251417034075514323475944702722978442086885811837937082246402523583"
+        },
+        "sub_ambient_41_over_37": {
+          "q_patch_85dps": "1.108108108108108108108108108108108108108108108108108108108108108108108108108108108108",
+          "V_4_1_laurent_85dps": "1.031752639498993824765164218835617777688938677410790213658519203802738378360996815263",
+          "cleared_cocenter_gap_q2_V41_minus_q2_85dps": "0.03898917969160600396657491005308508714032572441748601107375513629832228928037665920911"
+        },
+        "local_ambient_q0": {
+          "q_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "V_4_1_laurent_85dps": "1.032809341825399689649527357585525493878973212229373192272018370950668252138221762456",
+          "cleared_cocenter_gap_q2_V41_minus_q2_85dps": "0.04042283011557994198871705725614375903518386686680860044189469924941324404890849637203"
+        },
+        "moderate_cusp_8_over_7": {
+          "q_patch_85dps": "1.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+          "V_4_1_laurent_85dps": "1.053890306122448979591836734693877551020408163265306122448979591836734693877551020408",
+          "cleared_cocenter_gap_q2_V41_minus_q2_85dps": "0.07038733860891295293627655143690129112869637650978758850478967097042898792169929196168"
+        },
+        "deep_cusp_9_over_7": {
+          "q_patch_85dps": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "V_4_1_laurent_85dps": "1.194507432602670697908793146888384983623078861174099269337364575459813555051650289746",
+          "cleared_cocenter_gap_q2_V41_minus_q2_85dps": "0.3215326947105372761349437734277384423157017909204498125780924614743856726364014993753"
+        }
+      },
+      "branch1_gauge_filtered_witness": {
+        "qou_ir_total": 27,
+        "ker_gsm_knots": 0,
+        "non_markov_centre": 0
+      },
+      "branch2_cocenter_retaining_minimal_witness": {
+        "qou_ir_total": 28,
+        "ker_gsm_knots": 1,
+        "non_markov_centre": 0
+      }
+    },
+    "qou_hwuu_thetabar_multiloop_trace_and_jarlskog_cubic": {
+      "symbolic_deg_le_5_all_im_zero": true,
+      "symbolic_cubic_decomp_exact": true,
+      "symbolic_cubic_vandermonde_exact": true,
+      "symbolic_cubic_re_zero": true,
+      "lean_int_witness_im_eq_72": true,
+      "theta_bar_tree_abs_95dps": "4.574404402829087423752953820427124997676542829561723115688300105681716147936611865614e-95",
+      "max_deg_le_5_trace_im_residual_95dps": "1.116198624299096662320101121391934530714755854319139317592896331276984996002674019214e-103",
+      "commutator_cubic_re_residual_95dps": "0.0",
+      "commutator_cubic_im_85dps": "0.0000000000000003636790837532058464813015198371806971724804538805853589797783024137970726947561105134",
+      "ckm_jarlskog_J_CP_85dps": "0.00004685485220708940960178878495536832331644655868261651752722299772716228457771785816300",
+      "cubic_vs_6_vandermonde_jarlskog_rel_residual": "5.903171561710853889136452751509928603030347062044120516509637841478123714163218720320e-93",
+      "degenerate_down_mass_cubic_residual_95dps": "3.406367872006520575928042972997847078597277387448545280740040073477127062996441709028e-108",
+      "ellis_gaillard_3loop_scale_estimate_85dps": "0.000000000000006166879458015799699698676493922186074219305449652527622791113633662054740872969205413"
+    },
+    "qou_yqvk_n47_pion_yukawa_range_and_homothety_bridge": {
+      "registry_mass_anchors_consistent": true,
+      "compton_hierarchy_lam_p_lt_lam_K_lt_lam_pi": true,
+      "fcc_d3_tet_vs_oct_contact_gap_exact": true,
+      "hbar_c_exact_si_mev_fm_85dps": "197.3269804593024658908944081867211037272727035563164005962674339804382849551786220439",
+      "cal3_m_pi_pm_quoted_mev": "139.57039",
+      "pion_reduced_compton_lam_pi_fm_85dps": "1.413816931079023752035760652289651864749197186855438324678088482667693949663525494511",
+      "kaon_reduced_compton_lam_K_fm_85dps": "0.3997086768459994407089947641610224979637955658382229688566966538454055687325490594942",
+      "proton_reduced_compton_lam_p_fm_85dps": "0.2103089100510050817135222521256374442928234674477269989363872300349240976304489220107",
+      "strand_pair_yukawa_range_a2_fm_85dps": "0.7069084655395118760178803261448259323745985934277191623390442413338469748317627472557",
+      "close_packed_spacing_d_fm_85dps": "2.120725396618535628053640978434477797123795780283157487017132724001540924495288241767",
+      "o16_folded_yukawa_x2_scale_free_85dps": "5.039684199579492659068842429112913402281005858806031920327900448621198706055837934918",
+      "homothety_strong_invariance_max_residual_95dps": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "o16_coulomb_energy_unscaled_mev_85dps": "13.58077553356576343261117708224011158782608189835415856218109953847122353372001854483",
+      "o16_coulomb_shift_at_kappa_8_over_7_mev_85dps": "1.697596941695720429076397135280013948478260237294269820272637442308902941715002318104"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

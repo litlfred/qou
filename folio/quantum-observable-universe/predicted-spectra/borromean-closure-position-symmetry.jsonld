@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-borromean-closure-position-symmetry",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:borromean-closure-position-symmetry",
+  "kind": "remark",
+  "title": "The closed proton and neutron do not depend on the placement of the quark labels",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-proton-unique",
+    "papers/quantum-observable-universe/blocks/prop-categorical-neutron-unique",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton",
+    "papers/quantum-observable-universe/blocks/def-categorical-neutron"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-proton-unique",
+  "tags": [
+    "borromean",
+    "isotopy",
+    "proton",
+    "neutron",
+    "symmetry"
+  ],
+  "text": "borromean-closure-position-symmetry.md",
+  "provenance": "authored"
+}

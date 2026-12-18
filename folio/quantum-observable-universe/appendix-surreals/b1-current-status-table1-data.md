@@ -19,5 +19,5 @@
 | **Strong sharpness, depth 3 over $\mathbb{Q}(\zeta_5)$** | **conditional** on Goncharov $\zeta_5$ sub-case | [Goncharov's depth-3 conjecture at $\mathbb{Q}(\zeta_5)$](#conj:qou-infra-discharges-goncharov-zeta5) (either route) |
 | **Strong sharpness, depth $\ge$ 3 over arbitrary $F$** | **conjectural** | Beilinson + Goncharov (external) |
 | **Strong sharpness, depth $\ge$ 4** | **conjectural** | Beilinson + Goncharov (external) |
-| **Geometric realisation of Cl_3(2π/5)** | **open**, 3 candidates | [Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$ as a Bring-natural depth-3 invariant](#conj:cl3-zeta5-geometric-realization) |
+| **Geometric realisation of Cl_3(2π/5)** | **open**, 3 candidates | [Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$ as a Bring-natural depth-3 invariant](#rem:cl3-zeta5-geometric-realization) |
 | **Bridge map at $n \geq 5$ partitions** | **open** | extends the bar-class argument |

@@ -1,0 +1,264 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T04:06:30.434808+00:00",
+  "commitSha": "dfbcfde253ab5e392ff504ae6fcf4c192e91308e",
+  "assertions": [
+    {
+      "name": "n64_s5_sym2_w4_schur_rank_one_and_a4_symbolic_moment_identities",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "BringS5HyperplaneSchurQuadraticIsotropyN64.s5_invariant_quadratic_unique_on_w4"
+    },
+    {
+      "name": "n64_n32_parity_even_cosine_dispersion_across_eight_w4_directions",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "BringS5HyperplaneSchurQuadraticIsotropyN64.parity_eliminates_cubic_s5_invariant"
+    },
+    {
+      "name": "n64_a4_root_cosine_dispersion_five_halves_quad_and_quartic_moment_law",
+      "computed": "9.32603974883749983364426670788889948756782394157817699164310e-92",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "BringS5HyperplaneSchurQuadraticIsotropyN64.a4_root_lattice_quadratic_and_quartic_moments_on_w4"
+    },
+    {
+      "name": "n64_five_patch_ln_q_sq_rotational_anisotropy_suppression_below_hypercubic",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "BringS5HyperplaneSchurQuadraticIsotropyN64.joint_n64_n65_w4_isotropic_dispersion_and_pole"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "ntable-tier2-n64-bring-s5-isotropy",
+  "scriptFile": "ntable_tier2_n64_bring_s5_isotropy_probe.py",
+  "scriptHash": "c7c31ee22fbb",
+  "scriptCommitSha": "dfbcfde253ab5e392ff504ae6fcf4c192e91308e",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_tier2_n64_bring_s5_isotropy_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_tier2_n64_bring_s5_isotropy_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of N-Table Tier 2A for Root N64 (BringS5HyperplaneSchurQuadraticIsotropyN64.lean) across 8 directions in Bring's 4D A_4 hyperplane W_4 and 5 locally varying spacetime patches q(x) > 1 including our local ambient patch benchmark q_0: (1) S_5 2-transitivity classification and Schur uniqueness dim Hom_{S_5}(Sym^2 W_4, 1) = 1 (2 Q_{a,b}(x) = (2a - b) sum x_i^2 on W_4, zero per-axis Osterwalder-Schrader reflection premise); (2) N32 parity elimination of the cubic S_5 invariant P_3(-k) = -P_3(k); (3) exact A_4 root-lattice cosine dispersion (5/2) a^2 |k|^2 - (a^4 / 24)(5 S_4(k) + 3 |k|^4) + O(a^6 |k|^6) to < 1e-85 residual with 3.6x tighter normalized quartic spread than Z^4; and (4) O((ln q)^2) rotational anisotropy suppression chained with Tier-1A N65.",
+  "auditOnly": "docs/audits/2026-12-17-ntable-tier2-n64-bring-s5-isotropy.md",
+  "data": {
+    "substrate_field_and_calibration_scope": {
+      "q0Anchor": "proton",
+      "calibration_triple": "(Cal_e, Cal_q, Cal_pi)",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across spacetime patches (increasing in gravitational cusps and approaching 1+ toward horizon boundaries); q_0 is solely our local ambient solar/galactic patch benchmark."
+    },
+    "symbolic_s5_w4_schur_certificates": {
+      "newton_five_coord_polarization_verified": true,
+      "dim_hom_s5_sym2_w4_trivial_equals_1": true,
+      "s5_quadratic_proportional_to_sum_sq_on_w4": true,
+      "bare_s4_on_r4_anisotropic_wronskian_32": true,
+      "n32_parity_eliminates_cubic_s5_invariant": true,
+      "a4_root_second_and_fourth_moment_identities_on_w4": true,
+      "a4_quartic_spread_3_to_2_vs_hypercubic_4_to_1": true
+    },
+    "a4_cosine_dispersion_and_five_patch_anisotropy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_ambient_patch_q0_summary": {
+        "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "ln_q0_sq_a_over_xi_sq_85dps": "0.01088698591679619204027377616041849397068682253614726115491038495685826130338125446717",
+        "a4_leading_rel_anisotropy_5_over_144_ln_q0_sq_85dps": "0.0003780203443332011125095061166811977073155146713940021234343883665575785174785157801101",
+        "hypercubic_leading_rel_anisotropy_1_over_16_ln_q0_sq_85dps": "0.0006804366197997620025171110100261558731679264085092038221818990598036413314613284041983",
+        "a4_vs_hypercubic_normalized_fourth_moment_spread_ratio_exact": "5/18 (3.6x tighter on A_4)"
+      },
+      "eight_direction_w4_dispersion_residuals": {
+        "max_cosine_analytic_expansion_residual_85dps": "9.143899130258199857726268386442727675615279958582389289721006745821061087253905565404e-100",
+        "max_parity_inversion_residual_85dps": "0.0",
+        "max_infrared_quartic_coefficient_extraction_residual_85dps": "9.326039748837499833644266707888899487567823941578176991643103778753499298632907521767e-92",
+        "directions": [
+          {
+            "direction_label": "root_axis_1_m1_0_0_0",
+            "integer_coords_in_w4": [
+              1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "unit_s4_over_s2_sq_85dps": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "a4_normalized_fourth_moment_85dps": "1.100000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "cosine_vs_isotropic_quad_plus_quartic_higher_residual_85dps": "4.571949565129099928863134193221363837807639979291194644860503372910530543626952782702e-100"
+          },
+          {
+            "direction_label": "orthogonal_pair_1_1_m1_m1_0",
+            "integer_coords_in_w4": [
+              1,
+              1,
+              -1,
+              -1,
+              0
+            ],
+            "unit_s4_over_s2_sq_85dps": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "a4_normalized_fourth_moment_85dps": "0.8500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "cosine_vs_isotropic_quad_plus_quartic_higher_residual_85dps": "9.143899130258199857726268386442727675615279958582389289721006745821061087253905565404e-100"
+          },
+          {
+            "direction_label": "simplex_vertex_4_m1_m1_m1_m1",
+            "integer_coords_in_w4": [
+              4,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "unit_s4_over_s2_sq_85dps": "0.6500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "a4_normalized_fourth_moment_85dps": "1.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "cosine_vs_isotropic_quad_plus_quartic_higher_residual_85dps": "4.571949565129099928863134193221363837807639979291194644860503372910530543626952782702e-100"
+          },
+          {
+            "direction_label": "balanced_face_3_3_m2_m2_m2",
+            "integer_coords_in_w4": [
+              3,
+              3,
+              -2,
+              -2,
+              -2
+            ],
+            "unit_s4_over_s2_sq_85dps": "0.2333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+            "a4_normalized_fourth_moment_85dps": "0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+            "cosine_vs_isotropic_quad_plus_quartic_higher_residual_85dps": "0.0"
+          },
+          {
+            "direction_label": "cubic_witness_2_m1_m1_0_0",
+            "integer_coords_in_w4": [
+              2,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "unit_s4_over_s2_sq_85dps": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "a4_normalized_fourth_moment_85dps": "1.100000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "cosine_vs_isotropic_quad_plus_quartic_higher_residual_85dps": "9.143899130258199857726268386442727675615279958582389289721006745821061087253905565404e-100"
+          },
+          {
+            "direction_label": "asymmetric_5_m2_m1_m1_m1",
+            "integer_coords_in_w4": [
+              5,
+              -2,
+              -1,
+              -1,
+              -1
+            ],
+            "unit_s4_over_s2_sq_85dps": "0.6289062500000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "a4_normalized_fourth_moment_85dps": "1.228906250000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "cosine_vs_isotropic_quad_plus_quartic_higher_residual_85dps": "4.571949565129099928863134193221363837807639979291194644860503372910530543626952782702e-100"
+          },
+          {
+            "direction_label": "general_7_m3_m2_m1_m1",
+            "integer_coords_in_w4": [
+              7,
+              -3,
+              -2,
+              -1,
+              -1
+            ],
+            "unit_s4_over_s2_sq_85dps": "0.6103515625000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "a4_normalized_fourth_moment_85dps": "1.210351562500000000000000000000000000000000000000000000000000000000000000000000000000",
+            "cosine_vs_isotropic_quad_plus_quartic_higher_residual_85dps": "4.571949565129099928863134193221363837807639979291194644860503372910530543626952782702e-100"
+          },
+          {
+            "direction_label": "general_11_m5_m3_m2_m1",
+            "integer_coords_in_w4": [
+              11,
+              -5,
+              -3,
+              -2,
+              -1
+            ],
+            "unit_s4_over_s2_sq_85dps": "0.6001562500000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "a4_normalized_fourth_moment_85dps": "1.200156250000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "cosine_vs_isotropic_quad_plus_quartic_higher_residual_85dps": "4.571949565129099928863134193221363837807639979291194644860503372910530543626952782702e-100"
+          }
+        ]
+      },
+      "varying_patches_anisotropy_profile": [
+        {
+          "patch_label": "near_horizon_21_20",
+          "q_85dps": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "ln_q_sq_a_over_xi_sq_85dps": "0.002380480119680126461523443469646034094172800530088528499627030208248451687857258872754",
+          "row34_n65_mass_sq_85dps": "0.002380952380952380952380952380952380952380952380952380952380952380952380952380952380952",
+          "a4_exact_rel_kinetic_anisotropy_at_inv_xi_85dps": "0.00008264189674762946599133692745061029642917034720739109756492582412357121325151906409801",
+          "a4_leading_5_over_144_ln_q_sq_85dps": "0.00008265555971111550213623067602937618382544446285029612845927188223084901693948815530396",
+          "hypercubic_leading_1_over_16_ln_q_sq_85dps": "0.0001487800074800079038452152168528771308858000331305330312266893880155282304910786795471"
+        },
+        {
+          "patch_label": "sub_local_27_25",
+          "q_85dps": "1.080000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "ln_q_sq_a_over_xi_sq_85dps": "0.005923001852756836219274225463890741035091860035695583462779797916234424242196364517310",
+          "row34_n65_mass_sq_85dps": "0.005925925925925925925925925925925925925925925925925925925925925925925925925925925925926",
+          "a4_exact_rel_kinetic_anisotropy_at_inv_xi_85dps": "0.0002055752088233687289997792270599509076246844475764734114099943141402913748291087332605",
+          "a4_leading_5_over_144_ln_q_sq_85dps": "0.0002056597865540568131692439397184285081629118067949855369020763165359175084095959901844",
+          "hypercubic_leading_1_over_16_ln_q_sq_85dps": "0.0003701876157973022637046390914931713146932412522309739664237373697646515151372727823319"
+        },
+        {
+          "patch_label": "local_ambient_benchmark_q0",
+          "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "ln_q_sq_a_over_xi_sq_85dps": "0.01088698591679619204027377616041849397068682253614726115491038495685826130338125446717",
+          "row34_n65_mass_sq_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+          "a4_exact_rel_kinetic_anisotropy_at_inv_xi_85dps": "0.0003777346335301672528695135438207814501329858065794130100524336878346773542863414072613",
+          "a4_leading_5_over_144_ln_q_sq_85dps": "0.0003780203443332011125095061166811977073155146713940021234343883665575785174785157801101",
+          "hypercubic_leading_1_over_16_ln_q_sq_85dps": "0.0006804366197997620025171110100261558731679264085092038221818990598036413314613284041983"
+        },
+        {
+          "patch_label": "moderate_cusp_8_7",
+          "q_85dps": "1.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+          "ln_q_sq_a_over_xi_sq_85dps": "0.01783063281624441479847387364815693012032384020828157976252934763845012758356635985982",
+          "row34_n65_mass_sq_85dps": "0.01785714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "a4_exact_rel_kinetic_anisotropy_at_inv_xi_85dps": "0.0006183529642264142244474481130302718514466258191318331142573634746901223039279201939137",
+          "a4_leading_5_over_144_ln_q_sq_85dps": "0.0006191191950084866249470095016721156291779111183431104084211579041128516522071652729105",
+          "hypercubic_leading_1_over_16_ln_q_sq_85dps": "0.001114414551015275924904617103009808132520240013017598735158084227403132973972897491239"
+        },
+        {
+          "patch_label": "deep_cusp_6_5",
+          "q_85dps": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "ln_q_sq_a_over_xi_sq_85dps": "0.03324115007177122231900158004182538370148159625160668660111425316380004719356783012892",
+          "row34_n65_mass_sq_85dps": "0.03333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "a4_exact_rel_kinetic_anisotropy_at_inv_xi_85dps": "0.001151544716780161905183593572541495847276409261795705769829401266200400985897881920106",
+          "a4_leading_5_over_144_ln_q_sq_85dps": "0.001154206599714278552743110418118936934079222092069676618094244901520834971998882990588",
+          "hypercubic_leading_1_over_16_ln_q_sq_85dps": "0.002077571879485701394937598752614086481342599765725417912569640822737502949597989383058"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "work_dps": 95,
+  "out_dps": 85,
+  "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

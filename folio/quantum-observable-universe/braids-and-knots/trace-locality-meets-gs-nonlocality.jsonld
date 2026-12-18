@@ -27,7 +27,8 @@
     "issue-649",
     "established"
   ],
-  "leanRef": "qou:QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation",
+  "leanRef": "qou:QOU.Braiding.markov_locality_single_crossing",
   "text": "trace-locality-meets-gs-nonlocality.md",
+  "leanSource": "trace-locality-meets-gs-nonlocality.lean",
   "provenance": "authored"
 }

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:archimedean-functor-uniqueness",
+  proofs: ["prf:archimedean-functor-uniqueness-sketch"],
   renamedFrom: ["prop:archimedean-functor-uniqueness"],
   title:
     "Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)",
@@ -30,7 +31,7 @@ export default conjecture({
     "def:quantum-dilogarithm-volume",
     "conj:dilogarithm-archimedean-limit",
     "conj:mass-endomorphism",
-    "prop:cosimplicial-crossed-groupoid",
+    "conj:cosimplicial-crossed-groupoid",
   ],
   cites: [
     "suslin1991",

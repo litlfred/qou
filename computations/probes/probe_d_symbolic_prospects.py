@@ -78,8 +78,9 @@ warnings.filterwarnings("ignore")
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 DPS = 50
-mp.mp.dps = DPS + 10
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP, CATALAN_G  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -99,7 +100,7 @@ def p1_delta_lambda(q: mp.mpf) -> dict:
     h = q - 1 / q
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
     E0 = _qbeta_e0.order_zero_scaled(m_e, q)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
-    ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=DPS)
+    ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=DPS, max_rows=2)
     dtr = mp.mpf(tf) - mp.mpf(ta)
 
     # production Q_β (Kashiwara b² truncation) and the symbolic CAL-2
@@ -231,6 +232,7 @@ def p3_per_lambda_underdetermination(q: mp.mpf) -> dict:
         "solution_space_dim": n_unknowns - 1,
         "required_scalar": mp.nstr(B_AME / E0, 20),
         "scalar_from_trace_Delta": mp.nstr(mp.mpf(tf) - mp.mpf(ta), 20),
+        "weight_family": "markov_y_lambda_convention_D",
         "per_lambda_atom_vector": vec,
         "conclusion": (
             "UNDER-DETERMINED at D: one scalar equation, 11 per-λ "

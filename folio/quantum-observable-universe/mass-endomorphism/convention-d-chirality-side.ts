@@ -6,7 +6,7 @@ export default remark({
   interprets: "prop:markov-trace-frobenius-selection",
   uses: ["prop:convention-d-kills-antisymmetriser"],
   cites: ["jones1987", "wenzl1988"],
-  tags: ["trace-convention", "chirality", "observation", "scope-a"],
+  tags: ["trace-convention", "chirality", "observation", "conditional-identification"],
   authorNotes: [
     {
       kind: "note",

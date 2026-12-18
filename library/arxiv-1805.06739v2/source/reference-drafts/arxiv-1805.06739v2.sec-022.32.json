@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.32",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[JvNW] P. Jordan, J. v. Neumann, E. Wigner, On an algebraic generalization of the quantum mechanical formalism, Ann. of Math. (2) 36 (1934) 29-64.",
+  "issued": {
+    "date-parts": [
+      [
+        1934
+      ]
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pd-baryons-guide",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pd-baryons-guide",
+  "kind": "prose",
+  "title": "Baryons in plain words",
+  "text": "pd-baryons-guide.md",
+  "provenance": "authored"
+}

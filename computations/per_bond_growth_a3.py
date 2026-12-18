@@ -26,6 +26,7 @@ for _d in ("hecke", "habiro", "substrate"):
     if _p not in _sys.path:
         _sys.path.insert(0, _p)
 import _path_bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 import pyhecke_native  # noqa: E402
@@ -67,7 +68,7 @@ def _bond_type(Z, N, k):
     return "pp" if (a, b) == ('p', 'p') else "nn" if (a, b) == ('n', 'n') else "pn"
 
 
-ATOMS = {"T": (1, 2), "3He": (2, 1)}
+ATOMS = {_lab: _nuclide(_lab).zn for _lab in ("T", "3He")}
 
 
 def main() -> int:

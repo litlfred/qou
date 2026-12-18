@@ -19,6 +19,12 @@ same day: *"That was already decided. Why did it get changed back to the wrong f
 
     γ(φ₀, φ₁, φ₀₁) = 1 + φ₀·σ₀ + φ₁·σ₁ + φ₀₁·σ₀σ₁⁻¹      ∈ H₃(R, q)
 
+- **The photon is the class of this element under B₃ conjugation** (owner ruling
+  2026-12-15, issue #14688): the formula above is its standard representative, and
+  photon tuples are taken up to simultaneous conjugation, so products such as γγ are
+  defined. The five neutral vertex words are one B₃ class, but writing another of them
+  inside γ changes the photon (same traces, different determinant); keep `σ₀σ₁⁻¹`.
+  Lean `QOU/StandardModel/PhotonClass.lean`.
 - **This is a ruling, not a working assumption.** It was first recorded on
   2026-11-18 as "a working assumption, not a ruling to edit def:photon"; that
   classification was the recording agent's, and it is why the wrong form kept

@@ -1,4 +1,6 @@
 import MathlibExt.MertensConvolutionBound
+import MathlibExt.MertensEpsZero
+import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 /-!
 # QOU.Core.MertensEpsForm — RH's arithmetic form, for every rational ε
@@ -70,3 +72,36 @@ theorem mertensEpsBound_iff : MertensEpsBound ↔ MertensSqrtBound := by
             exact pow_le_pow_right₀ (by exact_mod_cast hn) (by omega)
 
 end QOU.Core.MertensEpsForm
+
+namespace QOU.Transcendental.Zeta.MertensForm
+
+open MertensConvolution
+
+/-- **Littlewood's theorem (cited, not formalised).** Mathlib's `RiemannHypothesis` holds iff
+the Mertens function satisfies the square-root bound `MertensSqrtBound`.
+Ref: Littlewood, *Quelques conséquences de l'hypothèse que la fonction ζ(s) de Riemann n'a
+pas de zéros dans le demi-plan Re(s) > 1/2*, C. R. Acad. Sci. Paris 154 (1912) 263–266;
+Titchmarsh §14.25. -/
+class LittlewoodMertens : Prop where
+  /-- `RH ↔ ∀ k ≥ 1, ∃ C, ∀ n, M(n)^{2k} ≤ C n^{k+1}`. -/
+  equiv : RiemannHypothesis ↔ MertensSqrtBound
+
+/-- Under the cited equivalence, RH is a statement about integers only, and only its tail
+matters: for any `N₀`, RH holds iff the bound holds for all `n ≥ N₀`. -/
+theorem riemannHypothesis_iff_tail [LittlewoodMertens] (N₀ : ℕ) :
+    RiemannHypothesis ↔ ∀ k : ℕ, 0 < k → ∃ C : ℕ, ∀ n : ℕ, N₀ ≤ n →
+      (mertens n) ^ (2 * k) ≤ (C : ℤ) * (n : ℤ) ^ (k + 1) :=
+  LittlewoodMertens.equiv.trans (mertensSqrtBound_iff_of_small N₀)
+
+end QOU.Transcendental.Zeta.MertensForm
+
+namespace QOU.Transcendental.Zeta.SpectralLinearIndependence
+
+open MertensConvolution MertensFunction QOU.Transcendental.Zeta.MertensForm
+
+/-- The `ε = 0` bound would imply RH under Littlewood: it implies the `ε`-form. -/
+theorem riemannHypothesis_of_epsZero [LittlewoodMertens] (h : MertensEpsZeroBound) :
+    RiemannHypothesis :=
+  LittlewoodMertens.equiv.mpr h.mertensSqrtBound
+
+end QOU.Transcendental.Zeta.SpectralLinearIndependence

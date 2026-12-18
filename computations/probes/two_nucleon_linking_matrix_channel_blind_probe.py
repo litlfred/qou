@@ -146,6 +146,13 @@ from __future__ import annotations
 from fractions import Fraction
 from itertools import combinations
 from math import gcd
+import pathlib as _pl
+import sys as _sys
+
+_REPO = _pl.Path(__file__).resolve().parents[2]
+if str(_REPO / "tools" / "qou-substrate" / "python") not in _sys.path:
+    _sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import Nuclide as _Nuclide  # noqa: E402
 
 # --------------------------------------------------------------------------
 # The link.  Six components: 0,1,2 are nucleon A's colour tubes, 3,4,5 are B's.
@@ -170,11 +177,11 @@ CHANNELS = {
 
 # Experimental references -- FALSIFICATION targets, never fitted.
 # Deuteron binding (AME2020) and the np 1S0 virtual-state energy (PDG/scattering).
-# Carried in eV as exact integers so that no float enters this file: the arc
-# quotes 2.224566 MeV and 0.066 MeV, whose ratio is the 33.7055 it targets.
-B_DEUTERON_EV = 2224566          # eV = 2.224566 MeV, deuteron binding (AME2020)
-E_VIRTUAL_EV = 66000             # eV = 0.066   MeV, the 1S0 np virtual state
-REQUIRED_RATIO = Fraction(B_DEUTERON_EV, E_VIRTUAL_EV)
+# Sourced as exact rational eV from Nuclide(1, 1).ame2020("binding_energy_per_A_keV")
+# so no float or hand-typed AME literal enters this file.
+B_DEUTERON_EV = 2 * Fraction(_Nuclide(1, 1).ame2020("binding_energy_per_A_keV")) * 1000
+E_VIRTUAL_EV = Fraction(66000)
+REQUIRED_RATIO = B_DEUTERON_EV / E_VIRTUAL_EV
 
 
 def inter_nucleon_lk(flavour_a: str, flavour_b: str) -> int:

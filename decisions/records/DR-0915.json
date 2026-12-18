@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0915",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "PR #13373 review findings: `prop:braid-action-tensor` is formalised for every n (far commutation and the braid relation for all adjacent generators of V^{⊗n}, and the homomorphism…",
+  "decides": "PR #13373 review findings: `prop:braid-action-tensor` is formalised for every n (far commutation and the braid relation for all adjacent generators of V^{⊗n}, and the homomorphism…",
+  "statement": "PR #13373 review findings: `prop:braid-action-tensor` is formalised for every n (far commutation and the braid relation for all adjacent generators of V^{⊗n}, and the homomorphism out of the Artin presentation of B_n), not narrowed to n = 3; and the graded space of `def:vertex-operator` is the Hecke tower V := ⊕_n H_n on which the modes act (Lean covers m ≥ 0; negative modes through σ⁻¹ = σ − h, stated).",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Formalise general n (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L21",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L21",
+      "quote": "Formalise general n (Recommended) … Yes, V := ⊕ H_n (Recommended) … yes... fix the issues. get PRs green and ready for merge."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13373",
+      "url": "https://github.com/litlfred/qou/pull/13373"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13373 (`braid-action-tensor.lean`: `far_comm`, `braid_rel`, `braid_action_tensor`; `VertexOperatorModes.lean`: `HeckeTower`)"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 21"
+    }
+  ],
+  "summary": "PR #13373 review findings: `prop:braid-action-tensor` is formalised for every n (far commutation and the braid relation for all adjacent generators of V^{⊗n}, and the homomorphism…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L21",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13373",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

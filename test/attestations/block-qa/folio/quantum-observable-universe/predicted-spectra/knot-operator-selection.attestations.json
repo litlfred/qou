@@ -1,0 +1,984 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/predicted-spectra/knot-operator-selection",
+    "path": "folio/quantum-observable-universe/predicted-spectra/knot-operator-selection"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote prose blocks to adhere to Milnor standards. Improved economy, preserved all math.",
+        "reviewed_at": "2026-07-07T14:26:56.348102Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.348102Z"
+        },
+        "field_hash": {
+          "md": "4724e17f7ebf",
+          "ts": "aeffdffadc52"
+        }
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ad90e0f57eee",
+          "ts": "f7921f92335e",
+          "lean": "5779dfb3cb38",
+          "lean_statement": "380c8cb27bf8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:33.715Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "severity": "major",
+        "evidence": "Partial. Part (iii) is now backed by the new sibling knot-operator-selection.lean (verified exit 0, sorry-free): gramMatrixD_ker_eq_span (radical = line through v), gramMatrixD_supply_iff (G x = c solvable iff c . v = 0), gramMatrixD_supply_unique. lean.ref QOU.MassTheory.knot_operator_selection is an unproved Prop-valued def over free data; parts (i)-(ii) (Wedderburn decomposition of H_r(q) with Markov weights for general r) are not formal, and (iv) is a postulate with nothing to prove."
+      },
+      {
+        "field_hash": {
+          "md": "2c0b74493e3a",
+          "ts": "f7921f92335e",
+          "lean": "5779dfb3cb38",
+          "lean_statement": "380c8cb27bf8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:20.016Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref qou:QOU.MassTheory.knot_operator_selection names no declaration: the def in lean/QOU/MassTheory/knot_operator_selection.lean:91 is in namespace QOU.Archimedean, and it is a Prop-valued def over free data (not a theorem; the same file proves it refutable at free data, :109). Its conjunct pairingKernelDim = 0 contradicts the md (iii), which says the radical is one-dimensional. Parts (i) (Schur/Wedderburn decomposition Φ = Σ d_λ Φ_λ for H_r(q)) and (ii) (channel-sum for S(γ₁,γ₂)) are not formalised anywhere. Part (iii) IS proved in the sibling knot-operator-selection.lean (exit 0, sorry-free): gramMatrixD_ker_eq_span (ker G = line through v = (-q³,q²,q²,-q,-q,1), gramRadicalD), gramMatrixD_supply_iff (Gx=c solvable iff c·v=0) and gramMatrixD_supply_unique, matching md (iii) and its proof. Also md (iii) lists the basis as {γ, σ₀, σ₁, L₊, L₋, e⁻}; the Lean and proof use {1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀}, so 'γ' should be 1.",
+        "notes": "Point lean.ref at QOU.Archimedean.KnotOperatorSelection.gramMatrixD_supply_iff (with ker/uniqueness) for (iii); for (i)-(ii) either formalise the semisimple decomposition of H_r(q) with Markov weights or restate them as a remark/conjecture with a tracking bean; delete or fix the refutable def (kernel dim 0 is false). Fix the basis typo γ → 1."
+      },
+      {
+        "field_hash": {
+          "md": "2c0b74493e3a",
+          "ts": "fdbd5e0827e1",
+          "lean": "0751df2546a8",
+          "lean_statement": "586e9175183b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:19.202Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "severity": "major",
+        "evidence": "lean.ref KnotOperatorSelection.knot_operator_selection_iii (knot-operator-selection.lean:129), lean-verify exit 0 sorry-free, axioms clean. Part (iii) is faithfully captured: det G_D=0 for all q, v=(-q^3,q^2,q^2,-q,-q,1) nonzero, ker G = span{v} (radical one-dimensional), Gx=c solvable iff c.v=0 (nonzero radical component admits no supply), supplies unique modulo v; non-degeneracy on the quotient follows from rank 5. Minimal-norm is not separately stated (uniqueness mod radical is). Parts (i) (Schur/Wedderburn decomposition Phi = sum d_lambda Phi_lambda) and (ii) (channel sum for S(gamma1,gamma2)) are not formalised, so the Lean covers one of three claims. Further, (i) as written looks false: with Phi_lambda = e_lambda Phi e_lambda and central idempotents summing to 1, Phi=1 gives sum d_lambda e_lambda != 1 unless every d_lambda=1; the d_lambda weight belongs in the trace (ii), not in Phi. Notation drift: md basis lists gamma, L+, L-, e- where Lean/proof use 1, s0s1, s1s0, s0s1s0. Base ring is R (gramMatrixD over R); the algebra is field-generic.",
+        "notes": "Statement change (owner): restate (i) as Phi = sum_lambda e_lambda Phi e_lambda (Phi in the commutant / centraliser) with tr = sum d_lambda tr_lambda, or move (i)-(ii) to a remark/conjecture with tracking beans; fix the basis labels in (iii). No statement change: formalise (ii) once (i) is corrected (Markov trace as d_lambda-weighted sum of characters on semisimple H_3(q))."
+      },
+      {
+        "field_hash": {
+          "md": "2ebfed33bae4",
+          "ts": "012a3ffb001f",
+          "lean": "0751df2546a8",
+          "lean_statement": "586e9175183b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.269Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "knot-operator-selection.lean:129 knot_operator_selection_iii (q : R): det G = 0, v != 0, ker G = span{v}, Gx = c solvable iff c.v = 0, supplies unique mod v, for G = gramMatrixD (GramMatrixH3Symbolic.lean:636, the z = q^3/(q^2+1) Gram entries) and v = gramRadicalD (:658) = (-q^3,q^2,q^2,-q,-q,1). Narrowed statement items 1-4 match one for one; former (i)/(ii) moved to rem:knot-operator-selection-multichannel with the d_lambda weighting corrected (Phi = sum Phi_lambda, d_lambda enters through the trace). Proof .md explains the sign-block kernel and the 5x5 minor rank argument the Lean uses. Caveat: the Gram entries are explicit in Lean, not derived from tr_M there. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "b6f2f8dd19d6",
+          "ts": "c695840bc9e0",
+          "lean": "0751df2546a8",
+          "lean_statement": "586e9175183b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:14.133Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the run-in label \"Proposition (knot operator selection: the demand–supply pairing).\" is removed from the .md and \"(the demand–supply pairing)\" moves into the .ts title. Statement unchanged.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "warn",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Uses words like 'obviously' or 'trivial' which might mask false claims. author resolution needed.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        },
+        "evidence": "Uses words like 'obviously' or 'trivial' which might mask false claims. author resolution needed."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "40c06d000a84",
+          "ts": "aeffdffadc52",
+          "lean": "a4201c782f7c"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "40c06d000a84",
+          "ts": "aeffdffadc52",
+          "lean": "a4201c782f7c"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2c0b74493e3a",
+          "ts": "f7921f92335e",
+          "lean": "5779dfb3cb38",
+          "lean_statement": "380c8cb27bf8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:20.057Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "The referenced knot_operator_selection is a Prop-valued def with no proof (and refutable at free data per not_knot_operator_selection_of_free_data); the lean.ref's namespace QOU.MassTheory does not match the declaration's QOU.Archimedean, so the ref does not resolve. Nothing is proved by the referenced declaration."
+      },
+      {
+        "field_hash": {
+          "md": "2c0b74493e3a",
+          "ts": "fdbd5e0827e1",
+          "lean": "0751df2546a8",
+          "lean_statement": "586e9175183b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:19.225Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "evidence": "lean.ref now names a theorem, knot_operator_selection_iii (knot-operator-selection.lean:129), not the old Prop-valued def; it is proved sorry-free (lean-verify exit 0, #print axioms propext/Classical.choice/Quot.sound) from gramMatrixD_det_eq_zero, gramMatrixD_ker_eq_span, gramMatrixD_supply_iff, gramMatrixD_supply_unique and a direct nonvanishing check of gramRadicalD. Substantive for part (iii); parts (i),(ii) are tracked under proof-narrative-lean-equiv."
+      },
+      {
+        "field_hash": {
+          "md": "2ebfed33bae4",
+          "ts": "012a3ffb001f",
+          "lean": "0751df2546a8",
+          "lean_statement": "586e9175183b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.289Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "The 2026-12-07 fail (lean.ref was a Prop-valued def in the wrong namespace) no longer applies: lean.ref is now the theorem QOU.Archimedean.KnotOperatorSelection.knot_operator_selection_iii (knot-operator-selection.lean:129), which resolves and proves items 1-4; the proof .md argues them."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "warn",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        },
+        "evidence": "Block is quite long, consider breaking it up for clarity."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:01:53.000Z",
+        "reviewed_sha": "80270c9883c30a9ad2652450346322b710583003",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:36.717Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:36.757Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:36.796Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:36.837Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:36.879Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:36.921Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:36.963Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:37.005Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:37.046Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Full read of the 4-clause proposition (spectral decomposition, multi-channel pairing, Frobenius demand/supply, minimum-action selection). Prose is statement-register throughout; no negation-contrast, pivot, aphorism, meta-commentary or warmth construction. The one spaced-dash-looking token is the compound 'demand--supply' (en dash), not a load-bearing dash. dim H_3(q)=6 matches the stated 6-element NF basis and the 6x6 Gram.",
+        "notes": "no trap of this class; full-context read"
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "eb5e89ead628",
+          "ts": "aeffdffadc52"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:l00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T04:01:37.087Z",
+        "reviewed_sha": "84ee58551435cec8e279691068a69ef40e887be9",
+        "evidence": "Clause headings are noun phrases ('Spectral decomposition of the mediating endomorphism') but each is followed by full finite-verb sentences; nothing stalls aloud.",
+        "notes": "pass. TWO SEPARATE MATH FINDINGS, not fixed inline (math-adjacent, structural). (1) SYMBOL COLLISION on tau: the opening sentence writes the QOU triple as (C, A, tau) — tau is the fibre functor per the notation register — and in the very next sentence uses tau(r_i,s_i) for the embeddable torus knots, then tau_lambda and beta(tau_lambda) in (ii) and (iv). Two meanings of tau one sentence apart. Proposed: rename the knot family to K(r_i,s_i) / K_lambda, or use the corpus's T_{r,s}. (2) The clause-(i) identity Phi = sum_lambda d_lambda(q) Phi_lambda is false as written given the block's own definition Phi_lambda = e_lambda Phi e_lambda: the e_lambda are the central idempotents of the Wedderburn decomposition, so sum_lambda e_lambda = 1 and Phi = sum_lambda Phi_lambda with NO d_lambda weight. The quantum dimension belongs in the trace of clause (ii) (Markov trace = sum_lambda w_lambda chi_lambda), not in the operator decomposition."
+      }
+    ]
+  }
+}
