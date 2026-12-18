@@ -3291,7 +3291,7 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSConj
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSNormSqEqMulIm
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSOfRealRe
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSSubMul
-import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.InClass.subMul
+import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.InClassSubMul
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.MixedIdentityS
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.OmegaSCompOfEventuallyEq
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.OmegaSEqZero
