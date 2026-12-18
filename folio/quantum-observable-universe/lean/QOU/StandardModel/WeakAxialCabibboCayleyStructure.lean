@@ -25,6 +25,11 @@ no axiom and no instance. No measured value enters any statement.
    `*`-ring where `x x* = 0 → x = 0` this is `V_ub = 0`, and orthogonality of rows 1 and 2 then
    makes the Jarlskog quartet `V₁₁ V₂₂ V₁₂* V₂₁*` self-adjoint (`J_CP = 0`). The class does not
    force `V_cb = 0` (explicit witness over `ℤ`).
+5. **Selection-rule test.** The nucleon's own data select weight `1/2`, not `tr f₂`.
+6. **The Markov property forces the state (observability, `n = 2`).** On `TL₃(δ)`, `δ` a unit,
+   every trace is a block combination `a χ₍₃₎ + b χ₍₂,₁₎`; the normalised Markov one is unique
+   (the Jones trace) and gives `[2]² tr f₂ = [3]`. The nucleon block state is Markov iff
+   `q⁴ + 1 = 0`, and the current-inserted loop state iff `2 = 0`.
 -/
 
 set_option autoImplicit false
@@ -279,5 +284,200 @@ theorem nucleon_block_jw2_trace_half (δ : R) :
   simp [stdU1]; ring
 
 end SelectionRule
+
+
+/-! ## Section 6: The Markov property forces the state; the nucleon block and the current loop fail it
+
+Owner ruling 2026-12-18 (observability, fibre rank `n = 2`). Under `n = 2` the three-strand Hecke
+algebra acts through `TL₃(δ)`, `δ = [2]_q`: the `(1,1,1)` block dies and the Ocneanu parameter is
+fixed (`z [2]_q = q²`). That half is already proved on main, in
+`QOU.BraidsAndKnots.twoDimFibre_pins_h3_weights` (`BraidKnotOctonion/FibreDimensionForcesTL.lean`) and
+`QOU.BraidsAndKnots.markovWeights_eq_jones_of_threeRow_eq_zero`
+(`HeckeTemperleyLieb/MarkovTraceTLUniqueness.lean`). This section works on `TL₃` itself, over any
+commutative ring with `δ` a unit, and separates three questions.
+
+* `tl3_trace_eq_blocks`: every trace on `TL₃` is `a χ₍₃₎ + b χ₍₂,₁₎`. Normalised traces form a
+  one-parameter family; the trace property alone does not fix the state.
+* `tl3_markov_trace_unique`: a normalised trace with the Markov property `δ t(U₂) = t(1)` (the
+  closure property of the categorical trace `τ`, whose values lie in the vacuum ring) is the Jones
+  trace, and then `[2]² tr(f₂) = [3]` (`tl3_markov_jw2`). So among `τ`-compatible states the
+  depletion weight is forced.
+* `nucleonBlock_markov_iff`: the nucleon's `(2,1)` block character is a trace, and it is Markov iff
+  `δ² = 2`; with `δ = [2]_q` that is `q⁴ + 1 = 0` (`nucleonBlock_markov_iff_q`). So the nucleon
+  block state is not `τ`-compatible at any `q` with `q⁴ + 1 ≠ 0`.
+* `currentLoop_not_markov`: the current-inserted loop of `WeakCurrentInsertedTrace.lean`, as a state
+  on `TL₃`, has block weights `([2]², 1)` (probe `observability_markov_probe.py`, exact); it is a
+  trace but is Markov iff `2 = 0`, and its value on `f₂` is `([2]² + 1)/([2]² + 2)` (`5/6` at
+  `q = 1`), not `tr f₂`.
+
+What is not forced: that the axial matrix element is read in a `τ`-compatible state at all. That
+is the one premise left after observability. -/
+
+section MarkovState
+
+/-- The five basis words of `TL₃`: `1, U₁, U₂, U₁U₂, U₂U₁`. -/
+inductive TL3Word
+  | one | u1 | u2 | u12 | u21
+  deriving DecidableEq
+
+open TL3Word
+
+/-- Product of two basis words, `w w' = δ^k w''`, returned as `(k, w'')` (`k ∈ {0, 1}`). -/
+def tl3Mul : TL3Word → TL3Word → ℕ × TL3Word
+  | one, w => (0, w)
+  | w, one => (0, w)
+  | u1, u1 => (1, u1)   | u1, u2 => (0, u12)  | u1, u12 => (1, u12) | u1, u21 => (0, u1)
+  | u2, u1 => (0, u21)  | u2, u2 => (1, u2)   | u2, u12 => (0, u2)  | u2, u21 => (1, u21)
+  | u12, u1 => (0, u1)  | u12, u2 => (1, u12) | u12, u12 => (0, u12) | u12, u21 => (1, u1)
+  | u21, u1 => (1, u21) | u21, u2 => (0, u2)  | u21, u12 => (1, u2) | u21, u21 => (0, u21)
+
+variable {R : Type*} [CommRing R]
+
+/-- The nucleon block (standard module `W₃,₁`, cup basis of §5) as a representation of the words. -/
+def stdWord (δ : R) : TL3Word → Fin 2 → Fin 2 → R
+  | one => fun i j => if i = j then 1 else 0
+  | u1 => stdU1 δ
+  | u2 => stdU2 δ
+  | u12 => mul2 (stdU1 δ) (stdU2 δ)
+  | u21 => mul2 (stdU2 δ) (stdU1 δ)
+
+/-- **The multiplication table is `TL₃`'s.** It is realised on the nucleon block: for all words,
+`ρ(w) ρ(w') = δ^k ρ(w'')`. (With the trivial block, where `U_i = 0`, the two blocks are the whole
+semisimple `TL₃` at generic `δ`; the table is also checked on `(ℂ²)^{⊗3}` by the probe.) -/
+theorem tl3Mul_std (δ : R) (a b : TL3Word) :
+    mul2 (stdWord δ a) (stdWord δ b) =
+      fun i j => δ ^ (tl3Mul a b).1 * stdWord δ (tl3Mul a b).2 i j := by
+  cases a <;> cases b <;> funext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [tl3Mul, stdWord, mul2, stdU1, stdU2]
+
+/-- A linear functional on `TL₃`, given by its values on the basis words, is a **trace** iff
+`t(w w') = t(w' w)` for all basis words (bilinearity reduces the trace property to the basis). -/
+def IsTL3Trace (δ : R) (t : TL3Word → R) : Prop :=
+  ∀ a b : TL3Word, δ ^ (tl3Mul a b).1 * t (tl3Mul a b).2 = δ ^ (tl3Mul b a).1 * t (tl3Mul b a).2
+
+/-- The character of the trivial (`(3)`, spin `3/2`) block: `U_i ↦ 0`. -/
+def chi3 : TL3Word → R
+  | one => 1 | _ => 0
+
+/-- The character of the nucleon `(2,1)` block: `(2, δ, δ, 1, 1)` (traces of `stdWord`). -/
+def chi21 (δ : R) : TL3Word → R
+  | one => 2 | u1 => δ | u2 => δ | u12 => 1 | u21 => 1
+
+theorem chi21_eq_trace (δ : R) (w : TL3Word) :
+    chi21 δ w = stdWord δ w 0 0 + stdWord δ w 1 1 := by
+  cases w <;> simp [chi21, stdWord, mul2, stdU1, stdU2]; norm_num
+
+theorem chi3_isTrace (δ : R) : IsTL3Trace δ (chi3 : TL3Word → R) := by
+  intro a b; cases a <;> cases b <;> simp [tl3Mul, chi3]
+
+theorem chi21_isTrace (δ : R) : IsTL3Trace δ (chi21 δ) := by
+  intro a b; cases a <;> cases b <;> simp [tl3Mul, chi21]
+
+/-- **Every trace is a block combination** (`δ` a unit): `t = (t 1 − 2 t(U₁U₂)) χ₍₃₎ + t(U₁U₂) χ₍₂,₁₎`.
+So the traces form a two-dimensional space, and the normalised ones a one-parameter family. -/
+theorem tl3_trace_eq_blocks (δ δi : R) (hδ : δ * δi = 1) (t : TL3Word → R)
+    (ht : IsTL3Trace δ t) (w : TL3Word) :
+    t w = (t one - 2 * t u12) * chi3 w + t u12 * chi21 δ w := by
+  have h1 := ht u12 u21   -- δ t(U₁) = δ t(U₂)
+  have h2 := ht u1 u2     -- t(U₁U₂) = t(U₂U₁)
+  have h3 := ht u1 u12    -- δ t(U₁U₂) = t(U₁)
+  simp only [tl3Mul, pow_one, pow_zero, one_mul] at h1 h2 h3
+  have h12 : t u1 = t u2 := by linear_combination δi * h1 + (t u2 - t u1) * hδ
+  cases w <;> simp only [chi3, chi21] <;>
+    first
+    | ring1
+    | linear_combination -h3
+    | linear_combination -h3 - h12
+    | linear_combination -h2
+
+/-- The Jones (Markov) trace on `TL₃`: `t(U_i) = δ⁻¹`, `t(U₁U₂) = t(U₂U₁) = δ⁻²`. -/
+def jonesTL3 (δi : R) : TL3Word → R
+  | one => 1 | u1 => δi | u2 => δi | u12 => δi ^ 2 | u21 => δi ^ 2
+
+theorem jonesTL3_isTrace (δ δi : R) (hδ : δ * δi = 1) : IsTL3Trace δ (jonesTL3 δi) := by
+  intro a b; cases a <;> cases b <;> simp [tl3Mul, jonesTL3] <;>
+    first
+    | ring1
+    | linear_combination δi * hδ
+    | linear_combination -δi * hδ
+
+/-- **Uniqueness of the Markov state on `TL₃`.** A trace with `t(1) = 1` and the Markov property
+`δ t(U₂) = t(1)` (the only independent instance of `t(x U₂) = δ⁻¹ t(x)`, `x ∈ TL₂`; the instance
+`x = U₁` follows from the trace property, `tl3_trace_eq_blocks`) is the Jones trace. -/
+theorem tl3_markov_trace_unique (δ δi : R) (hδ : δ * δi = 1) (t : TL3Word → R)
+    (ht : IsTL3Trace δ t) (hn : t one = 1) (hM : δ * t u2 = t one) :
+    t = jonesTL3 δi := by
+  have hb := tl3_trace_eq_blocks δ δi hδ t ht
+  have hu2 := hb u2
+  simp [chi3, chi21] at hu2
+  -- `t(U₂) = δ t(U₁U₂)` and `δ t(U₂) = 1` give `δ² t(U₁U₂) = 1`
+  have hc : t u12 = δi ^ 2 := by
+    have : δ ^ 2 * t u12 = 1 := by rw [← hn, ← hM, hu2]; ring
+    linear_combination δi ^ 2 * this - (t u12 * (δ * δi + 1)) * hδ
+  funext w
+  have hw := hb w
+  cases w <;> simp [chi3, chi21, jonesTL3, hc, hn] at hw ⊢ <;> rw [hw] <;>
+    linear_combination δi * hδ
+
+/-- **The depletion weight under the Markov state**: for the Markov state, the `δ`-scaled
+Jones–Wenzl projector `δ f₂ = δ·1 − U₁` has `δ² · δ t(f₂) = δ (δ² − 1)`, i.e. `[2]² tr f₂ = [3]`. -/
+theorem tl3_markov_jw2 (δ δi : R) (hδ : δ * δi = 1) (t : TL3Word → R)
+    (ht : IsTL3Trace δ t) (hn : t one = 1) (hM : δ * t u2 = t one) :
+    δ ^ 2 * (δ * t one - t u1) = δ * (δ ^ 2 - 1) := by
+  rw [tl3_markov_trace_unique δ δi hδ t ht hn hM]
+  simp [jonesTL3]; linear_combination -δ * hδ
+
+/-- With `δ = [2]_q` for a unit `q`: `[2]_q² · ([2]_q t(1) − t(U₁)) = [2]_q · [3]_q`. -/
+theorem tl3_markov_jw2_q (q : Rˣ) (δi : R) (hδ : qTwoUnit q * δi = 1) (t : TL3Word → R)
+    (ht : IsTL3Trace (qTwoUnit q) t) (hn : t one = 1) (hM : qTwoUnit q * t u2 = t one) :
+    (qTwoUnit q) ^ 2 * (qTwoUnit q * t one - t u1) = qTwoUnit q * qThreeUnit q := by
+  rw [tl3_markov_jw2 _ δi hδ t ht hn hM, qTwoUnit_sq_sub_one]
+
+/-- **The nucleon block state is Markov iff `δ² = 2`.** -/
+theorem nucleonBlock_markov_iff (δ : R) : δ * chi21 δ u2 = chi21 δ one ↔ δ ^ 2 = 2 := by
+  simp [chi21]; constructor <;> intro h <;> linear_combination h
+
+/-- With `δ = [2]_q`, `q` a unit: the nucleon block state is Markov iff `q⁴ + 1 = 0`. -/
+theorem nucleonBlock_markov_iff_q (q : Rˣ) :
+    qTwoUnit q * chi21 (qTwoUnit q) u2 = chi21 (qTwoUnit q) one ↔ (q : R) ^ 4 + 1 = 0 := by
+  rw [nucleonBlock_markov_iff]
+  have hq : (q : R) * ↑q⁻¹ = 1 := Units.mul_inv q
+  -- `[2]² − 2 = q² + q⁻²` and `q² (q² + q⁻²) = q⁴ + 1`
+  have key : (q : R) ^ 2 * ((qTwoUnit q) ^ 2 - 2) = (q : R) ^ 4 + 1 := by
+    unfold qTwoUnit
+    linear_combination (2 * (q : R) ^ 2 + (q : R) * ↑q⁻¹ + 1) * hq
+  constructor <;> intro h
+  · rw [← key, h]; ring
+  · have h2 : (↑q⁻¹ : R) ^ 2 * (q : R) ^ 2 = 1 := by
+      linear_combination ((q : R) * ↑q⁻¹ + 1) * hq
+    have : (q : R) ^ 2 * ((qTwoUnit q) ^ 2 - 2) = 0 := by rw [key, h]
+    linear_combination (↑q⁻¹ : R) ^ 2 * this - ((qTwoUnit q) ^ 2 - 2) * h2
+
+/-- The current-inserted loop of `WeakCurrentInsertedTrace.lean` as a functional on `TL₃`
+(block weights `[2]²` on `χ₍₃₎`, `1` on `χ₍₂,₁₎`; these are the loop eigenvalues `J_w`, `J_perp`). -/
+def currentLoopState (δ : R) (w : TL3Word) : R := δ ^ 2 * chi3 w + chi21 δ w
+
+theorem currentLoopState_isTrace (δ : R) : IsTL3Trace δ (currentLoopState δ) := by
+  intro a b
+  have h3 := chi3_isTrace (R := R) δ a b
+  have h21 := chi21_isTrace δ a b
+  simp only [currentLoopState]
+  linear_combination δ ^ 2 * h3 + h21
+
+/-- **The current loop is not the Markov state**: it satisfies the Markov property iff `2 = 0`. -/
+theorem currentLoop_not_markov (δ : R) :
+    δ * currentLoopState δ u2 = currentLoopState δ one ↔ (2 : R) = 0 := by
+  simp [currentLoopState, chi3, chi21]; constructor <;> intro h <;> linear_combination -h
+
+/-- **Its value on `f₂`**: with `S = φ_J(1) = δ² + 2`, `δ φ_J(f₂) · … ` cleared:
+`δ · (δ φ_J(1) − φ_J(U₁)) = δ (δ² + 1)` and `φ_J(1) = δ² + 2`, so `φ_J(f₂)/φ_J(1) = (δ² + 1)/(δ² + 2)`
+(`5/6` at `δ = 2`), against the Markov value `(δ² − 1)/δ²` (`3/4`). -/
+theorem currentLoop_jw2 (δ : R) :
+    δ * currentLoopState δ one - currentLoopState δ u1 = δ * (δ ^ 2 + 1) ∧
+      currentLoopState δ one = δ ^ 2 + 2 := by
+  refine ⟨?_, ?_⟩ <;> simp [currentLoopState, chi3, chi21]
+  ring1
+
+end MarkovState
 
 end QOU.StandardModel.WeakAxialCabibboCayleyStructure

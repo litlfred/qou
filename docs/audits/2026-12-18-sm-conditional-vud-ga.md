@@ -249,3 +249,60 @@ Lean, in `WeakAxialCabibboCayleyStructure.lean` §5, with no sorry and axioms pr
 **Tier:** R1, R2 and R3 are standard (true for any SU(6) nucleon or any TL₃). R4 is a restatement. The negative is framework-level: within the structures named in the owner's card (Hecke/TL idempotents, the braid word, spin-flavour slots, the Markov trace on the relevant block), the corpus's data cannot select tr f₂. Its only support is the numerical match of 3/4 with the Brodsky–Schlumpf light-front reduction. That match comes from a different mechanism, a relativistic Melosh rotation at a fitted radius.
 
 **What would still count as a selection rule** (not found here): a reason the axial current probes the tracial state rather than the nucleon state. For example, a theorem that the weak vertex inserts the trace over the free spectator pair, as the current-inserted loop of `WeakCurrentInsertedTrace.lean` (T4) suggests. T4 reads [2]² and [3] off the loop on the χ_(3) line, but it does not explain why the loop and not the nucleon block is the right state. This is the one open lead. A reasonable next attack is to prove or refute "the current-inserted loop equals the tracial state on the spectator pair".
+
+### Step 6: does observability (fibre rank n = 2) force the tracial state? Answer: yes among τ-compatible states; the use of such a state is the one premise left
+
+Owner ruling 2026-12-18 18:47Z: a sixth axiom, observability (the vacuum ring R⟨τ(V)⟩/(τ(coev)) is
+Noetherian, equivalently fibre rank n = 2). Preregistration:
+`computations/probes/vud_ga_cabibbo_cayley/PREREGISTRATION-observability-markov.md` (commit
+`c5c7e4dd97`, made before any computation). Probe: `observability_markov_probe.py`, results in
+`observability_markov_result.json` (exact over ℚ(q)). No measured value is used; nothing is chosen by closeness to data.
+
+**Literature (in the corpus already).** Jones (1983, 1987): the Markov trace on TL_n is unique once δ is fixed. The H₃ half
+is proved on main: n = 2 fixes the Ocneanu parameter, z[2]_q = q², and kills the (1,1,1) block
+(`QOU.BraidsAndKnots.twoDimFibre_pins_h3_weights`, `BraidKnotOctonion/FibreDimensionForcesTL.lean`;
+`markovWeights_eq_jones_of_threeRow_eq_zero`, `HeckeTemperleyLieb/MarkovTraceTLUniqueness.lean`). Without
+n = 2, "the Markov state" is the one-parameter Ocneanu family and tr of the q-symmetriser depends on z.
+That part of the question is closed by the corpus. This step answers the TL₃ part, and the nucleon-state and loop questions.
+
+| Claim (preregistered) | Result | Lean (§6 of `WeakAxialCabibboCayleyStructure.lean`) |
+|---|---|---|
+| M2: traces on TL₃ | every trace is a χ₍₃₎ + b χ₍₂,₁₎; normalised traces are a one-parameter family | `tl3_trace_eq_blocks`, `chi3_isTrace`, `chi21_isTrace` |
+| M1: normalised + Markov ⇒ unique | yes: the Jones trace, t(U_i) = δ⁻¹, t(U₁U₂) = t(U₂U₁) = δ⁻² | `tl3_markov_trace_unique`, `jonesTL3_isTrace` |
+| M1: depletion weight | [2]² tr f₂ = [3] | `tl3_markov_jw2`, `tl3_markov_jw2_q` |
+| M3: nucleon block state χ₍₂,₁₎/2 | a trace; Markov ⇔ δ² = 2 ⇔ q⁴ + 1 = 0 | `nucleonBlock_markov_iff`, `nucleonBlock_markov_iff_q` |
+| L1: current-inserted loop φ_J on W_p | a trace with block weights ([2]², 1); Markov ⇔ 2 = 0; φ_J(f₂) = ([2]²+1)/([2]²+2) on either pair (5/6 at q = 1) | `currentLoopState_isTrace`, `currentLoop_not_markov`, `currentLoop_jw2` |
+| L1 (full V^⊗3 version) | φ(f₂) = (q⁸+2q⁶+5q⁴+2q²+1)/(q⁸+2q⁶+6q⁴+2q²+1) (11/12 at q = 1); not Markov | probe only |
+| L2 control: loop on one strand only | [3]/[2]², since it factorises into the quantum trace on the pair | probe only |
+
+The multiplication table of the five TL₃ words is checked on the nucleon block (`tl3Mul_std`) and on
+(ℂ²)^{⊗3} (probe). Axioms: propext, Classical.choice, Quot.sound; no sorry; no new axiom. The new
+section uses no `Matrix`, `Module.` or `LinearMap`.
+
+**Verdict (by the preregistered rule): POSITIVE, with one premise named.** Under observability:
+(i) the three-strand algebra is TL₃ and the H₃ Markov ambiguity is gone (corpus); (ii) the trace
+property alone still leaves a one-parameter family of states, and the nucleon block state is one of
+them; (iii) the Markov property, which is the closure property of the categorical trace τ
+(closing the last strand of x·U₂ gives x on two strands, by the zig-zag identity), picks exactly one
+normalised state, the Jones trace, and that state gives tr f₂ = [3]/[2]². The nucleon block state
+fails the Markov property at every q with q⁴ + 1 ≠ 0. So "the choice of tracial state" in step 5
+is forced, provided the axial matrix element is read in a τ-compatible state. That proviso is **not**
+forced by observability: the block state is an equally good trace with values in the vacuum ring
+(once 2 is inverted). The premise left is a single one, stated without any weight: *the bare axial
+coupling is 5/3 times the normalised closure trace τ/δ³ of the two-strand Jones–Wenzl projector.*
+
+**The open lead is refuted.** The current-inserted loop of `WeakCurrentInsertedTrace.lean` (T4) is a
+trace on TL₃ but not the Markov state. Its weight ratio [2]² : 1 differs from the Markov ratio
+([2]² − 2) : 1 even at q = 1 (4 : 1 against 2 : 1). Its value on f₂ is 5/6 classically, not 3/4.
+T4's link to g_A is through the number [2]² (its eigenvalue on χ₍₃₎ equals δ² = 1/tr(e₁), the Jones
+index), not through the state. A loop inserted on one strand only does give tr f₂ on the spectator pair (L2), but
+only because it factorises into the quantum trace on two strands. That is the Markov state by construction, not a derivation of it.
+
+**Proposed restatement (for Carl's card; the statement is not changed here).** Replace "the bare
+nucleon axial coupling is the (2,1) reflection-block depletion g_A^(0) = (5/3)[3]_q/[2]_q²" with
+"the bare nucleon axial coupling is five-thirds of the closure-trace weight of the symmetric
+spectator pair, g_A^(0) = (5/3)·τ̂(f₂), τ̂ = τ/δ³ the normalised categorical trace on three strands;
+under observability τ̂ is the unique normalised Markov trace on TL₃, so g_A^(0) = (5/3)[3]_q/[2]_q²."
+The hypothesis then names a state (τ̂) instead of a weight, and the closed form becomes a consequence.
+The current wording ("(2,1) reflection-block depletion") is also misleading after step 5: the (2,1)
+block alone gives weight 1/2.
