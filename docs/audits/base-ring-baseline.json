@@ -2517,8 +2517,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/BringSchwingerNormalizationDerivation.lean": {
-   "field-class": 3,
-   "field-tactic": 8
+   "field-class": 3
   },
   "QOU/MassTheory/BrunnianWordN3TwoRow.lean": {
    "field-class": 1,
@@ -2609,8 +2608,7 @@
    "field-tactic": 3
   },
   "QOU/MassTheory/EmFermionLoopFourTopology.lean": {
-   "field-class": 5,
-   "field-tactic": 5
+   "field-class": 5
   },
   "QOU/MassTheory/FibreMonodromyOrderTwo.lean": {
    "field-class": 1
@@ -2672,8 +2670,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
-   "field-class": 5,
-   "field-tactic": 8
+   "field-class": 5
   },
   "QOU/MassTheory/HeckeSectorRep.lean": {
    "field-class": 1
