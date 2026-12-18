@@ -78,7 +78,8 @@ theorem liftNet_connected : liftNet.Connected := by
   have hsym : Symmetric liftNet.Adj := fun a b h => by
     unfold Network.Adj at *; rwa [liftNet.symm]
   intro x y
-  exact (hto0 _ x rfl).trans (Relation.ReflTransGen.symmetric hsym (hto0 _ y rfl))
+  haveI : Std.Symm liftNet.Adj := ⟨fun _ _ h => hsym h⟩
+  exact (hto0 _ x rfl).trans (Std.Symm.symm _ _ (hto0 _ y rfl))
 
 /-- The triangles as a finset. -/
 def triF : Finset (Fin 24 × Fin 24 × Fin 24) := triFL.toFinset

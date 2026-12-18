@@ -352,7 +352,7 @@ theorem commute_of_sq_eq_pm_cube {rt2 : K} (hrt2 : rt2 ^ 2 = 2)
   by_cases hs : ∃ μ : K, A ^ 2 = μ • (1 : Matrix (Fin 2) (Fin 2) K)
   · obtain ⟨μ, hμ⟩ := hs
     have hB3 : B ^ 3 = (ε * μ) • (1 : Matrix (Fin 2) (Fin 2) K) := by
-      rw [MulAction.mul_smul, ← hμ, hε, smul_smul, hεε, one_smul]
+      rw [SemigroupAction.mul_smul, ← hμ, hε, smul_smul, hεε, one_smul]
     obtain ⟨ν, rfl⟩ := scalar_of_cube_scalar B dB (trace_sq_ne_one hrt2 hB dB) _ hB3
     rw [Matrix.mul_smul, Matrix.smul_mul, mul_one, one_mul]
   · push_neg at hs

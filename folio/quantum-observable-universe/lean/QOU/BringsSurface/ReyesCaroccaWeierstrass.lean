@@ -162,7 +162,7 @@ theorem card_weierstrass_of_simple (X : CompactRiemannSurface) (hg : 2 ≤ T.gen
     (T.weierstrass_finite X).toFinset.card = (T.genus X - 1) * T.genus X * (T.genus X + 1) := by
   rw [← T.total_weight X hg, Finset.card_eq_sum_ones]
   refine Finset.sum_congr rfl fun P hP => ?_
-  have hW : T.IsWeierstrass X P := by simpa using hP
+  have hW : T.IsWeierstrass X P := (T.weierstrass_finite X).mem_toFinset.1 hP
   exact (hs P hW).symm
 
 /-- For Bring's curve (genus 4) with simple Weierstrass points: exactly 60 of them. -/

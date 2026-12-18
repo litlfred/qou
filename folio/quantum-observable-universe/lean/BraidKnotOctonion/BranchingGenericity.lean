@@ -184,7 +184,7 @@ theorem sum_schurPrincipal_addCellOrSelf (Q : F) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1)
   · rwa [Finset.card_range] at hkey
   · intro a hi
     rw [Finset.mem_range] at hi
-    dsimp only
+    try dsimp only
     by_cases hadd : IsAddableCell μ (a, μ.rowLen a)
     · rw [if_pos hadd, addCellOrSelf_of hadd]
       have hrν : (addCell μ (a, μ.rowLen a) hadd).colLen 0 ≤ r :=

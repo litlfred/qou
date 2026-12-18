@@ -136,7 +136,7 @@ universe v u
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
 
 /-- The loop `∪ ≫ ∩` of a cup `𝟙 ⟶ X ⊗ Y` and a cap `X ⊗ Y ⟶ 𝟙`, as a scalar of the vacuum ring. -/
-def loopScalar {X Y : C} (cup : 𝟙_ C ⟶ X ⊗ Y) (cap : X ⊗ Y ⟶ 𝟙_ C) : End (𝟙_ C) := cup ≫ cap
+def loopScalar {X Y : C} (cup : 𝟙_ C ⟶ X ⊗ Y) (cap : X ⊗ Y ⟶ 𝟙_ C) : End (𝟙_ C) := End.of (cup ≫ cap)
 
 /-- **The rule's factor in the vacuum ring of a category.** For any cup `∪ : 𝟙 ⟶ X ⊗ Y` and cap
 `∩ : X ⊗ Y ⟶ 𝟙`, if the scalar `q ∈ End (𝟙_ C)` is a unit root of `t² + (∪ ≫ ∩) t + 1`, then

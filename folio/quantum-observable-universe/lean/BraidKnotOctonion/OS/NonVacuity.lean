@@ -38,11 +38,18 @@ variable {R : Type*} [CommRing R]
 variable {𝒞 : Type u} [Category.{v} 𝒞] [Preadditive 𝒞] [Linear R 𝒞]
   [MonoidalCategory 𝒞] [MonoidalPreadditive 𝒞] [MonoidalLinear R 𝒞]
 
+omit [Preadditive 𝒞] [Linear R 𝒞] [MonoidalPreadditive 𝒞] [MonoidalLinear R 𝒞] in
+/-- The unit pairing's coevaluation (an `rfl` lemma: `simp` no longer unfolds instances). -/
+private lemma coev_unit : ExactPairing.coevaluation (𝟙_ 𝒞) (𝟙_ 𝒞) = (ρ_ (𝟙_ 𝒞)).inv := rfl
+
+omit [Preadditive 𝒞] [Linear R 𝒞] [MonoidalPreadditive 𝒞] [MonoidalLinear R 𝒞] in
+/-- The unit pairing's evaluation. -/
+private lemma ev_unit : ExactPairing.evaluation (𝟙_ 𝒞) (𝟙_ 𝒞) = (ρ_ (𝟙_ 𝒞)).hom := rfl
+
 theorem sideways_scalar (q : R) :
     sideways (E := 𝟙_ 𝒞) (F := 𝟙_ 𝒞) (q • 𝟙 (𝟙_ 𝒞 ⊗ 𝟙_ 𝒞)) = q • 𝟙 _ := by
   simp only [sideways, MonoidalLinear.whiskerLeft_smul, MonoidalLinear.smul_whiskerRight,
-    monoidalComp, Linear.comp_smul, Linear.smul_comp, ExactPairing.coevaluation,
-    ExactPairing.evaluation, exactPairingUnit]
+    monoidalComp, Linear.comp_smul, Linear.smul_comp, coev_unit, ev_unit]
   congr 1
   monoidal
 
@@ -60,7 +67,7 @@ def unitDatum (q qi t : R) (hq : q * qi = 1) :
     rw [show (HeckeCrossing.scalar q qi (𝟙_ 𝒞)).S = q • 𝟙 _ from rfl, sideways_scalar]
     rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul, hq, one_smul]
   dim := by
-    simp [ExactPairing.coevaluation, ExactPairing.evaluation, exactPairingUnit, smul_smul]
+    simp [coev_unit, ev_unit, smul_smul]
 
 /-- **Non-vacuity.** Over a nontrivial ring, for every unit `q` with inverse `qi` and every `t`,
 the identity of the unit object of `OS(z, t)` is nonzero: lifting the unit datum to modules over

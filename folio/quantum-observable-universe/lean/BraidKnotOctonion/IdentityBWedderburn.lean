@@ -15,6 +15,7 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import HeckeTemperleyLieb.RegularRepTrace
 import BraidKnotOctonion.IdentityBCentrality
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Identity (B) for `ℂ[Sₙ]` via Artin–Wedderburn — fully sorry-free
@@ -302,8 +303,7 @@ theorem identityB_via_wedderburn (n : ℕ)
   refine ⟨N, d, ω, ?_, ?_⟩
   · -- ∑ dᵢ² = finrank ℂ[S_n] = n!
     have hfr : Module.finrank ℂ (MonoidAlgebra ℂ (Equiv.Perm (Fin n))) = n.factorial := by
-      show Module.finrank ℂ (Equiv.Perm (Fin n) →₀ ℂ) = n.factorial
-      rw [Module.finrank_finsupp_self, Fintype.card_perm, Fintype.card_fin]
+      rw [(MonoidAlgebra.coeffLinearEquiv (R := ℂ)).finrank_eq, Module.finrank_finsupp_self, Fintype.card_perm, Fintype.card_fin]
     rw [hsumsq, hfr]
   · -- ∑ dᵢ² ωᵢ = trace (mulLeft C₂) = n!·binom(n,2)
     rw [← htrace, trace_centralC2_eq_factorial_mul_choose_two]

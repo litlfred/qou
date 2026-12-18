@@ -2,6 +2,7 @@ import QOU.MassTheory.BridgeAAssembly
 import QOU.MassTheory.BridgeAP1FromAether
 import HeckeTemperleyLieb.MarkovColimitState
 
+
 /-!
 # Bridge A's postulate has an instance on the aether colimit
 
@@ -217,7 +218,9 @@ theorem aether_levelt {u : K} (hu : u * δq q = 1) :
   refine ⟨_, _, hsum, horth, ?_⟩
   show heckeGen (q : K) ↑q⁻¹ 0 = _
   rw [hg]
-  simp [aetherFactorizable]
+  have hs : (aetherFactorizable MT).scalar = 1 := rfl
+  rw [hs]
+  simp
 
 /-- **The aether colimit carries the Hecke presentation, through Bridge A's assembly.** -/
 theorem aether_heckeMonodromy {u : K} (hu : u * δq q = 1) {B : Type*} [Ring B]

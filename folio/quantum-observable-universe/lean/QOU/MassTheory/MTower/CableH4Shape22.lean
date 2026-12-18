@@ -114,7 +114,7 @@ theorem cut22 [BraidedTower T] (OE : OcneanuExpectation T) (n j : ℕ) (q qi : R
     · beta_reduce; rw [M, elt_smul]; exact elt_congr a b c q _ _ lE22_0
     · beta_reduce; rw [M, elt_smul]; exact elt_congr a b c q _ _ lE22_1
   · intro z hz
-    simp only
+    try simp only
     rw [hZsum]
     refine comm_window n (n + 2) _ ?_ z hz
     intro m hm1 hm2

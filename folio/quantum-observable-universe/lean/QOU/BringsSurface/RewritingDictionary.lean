@@ -139,7 +139,7 @@ theorem braid_overlap_defect (τ : A →ₗ[K] K) (s₀ s₁ : A) (h z : K)
     (h1 : τ s₁ = z) (hrel : s₀ * s₀ = h • s₀ + 1)
     (hmark : τ ((s₀ * s₀) * s₁) = z * τ (s₀ * s₀)) :
     τ (s₀ * s₁ * s₀) - τ s₀ * τ s₁ * τ s₀ = z * (1 + h * z - z ^ 2) :=
-  OneLoop.loop_defect τ s₀ s₁ h z hcyc hone h0 h1 hrel hmark
+  OneLoop.loop_defect τ.toAddMonoidHom (fun r x => τ.map_smul r x) s₀ s₁ h z hcyc hone h0 h1 hrel hmark
 
 /-! ## Row 6: a cut between two generator ranges factors the trace -/
 

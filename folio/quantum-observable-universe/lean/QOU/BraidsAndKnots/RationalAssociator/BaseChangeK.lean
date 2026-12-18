@@ -3,6 +3,9 @@ import QOU.BraidsAndKnots.RationalAssociator.Homogeneity
 import QOU.BraidsAndKnots.RationalAssociator.Prop57Link
 import QOU.BraidsAndKnots.RationalAssociator.Friedrichs
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Steps (2)–(4) of gap B1: shifts with coefficients in `K` and the induction step
 

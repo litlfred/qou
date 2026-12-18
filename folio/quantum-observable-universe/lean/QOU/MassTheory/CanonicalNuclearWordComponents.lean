@@ -314,7 +314,8 @@ theorem signedWord_gens (fs : List Flavour) :
     suffices h : ∀ (f : Flavour) (fs : List Flavour) (k : ℕ),
         wordGens k ++ (if k = 0 then [] else [3 * k - 1]) ++
           (signedWord.go f fs k).map Prod.fst = wordGens (k + fs.length + 1) by
-      simpa using h f fs 0
+      have hw : wordGens 0 = [] := rfl
+      simpa [signedWord, hw] using h f fs 0
     intro f fs
     induction fs generalizing f with
     | nil =>
