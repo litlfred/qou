@@ -39,7 +39,7 @@ vector carry zero components and are dropped; the remaining nodes are addable co
 
 Okounkov–Vershik, Selecta Math. 2 (1996) 581–605, prove the same statements over ℂ for the
 symmetric group (spectrum = content vectors, Gelfand–Tsetlin basis). The Hecke case over a field
-with `q` not a root of unity is standard (Isaev–Ogievetsky and others). New here: the statement
+with `q` not a root of unity is standard in the literature. New here: the statement
 over a commutative ring with only `q^{2d} − 1` units, matrix-free, by vector-level induction.
 
 ## Still to do
