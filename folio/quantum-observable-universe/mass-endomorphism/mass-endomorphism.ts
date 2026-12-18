@@ -327,8 +327,6 @@ export default chapter({
         "recomputed-low-isotope-mass-table",
         "recomputed-low-isotope-mass-table-table4-data",
         "recomputed-low-isotope-mass-table-table3-data",
-        "recomputed-low-isotope-mass-table-table2-data",
-        "recomputed-low-isotope-mass-table-table1-data",
         "markov-z-reconciliation",
         "categorical-neutrality-saturated-shells-notation",
         "phi-n-global-section",

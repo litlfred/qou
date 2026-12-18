@@ -8208,7 +8208,7 @@
   "QOUBlocks:Observations.TerminalResolutionProof": {
    "library": "QOUBlocks",
    "module": "Observations.TerminalResolutionProof",
-   "source": "folio/quantum-observable-universe/observations/terminal-resolution-proof.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/terminal-resolution-proof.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
