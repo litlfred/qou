@@ -1140,7 +1140,7 @@
   "QOU/MassTheory/ColouredJonesResidue.lean": {
    "field-class": 1,
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: one [Field K] [CharZero K] binder: the file lives in K((hbar)) = HahnSeries Z K (a field only when K is) on top of QuantumSl2LaurentResidue.HasRes (field-typed, baselined), takes units and zpow of the Laurent series s = e^(hbar/2), inverts elements of nonzero residue, and uses exp K with 2^-1 (char 0)."
+   "reason": "Hand-reviewed 2026-12-11 (restated, base-ring phase 3 Q3b): everything is over a commutative Q-algebra K (ring model rModelOf, HasRes over a ring, Ring.inverse, s = e^(hbar/2) generic) except one [Field F] [CharZero F] section, the knot convolution operator knotOp / expOp-logOp, which consumes KnotConvolutionLog (formalLog / gmExp, stated over a field of characteristic 0). Upstream-bound on that file; drop this entry when KnotConvolutionLog is restated over a Q-algebra."
   },
   "QOU/MassTheory/CyclotomicJets.lean": {
    "field-tactic": 6,

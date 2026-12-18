@@ -43,6 +43,22 @@
         "reviewed_at": "2026-12-11T15:36:56.311Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "weak-kms-passivity-and-neutron-lifetime.lean:73 weak_kms_passivity_and_neutron_lifetime_full: item 1 [2]^2-1 = [3], 4[3]-3[2]^2 = h^2, integer spin-flavour relation, gA0 = (5/3)[3]/[2]^2 and its bar invariance; item 2 cleared Cayley normalisation, Pade inversion, 0<VudSq<=1, unitarity; item 3 passivity sum W_i0(E_i-E_0)>=0, empty open set, Gamma_p = 0; item 4 from NeutronLifetimeWeakBridgeClass (WeakDecayKMSPassivityAndCouplings.lean:362: positivity incl. radCorr_pos, rate law, tau*Gamma=1; conclusions not fields) gives Gamma>0, tau>0 and the cleared identity. Statement now states r>0; numbers moved to rem:weak-kms-neutron-lifetime-comparison, none in proof or Lean. Lean additionally concludes the EW cubic (harmless extra). lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "27b88b2d2df3",
+          "ts": "8354bf97a268",
+          "lean": "30a706a5e71a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:45.105761Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on weak-kms-passivity-and-neutron-lifetime.lean; weak_kms_passivity_and_neutron_lifetime_full axioms [propext, Classical.choice, Quot.sound]. Item 1: [2]^2-1=[3], 4[3]-3[2]^2=h^2, cleared 3<A>([2]^2-1)=5<N>[3], gAZero=(5/3)[3]/[2]^2 and bar-invariance over ordered field K; item 2: cleared normalisation, Padé, 0<Vud^2<=1, unitarity; item 3: IsDoublyStochastic W, Monotone E, Σ W_i0(E_i-E0)>=0, open channels empty, width 0; item 4: NeutronLifetimeWeakBridgeClass fields (p,q,me,mp,f,r,hbar>0, Fermi rate law, tau*Gamma=1) + ElectroweakVevFixedPointClassP (α_v>0, fixed point) = the md's hypotheses; conclusions Γ>0, τ>0, cleared lifetime identity. No measured values in the Lean or proof (evaluation deferred to the comparison remark). Proof explains each step."
       }
     ]
   }
