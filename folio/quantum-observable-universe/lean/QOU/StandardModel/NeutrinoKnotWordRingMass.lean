@@ -206,4 +206,43 @@ theorem reducedMass_torusSix (q qi ui : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) *
   rw [mass_torusSix q qi hq]
   exact reduce_two _ q qi ui 16 hq hu
 
+/-! ## Linking number zero: the energy starts at higher order
+
+Sympy jets (audit): the reduced energy of the Whitehead link is `−36 h² + 96 h³ + …`
+(its mirror `+36 h² + …`), and of the Borromean rings `48 h³ + …`, with `h = log q`.
+So a connected word with every linking number zero has no `h⁰` term (3·lk = 0) and no
+`h¹` term: its energy is second order or higher. These are the exact reduced masses.
+-/
+
+theorem reduce_three (P q qi ui : R) (j : ℕ) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    (q ^ 2 + 1) * P * qi ^ (j + 3) * (q * ui) ^ 3 = P * qi ^ j * ui ^ 2 := by
+  linear_combination (P * qi ^ (j + 3) * q ^ 3 * ui ^ 2) * hu +
+    (P * ui ^ 2 * qi ^ j * (q ^ 2 * qi ^ 2 + q * qi + 1)) * hq
+
+/-- Ring mass of σ₁²σ₂⁻¹σ₁σ₂⁻¹ (Whitehead link, linking number 0), unreduced. -/
+theorem mass_whitehead (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 1 (sA q qi * sA q qi * sBi q qi * sA q qi * sBi q qi) = (q ^ 2 + 1) * (q^10 - q^8 + 2*q^6 - q^4 + 2*q^2 - 1) * qi ^ 8 := by
+  simp [massWord, sA, sB, sBi, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  linear_combination (-qi^5*(q^2 + 1)*(q^9*qi^2 + q^8*qi - q^7*qi^2 + q^7 - q^6*qi + 2*q^5*qi^2 - q^5 + 2*q^4*qi - q^3*qi^2 + q^3 + q*qi^4 + q + qi^3)) * hq
+
+/-- Reduced mass of σ₁²σ₂⁻¹σ₁σ₂⁻¹ (Whitehead link, linking number 0). -/
+theorem reducedMass_whitehead (q qi ui : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    reducedMass q qi ui 2 1 (sA q qi * sA q qi * sBi q qi * sA q qi * sBi q qi) = (q^10 - q^8 + 2*q^6 - q^4 + 2*q^2 - 1) * qi ^ 6 * ui := by
+  unfold reducedMass
+  rw [mass_whitehead q qi hq]
+  exact reduce_two _ q qi ui 6 hq hu
+
+/-- Ring mass of (σ₁σ₂⁻¹)³ (Borromean rings, all linking numbers 0), unreduced. -/
+theorem mass_borromean (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 0 (sA q qi * sBi q qi * sA q qi * sBi q qi * sA q qi * sBi q qi) = (q ^ 2 + 1) * (-q^12 + 3*q^10 - 2*q^8 + 4*q^6 - 2*q^4 + 3*q^2 - 1) * qi ^ 7 := by
+  simp [massWord, sA, sB, sBi, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  linear_combination (qi^3*(q^2 + 1)*(q*qi + 1)*(q^10*qi^2 - 3*q^8*qi^2 + q^8 + 2*q^6*qi^2 - 3*q^6 - 4*q^4*qi^2 + 2*q^4 + 2*q^2*qi^2 - q^2 - qi^4 - 1)) * hq
+
+/-- Reduced mass of (σ₁σ₂⁻¹)³ (Borromean rings, all linking numbers 0). -/
+theorem reducedMass_borromean (q qi ui : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    reducedMass q qi ui 3 0 (sA q qi * sBi q qi * sA q qi * sBi q qi * sA q qi * sBi q qi) = (-q^12 + 3*q^10 - 2*q^8 + 4*q^6 - 2*q^4 + 3*q^2 - 1) * qi ^ 4 * ui ^ 2 := by
+  unfold reducedMass
+  rw [mass_borromean q qi hq]
+  exact reduce_three _ q qi ui 4 hq hu
+
 end QOU.StandardModel.NeutrinoKnotWordRingMass
