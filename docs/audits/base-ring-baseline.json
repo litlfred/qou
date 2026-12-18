@@ -1531,9 +1531,6 @@
   "MathlibExt/AntiInvolutionPalindrome.lean": {
    "field-class": 1
   },
-  "MathlibExt/BBorWeightTrace.lean": {
-   "field-class": 1
-  },
   "MathlibExt/BalancedQuantumTwist.lean": {
    "field-class": 1
   },
@@ -1611,8 +1608,7 @@
    "field-class": 2
   },
   "MathlibExt/H4VertexEnergy.lean": {
-   "field-class": 2,
-   "field-tactic": 4
+   "field-class": 1
   },
   "MathlibExt/HomogeneousCoordinates.lean": {
    "field-class": 2
