@@ -1,9 +1,6 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.FinCases
 
 /-!
 # The electrical braid family and Ohm's law as a local Yang–Baxter operator
@@ -52,20 +49,27 @@ section Ohm
 
 variable {R : Type*} [CommRing R]
 
-/-- Ohm-law operator `φ(r) = [[r, 1 + r], [1 - r, -r]]` on the coordinates `i, j` of `R³`. -/
-def phi12 (r : R) : Matrix (Fin 3) (Fin 3) R := !![r, 1 + r, 0; 1 - r, -r, 0; 0, 0, 1]
-def phi13 (r : R) : Matrix (Fin 3) (Fin 3) R := !![r, 0, 1 + r; 0, 1, 0; 1 - r, 0, -r]
-def phi23 (r : R) : Matrix (Fin 3) (Fin 3) R := !![1, 0, 0; 0, r, 1 + r; 0, 1 - r, -r]
+/-- Ohm-law operator `φ(r)(x, y) = (r x + (1 + r) y, (1 - r) x - r y)`, acting on the
+coordinates `i, j` of a triple and fixing the third. -/
+def phi12 (r : R) (v : R × R × R) : R × R × R :=
+  (r * v.1 + (1 + r) * v.2.1, (1 - r) * v.1 - r * v.2.1, v.2.2)
+
+def phi13 (r : R) (v : R × R × R) : R × R × R :=
+  (r * v.1 + (1 + r) * v.2.2, v.2.1, (1 - r) * v.1 - r * v.2.2)
+
+def phi23 (r : R) (v : R × R × R) : R × R × R :=
+  (v.1, r * v.2.1 + (1 + r) * v.2.2, (1 - r) * v.2.1 - r * v.2.2)
 
 /-- Gorbounov–Talalaev, Theorem 3.6: the Ohm-law operator solves the local Yang–Baxter
-equation, with `x₂' = x₁ + x₃ - x₁x₂x₃` (a unit) and `x₁' = x₁x₂/x₂'`, `x₃' = x₃x₂/x₂'`. -/
-theorem ohm_local_yang_baxter (x1 x2 x3 Si : R) (hS : (x1 + x3 - x1 * x2 * x3) * Si = 1) :
-    phi12 x1 * phi13 x2 * phi23 x3
-      = phi23 (x3 * x2 * Si) * phi13 (x1 + x3 - x1 * x2 * x3) * phi12 (x1 * x2 * Si) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [phi12, phi13, phi23, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    grind
+equation `φ₁₂(x₁) φ₁₃(x₂) φ₂₃(x₃) = φ₂₃(x₃') φ₁₃(x₂') φ₁₂(x₁')`, with `x₂' = x₁ + x₃ - x₁x₂x₃`
+a unit, `x₁' = x₁x₂/x₂'`, `x₃' = x₃x₂/x₂'`. -/
+theorem ohm_local_yang_baxter (x1 x2 x3 Si : R) (hS : (x1 + x3 - x1 * x2 * x3) * Si = 1)
+    (v : R × R × R) :
+    phi12 x1 (phi13 x2 (phi23 x3 v))
+      = phi23 (x3 * x2 * Si) (phi13 (x1 + x3 - x1 * x2 * x3) (phi12 (x1 * x2 * Si) v)) := by
+  obtain ⟨a, b, c⟩ := v
+  simp only [phi12, phi13, phi23, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> grind
 
 end Ohm
 

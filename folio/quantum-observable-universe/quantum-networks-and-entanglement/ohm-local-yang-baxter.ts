@@ -13,7 +13,7 @@ export default proposition({
       kind: "status",
       date: "2026-12-18",
       body:
-        "Owner upload of arXiv:1905.03522v1 (2026-12-18), Theorem 3.6; owner tap \"Add to PR 15517 + library ingest\". Lean, sorry-free over any commutative ring: `MathlibExt/Electrical/ElectricalBraidFamily.lean` (`ohm_local_yang_baxter`, 3×3 entries closed by `grind`). Planned home: the q-tetrahedra section before non-abelian Stokes (local Yang–Baxter feeds the tetrahedron equation).",
+        "Owner upload of arXiv:1905.03522v1 (2026-12-18), Theorem 3.6; owner tap \"Add to PR 15517 + library ingest\". Lean, sorry-free over any commutative ring: `MathlibExt/Electrical/ElectricalBraidFamily.lean` (`ohm_local_yang_baxter`, the operators as linear maps on triples, three coordinates closed by `grind`). Planned home: the q-tetrahedra section before non-abelian Stokes (local Yang–Baxter feeds the tetrahedron equation).",
     },
   ],
 });
