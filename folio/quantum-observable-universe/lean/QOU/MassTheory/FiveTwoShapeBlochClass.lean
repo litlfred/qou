@@ -121,7 +121,7 @@ theorem two_smul_cls_mem_blochGroup_of_pow {z : F} (S T U : Fˣ) (m n : ℤ)
 
 /-- `Ring.inverse` of `a` is `b` when `a * b = 1`. -/
 theorem inverse_eq_of_mul_eq_one {a b : F} (hab : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b hab
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b hab
   calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [hab, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel _ ha, one_mul]
 
@@ -347,10 +347,10 @@ theorem layered_rows :
 theorem layeredClass_mem_blochGroup_of_gluing : layeredClass ε ∈ BlochGroup F := by
   obtain ⟨hm, h3⟩ := layered_rows h
   refine shapeClass_mem_blochGroup_of_rows
-    (isUnit_of_mul_eq_one _ (-ε) (by linear_combination h))
-    (isUnit_of_mul_eq_one _ (1 - ε ^ 2) (by linear_combination (-ε) * h))
+    (IsUnit.of_mul_eq_one (-ε) (by linear_combination h))
+    (IsUnit.of_mul_eq_one (1 - ε ^ 2) (by linear_combination (-ε) * h))
     (Units.isUnit (epsUnit h))
-    (isUnit_of_mul_eq_one _ (2 + 2 * ε + ε ^ 2) (by linear_combination (-1 : F) * h)) hm h3
+    (IsUnit.of_mul_eq_one (2 + 2 * ε + ε ^ 2) (by linear_combination (-1 : F) * h)) hm h3
 
 end Layered
 

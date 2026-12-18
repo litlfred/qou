@@ -1,4 +1,5 @@
 import CompactQuantumMetrics.OqSU2Coproduct
+import Mathlib.Data.Matrix.Mul
 
 /-!
 # Off-diagonal left-invariant vector fields on `O_q(SU(2))` and their twist

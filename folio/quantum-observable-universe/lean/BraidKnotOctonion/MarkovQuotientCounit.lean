@@ -142,7 +142,7 @@ theorem wtraceOf_not_multiplicative {q qi : K} (hqi : q * qi = 1)
         wtraceOf q qi hqi hq2 (m + 1) (x * y)
           = wtraceOf q qi hqi hq2 (m + 1) x * wtraceOf q qi hqi hq2 (m + 1) y := by
   intro hmul
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i) := by
     intro i hi
     have h := hq2.isUnit (m := ((2 * i : ℕ) : ℤ)) (by omega)

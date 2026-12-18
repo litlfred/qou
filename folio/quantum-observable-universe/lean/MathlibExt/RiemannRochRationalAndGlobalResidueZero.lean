@@ -9,8 +9,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import MathlibExt.CombinatorialMapEuler
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Constructive Riemann–Roch on `ℙ¹(K)`, Algebraic Global Residue-Sum-Zero, and Dart-Map Riemann–Hurwitz
@@ -619,7 +617,7 @@ theorem modByMonic_mul_monic (N : Polynomial K) {D Q : Polynomial K}
   have hsub : ((N * Q) - (N %ₘ D) * Q) %ₘ (D * Q) = 0 := by
     rw [Polynomial.modByMonic_eq_zero_iff_dvd hDQ]
     refine ⟨N /ₘ D, ?_⟩
-    have hdiv := Polynomial.modByMonic_add_div N hD
+    have hdiv := Polynomial.modByMonic_add_div N D
     calc N * Q - (N %ₘ D) * Q
         = (N - N %ₘ D) * Q := by ring
       _ = (D * (N /ₘ D)) * Q := by
@@ -914,7 +912,7 @@ theorem div_X_sub_C_pow_mem_polarSubmodule {S : Finset K} {a : K} (ha : a ∈ S)
         have hlt_nat : R.natDegree < 1 := by exact_mod_cast hlt
         omega
     have hN_eq : N = C (R.coeff 0) + (X - C a) * Q := by
-      have hdiv : N = R + (X - C a) * Q := (Polynomial.modByMonic_add_div N hM).symm
+      have hdiv : N = R + (X - C a) * Q := (Polynomial.modByMonic_add_div N (X - C a)).symm
       rwa [hR_eq] at hdiv
     have hlin_ne : algebraMap (Polynomial K) (RatFunc K) (X - C a) ≠ 0 :=
       (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective _ _)).mpr hM.ne_zero

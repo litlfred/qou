@@ -6,6 +6,7 @@ import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Data.Matrix.Basic
 import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The matrix-coefficient bialgebra: one construction behind the corpus coproducts

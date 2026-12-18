@@ -792,7 +792,7 @@ theorem mem_rad_iff_twoRow_blocks_vanishOf (q qi : R) (hqi : q * qi = 1)
     (∀ b : Hecke R q qi n, wtraceOf q qi hqi hq2 n (x * b) = 0)
       ↔ ∀ lam : TwoRowIdx n,
           seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam.1) x = 0 := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hq21 := hq21_of_genericUnits hq2
   constructor
   · intro h lam

@@ -259,9 +259,6 @@ theorem pc_toNat_le {m : ℕ} (I : Finset (Fin m)) (x : Fin m) :
     pc (toNat I) (x.val + 1) = (I.filter (· ≤ x)).card := by
   rw [pc_toNat]
   congr 1
-  apply Finset.filter_congr
-  intro y _
-  rw [Fin.le_iff_val_le_val]; omega
 
 theorem pc_toNat_card {m : ℕ} (I : Finset (Fin m)) : pc (toNat I) m = I.card := by
   rw [pc_toNat, Finset.filter_true_of_mem (fun y _ => y.isLt)]

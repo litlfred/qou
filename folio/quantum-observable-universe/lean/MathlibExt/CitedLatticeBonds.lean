@@ -219,7 +219,9 @@ theorem dir_sum (i : Fin 12) (R a b c : ℕ) (hs : a + b + c ≤ R) :
     · simp only [ht, false_and, if_false, ite_self]
   simp only [hpt]
   rw [triple_delta]
-  fin_cases i <;> simp only [tgt, vld, dval, true_and] <;> split_ifs <;> omega
+  -- Lean v4.35 port: `split_ifs` no longer rewrites these `if`s; close them with `if_congr`/`if_neg`.
+  fin_cases i <;> simp only [tgt, vld, dval, true_and] <;> clear hpt <;> split_ifs <;> (try simp_all) <;>
+    first | omega | exact if_congr (by omega) rfl rfl | (rw [if_neg (by omega), if_neg (by omega)])
 
 theorem dval_sum (R a b c : ℕ) :
     ∑ i : Fin 12, dval i a b c R

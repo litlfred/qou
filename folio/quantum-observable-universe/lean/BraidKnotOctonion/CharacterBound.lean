@@ -53,14 +53,14 @@ theorem trace_inv_eq_star_trace (M : G →* Matrix n n ℂ) (h : G) :
       (fun _ _ ha hb => ha.add hb) PosSemidef.zero
       (fun g _ => posSemidef_conjTranspose_mul_self (M g))
   have hP : P.PosDef := by
-    refine ⟨hPsd.1, fun x hx => ?_⟩
+    refine PosDef.of_dotProduct_mulVec_pos hPsd.1 fun x hx => ?_
     have hsum : star x ⬝ᵥ (P *ᵥ x) = ∑ g : G, star x ⬝ᵥ (((M g)ᴴ * M g) *ᵥ x) := by
       rw [hPdef, sum_mulVec, dotProduct_sum]
     rw [hsum]
-    refine Finset.sum_pos' (fun g _ => (posSemidef_conjTranspose_mul_self (M g)).2 x) ?_
+    refine Finset.sum_pos' (fun g _ => (posSemidef_conjTranspose_mul_self (M g)).dotProduct_mulVec_nonneg x) ?_
     refine ⟨(1 : G), Finset.mem_univ _, ?_⟩
     simp only [map_one, conjTranspose_one, mul_one]
-    exact PosDef.one.2 x hx
+    exact PosDef.one.dotProduct_mulVec_pos hx
   have hPu : IsUnit P.det := (Matrix.isUnit_iff_isUnit_det P).mp hP.isUnit
   have hPM : P * M h⁻¹ = (M h)ᴴ * P := by
     calc P * M h⁻¹ = (M h)ᴴ * P * M h * M h⁻¹ := by rw [key]

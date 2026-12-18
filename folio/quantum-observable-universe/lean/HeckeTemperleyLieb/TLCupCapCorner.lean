@@ -463,7 +463,7 @@ theorem tau_capEmb (n : ℕ) (a : TLFin K δ n) :
 /-- **The cup map is injective on a nondegenerate level.** -/
 theorem capEmb_inj (hε : δ * ε = 1) {n : ℕ} (hnd : Nondegenerate T n) {a b : TLFin K δ n}
     (h : capEmb δ n a = capEmb δ n b) : a = b := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   rw [← sub_eq_zero]
   apply hnd
   intro y
@@ -490,7 +490,7 @@ of `TL_{N+1}` is equivalent to a standard one. -/
 theorem simple_mvn_std (hε : δ * ε = 1) (N : ℕ) (hS : ∀ m ≤ N, JWSpec δ m)
     (hnd : ∀ m ≤ N, Nondegenerate T m) (f : TLFin K δ N) (hf : IsSimpleIdem K f) :
     ∃ s, Std δ N s ∧ MvN f s := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   induction N using Nat.strong_induction_on with
   | _ N ih =>
   rcases split δ (hS N le_rfl) hf with hfp | hfp

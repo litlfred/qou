@@ -120,8 +120,8 @@ theorem cross_braid (X : C) :
 
 /-- The generator assignment `σ₀ ↦ cross₀`, `σ₁ ↦ cross₁` into the automorphism group. -/
 noncomputable def crossGen (X : C) : Fin 2 → Aut (X ⊗ (X ⊗ X))
-  | 0 => cross₀ X
-  | 1 => cross₁ X
+  | 0 => .of (cross₀ X)
+  | 1 => .of (cross₁ X)
 
 theorem crossGen_relators (X : C) :
     ∀ r ∈ braidRelators 2, FreeGroup.lift (crossGen X) r = 1 := by
@@ -132,8 +132,9 @@ theorem crossGen_relators (X : C) :
     simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
     rw [mul_inv_eq_one]
     show crossGen X 0 * crossGen X 1 * crossGen X 0 = crossGen X 1 * crossGen X 0 * crossGen X 1
+    apply Aut.ext
     apply Iso.ext
-    simp only [crossGen, Aut.Aut_mul_def, Iso.trans_hom]
+    simp only [crossGen, Aut.mul_asIso, Iso.trans_hom, Category.assoc]
     exact cross_braid X
 
 /-- **Three strands, any braided category.** Every braid on three strands acts on `X ⊗ (X ⊗ X)`,
@@ -141,10 +142,10 @@ for every object `X` of every braided monoidal category. -/
 noncomputable def braidAut3 (X : C) : BraidGroup 2 →* Aut (X ⊗ (X ⊗ X)) :=
   PresentedGroup.toGroup (crossGen_relators X)
 
-@[simp] theorem braidAut3_σ₀ (X : C) : braidAut3 X (σ 0) = cross₀ X :=
+@[simp] theorem braidAut3_σ₀ (X : C) : braidAut3 X (σ 0) = .of (cross₀ X) :=
   PresentedGroup.toGroup.of _
 
-@[simp] theorem braidAut3_σ₁ (X : C) : braidAut3 X (σ 1) = cross₁ X :=
+@[simp] theorem braidAut3_σ₁ (X : C) : braidAut3 X (σ 1) = .of (cross₁ X) :=
   PresentedGroup.toGroup.of _
 
 /-- The instance in the corpus's proved braided Hecke category: three Hecke strands. -/

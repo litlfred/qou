@@ -302,7 +302,7 @@ theorem sum_dpow_eq_expH (K : HurwitzSeries R) (m : ℕ) :
       -- extend the range `n < m + 1` down to `n < m - i + 1`: the extra terms vanish
       have hsplit : Finset.range (m + 1) =
           Finset.range (m - i + 1) ∪ Finset.Ico (m - i + 1) (m + 1) := by
-        rw [Finset.range_eq_Ico, Finset.Ico_union_Ico_eq_Ico] <;> omega
+        rw [Finset.range_eq_Ico, Finset.range_eq_Ico, Finset.Ico_union_Ico_eq_Ico] <;> omega
       rw [hsplit, Finset.sum_union (Finset.disjoint_left.mpr fun x hx hx' => by
         simp only [Finset.mem_range, Finset.mem_Ico] at hx hx'; omega)]
       rw [Finset.sum_eq_zero (s := Finset.Ico (m - i + 1) (m + 1)) fun n hn => by

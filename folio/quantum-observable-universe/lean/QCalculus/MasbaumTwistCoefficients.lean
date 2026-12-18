@@ -95,7 +95,7 @@ theorem sum_newton_eq_lagrange {x : ℕ → K} (hx : Function.Injective x) (k : 
     unfold newtonP lagrangeNum
     rw [range_succ_erase_self]
   | succ N hkN ih =>
-    rw [← Nat.Icc_insert_succ_right (by omega), sum_insert (by simp), ih, nodeQ_succ hkN,
+    rw [← Finset.insert_Icc_right_eq_Icc_add_one (by omega), sum_insert (by simp), ih, nodeQ_succ hkN,
       lagrangeNum_succ hkN, newtonP_eq hkN]
     have hQ := nodeQ_ne_zero hx N k
     have hd : x k - x (N + 1) ≠ 0 := sub_ne_zero.mpr fun h => by have := hx h; omega
@@ -123,12 +123,13 @@ theorem newton_eval {x : ℕ → K} (hx : Function.Injective x) (f : ℕ → K) 
     ∑ n ∈ range (m + 1), dividedDiff x f n * newtonP x n (x m) = f m := by
   unfold dividedDiff
   simp_rw [sum_mul]
-  rw [range_eq_Ico, ← sum_Ico_Ico_comm 0 (m + 1)]
+  simp_rw [range_eq_Ico]
+  rw [← sum_Ico_Ico_comm 0 (m + 1)]
   have h : ∀ i ∈ Ico 0 (m + 1), ∑ j ∈ Ico i (m + 1), f i / nodeQ x j i * newtonP x j (x m) =
       if i = m then f i else 0 := by
     intro i hi
     have him : i ≤ m := by simp at hi; omega
-    rw [← Nat.Icc_pred_right _ (by omega : 0 < m + 1), Nat.add_sub_cancel]
+    rw [show Ico i (m + 1) = Icc i m from by ext j; simp only [mem_Ico, mem_Icc]; omega]
     have := sum_newton_node hx him
     calc ∑ j ∈ Icc i m, f i / nodeQ x j i * newtonP x j (x m)
         = f i * ∑ j ∈ Icc i m, newtonP x j (x m) / nodeQ x j i := by
@@ -201,7 +202,7 @@ theorem br_ne_zero (hA0 : A ≠ 0) (hA : ∀ n : ℕ, 0 < n → A ^ n ≠ 1) {n 
   have h' : (A ^ 2) ^ n = (A ^ 2)⁻¹ ^ n := sub_eq_zero.mp h
   have : A ^ (4 * n) = 1 := by
     have e := congrArg (· * (A ^ 2) ^ n) h'
-    simp only at e
+    (try simp only at e)
     have e2 : (A ^ 2)⁻¹ ^ n * (A ^ 2) ^ n = 1 := by
       rw [← mul_pow, inv_mul_cancel₀ (pow_ne_zero 2 hA0), one_pow]
     rw [e2] at e

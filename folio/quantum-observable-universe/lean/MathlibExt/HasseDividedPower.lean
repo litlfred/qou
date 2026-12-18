@@ -270,7 +270,7 @@ open Classical in
 theorem formalIntegral_trunc (n m M : ℕ) :
     formalIntegral (Polynomial.X ^ n * trunc M (dividedPower m)) =
       ∑ N ∈ range M, coeff N (dividedPower m) / ((N : ℚ) + n + 1) := by
-  rw [trunc, Finset.mul_sum, map_sum, ← Nat.Ico_zero_eq_range]
+  rw [trunc_apply, Finset.mul_sum, map_sum, ← Nat.Ico_zero_eq_range]
   refine Finset.sum_congr rfl fun N _ => ?_
   rw [Polynomial.X_pow_mul_monomial, formalIntegral_monomial]
   push_cast

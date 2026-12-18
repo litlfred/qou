@@ -3,6 +3,9 @@ import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.CategoryTheory.Linear.LinearFunctor
 import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The semisimplified Temperley–Lieb category on all strand counts at once
 
@@ -539,16 +542,18 @@ def top (a : ℕ) : LObj T hε a := ⟨a, le_rfl, rfl⟩
 variable (T hε) in
 /-- An element of `Q a` as an endomorphism of `[a]` in the glued category. -/
 noncomputable def toEnd (a : ℕ) (φ : Q T a) : End (GObj.mk a : GObj T hε) :=
-  (leg T hε a).map (X := top T hε a) (Y := top T hε a) (lmk φ (mem_top a φ))
+  .of ((leg T hε a).map (X := top T hε a) (Y := top T hε a) (lmk φ (mem_top a φ)))
 
 variable (T hε) in
 noncomputable def toEndL (a : ℕ) : Q T a →ₗ[K] End (GObj.mk a : GObj T hε) where
   toFun := toEnd T hε a
   map_add' x y := by
+    apply End.ext
     show (⟪_⟫ : GHom T hε a a) = (⟪_⟫ : GHom T hε a a) + ⟪_⟫
     rw [← Submodule.Quotient.mk_add, mk_eq_iff]
     exact ⟨a, ext_add_ev T hε x y⟩
   map_smul' c x := by
+    apply End.ext
     show (⟪_⟫ : GHom T hε a a) = c • (⟪_⟫ : GHom T hε a a)
     rw [← Submodule.Quotient.mk_smul, mk_eq_iff]
     exact ⟨a, ext_smul_ev T hε c x⟩
@@ -557,12 +562,14 @@ variable (T hε) in
 noncomputable def toEndAlg (a : ℕ) : Q T a →ₐ[K] End (GObj.mk a : GObj T hε) :=
   AlgHom.ofLinearMap (toEndL T hε a)
     (by
+      apply End.ext
       show (leg T hε a).map _ = 𝟙 _
       rw [show lmk (X := top T hε a) (Y := top T hε a) 1 (mem_top a 1) = 𝟙 (top T hε a) from
         lhom_ext (by
           show (1 : Q T a) = ((P δ a a : TLFin K δ a) : Q T a)
           rw [P_self, RingCon.coe_one]), CategoryTheory.Functor.map_id])
     (fun x y => by
+      apply End.ext
       show (leg T hε a).map _ = (leg T hε a).map _ ≫ (leg T hε a).map _
       rw [← CategoryTheory.Functor.map_comp]
       rfl)
@@ -573,11 +580,11 @@ noncomputable def endEquiv (a : ℕ) : Q T a ≃ₐ[K] End (GObj.mk a : GObj T h
   AlgEquiv.ofBijective (toEndAlg T hε a)
     ⟨fun x y h => by
       have h' : (leg T hε a).map (X := top T hε a) (Y := top T hε a) (lmk x (mem_top a x)) =
-          (leg T hε a).map (X := top T hε a) (Y := top T hε a) (lmk y (mem_top a y)) := h
+          (leg T hε a).map (X := top T hε a) (Y := top T hε a) (lmk y (mem_top a y)) := congrArg End.asHom h
       exact congrArg lval ((leg T hε a).map_injective h'),
     fun e => by
-      obtain ⟨f, hf⟩ := (leg T hε a).map_surjective (X := top T hε a) (Y := top T hε a) e
-      exact ⟨lval f, hf⟩⟩
+      obtain ⟨f, hf⟩ := (leg T hε a).map_surjective (X := top T hε a) (Y := top T hε a) e.asHom
+      exact ⟨lval f, End.ext hf⟩⟩
 
 /-! ## Transport of simples along algebra isomorphisms -/
 
@@ -635,7 +642,7 @@ theorem tauQ_ext {N : ℕ} (φ : Q T N) : ∀ k,
       δ ^ (N + 1) * tauQ T N φ
   | 0 => by rw [show N + 2 * 0 = N by omega, ext_self]
   | k + 1 => by
-    have h1 : δ * Ring.inverse δ = 1 := Ring.mul_inverse_cancel δ (isUnit_of_mul_eq_one δ ε hε)
+    have h1 : δ * Ring.inverse δ = 1 := Ring.mul_inverse_cancel δ (IsUnit.of_mul_eq_one (a := δ) ε hε)
     rw [show N + 2 * (k + 1) = N + 2 * k + 1 + 1 by omega, ext_succ_succ T hε φ (by omega),
       tauQ_capQ, ← tauQ_ext φ k]
     set t := tauQ T (N + 2 * k) (ext T hε N φ (N + 2 * k))

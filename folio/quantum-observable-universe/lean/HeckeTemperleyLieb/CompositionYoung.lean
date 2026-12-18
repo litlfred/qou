@@ -233,6 +233,6 @@ theorem swapMatch_ne_refl : swapMatch.toEquiv ≠ Equiv.refl _ := by decide
 /-- **The conjugator is genuinely non-trivial.**  `sortPerm` applied to a
 non-identity matching is not the identity permutation, so
 `youngOfComp_conj_of_blockMatch` conjugates by something. -/
-theorem sortPerm_swap22_ne_one : sortPerm swapMatch ≠ 1 := by decide
+theorem sortPerm_swap22_ne_one : sortPerm swapMatch ≠ 1 := by decide +kernel
 
 end QOU.BraidKnot.CompositionYoung

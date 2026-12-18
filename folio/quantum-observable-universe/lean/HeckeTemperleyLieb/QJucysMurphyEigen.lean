@@ -330,7 +330,7 @@ theorem seminormalRepOf_qJM (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.
       rw [qJM_succ K q qi n hkn, map_mul, map_mul,
         seminormalRepOf_σ, seminormalRepOf_qJM qi hqi hq2 n hN k (by omega)]
       show genMat q (k + 1) _ _ * jmDiagValR q (k + 1) * genMat q (k + 1) _ _ = _
-      rw [genMat_conj_jmDiagValR_of_isUnit q (isUnit_of_mul_eq_one q qi hqi) hq2 (k + 1)
+      rw [genMat_conj_jmDiagValR_of_isUnit q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 (k + 1)
         (by omega) (by omega)]
 
 /-- **The inverse Murphy element acts by the inverse eigenvalue** (commutative ring). -/
@@ -342,7 +342,7 @@ theorem seminormalRepOf_qJMInv (qi : K) (hqi : q * qi = 1) (hq2 : GenericParamet
   calc seminormalRepOf q qi hqi hq2 n hN (qJMInv K q qi n k)
       = seminormalRepOf q qi hqi hq2 n hN (qJMInv K q qi n k)
           * (jmDiagValR q (k + 1) * jmDiagValInvR q (k + 1)) := by
-        rw [jmDiagValR_mul_inv q (isUnit_of_mul_eq_one q qi hqi), mul_one]
+        rw [jmDiagValR_mul_inv q (IsUnit.of_mul_eq_one (a := q) qi hqi), mul_one]
     _ = (seminormalRepOf q qi hqi hq2 n hN (qJMInv K q qi n k) * jmDiagValR q (k + 1))
           * jmDiagValInvR q (k + 1) := by rw [mul_assoc]
     _ = jmDiagValInvR q (k + 1) := by rw [h2, one_mul]

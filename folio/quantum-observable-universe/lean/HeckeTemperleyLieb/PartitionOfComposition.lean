@@ -42,7 +42,7 @@ Zero parts are harmless — they sort to the end and contribute no cells — so 
 composition with a zero part, which the Garnir splitting produces whenever `j = 0`,
 needs no special handling. -/
 def ofComposition (l : List ℕ) : YoungDiagram :=
-  YoungDiagram.ofRowLens (sortDesc l) (sortDesc_sorted l)
+  YoungDiagram.ofRowLens (sortDesc l) (sortDesc_sorted l).sortedGE
 
 /-- On a weakly-decreasing list the entries exceeding `m` form an initial segment, so
 "index `i` has an entry exceeding `m`" and "`i` is below the count of such entries"
@@ -58,7 +58,7 @@ theorem lt_countP_iff_of_sorted :
   | cons a t ih =>
     intro hw m i
     have hsorted : List.Pairwise (· ≥ ·) t := hw.of_cons
-    have hle : ∀ b ∈ t, b ≤ a := fun b hb => List.rel_of_sorted_cons hw b hb
+    have hle : ∀ b ∈ t, b ≤ a := fun b hb => List.rel_of_pairwise_cons hw hb
     rw [List.countP_cons]
     by_cases hma : m < a
     · -- `a` is counted; the rest matches the tail, shifted by one
@@ -120,12 +120,12 @@ follows once sorting an already-sorted list is seen to do nothing.
 
 /-- Sorting a weakly-decreasing list does nothing. -/
 theorem sortDesc_eq_self {l : List ℕ} (hl : List.Pairwise (· ≥ ·) l) : sortDesc l = l :=
-  List.eq_of_perm_of_sorted (sortDesc_perm l) (sortDesc_sorted l) hl
+  (sortDesc_perm l).eq_of_pairwise' (sortDesc_sorted l) hl
 
 /-- Reading a diagram's row lengths back as a composition returns the diagram. -/
 theorem ofComposition_rowLens (μ : YoungDiagram) : ofComposition μ.rowLens = μ := by
   unfold ofComposition
-  simp only [sortDesc_eq_self μ.rowLens_sorted]
+  simp only [sortDesc_eq_self (List.sortedGE_iff_pairwise.1 μ.rowLens_sorted)]
   exact YoungDiagram.ofRowLens_to_rowLens_eq_self
 
 /-- **The bridge, for an arbitrary diagram**: column `m` is as tall as the diagram has

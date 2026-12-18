@@ -43,10 +43,10 @@ theorem pow_six (h : w ^ 2 - w + 1 = 0) : w ^ 6 = 1 := by
   linear_combination (w ^ 4 + w ^ 3 - w - 1) * h
 
 theorem isUnit (h : w ^ 2 - w + 1 = 0) : IsUnit w :=
-  isUnit_of_mul_eq_one _ _ (mul_one_sub h)
+  IsUnit.of_mul_eq_one _ (mul_one_sub h)
 
 theorem isUnit_one_sub (h : w ^ 2 - w + 1 = 0) : IsUnit (1 - w) :=
-  isUnit_of_mul_eq_one _ w (by rw [mul_comm]; exact mul_one_sub h)
+  IsUnit.of_mul_eq_one w (by rw [mul_comm]; exact mul_one_sub h)
 
 /-- `(1 − w)⁻¹ = w`. -/
 theorem inverse_one_sub (h : w ^ 2 - w + 1 = 0) : Ring.inverse (1 - w) = w :=

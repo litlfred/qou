@@ -61,7 +61,7 @@ variable {K : Type*} [CommRing K]
 local notation "ri" => Ring.inverse
 
 private theorem inverse_eq_of_mul_eq_one' {a b : K} (h : a * b = 1) : ri a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc ri a = ri a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
@@ -168,7 +168,7 @@ theorem b2_isUnit : IsUnit (b2 q) := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hb
   unfold b2
-  exact isUnit_of_mul_eq_one _ (q * ri (q ^ 2 + 1))
+  exact IsUnit.of_mul_eq_one (q * ri (q ^ 2 + 1))
     (by linear_combination (norm := ring1) e2 + ri (q ^ 2 + 1) * e)
 
 theorem Pp_eigen : Rc q * Pp q = q • Pp q := by

@@ -370,13 +370,13 @@ variable (δ) in
 /-- `pl t M h : TL_{M+1} → TL_{N+1}`, `e_j ↦ e_{t+j}`: the strands `[t, t+M]`. -/
 noncomputable def pl (t M : ℕ) (h : t + M ≤ N) : TLFin K δ M →ₐ[K] TLFin K δ N :=
   lift K δ adjFin (fun j => E δ N (t + j))
-    (fun j => by dsimp only; rw [E_of_lt (by omega)]; exact e_sq _)
+    (fun j => by (try dsimp only); rw [E_of_lt (by omega)]; exact e_sq _)
     (fun i j hij => by
-      dsimp only
+      (try dsimp only)
       rw [E_of_lt (by omega), E_of_lt (by omega)]
       exact e_adjacent (by simp only [adjFin] at hij ⊢; omega))
     (fun i j hij => by
-      dsimp only
+      (try dsimp only)
       rw [E_of_lt (by omega), E_of_lt (by omega)]
       exact e_farCommute (by simp only [adjFin] at hij ⊢; omega))
 

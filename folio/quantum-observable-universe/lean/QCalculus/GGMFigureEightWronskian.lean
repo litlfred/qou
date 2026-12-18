@@ -455,7 +455,7 @@ theorem det_Q (l d : ℕ) : (Q l d).det = 1 := by
 
 theorem W_add (l d : ℕ) : W (l + d) = (Q l d).map φ * W l := by
   induction d with
-  | zero => simp [Q]
+  | zero => simp [Q, Matrix.map_one _ (map_zero φ) (map_one φ)]
   | succ d ih =>
     rw [← add_assoc, W_succ, ih, Q, Matrix.map_mul, Matrix.mul_assoc]
 

@@ -147,7 +147,7 @@ theorem labelled_count_zD (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   have ev := Ring.mul_inverse_cancel _ hq2
   have key : ∀ u v : R, u * v = 1 → Ring.inverse u = v := fun u v h => by
     calc Ring.inverse u = Ring.inverse u * (u * v) := by rw [h, mul_one]
-      _ = v := by rw [← mul_assoc, Ring.inverse_mul_cancel u (isUnit_of_mul_eq_one u v h), one_mul]
+      _ = v := by rw [← mul_assoc, Ring.inverse_mul_cancel u (IsUnit.of_mul_eq_one (a := u) v h), one_mul]
   have hz : Ring.inverse (q ^ 3 * Ring.inverse (q ^ 2 + 1)) =
       (q ^ 2 + 1) * Ring.inverse q ^ 3 := by
     apply key

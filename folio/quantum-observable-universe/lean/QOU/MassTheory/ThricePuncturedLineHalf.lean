@@ -46,11 +46,11 @@ theorem one_sub_mem {u : R} (h : IsPoint u) : IsPoint (1 - u) := by
 
 /-- The involution `u ↦ u⁻¹` (written with a chosen inverse `ui`). -/
 theorem inv_mem {u ui : R} (h : IsPoint u) (hui : u * ui = 1) : IsPoint ui := by
-  refine ⟨isUnit_of_mul_eq_one_right u ui hui, ?_⟩
+  refine ⟨IsUnit.of_mul_eq_one_right (b := ui) u hui, ?_⟩
   -- `1 − u⁻¹ = −u⁻¹·(1 − u)`
   have : 1 - ui = (-ui) * (1 - u) := by linear_combination -hui
   rw [this]
-  exact (isUnit_of_mul_eq_one_right u ui hui).neg.mul h.2
+  exact (IsUnit.of_mul_eq_one_right (b := ui) u hui).neg.mul h.2
 
 /-- `−1` is a point iff `2` is a unit. -/
 theorem neg_one_mem_iff : IsPoint (-1 : R) ↔ IsUnit (2 : R) := by
@@ -65,14 +65,14 @@ theorem two_mem (h : IsUnit (2 : R)) : IsPoint (2 : R) :=
 
 /-- With `2·t = 1`, the half `t` is a point (`1 − t = t`). -/
 theorem half_mem {t : R} (ht : 2 * t = 1) : IsPoint t := by
-  have hu : IsUnit t := isUnit_of_mul_eq_one_right 2 t ht
+  have hu : IsUnit t := IsUnit.of_mul_eq_one_right (b := t) 2 ht
   refine ⟨hu, ?_⟩
   have : 1 - t = t := by linear_combination -ht
   rw [this]; exact hu
 
 /-- **q-point.** With `q·qi = 1` and `[2] = q + qi` a unit, `−q²` is a point: `1 + q² = q·[2]`. -/
 theorem neg_qsq_mem {q qi : R} (hq : q * qi = 1) (h2 : IsUnit (q + qi)) : IsPoint (-(q ^ 2)) := by
-  have hqu : IsUnit q := isUnit_of_mul_eq_one q qi hq
+  have hqu : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hq
   refine ⟨(hqu.pow 2).neg, ?_⟩
   have : 1 - -(q ^ 2) = q * (q + qi) := by linear_combination -hq
   rw [this]; exact hqu.mul h2
@@ -85,7 +85,7 @@ theorem framed_weight_eq {q qi z c : R} (hq : q * qi = 1) (hz : z * (q + qi) = q
   have hL : (qi ^ 2 * z) * (1 - -(q ^ 2)) = q := by
     linear_combination (qi ^ 2 * q) * hz + (q * (q * qi + 1) - qi ^ 2 * z) * hq
   have hR : (q * c) * (1 - -(q ^ 2)) = q := by linear_combination q * hc
-  have hu : IsUnit (1 - -(q ^ 2)) := isUnit_of_mul_eq_one _ c hc
+  have hu : IsUnit (1 - -(q ^ 2)) := IsUnit.of_mul_eq_one (a := _) c hc
   exact hu.mul_right_cancel (hL.trans hR.symm)
 
 end QOU.MassTheory.ThricePuncturedLineHalf

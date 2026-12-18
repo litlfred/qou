@@ -6,6 +6,7 @@ import HeckeTemperleyLieb.OcneanuWeightTwoRowNonzero
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Ocneanu weight is POSITIVE on the at-most-two-row shapes, for every `q > 0`, `q ≠ 1`

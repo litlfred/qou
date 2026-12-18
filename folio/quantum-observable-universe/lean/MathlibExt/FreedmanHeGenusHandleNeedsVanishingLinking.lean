@@ -57,9 +57,8 @@ AGENTS.md §7c neither is assumed.
 -/
 import Mathlib.Data.Fin.Basic
 import Mathlib.Order.Basic
+import Mathlib.Order.Nat
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
 
 namespace FreedmanHeGenusHandleNeedsVanishingLinking
 

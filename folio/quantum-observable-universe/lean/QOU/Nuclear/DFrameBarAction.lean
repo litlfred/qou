@@ -75,7 +75,7 @@ theorem two_ne_zero_cz [CharZero K] : (2 : K) ≠ 0 := by
 
 /-- `Ring.inverse a = b` from `a * b = 1`. -/
 theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : ri a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc ri a = ri a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
@@ -94,7 +94,7 @@ theorem isUnit_inv_sq_add_one {q : K} (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     IsUnit (ri q ^ 2 + 1) := by
   have e := Ring.mul_inverse_cancel q hq0
   have e2 := Ring.mul_inverse_cancel _ h2
-  exact isUnit_of_mul_eq_one _ (q ^ 2 * ri (q ^ 2 + 1))
+  exact IsUnit.of_mul_eq_one (q ^ 2 * ri (q ^ 2 + 1))
     (by linear_combination (norm := ring1) (q * ri q + 1) * ri (q ^ 2 + 1) * e + e2)
 
 /-! ## Step 6 — the phase is a re-centred traced volume, generically in `z` -/

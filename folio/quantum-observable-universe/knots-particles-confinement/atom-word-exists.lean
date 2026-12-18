@@ -2,6 +2,7 @@ import QOU.Confinement.AtomWord
 import HeckeTemperleyLieb.BraidGroup
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 
 /-!

@@ -61,7 +61,7 @@ theorem dual_complex (d0 : Matrix E V R) (d1 : Matrix F E R) (h : d1 * d0 = 0) :
 theorem dual_B_eq_swap (d0 : Matrix E V R) (d1 : Matrix F E R) :
     diracB d1ᵀ d0ᵀ = (diracB d0 d1).submatrix Sum.swap id := by
   ext i e
-  rcases i with v | f <;> simp [diracB, Matrix.fromRows, Matrix.submatrix]
+  rcases i with v | f <;> simp [diracB, Matrix.fromRows, Matrix.submatrix] <;> rfl
 
 /-! ## The tetrahedron -/
 

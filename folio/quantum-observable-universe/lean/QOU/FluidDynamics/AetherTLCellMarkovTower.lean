@@ -135,7 +135,7 @@ theorem markovTr_jw_corpus {q t u : K} (hqt : q * t = 1) (hδ : δ = q + t)
     markovTr δ q t n (jw δ n) = qint δ (n + 2) := by
   have h := aether_tau_jw δ hqt hδ hu n hunit
   rw [aetherMarkovTower_τ, mul_comm (qint δ (n + 2))] at h
-  have hU : IsUnit (u ^ (n + 1)) := (isUnit_of_mul_eq_one u (q + t) hu).pow _
+  have hU : IsUnit (u ^ (n + 1)) := (IsUnit.of_mul_eq_one (a := u) (q + t) hu).pow _
   exact hU.mul_left_cancel h
 
 /-- **The two routes agree.** The corpus value of `τ_n(p_n)` (from `tau_jw_of_isUnit` on
@@ -171,7 +171,7 @@ theorem nondegenerate_zero_ring : Nondegenerate T 0 := by
 /-- The inductive step of the corpus `nondegenerate_succ`, over a commutative ring. -/
 theorem nondegenerate_succ_of_isUnit (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n)
     (hg : ∀ k ≤ n + 2, IsUnit (qint δ (k + 1))) : Nondegenerate T (n + 1) := by
-  have hεu : IsUnit ε := isUnit_of_mul_eq_one_right δ ε hε
+  have hεu : IsUnit ε := IsUnit.of_mul_eq_one_right (b := ε) δ hε
   set g := e K δ adjFin (Fin.last n)
   have R1 : ∀ x : TLFin K δ (n + 1), (∀ y, T.τ (n + 1) (x * y) = 0) → g * x = 0 := by
     intro x hx
@@ -311,7 +311,7 @@ theorem zmod3_not_nondegenerate :
   refine ⟨aether_nondegenerate _ _ rfl _ 0 fun i hi => ?_, ?_⟩
   · interval_cases i
     · rw [qd_zero]; exact isUnit_one
-    · rw [qd_one]; exact isUnit_of_mul_eq_one _ 2 rfl
+    · rw [qd_one]; exact IsUnit.of_mul_eq_one 2 rfl
   · rw [aether_nondegenerate_iff_zmod]
     intro h
     exact h 2 le_rfl le_rfl (by decide)

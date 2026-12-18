@@ -1268,7 +1268,8 @@ theorem cocycles_cup_coboundaries_mem {R A : Type*} [CommRing R] [Ring A] [Algeb
   | zero =>
     have hg0 : g = 0 := hg
     subst hg0
-    simp
+    rw [map_zero]
+    exact Submodule.zero_mem _
   | succ m =>
     rcases hg with ⟨v, rfl⟩
     rw [hochschildCocycles, LinearMap.mem_ker] at hf
@@ -1448,8 +1449,8 @@ def braceInsert (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
                   braceTuple_update_gt m n i _ x s hgt u, f.map_update_smul] }
       map_add' := fun g1 g2 => by
         ext x
-        dsimp only [MultilinearMap.add_apply, LinearMap.coe_mk, AddHom.coe_mk,
-          MultilinearMap.coe_mk]
+        simp only [MultilinearMap.add_apply, LinearMap.coe_mk, AddHom.coe_mk,
+          MultilinearMap.coe_mk, LinearMap.add_apply]
         have h1 : braceTuple m n i (g1 (subBlockTuple n i x) + g2 (subBlockTuple n i x)) x =
             Function.update (braceTuple m n i 0 x) i
               (g1 (subBlockTuple n i x) + g2 (subBlockTuple n i x)) := by
@@ -1466,8 +1467,8 @@ def braceInsert (R A : Type*) [CommRing R] [Ring A] [Algebra R A]
         rw [h1, h2, h3, f.map_update_add]
       map_smul' := fun r g => by
         ext x
-        dsimp only [MultilinearMap.smul_apply, LinearMap.coe_mk, AddHom.coe_mk,
-          MultilinearMap.coe_mk, RingHom.id_apply]
+        simp only [MultilinearMap.smul_apply, LinearMap.coe_mk, AddHom.coe_mk,
+          MultilinearMap.coe_mk, RingHom.id_apply, LinearMap.smul_apply]
         have h1 : braceTuple m n i (r • g (subBlockTuple n i x)) x =
             Function.update (braceTuple m n i 0 x) i (r • g (subBlockTuple n i x)) := by
           funext k; simp only [braceTuple, Function.update_apply, Fin.ext_iff]
@@ -3410,7 +3411,7 @@ theorem map_hochschildCocycles_one_eq_bimoduleDer
     have hab := congrArg (fun φ => evalNat φ z) hf
     (try dsimp only at hab)
     rw [evalNat_zero, evalNat_coboundary_one] at hab
-    dsimp only [z] at hab
+    simp only [z] at hab
     calc
       cochain1Equiv R A f (a * b)
         = cochain1Equiv R A f (a * b) +
@@ -3696,7 +3697,7 @@ theorem starMul_assoc_iff_cocycle2 (R A : Type*) [CommRing R] [Ring A] [Algebra 
       have hy := congrArg (fun φ => evalNat φ y) hc
       (try dsimp only at hy)
       rw [evalNat_zero, evalNat_coboundary_two] at hy
-      dsimp only [y] at hy
+      simp only [y] at hy
       -- `hy : u.1 * c(v.1, w.1) - c(u.1 * v.1, w.1) + c(u.1, v.1 * w.1) - c(u.1, v.1) * w.1 = 0`
       calc
         (u.1 * v.1) * w.2 + (u.1 * v.2 + u.2 * v.1 +
@@ -3780,7 +3781,7 @@ theorem starMul_gaugeEquiv_iff_coboundary2 (R A : Type*) [CommRing R] [Ring A] [
         · rfl
         · omega
       rw [hc_pair c', hc_pair c] at hz
-      dsimp only [z] at hz
+      simp only [z] at hz
       calc
         x.1 * y.2 + x.2 * y.1 + c' (fun i => if i.val = 0 then x.1 else y.1) +
             cochain1Equiv R A φ (x.1 * y.1)

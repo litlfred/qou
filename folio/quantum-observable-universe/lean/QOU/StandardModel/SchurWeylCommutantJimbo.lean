@@ -256,8 +256,8 @@ theorem jimbo_schurWeyl_commutant (hq : q * qi = 1)
     (hpow : ∀ n : ℕ, 0 < n → n ≤ 3 → ∀ r : R, (q ^ n - 1) * r = 0 → r = 0)
     (T : Module.End R (JS3 → R)) (hT : JimboCommutes q qi T) :
     T ∈ Algebra.adjoin R {rc1End q qi, rc2End q qi} := by
-  have hU : IsUnit q := isUnit_of_mul_eq_one q qi hq
-  have hUi : IsUnit qi := isUnit_of_mul_eq_one qi q (by rw [mul_comm, hq])
+  have hU : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hq
+  have hUi : IsUnit qi := IsUnit.of_mul_eq_one (a := qi) q (by rw [mul_comm, hq])
   set A := Algebra.adjoin R {rc1End q qi, rc2End q qi} with hA
   have hs1 : rc1End q qi ∈ A := Algebra.subset_adjoin (Set.mem_insert _ _)
   have hs2 : rc2End q qi ∈ A :=

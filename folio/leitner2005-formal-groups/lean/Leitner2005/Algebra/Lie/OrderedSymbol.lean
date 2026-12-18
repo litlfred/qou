@@ -114,7 +114,7 @@ lemma prod_letters_X (J : σ →₀ ℕ) :
 lemma ordSym_sorted (x : σ → A) {w : List σ} (hw : List.Sorted (· ≤ ·) w) :
     ordSym k x ((w.map fun a => (X a : MvPolynomial σ k)).prod) = (w.map x).prod := by
   rw [prod_map_X, ordSym_monomial, one_smul, word,
-    List.eq_of_perm_of_sorted (letters_wexp_perm w) (sorted_letters _) hw]
+    (letters_wexp_perm w).eq_of_pairwise' (sorted_letters _) hw]
 
 lemma ordSym_X (x : σ → A) (a : σ) : ordSym k x (X a) = x a := by
   have := ordSym_sorted (k := k) x (w := [a]) (List.sorted_singleton a)

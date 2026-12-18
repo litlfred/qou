@@ -403,7 +403,7 @@ theorem letterCrossing_map_rowRot (sw : Equiv.Perm (Fin (m + 1))) (j : Fin L) (i
 theorem letterJoins_map_rowRot (sw : Equiv.Perm (Fin (m + 1))) (j : Fin L) (i : Fin m) :
     (letterJoins j.succ i).map (Prod.map (rowRot sw) (Prod.map (rowRot sw) id)) =
       letterJoins j.castSucc i := by
-  simp [letterJoins, Multiset.map_map]
+  simp [letterJoins, Multiset.map_map, Function.comp_def]
 
 end Letters
 

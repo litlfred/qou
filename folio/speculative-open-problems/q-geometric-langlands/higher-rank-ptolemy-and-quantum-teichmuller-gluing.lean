@@ -356,7 +356,11 @@ def gradedShiftWeylPair3 (R : Type*) [CommRing R] (q : Rˣ) :
   weyl := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      (simp [Matrix.mul_apply, sum_fin3, gradedDiagMat3, subdiagShiftMat3]; try ring)
+      -- Lean v4.35 port: `simp` no longer reduces a `match` on `Fin` literals; spell them as `Fin.mk`.
+      (simp only [Matrix.smul_apply, Units.smul_def, smul_eq_mul, Matrix.mul_apply, sum_fin3,
+        gradedDiagMat3, subdiagShiftMat3, Matrix.of_apply,
+        show (0 : Fin 3) = ⟨0, by omega⟩ from rfl, show (1 : Fin 3) = ⟨1, by omega⟩ from rfl,
+        show (2 : Fin 3) = ⟨2, by omega⟩ from rfl]; (try simp); try ring)
 
 end ExplicitRankThreeMatrixRealizations
 

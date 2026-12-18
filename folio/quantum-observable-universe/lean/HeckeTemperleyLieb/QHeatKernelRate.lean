@@ -93,7 +93,7 @@ theorem heatRate_block (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.Gen
   obtain ⟨ρ, hρ⟩ := barSymJMSum_block_eigenvalue_of_pos_of_isUnit q qi hqi hq2 hN lam
   refine ⟨ρ, ?_⟩
   rw [map_sub, hρ, map_smul, map_one,
-    cellContentCoshSum_eq lam q (isUnit_of_mul_eq_one q qi hqi), add_smul, add_sub_cancel_right]
+    cellContentCoshSum_eq lam q (IsUnit.of_mul_eq_one (a := q) qi hqi), add_smul, add_sub_cancel_right]
 
 /-- **`g_λ` is bar-even**: `g_λ(q⁻¹) = g_λ(q)`, for `q` a unit or `q = 0` (over a field: every
 `q`). -/

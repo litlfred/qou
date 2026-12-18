@@ -527,7 +527,7 @@ theorem habiro_expansion_from : ∀ (d s : ℕ) (N : ℤ[X]), N.natDegree ≤ d 
       simpa [hD] using h
     have hDdeg : D.natDegree = s + 1 := by
       rw [hD, show (1 : ℤ[X]) = C 1 by simp, natDegree_X_pow_sub_C]
-    have hsplit := modByMonic_add_div N hDm
+    have hsplit := modByMonic_add_div N D
     have hD1 : D ≠ 1 := by intro h1; rw [h1] at hDdeg; simp at hDdeg
     have hr : (N %ₘ D).natDegree ≤ s := by
       by_cases h0 : N %ₘ D = 0
@@ -668,7 +668,7 @@ theorem isUnit_toHabiro_X : IsUnit (toHabiro X) := by
       _ = (Ideal.Quotient.mk (pochIdeal k) X * Ideal.Quotient.mk (pochIdeal k) (h (k + 1)))
           * Ideal.Quotient.mk (pochIdeal k) (h k) := by ring
       _ = _ := by rw [h1', one_mul]⟩
-  refine isUnit_of_mul_eq_one _ inv ?_
+  refine IsUnit.of_mul_eq_one inv ?_
   apply Subtype.ext
   funext k
   exact hlev k

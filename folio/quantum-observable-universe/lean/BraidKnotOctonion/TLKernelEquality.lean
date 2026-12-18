@@ -312,7 +312,7 @@ theorem seminormalRepOf_skeinRelatorOf_oneRow {q qi : R} (hqi : q * qi = 1)
     seminormalRepOf q qi hqi hq2 2 hN (skeinRelatorOf q qi)
       = algebraMap R (Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) R)
           ((q ^ 2 + 1) * ((q ^ 2 + 1) ^ 2 - q ^ 2)) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hU : ∀ i : Fin 2, seminormalRepOf q qi hqi hq2 2 hN (q • Hecke.σ R q qi 2 i + 1)
       = algebraMap R _ (q ^ 2 + 1) := by
     intro i

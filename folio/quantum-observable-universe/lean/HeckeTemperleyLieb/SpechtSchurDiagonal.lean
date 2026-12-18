@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.SpechtAbsolutelyIrreducible
 import MathlibExt.RepresentationCharacter
 
+
 /-!
 # QOU.BraidKnot.SpechtSchurDiagonal — `dim_k Hom_G(S^μ, S^μ) = 1`
 
@@ -63,10 +64,18 @@ theorem id_ne_zero (μ : YoungDiagram) :
   obtain ⟨x, hx⟩ := exists_ne (0 : SpechtSubmodule (k := k) μ)
   exact hx (by simpa using congrArg (fun m : SpechtSubmodule (k := k) μ →ₗ[k] _ => m x) h)
 
+/-- The line through the identity of a nonzero space has dimension one. -/
+private theorem finrank_span_id {V : Type*} [AddCommGroup V] [Module k V] [Nontrivial V] :
+    finrank k (Submodule.span k {(LinearMap.id : V →ₗ[k] V)}) = 1 := by
+  refine finrank_span_singleton ?_
+  intro h
+  obtain ⟨x, hx⟩ := exists_ne (0 : V)
+  exact hx (by simpa using LinearMap.congr_fun h x)
+
 /-- **`Hom_G(S^μ, S^μ)` is the line through the identity.** The inclusion `⊇` is that the
 identity is equivariant; `⊆` is W2. -/
 theorem homG_specht_self_eq_span (μ : YoungDiagram) :
-    homG (spechtRep (k := k) μ) (spechtRep (k := k) μ)
+    homG (k := k) (G := Equiv.Perm (Fin (Specht.nOf μ))) (V := SpechtSubmodule (k := k) μ) (W := SpechtSubmodule (k := k) μ) (spechtRep (k := k) μ) (spechtRep (k := k) μ)
       = Submodule.span k
           {(LinearMap.id : SpechtSubmodule (k := k) μ →ₗ[k] SpechtSubmodule (k := k) μ)} := by
   refine le_antisymm (fun f hf => ?_) ?_
@@ -87,15 +96,12 @@ Mathlib obtains this normalisation only over an algebraically closed base
 
 `-- Ref: [james1984representation] §4; [sagan2001] §2.4` -/
 theorem finrank_homG_specht_self (μ : YoungDiagram) :
-    finrank k (homG (spechtRep (k := k) μ) (spechtRep (k := k) μ)) = 1 := by
+    finrank k (homG (k := k) (G := Equiv.Perm (Fin (Specht.nOf μ))) (V := SpechtSubmodule (k := k) μ) (W := SpechtSubmodule (k := k) μ) (spechtRep (k := k) μ) (spechtRep (k := k) μ)) = 1 := by
   rw [homG_specht_self_eq_span (k := k) μ]
   -- The explicit `(K := _) (V := _)` matters: without them elaboration searches over the
   -- unfolded `Submodule k (Mtab μ)` carrier of `S^μ` and times out at `isDefEq`, even at
   -- 10^6 heartbeats. With them it closes in seconds and no option bump is needed.
-  exact finrank_span_singleton
-    (K := k)
-    (V := SpechtSubmodule (k := k) μ →ₗ[k] SpechtSubmodule (k := k) μ)
-    (id_ne_zero (k := k) μ)
+  exact finrank_span_id (k := k) (V := SpechtSubmodule (k := k) μ)
 
 /-! ## The off-diagonal, exported
 
@@ -113,7 +119,7 @@ under every `spechtRep ν σ`, because `transportPermHom h` is surjective. The
 non-isomorphism is `specht_pairwise_noniso`. -/
 theorem homG_specht_cross_eq_bot {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf ν)
     (hne : μ ≠ ν) :
-    homG (spechtRep (k := k) μ) (spechtRepOn (k := k) h) = ⊥ := by
+    homG (k := k) (G := Equiv.Perm (Fin (Specht.nOf μ))) (V := SpechtSubmodule (k := k) μ) (W := SpechtSubmodule (k := k) ν) (spechtRep (k := k) μ) (spechtRepOn (k := k) h) = ⊥ := by
   refine homG_eq_bot (spechtRep_stable_eq_bot_or_top (k := k) μ) (fun p hp => ?_) ?_
   · refine spechtRep_stable_eq_bot_or_top (k := k) ν p (fun σ v hv => ?_)
     obtain ⟨g, rfl⟩ := transportPermHom_surjective h σ
@@ -128,7 +134,7 @@ Mathlib's orthonormality (`FDRep.char_orthonormal`) carries `[IsAlgClosed k]`; n
 of this needs it. The `1` is W2 (`SpechtAbsolutelyIrreducible.specht_end_scalar`); the `0` is
 the classification's own Schur argument, exported above. -/
 theorem finrank_homG_specht (μ ν : YoungDiagram) (h : Specht.nOf μ = Specht.nOf ν) :
-    finrank k (homG (spechtRep (k := k) μ) (spechtRepOn (k := k) h))
+    finrank k (homG (k := k) (G := Equiv.Perm (Fin (Specht.nOf μ))) (V := SpechtSubmodule (k := k) μ) (W := SpechtSubmodule (k := k) ν) (spechtRep (k := k) μ) (spechtRepOn (k := k) h))
       = if μ = ν then 1 else 0 := by
   by_cases hne : μ = ν
   · subst hne
@@ -149,7 +155,7 @@ theorem finrank_homG_specht (μ ν : YoungDiagram) (h : Specht.nOf μ = Specht.n
 /-- Cross-shape Schur pairing dimension vanishes for distinct partitions `μ ≠ ν` of the same size. -/
 theorem finrank_homG_specht_of_ne {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf ν)
     (hne : μ ≠ ν) :
-    finrank k (homG (spechtRep (k := k) μ) (spechtRepOn (k := k) h)) = 0 := by
+    finrank k (homG (k := k) (G := Equiv.Perm (Fin (Specht.nOf μ))) (V := SpechtSubmodule (k := k) μ) (W := SpechtSubmodule (k := k) ν) (spechtRep (k := k) μ) (spechtRepOn (k := k) h)) = 0 := by
   rw [finrank_homG_specht (k := k) μ ν h, if_neg hne]
 
 end QOU.BraidKnot.SpechtSchurDiagonal

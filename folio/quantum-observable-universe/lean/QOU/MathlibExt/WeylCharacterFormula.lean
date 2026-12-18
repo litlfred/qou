@@ -137,7 +137,7 @@ theorem alt_delta_eq_unit_mul [IsDomain R] [CharZero R] :
   rw [hq, map_mul, hq1, ← algebraMap_eq, AlgHom.commutes] at hL
   rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply,
     AddMonoidAlgebra.mul_single_zero_apply] at hL
-  exact isUnit_of_mul_eq_one _ _ (by rw [mul_comm]; exact hL)
+  exact IsUnit.of_mul_eq_one _ (by rw [mul_comm]; exact hL)
 
 /-- **Weyl character formula for `U(n)`.** For every exponent vector `α`, the alternant
 `a_α` is a Laurent-polynomial multiple of `a_δ`, `δ = (n-1, …, 0)`. For `α = λ + δ` the

@@ -187,7 +187,7 @@ noncomputable def univT : (LaurentPolynomial ℤ)ˣ := (isUnit_T (R := ℤ) 1).u
 private theorem T_ne_T_zero {k : ℤ} (hk : k ≠ 0) : (T k : LaurentPolynomial ℤ) ≠ T 0 := by
   intro h
   apply hk
-  have := congrArg (fun f : LaurentPolynomial ℤ => f k) h
+  have := congrArg (fun f : LaurentPolynomial ℤ => f.coeff k) h
   simp only [T_apply] at this
   by_contra h0
   rw [if_neg (Ne.symm (by simpa using h0) : (0 : ℤ) ≠ k)] at this

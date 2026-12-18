@@ -44,7 +44,7 @@ theorem markov_trace_character_expansion (q qi : K) (hqi : q * qi = 1)
           * (SeminormalRep.seminormalRepOf q qi hqi hq2 n ν.2 x).trace) ∧
     (∀ mu : YoungDiagram, ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) mu =
         schurPrincipal 2 (q ^ 2) mu * Ring.inverse ((q ^ 2 + 1) ^ mu.cells.card)) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i) := fun i hi => by
     have h := hq2.isUnit (m := ((2 * i : ℕ) : ℤ)) (by exact_mod_cast (by omega : 2 * i ≠ 0))
     rwa [GenericParameter.rzpow_natCast, pow_mul] at h

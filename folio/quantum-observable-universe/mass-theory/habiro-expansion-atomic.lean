@@ -272,7 +272,7 @@ theorem habiro_exists_aux : ∀ (K : ℕ) (p : ℤ[X]), (∀ n, tri K ≤ n → 
         Finset.sum_congr rfl (fun m hm => by
           rw [Function.update_apply, if_neg (by simp at hm; omega)])
       rw [Finset.sum_range_succ, hs, Function.update_apply, if_pos rfl, ← hrec]
-      refine (modByMonic_add_div p hmon).symm.trans ?_
+      refine (modByMonic_add_div p g).symm.trans ?_
       rw [hg]
       ring
 

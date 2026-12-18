@@ -46,12 +46,12 @@ theorem inverse_hbar {q : R} (hq : IsUnit q) (h1 : IsUnit (q - 1)) :
     linear_combination e1 - ri (q - 1) * e
   calc ri (hbarQ q) = ri (hbarQ q) * (hbarQ q * (q * ri (q - 1))) := by rw [hm, mul_one]
     _ = q * ri (q - 1) := by
-      rw [← mul_assoc, Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one _ _ hm), one_mul]
+      rw [← mul_assoc, Ring.inverse_mul_cancel _ (IsUnit.of_mul_eq_one (a := _) _ hm), one_mul]
 
 theorem hbar_isUnit {q : R} (hq : IsUnit q) (h1 : IsUnit (q - 1)) : IsUnit (hbarQ q) := by
   have e := Ring.mul_inverse_cancel q hq
   have e1 := Ring.mul_inverse_cancel _ h1
-  exact isUnit_of_mul_eq_one _ (q * ri (q - 1)) (by
+  exact IsUnit.of_mul_eq_one (q * ri (q - 1)) (by
     unfold hbarQ QStep.stepBwd
     linear_combination e1 - ri (q - 1) * e)
 

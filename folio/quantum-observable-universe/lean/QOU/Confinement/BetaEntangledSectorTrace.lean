@@ -106,7 +106,7 @@ theorem qtr_markov (q a b : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     calc ri (q + ri q) = ri (q + ri q) * ((q + ri q) * (q * ri (q ^ 2 + 1))) := by
           rw [hm, mul_one]
       _ = q * ri (q ^ 2 + 1) := by
-          rw [← mul_assoc, Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one _ _ hm), one_mul]
+          rw [← mul_assoc, Ring.inverse_mul_cancel _ (IsUnit.of_mul_eq_one (a := _) _ hm), one_mul]
   have hlin : qtr q (a • (1 : Matrix (Fin 4) (Fin 4) K) + b • Rc q)
       = a * qtr q 1 + b * qtr q (Rc q) := by
     simp only [qtr, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]

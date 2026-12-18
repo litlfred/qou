@@ -296,7 +296,7 @@ lemma word_idx (hp : 1 < p) {m : List (ι × ℕ)} (hs : m.Pairwise lexLe)
     · rw [List.count_eq_zero_of_not_mem fun h => hs (hN' _ h),
         List.count_eq_zero_of_not_mem fun h => hs (hN _ h)]
   haveI : IsAntisymm (ι × ℕ) lexLe := ⟨lexLe_antisymm⟩
-  exact List.eq_of_perm_of_sorted hperm (pairwise_word _) hs
+  exact hperm.eq_of_pairwise' (pairwise_word _) hs
 
 end WordOf
 

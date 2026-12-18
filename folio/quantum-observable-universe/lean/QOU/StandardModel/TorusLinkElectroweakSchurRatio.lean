@@ -48,7 +48,7 @@ variable {K : Type*} [CommRing K]
 
 /-- If `a * b = 1` then `a⁻¹ = b`. -/
 theorem inverse_eq_of_mul_eq_one (a b : K) (h : a * b = 1) : Ring.inverse a = b := by
-  have et := Ring.inverse_mul_cancel a (isUnit_of_mul_eq_one a b h)
+  have et := Ring.inverse_mul_cancel a (IsUnit.of_mul_eq_one (a := a) b h)
   linear_combination (-Ring.inverse a) * h + b * et
 
 /-! ## Section 1: Convention-D Ocneanu–Markov Trace on `H₂(q)` (`T(2,4)` and `T(2,6)`) -/

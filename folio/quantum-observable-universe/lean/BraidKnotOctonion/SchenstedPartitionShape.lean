@@ -75,9 +75,8 @@ theorem card_cells_eq_rowLens_sum (μ : YoungDiagram) : μ.cells.card = μ.rowLe
 /-- Sorting an already-sorted list returns it. -/
 theorem sort_coe_of_sorted {l : List ℕ} (h : l.Pairwise (· ≥ ·)) :
     (↑l : Multiset ℕ).sort (· ≥ ·) = l :=
-  List.eq_of_perm_of_sorted
-    (Multiset.coe_eq_coe.mp (Multiset.sort_eq (· ≥ ·) (↑l : Multiset ℕ)))
-    (Multiset.sort_sorted _ _) h
+  (Multiset.coe_eq_coe.mp (Multiset.sort_eq (· ≥ ·) (↑l : Multiset ℕ))).eq_of_pairwise'
+    (Multiset.pairwise_sort _ _) h
 
 variable {n : ℕ}
 

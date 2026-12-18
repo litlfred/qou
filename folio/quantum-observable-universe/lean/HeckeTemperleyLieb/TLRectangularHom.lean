@@ -100,7 +100,7 @@ theorem capQ_mul (n : ℕ) (φ ψ : Q T n) :
     capQ T hε n (φ * ψ) = capQ T hε n φ * capQ T hε n ψ := by
   obtain ⟨x, rfl⟩ := coe_surj T φ
   obtain ⟨y, rfl⟩ := coe_surj T ψ
-  rw [← RingCon.coe_mul, capQ_coe, capQ_coe, capQ_coe, capEmb_mul δ (isUnit_of_mul_eq_one δ ε hε),
+  rw [← RingCon.coe_mul, capQ_coe, capQ_coe, capQ_coe, capEmb_mul δ (IsUnit.of_mul_eq_one (a := δ) ε hε),
     RingCon.coe_mul]
 
 theorem capQ_add (n : ℕ) (φ ψ : Q T n) :
@@ -125,7 +125,7 @@ noncomputable abbrev PQ (a N : ℕ) : Q T N := (P δ a N : Q T N)
 
 include hε in
 theorem PQ_idem (a N : ℕ) : PQ T a N * PQ T a N = PQ T a N := by
-  rw [PQ, ← RingCon.coe_mul, P_idem δ (isUnit_of_mul_eq_one δ ε hε)]
+  rw [PQ, ← RingCon.coe_mul, P_idem δ (IsUnit.of_mul_eq_one (a := δ) ε hε)]
 
 theorem capQ_PQ {a n : ℕ} (h : a ≠ n + 1 + 1) : capQ T hε n (PQ T a n) = PQ T a (n + 1 + 1) := by
   rw [PQ, capQ_coe, PQ, P_succ_succ δ h]
@@ -176,7 +176,7 @@ theorem capQ_mem {N a b : ℕ} (ha : a ≤ N) (hb : b ≤ N) {φ : Q T N} (h : �
 
 theorem capQ_surj {N a b : ℕ} (ha : a ≤ N) (hb : b ≤ N) {ψ : Q T (N + 1 + 1)}
     (h : ψ ∈ HomSp T (N + 1 + 1) a b) : ∃ φ ∈ HomSp T N a b, capQ T hε N φ = ψ := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   obtain ⟨z, rfl⟩ := coe_surj T ψ
   obtain ⟨c, hc⟩ := corner_surj δ N z
   have hP : ∀ x : ℕ, x ≤ N → (PQ T x (N + 1 + 1)) =

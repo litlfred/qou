@@ -169,14 +169,14 @@ theorem wired_step (n : ℕ) (hL : (E.wired (n + 1)).Liouville) (hL' : (E.wired 
     by_cases hy : (y : W) ∈ E.F n
     · simp [hy]
     · simp only [hy, if_false]
-      rw [if_neg]
+      refine if_neg ?_
       intro h; apply hy; rw [← h]; exact x.2
   · have hxz : x ≠ z := fun h => huv (h ▸ rfl)
     simp [short, wired, wiredC]
     rw [E.sum_attach_eq n x]
     rw [E.sum_attach_eq n z]
     simp [incl]
-    rw [if_neg hxz, if_neg (fun h => hxz (Subtype.ext h))]
+    try rw [if_neg hxz, if_neg (fun h => hxz (Subtype.ext h))]
 
 /-- A vertex of `F 0`, seen in `F n`. -/
 def pt (n : ℕ) {a : W} (ha : a ∈ E.F 0) : E.F n := ⟨a, E.mono_le (Nat.zero_le n) ha⟩

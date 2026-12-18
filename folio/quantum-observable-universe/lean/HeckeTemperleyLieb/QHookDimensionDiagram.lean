@@ -4,6 +4,9 @@ import HeckeTemperleyLieb.WenzlWeightVanishing
 import HeckeTemperleyLieb.RSKBurnsideTarget
 import Mathlib.Data.List.GetD
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The list hook formula `QOU.Mass.dimQ` on Young diagrams
 
@@ -41,7 +44,7 @@ theorem lt_length_filter_iff (j : ℕ) :
   | [], _, i => by simp
   | a :: t, hs, i => by
     have hst : List.Pairwise (· ≥ ·) t := hs.of_cons
-    have hle : ∀ b ∈ t, b ≤ a := fun b hb => List.rel_of_sorted_cons hs b hb
+    have hle : ∀ b ∈ t, b ≤ a := fun b hb => List.rel_of_pairwise_cons hs hb
     by_cases hja : j < a
     · rw [List.filter_cons_of_pos (by simpa using hja)]
       cases i with
@@ -66,7 +69,7 @@ theorem lt_length_filter_iff (j : ℕ) :
         have := hle _ (List.getElem_mem (l := t) (by simp at h; omega))
         omega
 
-theorem colLen_ofRowLens (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (j : ℕ) :
+theorem colLen_ofRowLens (l : List ℕ) (hl : l.SortedGE) (j : ℕ) :
     (ofRowLens l hl).colLen j = (l.filter fun r => j < r).length := by
   apply le_antisymm
   · by_contra hc
@@ -74,16 +77,16 @@ theorem colLen_ofRowLens (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) (j : 
     have hmem : ((l.filter fun r => j < r).length, j) ∈ ofRowLens l hl :=
       mem_iff_lt_colLen.mpr hc
     rw [mem_ofRowLens] at hmem
-    exact (lt_irrefl _) ((lt_length_filter_iff j l hl _).mpr hmem)
+    exact (lt_irrefl _) ((lt_length_filter_iff j l (List.sortedGE_iff_pairwise.1 hl) _).mpr hmem)
   · by_contra hc
     push_neg at hc
     have hmem : ((ofRowLens l hl).colLen j, j) ∈ ofRowLens l hl := by
       rw [mem_ofRowLens]
-      exact (lt_length_filter_iff j l hl _).mp hc
+      exact (lt_length_filter_iff j l (List.sortedGE_iff_pairwise.1 hl) _).mp hc
     exact (lt_irrefl _) (mem_iff_lt_colLen.mp hmem)
 
 /-- **The two hook encodings agree on every cell.** -/
-theorem hook_ofRowLens (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) {i j : ℕ}
+theorem hook_ofRowLens (l : List ℕ) (hl : l.SortedGE) {i j : ℕ}
     (hij : (i, j) ∈ ofRowLens l hl) :
     hookAt l i j = QOU.QBeta.WenzlWeight.hook (ofRowLens l hl) (i, j) := by
   have hrow := mem_iff_lt_rowLen.mp hij
@@ -99,7 +102,7 @@ theorem hook_ofRowLens (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) {i j : 
       cases i with
       | zero => simpa using hj
       | succ k =>
-        have := List.rel_of_sorted_cons hl _ (List.getElem_mem (l := t) (by simp at hi; omega))
+        have := List.rel_of_pairwise_cons (List.sortedGE_iff_pairwise.1 hl) (List.getElem_mem (l := t) (by simp at hi; omega))
         simp only [List.getElem_cons_succ] at hj
         omega
   unfold hookAt QOU.QBeta.WenzlWeight.hook conjugate
@@ -127,7 +130,7 @@ theorem list_range_flatMap_prod {M : Type*} [CommMonoid M] (f : ℕ → M) (L : 
     simp
 
 /-- The cells of `ofRowLens l` as an indexed union of rows. -/
-theorem cells_ofRowLens (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
+theorem cells_ofRowLens (l : List ℕ) (hl : l.SortedGE) :
     (ofRowLens l hl).cells
       = (range l.length).biUnion fun i => (range (l.getD i 0)).map ⟨(i, ·), fun _ _ h => by
           simpa using h⟩ := by
@@ -142,7 +145,7 @@ theorem cells_ofRowLens (l : List ℕ) (hl : List.Pairwise (· ≥ ·) l) :
 
 /-- **The list hook product is the diagram hook product.** -/
 theorem hooks_prod_eq {M : Type*} [CommMonoid M] (f : ℕ → M) (l : List ℕ)
-    (hl : List.Pairwise (· ≥ ·) l) :
+    (hl : l.SortedGE) :
     ((hooks l).map f).prod
       = ∏ x ∈ (ofRowLens l hl).cells, f (QOU.QBeta.WenzlWeight.hook (ofRowLens l hl) x) := by
   classical
@@ -217,7 +220,7 @@ theorem dimQ_partition_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) {N : ℕ} (
     rw [← Multiset.sum_coe, Multiset.sort_eq, lam.parts_sum]
   unfold dimQ
   rw [hsum, qFact_eq_prod q hq hq2, QOU.Mathlib.partitionShape,
-    ← hooks_prod_eq (QHookDimensionBalanced.qIntBal q) _ (Multiset.sort_sorted _ _)]
+    ← hooks_prod_eq (QHookDimensionBalanced.qIntBal q) _ (List.sortedGE_iff_pairwise.2 (Multiset.pairwise_sort _ _))]
   congr 1
   congr 1
   exact List.map_congr_left (fun h _ => qInt_eq_qIntBal q hq hq2 h)

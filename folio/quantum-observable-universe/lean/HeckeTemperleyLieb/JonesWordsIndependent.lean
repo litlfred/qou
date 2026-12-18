@@ -170,7 +170,7 @@ theorem words_pres_linearIndependent_of_le {n : ℕ} (hn : n ≤ N) :
   have h := (words_pres_linearIndependent q qi N).comp
     (fun w : words (pgen N (q - qi) (q * qi)) n =>
       (⟨w.1, words_subset_of_le _ hn w.2⟩ : presWords q qi N))
-    (fun a b hab => by simpa [Subtype.ext_iff] using hab)
+    (fun a b hab => Subtype.ext (by have := congrArg Subtype.val hab; exact this))
   exact h
 
 end QOU.IwahoriHecke.JonesNormalForm

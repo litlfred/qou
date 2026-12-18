@@ -157,7 +157,7 @@ theorem capEmb_sub (n : ℕ) (a b : TLFin K δ n) :
 /-- **`capEmb a` is negligible iff `a` is**, with no nondegeneracy hypothesis. -/
 theorem negl_capEmb_iff (hε : δ * ε = 1) {n : ℕ} (a : TLFin K δ n) :
     Negl T (n + 1 + 1) (capEmb δ n a) ↔ Negl T n a := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   constructor
   · intro h y
     have h1 := tau_capEmb T n (a * y)
@@ -184,7 +184,7 @@ theorem coe_capEmb_eq_iff (hε : δ * ε = 1) {n : ℕ} (a b : TLFin K δ n) :
 theorem mvn_coe_capEmb (hε : δ * ε = 1) {n : ℕ} {f s : TLFin K δ n}
     (h : MvN (f : Q T n) (s : Q T n)) :
     MvN (capEmb δ n f : Q T (n + 1 + 1)) (capEmb δ n s : Q T (n + 1 + 1)) := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   obtain ⟨hf, hs, a, b, ha, hb, hab, hba⟩ := h
   obtain ⟨a, rfl⟩ := coe_surj T a
   obtain ⟨b, rfl⟩ := coe_surj T b
@@ -249,7 +249,7 @@ theorem simple_mvn_stdLt (hε : δ * ε = 1) (k : ℕ) (hS : ∀ m ≤ k, JWSpec
     (hnd : ∀ m, m + 1 ≤ k → Nondegenerate T m) (htop : T.τ k (jw δ k) = 0)
     (N : ℕ) (φ : Q T N) (hφ : IsSimpleIdem K φ) :
     ∃ s, StdLt δ k N s ∧ MvN φ (s : Q T N) := by
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   induction N using Nat.strong_induction_on with
   | _ N ih =>
   by_cases hNk : N + 1 ≤ k

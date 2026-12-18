@@ -63,7 +63,7 @@ noncomputable def yAlt (q a : R) : R :=
     ri (qnum q (q ^ 2) * qnum q (q ^ 3) * qnum q a ^ 2)
 
 private theorem inverse_eq_of_mul_eq_one' {x y : R} (h : x * y = 1) : ri x = y := by
-  have hx : IsUnit x := isUnit_of_mul_eq_one x y h
+  have hx : IsUnit x := IsUnit.of_mul_eq_one (a := x) y h
   calc ri x = ri x * (x * y) := by rw [h, mul_one]
     _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel x hx, one_mul]
 

@@ -172,7 +172,7 @@ theorem tensLvl_cup {A c n : ℕ} (hn : n = A + 2) (x : TLFin K δ n) :
       ((tens δ x (1 : TLFin K δ c) * (Ring.inverse δ • zig δ (n + c + 1) (A + 1) (c + 2)) : TLFin K δ _) :
         Q T (n + c + 1)) := by
   unfold tensLvl sUQ sVQ
-  rw [P_self, slideV_base, tens_one, slideU_one' (isUnit_of_mul_eq_one δ ε hε) hn,
+  rw [P_self, slideV_base, tens_one, slideU_one' (IsUnit.of_mul_eq_one (a := δ) ε hε) hn,
     ← RingCon.coe_one, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, one_mul]
 
 include hε in
@@ -182,7 +182,7 @@ theorem tensLvl_cap {A c n : ℕ} (hn : n = A + 2) (x : TLFin K δ n) :
       (((Ring.inverse δ • zag δ (n + c + 1) (A + 1) (c + 2)) * tens δ x (1 : TLFin K δ c) : TLFin K δ _) :
         Q T (n + c + 1)) := by
   unfold tensLvl sUQ sVQ
-  rw [P_self, slideU_base, tens_one, slideV_one' (isUnit_of_mul_eq_one δ ε hε) hn,
+  rw [P_self, slideU_base, tens_one, slideV_one' (IsUnit.of_mul_eq_one (a := δ) ε hε) hn,
     ← RingCon.coe_one, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, mul_one]
 
 include hε in
@@ -225,7 +225,7 @@ theorem assoc_cup_second (a b c : ℕ) :
     smul_mul_smul_comm, gen_mul_zig (by omega), smul_smul, tensLvl_cup T hε rfl, cup_mul_zig,
     tensQ_one_coe, tens_one_left, map_smul, pl_zig _ (c + 2) (by omega), recastQ_coe, map_smul,
     recast_zig]
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   rw [show Ring.inverse δ * Ring.inverse δ * δ = Ring.inverse δ by linear_combination (Ring.inverse δ) * (Ring.inverse_mul_cancel δ hδ)]
 
 include hε in
@@ -242,7 +242,7 @@ theorem assoc_cap_second (a b c : ℕ) :
     smul_mul_smul_comm, zag_mul_gen (by omega), smul_smul, tensLvl_cap T hε rfl, zag_mul_cap,
     tensQ_one_coe, tens_one_left, map_smul, pl_zag _ (c + 2) (by omega), recastQ_coe, map_smul,
     recast_zag]
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
   rw [show Ring.inverse δ * Ring.inverse δ * δ = Ring.inverse δ by linear_combination (Ring.inverse δ) * (Ring.inverse_mul_cancel δ hδ)]
 
 theorem one_mem_HomSp (c : ℕ) : (1 : Q T c) ∈ HomSp T c c c := by

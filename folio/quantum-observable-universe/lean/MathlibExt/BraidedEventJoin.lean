@@ -6,8 +6,6 @@ import Mathlib.Data.List.Perm.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Braided joining of a finite poset of events (F3)
@@ -191,7 +189,7 @@ per incomparable swap supplied by `linExt_connected`. -/
 theorem linExt_tensor_iso [PartialOrder α] [Fintype α] {L L' : List α}
     (hL : IsLinExt L) (hL' : IsLinExt L') : Nonempty (T A L ≅ T A L') := by
   apply tensor_iso_of_reflTransGen
-  refine Relation.ReflTransGen.mono ?_ (linExt_connected hL hL')
+  refine Relation.ReflTransGen.mono ?_ _ _ (linExt_connected hL hL')
   rintro _ _ ⟨l₁, l₂, a, b, -, -, rfl, rfl⟩
   exact ⟨l₁, l₂, a, b, rfl, rfl⟩
 

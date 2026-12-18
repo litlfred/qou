@@ -77,7 +77,7 @@ noncomputable def tensLvl (a b a' b' : ℕ) {n m : ℕ} (φ : Q T n) (ψ : Q T m
 include hε in
 theorem sUQ_mul_sVQ {a b n m : ℕ} (ha : a ≤ n) (hpa : n % 2 = a % 2) :
     sUQ T a b m n * sVQ T a b m n = tensQ T (PQ T a n) (PQ T b m) := by
-  rw [sUQ, sVQ, ← RingCon.coe_mul, slideU_mul_slideV_P (isUnit_of_mul_eq_one δ ε hε) ha hpa,
+  rw [sUQ, sVQ, ← RingCon.coe_mul, slideU_mul_slideV_P (IsUnit.of_mul_eq_one (a := δ) ε hε) ha hpa,
     PQ, PQ, tensQ_coe]
 
 include hε in
@@ -85,7 +85,7 @@ theorem sVQ_mul_sUQ {a b n m : ℕ} (ha : a ≤ n) (hpa : n % 2 = a % 2) (hb : b
     (hpb : m % 2 = b % 2) :
     sVQ T a b m n * sUQ T a b m n = PQ T (a + b + 1) (n + m + 1) := by
   rw [sUQ, sVQ, ← RingCon.coe_mul,
-    slideV_mul_slideU_P (isUnit_of_mul_eq_one δ ε hε) ha hpa hb hpb, PQ]
+    slideV_mul_slideU_P (IsUnit.of_mul_eq_one (a := δ) ε hε) ha hpa hb hpb, PQ]
 
 include hε in
 /-- **The level tensor is a morphism** `[a + b + 1] → [a' + b' + 1]`. -/
@@ -141,7 +141,7 @@ theorem tensLvl_capQ_right {a b a' b' n m : ℕ} (hb : b ≤ m) (hb' : b' ≤ m)
   rw [capQ_coe, tensQ_coe, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, ← RingCon.coe_mul,
     ← RingCon.coe_mul, capQ_coe, P_succ_succ δ (by omega : b ≠ m + 1 + 1),
     P_succ_succ δ (by omega : b' ≠ m + 1 + 1),
-    slide_conj_capEmb_right (isUnit_of_mul_eq_one δ ε hε)]
+    slide_conj_capEmb_right (IsUnit.of_mul_eq_one (a := δ) ε hε)]
 
 include hε in
 /-- **Two more strands on the first factor** are two more strands on the tensor. -/
@@ -154,7 +154,7 @@ theorem tensLvl_capQ_left {a b a' b' n m : ℕ} (ha : a ≤ n) (ha' : a' ≤ n) 
   unfold tensLvl sUQ sVQ
   rw [capQ_coe, tensQ_coe, tensQ_coe, ← RingCon.coe_mul, ← RingCon.coe_mul, ← RingCon.coe_mul,
     ← RingCon.coe_mul, capQ_coe, recastQ_coe,
-    slide_conj_succ (isUnit_of_mul_eq_one δ ε hε) ha ha' (P δ b m) (P δ b' m) x y,
+    slide_conj_succ (IsUnit.of_mul_eq_one (a := δ) ε hε) ha ha' (P δ b m) (P δ b' m) x y,
     pl_zero_recast (by omega)]
 
 end Level

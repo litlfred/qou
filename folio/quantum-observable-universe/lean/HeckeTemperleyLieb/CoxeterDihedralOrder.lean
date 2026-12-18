@@ -140,10 +140,10 @@ theorem xSeq_eq_chebyshev {i j : B} (hij : i ≠ j) {m : ℕ} (hm : M i j = m)
   · intro n
     simp only [hT, pow_add, pow_one]
     linear_combination -((ω ^ n + (ω⁻¹) ^ n) / 2) * hωinv
-  · dsimp only
+  · (try dsimp only)
     rw [xSeq_zero]
     norm_num
-  · dsimp only
+  · (try dsimp only)
     rw [xSeq_one, pow_one, pow_one]
     linear_combination (1 / 2 : GeomField) * hT
 

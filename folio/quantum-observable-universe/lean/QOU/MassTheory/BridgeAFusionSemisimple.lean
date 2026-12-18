@@ -128,8 +128,8 @@ theorem isUnit_of_tl2_algEquiv [IsDomain K] (ψ : TL2 (R := K) δ ≃ₐ[K] K ×
   rcases eq_zero_or_eq_of_sq hx with ex | ex <;> rcases eq_zero_or_eq_of_sq hy with ey | ey <;>
     rw [ex, ey] at hb
   · exact absurd hb (by simp)
-  · exact isUnit_of_mul_eq_one δ (-b) (by linear_combination hb)
-  · exact isUnit_of_mul_eq_one δ b (by linear_combination hb)
+  · exact IsUnit.of_mul_eq_one (a := δ) (-b) (by linear_combination hb)
+  · exact IsUnit.of_mul_eq_one (a := δ) b (by linear_combination hb)
   · exact absurd hb (by simp)
 
 /-- **Split semisimple iff the loop value is a unit** (over a domain). -/
@@ -303,7 +303,7 @@ theorem isUnit_coeff_iff (hloop : coev ≫ ev = δ • 𝟙 (𝟙_ C))
     IsUnit b ↔ IsUnit ((fusionSplit ev coev hloop hbij c hc (braidEnd X)).1 -
       (fusionSplit ev coev hloop hbij c hc (braidEnd X)).2) := by
   rw [hab, fusionSplit_span, show a + b * δ - a = b * δ by ring]
-  have hδ : IsUnit δ := isUnit_of_mul_eq_one δ c (by rw [mul_comm]; exact hc)
+  have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) c (by rw [mul_comm]; exact hc)
   exact ⟨fun hb => hb.mul hδ, fun h => isUnit_of_mul_isUnit_left h⟩
 
 /-- **Bridge A's P1, Hecke type for every `n`, from the cup and the cap.** If `End(X ⊗ X)` is

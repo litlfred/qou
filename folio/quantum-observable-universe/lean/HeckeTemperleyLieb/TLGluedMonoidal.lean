@@ -451,7 +451,7 @@ noncomputable def vacQ : Q T 1 := (vacTL δ : Q T 1)
 
 include hε in
 theorem vacQ_idem : vacQ (T := T) * vacQ (T := T) = vacQ (T := T) := by
-  rw [vacQ, ← RingCon.coe_mul, vacTL_idem (isUnit_of_mul_eq_one δ ε hε)]
+  rw [vacQ, ← RingCon.coe_mul, vacTL_idem (IsUnit.of_mul_eq_one (a := δ) ε hε)]
 
 /-- **The zero-strand idempotent in `GObj`**, living as `δ⁻¹ e_0` on `[1]` (two strands). -/
 noncomputable def vacIdem : (GObj.mk 1 : GObj T hε) ⟶ GObj.mk 1 :=
@@ -519,7 +519,7 @@ theorem uR_nat {X Y : GObj T hε} (f : X ⟶ Y) :
     unfold vR vacIdem uR
     rw [← gl_id a, tensHom_gl, tensHom_gl, gl_comp (a + 1 + 1 + 1 + 1), gl_lift (a + 1 + 1)]
     refine gl_congr (a + 1 + 1 + 1 + 1) _ _ _ _ _ _ ?_
-    have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+    have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
     rw [tensLvl_base T (1 : Q T a) (mem_top 1 _), tensQ_vacQ_right (hε := hε), ← PQ_self T a,
       capQ_PQ T hε (by omega), capQ_PQ T hε (by omega)]
     unfold tensLvl sUQ sVQ
@@ -533,7 +533,7 @@ theorem uR_nat {X Y : GObj T hε} (f : X ⟶ Y) :
     rw [tensHom_gl, gl_lift (a + 1 + 1) (a := a + 1 + 1) (b := a), gl_comp (a + 1 + 1 + 1 + 1),
       gl_comp (a + 1 + 1 + 1 + 1)]
     refine gl_congr (a + 1 + 1 + 1 + 1) _ _ _ _ _ _ ?_
-    have hδ : IsUnit δ := isUnit_of_mul_eq_one δ ε hε
+    have hδ : IsUnit δ := IsUnit.of_mul_eq_one (a := δ) ε hε
     rw [capQ_PQ T hε (by omega), PQ_mul_cap (hε := hε) a (a + 1 + 1) (by omega)]
     unfold tensLvl sUQ sVQ
     rw [P_self, slideU_base, tens_one, RingCon.coe_one, mul_one,
@@ -558,12 +558,12 @@ theorem vR_nat {X Y : GObj T hε} (f : X ⟶ Y) :
 include hε in
 theorem zVQ_mem (b : ℕ) : (zV δ b : Q T (b + 1 + 1)) ∈ HomSp T (b + 1 + 1) (b + 1 + 1) b := by
   rw [mem_Hom, PQ_self, mul_one, PQ, ← RingCon.coe_mul,
-    p_mul_zV (isUnit_of_mul_eq_one δ ε hε)]
+    p_mul_zV (IsUnit.of_mul_eq_one (a := δ) ε hε)]
 
 include hε in
 theorem zUQ_mem (b : ℕ) : (zU δ b : Q T (b + 1 + 1)) ∈ HomSp T (b + 1 + 1) b (b + 1 + 1) := by
   rw [mem_Hom, PQ_self, one_mul, PQ, ← RingCon.coe_mul,
-    zU_mul_p (isUnit_of_mul_eq_one δ ε hε)]
+    zU_mul_p (IsUnit.of_mul_eq_one (a := δ) ε hε)]
 
 /-- Auxiliary left-unitor forward map `[b+2] ⟶ [b]` at level `b + 2`. -/
 noncomputable def uL' (b : ℕ) : (GObj.mk (b + 1 + 1) : GObj T hε) ⟶ GObj.mk b :=
@@ -590,7 +590,7 @@ theorem vL_comp_uL (b : ℕ) : vL (T := T) (hε := hε) b ≫ uL b = 𝟙 (GObj.
   rw [Category.assoc, ← Category.assoc (eqToHom _), eqToHom_trans, eqToHom_refl, Category.id_comp,
     gl_comp (b + 1 + 1), ← gl_id b, gl_lift b]
   refine gl_congr (b + 1 + 1) _ _ _ _ _ _ ?_
-  rw [← RingCon.coe_mul, zV_mul_zU (isUnit_of_mul_eq_one δ ε hε), ← PQ, ← PQ_self T b,
+  rw [← RingCon.coe_mul, zV_mul_zU (IsUnit.of_mul_eq_one (a := δ) ε hε), ← PQ, ← PQ_self T b,
     capQ_PQ T hε (by omega)]
 
 theorem recastQ_mul {N N' : ℕ} (h : N = N') (φ ψ : Q T N) :
@@ -639,7 +639,7 @@ theorem uL_comp_vL (b : ℕ) :
     rw [gl_comp (b + 1 + 1)]
     refine gl_congr (b + 1 + 1) _ _ _ _ _ _ ?_
     rw [vacQ, ← RingCon.coe_one, tensQ_coe, recastQ_coe, ← RingCon.coe_mul,
-      zU_mul_zV (isUnit_of_mul_eq_one δ ε hε)]
+      zU_mul_zV (IsUnit.of_mul_eq_one (a := δ) ε hε)]
   have h2 := congrArg (· ≫ eqToHom (congrArg GObj.mk (by omega : b + 1 + 1 = 1 + b + 1))) heq
   simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id] at h2
   unfold uL vL
@@ -672,8 +672,8 @@ theorem uL_nat {X Y : GObj T hε} (g : X ⟶ Y) :
     rw [gl_comp (b + 1 + 1 + 1 + 1), gl_comp (b + 1 + 1), gl_lift (b + 1 + 1)]
     refine gl_congr (b + 1 + 1 + 1 + 1) _ _ _ _ _ _ ?_
     rw [vacQ, PQ, tensQ_coe, recastQ_coe, ← RingCon.coe_mul,
-      zV_mul_tens_cup (isUnit_of_mul_eq_one δ ε hε) b, ← RingCon.coe_mul,
-      p_mul_zV (isUnit_of_mul_eq_one δ ε hε) b, capQ_coe]
+      zV_mul_tens_cup (IsUnit.of_mul_eq_one (a := δ) ε hε) b, ← RingCon.coe_mul,
+      p_mul_zV (IsUnit.of_mul_eq_one (a := δ) ε hε) b, capQ_coe]
   · -- cap `[b+2] → [b]`
     unfold GoodL uL
     dsimp only
@@ -686,7 +686,7 @@ theorem uL_nat {X Y : GObj T hε} (g : X ⟶ Y) :
       gl_comp (b + 1 + 1 + 1 + 1), gl_comp (b + 1 + 1 + 1 + 1)]
     refine gl_congr (b + 1 + 1 + 1 + 1) _ _ _ _ _ _ ?_
     rw [vacQ, PQ, tensQ_coe, recastQ_coe, capQ_coe, ← RingCon.coe_mul,
-      zV_mul_tens_cap (isUnit_of_mul_eq_one δ ε hε) b, ← PQ, capQ_PQ T hε (by omega), PQ,
+      zV_mul_tens_cap (IsUnit.of_mul_eq_one (a := δ) ε hε) b, ← PQ, capQ_PQ T hε (by omega), PQ,
       RingCon.coe_mul]
   · -- base `[b] → [b]`
     obtain ⟨y, rfl⟩ := coe_surj T ψ

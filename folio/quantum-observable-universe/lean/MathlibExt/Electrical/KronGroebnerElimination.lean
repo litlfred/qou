@@ -171,8 +171,8 @@ theorem buchberger_kcl_spoly_eq_cleared_kron {n : ℕ} (c0 ci0 : Fin n → R)
 
 private lemma coeff_X_eq_zero_of_phi0_pos {n : ℕ} {m : CircuitVar n →₀ ℕ}
     (hm : m CircuitVar.phi0 ≠ 0) {v : CircuitVar n} (hv : v ≠ CircuitVar.phi0) :
-    coeff m (X v : MvPolynomial (CircuitVar n) R) = 0 := by
-  rw [coeff_X']
+    (X v : MvPolynomial (CircuitVar n) R).coeff m = 0 := by
+  rw [coeff_X]
   split_ifs with heq
   · exfalso
     apply hm
@@ -184,7 +184,7 @@ Every monomial `m` with positive `phi0`-exponent has coefficient `0` in `buchber
 theorem buchberger_kcl_spoly_eliminates_phi0 {n : ℕ} (c0 ci0 : Fin n → R)
     (c : Fin n → Fin n → R) (i : Fin n)
     (m : CircuitVar n →₀ ℕ) (hm : m CircuitVar.phi0 ≠ 0) :
-    coeff m (buchbergerKclSpoly c0 ci0 c i) = 0 := by
+    (buchbergerKclSpoly c0 ci0 c i).coeff m = 0 := by
   rw [buchberger_kcl_spoly_eq_cleared_kron]
   unfold clearedKronPoly
   rw [coeff_sub, coeff_sum, coeff_C_mul,
@@ -336,7 +336,7 @@ theorem kron_groebner_elimination_package {n : ℕ} (c0 ci0 : Fin n → K)
     {c1 c2 x y z : K} (hc1 : c1 ≠ 0) (hc2 : c2 ≠ 0)
     (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) (hs : x * y + y * z + z * x ≠ 0) :
     (∀ m : CircuitVar n →₀ ℕ, m CircuitVar.phi0 ≠ 0 →
-        coeff m (buchbergerKclSpoly c0 ci0 c i) = 0) ∧
+        (buchbergerKclSpoly c0 ci0 c i).coeff m = 0) ∧
       C (internalDeg c0)⁻¹ * buchbergerKclSpoly c0 ci0 c i = normalizedKronPoly c0 ci0 c i ∧
       (c1 * c2 / (c1 + c2))⁻¹ = c1⁻¹ + c2⁻¹ ∧
       kronConductance ![ (x * y + y * z + z * x) / y,
@@ -364,7 +364,7 @@ theorem kron_groebner_elimination_full (R : Type*) [CommRing R] :
     (∀ {n : ℕ} (c0 ci0 : Fin n → R) (c : Fin n → Fin n → R) (i : Fin n),
         buchbergerKclSpoly c0 ci0 c i ∈ kclIdeal c0 ci0 c ∧
         (∀ m : CircuitVar n →₀ ℕ, m CircuitVar.phi0 ≠ 0 →
-          coeff m (buchbergerKclSpoly c0 ci0 c i) = 0) ∧
+          (buchbergerKclSpoly c0 ci0 c i).coeff m = 0) ∧
         buchbergerKclSpoly c0 ci0 c i = clearedKronPoly c0 ci0 c i ∧
         internalDeg c0 * boundaryDeg ci0 c i - ci0 i * c0 i =
           ∑ j ∈ univ.erase i, (internalDeg c0 * c i j + ci0 i * c0 j)) ∧

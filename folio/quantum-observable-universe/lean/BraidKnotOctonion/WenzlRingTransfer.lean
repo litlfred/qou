@@ -448,12 +448,12 @@ noncomputable def wenzlMarkovTraceOf (q qi : R) (hqi : q * qi = 1) (hq2 : Generi
     {r : ℕ} (hr : r ≠ 0) : HeckeCoset.MarkovTraceFamily R q qi (wenzlZR q r) where
   tr := wtraceWOf q qi hqi hq2 (wenzlWeightR r (q ^ 2))
   tr_one := wtraceWOf_one q qi hqi hq2 _
-    (sum_dim_wenzlWeightR_eq_one q (isUnit_of_mul_eq_one q qi hqi) hq2 hr)
+    (sum_dim_wenzlWeightR_eq_one q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 hr)
   tr_cyclic := wtraceWOf_cyclic q qi hqi hq2 _
   tr_incl := wtraceWOf_incl q qi hqi hq2 _
-    (sum_addable_wenzlWeightR q (isUnit_of_mul_eq_one q qi hqi) hq2 hr)
+    (sum_addable_wenzlWeightR q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 hr)
   tr_markov := wtraceWOf_markov q qi hqi hq2 _ _ fun ν _ hc =>
-    wenzlWeightR_markov_corner q (isUnit_of_mul_eq_one q qi hqi) hq2 hr ν hc
+    wenzlWeightR_markov_corner q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 hr ν hc
 
 /-- **Every Markov trace at `z_r` is the Wenzl-weighted seminormal trace**, over a commutative
 ring. -/

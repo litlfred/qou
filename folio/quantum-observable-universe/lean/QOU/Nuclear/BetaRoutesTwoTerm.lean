@@ -136,7 +136,7 @@ local notation "ri" => Ring.inverse
 
 /-- `Ring.inverse a = b` from `a * b = 1`. -/
 private theorem inv_of_mul_eq_one {a b : R} (h : a * b = 1) : ri a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  have ha : IsUnit a := IsUnit.of_mul_eq_one (a := a) b h
   calc ri a = ri a * (a * b) := by rw [h, mul_one]
     _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
 
@@ -167,7 +167,7 @@ theorem two_qd_inv (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
 theorem two_qd_isUnit (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : IsUnit (q + ri q) := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hq2
-  refine isUnit_of_mul_eq_one _ (q * ri (q ^ 2 + 1)) ?_
+  refine IsUnit.of_mul_eq_one (q * ri (q ^ 2 + 1)) ?_
   · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
 theorem Ps_def (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :

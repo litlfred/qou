@@ -52,8 +52,8 @@ theorem rel_of {x y xi yi ci vi wi di a3 a4 a5 : F} (hxi : x * xi = 1) (hci : (1
     (h5 : (1 - x) * vi = a5) :
     cls x + cls a3 + cls a5 = cls y + cls a4 := by
   have hA : Admissible x y :=
-    ⟨isUnit_of_mul_eq_one _ _ hxi, isUnit_of_mul_eq_one _ _ hci, isUnit_of_mul_eq_one _ _ hyi,
-      isUnit_of_mul_eq_one _ _ hvi, isUnit_of_mul_eq_one _ _ hdi⟩
+    ⟨IsUnit.of_mul_eq_one (a := _) _ hxi, IsUnit.of_mul_eq_one (a := _) _ hci, IsUnit.of_mul_eq_one (a := _) _ hyi,
+      IsUnit.of_mul_eq_one (a := _) _ hvi, IsUnit.of_mul_eq_one (a := _) _ hdi⟩
   have e := three_eq_two hA
   rw [inverse_eq_of_mul_eq_one hxi, inverse_eq_of_mul_eq_one hyi,
     inverse_eq_of_mul_eq_one hwi, inverse_eq_of_mul_eq_one hvi, h3, h4, h5] at e

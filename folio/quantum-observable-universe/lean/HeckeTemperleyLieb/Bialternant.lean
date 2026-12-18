@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.Mathlib.Bialternant — the alternant branching rule
@@ -216,7 +217,7 @@ theorem alt_add_stair (N : ℕ) (ν : Fin N → ℕ) (hν : Monotone ν) (x : Fi
     have hk : ∀ j, ((e k) j : ℕ) = k j := fun j => rfl
     have hmono := schur_index_monotone ν hν (e k)
     have hih := ih _ hmono (Fin.tail x)
-    simp only at hih
+    (try simp only at hih)
     have hexp : ν 0 + stair (N + 1) 0 + ∑ j : Fin N, (ν j.succ + stair (N + 1) j.succ - 1 -
           (ν j.castSucc + stair (N + 1) j.castSucc + k j))
         = ν 0 + ∑ j : Fin N, (ν j.succ - (ν j.castSucc + (e k) j)) := by

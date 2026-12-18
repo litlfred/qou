@@ -215,7 +215,7 @@ theorem aeval_mul_eq_zero_of_two_roots (x w : B) (a b : S) (hab : IsUnit (a - b)
     (hw : aeval x ((X - C a) * (X - C b)) * w = 0) (P : S[X]) (ha : P.eval a = 0)
     (hb : P.eval b = 0) : aeval x P * w = 0 := by
   have hmon : ((X - C a) * (X - C b)).Monic := (monic_X_sub_C a).mul (monic_X_sub_C b)
-  have hdiv := modByMonic_add_div P hmon
+  have hdiv := modByMonic_add_div P ((X - C a) * (X - C b))
   have hrem : P %ₘ ((X - C a) * (X - C b)) = 0 := by
     cases subsingleton_or_nontrivial S with
     | inl _ => exact Subsingleton.elim _ _

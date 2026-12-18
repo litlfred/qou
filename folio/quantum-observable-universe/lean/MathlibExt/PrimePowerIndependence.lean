@@ -1,7 +1,5 @@
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Prime powers are multiplicatively independent in `ℚˣ`
@@ -34,8 +32,8 @@ theorem padicValRat_prime_zpow (q p : ℕ) [Fact q.Prime] (hp : p.Prime) (a : �
       rw [padicValRat.of_nat, padicValNat_primes (Ne.symm h)]; rfl
   rcases a with n | n
   · simp only [Int.ofNat_eq_coe, zpow_natCast]
-    rw [padicValRat.pow hp0, hv]; split_ifs <;> simp
-  · rw [zpow_negSucc, padicValRat.inv, padicValRat.pow hp0, hv]
+    rw [padicValRat.pow, hv]; split_ifs <;> simp
+  · rw [zpow_negSucc, padicValRat.inv, padicValRat.pow, hv]
     split_ifs <;> simp [Int.negSucc_eq]
 
 /-- The `q`-adic valuation of a finite product of prime powers is the sum of the exponents of

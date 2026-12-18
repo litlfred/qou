@@ -205,7 +205,7 @@ theorem markov_conventionD_ring (q : K) (qi : K) (hqi : q * qi = 1) (hq2 : Gener
       = (q ^ 3 * Ring.inverse (q ^ 2 + 1)) * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
           ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν.1 * (seminormalRepOf q qi hqi hq2 m ν.2 y).trace :=
   markov_of_corner_identity_of_isUnit qi hqi hq2 (ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
-    (fun ν _ r hr => ocneanuWeight_corner_identity_ring q (isUnit_of_mul_eq_one q qi hqi) hq21 hgen ν r hr) y
+    (fun ν _ r hr => ocneanuWeight_corner_identity_ring q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq21 hgen ν r hr) y
 
 end SeminormalRep
 

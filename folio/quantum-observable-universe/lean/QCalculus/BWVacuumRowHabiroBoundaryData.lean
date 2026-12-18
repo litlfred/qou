@@ -44,6 +44,9 @@ premise. Sorry-free.
 -/
 import QCalculus.BWVacuumRowHabiroRigidity
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.BraidKnot.Keystone
 
 /-- **The folded fibre boundary datum of the candidate `F_λ = [mark]²/D²` at one fibre root.**
