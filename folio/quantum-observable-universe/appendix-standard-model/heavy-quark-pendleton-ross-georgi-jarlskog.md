@@ -8,7 +8,7 @@ Let $R$ be a commutative ring in a :refterm[quantum observable universe]{#quantu
 
 2. **Pendleton--Ross and Hill cleared fixed-point and Bernoulli ultraviolet-contraction laws.** For any $Y_t, G_3, G_2, G_Y, G_1 \in R$ modelling squared top-Yukawa and gauge couplings on [the generation-3 up-type weight line](#prop:quark-top-row-from-weight-symmetry) \cite{pendleton-ross1981,hill1981}:
    - the pure-colour one-loop ratio balance satisfies $9 Y_t - 16 G_3 + 14 G_3 = 0 \iff 9 Y_t = 2 G_3$;
-   - the twelvefold-cleared electroweak-corrected balance satisfies $12(9 Y_t) = 12(2 G_3) + 3(9 G_2) + 17 G_Y \iff 108 Y_t = 24 G_3 + 27 G_2 + 17 G_Y$, and whenever $5 G_Y = 3 G_1$ and $54 Y_t = 12 G_3 + 27 G_2 + 17 G_Y$, one has $3(90 Y_t) = 3(20 G_3 + 45 G_2 + 17 G_1)$;
+   - the sixfold-cleared frozen-electroweak one-loop balance satisfies $6(9 Y_t) = 6(2 G_3) + 3(9 G_2) + 17 G_Y \iff 54 Y_t = 12 G_3 + 27 G_2 + 17 G_Y$, and whenever $5 G_Y = 3 G_1$ and $54 Y_t = 12 G_3 + 27 G_2 + 17 G_Y$, one has $3(90 Y_t) = 3(20 G_3 + 45 G_2 + 17 G_1)$;
    - for any integrating factor $F \in R$, inhomogeneity integral $I_F \in R$, and inverse-squared ultraviolet and infrared pairs $(u_{0,1}, u_{\mathrm{IR},1}), (u_{0,2}, u_{\mathrm{IR},2}) \in R^2$ satisfying $F u_{\mathrm{IR},1} = u_{0,1} + I_F$ and $F u_{\mathrm{IR},2} = u_{0,2} + I_F$, the inhomogeneity $I_F$ cancels identically:
      $$
      F\,(u_{\mathrm{IR},1} - u_{\mathrm{IR},2}) = u_{0,1} - u_{0,2}.

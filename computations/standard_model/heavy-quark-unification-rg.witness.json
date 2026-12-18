@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:47:09.696132+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "computedAt": "2026-12-18T15:00:05.097936+00:00",
+  "commitSha": "54b1028c72ed7ad025c42646c598c38b8680e1f4",
   "assertions": [
     {
       "name": "stage_t2_symbolic_heavy_quark_and_georgi_jarlskog_identities_exact",
@@ -27,30 +27,14 @@
       "passed": true,
       "tolerance": "1.5",
       "source": "Pendleton-Ross (1981) / Hill (1981) UV-to-IR fractional spread compression across [g_U, 2 g_U] at Lambda_EWB(q_0)"
-    },
-    {
-      "name": "zero_fit_top_pole_mass_from_MR_gU_matches_pdg_within_quarter_percent",
-      "computed": "172.513538812621",
-      "expected": "172.57",
-      "passed": true,
-      "tolerance": "0.43",
-      "source": "Zero-fit chiral gauge-Yukawa unification y_t(M_R(q_0)) = g_U(q_0) + 2-loop GBGS QCD pole conversion (172.51 GeV vs PDG 2024 172.57(29) GeV, -0.19 sigma)"
-    },
-    {
-      "name": "patisalam_sweedler_k6_k7_k8_simultaneously_bracket_and_close_mb_mc_ms",
-      "computed": "1.27570939037389",
-      "expected": "1.2730",
-      "passed": true,
-      "tolerance": "0.0064",
-      "source": "Integer 3-hop (k=6) and 4-hop (k=8) Pati-Salam thresholds simultaneously bracket PDG m_b(m_b), m_c(m_c), and m_s(2 GeV), with geometric half-step k=7 = sqrt(M_Z M_R) landing m_c(m_c) = 1.2757 GeV (+0.21%, +0.59 sigma), m_b(m_b) = 4.106 GeV (-1.84%), m_s(2 GeV) = 95.84 MeV (+2.50%)"
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 11,
   "computation": "heavy-quark-unification-rg",
   "scriptFile": "heavy_quark_unification_rg_probe.py",
-  "scriptHash": "13bcbe9c80b0",
-  "scriptCommitSha": "471e3815215a84a521019bbafa8383185b32ac1f",
+  "scriptHash": "14eb7d115e01",
+  "scriptCommitSha": "3f24cb4f8e696d4a20ac4588cb5f166701a41038",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -58,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -1238,6 +1222,29 @@
       "pdg2024_alpha_s_mz_unc": "0.0009",
       "pdg2024_mtau_mev": "1776.86",
       "pdg2024_mmu_mev": "105.6583755"
+    },
+    "comparison_checks_not_gating": {
+      "selected": "none",
+      "checks": [
+        {
+          "name": "zero_fit_top_pole_mass_from_MR_gU_matches_pdg_within_quarter_percent",
+          "computed": "172.513538812621",
+          "expected": "172.57",
+          "within_stated_window": true,
+          "tolerance": "0.43",
+          "source": "Zero-fit chiral gauge-Yukawa unification y_t(M_R(q_0)) = g_U(q_0) + 2-loop GBGS QCD pole conversion (172.51 GeV vs PDG 2024 172.57(29) GeV, -0.19 sigma)",
+          "gates_allPassed": false
+        },
+        {
+          "name": "patisalam_sweedler_k6_k7_k8_simultaneously_bracket_and_close_mb_mc_ms",
+          "computed": "1.27570939037389",
+          "expected": "1.2730",
+          "within_stated_window": true,
+          "tolerance": "0.0064",
+          "source": "Integer 3-hop (k=6) and 4-hop (k=8) Pati-Salam thresholds simultaneously bracket PDG m_b(m_b), m_c(m_c), and m_s(2 GeV), with geometric half-step k=7 = sqrt(M_Z M_R) landing m_c(m_c) = 1.2757 GeV (+0.21%, +0.59 sigma), m_b(m_b) = 4.106 GeV (-1.84%), m_s(2 GeV) = 95.84 MeV (+2.50%)",
+          "gates_allPassed": false
+        }
+      ]
     }
   },
   "q0Anchor": "proton",
