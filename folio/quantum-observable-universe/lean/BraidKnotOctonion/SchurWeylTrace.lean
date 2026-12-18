@@ -106,7 +106,7 @@ theorem trace_eq_trace_ker_add {K V V' : Type*} [Field K] [AddCommGroup V] [Modu
     ext v
     simp only [LinearMap.comp_apply, Submodule.coe_subtype, LinearMap.restrict_apply]
     have := Submodule.linearProjOfIsCompl_apply_left hC ⟨X v, hK v v.2⟩
-    rw [this]
+    exact congrArg Subtype.val this
   -- the complement block is conjugate to X'
   have hφker : ∀ v : V, φ (pC v) = φ v := by
     intro v
@@ -820,7 +820,7 @@ theorem blk_Em_mul {n : ℕ} (q : R) {X : Matrix (Fin (n + 1) → Fin 2) (Fin (n
   ext a b
   simp only [blk, Matrix.of_apply, Matrix.mul_apply]
   refine sum_over_weight (fun v => Em q n a.1 v * X v b.1) m fun v hv => ?_
-  dsimp only
+  try dsimp only
   by_cases h : X v b.1 = 0
   · rw [h, mul_zero]
   · exact absurd (by rw [hX v b.1 h, b.2]) hv
@@ -830,7 +830,7 @@ theorem blk_mul_Em {n : ℕ} (q : R) (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n
   ext a b
   simp only [blk, Matrix.of_apply, Matrix.mul_apply]
   refine sum_over_weight (fun v => X a.1 v * Em q n v b.1) (m + 1) fun v hv => ?_
-  dsimp only
+  try dsimp only
   by_cases h : Em q n v b.1 = 0
   · rw [h, mul_zero]
   · exact absurd (by rw [Em_weight q v b.1 h, b.2]) hv
@@ -840,7 +840,7 @@ theorem blk_mul {n : ℕ} {X Y : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) →
   ext a b
   simp only [blk, Matrix.of_apply, Matrix.mul_apply]
   refine sum_over_weight (fun v => X a.1 v * Y v b.1) m fun v hv => ?_
-  dsimp only
+  try dsimp only
   by_cases h : Y v b.1 = 0
   · rw [h, mul_zero]
   · exact absurd (by rw [hY v b.1 h, b.2]) hv
@@ -1453,8 +1453,8 @@ theorem fullTwist_mulVec (hq : q ≠ 0) {n : ℕ} (hqn : QIntNonzero q (n + 1)) 
     rw [← hvw, ← Epow_comm q (gam_pow_comm_Em hq n (n + 1)) k v, hGvy, Epow_add,
       Epow_smul, Epow_Em]
   have h2 : Epow q n (k + 2) y = 0 := by
-    have h3 := congrArg (fun x => Em q n *ᵥ x) h1
-    simp only at h3
+    have h3 := congrArg (Em q n *ᵥ ·) h1
+    try simp only at h3
     rw [Matrix.mulVec_add, ← Epow_succ, Matrix.mulVec_smul, hE, smul_zero, zero_add,
       Matrix.mulVec_mulVec, ← gam_pow_comm_Em hq n (n + 1), ← Matrix.mulVec_mulVec, hE,
       Matrix.mulVec_zero] at h3

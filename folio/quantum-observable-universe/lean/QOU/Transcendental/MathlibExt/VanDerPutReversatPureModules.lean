@@ -112,8 +112,8 @@ def Prop1_3_part2 : Prop :=
   ∀ (q : ℂ) (hq : q ≠ 0), ‖q‖ < 1 →
   ∀ (n : ℕ) (hn : n ≠ 0) (t : ℤ), Int.gcd t n = 1 →
   ∀ (p c : ℂ) (hp : p ≠ 0) (hc : c ≠ 0), p ^ n = q →
-    IsIrreducible (resE q hq n hn t p c hp hc) ∧
-    HasCyclicSlope (resE q hq n hn t p c hp hc) t n ∧
+    IsIrreducible (R := Khat) (M := Fin n → Khat) (resE q hq n hn t p c hp hc) ∧
+    HasCyclicSlope (M := Fin n → Khat) (resE q hq n hn t p c hp hc) t n ∧
     ∀ f : DiffHom (resE q hq n hn t p c hp hc) (resE q hq n hn t p c hp hc),
       ∃ a : ℂ, ∀ v, f.toAddHom v = (C a : Khat) • v
 

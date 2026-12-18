@@ -92,23 +92,23 @@ isomorphism is equivariant, `twistedIsoOfRel_smul`). -/
 def twistedIsoOfRel (hα : CocycleRel g h α) : twistedPresheaf g ≅ twistedPresheaf h :=
   NatIso.ofComponents
     (fun T =>
-      { hom := twistedSectionRel hA hα
-        inv := twistedSectionRel hA (CocycleRel.symm hA hα)
+      { hom := ↾(twistedSectionRel hA hα)
+        inv := ↾(twistedSectionRel hA (CocycleRel.symm hA hα))
         hom_inv_id := by
-          funext x
+          ext x
           refine TwistedSection.ext ?_
           funext i V k a
           change A.map a.op (α i)⁻¹ * (A.map a.op (α i) * x.val i k a) = x.val i k a
           rw [hA.map_inv, inv_mul_cancel_left]
         inv_hom_id := by
-          funext x
+          ext x
           refine TwistedSection.ext ?_
           funext i V k a
           change A.map a.op (α i) * (A.map a.op (α i)⁻¹ * x.val i k a) = x.val i k a
           rw [hA.map_inv, mul_inv_cancel_left] })
     (by
       intro T T' f
-      funext x
+      ext x
       refine TwistedSection.ext ?_
       funext i V k a
       rfl)

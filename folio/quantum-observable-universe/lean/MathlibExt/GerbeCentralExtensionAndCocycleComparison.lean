@@ -182,16 +182,16 @@ instance groupObjForgetGrpCat (F : Cᵒᵖ ⥤ GrpCat.{w}) (T : Cᵒᵖ) :
 /-- Forgetful natural transformation `(F ⋙ forget GrpCat) ⟶ (G ⋙ forget GrpCat)` induced by `η : F ⟶ G`. -/
 def forgetGrpNatTrans {F G : Cᵒᵖ ⥤ GrpCat.{w}} (η : F ⟶ G) :
     (F ⋙ forget GrpCat) ⟶ (G ⋙ forget GrpCat) where
-  app T x := η.app T x
+  app T := ↾fun x => η.app T x
   naturality _ _ f := by
-    funext x
+    ext x
     exact NatTrans.naturality_apply η f x
 
 /-- Every `F : Cᵒᵖ ⥤ GrpCat.{w}` induces `IsPresheafOfGroups (F ⋙ forget GrpCat)`. -/
 theorem isPresheafOfGroups_forget (F : Cᵒᵖ ⥤ GrpCat.{w}) :
     IsPresheafOfGroups (F ⋙ forget GrpCat) where
-  map_one _ := map_one _
-  map_mul _ x y := map_mul _ x y
+  map_one f := map_one (F.map f).hom
+  map_mul f x y := map_mul (F.map f).hom x y
 
 /-- **Exact bijection `TorsCocycle U (F ⋙ forget GrpCat) ≃ PresheafOfGroups.OneCocycle F U`**
 (discharging the comparison noted in `MathlibExt/CocycleTorsor.lean`). -/
