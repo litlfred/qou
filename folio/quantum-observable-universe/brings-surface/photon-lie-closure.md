@@ -8,10 +8,4 @@ $$
 
 **Proof.** Write $V - h\sigma_1 = \sigma_0\sigma_1 - h\sigma_0 - h\sigma_1$. Expand both products and reduce $\sigma_i^2$ with the quadratic relation. The two products then differ by $\sigma_1 - \sigma_0 + \sigma_1\sigma_0\sigma_1 - \sigma_0\sigma_1\sigma_0$, and the braid relation removes the last two terms. In the regular representation of $H_3(q)$, $\sigma_1 - \sigma_0$ sends $T_e$ to $T_1 - T_0 \neq 0$. $\square$
 
-The space $W$ is not closed under the commutator: $[\sigma_0, \sigma_1] \notin \operatorname{span}\{1\} + W$ (Lean `QOU.HeckeH3Model.commutator_not_mem_F1`). An exact computation over $\mathbb{Q}(q)$ shows that its Lie closure is
-
-$$
-  \mathfrak{g}_W = W \oplus \operatorname{span}\{[\sigma_0, \sigma_1],\; \sigma_0\sigma_1\sigma_0\},
-$$
-
-of dimension $5$, and that it does not contain $1$. One bracket of photon directions therefore reaches the electron word $\sigma_0\sigma_1\sigma_0$. The identity above also shows that the Baker–Campbell–Hausdorff series gives no selection rule on $W$: its second-order term can stay inside $W$.
+The space $W$ is not closed under the commutator: $[\sigma_0, \sigma_1] \notin \operatorname{span}\{1\} + W$, because in the standard basis of $H_3(q)$ the commutator $\sigma_0\sigma_1 - \sigma_1\sigma_0$ has coefficient $-1$ on $\sigma_1\sigma_0$, while $\operatorname{span}\{1\} + W$ is spanned by $1, \sigma_0, \sigma_1, \sigma_0\sigma_1$. The identity above also shows that the Baker–Campbell–Hausdorff series gives no selection rule on $W$: its second-order term can stay inside $W$.

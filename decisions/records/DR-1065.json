@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1065",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Retire muon_electron_ratio_from_topology (measured values in a statement) to fsh-guts",
+  "decides": "Should PR #13491 land: Retire muon_electron_ratio_from_topology (measured values in a statement) to fsh-guts?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13491",
+      "url": "https://github.com/litlfred/qou/pull/13491"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:35:01Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:35:01Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "Retire muon_electron_ratio_from_topology (measured values in a statement) to fsh-guts",
+  "createdAt": "2026-12-11T15:35:01Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13491",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13491",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

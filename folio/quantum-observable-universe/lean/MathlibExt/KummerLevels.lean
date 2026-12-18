@@ -366,7 +366,11 @@ theorem padicNorm_zetaReg_sub_le_pow (hp5 : 5 ≤ p) (e : ℕ) (he : 1 ≤ e) (k
       -((A / k + -(A' / k')) + (((c : ℚ) ^ (k - 1) * (W p e c k : ℚ) -
         (c : ℚ) ^ (k' - 1) * (W p e c k' : ℚ)) +
         ((c : ℚ) ^ k' - (c : ℚ) ^ k) * ((1 - (p : ℚ) ^ (k' - 1)) * bernoulli k' / k'))) := by
-    rw [hA, hA']; unfold zetaReg; field_simp; ring
+    rw [hA, hA']; unfold zetaReg; simp only [div_eq_mul_inv, mul_inv]
+    have ek := mul_inv_cancel₀ hk0
+    have ek' := mul_inv_cancel₀ hk'0
+    linear_combination (-((c : ℚ) ^ (k - 1) * (W p e c k : ℚ))) * ek
+      + ((c : ℚ) ^ (k' - 1) * (W p e c k' : ℚ)) * ek'
   have hfin : padicNorm p (((c : ℚ) ^ k - 1) * (zetaReg p k - zetaReg p k')) ≤
       ((p : ℚ)⁻¹) ^ e := by
     rw [hid, padicNorm.neg]
@@ -391,7 +395,7 @@ theorem congrModPow_of_padicNorm_le (e : ℕ) {a b : ℚ}
     exact h
   refine ⟨y.num, y.den, not_dvd_den_of_padicNorm_le_one hyle, ?_⟩
   rw [mul_div_assoc, show ((y.den : ℤ) : ℚ) = (y.den : ℚ) by norm_cast, Rat.num_div_den, hy]
-  field_simp
+  exact (mul_div_cancel₀ (a - b) hp0).symm
 
 /-- **`KummerCongruence p` at every level, for every prime `p`, when `p ∤ k, k'`.** The named
 Prop `KummerCongruence p` also covers the classes `p ∣ k`; see

@@ -1,30 +1,29 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-07T10:19:49.793413+00:00",
-  "commitSha": "e0fa8d7e50029b30e2e972daf610417359aee37d",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T07:30:34.735370+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "durationMs": 0,
   "computation": "canonical-tr-m-three-path-comparison",
   "scriptFile": "canonical_tr_m_three_path_comparison.py",
-  "scriptHash": "fae62946278b",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "9112ca791ed4",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -35,28 +34,20 @@
   "description": "Compares the three tr_M(q_0) computation paths in the repo against the canonical Hoefsmit+Wenzl bridge witness.  Headline: bridge ≡ markov_peel; pyhecke SW disagrees by orders of magnitude; legacy is only ~15% off but still wrong.  T ≠ ³He on the canonical path (ratio 1.985), refuting PR #524's 'isospin forces equality' claim.",
   "rows": [
     {
-      "atom": "deuteron",
-      "bridge_canonical": 0.5751722439177719,
-      "markov_peel": 0.3882864715477133,
-      "pyhecke_SW_pseudo_canonical": 0.13044803500008947,
-      "peel_vs_bridge_ratio": 0.6750785971571044,
-      "pyhecke_vs_bridge_ratio": 0.22679820937037196
-    },
-    {
       "atom": "tritium",
-      "bridge_canonical": 0.22931010210455652,
+      "bridge_canonical": 0.029144042360972067,
       "markov_peel": 0.10405211867552604,
       "pyhecke_SW_pseudo_canonical": 0.03740955111904189,
-      "peel_vs_bridge_ratio": 0.4537615993388826,
-      "pyhecke_vs_bridge_ratio": 0.16313956853930744
+      "peel_vs_bridge_ratio": 3.5702706366796364,
+      "pyhecke_vs_bridge_ratio": 1.2836088644016825
     },
     {
       "atom": "helium-3",
-      "bridge_canonical": 0.4037670368514282,
+      "bridge_canonical": 0.05859625365443638,
       "markov_peel": 0.20654085856226245,
       "pyhecke_SW_pseudo_canonical": 0.03740955111904189,
-      "peel_vs_bridge_ratio": 0.5115347210432686,
-      "pyhecke_vs_bridge_ratio": 0.09265132540477113
+      "peel_vs_bridge_ratio": 3.524813374252725,
+      "pyhecke_vs_bridge_ratio": 0.6384290596402244
     },
     {
       "atom": "helium-4",

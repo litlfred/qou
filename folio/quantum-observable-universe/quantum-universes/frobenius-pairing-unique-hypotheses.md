@@ -1,0 +1,5 @@
+Neither hypothesis of [the uniqueness proposition](#prop:frobenius-pairing-unique) can be dropped. The two hypotheses enter its proof at separate points: symmetry makes the comparison element $a$ commute with every $x$, and centrality turns a commuting element into a scalar. Each example below breaks exactly one of these steps.
+
+For $B = M_n(R)$ with $n \geq 2$ and $R \neq 0$, the forms $x \mapsto \mathrm{tr}(a x)$ with $a$ invertible and non-scalar are non-degenerate, non-symmetric, and not proportional to $\mathrm{tr}$: symmetry fails because $\mathrm{tr}(a\,xy) \neq \mathrm{tr}(a\,yx)$ for suitable $x, y$ when $a$ is not central, and $\mathrm{tr}(a x) = c\,\mathrm{tr}(x)$ for all $x$ would force $a = c \cdot 1$. Here $B$ is central, so it is symmetry that is missing.
+
+For $B = R \times R$ with $R \neq 0$ and $2 \in R^{\times}$, the symmetric forms $(x, y) \mapsto x + y$ and $(x, y) \mapsto x + 2y$ are non-degenerate (their comparison element $(1, 2)$ is a unit) and not proportional, by a direct check on $(1, 0)$ and $(0, 1)$. Here $B$ is commutative, so symmetry holds, and it is centrality that fails: $Z(B) = B \neq R \cdot 1_B$.

@@ -60,7 +60,6 @@ theorem sum_prod_qratio_corner {s : Finset ι} {v : ι → F} (hv : Set.InjOn v 
     (hvb : v b = 1) (hne : ∀ i ∈ s, i ≠ b → Q * v i - v b ≠ 0) :
     (∑ i ∈ s, (∏ j ∈ s.erase i, (Q * v i - v j) / (v i - v j)) * ((Q - 1) / (Q * v i - v b)))
       = 1 := by
-  classical
   have hQ1' : Q - 1 ≠ 0 := sub_ne_zero.mpr hQ1
   have hcard : 1 ≤ s.card := Finset.card_pos.mpr ⟨b, hb⟩
   set f : F[X] := ∏ j ∈ s, (X - C (v j)) with hf

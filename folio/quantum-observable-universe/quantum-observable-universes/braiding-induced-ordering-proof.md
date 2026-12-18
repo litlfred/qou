@@ -6,4 +6,4 @@ Comparing length first is what makes the order well-founded. Plain lexicographic
 
 These two properties are the axioms of an [admissible system](#unital-groebner-bases:def:admissible-system) on the free monoid. The argument uses only concatenation and the order on the letters, so the quadratic Hecke relation, the Yang–Baxter relation and the braiding $c_{V,V}$ play no role.
 
-The Lean theorem `braiding_induced_ordering_holds` proves both parts for an alphabet of any finite size. For well-foundedness it encodes a word of length $d$ as a base-$n$ number below $n^d$, so that at fixed length the lexicographic order becomes the order of natural numbers and the pair (length, code) is compared in a well-founded product order. $\square$
+Both parts hold for an alphabet of any finite size. For well-foundedness, a word of length $d$ is encoded as a base-$n$ number below $n^d$, so that at fixed length the lexicographic order becomes the order of natural numbers and the pair (length, code) is compared in a well-founded product order. $\square$

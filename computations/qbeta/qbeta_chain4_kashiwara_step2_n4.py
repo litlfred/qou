@@ -47,13 +47,14 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from qou_substrate.constants import q_at  # noqa: E402
+set_compute_dps(85)
 
 RESIDUE_A = mp.mpf("1.804e-15")
 # h_q at proton-pinned q_0 (post 2026-05-28 re-pin)
 H_Q_SUBSTRATE = mp.mpf("0.092250227040225014")
 # Single-anchor evaluation only; cross-anchor in Step 3
-Q_PROTON_50 = mp.mpf("1.10997858275138080759166909561")
+Q_PROTON_50 = q_at(85)
 
 
 def partition_invariants_n4() -> dict:

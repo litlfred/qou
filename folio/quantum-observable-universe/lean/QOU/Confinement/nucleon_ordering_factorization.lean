@@ -376,4 +376,30 @@ theorem nonempty_H3WedderburnMarkovModel :
     Nonempty (H3WedderburnMarkovModel ℤ ℤ) :=
   ⟨canonicalH3WedderburnMarkovModel⟩
 
+/-- **Proposition `prop:nucleon-ordering-factorization`** (resolving declaration). Under the
+channel expansion `hdecomp` of the trace (a hypothesis of the statement), for every ordered list
+of factors `ts` and every reordering `ts'` of it: (1) the trace of the product splits into the
+symmetric product, the trace of the ordered `2 × 2` standard-channel product and the alternating
+product; (2) the symmetric and alternating products are the same for `ts` and `ts'`; (3) if the
+two ordered standard-channel products have the same trace, the two traces agree. -/
+theorem nucleon_ordering_factorization_statement {A : Type*} {R : Type*}
+    [Monoid A] [CommRing R] (trM : A → R) (W_sym W_std W_alt : R)
+    (ρ_sym ρ_alt : A →* R) (ρ_std : A →* Matrix (Fin 2) (Fin 2) R)
+    (hdecomp : ∀ x, trM x = W_sym * ρ_sym x + W_std * Matrix.trace (ρ_std x)
+      + W_alt * ρ_alt x)
+    (ts ts' : List A) (hperm : ts.Perm ts') :
+    trM ts.prod = W_sym * (ts.map ρ_sym).prod
+        + W_std * Matrix.trace (ts.map ρ_std).prod + W_alt * (ts.map ρ_alt).prod ∧
+    (ts.map ρ_sym).prod = (ts'.map ρ_sym).prod ∧
+    (ts.map ρ_alt).prod = (ts'.map ρ_alt).prod ∧
+    (Matrix.trace (ts.map ρ_std).prod = Matrix.trace (ts'.map ρ_std).prod →
+      trM ts.prod = trM ts'.prod) := by
+  have h := nucleon_ordering_factorization_of_wedderburn trM W_sym W_std W_alt ρ_sym ρ_alt ρ_std
+    hdecomp ts
+  have h' := nucleon_ordering_factorization_of_wedderburn trM W_sym W_std W_alt ρ_sym ρ_alt ρ_std
+    hdecomp ts'
+  refine ⟨h, scalar_channel_ordering_independent _ ts ts' hperm,
+    scalar_channel_ordering_independent _ ts ts' hperm, fun hstd => ?_⟩
+  exact trace_ordering_independent (fun t => ρ_sym t) (fun t => ρ_alt t) hperm h h' hstd
+
 end QOU.Interactions

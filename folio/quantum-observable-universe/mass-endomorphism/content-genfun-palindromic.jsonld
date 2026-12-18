@@ -22,7 +22,7 @@
   "cites": [
     "references/stanley1999"
   ],
-  "leanRef": "qou:QOU.Mass.ContentGenfun.C4_palindromic",
+  "leanRef": "qou:QOU.Mass.ContentGenfun.content_genfun_palindromic",
   "text": "content-genfun-palindromic.md",
   "leanSource": "content-genfun-palindromic.lean",
   "provenance": "authored"

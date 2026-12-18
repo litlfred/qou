@@ -21,21 +21,4 @@ S^{\mathrm{bal}}(n; q)\, q^{n(n-1)/2}
 $$
 
 *In particular both sides specialise at $q = 1$ to the involution count
-$I(n)$. The common value is a polynomial in $q$ of degree*
-
-$$
-\deg \;=\; n^{2} \;-\; H_{\min}(n),
-\qquad
-H_{\min}(n) \;=\; \min_{\lambda \vdash n} \sum_{c \in \lambda} h(c),
-$$
-
-*the minimum being over partitions of $n$ of the total hook length. Writing
-$T_k = k(k+1)/2$, this minimum is itself closed-form,*
-
-$$
-H_{\min}(n) \;=\; 2n - 1 \;+\; \sum_{k \ge 2,\; T_k \le n-1} (n - T_k)
-\;=\; \tfrac{2\sqrt{2}}{3}\, n^{3/2} + O(n),
-$$
-
-*attained at the staircase $(k, k-1, \dots, 1)$ when $n = T_k$ is triangular,
-where it equals the square pyramidal number $k(k+1)(2k+1)/6$.*
+$I(n)$.*

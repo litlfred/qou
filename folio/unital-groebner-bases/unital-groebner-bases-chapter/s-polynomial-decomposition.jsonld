@@ -26,11 +26,13 @@
     "s-polynomial",
     "cancellation"
   ],
+  "leanRef": "ugb:UGB.UnitalGroebner.Prop7.s_polynomial_decomposition",
   "text": "s-polynomial-decomposition.md",
+  "leanSource": "s-polynomial-decomposition.lean",
   "meta": {
     "paperNumber": "7",
     "paperLocation": "§2, p. 7",
-    "formalStatus": "none"
+    "formalStatus": "proved"
   },
   "provenance": "authored"
 }

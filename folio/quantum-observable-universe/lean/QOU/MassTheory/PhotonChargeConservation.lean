@@ -5,11 +5,11 @@
   Photon (owner ruling 2026-11-20): `γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`.
 
   §1 (Schur–Weyl, charge conservation). On `(R²)^{⊗3}`, basis `e_i e_j e_k` with `0 = u`,
-  `1 = d`, the Jimbo check-R matrix acts on two adjacent strands by
+  `1 = d`, the Jimbo check-R operator acts on two adjacent strands by
   `ee ↦ q·ee` (equal letters), `ud ↦ du`, `du ↦ ud + h·du`, `h = q - q⁻¹`, which is the
   braiding of `NucleonWeightSpaceTraces` restricted to the `(2,1)` and `(1,2)` weight spaces.
   Every entry of `σ₁`, `σ₂` joins two basis vectors with the same number of `u` letters
-  (`sig1_support`, `sig2_support`). Hence `σ₁`, `σ₂` commute with every diagonal operator
+  (`sig1K_support`, `sig2K_support`). Hence `σ₁`, `σ₂` commute with every diagonal operator
   `D_f = diag(f(#u))` (`commute_sig1`, `commute_sig2`), so the whole subalgebra they generate
   does too (`adjoin_commute`). Photons with `σ₁⁻¹` written as `σ₂ - h` (the Hecke relation,
   `hecke_sig2`) lie in that subalgebra, and so do all finite products of photons
@@ -25,22 +25,14 @@
   (`trivWord_eq`); if `q` is not a root of unity it equals `1` iff the writhe is `0`
   (`trivWord_eq_one_iff`).
 
-  -- Ref: [kassel1995] (Jimbo R-matrix, Schur–Weyl); [leitner2026] def:photon
+  -- Ref: [kassel1995] (Jimbo R-operator, Schur–Weyl); [leitner2026] def:photon
 -/
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Module
+import Mathlib.Tactic
 
 namespace QOU.MassTheory.PhotonChargeConservation
 
-open Matrix
-
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## §1 Charge conservation on `(R²)^{⊗3}` -/
 
@@ -51,54 +43,81 @@ abbrev Idx := Fin 2 × Fin 2 × Fin 2
 def nu (x : Idx) : ℕ :=
   (if x.1 = 0 then 1 else 0) + (if x.2.1 = 0 then 1 else 0) + (if x.2.2 = 0 then 1 else 0)
 
+/-- Lift a kernel `Idx → Idx → R` to a linear endomorphism in `Module.End R (Idx → R)`. -/
+def toEnd (K : Idx → Idx → R) : Module.End R (Idx → R) where
+  toFun v x := ∑ y : Idx, K x y * v y
+  map_add' v w := by
+    funext x
+    simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+  map_smul' r v := by
+    funext x
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun y _ => by ring
+
 /-- Jimbo check-R on two strands: entry (row `(i,j)`, column `(k,l)`). -/
-def rc (q : R) (i j k l : Fin 2) : R :=
-  if i = k ∧ j = l ∧ k = l then q
+def rc (q : Rˣ) (i j k l : Fin 2) : R :=
+  if i = k ∧ j = l ∧ k = l then (q : R)
   else if k = 0 ∧ l = 1 ∧ i = 1 ∧ j = 0 then 1
   else if k = 1 ∧ l = 0 ∧ i = 0 ∧ j = 1 then 1
-  else if k = 1 ∧ l = 0 ∧ i = 1 ∧ j = 0 then q - q⁻¹
+  else if k = 1 ∧ l = 0 ∧ i = 1 ∧ j = 0 then (q : R) - ((q⁻¹ : Rˣ) : R)
   else 0
 
-/-- `σ₁` on strands 1, 2. -/
-def sig1 (q : R) : Matrix Idx Idx R :=
+/-- Kernel of `σ₁` on strands 1, 2. -/
+def sig1K (q : Rˣ) : Idx → Idx → R :=
   fun x y => rc q x.1 x.2.1 y.1 y.2.1 * (if x.2.2 = y.2.2 then 1 else 0)
 
-/-- `σ₂` on strands 2, 3. -/
-def sig2 (q : R) : Matrix Idx Idx R :=
+/-- Kernel of `σ₂` on strands 2, 3. -/
+def sig2K (q : Rˣ) : Idx → Idx → R :=
   fun x y => (if x.1 = y.1 then 1 else 0) * rc q x.2.1 x.2.2 y.2.1 y.2.2
 
-theorem sig1_support (q : R) (x y : Idx) (h : nu x ≠ nu y) : sig1 q x y = 0 := by
+/-- `σ₁` as a linear endomorphism of `Idx → R`. -/
+def sig1 (q : Rˣ) : Module.End R (Idx → R) := toEnd (sig1K q)
+
+/-- `σ₂` as a linear endomorphism of `Idx → R`. -/
+def sig2 (q : Rˣ) : Module.End R (Idx → R) := toEnd (sig2K q)
+
+theorem sig1_support (q : Rˣ) (x y : Idx) (h : nu x ≠ nu y) : sig1K q x y = 0 := by
   obtain ⟨a, b, c⟩ := x; obtain ⟨d, e, f⟩ := y
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> fin_cases e <;>
-    fin_cases f <;> simp_all [sig1, rc, nu]
+    fin_cases f <;> simp_all [sig1K, rc, nu]
 
-theorem sig2_support (q : R) (x y : Idx) (h : nu x ≠ nu y) : sig2 q x y = 0 := by
+theorem sig2_support (q : Rˣ) (x y : Idx) (h : nu x ≠ nu y) : sig2K q x y = 0 := by
   obtain ⟨a, b, c⟩ := x; obtain ⟨d, e, f⟩ := y
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> fin_cases e <;>
-    fin_cases f <;> simp_all [sig2, rc, nu]
+    fin_cases f <;> simp_all [sig2K, rc, nu]
 
-/-- The diagonal operator `diag(f(#u))`. -/
-def chargeOp (f : ℕ → R) : Matrix Idx Idx R := Matrix.diagonal (fun x => f (nu x))
+/-- The diagonal operator `diag(f(#u))` as a linear endomorphism of `Idx → R`. -/
+def chargeOp (f : ℕ → R) : Module.End R (Idx → R) where
+  toFun v x := f (nu x) * v x
+  map_add' v w := by funext x; simp only [Pi.add_apply, mul_add]
+  map_smul' r v := by funext x; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
-theorem commute_of_support (f : ℕ → R) (X : Matrix Idx Idx R)
-    (hX : ∀ x y, nu x ≠ nu y → X x y = 0) : X * chargeOp f = chargeOp f * X := by
-  ext x y
-  simp only [chargeOp, Matrix.mul_diagonal, Matrix.diagonal_mul]
+@[simp]
+private lemma end_mul_apply (S T : Module.End R (Idx → R)) (v : Idx → R) :
+    (S * T) v = S (T v) := rfl
+
+theorem commute_of_support (f : ℕ → R) (K : Idx → Idx → R)
+    (hK : ∀ x y, nu x ≠ nu y → K x y = 0) :
+    toEnd K * chargeOp f = chargeOp f * toEnd K := by
+  refine LinearMap.ext fun v => funext fun x => ?_
+  dsimp only [end_mul_apply, toEnd, chargeOp, LinearMap.coe_mk, AddHom.coe_mk]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun y _ => ?_
   by_cases hxy : nu x = nu y
-  · rw [hxy, mul_comm]
-  · rw [hX x y hxy]; ring
+  · rw [hxy]; ring
+  · rw [hK x y hxy]; ring
 
-theorem commute_sig1 (q : R) (f : ℕ → R) : sig1 q * chargeOp f = chargeOp f * sig1 q :=
+theorem commute_sig1 (q : Rˣ) (f : ℕ → R) : sig1 q * chargeOp f = chargeOp f * sig1 q :=
   commute_of_support f _ (sig1_support q)
 
-theorem commute_sig2 (q : R) (f : ℕ → R) : sig2 q * chargeOp f = chargeOp f * sig2 q :=
+theorem commute_sig2 (q : Rˣ) (f : ℕ → R) : sig2 q * chargeOp f = chargeOp f * sig2 q :=
   commute_of_support f _ (sig2_support q)
 
 /-- Everything in the algebra generated by `σ₁, σ₂` commutes with every charge operator. -/
-theorem adjoin_commute (q : R) (f : ℕ → R) {X : Matrix Idx Idx R}
-    (hX : X ∈ Algebra.adjoin R ({sig1 q, sig2 q} : Set (Matrix Idx Idx R))) :
+theorem adjoin_commute (q : Rˣ) (f : ℕ → R) {X : Module.End R (Idx → R)}
+    (hX : X ∈ Algebra.adjoin R ({sig1 q, sig2 q} : Set (Module.End R (Idx → R)))) :
     X * chargeOp f = chargeOp f * X := by
-  have hle : Algebra.adjoin R ({sig1 q, sig2 q} : Set (Matrix Idx Idx R)) ≤
+  have hle : Algebra.adjoin R ({sig1 q, sig2 q} : Set (Module.End R (Idx → R))) ≤
       Subalgebra.centralizer R {chargeOp f} := by
     rw [Algebra.adjoin_le_iff]
     rintro Y (rfl | rfl) <;> intro Z hZ <;> rw [Set.mem_singleton_iff] at hZ <;> subst hZ
@@ -106,25 +125,49 @@ theorem adjoin_commute (q : R) (f : ℕ → R) {X : Matrix Idx Idx R}
     · exact (commute_sig2 q f).symm
   exact (hle hX (chargeOp f) (Set.mem_singleton _)).symm
 
-set_option maxHeartbeats 4000000 in
+private lemma sig2_apply (q : Rˣ) (v : Idx → R) (a b c : Fin 2) :
+    sig2 q v (a, b, c) = ∑ u : Fin 2, ∑ w : Fin 2, rc q b c u w * v (a, u, w) := by
+  simp [sig2, toEnd, sig2K, Fintype.sum_prod_type]
+
+private lemma rc_hecke_vec (q : Rˣ) (g : Fin 2 → Fin 2 → R) (b c : Fin 2) :
+    (∑ u : Fin 2, ∑ w : Fin 2,
+      rc q b c u w *
+        ((∑ e : Fin 2, ∑ f : Fin 2, rc q u w e f * g e f) -
+          ((q : R) - ((q⁻¹ : Rˣ) : R)) * g u w)) = g b c := by
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  fin_cases b <;> fin_cases c <;>
+    dsimp only [rc] <;>
+    simp only [Fin.sum_univ_two, Fin.isValue] <;>
+    dsimp [rc]
+  · linear_combination (g 0 0) * hq
+  · ring
+  · ring
+  · linear_combination (g 1 1) * hq
+
 /-- The Hecke relation for `σ₂`; so `σ₂⁻¹ = σ₂ - h`. -/
-theorem hecke_sig2 (q : R) (hq : q ≠ 0) :
-    sig2 q * (sig2 q - (q - q⁻¹) • (1 : Matrix Idx Idx R)) = 1 := by
-  ext ⟨a, b, c⟩ ⟨d, e, f⟩
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> fin_cases e <;>
-    fin_cases f <;>
-    simp [sig2, rc, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
-      Matrix.one_apply, Matrix.sub_apply] <;> field_simp <;> ring
+theorem hecke_sig2 (q : Rˣ) :
+    sig2 q * (sig2 q - ((q : R) - ((q⁻¹ : Rˣ) : R)) • (1 : Module.End R (Idx → R))) = 1 := by
+  refine LinearMap.ext fun v => funext fun ⟨a, b, c⟩ => ?_
+  change sig2 q (sig2 q v - ((q : R) - ((q⁻¹ : Rˣ) : R)) • v) (a, b, c) = v (a, b, c)
+  rw [sig2_apply]
+  have hinner : ∀ u w : Fin 2,
+      (sig2 q v - ((q : R) - ((q⁻¹ : Rˣ) : R)) • v) (a, u, w) =
+        (∑ e : Fin 2, ∑ f : Fin 2, rc q u w e f * v (a, e, f)) -
+          ((q : R) - ((q⁻¹ : Rˣ) : R)) * v (a, u, w) := by
+    intro u w
+    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, sig2_apply]
+  simp only [hinner]
+  exact rc_hecke_vec q (fun u w => v (a, u, w)) b c
 
 /-- The photon `1 + a·σ₁ + b·σ₂ + c·σ₁σ₂⁻¹` on `(R²)^{⊗3}`, with `σ₂⁻¹ = σ₂ - h`. -/
-def photon (q a b c : R) : Matrix Idx Idx R :=
-  1 + a • sig1 q + b • sig2 q + c • (sig1 q * (sig2 q - (q - q⁻¹) • 1))
+def photon (q : Rˣ) (a b c : R) : Module.End R (Idx → R) :=
+  1 + a • sig1 q + b • sig2 q + c • (sig1 q * (sig2 q - ((q : R) - ((q⁻¹ : Rˣ) : R)) • 1))
 
-theorem photon_mem (q a b c : R) :
-    photon q a b c ∈ Algebra.adjoin R ({sig1 q, sig2 q} : Set (Matrix Idx Idx R)) := by
-  have h1 : sig1 q ∈ Algebra.adjoin R ({sig1 q, sig2 q} : Set (Matrix Idx Idx R)) :=
+theorem photon_mem (q : Rˣ) (a b c : R) :
+    photon q a b c ∈ Algebra.adjoin R ({sig1 q, sig2 q} : Set (Module.End R (Idx → R))) := by
+  have h1 : sig1 q ∈ Algebra.adjoin R ({sig1 q, sig2 q} : Set (Module.End R (Idx → R))) :=
     Algebra.subset_adjoin (Set.mem_insert _ _)
-  have h2 : sig2 q ∈ Algebra.adjoin R ({sig1 q, sig2 q} : Set (Matrix Idx Idx R)) :=
+  have h2 : sig2 q ∈ Algebra.adjoin R ({sig1 q, sig2 q} : Set (Module.End R (Idx → R))) :=
     Algebra.subset_adjoin (Set.mem_insert_of_mem _ (Set.mem_singleton _))
   unfold photon
   refine Subalgebra.add_mem _ (Subalgebra.add_mem _ (Subalgebra.add_mem _
@@ -134,7 +177,7 @@ theorem photon_mem (q a b c : R) :
 
 /-- **Charge conservation.** Every finite product of photons commutes with every charge
 operator `diag(f(#u))`. -/
-theorem photon_prod_commute (q : R) (f : ℕ → R) (L : List (R × R × R)) :
+theorem photon_prod_commute (q : Rˣ) (f : ℕ → R) (L : List (R × R × R)) :
     (L.map fun φ => photon q φ.1 φ.2.1 φ.2.2).prod * chargeOp f =
       chargeOp f * (L.map fun φ => photon q φ.1 φ.2.1 φ.2.2).prod := by
   apply adjoin_commute q f
@@ -145,27 +188,31 @@ theorem photon_prod_commute (q : R) (f : ℕ → R) (L : List (R × R × R)) :
 
 /-- A photon product maps a vector supported on `#u = n` to a vector supported on `#u = n`:
 the proton (`n = 2`) and neutron (`n = 1`) weight spaces are preserved. -/
-theorem photon_prod_preserves (q : R) (n : ℕ) (L : List (R × R × R)) (v : Idx → R)
+theorem photon_prod_preserves (q : Rˣ) (n : ℕ) (L : List (R × R × R)) (v : Idx → R)
     (hv : ∀ x, nu x ≠ n → v x = 0) :
-    ∀ x, nu x ≠ n → ((L.map fun φ => photon q φ.1 φ.2.1 φ.2.2).prod *ᵥ v) x = 0 := by
+    ∀ x, nu x ≠ n → (((L.map fun φ => photon q φ.1 φ.2.1 φ.2.2).prod) v) x = 0 := by
   set X := (L.map fun φ => photon q φ.1 φ.2.1 φ.2.2).prod
   let f : ℕ → R := fun m => if m = n then 1 else 0
-  have hDv : chargeOp f *ᵥ v = v := by
+  have hDv : chargeOp f v = v := by
     funext x
-    simp only [chargeOp, Matrix.mulVec_diagonal, f]
+    simp only [chargeOp, LinearMap.coe_mk, AddHom.coe_mk, f]
     by_cases h : nu x = n <;> simp [h, hv x]
   have hc := photon_prod_commute q f L
   intro x hx
-  have : (chargeOp f *ᵥ (X *ᵥ v)) x = (X *ᵥ v) x := by
-    rw [Matrix.mulVec_mulVec, ← hc, ← Matrix.mulVec_mulVec, hDv]
-  simp only [chargeOp, Matrix.mulVec_diagonal, f, if_neg hx, zero_mul] at this
-  exact this.symm
+  have hfix : (chargeOp f (X v)) x = (X v) x := by
+    have h1 := congrArg (fun T : Module.End R (Idx → R) => (T v) x) hc.symm
+    dsimp only [end_mul_apply] at h1
+    rw [hDv] at h1
+    exact h1
+  simp only [chargeOp, LinearMap.coe_mk, AddHom.coe_mk, f, if_neg hx, zero_mul] at hfix
+  exact hfix.symm
 
 /-! ## §2 No charge grading inside the algebra -/
 
 /-- If `σ² = hσ + 1` with `h ≠ 0` and `{1, σ}` independent, an algebra map that scales `σ`
 by `t` has `t = 1`. -/
-theorem no_scaling_of_hecke {A : Type*} [Ring A] [Algebra R A] (σ : A) (h t : R)
+theorem no_scaling_of_hecke [NoZeroDivisors R] {A : Type*} [Ring A] [Algebra R A]
+    (σ : A) (h t : R)
     (hh : h ≠ 0) (hrel : σ * σ = h • σ + 1)
     (hind : ∀ a b : R, a • (1 : A) + b • σ = 0 → a = 0 ∧ b = 0)
     (φ : A →ₐ[R] A) (hφ : φ σ = t • σ) : t = 1 := by
@@ -192,20 +239,21 @@ def writhe : List Letter → ℤ
   | (_, s) :: w => (if s then 1 else -1) + writhe w
 
 /-- The trivial character `σᵢ^{±1} ↦ q^{±1}` on a word. -/
-def trivWord (q : R) : List Letter → R
+def trivWord (q : Rˣ) : List Letter → R
   | [] => 1
-  | (_, s) :: w => (if s then q else q⁻¹) * trivWord q w
+  | (_, s) :: w => (if s then (q : R) else ((q⁻¹ : Rˣ) : R)) * trivWord q w
 
-theorem trivWord_eq (q : R) (hq : q ≠ 0) (w : List Letter) : trivWord q w = q ^ writhe w := by
+theorem trivWord_eq (q : Rˣ) (w : List Letter) :
+    trivWord q w = ((q ^ writhe w : Rˣ) : R) := by
   induction w with
   | nil => simp [trivWord, writhe]
   | cons l w ih =>
     obtain ⟨i, s⟩ := l
-    cases s <;> simp [trivWord, writhe, ih, zpow_add₀ hq, zpow_neg]
+    cases s <;> simp [trivWord, writhe, ih, zpow_add]
 
-theorem trivWord_eq_one_iff (q : R) (hq : q ≠ 0) (hroot : ∀ n : ℤ, q ^ n = 1 → n = 0)
+theorem trivWord_eq_one_iff (q : Rˣ) (hroot : ∀ n : ℤ, ((q ^ n : Rˣ) : R) = 1 → n = 0)
     (w : List Letter) : trivWord q w = 1 ↔ writhe w = 0 := by
-  rw [trivWord_eq q hq]
-  exact ⟨hroot _, fun h => by rw [h, zpow_zero]⟩
+  rw [trivWord_eq q]
+  exact ⟨hroot _, fun h => by rw [h, zpow_zero, Units.val_one]⟩
 
 end QOU.MassTheory.PhotonChargeConservation

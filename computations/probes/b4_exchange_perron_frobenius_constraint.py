@@ -53,13 +53,15 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
-for _p in (str(_COMP), str(_COMP / "substrate")):
+for _p in (str(_COMP), str(_COMP / "substrate"), str(_COMP.parent / "tools" / "qou-substrate" / "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import closed_form_tau_M as C  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 
 # Canonical p-n interface offset (owner ruling 2026-08-15 R3, reaffirmed
@@ -70,7 +72,8 @@ COMP = str(_COMP)
 
 
 def main() -> int:
-    q = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
+    set_compute_dps(85)
+    q = q_at(85)
     z = C.markov_z(q)
     h = q - 1 / q
     g_pp = g_nn = z
@@ -127,7 +130,14 @@ def main() -> int:
                      computed=str(bool(dom_is_positive)), expected="True")
     wb.add_assertion("positive_factors_excluded_for_attractive_exchange",
                      computed=str(bool(dom_is_positive)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    _payload = wb.build()
+    _payload["auditOnly"] = True
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q)
+    out = atomic_write_json(
+        os.path.join(COMP, "probes", "b4-exchange-perron-frobenius-constraint.witness.json"),
+        _payload,
+    )
 
     print("=== Perron–Frobenius exclusion of the positive-factor exchange ===")
     print(f"  g_pp=g_nn={float(g_pp):.4f}  g_pn={float(g_pn):.4f}  (all > 0)")

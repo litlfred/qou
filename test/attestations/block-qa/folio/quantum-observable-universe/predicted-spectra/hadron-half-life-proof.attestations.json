@@ -49,6 +49,21 @@
         "reviewed_at": "2026-11-21T17:55:08.000Z",
         "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
         "evidence": "Re-read of step 4: the nucleus action is now attributed to prop:skein-generation and lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21242aa4ae9d",
+          "ts": "53cfc9bd2764"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:27:49Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Item 5 now states the positive claim: mu_0 is a choice of units, fixing the scale of Gamma_beta and leaving ratios of rates unchanged."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -389,6 +404,21 @@
         "severity": "major",
         "evidence": "Only the crossing-partition sentence changed (electron word e⁻ = σ₀σ₁σ₀ as a braid factor of the vertex, citing weakVertex_eq_electron_mul). The earlier finding stands: the rate Γ_β = |𝒲|²μ₀/(2π³)·[2]_q·|ℳ_q|²·f(Q) is asserted rather than derived, and the sibling Lean takes |𝒲|², μ₀, |ℳ_q|², f(Q) as free positive reals, so 'the parameter q fixes every factor' does not follow (μ₀ is itself called a free parameter in item 5). Pre-existing.",
         "notes": "Ruling note (pre-existing, not introduced by this PR): the β-decay rate route uses the one-term canonical Markov trace for 𝒲(q); the 2026-11-21 ruling asks all β-decay routes to use the two-term Lagrangian trace."
+      },
+      {
+        "field_hash": {
+          "md": "21242aa4ae9d",
+          "ts": "53cfc9bd2764"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:27:49Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The ruling note no longer applies: the rate now carries |W_2(q)|^2 with W_2 = t_1 + c_em t_2, the two-term Lagrangian trace (item 1 computes t_1, the connected part t_2, when it vanishes, and the strand-type table). The proof also says plainly that the rate is the defining model and that f(Q), c_em, strand charges and E are inputs, matching the narrowed statement. Fixed in passing: dropped the MeV mention and the 'not a physical parameter' contrast in item 5."
       }
     ],
     "da-citation-misuse": [
@@ -423,6 +453,24 @@
         "reviewed_at": "2026-11-21T17:55:08.000Z",
         "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
         "evidence": "Re-read of step 4: the nucleus action is now attributed to prop:skein-generation and lem:pair-skein-mass-formula. Added prop:skein-generation and lem:pair-skein-mass-formula to uses[]."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "21242aa4ae9d",
+          "ts": "53cfc9bd2764"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:27:49Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "lean.ref QOU.Archimedean.hadron_half_life is a def (ln 2 / betaRate) over BetaRateData, with |W|^2 as positive data; it matches the model formula but none of the proof's computed content is formal: the closed form of t_1, the connected part t_2, t_2 = 0 for one charge type, and the strand-type table. The Lean docstrings still describe the one-term vertex factor. Formalising needs the Jimbo representation of H_3(q) on weight spaces of V^{x3}; not done here (gap).",
+        "notes": "lean.ref QOU.Archimedean.hadron_half_life is a def (ln 2 / betaRate) over BetaRateData, with |W|^2 as positive data; it matches the model formula but none of the proof's computed content is formal: the closed form of t_1, the connected part t_2, t_2 = 0 for one charge type, and the strand-type table. The Lean docstrings still describe the one-term vertex factor. Formalising needs the Jimbo representation of H_3(q) on weight spaces of V^{x3}; not done here (gap)."
       }
     ]
   }

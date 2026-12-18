@@ -67,7 +67,12 @@ if str(HERE) not in sys.path:
 
 from char_fast import _compiled_sigmas, chi_lambda_fast  # noqa: E402
 from lr_coefficients import get_lr_table, partitions_of  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
+H_MP = Q0 - 1 / Q0
 
 # Canonical p-n interface offset (owner ruling 2026-08-15 R3, reaffirmed
 # 2026-08-26). `-h/2` is `strict_averaged`, the COLOUR-BLIND convention: it is
@@ -78,7 +83,7 @@ from q_parameter import Q as Q0  # noqa: E402
 from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
 
-H = float(Q0 - 1 / Q0)  # h = q − q⁻¹ at q_0
+H = float(H_MP)  # h = q − q⁻¹ at q_0
 
 INTERFACE_COEFS = {
     "pp": (1.0, 0.0),       # bare σ
@@ -409,9 +414,9 @@ def main() -> int:
             "docs/coordination/2026-05-20-lambda-p-followons-ledger.md"
         )
         .add_data("interface_type", interface)
-        .add_data("interface_coefs", list(INTERFACE_COEFS[interface]))
-        .add_data("q_0", float(Q0))
-        .add_data("h", H)
+        .add_data("interface_coefs", [fmt(c, strip_zeros=True) if not isinstance(c, float) else repr(c) for c in INTERFACE_COEFS[interface]])
+        .add_data("q_0", fmt(Q0, strip_zeros=True))
+        .add_data("h", fmt(H_MP, strip_zeros=True))
         .add_data("K_9_h9_test_words", K_9)
         .add_data("K_3_h3_test_words", K_3)
         .add_data("n_test_pairs", K_9 * K_3)

@@ -17,7 +17,7 @@ functor $V_\lambda^{(q)} \mapsto
 \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \otimes
 \mathcal{L}_q(V_\lambda^{(q)})_x^*$ encoding all Hecke eigenvalue
 data simultaneously. Evaluated at a single dominant weight
-$\lambda$, the right-hand side is the [Hom-set](quantum-observable-universe:rem:glossary-hom-set) into
+$\lambda$, the right-hand side is the [Hom-set](#quantum-observable-universe:rem:glossary-hom-set) into
 $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \otimes
 \mathcal{L}_q(V_\lambda^{(q)})_x^*$ — the Hecke eigenvalue datum at
 that one $\lambda$; letting $\lambda$ range over all dominant
@@ -25,6 +25,6 @@ weights assembles these single-weight data into the equivalence
 above.
 
 This uniqueness is the Tannakian rigidity of $\tau$
-([fibre-functor rigidity](quantum-observable-universe:rem:fibre-functor-rigidity)): any two
+([fibre-functor rigidity](#quantum-observable-universe:rem:fibre-functor-rigidity)): any two
 equivalences compatible with the Hecke eigensheaf structure and the
 fibre functor are connected by a unique natural isomorphism.

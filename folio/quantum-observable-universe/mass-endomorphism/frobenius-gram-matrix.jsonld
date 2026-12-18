@@ -25,7 +25,7 @@
     "pair-production",
     "annihilation"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.frobenius_gram_matrix",
+  "leanRef": "qou:QOU.MassTheory.Backing.FrobeniusGramMatrix.frobenius_gram_matrix",
   "text": "frobenius-gram-matrix.md",
   "provenance": "authored"
 }

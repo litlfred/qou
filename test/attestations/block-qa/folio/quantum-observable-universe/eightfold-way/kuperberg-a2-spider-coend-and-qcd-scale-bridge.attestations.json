@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+    "path": "folio/quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bb85c15c767f",
+          "ts": "cda0d5fc3b70"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:35:24.628110Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean/QOU/EightfoldWay/KuperbergA2SpiderCoendAndQcdScaleBridge.lean compiles (EXIT 0, standard axioms). Agrees: item 1 (:153, all identities and q>1 bounds), item 2 (:315, coordinate model of the 2-basis web algebras with E^2=[3]E, Y^2=[2]Y as stated), the two polynomial identities and Plancherel sum of item 3 (:383-392), item 4 (:452, incl. iff thresholds N_f<=16, <=8). DISAGREE (hidden premise): item 3 asserts 'the n=3 and n=4 trivalent A2 web spaces have dimensions 1^2+2^2+1^2=6 ... and 3^2+2^2+3^2+1^2=23 (against C_4=14)' and that TL_3 has dim 5; Lean :395-396 only decides the integer arithmetic (1^2+2^2+1^2=6, 23>14) and the proof .md says only 'direct integer evaluation'. That these are the dimensions of the web/endomorphism spaces (Schur-Weyl: sum of squares of standard-tableau counts over partitions with <=3 rows; Kuperberg basis theorem) is neither proved nor cited as provedIn. Same for the 'classical matrix-coefficient dimension 65/83' readings (arithmetic only)."
+      }
+    ]
+  }
+}

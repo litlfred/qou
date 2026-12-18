@@ -1,7 +1,10 @@
-import { proof } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proof({
-  label: "prf:q-gl-obstruction-calc",
-  title: "Proof of the obstruction to $q$-flatness",
-  uses: ["prop:q-gl-obstruction-calc"],
+export default remark({
+  interprets: "conj:q-gl-obstruction-calc",
+  label: "rem:q-gl-obstruction-calc-sketch",
+  renamedFrom: ["prf:q-gl-obstruction-calc"],
+  title: "Proof sketch for the obstruction to $q$-flatness",
+  uses: ["conj:q-gl-obstruction-calc"],
+  tags: ["geometric-langlands", "proof-sketch"],
 });
