@@ -1,0 +1,7 @@
+**(1)** Replacing $q$ by $q^{-1}$ exchanges $q^k$ and $q^{-k}$ and exchanges $q$ and $q^{-1}$, so it negates both the numerator and the denominator of $[k]_q$. Hence $[k]_{q^{-1}} = [k]_q$ for every $k$. The weight $w_\lambda(q)$ is built from quantum integers by products and one quotient: $[n]_q! = \prod_{k=1}^{n} [k]_q$, and the denominator is a product of squares of $[h(x)]_q$. Each factor is unchanged under $q \mapsto q^{-1}$, so $w_\lambda(q^{-1}) = w_\lambda(q)$. (In the Lean, `qInt_inv` gives the first step and `plancherelWeight_inv` the second.)
+
+**(2)** Transposition $(i,j) \mapsto (j,i)$ is a bijection from the cells of $\lambda$ to the cells of $\lambda^T$. It exchanges the arm and the leg of each cell, so it preserves the hook length $h(x) = a(x) + l(x) + 1$. The denominator products therefore agree factor by factor, and the bijection also gives $|\lambda^T| = |\lambda| = n$, so the numerators agree. Hence $w_{\lambda^T}(q) = w_\lambda(q)$. (In the Lean, `hookProd_transpose` reindexes the product along the swap bijection using Mathlib's `hookLength_transpose`, `card_cells_transpose` gives the size, and `plancherelWeight_transpose` combines them.)
+
+The theorem `bar_involution_plancherel` states (1) and (2) together. $\square$
+
+**Worked example: $n = 3$.** The hook multisets are $\{3,2,1\}$ for $(3)$ and $(1^3)$, and $\{3,1,1\}$ for the self-conjugate $(2,1)$. Hence $w_{(3)} = w_{(1^3)} = 1/([2]_q[3]_q)$ and $w_{(2,1)} = [2]_q/[3]_q$, each visibly bar-invariant.

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5708215460fd",
+          "ts": "cb51ad33c7c8",
+          "lean": "718cc858139f",
+          "lean_statement": "70ff9a8e30c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:42:17.173Z",
+        "reviewed_sha": "1946b881345d673ca4baf539978dfdc89893f97d",
+        "evidence": "Narrative items (1) qInt_inv then plancherelWeight_inv, (2) hookProd_transpose via swap bijection + hookLength_transpose, card_cells_transpose, plancherelWeight_transpose; combined in QOU.SchurWeyl.PlancherelWeightBar.bar_involution_plancherel, same weight [n]!/prod [h]^2; compiles sorry-free on Lean v4.24.0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T19:42:17.173Z"
+}
