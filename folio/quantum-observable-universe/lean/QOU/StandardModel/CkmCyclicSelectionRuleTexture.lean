@@ -76,6 +76,10 @@ Results.
    `orientation_odd_flip_gives_phase_shape`, `orientation_odd_exchanges_copies` (it swaps
    `[2,1,1,1]^±`), `orientation_odd_not_holomorphic_example` (holomorphy is a separate field),
    `plaquette_odd_under_orientation_flip` (flipping the orientation bit negates the plaquette).
+13. The orientation character inside the rank-two vacuum ring (owner card 2026-12-18 20:19Z):
+   `hodgeJ_mirrors_coev` (`Jᵀ E_s J = -E_sᵀ`: `J` maps the quantum vacuum ring onto its mirror),
+   `holomorphic_vacuum_morphism_dichotomy` (for `0 < s ≠ 1` a holomorphic automorphism is a scalar and
+   a holomorphic mirror map is `r J`), `classical_point_mixes` (the dichotomy fails at `s = 1`).
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no proof holes, no axioms beyond Lean's core three.
 
@@ -1006,5 +1010,86 @@ theorem orientation_odd_not_holomorphic_example {R : Type*} [CommRing R] [Nontri
   · intro h
     have := congrArg PlaneEndo.e12 h
     simp [PlaneEndo.comp, PlaneEndo.reflection, PlaneEndo.hodgeJ, PlaneEndo.scalar] at this
+
+/-! ## §13. The orientation character inside the rank-two vacuum ring
+
+Owner card 2026-12-18 20:19Z ("Seek covariance in vacuum ring"). At fibre rank two the vacuum ring
+`A_E = R⟨x, y⟩/(Σ E_ij x_i x_j)` is the quantum plane, with duality matrix `E_s = (0, 1; -s, 0)`
+(`s = q⁻¹` in the standard form of `prop:transcription-fibre-rank-two`). A linear map `X` of the fibre
+`τ(V) ≅ R²` pulls `τ(coev)` back to `Xᵀ E X`. Reversing the orientation of the cup turns `τ(coev)` into
+its transpose (`A_{Eᵀ} = A_E^op`, the mirror `q ↦ q⁻¹`). So the orientation character of `X` is
+intrinsic: `+1` if `Xᵀ E X` is a multiple of `E` (an automorphism of the vacuum ring), `-1` if it is a
+multiple of `Eᵀ` (an isomorphism onto the mirror). Results:
+
+* `hodgeJ_mirrors_coev`: the rotation `J` sends `E_s` to `-E_sᵀ` for every `s`: `J` is a mirror map.
+* `holomorphic_vacuum_morphism_dichotomy`: for `0 < s ≠ 1`, a map `p + r J` that is an automorphism has
+  `r = 0`, and one that is a mirror map has `p = 0`. So a holomorphic morphism of the quantum vacuum
+  ring has a definite orientation character, and it is a scalar (even) or `r J` (odd).
+* `classical_point_mixes`: at `s = 1` the map `1 + J` is an automorphism up to the scalar `2`, so the
+  dichotomy needs `q ≠ ±1`.
+
+This matches the literature on the quantum plane: for `q ≠ ±1` its automorphisms are the diagonal
+torus (Alev–Chamarie 1992), and swapping the generators identifies it with the `q⁻¹` plane. -/
+
+namespace PlaneEndo
+
+variable {R : Type*} [CommRing R]
+
+/-- Transpose. -/
+def transpose (X : PlaneEndo R) : PlaneEndo R := ⟨X.e11, X.e21, X.e12, X.e22⟩
+
+/-- The rank-two duality matrix `E_s = (0, 1; -s, 0)` of the quantum vacuum ring. -/
+def vacuumE (s : R) : PlaneEndo R := ⟨0, 1, -s, 0⟩
+
+/-- The pull-back `Xᵀ E X` of the duality matrix. -/
+def pullback (X E : PlaneEndo R) : PlaneEndo R := comp (transpose X) (comp E X)
+
+/-- `λ E`. -/
+def smul (c : R) (X : PlaneEndo R) : PlaneEndo R := ⟨c * X.e11, c * X.e12, c * X.e21, c * X.e22⟩
+
+end PlaneEndo
+
+open PlaneEndo in
+/-- **`J` is a mirror map (standard).** For every `s`, `Jᵀ E_s J = -E_sᵀ`. -/
+theorem hodgeJ_mirrors_coev {R : Type*} [CommRing R] (s : R) :
+    pullback hodgeJ (vacuumE s) = neg (transpose (vacuumE s)) := by
+  ext <;> simp [pullback, transpose, comp, hodgeJ, vacuumE, neg]
+
+open PlaneEndo in
+/-- **Holomorphic morphisms of the quantum vacuum ring have a definite orientation character.**
+For `0 < s`, `s ≠ 1`, and `X = p + r J`: if `Xᵀ E_s X = λ E_s` then `r = 0`, and if
+`Xᵀ E_s X = μ E_sᵀ` then `p = 0`. -/
+theorem holomorphic_vacuum_morphism_dichotomy {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (s p r : R) (hs : 0 < s) (hs1 : s ≠ 1) :
+    (∀ c : R, pullback ⟨p, -r, r, p⟩ (vacuumE s) = smul c (vacuumE s) → r = 0) ∧
+    (∀ c : R, pullback ⟨p, -r, r, p⟩ (vacuumE s) = smul c (transpose (vacuumE s)) → p = 0) := by
+  have hss : s * s - 1 ≠ 0 := by
+    intro h
+    have h' : (s - 1) * (s + 1) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp h' with h1 | h1
+    · exact hs1 (by linear_combination h1)
+    · linarith
+  constructor
+  · intro c h
+    simp only [pullback, transpose, comp, vacuumE, smul, PlaneEndo.mk.injEq] at h
+    obtain ⟨-, h12, h21, -⟩ := h
+    have key : (r * r) * (s * s - 1) = 0 := by linear_combination h21 + s * h12
+    rcases mul_eq_zero.mp key with h0 | h0
+    · exact mul_self_eq_zero.mp h0
+    · exact absurd h0 hss
+  · intro c h
+    simp only [pullback, transpose, comp, vacuumE, smul, PlaneEndo.mk.injEq] at h
+    obtain ⟨-, h12, h21, -⟩ := h
+    have key : (p * p) * (s * s - 1) = 0 := by linear_combination (-1 : R) * h12 - s * h21
+    rcases mul_eq_zero.mp key with h0 | h0
+    · exact mul_self_eq_zero.mp h0
+    · exact absurd h0 hss
+
+open PlaneEndo in
+/-- **At the classical point the dichotomy fails (standard).** At `s = 1`, `1 + J` pulls `E_1` back
+to `2 E_1`: a holomorphic automorphism with both parts non-zero. -/
+theorem classical_point_mixes {R : Type*} [CommRing R] :
+    pullback (⟨1, -1, 1, 1⟩ : PlaneEndo R) (vacuumE 1) = smul 2 (vacuumE 1) := by
+  ext <;> simp [pullback, transpose, comp, vacuumE, smul] <;> ring
 
 end QOU.StandardModel.CkmCyclicSelectionRuleTexture
