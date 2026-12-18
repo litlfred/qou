@@ -1,0 +1,16 @@
+{
+ "c_general_exact": "4*(-2*epsilon*f*m + f*k*m*x**2 + f*k*m*y**2 + f*k*m*z**2 - 4*f*m**2 - f*m*s*x**2 - f*m*s*y**2 - f*m*s*z**2 + k - s)/(4*epsilon**2 - 4*epsilon*k*x**2 - 4*epsilon*k*y**2 - 4*epsilon*k*z**2 + 16*epsilon*m + 4*epsilon*s*x**2 + 4*epsilon*s*y**2 + 4*epsilon*s*z**2 + k**2*x**4 + 2*k**2*x**2*y**2 + 2*k**2*x**2*z**2 + k**2*y**4 + 2*k**2*y**2*z**2 + k**2*z**4 - 8*k*m*x**2 - 8*k*m*y**2 - 8*k*m*z**2 - 2*k*s*x**4 - 4*k*s*x**2*y**2 - 4*k*s*x**2*z**2 - 2*k*s*y**4 - 4*k*s*y**2*z**2 - 2*k*s*z**4 + 16*m**2 + 8*m*s*x**2 + 8*m*s*y**2 + 8*m*s*z**2 + s**2*x**4 + 2*s**2*x**2*y**2 + 2*s**2*x**2*z**2 + s**2*y**4 + 2*s**2*y**2*z**2 + s**2*z**4)",
+ "c_vector_only": "4*k/(2*epsilon - k*(x**2 + y**2 + z**2) + 4*m)**2",
+ "c_scalar_only": "-4*s/(2*epsilon + 4*m + s*(x**2 + y**2 + z**2))**2",
+ "c_balanced_s_eq_minus_k": "2*k/(epsilon - k*(x**2 + y**2 + z**2) + 2*m)**2",
+ "leading_general_in_t_eq_1_over_m": "-epsilon**2*f*t**2/4 + epsilon*f*k*t**2*x**2/4 + epsilon*f*k*t**2*y**2/4 + epsilon*f*k*t**2*z**2/4 - epsilon*f*s*t**2*x**2/4 - epsilon*f*s*t**2*y**2/4 - epsilon*f*s*t**2*z**2/4 + epsilon*f*t/2 - f*k**2*t**2*x**4/16 - f*k**2*t**2*x**2*y**2/8 - f*k**2*t**2*x**2*z**2/8 - f*k**2*t**2*y**4/16 - f*k**2*t**2*y**2*z**2/8 - f*k**2*t**2*z**4/16 + f*k*s*t**2*x**4/8 + f*k*s*t**2*x**2*y**2/4 + f*k*s*t**2*x**2*z**2/4 + f*k*s*t**2*y**4/8 + f*k*s*t**2*y**2*z**2/4 + f*k*s*t**2*z**4/8 - f*k*t*x**2/4 - f*k*t*y**2/4 - f*k*t*z**2/4 - f*s**2*t**2*x**4/16 - f*s**2*t**2*x**2*y**2/8 - f*s**2*t**2*x**2*z**2/8 - f*s**2*t**2*y**4/16 - f*s**2*t**2*y**2*z**2/8 - f*s**2*t**2*z**4/16 + f*s*t*x**2/4 + f*s*t*y**2/4 + f*s*t*z**2/4 - f + k*t**2/4 - s*t**2/4",
+ "leading_vector_only": "k*t**2/4",
+ "leading_balanced": "k*t**2/2",
+ "P1_depends_on_k_minus_s_only": true,
+ "P2_scalar_eq_vector_at_minus_s": true,
+ "P3_balanced_eq_vector_at_2k_exact": true,
+ "P3_leading_factor_2": true,
+ "P4_tensor_leading_minus_f_and_well_(k-s)/4m2": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy Dirac reduction with scalar, vector and tensor channels; never reads q0"
+}

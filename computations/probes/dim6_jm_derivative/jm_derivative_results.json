@@ -1,0 +1,685 @@
+{
+ "bean": "qou-wlkl",
+ "claim1_jm_order_and_leading_symbol": [
+  {
+   "m": 2,
+   "strands": 2,
+   "ord+": 1,
+   "classical_image_identity": true,
+   "leading_equals_additive_JM": true,
+   "h_degree_of_J_m": 1
+  },
+  {
+   "m": 3,
+   "strands": 3,
+   "ord+": 1,
+   "classical_image_identity": true,
+   "leading_equals_additive_JM": true,
+   "h_degree_of_J_m": 1
+  },
+  {
+   "m": 4,
+   "strands": 4,
+   "ord+": 1,
+   "classical_image_identity": true,
+   "leading_equals_additive_JM": true,
+   "h_degree_of_J_m": 1
+  },
+  {
+   "m": 5,
+   "strands": 5,
+   "ord+": 1,
+   "classical_image_identity": true,
+   "leading_equals_additive_JM": true,
+   "h_degree_of_J_m": 1
+  }
+ ],
+ "products": [
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J2, J2; order HHDD",
+   "strands": 4,
+   "factors": [
+    "H(1,2)=T1^8",
+    "H(3,4)=T3^8",
+    "J2",
+    "J2"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J2, J2; order DHDH",
+   "strands": 4,
+   "factors": [
+    "J2",
+    "H(1,2)=T1^8",
+    "J2",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J2, J3; order HHDD",
+   "strands": 4,
+   "factors": [
+    "H(1,2)=T1^8",
+    "H(3,4)=T3^8",
+    "J2",
+    "J3"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J2, J3; order DHDH",
+   "strands": 4,
+   "factors": [
+    "J2",
+    "H(1,2)=T1^8",
+    "J3",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J2, J4; order HHDD",
+   "strands": 4,
+   "factors": [
+    "H(1,2)=T1^8",
+    "H(3,4)=T3^8",
+    "J2",
+    "J4"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J2, J4; order DHDH",
+   "strands": 4,
+   "factors": [
+    "J2",
+    "H(1,2)=T1^8",
+    "J4",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J3, J3; order HHDD",
+   "strands": 4,
+   "factors": [
+    "H(1,2)=T1^8",
+    "H(3,4)=T3^8",
+    "J3",
+    "J3"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J3, J3; order DHDH",
+   "strands": 4,
+   "factors": [
+    "J3",
+    "H(1,2)=T1^8",
+    "J3",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J3, J4; order HHDD",
+   "strands": 4,
+   "factors": [
+    "H(1,2)=T1^8",
+    "H(3,4)=T3^8",
+    "J3",
+    "J4"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J3, J4; order DHDH",
+   "strands": 4,
+   "factors": [
+    "J3",
+    "H(1,2)=T1^8",
+    "J4",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J4, J4; order HHDD",
+   "strands": 4,
+   "factors": [
+    "H(1,2)=T1^8",
+    "H(3,4)=T3^8",
+    "J4",
+    "J4"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "H^4 D^2",
+   "reading": "H-words on pairs (1,2),(3,4); D = J4, J4; order DHDH",
+   "strands": 4,
+   "factors": [
+    "J4",
+    "H(1,2)=T1^8",
+    "J4",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 4,
+   "connected_ord": 4,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(3,4)=T3^8, D = J2; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(1,2)=T1^4",
+    "H(3,4)=T3^8",
+    "J2"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(3,4)=T3^8, D = J2; order DWH",
+   "strands": 4,
+   "factors": [
+    "J2",
+    "W(1,2)=T1^4",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(3,4)=T3^8, D = J3; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(1,2)=T1^4",
+    "H(3,4)=T3^8",
+    "J3"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(3,4)=T3^8, D = J3; order DWH",
+   "strands": 4,
+   "factors": [
+    "J3",
+    "W(1,2)=T1^4",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(3,4)=T3^8, D = J4; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(1,2)=T1^4",
+    "H(3,4)=T3^8",
+    "J4"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(3,4)=T3^8, D = J4; order DWH",
+   "strands": 4,
+   "factors": [
+    "J4",
+    "W(1,2)=T1^4",
+    "H(3,4)=T3^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(3,4)=T3^4, H(1,2)=T1^8, D = J2; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(3,4)=T3^4",
+    "H(1,2)=T1^8",
+    "J2"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(3,4)=T3^4, H(1,2)=T1^8, D = J2; order DWH",
+   "strands": 4,
+   "factors": [
+    "J2",
+    "W(3,4)=T3^4",
+    "H(1,2)=T1^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(3,4)=T3^4, H(1,2)=T1^8, D = J3; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(3,4)=T3^4",
+    "H(1,2)=T1^8",
+    "J3"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(3,4)=T3^4, H(1,2)=T1^8, D = J3; order DWH",
+   "strands": 4,
+   "factors": [
+    "J3",
+    "W(3,4)=T3^4",
+    "H(1,2)=T1^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(3,4)=T3^4, H(1,2)=T1^8, D = J4; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(3,4)=T3^4",
+    "H(1,2)=T1^8",
+    "J4"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(3,4)=T3^4, H(1,2)=T1^8, D = J4; order DWH",
+   "strands": 4,
+   "factors": [
+    "J4",
+    "W(3,4)=T3^4",
+    "H(1,2)=T1^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(2,3)=T2^8, D = J2; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(1,2)=T1^4",
+    "H(2,3)=T2^8",
+    "J2"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(2,3)=T2^8, D = J2; order DWH",
+   "strands": 4,
+   "factors": [
+    "J2",
+    "W(1,2)=T1^4",
+    "H(2,3)=T2^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(2,3)=T2^8, D = J3; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(1,2)=T1^4",
+    "H(2,3)=T2^8",
+    "J3"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(2,3)=T2^8, D = J3; order DWH",
+   "strands": 4,
+   "factors": [
+    "J3",
+    "W(1,2)=T1^4",
+    "H(2,3)=T2^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(2,3)=T2^8, D = J4; order WHD",
+   "strands": 4,
+   "factors": [
+    "W(1,2)=T1^4",
+    "H(2,3)=T2^8",
+    "J4"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  },
+  {
+   "class": "psi^2 H^2 D",
+   "reading": "psi pair W(1,2)=T1^4, H(2,3)=T2^8, D = J4; order DWH",
+   "strands": 4,
+   "factors": [
+    "J4",
+    "W(1,2)=T1^4",
+    "H(2,3)=T2^8"
+   ],
+   "factor_ord+": [
+    1,
+    1,
+    1
+   ],
+   "plain_ord+_of_product": 1,
+   "sum_of_factor_orders": 3,
+   "connected_ord": 3,
+   "leading_symbol_product_nonzero": true,
+   "claim1": "pass"
+  }
+ ],
+ "claim1_failures": 0,
+ "connected_orders_seen": [
+  "3",
+  "4"
+ ],
+ "commutation": {
+  "J2 vs H(1,2)=T1^8": true,
+  "J2 vs H(3,4)=T3^8": true,
+  "J2 vs H(2,3)=T2^8": false,
+  "J2 vs W(1,2)=T1^4": true,
+  "J2 vs W(3,4)=T3^4": true,
+  "J3 vs H(1,2)=T1^8": true,
+  "J3 vs H(3,4)=T3^8": false,
+  "J3 vs H(2,3)=T2^8": false,
+  "J3 vs W(1,2)=T1^4": true,
+  "J3 vs W(3,4)=T3^4": false,
+  "J4 vs H(1,2)=T1^8": true,
+  "J4 vs H(3,4)=T3^8": false,
+  "J4 vs H(2,3)=T2^8": true,
+  "J4 vs W(1,2)=T1^4": true,
+  "J4 vs W(3,4)=T3^4": false
+ }
+}

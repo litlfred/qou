@@ -4,7 +4,7 @@ WHAT THIS SETTLES, AND WHY IT IS NOW CHEAP
 ------------------------------------------
 `f1/f0` on the pn atom word is additive across the two nucleons (they occupy
 disjoint strand sets, so `tr_M` factorises -- derived in
-`braids-and-knots/markov-axioms-primitive.md`, measured at 40 dps by
+`quantum-observable-universes/markov-axioms-primitive.md`, measured at 40 dps by
 `computations/qbeta/qbeta_disjoint_support_factorisation_probe.py`, and measured
 in exact Fraction at the log-derivative level by
 `word_order_commutation_and_additivity_probe.py`). So the whole 22-letter problem

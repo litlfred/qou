@@ -1,10 +1,10 @@
 Let $R$ be a commutative ring, and for any $x \in R$ and $N \in \mathbb{N}$ write $S_2(x, N) = \sum_{k=1}^N k^2 x^{k-1}$, and whenever $1 - x \in R^\times$ write $\mathcal{M}_1(x) = (1 + x)(1 - x)^{-3}$ and $\mathcal{M}_{\mathrm{Dirac}}(x) = (1 - x) x\,\mathcal{M}_1(x)$.
 
-1. (Two-endpoint pivotal framing ratio and closed-loop Casimir series.) *For any $q, q^{-1}, z_D, s_{\mathrm{sym}}, \rho \in R$ and $N \in \mathbb{N}$ satisfying $q q^{-1} = 1$, $z_D(q^2 + 1) = q^3$, and $s_{\mathrm{sym}}(q + q^{-1}) = 1$ [@woronowicz1987], the open Markov endpoint weight and unframed symmetric quantum-dimension share satisfy*
+1. (Two-endpoint pivotal framing ratio and closed-loop Casimir series.) *For any $q, q^{-1}, z, s_{\mathrm{sym}}, \rho \in R$ and $N \in \mathbb{N}$ satisfying $q q^{-1} = 1$, $z(q^2 + 1) = q^3$, and $s_{\mathrm{sym}}(q + q^{-1}) = 1$ [@woronowicz1987], the open Markov endpoint weight and unframed symmetric quantum-dimension share satisfy*
    $$
-     z_D(q + q^{-1}) = q^2
+     z(q + q^{-1}) = q^2
      \qquad\text{and}\qquad
-     z_D = q^2 s_{\mathrm{sym}},
+     z = q^2 s_{\mathrm{sym}},
    $$
    *and the pivotal-framed closed-loop mode weights $w_k^{\mathrm{piv}}(q, \rho) = q \rho^{k-1}$ satisfy $\sum_{k=1}^N k^2 w_k^{\mathrm{piv}}(q, \rho) = q\,S_2(\rho, N)$ together with*
    $$

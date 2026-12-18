@@ -19,6 +19,7 @@ export default proposition({
   ],
   tags: ["hydrogen", "rydberg", "pauli", "jucys-murphy", "content", "two-row", "no-second-su2"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): after \"are the self-square of one irreducible\": \", as in [the shell-capacity self-square](#prop:shell-capacity-self-square)\" (link to a later chapter). Reversed: that proposition now links back here." },
     {
       kind: "note",
       date: "2026-11-28",

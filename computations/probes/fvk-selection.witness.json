@@ -1,16 +1,15 @@
 {
   "schema": "witness/v1",
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "engineVersion": "python 3.13.12",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "scriptFile": "fvk_selection_probe.py",
-  "scriptHash": "42d193c18d6a",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "92946f817ac8",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "computation": "fvk-selection",
   "description": "Friedrichs-vs-Krein selection survey: the S-map/LR fixed-point identity (F = S(K) exactly on the SW core), the ds/s harmonic-moment diagnostic along the nonnegative extension arc, the exact reason the modular criteria are orthogonal, and the moment-blindness of the whole arc",
   "auditOnly": "docs/audits/2026-08-01-fvk-selection-framing.md",
   "bean": "qou-f6sm",
-  "allPassed": true,
   "precisionMetadata": {
     "qd_dps": 400,
     "pin_qd_dps": 500,
@@ -276,7 +275,7 @@
     "muon": "1.109978595642739046681795129380001752700065561029011556974045769999095",
     "proton": "1.1099785827513808075916690956107688798744991218736"
   },
-  "computedAt": "2026-12-06T04:48:30.867466+00:00",
+  "computedAt": "2026-12-16T11:58:25.078786+00:00",
   "durationMs": 0,
   "q0Anchor": "comparison",
   "q0AnchorReason": "deliberate two-pin comparison: pins_preasymptotic evaluates the Favard/Jacobi chain at BOTH the muon anchor (read from q-pinning-50-digit.witness.json) and the proton pin. Corrected 2026-09-04 from a false 'independent' -- bean qou-zk51"

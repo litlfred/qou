@@ -111,7 +111,8 @@ theorem chainPerNucleon_eq_hyperbola (α Lpp Lpn Lnn d : ℝ) {A : ℝ} (hA : A 
       = α * (Lpp + Lnn) / 2
         + (α * ((-d / 2 - 1) * Lpp + Lpn + (d / 2 - 1) * Lnn)) / A := by
   unfold chainPerNucleon
-  field_simp
+  rw [← mul_div_cancel_right₀ (α * (Lpp + Lnn) / 2) hA, ← add_div]
+  congr 1
   ring
 
 /-- **No saturation peak.** For any per-bond constants, any `α`, and any isospin
@@ -133,7 +134,7 @@ theorem chain_no_saturation_peak (α Lpp Lpn Lnn d : ℝ) {A₁ A₂ A₃ : ℝ}
 coefficient for admissible constants — the exclusion is not about a degenerate
 constant function. Here `α = 1, L_pp = L_nn = 0, L_pn = 1, d = 0` gives
 `chainPerNucleon = 1/A`, strictly decreasing. -/
-example {A : ℝ} (hA : A ≠ 0) : chainPerNucleon 1 0 1 0 0 A = 1 / A := by
-  unfold chainPerNucleon; field_simp; ring
+example {A : ℝ} (_hA : A ≠ 0) : chainPerNucleon 1 0 1 0 0 A = 1 / A := by
+  unfold chainPerNucleon; ring
 
 end QOU.MassTheory

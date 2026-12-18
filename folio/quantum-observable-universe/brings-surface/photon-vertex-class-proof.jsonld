@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-photon-vertex-class",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:photon-vertex-class",
+  "kind": "proof",
+  "title": "Proof that the vertex words are one class and the vertex choice is not a conjugation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-vertex-class"
+  ],
+  "text": "photon-vertex-class-proof.md",
+  "provenance": "authored"
+}

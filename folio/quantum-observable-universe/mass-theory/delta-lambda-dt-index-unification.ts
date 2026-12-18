@@ -22,7 +22,7 @@ export default proposition({
     "$\\Delta_\\lambda = (-1)^{n(\\lambda)}\\dim V_\\lambda$ is a DT/3d-index Euler characteristic with geometric chirality",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
   ],

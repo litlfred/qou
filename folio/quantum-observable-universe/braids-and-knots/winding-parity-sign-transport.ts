@@ -16,7 +16,7 @@ export default remark({
     "golden-ratio",
     "bar-parity",
     "conjectural-transport",
-    "anti-fit",
+    "zero-free-parameter",
   ],
   authorNotes: [
     {

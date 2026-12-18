@@ -21,6 +21,7 @@ from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from pauli_ladder_conditional import ladder_shift  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 AMAX = 12
 W = json.loads((ROOT / "computations/mass-table-comprehensive.witness.json").read_text())
@@ -209,6 +210,6 @@ for k in ("a_pref", "b_sym", "c_lift"):
 res["need_mean"] = round(st.mean(o["need"] for o in out), 3)
 res["checks"]["T1_lift_rms_below_both"] = res["c_lift"]["rms_need_minus_step"] < min(res["a_pref"]["rms_need_minus_step"], res["b_sym"]["rms_need_minus_step"])
 here = Path(__file__).parent
-here.joinpath("result.json").write_text(json.dumps(res, indent=1) + "\n")
-here.joinpath("per_transition.json").write_text(json.dumps(out, indent=1) + "\n")
-print(json.dumps(res, indent=1))
+here.joinpath("result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default) + "\n")
+here.joinpath("per_transition.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))

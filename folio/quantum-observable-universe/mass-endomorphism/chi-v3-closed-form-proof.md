@@ -8,7 +8,7 @@ $$
   }
 $$
 
-## Derivation
+**Derivation**
 
 On $V_{(3)}$ (the symmetric 1-dimensional irrep of $H_3(q)$), each Hecke generator acts as the scalar $q$:
 
@@ -44,7 +44,7 @@ $$
   = -\frac{q^5 + q^3 - q - q^{-1}}{4}.
 $$
 
-## Pattern at $q = 1 + \varepsilon$
+**Pattern at $q = 1 + \varepsilon$**
 
 The closed form splits into polynomial and geometric components:
 

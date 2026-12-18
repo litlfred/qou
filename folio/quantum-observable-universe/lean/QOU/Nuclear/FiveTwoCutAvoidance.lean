@@ -97,7 +97,8 @@ namespace QOU.QBeta.FiveTwoCutAvoidance
 theorem ggm_eq_reduced (x y : ℂ) (hx : x ≠ 0) :
     x * y ^ 3 - (x ^ 2 + 1) * y ^ 2 + (x ^ 2 + x + 1) * y - x
       = x * (y ^ 3 - (x + 1 / x) * y ^ 2 + (x + 1 + 1 / x) * y - 1) := by
-  field_simp
+  rw [one_div]
+  linear_combination (y ^ 2 - y) * mul_inv_cancel₀ hx
 
 /-- **On the unit circle the coefficients become real.** `x + 1/x = 2·Re x`, so
 the monic cubic above is `Y³ − 2cY² + (1+2c)Y − 1` with `c = Re x = cos φ`. -/

@@ -1,0 +1,54 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:bring-tessellation-at-branch-point",
+ "need": {
+  "audience": "a reader of the Bring's surface chapter",
+  "purpose": "see the local picture of the tessellation at a point where the exceptional divisor of the blow-up sits",
+  "point": "Centred at a branch point p of π: S → P¹, Bring's {5,4} tessellation looks locally like the tiling round p, and the colour coordinate δ = x₂ − x₃ passes smoothly through p while z − z_c ∼ δ².",
+  "placement": "brings-surface/brings-smoothness",
+  "medium": [
+   "web",
+   "print"
+  ],
+  "kind": "math"
+ },
+ "spec": {
+  "sources": [
+   "brings-surface/brings-smoothness.md",
+   "simulators/brings_surface.html",
+   "computations/figures/bring_branch_point/bring_branch_point.py"
+  ],
+  "parameters": {
+   "p": "an edge midpoint of {5,4}: a fixed point of the colour transposition (2 3), so a ramification point of z = x0/x1 (computed, owner card 2026-12-15 'Compute a true branch point')"
+  },
+  "mustShow": [
+   "M1 The {5,4} tiling in the Poincaré disk, recentred so p is at the centre.",
+   "M2 p marked, with its stabiliser order shown by the tiles round it.",
+   "M3 A small inset: z − z_c ∼ δ² (double cover near p)."
+  ],
+  "claims": [
+   {
+    "text": "Delta(z) = -(16z^6+24z^5+35z^4+50z^3+35z^2+24z+16), six simple branch values",
+    "status": "computed",
+    "ref": "bring_branch_point.py"
+   },
+   {
+    "text": "the fixed points of a transposition are edge midpoints of {5,4}",
+    "status": "computed",
+    "ref": "stabiliser classes of S5 on {5,4}; kattan2024 for the map"
+   },
+   {
+    "text": "z - z_c ~ delta^2 near p",
+    "status": "cited",
+    "ref": "rem:brings-smoothness"
+   }
+  ],
+  "invariants": [
+   "I1 cosh^2 pV = (3+sqrt5)/4",
+   "I2 cosh^2 pF = (5+sqrt5)/5",
+   "I3 R = 18 = 6 x 3",
+   "I4 every vertex drawn well inside the disk meets exactly four pentagons"
+  ]
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt rationals in the page, sympy/mpmath mirror)."
+}

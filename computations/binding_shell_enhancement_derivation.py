@@ -43,6 +43,7 @@ status remains: deuteron derived; A≥3 open.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import sys
 from pathlib import Path
 
@@ -95,7 +96,7 @@ def main():
         "3He": float(AME_B_HE3_MEV_VALIDATION),
         "4He": float(AME_B_HE4_MEV_VALIDATION),
     }
-    cases = [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+    cases = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
     # magic-2 shell closures: a proton (Z≥2) and/or neutron (N≥2) shell
     n_close = {"D": 0, "T": 1, "3He": 1, "4He": 2}
 

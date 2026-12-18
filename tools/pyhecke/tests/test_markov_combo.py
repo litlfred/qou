@@ -42,9 +42,14 @@ def test_hecke_relation_via_trace():
 
     LHS computed as the trace of the reduced word (0,0); RHS as a
     linear combination using the substrate h = q - q⁻¹."""
-    from qou_substrate.constants import HA as h  # type: ignore
+    import mpmath as mp
+    from qou_substrate.constants import Q_50_DIGIT_STR
+
+    with mp.workdps(85):
+        _q = mp.mpf(Q_50_DIGIT_STR)
+        h_mp = _q - mp.mpf(1) / _q
     lhs = gram.markov_trace_combo([(1.0, (0, 0))])
-    rhs = gram.markov_trace_combo([(float(h), (0,)), (1.0, ())])
+    rhs = gram.markov_trace_combo([(float(h_mp), (0,)), (1.0, ())])
     assert abs(lhs - rhs) < 1e-12, (lhs, rhs)
 
 

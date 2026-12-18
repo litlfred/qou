@@ -7,4 +7,13 @@ export default remark({
   uses: ["prop:bring-trefoil-cinquefoil-channel"],
   cites: ["gavrilik2001"],
   tags: ["torus-knot", "alexander-polynomial", "q-integer", "flavour", "prior-art"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_t29tube_3genfilters_qbring_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-t29tube-3genfilters-qbring.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
 });

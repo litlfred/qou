@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:t-beta-markov-frobenius-collapse",
   label: "rem:t-beta-markov-frobenius-collapse-context",
-  title: "Where the twisted-form hypotheses come from, why the twist is needed, and the $\\mathfrak{Q}_\\beta$ reading",
+  title: "Origin and necessity of the twisted-form hypotheses, and the $\\mathfrak{Q}_\\beta$ reading",
   uses: [
     "prop:t-beta-markov-frobenius-collapse",
     "prop:markov-gram-star-positive",

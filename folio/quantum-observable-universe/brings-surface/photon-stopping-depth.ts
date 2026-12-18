@@ -2,11 +2,12 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:photon-stopping-depth",
-  lean: { ref: "qou:QOU.StandardModel.PhotonStoppingDepthConjecture.PhotonStoppingDepthConj" },
+  lean: { ref: "qou:QOU.PhotonStoppingDepth.PhotonStoppingDepthConj" },
   title: "The photon stopping depth is $\\lfloor n^2/4 \\rfloor$",
-  uses: ["prop:photon-filtration-depth-bounds", "rem:photon-filtration-depth-upper-bound"],
+  uses: ["prop:photon-filtration-depth-bounds", "prop:photon-stopping-depth-upper-bound"],
   tags: ["photon", "hecke-algebra", "filtration", "open-problem", "conjectural-framing"],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Upper half proved for every n (`prop:photon-stopping-depth-upper-bound`, Lean `QOU.PhotonStoppingDepth.photonSpace_pow_eq_top` on presentation C); the open part is the lower half. The named Prop is restated by transport on presentation C as `QOU.PhotonStoppingDepth.PhotonStoppingDepthConj` (hypothesis `q * qi = 1`), with `conj_iff_lower`; the old `QOU.Hecke.IwahoriHecke` statement is retired to fsh-guts (owner card 2026-12-15, transport option A). L(5) = 6 is exact over Q(q): the probe `computations/probes/photon_stopping_depth_exact/` (preregistered) certifies F_6 = H_5 by an exact integer determinant and dim F_5 = 116 by four q-independent coordinate functionals, the T_w-coefficients of w = 53412, 53421, 54312, 54321 (one-line notation), which vanish identically on all 19,608 words of length at most 5. Bean qou-80x0." },
     { kind: "status", date: "2026-12-08", body: "Open conjecture; tracked by bean qou-80x0 (exact L(n) beyond n = 6, Lean lower bound)." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: OK (reasonable), UNFORMALIZED. Both proved bounds are n²/4 + O(n), gap ≈ n/4; computed equality n = 3..6; n = 2 holds (F₁ = H₂). L(n) is independent of the Hecke normalisation (F₁ is scale invariant). Now stated as `QOU.StandardModel.PhotonStoppingDepthConjecture.PhotonStoppingDepthConj` (named Prop over the qou Hecke algebra, no instance); the .md carries the matching \"Lean statement.\" paragraph.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {

@@ -12,4 +12,7 @@ export default proof({
     "prop:t-from-trace-cyclicity",
     "conj:topological-mass-formula",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Formal check of items 1 to 3: `QOU.Torsion.AntiparticleMirror.antiparticle_crossing_reversal_items_1_3`." },
+  ],
 });

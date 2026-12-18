@@ -16,7 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder",
     "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square",
-    "papers/quantum-observable-universe/blocks/prop-rydberg-qdim-ladder-not-rydberg"
+    "papers/quantum-observable-universe/blocks/prop-rydberg-qdim-ladder-not-rydberg",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/rem-discrete-quantum-pressure-madelung-factor"
+  ],
+  "cites": [
+    "references/watson1939-triple",
+    "references/joyce1998"
   ],
   "tags": [
     "hydrogen",

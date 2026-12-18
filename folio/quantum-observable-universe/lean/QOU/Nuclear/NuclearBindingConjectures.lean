@@ -293,7 +293,7 @@ theorem tower_unit_over_U1 {K : Type*} [CommRing K] (q me u1 uf : K) (hq : IsUni
   apply (hq.mul hq1).mul_right_cancel
   linear_combination (q ^ 4 + 1) * h1 - hf
 
-/-- **Conjecture (no instance): the colour-fidelity bond premise** (`conj:colour-fidelity-bond-premise`).
+/-- **Conjecture (no instance): the colour-fidelity bond premise** (`ident:colour-fidelity-bond-premise`).
 In cell G every bond is the same piece, so the binding is piece-local: `B(A) = (A − 1)·b`. -/
 class ColourFidelityBondPremise (K : Type*) [CommRing K] where
   b : K

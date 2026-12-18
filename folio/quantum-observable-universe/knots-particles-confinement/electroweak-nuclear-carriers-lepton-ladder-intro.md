@@ -2,4 +2,4 @@ Beyond the fundamental fermion and meson entries of the prime-knot dictionary, e
 
 Along the charged-lepton tower, successive braid words ascend a single algebraic ladder in $B_3$ related by conjugation with the Higgs figure-eight carrier. Visualizing the closed-braid projections separates admissible three-strand $\tau$-lepton candidates from excluded windings whose Seifert genus exceeds the surface embedding bound.
 
-Partitioning the full catalog by crossing parity, component linking, and representation sector organizes every interaction into discrete gauge and fusion processes governed by two-strand Hecke generators.
+Partitioning the full catalog by crossing parity, component linking, and representation sector organizes every interaction into discrete gauge and fusion processes governed by two-strand :refterm[Hecke]{#hecke-algebra} generators.

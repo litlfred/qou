@@ -24,6 +24,8 @@ counts whether or not a transcendental number appears in it:
                   AnalyticAt, holomorphy (DifferentiableOn ℂ)
   completion      Real.sqrt, √, sSup, iSup, LUB, CompleteSpace, NormedAlgebra ℂ
   topology        Continuous, ContinuousOn, IsCompact, Metric, ‖x‖ < 1
+  norm            ‖x‖, Complex.norm (the archimedean absolute value)
+  (and, in `debts`) x ^ y with y bound as ℝ/ℂ: a real or complex exponent
 
 Every theorem/lemma gets one side:
 
@@ -66,6 +68,13 @@ bridge per Mathlib function (exp, log, π, Γ, ζ, Li_s, θ, Φ_b, …) and is i
 `--check` also flags any import of a Bridges module from outside Bridges (the root excepted).
 
   --check          compare debt per module against the baseline (exit 1 on growth)
+  --selftest       run the real-power / norm fixtures (positive and negative cases)
+
+Real-exponent powers and norms (owner card 2026-12-14, "Teach the audit real powers"): a
+statement with `x ^ y` where y is ℝ- or ℂ-typed (`Real.rpow`, `cpow`), or with a norm `‖·‖`,
+is archimedean. `x ^ n` with n : ℕ or ℤ, a cast `(n : ℝ)` of a natural number, and `|x|`
+on an ordered ring stay algebraic. A bare name a module defines itself is that module's
+definition, not a same-named analytic definition elsewhere.
 """
 from __future__ import annotations
 import json, re, sys
@@ -79,7 +88,7 @@ BASELINE = ROOT / "docs/audits/transcendental-per-theorem-baseline.json"
 DEBT = {
     "transcendental": r"\bReal\.(exp|log|pi|cos|sin|tan|arctan|arcsin|arccos|cosh|sinh|tanh|Gamma|logb)\b"
         r"|\bComplex\.(exp|log|cos|sin|cpow|Gamma)\b|\bReal\.rpow\b|\bcpow\b|\brexp\b|\bdilog\b|\bClausen\b"
-        r"|\bComplex\.arg\b|(?<=[\w)])\.arg\b|\barg_\w+|\bComplex\.abs\b"
+        r"|\bCircle\.exp\b|\bComplex\.arg\b|(?<=[\w)])\.arg\b|\barg_\w+|\bComplex\.abs\b"
         r"|\bLobachevsky\b|\bNormedSpace\.exp\b|\briemannZeta\b|\bpolylog\b|\bcLiTwo\b|\bGamma\b"
         r"|\bReal\.(exp|log|sin|cos|sinh|cosh|tan|pi)_\w+|\bexp_\w+|\blog_\w+|\bsin_\w+|\bcos_\w+"
         r"|\bpi_(pos|ne_zero|nonneg|gt_\w+|lt_\w+|div_\w+|le_\w+)\b"
@@ -89,12 +98,17 @@ DEBT = {
         r"|\bSummable\b|\bMultipliable\b|\bHasProd\b|\bsummable_\w+|\btendsto_\w+|\bhasSum_\w+|\bFilter\.\w+",
     "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bDifferentiable\w*|\bintervalIntegral\b|∫"
         r"|\bintegral_\w+|\bMeasureTheory\b|\bAnalyticAt\b|\bAnalyticOn\w*|\bHasFPowerSeries\w*|\biteratedDeriv\b"
-        r"|\bderiv_\w+|\bhasDerivAt_\w+|\bHasFDerivAt\w*|\bHasFDerivWithinAt\b|\bfderiv\w*|\bhasFDerivAt_\w+|→L\[",
+        r"|\bderiv_\w+|\bhasDerivAt_\w+|\bHasFDerivAt\w*|\bHasFDerivWithinAt\b|\bfderiv\w*|\bhasFDerivAt_\w+|→L\["
+        r"|\bgaussianReal\b|\bgaussianPDF\w*",
     "completion": r"\bReal\.sqrt\b|√|\bNNReal\.sqrt\b|\bsSup\b|\bsInf\b|\biSup\b|\biInf\b|⨆|⨅|\bIsLUB\b"
         r"|\bexists_isLUB\b|\bCompleteSpace\b|\bNormedAlgebra\s+ℂ|\bsqrt_\w+",
     "topology": r"\bdist\b|\bnndist\b|\bedist\b|\bdist_\w+|\bEuclideanGeometry\.\w+|\bEuclideanSpace\b"
         r"|\bLinearIsometry\w*|\bIsometry\w*|\bIsometryEquiv\b|\bContinuous\w*|\bIsCompact\b|\bMetric\.\w+|\bIsOpen\b|\bIsClosed\b|\bcontinuous_\w+"
         r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
+    # The norm is the archimedean absolute value (on ℂ it is √(re² + im²)); owner card
+    # 2026-12-14 "Teach the audit real powers". `Complex.normSq` and `|x|` on an ordered
+    # ring stay algebraic.
+    "norm": r"‖[^‖\n]+‖|\bComplex\.norm\b|\bnorm\s*\(",
 }
 RX = {k: re.compile(v) for k, v in DEBT.items()}
 OPEN_REAL = re.compile(r"^\s*open\b[^\n]*\b(?:Real|Complex)\b", re.M)
@@ -137,11 +151,103 @@ def strip_comments(src: str) -> str:
     return "".join(out)
 
 
-def debts(text: str, open_real: bool) -> list[str]:
+def debts(text: str, open_real: bool, reals: set[str] | None = None) -> list[str]:
     cls = {k for k, rx in RX.items() if rx.search(text)}
     if open_real and (BARE_PI.search(text) or BARE_TRIG.search(text)):
         cls.add("transcendental")
+    if reals and real_power(text, reals):
+        cls.add("transcendental")
     return sorted(cls)
+
+
+# Real-exponent powers (owner card 2026-12-14, "Teach the audit real powers"). `x ^ y` is
+# `Real.rpow` / `Complex.cpow` exactly when the exponent is ℝ- or ℂ-typed; `x ^ n` with
+# n : ℕ (or ℤ) is a ring power and stays algebraic. The exponent is read as the operand
+# after `^`: a name, or a parenthesised group. It is real when the name, or a name inside
+# the group, is bound as ℝ/ℂ (or a function into ℝ/ℂ) in the declaration or a `variable`
+# line, or the group ascribes `: ℝ` / `: ℂ`. A group that floors or rounds back to ℕ/ℤ is
+# not real.
+BINDER_BODY = re.compile(r"^\s*((?:[^\s:(){}\[\]⦃⦄,]+\s+)*[^\s:(){}\[\]⦃⦄,]+)\s*:(?!=)\s*(.+?)\s*$", re.S)
+# `∀ x y : ℝ,` / `∃ A : ℝ,` / `fun t : ℝ =>`, and the parenthesised `∀ (x : ℝ) (y : ℂ),`.
+QUANT_BINDER = re.compile(r"(?:∀|∃!?|fun|λ)\s+((?:[^\s:,()=⟨]+\s+)*[^\s:,()=⟨]+)\s*:\s*([^,=()]+?)\s*(?:,|=>|↦)")
+QUANT_GROUPS = re.compile(r"(?:∀|∃!?|fun|λ)\s*((?:[(\[{⦃][^()\[\]{}⦃⦄]*[)\]}⦄]\s*)+)")
+REAL_TYPE = re.compile(r"^(?:[^→]*→\s*)*[ℝℂ]$|^(?:Real|Complex)$")
+POW = re.compile(r"(?<![\^])\^(?![\^\[])\s*-?\s*")
+EXP_NAME = re.compile(r"[^\W\d][\w'₀-₉]*(?:\.[\w'₀-₉]+)*")
+TO_INT = re.compile(r"⌊|⌈|\btoNat\b|\bnatAbs\b|\b(?:Nat|Int)\.(?:floor|ceil)\b|\bround\b|\b(?:Finset|Fintype)\.card\b")
+REAL_ASCRIBE = re.compile(r":\s*[ℝℂ]\s*\)")
+APPLICATION = re.compile(r"\s*([^\W\d][\w'₀-₉.]*)\s+[(\w⟨‹]")
+GROUP_OPEN, GROUP_CLOSE = "([{⦃", ")]}⦄"
+
+
+def _header_groups(text: str) -> list[str]:
+    """The binder groups of a declaration header, `(x y : T)` `{z : U}` `[inst : C]`, read at
+    depth 0 up to the header's own `:` or `:=`. A cast `(n : ℝ)` sits inside a type or the
+    conclusion, never at depth 0 before the colon, so it is not taken for a binder."""
+    i, out, depth, start = 0, [], 0, 0
+    while i < len(text):
+        ch = text[i]
+        if ch in GROUP_OPEN:
+            if depth == 0: start = i
+            depth += 1
+        elif ch in GROUP_CLOSE:
+            depth = max(depth - 1, 0)
+            if depth == 0: out.append(text[start + 1:i])
+        elif depth == 0 and ch == ":" :
+            break
+        i += 1
+    return out
+
+
+def typed_names(text: str, header: bool = False) -> dict[str, bool]:
+    """{name: is ℝ/ℂ-valued} for the typed binders in `text`: the header groups of a
+    declaration (`header`), or a `variable` line, and every ∀ / ∃ / fun binder."""
+    out: dict[str, bool] = {}
+
+    def add(names: str, typ: str) -> None:
+        real = bool(REAL_TYPE.match(typ.strip()))
+        for n in names.split():
+            out[n] = out.get(n, real) and real  # a name bound with another type is not real
+
+    groups = _header_groups(text) if header else []
+    for q in QUANT_GROUPS.finditer(text):
+        groups += re.findall(r"[(\[{⦃]([^()\[\]{}⦃⦄]*)[)\]}⦄]", q.group(1))
+    for g in groups:
+        m = BINDER_BODY.match(g)
+        if m: add(m.group(1), m.group(2))
+    for m in QUANT_BINDER.finditer(text):
+        add(m.group(1), m.group(2))
+    return out
+
+
+def _group(text: str, i: int) -> str:
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == "(": depth += 1
+        elif text[j] == ")":
+            depth -= 1
+            if depth == 0:
+                return text[i:j + 1]
+    return text[i:]
+
+
+def real_power(text: str, reals: set[str]) -> bool:
+    for m in POW.finditer(text):
+        i = m.end()
+        if i < len(text) and text[i] == "(":
+            g = _group(text, i)
+            if TO_INT.search(g):
+                continue
+            app = APPLICATION.match(g[1:])
+            if app and app.group(1).split(".")[0] not in reals and not REAL_ASCRIBE.search(g):
+                continue  # `q ^ (nOfQ x q ρ)`: an application of real arguments, its type unknown
+            if REAL_ASCRIBE.search(g) or any(n.split(".")[0] in reals for n in EXP_NAME.findall(g)):
+                return True
+        else:
+            n = EXP_NAME.match(text, i)
+            if n and n.group(0).split(".")[0] in reals:
+                return True
+    return False
 
 
 LET_BINDER = re.compile(r"\b(?:let|letI|haveI)\s+[^;:=]*(?::[^;=]*)?$")
@@ -208,9 +314,15 @@ def bound_names(text: str) -> set[str]:
     return out
 
 
-def uses_definition(text: str, defrx: re.Pattern, bound: set[str]) -> bool:
-    """True when `text` names an analytic definition other than a locally bound name."""
+def uses_definition(text: str, defrx: re.Pattern, bound: set[str],
+                    own: frozenset[str] = frozenset(), own_analytic: frozenset[str] = frozenset()) -> bool:
+    """True when `text` names an analytic definition other than a locally bound name. A bare
+    name the module defines itself resolves to that definition (Lean declares before use), so
+    it counts only when the module's own definition is analytic: `tailTerm` in one module is
+    not another module's `tailTerm`."""
     for m in defrx.finditer(text):
+        if "." not in m.group(0) and m.group(1) in own and m.group(1) not in own_analytic:
+            continue
         if "." in m.group(0) or m.group(1) not in bound:
             return True
     return False
@@ -257,20 +369,30 @@ def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | 
     code = strip_comments(raw)
     code = re.sub(r"^import\s+[^\n]*$", "", code, flags=re.M)
     open_real = bool(OPEN_REAL.search(code))
-    ctx = any(debts(v.group(0), open_real) for v in VARIABLE.finditer(code))
-    starts = [(m.start(), m.group(1), m.group(2)) for m in DECL.finditer(code)]
+    var_types: dict[str, bool] = {}
+    for v in VARIABLE.finditer(code):
+        g = v.group(0)
+        var_types.update(typed_names(g[len("variable"):], header=True))
+    var_reals = {n for n, r in var_types.items() if r}
+    ctx = any(debts(v.group(0), open_real, var_reals) for v in VARIABLE.finditer(code))
+    starts = [(m.start(), m.group(1), m.group(2), m.end()) for m in DECL.finditer(code)]
     stops = [m.start() for m in STOP.finditer(code)]
     decls = []
-    for idx, (s, kind, name) in enumerate(starts):
+    own = frozenset(n.split(".")[-1] for _, k, n, _ in starts if k not in ("theorem", "lemma"))
+    own_analytic: set[str] = set()
+    for idx, (s, kind, name, hdr) in enumerate(starts):
         nxt = starts[idx + 1][0] if idx + 1 < len(starts) else len(code)
         nxt = min([nxt] + [t for t in stops if s < t < nxt])
         body = code[s:nxt]
         stmt, proof = split_statement(body)
-        sd, pd = debts(stmt, open_real), debts(proof, open_real)
+        local = typed_names(code[hdr:nxt], header=True)
+        reals = {n for n in var_reals if local.get(n, True)} | {n for n, r in local.items() if r}
+        sd, pd = debts(stmt, open_real, reals), debts(proof, open_real, reals)
         bound = bound_names(body) if defrx is not None else set()
-        if defrx is not None and not sd and uses_definition(stmt, defrx, bound):
+        oa = frozenset(own_analytic)
+        if defrx is not None and not sd and uses_definition(stmt, defrx, bound, own, oa):
             sd = ["via-definition"]
-        if defrx is not None and kind not in ("theorem", "lemma") and not pd and uses_definition(proof, defrx, bound):
+        if defrx is not None and kind not in ("theorem", "lemma") and not pd and uses_definition(proof, defrx, bound, own, oa):
             pd = ["via-definition"]
         if shortrx is not None and not sd and any(not bound_in(stmt, m.group(1)) for m in shortrx.finditer(stmt)):
             sd = ["via-definition"]
@@ -279,6 +401,7 @@ def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | 
             side = "archimedean" if sd else ("analytic-proof" if pd else "algebraic")
         else:
             side = "def-analytic" if (sd or pd) else "def-algebraic"
+            if side == "def-analytic": own_analytic.add(name.split(".")[-1])
         d = dict(name=name, kind=kind, line=line, side=side, statement=sd, proof=sorted(set(pd) - set(sd)))
         if side == "algebraic":
             d["carrier"] = bool(CARRIER.search(stmt))
@@ -425,7 +548,60 @@ def write_table(path: str, inv: dict) -> None:
     print(f"wrote {path}")
 
 
+# Fixtures for `--selftest` (owner card 2026-12-14, "Teach the audit real powers"): each is a
+# module body and the side its last declaration must get. The positives are real-exponent
+# powers and norms in a statement; the negatives are ring identities over ℝ, ℕ/ℤ powers,
+# casts `(n : ℝ)` of a natural number, and a floor or a ℕ-valued function in the exponent.
+SELFTEST = [
+    ("theorem t (A θ : ℝ) (h : 0 < A) : A ^ θ = A ^ θ := rfl", "archimedean"),
+    ("theorem t {t c : ℝ} : (2 : ℝ) ^ ((c - 1) / 2) * t = t := sorry", "archimedean"),
+    ("theorem t (A : ℝ) : A ^ (-(1 : ℝ)) = A⁻¹ := sorry", "archimedean"),
+    ("theorem t (c e : ℝ) (M : ℕ) : ∃ n : ℕ, M ≤ n ∧ c < (n : ℝ) ^ e := sorry", "archimedean"),
+    ("theorem t (s : ℂ) (k : ℕ) : ((k : ℂ) + 1) ^ (-s) = 0 := sorry", "archimedean"),
+    ("theorem t (c θ : ℝ) : P (fun A => c * A ^ θ) := sorry", "archimedean"),
+    ("theorem t : ∀ x y : ℝ, x ^ y = x ^ y := sorry", "archimedean"),
+    ("variable {σ : ℝ}\ntheorem t (x : ℝ) : x ^ σ ≤ 1 := sorry", "archimedean"),
+    ("theorem t (z : ℂ) : ‖z‖ ^ 2 = Complex.normSq z := sorry", "archimedean"),
+    ("theorem t (x : ℝ) : ‖e x‖ = 1 := sorry", "archimedean"),
+    ("noncomputable def f (p A : ℝ) : ℝ := A ^ (-p)\ntheorem t (A : ℝ) : f 1 A = A⁻¹ := sorry", "archimedean"),
+    ("theorem t (x : ℝ) (n : ℕ) : x ^ (n + 1) = x * x ^ n := pow_succ' x n", "algebraic"),
+    ("theorem t (x : ℝ) (i : ℕ) : x ^ (2 * i + 1) = x * (x ^ i) ^ 2 := sorry", "algebraic"),
+    ("theorem t (x : ℝ) (j : ℕ) : x ^ j / (j.factorial : ℝ) = x ^ j / (j.factorial : ℝ) := rfl", "algebraic"),
+    ("theorem t (a b : ℝ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by ring", "algebraic"),
+    ("theorem t (n : ℕ) (q : ℝ) : (n : ℝ) * q ^ n = (n : ℝ) * q ^ n := rfl", "algebraic"),
+    ("theorem t (x : ℝ) (k : ℤ) : x ^ (k : ℤ) * x ^ (-k) = 1 := sorry", "algebraic"),
+    ("theorem t (x : ℝ) (hx : |x| < 1) (n : ℕ) : |x ^ n| ≤ |x| ^ n := sorry", "algebraic"),
+    ("theorem t (q y : ℝ) : q ^ (⌊y⌋₊) ≤ q ^ (⌊y⌋₊ + 1) := sorry", "algebraic"),
+    ("def m (x q : ℝ) : ℕ := 0\ntheorem t (x q : ℝ) : x * q ^ (m x q) ≤ x := sorry", "algebraic"),
+    ("theorem t (z : ℂ) (n : ℕ) : (z ^ n).re = (z ^ n).re := rfl", "algebraic"),
+    ("theorem t (z : ℂ) : Complex.normSq z = z.re * z.re + z.im * z.im := sorry", "algebraic"),
+]
+
+
+def selftest() -> int:
+    import tempfile
+    bad = []
+    with tempfile.TemporaryDirectory() as d:
+        for i, (src, want) in enumerate(SELFTEST):
+            p = Path(d) / f"T{i}.lean"
+            p.write_text(src + "\n")
+            names = {d["name"] for d in scan_module(p)["decls"] if d["side"] == "def-analytic"}
+            got = scan_module(p, _defrx(names))["decls"][-1]["side"]
+            if got != want:
+                bad.append(f"  {want} expected, got {got}: {src!r}")
+        # A module's own algebraic `tailTerm` is not another module's analytic `tailTerm`.
+        p = Path(d) / "Own.lean"
+        p.write_text("def tailTerm (x : ℝ) (m : ℕ) : ℝ := x ^ m\ntheorem t (x : ℝ) : tailTerm x 0 = 1 := sorry\n")
+        got = scan_module(p, _defrx({"tailTerm"}))["decls"][-1]["side"]
+        if got != "algebraic":
+            bad.append(f"  algebraic expected (own definition shadows), got {got}")
+    print("\n".join(bad) if bad else f"selftest ok ({len(SELFTEST) + 1} fixtures)")
+    return 1 if bad else 0
+
+
 def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
     inv = scan_all()
     if "--json" in sys.argv:
         Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(inv, indent=1, ensure_ascii=False))

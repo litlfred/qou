@@ -25,7 +25,7 @@
   "defines": [
     "yekutieli-triple"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.CosimplicialCrossedGroupoid.YekutieliTriple",
+  "leanRef": "qou:QOU.LiftingDescent.YekutieliTriple",
   "text": "yekutieli-triple.md",
   "leanSource": "yekutieli-triple.lean",
   "provenance": "authored"
