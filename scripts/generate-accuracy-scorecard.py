@@ -1800,9 +1800,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     sh_cond_links = (
         f"**[Selected]({gl_rel})** (built on the one-cell edge-share rule, which is Selected); stated as conditional on "
         "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.md), "
-        "[`conj:one-cell-edge-share-rule`](folio/quantum-observable-universe/observations/one-cell-edge-share-rule.md), "
-        "[`conj:three-strand-port-cap`](folio/quantum-observable-universe/observations/three-strand-port-cap.md), "
-        "[`conj:linear-spectral-measure`](folio/quantum-observable-universe/observations/linear-spectral-measure.md)"
+        "[`conj:one-cell-edge-share-rule`](folio/quantum-observable-universe/fluid-dynamics/one-cell-edge-share-rule.md), "
+        "[`conj:three-strand-port-cap`](folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md), "
+        "[`conj:linear-spectral-measure`](folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md)"
     )
     binding_3d_band_rows.append(
         f"| Radial-star one-cell edge share + pion-sphere Fermi kinetic ($a_{{\\mathrm{{kin}}}}^{{\\mathrm{{sphere}}}} = {_fmt_fixed(sh_asph, 2)}\\;\\mathrm{{MeV}}$) + Kramers pairing: $T_d$ central-$K_4$ barycentre radial stars (`0` fitted parameters, no shell term, corpus Coulomb; self-consistent with the `Table 3.4b` $Q_{{\\beta^-}}$ row; $O_h$ vertex-origin stars give `{_fmt_fixed(_m(sh_orig['binding_mean_pct']), 2)}%` mean / `{_fmt_fixed(_m(sh_orig['binding_median_pct']), 2)}%` median, `{_fmt_fixed(_m(sh_orig['binding_weighted_pct']), 2)}%` weighted) | `{int(sh_hole['n_binding_nuclides'])}` | — | — | "
@@ -1824,11 +1824,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**[Conditional]({gl_rel})** on "
         "[`conj:tfcg-half-twist-k2-pion-sphere-unification`](folio/quantum-observable-universe/fluid-dynamics/tfcg-half-twist-k2-pion-sphere-unification.md), "
         "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.md), "
-        "[`conj:pauli-ladder-fermi-spacing`](folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md), "
-        "[`conj:one-nuclear-density`](folio/quantum-observable-universe/observations/one-nuclear-density.md), "
-        "[`conj:t1-interface-pairing`](folio/quantum-observable-universe/observations/t1-interface-pairing.md), "
-        "[`conj:three-strand-port-cap`](folio/quantum-observable-universe/observations/three-strand-port-cap.md), "
-        "[`conj:linear-spectral-measure`](folio/quantum-observable-universe/observations/linear-spectral-measure.md)"
+        "[`conj:pauli-ladder-fermi-spacing`](folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md), "
+        "[`conj:one-nuclear-density`](folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md), "
+        "[`conj:t1-interface-pairing`](folio/quantum-observable-universe/fluid-dynamics/t1-interface-pairing.md), "
+        "[`conj:three-strand-port-cap`](folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md), "
+        "[`conj:linear-spectral-measure`](folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md)"
     )
     binding_3d_band_rows.append(
         f"| Closed-dihedral spin-$\\tfrac{{1}}{{2}}$ half-twist edge share $s_k = q_0^{{2-k/2}}/[2]_{{q_0}}$ ($k = t_e + o_e \\in \\{{0..4\\}}$, $(q_0^2+1)s_k = q_0^{{(6-k)/2}}$): discrete complex + shell term gives **`{_fmt_fixed(_m(tfk2_disc['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(tfk2_disc['binding_median_pct']), 2)}%`** (`{_fmt_fixed(_m(tfk2_disc['binding_weighted_pct']), 2)}%` weighted, `{_fmt_fixed(_m(tfk2_disc['mass_mean_pct']), 3)}%` rest-mass mean; `{_fmt_fixed(_m(tfk2_sc['tfcg_2548_reference_mean_pct']), 2)}%` / `{_fmt_fixed(_m(tfk2_sc['tfcg_2548_reference_weighted_pct']), 2)}%` on `2,548`); self-consistent $T_d$ radial-star + octahedral cells ($b_{{\\mathrm{{pair}}}}\\rho_{{q,1}}^4$) + pion-sphere Pauli ladder ($a_{{\\mathrm{{kin}}}}^{{\\mathrm{{K2}}}} = {_fmt_fixed(tfk2_ak2, 2)}\\;\\mathrm{{MeV}}$) + $T=1$ pairing (`0` fitted parameters, no shell term, `{_fmt_fixed(_m(tfk2_oct_t1['mass_mean_pct']), 3)}%` rest-mass mean; Kramers arm `{_fmt_fixed(_m(tfk2_oct_kr['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(tfk2_oct_kr['binding_median_pct']), 2)}%`, `{_fmt_fixed(_m(tfk2_oct_kr['mass_mean_pct']), 3)}%` rest-mass mean) | `{int(tfk2_oct_t1['n_binding_nuclides'])}` | — | — | "
@@ -3872,7 +3872,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"Med **`+{_fmt_fixed(_m(rs_pc_fcc['median_Q_alpha_star_MeV']), 2)}`** vs `{_fmt_fixed(_m(ab_qa['median_Q_exp_MeV']), 2)} MeV` | "
         f"**Med `{_fmt_fixed(_m(rs_pc_fcc['median_abs_rel_err_pct']), 1)}%`** (`{_fmt_fixed(_m(rs_pc_nh['median_abs_rel_err_pct']), 1)}%` no-hoop) | "
         f"`{_fmt_ppq(_m(rs_pc_fcc['median_abs_rel_err_pct']) / HUNDRED)}` | "
-        f"**[Conditional]({gl_rel})** on [`conj:star-homogenized-one-cell-kinetic-binding`](folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.md), [`conj:three-strand-port-cap`](folio/quantum-observable-universe/observations/three-strand-port-cap.md): unattenuated $K_4$ $B^\\star(2,2)={_fmt_fixed(_m(rs_pc_fcc['B_alpha_star_MeV']), 2)}\\;\\mathrm{{MeV}}$ lifts `274` $\\to$ **`{int(rs_pc_fcc['exothermic_count'])}/{rs_n}`** exo while keeping `208Pb` stable (`{_fmt_fixed(_m(rs_pc_fcc['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) |"
+        f"**[Conditional]({gl_rel})** on [`conj:star-homogenized-one-cell-kinetic-binding`](folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.md), [`conj:three-strand-port-cap`](folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md): unattenuated $K_4$ $B^\\star(2,2)={_fmt_fixed(_m(rs_pc_fcc['B_alpha_star_MeV']), 2)}\\;\\mathrm{{MeV}}$ lifts `274` $\\to$ **`{int(rs_pc_fcc['exothermic_count'])}/{rs_n}`** exo while keeping `208Pb` stable (`{_fmt_fixed(_m(rs_pc_fcc['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) |"
     )
     dn_wkb = dndq["end_to_end_froman_prolate_wkb_from_derived_qalpha"]
     dn_hv_med = _m(dn_arm3["qalpha_heavy_A_ge_150_median_abs_rel_err_pct"])

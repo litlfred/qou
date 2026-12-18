@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Genus, $S_5$-symmetry and its Hecke deformation on Bring's curve",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring"
+    "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring",
+    "papers/quantum-observable-universe/blocks/prop-hecke-action-bring-cone"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-brings-coordinate-ring",
   "cites": [
