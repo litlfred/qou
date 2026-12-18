@@ -16,11 +16,9 @@ namespace QOU.Mass.KohnoWeighted
 
 open QOU.Mass.KohnoAssembly QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix
 open QOU.SchurWeyl _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
-open Complex Set Matrix
+open Complex Set
 
 section AllCouplings
-
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
 variable {m : ℕ}
 
@@ -30,11 +28,13 @@ hypothesis that `q = e^{2πiκ}` is not a root of unity:
 `tr_M(β) = wi^{m+1} · Tr(K^{⊗(m+1)} · KZ(x_β))` for every complex `κ`. -/
 theorem braidTrace_eq_kz_all (c κ : ℂ) (w : Fin 2 → ℂ) (wi : ℂ) (β : BraidGroupN m) :
     braidTrace (qC κ) (qC κ)⁻¹ (mul_inv_cancel₀ (qC_ne_zero κ)) w wi β =
-      wi ^ (m + 1) * (QOU.IwahoriHecke.QuantumTrace.siteWeight w *
-        kzHeckeC m c κ ((JimboActionKernel.skeinCoxAEquiv (qC κ) (qC_ne_zero κ) m).symm
+      wi ^ (m + 1) * LinearMap.trace ℂ _ (toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight w) *
+        kzEnd m c κ ((JimboActionKernel.skeinCoxAEquiv (qC κ) (qC_ne_zero κ) m).symm
           ((heckeRep (coxA m) (mul_inv_cancel₀ (qC_ne_zero κ)) coxA_symm β :
-            (BalancedHecke (coxA m) (qC κ))ˣ) : BalancedHecke (coxA m) (qC κ)))).trace := by
-  rw [siteWeight_trace_kz_eq_jimbo_all c κ, jimboRep_eq_jimbo, JimboActionKernel.jimbo_apply,
+            (BalancedHecke (coxA m) (qC κ))ˣ) : BalancedHecke (coxA m) (qC κ)))) := by
+  rw [siteWeight_trace_kz_eq_jimbo_all c κ]
+  simp only [jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
+  rw [← map_mul, trace_toEnd, jimboRep_eq_jimbo, JimboActionKernel.jimbo_apply,
     AlgEquiv.apply_symm_apply, braidTrace, QOU.IwahoriHecke.MarkovNormalized.markovTr,
     QOU.IwahoriHecke.QuantumTrace.qTrace]
 

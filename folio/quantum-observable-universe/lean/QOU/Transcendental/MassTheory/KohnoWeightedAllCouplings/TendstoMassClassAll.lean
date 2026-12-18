@@ -24,8 +24,6 @@ open QOU.IwahoriHecke.JonesNormalisation QOU.Torsion.MassTraceMarkovClass
 
 section MassClassAll
 
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
-
 variable {m : ℕ} (c κ : ℂ)
 
 /-- **Trace = limit of multiplicative integrals, every coupling.** `tendsto_massClass` without
@@ -46,6 +44,9 @@ theorem tendsto_massClass_all
       (𝓝 (massClass (qC κ) (qC κ)⁻¹ wi (mul_inv_cancel₀ (qC_ne_zero κ)) w hw h0 h1
         (QOU.MathlibExt.MarkovMoves.classOf artinTower ⟨m, artinWord ℓ⟩))) := by
   rw [QOU.Mass.KohnoWeightedClass.massClass_kz_all c κ w wi hw h0 h1, ← heckeWord_eq]
+  simp only [QOU.Mass.KohnoWeighted.kzEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe,
+    AlgHom.coe_coe]
+  rw [QOU.Mass.KohnoWeighted.trace_toEnd_mul]
   refine tendsto_const_nhds.mul (tendsto_const_nhds.mul ?_)
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 
