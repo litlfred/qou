@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T09:27:39.863187+00:00",
-  "commitSha": "f8612ad245261ab15b3b6f43f990348ff4800cde",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T07:30:32.512895+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "durationMs": 0,
   "computation": "delta-S-chain-audit",
   "scriptFile": "audit_delta_S_chain.py",
-  "scriptHash": "02d531aab54d",
-  "scriptCommitSha": "a4d9906659a83d4afe10bab1ccd55d9d0da1224f",
+  "scriptHash": "3cf7195c21d2",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -36,18 +35,18 @@
   "data": {
     "q_0_50dps": "1.10997858275138080759166909561076887987449912187360000000000",
     "Vol_Borromean_over_hbar_q_squared": "746.418007597967138987935109264574814215124107541641424639912",
-    "Q_beta_AME_MeV": "0.782333559310000000000000000000000000000000000000113734969017",
-    "Q_beta_predicted_closed_form_MeV": "0.783645827374621213074939751341396890525736441030255893897934",
+    "Q_beta_AME_MeV": "0.782333559310000000000000000000000000000000000000000000000000",
+    "Q_beta_predicted_closed_form_MeV": "0.783645827374621213074939751341396890525736441030255026758350",
     "eps_Q_pct": 0.1677376675210767,
     "eps_Q_ppm": 1677.376675210767,
-    "delta_S_target_dimensionless": "0.00339084609025900731531760838046008554086530129727428693798459",
+    "delta_S_target_dimensionless": "0.00339084609025900731531760838046008554086530129727399101844419",
     "delta_S_derived_dimensionless": "0.00339428658139480393633861009257730802877731725548666003859165",
     "eps_delta_S_pct": 0.10146409020687287,
     "eps_delta_S_ppm": 1014.6409020687287,
-    "damping_factor_Q_beta_over_Q_beta_plus_m_e": "0.604897467017201941363091537844355277205550179821927305406576",
-    "predicted_eps_delta_S_from_damping_x_eps_Q": "0.00101464090206872869447915705868778518970070661112666452267814",
+    "damping_factor_Q_beta_over_Q_beta_plus_m_e": "0.604897467017201941363091537844355277205550179821892824761669",
+    "predicted_eps_delta_S_from_damping_x_eps_Q": "0.00101464090206872869447915705868778518970070661121402318909475",
     "predicted_eps_delta_S_ppm": 1014.6409020687287,
-    "chain_match_relative_error": "2.12666227637993922944264158869914761464203779336275222505641e-69",
+    "chain_match_relative_error": "6.79834662121455983182483786551366860418356343721363721949329e-70",
     "verdict": "CHAIN VERIFIED EXACTLY: ε_ΔS = (Q_β/(Q_β+m_e)) · ε_Q. The 1015 ppm ΔS residual is the Q_β closed-form residual damped by Q_β/(Q_β+m_e) ≈ 0.605. NOT a coincidence.",
     "Q_beta_precision_for_1_ppb_on_delta_S": 0.0016531727350935696
   },

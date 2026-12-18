@@ -30,9 +30,13 @@ NUMEROLOGY TRAP (the #3444 cut) and is explicitly NOT a candidate. Honest
 expectation given §2h: the decay-width sector is numerically the worst, so
 these confirm the wall rather than close it.
 """
-import json
 import os
 import sys
+import pathlib as _qou_pl, sys as _qou_sys
+_QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in _qou_sys.path:
+    _qou_sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import mpmath as mp
 
@@ -129,9 +133,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(_HERE, "e-unit-decay-width-reconcile-probe.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2, ensure_ascii=False)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 
 print(f"target F = E_unit/Q_beta = {mp.nstr(target_ratio, 8)}")
 for name, r in results.items():

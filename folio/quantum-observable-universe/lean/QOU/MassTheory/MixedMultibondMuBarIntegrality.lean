@@ -1,6 +1,6 @@
 import Mathlib.Data.Int.Cast.Lemmas
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic.Ring
 
 /-!
@@ -78,15 +78,16 @@ target `channel` value — so the q-weighted form is **unfalsifiable from the ch
 value alone**. It is therefore a *fit* unless the weights are supplied by an
 independent derivation (the confinement-SDP per-block LP duals, #3802) rather than
 read off the observable. This is the anti-laundering companion to the refutation:
-"q-weighted survives" is not a free closure. Base ring `[Field R]` (division). -/
+"q-weighted survives" is not a free closure. Base ring `[CommRing R]` with unit
+entry `u : Rˣ` at `i₀`. -/
 theorem qweighted_matches_any_single_level
-    {R : Type*} [Field R] {ι : Type*} [DecidableEq ι]
+    {ι : Type*} [DecidableEq ι]
     (triples : Finset ι) (i₀ : ι) (hi₀ : i₀ ∈ triples) (mubar : ι → R)
-    (h : mubar i₀ ≠ 0) (c : R) :
+    (u : Rˣ) (hu : mubar i₀ = u) (c : R) :
     ∃ w : ι → R, ∑ i ∈ triples, w i * mubar i = c := by
-  refine ⟨fun i => if i = i₀ then c / mubar i₀ else 0, ?_⟩
+  refine ⟨fun i => if i = i₀ then c * ↑u⁻¹ else 0, ?_⟩
   rw [Finset.sum_eq_single i₀]
-  · dsimp only; rw [if_pos rfl]; exact div_mul_cancel₀ c h
+  · dsimp only; rw [if_pos rfl, hu, mul_assoc, Units.inv_mul, mul_one]
   · intro b _ hb; dsimp only; rw [if_neg hb, zero_mul]
   · intro h'; exact absurd hi₀ h'
 

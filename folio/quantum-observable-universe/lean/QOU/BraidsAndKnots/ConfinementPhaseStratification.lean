@@ -88,15 +88,13 @@ theorem isOpen_strictLocus_of_isOpen {Q E S ι : Type*}
   exact isOpenMap_fst _ hS
 
 /-- Active dual support `{ i : κ | 0 < y i q }` at parameter `q`. -/
-noncomputable def activeSupport {Q R κ : Type*} [Zero R] [LT R] [Fintype κ]
-    (y : κ → Q → R) (q : Q) : Finset κ := by
-  classical
-  exact Finset.univ.filter (fun i => 0 < y i q)
+noncomputable def activeSupport {Q R κ : Type*} [Zero R] [LT R] [DecidableLT R] [Fintype κ]
+    (y : κ → Q → R) (q : Q) : Finset κ :=
+  Finset.univ.filter (fun i => 0 < y i q)
 
-theorem mem_activeSupport {Q R κ : Type*} [Zero R] [LT R] [Fintype κ]
+theorem mem_activeSupport {Q R κ : Type*} [Zero R] [LT R] [DecidableLT R] [Fintype κ]
     (y : κ → Q → R) (q : Q) (i : κ) :
     i ∈ activeSupport y q ↔ 0 < y i q := by
-  classical
   simp [activeSupport]
 
 /-- **Sign dichotomy under strict complementarity (`0 sorry`, `[CommRing R]`):**

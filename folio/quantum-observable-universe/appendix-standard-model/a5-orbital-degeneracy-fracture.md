@@ -22,4 +22,4 @@ The physical reading — that $f$-shell degeneracy is only approximate, with a f
 
 Until that is specified one cannot choose the experiment, let alone compute a bound. Supplying it is the open item here, ahead of any spectroscopic campaign.
 
-This is a scope-(a) objection. The branching arithmetic stands: the six rows above were re-derived independently by $\mathrm{SO}(3) \downarrow A_5$ character arithmetic and reproduce exactly. Nothing here excludes the truncation picture. What is withdrawn is the claim that this block's value lies in falsifiability.
+This objection bears only on the falsifiability reading, not on the branching arithmetic: the six rows above were re-derived independently by $\mathrm{SO}(3) \downarrow A_5$ character arithmetic and reproduce exactly. Nothing here excludes the truncation picture. What is withdrawn is the claim that this block's value lies in falsifiability.

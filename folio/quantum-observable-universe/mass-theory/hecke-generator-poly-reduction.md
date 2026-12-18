@@ -19,7 +19,7 @@ $$
 *with $h = q - q^{-1}$ and $(\alpha',\beta')$ the coefficients for the
 tail $\mathrm{ds}$.*
 
-## Consequence for the Markov trace
+**Consequence for the Markov trace**
 
 In a seminormal (Gelfand–Zetlin) representation the diagonal entry of
 $\alpha\,\sigma_i + \beta\,1$ on a two-box block depends only on the

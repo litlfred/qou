@@ -20,7 +20,7 @@ export const paperIdentity: {
   date: string;
 } = {
   title: "The Mechanics and Elements of Quantum Observable Universes",
-  authors: ["Frederick Carl Leitner"],
+  authors: ["Frederick Leitner"],
   date: "2026-03-21",
   // Title changed 2026-11-28 (owner ruling, MEQOU). Earlier the same day it
   // was "Mechanics and Elements of Quantum Observable Worlds" (MEQOW); before

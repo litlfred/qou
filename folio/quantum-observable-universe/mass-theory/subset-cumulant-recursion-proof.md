@@ -8,7 +8,7 @@ $$
 
 The recursion is well founded because every $T$ on the right is strictly smaller than $S$. Item 1 holds for every set $S$, and the other two items apply it to sets other than $S$.
 
-**Item 2 (the $c_k$-only recursion).** Suppose $L(S) = f(|S|)$, and define $c_k$ by $c_k = f(k) - \sum_{j<k}\binom{k}{j} c_j$. We show $\mathrm{cum}(S) = c_{|S|}$ by strong induction on $S$. Let $|S| = k$ and assume the claim for every proper subset of $S$. Then
+**Item 2 (the $c_k$-only recursion).** Suppose $L(S) = f(|S|)$, and define $c_k$ by $c_k = f(k) - \sum_{j<k}\binom{k}{j} c_j$. The claim $\mathrm{cum}(S) = c_{|S|}$ follows by strong induction on $S$. Let $|S| = k$ and assume the claim for every proper subset of $S$. Then
 
 $$
 \mathrm{cum}(S) = f(k) - \sum_{T \subsetneq S} c_{|T|} = f(k) - \sum_{j<k} \binom{k}{j}\, c_j = c_k .
@@ -16,7 +16,7 @@ $$
 
 The first equality uses the hypothesis on $L$ and the induction hypothesis. The second groups the proper subsets of $S$ by size: there are $\binom{k}{j}$ subsets of size $j$, and the sizes $j < k$ are exactly the proper ones. This is why an exchangeable system needs one input $f(k)$ per size rather than one per subset.
 
-**Item 3 (mixed cumulants vanish across an additive split).** Assume $L(\varnothing) = 0$ and $L(S) = L(S \cap \mathcal{A}) + L(S \cap \mathcal{B})$ for every $S$. We prove by strong induction on $S$ that $\mathrm{cum}(S) = 0$ whenever $S$ meets both $\mathcal{A}$ and $\mathcal{B}$. Fix such an $S$ and assume the claim for its proper subsets. Since $\mathcal{A}$ and $\mathcal{B}$ are disjoint and cover the nucleons, each $T \subseteq S$ is of exactly one of three kinds.
+**Item 3 (mixed cumulants vanish across an additive split).** Assume $L(\varnothing) = 0$ and $L(S) = L(S \cap \mathcal{A}) + L(S \cap \mathcal{B})$ for every $S$. Strong induction on $S$ shows that $\mathrm{cum}(S) = 0$ whenever $S$ meets both $\mathcal{A}$ and $\mathcal{B}$. Fix such an $S$ and assume the claim for its proper subsets. Since $\mathcal{A}$ and $\mathcal{B}$ are disjoint and cover the nucleons, each $T \subseteq S$ is of exactly one of three kinds.
 
 - *$T \subseteq \mathcal{A}$.* These are the subsets of $S \cap \mathcal{A}$, so by item 1 their cumulants add up to $L(S \cap \mathcal{A})$.
 - *$T \subseteq \mathcal{B}$ and $T \not\subseteq \mathcal{A}$.* These are the nonempty subsets of $S \cap \mathcal{B}$, the empty set having been counted in the first kind. By item 1 their cumulants add up to $L(S \cap \mathcal{B}) - \mathrm{cum}(\varnothing) = L(S \cap \mathcal{B}) - L(\varnothing) = L(S \cap \mathcal{B})$.

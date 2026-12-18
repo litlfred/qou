@@ -15,7 +15,6 @@
   "title": "Direct braid-word Seifert genus and first-Betti orbital readout, exact Chebyshev shell eigenvalues, and Reshetikhin–Turaev $2\\pi$-ribbon spin–statistics on the Hopf-electron family",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-electron-knot",
-    "papers/quantum-observable-universe/blocks/conj-orbital-space-normal-bundle",
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
     "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability",
     "papers/quantum-observable-universe/blocks/rem-electron-shells-hopf",

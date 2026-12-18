@@ -1,5 +1,12 @@
 """Symbolic assembly of the n - p matter term under the holonomy connection (section 23).
 No test against a target: no pass/fail. Exact sympy; mpmath at the CODATA-2022 muon pin."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, sympy as sp
 from mpmath import mp, mpf, mpc, sqrt as msqrt, acos, exp, pi as mpi
 mp.dps = 30
@@ -34,5 +41,5 @@ res = {"rank_one_n_minus_p": "(q^-2 - 1) mu - (1 - q^-1)[2]_q/2", "rank_one_chec
                "ratio_own_sector_to_isospin_block": mp.nstr(((q0**-2 - 1)*(-hv**4*b3))/(-3*(1 - 1/q0)*b2/2), 20)},
        "q_to_1": {"mu_order": "h^2 (|mu|^2 = h^4 [3]_q)", "own_sector_part_order": "h^3",
                   "isospin_part_order": "h"}}
-out = json.dumps(res, indent=2); print(out)
+out = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(out)
 open(__file__.replace('.py', '.out.json'), 'w').write(out + "\n")

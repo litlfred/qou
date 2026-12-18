@@ -2,26 +2,22 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   authorNotes: [
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
+    { kind: "note", date: "2026-12-07", body: "Owner card 2026-12-07, option A (\"Thermodynamic entropy; flag boundary\"): the quantum entropy is $-\\partial F_q/\\partial T$ of the partition function of def:quantum-pressure, built with tr_M. The earlier definition, $-\\mathrm{tr}_{\\mathrm{Ad}}\\oint_{\\partial U}\\omega_{\\mathcal{F}}\\wedge *\\eta_q$, was identically zero (a 3-form on a surface) and its Lean took the flux as a free input; it and its surface-independence remark are in fsh-guts under retired-blocks/information-theory/2026-12-07-quantum-entropy-surface-integral/. The formulas use the divided-power partition function of PR 12983." },
   ],
   label: "def:quantum-entropy",
   defines: ["quantum-entropy"],
-  title: "Quantum entropy as a non-abelian surface integral",
+  title: "Quantum entropy",
   tags: [
     "entropy",
     "statistical-mechanics",
-    "non-abelian-stokes",
-    "surface-integral",
-    "operational-entropy",
-    "yekutieli",
+    "free-energy",
   ],
-  lean: { ref: "qou:QOU.Information.quantumEntropy",
+  lean: { ref: "qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp",
     validation: "not_checked",
   },
   uses: [
-    "def:operational-entropy",
     "def:quantum-observable-universe",
-    "def:yekutieli-triple",
+    "def:quantum-temperature",
+    "def:quantum-pressure",
   ],
-  cites: ["yekutieli2015"],
 });

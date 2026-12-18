@@ -10,6 +10,13 @@ CODATA m_p, m_n in comparison rows only. Nothing fitted.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
@@ -184,12 +191,14 @@ for nm, c in checks:
     print(("PASS " if c else "FAIL ") + nm)
 print("amp <P|s1 s3^-1|N> =", amp.tolist())
 print("L-A raw two-term:", {k: str(v[0]) for k, v in conn.items()})
-print(json.dumps(rows, indent=1, ensure_ascii=False))
+print(json.dumps(rows, indent=1, ensure_ascii=False, default=_mpf_strict_json_default))
 out = {"probe": "mn_four_strand_probe", "preregistration": "PREREGISTRATION-four-strand.md",
        "checks": {n: c for n, c in checks}, "all_pass": ok,
        "LA_two_term_raw": {k: str(v[0]) for k, v in conn.items()},
        "amp_P_s1s3inv_N": [[str(x) for x in row] for row in amp.tolist()],
        "values": rows,
+       "q0Anchor": "comparison",
+       "q0AnchorReason": "evaluates and compares both proton and CAL-2 muon q_0 pins",
        "note": "CODATA m_p, m_n in comparison rows only; m_mu/m_e (CAL-2) fixes the muon pin."}
-(HERE / "mn_four_strand_probe.out.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+atomic_write_json(HERE / "mn_four_strand_probe.out.json", out, indent=1, ensure_ascii=False)
 sys.exit(0 if ok else 1)

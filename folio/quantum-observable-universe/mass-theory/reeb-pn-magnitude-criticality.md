@@ -35,7 +35,7 @@ $z/\sqrt{1+z^2}$ evaluated at the Markov bond factor $z = 1/[2]_v$ whenever
 square roots are available, and satisfies
 $g^2\,(5 + (v-v^{-1})^2) = 1$ by item 1.*
 
-## Scope
+**Scope**
 
 The proposition is pure exchange-matrix algebra; it carries no physical
 identification. The physical reading of $g$ as the pn-bond linking

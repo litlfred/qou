@@ -46,7 +46,6 @@ theorem lift_smul (j : Tag) (g : G) (x : Lift G E) : s.lift j (g • x) = g • 
 
 /-- **Base case**: `τ = 1`. -/
 theorem good_base (hτ : s.τ = 1) (e₀ : E) : ∃ L, s.Good e₀ L := by
-  classical
   set x₀ : Lift G E := sheet 1 e₀ with hx₀
   set P := s.lift .P with hP
   set n := Function.minimalPeriod s.σ e₀ with hn
@@ -210,7 +209,6 @@ theorem good_base (hτ : s.τ = 1) (e₀ : E) : ∃ L, s.Good e₀ L := by
 
 /-- **Genus-0 induction.** Every genus-0 system has a good list at every dart. -/
 theorem good_of_G0 (s : Sys G E) (hs : s.G0) (e₀ : E) : ∃ L, s.Good e₀ L := by
-  classical
   suffices H : ∀ k, ∀ s : Sys G E, Nat.card E - numCycles s.τ = k → s.G0 →
       ∀ e₀, ∃ L, s.Good e₀ L from H _ s rfl hs e₀
   intro k

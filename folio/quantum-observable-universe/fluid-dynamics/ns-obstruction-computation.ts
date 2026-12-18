@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:ns-obstruction-computation",
   renamedFrom: ["prop:ns-obstruction-computation"],
-  lean: { ref: "qou:QOU.FluidDynamics.ns_obstruction_computation", validation: "not_checked" },
+  lean: { ref: "qou:QOU.FluidDynamics.ns_obstruction_computation", validation: "leanok" },
   title:
     "Conditional decomposition of local Euler-index and jet-divergence terms at a collision locus",
   // rem:body-asymptotics-catalog dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):

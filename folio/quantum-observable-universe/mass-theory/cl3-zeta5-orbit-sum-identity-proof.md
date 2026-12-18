@@ -44,7 +44,7 @@ $$
 
 giving the boxed sum identity.
 
-### The 2-dim Bring trilog regulator image
+**The 2-dim Bring trilog regulator image**
 
 Combining the reflection-formula reductions with the identity above, the
 2-dim Borel-rank space

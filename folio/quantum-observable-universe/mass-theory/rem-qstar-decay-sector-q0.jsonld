@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The $S = 0$ point $q^{*}$ is conditional on $c_3^{\\mathrm{even}} = -\\mathrm{Vol}(4_1)$, not an independent determination of $q_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-im-q-physical-role",
+    "papers/quantum-observable-universe/blocks/rem-im-q-physical-role",
     "papers/quantum-observable-universe/blocks/rem-c3-s-imq-decay-projection"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-im-q-physical-role",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-im-q-physical-role",
   "tags": [
     "im-q",
     "decay-width",

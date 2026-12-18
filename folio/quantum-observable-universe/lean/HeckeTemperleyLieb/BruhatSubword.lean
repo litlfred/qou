@@ -133,7 +133,6 @@ relation says the whole target word already has product `v`. -/
 theorem exists_subword_altWord_swap {i j : B}
     {b : List B} (hb : b <+ altWord i j (M i j)) :
     ∃ b' : List B, b' <+ altWord j i (M j i) ∧ π b' = π b := by
-  classical
   have hMsym : M j i = M i j := M.symmetric j i
   set J : Set B := ({i, j} : Set B) with hJ
   have hbmem : ∀ l ∈ b, l ∈ J := by

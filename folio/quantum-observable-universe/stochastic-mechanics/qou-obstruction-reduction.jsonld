@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
     "papers/quantum-observable-universe/blocks/rem-three-euler-characteristics"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qou-obstruction-reduction-sketch"
+  ],
   "cites": [
     "references/yekutieli2010",
     "references/brown-zhang-2008",

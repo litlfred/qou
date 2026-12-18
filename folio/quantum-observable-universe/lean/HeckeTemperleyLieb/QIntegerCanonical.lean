@@ -103,6 +103,10 @@ import HeckeTemperleyLieb.RingZpow
 
 namespace QOU.QInteger
 
+/-! `F` is the field of the field-only statements (quotient forms, the `q = 1` extensions,
+the balanced factorial); the ring sections use a commutative ring `R`. -/
+variable {F : Type*} [Field F]
+
 /-- **The canonical quantum integer** `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`.
 
 Bar-even, the `U_q(sl₂)` quantum dimension, and the form matching AGENTS.md §7a's
@@ -123,7 +127,7 @@ Consolidating a local duplicate onto `qIntBal` otherwise breaks every downstream
 proof that did `unfold <local>` — the unfold now stops at the alias.  With this
 lemma `simp [<local>]` reaches the formula again, so a migration needs no edits
 to existing proofs. -/
-@[simp] theorem qIntBal_def {R : Type*} [Field R] (q : R) (n : ℕ) :
+@[simp] theorem qIntBal_def (q : F) (n : ℕ) :
     qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) :=
   QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div q n
 
@@ -133,23 +137,22 @@ to existing proofs. -/
 
 section Bridge
 
-variable {R : Type*} [Field R]
 
 /-- **The twist**: the two conventions are one object, related by `q ↦ q²` and a
 monomial.  Restated here so the bridge is visible from the canonical module. -/
-theorem qIntBal_eq_twist_canonical (q : R) (n : ℕ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
+theorem qIntBal_eq_twist_canonical (q : F) (n : ℕ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     qIntBal q n = q⁻¹ ^ (n - 1) * qIntGeo (q ^ 2) n :=
   QOU.Mass.QHookDimensionBalanced.qIntBal_eq_twist q n hq hq2
 
 /-- **The canonical form is bar-even** — the property that forces it. -/
-theorem qIntBal_bar_even_canonical (q : R) (n : ℕ) :
+theorem qIntBal_bar_even_canonical (q : F) (n : ℕ) :
     qIntBal q⁻¹ n = qIntBal q n :=
   QOU.Mass.QIntegerBarParity.qIntBal_bar_even q n
 
 /-- **The geometric form is bar-COVARIANT, not invariant** — weight `−(n−1)`.
 This is the separating fact: it is why a geometric `[n]` cannot carry a bar-even
 quantity. -/
-theorem qIntGeo_bar_covariant (q : R) (n : ℕ) (hq : q ≠ 0) :
+theorem qIntGeo_bar_covariant (q : F) (n : ℕ) (hq : q ≠ 0) :
     qIntGeo q⁻¹ n = q⁻¹ ^ (n - 1) * qIntGeo q n :=
   QOU.Mass.QIntegerBarParity.qIntPoly_bar_covariant q n hq
 
@@ -193,11 +196,10 @@ end IntegerIndex
 
 section IntegerIndexField
 
-variable {R : Type*} [Field R]
 
 /-- Defining equation over a field, exposed for the same `simp`-after-migration reason as
 `qIntBal_def`. -/
-@[simp] theorem qIntBalZ_def (q : R) (k : ℤ) :
+@[simp] theorem qIntBalZ_def (q : F) (k : ℤ) :
     qIntBalZ q k = (q ^ k - q ^ (-k)) / (q - q⁻¹) := by
   rw [qIntBalZ, ringZpow_eq_zpow, ringZpow_eq_zpow, Ring.inverse_eq_inv', div_eq_mul_inv]
 
@@ -206,13 +208,13 @@ variable {R : Type*} [Field R]
 This is what makes `qIntBalZ` an *extension* of `qIntBal` rather than a rival
 definition, and it is the lemma a migration needs when a ℤ-indexed site meets an
 ℕ-indexed lemma. -/
-@[simp] theorem qIntBalZ_natCast (q : R) (n : ℕ) :
+@[simp] theorem qIntBalZ_natCast (q : F) (n : ℕ) :
     qIntBalZ q (n : ℤ) = qIntBal q n := by
   rw [qIntBalZ_def, qIntBal_def, zpow_neg, zpow_natCast, inv_pow]
 
 /-- **The ℤ form is bar-even too** — the defining property survives the
 extension, so a signed index does not break the bar-parity bookkeeping. -/
-theorem qIntBalZ_bar_even (q : R) (k : ℤ) : qIntBalZ q⁻¹ k = qIntBalZ q k := by
+theorem qIntBalZ_bar_even (q : F) (k : ℤ) : qIntBalZ q⁻¹ k = qIntBalZ q k := by
   simp only [qIntBalZ_def, inv_zpow, inv_inv, ← zpow_neg, neg_neg]
   rw [← neg_div_neg_eq, neg_sub, neg_sub]
 
@@ -292,25 +294,24 @@ end ClassicalExtendedRing
 
 section ClassicalExtended
 
-variable {R : Type*} [Field R]
 
 open scoped Classical in
 /-- **Classical-extended geometric q-integer** (the Jackson bracket): `qIntGeo`
 away from `q = 1`, and `n` at `q = 1`. -/
-noncomputable def qIntGeoCl (q : R) (n : ℕ) : R :=
-  if q = 1 then (n : R) else qIntGeo q n
+noncomputable def qIntGeoCl (q : F) (n : ℕ) : F :=
+  if q = 1 then (n : F) else qIntGeo q n
 
-@[simp] theorem qIntGeoCl_one (n : ℕ) : qIntGeoCl (1 : R) n = (n : R) := by
+@[simp] theorem qIntGeoCl_one (n : ℕ) : qIntGeoCl (1 : F) n = (n : F) := by
   simp [qIntGeoCl]
 
-theorem qIntGeoCl_of_ne_one {q : R} (h : q ≠ 1) (n : ℕ) :
+theorem qIntGeoCl_of_ne_one {q : F} (h : q ≠ 1) (n : ℕ) :
     qIntGeoCl q n = qIntGeo q n := by
   simp [qIntGeoCl, h]
 
 /-- The guard is not cosmetic: at `q = 1` the unguarded balanced form evaluates
 to `0` (Lean's `x / 0 = 0`), not to `n`.  This is the lemma that makes
 "guarded → unguarded is a behaviour change" checkable rather than asserted. -/
-theorem qIntBal_one_eq_zero (n : ℕ) : qIntBal (1 : R) n = 0 := by
+theorem qIntBal_one_eq_zero (n : ℕ) : qIntBal (1 : F) n = 0 := by
   simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
 
 open scoped Classical in
@@ -328,16 +329,16 @@ same set as `q = ±1`:
   junk input.  The guard is stated on the denominator rather than on `q = ±1`
   because that is what the call sites wrote; nothing downstream evaluates at
   `q = 0`, and the substrate sits at `q₀ ≈ 1.11`. -/
-noncomputable def qIntBalClSing (q : R) (n : ℕ) : R :=
-  if q - q⁻¹ = 0 then (n : R) else qIntBal q n
+noncomputable def qIntBalClSing (q : F) (n : ℕ) : F :=
+  if q - q⁻¹ = 0 then (n : F) else qIntBal q n
 
 /-- Away from the singular locus the guard is invisible — the bridge a
 singular-locus-guarded site needs to reuse any unguarded `qIntBal` lemma. -/
-theorem qIntBalClSing_of_ne {q : R} (h : q - q⁻¹ ≠ 0) (n : ℕ) :
+theorem qIntBalClSing_of_ne {q : F} (h : q - q⁻¹ ≠ 0) (n : ℕ) :
     qIntBalClSing q n = qIntBal q n := by
   simp [qIntBalClSing, h]
 
-@[simp] theorem qIntBalClSing_one (n : ℕ) : qIntBalClSing (1 : R) n = (n : R) := by
+@[simp] theorem qIntBalClSing_one (n : ℕ) : qIntBalClSing (1 : F) n = (n : F) := by
   simp [qIntBalClSing]
 
 /-- **Exactly where the two guarded forms agree.**  Off `q ∈ {0, −1}` they are
@@ -346,7 +347,7 @@ the same function; on those two points they differ (`qIntBalCl` falls through to
 lemma that makes "one-sided vs two-sided guard is a behaviour change" checkable
 rather than asserted — the same service `qIntBal_one_eq_zero` performs for
 guarded vs unguarded. -/
-theorem qIntBalClSing_eq_qIntBalCl {q : R} (h0 : q ≠ 0) (hm : q ≠ -1) (n : ℕ) :
+theorem qIntBalClSing_eq_qIntBalCl {q : F} (h0 : q ≠ 0) (hm : q ≠ -1) (n : ℕ) :
     qIntBalClSing q n = qIntBalCl q n := by
   by_cases h1 : q = 1
   · subst h1; simp [qIntBalClSing, qIntBalCl]
@@ -369,15 +370,15 @@ returns `n`.
 **The hypothesis is not boilerplate.** In characteristic `2` we have `−1 = 1`,
 so `qIntBalCl (−1) n = qIntBalCl 1 n = n` and this statement is *false* — the
 two guarded forms coincide there because the two-point locus `{1, −1}` has
-collapsed to one point.  `(-1 : R) ≠ 1` says exactly "the characteristic is not
+collapsed to one point.  `(-1 : F) ≠ 1` says exactly "the characteristic is not
 `2`", which is what makes the one-sided guard genuinely one-sided. -/
-theorem qIntBalCl_neg_one_eq_zero (h : (-1 : R) ≠ 1) (n : ℕ) :
-    qIntBalCl (-1 : R) n = 0 := by
+theorem qIntBalCl_neg_one_eq_zero (h : (-1 : F) ≠ 1) (n : ℕ) :
+    qIntBalCl (-1 : F) n = 0 := by
   rw [qIntBalCl_of_ne_one h]
   simp [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
 
 @[simp] theorem qIntBalClSing_neg_one (n : ℕ) :
-    qIntBalClSing (-1 : R) n = (n : R) := by
+    qIntBalClSing (-1 : F) n = (n : F) := by
   simp [qIntBalClSing]
 
 /-! ### Small-index shorthands
@@ -393,15 +394,15 @@ Note both are **conditional**, and on more than the obvious: `[2]_q` needs only
 *away from the degenerate locus*, not everywhere — which is exactly the kind of
 thing a body swap would have hidden. -/
 
-theorem qIntBal_two {R : Type*} [Field R] (q : R) (h : q - q⁻¹ ≠ 0) :
+theorem qIntBal_two (q : F) (h : q - q⁻¹ ≠ 0) :
     qIntBal q 2 = q + q⁻¹ := by
   rw [qIntBal_def, div_eq_iff h]; ring
 
-theorem qIntBal_three {R : Type*} [Field R] (q : R) (hq : q ≠ 0)
+theorem qIntBal_three (q : F) (hq : q ≠ 0)
     (h : q - q⁻¹ ≠ 0) : qIntBal q 3 = q ^ 2 + 1 + q⁻¹ ^ 2 := by
   rw [qIntBal_def, div_eq_iff h]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- **Closed form of the guarded geometric bracket.**
 
@@ -411,7 +412,7 @@ writes the closed form `(qⁿ − 1)/(q − 1)`.  Migrating such a site onto
 definitionally — equal one, and a clean compile does **not** by itself witness
 that: it only shows nothing downstream constrained the body.  This lemma is the
 missing witness, so the substitution is checked rather than assumed. -/
-theorem qIntGeoCl_eq_closed_form {q : R} (h : q ≠ 1) (n : ℕ) :
+theorem qIntGeoCl_eq_closed_form {q : F} (h : q ≠ 1) (n : ℕ) :
     qIntGeoCl q n = (q ^ n - 1) / (q - 1) := by
   rw [qIntGeoCl_of_ne_one h, qIntGeo_def, geom_sum_eq h]
 
@@ -419,7 +420,6 @@ end ClassicalExtended
 
 section QFactorial
 
-variable {R : Type*} [Field R]
 
 /-- **The canonical q-factorial** `[n]_q! = ∏_{i=1}^{n} [i]_q`, balanced convention.
 
@@ -428,7 +428,7 @@ already carries `[3]_q!` in two load-bearing places — the Borromean observable
 `F_Bor = |tr_M(β_Bor)| · [3]_q! / q³`, and the q-Schur Markov weight of the
 trivial partition, `y_{(3)}(q) := q³ / [3]_q!`.  A bracket product written out
 long-hand hides that identification. -/
-noncomputable def qFactBal (q : R) (n : ℕ) : R :=
+noncomputable def qFactBal (q : F) (n : ℕ) : F :=
   ∏ i ∈ Finset.range n, qIntBal q (i + 1)
 
 /-- `[1]_q = 1` — away from the singular locus, where it is `0/0`.
@@ -436,7 +436,7 @@ noncomputable def qFactBal (q : R) (n : ℕ) : R :=
 The hypothesis is the same `q − q⁻¹ ≠ 0` that `qIntBalClSing` guards, and it is
 not removable: at `q = ±1` (and at `q = 0`, via Lean's `0⁻¹ = 0`) the quotient is
 `0/0 = 0`, so `[1]_q = 0` there and every q-factorial below collapses. -/
-theorem qIntBal_one_of_ne_sing {q : R} (h : q - q⁻¹ ≠ 0) : qIntBal q 1 = 1 := by
+theorem qIntBal_one_of_ne_sing {q : F} (h : q - q⁻¹ ≠ 0) : qIntBal q 1 = 1 := by
   rw [qIntBal_def, pow_one, pow_one, div_self h]
 
 /-- **`[3]_q! = [2]_q · [3]_q`** — the identity that reframes a two-index product
@@ -448,7 +448,7 @@ is `[3]_q!`, hence `q³ / y_{(3)}(q)` — the inverse Markov weight of the trivi
 partition `(3) ⊢ 3`.  A rule for *two* channel indices has many readings that
 agree at `A = 3`; a q-factorial has *one* index, so the question of how the
 normaliser continues off `A = 3` is correspondingly narrower. -/
-theorem qFactBal_three {q : R} (h : q - q⁻¹ ≠ 0) :
+theorem qFactBal_three {q : F} (h : q - q⁻¹ ≠ 0) :
     qFactBal q 3 = qIntBal q 2 * qIntBal q 3 := by
   rw [qFactBal, Finset.prod_range_succ, Finset.prod_range_succ,
     Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
@@ -461,7 +461,7 @@ The corpus states this identification at `n = 3` in `f-bor-borromean-observable`
 (`y_{(3)}(q) := q³ / [3]_q!`), where it turns the Borromean observable into
 `F_Bor = |tr_M(β_Bor)| / y_{(3)}(q)`.  Named here so the relation to `qFactBal`
 is machine-checked rather than carried in prose. -/
-noncomputable def yTrivial (q : R) (n : ℕ) : R := q ^ n / qFactBal q n
+noncomputable def yTrivial (q : F) (n : ℕ) : F := q ^ n / qFactBal q n
 
 /-- **`[n]_q! = qⁿ / y_{(n)}(q)`** — the q-factorial *is* the inverse trivial
 Markov weight, content-shifted.
@@ -470,7 +470,7 @@ Only `q ≠ 0` is needed — the content shift must be invertible.  A first draf
 carried `[n]_q! ≠ 0`, on the reasoning that the singular locus collapses the
 product; writing the proof showed that hypothesis is not used.  The identity
 survives `[n]_q! = 0`, because Lean's `x / 0 = 0` sends both sides to `0` there. -/
-theorem qFactBal_eq_pow_div_yTrivial {q : R} {n : ℕ} (hq : q ≠ 0) :
+theorem qFactBal_eq_pow_div_yTrivial {q : F} {n : ℕ} (hq : q ≠ 0) :
     qFactBal q n = q ^ n / yTrivial q n := by
   rw [yTrivial, div_div_eq_mul_div, mul_comm, mul_div_assoc,
     div_self (pow_ne_zero n hq), mul_one]

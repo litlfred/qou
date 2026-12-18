@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-colour-fidelity-bond-premise",
+  "@id": "papers/quantum-observable-universe/blocks/ident-colour-fidelity-bond-premise",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Identification",
     "doco:Section"
   ],
-  "label": "conj:colour-fidelity-bond-premise",
-  "kind": "conjecture",
+  "label": "ident:colour-fidelity-bond-premise",
+  "kind": "identification",
   "title": "The colour-fidelity bond premise",
   "tags": [
     "binding",

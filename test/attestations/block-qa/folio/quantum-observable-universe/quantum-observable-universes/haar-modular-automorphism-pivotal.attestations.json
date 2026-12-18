@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "23becd28141f",
+          "ts": "2a2e5d4d3b22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent review (session 5a1c37cc, #15279): haar-modular-automorphism-pivotal.md:1-5 and -proof.md:1-7 match QOU.AlgebraicSubstrate.OqSU2.modularAut_eq_twoSided (OqSU2Characters.lean:206-210) 1-to-1 over [CommRing R] (q : R^x); Haar modular swap under [k+1]_{q^2} in R^x isolated in Remark."
+      }
+    ]
+  }
+}

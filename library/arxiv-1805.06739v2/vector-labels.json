@@ -1,0 +1,497 @@
+{
+  "$schema": "folio-vector-labels/v1",
+  "doc_id": "arxiv-1805.06739v2",
+  "pages": [
+    {
+      "page": 46,
+      "rotation": 0,
+      "drawings": 40,
+      "rasterImagesOnPage": 7,
+      "captionCandidates": [
+        "Figure 2. Projective plane in Z3"
+      ],
+      "labels": [
+        {
+          "text": "Appendix A. The Fano plane of imaginary octo-",
+          "bbox": [
+            110.85,
+            124.3,
+            499.44,
+            141.51
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFBX1728"
+          ],
+          "sizes": [
+            17.22
+          ]
+        },
+        {
+          "text": "nions ([B])",
+          "bbox": [
+            110.85,
+            146.22,
+            197.46,
+            163.43
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFBX1728"
+          ],
+          "sizes": [
+            17.22
+          ]
+        },
+        {
+          "text": "e1 = (0, 0, 1), e2 = (0, 1, 0) ⇒e1 e2 = e4 = (0, 1, 1)",
+          "bbox": [
+            179.59,
+            284.51,
+            430.66,
+            298.42
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "e3 = (1, 0, 0) ⇒e2 e3 = e5 = (1, 1, 0)",
+          "bbox": [
+            213.74,
+            305.43,
+            396.51,
+            319.34
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "e1 e5 = e6 = (1, 1, 1)",
+          "bbox": [
+            254.57,
+            326.51,
+            355.69,
+            340.26
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "e4 e5 = e7 = (1, 0, 1) .",
+          "bbox": [
+            251.95,
+            347.43,
+            358.3,
+            361.18
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "Figure 2.",
+          "bbox": [
+            278.65,
+            368.35,
+            331.58,
+            380.31
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFBX1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "Projective plane in Z3",
+          "bbox": [
+            159.26,
+            383.18,
+            272.08,
+            397.76
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR8",
+            "MSBM10",
+            "SFRM1200"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "2 with seven points and seven lines.",
+          "bbox": [
+            267.85,
+            385.8,
+            449.72,
+            400.71
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR8",
+            "SFRM1200"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "The multiplication rules for the seven imaginary quaternionic units can",
+          "bbox": [
+            128.41,
+            412.21,
+            499.53,
+            424.16
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "be summarized by",
+          "bbox": [
+            110.85,
+            426.65,
+            204.25,
+            438.61
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "eaeb = −δab + fabcec",
+          "bbox": [
+            254.68,
+            440.93,
+            355.07,
+            454.83
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "(A.1)",
+          "bbox": [
+            472.41,
+            441.08,
+            499.4,
+            453.04
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "where fabc are fully antisymmetric and",
+          "bbox": [
+            110.85,
+            462.0,
+            308.48,
+            475.77
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "SFRM1200"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "f124 = f235 = f346 = f561 = f672 = f713 = 1.",
+          "bbox": [
+            196.42,
+            488.4,
+            413.83,
+            502.15
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMR8"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "(A.2)",
+          "bbox": [
+            472.41,
+            488.4,
+            499.4,
+            500.36
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "The relation (A.2) obey the rules",
+          "bbox": [
+            110.85,
+            514.82,
+            281.0,
+            526.78
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "fijk = 1 ⇒fi+1j+1k+1 = 1 = f2i2j2k",
+          "bbox": [
+            217.29,
+            541.05,
+            392.25,
+            554.95
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "CMR8",
+            "CMSY10"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "(A.3)",
+          "bbox": [
+            472.41,
+            541.21,
+            499.4,
+            553.16
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "mod 7. Eqs.(A.2) can be recovered from anyone",
+          "bbox": [
+            254.1,
+            567.61,
+            499.47,
+            579.58
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMR12",
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "where indices are counted",
+          "bbox": [
+            110.85,
+            567.62,
+            242.35,
+            579.58
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "of them and the ﬁrst relation Eqs.(A.3).",
+          "bbox": [
+            110.85,
+            582.07,
+            316.35,
+            594.02
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "We have displayed on Figure 2. the points ei as non-zero triples of ho-",
+          "bbox": [
+            128.41,
+            596.5,
+            499.44,
+            610.26
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "SFRM1200"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "mogeneous coordinates taking values 0 and 1 such that the product ei ej (in",
+          "bbox": [
+            110.85,
+            610.94,
+            499.4,
+            624.71
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMMI8",
+            "CMR12",
+            "SFRM1200"
+          ],
+          "sizes": [
+            7.97,
+            11.96
+          ]
+        },
+        {
+          "text": "clockwise order) is obtained by adding the coordinates (a, b, c), a, b, c ∈{0, 1},",
+          "bbox": [
+            110.85,
+            625.24,
+            499.4,
+            637.36
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "CMMI12",
+            "CMR12",
+            "CMSY10",
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "modulo two.",
+          "bbox": [
+            110.85,
+            639.85,
+            174.28,
+            651.81
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        },
+        {
+          "text": "45",
+          "bbox": [
+            299.27,
+            692.81,
+            310.99,
+            704.76
+          ],
+          "intersectsDrawing": false,
+          "fonts": [
+            "SFRM1200"
+          ],
+          "sizes": [
+            11.96
+          ]
+        }
+      ]
+    }
+  ]
+}
