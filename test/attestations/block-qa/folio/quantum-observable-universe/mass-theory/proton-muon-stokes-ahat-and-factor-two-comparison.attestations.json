@@ -37,6 +37,21 @@
         "reviewed_at": "2026-12-18T17:58:54.766704Z",
         "reviewed_sha": "5711c735185848ddd9127192a818fe59f7816a62",
         "evidence": "comparison.md:1 still says the offset 12 is 'twice the $6$ in the definition of $\\mathfrak{m}_p$ in Item 1 of the proposition', but after the generic-offset restatement Item 1 defines m_p(q,v;k_sub) = 2 m_mu F_Bor - k_sub with no 6 (prop md:17-19). Fix: replace that parenthesis with '(the instance $k_{\\mathrm{sub}} = 12$ of Item 1, twice the $6$ in the core proton functional; [offset-12 instance](#rem:proton-muon-subtraction-offset-twelve-instance))'. Rest checks: 'By Item 1' sentence (md:13-16) correctly cites rem:proton-muon-subtraction-offset-twelve-instance at k_sub = 12; 12 - k_req ~ 3.9034e-4 consistent with 211.21 ppb x (r_p + k_req)."
+      },
+      {
+        "field_hash": {
+          "md": "0144a8d81a7a",
+          "ts": "fb340b51f7d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rf-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T18:10:24.560528Z",
+        "reviewed_sha": "ba076d50355d804431383c5ea4a7a23347a1ef1d",
+        "evidence": "Line 1 now names 12 as the k_sub = 12 instance of Item 1 (twice the 6 in the core proton functional) and links rem:proton-muon-subtraction-offset-twelve-instance, matching that remark and generic-k_sub Item 1 of the proposition (.md, .ts authorNote, Lean massProtonWithSub kSub). The 12 is labelled fitted in line 1 and in the title/tag; body reconciliation 12 - k_req ~ 3.9034e-4 is cited as Item 1 at k_sub = 12 and is numerically consistent with +211.21 ppb (3.9034e-4 / (r_p + 12) ~ 2.112e-7). Item 2/3/4 sections point at the right items. Proposition .md/.ts/.lean and proof .md carry no CODATA/AME/measured numbers. Nit, non-blocking: the Item 4 table writes k = 12 / 12 -> 12 - delta_k rather than k_sub."
       }
     ]
   }
