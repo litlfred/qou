@@ -26,7 +26,9 @@ connecting homomorphism of bean `qou-bvxd` (parent `qou-533l`) with `0 sorry` an
      groupoid `TorsorFibre (Opens.grothendieckTopology X) (contPresheaf X G ⋙ forget GrpCat) ⊤`)
      and proves the exact bijection
      `cechH1EquivSheafTorsor : CechH1 (contPresheaf X G) (IsOpenCover X) ≃ SheafTorsorIsoClass X G`
-     for any topological group `G` on any topological space `X`.
+     for any topological group `G` on any topological space `X`. The inverse reads a torsor's
+     cocycle off `torsorSectionCover`, the cover by all its local sections, so no section or
+     neighbourhood is chosen.
 3. **Paracompact Čech first Chern class, choice-free (`IsChernClass`):**
    - On `[ParacompactSpace X] [T2Space X]`, `exists_unique_cechChern` (`CechChernRefinementIndep`)
      is stated as the functional relation `IsChernClass X z c` on
@@ -497,22 +499,24 @@ theorem cechH1Class_transition_eq_of_equivariantHom
     exact h1.symm.trans h2
   exact eq_mul_inv_of_mul_eq heq_mul
 
-/-- Canonical local-section cover of `X` extracted from `P.torsor.locallyNonempty ⊤`. -/
-noncomputable def torsorPointCover (P : ContMulSheafTorsor X G) : Cover.{0} (⊤ : Opens X) where
-  ι := X
-  obj x := (P.torsor.locallyNonempty (⊤ : Opens X) x trivial).choose
+/-- **The cover of `X` by all local sections of `P`**: one member `V` for each pair `(V, s)` with `s`
+a section of `P` over `V`. It is canonical: no section and no neighbourhood is chosen. -/
+def torsorSectionCover (P : ContMulSheafTorsor X G) : Cover.{0} (⊤ : Opens X) where
+  ι := Σ V : Opens X, P.carrier.obj (op V)
+  obj i := i.1
   arr _ := homOfLE le_top
 
-theorem isOpenCover_torsorPointCover (P : ContMulSheafTorsor X G) :
-    IsOpenCover X (torsorPointCover P) := by
+/-- The section cover covers `X`, because `P` is locally non-empty. -/
+theorem isOpenCover_torsorSectionCover (P : ContMulSheafTorsor X G) :
+    IsOpenCover X (torsorSectionCover P) := by
   intro x
-  refine ⟨x, ?_⟩
-  exact (P.torsor.locallyNonempty (⊤ : Opens X) x trivial).choose_spec.choose_spec.2
+  obtain ⟨V, _, ⟨s⟩, hx⟩ := P.torsor.locallyNonempty (⊤ : Opens X) x trivial
+  exact ⟨⟨V, s⟩, hx⟩
 
-/-- Canonical chosen section of `P` over each open `(torsorPointCover P).obj x`. -/
-noncomputable def torsorPointSec (P : ContMulSheafTorsor X G) (x : X) :
-    P.carrier.obj (op ((torsorPointCover P).obj x)) :=
-  (P.torsor.locallyNonempty (⊤ : Opens X) x trivial).choose_spec.choose_spec.1.some
+/-- The tautological section of `P` over each member `(V, s)` of the section cover: `s` itself. -/
+def torsorSectionSec (P : ContMulSheafTorsor X G) (i : (torsorSectionCover P).ι) :
+    P.carrier.obj (op ((torsorSectionCover P).obj i)) :=
+  i.2
 
 /-- **Exact Bijection `cechH1EquivSheafTorsor` (`Bean qou-bvxd` 4c):**
 for any topological space `X` and topological group `G`, the open-cover colimit
@@ -565,27 +569,27 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           exact rfl
         simpa only [htr_eq] using sheafTorsorIsoRel_descent P h𝒰 s')
   invFun := Quotient.lift
-    (fun P => cechH1Class (torsorPointCover P) (isOpenCover_torsorPointCover P)
-      (toOneCocycle (transition P (torsorPointSec P))))
+    (fun P => cechH1Class (torsorSectionCover P) (isOpenCover_torsorSectionCover P)
+      (toOneCocycle (transition P (torsorSectionSec P))))
     (by
       rintro P Q ⟨φ⟩
       exact cechH1Class_transition_eq_of_equivariantHom φ
-        (isOpenCover_torsorPointCover P) (torsorPointSec P)
-        (isOpenCover_torsorPointCover Q) (torsorPointSec Q))
+        (isOpenCover_torsorSectionCover P) (torsorSectionSec P)
+        (isOpenCover_torsorSectionCover Q) (torsorSectionSec Q))
   left_inv := Quot.ind fun x => by
     let P := contTorsor x.adm x.c
-    change cechH1Class (torsorPointCover P) (isOpenCover_torsorPointCover P)
-      (toOneCocycle (transition P (torsorPointSec P))) = cechH1Class x.cov x.adm x.c
+    change cechH1Class (torsorSectionCover P) (isOpenCover_torsorSectionCover P)
+      (toOneCocycle (transition P (torsorSectionSec P))) = cechH1Class x.cov x.adm x.c
     have hid : (equivariantHom P.torsor.action P.torsor.action).obj (op (⊤ : Opens X)) :=
       ⟨𝟙 _, id_mem_equivariantHom P.torsor.action (op (⊤ : Opens X))⟩
     have heq := cechH1Class_transition_eq_of_equivariantHom hid
-      (isOpenCover_torsorPointCover P) (torsorPointSec P)
+      (isOpenCover_torsorSectionCover P) (torsorSectionSec P)
       x.adm (cocycleSection (ofOneCocycle x.c))
     rwa [toOneCocycle_transition_cocycleSection x.adm x.c] at heq
   right_inv := fun q => Quotient.inductionOn q fun P => by
     symm
     apply Quotient.sound
-    exact sheafTorsorIsoRel_descent P (isOpenCover_torsorPointCover P) (torsorPointSec P)
+    exact sheafTorsorIsoRel_descent P (isOpenCover_torsorSectionCover P) (torsorSectionSec P)
 
 end SheafTorsorClassification
 
