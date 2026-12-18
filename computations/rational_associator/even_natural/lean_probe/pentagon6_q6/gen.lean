@@ -68,7 +68,7 @@ partial def sumTree (g : IO.Ref G) (xs : List (String × Poly × List String)) :
         let t ← newLit g v
         let c ← newCheck g s!"normS ({String.intercalate " ++ " (grp.map (·.1))}) = {t}"
         let h ← newHave g s!"{ev' t} = {rnest ev' (grp.map (·.1))}"
-          s!"    rw [← {c}, ev_normS hc]; simp only [ev_append]"
+          s!"    rw [← {c}, ev_normS hc]; simp only [ev_append, add_assoc]"
         out := out.push (t, v, h :: (grp.foldr (fun x acc => x.2.2 ++ acc) []))
     sumTree g out.toList
 
@@ -94,7 +94,7 @@ def factor (g : IO.Ref G) (i : ℕ) : IO (String × Poly × String) := do
     s!"← ev_normS hc (evalPoly 7 (subs {i}).1 (subs {i}).2 ((Lall.drop {s}).take {len})), {c}")
   let expand := if exps.isEmpty then "" else s!"    rw [{String.intercalate ", " exps}]\n"
   let h ← newHave g s!"Φv A T {i} = {ev' root}"
-    (s!"    unfold Φv\n    rw [evL_drop0 _ _ Lall, {steps}, evL_drop_end _ _ Lall {Lall.length} (by decide +kernel)]\n    rw [{norms}]\n" ++ expand ++ "    abel")
+    (s!"    unfold Φv\n    rw [evL_drop0 _ _ Lall, {steps}, evL_drop_end _ _ Lall {Lall.length} (by decide +kernel)]\n    rw [{norms}]\n" ++ expand ++ "    all_goals abel")
   IO.println s!"factor {i}: {cs.size} pins, value {val.length} terms"
   return (root, val, h)
 
@@ -116,7 +116,7 @@ def product (g : IO.Ref G) (a : String × Poly) (b : String × Poly) : IO (Strin
     s!"← ev_mulS hT hc hz (({at_}.drop {s}).take {len}) {bt}, {c}")
   let expand := if exps.isEmpty then "" else s!"    rw [{String.intercalate ", " exps}]\n"
   let h ← newHave g s!"{ev' at_} * {ev' bt} = {ev' root}"
-    (s!"    rw [ev_drop0 {at_}, {steps}, ev_drop_end {at_} {av.length} (by decide +kernel)]\n    simp only [add_zero, add_mul, zero_mul]\n    rw [{muls}]\n" ++ expand ++ "    abel")
+    (s!"    rw [ev_drop0 {at_}, {steps}, ev_drop_end {at_} {av.length} (by decide +kernel)]\n    simp only [add_zero, add_mul, zero_mul]\n    rw [{muls}]\n" ++ expand ++ "    all_goals abel")
   IO.println s!"product: {cs.size} row groups, value {val.length} terms"
   return (root, val, h)
 
