@@ -6,7 +6,7 @@ Let $R$ be a nontrivial commutative ring and $\delta \in R$ a loop value. Put $S
 4. $q$ lies in the $R$-span of $1$ and $h$ if and only if $2$ is a unit in $R$;
 5. with $\hbar_q = 1 - q^{-1}$ one has $h = (q + 1)\hbar_q$ and $\bar\hbar_q = -q\,\hbar_q$;
 6. if $r \in R$ satisfies $r^2 = \delta^2 - 4$ and $2r$ is a unit, then $e = (r + h)/(2r)$ is an idempotent with $\bar e = 1 - e$, so the mirror exchanges the complementary idempotents $e$ and $1 - e$;
-7. adjoining $A$ with $A^2 = -q$ gives $A^{-1} = -A q^{-1}$ and $-A^2 - A^{-2} = -\delta$: the Kauffman bracket variable of \cite{kauffman1987} (loop value $-A^2 - A^{-2}$) sits one quadratic step above $S$.
+7. adjoining $A$ with $A^2 = -q$ gives $A^{-1} = -A q^{-1}$ and $-A^2 - A^{-2} = -\delta$: the Kauffman bracket variable of \cite{kauffman1987} (loop value $-A^2 - A^{-2}$) sits one quadratic step above $S$: $S[A]/(A^2+q)$ is free of rank $2$ over $S$ with basis $1, A$.
 
 So the [aether parameter](#def:aether-parameter) is not an extra datum over the loop value: it is the generic root of the loop quadratic, and the two roots $q$, $q^{-1}$ are exchanged by the mirror. Item 6 gives a pair of complementary idempotents exchanged by the mirror wherever $\delta^2 - 4$ has a square root $r$ with $2r$ invertible, which is the étale locus of [the loop-parameter lift](#prop:loop-parameter-lift).
 
