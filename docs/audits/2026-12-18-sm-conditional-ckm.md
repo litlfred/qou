@@ -523,6 +523,13 @@ form names only the vacuum ring, so it obeys the owner's 2026-12-18 rule that st
 needing observability are stated in the vacuum-ring formalism. It uses rank 2, hence the
 observability axiom. The open bridges are (1) and (2) above.
 
+**Note on the relative sign.** Sibling S7's PR #15589 (at bfacc61) confirms the `C`-invariant tie of
+§6e point 3. Their `χ` is the bar involution, which sends `q ↦ q⁻¹` and `K ↦ K⁻¹` together and so
+preserves every weight space (Lusztig, *Introduction to Quantum Groups*, §1.2.12). The `T₃` order is
+therefore `χ`-even, hypercharge stays on `C`, and `sign(J_CKM)·sign(Y)` is `C`-invariant. I have not
+checked whether the vacuum-ring mirror of §6f (transposing `τ(coev)`) coincides with that bar
+involution.
+
 ## 7. Decisions only Carl can make
 
 1. Whether the generation basis is graded by the Bring face rotation `C₅` (needed for R5)
