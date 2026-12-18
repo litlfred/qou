@@ -129,14 +129,8 @@ theorem jimboGen_apply (q qi : R) (c c' : ColorConfig n d) :
       = (if c' = c then jimboDiag q qi (c k.castSucc) (c k.succ) else 0)
         + (if c' = swapAt k c then (if c k.castSucc = c k.succ then 0 else 1) else 0) := by
   unfold jimboGen liftLocal2AlgHom jimboLocal2
-  classical
   simp only [AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
-  -- the entry of the lifted two-strand braiding, by definition
-  change (if AgreeOffPair k c c' then
-      (if (c' k.castSucc, c' k.succ) = (c k.castSucc, c k.succ) then
-          jimboDiag q qi (c k.castSucc) (c k.succ)
-        else if (c' k.castSucc, c' k.succ) = (c k.castSucc, c k.succ).swap then 1 else 0)
-      else 0) = _
+  dsimp
   have hne := castSucc_ne_succ k
   by_cases hcc : c' = c
   · subst hcc
@@ -155,16 +149,16 @@ theorem jimboGen_apply (q qi : R) (c c' : ColorConfig n d) :
       · exfalso; apply hcc; rw [← hc', hp]
         exact (eq_updatePair_of_agreeOffPair k (fun _ _ _ => rfl))
       · rw [if_neg hp]
-        by_cases hsw : (c' k.castSucc, c' k.succ) = (c k.castSucc, c k.succ).swap
+        by_cases hsw : (c' k.castSucc, c' k.succ) = (c k.succ, c k.castSucc)
         · have hcs : c' = swapAt k c := by
-            rw [← hc', hsw, swapAt_eq_updatePair]; rfl
+            rw [← hc', hsw, swapAt_eq_updatePair]
           rw [if_pos hsw, if_pos hcs]
           have hneq : c k.castSucc ≠ c k.succ := by
-            intro h; apply hp; rw [hsw]; simp [Prod.swap, h]
+            intro h; apply hp; rw [hsw]; simp [h]
           rw [if_neg hneq]
         · rw [if_neg hsw]
           have hcs : c' ≠ swapAt k c := by
-            intro h; apply hsw; rw [h]; simp [swapAt_apply, Prod.swap]
+            intro h; apply hsw; rw [h]; simp [swapAt_apply]
           rw [if_neg hcs]
     · rw [if_neg hoff]
       have hcs : c' ≠ swapAt k c := by
