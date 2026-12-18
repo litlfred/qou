@@ -1,5 +1,6 @@
-import sys, json
-sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
+import sys, json, os
+_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../..")
+sys.path.insert(0, os.path.join(_ROOT, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 import mpmath as mp
 q0 = mp.mpf("1.1099785827513808"); bottle = mp.mpf("878.4"); Vpdg = mp.mpf("0.97373"); gl = mp.mpf("1.2630")
@@ -8,7 +9,7 @@ def g(arm, b):
     r = qn(3, b)/qn(2, b)**2
     return mp.mpf(5)/3*r if arm == "5/3" else (3 - 4/qn(3, b))*r
 def V2(b): h = b - 1/b; return qn(2, b)**2/(qn(2, b)**2 + 4*h**2)
-_W = json.load(open("/home/user/qou/computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json"))["data"]
+_W = json.load(open(os.path.join(_ROOT, "computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json")))["data"]
 _M = _W["free_neutron_lifetime_matrix"]; _B = _W["inner_gamma_w_radiative_box"]
 _arm = {"5/3": "sym3_5_over_3_axial_arm", "sharedG": "shared_g_qcg_axial_arm"}
 tau0 = {k: mp.mpf(str(_M[v]["outer_plus_inner_delta_rv"]["tau_n_pred_s"])) for k, v in _arm.items()}
@@ -20,7 +21,9 @@ def tau(arm, b, read, fscale=1):
     return t0*V2(q0)*(1+3*lam(q0)**2)/(V2(b)*(1+3*lam(b)**2))*fscale
 me = mp.mpf("0.51099895000"); al = 1/mp.mpf("137.035999084")
 def f0(D):
-    W0 = D/me; return mp.quad(lambda W: mp.sqrt(W*W-1)*W*(W0-W)**2, [1, W0])
+    # closed form of int_1^W0 sqrt(W^2-1) W (W0-W)^2 dW
+    W0 = D/me; r = mp.sqrt(W0*W0-1)
+    return W0**4*r/30 - 3*W0**2*r/20 + W0*mp.acosh(W0)/4 - 2*r/15
 def fF(D):
     W0 = D/me; R = mp.mpf("0.84")/mp.mpf("386.15926796")
     gam = mp.sqrt(1-al**2)
@@ -55,7 +58,9 @@ def scan(arm, read, fs):
     hi = edge(grid[i1], grid[i1+1]) if i1 < len(grid)-1 else grid[-1]
     return (mp.nstr(lo, 8), mp.nstr(hi, 8), sum(flags))
 def bV():
-    return mp.findroot(lambda b: mp.sqrt(V2(b)) - Vpdg, mp.mpf("1.11"))
+    # b at which the model's V_ud equals the PDG value (comparison only). Closed form:
+    # with x = b - 1/b, V2 = (x^2 + 4)/(5x^2 + 4), so x^2 = 4(1 - v^2)/(5v^2 - 1).
+    x = mp.sqrt(4*(1 - Vpdg**2)/(5*Vpdg**2 - 1)); return (x + mp.sqrt(x*x + 4))/2
 bv = bV(); out["bV"] = mp.nstr(bv, 8); out["V_at_bV"] = mp.nstr(mp.sqrt(V2(bv)), 8)
 out["T1"] = {}; out["T2"] = {}
 for arm in tau0:
