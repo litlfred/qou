@@ -609,6 +609,9 @@
 "precision": 1,
 "rootfind": 1
 },
+"computations/compound_shift_nf.py": {
+"fit": 2
+},
 "computations/compute_atom_chi_rust.py": {
 "precision": 1
 },
@@ -1341,6 +1344,9 @@
 "computations/eightfold/su2k_frobenius_schur_indicator_probe.py": {
 "precision": 6
 },
+"computations/electron_sigma_f_chain.py": {
+"fit": 1
+},
 "computations/em_linking_borromean_acn_probe.py": {
 "quadrature": 4
 },
@@ -1784,6 +1790,7 @@
 "precision": 1
 },
 "computations/meson/deuteron_negative_occupation_locality_probe.py": {
+"fit": 2,
 "precision": 1
 },
 "computations/meson/deuteron_reachability_vs_level_probe.py": {
@@ -2327,6 +2334,7 @@
 "precision": 1
 },
 "computations/probes/binding_lp_with_inter_nucleon_bonds_probe.py": {
+"fit": 2,
 "precision": 1
 },
 "computations/probes/binding_magnitude_is_not_validatable_probe.py": {
@@ -2345,6 +2353,7 @@
 "precision": 1
 },
 "computations/probes/binding_window_is_a_dual_vertex_hysteresis_probe.py": {
+"fit": 2,
 "rootfind": 3
 },
 "computations/probes/binding_word_3A_reembedding_probe.py": {
@@ -2621,6 +2630,9 @@
 },
 "computations/probes/collision_gradient_lagrangian_probe.py": {
 "precision": 1
+},
+"computations/probes/collision_lagrangian_height_probe.py": {
+"fit": 3
 },
 "computations/probes/collision_open_issues_canonical_rho_gamow_probe.py": {
 "precision": 2,
@@ -3226,6 +3238,9 @@
 "computations/probes/h3_gram_degeneracy_block_identification_probe.py": {
 "quadrature": 4
 },
+"computations/probes/h3a_frobenius_gram_offdiagonal_probe.py": {
+"fit": 2
+},
 "computations/probes/h3a_per_partition_fr_borromean_probe.py": {
 "precision": 1
 },
@@ -3287,7 +3302,11 @@
 "computations/probes/he4_sign_conventions/he4_sign_conventions_probe.py": {
 "precision": 1
 },
+"computations/probes/he_nu_sdp_barfold_h9_test.py": {
+"fit": 2
+},
 "computations/probes/he_nu_sdp_saturation_obstruction.py": {
+"fit": 2,
 "literal": 1
 },
 "computations/probes/heat_gap_sweep/probe.py": {
@@ -3383,6 +3402,9 @@
 "computations/probes/k4_colour_tower_slots_k2/k4_colour_tower_slots_k2_probe.py": {
 "precision": 2,
 "quadrature": 4
+},
+"computations/probes/k_versus_selected_operator_probe.py": {
+"fit": 2
 },
 "computations/probes/ka_b4_pauli_wigner_saturation_probe.py": {
 "precision": 2
@@ -3535,6 +3557,18 @@
 "computations/probes/light_nuclei_a2_a3/sequential_capture_quadruple_probe.py": {
 "precision": 2
 },
+"computations/probes/light_nuclei_saturation_budget/addendum_c_probe.py": {
+"fit": 2
+},
+"computations/probes/light_nuclei_saturation_budget/cellpair_quartet_probe.py": {
+"fit": 2
+},
+"computations/probes/light_nuclei_saturation_budget/saturated_quartet_probe.py": {
+"fit": 2
+},
+"computations/probes/light_nuclei_saturation_budget/saturation_budget_probe.py": {
+"fit": 2
+},
 "computations/probes/lob_taylor_saddle_probe.py": {
 "quadrature": 1
 },
@@ -3610,6 +3644,9 @@
 },
 "computations/probes/meson_electron/n23_iota_shadow_probe.py": {
 "precision": 1
+},
+"computations/probes/metallic_ladder_regime_test_probe.py": {
+"fit": 2
 },
 "computations/probes/metallic_silver_coincidence_weighting_probe.py": {
 "precision": 1,
@@ -3886,6 +3923,7 @@
 "precision": 1
 },
 "computations/probes/nfold_ip_coupling_duality_gap_probe.py": {
+"fit": 5,
 "precision": 1
 },
 "computations/probes/nine_gap_review/nine_gap_review_checks.py": {
@@ -4237,7 +4275,17 @@
 "computations/probes/poly_q_proof_probe.py": {
 "precision": 1
 },
+"computations/probes/port_cap_channel_weighted/classical_arms_probe.py": {
+"fit": 4
+},
+"computations/probes/port_cap_channel_weighted/hybrid_cap_probe.py": {
+"fit": 2
+},
+"computations/probes/positive_sector_operator_selection_probe.py": {
+"fit": 2
+},
 "computations/probes/positive_sector_q_stability_probe.py": {
+"fit": 2,
 "precision": 1
 },
 "computations/probes/pressure_radius_growth/pressure_radius_growth_probe.py": {
@@ -5016,6 +5064,9 @@
 "computations/probes/spin_reading_14c/spin_reading_14c_probe.py": {
 "precision": 1
 },
+"computations/probes/sprt_exact_optimal_partition/sprt_exact_optimal_partition.py": {
+"fit": 2
+},
 "computations/probes/stacked_unbinding_family_exclusion_probe.py": {
 "precision": 1
 },
@@ -5322,6 +5373,9 @@
 "computations/probes/weaving_kashaev_root_of_unity/weaving_kashaev_probe.py": {
 "precision": 2
 },
+"computations/probes/wedderburn_sdp_extreme_point.py": {
+"fit": 1
+},
 "computations/probes/wenzl_bridge_self_conjugate_premise_is_false.py": {
 "literal": 2
 },
@@ -5336,7 +5390,7 @@
 "precision": 1
 },
 "computations/probes/which_functional_the_substrate_extremises_probe.py": {
-"fit": 2,
+"fit": 7,
 "precision": 1
 },
 "computations/probes/which_n_the_nucleus_is_a_state_at_probe.py": {
@@ -6628,6 +6682,12 @@
 },
 "computations/schurweyl/ocneanu_weight_convention_d_support.py": {
 "precision": 1
+},
+"computations/sdp_cross_channel.py": {
+"fit": 3
+},
+"computations/sdp_moment_lift.py": {
+"fit": 2
 },
 "computations/sigma_all_evaluator.py": {
 "literal": 1
