@@ -41,7 +41,7 @@ the older Faddeev `Φ_q` truncation, which was **refuted 2026-06-18**
 pathologies).  `li2q` here is abstract — its bounded sign is carried as
 the `MassPositivityHyp` hypothesis, not by formalising the series.
 
-Content blocks: conj:mass-endomorphism-tower,
+Content blocks: ident:mass-endomorphism-tower,
      conj:mass-endomorphism-conjecture,
      thm:topological-mass (decomposition theorem),
      def:hecke-mass-element (categorical definition)
@@ -178,7 +178,7 @@ theorem mass_endomorphism_positive (frobeniusNorm li2q : R → R) (ρ : R)
     mul_nonpos_of_nonneg_of_nonpos hz hD
   linarith
 
-/-! ## §3.  The conjecture carrier (`conj:mass-endomorphism-tower`, §3b)
+/-! ## §3.  The conjecture carrier (`ident:mass-endomorphism-tower`, §3b)
 
 The boxed formula is a **conjecture**, not a theorem (owner, 2026-11-30: "be honest in paper.
 if needs to be a conj. make it so"). Nothing in the corpus derives that the mass of a vortex
@@ -194,7 +194,7 @@ on vortices equals the formula evaluated at given per-generator data. No instanc
 `mass_pos_of_conj` is the honest conditional consequence: positivity of the mass, *if* the
 conjecture holds, derived from the class field and the positivity theorem above. -/
 
-/-- **`conj:mass-endomorphism-tower`.** The mass `mass v` of each vortex `v` equals the boxed
+/-- **`ident:mass-endomorphism-tower`.** The mass `mass v` of each vortex `v` equals the boxed
 formula at its per-generator data `V v`. Instance-free: this is the open conjecture. -/
 class MassEndomorphismTowerConj {Vortex : Type*} (mass : Vortex → R) (gens : Vortex → ℕ)
     (V : (v : Vortex) → Fin (gens v) → R) (frobeniusNorm li2q : R → R) (q : R) : Prop where

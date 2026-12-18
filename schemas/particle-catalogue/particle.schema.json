@@ -1,0 +1,402 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/litlfred/qou/schemas/particle-catalogue/particle.schema.json",
+ "title": "qou particle (one file per particle)",
+ "description": "One particle of the catalogue, in crates/qou-particles/particles/<id>.json, linked from catalogue.json (owner 2026-12-14: the index links to one file per particle so the index stays small). Braid letter i > 0 is sigma_{i-1}, i < 0 its inverse; generation is 0-based; charges are exact rationals [num, den] read from Lean; comparison lists data-refs to measured values, never inputs.",
+ "type": "object",
+ "required": [
+  "id",
+  "label",
+  "symbol",
+  "kind",
+  "leanData",
+  "word",
+  "charge",
+  "antiparticle",
+  "generation",
+  "comparison"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "$ref": "#/$defs/id"
+  },
+  "label": {
+   "$ref": "#/$defs/label"
+  },
+  "symbol": {
+   "type": "string"
+  },
+  "kind": {
+   "$ref": "#/$defs/kind"
+  },
+  "leanData": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/leanName"
+   }
+  },
+  "word": {
+   "$ref": "#/$defs/wordOrNull"
+  },
+  "element": {
+   "type": "string",
+   "description": "A Hecke-algebra element, for particles that are not a single word."
+  },
+  "charge": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/rational"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "antiparticle": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/id"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "generation": {
+   "oneOf": [
+    {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "description": "0-based."
+  },
+  "isospinWeight": {
+   "type": "integer"
+  },
+  "content": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^(anti:)?[a-z0-9-]+$"
+   }
+  },
+  "nuclide": {
+   "type": "array",
+   "items": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "[Z, N]"
+  },
+  "comparison": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^qou\\.library\\."
+   }
+  },
+  "dictionary": {
+   "$ref": "#/$defs/dictionary"
+  },
+  "$schema": {
+   "type": "string"
+  },
+  "labels": {
+   "description": "Labels that tell apart particles sharing a braid class (owner card 2026-12-14, \"Labels, recorded as data\"): lepton, meson, baryon, strangeness, charm, beauty, top.",
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "enum": [
+     "lepton",
+     "meson",
+     "baryon",
+     "nucleus",
+     "gauge",
+     "scalar",
+     "strangeness",
+     "charm",
+     "beauty",
+     "top"
+    ]
+   }
+  }
+ },
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "label": {
+   "type": "string",
+   "pattern": "^(def|rem|conj|ident|prop|thm):[a-z0-9-]+$"
+  },
+  "kind": {
+   "enum": [
+    "lepton",
+    "quark",
+    "gauge-boson",
+    "scalar-boson",
+    "meson",
+    "baryon",
+    "hadron",
+    "nucleus",
+    "atom",
+    "molecule",
+    "operation"
+   ]
+  },
+  "idStatus": {
+   "enum": [
+    "Ruled",
+    "Defined",
+    "Conditional",
+    "Open",
+    "Superseded"
+   ]
+  },
+  "closure": {
+   "type": "string",
+   "pattern": "^(mirror )?(T\\(\\d+,\\d+\\)|4_1|Borromean|unknot)$"
+  },
+  "leanName": {
+   "type": "string",
+   "pattern": "^qou:[A-Za-z_][A-Za-z0-9_.']*$"
+  },
+  "rational": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "word": {
+   "description": "Braid word: letter i > 0 is sigma_{i-1}, i < 0 its inverse.",
+   "type": "object",
+   "required": [
+    "strands",
+    "letters"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "strands": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "letters": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "not": {
+       "const": 0
+      }
+     }
+    }
+   }
+  },
+  "wordOrNull": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/word"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "ruling": {
+   "type": "object",
+   "required": [
+    "date",
+    "key"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "type": "string",
+     "pattern": "^(\\d{4}-\\d{2}-\\d{2}|AGENTS\\.md)$"
+    },
+    "key": {
+     "type": "string"
+    }
+   }
+  },
+  "dictionary": {
+   "description": "Knot-particle dictionary fields: how the figures draw the particle and why the word is that particle. Topology fields are checked against the word by computations/figures/particle_dictionary/check_dictionary.py.",
+   "type": "object",
+   "required": [
+    "order",
+    "name",
+    "family",
+    "rowKind",
+    "idStatus"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "order": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "tex": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "family": {
+     "enum": [
+      "lepton",
+      "quark",
+      "boson",
+      "hadron",
+      "gauge",
+      "graviton",
+      "scalar",
+      "meson",
+      "baryon"
+     ]
+    },
+    "rowKind": {
+     "enum": [
+      "word",
+      "operator",
+      "strand-weight",
+      "block",
+      "idempotent"
+     ]
+    },
+    "closure": {
+     "$ref": "#/$defs/closure"
+    },
+    "components": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "lk": {
+     "type": "integer"
+    },
+    "framing": {
+     "type": "integer"
+    },
+    "generation": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3
+    },
+    "idStatus": {
+     "$ref": "#/$defs/idStatus"
+    },
+    "condition": {
+     "$ref": "#/$defs/label"
+    },
+    "ruling": {
+     "$ref": "#/$defs/ruling"
+    },
+    "ladder": {
+     "type": "object",
+     "required": [
+      "lk",
+      "column"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "lk": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "column": {
+       "enum": [
+        "B2",
+        "B3"
+       ]
+      }
+     }
+    },
+    "weights": {
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     ]
+    },
+    "markovOf": {
+     "$ref": "#/$defs/id"
+    },
+    "antiparticleOf": {
+     "$ref": "#/$defs/id"
+    },
+    "terms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "coef",
+       "strands",
+       "letters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "coef": {
+        "type": "string"
+       },
+       "strands": {
+        "type": "integer"
+       },
+       "letters": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       }
+      }
+     }
+    },
+    "note": {
+     "type": "string"
+    },
+    "open": {
+     "type": "string"
+    },
+    "leanFlag": {
+     "type": "string"
+    },
+    "block": {
+     "$ref": "#/$defs/label"
+    },
+    "blockOf": {
+     "type": "string"
+    },
+    "also": {
+     "type": "string"
+    },
+    "weight2T3": {
+     "type": "integer",
+     "enum": [
+      -1,
+      1
+     ]
+    },
+    "lean": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

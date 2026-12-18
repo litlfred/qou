@@ -150,7 +150,8 @@ theorem basis_injective [Nontrivial R] (K : KLBasis W R M B) :
     constraint rather than a signature anything satisfies. -/
 theorem nontrivial_of_klBasis [Nontrivial R] [Nonempty W]
     (K : KLBasis W R M B) : Nontrivial M :=
-  ⟨K.basis (Classical.arbitrary W), 0, K.ne_zero _⟩
+  let ⟨w⟩ := ‹Nonempty W›
+  ⟨K.basis w, 0, K.ne_zero w⟩
 
 /-- **Bar-invariance is not automatic, and this says exactly when it holds.**
 

@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-volume",
     "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit",
     "papers/quantum-observable-universe/blocks/conj-mass-endomorphism",
-    "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid"
+    "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid"
   ],
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit"

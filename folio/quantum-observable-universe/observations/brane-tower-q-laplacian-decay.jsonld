@@ -30,7 +30,8 @@
     "issue-649",
     "established"
   ],
-  "leanRef": "qou:QOU.Observations.BraneTowerResolvent.resolventMode_sub_le",
+  "leanRef": "qou:QOU.Observations.BraneTowerResolvent.brane_tower_q_laplacian_decay",
   "text": "brane-tower-q-laplacian-decay.md",
+  "leanSource": "brane-tower-q-laplacian-decay.lean",
   "provenance": "authored"
 }

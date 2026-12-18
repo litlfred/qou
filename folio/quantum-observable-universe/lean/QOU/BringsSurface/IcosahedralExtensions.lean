@@ -1,3 +1,4 @@
+import QOU.BringsSurface.BringPermutohedronTriangulationAndHeckeGraph
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Data.Fintype.Perm
 

@@ -30,7 +30,7 @@ export default conjecture({
     "def:quantum-dilogarithm-volume",
     "conj:dilogarithm-archimedean-limit",
     "conj:mass-endomorphism",
-    "prop:cosimplicial-crossed-groupoid",
+    "conj:cosimplicial-crossed-groupoid",
   ],
   cites: [
     "suslin1991",

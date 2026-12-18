@@ -43,18 +43,18 @@ import mpmath as mp
 import sympy as sp
 
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+set_compute_dps(80)
 
 HERE = Path(__file__).parent
 
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
-from codata_constants import M_E_MEV  # noqa: E402
+from codata_constants import M_E_MEV, M_MU_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from knot_volumes import VOL_4_1_MPF  # noqa: E402
 from m_p_substrate_identity_50dps import F_Bor  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-M_P_CODATA = mp.mpf("938.27208816")
-M_MU_CODATA = mp.mpf("105.6583755")
+M_P_CODATA = +M_P_MEV_VALIDATION
+M_MU_CODATA = +M_MU_MEV_VALIDATION
 ORD17_WITNESS = HERE.parent / "qbeta" / "qbeta-bar-split-ord17.witness.json"
 
 

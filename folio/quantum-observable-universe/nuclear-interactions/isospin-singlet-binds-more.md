@@ -12,7 +12,7 @@ $$
   \boxed{\;\; \mu_- \;<\; \mu_+ \qquad \text{for every } q > 0. \;\;}
 $$
 
-## The ordering is forced, not fitted
+**The ordering is forced, not fitted**
 
 The difference of the two scalars is
 

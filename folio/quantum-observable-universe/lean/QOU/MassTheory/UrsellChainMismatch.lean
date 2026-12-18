@@ -137,25 +137,23 @@ the Ursell inversion subtracts three pair terms. Scope **(a)** on everything
 else — this excludes no channel, refutes no physics, and says nothing about
 `ch1`, about non-uniform bond weights, or about non-pairwise carriers.
 
-Ground ring: generic `[Field R]` — pure arithmetic, no ordering and no
+Ground ring: generic `[CommRing R]` — pure arithmetic, no ordering and no
 archimedean structure (§7c). `CharZero` for the numerals.
 
 Beans `qou-brng`.
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.Order.Field.Rat
 import MathlibExt.CarrierCrossingQuantisation
 
 namespace QOU.Mass.UrsellChainMismatch
 
 open CarrierCrossingQuantisation
 
-variable {R : Type*} [Field R] [CharZero R]
+variable {R : Type*} [CommRing R] [CharZero R]
 
 /-! ## 1. The two counts, and where they diverge -/
 
@@ -202,24 +200,21 @@ theorem chainAdditive_b3_eq_neg_b2 (b : R) :
   rw [chainBinding_two, chainBinding_three]; ring
 
 omit [CharZero R] in
-/-- **Hence `b₃/b₂ = -1` for every chain-additive model.** This is what the three
-bond-additive channels were measuring; it is an identity, not three findings. -/
-theorem chainAdditive_bRatio_eq_neg_one {b : R} (hb : b ≠ 0) :
-    (chainBinding b 3 - 3 * chainBinding b 2) / chainBinding b 2 = -1 := by
-  rw [chainAdditive_b3_eq_neg_b2, chainBinding_two]
-  field_simp
+/-- **Hence `b₃/b₂ = -1` for every chain-additive model with unit bond `b`.**
+This is what the three bond-additive channels were measuring; it is an identity,
+not three findings. -/
+theorem chainAdditive_bRatio_eq_neg_one (b : Rˣ) :
+    (chainBinding (b : R) 3 - 3 * chainBinding (b : R) 2) * (↑b⁻¹ : R) = -1 := by
+  rw [chainAdditive_b3_eq_neg_b2, chainBinding_two, neg_mul, b.mul_inv]
 
 /-- **So a chain-additive model can never produce a positive `b₃`.** Asking it for
 one is asking the wrong object — which is the reframing, and the reason this is a
 question about the comparison rather than about the physics. -/
-theorem chainAdditive_b3_never_positive {b : R} (hb : b ≠ 0) :
-    ¬ (chainBinding b 3 - 3 * chainBinding b 2) / chainBinding b 2 = 
-      950815 / 1483044 := by
-  rw [chainAdditive_bRatio_eq_neg_one hb]
-  intro h
-  rw [eq_div_iff (by norm_num : (1483044 : R) ≠ 0)] at h
-  have h2 : (2433859 : R) = 0 := by linear_combination -h
-  norm_num at h2
+theorem chainAdditive_b3_never_positive (b : Rˣ) :
+    ¬ (1483044 : R) * ((chainBinding (b : R) 3 - 3 * chainBinding (b : R) 2) * (↑b⁻¹ : R)) =
+      950815 := by
+  rw [chainAdditive_bRatio_eq_neg_one b]
+  norm_num
 
 /-! ## 3. The generalisation: NO uniform pairwise-bond model can be positive
 

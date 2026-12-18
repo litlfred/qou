@@ -58,13 +58,14 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
-# Published anchor data (falsification doc, PR-merged 2026-06-04).
-Q_PROTON = mp.mpf("1.10997858275138080759166909561")
-Q_MUON_FALSIF = mp.mpf("1.10997859555")     # the falsification-doc muon anchor
-C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
+# Published anchor data (proton and muon substrate pins).
+Q_PROTON = q_at(85)
+Q_MUON_FALSIF = q_muon_at(85)
+C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(85)
 from qbeta.qbeta_utils import c3_extracted_at_q  # noqa: E402
 C3_MUON = c3_extracted_at_q(Q_MUON_FALSIF)
 

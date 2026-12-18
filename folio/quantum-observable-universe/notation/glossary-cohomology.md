@@ -1,0 +1,1 @@
+**:defterm[Cohomology]{#cohomology}.** For a :refterm[cochain complex]{#cochain-complex} $(C^\bullet, d)$ the $n$-th cohomology is $H^n = \ker d^n / \operatorname{im} d^{n-1}$. The cohomology of a space is that of a cochain complex built from it (singular or de Rham cochains); for a compact Riemann surface of genus $g$, $H^1$ has dimension $2g$ \cite{hatcher2002}.

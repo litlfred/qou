@@ -5,22 +5,21 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "The $S_{10}$-decomposition $\\Lambda^2(\\mathbf{1} \\oplus V_{(9,1)}) \\cong V_{(9,1)} \\oplus V_{(8,1,1)}$ ($45 = 9 + 36$) via exterior powers of the standard representation is cited (`provedIn`) to Fulton–Harris Lecture 4, §4.1, Prop. 4.12 and Ex. 4.6.",
+      date: "2026-12-14",
+      body: "Proved in Lean (QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10, no sorry, standard axioms only): over $\\mathbb{C}$, $\\Lambda^2(\\mathbb{C}^{10}) = \\operatorname{grad}(V_{\\mathrm{std}}) \\oplus \\Lambda^2 V_{\\mathrm{std}}$ as $S_{10}$-stable subspaces, $\\operatorname{grad}$ injective and equivariant, both summands irreducible, of dimensions 9 and 36 (irreducibility proved for every $n$ in characteristic 0). $\\Lambda^2$ is modelled as alternating 2-tensors, shown equal to the span of wedges. Still cited (Fulton–Harris Ex. 4.6, tracked in qou-oarv): the partition labels $(9,1)$ and $(8,1,1)$, since Mathlib has no Specht modules.",
     },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration exterior_square_borromean takes the dimensions 45, 9 and 36 from fields of ExteriorSquareBorromeanContext and checks 45 = 9 + 36; the S_10-decomposition Λ²V_nat ≅ V_(9,1) ⊕ V_(8,1,1) is not formalised." },
   ],
-  title: "$45 = \\dim_q \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
+  title: "$45 = \\dim \\Lambda^2(V_{\\mathrm{nat}}^{10})$ — Borromean strand-pair representation",
   lean: {
-    ref: "qou:QOU.MassTheory.exterior_square_borromean",
-    validation: "not_checked",
+    ref: "qou:QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10",
   },
   cites: ["fulton-harris1991"],
   provedIn: {
     cite: "fulton-harris1991",
     locator:
-      "Lecture 4, §4.1, Prop. 4.12 and Ex. 4.6 (exterior powers Λ^k V_{(n-1,1)} of the standard representation of S_n are the hook Specht modules V_{(n-k,1^k)}, giving Λ²(1 ⊕ V_{(9,1)}) ≅ V_{(9,1)} ⊕ V_{(8,1,1)} of dimension 9 + 36 = 45)",
+      "Lecture 4, Ex. 4.6 (Λ^k V of the standard representation V of S_d is the Specht module of the hook (d-k,1^k)); cited only for the partition labels V_std = V_{(9,1)} and Λ²V_std = V_{(8,1,1)}. The decomposition, irreducibility and dimensions are proved in Lean (lean.ref); Prop. 3.12 (irreducibility of Λ^k V) is the classical source for the irreducibility.",
   },
+  tracking: ["qou-oarv"],
   uses: [
     "rem:borromean-baryon-interpretation",
     "prop:spectral-sequence-collapse",

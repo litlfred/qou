@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
     "papers/quantum-observable-universe/blocks/rem-pre-tau-vs-post-tau"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-rogers-pentagon-archimedean"
+  ],
   "cites": [
     "references/rogers1907",
     "references/abel1826",
@@ -29,7 +32,7 @@
     "q-logarithm",
     "log-squared-correction"
   ],
-  "leanRef": "qou:QOU.BraidKnot.QRogersAnalyticContinuation",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.QRogersPentagonEstimate.qRogers_pentagon_estimate",
   "text": "q-rogers-pentagon-archimedean.md",
   "provenance": "authored"
 }

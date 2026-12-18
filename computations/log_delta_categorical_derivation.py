@@ -43,7 +43,8 @@ Ref: docs/audits/2026-05-19-deprecated-but-valid-scripts-catalog.md
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-from _precision import set_compute_dps  # noqa: E402 — dps must rise before module constants
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402 — dps must rise before module constants
+set_compute_dps(85)
 import ast
 import json
 import sys
@@ -75,7 +76,7 @@ CHI_FILES = {
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
 B_AME = {
     "D":   AME_B_DEUTERON_MEV_VALIDATION,
@@ -83,6 +84,7 @@ B_AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
+_AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 
 def depth(lam: list[int]) -> int:
@@ -160,6 +162,7 @@ def unified_mass_predict(atom: str, weight_form: str = "y_lambda") -> mp.mpf:
 
 
 def main() -> int:
+    set_compute_dps(85)
     builder = WitnessBuilder("log-delta-categorical-derivation")
     builder.set_description(
         "Categorical-derivation test for the log-Δ form (PR #787 Phase 2 "
@@ -181,8 +184,8 @@ def main() -> int:
             ratio = m / B if B != 0 else mp.mpf("nan")
             log_abs_ratio = mp.log(mp.fabs(ratio)) if mp.fabs(ratio) > 1e-30 else mp.mpf("nan")
             results.setdefault(weight_form, {})[atom] = {
-                "m_predicted": str(m),
-                "B_AME": str(B),
+                "m_predicted": fmt(m),
+                "B_AME": fmt_datum(B, _AME_SIG[atom]),
                 "ratio": float(ratio),
                 "log_abs_ratio": float(log_abs_ratio),
             }
@@ -230,9 +233,9 @@ def main() -> int:
 
     builder.add_assertion(
         "data_loaded",
-        computed=B_AME["D"],
-        expected=AME_B_DEUTERON_MEV_VALIDATION,
-        tolerance=1e-10,
+        computed=fmt_datum(B_AME["D"], 8),
+        expected=fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+        tolerance="1e-10",
         unit="B(D) AME MeV",
         source="AME 2020",
     )

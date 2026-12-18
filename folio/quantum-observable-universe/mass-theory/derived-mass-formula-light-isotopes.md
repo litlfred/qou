@@ -23,7 +23,7 @@ $$
  partition $(2,2) \vdash 4$ and the same $1/A$ normalisation, with
  $n_{pp} = Z(Z{-}1)/2$ and $n_{nn} = N(N{-}1)/2$);*
 
-*Its comparison with the measured atomic masses of the :refterm[isotopes]{#isotope-knot} from $\mathfrak{p}$ through $^7$Li is given in [the comparison remark](#rem:derived-mass-formula-light-isotopes-comparison).*
+*Its comparison with the measured atomic masses of the :refterm[isotopes]{#isotope-word} from $\mathfrak{p}$ through $^7$Li is given in [the comparison remark](#rem:derived-mass-formula-light-isotopes-comparison).*
 
 The categorical scorecard, the proton-neutron mass splitting, and the
 binding under-prediction pattern are collected in

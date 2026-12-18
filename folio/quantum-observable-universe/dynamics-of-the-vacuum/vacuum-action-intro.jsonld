@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-vacuum-action-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:vacuum-action-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-truncated-action",
+    "papers/quantum-observable-universe/blocks/prop-categorical-action-jet-sequence"
+  ],
+  "text": "vacuum-action-intro.md",
+  "provenance": "authored"
+}

@@ -59,32 +59,89 @@ theorem M_eq_N_sub (q : R) : M q = N q - q • (1 : Matrix (Fin 3) (Fin 3) R) :=
   ext i j; fin_cases i <;> fin_cases j <;> simp [M, N, Matrix.one_apply] <;> ring
 
 theorem N_mul_A₁ (q : R) (hq : q ≠ 0) : N q * A₁ q = q • N q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, A₁, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [N, A₁, Matrix.mul_apply, Fin.sum_univ_three]
+  all_goals try simp only [← inv_pow]
+  · ring
+  · linear_combination (-q⁻¹) * e
+  · ring
+  · ring
+  · linear_combination (-1) * e
+  · ring
+  · linear_combination (-1) * e
 
 theorem N_mul_A₂ (q : R) (hq : q ≠ 0) : N q * A₂ q = q • N q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, A₂, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [N, A₂, Matrix.mul_apply, Fin.sum_univ_three]
+  all_goals try simp only [← inv_pow]
+  · linear_combination (-q⁻¹^2) * e
+  · ring
+  · ring
+  · linear_combination (-q⁻¹) * e
+  · ring
+  · linear_combination (-1) * e
 
 theorem A₁_mul_N (q : R) (hq : q ≠ 0) : A₁ q * N q = q • N q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, A₁, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [N, A₁, Matrix.mul_apply, Fin.sum_univ_three]
+  all_goals try simp only [← inv_pow]
+  · linear_combination (-q⁻¹) * e
+  · linear_combination (-1) * e
+  · ring
+  · linear_combination (-1) * e
 
 theorem A₂_mul_N (q : R) (hq : q ≠ 0) : A₂ q * N q = q • N q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, A₂, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [N, A₂, Matrix.mul_apply, Fin.sum_univ_three]
+  all_goals try simp only [← inv_pow]
+  · linear_combination (-q⁻¹^2) * e
+  · linear_combination (-q⁻¹) * e
+  · linear_combination (-1) * e
+  · ring
+  · ring
 
 theorem N_mul_A₁Inv (q : R) (hq : q ≠ 0) : N q * A₁Inv q = q⁻¹ • N q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, A₁Inv, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [N, A₁Inv, Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
+  all_goals try simp only [← inv_pow]
+  · ring
+  · linear_combination (-q⁻¹) * e
+  · ring
+  · ring
+  · linear_combination (-1) * e
+  · linear_combination (-1) * e
 
 theorem N_mul_A₂Inv (q : R) (hq : q ≠ 0) : N q * A₂Inv q = q⁻¹ • N q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [N, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
+  all_goals try simp only [← inv_pow]
+  · linear_combination (-q⁻¹^2) * e
+  · ring
+  · linear_combination (-q⁻¹) * e
+  · ring
+  · linear_combination (-1) * e
+  · ring
 
 theorem N_mul_N (q : R) (hq : q ≠ 0) : N q * N q = (q⁻¹ ^ 3 + q⁻¹ + q) • N q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [N, Matrix.mul_apply, Fin.sum_univ_three]
+  all_goals try simp only [← inv_pow]
+  · linear_combination (-q⁻¹^2) * e
+  · linear_combination (-q⁻¹) * e
+  · ring
+  · linear_combination (-q⁻¹) * e
+  · linear_combination (-1) * e
+  · ring
+  · ring
+  · ring
+  · linear_combination (-q⁻¹^2 - 1) * e
 
 theorem trace_N (q : R) : trace (N q) = q⁻¹ ^ 3 + q⁻¹ + q := by
   simp [N, Matrix.trace_fin_three] <;> ring
@@ -95,8 +152,16 @@ theorem B₂_eq_A₁ (q : R) : B₂ q = A₁ q := rfl
 
 /-- `P(q)` commutes with `N` (the trivial-summand operator is the same on both weight spaces). -/
 theorem P_mul_N (q : R) (hq : q ≠ 0) : P q * N q = N q * P q := by
+  have e := mul_inv_cancel₀ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, N, Matrix.mul_apply, Fin.sum_univ_three] <;> field_simp <;> ring
+    simp [P, N, Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
+  all_goals try simp only [← inv_pow]
+  · ring
+  · ring
+  · ring
+  · ring
+  · linear_combination (1) * e
+  · linear_combination (-1) * e
 
 /-! ## T1. The commutant of `{A₁, A₂}` is `span{1, M}` -/
 
@@ -397,8 +462,8 @@ theorem P21_mul_P21 : P21 q * P21 q = P21 q := by
 
 theorem trace_P3 : trace (P3 q) = 1 := by
   rw [P3, Matrix.trace_smul, trace_N, smul_eq_mul, div_mul_eq_mul_div, div_eq_one_iff_eq hs]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*q⁻¹^2 + q^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq)
 
 theorem trace_P21 : trace (P21 q) = 2 := by
   rw [P21, Matrix.trace_sub, trace_P3 q hq hs, Matrix.trace_one]
@@ -487,8 +552,8 @@ theorem E_N : E q (N q) = N q := by
     rw [P3, smul_smul]
     have : (q⁻¹ ^ 3 + q⁻¹ + q) * (q ^ 3 / (q ^ 4 + q ^ 2 + 1)) = 1 := by
       rw [mul_div_assoc', div_eq_one_iff_eq hs]
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (q^2*q⁻¹^2 + q^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq)
     rw [this, one_smul]
   rw [E, hN, Matrix.smul_mul, Matrix.smul_mul, P3_mul_P3 q hq hs,
     P3_mul_P21 q hq hs, smul_zero, Matrix.trace_zero, zero_div, zero_smul, add_zero,

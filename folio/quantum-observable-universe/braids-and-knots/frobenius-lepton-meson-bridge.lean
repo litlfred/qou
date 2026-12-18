@@ -772,6 +772,30 @@ theorem finrank_frobenius_lepton_meson_eq_one {K : Type*} [CommRing K] [IsDomain
   · rw [LinearEquiv.finrank_eq (hom_mesonStandard_coind_leptonAnti_equiv q P hq2), hK]
   · rw [LinearEquiv.finrank_eq (hom_restrict_leptonAnti_equiv q P hq2), hK]
 
+
+/-- **`prop:frobenius-lepton-meson-bridge`.** For Hoefsmit parameters `P`
+(diagonal `a = a_ρ`, `c = a_{-ρ}`, off-diagonal `b` with `b² = 1 + a c`) over an
+integral domain with `[2]_q ≠ 0`:
+1. the restriction of `V_(2,1)` to `H₂(q)` is isomorphic to `V_(2) ⊕ V_(1,1)`;
+2. `σ₂` preserves both lepton axes if and only if `b = 0`;
+3. each lepton irrep occurs once: both Frobenius intertwiner spaces
+   `Hom_{H₃}(V_(2,1), Coind V_μ) ≅ Hom_{H₂}(Res V_(2,1), V_μ)` have rank `1`. -/
+theorem frobenius_lepton_meson_bridge {K : Type*} [CommRing K] [IsDomain K]
+    [StrongRankCondition K] (q : Kˣ) (P : HoefsmitStandardParams q)
+    (hq2 : (q : K) + (↑q⁻¹ : K) ≠ 0) :
+    Nonempty (H2Equiv (mesonStandardRep q P).restrict
+      (H2Rep.directSum (leptonSymRep q) (leptonAntiRep q))) ∧
+    (((∀ v ∈ leptonSymSubmodule K, (mesonStandardRep q P).σ₂ v ∈ leptonSymSubmodule K) ∧
+      (∀ v ∈ leptonAntiSubmodule K, (mesonStandardRep q P).σ₂ v ∈ leptonAntiSubmodule K)) ↔
+      P.b = 0) ∧
+    Module.finrank K (H3Hom (mesonStandardRep q P) (leptonSymRep q).coindToH3) = 1 ∧
+    Module.finrank K (H2Hom (mesonStandardRep q P).restrict (leptonSymRep q)) = 1 ∧
+    Module.finrank K (H3Hom (mesonStandardRep q P) (leptonAntiRep q).coindToH3) = 1 ∧
+    Module.finrank K (H2Hom (mesonStandardRep q P).restrict (leptonAntiRep q)) = 1 :=
+  ⟨⟨mesonStandard_restrict_equiv q P⟩,
+    sigma2_preserves_H2_summands_iff_b_eq_zero P.a P.b P.c,
+    finrank_frobenius_lepton_meson_eq_one q P hq2⟩
+
 end ExplicitFrobeniusReciprocity
 
 end QOU.BraidsAndKnots

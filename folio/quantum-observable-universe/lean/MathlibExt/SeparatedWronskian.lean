@@ -41,22 +41,20 @@ variable {σ τ K : Type*} [CommRing K]
 /-- A polynomial in the second group of variables is killed by a derivative in the first. -/
 theorem pderiv_inl_rename_inr (a : σ) (q : MvPolynomial τ K) :
     pderiv (Sum.inl a) (rename Sum.inr q : MvPolynomial (σ ⊕ τ) K) = 0 := by
-  classical
-  refine pderiv_eq_zero_of_notMem_vars fun hmem => ?_
-  have hsub := vars_rename (Sum.inr : τ → σ ⊕ τ) q hmem
-  simp only [Finset.mem_image] at hsub
-  obtain ⟨b, _, hb⟩ := hsub
-  exact Sum.inl_ne_inr hb.symm
+  induction q using MvPolynomial.induction_on with
+  | C c => simp
+  | add f g hf hg => simp [hf, hg]
+  | mul_X f b hf =>
+    simp [Derivation.leibniz, hf, pderiv_X_of_ne (Sum.inl_ne_inr (a := a) (b := b)).symm]
 
 /-- Symmetrically, a derivative in the second group kills the first. -/
 theorem pderiv_inr_rename_inl (b : τ) (p : MvPolynomial σ K) :
     pderiv (Sum.inr b) (rename Sum.inl p : MvPolynomial (σ ⊕ τ) K) = 0 := by
-  classical
-  refine pderiv_eq_zero_of_notMem_vars fun hmem => ?_
-  have hsub := vars_rename (Sum.inl : σ → σ ⊕ τ) p hmem
-  simp only [Finset.mem_image] at hsub
-  obtain ⟨c, _, hc⟩ := hsub
-  exact Sum.inl_ne_inr hc
+  induction p using MvPolynomial.induction_on with
+  | C c => simp
+  | add f g hf hg => simp [hf, hg]
+  | mul_X f c hf =>
+    simp [Derivation.leibniz, hf, pderiv_X_of_ne (Sum.inl_ne_inr (a := c) (b := b))]
 
 /-- **Separation:** a derivative in the first group of variables passes through a product of
 a first-group factor with a second-group factor, touching only the first.
@@ -159,7 +157,6 @@ theorem det_separated_wronskian {r : ℕ} (Dx : Fin r → List σ) (Dy : Fin r �
         (∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ τ) K) * rename Sum.inr (ψ k))).det
       = (rename Sum.inl (mvGenWronskian Dx φ) : MvPolynomial (σ ⊕ τ) K)
         * rename Sum.inr (mvGenWronskian Dy ψ) := by
-  classical
   have hentry : ∀ i j : Fin r,
       pderivList ((Dx i).map Sum.inl ++ (Dy j).map Sum.inr)
         (∑ k, (rename Sum.inl (φ k) : MvPolynomial (σ ⊕ τ) K) * rename Sum.inr (ψ k))

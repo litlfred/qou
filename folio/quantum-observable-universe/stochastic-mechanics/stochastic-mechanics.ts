@@ -54,6 +54,7 @@ export default chapter({
         "braid-group-n-strand-table3-data",
         "tl-bratteli-walk",
         "tl-bratteli-walk-proof",
+        "tl-bratteli-walk-three-strands",
       ],
     }),
     section({

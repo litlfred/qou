@@ -1,4 +1,4 @@
-**Proof.** The point is a mismatch of sizes. On one side is a finite list of two-row partitions, fixed by $n$; on the other, granting the inputs, an infinite set of link types. A finite set cannot map onto an infinite one, so no labelling of link types by summands exists.
+The point is a mismatch of sizes. On one side is a finite list of two-row partitions, fixed by $n$; on the other, granting the inputs, an infinite set of link types. A finite set cannot map onto an infinite one, so no labelling of link types by summands exists.
 
 *Counting the two-row partitions.* A two-row partition of $n$ is a pair $(a, b)$ with $a + b = n$ and $b \le a$. It is fixed by its second row $j = b$, which can be any integer with $0 \le j \le \lfloor n/2 \rfloor$, and each such $j$ gives the partition $(n - j, j)$. These two assignments are inverse to each other, so there are exactly $\lfloor n/2 \rfloor + 1$ two-row partitions (`card_twoRowPartitions`).
 

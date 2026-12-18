@@ -1,4 +1,4 @@
-# Per-cell $\mathrm{Frob}_p$ data for the QOU instance
+**Per-cell $\mathrm{Frob}_p$ data for the QOU instance**
 
 The following table records the extracted Frobenius data for the
 [QOU $\mathrm{MotivicGaloisCharacter}$ instance via Habiro $\to \mathrm{Frob}_p$](#conj:qou-motivic-galois-instance)

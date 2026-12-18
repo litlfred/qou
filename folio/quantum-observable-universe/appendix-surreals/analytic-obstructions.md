@@ -6,7 +6,7 @@ content, however, finds that most of these obstructions are
 *not triggered* by the main paper. This remark records which
 obstructions genuinely bite and which are only apparent.
 
-## 0. An audit, not an axiomatisation
+**0. An audit, not an axiomatisation**
 
 The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is mathematically closed. Costin, Ehrlich, and Friedman \cite{costin-ehrlich-friedman2015} prove a two-sided result on integration over the surreals:
 
@@ -29,7 +29,7 @@ The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is m
 
 No measure on all of $C(\mathbf{No})$ is postulated. That object does not exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing $\int_A : A \otimes A \to \mathbf{1}$ at $A = C(\mathbf{No})$) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is audited to determine whether the use lifts to $\mathbf{No}$ on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The audit follows.
 
-## 1. Lebesgue measure: one genuine use, no others
+**1. Lebesgue measure: one genuine use, no others**
 
 Lebesgue, Haar, and Hausdorff measures are evaluated throughout this paper. Almost all instances are *categorical* or *algebraic* upon inspection:
 
@@ -42,7 +42,7 @@ in the mass formula. The mass formula itself — Hoefsmit $\to$
 Markov trace $\to$ Jones $\to$ aether value $\to$ categorical mass —
 never integrates.
 
-## 2. Hilbert-space completion: stylistic, not load-bearing
+**2. Hilbert-space completion: stylistic, not load-bearing**
 
 Only one place in this paper writes down a Hilbert-
 space completion: [Proof of Completeness of the knot-type eigenbasis](#prf:knot-eigenbasis-complete) (part 3 of
@@ -78,7 +78,7 @@ Consequence: the Hilbert obstruction is only an obstruction to
 with physical Hilbert spaces). The current paper survives without
 it.
 
-## 3. Genuine obstructions that remain
+**3. Genuine obstructions that remain**
 
 Three narrow obstructions do bite:
 
@@ -108,7 +108,7 @@ Three narrow obstructions do bite:
    [classical limit as standard-part](#conj:classical-limit-stpart)),
    which is an *exact substitute*, not a weakening.
 
-## 4. Things that look like obstructions but are not
+**4. Things that look like obstructions but are not**
 
 For bookkeeping, the following were considered and ruled out as
 obstructions after audit:
@@ -130,7 +130,7 @@ obstructions after audit:
   used only in knot-complement discussion and Möbius energy
   setup; not load-bearing for the mass formula.
 
-## 5. Revised summary
+**5. Revised summary**
 
 See [Table 2](#tbl:analytic-obstructions-table2-data).
 

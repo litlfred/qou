@@ -1,0 +1,64 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:bring-tessellation-at-branch-point",
+  "title": "Bring's {5,4} tessellation centred at a branch point of z = x0/x1 (an edge midpoint), with the double cover z - z_c ~ delta^2",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:bring-branch-point",
+    "title": "Bring's tessellation at a branch point",
+    "path": "simulators/bring_branch_point.html",
+    "commit": "1c2e22edcf96e12e2edfc1422f56c445905e9fe3",
+    "uncommittedChanges": [],
+    "files": {
+      "simulators/bring_branch_point.html": "00aa099c54f4bdffd38d5cc7099f19df26a3674a3ea87e71ffe263fed9e1c613",
+      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
+      "simulators/lib/qou-exact.js": "390a5f132e4aaeb09051fbfb628ad852c8357799e0e724ee9fa16737e4089c63",
+      "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410"
+    },
+    "engine": "JavaScript in the page (exact BigInt rationals and Q(√5) for algebraic values, lib/qou-exact.js)"
+  },
+  "view": "default",
+  "params": {
+    "tri": "1"
+  },
+  "seed": null,
+  "select": "#fig",
+  "theme": "light",
+  "pdf": true,
+  "lean": [],
+  "uses": [
+    "rem:brings-smoothness",
+    "def:brings-surface"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/bring-tessellation-at-branch-point.svg",
+    "pdf": "figures/bring-tessellation-at-branch-point.pdf",
+    "mime": "image/svg+xml",
+    "sha256": "ea525b150363d4cab3e93cb0ef96af30815afbff732be96ed7bd79e49f4a6fa8"
+  },
+  "sceneUrl": "simulators/bring_branch_point.html?tri=1",
+  "generatedAt": "2026-12-15T02:20:01Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
+  "generatedWith": "Generated with: Bring's tessellation at a branch point (sim:bring-branch-point), view default, tri = 1; simulators/bring_branch_point.html at 1c2e22e (JavaScript in the page (exact BigInt rationals and Q(√5) for algebraic values, lib/qou-exact.js)); no random seed; output sha256 ea525b150363; 2026-12-15."
+}

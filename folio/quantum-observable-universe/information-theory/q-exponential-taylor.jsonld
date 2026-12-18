@@ -22,7 +22,7 @@
     "taylor-series",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.qExponentialTaylor",
+  "leanRef": "qou:QOU.q_exponential_taylor_statement",
   "text": "q-exponential-taylor.md",
   "leanSource": "q-exponential-taylor.lean",
   "provenance": "authored"

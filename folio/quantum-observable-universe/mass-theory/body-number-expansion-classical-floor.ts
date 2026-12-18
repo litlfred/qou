@@ -10,7 +10,7 @@ export default remark({
     "prop:markov-trace-frobenius-selection",
   ],
   foreshadows: ["rem:brane-tower-q-laplacian-decay-interpretation"],
-  tags: ["cluster-expansion", "cumulant", "mayer", "ursell", "power-counting", "effective-field-theory", "classical-limit", "scope-b"],
+  tags: ["cluster-expansion", "cumulant", "mayer", "ursell", "power-counting", "effective-field-theory", "classical-limit", "structural-obstruction"],
   computation: {
     engine: "python",
     script: "computations/probes/body_number_expansion_classical_floor_probe.py",

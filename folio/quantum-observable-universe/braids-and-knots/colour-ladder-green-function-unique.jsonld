@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-ladder-green-function-unique",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-ladder-green-function-unique",
+  "kind": "proposition",
+  "title": "The decaying Green function of the massive chain on Z is unique",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain"
+  ],
+  "tags": [
+    "kenyon",
+    "massive-laplacian",
+    "green-function",
+    "uniqueness"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.KenyonChainGreen.green_unique",
+  "text": "colour-ladder-green-function-unique.md",
+  "provenance": "authored"
+}

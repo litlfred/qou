@@ -63,13 +63,13 @@ $$
 $$
 
 computed by exactly $\binom{A}{2}$ transfer matrix multiplications
-(one per nucleon pair), with polynomial degree $\leq A^2 - 1$.
+(one per nucleon pair), with Laurent numerator of span $\leq (A-1)(A+3)$ over the denominator $(q^2+1)^{A-1}$.
 The factored form is never expanded — each factor $\hat{V}_i(q)$ is
-a rational function in $q^{1/2}$ obtained from a chain of
+a rational function of $q$ obtained from a chain of
 $2 \times 2$ matrix products.  The step count ranges from trivial
 (${}^{1}\mathrm{H}$: $0$ steps) to cheap at the heavy end:
-${}^{56}\mathrm{Fe}$ takes $1540$ steps (degree $\leq 3135$) and
-${}^{238}\mathrm{U}$ takes $28203$ steps (degree $\leq 56643$) —
+${}^{56}\mathrm{Fe}$ takes $1540$ steps (numerator span $\leq 3245$) and
+${}^{238}\mathrm{U}$ takes $28203$ steps (numerator span $\leq 57117$) —
 all evaluated in milliseconds.
 
 **Electron shell structure.**
@@ -82,8 +82,7 @@ $\lambda_+ = 1.1073$ governs shell energy scaling via the
 Chebyshev recurrence
 $\hat{V}(n+1, q) = (q - q^{-1}) \hat{V}(n, q) + \hat{V}(n-1, q)$,
 giving the geometric ladder $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n}$, which is not the Rydberg ladder $1/n^2$.  Sub-shell
-structure ($s, p, d, f$ with capacities $2, 6, 10, 14$) is formulated on the single-component $T_{2,3}$ normal-bundle model
-([normal-bundle orbital space](#conj:orbital-space-normal-bundle)); on the primary two-component $T(2,2)$ closure of the stabilised electron braids $e_n \in B_{n+2}$
+structure ($s, p, d, f$ with capacities $2, 6, 10, 14$) is formulated on the single-component $T_{2,3}$ normal-bundle model; on the primary two-component $T(2,2)$ closure of the stabilised electron braids $e_n \in B_{n+2}$
 ([shell--writhe correspondence](#conj:hydrogen-shell-writhe)), the corresponding two-component orbital multiplicity and $1/n^2$ energy derivations remain open.
 
 **:refterm[Beta decay]{#beta-decay-skein} universality.**

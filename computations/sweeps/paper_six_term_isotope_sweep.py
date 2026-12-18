@@ -62,7 +62,7 @@ and exhibit a known structural pathology: Φ_q diverges near x=1, so
 per-generator volumes |V̂_i| ≈ 0.99 amplify p/n asymmetries by ~10⁵×.
 See `brane-tower-isospin-diagnosis.witness.json` (PR #524).  The
 brane-tower is kept as the literal paper formula but should be
-re-derived; `conj:mass-endomorphism-tower` is open.
+re-derived; `ident:mass-endomorphism-tower` is open.
 
 Witness: paper-six-term-isotope-sweep.witness.json
 """
@@ -77,6 +77,9 @@ import numpy as np  # noqa: F401  (kept for downstream consumers)
 import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder, load_and_hash_upstream  # noqa: E402
 from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP  # noqa: E402
 from hecke_core import (  # noqa: E402
@@ -84,7 +87,6 @@ from hecke_core import (  # noqa: E402
     Phi_q,
 )
 from experimental_constants import Q_NEUTRON_MEV, M_E_MEV  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
 
 HERE = Path(__file__).parent
 
@@ -102,7 +104,7 @@ HERE = Path(__file__).parent
 # were honestly float64. That is the blind spot never_raises_dps_audit.py exists
 # for (bean qou-j6gb). Idempotent, and at module scope so it also covers the
 # `mp.mpf(str(...))` constants immediately below.
-set_compute_dps()
+set_compute_dps(85)
 
 Q0 = Q_MP
 # `z_mark`, `h_val` are float64 in `hecke_core` (see `q_parameter.py`).
@@ -306,7 +308,7 @@ def canonical_t1(isotope_label: str, *, source: str | None = None) -> mp.mpf:
 
 # ── Symmetric q-dilogarithm (Hecke convention) ──
 # Used by tower_mode="li2q" — the corrected Kashaev limit per
-# `conj:mass-endomorphism-tower` (proof: kashaev-integration-identity
+# `ident:mass-endomorphism-tower` (proof: kashaev-integration-identity
 # .witness.json + a43d7f1fa).
 def _q_int(n: int) -> mp.mpf:
     """[n]_q = (q^n - q^{-n}) / (q - q^{-1}), symmetric q-integer."""
@@ -509,7 +511,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
                             T2 = -Σ Li_2^q(-|V̂_i|),
                             T3 = -z² · Σ Li_2^q(-|V̂_i V̂_j|)
                             symmetric q-dilogarithm — the corrected
-                            Kashaev limit per `conj:mass-endomorphism-tower`
+                            Kashaev limit per `ident:mass-endomorphism-tower`
                             (proven in commit a43d7f1fa via the
                             `kashaev-integration-identity` probe).
         "brane-legacy" (deprecated; alias "brane" emits DeprecationWarning):
@@ -525,7 +527,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
                             base point at q→1 per
                             `path-a-zeta1-residue-probe.witness.json`).
         "r-side-bare":      T2 = (n-1)·z², T3 = C(n-1,2)·z⁴ (R-side
-                            algebraic per `conj:mass-endomorphism-tower`,
+                            algebraic per `ident:mass-endomorphism-tower`,
                             Markov-axiom values).
         "habiro" (P2.A):    T1 := τ_M^Habiro from
                             path-b-habiro-mass-probe.witness.json;
@@ -608,7 +610,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
     # bit-for-bit. Use it for A >= 2; A = 1 keeps the witness (free = atom).
     if Z + N >= 2:
         from tr_m_atom_via_transfer import tr_m_atom_zn
-        _tr_atom, _tr_free = tr_m_atom_zn(Z, N)[:2]
+        _tr_atom, _tr_free = tr_m_atom_zn(Z, N, max_rows=2)[:2]
         t1 = abs(mp.mpf(_tr_atom if include_inter else _tr_free))
     else:
         t1 = canonical_t1(isotope_label)
@@ -624,7 +626,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
                 "tower_mode='brane' is deprecated; use 'brane-legacy' "
                 "for the compact q-dilog Φ_q legacy form, or 'li2q' (default) "
                 "for the corrected Kashaev limit per "
-                "conj:mass-endomorphism-tower (a43d7f1fa).",
+                "ident:mass-endomorphism-tower (a43d7f1fa).",
                 DeprecationWarning,
                 stacklevel=2,
             )
@@ -641,7 +643,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
         t2 = mp.mpf(1) / mp.mpf(2) ** (2 * A - 1)
         t3 = mp.mpf(0)
     elif tower_mode == "r-side-bare":
-        # R-side algebraic form per `conj:mass-endomorphism-tower`:
+        # R-side algebraic form per `ident:mass-endomorphism-tower`:
         #   T2 = z · Σ_i tr_M(σ_i)    = n_gens · z² (Markov axiom)
         #   T3 = z² · Σ_{i<j} tr_M(σ_i σ_j) = C(n_gens, 2) · z⁴ (Markov pair-z²)
         # By the Markov axiom (Markov 1, Markov pair-z²), each single
@@ -657,7 +659,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
         t2 = n_gens_total * z2
         t3 = mp.mpf(n_gens_total * (n_gens_total - 1) // 2) * z4
     elif tower_mode == "canonical_markov":
-        # CANONICAL R-side per conj:mass-endomorphism-tower §Algebraic
+        # CANONICAL R-side per ident:mass-endomorphism-tower §Algebraic
         # form: T_2 = Σ_i z · Vol_q^({i})(β), T_3 = z² · Σ_{i<j}
         # Vol_q^({i, j})(β), with each Vol_q^(S)(β) a Markov trace
         # over the transfer-matrix chain supported on S.  Markov-
@@ -686,7 +688,7 @@ def paper_six_term_mass(Z, N, include_inter=True,
         t2 = term2_canonical(word, n_gens_canonical, Q_MP)
         t3 = term3_canonical(word, n_gens_canonical, Q_MP)
     elif tower_mode == "li2q":
-        # CORRECTED Kashaev limit per `conj:mass-endomorphism-tower`
+        # CORRECTED Kashaev limit per `ident:mass-endomorphism-tower`
         # (proof: a43d7f1fa).  T2 = -Σ Li_2^q(-|V_i|),
         # T3 = -z² · Σ Li_2^q(-|V_i V_j|) (symmetric q-dilogarithm).
         t2 = mp.mpf(0)
@@ -1063,7 +1065,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
         if iso in DEFERRED_INTRACTABLE_ATOMS:
             rows.append({
                 "isotope": iso, "Z": Z, "N": N, "A": Z + N,
-                "M_codata": M_codata,
+                "M_codata": M_codata_str,
                 "deferred": True,
                 "deferral_reason": (
                     f"Canonical |tr_M({iso})| at H_{(Z+N)*3} is intractable"
@@ -1124,7 +1126,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
                     upstream_coverage_hint = after.split(".", 1)[0].strip()
                 rows.append({
                     "isotope": iso, "Z": Z, "N": N, "A": Z + N,
-                    "M_codata": M_codata,
+                    "M_codata": M_codata_str,
                     "deferred": True,
                     "deferred_mode": tower_mode,
                     "upstream_witness": upstream_witness,
@@ -1146,7 +1148,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
             elif isinstance(exc, (ValueError, IndexError)):
                 error_kind = "compute_failure"
             rows.append({"isotope": iso, "Z": Z, "N": N, "A": Z + N,
-                         "M_codata": M_codata,
+                         "M_codata": M_codata_str,
                          "error": err_msg,
                          "error_kind": error_kind})
             if verbose:
@@ -1170,7 +1172,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
         # this sweep exists to report, and the L1 target is 1e-15.
         rows.append({
             "isotope": iso, "Z": Z, "N": N, "A": Z + N,
-            "M_codata": M_codata, "M_predicted": M_pred,
+            "M_codata": M_codata_str, "M_predicted": M_pred,
             "err_pct": err_pct,
             **terms,
         })
@@ -1475,7 +1477,7 @@ if __name__ == "__main__":
     # model. `mp.mpf("939.565")` is the decimal. The values are otherwise
     # unchanged: same digits, lifted losslessly instead of through f64.
     ISOTOPES = [
-        ("p",   1, 0, False,  str(M_P_MEV_VALIDATION)),
+        ("p",   1, 0, False,  fmt_datum(M_P_MEV_VALIDATION, 11)),
         ("n",   0, 1, False,  "939.565"),
         ("D",   1, 1, True,  "1876.124"),
         ("T",   1, 2, True,  "2809.432"),

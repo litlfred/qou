@@ -57,13 +57,14 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qbeta_t4_anchors import theta_t4  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 # T4-inverted targets — CONSUMED FOR COMPARISON ONLY, never fitted.
-# They are A_omega-conditioned; see docs/scope/2026-08-01-t4-anchor-circularity.md
-THETA_T4 = {"muon (4_1)": mp.mpf("0.058592016840059722"),
-            "proton (B_3)": mp.mpf("0.20313250701827611")}
+# Derived in qbeta_t4_anchors; A_omega-conditioned; see docs/scope/2026-08-01-t4-anchor-circularity.md
+THETA_T4 = {"muon (4_1)": theta_t4("muon"),
+            "proton (B_3)": theta_t4("proton")}
 # Refreshed 2026-08-07 after the T4 q0 unit-conflation fix (was 0.05894648 /
 # 0.20323503 at the superseded q0 = 1.11020). Comparison-only, as before.
 

@@ -1,0 +1,5 @@
+S = 0.008844482774  ln S = -4.72796143
+electron  alpha_G = 1.75181e-45  N = ln(alpha_G)/ln S = 21.797064  (nearest int 22, off by -0.2029)
+proton    alpha_G = 5.90615e-39  N = ln(alpha_G)/ln S = 18.617924  (nearest int 19, off by -0.3821)
+neutron   alpha_G = 5.92244e-39  N = ln(alpha_G)/ln S = 18.617341  (nearest int 19, off by -0.3827)
+neutrino mass: no numeric mass row in the corpus (only the unit-chart slot), so not tested.

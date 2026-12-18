@@ -93,7 +93,7 @@ only, term **bolded**), `prop:q-dilogarithm-pentagon`, `rem:q-dilogarithm-r-matr
 - **`clarity-grad-style`.** `prop:habiro-pochhammer-bridge` and
   `prop:a-8-partition-function-identity` carry results-table check marks
   (`✓`, U+2713) — a register slip caught as **major**;
-  `prop:recursive-atom-knot-atlas` carries sentence-final `!`. The fix is to
+  `prop:recursive-atom-atlas` carries sentence-final `!`. The fix is to
   drop the table glyph / exclamation and state the result in prose. (These also
   surface on the `one-voice` emoji axis — fix once.)
 
