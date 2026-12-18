@@ -5,29 +5,25 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # QOU.Experimental.local_substrate_q — Local value of q
 
-In any sufficiently small neighbourhood U ⊂ M, the substrate
-parameter q satisfies:
+In any sufficiently small neighbourhood U ⊂ M, the substrate parameter q is
+the unique real root q > 1 of
 
-  q|_U = 1.1097 ± 0.001
+  (1 - q⁻¹)² = Vol(4₁) / r,
 
-More precisely, q|_U is the unique real root q > 1 of:
-
-  (1 - q⁻¹)² = Vol(4₁) / (m_μ/m_e)
-
-where Vol(4₁) ≈ 2.02988 and m_μ/m_e = 206.7682830 (CODATA 2022).
-Witness: computations/knot-volumes.witness.json (SnapPy 3.3.2, all passed).
+where Vol(4₁) = 2 Cl₂(π/3) is the hyperbolic volume of the figure-eight knot
+and r > Vol(4₁) is the ratio entering Cal_q. No numerical value of Vol(4₁),
+r or q enters this file; the measured inputs and the resulting decimal value
+of q live in the witness and the block's comparison text, not in Lean. The
+former decimal check `codata_ratio_in_range` and the measured decimals of this
+docstring are in fsh-guts `retired-lean/codata-ratio-in-range-2026-12-18/`.
 
 LaTeX label: `prop:local-aether-q`
 
 ## References
 
-- CODATA 2018 recommended values
 - [leitner2026] §11-experimental-evidence/local-substrate-q
 
-**Ground ring**: `ℝ` (archimedean realisation).
-Evaluates formal results at q₀ ≈ 1.1098 for comparison with
-experimental data. NOT part of the formal proof chain.
-See `GroundRingAnnotations.lean`.
+**Ground ring**: `ℝ` (archimedean realisation). See `GroundRingAnnotations.lean`.
 -/
 
 namespace QOU.Experimental
@@ -42,7 +38,7 @@ namespace QOU.Experimental
 -- Ref: CODATA 2018, [leitner2026] §11
 structure LocalAetherQ where
   /-- Hyperbolic volume of the figure-eight knot.
-      `Vol(4₁) = 2 Cl₂(π/3) = 6 Λ(π/3) ≈ 2.02988` — two regular ideal
+      `Vol(4₁) = 2 Cl₂(π/3) = 6 Λ(π/3)` — two regular ideal
       tetrahedra, each of volume `Cl₂(π/3) = 3 Λ(π/3)`. -/
   vol_figure_eight : ℝ
   /-- The CODATA muon-electron mass ratio. -/
@@ -53,7 +49,7 @@ structure LocalAetherQ where
   q_gt_one : 1 < q
   /-- The defining equation: `(1 - q⁻¹)² = Vol(4₁)/(m_μ/m_e)`. -/
   defining_eq : (1 - q⁻¹) ^ 2 = vol_figure_eight / muon_electron_ratio
-  -- The field `q_approx : |q - 1.1097| < 0.001` (a measured window at a stale decimal) is
+  -- The field `q_approx` (a measured decimal window on `q`) is
   -- retired (owner card 2026-12-11, "Restate symbolic, retire windows"); the copy is in fsh-guts `retired-lean/q-1-1097-literals-2026-12-11/`. `q` is fixed by `defining_eq`.
 
 @[deprecated LocalAetherQ (since := "2026-11-27")]
@@ -113,15 +109,5 @@ theorem local_aether_q_unique_root (V r : ℝ) (hV : 0 < V) (hVr : V < r) :
     rw [← Real.sqrt_sq h_hbar.le, heq]
   have : q⁻¹ = 1 - Real.sqrt (V / r) := by linarith
   rw [← this, inv_inv]
-
-/-- The CODATA ratio Vol(4₁)/(m_μ/m_e) is in (0,1), ensuring
-    a unique q > 1 solution exists. -/
--- Ref: [codata2022] CODATA 2022
-theorem codata_ratio_in_range :
-    0 < (2.02988 : ℝ) / 206.7682827 ∧ (2.02988 : ℝ) / 206.7682827 < 1 := by
-  constructor
-  · positivity
-  · rw [div_lt_one (by positivity : (0:ℝ) < 206.7682827)]
-    norm_num
 
 end QOU.Experimental

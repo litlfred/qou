@@ -44,6 +44,7 @@ export default chapter({
         "relational-quantum-pressure-gradient-proof",
         "equatorial-polar-kinetic-and-simplicial-hodge",
         "equatorial-polar-kinetic-and-simplicial-hodge-proof",
+        "equatorial-polar-simplicial-hodge-trace-reading",
         "star-homogenized-one-cell-kinetic-binding",
         "equatorial-polar-kinetic-and-simplicial-hodge-benchmark",
         "half-twist-dihedral-framing-and-pion-sphere-ladder",
