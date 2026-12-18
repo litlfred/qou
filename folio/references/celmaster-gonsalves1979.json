@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "celmaster-gonsalves1979",
+  "type": "article-journal",
+  "title": "Renormalization-prescription dependence of the quantum-chromodynamic coupling constant",
+  "author": [
+    {
+      "family": "Celmaster",
+      "given": "William"
+    },
+    {
+      "family": "Gonsalves",
+      "given": "Richard J."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "volume": "20",
+  "page": "1420",
+  "DOI": "10.1103/PhysRevD.20.1420",
+  "URL": "https://doi.org/10.1103/PhysRevD.20.1420",
+  "_comment": [
+    "Bibliographic fields from memory (thread 'Attack the alpha_s conditional', 2026-12-18); check against the publisher record."
+  ]
+}
