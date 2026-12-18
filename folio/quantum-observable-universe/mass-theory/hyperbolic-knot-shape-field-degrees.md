@@ -16,5 +16,5 @@ For the four knots of [the shape-field proposition](#prop:hyperbolic-knot-shape-
 The discriminants $-3, -23, 257, 4409$ come from the resultant formula. In particular $7_2$ has four tetrahedra and a shape field of degree $5$.
 
 **The degree is not bounded by the tetrahedron count.**
-$7_2$ is triangulated by four tetrahedra and has a **quintic** shape field. Nothing forces the degree below the number of simplices, and a formalisation sized to the tetrahedron count will be wrong for it. The examples above run from degree $2$ to degree $5$ on triangulations of two to four tetrahedra.
+$7_2$ is triangulated by four tetrahedra and has a **quintic** shape field. Nothing forces the degree below the number of simplices, and no bound of the degree by the tetrahedron count holds for it. The examples above run from degree $2$ to degree $5$ on triangulations of two to four tetrahedra.
 

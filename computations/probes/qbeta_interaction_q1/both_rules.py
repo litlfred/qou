@@ -7,7 +7,7 @@ for _p in ("computations", "computations/qbeta", "tools/qou-substrate/python"):
     sys.path.insert(0, str(_ROOT / _p))
 import mpmath as mp, sympy as sp
 import qou_substrate.constants as C
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 q = sp.symbols("q", positive=True); D2 = q + 1/q
 P = q**12-3*q**10+3*q**8-5*q**6+3*q**4-3*q**2+1
 epsP = q*(-P/q**6)/D2**3; epsN = epsP/q**2

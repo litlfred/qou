@@ -7,7 +7,7 @@ for _p in ("computations", "computations/qbeta", "tools/qou-substrate/python"):
     sys.path.insert(0, str(_ROOT / _p))
 import itertools, mpmath as mp, sympy as sp
 import qou_substrate.constants as C
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 q = sp.symbols("q", positive=True); h = q - 1/q; D2 = q + 1/q
 R2 = sp.Matrix([[q,0,0,0],[0,0,1,0],[0,1,h,0],[0,0,0,q]]); I2 = sp.eye(2)
 S1 = sp.kronecker_product(R2, I2); S2 = sp.kronecker_product(I2, R2)

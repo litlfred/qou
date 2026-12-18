@@ -1,4 +1,4 @@
-**Proof.** Everything in the proposition follows from the two crossing weights the skein
+Everything in the proposition follows from the two crossing weights the skein
 relation assigns, $q$ to a positive crossing and $q^{-1}$ to a negative one.
 Their mean is the symmetric (strong) weight and half their difference is the
 antisymmetric (Coulomb) weight; the claims are statements about these two

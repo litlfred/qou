@@ -73,14 +73,11 @@ satisfies the general request-for-input contract.
    python3 scripts/check-decision-card.py card.json
    ```
 
-3. **Post the prose mirror first**, in full:
-   `python3 scripts/check-decision-card.py card.json --prose`. This is the copy that
-   lasts; an answered card shows only the choice.
-4. **Then post the tap card** from `--card` (question, options with label and
-   consequence, recommended first, reason). Never ask for a typed reply. Where the
-   payload says `multiSelect: true`, post it as a multi-select card (the card tool's
-   multi-select mode, or one tap per option if the tool has none), so the owner can
-   tap several options in one go.
+3. **Emit the full 6-part prose mirror AND the structured tap-card tool call ATOMICALLY in the SAME turn (`STRICT`, `2026-12-16`):**
+   Render the full prose mirror (`python3 scripts/check-decision-card.py card.json --prose`: decision lead, expanded identifiers/glossary, per-option *What it means / What it gains / What it costs / What it risks / What it commits to*, explicit *Default if unanswered*, concrete *Blast radius* links, and *Recommendation* marked as judgement) as plain chat markdown **immediately above** the `AskUserQuestion` / `ask_question` tool call **in the exact same assistant turn**:
+   - **NEVER split across two turns** (never output the prose mirror in turn $N$ saying *"posting the card next"* or deferring the tool call to turn $N+1$ — ending turn $N$ without the structured tool call drops the tap UI and forces a physically-disabled owner to type a reply).
+   - **NEVER call `AskUserQuestion` / `ask_question` without the full prose mirror immediately above it in the same turn** (an answered or dismissed tap UI collapses to the chosen label; only the chat prose mirror preserves LaTeX math, commit-pinned links, costs, and blast radius in the durable transcript).
+4. **Configure the structured tap-card call** from `--card` (question prefixed with `🟡`, options with tight 1-line label and consequence in the exact same order as the prose mirror, recommended option first, reason). Never ask for a typed reply. Where the payload says `multiSelect: true`, pass `multiSelect: true` / `is_multi_select: true` (the default whenever options are not strictly mutually exclusive), so the owner can tap several options in one go.
 5. **If you are a thread, not the one talking with the owner,** also hand the card to
    the coordinator (`message_coordinator` with the prose and the card JSON) so the
    owner sees it where they are. Your own thread is never the only copy.

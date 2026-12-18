@@ -26,7 +26,7 @@ AGENTS.md §7c, zero `ℝ`, zero empirical literals, zero `sorry`, standard axio
      * $\mathrm{Res}^{S_5}_{S_3} V_{(4,1)} = V_{(2,1)} \oplus 2\,V_{(3)}$ ($3 \to 2 \oplus 1$ on $V_{(3,1)}$),
      * $\mathrm{Res}^{S_5}_{S_3 \times S_2} V_{(4,1)} = (V_{(2,1)} \boxtimes 1) \oplus (1 \boxtimes 1) \oplus (1 \boxtimes \mathrm{sgn})$ ($4 \to 2 \oplus 1 \oplus 1'$).
    - Constructs the explicit $S_4$-equivariant orthogonal idempotents `projGen3` and `projSing1`
-     on $V_{\mathrm{std}} = \{x \in F^5 \mid \sum_i x_i = 0\}$ over any `[Field F]` (`(4 : F) ≠ 0`),
+     on $V_{\mathrm{std}} = \{x \in F^5 \mid \sum_i x_i = 0\}$ over any `[CommRing F]` in which `4` is a unit,
      proving completeness, idempotency, mutual annihilation, $S_4$-intertwining, and explicit
      3-element basis linear independence and spanning of `projGen3`, together with the $S_3$-equivariant
      refinement `projDoublet2 + projDem1 = projGen3` (`(3 : F) ≠ 0`).
@@ -41,7 +41,7 @@ AGENTS.md §7c, zero `ℝ`, zero empirical literals, zero `sorry`, standard axio
 2. **§2 — $S_3 \subset S_5$ Democratic/Tribimaximal Basis, Cabibbo Perturbation, & Unitary Jarlskog CP Invariant:**
    - Proves diagonalization of the rank-1 $S_3$-democratic matrix $D_3$ by the tribimaximal (TBM)
      basis (`(tbmIntMat R)ᵀ * D_3 * tbmIntMat R = diag(0, 9, 0)`) and exact orthogonality of the
-     normalized TBM matrix `tbmUnitary` over any `[Field F]` with $s_2^2 = 2, s_3^2 = 3$.
+     normalized TBM matrix `tbmUnitary` over any `[CommRing F]` with $s_2^2 = 2, s_3^2 = 3$.
    - Proves the Hoefsmit $(2,1)$ $H_3(q)$ braid relation and exact crossing-angle identity
      $\cos^2\theta_H(q) = 1/[2]_q^2$, $\sin^2\theta_H(q) = [3]_q/[2]_q^2$, plus the exact $2 \times 2$
      Cabibbo perturbation relation $([3]_q^2 + 4(q - q^{-1})^2)\sin^2(2\theta_{12}) = 4(q - q^{-1})^2$.
@@ -195,7 +195,7 @@ theorem bring_h0_canonical_branch_s3xS2 :
     s3xS2Inner (resS5ToS3xS2 S5Char.chiStd) s3xS2Chi2Sign = 0 := by
   decide
 
-/-! ### Concrete Module-Level Idempotents on $V_{\mathrm{std}} \subset F^5$ over Generic `[Field F]` -/
+/-! ### Concrete Module-Level Idempotents on $V_{\mathrm{std}} \subset F^5$ over Generic `[CommRing F]` -/
 
 /-- Left permutation action of $S_5 = \mathrm{Perm}(\mathrm{Fin}\ 5)$ on $F^5$:
     $(\sigma \cdot x)_i = x_{\sigma^{-1}(i)}$. -/
@@ -246,23 +246,25 @@ theorem permAct_singletVec4_of_fix4 {R : Type*} [CommRing R]
   · have hji : σ⁻¹ i ≠ 4 := fun h => hi (by simpa [hσ] using congrArg σ h)
     simp [permAct, singletVec4, hi, hji]
 
-/-- 1D $S_4$-singlet projector $P_{\mathrm{sing}}(x) = -\frac{x_4}{4}\,(1,1,1,1,-4)$. -/
-def projSing1 {F : Type*} [Field F] (x : Fin 5 → F) : Fin 5 → F :=
-  fun i => -(x 4 / 4) * singletVec4 i
+/-- 1D $S_4$-singlet projector $P_{\mathrm{sing}}(x) = -\frac{x_4}{4}\,(1,1,1,1,-4)$; over a
+commutative ring, $\frac{x_4}{4} = x_4 \cdot$ `Ring.inverse 4` (over a field, `x 4 / 4`). -/
+noncomputable def projSing1 {F : Type*} [CommRing F] (x : Fin 5 → F) : Fin 5 → F :=
+  fun i => -(x 4 * Ring.inverse 4) * singletVec4 i
 
 /-- Complementary 3D $S_4$-standard projector $P_{\mathrm{gen},3}(x) = x - P_{\mathrm{sing}}(x)$. -/
-def projGen3 {F : Type*} [Field F] (x : Fin 5 → F) : Fin 5 → F :=
+noncomputable def projGen3 {F : Type*} [CommRing F] (x : Fin 5 → F) : Fin 5 → F :=
   fun i => x i - projSing1 x i
 
-theorem projGen3_add_projSing1 {F : Type*} [Field F] (x : Fin 5 → F) :
+theorem projGen3_add_projSing1 {F : Type*} [CommRing F] (x : Fin 5 → F) :
     projGen3 x + projSing1 x = x := by
   ext i
   simp [projGen3]
 
-/-- Exact orthogonal idempotent algebra for `projSing1` and `projGen3` over any `[Field F]`
-    with `(4 : F) ≠ 0`, landing in the 3D hyperplane $\{y_0 + y_1 + y_2 + y_3 = 0,\; y_4 = 0\}$. -/
-theorem projGen3_projSing1_idempotent_split {F : Type*} [Field F]
-    (h4 : (4 : F) ≠ 0) (x : Fin 5 → F) :
+/-- Exact orthogonal idempotent algebra for `projSing1` and `projGen3` over any commutative ring
+    in which `4` is a unit (over a field: `(4 : F) ≠ 0`), landing in the 3D hyperplane
+    $\{y_0 + y_1 + y_2 + y_3 = 0,\; y_4 = 0\}$. -/
+theorem projGen3_projSing1_idempotent_split {F : Type*} [CommRing F]
+    (h4 : IsUnit (4 : F)) (x : Fin 5 → F) :
     projSing1 (projSing1 x) = projSing1 x ∧
     projGen3 (projGen3 x) = projGen3 x ∧
     projSing1 (projGen3 x) = 0 ∧
@@ -270,33 +272,26 @@ theorem projGen3_projSing1_idempotent_split {F : Type*} [Field F]
     projGen3 x 4 = 0 ∧
     (inBringStd x →
       projGen3 x 0 + projGen3 x 1 + projGen3 x 2 + projGen3 x 3 = 0) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · ext i; by_cases hi : i = 4
-    · subst hi; dsimp [projSing1, singletVec4]; field_simp [h4]; try ring
-    · dsimp [projSing1, singletVec4]; rw [if_neg hi]; field_simp [h4]; try ring
-  · ext i; by_cases hi : i = 4
-    · subst hi; dsimp [projGen3, projSing1, singletVec4]; field_simp [h4]; try ring
-    · dsimp [projGen3, projSing1, singletVec4]; rw [if_neg hi]; field_simp [h4]; try ring
-  · ext i; by_cases hi : i = 4
-    · subst hi; change projSing1 (projGen3 x) 4 = 0
-      dsimp [projGen3, projSing1, singletVec4]; field_simp [h4]; try ring
-    · change projSing1 (projGen3 x) i = 0
-      dsimp [projGen3, projSing1, singletVec4]; rw [if_neg hi]; field_simp [h4]; try ring
-  · ext i; by_cases hi : i = 4
-    · subst hi; change projGen3 (projSing1 x) 4 = 0
-      dsimp [projGen3, projSing1, singletVec4]; field_simp [h4]; try ring
-    · change projGen3 (projSing1 x) i = 0
-      dsimp [projGen3, projSing1, singletVec4]; rw [if_neg hi]; field_simp [h4]; try ring
-  · dsimp [projGen3, projSing1, singletVec4]; field_simp [h4]; try ring
+  have e := Ring.mul_inverse_cancel _ h4
+  have hs4 : ∀ y : Fin 5 → F, projSing1 y 4 = y 4 := fun y => by
+    simp only [projSing1, singletVec4, ↓reduceIte]
+    linear_combination y 4 * e
+  have hg4 : projGen3 x 4 = 0 := by simp only [projGen3, hs4, sub_self]
+  have hss : projSing1 (projSing1 x) = projSing1 x := by
+    ext i; simp only [projSing1] at hs4 ⊢; rw [hs4]
+  have hsg : projSing1 (projGen3 x) = 0 := by
+    ext i; simp only [projSing1, hg4, zero_mul, neg_zero, Pi.zero_apply]
+  refine ⟨hss, ?_, hsg, ?_, hg4, ?_⟩
+  · ext i; show projGen3 x i - projSing1 (projGen3 x) i = projGen3 x i; rw [hsg]; simp
+  · ext i; simp only [projGen3, hss, sub_self, Pi.zero_apply]
   · intro hx
     unfold inBringStd at hx
     rw [Fin.sum_univ_five] at hx
-    dsimp [projGen3, projSing1, singletVec4]
-    field_simp [h4]
-    linear_combination 4 * hx
+    simp only [projGen3, projSing1, singletVec4, Fin.isValue, Fin.reduceEq, if_false]
+    linear_combination hx + x 4 * e
 
 /-- Both `projSing1` and `projGen3` commute with every $\sigma \in \mathrm{Stab}_{S_5}(4) \cong S_4$. -/
-theorem projGen3_equivariant_of_fix4 {F : Type*} [Field F]
+theorem projGen3_equivariant_of_fix4 {F : Type*} [CommRing F]
     {σ : Equiv.Perm (Fin 5)} (hσ : σ 4 = 4) (x : Fin 5 → F) :
     projSing1 (permAct σ x) = permAct σ (projSing1 x) ∧
     projGen3 (permAct σ x) = permAct σ (projGen3 x) := by
@@ -342,7 +337,7 @@ theorem genBasis_linear_independent {R : Type*} [CommRing R] (c : Fin 3 → R)
 
 /-- Every projected canonical differential $y = P_{\mathrm{gen},3}(x)$ ($x \in V_{\mathrm{std}}$)
     expands uniquely in the 3-element basis `genBasis`. -/
-theorem projGen3_eq_genBasis_comb {F : Type*} [Field F] (h4 : (4 : F) ≠ 0)
+theorem projGen3_eq_genBasis_comb {F : Type*} [CommRing F] (h4 : IsUnit (4 : F))
     {x : Fin 5 → F} (hx : inBringStd x) :
     projGen3 x =
       (projGen3 x 0) • (genBasis 0 : Fin 5 → F) +
@@ -365,13 +360,13 @@ theorem projGen3_eq_genBasis_comb {F : Type*} [Field F] (h4 : (4 : F) ≠ 0)
 def demVec3 {R : Type*} [CommRing R] (i : Fin 5) : R :=
   if i = 4 then 0 else if i = 3 then -3 else 1
 
-def projDem1 {F : Type*} [Field F] (y : Fin 5 → F) : Fin 5 → F :=
-  fun i => -(y 3 / 3) * demVec3 i
+noncomputable def projDem1 {F : Type*} [CommRing F] (y : Fin 5 → F) : Fin 5 → F :=
+  fun i => -(y 3 * Ring.inverse 3) * demVec3 i
 
-def projDoublet2 {F : Type*} [Field F] (y : Fin 5 → F) : Fin 5 → F :=
+noncomputable def projDoublet2 {F : Type*} [CommRing F] (y : Fin 5 → F) : Fin 5 → F :=
   fun i => y i - projDem1 y i
 
-theorem projDoublet2_projDem1_split {F : Type*} [Field F] (h3 : (3 : F) ≠ 0)
+theorem projDoublet2_projDem1_split {F : Type*} [CommRing F] (h3 : IsUnit (3 : F))
     (y : Fin 5 → F) (hy4 : y 4 = 0) (hysum : y 0 + y 1 + y 2 + y 3 = 0) :
     projDoublet2 y + projDem1 y = y ∧
     projDem1 (projDem1 y) = projDem1 y ∧
@@ -379,18 +374,20 @@ theorem projDoublet2_projDem1_split {F : Type*} [Field F] (h3 : (3 : F) ≠ 0)
     projDoublet2 y 0 + projDoublet2 y 1 + projDoublet2 y 2 = 0 ∧
     projDoublet2 y 3 = 0 ∧
     projDoublet2 y 4 = 0 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  have e := Ring.mul_inverse_cancel _ h3
+  have hd3 : ∀ z : Fin 5 → F, projDem1 z 3 = z 3 := fun z => by
+    simp only [projDem1, demVec3, Fin.isValue, Fin.reduceEq, if_false, if_true]
+    linear_combination z 3 * e
+  have hD3 : projDoublet2 y 3 = 0 := by simp only [projDoublet2, hd3, sub_self]
+  have hdd : projDem1 (projDem1 y) = projDem1 y := by
+    ext i; simp only [projDem1] at hd3 ⊢; rw [hd3]
+  have hdD : projDem1 (projDoublet2 y) = 0 := by
+    ext i; simp only [projDem1, hD3, zero_mul, neg_zero, Pi.zero_apply]
+  refine ⟨?_, hdd, ?_, ?_, hD3, ?_⟩
   · ext i; simp [projDoublet2]
-  · ext i; fin_cases i <;>
-      (dsimp [projDem1, demVec3]; field_simp [h3]; try ring)
-  · ext i; fin_cases i <;>
-      (dsimp [projDoublet2, projDem1, demVec3]; field_simp [h3]; try ring)
-  · dsimp [projDoublet2, projDem1, demVec3]
-    field_simp [h3]
-    linear_combination 3 * hysum
-  · dsimp [projDoublet2, projDem1, demVec3]
-    field_simp [h3]
-    try ring
+  · ext i; show projDoublet2 y i - projDem1 (projDoublet2 y) i = projDoublet2 y i; rw [hdD]; simp
+  · simp only [projDoublet2, projDem1, demVec3, Fin.isValue, Fin.reduceEq, if_false]
+    linear_combination hysum + y 3 * e
   · dsimp [projDoublet2, projDem1, demVec3]
     rw [hy4]
     ring
@@ -498,65 +495,112 @@ theorem democraticMat3_and_tbmIntMat_identities {R : Type*} [CommRing R] :
   · ext i j; fin_cases i <;> fin_cases j <;>
       simp [tbmIntMat, democraticMat3, Matrix.mul_apply, Matrix.diagonal, Fin.sum_univ_three] <;> ring
 
-/-- Normalized tribimaximal orthogonal matrix $U_{\mathrm{TBM}}(s_2, s_3)$ over any `[Field F]`
-    equipped with square roots $s_2^2 = 2$ and $s_3^2 = 3$. -/
-def tbmUnitary {F : Type*} [Field F] (s2 s3 : F) : Matrix (Fin 3) (Fin 3) F :=
-  (s2 * s3)⁻¹ • !![2, s2, 0; -1, s2, -s3; -1, s2, s3]
+/-- Normalized tribimaximal orthogonal matrix $U_{\mathrm{TBM}}(s_2, s_3)$ over any commutative
+    ring equipped with square roots $s_2^2 = 2$ and $s_3^2 = 3$; the normalisation
+    $(s_2 s_3)^{-1}$ is `Ring.inverse (s2 * s3)`. -/
+noncomputable def tbmUnitary {F : Type*} [CommRing F] (s2 s3 : F) : Matrix (Fin 3) (Fin 3) F :=
+  Ring.inverse (s2 * s3) • !![2, s2, 0; -1, s2, -s3; -1, s2, s3]
+
+/-- With `s2² = 2`, `s3² = 3` and `2, 3` units, `u = (s2 s3)⁻¹` satisfies `6 u² = 1`. -/
+theorem tbmUnitary_norm_sq {F : Type*} [CommRing F] (h2 : IsUnit (2 : F)) (h3 : IsUnit (3 : F))
+    {s2 s3 : F} (hs2 : s2 ^ 2 = 2) (hs3 : s3 ^ 2 = 3) :
+    Ring.inverse (s2 * s3) ^ 2 * 6 = 1 := by
+  have hu : IsUnit (s2 * s3) := by
+    have h6 : IsUnit ((s2 * s3) * (s2 * s3)) := by
+      rw [show (s2 * s3) * (s2 * s3) = s2 ^ 2 * s3 ^ 2 by ring, hs2, hs3]; exact h2.mul h3
+    exact isUnit_of_mul_isUnit_left h6
+  have e := Ring.mul_inverse_cancel _ hu
+  linear_combination (s2 * s3 * Ring.inverse (s2 * s3) + 1) * e -
+    Ring.inverse (s2 * s3) ^ 2 * s3 ^ 2 * hs2 - 2 * Ring.inverse (s2 * s3) ^ 2 * hs3
+
+theorem tbmUnitary_transpose_mul {F : Type*} [CommRing F] (h2 : IsUnit (2 : F))
+    (h3 : IsUnit (3 : F)) {s2 s3 : F} (hs2 : s2 ^ 2 = 2) (hs3 : s3 ^ 2 = 3) :
+    (tbmUnitary s2 s3)ᵀ * tbmUnitary s2 s3 = 1 := by
+  have h6 := tbmUnitary_norm_sq h2 h3 hs2 hs3
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [tbmUnitary, Matrix.mul_apply, Fin.sum_univ_three]
+  · linear_combination (1) * h6
+  · ring
+  · ring
+  · linear_combination (3*Ring.inverse (s2 * s3)^2) * hs2 + (1) * h6
+  · linear_combination (2*Ring.inverse (s2 * s3)^2) * hs3 + (1) * h6
+
+theorem tbmUnitary_mul_transpose {F : Type*} [CommRing F] (h2 : IsUnit (2 : F))
+    (h3 : IsUnit (3 : F)) {s2 s3 : F} (hs2 : s2 ^ 2 = 2) (hs3 : s3 ^ 2 = 3) :
+    tbmUnitary s2 s3 * (tbmUnitary s2 s3)ᵀ = 1 := by
+  have h6 := tbmUnitary_norm_sq h2 h3 hs2 hs3
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [tbmUnitary, Matrix.mul_apply, Fin.sum_univ_three]
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2 + (1) * h6
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2 + (Ring.inverse (s2 * s3)^2) * hs3
+      + (1) * h6
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2 + (-Ring.inverse (s2 * s3)^2) * hs3
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2 + (-Ring.inverse (s2 * s3)^2) * hs3
+  · linear_combination (Ring.inverse (s2 * s3)^2) * hs2 + (Ring.inverse (s2 * s3)^2) * hs3
+      + (1) * h6
 
 /-- Exact orthogonality $U_{\mathrm{TBM}}^T U_{\mathrm{TBM}} = I_3 = U_{\mathrm{TBM}} U_{\mathrm{TBM}}^T$
-    and parameter-free rational squared mixing weights $(\frac{1}{3}, \frac{1}{2}, 0)$. -/
-theorem tbmUnitary_orthogonal_and_weights {F : Type*} [Field F]
-    (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0) {s2 s3 : F}
+    and parameter-free rational squared mixing weights $(\frac{1}{3}, \frac{1}{2}, 0)$, over any
+    commutative ring in which `2` and `3` are units (`1/3 = Ring.inverse 3`, `1/2 = Ring.inverse 2`). -/
+theorem tbmUnitary_orthogonal_and_weights {F : Type*} [CommRing F]
+    (h2 : IsUnit (2 : F)) (h3 : IsUnit (3 : F)) {s2 s3 : F}
     (hs2 : s2 ^ 2 = 2) (hs3 : s3 ^ 2 = 3) :
     (tbmUnitary s2 s3)ᵀ * tbmUnitary s2 s3 = 1 ∧
     tbmUnitary s2 s3 * (tbmUnitary s2 s3)ᵀ = 1 ∧
-    (tbmUnitary s2 s3 0 1) ^ 2 = 1 / 3 ∧
-    (tbmUnitary s2 s3 1 2) ^ 2 = 1 / 2 ∧
+    (tbmUnitary s2 s3 0 1) ^ 2 = Ring.inverse 3 ∧
+    (tbmUnitary s2 s3 1 2) ^ 2 = Ring.inverse 2 ∧
     (tbmUnitary s2 s3 0 2) ^ 2 = 0 := by
-  have hs2nz : s2 ≠ 0 := fun h => h2 (by rw [← hs2, h]; ring)
-  have hs3nz : s3 ≠ 0 := fun h => h3 (by rw [← hs3, h]; ring)
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [tbmUnitary, Matrix.mul_apply, Fin.sum_univ_three] <;>
-      (try field_simp [hs2nz, hs3nz]) <;>
-      (try rw [hs2]) <;> (try rw [hs3]) <;> (try ring)
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [tbmUnitary, Matrix.mul_apply, Fin.sum_univ_three] <;>
-      (try field_simp [hs2nz, hs3nz]) <;>
-      (try rw [hs2]) <;> (try rw [hs3]) <;> (try ring)
-  · simp [tbmUnitary]; field_simp [hs2nz, hs3nz, h3]; rw [hs3]
-  · simp [tbmUnitary]; field_simp [hs2nz, hs3nz, h2]; rw [hs2]
+  have h6 := tbmUnitary_norm_sq h2 h3 hs2 hs3
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  refine ⟨tbmUnitary_transpose_mul h2 h3 hs2 hs3, tbmUnitary_mul_transpose h2 h3 hs2 hs3,
+    ?_, ?_, by simp [tbmUnitary]⟩
   · simp [tbmUnitary]
+    linear_combination Ring.inverse (s2 * s3) ^ 2 * hs2 + Ring.inverse (3 : F) * h6 -
+      2 * Ring.inverse (s2 * s3) ^ 2 * e3
+  · simp [tbmUnitary]
+    linear_combination Ring.inverse (s2 * s3) ^ 2 * hs3 + Ring.inverse (2 : F) * h6 -
+      3 * Ring.inverse (s2 * s3) ^ 2 * e2
 
-/-- Hecke skein defect $h = q - q^{-1}$ and symmetric quantum integer $[3]_q = q^2 + 1 + q^{-2}$. -/
-def heckeDefect {F : Type*} [Field F] (q : F) : F := QStep.stepTwo q q⁻¹
-def qTwoSym {F : Type*} [Field F] (q : F) : F := q + q⁻¹
-def qThreeSym {F : Type*} [Field F] (q : F) : F := q ^ 2 + 1 + (q ^ 2)⁻¹
+/-- Hecke skein defect $h = q - q^{-1}$ and symmetric quantum integer $[3]_q = q^2 + 1 + q^{-2}$,
+    over a commutative ring with `q⁻¹ = Ring.inverse q`. -/
+noncomputable def heckeDefect {F : Type*} [CommRing F] (q : F) : F :=
+  QStep.stepTwo q (Ring.inverse q)
+noncomputable def qTwoSym {F : Type*} [CommRing F] (q : F) : F := q + Ring.inverse q
+noncomputable def qThreeSym {F : Type*} [CommRing F] (q : F) : F :=
+  q ^ 2 + 1 + Ring.inverse (q ^ 2)
 
-theorem qThreeSym_eq_heckeDefect_sq_add_three {F : Type*} [Field F] {q : F} (hq : q ≠ 0) :
+theorem qThreeSym_eq_heckeDefect_sq_add_three {F : Type*} [CommRing F] {q : F} (hq : IsUnit q) :
     qThreeSym q = (heckeDefect q) ^ 2 + 3 ∧ (qTwoSym q) ^ 2 = qThreeSym q + 1 := by
-  refine ⟨?_, ?_⟩ <;>
-    (dsimp [qThreeSym, heckeDefect, qTwoSym]; field_simp [hq]; ring)
+  have e := Ring.mul_inverse_cancel _ hq
+  simp only [qThreeSym, heckeDefect, qTwoSym, QStep.stepTwo, ← Ring.inverse_pow]
+  constructor
+  · linear_combination 2 * e
+  · linear_combination 2 * e
 
 /-- Hoefsmit orthogonal $(2,1)$ doublet generators $T_1, T_2 \in M_2(F)$ of $H_3(q)$ and
-    the $T_1 \leftrightarrow T_2$ crossing rotation $R_H$. -/
-def hoefsmitT1 {F : Type*} [Field F] (q : F) : Matrix (Fin 2) (Fin 2) F :=
+    the $T_1 \leftrightarrow T_2$ crossing rotation $R_H$ (inverses as `Ring.inverse`). -/
+noncomputable def hoefsmitT1 {F : Type*} [CommRing F] (q : F) : Matrix (Fin 2) (Fin 2) F :=
   Matrix.of fun i j =>
     match i.val, j.val with
     | 0, 0 => q
-    | 1, 1 => -q⁻¹
+    | 1, 1 => -Ring.inverse q
     | _, _ => 0
 
-def hoefsmitM2 {F : Type*} [Field F] (q s3q : F) : Matrix (Fin 2) (Fin 2) F :=
+noncomputable def hoefsmitM2 {F : Type*} [CommRing F] (q s3q : F) : Matrix (Fin 2) (Fin 2) F :=
   Matrix.of fun i j =>
     match i.val, j.val with
-    | 0, 0 => -(q ^ 2)⁻¹
+    | 0, 0 => -Ring.inverse (q ^ 2)
     | 0, 1 => s3q
     | 1, 0 => s3q
     | _, _ => q ^ 2
 
-def hoefsmitT2 {F : Type*} [Field F] (q s3q : F) : Matrix (Fin 2) (Fin 2) F :=
-  (qTwoSym q)⁻¹ • hoefsmitM2 q s3q
+noncomputable def hoefsmitT2 {F : Type*} [CommRing F] (q s3q : F) : Matrix (Fin 2) (Fin 2) F :=
+  Ring.inverse (qTwoSym q) • hoefsmitM2 q s3q
 
 def hoefsmitRotCore {F : Type*} [CommRing F] (s3q : F) : Matrix (Fin 2) (Fin 2) F :=
   Matrix.of fun i j =>
@@ -566,57 +610,90 @@ def hoefsmitRotCore {F : Type*} [CommRing F] (s3q : F) : Matrix (Fin 2) (Fin 2) 
     | 1, 0 => s3q
     | _, _ => 1
 
-def hoefsmitRot {F : Type*} [Field F] (q s3q : F) : Matrix (Fin 2) (Fin 2) F :=
-  (qTwoSym q)⁻¹ • hoefsmitRotCore s3q
+noncomputable def hoefsmitRot {F : Type*} [CommRing F] (q s3q : F) : Matrix (Fin 2) (Fin 2) F :=
+  Ring.inverse (qTwoSym q) • hoefsmitRotCore s3q
+
+theorem hoefsmit_braid_core {F : Type*} [CommRing F] {q s3q : F}
+    (hq : IsUnit q) (hs3 : s3q ^ 2 = qThreeSym q) :
+    qTwoSym q • (hoefsmitT1 q * hoefsmitM2 q s3q * hoefsmitT1 q) =
+      hoefsmitM2 q s3q * hoefsmitT1 q * hoefsmitM2 q s3q := by
+  have e := Ring.mul_inverse_cancel _ hq
+  simp only [qThreeSym, ← Ring.inverse_pow] at hs3
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [hoefsmitT1, hoefsmitM2, qTwoSym, Matrix.mul_apply, Fin.sum_univ_two, ← Ring.inverse_pow]
+  · linear_combination (Ring.inverse q*(q^4*Ring.inverse q^2
+      + q^3*Ring.inverse q - q^2*s3q^2*Ring.inverse q^2 + q^2*Ring.inverse q^4
+      + q^2*Ring.inverse q^2 - q*s3q^2*Ring.inverse q + q*Ring.inverse q^3 - s3q^2)) * e
+      + (q^3*Ring.inverse q^4) * hs3
+  · ring
+  · ring
+  · linear_combination (-q*(q^4*Ring.inverse q^2
+      + q^3*Ring.inverse q - q^2*s3q^2*Ring.inverse q^2 + q^2*Ring.inverse q^4
+      + q^2*Ring.inverse q^2 - q*s3q^2*Ring.inverse q + q*Ring.inverse q^3 - s3q^2)) * e
+      + (-q^4*Ring.inverse q^3) * hs3
+
+theorem hoefsmit_intertwine_core {F : Type*} [CommRing F] {q s3q : F}
+    (hq : IsUnit q) (hs3 : s3q ^ 2 = qThreeSym q) :
+    hoefsmitRotCore s3q * hoefsmitT1 q * (hoefsmitRotCore s3q)ᵀ =
+      qTwoSym q • hoefsmitM2 q s3q := by
+  have e := Ring.mul_inverse_cancel _ hq
+  simp only [qThreeSym, ← Ring.inverse_pow] at hs3
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [hoefsmitRotCore, hoefsmitT1, hoefsmitM2, qTwoSym, Matrix.mul_apply, Fin.sum_univ_two,
+      ← Ring.inverse_pow]
+  · linear_combination (-q^3*Ring.inverse q^2 - q^2*Ring.inverse q
+      + q*s3q^2*Ring.inverse q^2 - q*Ring.inverse q^4 - q*Ring.inverse q^2 - q
+      + s3q^2*Ring.inverse q - Ring.inverse q^3) * e + (-q^2*Ring.inverse q^3) * hs3
+  · ring
+  · ring
+  · linear_combination (q^3 - q*s3q^2 + q*Ring.inverse q^2 + Ring.inverse q) * e
+      + (q^2*Ring.inverse q) * hs3
+
+theorem hoefsmitT1_quadratic {F : Type*} [CommRing F] {q : F} (hq : IsUnit q) :
+    hoefsmitT1 q * hoefsmitT1 q = heckeDefect q • hoefsmitT1 q + 1 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [hoefsmitT1, heckeDefect, QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * e
+  · linear_combination (1) * e
 
 /-- Exact $H_3(q)$ quadratic laws, $B_3$ braid relation $T_1 T_2 T_1 = T_2 T_1 T_2$, and
-    orthogonal intertwining $T_2 = R_H T_1 R_H^T$ with squared angle $\cos^2\theta_H = 1/[2]_q^2$. -/
-theorem hoefsmitH3_braid_and_crossing_angle {F : Type*} [Field F] {q s3q : F}
-    (hq : q ≠ 0) (hq2 : qTwoSym q ≠ 0) (hs3 : s3q ^ 2 = qThreeSym q) :
+    orthogonal intertwining $T_2 = R_H T_1 R_H^T$ with squared angle $\cos^2\theta_H = 1/[2]_q^2$,
+    over a commutative ring in which `q` and `[2]_q` are units (over a field: nonzero). -/
+theorem hoefsmitH3_braid_and_crossing_angle {F : Type*} [CommRing F] {q s3q : F}
+    (hq : IsUnit q) (hq2 : IsUnit (qTwoSym q)) (hs3 : s3q ^ 2 = qThreeSym q) :
     (hoefsmitRot q s3q)ᵀ * hoefsmitRot q s3q = 1 ∧
     hoefsmitT1 q * hoefsmitT1 q = heckeDefect q • hoefsmitT1 q + 1 ∧
     hoefsmitT1 q * hoefsmitT2 q s3q * hoefsmitT1 q =
       hoefsmitT2 q s3q * hoefsmitT1 q * hoefsmitT2 q s3q ∧
     hoefsmitRot q s3q * hoefsmitT1 q * (hoefsmitRot q s3q)ᵀ = hoefsmitT2 q s3q ∧
-    (hoefsmitRot q s3q 0 0) ^ 2 = 1 / (qTwoSym q) ^ 2 ∧
-    (hoefsmitRot q s3q 1 0) ^ 2 = qThreeSym q / (qTwoSym q) ^ 2 := by
+    (hoefsmitRot q s3q 0 0) ^ 2 = Ring.inverse ((qTwoSym q) ^ 2) ∧
+    (hoefsmitRot q s3q 1 0) ^ 2 = qThreeSym q * Ring.inverse ((qTwoSym q) ^ 2) := by
+  have et := Ring.mul_inverse_cancel _ hq2
   have hrel : (qTwoSym q) ^ 2 = s3q ^ 2 + 1 := by
     rw [hs3, (qThreeSym_eq_heckeDefect_sq_add_three hq).2]
   have hcore_orth : (hoefsmitRotCore s3q)ᵀ * hoefsmitRotCore s3q = (qTwoSym q) ^ 2 • 1 := by
     ext i j; fin_cases i <;> fin_cases j <;>
       (simp [hoefsmitRotCore, Matrix.mul_apply, Fin.sum_univ_two]; try rw [hrel]; ring)
-  have hbraid_core :
-      qTwoSym q • (hoefsmitT1 q * hoefsmitM2 q s3q * hoefsmitT1 q) =
-        hoefsmitM2 q s3q * hoefsmitT1 q * hoefsmitM2 q s3q := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [hoefsmitT1, hoefsmitM2, qTwoSym, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      (try field_simp [hq]) <;> (try rw [hs3]) <;> (try dsimp [qThreeSym]) <;>
-      (try field_simp [hq]) <;> (try ring)
-  have hintertwine_core :
-      hoefsmitRotCore s3q * hoefsmitT1 q * (hoefsmitRotCore s3q)ᵀ =
-        qTwoSym q • hoefsmitM2 q s3q := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [hoefsmitRotCore, hoefsmitT1, hoefsmitM2, qTwoSym, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      (try field_simp [hq]) <;> (try rw [hs3]) <;> (try dsimp [qThreeSym]) <;>
-      (try field_simp [hq]) <;> (try ring)
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, hoefsmitT1_quadratic hq, ?_, ?_, ?_, ?_⟩
   · unfold hoefsmitRot
     rw [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hcore_orth, smul_smul]
-    have hinv : (qTwoSym q)⁻¹ * (qTwoSym q)⁻¹ * (qTwoSym q) ^ 2 = 1 := by field_simp [hq2]
+    have hinv : Ring.inverse (qTwoSym q) * Ring.inverse (qTwoSym q) * (qTwoSym q) ^ 2 = 1 := by
+      linear_combination (qTwoSym q * Ring.inverse (qTwoSym q) + 1) * et
     rw [hinv, one_smul]
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [hoefsmitT1, heckeDefect, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      (try field_simp [hq]) <;> (try ring)
   · unfold hoefsmitT2
     rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul,
-      smul_smul, ← hbraid_core, smul_smul]
-    congr 1; field_simp [hq2]
+      smul_smul, ← hoefsmit_braid_core hq hs3, smul_smul]
+    congr 1
+    linear_combination -Ring.inverse (qTwoSym q) * et
   · unfold hoefsmitRot hoefsmitT2
     rw [Matrix.transpose_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
-      hintertwine_core, smul_smul]
-    congr 1; field_simp [hq2]
-  · simp [hoefsmitRot, hoefsmitRotCore]
-  · simp [hoefsmitRot, hoefsmitRotCore]; field_simp [hq2]; rw [hs3]
+      hoefsmit_intertwine_core hq hs3, smul_smul]
+    congr 1
+    linear_combination Ring.inverse (qTwoSym q) * et
+  · simp [hoefsmitRot, hoefsmitRotCore, ← Ring.inverse_pow]
+  · simp [hoefsmitRot, hoefsmitRotCore, ← Ring.inverse_pow]
+    rw [mul_pow, hs3]; ring
 
 /-- $2 \times 2$ light-generation Yukawa perturbation block $\begin{pmatrix} 0 & \beta \\ \beta & \alpha \end{pmatrix}$
     and planar orthogonal rotation $R_2(c, s)$. -/
@@ -648,7 +725,7 @@ theorem cabibboBlock_sin2theta_sq {R : Type*} [CommRing R] {α β c s : R}
       _ = 4 * β ^ 2 := by rw [hunit]; ring
 
 /-- Specialisation to the Hecke skein defect $\beta = q - q^{-1}$ against the $[3]_q$ heavy scale. -/
-theorem cabibbo_hecke_qThree_relation {F : Type*} [Field F] {q c s : F}
+theorem cabibbo_hecke_qThree_relation {F : Type*} [CommRing F] {q c s : F}
     (hunit : c ^ 2 + s ^ 2 = 1)
     (hdiag : (c ^ 2 - s ^ 2) * heckeDefect q = c * s * qThreeSym q) :
     ((qThreeSym q) ^ 2 + 4 * (heckeDefect q) ^ 2) * (2 * c * s) ^ 2 =

@@ -1,0 +1,318 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition",
+    "path": "folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:12:59.761Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "Clean expository block; no denial-of-opposite constructions."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:12:59.801Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "None."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:12:59.842Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "No spaced-dash constructions."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:12:59.885Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "No reflex triples; lists are the octet table."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:12:59.927Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "Closes on the conditional N=3 dependency, factual."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:12:59.969Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "'As noted in ...' is a cross-reference, standard."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:13:00.012Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "No block-final restatement."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:13:00.053Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "None."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:13:00.096Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "'the chapter's central open problem' is a consistent chapter-wide designation."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "6d442c1ed9e5",
+          "ts": "49500f0f2ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:13:00.137Z",
+        "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
+        "evidence": "Weight table arithmetic fully re-verified: all 8 (lambda1,lambda2)->(I3,Y) rows correct under I3=(l1-l2)/2, Y=(l1+l2)/3; eta/eta' normalisations standard."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b5fbb833e9ac",
+          "ts": "3c7cfd0cd002",
+          "lean": "f0bb974637f3",
+          "lean_statement": "f898e38a0798"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:13.026Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] Lean proves 9 = 8 + 1 (dimension arithmetic), not the decomposition 3 ⊗ 3̄ ≅ 8 ⊕ 1. Weight table: I checked all 8 rows against λ = (n_u−n_s, n_d−n_s) and the I₃, Y formulas ✓. \"QOU realization\" error: 3 and 3̄ are SU(3) modules. H₃(q) has Specht modules of dims 1, 2, 1, no 3-dim irreducible, and no tensor product of modules (it is not a Hopf algebra), so \"Clebsch–Gordan of H₃(q) on fundamental ⊗ conjugate Specht modules\" is not meaningful. The N = 3 conditional is stated honestly."
+      },
+      {
+        "field_hash": {
+          "md": "4e34acd5244b",
+          "ts": "fd11118f8aee",
+          "lean": "f0bb974637f3",
+          "lean_statement": "f898e38a0798"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:59:42.327Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: sentences about what Lean does not prove were reworded into plain scope statements; the Lean still proves only 9 = 8 + 1. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean proves 9 = 8 + 1 (dimension arithmetic), not the decomposition 3 ⊗ 3̄ ≅ 8 ⊕ 1. Weight table: I checked all 8 rows against λ = (n_u−n_s, n_d−n_s) and the I₃, Y formulas ✓. \"QOU realization\" error: 3 and 3̄ are SU(3) modules. H₃(q) has Specht modules of dims 1, 2, 1, no 3-dim irreducible, and no tensor product of modules (it is not a Hopf algebra), so \"Clebsch–Gordan of H₃(q) on fundamental ⊗ conjugate Specht modules\" is not meaningful. The N = 3 conditional is stated honestly."
+      },
+      {
+        "field_hash": {
+          "md": "4de5ed72bc99",
+          "ts": "6d41ca69579a",
+          "lean": "e0ea8aa362c3",
+          "lean_statement": "d1a90b8f3980"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:42.790Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] Headline (.md:1-3): '3 ⊗ 3̄ = 8 ⊕ 1, yielding the meson octet and the flavor singlet', with an (I_3,Y) weight table. meson_octet_splitting proves the abstract idempotent algebra in any k-linear category (p, 1-p complementary idempotents, c ≫ p = c, c ≫ (1-p) = 0, (1-p) ≫ e = 0), that q^2 + 1 + q^{-2} ≠ 0 over ℝ, and 'fundAntifundDim 3 = adjointDim 3 + 1' where 'def adjointDim (N) := N * N - 1' (:31) — the 8 is defined, not computed. The proof's load-bearing step 'dim ker e = 9 - 1 = 8' (meson-octet-decomposition-proof.md:21) is not formalised (no finrank of ker e / traceless matrices), nor the weight table; the .md body does concede irreducibility and U_q(sl_3) are not proved, but the italic headline is not scoped. The declaration lives only in the block-sibling .lean (not under lean/QOU); it imports TraceSplitting/MesonOctetTracelessSplit, which are sorry-free. Stale-verdict note: the .md now carries the 'idempotent algebra holds in any k-linear category' paragraph matching the Lean, so the gap is only the dimension-8 and weights.",
+        "notes": "Proposed fix: Scope the headline to 'V ⊗ V* splits canonically as im c ⊕ ker e, of dimensions 1 and 8; irreducibility of ker e is not claimed'. Replace the definitional adjointDim with a proved finrank: e.g. finrank of ker (Matrix.trace : Matrix (Fin 3) (Fin 3) K → K) = 8 (trace is surjective, rank-nullity), and cite it in the proof."
+      },
+      {
+        "field_hash": {
+          "md": "7b21abb7efc5",
+          "ts": "d01ad8aca403",
+          "lean": "e0ea8aa362c3",
+          "lean_statement": "d1a90b8f3980"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:03:08.104Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. The headline (.md:1-8) is now scoped: im c ⊕ ker e, irreducibility cited (fulton-harris1991). The Scope (.md:10-14) names what is proved: the idempotent algebra in any k-linear category, [3]_q ≠ 0 for real q, and the count 9 = 8 + 1, which is a defined N*N - 1 and is described as a count. It also marks dim ker e = 8 and the weight table as narrative. meson_octet_splitting (:62-74) gives proj and coproj idempotent and complementary, c ≫ proj = c, c ≫ coproj = 0 and coproj ≫ e = 0; e∘p = e follows from these. The weight table checks in quark-count coordinates: u s̄ = (2,1) -> (1/2, 1), s d̄ = (-"
+      },
+      {
+        "field_hash": {
+          "md": "2c1194d233bf",
+          "ts": "d01ad8aca403",
+          "lean": "e0ea8aa362c3",
+          "lean_statement": "d1a90b8f3980"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:33:23.127Z",
+        "reviewed_sha": "f15f660ded7fd5d814343ebf69925f2782300a07",
+        "notes": "Re-review after SM-0 cut (#13372): 'the meson octet' -> 'the octet' with 8 = (dim V)^2 - 1 at dim V = 3; the naming moved to rem:meson-octet-naming. Scoped statement (im c + ker e, irreducibility cited) and meson_octet_splitting unchanged; agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "605ab129b3ab",
+          "ts": "d01ad8aca403",
+          "lean": "e0ea8aa362c3",
+          "lean_statement": "d1a90b8f3980"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14284",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:04:05.024Z",
+        "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
+        "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "d387a85ad335",
+          "ts": "12b692aacfc7",
+          "lean": "e0ea8aa362c3",
+          "lean_statement": "d1a90b8f3980"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14398",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:55.596Z",
+        "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
+        "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:8 'cited; its Lean statement is pending' became 'a cited input'; .md:10,14 'machine-checked part' became 'part proved in full generality', and 'not formalised' became 'follow from the narrative argument of the proof'. The Scope note still separates the idempotent algebra, [3]_q != 0 and 9 = 8 + 1 (meson-octet-decomposition.lean:62 meson_octet_splitting) from dim ker e = 8 and the weight table, and irreducibility is still cited (fulton-harris1991). The agreement holds."
+      }
+    ]
+  }
+}

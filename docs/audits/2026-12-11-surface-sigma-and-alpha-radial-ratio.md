@@ -145,3 +145,55 @@ the protons soften the neutron shell closure (proton–neutron mixing across the
 gap). This agrees with the qualitative account of Qi et al. (arXiv 1004.4523): closed
 shells lack pairing collectivity. A derivation needs a mixing amplitude across the
 gap, which the model does not yet supply; it is not fitted here.
+
+## 8. Structural note: the trend is a non-separability witness
+
+Any preformation law of product form S(Z, N) = f_p(Z) · f_n(N) (quasi-spin W_p·W_n,
+like-particle BCS 4P_p·4P_n, Mayer–Jensen) gives an N = 128 / N = 126 ratio
+f_n(128)/f_n(126) that does not depend on Z. The measured ratio falls by 0.235 dex
+from Po to Th, and the barrier radius cannot be the whole story (the trend survives
+every corpus radius, §6). So, at the barrier model used here, no product-form law can
+fit all four elements: the Z trend measures a proton–neutron term that does not
+factorise.
+
+The corpus BCS probe (`computations/nuclear/bcs_alpha_preformation_probe.py`) gives
+every N = 126 emitter the same S = 1/20, with no proton factor. §7 shows the N = 126 row
+needs at least the proton pair count W_p plus a growing extra term, so that branch is
+where a pn mixing amplitude would enter. It is recorded as a gap for that probe's
+owner, not changed here.
+
+## 9. Absolute κ from the exact oscillator four-body overlap: negative, −7.0 dex
+
+Preregistered in `computations/probes/alpha_formation_amplitude/PREREGISTRATION.md`
+(commits 88b67605966, amended 358013f6a82 before any run); probe
+`alpha_formation_amplitude_probe.py`, witness `alpha-formation-amplitude.witness.json`.
+All overlaps are exact (sympy Gaussian integrals and 9j symbols):
+
+| factor | exact value | squared |
+|---|---|---|
+| jj→LS, π(1h9/2)²₀ | √55/11 | 5/11 |
+| jj→LS, ν(2g9/2)²₀ | √5/3 | 5/9 |
+| pp pair onto relative 0s (cm 5s) | √7/42 | 1/252 |
+| nn pair onto relative 0s (cm 6s) | √3003/308 | 3003/94864 |
+| pair cms onto relative 0s (α cm 11s) | √104006/2048 | 0.0248 |
+| spectroscopic amplitude c | 5√4056234/11354112 | 2414425/3069425221632 ≈ 7.87e-7 |
+
+The code was checked three ways. F0: (0s)⁴ gives 1. F1: each projection leaves
+exactly one cm state. A spot check of (0p)²₀ and (0s)(1s) against the orthogonal
+2-quantum bracket matrix also passed.
+
+With ħω = 7.30 MeV, b = 2.385 fm and b_rel = 1.204 fm, and at the touching radius
+8.805 fm, the Wigner-unit reduced width is S_th = 4.5e-8. The ²¹²Po requirement is
+S_req = 0.447. That gives **d = −6.99 dex**, or −5.75 dex for |c|² alone.
+
+**F2 failed** (the literature band is −2 to −1) and **F3 failed** (κ is not derived).
+
+The single configuration with an α of oscillator size falls about seven orders short.
+Three known causes are visible in the numbers:
+1. The four 1/252-type pair projections. The α is far smaller than b, so a few
+   valence orbits cannot build it.
+2. The oscillator tail at 8.8 fm. b_rel = 1.2 fm, so the 11s state peaks near 5.8 fm.
+3. Configuration mixing is missing.
+
+The literature closes the gap with large bases plus an explicit cluster component.
+In this model that is the same missing ingredient as the proton–neutron term in §7–8.

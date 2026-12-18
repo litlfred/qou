@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:annulus-index-generation-count",
+export default identification({
+  label: "ident:annulus-index-generation-count",
   title: "Candidate identification: a charged-lepton generation is an orientation-annulus index class",
   tags: ["generation", "leptons", "annulus", "conjectural-framing", "three-generations"],
   uses: [

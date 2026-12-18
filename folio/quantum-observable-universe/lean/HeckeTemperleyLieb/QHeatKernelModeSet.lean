@@ -47,11 +47,14 @@ namespace QOU.SchurWeyl.HeatKernelRate
 
 open QOU.SchurWeyl
 
-variable {K : Type*} [Field K]
+open QOU.SchurWeyl.GenericParameter (rzpow)
 
-/-- The per-mode bracket on a Young diagram, `g_μ(q) = Σ_{c∈μ} (q^c − q^{−c})²`. -/
+variable {K : Type*} [CommRing K]
+
+/-- The per-mode bracket on a Young diagram, `g_μ(q) = Σ_{c∈μ} (q^c − q^{−c})²` (integer powers
+through `Ring.inverse`, `rzpow`). -/
 noncomputable def diagramBracketSqSum (μ : YoungDiagram) (q : K) : K :=
-  ∑ c ∈ μ.cells, (q ^ (cellContent c) - q ^ (-(cellContent c))) ^ 2
+  ∑ c ∈ μ.cells, (rzpow q (cellContent c) - rzpow q (-(cellContent c))) ^ 2
 
 theorem cellBracketSqSum_eq_diagram {N : ℕ} (lam : Partition N) (q : K) :
     cellBracketSqSum lam q = diagramBracketSqSum (shape lam) q := rfl
@@ -67,7 +70,7 @@ theorem diagramBracketSqSum_transpose (μ : YoungDiagram) (q : K) :
   rw [show μ.transpose.cells = μ.cells.map (Equiv.prodComm ℕ ℕ).toEmbedding from rfl,
     Finset.sum_map]
   refine Finset.sum_congr rfl (fun c _ => ?_)
-  show (q ^ cellContent c.swap - q ^ (-cellContent c.swap)) ^ 2 = _
+  show (rzpow q (cellContent c.swap) - rzpow q (-cellContent c.swap)) ^ 2 = _
   rw [cellContent_swap, neg_neg]
   ring
 

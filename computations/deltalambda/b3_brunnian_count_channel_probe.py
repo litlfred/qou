@@ -105,7 +105,7 @@ sys.path[:0] = [str(_COMP), str(_COMP / "substrate")]
 
 from mpmath import mp, mpf, nstr  # noqa: E402
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV_REGISTRY  # noqa: E402

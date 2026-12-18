@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-faddeev-kashaev-pentagon-quantum-plane",
     "papers/quantum-observable-universe/blocks/lem-vhat-pair-commutation-trace",
     "papers/quantum-observable-universe/blocks/prop-jet-tower-convergence",
-    "papers/quantum-observable-universe/blocks/conj-descended-level-zero"
+    "papers/quantum-observable-universe/blocks/prop-descended-level-zero"
   ],
   "cites": [
     "references/kassel1995",
@@ -33,7 +33,7 @@
     "jet-tower",
     "brane-tower"
   ],
-  "leanRef": "qou:QOU.QuantumBloch.pentagon_uv_commutation_inter_level",
+  "leanRef": "qou:QOU.QuantumBloch.PentagonInterLevelDescent.pentagon_uv_commutation_inter_level",
   "text": "pentagon-uv-commutation.md",
   "provenance": "authored"
 }

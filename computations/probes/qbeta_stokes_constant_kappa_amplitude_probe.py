@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import json
 import os
 import subprocess
 
@@ -67,8 +68,21 @@ KAPPA_COEF = {
     7: mp.mpf(32729683) / 26572050 * mp.sqrt(3),
 }
 GGM_INTEGER_STOKES = mp.mpf(3)            # #3872, GGM-proved
-LANDED_U0_AMPLITUDE = mp.mpf("2.75298149023")   # aomega-residue witness u=0
-LANDED_DEFORMED_IM = mp.mpf("0.0156406676018")  # deformed-pole Im at u_sub
+_AOMEGA_RES_W = json.loads(
+    open(
+        os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "qbeta-g3-aomega-residue-first-number.witness.json",
+        ),
+        encoding="utf-8",
+    ).read()
+)
+_DEFORMED_POLE_STR = str(_AOMEGA_RES_W["data"]["deformed"]["pade_rows"][1]["pole"])
+_DEFORMED_IM_STR = (
+    _DEFORMED_POLE_STR.strip().lstrip("(").rstrip(")").rstrip("j").split(" + ", 1)[1].strip()
+)
+LANDED_U0_AMPLITUDE = mp.mpf(str(_AOMEGA_RES_W["data"]["u0_control"]["amp_median"]))
+LANDED_DEFORMED_IM = mp.mpf(_DEFORMED_IM_STR)
 
 
 def _repo_root():

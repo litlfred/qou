@@ -43,6 +43,13 @@ symbolic identity or a numeric check of a displayed bound.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import os
@@ -282,7 +289,6 @@ def main() -> None:
                         "class is exact algebra on moment ratios, dissolving the "
                         "perturbation lemma"),
         "auditOnly": "docs/audits/2026-08-01-ksel2id-tropical-transport.md",
-        "allPassed": True,
         "precisionMetadata": {"compute_dps": mp.dps, "symbolic": "sympy exact"},
         "data": results,
     }
@@ -300,7 +306,7 @@ def main() -> None:
     # silent Q0_ANCHOR_MISSING (bean qou-1c4y). Resolving is the default.
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None)
-    WITNESS.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(WITNESS, witness, indent=2, ensure_ascii=True)
     print(f"\n✓ Witness: {WITNESS.name}  (3 assertion blocks, all passed)")
     print("witness saved; all assertions passed.")
 

@@ -112,17 +112,14 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     M_E_MEV  # noqa: E402,
 )
-from q_parameter import Q as Q0  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 from witness_base import WitnessBuilder  # noqa: E402
-
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 50)
 
 HERE = pathlib.Path(__file__).resolve().parent
 BRANCH = HERE.parent / "sublemma-2-1-deuteron-branching.witness.json"
@@ -208,9 +205,9 @@ def main() -> int:
     for name, p, _derived in WEIGHTS:
         norm_ok += (abs(mp.fsum(p.values()) - 1) < mp.mpf("1e-14"))
         S = s_vn(p)
-        rows[name] = {"S_vN": mp.nstr(S, 24),
-                      "E0_S_vN_MeV": mp.nstr(E0 * S, 24),
-                      "ratio_to_B_AME": mp.nstr(E0 * S / B, 24)}
+        rows[name] = {"S_vN": fmt(S),
+                      "E0_S_vN_MeV": fmt(E0 * S),
+                      "ratio_to_B_AME": fmt(E0 * S / B)}
 
     verts = {s: s_vn({s: mp.mpf(1)}) for s in SUPPORT}
     ratios = [mp.mpf(r["ratio_to_B_AME"]) for r in rows.values()]
@@ -314,15 +311,15 @@ def main() -> int:
         expected="0.02535", tolerance="1e-4", unit="relative",
         source="|1.9493 - 2|/2 -- recorded as NOT agreement, not pursued")
 
-    wb.add_data("E0_MeV", mp.nstr(E0, 30))
+    wb.add_data("E0_MeV", fmt(E0))
     wb.add_data("q0_pin", "proton")
-    wb.add_data("B_AME_2H_MeV", str(B))
-    wb.add_data("required_S_vN", mp.nstr(need, 30))
+    wb.add_data("B_AME_2H_MeV", fmt_datum(B, 8))
+    wb.add_data("required_S_vN", fmt(need))
     wb.add_data("weightings", rows)
-    wb.add_data("vertex_S_vN", {s: mp.nstr(verts[s], 24) for s in SUPPORT})
+    wb.add_data("vertex_S_vN", {s: fmt(verts[s]) for s in SUPPORT})
     wb.add_data("weight_fraction_onto_trivial_block_for_ame",
-                mp.nstr(lo, 24))
-    wb.add_data("concentration_factor", mp.nstr(concentration, 24))
+                fmt(lo))
+    wb.add_data("concentration_factor", fmt(concentration))
     wb.add_caveat(
         "Scope (a). No weighting is selected, endorsed, or tuned; all four are "
         "computed once and reported. The two controls (classical Plancherel, "

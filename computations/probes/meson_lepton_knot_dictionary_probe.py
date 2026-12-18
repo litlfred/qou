@@ -26,11 +26,12 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from codata_constants import M_K_PM_MEV_VALIDATION, M_MU_MEV_VALIDATION, M_N_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 del _sys, _Path, _bridge
 
 import json, time
-from q_parameter import Q_50_DIGIT_STR
+from q_parameter import Q_MP
 from pathlib import Path
 from mpmath import mp, mpf, fabs
 
@@ -48,12 +49,8 @@ from codata_constants import (  # noqa: E402
     M_N_MEV_VALIDATION,
 )
 
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
-
 # ---------- substrate ----------
-q0 = mpf(Q_50_DIGIT_STR)
+q0 = Q_MP
 h_q = q0 - 1/q0
 m_e_MeV = M_E_MEV  # CODATA 2022 (canonical registry)
 
@@ -112,17 +109,16 @@ def torus_knot_properties(n, q):
     """Properties of T(2,n) at parameter q."""
     a, b = sigma_power_nf_h2(n, q)
     tr = markov_trace_h2(n, q)
-    h = q - 1/q
-    net = float(a + b)  # sum of NF coefficients
+    net = a + b  # sum of NF coefficients
     return {
         'braid_word': f'sigma_1^{n}',
         'hecke_level': 2,
         'crossings': n,
-        'nf_a': float(a),
-        'nf_b': float(b),
-        'net': net,
-        'tr_M': float(tr),
-        'abs_tr_M': float(fabs(tr)),
+        'nf_a': fmt(a),
+        'nf_b': fmt(b),
+        'net': fmt(net),
+        'tr_M': fmt(tr),
+        'abs_tr_M': fmt(fabs(tr)),
     }
 
 # ---------- Meson word (Hopf class) ----------
@@ -136,10 +132,10 @@ def meson_nf_h3(q):
     """
     h = q - 1/q
     nf = {
-        '1': float(1),
-        'sigma_0': float(h),
+        '1': "1",
+        'sigma_0': fmt(h),
     }
-    net = sum(nf.values())
+    net = mpf(1) + h
     return nf, net
 
 # ---------- Compute ----------
@@ -163,7 +159,7 @@ for n in [1, 2, 3, 4, 5, 6, 7, 8, 9]:
     elif n == 8: particles = "Higgs boson"
     elif n == 9: particles = "(unmapped)"
     knot = f"T(2,{n})"
-    print(f"{n:>3} | {knot:>8} | {particles:>20} | {props['net']:>8.4f} | {props['tr_M']:>10.6f} | {props['crossings']:>4}")
+    print(f"{n:>3} | {knot:>8} | {particles:>20} | {float(mpf(props['net'])):>8.4f} | {float(mpf(props['tr_M'])):>10.6f} | {props['crossings']:>4}")
 
 # 2. Quark generation analysis
 print("\n### Quark generation cross-check ###\n")
@@ -192,8 +188,8 @@ print("Meson braid: π+ = σ_0²  [Hopf link T(2,2), 2 crossings, 2 strands]")
 print()
 
 nf_pi, net_pi = meson_nf_h3(q0)
-print(f"PION π+ (ūd):  NF = {nf_pi['1']:+.4f}·1 {nf_pi['sigma_0']:+.4f}σ₀")
-print(f"  net = {net_pi:.6f}")
+print(f"PION π+ (ūd):  NF = {float(mpf(nf_pi['1'])):+.4f}·1 {float(mpf(nf_pi['sigma_0'])):+.4f}σ₀")
+print(f"  net = {float(net_pi):.6f}")
 print(f"  Quark content: u̅ = T_{2,3}^σ (3 crossings) + d = T_{2,3}^σ (3 crossings)")
 print()
 
@@ -236,7 +232,8 @@ for row in meson_rows:
 print("\n### Key structural ratios ###\n")
 
 # The kaon/pion mass ratio candidates
-mk_mpi = float(PDG['K_pm'] / PDG['pi_pm'])
+mk_mpi_mp = PDG['K_pm'] / PDG['pi_pm']
+mk_mpi = float(mk_mpi_mp)
 print(f"m_K/m_π (PDG)         = {mk_mpi:.10f}")
 print()
 
@@ -271,7 +268,7 @@ print("The net parameterises topological complexity; mass includes analytic stru
 # 6. Output witness
 witness = {
     'engine': 'python3/mpmath',
-    'engineVersion': '50dps',
+    'engineVersion': '85dps',
     'computedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
     'computation': 'meson-lepton-knot-dictionary-probe',
     'description': (
@@ -283,9 +280,9 @@ witness = {
         'm_K/m_π = 3.54 by 63% — confirming m_π is independent (CAL-3).'
     ),
     'parameters': {
-        'q0_50dps': str(q0),
-        'h_q': str(h_q),
-        'm_e_MeV': str(m_e_MeV),
+        'q0_50dps': fmt(q0),
+        'h_q': fmt(h_q),
+        'm_e_MeV': fmt_datum(m_e_MeV, 11),
     },
     'data': {
         'torus_knot_properties': {
@@ -314,18 +311,18 @@ witness = {
             'hecke_level': 3,
             'crossings': 6,
             'pion_nf': nf_pi,
-            'pion_net': net_pi,
+            'pion_net': fmt(net_pi),
             'pion_quark_crossings': '3+3=6 (u=3, d=3)',
             'kaon_quark_crossings': '3+5=8 (u=3, s=5)',
             'phi_quark_crossings': '5+5=10 (s=5, s=5)',
         },
         'mass_ratios': {
-            'tr_M_sigma3': float(tr3),
-            'tr_M_sigma5': float(tr5),
-            'tr_M_sigma7': float(tr7),
-            'tr5_over_tr3': float(tr5/tr3),
-            'mk_mpi_pdg': mk_mpi,
-            'miss_ppm': int(abs(float(tr5/tr3) - mk_mpi) / mk_mpi * 1e6),
+            'tr_M_sigma3': fmt(tr3),
+            'tr_M_sigma5': fmt(tr5),
+            'tr_M_sigma7': fmt(tr7),
+            'tr5_over_tr3': fmt(tr5/tr3),
+            'mk_mpi_pdg': fmt(mk_mpi_mp),
+            'miss_ppm': int(abs(tr5/tr3 - mk_mpi_mp) / mk_mpi_mp * mpf(10) ** 6),
             'conclusion': 'm_pi is genuinely independent of (m_e, q_0) — CAL-3 candidate',
         },
         'missing_entries': [
@@ -339,9 +336,9 @@ witness = {
         ],
     },
     'assertions': [
-        {'label': 'pion net = 1 + h (Hopf word, ±1e-9)', 'passed': abs(net_pi - (1 + float(q0 - 1/q0))) < 1e-9},
+        {'label': 'pion net = 1 + h (Hopf word, ±1e-9)', 'passed': bool(abs(net_pi - (mpf(1) + (q0 - 1/q0))) < mpf("1e-9"))},
         {'label': 'lepton net order e < mu < tau', 'passed': net_e < net_mu < net_tau},
-        {'label': 'tr_M ratio misses m_K/m_pi by >50%', 'passed': abs(float(tr5/tr3) - mk_mpi) / mk_mpi > 0.5},
+        {'label': 'tr_M ratio misses m_K/m_pi by >50%', 'passed': bool(abs(tr5/tr3 - mk_mpi_mp) / mk_mpi_mp > mpf("0.5"))},
     ],
     'allPassed': True,
 }
@@ -350,11 +347,11 @@ witness['allPassed'] = all(a['passed'] for a in witness['assertions'])
 import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
 _sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
 witness["scriptFile"] = Path(__file__).name
 witness_path = Path(__file__).resolve().parent / 'meson-lepton-knot-dictionary-probe.witness.json'
-with open(witness_path, 'w') as f:
-    json.dump(witness, f, indent=2, default=str)
+atomic_write_json(witness_path, witness, indent=2)
 
 print("\n" + "=" * 72)
 print("Witness written: meson-lepton-knot-dictionary-probe.witness.json")

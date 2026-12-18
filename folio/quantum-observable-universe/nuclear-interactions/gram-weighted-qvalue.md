@@ -57,7 +57,7 @@
 
 **Inputs.** The :refterm[aether parameter]{#aether-parameter} $q$ and the :refterm[electron]{#electron-knot} mass $m_e$. There are no other parameters.
 
-## Structure of the formula
+**Structure of the formula**
 
 The $Q$-value contains three factors:
 
@@ -65,6 +65,6 @@ The $Q$-value contains three factors:
 - **$w_k^G$** (Gram weight). The Frobenius norm of $\delta_k$ measures how far the parent sits from each daughter. Boundary neutrons produce larger $\lVert \delta_k \rVert_F$ than interior neutrons. This gives them higher weight. The weights sum to $1$.
 - **$N$** (neutron count). This is the coherent sum over all conversion channels.
 
-## Non-uniformity of the Gram weight
+**Non-uniformity of the Gram weight**
 
 The Gram matrix $G$ on $H_A(q)$ is symmetric but not positive definite. It possesses both positive and negative eigenvalues. Each difference element $\delta_k$ projects onto both the positive and negative eigenspaces of $G$. Neutrons deep in the interior of the neutron shell have $\delta_k$ dominated by the negative eigenspace. This suppresses their Frobenius norm. Boundary neutrons have more balanced projections, yielding larger $\lVert \delta_k \rVert_F$. This demonstrates the adjoint character of the Frobenius algebra. The matrix $G$ acts as an averaging operator over the representation. It suppresses interior conversion channels and enhances boundary ones.

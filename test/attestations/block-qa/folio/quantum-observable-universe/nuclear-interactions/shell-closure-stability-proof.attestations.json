@@ -200,6 +200,37 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. A new scope banner correctly admits the Step-1 sign error: raising a new u_lambda tightens u0 I + sum u_lambda pi_lambda - T <= 0, so the lift needs an unproved block-domination bound. But Step 1(c) below still asserts 'a dominating choice always exists', so the proof now contradicts its own banner. Claim 2 (spectral-gap jump 'equals' the local max of Delta sigma_F) is still asserted. Claim 3 compares against alpha*m_e*c_q^2, a physical scale inside a proof. Claims 1 and 2 are conditional, so the proposition is not proved."
+      },
+      {
+        "field_hash": {
+          "md": "7f12f64267ae",
+          "ts": "d7838baa017f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Claims 1 and 2 are now proved under their stated hypotheses (opening tightened: monotonicity comes from a feasible dual lift, not a larger feasible set). Claim 3 still does not follow: the statement says any outgoing arrow 'must simultaneously break' mu>=2 tight dual blocks, but the proof only shows the arrow starts at a point with >=2 tight blocks; nothing shows those blocks lose tightness. Statement needs narrowing (reported to owner).",
+        "notes": "Claims 1 and 2 are now proved under their stated hypotheses (opening tightened: monotonicity comes from a feasible dual lift, not a larger feasible set). Claim 3 still does not follow: the statement says any outgoing arrow 'must simultaneously break' mu>=2 tight dual blocks, but the proof only shows the arrow starts at a point with >=2 tight blocks; nothing shows those blocks lose tightness. Statement needs narrowing (reported to owner)."
+      },
+      {
+        "field_hash": {
+          "md": "4c58f3269147",
+          "ts": "c58f4ab81760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:12.921Z",
+        "reviewed_sha": "1a9f91891e6ef84b50d66e7753a0f10ba120a59f",
+        "notes": "Statement claim 3 narrowed (statement fix 6): it now says only that any outgoing arrow at a closure index leaves a dual optimum with at least mu(S_Z,q) >= 2 tight blocks, and the 'must break' and 'local terminal object' wording is gone from the proposition (the terminal-object reading stays in rem:shell-closure-stability-interprets as a reading). Step 3 of the proof establishes exactly this as its third fact; claims 1 and 2 were already proved under their stated hypotheses."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -506,6 +537,24 @@
         "reviewed_at": "2026-08-15T21:31:01.566Z",
         "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
         "evidence": "Full-context read; prose parses aloud; noun chains within normal mathematical register."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7f12f64267ae",
+          "ts": "d7838baa017f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Lean shell_closure_terminality matches the three facts of step 3, but claim 1's key inequality u0Prev <= u0Next is a field of class ShellClosureMonotone (self-assuming); the narrative derives it from block domination. Gap: needs an SDP dual-lift formalisation.",
+        "notes": "Lean shell_closure_terminality matches the three facts of step 3, but claim 1's key inequality u0Prev <= u0Next is a field of class ShellClosureMonotone (self-assuming); the narrative derives it from block domination. Gap: needs an SDP dual-lift formalisation."
       }
     ]
   }

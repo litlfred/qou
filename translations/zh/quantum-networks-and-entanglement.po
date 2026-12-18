@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Quantum Networks and Entanglement"
+msgstr "量子网络与纠缠"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electrical networks and Kron reduction"
+msgstr "电网络与 Kron 约化"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination"
+msgstr "$\\mathrm{SU}_q(2)$ 电路定律、回转器电感与 Gröbner 消元"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Network collisions, rebound forces, and current rerouting"
+msgstr "网络碰撞、回弹力与电流重路由"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata"
+msgstr "电弱 Cartan 投影、连续统 Maxwell 极限与构造性基环层"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Huygens $q$-geodesics and tetrahedral belt folding"
+msgstr "Huygens $q$-测地线与四面体带折叠"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Notes et remarques: Kron reductions and Huygens $q$-geodesics"
+msgstr "Notes et remarques: Kron 约化与 Huygens $q$-测地线"

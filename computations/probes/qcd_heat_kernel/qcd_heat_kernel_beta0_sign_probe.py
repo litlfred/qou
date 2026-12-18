@@ -10,6 +10,13 @@ No measured value enters; QCD beta0 is quoted for comparison only.  No gluon is 
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import itertools
 import json
 import os
@@ -232,6 +239,5 @@ out = {
     "checks": CHECKS,
     "checks_passed": f"{sum(c['pass'] for c in CHECKS)}/{len(CHECKS)}",
 }
-with open(os.path.join(HERE, "qcd_heat_kernel_beta0_sign_probe.out.json"), "w") as fh:
-    json.dump(out, fh, indent=2, ensure_ascii=False)
-print(json.dumps(out, indent=2, ensure_ascii=False))
+atomic_write_json(os.path.join(HERE, "qcd_heat_kernel_beta0_sign_probe.out.json"), out, indent=2, ensure_ascii=False)
+print(json.dumps(out, indent=2, ensure_ascii=False, default=_mpf_strict_json_default))

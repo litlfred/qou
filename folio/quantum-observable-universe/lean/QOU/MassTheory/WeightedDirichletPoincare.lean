@@ -61,16 +61,14 @@ Nor does this file supply the unweighted gap itself: `poincare_transfer` takes i
 hypothesis, because the corpus does not have it either (the recorded eigenvalues `τ₁ = 2/n`,
 `τ₃ = 3/n` are for named eigenfunctions, not a spectral gap over all of `L²`).
 
-§7c: the transfer half is generic — `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`, no
+§7c: the transfer half is generic — `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, no
 `ℝ` — and the combinatorial core is pure `ℤ`/`ℕ` arithmetic with no archimedean construct.
-(`LinearOrderedField` is deprecated in this Mathlib and is no longer a class; the three-way
-binder is its replacement, not a weakening.)
 
 -- Ref: [leitner2026] .beans/qou-k5r5, docs/audits/2026-07-24-covariance-kernel-route1-exchangeable-pair.md
 -/
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic
 
 namespace QOU.MassTheory.WeightedDirichletPoincare
@@ -153,7 +151,7 @@ theorem one_le_weight {u v : ℤ} (h : u ≠ v) : 1 ≤ |u| + |v| := by
 
 /-! ### The transfer: a weight bounded below by 1 dominates the unweighted form -/
 
-variable {ι R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {ι R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The weighted Dirichlet energy `Σ_e w e · (d e)²`, with `d e` the increment across edge
 `e`. -/

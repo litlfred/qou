@@ -4,6 +4,13 @@ M1: E_n - E_p = 2 m_mu ([3]!/q^3)(tau_n - tau_p)(D^2); M2: same with D^2 - S (S 
 E-pot: section-31 electron-calibrated map with -S. Exact sympy; mpmath 60 dps at the proton pin. No float64.
 m_mu = m_e Vol(4_1)/hbar_q^2, Vol(4_1) = 2 Cl_2(pi/3).
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, sympy as sp, mpmath as mp
 from qou_substrate import constants as C
 
@@ -61,5 +68,5 @@ for rn, (u, d) in READ.items():
                        "proton": mp.nstr(2*uq + dq, 15), "neutron": mp.nstr(uq + 2*dq, 15)}
     res["readings"][rn] = R
 res["comparison_printed_after"] = "CODATA m_n - m_p = 1.29333 MeV (context only; nothing selected)"
-s = json.dumps(res, indent=2); print(s)
+s = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(s)
 open(__file__.replace('.py', '.out.json'), 'w').write(s + "\n")

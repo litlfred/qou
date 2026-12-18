@@ -47,7 +47,7 @@ the load-bearing fact: the classical-point vanishing, the $(q^2-1)$ factor and
 the first two Taylor data all survive the reordering, and only orders 3 and
 above move.
 
-## Cross-references
+**Cross-references**
 
 - Parent block:
   [Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$](qbeta-per-block-chi-closed-forms.md)
