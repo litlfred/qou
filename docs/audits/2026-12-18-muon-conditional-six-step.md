@@ -20,7 +20,7 @@ The catalogue of 12 earlier attempts is in `reports/brief.md` §3.
 
 ## 2. Literature (prior art to add)
 
-Only twisted-torsion growth gives an N² (↔ 1/ħ²) scaling with Vol: Müller 2012, Menal-Ferrer–Porti 2014, Park 2016/2019, Pfaff, Bénard–Dubois–Heusener–Porti (arXiv 1912.12946). Every volume-conjecture statement has Vol/ħ to the first power. No physics paper supports a lepton-mass/volume relation. The full table (35 sources), the prior-art list and the upload list are in `reports/literature.md` and `reports/library-summaries/INGEST.md`. The proxy blocks every PDF host, so the 17 summaries come from text copies and are each marked "check against PDF".
+Only twisted-torsion growth gives an N² (↔ 1/ħ²) scaling with Vol: Müller 2012, Menal-Ferrer–Porti 2014, Park 2016/2019, Pfaff, Bénard–Dubois–Heusener–Porti (arXiv 1912.12946). Every volume-conjecture statement has Vol/ħ to the first power. No physics paper supports a lepton-mass/volume relation. The full table (35 sources), the prior-art list and the upload list are in `reports/literature.md` and `reports/library-summaries/INGEST.md`. The proxy blocks every PDF host, so the 17 summaries come from text copies and are marked "check against PDF". The owner uploaded the PDFs (qou-private `uploads/`, commit f553fab9b2), and the three verification debts are closed in §4b.
 
 Prior art the paper should cite where it states these results: Park arXiv 1712.08270 and 1612.06480; Menal-Ferrer–Porti; Müller; Pfaff; Bénard–Dubois–Heusener–Porti; Andersen–Kashaev 2014; Garoufalidis–Kashaev 1304.2705; Murakami–Tran 2109.04664; Faddeev–Kashaev 1994; Riley and Humbert (4₁ group of index 12 in PSL₂(ℤ[ω])); Hirzebruch–Zagier (golden cone).
 
@@ -48,8 +48,15 @@ Here 𝔣, 𝔣₂ are Weber functions at the cusp shape 2√−3. Their sum is 
 
 No framing tried (braids, Bloch, cone, torsion, Faddeev, pairing) produces a derived correction of size 2e-7. Every power correction is about ħ ≈ 0.1 in size. Only an exponentially small term could reach the target, and the one structure that has such terms (Park's geodesic tail) misses under every fixed N ↔ ħ chart. The muon relation stays the derived leading term, with its 9.5σ residual reported as is. The Conditional row is unchanged.
 
+## 4b. Verification debts closed against the PDFs (owner upload, qou-private commit f553fab9b2)
+
+- **Park's cusped exponent (arXiv 1712.08270v1).** Thm 1.1, eq. (1.3), for ρ_{2(n−1)} (dimension N = 2n − 1) has exponent (1/π)(n² − n + 1/6)·𝕍. With n = (N+1)/2 this is 𝕍(N² − 1)/(4π) + 𝕍/(6π), consistent with Menal-Ferrer–Porti's N²·Vol/(4π). The "n²/2" in the text-copy summary was an extraction error. Thm 5.1, eq. (5.1), for ρ_{2n−1} (N = 2n, the case used in §3) has exponent (1/π)(n² − 1/12)·𝕍 and cusp factor ∏θ₀₁(0, τᵢ)η(τᵢ), for an acyclic spin structure in a basis with ε_m = −1. Its exponent is (N² − 1)/(4π) + 1/(6π) times 𝕍, which is `ParkFig8.exponent_split`. Our constants write that cusp factor as Weber functions at the cusp shape, and the 10⁻¹⁴ agreement with the exact torsions fixes the basis.
+- **Pfaff's exponent (arXiv 1206.0228v1, Jonathan Pfaff).** Thm 1.2 has exp(−(1/π)·vol(X)·(m(m+1) − 6)), with ρ(m) of highest weight m ∈ ½ℤ (dimension 2m + 1). So m(m+1) = (N² − 1)/4, and 1/π is correct (the "4/π" was an extraction error).
+- **The 4₁ table.** Bénard–Dubois–Heusener–Porti (arXiv 1912.12946, Indiana Univ. Math. J.) has no 4₁ table; its appendices are on torsion and cohomology. The exact 4₁ data are in Goda (arXiv 1710.09963v3, *Hyperbolic volume and twisted Alexander invariants of knots and links*), Example 8.2.
+- **An independent check of our exact torsions.** Goda's values for ρ₂⁺ satisfy |A⁺_{K,4}(1)| = 2, and 4π log|A⁺_{K,n}(1)|/n² = 1.97120 at n = 20 and 2.00380 at n = 30. Our exact |T_N^+| (`attackA/tp.json`) equals 2·|A⁺_{K,N}(1)| at N = 4, 20 and 30: the log-differences are log 2 to the 3 digits Goda prints. That is a constant normalisation factor, so the two computations agree.
+
 ## 5. Open
 
 - An N ↔ ħ identification derived from the corpus rather than chosen: the only way Park's exp-small tail could enter.
 - Odd N in Park's formula (prediction c = Vol/(6π) + 2 log|η(2√−3)|).
-- Uploads of the blocked PDFs (INGEST.md §1), to check the summaries against the source.
+- Library ingest of the uploaded PDFs (qou-private `uploads/`) through the document-intake skill.
