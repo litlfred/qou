@@ -21,6 +21,7 @@
     "references/sagan2001",
     "references/geckpfeiffer2000"
   ],
+  "proofSketch": true,
   "text": "symbolic-character-table-proof.md",
   "provenance": "authored"
 }
