@@ -6,7 +6,8 @@ data:*
 1. *an antisymmetrisation $\pi_3 \colon W \otimes W \otimes W \twoheadrightarrow \Lambda^3 W$,
    an epimorphism;*
 2. *a flavour volume constraint, an isomorphism $\varepsilon_3 \colon \Lambda^3 W \cong \mathbf{1}$;*
-3. *non-self-duality: $\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0$;*
+3. *(generator observability, the quadratic case of condition 3(b) for $W$) for every non-degenerate coform
+   $\eta_W \colon \mathbf{1} \to W \otimes W$, the vacuum algebra $R\langle \tau(W)\rangle/(\tau(\eta_W))$ is Noetherian;*
 4. *(colour vacuum ring, the colour case of condition 3(b)) with $w = \tau(\varepsilon_3^{-1}) \in \tau(W)^{\otimes 3}$ the
    transcribed volume form, the :defterm[colour vacuum ring]{#colour-vacuum-ring}
    $R\langle \tau(W)\rangle/(\partial_1 w, \dots, \partial_n w)$, the derivation-quotient algebra of $w$
@@ -28,22 +29,24 @@ $\Lambda^3 W \cong \mathbf{1}$ is consistent only with $n = 3$ under the classic
 with $\dim V = 2$ (for $V$ the rank is carried by the [Noetherian vacuum ring](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}), for $W$ by clause 4, as explained below); the two constraints cannot hold on one fibre, so $V$ and $W$ are different
 objects. The constraint alone is not enough: inside the fibre's own category the spin-$1$
 object $\mathrm{Sym}^2 V$ is, at $q = 1$, three-dimensional with $\Lambda^3 \cong \mathbf{1}$, but it is
-self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Clause 3 excludes it, and since
+self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Non-self-duality, derived below from clause 3, excludes it, and since
 every $\mathrm{SU}(2)$ irrep is self-dual, it excludes every object of the single-fibre
 category. So the datum asks for
 genuinely new structure, which is the content of the $N = 3$ problem.
 
-**A model of clause 3.** The octonionic colour triple realises clause 3 at the level of linear
+**Non-self-duality from clause 3.** Clause 4 fixes $\mathrm{rank}_R\,\tau(W) = 3$. A non-degenerate coform $\eta_W$ would make $R\langle \tau(W)\rangle/(\tau(\eta_W))$ a cup algebra $R\langle x_1, x_2, x_3\rangle/(\sum E_{ij} x_i x_j)$, and such an algebra is not Noetherian whenever $R$ maps onto a finite or algebraically closed field. Over such a field every cup form in three variables has a non-zero isotropic vector (by Chevalley–Warning in the finite case), the isotropic vector extends to a flag that separates an infinite ascending chain of left ideals, and a quotient of a Noetherian ring is Noetherian (Lean `CupAlgebra.not_isNoetherianRing_of_finite_residue`, `CupAlgebra.not_isNoetherianRing_of_algClosed_residue`). Every non-zero finitely generated commutative ring has a finite residue field. So, over such a base ring, clause 3 holds only when $W$ carries no non-degenerate coform, and for the simple object $W$ every non-zero morphism $\mathbf{1} \to W \otimes W$ is one: $\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0$. The same clause read on $V$ is condition 3(b) itself, which holds at rank two, so clause 3 is the one observability condition applied to both generators.
+
+**A model of non-self-duality.** The octonionic colour triple realises non-self-duality at the level of linear
 algebra: the stabilizer $\mathfrak{su}(3) \subset \mathrm{Der}(\mathbb{O})$ of a unit imaginary
 leaves no nonzero bilinear pairing $\mathbf{3} \otimes \mathbf{3} \to \mathbf{1}$ invariant.
 One object $W$ serves both roles: it is read as the colour fundamental and as the carrier of the light flavour weights, and the two readings are not separated. With antisymmetric matter strands, three quarks on $W$ span only $\Lambda^3 W$, a single state; the decuplet as a colour singlet in $\mathrm{Sym}^3 F \otimes \Lambda^3 C$ \cite{greenberg1964} needs a separate flavour triple $F$, so the multiplet statements here count colour monomials on $W$ and an exact flavour object stays Open. Flavour $\mathrm{SU}(3)$ is approximate.
 
-**Clause 3 from a central phase.** Clause 3 can be traded for a reason. Let $z$ be a
+**Non-self-duality from a central phase.** Non-self-duality also follows from a reason of another kind. Let $z$ be a
 monoidal natural automorphism of the identity functor that acts on $W$ by a scalar $\omega$.
 Naturality on $\pi_3$ followed by $\varepsilon_3$ forces $(\omega^3 - 1)\cdot \mathrm{id}_{\mathbf{1}} = 0$,
 so the volume form fixes the phase to be a cube root of unity; it is not chosen. On a morphism
 $\mathbf{1} \to W \otimes W$ the same naturality gives $f = \omega^2 f$, so if $1 - \omega^2$ acts
-without torsion on $\mathrm{Hom}(\mathbf{1}, W \otimes W)$, clause 3 holds. For the fundamental $V$
+without torsion on $\mathrm{Hom}(\mathbf{1}, W \otimes W)$, non-self-duality holds. For the fundamental $V$
 the degree-2 volume form forces $\omega^2 = 1$, so a central phase never separates $V$ from its
 dual; degree 3 is the first degree whose volume form admits a separating phase. This is a
 reduction of the datum (the phase is the $N$-ality of $\mathrm{SU}(3)$), not a derivation of $W$:
