@@ -36,7 +36,6 @@ noncomputable def partitionFn (S : Finset α) (c : α → ℕ) : ℤ[X] :=
 /-- The coefficient of `X^m` in `Z` counts the feasible points of cost `m`. -/
 theorem coeff_partitionFn (S : Finset α) (c : α → ℕ) (m : ℕ) :
     (partitionFn S c).coeff m = ((S.filter (fun s => c s = m)).card : ℤ) := by
-  classical
   simp only [partitionFn, finset_sum_coeff, coeff_X_pow]
   rw [Finset.card_filter, Nat.cast_sum]
   refine Finset.sum_congr rfl fun s _ => ?_
