@@ -60,7 +60,7 @@ noncomputable def crossIsoN : (n : ℕ) → ℕ → (tpow X (n + 1) ≅ tpow X (
 noncomputable abbrev crossN (n i : ℕ) : tpow X (n + 1) ⟶ tpow X (n + 1) := (crossIsoN X n i).hom
 
 /-- The crossing as an element of the endomorphism algebra. -/
-noncomputable abbrev crossE (n i : ℕ) : End (tpow X (n + 1)) := crossN X n i
+noncomputable abbrev crossE (n i : ℕ) : End (tpow X (n + 1)) := End.of (crossN X n i)
 
 theorem crossN_succ_zero (m : ℕ) :
     crossN X (m + 1) 0 = (α_ X X (tpow X m)).inv ≫ (β_ X X).hom ▷ tpow X m ≫ (α_ X X _).hom := by
@@ -79,7 +79,7 @@ theorem first_braid_whiskered (Y : C) :
         ((α_ X X (X ⊗ Y)).inv ≫ (β_ X X).hom ▷ (X ⊗ Y) ≫ (α_ X X (X ⊗ Y)).hom) ≫
         (X ◁ ((α_ X X Y).inv ≫ (β_ X X).hom ▷ Y ≫ (α_ X X Y).hom)) := by
   have yb := congrArg (· ▷ Y) (BraidedCategory.yang_baxter' X X X)
-  simp only at yb
+  try simp only at yb
   calc _ = 𝟙 _ ⊗≫ (((β_ X X).hom ▷ X ⊗≫ X ◁ (β_ X X).hom ⊗≫ (β_ X X).hom ▷ X) ▷ Y) ⊗≫ 𝟙 _ := by
           monoidal
     _ = 𝟙 _ ⊗≫ ((𝟙 _ ⊗≫ (X ◁ (β_ X X).hom ⊗≫ (β_ X X).hom ▷ X ⊗≫ X ◁ (β_ X X).hom) ⊗≫ 𝟙 _)
@@ -124,20 +124,20 @@ theorem crossN_far : ∀ (n i j : ℕ), i + 2 ≤ j → j ≤ n →
         crossN_far m i j (by omega) (by omega)]
 
 /-- The crossings as elements of the automorphism group (generator `i` of `BraidGroup (n+1)`). -/
-noncomputable def crossAut (n : ℕ) (i : Fin (n + 1)) : Aut (tpow X (n + 1)) := crossIsoN X n i
+noncomputable def crossAut (n : ℕ) (i : Fin (n + 1)) : Aut (tpow X (n + 1)) := Aut.of (crossIsoN X n i)
 
 theorem crossAut_relators (n : ℕ) :
     ∀ r ∈ braidRelators (n + 1), FreeGroup.lift (crossAut X n) r = 1 := by
   rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
   · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
     rw [mul_inv_eq_one, mul_inv_eq_iff_eq_mul]
-    apply Iso.ext
-    simp only [crossAut, Aut.Aut_mul_def, Iso.trans_hom]
+    apply Aut.ext; apply Iso.ext
+    simp only [crossAut, Aut.mul_asIso, Iso.trans_hom]
     exact (crossN_far X n i j hij (by omega)).symm
   · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
     rw [mul_inv_eq_one]
-    apply Iso.ext
-    simp only [crossAut, Aut.Aut_mul_def, Iso.trans_hom]
+    apply Aut.ext; apply Iso.ext
+    simp only [crossAut, Aut.mul_asIso, Iso.trans_hom]
     exact crossN_braid X n i (by simp at h ⊢; omega)
 
 /-- **P1, topological half, every `n`.** The braid group on `n + 2` strands acts on
@@ -146,7 +146,7 @@ noncomputable def monodromyN (n : ℕ) : BraidGroup (n + 1) →* Aut (tpow X (n 
   PresentedGroup.toGroup (crossAut_relators X n)
 
 theorem monodromyN_σ (n : ℕ) (i : Fin (n + 1)) :
-    (monodromyN X n (σ i)).hom = crossN X n i := by
+    (monodromyN X n (σ i)).asIso.hom = crossN X n i := by
   simp only [monodromyN, σ]
   erw [PresentedGroup.toGroup.of]
   rfl
@@ -163,21 +163,27 @@ variable {C : Type*} [Category C] [Preadditive C] [Linear K C] [MonoidalCategory
 
 /-- `f ↦ α⁻¹ ≫ (f ▷ Y) ≫ α` as a `K`-algebra map `End (X ⊗ X) → End (X ⊗ (X ⊗ Y))`. -/
 noncomputable def conjWhiskerRightAlgY (Y : C) : End (X ⊗ X) →ₐ[K] End (X ⊗ (X ⊗ Y)) where
-  toFun f := (α_ X X Y).inv ≫ (f ▷ Y) ≫ (α_ X X Y).hom
+  toFun f := End.of ((α_ X X Y).inv ≫ (f.asHom ▷ Y) ≫ (α_ X X Y).hom)
   map_one' := by
+    ext
     show (α_ X X Y).inv ≫ (𝟙 (X ⊗ X) ▷ Y) ≫ (α_ X X Y).hom = 𝟙 _
     simp
   map_mul' f g := by
-    simp only [End.mul_def, MonoidalCategory.comp_whiskerRight, Category.assoc,
+    ext
+    simp only [End.mul_asHom, MonoidalCategory.comp_whiskerRight, Category.assoc,
       Iso.hom_inv_id_assoc]
   map_zero' := by
+    ext
     show (α_ X X Y).inv ≫ ((0 : X ⊗ X ⟶ X ⊗ X) ▷ Y) ≫ (α_ X X Y).hom = 0
     simp
   map_add' f g := by
-    show (α_ X X Y).inv ≫ ((f + g) ▷ Y) ≫ (α_ X X Y).hom =
-      (α_ X X Y).inv ≫ (f ▷ Y) ≫ (α_ X X Y).hom + (α_ X X Y).inv ≫ (g ▷ Y) ≫ (α_ X X Y).hom
+    ext
+    show (α_ X X Y).inv ≫ ((f.asHom + g.asHom) ▷ Y) ≫ (α_ X X Y).hom =
+      (α_ X X Y).inv ≫ (f.asHom ▷ Y) ≫ (α_ X X Y).hom +
+        (α_ X X Y).inv ≫ (g.asHom ▷ Y) ≫ (α_ X X Y).hom
     rw [MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, Preadditive.comp_add]
   commutes' r := by
+    ext
     simp only [Algebra.algebraMap_eq_smul_one]
     show (α_ X X Y).inv ≫ ((r • 𝟙 (X ⊗ X)) ▷ Y) ≫ (α_ X X Y).hom = r • 𝟙 _
     rw [MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
@@ -190,12 +196,14 @@ theorem crossN_eq_algHom : ∀ (n i : ℕ), i ≤ n →
   | 0, 0, _ => ⟨AlgHom.id K _, rfl⟩
   | 0, _ + 1, h => absurd h (by omega)
   | m + 1, 0, _ => ⟨conjWhiskerRightAlgY X (tpow X m), by
+      ext
       show crossN X (m + 1) 0 = _
       rw [crossN_succ_zero]; rfl⟩
   | m + 1, i + 1, h => by
       obtain ⟨ψ, hψ⟩ := crossN_eq_algHom m i (by omega)
       refine ⟨(whiskerLeftAlg X (tpow X (m + 1))).comp ψ, ?_⟩
-      show crossN X (m + 1) (i + 1) = X ◁ ψ (braidEnd X)
+      ext
+      show crossN X (m + 1) (i + 1) = X ◁ (ψ (braidEnd X)).asHom
       rw [crossN_succ_succ, ← hψ]
 
 /-- **Hecke type, every `n`.** Given the fusion rule as `End(X ⊗ X) ≃ₐ K × K`, every crossing on

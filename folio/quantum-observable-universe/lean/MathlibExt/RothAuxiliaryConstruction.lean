@@ -76,16 +76,16 @@ noncomputable def ofBox {m : ℕ} (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) �
   ∑ n ∈ idxBoxF r, monomial n (c n)
 
 theorem coeff_ofBox {m : ℕ} (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) → R) (k : Fin m →₀ ℕ) :
-    coeff k (ofBox r c) = if k ∈ idxBoxF r then c k else 0 := by
-  rw [ofBox, coeff_sum]
-  simp only [coeff_monomial]
+    (ofBox r c).coeff k = if k ∈ idxBoxF r then c k else 0 := by
+  rw [ofBox, MvPolynomial.coeff_sum]
+  simp only [MvPolynomial.coeff_monomial]
   exact Finset.sum_ite_eq' (idxBoxF r) k c
 
 theorem degreeOf_ofBox_le {m : ℕ} (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) → R) (h : Fin m) :
     degreeOf h (ofBox r c) ≤ r h := by
   rw [degreeOf_le_iff]
   intro k hk
-  have hne : coeff k (ofBox r c) ≠ 0 := mem_support_iff.mp hk
+  have hne : (ofBox r c).coeff k ≠ 0 := mem_support_iff.mp hk
   rw [coeff_ofBox] at hne
   split_ifs at hne with hmem
   · exact (mem_idxBoxF r k).mp hmem h
@@ -95,7 +95,7 @@ theorem degreeOf_ofBox_le {m : ℕ} (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) 
 `degreeOf`.  This is what lets the linear system be indexed by the box alone. -/
 theorem coeff_translate_eq_zero_of_notMem {m : ℕ} (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) → R)
     (α : Fin m → R) {i : Fin m →₀ ℕ} (hi : i ∉ idxBoxF r) :
-    coeff i (translate α (ofBox r c)) = 0 := by
+    (translate α (ofBox r c)).coeff i = 0 := by
   obtain ⟨h, hh⟩ : ∃ h, r h < i h := by
     by_contra hc
     push_neg at hc
@@ -110,7 +110,7 @@ theorem coeff_translate_eq_zero_of_notMem {m : ℕ} (r : Fin m → ℕ) (c : (Fi
 theorem support_ofBox_subset {m : ℕ} (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) → R) :
     (ofBox r c).support ⊆ idxBoxF r := by
   intro n hn
-  have hne : coeff n (ofBox r c) ≠ 0 := mem_support_iff.mp hn
+  have hne : (ofBox r c).coeff n ≠ 0 := mem_support_iff.mp hn
   rw [coeff_ofBox] at hne
   split_ifs at hne with hmem
   · exact hmem
@@ -120,7 +120,7 @@ theorem support_ofBox_subset {m : ℕ} (r : Fin m → ℕ) (c : (Fin m →₀ �
 summed over the whole box — the row of the matrix Siegel is handed. -/
 theorem coeff_translate_ofBox {m : ℕ} (r : Fin m → ℕ) (c : (Fin m →₀ ℕ) → R)
     (α : Fin m → R) (i : Fin m →₀ ℕ) :
-    coeff i (translate α (ofBox r c))
+    (translate α (ofBox r c)).coeff i
       = ∑ n ∈ idxBoxF r, c n * translateMatrix α i n := by
   rw [coeff_translate_eq_sum,
     Finset.sum_subset (support_ofBox_subset r c) (fun n _ hns => by
@@ -158,13 +158,13 @@ theorem exists_ofBox_of_solution {m : ℕ} (r : Fin m → ℕ)
       ∑ n ∈ idxBoxF r, c n * translateMatrix α i n = 0) :
     ∃ P : MvPolynomial (Fin m) R, P ≠ 0 ∧ (∀ h, degreeOf h P ≤ r h) ∧
       ((μ : ℚ) : WithTop ℚ) ≤ index r α P ∧
-      ∀ n, coeff n P = if n ∈ idxBoxF r then c n else 0 := by
+      ∀ n, P.coeff n = if n ∈ idxBoxF r then c n else 0 := by
   obtain ⟨n₀, hn₀box, hn₀⟩ := hc
   refine ⟨ofBox r c, ?_, degreeOf_ofBox_le r c, le_index_ofBox r c α μ heq, ?_⟩
   · intro hz
     apply hn₀
-    have hcz : coeff n₀ (ofBox r c) = c n₀ := by rw [coeff_ofBox, if_pos hn₀box]
-    rw [hz, coeff_zero] at hcz
+    have hcz : (ofBox r c).coeff n₀ = c n₀ := by rw [coeff_ofBox, if_pos hn₀box]
+    rw [hz, MvPolynomial.coeff_zero] at hcz
     exact hcz.symm
   · intro n
     rw [coeff_ofBox]
@@ -182,6 +182,6 @@ theorem map_ofBox {m : ℕ} (f : R →+* S) (r : Fin m → ℕ) (c : (Fin m →�
 statement unchanged.) -/
 theorem translateMatrix_zero_zero [DecidableEq σ] (α : σ → R) :
     translateMatrix α 0 0 = 1 := by
-  rw [translateMatrix, monomial_zero', map_one, translate, map_one, coeff_one, if_pos rfl]
+  rw [translateMatrix, monomial_zero', map_one, translate, map_one, MvPolynomial.coeff_one, if_pos rfl]
 
 end MvPolynomial
