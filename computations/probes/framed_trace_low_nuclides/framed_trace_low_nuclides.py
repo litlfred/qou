@@ -16,6 +16,7 @@ from _li_2_q_util import flavor_split_leading
 import mass_binding_dashboard as D
 
 from _precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps(60)
 q = mp.mpf(str(Q_50_DIGIT_STR))
 h = q - 1 / q
@@ -112,8 +113,8 @@ def main():
         row['B_AME'] = mp.nstr(bame, 10)
         row['M_meas'] = mp.nstr(m_meas, 12)
         out[name] = row
-        print(name, json.dumps(row), flush=True)
-    Path('framed_trace_low_nuclides.out.json').write_text(json.dumps(out, indent=1))
+        print(name, json.dumps(row, default=_mpf_strict_json_default), flush=True)
+    Path('framed_trace_low_nuclides.out.json').write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == '__main__':

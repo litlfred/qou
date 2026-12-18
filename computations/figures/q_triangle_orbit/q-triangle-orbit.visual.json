@@ -1,0 +1,48 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:q-triangle-orbit",
+ "need": {
+  "audience": "a reader of the braids chapter meeting V = σ₀σ₁⁻¹ in H₃(q)",
+  "purpose": "see that the powers of V turn by an angle θ(q) and close into a triangle only at q = 1",
+  "point": "The powers V^k, written in the basis 1, V, V², lie on a closed curve that turns by θ(q) per step; at q = 1 they are the three corners of a triangle, and for q ≠ 1 the orbit detunes by 3θ − 2π per turn.",
+  "placement": "braids-and-knots/pion-half-figure-eight (the word is V); θ(q) panel beside braids-and-knots/figure-eight-reeb-theta-value",
+  "medium": [
+   "web",
+   "print"
+  ],
+  "kind": "math"
+ },
+ "spec": {
+  "sources": [
+   "folio/quantum-observable-universe/braids-and-knots/pion-half-figure-eight.md",
+   "folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-theta-value.md",
+   "computations/figures/q_triangle_orbit/q_triangle_orbit.py"
+  ],
+  "parameters": {
+   "q": "illustrative 1, 6/5, 4/3, 3/2 (inside φ⁻¹ < q < φ)",
+   "h²": "(q − q⁻¹)²",
+   "recursion": "(A,B,C) ↦ (C, A + h²C, B − h²C) from V³ = 1 + h²V − h²V²"
+  },
+  "mustShow": [
+   "M1 Four small multiples q = 1, 6/5, 4/3, 3/2 on the same triangle of reference (A+B+C = 1, corners 1, V, V²).",
+   "M2 The points V⁰ … V^k joined in order, the q = 1 panel closing after 3 steps.",
+   "M3 The turning angle θ(q), cos θ = −(1 + h²)/2, written as an exact value in each panel.",
+   "M4 A θ(q) curve over φ⁻¹ < q < φ with the four sampled q marked, and θ = 2π/3 at q = 1.",
+   "M5 Every q labelled 'illustrative'."
+  ],
+  "invariants": [
+   "I1 V³ = 1 + h²V − h²V² in H₃(q) (recomputed from the Hecke relation)",
+   "I2 A_k + B_k + C_k = 1 for every k",
+   "I3 cos θ = −(1 + h²)/2 with h² rational"
+  ],
+  "claims": [
+   {
+    "text": "V³ = 1 + h²V − h²V²",
+    "status": "proved",
+    "ref": "Hecke relation in H₃(q); witness recomputes it"
+   }
+  ],
+  "optional": "The curved hyperbolic triangle (area 3θ − 2π) and q-tetrahedron as a second, labelled construction figure; not part of this figure."
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt rationals in the page, sympy/mpmath mirror)."
+}

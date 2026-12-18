@@ -870,7 +870,7 @@ upstream-independent.
 ## Cross-references
 
 - [`prop:joint-tower-sdp-confinement`](../../folio/quantum-observable-universe/braids-and-knots/joint-tower-sdp-confinement.md) — design spec
-- [`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md) — consumer
+- [`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md) — consumer
 - [`R5_FULL_PLAN.md`](R5_FULL_PLAN.md) — phase R5.6/R5.7 unblocked by this
 - [`R5_5_BUG_REPORT.md`](R5_5_BUG_REPORT.md) — svec post-mortem (resolved at f64; high-prec validates)
 - [`RUST_INTEGRATION.md`](RUST_INTEGRATION.md) — parent integration plan

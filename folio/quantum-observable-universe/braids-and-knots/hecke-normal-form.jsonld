@@ -33,7 +33,7 @@
   "defines": [
     "hecke-normal-form"
   ],
-  "leanRef": "qou:QOU.Braiding.HeckeNormalForm",
+  "leanRef": "qou:HeckeNormalForm",
   "text": "hecke-normal-form.md",
   "leanSource": "hecke-normal-form.lean",
   "provenance": "authored"

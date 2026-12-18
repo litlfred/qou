@@ -12,7 +12,7 @@
   ],
   "label": "conj:calibration-cohomology-alignment",
   "kind": "conjecture",
-  "title": "CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring)",
+  "title": "$\\mathrm{Cal}_e$ and $\\mathrm{Cal}_q$ are the scale and period of the Hodge data on $H^1(\\mathrm{Bring})$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-equivariant-hodge-moduli-three-parameters",
     "papers/quantum-observable-universe/blocks/def-equivariant-polarised-hodge-datum",

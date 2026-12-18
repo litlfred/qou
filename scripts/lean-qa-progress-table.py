@@ -16,6 +16,9 @@ is whatever the last CI build verified (this script does not run lake).
 import hashlib, json, re, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+import block_qa_store  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 ROOT = REPO / "folio/quantum-observable-universe"
 LEAN_ROOT = ROOT / "lean"
@@ -243,11 +246,16 @@ def collect():
                     if cls == "sorry":
                         sorries.append((ch, ts.stem, kind,
                                         lp.relative_to(REPO), sorry_refs(lp)))
-        for qa in sorted(d.glob("*.qa.json")):
-            try:
-                data = json.loads(qa.read_text())
-            except Exception:
+        # Story C4: one record per block, from the attestation store plus the
+        # derived report (scripts/lib/block_qa_store.py), not the in-tree sidecar.
+        d_rel = d.resolve().relative_to(REPO).as_posix()
+        for br in block_qa_store.iter_block_roots(d_rel, REPO):
+            if "/" in br[len(d_rel) + 1:]:
                 continue
+            data = block_qa_store.read_block(br, REPO)
+            if data is None:
+                continue
+            qa = REPO / f"{br}.qa.json"
             s["qa_side"] += 1
             crits = (data.get("criteria") or {}).items()
             crits = list(crits)
@@ -274,11 +282,7 @@ def collect():
 
 def fail_by_criterion():
     out = {}
-    for qa in ROOT.rglob("*.qa.json"):
-        try:
-            data = json.loads(qa.read_text())
-        except Exception:
-            continue
+    for _br, data in block_qa_store.iter_blocks(ROOT.relative_to(REPO).as_posix(), REPO):
         for c, e in (data.get("criteria") or {}).items():
             if (latest_attributable(e) or {}).get("result") == "fail":
                 out[c] = out.get(c, 0) + 1

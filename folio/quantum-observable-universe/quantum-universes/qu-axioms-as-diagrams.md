@@ -11,7 +11,7 @@ Strings run from bottom to top and the tensor product runs from left to right. A
 \end{tikzpicture}
 ```
 
-**Braiding and the Hecke relation.** The two crossings are $\sigma$ and $\sigma^{-1}$. The skein form of the Hecke relation is $\sigma-\sigma^{-1}=h\cdot\mathrm{id}$, with $h=q-q^{-1}$.
+**Braiding and the quadratic skein relation.** The two crossings are $\sigma$ and $\sigma^{-1}$. For a quadratic crossing with invertible symmetric eigenvalue $\lambda$ and antisymmetric eigenvalue $-\lambda^{-1}$, the skein relation is $\sigma-\sigma^{-1}=h\cdot\mathrm{id}$, with $h=\lambda-\lambda^{-1}$.
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
@@ -32,9 +32,9 @@ Strings run from bottom to top and the tensor product runs from left to right. A
 \end{tikzpicture}
 ```
 
-**The loop value.** With $e=\text{cup}\circ\text{cap}$ and $\sigma=q\cdot\mathrm{id}-e$, the Hecke relation is equivalent to the loop relation $e^{2}=[2]\,e$, where $[2]=q+q^{-1}$ is the value of a closed loop, the categorical dimension of $V$. This is Lean `QOU.PreTranscription.hecke_cupcap_sq`.
+**The loop value.** With $e=\text{cup}\circ\text{cap}$ and $\sigma=\lambda\cdot\mathrm{id}-e$, the quadratic skein relation is equivalent to the loop relation $e^{2}=\delta\,e$, where $\delta=\lambda+\lambda^{-1}$ is the value of a closed loop, the categorical dimension of $V$.
 
-**Kink.** A positive kink on a closed strand is the twist $\theta=q^{N}$ for $\sigma$ normalised with eigenvalues $q,-q^{-1}$ on $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=\theta/[N]=q^{N}/[N]$ and $z_N-h=q^{-N}/[N]$. Lean: `kink_identity`, `opposite_kink` (conditional on the $\mathrm{Sym}^2\oplus\mathrm{Alt}^2$ decomposition).
+**Kink.** A positive kink on a closed strand is the twist $\theta=\lambda^{N}$ for $\sigma$ normalised with eigenvalues $\lambda,-\lambda^{-1}$ on $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=\theta/[N]=\lambda^{N}/[N]$ and $z_N-h=\lambda^{-N}/[N]$. Both kink identities are conditional on the decomposition $V^{\otimes 2}=\mathrm{Sym}^2\oplus\mathrm{Alt}^2$.
 
 **Naturality of the braiding.**
 
@@ -63,7 +63,7 @@ A \arrow[r,"\Delta"'] & A\otimes A
 \end{tikzcd}
 ```
 
-**Schur--Weyl as Hom-duals.** Rigidity bends $\mathrm{End}(V^{\otimes n})$ to $\mathrm{Hom}(\mathbf 1,V^{\otimes 2n})$, which is spanned by cup and cap diagrams. For a rank-two generator these generate the Temperley--Lieb algebra $\mathrm{TL}_n([2])$, and the Jones--Wenzl projectors $P_k$ cut out the simple objects. The Pieri step $\tau(P_{k+1})=\tau(P_k)-\tau(P_k')$ and the rank recurrence $r_{k+2}+r_k=n\,r_{k+1}$ are Lean `trace_pieri` and `fusionRank_two` (conditional on the Wenzl partial-trace identity).
+**Schur--Weyl as Hom-duals.** Rigidity bends $\mathrm{End}(V^{\otimes n})$ to $\mathrm{Hom}(\mathbf 1,V^{\otimes 2n})$, which is spanned by cup and cap diagrams. For a rank-two generator these generate the Temperley--Lieb algebra $\mathrm{TL}_n([2])$, and the Jones--Wenzl projectors $P_k$ cut out the simple objects. The Pieri step $\tau(P_{k+1})=\tau(P_k)-\tau(P_k')$ and the rank recurrence $r_{k+2}+r_k=n\,r_{k+1}$ are conditional on the Wenzl partial-trace identity.
 
 **The antipode.** The antipode $S$ of the Hopf structure satisfies $m\circ(S\otimes 1)\circ\Delta=\eta\circ\varepsilon$.
 
@@ -109,4 +109,4 @@ A \arrow[r,"\Delta"'] & A\otimes A
 \end{tikzpicture}
 ```
 
-Lean: `trace_pieri` (Pieri step, conditional) and `fusionRank_two`, `fusionRank_ge_three` (rank recurrence). The antipode, Markov and Jones--Wenzl figures are layout-level and will be checked in the TeX build.
+The Pieri step is conditional, as stated above; the rank recurrence holds for every rank.

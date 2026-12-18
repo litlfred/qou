@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-cabibbo-flavor-breaking-and-exchange-moment",
+  "@id": "papers/quantum-observable-universe/blocks/ident-cabibbo-flavor-breaking-and-exchange-moment",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Identification",
     "doco:Section"
   ],
-  "label": "conj:cabibbo-flavor-breaking-and-exchange-moment",
-  "kind": "conjecture",
+  "label": "ident:cabibbo-flavor-breaking-and-exchange-moment",
+  "kind": "identification",
   "title": "Decoupled $(2,1)$ axial depletion, $\\mathrm{SU}(3)_F$ Ademollo--Gatto $q$-octet Cayley Cabibbo dressing, and two-body Siegert--Miyazawa exchange magnetic moment",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cabibbo-flavor-breaking-and-exchange-moment",

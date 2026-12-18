@@ -1,6 +1,6 @@
 The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1, N\!-\!1)$ is computed by the following algorithm. The inputs are the :refterm[aether parameter]{#aether-parameter} $q$ and the nucleon counts $(Z, N)$. No external nuclear physics data is used.
 
-## Proven facts used by the algorithm
+**Proven facts used by the algorithm**
 
 **(P1)** The Gröbner--Shirshov reduction of the nuclear braid has zero Yang–Baxter steps and zero far-commutativity steps. This is verified for $A \leq 6$ and proven inductively for all $A$. Therefore the per-generator transfer matrix chain is the exact Gröbner--Shirshov normal form.
 
@@ -14,7 +14,7 @@ The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1
 
 **(P6)** $T_{2,9} \cdot T_{2,9}^{-1} = \mathbf{1}$ (verified). Conjugation by $T_{2,9}$ preserves chirality. All same-sign crossings commute with the crossing reversal involution.
 
-## Conjectured (used but not yet proven)
+**Conjectured (used but not yet proven)**
 
 **(C1)** The magic numbers $\{2, 8, 20, 28, 50, 82, 126\}$ emerge from the palindromic closure pattern. This is currently observed but not derived in closed form from $q$.
 
@@ -22,13 +22,13 @@ The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to \mathcal{N}(Z\!+\!1
 
 **(C3)** Inner shell dressing by $T_{2,9}$ conjugation cancels in the $Q$-value. The inner shells are the same in parent and daughter.
 
-## Algorithm
+**Algorithm**
 
 **Input:** $(Z, N)$ with $N \geq 1$. The parent has at least one neutron to convert.
 
 **Output:** $Q(Z, N)$ in MeV.
 
-### Step 0: Magic number table
+**Step 0: Magic number table**
 
 $$
   \mathcal{M} = \{0, 2, 8, 20, 28, 50, 82, 126\}
@@ -42,7 +42,7 @@ For nucleon count $X$, define:
 
 **Special case:** If $X \in \mathcal{M}$ (magic), then $n_{\mathrm{out}}(X) = 0$ and the outermost shell is closed. The relevant shell size for the closure is $n_{\mathrm{shell}}(X)$.
 
-### Step 1: Outer shell occupancies
+**Step 1: Outer shell occupancies**
 
 Compute for parent and daughter:
 
@@ -58,7 +58,7 @@ $$
 
 If any of these are zero (magic closure), the corresponding shell is closed. The shell size is $n_{\mathrm{shell}}(X)$ instead.
 
-### Step 2: Torus knot traces
+**Step 2: Torus knot traces**
 
 For each outer shell occupancy $n_{\mathrm{out}}$, compute the Markov trace of $T_{2,n_{\mathrm{out}}} = \sigma^{n_{\mathrm{out}}}$ in $H_2(q)$:
 
@@ -70,7 +70,7 @@ If $n = 0$ (magic closure), use $\tau(n_{\mathrm{shell}})$ instead. This is the 
 
 The traces are computed from the Chebyshev recurrence. No numerical reduction is needed.
 
-### Step 3: Bare Skein polynomial ratio
+**Step 3: Bare Skein polynomial ratio**
 
 Compute the Level 0 transfer matrix Skein polynomials $P_{\mathrm{par}}(q)$ and $P_{\mathrm{dau}}(q)$. Use the naive ordering $[\underbrace{p \cdots p}_{Z} \underbrace{n \cdots n}_{N}]$ with bare crossing coefficients:
 
@@ -86,7 +86,7 @@ $$
   R_{\mathrm{bare}} = \log_q(P_{\mathrm{dau}} / P_{\mathrm{par}})
 $$
 
-### Step 4: Outer shell correction
+**Step 4: Outer shell correction**
 
 The bare computation does not account for the torus knot binding within shells. The correction is:
 
@@ -106,7 +106,7 @@ $$
 
 This captures two effects. First, the shell closure gain. When $n^{\mathrm{dau}}$ hits a magic number, $\tau(n_{\mathrm{shell}}) > \tau(n^{\mathrm{par}})$. Therefore $\Delta > 0$. The daughter is more bound, and $Q$ decreases. Second, the shell opening cost. When the parent has a magic closure that the daughter breaks, $\Delta < 0$. Therefore $Q$ increases.
 
-### Step 5: Weak vertex
+**Step 5: Weak vertex**
 
 The $T_{3,5}$ weak vertex contributes:
 
@@ -114,7 +114,7 @@ $$
   \Delta_{T_{3,5}} = \log_q \mathrm{tr}_{\mathrm{Markov}}(T_{3,5}, 3) = -3.370
 $$
 
-### Step 6: Inner shell dressing
+**Step 6: Inner shell dressing**
 
 The inner closed shells are shared between parent and daughter. They are conjugated by $T_{2,9}$:
 
@@ -125,7 +125,7 @@ $$
 
 This uses conjecture (C3).
 
-### Step 7: $Q$-value
+**Step 7: $Q$-value**
 
 $$
   \boxed{
@@ -143,7 +143,7 @@ $$
 
 Here $\hbar_q = 1 - q^{-1}$, $E_{\times} = \frac{1}{2}(q - q^{-1})$, and $\mu_0 = m_e / (3 E_{\times})$.
 
-## Worked example: ${}^{60}\mathrm{Co}$ ($Z = 27, N = 33$)
+**Worked example: ${}^{60}\mathrm{Co}$ ($Z = 27, N = 33$)**
 
 **Step 0:**
 - $m_{\leq}(27) = 20$, $m_{\leq}(33) = 28$

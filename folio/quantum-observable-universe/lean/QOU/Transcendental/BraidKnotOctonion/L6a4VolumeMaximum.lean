@@ -206,7 +206,6 @@ theorem vol_lt_regularOctahedron {x : Pt} (hx : GA x) (hx' : Positive x) (t : Fi
     (ht : x (3 * t.val) ≠ regularOctahedron (3 * t.val)
       ∨ x (3 * t.val + 1) ≠ regularOctahedron (3 * t.val + 1)) :
     vol x < vol regularOctahedron := by
-  classical
   have hp := GA_regularOctahedron
   have hp' : Positive regularOctahedron := by
     intro i _; unfold regularOctahedron; split_ifs <;> norm_num

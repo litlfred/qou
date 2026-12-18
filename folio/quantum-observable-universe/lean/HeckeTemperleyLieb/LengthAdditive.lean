@@ -125,7 +125,6 @@ theorem invCount_eq_card_symmDiff (u v : Perm (Fin (n + 1))) :
       = ((pairsLt (n + 1)).filter
           (fun p => (p ∈ invSet v ∧ p ∉ invSet (u * v))
                   ∨ (p ∉ invSet v ∧ p ∈ invSet (u * v)))).card := by
-  classical
   refine Finset.card_bij' (fun q _ => vPair v⁻¹ q) (fun p _ => vPair v p) ?_ ?_ ?_ ?_
   · intro q hq
     have hq' : q.1 < q.2 := (mem_invSet.1 hq).1
@@ -150,7 +149,6 @@ the number of `v`-inversions that `u` undoes. -/
 theorem invCount_add_invCount (u v : Perm (Fin (n + 1))) :
     invCount u + invCount v
       = invCount (u * v) + 2 * ((invSet v).filter (fun p => p ∉ invSet (u * v))).card := by
-  classical
   set D₁ := (invSet v).filter (fun p => p ∉ invSet (u * v)) with hD₁
   set D₂ := (invSet (u * v)).filter (fun p => p ∉ invSet v) with hD₂
   have hS : (pairsLt (n + 1)).filter
@@ -194,7 +192,6 @@ theorem length_mul_eq_add_iff (u v : Perm (Fin (n + 1))) :
         = (permCoxeterSystem n).length u
           + (permCoxeterSystem n).length v
       ↔ invSet v ⊆ invSet (u * v) := by
-  classical
   rw [length_eq_invCount, length_eq_invCount, length_eq_invCount]
   have key := invCount_add_invCount u v
   constructor

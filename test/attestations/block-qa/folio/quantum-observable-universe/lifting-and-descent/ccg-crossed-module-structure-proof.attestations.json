@@ -1,0 +1,691 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:13.108Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] sibling returns `Nonempty CrossedModule` from the `crossedMod` field (self-assuming, says nothing about SU_q(2), 𝒪_M^×, a·1). The `.ts` ref is the LIBRARY file, which differs: it genuinely derives the two crossed-module axioms from an injective hom `embed` with conjugation action, but carriers are bare types with no group laws, and `embed_inj` (𝒪_M^× ↪ SU_q(2)) is a hypothesis the md never states. S↔P: ∂(a)=a·𝟏 does not land in SU(2) at q=1 for a≠±1 (a=2: det(2·𝟏)=4); with 𝒪_M^× central the conjugation action is trivial, which the proof calls \"well-defined because central\" without noting it"
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "severity": "major",
+        "evidence": "Re-stamp after PR #8818 (cite re-key only; no change to the argument). The 2026-11-15 finding stands: the Lean sibling returns Nonempty CrossedModule from the crossedMod field, and the proof's 'Peiffer identity automatic for the central extension' is not derived from the stated data. Pre-existing on main, not introduced by this PR."
+      },
+      {
+        "field_hash": {
+          "md": "6e500748acf9",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:21:42.000Z",
+        "reviewed_sha": "36e67cd7263240b5b53e541c50b5df2d1f0830cc",
+        "notes": "Peiffer identity and equivariance are now derived: the boundary a -> a.1 lands in the centre, so the conjugation action is trivial and both axioms reduce to commutativity of O_M^x. Warn because the boundary is well defined only if G contains the scalars a.1, i.e. G read as invertible sections of the level-n algebra; for the matrix group SU(2) only a = +-1 qualifies. The proof states this; Lean ccg_crossed_module_structure reads the axioms off structure fields."
+      },
+      {
+        "field_hash": {
+          "md": "9d47f8c7771e",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Statement now takes G_n to be the invertible sections of the level-n algebra containing the scalars; the boundary is then a central homomorphism, the induced action is trivial and both crossed-module axioms reduce to centrality and commutativity of O_M^x."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound categorical proof rigorously verifying internal homological symmetries robustly upon abstract categorical gerbes.",
+        "reviewed_at": "2026-07-08T14:00:02.000Z",
+        "reviewed_sha": "2345028cacf245f123b6b7c35b2c9397374b9159",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.366Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no negation-contrast construction present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.413Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no rhetorical setup-then-reframe pivot present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.456Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no load-bearing em-dash overuse present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.499Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no compulsive three-item list present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.546Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no closing aphorism present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.589Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no meta-commentary narrating emphasis present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.631Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no block-final thesis restatement present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.674Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no performed-warmth register present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.718Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no unqualified maximum-strength claim present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "bcdb1942055a",
+          "ts": "9bb9a9627224"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:31:16.763Z",
+        "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
+        "evidence": "Read block in full; no non-speakable noun-chain syntax present."
+      },
+      {
+        "field_hash": {
+          "md": "3676160ea752",
+          "ts": "3f19591b7cfa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:51:05.000Z",
+        "reviewed_sha": "f1dd59aff4ed174281d361c4d7533738ac1d1d9c",
+        "evidence": "Full read of the proof paragraph. PR #8818 re-keys the cite to yekutieli2014-descent Def 1.2, Rem 1.3 (verified in the held copy). Remaining text unchanged. No instance of this trap."
+      }
+    ]
+  }
+}

@@ -23,7 +23,7 @@
     "chirality",
     "left-line",
     "markov-trace",
-    "scope-a"
+    "conditional-identification"
   ],
   "text": "weak-vertex-left-projector-scope.md",
   "provenance": "authored"

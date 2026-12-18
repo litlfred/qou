@@ -2,4 +2,4 @@ If [inertial mass is measured by photon-threading cost](#conj:photon-threading-m
 
 That variational balance ties gravitational self-consistency back to the operational entropy of the iterated Reeb map. Under discrete step relaxation, the deformed Hausdorff dimension of the associated Julia invariant set satisfies a closed recurrence that interpolates smoothly toward its classical conformal-dynamics value.
 
-Stratifying these relations into pure $q$-rational substrate identities, geometric moduli on the base manifold, and dimensional unit bridges clarifies which quantities belong to the algebraic core and which arise only at empirical comparison boundaries.
+Stratifying these relations into pure $q$-rational aether identities, geometric moduli on the base manifold, and dimensional unit bridges clarifies which quantities belong to the algebraic core and which arise only at empirical comparison boundaries.

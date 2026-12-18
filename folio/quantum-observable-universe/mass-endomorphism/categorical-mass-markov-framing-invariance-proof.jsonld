@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-categorical-mass-markov-framing-invariance",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-mass-markov-framing-invariance",
+  "kind": "proof",
+  "title": "Proof that the framing-corrected Markov trace is invariant under the Markov moves",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov-framing-invariance",
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "text": "categorical-mass-markov-framing-invariance-proof.md",
+  "provenance": "authored"
+}

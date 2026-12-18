@@ -1,30 +1,29 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T06:58:47.738010+00:00",
-  "commitSha": "ad59600162fd79fce5ad49c7ed8c7b80346b463e",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 4,
+  "computedAt": "2026-12-15T23:05:29.825673+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "durationMs": 5,
   "computation": "qbeta-singularity-cross-anchor-probe",
   "scriptFile": "qbeta_singularity_cross_anchor_probe.py",
-  "scriptHash": "9ccd9d613472",
-  "scriptCommitSha": "0feccb2b09bcde0ee409c0c2c7c75feca68a8fa0",
+  "scriptHash": "f5c08cd61b36",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 100,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 40,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -110,5 +109,5 @@
     "verdict": "PREMISE_WITHDRAWN — rungs 8-10 unresolved, so Step 1's simple-pole signature is the residual-floor identity; the pole TYPE and residue A are unanswered, not confirmed"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137138257183674609"
 }
