@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "6cdde994b3ae67283c3fb6e4c2357429d2f90d1b",
+          "ref": "d6b321e1c2e36550f567904308f5e5f908cac7c4",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -101,9 +101,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-16",
-              "ref": "6cdde994b3ae67283c3fb6e4c2357429d2f90d1b",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and 2026-12-16 owner directives on schema-compliant .ts + proof-block tutorial, user proof-sketch prompting, interactive Knowledge-Graph BPMN process/skill links, and bold content-block titles alongside kind labels. Brings folio-assistant-sci#323 (6cdde994b3ae: schema-compliant TS + proof-block tutorial, KG BPMN task-panel links, and bold LaTeX block titles) and folio-assistant-core#994 (13cad35b2b5e: bold HTML content-block titles alongside kind labels)."
+              "on": "2026-12-18",
+              "ref": "d6b321e1c2e36550f567904308f5e5f908cac7c4",
+              "evidence": "litlfred 2026-12-18T12:46:45Z tapped \"Merge both and re-pin\" on the card \"Merge the two platform PRs and re-pin qou to them?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgXj3nh8veK5FM6qW4t6LQry) in the project thread \"Build per-paper Lean overview pages\". Brings folio-assistant-sci#316 (d6b321e1c2e3: cited-result-audit --overview) and cat-harness-tools#2688 (7645869d8a25: the per-paper Lean overview on each library page). Bean qou-uipl."
             }
           }
         }
@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "041517b3e1f2067d0fb05c32059eee6e71b0d87a",
+          "ref": "7645869d8a256b17633ece53d8fe30973f8719f0",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-16",
-              "ref": "041517b3e1f2067d0fb05c32059eee6e71b0d87a",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and project thread \"Site and PDF status\" (qou#15153, qou-uist; plus 2026-12-11 card \"Fix the false macro warnings\" for folio-assistant-sci#298). Brings cat-harness-tools#2686 (041517b3e1f2: root publish writes build.json), cat-harness#1514 (ea653517fe84: footer PDF build/failure stamp from papers/status.json), and folio-assistant-sci#298 (b658176a74b8: LaTeX preflight drops false undefined-macro and Cyrillic findings)."
+              "on": "2026-12-18",
+              "ref": "7645869d8a256b17633ece53d8fe30973f8719f0",
+              "evidence": "litlfred 2026-12-18T12:46:45Z tapped \"Merge both and re-pin\" on the card \"Merge the two platform PRs and re-pin qou to them?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgXj3nh8veK5FM6qW4t6LQry) in the project thread \"Build per-paper Lean overview pages\". Brings folio-assistant-sci#316 (d6b321e1c2e3: cited-result-audit --overview) and cat-harness-tools#2688 (7645869d8a25: the per-paper Lean overview on each library page). Bean qou-uipl."
             }
           }
         }

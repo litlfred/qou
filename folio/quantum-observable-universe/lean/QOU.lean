@@ -1282,6 +1282,7 @@ import QOU.Core.QWalkDoobTransform
 import QOU.Core.QWalkHeatFactor
 import QOU.Core.QWalkKernelFactor
 import QOU.Core.QbetaFmapPowerClassPrune
+import QOU.Core.QuVsQouAxiomBridge
 import QOU.Core.QuantumDilogTrunc
 import QOU.Core.QuantumLanglandsDual
 import QOU.Core.QuantumObservableUniverse
@@ -2555,6 +2556,7 @@ import QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T1ObservableQuotient
 import QOU.PreTranscription.T2BraidedPreFibre
+import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
 import QOU.QBeta.ClaspTrace
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.CayleyArgWrap
@@ -2588,6 +2590,7 @@ import QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26
 import QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12
 import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.BraidingNaturalitySimplicityN68AndEulerPositivityN20
+import QOU.StandardModel.N68ChiralityTranscribedSimplicity
 import QOU.StandardModel.BringA4SeesawPMNS
 import QOU.StandardModel.BringConjugationOnGm
 import QOU.StandardModel.BringGenerationSplitAndCKMTexture
@@ -2763,6 +2766,8 @@ import QOU.StandardModel.TwoPhotonIndependence
 import QOU.StandardModel.TwoStageWeinbergThresholdRG
 import QOU.StandardModel.TypeBFoldingChiralityObstruction
 import QOU.StandardModel.TypeBMuonEquipartitionDischarge
+import QOU.StandardModel.VacuumRingCarrierBridges
+import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
@@ -2775,6 +2780,7 @@ import QOU.StandardModel.WritheLevelParity
 import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
+import QOU.StandardModel.N18MixedCableRecouplingDefect
 import QOU.Transcendental.BirthdayAxiomAudit
 import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerNonneg
