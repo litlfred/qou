@@ -220,3 +220,51 @@ Lean, standard axioms) extends it to Seifert surfaces `Σ_{h,2} ⊂ Σ₄`.
 **Candidate 5, counted as in the table above:** strict gives **2**. Weak gives
 no bound: it admits all three, but at two genus levels, and a genus bound does
 not bound crossing number. Neither reading gives 3. No criterion is adopted.
+
+## Addendum 2026-11-28 (b): an orientation-annulus index, candidate 6
+
+`QOU/BringsSurface/LinkAnnulusGenerationIndex.lean` (sorry-free, core Lean)
+defines `gen(L)`, the number of relative orientations in which a two-component
+link does **not** bound an annulus. That is the annulus clause of candidate 5's
+strict reading, counted over both orientations, without the upper genus bound.
+
+- `gen` takes only the values `0, 1, 2` (`genIndex_le_two`). The bound is the
+  number of relative orientations plus one, and `r = 2` is forced because an odd
+  3-braid closes to two components. It is an invariant of the unoriented link
+  and of its mirror.
+- Classification (cited: Epstein, Stallings, Thurston, Rolfsen): on non-split
+  prime 3-braid closures, `gen = 0` only for the Hopf link, `gen = 1` exactly for
+  `T(2,2k)` with `|k| ≥ 2`, and `gen = 2` otherwise, including every hyperbolic
+  closure.
+- The least-crossing member of each class is `e`, `μ`, `τ`
+  (`ladder_genIndex_injective`). `T(2,6)` repeats `μ`'s class
+  (`torus_genIndex`). A SnapPy run over odd words of length `≤ 7` found no prime
+  non-hyperbolic closure other than `T(2,2k)`.
+
+**Candidate 6 counts 3.** Caveats: the index was proposed after the ladder was
+known. `Σ₄` does not enter it. It is **not** connected to the Prym count
+`3 = g − 1`: this three is `2 + 1`. Two alternatives fail and are recorded in the
+same file: the linking number mod 3 is two-valued once orientation is
+forgotten, and the image in `PSL(2,5)` makes `e` and `τ` collide (orders
+`2, 3, 2`). No criterion is adopted.
+
+### Confinement inside the index classes (owner card: C, then A)
+
+Pick, in each class, the fewest-crossing three-strand word with
+`χ_(2,1) ≥ 0` at the proton `q₀` (reading 3, convention D; the `(1³)` block
+is dead and `χ_(3) = q^{exp sum} > 0`). Exact characters from the 2-dim
+`H₃` representation `σ₀ = [[q,1],[0,−1/q]]`, `σ₁ = [[−1/q,0],[1,q]]`.
+
+| class | least length | link type | ruled word | `χ_(2,1)` at `q₀` |
+|---|---|---|---|---|
+| 0 | 3 | Hopf | `σ₀σ₁σ₀` | `0` exactly (boundary) |
+| 1 | 5 | `T(2,4)` | `σ₀⁴σ₁⁻¹` | `≈ −0.66413` (**fails**); mirror `σ₀⁻⁴σ₁` gives `+0.66413` |
+| 2 | 5 | Whitehead, tied with Hopf # trefoil | `σ₀²σ₁⁻¹σ₀σ₁⁻¹` | `≈ +0.23687` |
+
+The link types agree with the ladder. The chirality does not: confinement
+picks the muon's mirror, which the knot-notation convention reads as the
+antimuon. It also does not break the class-2 tie, so primality is still
+needed. This is a scope-(a) negative for confinement as a generation
+selector. The owner chose to record it and keep the ruled muon word
+(owner-rulings row 28). Exact factorisations are in the block's author
+notes.

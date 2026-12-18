@@ -272,6 +272,21 @@
         "reviewed_at": "2026-12-07T14:18:05.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "Item 4 objection resolved: proof and statement give R_tot = 2d - chi(S), with 2d + |chi| only for genus >= 1. Items 2, 3, 6 carry valid inferences (exponential and Kummer sequences, Lean exists_lift_iff). Item 1 remains conditional: strict drop of Krull dimension per descent step and finiteness of d_0 are not derived from observability; the proof now says so and that Lean DescentTower takes them as fields. Item 5 identification of branch points with terminal descent is stated as part of the construction."
+      },
+      {
+        "field_hash": {
+          "md": "5a59b2c7e8f8",
+          "ts": "2bdf35146601"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "Item 1 now assumes finite d_0 and a strict drop per step, from which termination in at most d_0 steps follows; items 2, 3, 6 via the exponential/Kummer sequences and exists_lift_iff, item 4 via Riemann-Hurwitz (Lean field now R_tot = 2d - chi(S)); item 5 reads the terminal fibre data off the fibre adjoint involution."
       }
     ],
     "da-lean-narrative-divergence": [

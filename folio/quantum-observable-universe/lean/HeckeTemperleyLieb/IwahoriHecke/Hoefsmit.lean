@@ -141,12 +141,12 @@ theorem hoefsmit_ew_cell_content_existence
 
 /-! ## Upgrade hook for `prop:hecke-branching-trace-decomposition`
 
-The branching trace decomposition's §3b-cond class
-`HeckeBranchingTraceDecomposition q` had `branchCoefficient : Unit`
-as a placeholder. With `HoefsmitSeminormalBasis` available, the
-field upgrades to operator-valued content. We provide the upgrade
-hook here; the concrete substitution lives in a follow-up PR that
-edits the `hecke-branching-trace-decomposition.lean` file directly. -/
+The branching trace decomposition is now proved over any commutative ring
+from the blockwise-action hypotheses `h₁`, `h₂`
+(`QOU.MassEndomorphism.hecke_branching_trace_decomposition`); its former
+§3b-cond class `HeckeBranchingTraceDecomposition` was retired to fsh-guts
+on 2026-12-11. The hook below is kept for the instantiation of `h₁`, `h₂`
+for the Hoefsmit module at generic `q` (bean `qou-ihyq`). -/
 
 /-- **Upgrade signature** for the branching trace decomposition.
 

@@ -35,59 +35,72 @@ normalisation). This is the **algebraic backbone** the *numerical* bar-parity ga
 necessary-condition / no-go-corroboration lemma — NOT the kernel construction (that
 stays owner-gated multi-session research) and NOT a `c_k` value.
 
-Generic base ring `[Field K]` — `q`, `a` are formal fibre parameters, no archimedean
-structure (CLAUDE.md §7c). Sorry-free.
+Generic base ring `[CommRing R]` with unit deformation parameters `q, a : Rˣ` — formal
+fibre parameters, no archimedean structure (CLAUDE.md §7c). Sorry-free.
 
 `-- Ref:` [koelink1994] https://doi.org/10.1215/S0012-7094-94-07617-0
 (Hahn–Exton q-Bessel); the bar involution `q ↦ q⁻¹` is the standard quantum-group
 duality (Gasper–Rahman, *Basic Hypergeometric Series*, 2nd ed., CUP 2004).
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
+
+/-- Numerator `-q^k` of the Hahn–Exton q-Bessel recurrence ratio `ρ_k = c_{k+1}/c_k`. -/
+def heckeCoeffNum (k : ℕ) (q : R) : R := -q ^ k
+
+/-- Denominator `(1 - q^{k+1})(1 - a q^k)` of the Hahn–Exton q-Bessel recurrence ratio `ρ_k`. -/
+def heckeCoeffDen (k : ℕ) (q a : R) : R := (1 - q ^ (k + 1)) * (1 - a * q ^ k)
 
 /-- The coefficient ratio `ρ_k = c_{k+1}/c_k` of the Hahn–Exton q-Bessel argument
-recurrence (★), with `a = q^{ν+1}` the order parameter. -/
-def heckeCoeffRatio (k : ℕ) (q a : K) : K :=
-  -q ^ k / ((1 - q ^ (k + 1)) * (1 - a * q ^ k))
+recurrence (★) when its denominator is carried as a unit `d : Rˣ`. -/
+def heckeCoeffRatio (k : ℕ) (q : R) (d : Rˣ) : R :=
+  heckeCoeffNum k q * (↑d⁻¹ : R)
 
-/-- **Bar-covariance of the q-Bessel coefficient ratio.**
+/-- **Division-free bar-covariance of the q-Bessel coefficient ratio over `[CommRing R]`.**
 
-Under the bar involution `q ↦ q⁻¹`, `a ↦ a⁻¹`, the ratio `ρ_k` transforms by the
-`k`-independent twist `a q` (`= q^{ν+2}`):  `ρ_k(q⁻¹, a⁻¹) = (a q) · ρ_k(q, a)`.
+Under the bar involution `q ↦ q⁻¹`, `a ↦ a⁻¹` (`q, a : Rˣ`), the cross-multiplied
+recurrence ratio transforms by the `k`-independent twist `a q` (`= q^{ν+2}`):
+`num(q⁻¹) · den(q, a) = (a q) · num(q) · den(q⁻¹, a⁻¹)`. -/
+theorem heckeCoeffRatio_bar_covariance_cross (k : ℕ) (q a : Rˣ) :
+    heckeCoeffNum k (↑q⁻¹ : R) * heckeCoeffDen k (q : R) (a : R) =
+      ((a : R) * (q : R)) * heckeCoeffNum k (q : R) * heckeCoeffDen k (↑q⁻¹ : R) (↑a⁻¹ : R) := by
+  unfold heckeCoeffNum heckeCoeffDen
+  rw [pow_succ, pow_succ]
+  have hy : (q : R) ^ k * (↑q⁻¹ : R) ^ k = 1 := by
+    rw [← mul_pow, q.mul_inv, one_pow]
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := q.mul_inv
+  have ha : (a : R) * (↑a⁻¹ : R) = 1 := a.mul_inv
+  set y := (q : R) ^ k
+  set yi := (↑q⁻¹ : R) ^ k
+  linear_combination
+    (yi * ((q : R) * (↑q⁻¹ : R)) * (y * yi) - (q : R) * (y * yi)) * ha
+      + (yi * (y * yi) - (a : R) * (y * yi)) * hq
+      + (yi - (a : R) * (q : R) * y) * hy
 
-The twist `q^{ν+2} ≠ 1` is the structural **obstruction** to bar-evenness of the `c_k`
-ladder: bar-evenness would require twist `= 1`. This corroborates the sibling
-bar-parity prune (criterion 2(b) retired — bar-oddness is irreducible). -/
-theorem heckeCoeffRatio_bar_covariance (k : ℕ) (q a : K)
-    (hq : q ≠ 0) (ha : a ≠ 0)
-    (h1 : (1 : K) - q ^ (k + 1) ≠ 0) (h2 : (1 : K) - a * q ^ k ≠ 0) :
-    heckeCoeffRatio k q⁻¹ a⁻¹ = (a * q) * heckeCoeffRatio k q a := by
+/-- **Unit-ratio bar-covariance of the q-Bessel coefficient ratio.**
+
+When `d, db : Rˣ` witness the unbarred and barred denominators `(1 - q^{k+1})(1 - a q^k)` and
+`(1 - q^{-(k+1)})(1 - a⁻¹ q^{-k})`, `ρ_k(q⁻¹, a⁻¹) = (a q) · ρ_k(q, a)`. -/
+theorem heckeCoeffRatio_bar_covariance (k : ℕ) (q a d db : Rˣ)
+    (hd : (d : R) = heckeCoeffDen k (q : R) (a : R))
+    (hdb : (db : R) = heckeCoeffDen k (↑q⁻¹ : R) (↑a⁻¹ : R)) :
+    heckeCoeffRatio k (↑q⁻¹ : R) db = ((a : R) * (q : R)) * heckeCoeffRatio k (q : R) d := by
   unfold heckeCoeffRatio
-  -- rewrite inverse-powers to `(·)⁻¹` form and `q^(k+1) → q^k * q`, so every term is
-  -- a rational expression in the three atoms `q^k, q, a` and `ring` sees the inverses.
-  rw [inv_pow, inv_pow, pow_succ]
-  rw [pow_succ] at h1
-  have hqk : q ^ k ≠ 0 := pow_ne_zero _ hq
-  -- bar-side denominators are nonzero (derived from h1, h2)
-  have hq1ne : q ^ k * q ≠ 1 := fun h => h1 (sub_eq_zero.mpr h.symm)
-  have haqkne : a * q ^ k ≠ 1 := fun h => h2 (sub_eq_zero.mpr h.symm)
-  have hb1 : (1 : K) - (q ^ k * q)⁻¹ ≠ 0 := by
-    rw [sub_ne_zero]; exact (inv_ne_one.mpr hq1ne).symm
-  have hb2 : (1 : K) - a⁻¹ * (q ^ k)⁻¹ ≠ 0 := by
-    rw [← mul_inv, sub_ne_zero]; exact (inv_ne_one.mpr haqkne).symm
-  -- generalise the atom `q^k` so `q^(k·2)` does not appear (it would block `ring`)
-  set y := q ^ k with hy
-  have hyq : y * q ≠ 0 := mul_ne_zero hqk hq
-  have hay : a * y ≠ 0 := mul_ne_zero ha hqk
-  have hd2 : (1 : K) - a * y ≠ 0 := h2
-  -- put the RHS over `D₂ = (1-y*q)(1-a*y)`, cross-multiply, and clear the `⁻¹`s.
-  rw [← mul_div_assoc, div_eq_div_iff (mul_ne_zero hb1 hb2) (mul_ne_zero h1 hd2)]
-  field_simp
-  ring
+  have hcross := heckeCoeffRatio_bar_covariance_cross k q a
+  rw [← hd, ← hdb] at hcross
+  calc heckeCoeffNum k (↑q⁻¹ : R) * (↑db⁻¹ : R)
+      = heckeCoeffNum k (↑q⁻¹ : R) * ((d : R) * (↑d⁻¹ : R)) * (↑db⁻¹ : R) := by
+        rw [d.mul_inv, mul_one]
+    _ = (heckeCoeffNum k (↑q⁻¹ : R) * (d : R)) * (↑d⁻¹ : R) * (↑db⁻¹ : R) := by ring
+    _ = ((a : R) * (q : R) * heckeCoeffNum k (q : R)) * ((db : R) * (↑db⁻¹ : R)) * (↑d⁻¹ : R) := by
+        rw [hcross]; ring
+    _ = ((a : R) * (q : R)) * (heckeCoeffNum k (q : R) * (↑d⁻¹ : R)) := by
+        rw [db.mul_inv, mul_one]; ring
 
 end QOU.QBeta

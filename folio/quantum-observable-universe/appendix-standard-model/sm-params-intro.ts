@@ -17,7 +17,7 @@ export default prose({
     "prop:exact-two-loop-qcd-upward-compression",
     "prop:heavy-quark-pendleton-ross-georgi-jarlskog",
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
-    "conj:bring-a4-seesaw-pmns-weinberg-lock",
+    "ident:bring-a4-seesaw-pmns-weinberg-lock",
   ],
   cites: [
     "codata2022",

@@ -56,7 +56,7 @@ LaTeX label: `prop:gb-residue-spectral-sum`
 namespace QOU.BraidKnot
 
 -- Generic over the ambient ring, matching the library declaration
--- (`lean/QOU/BraidKnot/GBResidueSpectralSum.lean:46`). This mirror had `ℝ`
+-- (`lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean:46`). This mirror had `ℝ`
 -- hardcoded throughout, which is the direction of drift opposite to most of
 -- bean `qou-u87j`: here the library is AHEAD and the sibling never picked up
 -- the generalisation. The block settles it — `gb-residue-spectral-sum.md`
@@ -199,7 +199,7 @@ def GBResidueSpectralSum.residueAtLevel (S : GBResidueSpectralSum R) (l : ℕ) :
     The vanishing proved here is of the **canonical zero-extension**, which is
     what makes finiteness statable at all. It is not the conjectural claim, and
     the library twin `QOU.BraidKnot.spectral_sum_finite` in
-    `lean/QOU/BraidKnot/GBResidueSpectralSum.lean` states that correctly: the
+    `lean/QOU/BraidsAndKnots/GBResidueSpectralSum.lean` states that correctly: the
     substantive content of `conj:gs-spectral-sum-finite` is that `levelBound`
     *truly equals* the confinement level `ℓ(K, q₀)` of the underlying braid, so
     that any **analytic** extension of `residue` to `ℕ` vanishes above the

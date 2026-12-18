@@ -5,17 +5,17 @@ $$
 t_3(z, h) = 1 + h^4 (z^2 - h z - 1), \qquad t_4(z, h) = 1 + h^4 (2 + h^2)(z^2 - h z - 1),
 $$
 with difference $t_3(z, h) - t_4(z, h) = -h^4(1 + h^2)(z^2 - h z - 1)$. In particular, both traces equal $1$ identically on the one-row Hecke quadratic locus $z^2 - h z - 1 = 0$.
-2. *Convention-D rational closed form and $h^4, h^6$ expansion.* Whenever $q, q^{-1}, z, h \in R$ satisfy $q \cdot q^{-1} = 1$, $z(q^2 + 1) = q^3$, and $h = q - q^{-1}$, the $[2]_q^2 = h^2 + 4$-cleared Hecke quadratic defect equals $(h^2 + 4)(z^2 - h z - 1) = -(3 + h^2)$, whence
+2. *Two-row Markov rational closed form and $h^4, h^6$ expansion.* Whenever $q, q^{-1}, z, h \in R$ satisfy $q \cdot q^{-1} = 1$, $z(q^2 + 1) = q^3$, and $h = q - q^{-1}$, the $[2]_q^2 = h^2 + 4$-cleared Hecke quadratic defect equals $(h^2 + 4)(z^2 - h z - 1) = -(3 + h^2)$, whence
 $$
 (h^2 + 4)\,t_3(z, h) = 4 + h^2 - 3h^4 - h^6, \qquad (h^2 + 4)\,t_4(z, h) = 4 + h^2 - 6h^4 - 5h^6 - h^8,
 $$
-and $(h^2 + 4)\bigl(t_3(z, h) - t_4(z, h)\bigr) = h^4(1 + h^2)(3 + h^2)$. Over any field $F$ with $q \ne 0$, $q^2 + 1 \ne 0$, and $4 + h^2 - 3h^4 - h^6 \ne 0$, the two-core Markov ratio $r_2 := t_4(z_D, h) / t_3(z_D, h)$ at $z_D = q^3 / (q^2 + 1)$ satisfies
+and $(h^2 + 4)\bigl(t_3(z, h) - t_4(z, h)\bigr) = h^4(1 + h^2)(3 + h^2)$. Over any field $F$ with $q \ne 0$, $q^2 + 1 \ne 0$, and $4 + h^2 - 3h^4 - h^6 \ne 0$, the two-core Markov ratio $r_2 := t_4(z, h) / t_3(z, h)$ at $z = q^3 / (q^2 + 1)$ satisfies
 $$
 1 - r_2 = \frac{h^4 (1 + h^2)(3 + h^2)}{4 + h^2 - 3h^4 - h^6} = \frac{3}{4} h^4 + \frac{h^6 (13 + 13h^2 + 3h^4)}{4(4 + h^2 - 3h^4 - h^6)}
 $$
 (the second equality when $4 \ne 0$ in $F$), with leading Taylor coefficients $\frac{3}{4} h^4 + \frac{13}{16} h^6$.
 
-**Evaluation at the input $q_0$.** The :refterm[aether parameter]{#aether-parameter} $q_0$ is an input, so the following values are an evaluation of the closed form in item 2, not part of the proposition, with no Lean. At $q = q_0$, the ratio $r_2$ at $h = q - q^{-1}$ and $z_D = q^3 / (q^2 + 1)$ satisfies $0 < r_2 < 1$ and
+**Evaluation at the input $q_0$.** The :refterm[aether parameter]{#aether-parameter} $q_0$ is an input, so the following values are an evaluation of the closed form in item 2, not part of the proposition. At $q = q_0$, the ratio $r_2$ at $h = q - q^{-1}$ and $z = q^3 / (q^2 + 1)$ satisfies $0 < r_2 < 1$ and
 $$
 \frac{1501}{1000000} < 1 - r_2 < \frac{1504}{1000000}, \qquad \frac{1503}{1000000} < \frac{1 - r_2}{r_2} < \frac{1507}{1000000} < \frac{21}{10000}.
 $$

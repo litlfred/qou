@@ -508,6 +508,25 @@
         "severity": "minor",
         "evidence": "Full-text read in context; no such construction present."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "eb4c89fecbfb",
+          "ts": "cd7d7150269b",
+          "lean": "e1dd5289a93d",
+          "lean_statement": "2eef24d47d78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-backlog",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:49:42.633Z",
+        "reviewed_sha": "c225f16096f509bfaf74e38fb46aa7f35d437791",
+        "notes": "Narrative proof rewritten to follow the lean.ref declaration step by step; Lean verified sorry-free (PR #13059)."
+      }
     ]
   }
 }

@@ -59,7 +59,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
 
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 from codata_constants import AME_B_HE4_MEV_VALIDATION
@@ -73,7 +74,7 @@ except ImportError:
 
 def main() -> int:
     t0 = time.monotonic()
-    set_compute_dps()
+    set_compute_dps(85)
 
     builder = WitnessBuilder(
         "he4-rho-f-bar-symmetric-audit-probe",
@@ -87,7 +88,7 @@ def main() -> int:
         "docs/audits/2026-06-01-bar-symmetric-discipline-tests.md"
     )
 
-    q = q_at()
+    q = q_at(85)
     q_inv = 1 / q
     h = q - q_inv
     h_sq = h * h
@@ -141,14 +142,14 @@ def main() -> int:
     results = []
     for name, val, is_bar_sym in candidates:
         B_pred = val * m_e * A * 8 * G_catalan
-        err_pct = float((B_pred - B_AME) / B_AME * 100)
-        print(f"  {name:<53} {fmt(val)[:24]:<25} {float(B_pred):15.6f} {err_pct:+10.4f}%")
+        err_pct = (B_pred - B_AME) / B_AME * 100
+        print(f"  {name:<53} {fmt(val)[:24]:<25} {float(B_pred):15.6f} {float(err_pct):+10.4f}%")
         results.append({
             "name": name,
             "value_rho_F": fmt(val),
-            "value_numeric": float(val),
-            "B_pred_MeV": float(B_pred),
-            "err_vs_AME_pct": err_pct,
+            "value_numeric": fmt(val),
+            "B_pred_MeV": fmt(B_pred),
+            "err_vs_AME_pct": fmt(err_pct),
             "bar_symmetric": is_bar_sym,
         })
     print()
@@ -158,28 +159,29 @@ def main() -> int:
     # non-bar-symmetric forms (C7) are shown for comparison but cannot
     # be the "best bar-symmetric" pick.
     bar_sym_results = [r for r in results if r["bar_symmetric"]]
-    best = min(bar_sym_results, key=lambda r: abs(r["err_vs_AME_pct"]))
+    best = min(bar_sym_results, key=lambda r: abs(mp.mpf(r["err_vs_AME_pct"])))
+    best_err = float(mp.mpf(best["err_vs_AME_pct"]))
     print("=" * 78)
     print(" VERDICTS")
     print("=" * 78)
     print()
-    if abs(best["err_vs_AME_pct"]) < 0.1:
+    if abs(best_err) < 0.1:
         verdict = (
             f"BAR-SYMMETRIC CANDIDATE MATCHES — {best['name']} closes "
-            f"⁴He to {best['err_vs_AME_pct']:+.4f}%. Worth investigating "
+            f"⁴He to {best_err:+.4f}%. Worth investigating "
             f"structural derivation."
         )
-    elif abs(best["err_vs_AME_pct"]) < 5:
+    elif abs(best_err) < 5:
         verdict = (
             f"BAR-SYMMETRIC NEAR-MATCH — best is {best['name']} at "
-            f"{best['err_vs_AME_pct']:+.2f}%. Closes the +5.87% gap "
+            f"{best_err:+.2f}%. Closes the +5.87% gap "
             f"partially but not to compute precision. Could be a hint "
             f"or coincidence — needs cross-anchor + categorical derivation."
         )
     else:
         verdict = (
             f"BAR-SYMMETRIC ρ_F CANDIDATES ALL FAIL — best is "
-            f"{best['name']} at {best['err_vs_AME_pct']:+.2f}% vs the "
+            f"{best['name']} at {best_err:+.2f}% vs the "
             f"current production at +5.87%. None of the substrate "
             f"bar-symmetric forms naturally produce ⁴He binding. "
             f"CONFIRMS that ⁴He gap needs the categorical multi-nucleon "
@@ -191,11 +193,11 @@ def main() -> int:
     print(verdict)
     print()
 
-    builder.add_data("q_proton", str(q))
-    builder.add_data("m_e_MeV", str(m_e))
-    builder.add_data("eight_G", str(8 * G_catalan))
-    builder.add_data("B_AME_MeV", str(B_AME))
-    builder.add_data("required_rho_F", str(required_rho_F))
+    builder.add_data("q_proton", fmt(q))
+    builder.add_data("m_e_MeV", fmt_datum(m_e, 11))
+    builder.add_data("eight_G", fmt(8 * G_catalan))
+    builder.add_data("B_AME_MeV", fmt_datum(B_AME, 9))
+    builder.add_data("required_rho_F", fmt(required_rho_F))
     builder.add_data("candidates", results)
     builder.add_data("best_candidate", best)
     builder.add_data("verdict", verdict)
@@ -210,9 +212,9 @@ def main() -> int:
 
     builder.add_assertion(
         name="bar_symmetric_rho_F_candidates_enumerated",
-        computed=len(results) > 0,
-        expected=True,
-        tolerance=0.0,
+        computed="1" if len(results) > 0 else "0",
+        expected="1",
+        tolerance="0",
         source="Enumeration of structurally-motivated bar-symmetric candidates",
     )
 

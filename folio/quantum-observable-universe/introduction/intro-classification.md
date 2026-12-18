@@ -5,7 +5,7 @@ Every structure, state and particle word in the paper falls into one of three cl
 | Structure | What forces it | Class | Statement |
 |---|---|---|---|
 | The category $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$ and its spin labels | the axioms of a quantum observable universe | forced | [spin labels](#prop:spin-labels) |
-| Rank two of the transcription functor $\tau$ | unitarity of $\tau$ | forced | [rank two from unitarity](#prop:transcription-fibre-rank-two) |
+| Rank two of the transcription functor $\tau$ | polynomial growth of the fibre, :refterm[N46]{#named-choice-n46} | derived given a named choice | [rank two](#prop:transcription-fibre-rank-two), item 3 |
 | Pivotal structure and quantum dimension | rigidity and the balancing twist | forced | [classification of states](#prop:mass-states-classification), item 2 |
 | The symmetrising trace $\tau_0$ on $H_n(q)$ | the Markov property and $\tau_0(T_i) = 0$; the [Frobenius axioms](#prop:mass-states-classification) alone admit a family | forced, given positivity of the slot product | [classification of states](#prop:mass-states-classification), item 4 |
 

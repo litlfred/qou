@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0684",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The flavour label of the convention-D pivotal line is switched: `d` and `e⁻` sit on the `K = q` line (`e₁`), `u` and `ν` on `K = q⁻¹`; equivalently the dictionary is `K =…",
+  "decides": "Switch the quark label so the β− definition and the n–p sign agree?",
+  "statement": "The flavour label of the convention-D pivotal line is switched: `d` and `e⁻` sit on the `K = q` line (`e₁`), `u` and `ν` on `K = q⁻¹`; equivalently the dictionary is `K = q^{−2T³}`.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L261",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L261",
+      "quote": "Switch label to d, e− on K = q"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQPb4t4Nn6xfPSXzLAiCUWc"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMV7BL3MbWDpdcywduxxggtH"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11677",
+      "url": "https://github.com/litlfred/qou/pull/11677"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #11677 (derivation), label-switch PR"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 261"
+    }
+  ],
+  "summary": "The flavour label of the convention-D pivotal line is switched: `d` and `e⁻` sit on the `K = q` line (`e₁`), `u` and `ν` on `K = q⁻¹`; equivalently the dictionary is `K =…",
+  "createdAt": "2026-12-05",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L261",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11677",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

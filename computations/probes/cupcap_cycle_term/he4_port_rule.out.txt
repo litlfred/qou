@@ -1,0 +1,20 @@
+R1 bare over 6.0000000000000
+R1 bare under 6.0000000000000
+   over pnpn L/ln[2] = 5.855920453
+   over nppn L/ln[2] = 5.906293769
+   over npnp L/ln[2] = 5.929481469
+   over ppnn L/ln[2] = 5.903108154
+   over nnpp L/ln[2] = 5.903108154
+   over pnnp L/ln[2] = 5.906293769
+4He over  primary  L/ln[2] = 5.903047  B = 17.4331 MeV (AME 28.296, -38.39 %)
+4He over  uniform  L/ln[2] = 5.900531  B = 17.4257 MeV (AME 28.296, -38.42 %)
+   under pnpn L/ln[2] = 6.008017046
+   under nppn L/ln[2] = 5.985194286
+   under npnp L/ln[2] = 5.928942157
+   under ppnn L/ln[2] = 5.987585368
+   under nnpp L/ln[2] = 5.987585368
+   under pnnp L/ln[2] = 5.985194286
+4He under primary  L/ln[2] = 5.977641  B = 17.6534 MeV (AME 28.296, -37.61 %)
+4He under uniform  L/ln[2] = 5.980211  B = 17.6610 MeV (AME 28.296, -37.58 %)
+
+[exited with code 0]

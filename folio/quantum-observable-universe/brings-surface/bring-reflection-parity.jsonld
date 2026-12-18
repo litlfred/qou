@@ -21,7 +21,8 @@
     "papers/quantum-observable-universe/blocks/prf-bring-reflection-parity"
   ],
   "cites": [
-    "references/edge1978"
+    "references/edge1978",
+    "references/riera-rodriguez-1992"
   ],
   "tags": [
     "brings-surface",
@@ -31,7 +32,7 @@
     "reflection",
     "combinatorial-map"
   ],
-  "leanRef": "qou:QOU.Brings.ReflectionParity.hopf_trace_h1_reversing",
+  "leanRef": "qou:QOU.Brings.ReflectionParity.reflection_parity_statement",
   "text": "bring-reflection-parity.md",
   "provenance": "authored"
 }

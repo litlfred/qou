@@ -1,0 +1,61 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:braid-closure-electron",
+  "title": "Electron word s0 s1 s0 closed in the solid torus (Hopf link)",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:braid-closure",
+    "title": "Closed braid in the solid torus",
+    "path": "simulators/braid_closure.html",
+    "commit": "8e444a1eb18a0bbb7927daaca391bc41f09d5a47",
+    "uncommittedChanges": [],
+    "files": {
+      "simulators/braid_closure.html": "75e5d97f8abe1fc3347ccbe5695bfa14f7a6bb8814dc246673a7ff44c9345bc3",
+      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
+      "simulators/lib/qou-sim.js": "1e9c1177e32b6a5fa5eaeee332b8f4d4f6a0d0a4466ae797c021950d7171a914"
+    },
+    "engine": null
+  },
+  "view": null,
+  "params": {
+    "n": 3,
+    "word": "s0 s1 s0",
+    "t": 0
+  },
+  "seed": null,
+  "select": "#top",
+  "theme": "light",
+  "lean": [],
+  "uses": [
+    "prop:braid-closure-geometry"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/braid-closure-electron.png",
+    "mime": "image/png",
+    "sha256": "85ec71f77c57143929d3aca1f7c13b833843882cddf14037edc783df1f20c56b"
+  },
+  "sceneUrl": "simulators/braid_closure.html?n=3&t=0&word=s0+s1+s0",
+  "generatedAt": "2026-12-07T18:41:17Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
+  "generatedWith": "Generated with: Closed braid in the solid torus (sim:braid-closure), n = 3, t = 0, word = s0 s1 s0; simulators/braid_closure.html at 8e444a1; no random seed; output sha256 85ec71f77c57; 2026-12-07."
+}

@@ -1,0 +1,29 @@
+{
+ "$schema": "folio-reference/v1",
+ "id": "alekseevsky-guha1996",
+ "type": "article-journal",
+ "title": "On decomposability of Nambu-Poisson tensor",
+ "author": [
+  {
+   "family": "Alekseevsky",
+   "given": "Dmitri"
+  },
+  {
+   "family": "Guha",
+   "given": "Partha"
+  }
+ ],
+ "container-title": "Acta Mathematica Universitatis Comenianae",
+ "volume": "65",
+ "issue": "1",
+ "page": "1-9",
+ "issued": {
+  "date-parts": [
+   [
+    1996
+   ]
+  ]
+ },
+ "URL": "https://emis.univie.ac.at/journals/AMUC/_vol-65/_no_1/_aleksee/alekseev.html",
+ "note": "Added 2026-12-15 for the corrected Lemma 3.6 of fothleitner2003 (decomposability of Nambu-Poisson tensors of order at least 3). Bibliographic data from the publisher's listing; review status stays unreviewed until a human validates it."
+}

@@ -1,0 +1,263 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:01:37.197227+00:00",
+  "commitSha": "55a3d90e55210f12e9e4538143f3742397842896",
+  "assertions": [
+    {
+      "name": "qou_1puy_2d_state_sum_triangulation_invariance_equals_migdal_rusakov_95dps",
+      "computed": "8.433758354584418579478859241016015206167969105894806040062210420086515432775807673800e-81",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "StateSumLatticeGaugeFrobeniusAndBringWeierstrass.stateSum2D_eq_migdalRusakov2D_and_bring_invariance"
+    },
+    {
+      "name": "qou_3ffh_h2_and_h3_sl2_sl3_vertex_frobenius_markov_three_way_unification_95dps",
+      "computed": "4.794036587204811087007589799791284807592983898925243715929247184753032475314175641074e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "StateSumLatticeGaugeFrobeniusAndBringWeierstrass.partition_unification_H3_sl3_twentyseven_state"
+    },
+    {
+      "name": "qou_ak28_bring_weierstrass_cubic_t3_2t2_3t_4_newton_sums_95dps",
+      "computed": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "StateSumLatticeGaugeFrobeniusAndBringWeierstrass.bring_transposition_fixed_point_weierstrass_cubic"
+    },
+    {
+      "name": "qou_ak28_wronskian_vanishes_on_60_z2_orbit_and_nonzero_on_24_z5_and_30_z4_95dps",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "StateSumLatticeGaugeFrobeniusAndBringWeierstrass.z2_parity_gap_lower_bound_and_hurwitz_sixty_saturation"
+    },
+    {
+      "name": "qou_ak28_constructive_60_weierstrass_s5_a5_s4_s3xs2_z5_orbits_and_6to1_mirrors",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StateSumLatticeGaugeFrobeniusAndBringWeierstrass.bring_weierstrass_60_constructive_subgroup_orbits"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 435,
+  "computation": "eightfold-lattice-statmech-bring-weierstrass",
+  "scriptFile": "eightfold_lattice_statmech_bring_weierstrass_probe.py",
+  "scriptHash": "b4fcdef9bf1d",
+  "scriptCommitSha": "55a3d90e55210f12e9e4538143f3742397842896",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_lattice_statmech_bring_weierstrass_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_lattice_statmech_bring_weierstrass_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 2D state-sum = 2D Migdal-Rusakov lattice gauge theory & q->1 zeta(6) shadow (qou-1puy), three-way H_2/H_3 Frobenius-Markov-vertex partition unification & beta=ln(q) dictionary (qou-3ffh), and Bring genus-4 60 simple Weierstrass points Wronskian & S_5 subgroup orbit decomposition (qou-ak28).",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-lattice-statmech-bring-weierstrass.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "beans_addressed": [
+      "qou-1puy",
+      "qou-3ffh",
+      "qou-ak28"
+    ],
+    "epic": "qou-8lxd",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/StateSumLatticeGaugeFrobeniusAndBringWeierstrass.lean",
+    "audit_report": "docs/audits/2026-12-16-eightfold-lattice-statmech-bring-weierstrass.md",
+    "anti_fit_declaration": {
+      "policy": "NO FITTING, EXCEPT CAL-1/2/3",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_q_patch_note": "q(x) > 1 varies locally across spacetime patches; q_0 = q_at(95) is evaluated strictly as our local proton-pinned ambient patch benchmark."
+    },
+    "substrate_benchmark_q0": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0_step_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "d0_loop_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "beta0_ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061"
+    },
+    "section1_state_sum_lattice_gauge_qou_1puy": {
+      "bring_genus4_cellulations_tested": [
+        {
+          "V": 30,
+          "E": 60,
+          "F": 24,
+          "label": "{5,4} regular map"
+        },
+        {
+          "V": 24,
+          "E": 60,
+          "F": 30,
+          "label": "{4,5} dual map"
+        },
+        {
+          "V": 4,
+          "E": 30,
+          "F": 20,
+          "label": "4-vertex triangulation"
+        },
+        {
+          "V": 1,
+          "E": 8,
+          "F": 1,
+          "label": "fundamental 16-gon"
+        }
+      ],
+      "max_cellulation_and_pachner13_residual_85dps": "8.433758354584418579478859241016015206167969105894806040062210420086515432775807673800e-81",
+      "migdal_rusakov_genus4_zero_area_at_q0_exact_85dps": "1.016661720578519848871720164266073021289719880489930869740230018862453387199748508892",
+      "migdal_rusakov_genus4_remainder_tail_upper_bound_85dps": "4.067835073718012955454117375089832949462388427481108393164122904692042722389864133989e-90",
+      "migdal_rusakov_genus4_casimir_area_at_q0_exact_85dps": "1.014677163566689388992132537145732783547885214572878784055878558930028676708674774973",
+      "classical_q1_shadow_zeta6_pi6_over_945_85dps": "1.017343061984449139714517929790920527901817490032853561842408664004332182901957897883"
+    },
+    "section2_partition_function_unification_qou_3ffh": {
+      "h2_three_way_residual_85dps": "0.0",
+      "h3_universal_z_ocneanu_residual_85dps": "0.0",
+      "h3_sl2_8state_three_way_residual_85dps": "5.992545734006013858759487249739106009491229873656554644911558980941290594142719551343e-95",
+      "h3_sl3_27state_three_way_residual_85dps": "4.794036587204811087007589799791284807592983898925243715929247184753032475314175641074e-94",
+      "eightfold_sl3_quantum_dimensions_at_q0": {
+        "q3_fundamental_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "dim_q_10_decuplet_85dps": "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+        "dim_q_8_octet_85dps": "8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+        "dim_q_1_singlet": "1",
+        "cube_sum_dim10_plus_2_dim8_plus_1_eq_q3_cubed_85dps": "28.19734321338385941482834214291252707800090834868657088096870959557628747741167649665"
+      },
+      "boltzmann_ln_q0_block_energies": {
+        "E_decuplet_3_85dps": "9.314492903607506432637299123175957136346144717000896021080511005066088436166384106417",
+        "E_octet_21_85dps": "11.76243732314329752119328115863899932130812393711332054880571962946452166432462929564",
+        "E_singlet_111_85dps": "32.00311202557199118016654658552796427513274856890255603919539150171521854002183075663",
+        "boltzmann_identity_residual_85dps": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96"
+      }
+    },
+    "section3_bring_60_weierstrass_orbits_qou_ak28": {
+      "selected": "none",
+      "weierstrass_cubic": "t^3 + 2 t^2 + 3 t + 4 = 0",
+      "cubic_discriminant": -200,
+      "real_root_85dps": "-1.650629191439388218880800967426197435895495231706172591999594185884157996143886660917",
+      "complex_root_real_85dps": "-0.1746854042803058905595995162869012820522523841469137040002029070579210019280566695413",
+      "complex_root_imag_85dps": "1.546868887231396277142806234523730066666730295343577031615427546207956296144934835441",
+      "wronskian_gap_audit": {
+        "Z5_24_pentagon_centres": {
+          "vanishing_orders": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "gap_sequence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weierstrass_weight": 0,
+          "wronskian_det_abs_eq_2_plus_sqrt5_85dps": "4.236067977499789696409173668731276235440618359611525724270897245410520925637804899414",
+          "wronskian_minus_phi_cubed_residual_85dps": "2.247204650252255197034807718652164753559211202621207991841834617852983972803519831754e-95"
+        },
+        "Z4_30_vertices": {
+          "vanishing_orders": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "gap_sequence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weierstrass_weight": 0,
+          "wronskian_det_abs_exact_rational": "25/256",
+          "wronskian_minus_25_over_256_residual_85dps": "0.0"
+        },
+        "Z2_60_transposition_orbit": {
+          "vanishing_orders": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "gap_sequence": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "weierstrass_weight": 1,
+          "wronskian_det_0123_abs_85dps": "0.0",
+          "osculating_det_0124_abs_85dps": "0.006383786484291304370067204205219204622933876877357594645768565041080303049954190645032"
+        }
+      },
+      "subgroup_orbit_decompositions_of_W60": {
+        "S5_order_120": [
+          60
+        ],
+        "A5_order_60_regular": [
+          60
+        ],
+        "S4_order_24": [
+          12,
+          12,
+          12,
+          24
+        ],
+        "S3xS2_order_12": [
+          6,
+          6,
+          6,
+          6,
+          12,
+          12,
+          12
+        ],
+        "Z5_order_5": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "mirror_projection_60_to_10_fiber_size": 6
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

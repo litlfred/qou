@@ -30,26 +30,26 @@
     relating factor R is UNIQUELY DETERMINED, i.e. the "convention freedom"
     the q-dim route probe flagged (span 0.41→5.62) is not a free DOF.
 
-  Base ring (§7c): generic `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`
+  Base ring (§7c): generic `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
   — purely algebraic/ordered content, no archimedean construct, no q₀.
 -/
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 
 namespace QOU.MassTheory
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **I-1 — no uniform scalar per-knot density.**
 If the proton/neutron chi-cache traces are ≥ 1.15 asymmetric
-(`trp ≥ (115/100)·trn`) while the round-trip densities are ≤ 1.001
-near-degenerate (`rp ≤ (1001/1000)·rn`), then there is NO knot-independent
+(`115 * trn ≤ 100 * trp`) while the round-trip densities are ≤ 1.001
+near-degenerate (`1000 * rp ≤ 1001 * rn`), then there is NO knot-independent
 scalar `f` with `ρ = f · tr_M` for both nucleons. Scope-(b) exclusion of the
 uniform-scalar density family (the cited invariant is this impossibility). -/
 theorem no_uniform_scalar_density
     (trp trn rp rn f : R) (htn : 0 < trn) (hrn : 0 < rn)
-    (hasym : (115 : R) / 100 * trn ≤ trp)
-    (hdeg : rp ≤ (1001 : R) / 1000 * rn)
+    (hasym : 115 * trn ≤ 100 * trp)
+    (hdeg : 1000 * rp ≤ 1001 * rn)
     (hp : rp = f * trp) (hn : rn = f * trn) : False := by
   -- f must be positive: ρ_n = f·tr_n > 0 with tr_n > 0.
   have hf : 0 < f := by
@@ -58,11 +58,11 @@ theorem no_uniform_scalar_density
       rw [← hn] at hneg; linarith
     · rw [h, zero_mul] at hn; linarith
     · exact h
-  -- ρ_p = f·tr_p ≥ f·(1.15·tr_n) = 1.15·ρ_n.
-  have key : (115 : R) / 100 * rn ≤ rp := by
+  -- 100·ρ_p = f·(100·tr_p) ≥ f·(115·tr_n) = 115·ρ_n.
+  have key : 115 * rn ≤ 100 * rp := by
     have hmul := mul_le_mul_of_nonneg_left hasym hf.le
     rw [hp, hn]; nlinarith [hmul]
-  -- 1.15·ρ_n ≤ ρ_p ≤ 1.001·ρ_n with ρ_n > 0 is impossible.
+  -- 1150·ρ_n ≤ 1000·ρ_p ≤ 1001·ρ_n with ρ_n > 0 is impossible.
   nlinarith [key, hdeg, hrn]
 
 /-- **I-6 (distinctness).** If the chi-cache trace relates to the F_Bor braid
@@ -77,11 +77,12 @@ theorem traceConventions_distinct_of_factor_ne_one
   exact hc (mul_right_cancel₀ (ne_of_gt hFbor) (h.trans (one_mul trFbor).symm))
 
 /-- **I-6 (uniqueness / no hidden DOF).** Once the canonical convention is
-fixed (`trFbor ≠ 0`), the relating factor is uniquely determined
-`c = trChiCache / trFbor` — the convention freedom is not a free parameter. -/
+fixed (`trFbor ≠ 0`), any factor relating `trChiCache` to `trFbor` is uniquely
+determined — the convention freedom is not a free parameter. -/
 theorem traceConvention_factor_determined
-    (trChiCache trFbor c : R) (hFbor : trFbor ≠ 0)
-    (hrel : trChiCache = c * trFbor) : c = trChiCache / trFbor := by
-  rw [hrel, mul_div_assoc, div_self hFbor, mul_one]
+    (trChiCache trFbor c₁ c₂ : R) (hFbor : trFbor ≠ 0)
+    (hrel₁ : trChiCache = c₁ * trFbor) (hrel₂ : trChiCache = c₂ * trFbor) :
+    c₁ = c₂ :=
+  mul_right_cancel₀ hFbor (hrel₁.symm.trans hrel₂)
 
 end QOU.MassTheory

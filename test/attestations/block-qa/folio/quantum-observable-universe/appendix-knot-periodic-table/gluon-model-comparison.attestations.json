@@ -1,0 +1,954 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-knot-periodic-table/gluon-model-comparison",
+    "path": "folio/quantum-observable-universe/appendix-knot-periodic-table/gluon-model-comparison"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). Line 31: 'the other models overshoot |Delta|, giving |Q| > 0.87 MeV' is false for Model D, whose row gives |Delta x E0| = 0.8693 MeV < 0.87. Pre-existing on main (same sentence at main line 31); the PR rewrote the sentence before it but kept this clause. '> 0.86 MeV' or 'at least 0.869 MeV' would be true.",
+        "severity": "minor"
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "0d46ea3c5b54",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:53.000Z",
+        "reviewed_sha": "96874d030c6a066b4ef4d26783e43b7d6b3d1447",
+        "severity": "major",
+        "evidence": "Full re-read of the block at PR #8892 head 96874d030c after d18cf2eb2 (E0 = Q/Δ_A stated as a fit; Model A's row 'not a test'; table ranks models only relative to A). Arithmetic checked: -0.1883×4.155 = -0.7824, -0.3521×4.155 = -1.4630, -0.78233/-0.3521 = 2.222. The first sentence still concludes 'The nucleon NF requires no explicit gluon factors L± beyond B_3. Five candidate models illustrate this.' After this PR the table cannot illustrate it: E0 is fitted to Model A, and each model's own implied E0 (last column) would reproduce Q exactly, so the numbers do not discriminate between models. The remaining support is the double-counting argument in the Interpretation, which is structural. The opening sentence should rest on that argument, or be stated as the model's choice.",
+        "notes": "Left by the PR: its own new sentence contradicts the block's headline claim. Report only."
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:empirical-claims-cleanup-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:53:43.000Z",
+        "reviewed_sha": "e286d40a6ca9d857bbc15ada632b05d6c9494e52",
+        "evidence": "Resolved (QA major on #8892): the opening now states the no-extra-gluon choice as the model's, gives the double-counting argument as its reason, and says the fitted-E₀ comparison does not test it."
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). The opening no longer rests on the table: it states the choice as the model's, gives the double-counting argument (Interpretation) as its reason, and says the comparison does not test it because E0 is fitted. Resolves the previous major finding."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "0d46ea3c5b54",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:53.000Z",
+        "reviewed_sha": "96874d030c6a066b4ef4d26783e43b7d6b3d1447",
+        "evidence": "Full re-read of the block at PR #8892 head 96874d030c after d18cf2eb2 (E0 = Q/Δ_A stated as a fit; Model A's row 'not a test'; table ranks models only relative to A). Arithmetic checked: -0.1883×4.155 = -0.7824, -0.3521×4.155 = -1.4630, -0.78233/-0.3521 = 2.222. The overclaims the PR targets are gone: 'matches CODATA exactly', 'calibrates E0', 'NF are confirmed', 'completely encodes', and exact color neutrality. The remaining overclaim is the opening sentence, recorded under da-circular."
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). 'double-counts the gluon contribution' is asserted rather than derived, but the opening now presents the whole no-extra-gluon NF as the model's choice resting on that argument, so the block does not claim more than it supports."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). E0 = Q/Delta_A is stated three times as a fit outside CAL-1/2/3; the degree of freedom is visible, not hidden."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "0d46ea3c5b54",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:53.000Z",
+        "reviewed_sha": "96874d030c6a066b4ef4d26783e43b7d6b3d1447",
+        "severity": "minor",
+        "evidence": "Full re-read of the block at PR #8892 head 96874d030c after d18cf2eb2 (E0 = Q/Δ_A stated as a fit; Model A's row 'not a test'; table ranks models only relative to A). Arithmetic checked: -0.1883×4.155 = -0.7824, -0.3521×4.155 = -1.4630, -0.78233/-0.3521 = 2.222. 'triples |Δ × E0| to −2.51 MeV' sets an absolute value equal to a negative number, and -2.51/-0.7823 = 3.2, not 3. Pre-existing wording in a sentence the PR edited.",
+        "notes": "Report only."
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:empirical-claims-cleanup-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:53:43.000Z",
+        "reviewed_sha": "e286d40a6ca9d857bbc15ada632b05d6c9494e52",
+        "evidence": "Resolved: 'Δ×E₀ = −2.51 MeV, about 3.2 times Model A's value' (2.51/0.7823 = 3.21); color neutrality stated as not met exactly, no tolerance fixed."
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). 'gives Delta x E0 = -2.51 MeV ... about 3.2 times Model A's value' (2.51/0.7823 = 3.21) is consistent; the absolute-value-equals-negative wording is gone."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Accurately compares Models A-E. Empirical matching with CODATA confirms Model A uniqueness without overclaiming.",
+        "reviewed_at": "2026-07-08T08:56:07.000Z",
+        "reviewed_sha": "5b0a0d1f97c8b0a3ec213c719bb38e3c69fcbb42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "warn",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        },
+        "evidence": "Block is quite long, consider breaking it up for clarity."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Clean. No branch/audit working labels, bean ids, PR or branch names, AGENTS.md / skill-file or audit-memo pointers, dated status notes, or first-person work narration found in the .md body or the published .ts title.",
+        "reviewed_at": "2026-08-08T00:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:56.792Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "'intrinsic ..., not an additional factor' + 'single-crossing unknots, not full trefoils'",
+        "notes": "substantive mathematical contrast: intrinsic-vs-double-counted Hopf factor and the trefoil-vs-crossing assignment ARE the block's claims, backed by the Table K.3 numbers; kept"
+      },
+      {
+        "field_hash": {
+          "md": "0d46ea3c5b54",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:53.000Z",
+        "reviewed_sha": "96874d030c6a066b4ef4d26783e43b7d6b3d1447",
+        "evidence": "Full re-read of the block at PR #8892 head 96874d030c after d18cf2eb2 (E0 = Q/Δ_A stated as a fit; Model A's row 'not a test'; table ranks models only relative to A). Arithmetic checked: -0.1883×4.155 = -0.7824, -0.3521×4.155 = -1.4630, -0.78233/-0.3521 = 2.222. New negations ('its row is not a test', 'a fitted scale, not one of the calibrations CAL-1/2/3', 'This is a fit') carry information a reader needs about the comparison boundary, so they are not the trap. The older ', not an additional factor' was judged pass by agent:q00 and is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:56.918Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "full-block read; no rhetorical pivot construction present"
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:57.032Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "full-block read; no em dash construction present"
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:57.077Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "full-block read; no triples construction present"
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:57.173Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "full-block read; no closing aphorism construction present"
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:57.289Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "full-block read; no meta commentary construction present"
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:57.342Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "full-block read; no thesis restatement construction present"
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:57.382Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "full-block read; no performed warmth construction present"
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:57.421Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "'completely encodes confinement and gluon binding'",
+        "notes": "factual completeness claim about the NF decomposition (L+/L- terms shown explicitly), not inflation; pass"
+      },
+      {
+        "field_hash": {
+          "md": "0d46ea3c5b54",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:empirical-claims-cleanup-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:45:24.000Z",
+        "reviewed_sha": "11f43db9cf7606bbebbff5c1a86d171ecec9065c",
+        "evidence": "Full re-read after d18cf2eb2: 'matches CODATA exactly' replaced by the by-construction statement (E₀ = Q/Δ_A fitted; verified the Δ×E₀ column uses E₀ = 4.155 for all rows); 'confirmed', 'completely encodes' and the color-neutrality claim narrowed."
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:empirical-claims-cleanup-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:53:43.000Z",
+        "reviewed_sha": "e286d40a6ca9d857bbc15ada632b05d6c9494e52",
+        "evidence": "Full re-read after this round; no remaining overclaims in the edited text."
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "2f2e4ccaa743",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T20:33:57.461Z",
+        "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
+        "evidence": "full-block read; no nonspeakable construction present"
+      },
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance of this construction; no em dashes in the block."
+      }
+    ],
+    "da-arity-conflation": [
+      {
+        "field_hash": {
+          "md": "ff1639b074d5",
+          "ts": "9178e64f4bc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:57:36.000Z",
+        "reviewed_sha": "2e0a771e5497037b13f7ef357afde027f3733a75",
+        "evidence": "Full re-read of the block at PR #8892 head 2e0a771e54 (opening now states the no-extra-gluon NF as the model's choice resting on the double-counting argument; '-2.51 MeV, about 3.2 times Model A's value'; color neutrality 'not met exactly, no tolerance fixed'; display math joined onto single lines). No instance found."
+      }
+    ]
+  }
+}

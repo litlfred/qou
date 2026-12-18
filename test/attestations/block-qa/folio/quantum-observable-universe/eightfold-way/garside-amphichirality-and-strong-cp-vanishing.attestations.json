@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/garside-amphichirality-and-strong-cp-vanishing",
+    "path": "folio/quantum-observable-universe/eightfold-way/garside-amphichirality-and-strong-cp-vanishing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a1e3ac20db2",
+          "ts": "519b9582e379"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:33:01.203251Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Items 1-3 and the T0^9 part of item 4 agree with QOU/EightfoldWay/GarsideAmphichiralityAndTreeLevelStrongCpVanishing.lean (amphichiralConjW_mirrorHom_and_anti_zpow :304, ocneanuTraceLevelNCleared_gluonZPow_bar_even :913, level2_and_level3_gluonZPow_bar_odd_zero :939, gluonUnit_and_inv_cubic_annihilator :1012, level2_and_level3_gluonZPow_chebyshev_closed_form :1141, single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero :1352). Mismatch in item 4 trailing clause: md says 'every balanced chiral/anti-chiral flux-tube configuration [has] zero total writhe and zero bar-odd Ocneanu trace at every level N'; Lean BalancedSingletTubeConfig (:1324) is three integers and only proves totalWrithe = 0 (true by the definition :1330, sum + its negation) and q^0 - qi^0 = 0; the zero bar-odd trace is proved only for the single pair T0^9 + mirror(T0^9). Unproved trailing claim (owner rule 2026-12-11 (3)). Minor: item 4 states the explicit bar-odd formulas as equalities, Lean main statement gives only positivity (formulas are internal haves); item 3 level-2 formula is the Lean one multiplied by [2]_q on both sides."
+      }
+    ]
+  }
+}

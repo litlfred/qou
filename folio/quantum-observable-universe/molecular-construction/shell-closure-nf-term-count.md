@@ -11,7 +11,7 @@ $$
 
 *No $Z$ falls in the gap $(1.4, 3.0)$. This gap is the algebraic shell gap of the Hecke chain.*
 
-## Setup
+**Setup**
 
 **The quotient atom model.** Given a neutral atom with $Z$ protons, $N$ neutrons, and $Z$ electrons, quotient the nuclear core $\mathcal{N}(Z, N)$ to a single formal variable. The resulting element lives in $H_{Z+1}(q)$ with crossing types:
 
@@ -32,7 +32,7 @@ These are Chebyshev $U$-type polynomials in $h = q - q^{-1}$ with the Hecke eige
 
 **The NF.** The atom is built by sequential Hopf-linking. Start with $\mathcal{N}$ and add $e_1, e_2, \ldots, e_Z$ one at a time, reducing via Gröbner–Shirshov at each step.
 
-## Computational evidence
+**Computational evidence**
 
 The quotient NF term count for $Z = 1$ through $8$ (corrected $(\sigma^{-1})^Z$ crossing):
 
@@ -46,7 +46,7 @@ See [Table 2](#tbl:shell-closure-nf-term-count-table2-data).
 
 The gap separating these bands is the **algebraic shell gap**. This discrete structural feature of the Hecke normal form encodes the pairing principle without input from angular momentum or spin.
 
-## Pairing mechanism
+**Pairing mechanism**
 
 The Chebyshev sign alternation of $c_Z$ drives pairing:
 
@@ -56,7 +56,7 @@ The Chebyshev sign alternation of $c_Z$ drives pairing:
 
 For s-shells, the suppression is exact ($\gamma = 1$) because $|c_Z|$ is small ($0.209$ at $Z = 2$, $0.427$ at $Z = 4$). For p-shells, $|c_Z|$ has grown ($0.664$ at $Z = 6$, $0.930$ at $Z = 8$) so the suppression is approximate ($\gamma \approx 1.3$).
 
-## Global scaling
+**Global scaling**
 
 All coefficients in the $Z$-electron quotient atom carry a global prefactor $Z^Z$:
 
@@ -66,6 +66,6 @@ $$
 
 For carbon ($Z = 6$), $6^6 = 46656$ appears in every term.
 
-## Scope and limitations
+**Scope and limitations**
 
 The $\gamma < 2$ criterion detects electron pairing (every even $Z$), not full noble-gas shell closures ($Z = 2, 10, 18, 36, \ldots$). The 1D Hecke chain $H_{Z+1}(q)$ encodes radial shell structure but lacks angular momentum. It cannot distinguish $2p^2$ ($Z = 6$) from $2p^6$ ($Z = 10$, neon). Detecting noble-gas closures requires a product structure $H_{Z+1}(q) \otimes \mathrm{Rep}(\mathrm{SO}(3))$ where the Hecke chain handles radial pairing and the rotation group handles sub-shell degeneracy $2\ell + 1$.

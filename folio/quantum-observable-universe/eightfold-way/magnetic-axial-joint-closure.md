@@ -1,4 +1,4 @@
-**Proposition.** *Let $R$ be a field of characteristic zero, $d, r, a \in R$ with $r \ne -1$. There is $G \in R$ with $1 - 3G \ne 0$, $(1+3G)/(1-3G) = r$ and $G\,d = a$ if and only if*
+*Let $R$ be a field of characteristic zero, $d, r, a \in R$ with $r \ne -1$. There is $G \in R$ with $1 - 3G \ne 0$, $(1+3G)/(1-3G) = r$ and $G\,d = a$ if and only if*
 
 $$
   a \;=\; d \cdot \frac{r - 1}{3\,(r + 1)} .

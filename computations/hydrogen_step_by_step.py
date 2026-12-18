@@ -4,7 +4,7 @@ hydrogen_step_by_step.py — full per-term decomposition of m(¹H)
 Walks every term of the canonical 6-term mass tower for ¹H
 (= 1 proton + 1 electron, bound by ~13.6 eV) under the
 post-2026-05-03 paper-canonical convention (symmetric Li_2^q
-brane-tower per `conj:mass-endomorphism-tower`).
+brane-tower per `ident:mass-endomorphism-tower`).
 
 Goal: produce a single witness JSON listing every input, every
 term, every gap, and the cumulative error vs CODATA m(¹H).
@@ -59,12 +59,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from _li_2_q_util import li_2_q as Li_2_q  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV, M_P_MEV_VALIDATION  # noqa: E402
-
-set_compute_dps()
 
 # P31 compliance: M_E_MEV and M_P imported from codata_constants (single
 # source of truth).  M_H is the ¹H atomic mass and is not in the canonical
@@ -196,26 +195,26 @@ def main() -> int:
     # record the upstream hashes alongside the data load.
     w.add_data("convention", "paper canonical (Li_2^q, 2026-05-03 revision)")
     w.add_data("q_pinned", q_str)
-    w.add_data("m_e_MeV_anchor", str(M_E_MEV))
-    w.add_data("BE_H_MeV", str(BE_H_MEV))
+    w.add_data("m_e_MeV_anchor", fmt_datum(M_E_MEV, 11))
+    w.add_data("BE_H_MeV", fmt_datum(BE_H_MEV, 8))
     w.add_data("proton_terms_cat_units", {
-        "T1_descended":            str(t1),
-        "T2_single_Li2q":          str(t2),
-        "T3_pair_Li2q":            str(t3),
-        "T4_Frobenius":            str(t4),
-        "T5_chirality_BW_A_grade": str(t5),
-        "T6_Habiro_A_nucleon":     str(t6),
-        "T7_sigma_shell":          str(t7),
-        "m_hecke_sum":             str(m_hecke),
+        "T1_descended":            fmt(t1),
+        "T2_single_Li2q":          fmt(t2),
+        "T3_pair_Li2q":            fmt(t3),
+        "T4_Frobenius":            fmt(t4),
+        "T5_chirality_BW_A_grade": fmt(t5),
+        "T6_Habiro_A_nucleon":     fmt(t6),
+        "T7_sigma_shell":          "0",
+        "m_hecke_sum":             fmt(m_hecke),
     })
     w.add_data("predictions_MeV", {
-        "m_p_pred":     str(m_p_pred),
-        "m_p_CODATA":   str(M_P_CODATA_MEV),
-        "m_p_residual_pct": str(pp_residual),
-        "m_H_pred":     str(m_H_pred),
-        "m_H_CODATA":   str(M_H_CODATA_MEV),
-        "m_H_residual_MeV": str(h_residual_MeV),
-        "m_H_residual_pct": str(h_residual_pct),
+        "m_p_pred":     fmt(m_p_pred),
+        "m_p_CODATA":   fmt_datum(M_P_CODATA_MEV, 11),
+        "m_p_residual_pct": fmt(pp_residual),
+        "m_H_pred":     fmt(m_H_pred),
+        "m_H_CODATA":   fmt_datum(M_H_CODATA_MEV, 10),
+        "m_H_residual_MeV": fmt(h_residual_MeV),
+        "m_H_residual_pct": fmt(h_residual_pct),
     })
     w.add_data("gap_inventory", [
         {"name": "T7_A1_not_implemented",
@@ -233,11 +232,11 @@ def main() -> int:
          "doc": "previous 1.50% closure was T2≈1M cat-units from Φ_q near-pole at |V̂|=0.989 > q^{-1}=0.901; Li_2^q gives finite T2≈1.6"},
     ])
     w.add_assertion("li_2_q_finite_proton",
-                    computed=1.0 if mp.isfinite(t2) else 0.0,
-                    expected=1.0)
+                    computed="1" if mp.isfinite(t2) else "0",
+                    expected="1", tolerance="0")
     w.add_assertion("m_p_pred_honest_gap_above_50pct",
-                    computed=1.0 if mp.fabs(pp_residual) > 50 else 0.0,
-                    expected=1.0)
+                    computed="1" if mp.fabs(pp_residual) > 50 else "0",
+                    expected="1", tolerance="0")
 
     out = w.save()
     print(f"  Witness: {out.name}")

@@ -1,0 +1,62 @@
+{
+ "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+ "F_need": "1.01351207343",
+ "cells": {
+  "K2_wired": {
+   "at_q1": "2",
+   "MeV": "1.276089436",
+   "rel": "-0.0133319",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "L1_Lq=1": {
+   "at_q1": "2",
+   "MeV": "1.264792096",
+   "rel": "-0.022067",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "L2_Lq=h": {
+   "at_q1": "2",
+   "MeV": "1.29232313",
+   "rel": "-0.000780094",
+   "lead_0.1pct": true,
+   "pass_sigma/100": false
+  },
+  "L3_Lq=hbar": {
+   "at_q1": "2",
+   "MeV": "1.402526567",
+   "rel": "0.0844288",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "D1_(1+2x)/(1+x)": {
+   "at_q1": "2",
+   "MeV": "1.275845855",
+   "rel": "-0.0135203",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "D2_1/(1+x)": {
+   "at_q1": "2",
+   "MeV": "1.2512778",
+   "rel": "-0.0325162",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "H0_no_tower": {
+   "at_q1": "2",
+   "MeV": "1.263561828",
+   "rel": "-0.0230182",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "N3_[3]": {
+   "at_q1": "2",
+   "MeV": "1.257765384",
+   "rel": "-0.0275",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  }
+ }
+}

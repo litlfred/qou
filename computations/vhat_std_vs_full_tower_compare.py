@@ -30,8 +30,8 @@ from pathlib import Path
 
 import mpmath as mp
 
-from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -103,12 +103,12 @@ def _predict(channel: str, per_gen_w: dict, q0, qi, z) -> dict:
             "m_hecke": n["m_hecke_50dps"],
             "vhat_i": n["wedderburn_vols_full_50dps"],
         },
-        "m_p_MeV": str(m_p_MeV),
-        "m_n_MeV": str(m_n_MeV),
-        "rel_diff_p": str(rel_p),
-        "rel_diff_p_percent": str(rel_p * 100),
-        "rel_diff_n": str(rel_n),
-        "rel_diff_n_percent": str(rel_n * 100),
+        "m_p_MeV": fmt(m_p_MeV),
+        "m_n_MeV": fmt(m_n_MeV),
+        "rel_diff_p": fmt(rel_p),
+        "rel_diff_p_percent": fmt(rel_p * 100),
+        "rel_diff_n": fmt(rel_n),
+        "rel_diff_n_percent": fmt(rel_n * 100),
     }
 
 
@@ -167,30 +167,51 @@ def main() -> int:
     )
     builder._upstream_hashes.append(per_gen_hash)
     builder.add_parameter("q_0_50dps", str(per_gen_w["parameters"]["q_0_50dps"]))
-    builder.add_parameter("M_E_MEV_CAL1", str(M_E_MEV))
+    builder.add_parameter("M_E_MEV_CAL1", fmt_datum(M_E_MEV, 11))
     builder.add_parameter("production_default_channel", "full")
     builder.add_data("full_channel", res_full)
     builder.add_data("std_channel", res_std)
     builder.add_data("comparison", {
         "m_p_full_MeV": res_full["m_p_MeV"],
         "m_p_std_MeV": res_std["m_p_MeV"],
-        "delta_m_p_std_minus_full_MeV": str(delta_mp),
+        "delta_m_p_std_minus_full_MeV": fmt(delta_mp),
         "rel_diff_p_full": res_full["rel_diff_p"],
         "rel_diff_p_std": res_std["rel_diff_p"],
-        "abs_rel_p_full": str(abs_full),
-        "abs_rel_p_std": str(abs_std),
+        "abs_rel_p_full": fmt(abs_full),
+        "abs_rel_p_std": fmt(abs_std),
         "m_n_full_MeV": res_full["m_n_MeV"],
         "m_n_std_MeV": res_std["m_n_MeV"],
         "rel_diff_n_full": res_full["rel_diff_n"],
         "rel_diff_n_std": res_std["rel_diff_n"],
-        "m_p_codata_MeV": str(M_P_MEV_CODATA),
-        "m_n_codata_MeV": str(M_N_MEV_CODATA),
+        "m_p_codata_MeV": fmt_datum(M_P_MEV_CODATA, 11),
+        "m_n_codata_MeV": fmt_datum(M_N_MEV_CODATA, 11),
         "std_vs_full_m_p_verdict": verdict,
     })
-    builder.set_content_block("conj:mass-endomorphism-tower")
-    out = builder.save()
+    builder.set_content_block("ident:mass-endomorphism-tower")
+    out = _save_silent_witness(builder)
     print(f"  Witness: {Path(out).name}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

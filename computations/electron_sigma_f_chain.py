@@ -62,9 +62,13 @@ sys.path.insert(0, os.path.join(HERE, "substrate"))
 sys.path.insert(0, HERE)
 
 import cvxpy as cp  # noqa: E402
-from q_parameter import Q as q0, Q_INV as qi0  # noqa: E402
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
-q0, qi0 = float(q0), float(qi0)
+set_compute_dps(85)
+q0 = q_at(85)
+qi0 = mp.mpf(1) / q0
 z = q0**3 / (q0**2 + 1)
 
 
@@ -76,7 +80,7 @@ def confinement_dual(T_diag, n_target, tol=1e-6):
     Returns σ_F = n_target·y₀*, the multiplicity μ = rank Φ*, the per-block
     duals, primal/dual objective and gap. T is diagonal (Markov weighting)."""
     k = len(T_diag)
-    T = np.diag(np.asarray(T_diag, dtype=float))
+    T = np.diag([float(v) for v in T_diag])
     Phi = cp.Variable((k, k), PSD=True)
     norm_c = cp.trace(Phi) == n_target
     block_c = [Phi[i, i] >= 0 for i in range(k)]
@@ -111,12 +115,12 @@ def confinement_dual(T_diag, n_target, tol=1e-6):
 # as a DIAGONAL cost, not a Gram, so there is no singularity to handle --
 # only the weight itself was wrong.
 _h = q0 - qi0
-TR_M = [1.0, z, z, z * z, z * z, _h * z * z + z]
+TR_M = [mp.mpf(1), z, z, z * z, z * z, _h * z * z + z]
 
 
 def main() -> int:
     print(f"  σ_F(Z) ELECTRON-DRESSING CHAIN — confinement-SDP dual   "
-          f"q₀={q0:.6f}  z={z:.5f}\n")
+          f"q₀={float(q0):.6f}  z={float(z):.5f}\n")
 
     # --- §1  Claim 1: σ_F monotone along the dressing chain -----------------
     #   He-like nucleus (Z=2, N=2, A=4): dress with electrons e = 0,1,2,….

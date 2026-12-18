@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0901",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "PR #13227 (Karoubi(TL): TL category, TL ≃ End, fusion, n strands ≅ ⊕ p_k with ballot multiplicities) goes to review now; the quantum-group side (M7 to M9) continues on a new…",
+  "decides": "PR #13227 (Karoubi(TL): TL category, TL ≃ End, fusion, n strands ≅ ⊕ p_k with ballot multiplicities) goes to review now; the quantum-group side (M7 to M9) continues on a new…",
+  "statement": "PR #13227 (Karoubi(TL): TL category, TL ≃ End, fusion, n strands ≅ ⊕ p_k with ballot multiplicities) goes to review now; the quantum-group side (M7 to M9) continues on a new branch and PR.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L28",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L28"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgNzR4ABccbKPvbBoxZuY3tr"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13227",
+      "url": "https://github.com/litlfred/qou/pull/13227"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-karoubi-tl-plan.md`; PR #13227"
+    }
+  ],
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
+  "history": [
+    {
+      "at": "2026-12-08",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 28"
+    }
+  ],
+  "summary": "PR #13227 (Karoubi(TL): TL category, TL ≃ End, fusion, n strands ≅ ⊕ p_k with ballot multiplicities) goes to review now; the quantum-group side (M7 to M9) continues on a new…",
+  "createdAt": "2026-12-08",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L28",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13227",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/rem-observation-braid",
     "papers/quantum-observable-universe/blocks/def-sorting-color-energy-gap"
   ],
+  "cites": [
+    "references/bjorner-brenti2005"
+  ],
   "tags": [
     "sorting",
     "colour-fibre",
@@ -27,7 +30,7 @@
     "antisymmetric",
     "observation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.sorting_color_energy_of_heckeRelation",
+  "leanRef": "qou:QOU.BraidKnot.sorting_color_energy_statement",
   "text": "sorting-color-energy.md",
   "provenance": "authored"
 }

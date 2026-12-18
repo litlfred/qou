@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bailliewagstaff1980",
+  "type": "article-journal",
+  "title": "Lucas pseudoprimes",
+  "author": [
+    {
+      "family": "Baillie",
+      "given": "Robert"
+    },
+    {
+      "family": "Wagstaff",
+      "given": "Samuel S.",
+      "suffix": "Jr."
+    }
+  ],
+  "container-title": "Mathematics of Computation",
+  "volume": "35",
+  "issue": "152",
+  "page": "1391-1417",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0025-5718-1980-0583518-6"
+}

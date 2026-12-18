@@ -12,7 +12,7 @@ import QOU.Core.FiveTwoExtendIdentification
 The algebraic part of this module lives in `QOU.Core.FiveTwoExtendIdentification` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `liTwo_eq_re_cLiTwoExt` (kept with it, because their statements or proofs are analytic or use it: `cRogersL`, `one_sub_landenArg`, `landenArg_eq`, `re_log_mul_log_one_sub`, `re_cRogersL_of_neg`, `extend_eq_re_cRogersL_of_neg`, `re_cRogersL_of_one_lt`, `extend_eq_re_cRogersL_of_one_lt`, `re_cRogersL_of_mem`, `extend_eq_re_cRogersL_of_mem`, `extend_eq_re_cRogersL`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `liTwo_eq_re_cLiTwoExt` (kept with it, because their statements or proofs are analytic or use it: `cRogersL`, `re_log_mul_log_one_sub`, `re_cRogersL_of_neg`, `extend_eq_re_cRogersL_of_neg`, `re_cRogersL_of_one_lt`, `extend_eq_re_cRogersL_of_one_lt`, `re_cRogersL_of_mem`, `extend_eq_re_cRogersL_of_mem`, `extend_eq_re_cRogersL`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 liTwo_eq_re_cLiTwoExt
 -/
@@ -25,20 +25,6 @@ open FiveTwoRogersReflection
 /-- The **analytic** Rogers `L`, principal branches. -/
 noncomputable def cRogersL (z : ℂ) : ℂ :=
   cLiTwoExt z + Complex.log z * Complex.log (1 - z) / 2
-
-/-- `1 − x/(x−1) = 1/(1−x)`. -/
-theorem one_sub_landenArg {x : ℝ} (hx : x < 0) : 1 - x / (x - 1) = 1 / (1 - x) := by
-  have hden : x - 1 ≠ 0 := by intro h; linarith
-  have hden' : (1 : ℝ) - x ≠ 0 := by intro h; linarith
-  field_simp
-  ring
-
-/-- `x/(x−1) = (−x)/(1−x)`. -/
-theorem landenArg_eq {x : ℝ} (hx : x < 0) : x / (x - 1) = (-x) / (1 - x) := by
-  have hden : x - 1 ≠ 0 := by intro h; linarith
-  have hden' : (1 : ℝ) - x ≠ 0 := by intro h; linarith
-  field_simp
-  ring
 
 /-- **`LiTwo` on `(0,1)` is `Re` of the continuation.** The corpus's `LiTwo` is a
 `tsum`; inside the disc it agrees with `cLiTwo`, which agrees with `cLiTwoExt`. -/
@@ -83,9 +69,15 @@ theorem extend_eq_re_cRogersL_of_neg {x : ℝ} (hx : x < 0) :
   have hnegx : (0 : ℝ) < -x := by linarith
   -- the two log identities
   have hlog1u : Real.log (1 - u) = -Real.log (1 - x) := by
-    rw [hu, one_sub_landenArg hx, one_div, Real.log_inv]
+    have hl := one_sub_landenArg x (isUnit_iff_ne_zero.mpr (by linarith : x - 1 ≠ 0))
+      (isUnit_iff_ne_zero.mpr (by linarith : (1 : ℝ) - x ≠ 0))
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hl
+    rw [hu, hl, Real.log_inv]
   have hlogu : Real.log u = Real.log (-x) - Real.log (1 - x) := by
-    rw [hu, landenArg_eq hx, Real.log_div (by linarith) (by linarith)]
+    have hl := landenArg_eq x (isUnit_iff_ne_zero.mpr (by linarith : x - 1 ≠ 0))
+      (isUnit_iff_ne_zero.mpr (by linarith : (1 : ℝ) - x ≠ 0))
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hl
+    rw [hu, hl, Real.log_div (by linarith) (by linarith)]
   -- Landen, with real parts taken
   have hlanden := landenCombo_ofReal_eq_zero hx
   rw [landenCombo] at hlanden

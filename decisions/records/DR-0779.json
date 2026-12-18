@@ -1,0 +1,137 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0779",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Heavy volume shortfall: derive the bulk cell cap first, then test a global proton-outward placement, each preregistered",
+  "decides": "Which bulk term should I try to derive for the heavy volume shortfall?",
+  "statement": "Heavy volume shortfall: derive the bulk cell cap first, then test a global proton-outward placement, each preregistered.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "mass",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Both, cells first",
+      "chosen": true
+    },
+    {
+      "label": "Bulk cell cap (cells first)",
+      "chosen": false
+    },
+    {
+      "label": "Global proton-outward placement",
+      "chosen": false
+    },
+    {
+      "label": "Stop, hand to strong-volume thread",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L87",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L87",
+      "quote": "Both, cells first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgB7d7BovqfvUiVmbHS1bRff"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12901",
+      "url": "https://github.com/litlfred/qou/pull/12901"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12900",
+      "url": "https://github.com/litlfred/qou/pull/12900"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #12901; issue #12900"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 87"
+    }
+  ],
+  "summary": "Heavy volume shortfall: derive the bulk cell cap first, then test a global proton-outward placement, each preregistered",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L87",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12901",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12900",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

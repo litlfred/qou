@@ -11,6 +11,8 @@ See [Table 1](#tbl:knot-particle-dictionary-table1-data).
 
 See [Table 2](#tbl:knot-particle-dictionary-table2-data). The $W$ boson and $\mu^-$ share the $T(2,4)$ link class, and the $Z$ boson and the tau lepton share the $T(2,6)$ link class: in each pair the lepton word is the Markov stabilisation $\beta \mapsto \beta\,\sigma_1^{-1}$ of the boson word. The members of a pair differ by the module and strand data that carry the gauge numbers, not by the link.
 
+**One class, several particles.** The class of $\sigma_0^2$ in $B_2$, whose closure is the Hopf link $T(2,2)$ that the electron word also closes to, is the word of the [pion](#def:pion) $\pi^+$ and of the [kaon](#def:kaon) $K^+$. The class alone does not decide the particle. Each particle carries a label as data: lepton for the electron, meson for the pion, and meson with strangeness for the kaon, whose quark content is $u\bar s$.
+
 **Table 3: Derived knots and mass mechanism.**
 
 See [Table 3](#tbl:knot-particle-dictionary-table3-data).
