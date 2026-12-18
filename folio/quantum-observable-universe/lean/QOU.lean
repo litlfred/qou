@@ -668,6 +668,7 @@ import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateTaylorCoefficients
 import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
+import QOU.BraidsAndKnots.CupEigenspace
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision

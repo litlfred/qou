@@ -1,0 +1,9 @@
+**Proposition (the cup eigenspace and the vacuum algebra).** Let $R$ be a commutative ring and let $M = \tau(V \otimes V)$, with transcribed coevaluation $\eta \in M$ and evaluation $\varepsilon : M \to R$, so that $\varepsilon(\eta) = \delta$ is the loop value. Let $e(x) = \varepsilon(x)\,\eta$ be the cup-cap operator and $\sigma = a + b\,e$ a crossing in the form the snake identities give.
+
+1. $e \circ e = \delta\, e$, $\sigma(\eta) = (a + b\delta)\,\eta$, and $\sigma(x) = a\,x$ for $x \in \ker \varepsilon$.
+2. If $\delta$ is a unit and $b$ acts regularly on $M$, the eigenspace of $\sigma$ for $a + b\delta$ is exactly the line $R\eta$, which is free of rank one, and the eigenspace for $a$ is exactly $\ker\varepsilon$, with $M = R\eta \oplus \ker\varepsilon$. This holds at every rank $n$: the cup eigenvalue is always simple, with multiplicities $(n^2 - 1, 1)$, which equal $(3, 1)$ exactly when $n = 2$.
+3. If $\delta$ and $b$ are units, the relation space $\operatorname{im}(\sigma - a)$ of the quantum symmetric algebra $T(V)/(\operatorname{im}(\sigma - a))$ is $R\eta$, so the [vacuum algebra](#def:fundamental-object) $T(V)/(\eta)$ is the quantum symmetric algebra of $\sigma$ at every rank.
+4. In the classical count, where the antisymmetric eigenspace has rank $\binom{n}{2}$ ([rank naturality](#conj:fibre-rank-naturality)), the cup line fills it exactly when $n = 2$ and is strictly smaller when $n \ge 3$.
+5. If a ring maps onto $R$, as the vacuum algebra does through its augmentation onto degree zero, and is Noetherian, then $R$ is Noetherian. So condition 3(b) of [the axioms](#def:quantum-observable-universe) makes the scalar ring $R = \operatorname{End}(\mathbb{1})$ Noetherian.
+
+So spectral simplicity of the cup eigenvalue does not single out rank two. What condition 3(b) adds is growth: the vacuum algebra has Hilbert series $1/(1 - nt + t^2)$, which grows polynomially only at $n = 2$.
