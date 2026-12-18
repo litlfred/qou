@@ -1,0 +1,62 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1105.2919v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1105.2919v1#prop-sec-001-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-7",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "arxiv-1105.2919v1#prop-sec-001-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-7",
+    "block": "prop-sec-001-02"
+   },
+   {
+    "claim": "arxiv-1105.2919v1#prop-sec-001-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-7",
+    "block": "prop-sec-001-03"
+   },
+   {
+    "claim": "arxiv-1105.2919v1#prop-sec-001-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-7",
+    "block": "prop-sec-001-04"
+   },
+   {
+    "claim": "arxiv-1105.2919v1#prop-sec-013-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "18-19",
+    "block": "prop-sec-013-01"
+   }
+  ],
+  "tally": {
+   "none": 5
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Chiral effective field theory and nuclear forces",
+  "reference": "machleidt-entem2011",
+  "authors": [
+   "R. Machleidt",
+   "D. R. Entem"
+  ],
+  "url": "https://arxiv.org/abs/1105.2919"
+ }
+}

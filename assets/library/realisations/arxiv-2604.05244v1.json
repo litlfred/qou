@@ -1,0 +1,25 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2604.05244v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2604.05244v1#prop-sec-018-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "20-23",
+    "block": "prop-sec-018-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2105.07724v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2105.07724v2#definition:2.18",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.18",
+    "pages": "4-11"
+   },
+   {
+    "claim": "arxiv-2105.07724v2#theorem:4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.8",
+    "pages": "22-29"
+   },
+   {
+    "claim": "arxiv-2105.07724v2#definition:4.7",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.7",
+    "pages": "22-29"
+   },
+   {
+    "claim": "arxiv-2105.07724v2#definition:4.7",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.7",
+    "pages": "42-51"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "SL2 tilting modules in the mixed case",
+  "reference": "sutton-tubbenhauer-wedrich-zhu-2023",
+  "authors": [
+   "Louise Sutton",
+   "Daniel Tubbenhauer",
+   "Paul Wedrich",
+   "Jieru Zhu"
+  ],
+  "issued": "2023",
+  "url": "https://arxiv.org/abs/2105.07724"
+ }
+}

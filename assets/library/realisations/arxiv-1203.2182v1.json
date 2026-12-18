@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1203.2182v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1203.2182v1#prop-sec-035-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "75-79",
+    "block": "prop-sec-035-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Volume Conjecture: Refined and Categorified",
+  "reference": "fuji2012",
+  "authors": [
+   "Hiroyuki Fuji",
+   "Sergei Gukov"
+  ],
+  "url": "https://arxiv.org/abs/1203.2182"
+ }
+}

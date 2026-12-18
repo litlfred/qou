@@ -1,0 +1,77 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1202.0067v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1202.0067v3#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "14-18",
+    "block": "prop-sec-010-01"
+   },
+   {
+    "claim": "arxiv-1202.0067v3#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "14-18",
+    "block": "lem-sec-010-02"
+   },
+   {
+    "claim": "arxiv-1202.0067v3#proposition:4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "14-18",
+    "block": "prop-sec-010-03"
+   },
+   {
+    "claim": "arxiv-1202.0067v3#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "14-18",
+    "block": "lem-sec-010-04"
+   },
+   {
+    "claim": "arxiv-1202.0067v3#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "14-18",
+    "block": "lem-sec-010-05"
+   },
+   {
+    "claim": "arxiv-1202.0067v3#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "14-18",
+    "block": "prop-sec-010-06"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Character deflations and a generalization of the Murnaghan--Nakayama rule",
+  "reference": "evseev-paget-wildon2012",
+  "authors": [
+   "Anton Evseev",
+   "Rowena Paget",
+   "Mark Wildon"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/1202.0067"
+ }
+}

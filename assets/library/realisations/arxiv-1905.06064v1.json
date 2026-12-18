@@ -1,0 +1,61 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1905.06064v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1905.06064v1#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "22-26",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1905.06064v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "22-26",
+    "block": "lem-sec-004-02"
+   },
+   {
+    "claim": "arxiv-1905.06064v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "22-26",
+    "block": "lem-sec-004-03"
+   },
+   {
+    "claim": "arxiv-1905.06064v1#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "26-26",
+    "block": "lem-sec-005-01"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On O'hara knot energies I: Regularity for critical knots",
+  "reference": "blatt-reiter-schikorra2019",
+  "authors": [
+   "Simon Blatt",
+   "Philipp Reiter",
+   "Armin Schikorra"
+  ],
+  "issued": "2019",
+  "url": "https://arxiv.org/abs/1905.06064"
+ }
+}

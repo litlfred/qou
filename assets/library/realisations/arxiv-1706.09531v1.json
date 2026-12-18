@@ -1,0 +1,42 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1706.09531v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1706.09531v1#prop-sec-019-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "43-50",
+    "block": "prop-sec-019-01"
+   },
+   {
+    "claim": "arxiv-1706.09531v1#prop-sec-019-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "43-50",
+    "block": "prop-sec-019-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Advantages of Unity With SU(4)-Color: Reflections Through Neutrino Oscillations, Baryogenesis and Proton Decay",
+  "reference": "pati2017",
+  "authors": [
+   "Jogesh C. Pati"
+  ],
+  "issued": "2017",
+  "container": "International Journal of Modern Physics A",
+  "url": "https://arxiv.org/abs/1706.09531"
+ }
+}

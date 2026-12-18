@@ -1,0 +1,381 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "pjm-v161-n1-p02-p",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:1.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.1",
+    "pages": "2-22",
+    "block": "cor-sec-000-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "2-22",
+    "block": "lem-sec-000-02"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "2-22",
+    "block": "lem-sec-000-03"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3",
+    "pages": "2-22",
+    "block": "cor-sec-000-04"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "2-22",
+    "block": "prop-sec-000-05"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "2-22",
+    "block": "prop-sec-000-06"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#ex-sec-000-07",
+    "kind": "example",
+    "status": "none",
+    "pages": "2-22",
+    "block": "ex-sec-000-07"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "22-32",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "22-32",
+    "block": "prop-sec-001-02"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "22-32",
+    "block": "lem-sec-001-03"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "22-32",
+    "block": "lem-sec-001-04"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "22-32",
+    "block": "lem-sec-001-05"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "32-32",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "33-33",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "33-33",
+    "block": "lem-sec-003-02"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5",
+    "pages": "34-34",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "35-35",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.7",
+    "pages": "37-37",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "37-37",
+    "block": "lem-sec-007-02"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#proposition:4.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.8",
+    "pages": "38-38",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:4.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.9",
+    "pages": "39-39",
+    "block": "cor-sec-009-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "41-41",
+    "block": "prop-sec-011-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.2",
+    "pages": "42-42",
+    "block": "lem-sec-012-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:5.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3",
+    "pages": "46-46",
+    "block": "lem-sec-016-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "47-47",
+    "block": "lem-sec-017-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "47-47",
+    "block": "lem-sec-017-02"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:5.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.6",
+    "pages": "47-47",
+    "block": "lem-sec-017-03"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:5.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.7",
+    "pages": "52-52",
+    "block": "lem-sec-022-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:5.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.8",
+    "pages": "53-53",
+    "block": "cor-sec-023-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:5.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3",
+    "pages": "53-53",
+    "block": "lem-sec-023-02"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#prop-sec-024-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "54-54",
+    "block": "prop-sec-024-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:4.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.9",
+    "pages": "55-55",
+    "block": "cor-sec-025-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "58-58",
+    "block": "lem-sec-028-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "63-63",
+    "block": "lem-sec-033-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:6.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3",
+    "pages": "65-65",
+    "block": "lem-sec-035-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:6.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.4",
+    "pages": "71-71",
+    "block": "lem-sec-041-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#lemma:6.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.5",
+    "pages": "77-77",
+    "block": "lem-sec-047-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:7.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.1",
+    "pages": "82-92",
+    "block": "cor-sec-054-01"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:7.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.2",
+    "pages": "82-92",
+    "block": "cor-sec-054-03"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:7.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.3",
+    "pages": "82-92",
+    "block": "cor-sec-054-04"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:7.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.4",
+    "pages": "82-92",
+    "block": "cor-sec-054-06"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:7.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.5",
+    "pages": "82-92",
+    "block": "cor-sec-054-07"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:7.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.6",
+    "pages": "82-92",
+    "block": "cor-sec-054-09"
+   },
+   {
+    "claim": "pjm-v161-n1-p02-p#corollary:7.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.7",
+    "pages": "82-92",
+    "block": "cor-sec-054-10"
+   }
+  ],
+  "tally": {
+   "none": 44
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Studying links via closed braids. III. Classifying links which are closed 3-braids",
+  "reference": "birman-menasco1993-iii",
+  "authors": [
+   "Joan S. Birman",
+   "William W. Menasco"
+  ],
+  "issued": "1993",
+  "container": "Pacific Journal of Mathematics",
+  "url": "https://doi.org/10.2140/pjm.1993.161.25"
+ }
+}

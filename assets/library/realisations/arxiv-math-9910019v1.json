@@ -1,0 +1,38 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-9910019v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-9910019v1#theorem:4.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2",
+    "pages": "12-17",
+    "block": "thm-sec-006-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Symmetrized random permutations",
+  "reference": "baik-rains2001",
+  "authors": [
+   "Jinho Baik",
+   "Eric M. Rains"
+  ],
+  "issued": "2001",
+  "url": "https://arxiv.org/abs/math/9910019"
+ }
+}

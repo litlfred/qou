@@ -1,0 +1,76 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bm-markov-j",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bm-markov-j#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "2-2",
+    "block": "thm-page-002-01"
+   },
+   {
+    "claim": "bm-markov-j#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "bm-markov-j#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "9-9",
+    "block": "lem-page-009-01"
+   },
+   {
+    "claim": "bm-markov-j#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "9-9",
+    "block": "lem-page-009-02"
+   },
+   {
+    "claim": "bm-markov-j#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "10-10",
+    "block": "lem-page-010-01"
+   },
+   {
+    "claim": "bm-markov-j#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "12-12",
+    "block": "lem-page-012-01"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On Markov's Theorem",
+  "reference": "birman-menasco2002",
+  "authors": [
+   "Joan S. Birman",
+   "William W. Menasco"
+  ]
+ }
+}

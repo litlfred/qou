@@ -1,0 +1,78 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0906.3494v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0906.3494v2#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "2-8"
+   },
+   {
+    "claim": "arxiv-0906.3494v2#theorem:2.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.8",
+    "pages": "2-8"
+   },
+   {
+    "claim": "arxiv-0906.3494v2#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "8-10"
+   },
+   {
+    "claim": "arxiv-0906.3494v2#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "11-14"
+   },
+   {
+    "claim": "arxiv-0906.3494v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "11-14"
+   },
+   {
+    "claim": "arxiv-0906.3494v2#theorem:4.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.4",
+    "pages": "14-15"
+   },
+   {
+    "claim": "arxiv-0906.3494v2#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "14-15"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 9
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The third order helicity of magnetic fields via link maps. II",
+  "reference": "komendarczyk2010",
+  "authors": [
+   "Rafał Komendarczyk"
+  ],
+  "issued": "2010",
+  "container": "Journal of Mathematical Physics",
+  "url": "https://doi.org/10.1063/1.3516611"
+ }
+}

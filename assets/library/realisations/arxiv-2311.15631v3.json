@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2311.15631v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2311.15631v3#lem-sec-007-01",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "26-30",
+    "block": "lem-sec-007-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Classification of connected étale algebras in pre-modular fusion categories up to rank three",
+  "reference": "kikuchi2023",
+  "authors": [
+   "Ken Kikuchi"
+  ],
+  "issued": "2023",
+  "url": "https://arxiv.org/abs/2311.15631"
+ }
+}

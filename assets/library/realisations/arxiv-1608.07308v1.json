@@ -1,0 +1,128 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1608.07308v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1608.07308v1#conjecture:1.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.1",
+    "pages": "2-4",
+    "block": "conj-sec-003-01"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#conjecture:1.4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.4",
+    "pages": "4-5",
+    "block": "conj-sec-005-01"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#theorem:1.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.6",
+    "pages": "5-7",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#theorem:1.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.7",
+    "pages": "5-7",
+    "block": "thm-sec-006-02"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#theorem:1.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.11",
+    "pages": "8-9",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#corollary:1.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.12",
+    "pages": "8-9",
+    "block": "cor-sec-009-02"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#conjecture:1.13",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.13",
+    "pages": "9-9",
+    "block": "conj-sec-010-01"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#conjecture:1.15",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.15",
+    "pages": "9-9",
+    "block": "conj-sec-010-03"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#proposition:2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.10",
+    "pages": "26-26",
+    "block": "prop-sec-027-01"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#conjecture:3.9",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.9",
+    "pages": "26-26",
+    "block": "conj-sec-027-02"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#theorem:3.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.10",
+    "pages": "26-26",
+    "block": "thm-sec-027-03"
+   },
+   {
+    "claim": "arxiv-1608.07308v1#proposition:7.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.17",
+    "pages": "57-58",
+    "block": "prop-sec-059-01"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Flag Hilbert schemes, colored projectors and Khovanov–Rozansky homology",
+  "reference": "gorsky-negut-rasmussen2021-flag-hilbert",
+  "authors": [
+   "Eugene Gorsky",
+   "Andrei Neguț",
+   "Jacob Rasmussen"
+  ],
+  "issued": "2021",
+  "container": "Advances in Mathematics",
+  "url": "https://arxiv.org/abs/1608.07308"
+ }
+}

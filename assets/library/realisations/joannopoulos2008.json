@@ -1,0 +1,79 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "joannopoulos2008",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "joannopoulos2008#prop-sec-front-matter-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-284",
+    "block": "prop-sec-front-matter-01"
+   },
+   {
+    "claim": "joannopoulos2008#prop-sec-front-matter-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-284",
+    "block": "prop-sec-front-matter-02"
+   },
+   {
+    "claim": "joannopoulos2008#prop-sec-front-matter-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-284",
+    "block": "prop-sec-front-matter-03"
+   },
+   {
+    "claim": "joannopoulos2008#prop-sec-front-matter-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-284",
+    "block": "prop-sec-front-matter-04"
+   },
+   {
+    "claim": "joannopoulos2008#prop-sec-front-matter-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-284",
+    "block": "prop-sec-front-matter-05"
+   },
+   {
+    "claim": "joannopoulos2008#prop-sec-front-matter-06",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-284",
+    "block": "prop-sec-front-matter-06"
+   },
+   {
+    "claim": "joannopoulos2008#prop-sec-front-matter-07",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-284",
+    "block": "prop-sec-front-matter-07"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Photonic Crystals: Molding the Flow of Light",
+  "reference": "joannopoulos2008",
+  "authors": [
+   "John D. Joannopoulos",
+   "Steven G. Johnson",
+   "Joshua N. Winn",
+   "Robert D. Meade"
+  ],
+  "issued": "2008",
+  "url": "http://ab-initio.mit.edu/book/"
+ }
+}

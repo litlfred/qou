@@ -1,0 +1,52 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1103.2082v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1103.2082v1#conj-sec-002-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "1-2",
+    "block": "conj-sec-002-01"
+   },
+   {
+    "claim": "arxiv-1103.2082v1#proposition:6.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1",
+    "pages": "14-16",
+    "block": "prop-sec-018-01"
+   },
+   {
+    "claim": "arxiv-1103.2082v1#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "14-16",
+    "block": "thm-sec-018-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "MODIFIED TRACES ON DELIGNE’S CATEGORY Rep(St)",
+  "reference": "comes2011",
+  "authors": [
+   "JONATHAN COMES",
+   "JONATHAN R. KUJAWA"
+  ],
+  "url": "https://arxiv.org/abs/1103.2082"
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "cd2018-045",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-3"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-3"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-4"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "cd2018-045#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   }
+  ],
+  "tally": {
+   "none": 28
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

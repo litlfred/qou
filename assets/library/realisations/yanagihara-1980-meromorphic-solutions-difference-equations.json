@@ -1,0 +1,203 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "yanagihara-1980-meromorphic-solutions-difference-equations",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "3-3",
+    "block": "thm-page-003-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "4-4",
+    "block": "thm-page-004-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "4-4",
+    "block": "thm-page-004-02"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-4",
+    "block": "def-page-004-03"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#definition:2.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "4-4",
+    "block": "def-page-004-04"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "5-5",
+    "block": "thm-page-005-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "6-6",
+    "block": "thm-page-006-02"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#corollary:6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6",
+    "pages": "7-7",
+    "block": "cor-page-007-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "8-8",
+    "block": "lem-page-008-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "8-8",
+    "block": "thm-page-008-02"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#lemma:9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9",
+    "pages": "9-9",
+    "block": "lem-page-009-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#lemma:10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "10",
+    "pages": "9-9",
+    "block": "lem-page-009-02"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11",
+    "pages": "9-9",
+    "block": "thm-page-009-03"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "10-10",
+    "block": "thm-page-010-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#lemma:13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "13",
+    "pages": "10-10",
+    "block": "lem-page-010-02"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#lemma:14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "14",
+    "pages": "10-10",
+    "block": "lem-page-010-03"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#lemma:15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "15",
+    "pages": "11-11",
+    "block": "lem-page-011-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#lemma:16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "16",
+    "pages": "11-11",
+    "block": "lem-page-011-02"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "17",
+    "pages": "12-12",
+    "block": "thm-page-012-01"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "18",
+    "pages": "12-12",
+    "block": "thm-page-012-02"
+   },
+   {
+    "claim": "yanagihara-1980-meromorphic-solutions-difference-equations#theorem:19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "19",
+    "pages": "12-12",
+    "block": "thm-page-012-03"
+   }
+  ],
+  "tally": {
+   "none": 22
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Meromorphic Solutions of Some Difference Equations",
+  "reference": "yanagihara1980",
+  "authors": [
+   "Niro Yanagihara"
+  ]
+ }
+}

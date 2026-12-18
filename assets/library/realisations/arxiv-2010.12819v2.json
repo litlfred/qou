@@ -1,0 +1,36 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2010.12819v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2010.12819v2#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "17-18"
+   },
+   {
+    "claim": "arxiv-2010.12819v2#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "21-22"
+   },
+   {
+    "claim": "arxiv-2010.12819v2#conjecture:",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "23-25"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

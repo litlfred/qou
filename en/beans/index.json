@@ -5553,7 +5553,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-02T09:20:00Z",
-      "updatedAt": "2026-11-29T10:24:20Z",
+      "updatedAt": "2026-12-18T00:00:00Z",
       "preview": "Parent: rtep. TIER: ACHIEVABLE INCREMENTALLY. Formalize the Hecke/Temperley-Lieb side AS a modular\ncategory: simple objects = Hecke blocks λ, qDim = the corpus d_q (Markov-trace/Hoefsmit, already in\nQOU.HeckeAlgebra.MarkovTrace / Hoefsmit), twist θ_λ=q^{2c(λ)} (KeystoneModularTwist.theta, proved),\nS-matrix from the double-braiding trace. Prove the modular-data relations we can (S_{0λ}=d_λ/D done;\n",
       "file": "beans/defs/hkmt--hecke-category-as-modular-tensor-category.md",
       "page": "hkmt/"

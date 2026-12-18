@@ -1,0 +1,107 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-9201302v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-9201302v1#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-4",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-4",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "1-4",
+    "block": "thm-sec-000-03"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "6-9",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "6-9",
+    "block": "lem-sec-004-02"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "9-11",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "14-17",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#conjecture:3.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.3",
+    "pages": "14-17",
+    "block": "conj-sec-009-02"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#conjecture:3.4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.4",
+    "pages": "14-17",
+    "block": "conj-sec-009-03"
+   },
+   {
+    "claim": "arxiv-math-9201302v1#conjecture:3.5",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.5",
+    "pages": "14-17",
+    "block": "conj-sec-009-04"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The Quantum $G_2$ Link Invariant",
+  "reference": "kuperberg1991g2",
+  "authors": [
+   "Greg Kuperberg"
+  ],
+  "issued": "1991",
+  "url": "https://arxiv.org/abs/math/9201302"
+ }
+}

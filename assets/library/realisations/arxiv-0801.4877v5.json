@@ -1,0 +1,401 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0801.4877v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0801.4877v5#example:2.1",
+    "kind": "example",
+    "status": "none",
+    "number": "2.1",
+    "pages": "5-10"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#example:2.4",
+    "kind": "example",
+    "status": "none",
+    "number": "2.4",
+    "pages": "5-10"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#example:2.5",
+    "kind": "example",
+    "status": "none",
+    "number": "2.5",
+    "pages": "5-10"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#example:2.7",
+    "kind": "example",
+    "status": "none",
+    "number": "2.7",
+    "pages": "5-10"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#example:2.9",
+    "kind": "example",
+    "status": "none",
+    "number": "2.9",
+    "pages": "5-10"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#example:2.10",
+    "kind": "example",
+    "status": "none",
+    "number": "2.10",
+    "pages": "5-10"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.5",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.6",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.7",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.11",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.16",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.27",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.27",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.28",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.28",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.31",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.31",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.35",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.35",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.42",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.42",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.48",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.48",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.50",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.50",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.51",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.51",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.52",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.52",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.58",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.58",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.59",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.59",
+    "pages": "16-22"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.71",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.71",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.72",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.72",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.76",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.76",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.80",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.80",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.81",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.81",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.80",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.80",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.72",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.72",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.82",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.82",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.84",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.84",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.85",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.85",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.95",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.95",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.98",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.98",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.99",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.99",
+    "pages": "22-31"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.116",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.116",
+    "pages": "31-35"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.6",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.7",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:3.42",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.42",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.9",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.10",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.11",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.15",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.16",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.17",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.18",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#example:4.21",
+    "kind": "example",
+    "status": "none",
+    "number": "4.21",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.10",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.17",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.24",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.24",
+    "pages": "35-49"
+   },
+   {
+    "claim": "arxiv-0801.4877v5#proposition:4.28",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.28",
+    "pages": "35-49"
+   }
+  ],
+  "tally": {
+   "none": 53
+  },
+  "notListed": {
+   "remark": 17
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Transseries for beginners",
+  "reference": "edgar2010",
+  "authors": [
+   "Gerald A. Edgar"
+  ],
+  "issued": "2010",
+  "container": "Real Analysis Exchange",
+  "url": "https://arxiv.org/abs/0801.4877"
+ }
+}

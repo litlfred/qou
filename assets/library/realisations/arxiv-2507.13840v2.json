@@ -1,0 +1,131 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2507.13840v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2507.13840v2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "9-10",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "9-10",
+    "block": "thm-sec-008-02"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "11-12",
+    "block": "prop-sec-010-01"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "11-12",
+    "block": "prop-sec-010-02"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#fact:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "28-30",
+    "block": "prop-sec-021-01"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#fact:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "30-31",
+    "block": "prop-sec-022-01"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "31-32",
+    "block": "prop-sec-023-01"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "35-36",
+    "block": "prop-sec-028-01"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#definition:I",
+    "kind": "definition",
+    "status": "none",
+    "number": "I",
+    "pages": "36-37",
+    "block": "def-sec-029-01"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "36-37",
+    "block": "prop-sec-029-02"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#definition:I",
+    "kind": "definition",
+    "status": "none",
+    "number": "I",
+    "pages": "36-37",
+    "block": "def-sec-029-03"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#theorem:J",
+    "kind": "theorem",
+    "status": "none",
+    "number": "J",
+    "pages": "37-38",
+    "block": "thm-sec-030-01"
+   },
+   {
+    "claim": "arxiv-2507.13840v2#theorem:K",
+    "kind": "theorem",
+    "status": "none",
+    "number": "K",
+    "pages": "38-39",
+    "block": "thm-sec-031-01"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Quantifying mixed-state entanglement via partial transpose and realignment moments",
+  "reference": "tarabunga2025",
+  "authors": [
+   "Poetri Sonya Tarabunga",
+   "Tobias Haug"
+  ],
+  "url": "https://arxiv.org/abs/2507.13840"
+ }
+}

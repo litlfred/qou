@@ -1,0 +1,101 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1406.7337v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1406.7337v4#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "13-14",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "arxiv-1406.7337v4#corollary:3.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.1",
+    "pages": "13-14",
+    "block": "cor-sec-009-03"
+   },
+   {
+    "claim": "arxiv-1406.7337v4#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "13-14",
+    "block": "thm-sec-009-04"
+   },
+   {
+    "claim": "arxiv-1406.7337v4#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "14-20",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "arxiv-1406.7337v4#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "14-20",
+    "block": "lem-sec-010-02"
+   },
+   {
+    "claim": "arxiv-1406.7337v4#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "14-20",
+    "block": "lem-sec-010-03"
+   },
+   {
+    "claim": "arxiv-1406.7337v4#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "14-20",
+    "block": "lem-sec-010-04"
+   },
+   {
+    "claim": "arxiv-1406.7337v4#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "14-20",
+    "block": "lem-sec-010-05"
+   },
+   {
+    "claim": "arxiv-1406.7337v4#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "14-20",
+    "block": "lem-sec-010-06"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Semi-adequate closed braids and volume",
+  "reference": "giambrone2014",
+  "authors": [
+   "Adam Giambrone"
+  ],
+  "issued": "2014",
+  "url": "https://arxiv.org/abs/1406.7337"
+ }
+}

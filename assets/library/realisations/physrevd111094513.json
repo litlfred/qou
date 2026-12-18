@@ -1,0 +1,120 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "physrevd111094513",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-4"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-4"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-5"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-6"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-7"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-8"
+   },
+   {
+    "claim": "physrevd111094513#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-8"
+   }
+  ],
+  "tally": {
+   "none": 14
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Lattice QCD calculation of the Compton amplitude subtraction function",
+  "reference": "can-qcdsf-2025",
+  "authors": [
+   "K. U. Can",
+   "A. Hannaford-Gunn",
+   "R. Horsley",
+   "P. E. L. Rakow",
+   "T. Schar",
+   "G. Schierholz",
+   "H. Stüben",
+   "R. D. Young",
+   "J. M. Zanotti"
+  ],
+  "issued": "2025",
+  "container": "Physical Review D",
+  "url": "https://arxiv.org/abs/2501.08619"
+ }
+}

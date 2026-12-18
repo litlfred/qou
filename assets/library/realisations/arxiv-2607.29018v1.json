@@ -1,0 +1,35 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2607.29018v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2607.29018v1#lemma:2.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.1",
+    "pages": "8-11",
+    "block": "lem-sec-004-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The Aldous property for normal Cayley graphs on symmetric groups",
+  "reference": "lv2026",
+  "authors": [
+   "Chenhui Lv",
+   "Sanming Zhou"
+  ],
+  "url": "https://arxiv.org/abs/2607.29018"
+ }
+}

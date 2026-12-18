@@ -1,0 +1,68 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1304.2934v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1304.2934v4#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "29-30",
+    "block": "thm-sec-016-01"
+   },
+   {
+    "claim": "arxiv-1304.2934v4#lemma:4.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.7",
+    "pages": "29-30",
+    "block": "lem-sec-016-05"
+   },
+   {
+    "claim": "arxiv-1304.2934v4#theorem:4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.8",
+    "pages": "30-35",
+    "block": "thm-sec-017-01"
+   },
+   {
+    "claim": "arxiv-1304.2934v4#lemma:4.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.9",
+    "pages": "30-35",
+    "block": "lem-sec-017-02"
+   },
+   {
+    "claim": "arxiv-1304.2934v4#corollary:4.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.12",
+    "pages": "30-35",
+    "block": "cor-sec-017-05"
+   },
+   {
+    "claim": "arxiv-1304.2934v4#proposition:4.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.13",
+    "pages": "30-35",
+    "block": "prop-sec-017-06"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

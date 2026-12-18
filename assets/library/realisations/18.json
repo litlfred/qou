@@ -1,0 +1,134 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "18",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "18#lemma:1.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-4",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "18#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "1-4",
+    "block": "thm-sec-001-02"
+   },
+   {
+    "claim": "18#theorem:1.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.4",
+    "pages": "1-4",
+    "block": "thm-sec-001-03"
+   },
+   {
+    "claim": "18#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-5",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "18#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "4-5",
+    "block": "lem-sec-002-02"
+   },
+   {
+    "claim": "18#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "5-5",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "18#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "5-5",
+    "block": "lem-sec-003-02"
+   },
+   {
+    "claim": "18#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "5-7",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "18#theorem:4.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2",
+    "pages": "5-7",
+    "block": "thm-sec-004-02"
+   },
+   {
+    "claim": "18#theorem:4.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.4",
+    "pages": "5-7",
+    "block": "thm-sec-004-03"
+   },
+   {
+    "claim": "18#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "7-8",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "18#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "8-9",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "18#theorem:6.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2",
+    "pages": "8-9",
+    "block": "thm-sec-006-02"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Combinatorial scalar curvature and rigidity of ball packings",
+  "reference": "cooper-rivin1996",
+  "authors": [
+   "Daryl Cooper",
+   "Igor Rivin"
+  ],
+  "issued": "1996",
+  "container": "Mathematical Research Letters"
+ }
+}

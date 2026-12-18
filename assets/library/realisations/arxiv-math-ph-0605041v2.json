@@ -1,0 +1,79 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-ph-0605041v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-ph-0605041v2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-15",
+    "block": "thm-sec-front-matter-01"
+   },
+   {
+    "claim": "arxiv-math-ph-0605041v2#corollary:2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2",
+    "pages": "1-15",
+    "block": "cor-sec-front-matter-02"
+   },
+   {
+    "claim": "arxiv-math-ph-0605041v2#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "1-15",
+    "block": "prop-sec-front-matter-03"
+   },
+   {
+    "claim": "arxiv-math-ph-0605041v2#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "1-15",
+    "block": "thm-sec-front-matter-04"
+   },
+   {
+    "claim": "arxiv-math-ph-0605041v2#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "1-15",
+    "block": "prop-sec-front-matter-05"
+   },
+   {
+    "claim": "arxiv-math-ph-0605041v2#proposition:7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7",
+    "pages": "1-15",
+    "block": "prop-sec-front-matter-07"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Cluster expansion for abstract polymer models. New bounds from an old approach",
+  "reference": "fernandez-procacci2007",
+  "authors": [
+   "Roberto Fernandez",
+   "Aldo Procacci"
+  ],
+  "issued": "2007",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://doi.org/10.1007/s00220-007-0279-2"
+ }
+}

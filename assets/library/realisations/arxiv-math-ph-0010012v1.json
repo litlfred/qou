@@ -1,0 +1,26 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-ph-0010012v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-ph-0010012v1#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "6-7",
+    "block": "thm-sec-015-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

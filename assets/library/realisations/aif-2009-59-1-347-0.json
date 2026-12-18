@@ -1,0 +1,471 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "aif-2009-59-1-347-0",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:0.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "0.1",
+    "pages": "2-7",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#corollary:0.2",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "0.2",
+    "pages": "2-7",
+    "block": "cor-sec-000-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#corollary:0.3",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "0.3",
+    "pages": "2-7",
+    "block": "cor-sec-000-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:1.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.1",
+    "pages": "8-9",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:1.2",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.2",
+    "pages": "9-10",
+    "block": "prop-sec-003-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:1.4",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "1.4",
+    "pages": "10-14",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:1.5",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.5",
+    "pages": "10-14",
+    "block": "prop-sec-004-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:1.6",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.6",
+    "pages": "10-14",
+    "block": "lem-sec-004-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:2.1",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "2.1",
+    "pages": "14-16",
+    "block": "def-sec-006-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:2.3",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.3",
+    "pages": "14-16",
+    "block": "prop-sec-006-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#corollary:2.4",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.4",
+    "pages": "14-16",
+    "block": "cor-sec-006-04"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:2.6",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.6",
+    "pages": "16-17",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#assumption:2.7",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "2.7",
+    "pages": "16-17",
+    "block": "def-sec-007-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#corollary:2.9",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "2.9",
+    "pages": "17-19",
+    "block": "cor-sec-008-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:2.12",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.12",
+    "pages": "19-21",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:1.6",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.6",
+    "pages": "19-21",
+    "block": "lem-sec-009-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:2.13",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.13",
+    "pages": "19-21",
+    "block": "lem-sec-009-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:A",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "21-22",
+    "block": "def-sec-010-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "21-22",
+    "block": "prop-sec-010-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:A",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "21-22",
+    "block": "def-sec-010-04"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:B",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "22-23",
+    "block": "prop-sec-011-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:B",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "23-28",
+    "block": "prop-sec-012-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#corollary:B",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "B",
+    "pages": "23-28",
+    "block": "cor-sec-012-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:3.1",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.1",
+    "pages": "29-31",
+    "block": "prop-sec-016-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:3.2",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.2",
+    "pages": "29-31",
+    "block": "prop-sec-016-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:3.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.3",
+    "pages": "29-31",
+    "block": "thm-sec-016-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:3.4",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.4",
+    "pages": "29-31",
+    "block": "lem-sec-016-04"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:3.5",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.5",
+    "pages": "29-31",
+    "block": "lem-sec-016-05"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:3.6",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.6",
+    "pages": "31-34",
+    "block": "prop-sec-017-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#corollary:3.7",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.7",
+    "pages": "31-34",
+    "block": "cor-sec-017-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:3.8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.8",
+    "pages": "31-34",
+    "block": "lem-sec-017-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:3.9",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.9",
+    "pages": "31-34",
+    "block": "lem-sec-017-04"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:3.10",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.10",
+    "pages": "31-34",
+    "block": "thm-sec-017-05"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:3.11",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.11",
+    "pages": "31-34",
+    "block": "lem-sec-017-06"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:3.13",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.13",
+    "pages": "34-35",
+    "block": "thm-sec-018-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:3.15",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.15",
+    "pages": "35-36",
+    "block": "thm-sec-019-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#corollary:3.16",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "3.16",
+    "pages": "35-36",
+    "block": "cor-sec-019-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:4.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4.1",
+    "pages": "36-36",
+    "block": "lem-sec-020-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:4.2",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "4.2",
+    "pages": "36-38",
+    "block": "def-sec-021-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:4.3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4.3",
+    "pages": "36-38",
+    "block": "lem-sec-021-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:4.4",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "4.4",
+    "pages": "36-38",
+    "block": "def-sec-021-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:4.5",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.5",
+    "pages": "36-38",
+    "block": "prop-sec-021-04"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:4.6",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "4.6",
+    "pages": "36-38",
+    "block": "def-sec-021-05"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:4.7",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.7",
+    "pages": "36-38",
+    "block": "thm-sec-021-06"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:4.8",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.8",
+    "pages": "38-41",
+    "block": "prop-sec-022-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:4.10",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "4.10",
+    "pages": "38-41",
+    "block": "def-sec-022-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:4.12",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "4.12",
+    "pages": "38-41",
+    "block": "def-sec-022-05"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#theorem:4.14",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.14",
+    "pages": "38-41",
+    "block": "thm-sec-022-07"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:4.16",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.16",
+    "pages": "41-42",
+    "block": "prop-sec-023-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:4.17",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "4.17",
+    "pages": "42-45",
+    "block": "def-sec-024-01"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#definition:4.18",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "4.18",
+    "pages": "42-45",
+    "block": "def-sec-024-02"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:4.19",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.19",
+    "pages": "42-45",
+    "block": "prop-sec-024-03"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:4.21",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4.21",
+    "pages": "42-45",
+    "block": "lem-sec-024-04"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#lemma:4.23",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4.23",
+    "pages": "42-45",
+    "block": "lem-sec-024-05"
+   },
+   {
+    "claim": "aif-2009-59-1-347-0#proposition:4.24",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "4.24",
+    "pages": "45-46",
+    "block": "prop-sec-025-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 55
+  },
+  "notListed": {
+   "remark": 12
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On q-summation and confluence",
+  "reference": "divizio-zhang2009",
+  "authors": [
+   "Lucia Di Vizio",
+   "Changgui Zhang"
+  ],
+  "issued": "2009",
+  "container": "Annales de l'Institut Fourier",
+  "url": "https://doi.org/10.5802/aif.2433"
+ }
+}

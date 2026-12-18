@@ -1,0 +1,44 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0710.4310v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0710.4310v2#lem-sec-028-01",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "27-33",
+    "block": "lem-sec-028-01"
+   },
+   {
+    "claim": "arxiv-0710.4310v2#lemma:52",
+    "kind": "lemma",
+    "status": "none",
+    "number": "52",
+    "pages": "43-46",
+    "block": "lem-sec-036-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On Two-Dimensional Holonomy",
+  "reference": "martins-picken2010-two-dimensional-holonomy",
+  "authors": [
+   "João Faria Martins",
+   "Roger Picken"
+  ],
+  "issued": "2010",
+  "container": "Transactions of the American Mathematical Society",
+  "url": "https://arxiv.org/abs/0710.4310"
+ }
+}

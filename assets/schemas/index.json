@@ -58452,11 +58452,20 @@
           "array": true,
           "card": "0..*",
           "utype": "RealisedStatementSchema[]"
+        },
+        {
+          "name": "overview",
+          "type": "RealisationOverviewSchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "RealisationOverviewSchema"
         }
       ],
       "extendsNames": [],
       "values": [],
       "refs": [
+        "cat-harness-tools/schemas/library/library-realisation.ts#RealisationOverviewSchema",
         "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema"
       ],
       "unresolved": [],
@@ -58464,6 +58473,111 @@
         "LIBRARY_REALISATION_SCHEMA_ID",
         "z"
       ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#OverviewRowSchema",
+      "name": "OverviewRowSchema",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "zod-object",
+      "doc": "One numbered statement of the entry: its number, kind and pages, never its text.",
+      "fields": [
+        {
+          "name": "claim",
+          "type": "z.string().min(1)",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "kind",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "number",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "pages",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "block",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "status",
+          "type": "OverviewStatusSchema",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "lean",
+          "type": "z .array(z.object({ name: z.string().min(1), status: z.string().optional(), href: z.string().optional() }).passthrough(…",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "z .array(object({ name: string().min(1), status: string().optional(), href: string().optional() }).passthrough(…",
+          "doc": "The forms that name it: linked when the producer knows their page; `unconfirmed` for an ingest-time match."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/library/library-realisation.ts#OverviewStatusSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#OverviewStatusSchema",
+      "name": "OverviewStatusSchema",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "zod-enum",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
       "source": "zod",
       "exported": true
     },
@@ -58496,6 +58610,79 @@
       "refs": [],
       "unresolved": [],
       "external": [],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationOverview",
+      "name": "RealisationOverview",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "type-alias",
+      "fields": [],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationOverviewSchema",
+      "name": "RealisationOverviewSchema",
+      "module": "cat-harness-tools/schemas/library/library-realisation.ts",
+      "kind": "zod-object",
+      "doc": "Every statement of the entry with how far it has got, not only the realised",
+      "fields": [
+        {
+          "name": "results",
+          "type": "z.array(OverviewRowSchema)",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "utype": "OverviewRowSchema[]"
+        },
+        {
+          "name": "tally",
+          "type": "z.partialRecord(OverviewStatusSchema, z.number().int().positive()).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "partialRecord(OverviewStatusSchema, number().int().positive())",
+          "doc": "Rows by status; a status with none is left out."
+        },
+        {
+          "name": "notListed",
+          "type": "z.record(z.string(), z.number().int().nonnegative()).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "record",
+          "links": {
+            "record": "https://zod.dev/api#records"
+          },
+          "doc": "Kinds counted but not listed (remarks), by kind."
+        },
+        {
+          "name": "citedBy",
+          "type": "z .object({ files: z.number().int().nonnegative(), places: z.array(z.object({ path: z.string().min(1), files: z.number(…",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "z .object({ files: number().int().nonnegative(), places: array(object({ path: string().min(1), files: number(…",
+          "doc": "Where the folio cites the entry: files, grouped by directory."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "cat-harness-tools/schemas/library/library-realisation.ts#OverviewRowSchema",
+        "cat-harness-tools/schemas/library/library-realisation.ts#OverviewStatusSchema"
+      ],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
       "source": "zod",
       "exported": true
     },
@@ -153360,11 +153547,43 @@
     },
     {
       "from": "cat-harness-tools/schemas/library/library-realisation.ts#LibraryRealisationSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationOverviewSchema",
+      "via": "overview",
+      "kind": "field",
+      "optional": true,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#LibraryRealisationSchema",
       "to": "cat-harness-tools/schemas/library/library-realisation.ts#RealisedStatementSchema",
       "via": "statements",
       "kind": "field",
       "optional": false,
       "array": true
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#OverviewRowSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#OverviewStatusSchema",
+      "via": "status",
+      "kind": "field",
+      "optional": false,
+      "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationOverviewSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#OverviewRowSchema",
+      "via": "results",
+      "kind": "field",
+      "optional": false,
+      "array": true
+    },
+    {
+      "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationOverviewSchema",
+      "to": "cat-harness-tools/schemas/library/library-realisation.ts#OverviewStatusSchema",
+      "via": "tally",
+      "kind": "field",
+      "optional": true,
+      "array": false
     },
     {
       "from": "cat-harness-tools/schemas/library/library-realisation.ts#RealisationSchema",

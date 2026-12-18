@@ -1,0 +1,56 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-quant-ph-0606114v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-quant-ph-0606114v3#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "15-21"
+   },
+   {
+    "claim": "arxiv-quant-ph-0606114v3#lemma:",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "15-21"
+   },
+   {
+    "claim": "arxiv-quant-ph-0606114v3#lemma:",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "58-64"
+   },
+   {
+    "claim": "arxiv-quant-ph-0606114v3#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "58-64"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "q - Deformed Spin Networks, Knot Polynomials and Anyonic Topological Quantum Computation",
+  "reference": "kauffman-lomonaco-2007",
+  "authors": [
+   "Louis H. Kauffman",
+   "Samuel J., Jr. Lomonaco"
+  ],
+  "issued": "2007",
+  "url": "https://arxiv.org/abs/quant-ph/0606114"
+ }
+}

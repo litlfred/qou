@@ -1,0 +1,46 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0409593v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0409593v1#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "14-15",
+    "block": "thm-sec-014-01"
+   },
+   {
+    "claim": "arxiv-math-0409593v1#proposition:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "15-15",
+    "block": "prop-sec-015-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Categorification of $sl_2$ and braid groups",
+  "reference": "rouquier2006-categorification-braid-groups",
+  "authors": [
+   "Raphaël Rouquier"
+  ],
+  "issued": "2006",
+  "container": "Trends in Representation Theory of Algebras and Related Topics",
+  "url": "https://arxiv.org/abs/math/0409593"
+ }
+}

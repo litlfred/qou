@@ -1,0 +1,36 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1609.08719v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1609.08719v1#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "11-12",
+    "block": "thm-sec-016-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "An experimental investigation of Neumann's conjecture",
+  "reference": "gilles-huston2016",
+  "authors": [
+   "Stephen Gilles",
+   "Peter Huston"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1609.08719"
+ }
+}

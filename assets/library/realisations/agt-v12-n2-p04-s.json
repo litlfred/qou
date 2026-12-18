@@ -1,0 +1,79 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "agt-v12-n2-p04-s",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "agt-v12-n2-p04-s#example:3.3",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3",
+    "pages": "6-8",
+    "block": "ex-sec-003-01"
+   },
+   {
+    "claim": "agt-v12-n2-p04-s#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "8-13",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "agt-v12-n2-p04-s#corollary:4.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.4",
+    "pages": "8-13",
+    "block": "cor-sec-005-03"
+   },
+   {
+    "claim": "agt-v12-n2-p04-s#lemma:4.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5",
+    "pages": "8-13",
+    "block": "lem-sec-005-04"
+   },
+   {
+    "claim": "agt-v12-n2-p04-s#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "8-13",
+    "block": "lem-sec-005-05"
+   },
+   {
+    "claim": "agt-v12-n2-p04-s#lemma:4.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.8",
+    "pages": "8-13",
+    "block": "lem-sec-005-07"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The twisted Alexander polynomial for finite abelian covers over three manifolds",
+  "reference": "kitano-twisted-alexander",
+  "authors": [
+   "Jérôme Dubois",
+   "Yoshikazu Yamaguchi"
+  ],
+  "issued": "2012",
+  "container": "Algebraic & Geometric Topology",
+  "url": "https://doi.org/10.2140/agt.2012.12.791"
+ }
+}

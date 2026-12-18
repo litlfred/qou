@@ -1,0 +1,42 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "noniterativeroth2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "noniterativeroth2#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-1",
+    "block": "thm-page-001-01"
+   },
+   {
+    "claim": "noniterativeroth2#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "4-4",
+    "block": "lem-page-004-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "A proof of Roth's theorem on arithmetic progressions",
+  "reference": "crootsisask-roth",
+  "authors": [
+   "Ernie Croot",
+   "Olof Sisask"
+  ]
+ }
+}

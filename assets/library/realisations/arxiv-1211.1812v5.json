@@ -1,0 +1,44 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1211.1812v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1211.1812v5#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "30-37",
+    "block": "lem-sec-015-01"
+   },
+   {
+    "claim": "arxiv-1211.1812v5#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "30-37",
+    "block": "lem-sec-015-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Presheaves of superselection structures in curved spacetimes",
+  "reference": "vasselli2014",
+  "authors": [
+   "Ezio Vasselli"
+  ],
+  "issued": "2014",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://doi.org/10.1007/s00220-014-2251-2"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1909.06797v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1909.06797v5#prop-sec-003-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-10",
+    "block": "prop-sec-003-01"
+   },
+   {
+    "claim": "arxiv-1909.06797v5#prop-sec-004-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-12",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1909.06797v5#prop-sec-007-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "13-15",
+    "block": "prop-sec-007-01"
+   },
+   {
+    "claim": "arxiv-1909.06797v5#prop-sec-009-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "16-18",
+    "block": "prop-sec-009-01"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Quantum Mechanics of Plancherel Growth",
+  "reference": "chattopadhyay-dutta-mukherjee-neetu2019",
+  "authors": [
+   "Arghya Chattopadhyay",
+   "Suvankar Dutta",
+   "Debangshu Mukherjee",
+   "Neetu"
+  ],
+  "issued": "2019",
+  "url": "https://arxiv.org/abs/1909.06797"
+ }
+}

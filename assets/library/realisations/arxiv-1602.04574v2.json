@@ -1,0 +1,109 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1602.04574v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1602.04574v2#example:2.1",
+    "kind": "example",
+    "status": "none",
+    "number": "2.1",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#example:2.2",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#theorem:2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#corollary:2.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.4",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#example:2.5",
+    "kind": "example",
+    "status": "none",
+    "number": "2.5",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "7-7"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#example:4.1",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#proposition:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "9-11"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#corollary:4.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.4",
+    "pages": "9-11"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#proposition:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "12-13"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#example:5.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3",
+    "pages": "12-13"
+   },
+   {
+    "claim": "arxiv-1602.04574v2#corollary:5.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.4",
+    "pages": "13-15"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

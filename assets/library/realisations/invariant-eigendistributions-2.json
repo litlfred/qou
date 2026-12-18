@@ -1,0 +1,122 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "invariant-eigendistributions-2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "invariant-eigendistributions-2#lem-sec-004-01",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "4-6",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#corollary:3.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.2",
+    "pages": "4-6",
+    "block": "cor-sec-004-02"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "7-10",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#corollary:5.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.2",
+    "pages": "10-10",
+    "block": "cor-sec-007-01"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "10-12",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "12-16",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#lemma:7.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.2",
+    "pages": "12-16",
+    "block": "lem-sec-009-02"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#lemma:8.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.1",
+    "pages": "16-21",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#theorem:8.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.2",
+    "pages": "16-21",
+    "block": "thm-sec-010-02"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#lemma:9.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.1",
+    "pages": "21-22",
+    "block": "lem-sec-011-01"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#theorem:10.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.1",
+    "pages": "24-26",
+    "block": "thm-sec-013-01"
+   },
+   {
+    "claim": "invariant-eigendistributions-2#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "26-28",
+    "block": "thm-sec-014-01"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Invariant eigendistributions on a semisimple Lie algebra and homology classes on the conormal variety II: representations of Weyl groups",
+  "reference": "rossmann-invariant-eigendistributions-2",
+  "authors": [
+   "W. Rossmann"
+  ]
+ }
+}

@@ -1,0 +1,3742 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "cox-little-schenck2011",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "cox-little-schenck2011#theorem:3.2.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2.6",
+    "pages": "4-4",
+    "block": "thm-sec-x-01"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.0.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.0.1",
+    "pages": "20-20",
+    "block": "lem-sec-x-01"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.0.2",
+    "kind": "example",
+    "status": "none",
+    "number": "1.0.2",
+    "pages": "21-21",
+    "block": "ex-sec-x-01"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.0.4",
+    "kind": "example",
+    "status": "none",
+    "number": "1.0.4",
+    "pages": "21-21",
+    "block": "ex-sec-x-02"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.0.5",
+    "kind": "example",
+    "status": "none",
+    "number": "1.0.5",
+    "pages": "22-22",
+    "block": "ex-sec-x-03"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.0.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.0.6",
+    "pages": "22-22",
+    "block": "lem-sec-x-02"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.0.8",
+    "kind": "example",
+    "status": "none",
+    "number": "1.0.8",
+    "pages": "23-23",
+    "block": "ex-sec-x-04"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.0.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.0.9",
+    "pages": "23-23",
+    "block": "prop-sec-x-01"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.0.10",
+    "kind": "example",
+    "status": "none",
+    "number": "1.0.10",
+    "pages": "24-24",
+    "block": "ex-sec-x-05"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.0.11",
+    "kind": "example",
+    "status": "none",
+    "number": "1.0.11",
+    "pages": "25-25",
+    "block": "ex-sec-x-06"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.1.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.1",
+    "pages": "27-27",
+    "block": "prop-sec-x-02"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.1.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.2",
+    "pages": "27-27",
+    "block": "prop-sec-x-03"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.4",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.4",
+    "pages": "28-28",
+    "block": "ex-sec-x-07"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.5",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.5",
+    "pages": "28-28",
+    "block": "ex-sec-x-08"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.6",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.6",
+    "pages": "28-28",
+    "block": "ex-sec-x-09"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.1.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.8",
+    "pages": "29-29",
+    "block": "prop-sec-x-04"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.1.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.9",
+    "pages": "31-31",
+    "block": "prop-sec-x-05"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.6",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.6",
+    "pages": "32-32",
+    "block": "ex-sec-x-10"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.1.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.11",
+    "pages": "32-32",
+    "block": "prop-sec-x-06"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.12",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.12",
+    "pages": "33-33",
+    "block": "ex-sec-x-11"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.13",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.13",
+    "pages": "33-33",
+    "block": "ex-sec-x-12"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.1.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.14",
+    "pages": "33-33",
+    "block": "prop-sec-x-07"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.15",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.15",
+    "pages": "34-34",
+    "block": "ex-sec-x-13"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.1.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.1.16",
+    "pages": "34-34",
+    "block": "lem-sec-x-03"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.1.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.2",
+    "pages": "34-34",
+    "block": "prop-sec-x-08"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:1.1.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1.17",
+    "pages": "34-34",
+    "block": "thm-sec-x-02"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.18",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.18",
+    "pages": "35-35",
+    "block": "ex-sec-x-14"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "39-39",
+    "block": "ex-sec-x-15"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.2.4",
+    "pages": "40-40",
+    "block": "prop-sec-x-09"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.2.6",
+    "pages": "41-41",
+    "block": "lem-sec-x-04"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.2.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.2.7",
+    "pages": "41-41",
+    "block": "lem-sec-x-05"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.2.8",
+    "pages": "41-41",
+    "block": "prop-sec-x-10"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.2.9",
+    "kind": "example",
+    "status": "none",
+    "number": "1.2.9",
+    "pages": "42-42",
+    "block": "ex-sec-x-16"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.2.10",
+    "pages": "42-42",
+    "block": "prop-sec-x-11"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.2.11",
+    "kind": "example",
+    "status": "none",
+    "number": "1.2.11",
+    "pages": "43-43",
+    "block": "ex-sec-x-17"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.2.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.2.12",
+    "pages": "44-44",
+    "block": "prop-sec-x-12"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.2.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.2.13",
+    "pages": "44-44",
+    "block": "lem-sec-x-06"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.2.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.2.15",
+    "pages": "45-45",
+    "block": "lem-sec-x-07"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.2.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.2.17",
+    "pages": "46-46",
+    "block": "prop-sec-x-13"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:1.2.18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2.18",
+    "pages": "46-46",
+    "block": "thm-sec-x-03"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.2.19",
+    "kind": "example",
+    "status": "none",
+    "number": "1.2.19",
+    "pages": "47-47",
+    "block": "ex-sec-x-18"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.2.20",
+    "kind": "example",
+    "status": "none",
+    "number": "1.2.20",
+    "pages": "47-47",
+    "block": "ex-sec-x-19"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.2.21",
+    "kind": "example",
+    "status": "none",
+    "number": "1.2.21",
+    "pages": "47-47",
+    "block": "ex-sec-x-20"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.1.6",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1.6",
+    "pages": "48-48",
+    "block": "ex-sec-x-21"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.2.22",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.2.22",
+    "pages": "48-48",
+    "block": "prop-sec-x-14"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.1",
+    "pages": "51-51",
+    "block": "prop-sec-x-15"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.1.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1.9",
+    "pages": "51-51",
+    "block": "prop-sec-x-16"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.2",
+    "pages": "52-52",
+    "block": "prop-sec-x-17"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:1.3.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.3.3",
+    "pages": "52-52",
+    "block": "cor-sec-x-01"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:1.3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3.5",
+    "pages": "53-53",
+    "block": "thm-sec-x-04"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.3.6",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3.6",
+    "pages": "54-54",
+    "block": "ex-sec-x-22"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:1.3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3.5",
+    "pages": "54-54",
+    "block": "thm-sec-x-05"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.3.7",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3.7",
+    "pages": "54-54",
+    "block": "ex-sec-x-23"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.8",
+    "pages": "55-55",
+    "block": "prop-sec-x-18"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.3.9",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3.9",
+    "pages": "55-55",
+    "block": "ex-sec-x-24"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.8",
+    "pages": "55-55",
+    "block": "prop-sec-x-19"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.8",
+    "pages": "55-55",
+    "block": "prop-sec-x-20"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.3.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.10",
+    "pages": "55-55",
+    "block": "lem-sec-x-08"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.3.11",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3.11",
+    "pages": "56-56",
+    "block": "ex-sec-x-25"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:1.3.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3.12",
+    "pages": "56-56",
+    "block": "thm-sec-x-06"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:1.3.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.10",
+    "pages": "56-56",
+    "block": "lem-sec-x-09"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.14",
+    "pages": "57-57",
+    "block": "prop-sec-x-21"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.15",
+    "pages": "58-58",
+    "block": "prop-sec-x-22"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.16",
+    "pages": "59-59",
+    "block": "prop-sec-x-23"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.3.17",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3.17",
+    "pages": "59-59",
+    "block": "ex-sec-x-26"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.18",
+    "pages": "60-60",
+    "block": "prop-sec-x-24"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.3.19",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3.19",
+    "pages": "62-62",
+    "block": "ex-sec-x-27"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:1.3.20",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3.20",
+    "pages": "62-62",
+    "block": "ex-sec-x-28"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "64-64",
+    "block": "prop-sec-x-25"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.0.1",
+    "kind": "example",
+    "status": "none",
+    "number": "2.0.1",
+    "pages": "66-66",
+    "block": "ex-sec-x-29"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.0.2",
+    "kind": "example",
+    "status": "none",
+    "number": "2.0.2",
+    "pages": "66-66",
+    "block": "ex-sec-x-30"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:2.0.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.0.3",
+    "pages": "68-68",
+    "block": "lem-sec-x-10"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.0.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.0.4",
+    "pages": "69-69",
+    "block": "prop-sec-x-26"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.0.5",
+    "kind": "example",
+    "status": "none",
+    "number": "2.0.5",
+    "pages": "69-69",
+    "block": "ex-sec-x-31"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.1.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1.2",
+    "pages": "71-71",
+    "block": "prop-sec-x-27"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.1.3",
+    "kind": "example",
+    "status": "none",
+    "number": "2.1.3",
+    "pages": "71-71",
+    "block": "ex-sec-x-32"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.1.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1.4",
+    "pages": "72-72",
+    "block": "prop-sec-x-28"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.1.5",
+    "kind": "example",
+    "status": "none",
+    "number": "2.1.5",
+    "pages": "73-73",
+    "block": "ex-sec-x-33"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.1.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1.6",
+    "pages": "74-74",
+    "block": "prop-sec-x-29"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.1.7",
+    "kind": "example",
+    "status": "none",
+    "number": "2.1.7",
+    "pages": "75-75",
+    "block": "ex-sec-x-34"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.1.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1.8",
+    "pages": "76-76",
+    "block": "prop-sec-x-30"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.1.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1.9",
+    "pages": "77-77",
+    "block": "prop-sec-x-31"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.1.10",
+    "kind": "example",
+    "status": "none",
+    "number": "2.1.10",
+    "pages": "77-77",
+    "block": "ex-sec-x-35"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.2.2",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.2",
+    "pages": "80-80",
+    "block": "ex-sec-x-36"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "80-80",
+    "block": "ex-sec-x-37"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.2.4",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.4",
+    "pages": "82-82",
+    "block": "ex-sec-x-38"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.2.5",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.5",
+    "pages": "82-82",
+    "block": "ex-sec-x-39"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.2.6",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.6",
+    "pages": "83-83",
+    "block": "ex-sec-x-40"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.2.7",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.7",
+    "pages": "83-83",
+    "block": "ex-sec-x-41"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.2.10",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.10",
+    "pages": "84-84",
+    "block": "ex-sec-x-42"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:2.2.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2.11",
+    "pages": "84-84",
+    "block": "thm-sec-x-07"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:2.2.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.2.12",
+    "pages": "85-85",
+    "block": "cor-sec-x-02"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:2.2.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2.13",
+    "pages": "86-86",
+    "block": "lem-sec-x-11"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.2.14",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.14",
+    "pages": "86-86",
+    "block": "ex-sec-x-43"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:2.2.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2.13",
+    "pages": "86-86",
+    "block": "lem-sec-x-12"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:2.2.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2.15",
+    "pages": "86-86",
+    "block": "lem-sec-x-13"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.2.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2.17",
+    "pages": "87-87",
+    "block": "prop-sec-x-32"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:2.2.18",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.2.18",
+    "pages": "87-87",
+    "block": "cor-sec-x-03"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.2.19",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2.19",
+    "pages": "87-87",
+    "block": "ex-sec-x-44"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:2.3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3.1",
+    "pages": "91-91",
+    "block": "thm-sec-x-08"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:2.3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3.2",
+    "pages": "93-93",
+    "block": "thm-sec-x-09"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:2.3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.3",
+    "pages": "93-93",
+    "block": "lem-sec-x-14"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:2.3.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3.4",
+    "pages": "93-93",
+    "block": "cor-sec-x-04"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:2.3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3.2",
+    "pages": "93-93",
+    "block": "thm-sec-x-10"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3.5",
+    "pages": "93-93",
+    "block": "prop-sec-x-33"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:2.3.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3.4",
+    "pages": "94-94",
+    "block": "cor-sec-x-05"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2.1",
+    "pages": "94-94",
+    "block": "prop-sec-x-34"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:2.3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.3",
+    "pages": "94-94",
+    "block": "lem-sec-x-15"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3.5",
+    "pages": "94-94",
+    "block": "prop-sec-x-35"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3.6",
+    "pages": "94-94",
+    "block": "prop-sec-x-36"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.3.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3.7",
+    "pages": "95-95",
+    "block": "prop-sec-x-37"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "95-95",
+    "block": "ex-sec-x-45"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.3.8",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3.8",
+    "pages": "95-95",
+    "block": "ex-sec-x-46"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.3.9",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3.9",
+    "pages": "96-96",
+    "block": "ex-sec-x-47"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.3.10",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3.10",
+    "pages": "96-96",
+    "block": "ex-sec-x-48"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.3.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3.12",
+    "pages": "97-97",
+    "block": "prop-sec-x-38"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.3.14",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3.14",
+    "pages": "99-99",
+    "block": "ex-sec-x-49"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.3.15",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3.15",
+    "pages": "99-99",
+    "block": "ex-sec-x-50"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.3.15",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3.15",
+    "pages": "100-100",
+    "block": "ex-sec-x-51"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:2.4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4.1",
+    "pages": "101-101",
+    "block": "thm-sec-x-11"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:2.4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4.3",
+    "pages": "102-102",
+    "block": "thm-sec-x-12"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4.4",
+    "pages": "103-103",
+    "block": "prop-sec-x-39"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.4.5",
+    "kind": "example",
+    "status": "none",
+    "number": "2.4.5",
+    "pages": "103-103",
+    "block": "ex-sec-x-52"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.4.6",
+    "kind": "example",
+    "status": "none",
+    "number": "2.4.6",
+    "pages": "104-104",
+    "block": "ex-sec-x-53"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:2.4.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4.7",
+    "pages": "105-105",
+    "block": "thm-sec-x-13"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.4.8",
+    "kind": "example",
+    "status": "none",
+    "number": "2.4.8",
+    "pages": "106-106",
+    "block": "ex-sec-x-54"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4.9",
+    "pages": "106-106",
+    "block": "prop-sec-x-40"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.4.10",
+    "kind": "example",
+    "status": "none",
+    "number": "2.4.10",
+    "pages": "106-106",
+    "block": "ex-sec-x-55"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4.9",
+    "pages": "106-106",
+    "block": "prop-sec-x-41"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.0.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.0.2",
+    "pages": "110-110",
+    "block": "prop-sec-x-42"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.0.4",
+    "kind": "example",
+    "status": "none",
+    "number": "3.0.4",
+    "pages": "111-111",
+    "block": "ex-sec-x-56"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.0.4",
+    "kind": "example",
+    "status": "none",
+    "number": "3.0.4",
+    "pages": "112-112",
+    "block": "ex-sec-x-57"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.0.6",
+    "kind": "example",
+    "status": "none",
+    "number": "3.0.6",
+    "pages": "113-113",
+    "block": "ex-sec-x-58"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.0.7",
+    "kind": "example",
+    "status": "none",
+    "number": "3.0.7",
+    "pages": "113-113",
+    "block": "ex-sec-x-59"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.0.8",
+    "kind": "example",
+    "status": "none",
+    "number": "3.0.8",
+    "pages": "113-113",
+    "block": "ex-sec-x-60"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.0.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.0.11",
+    "pages": "116-116",
+    "block": "prop-sec-x-43"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.0.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.0.12",
+    "pages": "116-116",
+    "block": "prop-sec-x-44"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.0.14",
+    "kind": "example",
+    "status": "none",
+    "number": "3.0.14",
+    "pages": "117-117",
+    "block": "ex-sec-x-61"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.0.15",
+    "kind": "example",
+    "status": "none",
+    "number": "3.0.15",
+    "pages": "117-117",
+    "block": "ex-sec-x-62"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.0.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.0.17",
+    "pages": "118-118",
+    "block": "thm-sec-x-14"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.0.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.0.18",
+    "pages": "118-118",
+    "block": "prop-sec-x-45"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.1.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1.3",
+    "pages": "123-123",
+    "block": "prop-sec-x-46"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.4",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.4",
+    "pages": "123-123",
+    "block": "ex-sec-x-63"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1.5",
+    "pages": "123-123",
+    "block": "thm-sec-x-15"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:1.3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3.5",
+    "pages": "124-124",
+    "block": "thm-sec-x-16"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.1.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1.6",
+    "pages": "124-124",
+    "block": "prop-sec-x-47"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.1.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1.7",
+    "pages": "125-125",
+    "block": "thm-sec-x-17"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:3.1.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.1.8",
+    "pages": "125-125",
+    "block": "cor-sec-x-06"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "125-125",
+    "block": "ex-sec-x-64"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.9",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.9",
+    "pages": "125-125",
+    "block": "ex-sec-x-65"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.10",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.10",
+    "pages": "126-126",
+    "block": "ex-sec-x-66"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.11",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.11",
+    "pages": "126-126",
+    "block": "ex-sec-x-67"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.12",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.12",
+    "pages": "126-126",
+    "block": "ex-sec-x-68"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.13",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.13",
+    "pages": "127-127",
+    "block": "ex-sec-x-69"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "127-127",
+    "block": "ex-sec-x-70"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.1.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1.14",
+    "pages": "127-127",
+    "block": "prop-sec-x-48"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.15",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.15",
+    "pages": "127-127",
+    "block": "ex-sec-x-71"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.16",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.16",
+    "pages": "127-127",
+    "block": "ex-sec-x-72"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:2.3.15",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3.15",
+    "pages": "128-128",
+    "block": "ex-sec-x-73"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.17",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.17",
+    "pages": "128-128",
+    "block": "ex-sec-x-74"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.1.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1.19",
+    "pages": "129-129",
+    "block": "thm-sec-x-18"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:1.3.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3.12",
+    "pages": "129-129",
+    "block": "thm-sec-x-19"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.2.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2.1",
+    "pages": "131-131",
+    "block": "ex-sec-x-75"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2.2",
+    "pages": "132-132",
+    "block": "prop-sec-x-49"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.2.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2.1",
+    "pages": "133-133",
+    "block": "ex-sec-x-76"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.2.3",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2.3",
+    "pages": "133-133",
+    "block": "ex-sec-x-77"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:3.2.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2.4",
+    "pages": "134-134",
+    "block": "lem-sec-x-16"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:3.2.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2.5",
+    "pages": "134-134",
+    "block": "lem-sec-x-17"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.2.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2.6",
+    "pages": "135-135",
+    "block": "thm-sec-x-20"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:3.2.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2.4",
+    "pages": "137-137",
+    "block": "lem-sec-x-18"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2.7",
+    "pages": "137-137",
+    "block": "prop-sec-x-50"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.2.8",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2.8",
+    "pages": "137-137",
+    "block": "ex-sec-x-78"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2.9",
+    "pages": "138-138",
+    "block": "prop-sec-x-51"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.2.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2.6",
+    "pages": "140-140",
+    "block": "thm-sec-x-21"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.3.2",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3.2",
+    "pages": "141-141",
+    "block": "ex-sec-x-79"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3.4",
+    "pages": "142-142",
+    "block": "thm-sec-x-22"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3.5",
+    "pages": "143-143",
+    "block": "ex-sec-x-80"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.3.6",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3.6",
+    "pages": "143-143",
+    "block": "ex-sec-x-81"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.3.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3.7",
+    "pages": "143-143",
+    "block": "prop-sec-x-52"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:1.3.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3.18",
+    "pages": "144-144",
+    "block": "prop-sec-x-53"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.3.8",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3.8",
+    "pages": "144-144",
+    "block": "ex-sec-x-82"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.3.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3.9",
+    "pages": "145-145",
+    "block": "prop-sec-x-54"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:3.3.10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.3.10",
+    "pages": "145-145",
+    "block": "cor-sec-x-07"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.3.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3.11",
+    "pages": "145-145",
+    "block": "prop-sec-x-55"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.3.12",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3.12",
+    "pages": "146-146",
+    "block": "ex-sec-x-83"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.3.14",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3.14",
+    "pages": "146-146",
+    "block": "ex-sec-x-84"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.3.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3.15",
+    "pages": "146-146",
+    "block": "prop-sec-x-56"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3.4",
+    "pages": "147-147",
+    "block": "thm-sec-x-23"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.3.16",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3.16",
+    "pages": "147-147",
+    "block": "ex-sec-x-85"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.3.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3.19",
+    "pages": "150-150",
+    "block": "thm-sec-x-24"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.3.20",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3.20",
+    "pages": "150-150",
+    "block": "ex-sec-x-86"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:3.3.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3.21",
+    "pages": "151-151",
+    "block": "lem-sec-x-19"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.3.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3.19",
+    "pages": "153-153",
+    "block": "thm-sec-x-25"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4.1",
+    "pages": "155-155",
+    "block": "thm-sec-x-26"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4.3",
+    "pages": "156-156",
+    "block": "prop-sec-x-57"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4.4",
+    "pages": "157-157",
+    "block": "prop-sec-x-58"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.4.6",
+    "kind": "example",
+    "status": "none",
+    "number": "3.4.6",
+    "pages": "157-157",
+    "block": "ex-sec-x-87"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.4.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4.7",
+    "pages": "158-158",
+    "block": "thm-sec-x-27"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2.2",
+    "pages": "160-160",
+    "block": "prop-sec-x-59"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:3.4.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.4.8",
+    "pages": "162-162",
+    "block": "cor-sec-x-08"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3.4.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4.7",
+    "pages": "162-162",
+    "block": "thm-sec-x-28"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:3.4.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.4.8",
+    "pages": "163-163",
+    "block": "cor-sec-x-09"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3",
+    "kind": "example",
+    "status": "none",
+    "number": "3",
+    "pages": "165-165",
+    "block": "ex-sec-x-88"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "165-165",
+    "block": "thm-sec-x-29"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3",
+    "kind": "example",
+    "status": "none",
+    "number": "3",
+    "pages": "166-166",
+    "block": "ex-sec-x-89"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "166-166",
+    "block": "thm-sec-x-30"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3",
+    "kind": "example",
+    "status": "none",
+    "number": "3",
+    "pages": "167-167",
+    "block": "ex-sec-x-90"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "168-168",
+    "block": "thm-sec-x-31"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3",
+    "pages": "168-168",
+    "block": "cor-sec-x-10"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.0.1",
+    "kind": "example",
+    "status": "none",
+    "number": "4.0.1",
+    "pages": "169-169",
+    "block": "ex-sec-x-91"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.0.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.0.3",
+    "pages": "170-170",
+    "block": "prop-sec-x-60"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.0.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.0.4",
+    "pages": "171-171",
+    "block": "thm-sec-x-32"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.0.6",
+    "kind": "example",
+    "status": "none",
+    "number": "4.0.6",
+    "pages": "172-172",
+    "block": "ex-sec-x-92"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.0.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.0.7",
+    "pages": "172-172",
+    "block": "prop-sec-x-61"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:4.0.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.0.9",
+    "pages": "173-173",
+    "block": "lem-sec-x-20"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:4.0.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.0.9",
+    "pages": "174-174",
+    "block": "lem-sec-x-21"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.0.11",
+    "kind": "example",
+    "status": "none",
+    "number": "4.0.11",
+    "pages": "174-174",
+    "block": "ex-sec-x-93"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.0.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.0.14",
+    "pages": "175-175",
+    "block": "thm-sec-x-33"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:4.0.15",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.0.15",
+    "pages": "176-176",
+    "block": "cor-sec-x-11"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.0.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.0.16",
+    "pages": "176-176",
+    "block": "prop-sec-x-62"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.0.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.0.17",
+    "pages": "177-177",
+    "block": "prop-sec-x-63"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.0.18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.0.18",
+    "pages": "177-177",
+    "block": "thm-sec-x-34"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.0.19",
+    "kind": "example",
+    "status": "none",
+    "number": "4.0.19",
+    "pages": "177-177",
+    "block": "ex-sec-x-94"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.0.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.0.20",
+    "pages": "178-178",
+    "block": "thm-sec-x-35"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.0.21",
+    "kind": "example",
+    "status": "none",
+    "number": "4.0.21",
+    "pages": "178-178",
+    "block": "ex-sec-x-95"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.0.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.0.22",
+    "pages": "178-178",
+    "block": "thm-sec-x-36"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.0.23",
+    "kind": "example",
+    "status": "none",
+    "number": "4.0.23",
+    "pages": "179-179",
+    "block": "ex-sec-x-96"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.0.24",
+    "kind": "example",
+    "status": "none",
+    "number": "4.0.24",
+    "pages": "180-180",
+    "block": "ex-sec-x-97"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.0.25",
+    "kind": "example",
+    "status": "none",
+    "number": "4.0.25",
+    "pages": "180-180",
+    "block": "ex-sec-x-98"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.0.27",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.0.27",
+    "pages": "181-181",
+    "block": "prop-sec-x-64"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.0.28",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.0.28",
+    "pages": "182-182",
+    "block": "prop-sec-x-65"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.0.29",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.0.29",
+    "pages": "182-182",
+    "block": "prop-sec-x-66"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.0.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.0.4",
+    "pages": "184-184",
+    "block": "thm-sec-x-37"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.1.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1.1",
+    "pages": "185-185",
+    "block": "prop-sec-x-67"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.1.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1.2",
+    "pages": "185-185",
+    "block": "prop-sec-x-68"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1.3",
+    "pages": "186-186",
+    "block": "thm-sec-x-38"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "187-187",
+    "block": "ex-sec-x-99"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.1.4",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1.4",
+    "pages": "187-187",
+    "block": "ex-sec-x-100"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.1.5",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1.5",
+    "pages": "188-188",
+    "block": "ex-sec-x-101"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.1.6",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1.6",
+    "pages": "188-188",
+    "block": "ex-sec-x-102"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.1.7",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1.7",
+    "pages": "189-189",
+    "block": "ex-sec-x-103"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.1.8",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1.8",
+    "pages": "189-189",
+    "block": "ex-sec-x-104"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:3.1.15",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1.15",
+    "pages": "190-190",
+    "block": "ex-sec-x-105"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2.1",
+    "pages": "191-191",
+    "block": "thm-sec-x-39"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.2",
+    "pages": "191-191",
+    "block": "prop-sec-x-69"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.0.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.0.16",
+    "pages": "191-191",
+    "block": "prop-sec-x-70"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.2.3",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2.3",
+    "pages": "192-192",
+    "block": "ex-sec-x-106"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.1.4",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1.4",
+    "pages": "192-192",
+    "block": "ex-sec-x-107"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.2",
+    "pages": "192-192",
+    "block": "prop-sec-x-71"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.2.4",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2.4",
+    "pages": "192-192",
+    "block": "ex-sec-x-108"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.2.3",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2.3",
+    "pages": "193-193",
+    "block": "ex-sec-x-109"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.5",
+    "pages": "193-193",
+    "block": "prop-sec-x-72"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.6",
+    "pages": "193-193",
+    "block": "prop-sec-x-73"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.6",
+    "pages": "194-194",
+    "block": "prop-sec-x-74"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.7",
+    "pages": "194-194",
+    "block": "prop-sec-x-75"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:4.2.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2.8",
+    "pages": "195-195",
+    "block": "thm-sec-x-40"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.9",
+    "pages": "196-196",
+    "block": "prop-sec-x-76"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:2.3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3.6",
+    "pages": "196-196",
+    "block": "prop-sec-x-77"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.10",
+    "pages": "196-196",
+    "block": "prop-sec-x-78"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.2.13",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2.13",
+    "pages": "198-198",
+    "block": "ex-sec-x-110"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.2.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2.14",
+    "pages": "200-200",
+    "block": "prop-sec-x-79"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3.1",
+    "pages": "203-203",
+    "block": "ex-sec-x-111"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3.2",
+    "pages": "203-203",
+    "block": "prop-sec-x-80"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3.3",
+    "pages": "204-204",
+    "block": "prop-sec-x-81"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "204-204",
+    "block": "ex-sec-x-112"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.3.4",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3.4",
+    "pages": "204-204",
+    "block": "ex-sec-x-113"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3.5",
+    "pages": "205-205",
+    "block": "ex-sec-x-114"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.3.6",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3.6",
+    "pages": "206-206",
+    "block": "ex-sec-x-115"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.3.7",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3.7",
+    "pages": "206-206",
+    "block": "ex-sec-x-116"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3.8",
+    "pages": "207-207",
+    "block": "prop-sec-x-82"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.0.1",
+    "kind": "example",
+    "status": "none",
+    "number": "5.0.1",
+    "pages": "210-210",
+    "block": "ex-sec-x-117"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.0.2",
+    "kind": "example",
+    "status": "none",
+    "number": "5.0.2",
+    "pages": "210-210",
+    "block": "ex-sec-x-118"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.0.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.0.3",
+    "pages": "211-211",
+    "block": "ex-sec-x-119"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "211-211",
+    "block": "ex-sec-x-120"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:5.0.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.0.4",
+    "pages": "211-211",
+    "block": "lem-sec-x-22"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:5.0.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.0.6",
+    "pages": "212-212",
+    "block": "thm-sec-x-41"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "213-213",
+    "block": "ex-sec-x-121"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.0.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.0.7",
+    "pages": "213-213",
+    "block": "prop-sec-x-83"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:5.0.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.0.6",
+    "pages": "213-213",
+    "block": "thm-sec-x-42"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.0.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.0.8",
+    "pages": "214-214",
+    "block": "prop-sec-x-84"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.0.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.0.9",
+    "pages": "215-215",
+    "block": "prop-sec-x-85"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "215-215",
+    "block": "ex-sec-x-122"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:5.0.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.0.6",
+    "pages": "215-215",
+    "block": "thm-sec-x-43"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.0.10",
+    "kind": "example",
+    "status": "none",
+    "number": "5.0.10",
+    "pages": "215-215",
+    "block": "ex-sec-x-123"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.0.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.0.11",
+    "pages": "216-216",
+    "block": "prop-sec-x-86"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.0.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.0.12",
+    "pages": "216-216",
+    "block": "prop-sec-x-87"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.0.13",
+    "kind": "example",
+    "status": "none",
+    "number": "5.0.13",
+    "pages": "216-216",
+    "block": "ex-sec-x-124"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.0.14",
+    "kind": "example",
+    "status": "none",
+    "number": "5.0.14",
+    "pages": "217-217",
+    "block": "ex-sec-x-125"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.0.15",
+    "kind": "example",
+    "status": "none",
+    "number": "5.0.15",
+    "pages": "217-217",
+    "block": "ex-sec-x-126"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:5.1.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1.1",
+    "pages": "220-220",
+    "block": "lem-sec-x-23"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.2",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.2",
+    "pages": "220-220",
+    "block": "ex-sec-x-127"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.3",
+    "pages": "221-221",
+    "block": "ex-sec-x-128"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.4",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.4",
+    "pages": "221-221",
+    "block": "ex-sec-x-129"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.1.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1.6",
+    "pages": "222-222",
+    "block": "prop-sec-x-88"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.7",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.7",
+    "pages": "222-222",
+    "block": "ex-sec-x-130"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.8",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.8",
+    "pages": "222-222",
+    "block": "ex-sec-x-131"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.1.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1.9",
+    "pages": "223-223",
+    "block": "prop-sec-x-89"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:5.1.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1.10",
+    "pages": "224-224",
+    "block": "thm-sec-x-44"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "228-228",
+    "block": "ex-sec-x-132"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.11",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.11",
+    "pages": "228-228",
+    "block": "ex-sec-x-133"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.12",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.12",
+    "pages": "228-228",
+    "block": "ex-sec-x-134"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.13",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.13",
+    "pages": "228-228",
+    "block": "ex-sec-x-135"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.14",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.14",
+    "pages": "229-229",
+    "block": "ex-sec-x-136"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.1.15",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1.15",
+    "pages": "229-229",
+    "block": "ex-sec-x-137"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.1.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1.6",
+    "pages": "231-231",
+    "block": "prop-sec-x-90"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.2.1",
+    "kind": "example",
+    "status": "none",
+    "number": "5.2.1",
+    "pages": "234-234",
+    "block": "ex-sec-x-138"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.2.2",
+    "kind": "example",
+    "status": "none",
+    "number": "5.2.2",
+    "pages": "234-234",
+    "block": "ex-sec-x-139"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.2.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.2.3",
+    "pages": "234-234",
+    "block": "ex-sec-x-140"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2.4",
+    "pages": "235-235",
+    "block": "prop-sec-x-91"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.2.5",
+    "kind": "example",
+    "status": "none",
+    "number": "5.2.5",
+    "pages": "235-235",
+    "block": "ex-sec-x-141"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.2.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2.6",
+    "pages": "235-235",
+    "block": "prop-sec-x-92"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2.8",
+    "pages": "237-237",
+    "block": "prop-sec-x-93"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.2.9",
+    "kind": "example",
+    "status": "none",
+    "number": "5.2.9",
+    "pages": "237-237",
+    "block": "ex-sec-x-142"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2.10",
+    "pages": "238-238",
+    "block": "prop-sec-x-94"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2.10",
+    "pages": "238-238",
+    "block": "prop-sec-x-95"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.2.11",
+    "kind": "example",
+    "status": "none",
+    "number": "5.2.11",
+    "pages": "238-238",
+    "block": "ex-sec-x-143"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:5.3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3.2",
+    "pages": "241-241",
+    "block": "lem-sec-x-24"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3.3",
+    "pages": "242-242",
+    "block": "prop-sec-x-96"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.3.4",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3.4",
+    "pages": "242-242",
+    "block": "ex-sec-x-144"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:5.3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3.5",
+    "pages": "242-242",
+    "block": "lem-sec-x-25"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3.6",
+    "pages": "242-242",
+    "block": "prop-sec-x-97"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.3.8",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3.8",
+    "pages": "244-244",
+    "block": "ex-sec-x-145"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.3.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3.9",
+    "pages": "244-244",
+    "block": "prop-sec-x-98"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.3.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3.10",
+    "pages": "244-244",
+    "block": "prop-sec-x-99"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.3.11",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3.11",
+    "pages": "245-245",
+    "block": "ex-sec-x-146"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:4.3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3.3",
+    "pages": "246-246",
+    "block": "prop-sec-x-100"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.4.1",
+    "pages": "246-246",
+    "block": "prop-sec-x-101"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.4.2",
+    "kind": "example",
+    "status": "none",
+    "number": "5.4.2",
+    "pages": "247-247",
+    "block": "ex-sec-x-147"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.4.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.4.3",
+    "pages": "247-247",
+    "block": "ex-sec-x-148"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.4.4",
+    "kind": "example",
+    "status": "none",
+    "number": "5.4.4",
+    "pages": "247-247",
+    "block": "ex-sec-x-149"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.4.1",
+    "pages": "248-248",
+    "block": "prop-sec-x-102"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.4.1",
+    "pages": "248-248",
+    "block": "prop-sec-x-103"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.4.5",
+    "kind": "example",
+    "status": "none",
+    "number": "5.4.5",
+    "pages": "250-250",
+    "block": "ex-sec-x-150"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:5.4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4.6",
+    "pages": "251-251",
+    "block": "lem-sec-x-26"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.4.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.4.7",
+    "pages": "251-251",
+    "block": "prop-sec-x-104"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:5.4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.4.8",
+    "pages": "253-253",
+    "block": "thm-sec-x-45"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.4.9",
+    "kind": "example",
+    "status": "none",
+    "number": "5.4.9",
+    "pages": "254-254",
+    "block": "ex-sec-x-151"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:5.4.10",
+    "kind": "example",
+    "status": "none",
+    "number": "5.4.10",
+    "pages": "255-255",
+    "block": "ex-sec-x-152"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.2",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.2",
+    "pages": "260-260",
+    "block": "ex-sec-x-153"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.5",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.5",
+    "pages": "261-261",
+    "block": "ex-sec-x-154"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.0.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.0.7",
+    "pages": "262-262",
+    "block": "prop-sec-x-105"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.0.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.0.8",
+    "pages": "262-262",
+    "block": "prop-sec-x-106"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.9",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.9",
+    "pages": "262-262",
+    "block": "ex-sec-x-155"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.10",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.10",
+    "pages": "262-262",
+    "block": "ex-sec-x-156"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.11",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.11",
+    "pages": "263-263",
+    "block": "ex-sec-x-157"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.0.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.0.16",
+    "pages": "266-266",
+    "block": "prop-sec-x-107"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.0.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.0.17",
+    "pages": "266-266",
+    "block": "prop-sec-x-108"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.0.18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.0.18",
+    "pages": "267-267",
+    "block": "thm-sec-x-46"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.19",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.19",
+    "pages": "267-267",
+    "block": "ex-sec-x-158"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.0.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.0.20",
+    "pages": "268-268",
+    "block": "thm-sec-x-47"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.21",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.21",
+    "pages": "270-270",
+    "block": "ex-sec-x-159"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.19",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.19",
+    "pages": "270-270",
+    "block": "ex-sec-x-160"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.0.22",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.0.22",
+    "pages": "270-270",
+    "block": "prop-sec-x-109"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.0.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.0.20",
+    "pages": "271-271",
+    "block": "thm-sec-x-48"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.0.24",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.0.24",
+    "pages": "271-271",
+    "block": "prop-sec-x-110"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:6.0.25",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.0.25",
+    "pages": "272-272",
+    "block": "cor-sec-x-12"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.0.27",
+    "kind": "example",
+    "status": "none",
+    "number": "6.0.27",
+    "pages": "273-273",
+    "block": "ex-sec-x-161"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6.0.28",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.0.28",
+    "pages": "273-273",
+    "block": "lem-sec-x-27"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "276-276",
+    "block": "prop-sec-x-111"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.1.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1.2",
+    "pages": "276-276",
+    "block": "prop-sec-x-112"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.3",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.3",
+    "pages": "277-277",
+    "block": "ex-sec-x-162"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.1.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1.4",
+    "pages": "278-278",
+    "block": "prop-sec-x-113"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.5",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.5",
+    "pages": "279-279",
+    "block": "ex-sec-x-163"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.6",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.6",
+    "pages": "280-280",
+    "block": "ex-sec-x-164"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6.1.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1.8",
+    "pages": "281-281",
+    "block": "lem-sec-x-28"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.1.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1.10",
+    "pages": "282-282",
+    "block": "thm-sec-x-49"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.11",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.11",
+    "pages": "283-283",
+    "block": "ex-sec-x-165"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6.1.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1.13",
+    "pages": "285-285",
+    "block": "lem-sec-x-29"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.1.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1.14",
+    "pages": "285-285",
+    "block": "thm-sec-x-50"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:6.1.15",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.1.15",
+    "pages": "286-286",
+    "block": "cor-sec-x-13"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.1.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1.16",
+    "pages": "286-286",
+    "block": "thm-sec-x-51"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6.1.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1.13",
+    "pages": "287-287",
+    "block": "lem-sec-x-30"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.17",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.17",
+    "pages": "287-287",
+    "block": "ex-sec-x-166"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.18",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.18",
+    "pages": "288-288",
+    "block": "ex-sec-x-167"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.1.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1.19",
+    "pages": "289-289",
+    "block": "thm-sec-x-52"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.1.20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1.20",
+    "pages": "290-290",
+    "block": "prop-sec-x-114"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.1.21",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1.21",
+    "pages": "292-292",
+    "block": "prop-sec-x-115"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.1.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1.22",
+    "pages": "292-292",
+    "block": "thm-sec-x-53"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.23",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.23",
+    "pages": "292-292",
+    "block": "ex-sec-x-168"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.24",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.24",
+    "pages": "293-293",
+    "block": "ex-sec-x-169"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.1.3",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.3",
+    "pages": "293-293",
+    "block": "ex-sec-x-170"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:3.2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2.9",
+    "pages": "295-295",
+    "block": "prop-sec-x-116"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.2.1",
+    "kind": "example",
+    "status": "none",
+    "number": "6.2.1",
+    "pages": "295-295",
+    "block": "ex-sec-x-171"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2.3",
+    "pages": "296-296",
+    "block": "thm-sec-x-54"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2.4",
+    "pages": "296-296",
+    "block": "prop-sec-x-117"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2.5",
+    "pages": "296-296",
+    "block": "prop-sec-x-118"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2.7",
+    "pages": "297-297",
+    "block": "prop-sec-x-119"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2.8",
+    "pages": "298-298",
+    "block": "prop-sec-x-120"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.2.9",
+    "kind": "example",
+    "status": "none",
+    "number": "6.2.9",
+    "pages": "298-298",
+    "block": "ex-sec-x-172"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.2.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2.11",
+    "pages": "299-299",
+    "block": "prop-sec-x-121"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.2.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2.12",
+    "pages": "299-299",
+    "block": "thm-sec-x-55"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6.1.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1.8",
+    "pages": "300-300",
+    "block": "lem-sec-x-31"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.2.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2.13",
+    "pages": "300-300",
+    "block": "thm-sec-x-56"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "300-300",
+    "block": "thm-sec-x-57"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.2.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2.15",
+    "pages": "300-300",
+    "block": "prop-sec-x-122"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6.2.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2.19",
+    "pages": "301-301",
+    "block": "lem-sec-x-32"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.2.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2.20",
+    "pages": "302-302",
+    "block": "thm-sec-x-58"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:6.2.21",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.2.21",
+    "pages": "303-303",
+    "block": "cor-sec-x-14"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.2.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2.22",
+    "pages": "303-303",
+    "block": "thm-sec-x-59"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.2.23",
+    "kind": "example",
+    "status": "none",
+    "number": "6.2.23",
+    "pages": "303-303",
+    "block": "ex-sec-x-173"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.2.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2.22",
+    "pages": "304-304",
+    "block": "thm-sec-x-60"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.2.24",
+    "kind": "example",
+    "status": "none",
+    "number": "6.2.24",
+    "pages": "304-304",
+    "block": "ex-sec-x-174"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6.3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3.1",
+    "pages": "306-306",
+    "block": "prop-sec-x-123"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6.3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3.2",
+    "pages": "307-307",
+    "block": "lem-sec-x-33"
+   },
+   {
+    "claim": "cox-little-schenck2011#corollary:6.3.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.3.3",
+    "pages": "308-308",
+    "block": "cor-sec-x-15"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6.3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3.4",
+    "pages": "309-309",
+    "block": "lem-sec-x-34"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "6.3.5",
+    "pages": "310-310",
+    "block": "ex-sec-x-175"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.3.6",
+    "kind": "example",
+    "status": "none",
+    "number": "6.3.6",
+    "pages": "310-310",
+    "block": "ex-sec-x-176"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.3.7",
+    "kind": "example",
+    "status": "none",
+    "number": "6.3.7",
+    "pages": "311-311",
+    "block": "ex-sec-x-177"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.3.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3.8",
+    "pages": "312-312",
+    "block": "thm-sec-x-61"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:6.3.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3.10",
+    "pages": "312-312",
+    "block": "thm-sec-x-62"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.3.11",
+    "kind": "example",
+    "status": "none",
+    "number": "6.3.11",
+    "pages": "315-315",
+    "block": "ex-sec-x-178"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6.2.23",
+    "kind": "example",
+    "status": "none",
+    "number": "6.2.23",
+    "pages": "316-316",
+    "block": "ex-sec-x-179"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "317-317",
+    "block": "lem-sec-x-35"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6",
+    "pages": "318-318",
+    "block": "prop-sec-x-124"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "319-319",
+    "block": "lem-sec-x-36"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6",
+    "pages": "319-319",
+    "block": "prop-sec-x-125"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:6",
+    "kind": "example",
+    "status": "none",
+    "number": "6",
+    "pages": "319-319",
+    "block": "ex-sec-x-180"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6",
+    "pages": "319-319",
+    "block": "prop-sec-x-126"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6",
+    "pages": "320-320",
+    "block": "prop-sec-x-127"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:5.3.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3.10",
+    "pages": "320-320",
+    "block": "prop-sec-x-128"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.0.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.0.2",
+    "pages": "321-321",
+    "block": "prop-sec-x-129"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.0.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.0.4",
+    "pages": "322-322",
+    "block": "prop-sec-x-130"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.0.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.0.5",
+    "pages": "322-322",
+    "block": "prop-sec-x-131"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.0.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.0.6",
+    "pages": "323-323",
+    "block": "prop-sec-x-132"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.0.7",
+    "kind": "example",
+    "status": "none",
+    "number": "7.0.7",
+    "pages": "324-324",
+    "block": "ex-sec-x-181"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:7.0.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.0.8",
+    "pages": "324-324",
+    "block": "lem-sec-x-37"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:7.1.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.1.1",
+    "pages": "326-326",
+    "block": "lem-sec-x-38"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.1.2",
+    "kind": "example",
+    "status": "none",
+    "number": "7.1.2",
+    "pages": "326-326",
+    "block": "ex-sec-x-182"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.1.4",
+    "kind": "example",
+    "status": "none",
+    "number": "7.1.4",
+    "pages": "326-326",
+    "block": "ex-sec-x-183"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:4.3.4",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3.4",
+    "pages": "326-326",
+    "block": "ex-sec-x-184"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:7.1.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.1.5",
+    "pages": "327-327",
+    "block": "lem-sec-x-39"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.1.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1.6",
+    "pages": "328-328",
+    "block": "thm-sec-x-63"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.1.7",
+    "kind": "example",
+    "status": "none",
+    "number": "7.1.7",
+    "pages": "328-328",
+    "block": "ex-sec-x-185"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.1.2",
+    "kind": "example",
+    "status": "none",
+    "number": "7.1.2",
+    "pages": "328-328",
+    "block": "ex-sec-x-186"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7",
+    "pages": "329-329",
+    "block": "prop-sec-x-133"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.1.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.1.9",
+    "pages": "330-330",
+    "block": "prop-sec-x-134"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.1.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1.10",
+    "pages": "331-331",
+    "block": "thm-sec-x-64"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.1.11",
+    "kind": "example",
+    "status": "none",
+    "number": "7.1.11",
+    "pages": "331-331",
+    "block": "ex-sec-x-187"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.1.12",
+    "kind": "example",
+    "status": "none",
+    "number": "7.1.12",
+    "pages": "332-332",
+    "block": "ex-sec-x-188"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.0.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.0.6",
+    "pages": "334-334",
+    "block": "prop-sec-x-135"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:7.2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.2.1",
+    "pages": "335-335",
+    "block": "lem-sec-x-40"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2.2",
+    "pages": "335-335",
+    "block": "thm-sec-x-65"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.2.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.2.3",
+    "pages": "336-336",
+    "block": "prop-sec-x-136"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.2.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2.4",
+    "pages": "337-337",
+    "block": "thm-sec-x-66"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.1.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1.10",
+    "pages": "337-337",
+    "block": "thm-sec-x-67"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.2.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2.6",
+    "pages": "338-338",
+    "block": "thm-sec-x-68"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.2.7",
+    "kind": "example",
+    "status": "none",
+    "number": "7.2.7",
+    "pages": "338-338",
+    "block": "ex-sec-x-189"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.2.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2.8",
+    "pages": "339-339",
+    "block": "thm-sec-x-69"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.2.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2.9",
+    "pages": "339-339",
+    "block": "thm-sec-x-70"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.3.1",
+    "pages": "341-341",
+    "block": "prop-sec-x-137"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.3.2",
+    "kind": "example",
+    "status": "none",
+    "number": "7.3.2",
+    "pages": "342-342",
+    "block": "ex-sec-x-190"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.3.1",
+    "pages": "342-342",
+    "block": "prop-sec-x-138"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.3.3",
+    "pages": "343-343",
+    "block": "prop-sec-x-139"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.3.4",
+    "kind": "example",
+    "status": "none",
+    "number": "7.3.4",
+    "pages": "344-344",
+    "block": "ex-sec-x-191"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "7.3.5",
+    "pages": "344-344",
+    "block": "ex-sec-x-192"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7.3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.3.6",
+    "pages": "345-345",
+    "block": "prop-sec-x-140"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.3.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.3.7",
+    "pages": "347-347",
+    "block": "thm-sec-x-71"
+   },
+   {
+    "claim": "cox-little-schenck2011#example:7.3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "7.3.5",
+    "pages": "348-348",
+    "block": "ex-sec-x-193"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7.3.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.3.7",
+    "pages": "348-348",
+    "block": "thm-sec-x-72"
+   },
+   {
+    "claim": "cox-little-schenck2011#lemma:7.0.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.0.8",
+    "pages": "350-350",
+    "block": "lem-sec-x-41"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "351-351",
+    "block": "thm-sec-x-73"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7",
+    "pages": "353-353",
+    "block": "prop-sec-x-141"
+   },
+   {
+    "claim": "cox-little-schenck2011#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "353-353",
+    "block": "thm-sec-x-74"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7",
+    "pages": "354-354",
+    "block": "prop-sec-x-142"
+   },
+   {
+    "claim": "cox-little-schenck2011#proposition:7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7",
+    "pages": "354-354",
+    "block": "prop-sec-x-143"
+   }
+  ],
+  "tally": {
+   "none": 466
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Toric Varieties",
+  "reference": "cox-little-schenck2011",
+  "authors": [
+   "David A. Cox",
+   "John B. Little",
+   "Henry K. Schenck"
+  ],
+  "issued": "2011"
+ }
+}

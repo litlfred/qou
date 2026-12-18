@@ -1,0 +1,117 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2605.22763v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2605.22763v1#thm-sec-020-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "38-39",
+    "block": "thm-sec-020-01"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#thm-sec-021-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "39-41",
+    "block": "thm-sec-021-01"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#lem-sec-021-02",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "39-41",
+    "block": "lem-sec-021-02"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#lem-sec-021-03",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "39-41",
+    "block": "lem-sec-021-03"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#thm-sec-022-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "41-42",
+    "block": "thm-sec-022-01"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#thm-sec-024-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "47-51",
+    "block": "thm-sec-024-01"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#thm-sec-025-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "51-57",
+    "block": "thm-sec-025-01"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#thm-sec-027-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "58-59",
+    "block": "thm-sec-027-01"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "58-59",
+    "block": "lem-sec-027-02"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "58-59",
+    "block": "lem-sec-027-03"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "58-59",
+    "block": "lem-sec-027-04"
+   },
+   {
+    "claim": "arxiv-2605.22763v1#prop-sec-027-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "58-59",
+    "block": "prop-sec-027-05"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Advancing mathematics research with AI-driven formal proof search",
+  "reference": "tsoukalas-etal2026",
+  "authors": [
+   "George Tsoukalas",
+   "Anton Kovsharov",
+   "Sergey Shirobokov",
+   "Anja Surina"
+  ],
+  "issued": "2026",
+  "url": "https://arxiv.org/abs/2605.22763"
+ }
+}

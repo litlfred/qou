@@ -53,6 +53,141 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-9310164v2#theorem:1.9",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "1.9",
+    "pages": "5-5",
+    "block": "thm-page-005-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#lemma:1.10",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.10",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#lemma:1.11",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.11",
+    "pages": "6-6",
+    "block": "lem-page-006-02"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#lemma:1.15",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.15",
+    "pages": "7-7",
+    "block": "lem-page-007-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#lemma:2.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.2",
+    "pages": "9-9",
+    "block": "lem-page-009-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#example:2.6",
+    "kind": "example",
+    "status": "none",
+    "number": "2.6",
+    "pages": "11-11",
+    "block": "ex-page-011-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#theorem:2.9",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.9",
+    "pages": "11-11",
+    "block": "thm-page-011-02"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#example:3.2",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2",
+    "pages": "12-12",
+    "block": "ex-page-012-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#example:3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "3.5",
+    "pages": "12-12",
+    "block": "ex-page-012-04"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#proposition:3.6",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "3.6",
+    "pages": "13-13",
+    "block": "prop-page-013-01",
+    "lean": [
+     {
+      "name": "QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.BarrettWestburySpherical/QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#proposition:3.7",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.7",
+    "pages": "14-14",
+    "block": "prop-page-014-01"
+   },
+   {
+    "claim": "arxiv-hep-th-9310164v2#proposition:3.8",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.8",
+    "pages": "14-14",
+    "block": "prop-page-014-02"
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "paper-cited": 8,
+   "none": 3
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/notation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/notation"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Spherical categories",
   "reference": "barrett1993",

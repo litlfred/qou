@@ -1,0 +1,133 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "amc-2730",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "amc-2730#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "3-6",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "amc-2730#example:3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1",
+    "pages": "6-10",
+    "block": "ex-sec-002-01"
+   },
+   {
+    "claim": "amc-2730#example:3.2",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2",
+    "pages": "6-10",
+    "block": "ex-sec-002-02"
+   },
+   {
+    "claim": "amc-2730#example:3.3",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3",
+    "pages": "6-10",
+    "block": "ex-sec-002-03"
+   },
+   {
+    "claim": "amc-2730#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "10-14",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "amc-2730#definition:4.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "10-14",
+    "block": "def-sec-003-02"
+   },
+   {
+    "claim": "amc-2730#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "10-14",
+    "block": "prop-sec-003-03"
+   },
+   {
+    "claim": "amc-2730#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "14-17",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "amc-2730#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "14-17",
+    "block": "lem-sec-004-02"
+   },
+   {
+    "claim": "amc-2730#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "14-17",
+    "block": "lem-sec-004-03"
+   },
+   {
+    "claim": "amc-2730#proposition:5.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6",
+    "pages": "14-17",
+    "block": "prop-sec-004-04"
+   },
+   {
+    "claim": "amc-2730#proposition:6.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1",
+    "pages": "17-18",
+    "block": "prop-sec-005-01"
+   },
+   {
+    "claim": "amc-2730#proposition:7.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.1",
+    "pages": "18-21",
+    "block": "prop-sec-006-01"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Braid representatives minimizing the number of simple walks",
+  "reference": "boden-shimoda2023",
+  "authors": [
+   "Hans U. Boden",
+   "Matthew Shimoda"
+  ],
+  "issued": "2023",
+  "container": "Ars Mathematica Contemporanea",
+  "url": "https://doi.org/10.26493/1855-3974.2730.6ac"
+ }
+}

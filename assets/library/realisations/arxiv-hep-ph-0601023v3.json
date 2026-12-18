@@ -1,0 +1,140 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-ph-0601023v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-001-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "12-17",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-001-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "12-17",
+    "block": "prop-sec-001-02"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-008-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "30-36",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-016-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "60-62",
+    "block": "prop-sec-016-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-017-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "62-67",
+    "block": "prop-sec-017-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-020-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "71-72",
+    "block": "prop-sec-020-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-035-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "114-117",
+    "block": "prop-sec-035-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-045-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "136-137",
+    "block": "prop-sec-045-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-048-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "139-144",
+    "block": "prop-sec-048-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-056-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "174-184",
+    "block": "prop-sec-056-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-058-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "189-192",
+    "block": "prop-sec-058-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-060-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "196-258",
+    "block": "prop-sec-060-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-060-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "196-258",
+    "block": "prop-sec-060-02"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-060-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "196-258",
+    "block": "prop-sec-060-03"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-060-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "196-258",
+    "block": "prop-sec-060-04"
+   },
+   {
+    "claim": "arxiv-hep-ph-0601023v3#prop-sec-060-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "196-258",
+    "block": "prop-sec-060-05"
+   }
+  ],
+  "tally": {
+   "none": 16
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Proton Stability in Grand Unified Theories, in Strings and in Branes",
+  "reference": "nath2006",
+  "authors": [
+   "Pran Nath",
+   "Pavel Fileviez Perez"
+  ],
+  "issued": "2006",
+  "url": "https://arxiv.org/abs/hep-ph/0601023"
+ }
+}

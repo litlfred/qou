@@ -1,0 +1,122 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2202.10298v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2202.10298v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "2-7"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "7-11"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-11"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#lemma:",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "7-11"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "7-11"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#lemma:",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "11-16"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "11-16"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "11-16"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "11-16"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#lemma:",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "17-19"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "17-19"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#lemma:",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "22-23"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "22-23"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "23-25"
+   },
+   {
+    "claim": "arxiv-2202.10298v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "25-26"
+   }
+  ],
+  "tally": {
+   "none": 17
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

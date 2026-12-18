@@ -1,0 +1,36 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "lin-wang-1999-on-ohtsukis-invariants-of-integral-homology-3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "lin-wang-1999-on-ohtsukis-invariants-of-integral-homology-3#lemma:7'",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7'",
+    "pages": "19-24",
+    "block": "lem-sec-018-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On Ohtsuki's invariants of integral homology 3-spheres",
+  "reference": "lin-wang1999",
+  "authors": [
+   "Xiao-Song Lin",
+   "Zhenghan Wang"
+  ],
+  "issued": "1999",
+  "container": "Acta Mathematica Sinica, English Series"
+ }
+}

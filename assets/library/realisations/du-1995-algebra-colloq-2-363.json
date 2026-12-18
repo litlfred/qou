@@ -1,0 +1,123 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "du-1995-algebra-colloq-2-363",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "du-1995-algebra-colloq-2-363#thm-page-004-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "4-4",
+    "block": "thm-page-004-01"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#lem-page-007-01",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "7-7",
+    "block": "lem-page-007-01"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#proposition:2.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3",
+    "pages": "7-7",
+    "block": "prop-page-007-02"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#corollary:2.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.4",
+    "pages": "8-8",
+    "block": "cor-page-008-01"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#corollary:2.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.5",
+    "pages": "8-8",
+    "block": "cor-page-008-02"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "8-8",
+    "block": "lem-page-008-03"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#proposition:2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.7",
+    "pages": "8-8",
+    "block": "prop-page-008-04"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "9-9",
+    "block": "lem-page-009-02"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "10-10",
+    "block": "lem-page-010-01"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "10-10",
+    "block": "thm-page-010-02"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#corollary:3.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.5",
+    "pages": "12-12",
+    "block": "cor-page-012-01"
+   },
+   {
+    "claim": "du-1995-algebra-colloq-2-363#theorem:3.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.6",
+    "pages": "12-12",
+    "block": "thm-page-012-02"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "A note on quantized Weyl reciprocity at roots of unity",
+  "reference": "du1995weyl",
+  "authors": [
+   "Jie Du"
+  ],
+  "issued": "1995",
+  "container": "Algebra Colloquium"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1001.2937v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1001.2937v3#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-4",
+    "block": "prop-sec-000-01"
+   },
+   {
+    "claim": "arxiv-1001.2937v3#prop-sec-000-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-4",
+    "block": "prop-sec-000-02"
+   },
+   {
+    "claim": "arxiv-1001.2937v3#prop-sec-000-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-4",
+    "block": "prop-sec-000-03"
+   },
+   {
+    "claim": "arxiv-1001.2937v3#prop-sec-000-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-4",
+    "block": "prop-sec-000-04"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

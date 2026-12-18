@@ -1,0 +1,44 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1111.6782v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1111.6782v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "17-19",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "arxiv-1111.6782v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "17-19",
+    "block": "lem-sec-003-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Stationary Points of O'Hara's Knot Energies",
+  "reference": "blatt-reiter2011",
+  "authors": [
+   "Simon Blatt",
+   "Philipp Reiter"
+  ],
+  "issued": "2011",
+  "url": "https://arxiv.org/abs/1111.6782"
+ }
+}

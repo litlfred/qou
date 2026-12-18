@@ -1,0 +1,340 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "download-1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "download-1#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-4",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "download-1#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-4",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "download-1#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "1-4",
+    "block": "thm-sec-000-03"
+   },
+   {
+    "claim": "download-1#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-5",
+    "block": "def-sec-003-01"
+   },
+   {
+    "claim": "download-1#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "4-5",
+    "block": "lem-sec-003-02"
+   },
+   {
+    "claim": "download-1#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "4-5",
+    "block": "lem-sec-003-03"
+   },
+   {
+    "claim": "download-1#proposition:2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "4-5",
+    "block": "prop-sec-003-04"
+   },
+   {
+    "claim": "download-1#proposition:2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "4-5",
+    "block": "prop-sec-003-05"
+   },
+   {
+    "claim": "download-1#corollary:2.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.6",
+    "pages": "4-5",
+    "block": "cor-sec-003-06"
+   },
+   {
+    "claim": "download-1#lemma:2.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.7",
+    "pages": "5-6",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "download-1#lemma:2.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.8",
+    "pages": "6-7",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "download-1#proposition:2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "6-7",
+    "block": "prop-sec-005-02"
+   },
+   {
+    "claim": "download-1#proposition:2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.10",
+    "pages": "7-9",
+    "block": "prop-sec-007-01"
+   },
+   {
+    "claim": "download-1#lemma:2.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.11",
+    "pages": "7-9",
+    "block": "lem-sec-007-02"
+   },
+   {
+    "claim": "download-1#proposition:2.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.12",
+    "pages": "7-9",
+    "block": "prop-sec-007-03"
+   },
+   {
+    "claim": "download-1#lemma:2.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.14",
+    "pages": "7-9",
+    "block": "lem-sec-007-04"
+   },
+   {
+    "claim": "download-1#theorem:2.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.15",
+    "pages": "7-9",
+    "block": "thm-sec-007-05"
+   },
+   {
+    "claim": "download-1#lemma:2.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.16",
+    "pages": "9-11",
+    "block": "lem-sec-008-01"
+   },
+   {
+    "claim": "download-1#lemma:2.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.18",
+    "pages": "9-11",
+    "block": "lem-sec-008-03"
+   },
+   {
+    "claim": "download-1#corollary:2.19",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.19",
+    "pages": "9-11",
+    "block": "cor-sec-008-04"
+   },
+   {
+    "claim": "download-1#corollary:2.20",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.20",
+    "pages": "9-11",
+    "block": "cor-sec-008-05"
+   },
+   {
+    "claim": "download-1#example:3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1",
+    "pages": "11-13",
+    "block": "ex-sec-009-01"
+   },
+   {
+    "claim": "download-1#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "11-13",
+    "block": "prop-sec-009-02"
+   },
+   {
+    "claim": "download-1#claim:3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3",
+    "pages": "11-13",
+    "block": "prop-sec-009-03"
+   },
+   {
+    "claim": "download-1#claim:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "11-13",
+    "block": "prop-sec-009-04"
+   },
+   {
+    "claim": "download-1#claim:3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.5",
+    "pages": "11-13",
+    "block": "prop-sec-009-05"
+   },
+   {
+    "claim": "download-1#claim:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "11-13",
+    "block": "prop-sec-009-06"
+   },
+   {
+    "claim": "download-1#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "13-16",
+    "block": "prop-sec-010-01"
+   },
+   {
+    "claim": "download-1#claim:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "13-16",
+    "block": "prop-sec-010-02"
+   },
+   {
+    "claim": "download-1#claim:4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "13-16",
+    "block": "prop-sec-010-03"
+   },
+   {
+    "claim": "download-1#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "16-23",
+    "block": "prop-sec-011-01"
+   },
+   {
+    "claim": "download-1#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "16-23",
+    "block": "prop-sec-011-02"
+   },
+   {
+    "claim": "download-1#claim:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "16-23",
+    "block": "prop-sec-011-03"
+   },
+   {
+    "claim": "download-1#claim:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "16-23",
+    "block": "prop-sec-011-04"
+   },
+   {
+    "claim": "download-1#claim:5.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.4",
+    "pages": "16-23",
+    "block": "prop-sec-011-05"
+   },
+   {
+    "claim": "download-1#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "16-23",
+    "block": "lem-sec-011-06"
+   },
+   {
+    "claim": "download-1#proposition:5.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6",
+    "pages": "16-23",
+    "block": "prop-sec-011-07"
+   },
+   {
+    "claim": "download-1#proposition:5.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6",
+    "pages": "16-23",
+    "block": "prop-sec-011-08"
+   },
+   {
+    "claim": "download-1#lemma:5.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.7",
+    "pages": "16-23",
+    "block": "lem-sec-011-09"
+   },
+   {
+    "claim": "download-1#proposition:5.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.8",
+    "pages": "16-23",
+    "block": "prop-sec-011-10"
+   }
+  ],
+  "tally": {
+   "none": 40
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

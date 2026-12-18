@@ -1,0 +1,131 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0104249v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0104249v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "9-16",
+    "block": "lem-sec-000-01"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "9-16",
+    "block": "lem-sec-000-02"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "9-16",
+    "block": "lem-sec-000-03"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "9-16",
+    "block": "lem-sec-000-04"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "9-16",
+    "block": "lem-sec-000-05"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "1-9",
+    "block": "thm-sec-front-matter-01"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "1-9",
+    "block": "thm-sec-front-matter-02"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "1-9",
+    "block": "thm-sec-front-matter-03"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "1-9",
+    "block": "lem-sec-front-matter-04"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "1-9",
+    "block": "lem-sec-front-matter-05"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "1-9",
+    "block": "lem-sec-front-matter-06"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "1-9",
+    "block": "lem-sec-front-matter-07"
+   },
+   {
+    "claim": "arxiv-math-0104249v1#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "1-9",
+    "block": "lem-sec-front-matter-08"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Irrationality of values of the zeta-function",
+  "reference": "zudilin2001",
+  "authors": [
+   "Wadim Zudilin"
+  ],
+  "issued": "2001",
+  "url": "https://arxiv.org/abs/math/0104249"
+ }
+}

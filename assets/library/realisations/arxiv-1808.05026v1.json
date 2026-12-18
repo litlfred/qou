@@ -1,0 +1,77 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1808.05026v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1808.05026v1#example:3.2",
+    "kind": "example",
+    "status": "none",
+    "number": "3.2",
+    "pages": "3-4",
+    "block": "ex-sec-002-01"
+   },
+   {
+    "claim": "arxiv-1808.05026v1#lemma:4.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4.1",
+    "pages": "4-6",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "arxiv-1808.05026v1#theorem:4.2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.2",
+    "pages": "4-6",
+    "block": "thm-sec-003-02"
+   },
+   {
+    "claim": "arxiv-1808.05026v1#example:4.3",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3",
+    "pages": "4-6",
+    "block": "ex-sec-003-03"
+   },
+   {
+    "claim": "arxiv-1808.05026v1#lemma:5.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.1",
+    "pages": "6-9",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1808.05026v1#theorem:5.2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.2",
+    "pages": "6-9",
+    "block": "thm-sec-004-02"
+   },
+   {
+    "claim": "arxiv-1808.05026v1#example:5.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3",
+    "pages": "6-9",
+    "block": "ex-sec-004-03"
+   }
+  ],
+  "tally": {
+   "paper-cited": 4,
+   "none": 3
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

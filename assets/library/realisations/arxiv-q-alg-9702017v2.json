@@ -1,0 +1,165 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-q-alg-9702017v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "6-9"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#corollary:3.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.2",
+    "pages": "6-9"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "6-9"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "6-9"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#corollary:3.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.5",
+    "pages": "6-9"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#corollary:4.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.2",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#corollary:4.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.5",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#theorem:4.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.7",
+    "pages": "9-14"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "14-25"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.2",
+    "pages": "14-25"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:5.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3",
+    "pages": "14-25"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "14-25"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#theorem:5.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.5",
+    "pages": "14-25"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#lemma:5.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.6",
+    "pages": "14-25"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#theorem:5.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.7",
+    "pages": "14-25"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "25-40"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#proposition:6.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2",
+    "pages": "25-40"
+   },
+   {
+    "claim": "arxiv-q-alg-9702017v2#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "25-40"
+   }
+  ],
+  "tally": {
+   "none": 21
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

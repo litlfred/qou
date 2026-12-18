@@ -1,0 +1,124 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1012.1039v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1012.1039v2#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#claim:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "prop-sec-006-02"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#claim:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "prop-sec-006-03"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#claim:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "prop-sec-006-04"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#claim:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "prop-sec-006-05"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#claim:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "prop-sec-006-06"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#claim:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "prop-sec-006-07"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#claim:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "prop-sec-006-08"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#claim:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "prop-sec-006-09"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "14-18",
+    "block": "lem-sec-006-10"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "18-20",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "arxiv-1012.1039v2#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "18-20",
+    "block": "lem-sec-007-02"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Simplicial volume and fillings of hyperbolic manifolds",
+  "reference": "fujiwara-manning2011",
+  "authors": [
+   "Koji Fujiwara",
+   "Jason Fox Manning"
+  ],
+  "issued": "2011",
+  "url": "https://arxiv.org/abs/1012.1039"
+ }
+}

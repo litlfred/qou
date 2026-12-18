@@ -1,0 +1,82 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "proctor1988",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "3-3"
+   },
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "6-6"
+   },
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "15-15"
+   },
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "17-17"
+   },
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "18-18"
+   },
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "21-21"
+   },
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "22-22"
+   },
+   {
+    "claim": "proctor1988#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "24-24"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Odd symplectic groups",
+  "reference": "proctor1988",
+  "authors": [
+   "Robert A. Proctor"
+  ],
+  "issued": "1988",
+  "container": "Inventiones Mathematicae",
+  "url": "https://doi.org/10.1007/BF01404455"
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1507.06276v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1507.06276v2#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "8-10"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#example:3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1",
+    "pages": "12-13"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#example:3.3",
+    "kind": "example",
+    "status": "none",
+    "number": "3.3",
+    "pages": "12-13"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#example:3.4",
+    "kind": "example",
+    "status": "none",
+    "number": "3.4",
+    "pages": "13-14"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:3.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.8",
+    "pages": "14-16"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#corollary:",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "16-17"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#example:4.1",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1",
+    "pages": "17-18"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#example:4.3",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3",
+    "pages": "17-18"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "17-18"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#example:4.7",
+    "kind": "example",
+    "status": "none",
+    "number": "4.7",
+    "pages": "18-19"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "19-21"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#proposition:4.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.14",
+    "pages": "21-23"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "23-25"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#theorem:5.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.6",
+    "pages": "26-27"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "27-28"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#corollary:6.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.2",
+    "pages": "28-29"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "29-31"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:6.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.4",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:6.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.5",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:6.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.6",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:6.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.7",
+    "pages": "33-36"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:6.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8",
+    "pages": "33-36"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#theorem:6.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.10",
+    "pages": "36-36"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:7.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.1",
+    "pages": "37-38"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:7.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.4",
+    "pages": "38-41"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#theorem:7.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.5",
+    "pages": "38-41"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#corollary:7.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.7",
+    "pages": "41-42"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#corollary:7.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.7",
+    "pages": "42-42"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:8.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.2",
+    "pages": "42-43"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:8.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.4",
+    "pages": "43-45"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:8.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.5",
+    "pages": "43-45"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:8.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.6",
+    "pages": "43-45"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:9.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.1",
+    "pages": "46-47"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#lemma:9.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.2",
+    "pages": "46-47"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#theorem:9.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.4",
+    "pages": "47-49"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#theorem:9.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.5",
+    "pages": "49-51"
+   },
+   {
+    "claim": "arxiv-1507.06276v2#theorem:9.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.5",
+    "pages": "49-51"
+   }
+  ],
+  "tally": {
+   "none": 38
+  },
+  "notListed": {
+   "remark": 21
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Universal K-matrix for quantum symmetric pairs",
+  "reference": "balagovic-kolb-2015",
+  "authors": [
+   "Martina Balagović",
+   "Stefan Kolb"
+  ],
+  "issued": "2015",
+  "url": "https://arxiv.org/abs/1507.06276"
+ }
+}

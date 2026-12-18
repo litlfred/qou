@@ -1,0 +1,153 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1509.09018v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1509.09018v1#example:2.1",
+    "kind": "example",
+    "status": "none",
+    "number": "2.1",
+    "pages": "3-3"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:2.4",
+    "kind": "example",
+    "status": "none",
+    "number": "2.4",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:2.5",
+    "kind": "example",
+    "status": "none",
+    "number": "2.5",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#corollary:3.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.3",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:4.1",
+    "kind": "example",
+    "status": "none",
+    "number": "4.1",
+    "pages": "9-11"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:4.2",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2",
+    "pages": "9-11"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:4.3",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3",
+    "pages": "9-11"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:4.6",
+    "kind": "example",
+    "status": "none",
+    "number": "4.6",
+    "pages": "9-11"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "11-14"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "11-14"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#corollary:5.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.2",
+    "pages": "11-14"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:5.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3",
+    "pages": "11-14"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:6.1",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1",
+    "pages": "14-17"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:6.2",
+    "kind": "example",
+    "status": "none",
+    "number": "6.2",
+    "pages": "14-17"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "14-17"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#example:6.4",
+    "kind": "example",
+    "status": "none",
+    "number": "6.4",
+    "pages": "14-17"
+   },
+   {
+    "claim": "arxiv-1509.09018v1#proposition:6.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.5",
+    "pages": "14-17"
+   }
+  ],
+  "tally": {
+   "none": 19
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0108046v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0108046v3#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "3-3",
+    "block": "thm-page-003-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "5-5",
+    "block": "thm-page-005-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#theorem:1.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.4",
+    "pages": "5-5",
+    "block": "thm-page-005-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#theorem:2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#theorem:2.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4",
+    "pages": "9-9",
+    "block": "thm-page-009-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "9-9",
+    "block": "lem-page-009-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "10-10",
+    "block": "lem-page-010-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "10-10",
+    "block": "prop-page-010-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.6",
+    "pages": "12-12",
+    "block": "prop-page-012-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#corollary:3.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.7",
+    "pages": "13-13",
+    "block": "cor-page-013-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.8",
+    "pages": "14-14",
+    "block": "prop-page-014-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#corollary:3.10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.10",
+    "pages": "14-14",
+    "block": "cor-page-014-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "15-15",
+    "block": "lem-page-015-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:4.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.10",
+    "pages": "17-17",
+    "block": "prop-page-017-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.6",
+    "pages": "19-19",
+    "block": "prop-page-019-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "19-19",
+    "block": "lem-page-019-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "22-22",
+    "block": "thm-page-022-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#lemma:7.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.1",
+    "pages": "22-22",
+    "block": "lem-page-022-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:7.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.4",
+    "pages": "23-23",
+    "block": "prop-page-023-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:7.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.6",
+    "pages": "24-24",
+    "block": "prop-page-024-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#corollary:7.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.8",
+    "pages": "25-25",
+    "block": "cor-page-025-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:7.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.9",
+    "pages": "25-25",
+    "block": "prop-page-025-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#corollary:7.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.14",
+    "pages": "27-27",
+    "block": "cor-page-027-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:8.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.7",
+    "pages": "31-31",
+    "block": "prop-page-031-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#theorem:1.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.4",
+    "pages": "33-33",
+    "block": "thm-page-033-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:11.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11.1",
+    "pages": "34-34",
+    "block": "prop-page-034-01"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:11.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11.2",
+    "pages": "34-34",
+    "block": "prop-page-034-02"
+   },
+   {
+    "claim": "arxiv-math-0108046v3#proposition:11.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11.3",
+    "pages": "35-35",
+    "block": "prop-page-035-01"
+   }
+  ],
+  "tally": {
+   "none": 29
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Presenting Schur algebras",
+  "reference": "doty-giaquinto-2002",
+  "authors": [
+   "Stephen Doty",
+   "Anthony Giaquinto"
+  ],
+  "issued": "2002",
+  "url": "https://arxiv.org/abs/math/0108046"
+ }
+}

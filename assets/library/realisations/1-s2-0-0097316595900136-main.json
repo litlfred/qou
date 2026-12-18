@@ -1,0 +1,62 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1-s2-0-0097316595900136-main",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "1-s2-0-0097316595900136-main#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "8-18",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "1-s2-0-0097316595900136-main#corollary:3.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.4",
+    "pages": "8-18",
+    "block": "cor-sec-000-02"
+   },
+   {
+    "claim": "1-s2-0-0097316595900136-main#theorem:3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.5",
+    "pages": "8-18",
+    "block": "thm-sec-000-03"
+   },
+   {
+    "claim": "1-s2-0-0097316595900136-main#theorem:1.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.4",
+    "pages": "1-8",
+    "block": "thm-sec-front-matter-01"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "A q-rational Murnaghan-Nakayama rule",
+  "reference": "halverson1995",
+  "authors": [
+   "Tom Halverson"
+  ],
+  "issued": "1995",
+  "container": "Journal of Combinatorial Theory, Series A",
+  "url": "https://doi.org/10.1016/0097-3165(95)90013-6"
+ }
+}

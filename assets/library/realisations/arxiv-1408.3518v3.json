@@ -1,0 +1,62 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1408.3518v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1408.3518v3#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "9-11",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "arxiv-1408.3518v3#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "9-11",
+    "block": "lem-sec-005-02"
+   },
+   {
+    "claim": "arxiv-1408.3518v3#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "9-11",
+    "block": "lem-sec-005-03"
+   },
+   {
+    "claim": "arxiv-1408.3518v3#corollary:7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7",
+    "pages": "9-11",
+    "block": "cor-sec-005-04"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On Augmentation Algorithms for Linear and Integer-Linear Programming: From Edmonds-Karp to Bland and Beyond",
+  "reference": "de-loera-hemmecke-lee2015",
+  "authors": [
+   "Jesus A. De Loera",
+   "Raymond Hemmecke",
+   "Jon Lee"
+  ],
+  "issued": "2015",
+  "container": "SIAM Journal on Optimization",
+  "url": "https://doi.org/10.1137/151002915"
+ }
+}

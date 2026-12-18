@@ -1,0 +1,51 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2003.00024v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2003.00024v1#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "19-37"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds",
+  "reference": "place2021",
+  "authors": [
+   "Alex P. M. Place",
+   "Lila V. H. Rodgers",
+   "Pranav Mundada",
+   "Basil M. Smitham",
+   "Mattias Fitzpatrick",
+   "Zhaoqi Leng",
+   "Anjali Premkumar",
+   "Jacob Bryon",
+   "Sara Sussman",
+   "Guangming Cheng",
+   "Trisha Madhavan",
+   "Harshvardhan K. Babla",
+   "Berthold Jaeck",
+   "Andras Gyenis",
+   "Nan Yao",
+   "Robert J. Cava",
+   "Nathalie P. de Leon",
+   "Andrew A. Houck"
+  ],
+  "issued": "2021",
+  "container": "Nature Communications",
+  "url": "https://arxiv.org/abs/2003.00024"
+ }
+}

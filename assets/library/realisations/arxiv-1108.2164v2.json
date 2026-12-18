@@ -1,0 +1,110 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1108.2164v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1108.2164v2#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "3-5",
+    "block": "ex-sec-003-01"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "3-5",
+    "block": "ex-sec-003-02"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#example:3",
+    "kind": "example",
+    "status": "none",
+    "number": "3",
+    "pages": "9-11",
+    "block": "ex-sec-010-01"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "11-14",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#corollary:2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2",
+    "pages": "11-14",
+    "block": "cor-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "11-14",
+    "block": "thm-sec-011-02"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "11-14",
+    "block": "thm-sec-011-03"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#corollary:4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4",
+    "pages": "11-14",
+    "block": "cor-sec-011-02"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "11-14",
+    "block": "thm-sec-011-04"
+   },
+   {
+    "claim": "arxiv-1108.2164v2#corollary:6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6",
+    "pages": "14-15",
+    "block": "cor-sec-012-01"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Lattice Green's functions of the higher-dimensional face-centered cubic lattices",
+  "reference": "koutschan2013",
+  "authors": [
+   "Christoph Koutschan"
+  ],
+  "issued": "2013",
+  "container": "Journal of Physics A: Mathematical and Theoretical",
+  "url": "https://arxiv.org/abs/1108.2164"
+ }
+}

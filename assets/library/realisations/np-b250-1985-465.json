@@ -1,0 +1,71 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "np-b250-1985-465",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "np-b250-1985-465#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-5",
+    "block": "prop-sec-000-01"
+   },
+   {
+    "claim": "np-b250-1985-465#prop-sec-022-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "28-29",
+    "block": "prop-sec-022-01"
+   },
+   {
+    "claim": "np-b250-1985-465#prop-sec-023-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "29-29",
+    "block": "prop-sec-023-01"
+   },
+   {
+    "claim": "np-b250-1985-465#prop-sec-024-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "29-30",
+    "block": "prop-sec-024-01"
+   },
+   {
+    "claim": "np-b250-1985-465#prop-sec-033-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "42-43",
+    "block": "prop-sec-033-01"
+   },
+   {
+    "claim": "np-b250-1985-465#prop-sec-front-matter-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1",
+    "block": "prop-sec-front-matter-01"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Chiral Perturbation Theory: Expansions in the Mass of the Strange Quark",
+  "reference": "gasser-leutwyler-1985",
+  "authors": [
+   "J. Gasser",
+   "H. Leutwyler"
+  ],
+  "issued": "1985",
+  "container": "Nuclear Physics B",
+  "url": "https://doi.org/10.1016/0550-3213(85)90492-4"
+ }
+}

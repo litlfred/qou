@@ -1,0 +1,87 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1601.08181v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1601.08181v3#proposition:7.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.2",
+    "pages": "3-7",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "arxiv-1601.08181v3#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "20-25",
+    "block": "lem-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1601.08181v3#proposition:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "20-25",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1601.08181v3#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "33-35",
+    "block": "thm-sec-015-01"
+   },
+   {
+    "claim": "arxiv-1601.08181v3#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "47-50",
+    "block": "thm-sec-021-01"
+   },
+   {
+    "claim": "arxiv-1601.08181v3#corollary:6.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.3",
+    "pages": "50-52",
+    "block": "cor-sec-022-01"
+   },
+   {
+    "claim": "arxiv-1601.08181v3#proposition:7.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.6",
+    "pages": "58-60",
+    "block": "prop-sec-026-01"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 12
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Local mirror symmetry and the sunset Feynman integral",
+  "reference": "bloch-kerr-vanhove2016",
+  "authors": [
+   "Spencer Bloch",
+   "Matt Kerr",
+   "Pierre Vanhove"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1601.08181"
+ }
+}

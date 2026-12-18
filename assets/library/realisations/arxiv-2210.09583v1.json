@@ -1,0 +1,45 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2210.09583v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2210.09583v1#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "2-2",
+    "block": "thm-sec-001-01"
+   },
+   {
+    "claim": "arxiv-2210.09583v1#theorem:2.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.13",
+    "pages": "3-6",
+    "block": "thm-sec-003-03"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "A new presentation of the osp(1|2)-polynomial link invariant and categorification",
+  "reference": "ebert2022",
+  "authors": [
+   "Mark Ebert"
+  ],
+  "issued": "2022",
+  "url": "https://arxiv.org/abs/2210.09583"
+ }
+}

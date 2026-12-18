@@ -1,0 +1,44 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1207.4990v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1207.4990v3#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-9",
+    "block": "prop-sec-000-01"
+   },
+   {
+    "claim": "arxiv-1207.4990v3#prop-sec-009-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "45-49",
+    "block": "prop-sec-009-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Toeplitz matrices and Toeplitz determinants under the impetus of the Ising model. Some history and some recent results",
+  "reference": "deift-its-krasovsky2012",
+  "authors": [
+   "Percy Deift",
+   "Alexander Its",
+   "Igor Krasovsky"
+  ],
+  "issued": "2013",
+  "container": "Communications on Pure and Applied Mathematics",
+  "url": "https://arxiv.org/abs/1207.4990"
+ }
+}

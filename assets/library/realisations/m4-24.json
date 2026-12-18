@@ -1,0 +1,357 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "m4-24",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "m4-24#conjecture:1.19",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.19",
+    "pages": "21-21",
+    "block": "conj-page-021-02"
+   },
+   {
+    "claim": "m4-24#conjecture:1.21",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.21",
+    "pages": "24-24",
+    "block": "conj-page-024-01"
+   },
+   {
+    "claim": "m4-24#conjecture:2.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.3",
+    "pages": "28-28",
+    "block": "conj-page-028-02"
+   },
+   {
+    "claim": "m4-24#conjecture:2.5",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.5",
+    "pages": "29-29",
+    "block": "conj-page-029-01"
+   },
+   {
+    "claim": "m4-24#conjecture:2.11",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.11",
+    "pages": "33-33",
+    "block": "conj-page-033-01"
+   },
+   {
+    "claim": "m4-24#conjecture:2.16",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.16",
+    "pages": "39-39",
+    "block": "conj-page-039-01"
+   },
+   {
+    "claim": "m4-24#conjecture:2.17",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.17",
+    "pages": "40-40",
+    "block": "conj-page-040-01"
+   },
+   {
+    "claim": "m4-24#conjecture:2.21",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.21",
+    "pages": "46-46",
+    "block": "conj-page-046-01"
+   },
+   {
+    "claim": "m4-24#conjecture:2.22",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.22",
+    "pages": "47-47",
+    "block": "conj-page-047-01"
+   },
+   {
+    "claim": "m4-24#conjecture:2.23",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.23",
+    "pages": "47-47",
+    "block": "conj-page-047-02"
+   },
+   {
+    "claim": "m4-24#conjecture:2.24",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2.24",
+    "pages": "47-47",
+    "block": "conj-page-047-03"
+   },
+   {
+    "claim": "m4-24#ex-page-050-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "50-50",
+    "block": "ex-page-050-01"
+   },
+   {
+    "claim": "m4-24#conjecture:3.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.2",
+    "pages": "53-53",
+    "block": "conj-page-053-01"
+   },
+   {
+    "claim": "m4-24#conjecture:3.4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.4",
+    "pages": "53-53",
+    "block": "conj-page-053-02"
+   },
+   {
+    "claim": "m4-24#conjecture:3.22",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.22",
+    "pages": "70-70",
+    "block": "conj-page-070-01"
+   },
+   {
+    "claim": "m4-24#conjecture:4.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.3",
+    "pages": "74-74",
+    "block": "conj-page-074-01"
+   },
+   {
+    "claim": "m4-24#conjecture:5.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.3",
+    "pages": "87-87",
+    "block": "conj-page-087-01"
+   },
+   {
+    "claim": "m4-24#conjecture:5.12",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.12",
+    "pages": "93-93",
+    "block": "conj-page-093-01"
+   },
+   {
+    "claim": "m4-24#conjecture:7.5",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.5",
+    "pages": "102-102",
+    "block": "conj-page-102-01"
+   },
+   {
+    "claim": "m4-24#conjecture:7.6",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.6",
+    "pages": "105-105",
+    "block": "conj-page-105-01"
+   },
+   {
+    "claim": "m4-24#conjecture:7.9",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.9",
+    "pages": "106-106",
+    "block": "conj-page-106-02"
+   },
+   {
+    "claim": "m4-24#conjecture:7.10",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.10",
+    "pages": "107-107",
+    "block": "conj-page-107-02"
+   },
+   {
+    "claim": "m4-24#conjecture:7.11",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.11",
+    "pages": "107-107",
+    "block": "conj-page-107-03"
+   },
+   {
+    "claim": "m4-24#conjecture:7.12",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.12",
+    "pages": "109-109",
+    "block": "conj-page-109-01"
+   },
+   {
+    "claim": "m4-24#conjecture:7.12",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.12",
+    "pages": "110-110",
+    "block": "conj-page-110-02"
+   },
+   {
+    "claim": "m4-24#conjecture:7.25",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.25",
+    "pages": "116-116",
+    "block": "conj-page-116-01"
+   },
+   {
+    "claim": "m4-24#conjecture:7.29",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.29",
+    "pages": "119-119",
+    "block": "conj-page-119-01"
+   },
+   {
+    "claim": "m4-24#conjecture:7.30",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.30",
+    "pages": "120-120",
+    "block": "conj-page-120-01"
+   },
+   {
+    "claim": "m4-24#conjecture:10.7",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10.7",
+    "pages": "146-146",
+    "block": "conj-page-146-01"
+   },
+   {
+    "claim": "m4-24#conjecture:10.8",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10.8",
+    "pages": "146-146",
+    "block": "conj-page-146-03"
+   },
+   {
+    "claim": "m4-24#conjecture:10.9",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10.9",
+    "pages": "146-146",
+    "block": "conj-page-146-04"
+   },
+   {
+    "claim": "m4-24#conjecture:10.14",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10.14",
+    "pages": "151-151",
+    "block": "conj-page-151-01"
+   },
+   {
+    "claim": "m4-24#conjecture:10.15",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10.15",
+    "pages": "152-152",
+    "block": "conj-page-152-01"
+   },
+   {
+    "claim": "m4-24#conjecture:10.17",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10.17",
+    "pages": "153-153",
+    "block": "conj-page-153-01"
+   },
+   {
+    "claim": "m4-24#conjecture:11.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "11.2",
+    "pages": "155-155",
+    "block": "conj-page-155-01"
+   },
+   {
+    "claim": "m4-24#conjecture:12.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "12.2",
+    "pages": "159-159",
+    "block": "conj-page-159-01"
+   },
+   {
+    "claim": "m4-24#conjecture:12.4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "12.4",
+    "pages": "160-160",
+    "block": "conj-page-160-01"
+   },
+   {
+    "claim": "m4-24#conjecture:12.7",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "12.7",
+    "pages": "162-162",
+    "block": "conj-page-162-01"
+   },
+   {
+    "claim": "m4-24#conjecture:12.10",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "12.10",
+    "pages": "164-164",
+    "block": "conj-page-164-01"
+   },
+   {
+    "claim": "m4-24#conjecture:12.16",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "12.16",
+    "pages": "166-166",
+    "block": "conj-page-166-03"
+   },
+   {
+    "claim": "m4-24#conjecture:12.26",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "12.26",
+    "pages": "170-170",
+    "block": "conj-page-170-01"
+   }
+  ],
+  "tally": {
+   "none": 41
+  },
+  "notListed": {
+   "remark": 92
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Problems on invariants of knots and 3-manifolds",
+  "reference": "ohtsuki2002problems",
+  "authors": [
+   "Tomotada Ohtsuki"
+  ],
+  "issued": "2002",
+  "container": "Geometry & Topology Monographs",
+  "url": "https://doi.org/10.2140/gtm.2002.4.377"
+ }
+}

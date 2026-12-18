@@ -112,6 +112,66 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-solv-int-9801015v1#equation:3",
+    "kind": "equation",
+    "status": "proved",
+    "number": "3",
+    "pages": "3-6",
+    "block": "equ-f12-3",
+    "lean": [
+     {
+      "name": "MathlibExt.Electrical.Cited.kksR_functional_tetrahedron",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_functional_tetrahedron"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-solv-int-9801015v1#equation:7",
+    "kind": "equation",
+    "status": "proved",
+    "number": "7",
+    "pages": "10-13",
+    "block": "equ-f12-7",
+    "lean": [
+     {
+      "name": "MathlibExt.Electrical.Cited.kksR",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR"
+     },
+     {
+      "name": "MathlibExt.Electrical.Cited.kksR_involutive",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kksR_involutive"
+     },
+     {
+      "name": "MathlibExt.Tetrahedron.KunibaOkado.kksGen",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.kksGen"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 2
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Functional tetrahedron equation",
   "reference": "kashaev-korepanov-sergeev1998",

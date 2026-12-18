@@ -1,0 +1,104 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0110119v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0110119v1#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#corollary:6.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.3",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#lemma:6.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.4",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#theorem:7.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2",
+    "pages": "11-17"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "11-17"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "11-17"
+   },
+   {
+    "claim": "arxiv-math-0110119v1#theorem:8.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.2",
+    "pages": "11-17"
+   }
+  ],
+  "tally": {
+   "none": 11
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Idempotents of the Hecke algebra become Schur functions in the skein of the annulus",
+  "reference": "lukac-2001",
+  "authors": [
+   "Sascha G. Lukac"
+  ],
+  "issued": "2001",
+  "url": "https://arxiv.org/abs/math/0110119"
+ }
+}

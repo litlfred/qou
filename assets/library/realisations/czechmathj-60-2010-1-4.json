@@ -1,0 +1,104 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "czechmathj-60-2010-1-4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "czechmathj-60-2010-1-4#lemma:1.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.1",
+    "pages": "3-3",
+    "block": "lem-page-003-01"
+   },
+   {
+    "claim": "czechmathj-60-2010-1-4#corollary:2.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.4",
+    "pages": "5-5",
+    "block": "cor-page-005-01"
+   },
+   {
+    "claim": "czechmathj-60-2010-1-4#theorem:2.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.7",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "czechmathj-60-2010-1-4#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "8-8",
+    "block": "lem-page-008-01"
+   },
+   {
+    "claim": "czechmathj-60-2010-1-4#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "8-8",
+    "block": "thm-page-008-02"
+   },
+   {
+    "claim": "czechmathj-60-2010-1-4#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "10-10",
+    "block": "lem-page-010-01"
+   },
+   {
+    "claim": "czechmathj-60-2010-1-4#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "12-12",
+    "block": "thm-page-012-01"
+   },
+   {
+    "claim": "czechmathj-60-2010-1-4#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "13-13",
+    "block": "lem-page-013-01"
+   },
+   {
+    "claim": "czechmathj-60-2010-1-4#theorem:7.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.3",
+    "pages": "16-16",
+    "block": "thm-page-016-01"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Composition-diamond lemma for modules",
+  "reference": "chen-chen-zhong2010",
+  "authors": [
+   "Yuqun Chen",
+   "Yongshan Chen",
+   "Chanyan Zhong"
+  ],
+  "issued": "2010",
+  "container": "Czechoslovak Mathematical Journal",
+  "url": "https://dml.cz/handle/10338.dmlcz/140549"
+ }
+}

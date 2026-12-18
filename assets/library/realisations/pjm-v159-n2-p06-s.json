@@ -1,0 +1,80 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "pjm-v159-n2-p06-s",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "pjm-v159-n2-p06-s#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "7-7"
+   },
+   {
+    "claim": "pjm-v159-n2-p06-s#definition:",
+    "kind": "definition",
+    "status": "none",
+    "pages": "7-7"
+   },
+   {
+    "claim": "pjm-v159-n2-p06-s#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "8-8"
+   },
+   {
+    "claim": "pjm-v159-n2-p06-s#corollary:",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "pjm-v159-n2-p06-s#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "9-9"
+   },
+   {
+    "claim": "pjm-v159-n2-p06-s#corollary:",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "pjm-v159-n2-p06-s#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "11-11"
+   },
+   {
+    "claim": "pjm-v159-n2-p06-s#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "12-12"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Skeins and handlebodies",
+  "reference": "lickorish1993skeins",
+  "authors": [
+   "W. B. Raymond Lickorish"
+  ],
+  "issued": "1993",
+  "container": "Pacific Journal of Mathematics",
+  "url": "https://doi.org/10.2140/pjm.1993.159.337"
+ }
+}

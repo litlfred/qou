@@ -62,6 +62,46 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2211.08164v2#theorem:2",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "2",
+    "pages": "6-7",
+    "block": "thm-sec-003-01",
+    "lean": [
+     {
+      "name": "QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.BringsSurface.ReyesCaroccaWeierstrass/QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "stated": 1
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "INFINITELY MANY RIEMANN SURFACES WITH A TRANSITIVE ACTION ON THE WEIERSTRASS POINTS",
   "reference": "reyescarocca2022",

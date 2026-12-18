@@ -1,0 +1,3065 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "dyatlov-zworski2019",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "36-49",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "36-49",
+    "block": "thm-sec-009-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:2.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.3",
+    "pages": "36-49",
+    "block": "def-sec-009-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:2.6",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.6",
+    "pages": "36-49",
+    "block": "def-sec-009-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-009-08",
+    "kind": "example",
+    "status": "none",
+    "pages": "36-49",
+    "block": "ex-sec-009-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.8",
+    "pages": "36-49",
+    "block": "thm-sec-009-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "36-49",
+    "block": "thm-sec-009-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.9",
+    "pages": "49-55",
+    "block": "thm-sec-010-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.10",
+    "pages": "49-55",
+    "block": "thm-sec-010-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.11",
+    "pages": "55-62",
+    "block": "thm-sec-011-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.12",
+    "pages": "55-62",
+    "block": "thm-sec-011-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.13",
+    "pages": "55-62",
+    "block": "thm-sec-011-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.14",
+    "pages": "55-62",
+    "block": "thm-sec-011-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.15",
+    "pages": "55-62",
+    "block": "thm-sec-011-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.16",
+    "pages": "62-69",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.17",
+    "pages": "62-69",
+    "block": "thm-sec-012-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:2.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.18",
+    "pages": "62-69",
+    "block": "lem-sec-012-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "62-69",
+    "block": "prop-sec-012-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.12",
+    "pages": "62-69",
+    "block": "thm-sec-012-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.19",
+    "pages": "69-81",
+    "block": "thm-sec-013-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.20",
+    "pages": "69-81",
+    "block": "thm-sec-013-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.21",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.21",
+    "pages": "69-81",
+    "block": "thm-sec-013-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.22",
+    "pages": "81-92",
+    "block": "thm-sec-014-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.23",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.23",
+    "pages": "81-92",
+    "block": "thm-sec-014-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.24",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.24",
+    "pages": "81-92",
+    "block": "thm-sec-014-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.25",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.25",
+    "pages": "81-92",
+    "block": "thm-sec-014-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:2.26",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.26",
+    "pages": "81-92",
+    "block": "lem-sec-014-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.27",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.27",
+    "pages": "92-102",
+    "block": "thm-sec-015-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.27",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.27",
+    "pages": "92-102",
+    "block": "thm-sec-015-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:2.28",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.28",
+    "pages": "92-102",
+    "block": "lem-sec-015-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:2.29",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.29",
+    "pages": "92-102",
+    "block": "lem-sec-015-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:2.30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.30",
+    "pages": "92-102",
+    "block": "lem-sec-015-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:2.31",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.31",
+    "pages": "92-102",
+    "block": "lem-sec-015-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.32",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.32",
+    "pages": "92-102",
+    "block": "thm-sec-015-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "92-102",
+    "block": "thm-sec-015-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "106-118",
+    "block": "thm-sec-019-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "106-118",
+    "block": "lem-sec-019-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "106-118",
+    "block": "thm-sec-019-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "106-118",
+    "block": "thm-sec-019-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.5",
+    "pages": "106-118",
+    "block": "thm-sec-019-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.6",
+    "pages": "106-118",
+    "block": "lem-sec-019-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.7",
+    "pages": "106-118",
+    "block": "lem-sec-019-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.8",
+    "pages": "118-126",
+    "block": "thm-sec-020-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.10",
+    "pages": "118-126",
+    "block": "thm-sec-020-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.11",
+    "pages": "118-126",
+    "block": "thm-sec-020-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.12",
+    "pages": "118-126",
+    "block": "lem-sec-020-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.13",
+    "pages": "118-126",
+    "block": "lem-sec-020-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.14",
+    "pages": "118-126",
+    "block": "thm-sec-020-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.15",
+    "pages": "118-126",
+    "block": "thm-sec-020-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.16",
+    "pages": "126-135",
+    "block": "lem-sec-021-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.17",
+    "pages": "126-135",
+    "block": "thm-sec-021-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.18",
+    "pages": "126-135",
+    "block": "lem-sec-021-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.19",
+    "pages": "126-135",
+    "block": "lem-sec-021-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.20",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.20",
+    "pages": "126-135",
+    "block": "lem-sec-021-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.21",
+    "pages": "126-135",
+    "block": "lem-sec-021-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.22",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.22",
+    "pages": "126-135",
+    "block": "lem-sec-021-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.23",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.23",
+    "pages": "126-135",
+    "block": "thm-sec-021-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.24",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.24",
+    "pages": "135-139",
+    "block": "lem-sec-022-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:3.25",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.25",
+    "pages": "135-139",
+    "block": "def-sec-022-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.26",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.26",
+    "pages": "135-139",
+    "block": "thm-sec-022-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.27",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.27",
+    "pages": "135-139",
+    "block": "thm-sec-022-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.28",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.28",
+    "pages": "135-139",
+    "block": "thm-sec-022-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.29",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.29",
+    "pages": "139-141",
+    "block": "thm-sec-023-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.30",
+    "pages": "139-141",
+    "block": "lem-sec-023-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.31",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.31",
+    "pages": "139-141",
+    "block": "lem-sec-023-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.30",
+    "pages": "141-152",
+    "block": "lem-sec-024-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:3.32",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.32",
+    "pages": "141-152",
+    "block": "def-sec-024-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.33",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.33",
+    "pages": "141-152",
+    "block": "thm-sec-024-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.34",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.34",
+    "pages": "141-152",
+    "block": "lem-sec-024-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.35",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.35",
+    "pages": "141-152",
+    "block": "thm-sec-024-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.36",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.36",
+    "pages": "141-152",
+    "block": "lem-sec-024-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.37",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.37",
+    "pages": "141-152",
+    "block": "thm-sec-024-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.38",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.38",
+    "pages": "141-152",
+    "block": "thm-sec-024-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.39",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.39",
+    "pages": "141-152",
+    "block": "thm-sec-024-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:3.40",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.40",
+    "pages": "152-165",
+    "block": "def-sec-025-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.41",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.41",
+    "pages": "152-165",
+    "block": "thm-sec-025-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.42",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.42",
+    "pages": "152-165",
+    "block": "thm-sec-025-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.43",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.43",
+    "pages": "152-165",
+    "block": "thm-sec-025-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.44",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.44",
+    "pages": "152-165",
+    "block": "thm-sec-025-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.45",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.45",
+    "pages": "152-165",
+    "block": "thm-sec-025-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.46",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.46",
+    "pages": "152-165",
+    "block": "thm-sec-025-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.47",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.47",
+    "pages": "165-169",
+    "block": "thm-sec-026-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.48",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.48",
+    "pages": "165-169",
+    "block": "lem-sec-026-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.49",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.49",
+    "pages": "165-169",
+    "block": "thm-sec-026-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.50",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.50",
+    "pages": "169-187",
+    "block": "thm-sec-027-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.51",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.51",
+    "pages": "169-187",
+    "block": "thm-sec-027-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.52",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.52",
+    "pages": "169-187",
+    "block": "lem-sec-027-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.53",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.53",
+    "pages": "187-197",
+    "block": "thm-sec-028-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.54",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.54",
+    "pages": "187-197",
+    "block": "thm-sec-028-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.55",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.55",
+    "pages": "187-197",
+    "block": "lem-sec-028-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.56",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.56",
+    "pages": "187-197",
+    "block": "lem-sec-028-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.54",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.54",
+    "pages": "197-215",
+    "block": "thm-sec-029-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.57",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.57",
+    "pages": "197-215",
+    "block": "thm-sec-029-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.58",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.58",
+    "pages": "197-215",
+    "block": "thm-sec-029-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.59",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.59",
+    "pages": "197-215",
+    "block": "lem-sec-029-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.61",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.61",
+    "pages": "197-215",
+    "block": "thm-sec-029-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.63",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.63",
+    "pages": "197-215",
+    "block": "lem-sec-029-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.64",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.64",
+    "pages": "197-215",
+    "block": "thm-sec-029-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.65",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.65",
+    "pages": "197-215",
+    "block": "lem-sec-029-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.67",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.67",
+    "pages": "197-215",
+    "block": "thm-sec-029-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.68",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.68",
+    "pages": "215-217",
+    "block": "thm-sec-030-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:3.55",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.55",
+    "pages": "217-220",
+    "block": "lem-sec-031-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.4",
+    "pages": "225-226",
+    "block": "thm-sec-034-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.27",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.27",
+    "pages": "225-226",
+    "block": "thm-sec-034-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.53",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.53",
+    "pages": "225-226",
+    "block": "thm-sec-034-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "226-231",
+    "block": "def-sec-035-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "231-243",
+    "block": "lem-sec-036-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "231-243",
+    "block": "lem-sec-036-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.4",
+    "pages": "231-243",
+    "block": "thm-sec-036-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "231-243",
+    "block": "thm-sec-036-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.6",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.6",
+    "pages": "231-243",
+    "block": "def-sec-036-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.8",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.8",
+    "pages": "231-243",
+    "block": "def-sec-036-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.9",
+    "pages": "231-243",
+    "block": "thm-sec-036-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.10",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.10",
+    "pages": "243-258",
+    "block": "def-sec-037-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.11",
+    "pages": "243-258",
+    "block": "lem-sec-037-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "243-258",
+    "block": "thm-sec-037-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.12",
+    "pages": "243-258",
+    "block": "lem-sec-037-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.13",
+    "pages": "243-258",
+    "block": "thm-sec-037-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.14",
+    "pages": "243-258",
+    "block": "lem-sec-037-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.15",
+    "pages": "243-258",
+    "block": "lem-sec-037-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.28",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.28",
+    "pages": "243-258",
+    "block": "thm-sec-037-12"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-037-13",
+    "kind": "example",
+    "status": "none",
+    "pages": "243-258",
+    "block": "ex-sec-037-13"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.16",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.16",
+    "pages": "258-275",
+    "block": "def-sec-038-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.17",
+    "pages": "258-275",
+    "block": "thm-sec-038-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.18",
+    "pages": "258-275",
+    "block": "thm-sec-038-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.19",
+    "pages": "258-275",
+    "block": "thm-sec-038-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.20",
+    "pages": "258-275",
+    "block": "thm-sec-038-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.21",
+    "pages": "258-275",
+    "block": "lem-sec-038-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.22",
+    "pages": "258-275",
+    "block": "thm-sec-038-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-038-10",
+    "kind": "example",
+    "status": "none",
+    "pages": "258-275",
+    "block": "ex-sec-038-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.23",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.23",
+    "pages": "258-275",
+    "block": "thm-sec-038-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.24",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.24",
+    "pages": "258-275",
+    "block": "thm-sec-038-12"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.25",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.25",
+    "pages": "258-275",
+    "block": "def-sec-038-13"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.26",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.26",
+    "pages": "258-275",
+    "block": "thm-sec-038-14"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.27",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.27",
+    "pages": "258-275",
+    "block": "thm-sec-038-15"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.28",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.28",
+    "pages": "275-296",
+    "block": "def-sec-039-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.29",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.29",
+    "pages": "275-296",
+    "block": "lem-sec-039-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-039-03",
+    "kind": "example",
+    "status": "none",
+    "pages": "275-296",
+    "block": "ex-sec-039-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.30",
+    "pages": "275-296",
+    "block": "lem-sec-039-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.31",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.31",
+    "pages": "275-296",
+    "block": "def-sec-039-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.32",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.32",
+    "pages": "275-296",
+    "block": "thm-sec-039-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.33",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.33",
+    "pages": "275-296",
+    "block": "lem-sec-039-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.34",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.34",
+    "pages": "275-296",
+    "block": "def-sec-039-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.35",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.35",
+    "pages": "275-296",
+    "block": "thm-sec-039-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.36",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.36",
+    "pages": "275-296",
+    "block": "thm-sec-039-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.37",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.37",
+    "pages": "275-296",
+    "block": "thm-sec-039-12"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.38",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.38",
+    "pages": "275-296",
+    "block": "thm-sec-039-13"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.21",
+    "pages": "275-296",
+    "block": "lem-sec-039-14"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.39",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.39",
+    "pages": "275-296",
+    "block": "thm-sec-039-15"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.40",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.40",
+    "pages": "275-296",
+    "block": "lem-sec-039-16"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.41",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.41",
+    "pages": "296-308",
+    "block": "thm-sec-040-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "296-308",
+    "block": "thm-sec-040-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:4.42",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.42",
+    "pages": "296-308",
+    "block": "def-sec-040-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-040-04",
+    "kind": "example",
+    "status": "none",
+    "pages": "296-308",
+    "block": "ex-sec-040-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.43",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.43",
+    "pages": "296-308",
+    "block": "thm-sec-040-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.44",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.44",
+    "pages": "296-308",
+    "block": "thm-sec-040-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:4.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.13",
+    "pages": "308-310",
+    "block": "thm-sec-041-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "315-322",
+    "block": "def-sec-044-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "315-322",
+    "block": "def-sec-044-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "315-322",
+    "block": "def-sec-044-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:5.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.4",
+    "pages": "315-322",
+    "block": "thm-sec-044-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.5",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.5",
+    "pages": "315-322",
+    "block": "def-sec-044-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:5.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.6",
+    "pages": "315-322",
+    "block": "thm-sec-044-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.7",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.7",
+    "pages": "315-322",
+    "block": "def-sec-044-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:5.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.8",
+    "pages": "322-325",
+    "block": "prop-sec-045-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:5.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.9",
+    "pages": "325-331",
+    "block": "prop-sec-046-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.10",
+    "pages": "325-331",
+    "block": "lem-sec-046-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.11",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.11",
+    "pages": "325-331",
+    "block": "def-sec-046-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:5.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.12",
+    "pages": "325-331",
+    "block": "prop-sec-046-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:5.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.13",
+    "pages": "325-331",
+    "block": "prop-sec-046-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.14",
+    "pages": "331-340",
+    "block": "lem-sec-047-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.15",
+    "pages": "331-340",
+    "block": "lem-sec-047-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.16",
+    "pages": "331-340",
+    "block": "lem-sec-047-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.17",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.17",
+    "pages": "331-340",
+    "block": "def-sec-047-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.18",
+    "pages": "331-340",
+    "block": "lem-sec-047-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.19",
+    "pages": "331-340",
+    "block": "lem-sec-047-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.20",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.20",
+    "pages": "331-340",
+    "block": "lem-sec-047-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.20",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.20",
+    "pages": "331-340",
+    "block": "lem-sec-047-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.19",
+    "pages": "340-349",
+    "block": "lem-sec-048-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.21",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.21",
+    "pages": "340-349",
+    "block": "def-sec-048-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.22",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.22",
+    "pages": "340-349",
+    "block": "lem-sec-048-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "340-349",
+    "block": "thm-sec-048-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.23",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.23",
+    "pages": "340-349",
+    "block": "lem-sec-048-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.24",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.24",
+    "pages": "340-349",
+    "block": "lem-sec-048-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.25",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.25",
+    "pages": "340-349",
+    "block": "lem-sec-048-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.26",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.26",
+    "pages": "340-349",
+    "block": "lem-sec-048-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:5.27",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.27",
+    "pages": "340-349",
+    "block": "prop-sec-048-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:5.28",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.28",
+    "pages": "340-349",
+    "block": "prop-sec-048-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.29",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.29",
+    "pages": "349-359",
+    "block": "lem-sec-049-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:5.30",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.30",
+    "pages": "349-359",
+    "block": "thm-sec-049-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:5.29",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.29",
+    "pages": "349-359",
+    "block": "lem-sec-049-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:5.31",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.31",
+    "pages": "349-359",
+    "block": "prop-sec-049-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.32",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.32",
+    "pages": "349-359",
+    "block": "def-sec-049-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:5.33",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.33",
+    "pages": "349-359",
+    "block": "thm-sec-049-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:5.34",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.34",
+    "pages": "349-359",
+    "block": "thm-sec-049-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:5.35",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.35",
+    "pages": "349-359",
+    "block": "thm-sec-049-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.36",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.36",
+    "pages": "359-370",
+    "block": "def-sec-050-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:5.37",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.37",
+    "pages": "359-370",
+    "block": "prop-sec-050-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:5.38",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.38",
+    "pages": "359-370",
+    "block": "thm-sec-050-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:5.39",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.39",
+    "pages": "359-370",
+    "block": "def-sec-050-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:5.40",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.40",
+    "pages": "359-370",
+    "block": "thm-sec-050-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:6.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "6.1",
+    "pages": "381-388",
+    "block": "def-sec-055-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "381-388",
+    "block": "lem-sec-055-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "381-388",
+    "block": "prop-sec-055-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:6.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.4",
+    "pages": "381-388",
+    "block": "prop-sec-055-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:6.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.5",
+    "pages": "381-388",
+    "block": "prop-sec-055-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.6",
+    "pages": "381-388",
+    "block": "lem-sec-055-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.7",
+    "pages": "381-388",
+    "block": "lem-sec-055-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:4.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.12",
+    "pages": "388-400",
+    "block": "lem-sec-056-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8",
+    "pages": "388-400",
+    "block": "lem-sec-056-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:6.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.9",
+    "pages": "388-400",
+    "block": "prop-sec-056-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "388-400",
+    "block": "thm-sec-056-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.10",
+    "pages": "388-400",
+    "block": "thm-sec-056-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.11",
+    "pages": "388-400",
+    "block": "thm-sec-056-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:6.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.12",
+    "pages": "388-400",
+    "block": "prop-sec-056-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.13",
+    "pages": "388-400",
+    "block": "thm-sec-056-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.14",
+    "pages": "388-400",
+    "block": "thm-sec-056-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:6.15",
+    "kind": "definition",
+    "status": "none",
+    "number": "6.15",
+    "pages": "400-411",
+    "block": "def-sec-057-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.16",
+    "pages": "400-411",
+    "block": "thm-sec-057-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.17",
+    "pages": "400-411",
+    "block": "lem-sec-057-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.18",
+    "pages": "400-411",
+    "block": "lem-sec-057-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.19",
+    "pages": "400-411",
+    "block": "lem-sec-057-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.20",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.20",
+    "pages": "411-416",
+    "block": "lem-sec-058-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.21",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.21",
+    "pages": "411-416",
+    "block": "thm-sec-058-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:D",
+    "kind": "lemma",
+    "status": "none",
+    "number": "D",
+    "pages": "416-426",
+    "block": "lem-sec-059-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.22",
+    "pages": "416-426",
+    "block": "thm-sec-059-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.23",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.23",
+    "pages": "416-426",
+    "block": "lem-sec-059-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.24",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.24",
+    "pages": "416-426",
+    "block": "lem-sec-059-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.25",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.25",
+    "pages": "416-426",
+    "block": "thm-sec-059-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:6.26",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.26",
+    "pages": "416-426",
+    "block": "thm-sec-059-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:6.27",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.27",
+    "pages": "416-426",
+    "block": "lem-sec-059-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "434-440",
+    "block": "thm-sec-063-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2",
+    "pages": "434-440",
+    "block": "thm-sec-063-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:7.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.3",
+    "pages": "434-440",
+    "block": "lem-sec-063-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.4",
+    "pages": "440-445",
+    "block": "thm-sec-064-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.5",
+    "pages": "440-445",
+    "block": "thm-sec-064-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-065-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "445-454",
+    "block": "ex-sec-065-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.6",
+    "pages": "445-454",
+    "block": "thm-sec-065-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-065-03",
+    "kind": "example",
+    "status": "none",
+    "pages": "445-454",
+    "block": "ex-sec-065-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:7.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.7",
+    "pages": "445-454",
+    "block": "lem-sec-065-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.8",
+    "pages": "445-454",
+    "block": "thm-sec-065-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.9",
+    "pages": "454-464",
+    "block": "thm-sec-066-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:7.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.10",
+    "pages": "454-464",
+    "block": "lem-sec-066-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:7.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.11",
+    "pages": "454-464",
+    "block": "lem-sec-066-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:7.12",
+    "kind": "definition",
+    "status": "none",
+    "number": "7.12",
+    "pages": "454-464",
+    "block": "def-sec-066-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:7.13",
+    "kind": "definition",
+    "status": "none",
+    "number": "7.13",
+    "pages": "454-464",
+    "block": "def-sec-066-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.14",
+    "pages": "454-464",
+    "block": "thm-sec-066-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.15",
+    "pages": "464-475",
+    "block": "thm-sec-067-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.16",
+    "pages": "464-475",
+    "block": "thm-sec-067-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:7.17",
+    "kind": "definition",
+    "status": "none",
+    "number": "7.17",
+    "pages": "464-475",
+    "block": "def-sec-067-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.18",
+    "pages": "464-475",
+    "block": "thm-sec-067-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:7.19",
+    "kind": "definition",
+    "status": "none",
+    "number": "7.19",
+    "pages": "464-475",
+    "block": "def-sec-067-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:7.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.20",
+    "pages": "464-475",
+    "block": "thm-sec-067-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:B",
+    "kind": "definition",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "def-sec-078-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:B",
+    "kind": "definition",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "def-sec-078-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:B",
+    "kind": "definition",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "def-sec-078-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-13"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "491-496",
+    "block": "thm-sec-078-14"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "496-500",
+    "block": "prop-sec-080-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "496-500",
+    "block": "prop-sec-080-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "496-500",
+    "block": "prop-sec-080-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "496-500",
+    "block": "prop-sec-080-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-080-05",
+    "kind": "example",
+    "status": "none",
+    "pages": "496-500",
+    "block": "ex-sec-080-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:B",
+    "kind": "definition",
+    "status": "none",
+    "number": "B",
+    "pages": "500-505",
+    "block": "def-sec-081-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "500-505",
+    "block": "prop-sec-081-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "500-505",
+    "block": "prop-sec-081-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "500-505",
+    "block": "prop-sec-081-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "500-505",
+    "block": "prop-sec-081-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "500-505",
+    "block": "prop-sec-081-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-081-07",
+    "kind": "example",
+    "status": "none",
+    "pages": "500-505",
+    "block": "ex-sec-081-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "505-512",
+    "block": "prop-sec-082-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "505-512",
+    "block": "lem-sec-082-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "505-512",
+    "block": "prop-sec-082-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "505-512",
+    "block": "lem-sec-082-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "505-512",
+    "block": "prop-sec-082-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "505-512",
+    "block": "prop-sec-082-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "505-512",
+    "block": "prop-sec-082-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "505-512",
+    "block": "prop-sec-082-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "512-514",
+    "block": "prop-sec-083-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "512-514",
+    "block": "prop-sec-083-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "512-514",
+    "block": "lem-sec-083-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "512-514",
+    "block": "lem-sec-083-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:C",
+    "kind": "definition",
+    "status": "none",
+    "number": "C",
+    "pages": "515-517",
+    "block": "def-sec-087-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:C",
+    "kind": "lemma",
+    "status": "none",
+    "number": "C",
+    "pages": "515-517",
+    "block": "lem-sec-087-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:C",
+    "kind": "lemma",
+    "status": "none",
+    "number": "C",
+    "pages": "515-517",
+    "block": "lem-sec-087-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-088-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "517-521",
+    "block": "ex-sec-088-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "517-521",
+    "block": "ex-sec-088-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "517-521",
+    "block": "thm-sec-088-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "517-521",
+    "block": "thm-sec-088-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "517-521",
+    "block": "thm-sec-088-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:C",
+    "kind": "definition",
+    "status": "none",
+    "number": "C",
+    "pages": "521-524",
+    "block": "def-sec-089-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:C",
+    "kind": "definition",
+    "status": "none",
+    "number": "C",
+    "pages": "521-524",
+    "block": "def-sec-089-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "521-524",
+    "block": "thm-sec-089-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "521-524",
+    "block": "thm-sec-089-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "524-532",
+    "block": "thm-sec-090-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "524-532",
+    "block": "thm-sec-090-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "524-532",
+    "block": "thm-sec-090-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "524-532",
+    "block": "thm-sec-090-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-090-05",
+    "kind": "example",
+    "status": "none",
+    "pages": "524-532",
+    "block": "ex-sec-090-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:C",
+    "kind": "lemma",
+    "status": "none",
+    "number": "C",
+    "pages": "524-532",
+    "block": "lem-sec-090-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:C",
+    "kind": "lemma",
+    "status": "none",
+    "number": "C",
+    "pages": "524-532",
+    "block": "lem-sec-090-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:C",
+    "kind": "lemma",
+    "status": "none",
+    "number": "C",
+    "pages": "524-532",
+    "block": "lem-sec-090-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:D",
+    "kind": "lemma",
+    "status": "none",
+    "number": "D",
+    "pages": "535-539",
+    "block": "lem-sec-094-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:D",
+    "kind": "theorem",
+    "status": "none",
+    "number": "D",
+    "pages": "539-543",
+    "block": "thm-sec-095-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "def-sec-097-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "def-sec-097-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "def-sec-097-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "def-sec-097-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "def-sec-097-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-12"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-13"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-14"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-15"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-16"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-17"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "def-sec-097-18"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-19"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "def-sec-097-20"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-21"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-22"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-23"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "prop-sec-097-24"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "544-564",
+    "block": "def-sec-097-26"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "def-sec-098-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "def-sec-098-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "def-sec-098-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "def-sec-098-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "def-sec-098-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "thm-sec-098-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "def-sec-098-12"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "def-sec-098-13"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-14"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-15"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-16"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-17"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "564-574",
+    "block": "prop-sec-098-18"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "574-577",
+    "block": "def-sec-099-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "574-577",
+    "block": "thm-sec-099-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "574-577",
+    "block": "thm-sec-099-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "574-577",
+    "block": "thm-sec-099-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "lem-sec-100-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "lem-sec-100-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "lem-sec-100-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "thm-sec-100-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "lem-sec-100-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "lem-sec-100-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "def-sec-100-08"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-100-09",
+    "kind": "example",
+    "status": "none",
+    "pages": "577-594",
+    "block": "ex-sec-100-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "prop-sec-100-10"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "thm-sec-100-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "lem-sec-100-12"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "577-594",
+    "block": "thm-sec-100-13"
+   },
+   {
+    "claim": "dyatlov-zworski2019#definition:E",
+    "kind": "definition",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "def-sec-101-01"
+   },
+   {
+    "claim": "dyatlov-zworski2019#ex-sec-101-02",
+    "kind": "example",
+    "status": "none",
+    "pages": "594-610",
+    "block": "ex-sec-101-02"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "thm-sec-101-03"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "thm-sec-101-04"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "lem-sec-101-05"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "lem-sec-101-06"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "lem-sec-101-07"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "thm-sec-101-09"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "thm-sec-101-11"
+   },
+   {
+    "claim": "dyatlov-zworski2019#proposition:E",
+    "kind": "proposition",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "prop-sec-101-12"
+   },
+   {
+    "claim": "dyatlov-zworski2019#lemma:E",
+    "kind": "lemma",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "lem-sec-101-13"
+   },
+   {
+    "claim": "dyatlov-zworski2019#theorem:E",
+    "kind": "theorem",
+    "status": "none",
+    "number": "E",
+    "pages": "594-610",
+    "block": "thm-sec-101-14"
+   }
+  ],
+  "tally": {
+   "none": 381
+  },
+  "notListed": {
+   "remark": 74
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Mathematical Theory of Scattering Resonances",
+  "reference": "dyatlov-zworski2019",
+  "authors": [
+   "Semyon Dyatlov",
+   "Maciej Zworski"
+  ],
+  "issued": "2019",
+  "url": "https://math.mit.edu/~dyatlov/res/"
+ }
+}

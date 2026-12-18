@@ -1,0 +1,103 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1606.00639v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1606.00639v2#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "2-5",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "arxiv-1606.00639v2#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "5-7",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "arxiv-1606.00639v2#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "5-7",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "arxiv-1606.00639v2#corollary:3.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.4",
+    "pages": "5-7",
+    "block": "cor-sec-002-01"
+   },
+   {
+    "claim": "arxiv-1606.00639v2#theorem:3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.5",
+    "pages": "5-7",
+    "block": "thm-sec-002-02"
+   },
+   {
+    "claim": "arxiv-1606.00639v2#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "9-10",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1606.00639v2#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "9-10",
+    "block": "lem-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1606.00639v2#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "10-14",
+    "block": "lem-sec-015-01"
+   },
+   {
+    "claim": "arxiv-1606.00639v2#corollary:6.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.3",
+    "pages": "10-14",
+    "block": "cor-sec-015-01"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Product blocking measures and a particle system proof of the Jacobi triple product",
+  "reference": "balazs-bowen2018",
+  "authors": [
+   "Márton Balázs",
+   "Ross Bowen"
+  ],
+  "issued": "2018",
+  "container": "Annales de l'Institut Henri Poincaré, Probabilités et Statistiques",
+  "url": "https://arxiv.org/abs/1606.00639"
+ }
+}

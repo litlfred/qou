@@ -1,0 +1,577 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1703.01995v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1703.01995v3#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "2-5"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:7.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.14",
+    "pages": "2-5"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:8.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.4",
+    "pages": "2-5"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#example:2.2",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2",
+    "pages": "5-6"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#example:2.13",
+    "kind": "example",
+    "status": "none",
+    "number": "2.13",
+    "pages": "6-8"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:2.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.16",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:2.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.18",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:2.19",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.19",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "9-10"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:3.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.2",
+    "pages": "9-10"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.5",
+    "pages": "10-11"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:3.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.6",
+    "pages": "10-11"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:3.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.8",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:3.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.9",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:3.10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.10",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:3.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.11",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:3.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.12",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:3.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.15",
+    "pages": "13-14"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:3.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.16",
+    "pages": "13-14"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:4.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.11",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:4.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.12",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:4.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.14",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:2.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.16",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:4.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.17",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:4.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.11",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:4.26",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.26",
+    "pages": "19-20"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:4.31",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.31",
+    "pages": "19-20"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:4.32",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.32",
+    "pages": "19-20"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "20-21"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:5.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6",
+    "pages": "21-22"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:3.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.8",
+    "pages": "21-22"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:5.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.7",
+    "pages": "21-22"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:5.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.15",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:5.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.16",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:5.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.17",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:5.19",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.19",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:5.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.16",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:5.20",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.20",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:5.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.21",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:5.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.22",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:5.23",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.23",
+    "pages": "23-27"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:6.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2",
+    "pages": "27-28"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "27-28"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:7.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.2",
+    "pages": "28-29"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:7.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.4",
+    "pages": "29-31"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:7.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.5",
+    "pages": "29-31"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:7.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.6",
+    "pages": "29-31"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:7.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.7",
+    "pages": "29-31"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:7.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.9",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:7.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.10",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:7.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.11",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:7.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.12",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:7.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.13",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:7.14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.14",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:7.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.11",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#corollary:7.16",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.16",
+    "pages": "31-33"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:8.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.2",
+    "pages": "33-35"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#theorem:8.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.4",
+    "pages": "33-35"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:5.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.21",
+    "pages": "35-35"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:9.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.1",
+    "pages": "35-36"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:9.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.2",
+    "pages": "35-36"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:9.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.1",
+    "pages": "35-36"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.3",
+    "pages": "36-37"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:5.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.18",
+    "pages": "36-37"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:9.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.4",
+    "pages": "36-37"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.6",
+    "pages": "37-39"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.8",
+    "pages": "37-39"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.9",
+    "pages": "37-39"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:9.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.11",
+    "pages": "39-39"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.12",
+    "pages": "39-39"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.13",
+    "pages": "39-40"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.9",
+    "pages": "39-40"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:9.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.18",
+    "pages": "40-42"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:9.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.19",
+    "pages": "40-42"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.20",
+    "pages": "40-42"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.21",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.21",
+    "pages": "42-43"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#lemma:9.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.19",
+    "pages": "42-43"
+   },
+   {
+    "claim": "arxiv-1703.01995v3#proposition:9.22",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.22",
+    "pages": "42-43"
+   }
+  ],
+  "tally": {
+   "none": 78
+  },
+  "notListed": {
+   "remark": 23
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Transseries as germs of surreal functions",
+  "reference": "berarducci-mantova2019",
+  "authors": [
+   "Alessandro Berarducci",
+   "Vincenzo Mantova"
+  ],
+  "issued": "2019",
+  "container": "Transactions of the American Mathematical Society",
+  "url": "https://arxiv.org/abs/1703.01995"
+ }
+}

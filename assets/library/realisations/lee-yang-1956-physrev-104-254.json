@@ -1,0 +1,56 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "lee-yang-1956-physrev-104-254",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "lee-yang-1956-physrev-104-254#prop-page-001-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1",
+    "block": "prop-page-001-01"
+   },
+   {
+    "claim": "lee-yang-1956-physrev-104-254#prop-page-001-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1",
+    "block": "prop-page-001-02"
+   },
+   {
+    "claim": "lee-yang-1956-physrev-104-254#prop-page-002-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2",
+    "block": "prop-page-002-01"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/predicted-spectra"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Question of Parity Conservation in Weak Interactions",
+  "reference": "lee-yang-1956",
+  "authors": [
+   "T. D. Lee",
+   "C. N. Yang"
+  ],
+  "issued": "1956",
+  "container": "Physical Review",
+  "url": "https://doi.org/10.1103/PhysRev.104.254"
+ }
+}

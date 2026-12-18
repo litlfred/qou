@@ -1,0 +1,123 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0508291v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0508291v1#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "16-18",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "16-18",
+    "block": "lem-sec-007-02"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "16-18",
+    "block": "lem-sec-007-03"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "16-18",
+    "block": "lem-sec-007-04"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:4.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5",
+    "pages": "16-18",
+    "block": "lem-sec-007-05"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "27-29",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "27-29",
+    "block": "thm-sec-011-02"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:5.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3",
+    "pages": "29-32",
+    "block": "lem-sec-012-01"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "29-32",
+    "block": "lem-sec-012-02"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "29-32",
+    "block": "lem-sec-012-03"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:5.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.6",
+    "pages": "29-32",
+    "block": "lem-sec-012-04"
+   },
+   {
+    "claim": "arxiv-math-0508291v1#lemma:5.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.6",
+    "pages": "29-32",
+    "block": "lem-sec-012-05"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Stein's Method and Random Character Ratios",
+  "reference": "fulman2005",
+  "authors": [
+   "Jason Fulman"
+  ],
+  "issued": "2005",
+  "url": "https://arxiv.org/abs/math/0508291"
+ }
+}

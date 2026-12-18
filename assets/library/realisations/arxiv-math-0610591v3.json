@@ -1,0 +1,30 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0610591v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0610591v3#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "2-7"
+   },
+   {
+    "claim": "arxiv-math-0610591v3#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "7-16"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1304.0323v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1304.0323v3#theorem:1.2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2.2",
+    "pages": "8-11",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#theorem:1.2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2.3",
+    "pages": "8-11",
+    "block": "thm-sec-004-02"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:1.3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3.1",
+    "pages": "11-14",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:4.4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4.1",
+    "pages": "46-61",
+    "block": "prop-sec-017-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#corollary:4.4.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.4.2",
+    "pages": "46-61",
+    "block": "cor-sec-017-02"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:4.5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5.1",
+    "pages": "46-61",
+    "block": "prop-sec-017-03"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#corollary:4.5.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.5.2",
+    "pages": "46-61",
+    "block": "cor-sec-017-04"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:4.5.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5.4",
+    "pages": "46-61",
+    "block": "prop-sec-017-06"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:4.5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5.5",
+    "pages": "46-61",
+    "block": "lem-sec-017-07"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:4.5.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5.7",
+    "pages": "46-61",
+    "block": "lem-sec-017-08"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#theorem:4.5.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5.8",
+    "pages": "46-61",
+    "block": "thm-sec-017-09"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:4.6.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.6.1",
+    "pages": "46-61",
+    "block": "prop-sec-017-11"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#corollary:4.6.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.6.2",
+    "pages": "46-61",
+    "block": "cor-sec-017-12"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#theorem:4.6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6.3",
+    "pages": "46-61",
+    "block": "thm-sec-017-13"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:4.6.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6.4",
+    "pages": "46-61",
+    "block": "lem-sec-017-14"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#theorem:4.6.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6.5",
+    "pages": "46-61",
+    "block": "thm-sec-017-15"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "67-69",
+    "block": "lem-sec-021-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "67-69",
+    "block": "lem-sec-021-02"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "70-71",
+    "block": "lem-sec-023-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "71-72",
+    "block": "lem-sec-024-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "72-75",
+    "block": "lem-sec-025-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "72-75",
+    "block": "prop-sec-025-02"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "72-75",
+    "block": "lem-sec-025-03"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "75-78",
+    "block": "lem-sec-026-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "75-78",
+    "block": "prop-sec-026-02"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "75-78",
+    "block": "prop-sec-026-03"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "75-78",
+    "block": "lem-sec-026-04"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "79-81",
+    "block": "thm-sec-030-01"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "79-81",
+    "block": "prop-sec-030-02"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "79-81",
+    "block": "lem-sec-030-03"
+   },
+   {
+    "claim": "arxiv-1304.0323v3#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "79-81",
+    "block": "prop-sec-030-04"
+   }
+  ],
+  "tally": {
+   "none": 31
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Symmetric quiver Hecke algebras and R-matrices of quantum affine algebras",
+  "reference": "kang-kashiwara-kim2017",
+  "authors": [
+   "Seok-Jin Kang",
+   "Masaki Kashiwara",
+   "Myungho Kim"
+  ],
+  "issued": "2017",
+  "container": "Inventiones mathematicae",
+  "url": "https://doi.org/10.1007/s00222-017-0754-0"
+ }
+}

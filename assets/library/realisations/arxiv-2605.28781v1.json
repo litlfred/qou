@@ -1,0 +1,53 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2605.28781v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2605.28781v1#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "12-14",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "arxiv-2605.28781v1#theorem:6.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2",
+    "pages": "12-14",
+    "block": "thm-sec-012-02"
+   },
+   {
+    "claim": "arxiv-2605.28781v1#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "14-15",
+    "block": "thm-sec-013-01"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "THE SUM-PRODUCT CONJECTURE IS FALSE FOR REAL NUMBERS",
+  "reference": "bloom2026",
+  "authors": [
+   "THOMAS F. BLOOM",
+   "WILL SAWIN",
+   "CARL SCHILDKRAUT",
+   "DMITRII ZHELEZOV"
+  ],
+  "url": "https://arxiv.org/abs/2605.28781"
+ }
+}

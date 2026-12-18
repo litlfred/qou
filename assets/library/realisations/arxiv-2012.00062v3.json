@@ -91,6 +91,120 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2012.00062v3#prop-sec-005-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-9",
+    "block": "prop-sec-005-01"
+   },
+   {
+    "claim": "arxiv-2012.00062v3#theorem:9",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "9",
+    "pages": "12-17",
+    "block": "thm-sec-011-01",
+    "lean": [
+     {
+      "name": "QCalculus.GGMFigureEight.det_W",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.det_W"
+     },
+     {
+      "name": "QCalculus.GGMFigureEight.W_J_W_transpose",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose"
+     },
+     {
+      "name": "QCalculus.GGMFigureEight.W_J_W_transpose_SL",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GGMFigureEightWronskian/QCalculus.GGMFigureEight.W_J_W_transpose_SL"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-2012.00062v3#conjecture:10",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10",
+    "pages": "12-17",
+    "block": "conj-sec-011-02"
+   },
+   {
+    "claim": "arxiv-2012.00062v3#theorem:11",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "11",
+    "pages": "17-24",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "arxiv-2012.00062v3#conjecture:12",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "12",
+    "pages": "17-24",
+    "block": "conj-sec-012-02"
+   },
+   {
+    "claim": "arxiv-2012.00062v3#corollary:27",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "27",
+    "pages": "60-61",
+    "block": "cor-sec-027-01"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "paper-cited": 2,
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 37,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 20,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Peacock Patterns and Resurgence in Complex Chern–Simons Theory",
   "reference": "garoufalidis-gu-marino2023peacock",

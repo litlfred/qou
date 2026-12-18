@@ -1,0 +1,42 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1508.01627v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1508.01627v4#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "18-22",
+    "block": "thm-sec-017-01"
+   },
+   {
+    "claim": "arxiv-1508.01627v4#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "18-22",
+    "block": "lem-sec-017-02"
+   },
+   {
+    "claim": "arxiv-1508.01627v4#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "18-22",
+    "block": "prop-sec-017-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

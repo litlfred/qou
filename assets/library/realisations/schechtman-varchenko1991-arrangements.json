@@ -1,0 +1,691 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "schechtman-varchenko1991-arrangements",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "5-5",
+    "block": "thm-page-005-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:1.5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.5.2",
+    "pages": "7-7",
+    "block": "lem-page-007-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:1.6.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.6.5",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#example:1.6.6",
+    "kind": "example",
+    "status": "none",
+    "number": "1.6.6",
+    "pages": "8-8",
+    "block": "ex-page-008-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:1.6.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.6.7",
+    "pages": "8-8",
+    "block": "cor-page-008-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:1.6.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.6.8",
+    "pages": "8-8",
+    "block": "cor-page-008-04"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:1.7.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.7.2",
+    "pages": "8-8",
+    "block": "thm-page-008-05"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:1.7.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.7.4",
+    "pages": "8-8",
+    "block": "cor-page-008-07"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:1.8.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.8.2",
+    "pages": "9-9",
+    "block": "lem-page-009-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:1.9.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.9.8",
+    "pages": "10-10",
+    "block": "lem-page-010-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:2.3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3.4",
+    "pages": "11-11",
+    "block": "lem-page-011-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:2.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4",
+    "pages": "11-11",
+    "block": "thm-page-011-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:2.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.8",
+    "pages": "12-12",
+    "block": "cor-page-012-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:2.9.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.9.1",
+    "pages": "12-12",
+    "block": "cor-page-012-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:2.9.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.9.2",
+    "pages": "13-13",
+    "block": "thm-page-013-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:3.2.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2.5",
+    "pages": "13-13",
+    "block": "lem-page-013-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:3.3.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.3.2",
+    "pages": "14-14",
+    "block": "cor-page-014-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:3.4.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.4.5",
+    "pages": "15-15",
+    "block": "cor-page-015-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:3.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.7",
+    "pages": "15-15",
+    "block": "thm-page-015-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#example:3.7.2",
+    "kind": "example",
+    "status": "none",
+    "number": "3.7.2",
+    "pages": "15-15",
+    "block": "ex-page-015-04"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:3.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.8",
+    "pages": "16-16",
+    "block": "cor-page-016-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:3.9.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.9.1",
+    "pages": "16-16",
+    "block": "lem-page-016-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:3.9.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.9.2",
+    "pages": "16-16",
+    "block": "lem-page-016-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:3.10.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.10.3",
+    "pages": "17-17",
+    "block": "lem-page-017-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:3.10.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.10.5",
+    "pages": "17-17",
+    "block": "lem-page-017-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:3.10.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.10.9",
+    "pages": "18-18",
+    "block": "lem-page-018-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:3.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.12",
+    "pages": "19-19",
+    "block": "cor-page-019-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:4.1.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1.4",
+    "pages": "19-19",
+    "block": "thm-page-019-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:4.1.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.1.5",
+    "pages": "19-19",
+    "block": "cor-page-019-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:4.2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2.6",
+    "pages": "20-20",
+    "block": "lem-page-020-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "20-20",
+    "block": "thm-page-020-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "22-22",
+    "block": "thm-page-022-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:4.6.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6.5",
+    "pages": "23-23",
+    "block": "lem-page-023-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:4.6.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.6.6",
+    "pages": "24-24",
+    "block": "cor-page-024-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:4.7.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.7.3",
+    "pages": "25-25",
+    "block": "lem-page-025-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:5.7.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.7.2",
+    "pages": "29-29",
+    "block": "lem-page-029-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#example:5.8.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.8.3",
+    "pages": "29-29",
+    "block": "ex-page-029-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#example:5.8.5",
+    "kind": "example",
+    "status": "none",
+    "number": "5.8.5",
+    "pages": "29-29",
+    "block": "ex-page-029-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#example:5.8.10",
+    "kind": "example",
+    "status": "none",
+    "number": "5.8.10",
+    "pages": "30-30",
+    "block": "ex-page-030-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:5.8.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.8.11",
+    "pages": "30-30",
+    "block": "lem-page-030-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:5.8.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.8.15",
+    "pages": "30-30",
+    "block": "lem-page-030-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:5.8.16",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.8.16",
+    "pages": "30-30",
+    "block": "cor-page-030-04"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:5.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.9",
+    "pages": "31-31",
+    "block": "thm-page-031-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#proposition:5.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.12",
+    "pages": "32-32",
+    "block": "prop-page-032-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:5.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.13",
+    "pages": "32-32",
+    "block": "thm-page-032-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2.1",
+    "pages": "33-33",
+    "block": "lem-page-033-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.4.1",
+    "pages": "34-34",
+    "block": "lem-page-034-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:6.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.6",
+    "pages": "35-35",
+    "block": "thm-page-035-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#ex-page-035-02",
+    "kind": "example",
+    "status": "none",
+    "pages": "35-35",
+    "block": "ex-page-035-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.8.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8.1",
+    "pages": "36-36",
+    "block": "lem-page-036-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.8.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8.10",
+    "pages": "37-37",
+    "block": "lem-page-037-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.8.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.8.11",
+    "pages": "37-37",
+    "block": "lem-page-037-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.11.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.11.6",
+    "pages": "39-39",
+    "block": "lem-page-039-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.11.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.11.7",
+    "pages": "39-39",
+    "block": "lem-page-039-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#cor-page-040-02",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "40-40",
+    "block": "cor-page-040-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.14.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.14.2",
+    "pages": "40-40",
+    "block": "lem-page-040-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.14.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.14.3",
+    "pages": "41-41",
+    "block": "lem-page-041-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.15.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.15.1",
+    "pages": "41-41",
+    "block": "lem-page-041-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:6.15.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.15.2",
+    "pages": "42-42",
+    "block": "lem-page-042-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#proposition:6.16.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.16.1",
+    "pages": "43-43",
+    "block": "prop-page-043-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:6.16.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.16.2",
+    "pages": "43-43",
+    "block": "thm-page-043-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#proposition:6.17.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.17.1",
+    "pages": "44-44",
+    "block": "prop-page-044-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.2.2",
+    "pages": "45-45",
+    "block": "lem-page-045-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#definition:7.2.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "7.2.3",
+    "pages": "46-46",
+    "block": "def-page-046-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:6.16.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.16.2",
+    "pages": "46-46",
+    "block": "thm-page-046-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:7.2.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2.5",
+    "pages": "46-46",
+    "block": "thm-page-046-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:7.2.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.2.6",
+    "pages": "46-46",
+    "block": "cor-page-046-04"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:7.2.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.2.8",
+    "pages": "47-47",
+    "block": "cor-page-047-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#corollary:7.2.11",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.2.11",
+    "pages": "47-47",
+    "block": "cor-page-047-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.2.11.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.2.11.2",
+    "pages": "47-47",
+    "block": "lem-page-047-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#ex-page-049-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "49-49",
+    "block": "ex-page-049-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.4.1",
+    "pages": "49-49",
+    "block": "lem-page-049-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.4.3",
+    "pages": "49-49",
+    "block": "lem-page-049-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.4.4",
+    "pages": "49-49",
+    "block": "lem-page-049-04"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#example:7.5.3",
+    "kind": "example",
+    "status": "none",
+    "number": "7.5.3",
+    "pages": "50-50",
+    "block": "ex-page-050-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.5.5",
+    "pages": "51-51",
+    "block": "lem-page-051-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.5.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.5.7",
+    "pages": "51-51",
+    "block": "lem-page-051-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.6.1",
+    "pages": "51-51",
+    "block": "lem-page-051-03"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.6.2",
+    "pages": "51-51",
+    "block": "lem-page-051-04"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.6.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.6.3",
+    "pages": "52-52",
+    "block": "lem-page-052-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#example:7.8.2",
+    "kind": "example",
+    "status": "none",
+    "number": "7.8.2",
+    "pages": "53-53",
+    "block": "ex-page-053-01"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#lemma:7.8.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.8.3",
+    "pages": "53-53",
+    "block": "lem-page-053-02"
+   },
+   {
+    "claim": "schechtman-varchenko1991-arrangements#theorem:7.2.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.2.5",
+    "pages": "55-55",
+    "block": "thm-page-055-02"
+   }
+  ],
+  "tally": {
+   "none": 83
+  },
+  "notListed": {
+   "remark": 11
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Arrangements of hyperplanes and Lie algebra homology",
+  "reference": "schechtman-varchenko1991",
+  "authors": [
+   "Vadim V. Schechtman",
+   "Alexander N. Varchenko"
+  ],
+  "issued": "1991",
+  "container": "Inventiones Mathematicae"
+ }
+}

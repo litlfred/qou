@@ -1,0 +1,52 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2605.15740v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2605.15740v1#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "14-21",
+    "block": "prop-sec-007-01"
+   },
+   {
+    "claim": "arxiv-2605.15740v1#corollary:3.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.5",
+    "pages": "14-21",
+    "block": "cor-sec-007-02"
+   },
+   {
+    "claim": "arxiv-2605.15740v1#corollary:3.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.6",
+    "pages": "14-21",
+    "block": "cor-sec-007-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "BAILEY PAIRS, EICHLER INTEGRALS AND UNIFIED WITTEN-RESHETIKHIN-TURAEV INVARIANTS",
+  "reference": "lovejoy2026",
+  "authors": [
+   "JEREMY LOVEJOY",
+   "ROBERT OSBURN",
+   "MATTHIAS STORZER"
+  ],
+  "url": "https://arxiv.org/abs/2605.15740"
+ }
+}

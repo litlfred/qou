@@ -1,0 +1,25 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2603.25236v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2603.25236v1#thm-sec-front-matter-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "1-8",
+    "block": "thm-sec-front-matter-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ojm27-03-04",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ojm27-03-04#proposition:1.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1",
+    "pages": "3-11",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "ojm27-03-04#definition:1.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.2",
+    "pages": "3-11",
+    "block": "def-sec-001-02"
+   },
+   {
+    "claim": "ojm27-03-04#proposition:1.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3",
+    "pages": "3-11",
+    "block": "prop-sec-001-03"
+   },
+   {
+    "claim": "ojm27-03-04#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "11-16",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "ojm27-03-04#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "11-16",
+    "block": "prop-sec-002-03"
+   },
+   {
+    "claim": "ojm27-03-04#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "11-16",
+    "block": "thm-sec-002-04"
+   },
+   {
+    "claim": "ojm27-03-04#conjecture:3.4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.4",
+    "pages": "11-16",
+    "block": "conj-sec-002-05"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Hyperbolic 3-manifolds with totally geodesic boundary",
+  "reference": "fujii1990",
+  "authors": [
+   "Michihiko Fujii"
+  ],
+  "url": "https://doi.org/10.18910/11468"
+ }
+}

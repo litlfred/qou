@@ -1,0 +1,72 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "lattice2021-543",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-5"
+   },
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-7"
+   },
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-8"
+   },
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-9"
+   },
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-10"
+   },
+   {
+    "claim": "lattice2021-543#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bq28-r2r7",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bq28-r2r7#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "3-5",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "bq28-r2r7#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "5-7",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "bq28-r2r7#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "7-10",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "bq28-r2r7#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "10-11",
+    "block": "lem-sec-006-01"
+   },
+   {
+    "claim": "bq28-r2r7#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "10-11",
+    "block": "conj-sec-006-02"
+   },
+   {
+    "claim": "bq28-r2r7#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "11-12",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "bq28-r2r7#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "11-12",
+    "block": "cor-sec-007-02"
+   },
+   {
+    "claim": "bq28-r2r7#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "11-12",
+    "block": "lem-sec-007-03"
+   },
+   {
+    "claim": "bq28-r2r7#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "11-12",
+    "block": "lem-sec-007-04"
+   },
+   {
+    "claim": "bq28-r2r7#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "12-14",
+    "block": "lem-sec-008-01"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Classical and Quantum Algorithms for Characters of the Symmetric Group",
+  "reference": "bravyi-gosset-havlicek-schatzki2025",
+  "authors": [
+   "Sergey Bravyi",
+   "David Gosset",
+   "Vojtěch Havlíček",
+   "Louis Schatzki"
+  ],
+  "issued": "2025",
+  "container": "PRX Quantum",
+  "url": "https://doi.org/10.1103/bq28-r2r7"
+ }
+}

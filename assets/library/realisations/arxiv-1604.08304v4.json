@@ -1,0 +1,75 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1604.08304v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1604.08304v4#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "2-5"
+   },
+   {
+    "claim": "arxiv-1604.08304v4#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "2-5"
+   },
+   {
+    "claim": "arxiv-1604.08304v4#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-1604.08304v4#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-1604.08304v4#proposition:7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-1604.08304v4#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "14-16"
+   },
+   {
+    "claim": "arxiv-1604.08304v4#example:12",
+    "kind": "example",
+    "status": "none",
+    "number": "12",
+    "pages": "17-18"
+   },
+   {
+    "claim": "arxiv-1604.08304v4#example:13",
+    "kind": "example",
+    "status": "none",
+    "number": "13",
+    "pages": "17-18"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

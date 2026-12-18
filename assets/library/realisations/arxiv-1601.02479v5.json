@@ -1,0 +1,52 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1601.02479v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1601.02479v5#theorem:6.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.12",
+    "pages": "60-63",
+    "block": "thm-sec-029-01"
+   },
+   {
+    "claim": "arxiv-1601.02479v5#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "60-63",
+    "block": "thm-sec-029-02"
+   },
+   {
+    "claim": "arxiv-1601.02479v5#corollary:6.13",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.13",
+    "pages": "60-63",
+    "block": "cor-sec-029-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Cohomological Donaldson-Thomas theory of a quiver with potential and quantum enveloping algebras",
+  "reference": "davison-meinhardt2016",
+  "authors": [
+   "Ben Davison",
+   "Sven Meinhardt"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1601.02479"
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0706.0137v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0706.0137v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "8-14"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "8-14"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "8-14"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "8-14"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "8-14"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "16-17"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "17-19"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "19-21"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "23-25"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6",
+    "pages": "25-30"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "25-30"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "25-30"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6",
+    "pages": "25-30"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "30-31"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7",
+    "pages": "31-32"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "32-38"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "39-42"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8",
+    "pages": "46-50"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "57-60"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9",
+    "pages": "57-60"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "57-60"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "10",
+    "pages": "57-60"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11",
+    "pages": "60-62"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "12",
+    "pages": "62-64"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "62-64"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9",
+    "pages": "62-64"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "64-65"
+   },
+   {
+    "claim": "arxiv-0706.0137v1#proposition:13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "13",
+    "pages": "67-70"
+   }
+  ],
+  "tally": {
+   "none": 29
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Resurgent functions and splitting problems",
+  "reference": "sauzin2006",
+  "authors": [
+   "David Sauzin"
+  ],
+  "issued": "2006",
+  "container": "RIMS Kôkyûroku",
+  "url": "https://arxiv.org/abs/0706.0137"
+ }
+}

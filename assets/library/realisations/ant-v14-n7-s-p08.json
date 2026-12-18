@@ -1,0 +1,87 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ant-v14-n7-s-p08",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ant-v14-n7-s-p08#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "11-15",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p08#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "11-15",
+    "block": "lem-sec-002-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p08#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "15-21",
+    "block": "thm-sec-003-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p08#corollary:4.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.2",
+    "pages": "15-21",
+    "block": "cor-sec-003-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p08#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "21-25",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p08#lemma:5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.2",
+    "pages": "21-25",
+    "block": "lem-sec-004-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p08#lemma:7.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.1",
+    "pages": "31-36",
+    "block": "lem-sec-006-01"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Burgess bounds for short character sums evaluated at forms",
+  "reference": "pierce-xu2020",
+  "authors": [
+   "Lillian B. Pierce",
+   "Junyan Xu"
+  ],
+  "issued": "2020",
+  "container": "Algebra & Number Theory",
+  "url": "https://doi.org/10.2140/ant.2020.14.1911"
+ }
+}

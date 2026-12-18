@@ -1,0 +1,172 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ant-v14-n7-s-p10",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ant-v14-n7-s-p10#conj-sec-000-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "1-4",
+    "block": "conj-sec-000-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-4",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "4-5",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "4-5",
+    "block": "lem-sec-001-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "4-5",
+    "block": "lem-sec-001-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "5-8",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "5-8",
+    "block": "lem-sec-002-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "5-8",
+    "block": "thm-sec-002-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "8-9",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#theorem:10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10",
+    "pages": "8-9",
+    "block": "thm-sec-003-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#proposition:11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11",
+    "pages": "9-11",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "9-11",
+    "block": "thm-sec-004-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#theorem:13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "13",
+    "pages": "9-11",
+    "block": "thm-sec-004-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "11-15",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#corollary:15",
+    "kind": "corollary",
+    "status": "none",
+    "number": "15",
+    "pages": "11-15",
+    "block": "cor-sec-005-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#lemma:16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "16",
+    "pages": "11-15",
+    "block": "lem-sec-005-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#theorem:17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "17",
+    "pages": "11-15",
+    "block": "thm-sec-005-04"
+   },
+   {
+    "claim": "ant-v14-n7-s-p10#proposition:18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "18",
+    "pages": "15-17",
+    "block": "prop-sec-006-01"
+   }
+  ],
+  "tally": {
+   "none": 18
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Abelian extensions in dynamical Galois theory",
+  "reference": "andrews-petsche2020",
+  "authors": [
+   "Jesse Andrews",
+   "Clayton Petsche"
+  ],
+  "issued": "2020",
+  "container": "Algebra & Number Theory",
+  "url": "https://doi.org/10.2140/ant.2020.14.1981"
+ }
+}

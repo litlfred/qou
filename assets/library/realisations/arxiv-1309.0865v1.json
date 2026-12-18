@@ -1,0 +1,87 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1309.0865v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1309.0865v1#claim:5.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.13",
+    "pages": "45-46",
+    "block": "prop-sec-029-01"
+   },
+   {
+    "claim": "arxiv-1309.0865v1#theorem:5.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.16",
+    "pages": "46-53",
+    "block": "thm-sec-030-01"
+   },
+   {
+    "claim": "arxiv-1309.0865v1#claim:5.19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.19",
+    "pages": "46-53",
+    "block": "prop-sec-030-04"
+   },
+   {
+    "claim": "arxiv-1309.0865v1#claim:5.20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.20",
+    "pages": "46-53",
+    "block": "prop-sec-030-05"
+   },
+   {
+    "claim": "arxiv-1309.0865v1#proposition:5.22",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.22",
+    "pages": "46-53",
+    "block": "prop-sec-030-06"
+   },
+   {
+    "claim": "arxiv-1309.0865v1#lemma:5.23",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.23",
+    "pages": "46-53",
+    "block": "lem-sec-030-07"
+   },
+   {
+    "claim": "arxiv-1309.0865v1#corollary:5.24",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.24",
+    "pages": "46-53",
+    "block": "cor-sec-030-08"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Soergel Calculus",
+  "reference": "elias-williamson2016-soergel-calculus",
+  "authors": [
+   "Ben Elias",
+   "Geordie Williamson"
+  ],
+  "issued": "2016",
+  "container": "Representation Theory",
+  "url": "https://arxiv.org/abs/1309.0865"
+ }
+}

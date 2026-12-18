@@ -1,0 +1,57 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-ph-0210230v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-ph-0210230v2#prop-page-001-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1",
+    "block": "prop-page-001-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0210230v2#prop-page-001-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1",
+    "block": "prop-page-001-02"
+   },
+   {
+    "claim": "arxiv-hep-ph-0210230v2#prop-page-003-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-3",
+    "block": "prop-page-003-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0210230v2#prop-page-003-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-3",
+    "block": "prop-page-003-02"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The Minimal Left-Right Symmetric Model and Radiative Corrections to the Muon Decay",
+  "reference": "czakon-gluza-hejczyk-2003",
+  "authors": [
+   "M. Czakon",
+   "J. Gluza",
+   "J. Hejczyk"
+  ],
+  "issued": "2003",
+  "url": "https://arxiv.org/abs/hep-ph/0210230"
+ }
+}

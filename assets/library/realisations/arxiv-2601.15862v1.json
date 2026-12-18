@@ -1,0 +1,125 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2601.15862v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2601.15862v1#definition:A",
+    "kind": "definition",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "def-sec-002-01"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#definition:A",
+    "kind": "definition",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "def-sec-002-03"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#example:A",
+    "kind": "example",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "ex-sec-002-04"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "lem-sec-002-05"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#definition:A",
+    "kind": "definition",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "def-sec-002-06"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#definition:A",
+    "kind": "definition",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "def-sec-002-07"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "lem-sec-002-08"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "lem-sec-002-09"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#definition:A",
+    "kind": "definition",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "def-sec-002-10"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "lem-sec-002-11"
+   },
+   {
+    "claim": "arxiv-2601.15862v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "9-14",
+    "block": "lem-sec-002-12"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "SYNTHETIC DIFFERENTIAL JET BUNDLES ARE REDUCED",
+  "reference": "giotopoulos2026",
+  "authors": [
+   "GRIGORIOS GIOTOPOULOS",
+   "IGOR KHAVKINE",
+   "HISHAM SATI",
+   "URS SCHREIBER"
+  ],
+  "url": "https://arxiv.org/abs/2601.15862"
+ }
+}

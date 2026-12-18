@@ -1,0 +1,103 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1206.5522v6",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1206.5522v6#lemma:3.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.18",
+    "pages": "19-23",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "arxiv-1206.5522v6#theorem:3.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.19",
+    "pages": "19-23",
+    "block": "thm-sec-010-02"
+   },
+   {
+    "claim": "arxiv-1206.5522v6#lemma:3.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.21",
+    "pages": "19-23",
+    "block": "lem-sec-010-03"
+   },
+   {
+    "claim": "arxiv-1206.5522v6#corollary:3.22",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.22",
+    "pages": "19-23",
+    "block": "cor-sec-010-04"
+   },
+   {
+    "claim": "arxiv-1206.5522v6#proposition:3.23",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.23",
+    "pages": "19-23",
+    "block": "prop-sec-010-05"
+   },
+   {
+    "claim": "arxiv-1206.5522v6#theorem:3.24",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.24",
+    "pages": "23-26",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1206.5522v6#lemma:3.25",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.25",
+    "pages": "23-26",
+    "block": "lem-sec-011-02"
+   },
+   {
+    "claim": "arxiv-1206.5522v6#theorem:3.26",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.26",
+    "pages": "23-26",
+    "block": "thm-sec-011-03"
+   },
+   {
+    "claim": "arxiv-1206.5522v6#example:3.28",
+    "kind": "example",
+    "status": "none",
+    "number": "3.28",
+    "pages": "23-26",
+    "block": "ex-sec-011-05"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Factorization homology of topological manifolds",
+  "reference": "ayala-francis2015-factorization-homology",
+  "authors": [
+   "David Ayala",
+   "John Francis"
+  ],
+  "issued": "2015",
+  "container": "Journal of Topology",
+  "url": "https://arxiv.org/abs/1206.5522"
+ }
+}

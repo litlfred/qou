@@ -1,0 +1,25 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-q-alg-9712055v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-q-alg-9712055v2#prop-sec-003-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "13-18",
+    "block": "prop-sec-003-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

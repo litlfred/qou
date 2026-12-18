@@ -77,6 +77,117 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "0406276v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "2-4",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "0406276v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "7-12",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "0406276v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "12-15",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "0406276v1#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "20-22",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "0406276v1#ex-sec-009-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "24-28",
+    "block": "ex-sec-009-01"
+   },
+   {
+    "claim": "0406276v1#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "24-28",
+    "block": "thm-sec-009-02"
+   },
+   {
+    "claim": "0406276v1#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "30-32",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "0406276v1#theorem:7",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "7",
+    "pages": "32-34",
+    "block": "thm-sec-012-01",
+    "lean": [
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3"
+     },
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound/QOU.FluidDynamics.DeTurckGluck.DeTurckGluckS3H3"
+     }
+    ]
+   },
+   {
+    "claim": "0406276v1#prop-sec-013-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "34-38",
+    "block": "prop-sec-013-01"
+   },
+   {
+    "claim": "0406276v1#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "34-38",
+    "block": "thm-sec-013-03"
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "none": 9
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/fluid-dynamics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/fluid-dynamics"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "The Gauss linking integral on the 3-sphere and in hyperbolic 3-space",
   "reference": "deturck-gluck2008",

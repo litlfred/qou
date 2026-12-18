@@ -40,6 +40,58 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2006.02042v1#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "1-2",
+    "block": "conj-sec-002-01"
+   },
+   {
+    "claim": "arxiv-2006.02042v1#lemma:2.1",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2.1",
+    "pages": "3-4",
+    "block": "lem-sec-004-01",
+    "lean": [
+     {
+      "name": "QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranLemma21/QOU.BraidsAndKnots.NguyenTran.nguyen_tran_lemma_2_1"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 8,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QCalculus"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "The Strong AJ Conjecture for the Figure 8 Knot",
   "reference": "nguyen-tran-2021",

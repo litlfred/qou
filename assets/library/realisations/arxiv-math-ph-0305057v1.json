@@ -1,0 +1,171 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-ph-0305057v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-ph-0305057v1#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:4.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:4.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.7",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:4.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.9",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#theorem:4.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.10",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#lemma:4.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.11",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#theorem:4.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.12",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#corollary:4.13",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.13",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "9-10"
+   },
+   {
+    "claim": "arxiv-math-ph-0305057v1#corollary:5.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.3",
+    "pages": "9-10"
+   }
+  ],
+  "tally": {
+   "none": 22
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "funaba-2014-j-phys-conf-ser-544-012019",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "funaba-2014-j-phys-conf-ser-544-012019#thm-page-003-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "3-3",
+    "block": "thm-page-003-01"
+   },
+   {
+    "claim": "funaba-2014-j-phys-conf-ser-544-012019#cor-page-003-02",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "3-3",
+    "block": "cor-page-003-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Möbius invariant energy of tori of revolution",
+  "reference": "funaba-ohara2014",
+  "authors": [
+   "H. Funaba",
+   "Jun O'Hara"
+  ],
+  "issued": "2014",
+  "container": "Journal of Physics: Conference Series",
+  "url": "https://doi.org/10.1088/1742-6596/544/1/012019"
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "gambaudo-ghys-braids-signatures-2005",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "4-4",
+    "block": "thm-page-004-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#theorem:C",
+    "kind": "theorem",
+    "status": "none",
+    "number": "C",
+    "pages": "7-7",
+    "block": "thm-page-007-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "15-15",
+    "block": "thm-page-015-02"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "17-17",
+    "block": "thm-page-017-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "22-22",
+    "block": "lem-page-022-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "24-24",
+    "block": "lem-page-024-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "24-24",
+    "block": "lem-page-024-02"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#lemma:3.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.6",
+    "pages": "25-25",
+    "block": "lem-page-025-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#thm-page-027-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "27-27",
+    "block": "thm-page-027-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "28-28",
+    "block": "lem-page-028-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#theorem:4.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2",
+    "pages": "30-30",
+    "block": "thm-page-030-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "33-33",
+    "block": "thm-page-033-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "34-34",
+    "block": "prop-page-034-01"
+   },
+   {
+    "claim": "gambaudo-ghys-braids-signatures-2005#proposition:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "36-36",
+    "block": "prop-page-036-01"
+   }
+  ],
+  "tally": {
+   "none": 15
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Braids and signatures",
+  "reference": "gambaudo-ghys2005",
+  "authors": [
+   "Jean-Marc Gambaudo",
+   "Étienne Ghys"
+  ],
+  "issued": "2005",
+  "container": "Bulletin de la Société Mathématique de France"
+ }
+}

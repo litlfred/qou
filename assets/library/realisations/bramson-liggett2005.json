@@ -1,0 +1,140 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bramson-liggett2005",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bramson-liggett2005#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "1-4",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "bramson-liggett2005#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "1-4",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "bramson-liggett2005#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "1-4",
+    "block": "thm-sec-000-03"
+   },
+   {
+    "claim": "bramson-liggett2005#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "6-12",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "bramson-liggett2005#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "15-23",
+    "block": "ex-sec-004-01"
+   },
+   {
+    "claim": "bramson-liggett2005#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "23-25",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "bramson-liggett2005#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "32-38",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "bramson-liggett2005#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "32-38",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "bramson-liggett2005#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "38-43",
+    "block": "lem-sec-008-01"
+   },
+   {
+    "claim": "bramson-liggett2005#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "43-49",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "bramson-liggett2005#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "43-49",
+    "block": "thm-sec-009-02"
+   },
+   {
+    "claim": "bramson-liggett2005#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "43-49",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "bramson-liggett2005#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "43-49",
+    "block": "prop-sec-009-02"
+   },
+   {
+    "claim": "bramson-liggett2005#theorem:11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11",
+    "pages": "49-54",
+    "block": "thm-sec-010-01"
+   }
+  ],
+  "tally": {
+   "none": 14
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Exclusion processes in higher dimensions: stationary measures and convergence",
+  "reference": "bramson-liggett2005",
+  "authors": [
+   "Maury Bramson",
+   "Thomas M. Liggett"
+  ],
+  "issued": "2005",
+  "container": "The Annals of Probability",
+  "url": "https://doi.org/10.1214/009117905000000341"
+ }
+}

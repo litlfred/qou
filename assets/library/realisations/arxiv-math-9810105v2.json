@@ -1,0 +1,38 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-9810105v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-9810105v2#lemma:7.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.1",
+    "pages": "51-60",
+    "block": "lem-sec-004-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On the distribution of the length of the longest increasing subsequence of random permutations",
+  "reference": "baik-deift-johansson1999",
+  "authors": [
+   "Jinho Baik",
+   "Percy Deift",
+   "Kurt Johansson"
+  ],
+  "issued": "1999",
+  "container": "Journal of the American Mathematical Society",
+  "url": "https://arxiv.org/abs/math/9810105"
+ }
+}

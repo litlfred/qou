@@ -1,0 +1,94 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "wu-1957-physrev-105-1413",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "wu-1957-physrev-105-1413#prop-page-001-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1",
+    "block": "prop-page-001-01"
+   },
+   {
+    "claim": "wu-1957-physrev-105-1413#prop-page-001-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1",
+    "block": "prop-page-001-02"
+   },
+   {
+    "claim": "wu-1957-physrev-105-1413#prop-page-002-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2",
+    "block": "prop-page-002-01"
+   },
+   {
+    "claim": "wu-1957-physrev-105-1413#prop-page-002-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2",
+    "block": "prop-page-002-02"
+   },
+   {
+    "claim": "wu-1957-physrev-105-1413#prop-page-002-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2",
+    "block": "prop-page-002-03"
+   },
+   {
+    "claim": "wu-1957-physrev-105-1413#prop-page-002-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2",
+    "block": "prop-page-002-04"
+   },
+   {
+    "claim": "wu-1957-physrev-105-1413#prop-page-002-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2",
+    "block": "prop-page-002-05"
+   },
+   {
+    "claim": "wu-1957-physrev-105-1413#prop-page-002-06",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2",
+    "block": "prop-page-002-06"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/predicted-spectra"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Experimental Test of Parity Conservation in Beta Decay",
+  "reference": "wu1957parity",
+  "authors": [
+   "C. S. Wu",
+   "E. Ambler",
+   "R. W. Hayward",
+   "D. D. Hoppes",
+   "R. P. Hudson"
+  ],
+  "issued": "1957",
+  "container": "Physical Review",
+  "url": "https://doi.org/10.1103/PhysRev.105.1413"
+ }
+}

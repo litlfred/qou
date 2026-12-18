@@ -1,0 +1,429 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0105186v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0105186v2#lemma:1.8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.8",
+    "pages": "10-17",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:1.9",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.9",
+    "pages": "10-17",
+    "block": "lem-sec-003-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:1.10",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.10",
+    "pages": "10-17",
+    "block": "lem-sec-003-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#proposition:1.11",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.11",
+    "pages": "10-17",
+    "block": "prop-sec-003-04"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:1.12",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.12",
+    "pages": "10-17",
+    "block": "lem-sec-003-05"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:1.13",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.13",
+    "pages": "17-22",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:1.14",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.14",
+    "pages": "17-22",
+    "block": "lem-sec-004-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#proposition:1.15",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.15",
+    "pages": "17-22",
+    "block": "prop-sec-004-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.1",
+    "pages": "22-29",
+    "block": "lem-sec-006-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.2",
+    "pages": "22-29",
+    "block": "lem-sec-006-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.3",
+    "pages": "22-29",
+    "block": "lem-sec-006-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.4",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.4",
+    "pages": "22-29",
+    "block": "lem-sec-006-04"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.5",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.5",
+    "pages": "22-29",
+    "block": "lem-sec-006-05"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#proposition:2.7",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.7",
+    "pages": "22-29",
+    "block": "prop-sec-006-07"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.8",
+    "pages": "29-32",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.9",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.9",
+    "pages": "29-32",
+    "block": "lem-sec-007-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.10",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.10",
+    "pages": "29-32",
+    "block": "lem-sec-007-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.11",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.11",
+    "pages": "29-32",
+    "block": "lem-sec-007-04"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.8",
+    "pages": "29-32",
+    "block": "lem-sec-007-05"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.12",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.12",
+    "pages": "29-32",
+    "block": "lem-sec-007-06"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#proposition:2.13",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.13",
+    "pages": "32-38",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.14",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.14",
+    "pages": "32-38",
+    "block": "lem-sec-008-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.15",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.15",
+    "pages": "32-38",
+    "block": "lem-sec-008-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.16",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.16",
+    "pages": "32-38",
+    "block": "lem-sec-008-04"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.19",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.19",
+    "pages": "38-45",
+    "block": "lem-sec-009-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.20",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.20",
+    "pages": "38-45",
+    "block": "lem-sec-009-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.21",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.21",
+    "pages": "38-45",
+    "block": "lem-sec-009-04"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#proposition:2.22",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.22",
+    "pages": "38-45",
+    "block": "prop-sec-009-05"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.23",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.23",
+    "pages": "45-51",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.24",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.24",
+    "pages": "45-51",
+    "block": "lem-sec-010-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.25",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.25",
+    "pages": "45-51",
+    "block": "lem-sec-010-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.26",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.26",
+    "pages": "45-51",
+    "block": "lem-sec-010-04"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.27",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.27",
+    "pages": "45-51",
+    "block": "lem-sec-010-05"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#proposition:2.28",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.28",
+    "pages": "45-51",
+    "block": "prop-sec-010-06"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.29",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.29",
+    "pages": "45-51",
+    "block": "lem-sec-010-07"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.30",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.30",
+    "pages": "45-51",
+    "block": "lem-sec-010-08"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.31",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.31",
+    "pages": "45-51",
+    "block": "lem-sec-010-09"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.32",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.32",
+    "pages": "45-51",
+    "block": "lem-sec-010-10"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:3.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.2",
+    "pages": "51-55",
+    "block": "lem-sec-012-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:3.3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.3",
+    "pages": "55-60",
+    "block": "lem-sec-013-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#proposition:2.28",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.28",
+    "pages": "55-60",
+    "block": "prop-sec-013-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#proposition:3.4",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "3.4",
+    "pages": "55-60",
+    "block": "prop-sec-013-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:3.5",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.5",
+    "pages": "55-60",
+    "block": "lem-sec-013-04"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:3.8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.8",
+    "pages": "60-64",
+    "block": "lem-sec-014-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.28",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.28",
+    "pages": "64-71",
+    "block": "lem-sec-015-01"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:3.9",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.9",
+    "pages": "64-71",
+    "block": "lem-sec-015-02"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:3.10",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.10",
+    "pages": "64-71",
+    "block": "lem-sec-015-03"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:3.11",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.11",
+    "pages": "64-71",
+    "block": "lem-sec-015-04"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:3.12",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "3.12",
+    "pages": "64-71",
+    "block": "lem-sec-015-05"
+   },
+   {
+    "claim": "arxiv-math-0105186v2#lemma:2.32",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.32",
+    "pages": "64-71",
+    "block": "lem-sec-015-06"
+   }
+  ],
+  "tally": {
+   "paper-cited": 50
+  },
+  "notListed": {
+   "remark": 4
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "A long exact sequence for symplectic Floer cohomology",
+  "reference": "seidel2001",
+  "authors": [
+   "Paul Seidel"
+  ],
+  "issued": "2001",
+  "url": "https://arxiv.org/abs/math/0105186"
+ }
+}

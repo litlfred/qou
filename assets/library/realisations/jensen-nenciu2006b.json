@@ -1,0 +1,87 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "jensen-nenciu2006b",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "jensen-nenciu2006b#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "4-4",
+    "block": "thm-page-004-02"
+   },
+   {
+    "claim": "jensen-nenciu2006b#assumption:2",
+    "kind": "definition",
+    "status": "none",
+    "number": "2",
+    "pages": "5-5",
+    "block": "def-page-005-01"
+   },
+   {
+    "claim": "jensen-nenciu2006b#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "jensen-nenciu2006b#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "6-6",
+    "block": "thm-page-006-02"
+   },
+   {
+    "claim": "jensen-nenciu2006b#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "9-9",
+    "block": "thm-page-009-01"
+   },
+   {
+    "claim": "jensen-nenciu2006b#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "10-10",
+    "block": "lem-page-010-01"
+   },
+   {
+    "claim": "jensen-nenciu2006b#lemma:8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8",
+    "pages": "10-10",
+    "block": "lem-page-010-02"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On the Fermi Golden Rule: Degenerate Eigenvalues",
+  "reference": "jensen-nenciu2006b",
+  "authors": [
+   "Arne Jensen",
+   "Gheorghe Nenciu"
+  ],
+  "issued": "2008",
+  "container": "Perspectives in Operator Algebras and Mathematical Physics",
+  "url": "https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157"
+ }
+}

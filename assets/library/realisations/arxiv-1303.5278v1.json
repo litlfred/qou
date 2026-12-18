@@ -1,0 +1,68 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1303.5278v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1303.5278v1#corollary:3.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.1",
+    "pages": "9-16",
+    "block": "cor-sec-006-01"
+   },
+   {
+    "claim": "arxiv-1303.5278v1#corollary:3.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.3",
+    "pages": "9-16",
+    "block": "cor-sec-006-02"
+   },
+   {
+    "claim": "arxiv-1303.5278v1#example:3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "3.5",
+    "pages": "9-16",
+    "block": "ex-sec-006-04"
+   },
+   {
+    "claim": "arxiv-1303.5278v1#example:3.6",
+    "kind": "example",
+    "status": "none",
+    "number": "3.6",
+    "pages": "9-16",
+    "block": "ex-sec-006-05"
+   },
+   {
+    "claim": "arxiv-1303.5278v1#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "51-57",
+    "block": "thm-sec-031-01"
+   },
+   {
+    "claim": "arxiv-1303.5278v1#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "51-57",
+    "block": "thm-sec-031-02"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

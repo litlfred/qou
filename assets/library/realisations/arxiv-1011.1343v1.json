@@ -1,0 +1,48 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1011.1343v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1011.1343v1#prop-sec-008-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "13-15",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1011.1343v1#prop-sec-008-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "13-15",
+    "block": "prop-sec-008-02"
+   },
+   {
+    "claim": "arxiv-1011.1343v1#prop-sec-009-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "15-19",
+    "block": "prop-sec-009-01"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Chiral symmetry, nuclear forces and all that",
+  "reference": "meissner2010",
+  "authors": [
+   "Ulf-G. Meißner"
+  ],
+  "issued": "2010",
+  "url": "https://arxiv.org/abs/1011.1343"
+ }
+}

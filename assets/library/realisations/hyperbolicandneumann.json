@@ -1,0 +1,25 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "hyperbolicandneumann",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "hyperbolicandneumann#prop-sec-005-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "12-17",
+    "block": "prop-sec-005-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

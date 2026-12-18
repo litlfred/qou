@@ -1,0 +1,128 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ant-v14-n7-s-p07",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ant-v14-n7-s-p07#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-1",
+    "block": "thm-page-001-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#corollary:1.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.4",
+    "pages": "2-2",
+    "block": "cor-page-002-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#theorem:1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5",
+    "pages": "2-2",
+    "block": "thm-page-002-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#corollary:1.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.6",
+    "pages": "3-3",
+    "block": "cor-page-003-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#corollary:1.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.8",
+    "pages": "3-3",
+    "block": "cor-page-003-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-4",
+    "block": "prop-page-004-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#corollary:2.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.6",
+    "pages": "8-8",
+    "block": "cor-page-008-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#proposition:2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.7",
+    "pages": "9-9",
+    "block": "prop-page-009-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "11-11",
+    "block": "lem-page-011-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "11-11",
+    "block": "thm-page-011-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p07#corollary:3.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.3",
+    "pages": "12-12",
+    "block": "cor-page-012-01"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Nonvanishing of hyperelliptic zeta functions over finite fields",
+  "reference": "ellenberg-li-shusterman2020",
+  "authors": [
+   "Jordan S. Ellenberg",
+   "Wanlin Li",
+   "Mark Shusterman"
+  ],
+  "issued": "2020",
+  "container": "Algebra & Number Theory",
+  "url": "https://doi.org/10.2140/ant.2020.14.1895"
+ }
+}

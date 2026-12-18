@@ -1,0 +1,35 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "murasugi-1958-genus-alternating-knot-i",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "murasugi-1958-genus-alternating-knot-i#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "5-5"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On the genus of the alternating knot, I",
+  "reference": "murasugi1958a",
+  "authors": [
+   "Kunio Murasugi"
+  ],
+  "issued": "1958",
+  "container": "Journal of the Mathematical Society of Japan",
+  "url": "https://www.jstage.jst.go.jp/article/jmath1948/10/1/10_1_94/_article/-char/en"
+ }
+}

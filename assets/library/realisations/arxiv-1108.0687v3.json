@@ -1,0 +1,50 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1108.0687v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1108.0687v3#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "11-14",
+    "block": "lem-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1108.0687v3#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "11-14",
+    "block": "lem-sec-008-02"
+   },
+   {
+    "claim": "arxiv-1108.0687v3#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "11-14",
+    "block": "lem-sec-008-03"
+   },
+   {
+    "claim": "arxiv-1108.0687v3#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "11-14",
+    "block": "lem-sec-008-04"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "centsim",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "centsim#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "3-3",
+    "block": "lem-page-003-01"
+   },
+   {
+    "claim": "centsim#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "4-4",
+    "block": "lem-page-004-01"
+   },
+   {
+    "claim": "centsim#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "4-4",
+    "block": "lem-page-004-02"
+   },
+   {
+    "claim": "centsim#lemma:2.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4",
+    "pages": "5-5",
+    "block": "lem-page-005-01"
+   },
+   {
+    "claim": "centsim#proposition:2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "6-6",
+    "block": "prop-page-006-01"
+   },
+   {
+    "claim": "centsim#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "7-7",
+    "block": "lem-page-007-01"
+   },
+   {
+    "claim": "centsim#proposition:2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.7",
+    "pages": "7-7",
+    "block": "prop-page-007-02"
+   },
+   {
+    "claim": "centsim#proposition:2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "8-8",
+    "block": "prop-page-008-01"
+   },
+   {
+    "claim": "centsim#proposition:2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "8-8",
+    "block": "prop-page-008-02"
+   },
+   {
+    "claim": "centsim#lemma:2.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.10",
+    "pages": "8-8",
+    "block": "lem-page-008-03"
+   },
+   {
+    "claim": "centsim#proposition:2.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.11",
+    "pages": "9-9",
+    "block": "prop-page-009-01"
+   },
+   {
+    "claim": "centsim#proposition:2.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.12",
+    "pages": "9-9",
+    "block": "prop-page-009-02"
+   },
+   {
+    "claim": "centsim#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "11-11",
+    "block": "prop-page-011-01"
+   },
+   {
+    "claim": "centsim#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "11-11",
+    "block": "lem-page-011-02"
+   },
+   {
+    "claim": "centsim#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "12-12",
+    "block": "thm-page-012-01"
+   },
+   {
+    "claim": "centsim#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "14-14",
+    "block": "lem-page-014-01"
+   },
+   {
+    "claim": "centsim#proposition:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "14-14",
+    "block": "prop-page-014-02"
+   },
+   {
+    "claim": "centsim#proposition:4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "15-15",
+    "block": "prop-page-015-01"
+   },
+   {
+    "claim": "centsim#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "16-16",
+    "block": "prop-page-016-01"
+   },
+   {
+    "claim": "centsim#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "18-18",
+    "block": "lem-page-018-01"
+   },
+   {
+    "claim": "centsim#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "18-18",
+    "block": "thm-page-018-02"
+   },
+   {
+    "claim": "centsim#proposition:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "20-20",
+    "block": "prop-page-020-01"
+   },
+   {
+    "claim": "centsim#theorem:5.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.4",
+    "pages": "20-20",
+    "block": "thm-page-020-02"
+   }
+  ],
+  "tally": {
+   "none": 23
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Centers and Simple Modules for Iwahori-Hecke Algebras",
+  "reference": "geck-rouquier-centsim",
+  "authors": [
+   "Meinolf Geck",
+   "Raphael Rouquier"
+  ]
+ }
+}

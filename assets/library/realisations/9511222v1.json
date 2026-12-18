@@ -105,6 +105,203 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "9511222v1#theorem:2.4",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2.4",
+    "pages": "4-4",
+    "block": "thm-page-004-01",
+    "lean": [
+     {
+      "name": "QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.isSimpleModule_seminormal"
+     },
+     {
+      "name": "QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.seminormal_not_iso"
+     },
+     {
+      "name": "QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeSimpleModules/QOU.SchurWeyl.HeckeSimpleModules.halverson_ram_theorem_2_4_r1"
+     }
+    ]
+   },
+   {
+    "claim": "9511222v1#proposition:2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.7",
+    "pages": "4-4",
+    "block": "prop-page-004-02"
+   },
+   {
+    "claim": "9511222v1#proposition:2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "4-4",
+    "block": "prop-page-004-03"
+   },
+   {
+    "claim": "9511222v1#proposition:2.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.12",
+    "pages": "5-5",
+    "block": "prop-page-005-01"
+   },
+   {
+    "claim": "9511222v1#theorem:2.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.15",
+    "pages": "5-5",
+    "block": "thm-page-005-02"
+   },
+   {
+    "claim": "9511222v1#theorem:2.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.17",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "9511222v1#example:3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1",
+    "pages": "8-8",
+    "block": "ex-page-008-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.6",
+    "pages": "9-9",
+    "block": "lem-page-009-01"
+   },
+   {
+    "claim": "9511222v1#theorem:3.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.11",
+    "pages": "11-11",
+    "block": "thm-page-011-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.16",
+    "pages": "11-11",
+    "block": "lem-page-011-03"
+   },
+   {
+    "claim": "9511222v1#lemma:3.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.17",
+    "pages": "12-12",
+    "block": "lem-page-012-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.18",
+    "pages": "12-12",
+    "block": "lem-page-012-02"
+   },
+   {
+    "claim": "9511222v1#theorem:3.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.19",
+    "pages": "13-13",
+    "block": "thm-page-013-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.24",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.24",
+    "pages": "14-14",
+    "block": "lem-page-014-01"
+   },
+   {
+    "claim": "9511222v1#lemma:3.30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.30",
+    "pages": "15-15",
+    "block": "lem-page-015-01"
+   },
+   {
+    "claim": "9511222v1#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "20-20",
+    "block": "thm-page-020-01"
+   },
+   {
+    "claim": "9511222v1#theorem:4.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.12",
+    "pages": "24-24",
+    "block": "thm-page-024-01"
+   },
+   {
+    "claim": "9511222v1#corollary:4.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.14",
+    "pages": "25-25",
+    "block": "cor-page-025-01"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 17
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/nuclear-interactions"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Murnaghan–Nakayama rules for characters of Iwahori–Hecke algebras of classical type",
   "reference": "halverson_ram_1998",

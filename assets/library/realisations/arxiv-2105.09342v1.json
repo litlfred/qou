@@ -1,0 +1,38 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2105.09342v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2105.09342v1#prop-sec-002-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-10",
+    "block": "prop-sec-002-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "A Unitary Matrix Model for q-deformed Plancherel Growth",
+  "reference": "dutta-mukherjee-neetu-parihar2021",
+  "authors": [
+   "Suvankar Dutta",
+   "Debangshu Mukherjee",
+   "Neetu",
+   "Sanhita Parihar"
+  ],
+  "issued": "2021",
+  "container": "Nuclear Physics B",
+  "url": "https://arxiv.org/abs/2105.09342"
+ }
+}

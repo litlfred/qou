@@ -31,6 +31,94 @@
    ]
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1302.6298v3#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "6-8"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "6-8"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "6-8"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "6-8"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "6-8"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "9-10"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "14-16"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "14-16"
+   },
+   {
+    "claim": "arxiv-1302.6298v3#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "21-22"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",
   "reference": "kuniba-okado-yamada2013",

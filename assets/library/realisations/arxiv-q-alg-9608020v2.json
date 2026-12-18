@@ -1,0 +1,43 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-q-alg-9608020v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-q-alg-9608020v2#prop-page-006-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-6",
+    "block": "prop-page-006-01"
+   },
+   {
+    "claim": "arxiv-q-alg-9608020v2#lem-page-007-01",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "7-7",
+    "block": "lem-page-007-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Shifted Jack polynomials, binomial formula, and applications",
+  "reference": "arxiv-q-alg-9608020v2",
+  "authors": [
+   "Andrei Okounkov",
+   "Grigori Olshanski"
+  ],
+  "issued": "1997",
+  "container": "Mathematical Research Letters",
+  "url": "https://arxiv.org/abs/q-alg/9608020"
+ }
+}

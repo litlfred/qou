@@ -1,0 +1,37 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0701051v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0701051v4#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "2-3",
+    "block": "thm-sec-003-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Asymptotics of characters of symmetric groups related to Stanley character formula",
+  "reference": "feray-sniady2011",
+  "authors": [
+   "Valentin Féray",
+   "Piotr Sniady"
+  ],
+  "issued": "2011",
+  "container": "Annals of Mathematics",
+  "url": "https://doi.org/10.4007/annals.2011.173.2.6"
+ }
+}

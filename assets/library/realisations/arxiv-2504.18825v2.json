@@ -1,0 +1,44 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2504.18825v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2504.18825v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "49-51",
+    "block": "lem-sec-008-01"
+   },
+   {
+    "claim": "arxiv-2504.18825v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "49-51",
+    "block": "lem-sec-008-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Murnaghan-Nakayama rule for the cyclotomic Hecke algebra and applications",
+  "reference": "jing-liu2025",
+  "authors": [
+   "Naihuan Jing",
+   "Ning Liu"
+  ],
+  "issued": "2025",
+  "url": "https://arxiv.org/abs/2504.18825"
+ }
+}

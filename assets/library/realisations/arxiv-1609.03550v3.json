@@ -1,0 +1,262 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1609.03550v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1609.03550v3#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "14-16",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "16-19",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "19-23",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#proposition:B",
+    "kind": "proposition",
+    "status": "none",
+    "number": "B",
+    "pages": "19-23",
+    "block": "prop-sec-008-02"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "23-27",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "27-32",
+    "block": "thm-sec-010-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "32-36",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "36-37",
+    "block": "conj-sec-012-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "38-45",
+    "block": "thm-sec-014-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "38-45",
+    "block": "thm-sec-014-02"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2",
+    "pages": "38-45",
+    "block": "conj-sec-014-03"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "45-55",
+    "block": "thm-sec-015-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10",
+    "pages": "45-55",
+    "block": "thm-sec-015-02"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11",
+    "pages": "45-55",
+    "block": "thm-sec-015-03"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3",
+    "pages": "45-55",
+    "block": "conj-sec-015-04"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4",
+    "pages": "55-59",
+    "block": "conj-sec-016-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "55-59",
+    "block": "thm-sec-016-02"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "13",
+    "pages": "59-64",
+    "block": "thm-sec-017-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:5",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5",
+    "pages": "59-64",
+    "block": "conj-sec-017-02"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "59-64",
+    "block": "thm-sec-017-03"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:6",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "6",
+    "pages": "59-64",
+    "block": "conj-sec-017-04"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:7",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7",
+    "pages": "59-64",
+    "block": "conj-sec-017-05"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "15",
+    "pages": "67-72",
+    "block": "thm-sec-020-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "16",
+    "pages": "67-72",
+    "block": "thm-sec-020-02"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:8",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "8",
+    "pages": "67-72",
+    "block": "conj-sec-020-03"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "17",
+    "pages": "72-77",
+    "block": "thm-sec-021-01"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:18",
+    "kind": "theorem",
+    "status": "none",
+    "number": "18",
+    "pages": "72-77",
+    "block": "thm-sec-021-02"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#conjecture:9",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "9",
+    "pages": "72-77",
+    "block": "conj-sec-021-03"
+   },
+   {
+    "claim": "arxiv-1609.03550v3#theorem:19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "19",
+    "pages": "77-79",
+    "block": "thm-sec-022-01"
+   }
+  ],
+  "tally": {
+   "none": 29
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Mathematical study of scattering resonances",
+  "reference": "zworski2017",
+  "authors": [
+   "Maciej Zworski"
+  ],
+  "issued": "2017",
+  "container": "Bulletin of Mathematical Sciences",
+  "url": "https://arxiv.org/abs/1609.03550"
+ }
+}

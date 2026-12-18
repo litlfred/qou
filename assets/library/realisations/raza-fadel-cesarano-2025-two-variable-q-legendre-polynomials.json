@@ -1,0 +1,87 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "raza-fadel-cesarano-2025-two-variable-q-legendre-polynomials",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "raza-fadel-cesarano-2025-two-variable-q-legendre-polynomials#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "raza-fadel-cesarano-2025-two-variable-q-legendre-polynomials#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "raza-fadel-cesarano-2025-two-variable-q-legendre-polynomials#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "9-9",
+    "block": "thm-page-009-01"
+   },
+   {
+    "claim": "raza-fadel-cesarano-2025-two-variable-q-legendre-polynomials#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "9-9",
+    "block": "thm-page-009-02"
+   },
+   {
+    "claim": "raza-fadel-cesarano-2025-two-variable-q-legendre-polynomials#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "10-10",
+    "block": "thm-page-010-01"
+   },
+   {
+    "claim": "raza-fadel-cesarano-2025-two-variable-q-legendre-polynomials#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "11-11",
+    "block": "thm-page-011-01"
+   },
+   {
+    "claim": "raza-fadel-cesarano-2025-two-variable-q-legendre-polynomials#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "11-11",
+    "block": "thm-page-011-02"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Two-variable q-Legendre polynomials",
+  "reference": "raza-fadel-cesarano2025",
+  "authors": [
+   "Nusrat Raza",
+   "Mohammed Fadel",
+   "Clemente Cesarano"
+  ],
+  "issued": "2025",
+  "container": "Carpathian Mathematical Publications"
+ }
+}

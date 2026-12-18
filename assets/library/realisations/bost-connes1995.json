@@ -102,5 +102,63 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "bost-connes1995#proposition:8",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "8 (a)",
+    "lean": [
+     {
+      "name": "BostConnes.BostConnesProp8",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesProp8"
+     }
+    ]
+   },
+   {
+    "claim": "bost-connes1995#proposition:18",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "18",
+    "lean": [
+     {
+      "name": "BostConnes.BostConnesProp18",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesProp18"
+     }
+    ]
+   },
+   {
+    "claim": "bost-connes1995#theorem:5",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "5 / 25",
+    "lean": [
+     {
+      "name": "BostConnes.BostConnesThm5",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.BostConnesCited/BostConnes.BostConnesThm5"
+     }
+    ]
+   },
+   {
+    "claim": "bost-connes1995#corollary:(via Prop. 18 (f))",
+    "kind": "corollary",
+    "status": "none",
+    "number": "(via Prop. 18 (f))"
+   }
+  ],
+  "tally": {
+   "stated": 3,
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
 }

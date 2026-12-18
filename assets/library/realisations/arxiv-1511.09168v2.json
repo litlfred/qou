@@ -1,0 +1,195 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1511.09168v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1511.09168v2#example:2.1",
+    "kind": "example",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "3.5",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#theorem:3.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.6",
+    "pages": "10-10"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#corollary:3.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.7",
+    "pages": "10-10"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:4.2",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2",
+    "pages": "12-13"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:4.3",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3",
+    "pages": "13-15"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "13-15"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:4.5",
+    "kind": "example",
+    "status": "none",
+    "number": "4.5",
+    "pages": "13-15"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#proposition:4.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.6",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:4.7",
+    "kind": "example",
+    "status": "none",
+    "number": "4.7",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#proposition:4.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.6",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#theorem:4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.8",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#theorem:4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.8",
+    "pages": "16-18"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:5.1",
+    "kind": "example",
+    "status": "none",
+    "number": "5.1",
+    "pages": "18-19"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "18-19"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:5.3",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3",
+    "pages": "18-19"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#proposition:5.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.5",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#proposition:5.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.5",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:5.6",
+    "kind": "example",
+    "status": "none",
+    "number": "5.6",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#proposition:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "22-24"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:5.7",
+    "kind": "example",
+    "status": "none",
+    "number": "5.7",
+    "pages": "22-24"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:5.9",
+    "kind": "example",
+    "status": "none",
+    "number": "5.9",
+    "pages": "22-24"
+   },
+   {
+    "claim": "arxiv-1511.09168v2#example:5.10",
+    "kind": "example",
+    "status": "none",
+    "number": "5.10",
+    "pages": "22-24"
+   }
+  ],
+  "tally": {
+   "none": 25
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

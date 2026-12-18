@@ -1,0 +1,117 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "022201-1-online",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "022201-1-online#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "2-3",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "022201-1-online#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "3-4",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "022201-1-online#corollary:3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3",
+    "pages": "3-4",
+    "block": "cor-sec-004-02"
+   },
+   {
+    "claim": "022201-1-online#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "4-5",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "022201-1-online#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "4-5",
+    "block": "lem-sec-005-02"
+   },
+   {
+    "claim": "022201-1-online#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "4-5",
+    "block": "lem-sec-005-03"
+   },
+   {
+    "claim": "022201-1-online#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "4-5",
+    "block": "lem-sec-005-04"
+   },
+   {
+    "claim": "022201-1-online#lemma:8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8",
+    "pages": "4-5",
+    "block": "lem-sec-005-05"
+   },
+   {
+    "claim": "022201-1-online#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "5-6",
+    "block": "lem-sec-008-01"
+   },
+   {
+    "claim": "022201-1-online#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "6-8",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "022201-1-online#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "6-8",
+    "block": "lem-sec-009-02"
+   }
+  ],
+  "tally": {
+   "none": 11
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Efficient algorithms for approximating quantum partition functions",
+  "reference": "mann2021partition",
+  "authors": [
+   "Ryan L. Mann",
+   "Tyler Helmuth"
+  ],
+  "issued": "2021",
+  "container": "Journal of Mathematical Physics",
+  "url": "https://doi.org/10.1063/5.0013689"
+ }
+}

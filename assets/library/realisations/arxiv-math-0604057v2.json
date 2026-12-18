@@ -62,6 +62,66 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0604057v2#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "4-5",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "arxiv-math-0604057v2#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "5-7",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "arxiv-math-0604057v2#theorem:3.3",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "3.3",
+    "pages": "5-7",
+    "block": "thm-sec-009-02",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.LiWangRegulatorPeriods.XiHolonomyPowTrivial/QOU.MassTheory.LiWangRegulatorPeriods.LiWangThm33"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0604057v2#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "5-7",
+    "block": "lem-sec-009-03"
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "none": 3
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/mass-endomorphism"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Volume conjecture, regulator and SL2(C)-character variety of a knot",
   "reference": "li-wang2006",

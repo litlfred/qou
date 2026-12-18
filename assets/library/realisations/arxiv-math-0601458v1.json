@@ -1,0 +1,133 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0601458v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0601458v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "11-14",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#example:4",
+    "kind": "example",
+    "status": "none",
+    "number": "4",
+    "pages": "11-14",
+    "block": "ex-sec-005-02"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#example:5",
+    "kind": "example",
+    "status": "none",
+    "number": "5",
+    "pages": "11-14",
+    "block": "ex-sec-005-03"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#def-sec-008-01",
+    "kind": "definition",
+    "status": "none",
+    "pages": "20-24",
+    "block": "def-sec-008-01"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "44-50",
+    "block": "thm-sec-016-01"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "44-50",
+    "block": "thm-sec-016-02"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "44-50",
+    "block": "thm-sec-016-04"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10",
+    "pages": "44-50",
+    "block": "thm-sec-016-05"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "13",
+    "pages": "61-62",
+    "block": "thm-sec-022-01"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "62-66",
+    "block": "thm-sec-024-01"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "15",
+    "pages": "62-66",
+    "block": "thm-sec-024-02"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "16",
+    "pages": "62-66",
+    "block": "thm-sec-024-03"
+   },
+   {
+    "claim": "arxiv-math-0601458v1#theorem:17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "17",
+    "pages": "62-66",
+    "block": "thm-sec-024-04"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Categorified Algebra and Quantum Mechanics",
+  "reference": "morton2006-categorified-algebra-qm",
+  "authors": [
+   "Jeffrey Morton"
+  ],
+  "issued": "2006",
+  "container": "Theory and Applications of Categories",
+  "url": "https://arxiv.org/abs/math/0601458"
+ }
+}

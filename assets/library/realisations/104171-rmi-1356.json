@@ -1,0 +1,654 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "104171-rmi-1356",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "104171-rmi-1356#definition:2.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:2.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#example:2.6",
+    "kind": "example",
+    "status": "none",
+    "number": "2.6",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#example:2.7",
+    "kind": "example",
+    "status": "none",
+    "number": "2.7",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#example:2.8",
+    "kind": "example",
+    "status": "none",
+    "number": "2.8",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:2.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.10",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:2.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.11",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:2.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.12",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:2.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.13",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:2.14",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.14",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:2.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.15",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:2.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.16",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:2.19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.19",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#example:2.20",
+    "kind": "example",
+    "status": "none",
+    "number": "2.20",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:2.21",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.21",
+    "pages": "5-14"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:3.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:3.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.5",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:3.6",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.6",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:3.8",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.8",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:3.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.10",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:3.11",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.11",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:3.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.12",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:3.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.13",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:3.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.14",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:3.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.15",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:3.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.16",
+    "pages": "14-20"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:4.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#example:4.3",
+    "kind": "example",
+    "status": "none",
+    "number": "4.3",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:4.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.9",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#example:4.10",
+    "kind": "example",
+    "status": "none",
+    "number": "4.10",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:4.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.11",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:4.13",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.13",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#example:4.14",
+    "kind": "example",
+    "status": "none",
+    "number": "4.14",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#example:4.16",
+    "kind": "example",
+    "status": "none",
+    "number": "4.16",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:4.19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.19",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#example:4.20",
+    "kind": "example",
+    "status": "none",
+    "number": "4.20",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:4.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.21",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:4.22",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.22",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#example:4.23",
+    "kind": "example",
+    "status": "none",
+    "number": "4.23",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:4.24",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.24",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:4.25",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.25",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:4.28",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.28",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:4.29",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.29",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:4.31",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.31",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:4.32",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.32",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:4.33",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.33",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:4.37",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.37",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:4.38",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.38",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:4.39",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.39",
+    "pages": "20-34"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:5.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:5.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:5.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.6",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:5.7",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.7",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:5.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.8",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:5.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.10",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:3.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:5.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.11",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:5.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.12",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#example:5.13",
+    "kind": "example",
+    "status": "none",
+    "number": "5.13",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:5.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.14",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:5.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.15",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:5.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.18",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:5.19",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.19",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:5.20",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.20",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:5.22",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.22",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#example:5.23",
+    "kind": "example",
+    "status": "none",
+    "number": "5.23",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:5.27",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.27",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:5.28",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.28",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:5.29",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.29",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#example:5.30",
+    "kind": "example",
+    "status": "none",
+    "number": "5.30",
+    "pages": "34-43"
+   },
+   {
+    "claim": "104171-rmi-1356#definition:6.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "6.1",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#corollary:6.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.4",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#example:6.6",
+    "kind": "example",
+    "status": "none",
+    "number": "6.6",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:6.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.7",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:6.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.8",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#example:6.9",
+    "kind": "example",
+    "status": "none",
+    "number": "6.9",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:6.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.10",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:6.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.11",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#lemma:6.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.14",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:6.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.15",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:6.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.16",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#proposition:6.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.18",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#theorem:6.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.19",
+    "pages": "43-49"
+   },
+   {
+    "claim": "104171-rmi-1356#example:6.20",
+    "kind": "example",
+    "status": "none",
+    "number": "6.20",
+    "pages": "43-49"
+   }
+  ],
+  "tally": {
+   "none": 89
+  },
+  "notListed": {
+   "remark": 33
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Handlebody diagram algebras",
+  "reference": "tubbenhauer-vaz-2023",
+  "authors": [
+   "Daniel Tubbenhauer",
+   "Pedro Vaz"
+  ],
+  "issued": "2023",
+  "container": "Revista Matemática Iberoamericana",
+  "url": "https://doi.org/10.4171/RMI/1356"
+ }
+}

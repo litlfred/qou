@@ -1,0 +1,36 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2308.16266v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2308.16266v1#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-7",
+    "block": "prop-sec-000-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Distilling the essential elements of nuclear binding via neural-network quantum states",
+  "reference": "gnech-fore-lovato2023",
+  "authors": [
+   "A. Gnech",
+   "B. Fore",
+   "A. Lovato"
+  ],
+  "issued": "2023",
+  "url": "https://arxiv.org/abs/2308.16266"
+ }
+}

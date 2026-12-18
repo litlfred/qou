@@ -1,0 +1,60 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2012.12159v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2012.12159v3#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "8-11",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "arxiv-2012.12159v3#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "8-11",
+    "block": "lem-sec-010-02"
+   },
+   {
+    "claim": "arxiv-2012.12159v3#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "8-11",
+    "block": "prop-sec-010-03"
+   },
+   {
+    "claim": "arxiv-2012.12159v3#corollary:3.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.5",
+    "pages": "8-11",
+    "block": "cor-sec-010-04"
+   },
+   {
+    "claim": "arxiv-2012.12159v3#proposition:3.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.7",
+    "pages": "8-11",
+    "block": "prop-sec-010-06"
+   }
+  ],
+  "tally": {
+   "none": 5
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

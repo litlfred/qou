@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0005296v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0005296v1#thm-sec-front-matter-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "1-3",
+    "block": "thm-sec-front-matter-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "An example concerning Ohtsuki’s invariant and the full SO(3) quautum invariant",
+  "reference": "li2000",
+  "authors": [
+   "Bang-He Li",
+   "Tian-Jun Li"
+  ],
+  "url": "https://arxiv.org/abs/math/0005296"
+ }
+}

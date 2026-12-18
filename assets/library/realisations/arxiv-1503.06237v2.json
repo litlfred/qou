@@ -1,0 +1,81 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1503.06237v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1503.06237v2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-1503.06237v2#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-1503.06237v2#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1503.06237v2#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "21-23"
+   },
+   {
+    "claim": "arxiv-1503.06237v2#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "27-28"
+   },
+   {
+    "claim": "arxiv-1503.06237v2#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "36-39"
+   },
+   {
+    "claim": "arxiv-1503.06237v2#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "54-58"
+   },
+   {
+    "claim": "arxiv-1503.06237v2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "58-61"
+   },
+   {
+    "claim": "arxiv-1503.06237v2#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "58-61"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

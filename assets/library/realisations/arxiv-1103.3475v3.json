@@ -130,6 +130,229 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1103.3475v3#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-5",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#proposition:2.2",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.2",
+    "pages": "4-5",
+    "block": "prop-sec-004-02",
+    "lean": [
+     {
+      "name": "MathlibExt.Electrical.Cited.kennellyYDelta",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennellyYDelta"
+     },
+     {
+      "name": "MathlibExt.Electrical.Cited.kennellyDeltaY",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennellyDeltaY"
+     },
+     {
+      "name": "MathlibExt.Electrical.Cited.kennelly_DeltaY_YDelta",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennelly_DeltaY_YDelta"
+     },
+     {
+      "name": "MathlibExt.Electrical.Cited.kennelly_YDelta_DeltaY",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennelly_YDelta_DeltaY"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1103.3475v3#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "5-6",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "5-6",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#theorem:4.1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "4.1",
+    "pages": "6-7",
+    "block": "thm-sec-006-01",
+    "lean": [
+     {
+      "name": "MathlibExt.Electrical.Cited.electrical_braid_kks",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.electrical_braid_kks"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1103.3475v3#proposition:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "7-8",
+    "block": "prop-sec-007-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "8-10",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#example:4.4",
+    "kind": "example",
+    "status": "none",
+    "number": "4.4",
+    "pages": "8-10",
+    "block": "ex-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "8-10",
+    "block": "thm-sec-008-02"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#corollary:4.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.6",
+    "pages": "8-10",
+    "block": "cor-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#corollary:4.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.7",
+    "pages": "8-10",
+    "block": "cor-sec-008-02"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#lemma:4.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.8",
+    "pages": "10-12",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#proposition:4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.9",
+    "pages": "10-12",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#theorem:4.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.10",
+    "pages": "10-12",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "12-13",
+    "block": "lem-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#conjecture:5.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.2",
+    "pages": "12-13",
+    "block": "conj-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#conjecture:5.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.3",
+    "pages": "12-13",
+    "block": "conj-sec-011-02"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "13-14",
+    "block": "lem-sec-012-01"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "13-14",
+    "block": "lem-sec-012-02"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#lemma:5.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.6",
+    "pages": "13-14",
+    "block": "lem-sec-012-03"
+   },
+   {
+    "claim": "arxiv-1103.3475v3#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "13-14",
+    "block": "thm-sec-012-01"
+   }
+  ],
+  "tally": {
+   "proved": 2,
+   "none": 19
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Electrical networks and Lie theory",
   "reference": "lam-pylyavskyy2015",

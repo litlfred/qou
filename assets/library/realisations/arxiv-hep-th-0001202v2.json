@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-0001202v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-0001202v2#prop-sec-007-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "13-14",
+    "block": "prop-sec-007-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Towards cohomology of renormalization: bigrading the combinatorial Hopf algebra of rooted trees",
+  "reference": "arxiv-hep-th-0001202v2",
+  "authors": [
+   "D. J. Broadhurst",
+   "D. Kreimer"
+  ],
+  "url": "https://arxiv.org/abs/hep-th/0001202"
+ }
+}

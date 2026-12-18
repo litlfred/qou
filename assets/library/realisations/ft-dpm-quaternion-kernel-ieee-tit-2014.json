@@ -1,0 +1,87 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ft-dpm-quaternion-kernel-ieee-tit-2014",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ft-dpm-quaternion-kernel-ieee-tit-2014#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "3-4",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "ft-dpm-quaternion-kernel-ieee-tit-2014#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "3-4",
+    "block": "cor-sec-006-03"
+   },
+   {
+    "claim": "ft-dpm-quaternion-kernel-ieee-tit-2014#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "4-4",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "ft-dpm-quaternion-kernel-ieee-tit-2014#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "5-5",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "ft-dpm-quaternion-kernel-ieee-tit-2014#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "5-6",
+    "block": "lem-sec-011-01"
+   },
+   {
+    "claim": "ft-dpm-quaternion-kernel-ieee-tit-2014#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "6-7",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "ft-dpm-quaternion-kernel-ieee-tit-2014#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "6-7",
+    "block": "lem-sec-012-02"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 9
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Quaternion Reproducing Kernel Hilbert Spaces: Existence and Uniqueness Conditions",
+  "reference": "ft-dpm-quaternion-kernel-ieee-tit-2014",
+  "authors": [
+   "Felipe A. Tobar",
+   "Danilo P. Mandic"
+  ],
+  "issued": "2014",
+  "container": "IEEE Transactions on Information Theory",
+  "url": "https://doi.org/10.1109/TIT.2014.2333734"
+ }
+}

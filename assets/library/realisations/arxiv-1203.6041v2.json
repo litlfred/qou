@@ -1,0 +1,71 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1203.6041v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1203.6041v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-1203.6041v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-1203.6041v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-1203.6041v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1203.6041v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1203.6041v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1203.6041v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "22-27"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "S and D-wave phase shifts in isospin-2 ππ scattering from lattice QCD",
+  "reference": "dudek-edwards-thomas-2012",
+  "authors": [
+   "Jozef J. Dudek",
+   "Robert G. Edwards",
+   "Christopher E. Thomas"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/1203.6041"
+ }
+}

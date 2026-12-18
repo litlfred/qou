@@ -1,0 +1,125 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2003.13612v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   },
+   {
+    "claim": "arxiv-2003.13612v3#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-10"
+   }
+  ],
+  "tally": {
+   "none": 16
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On the mass difference between proton and neutron",
+  "reference": "gasser-leutwyler-rusetsky-2021",
+  "authors": [
+   "J. Gasser",
+   "H. Leutwyler",
+   "A. Rusetsky"
+  ],
+  "issued": "2021",
+  "url": "https://arxiv.org/abs/2003.13612"
+ }
+}

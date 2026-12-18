@@ -51,6 +51,152 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2505.22900v2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-1"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#theorem:2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2",
+    "pages": "2-2",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.QEhrhart.beckKunze_segment_cleared",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.beckKunze_segment_cleared"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-2505.22900v2#theorem:2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2",
+    "pages": "3-3",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.QEhrhart.beckKunze_segment_cleared",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.beckKunze_segment_cleared"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-2505.22900v2#corollary:4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4",
+    "pages": "3-3"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#corollary:5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5",
+    "pages": "3-3"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#corollary:6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6",
+    "pages": "3-3"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#corollary:7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7",
+    "pages": "3-3"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#theorem:2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2",
+    "pages": "3-3",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.QEhrhart.beckKunze_segment_cleared",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.beckKunze_segment_cleared"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-2505.22900v2#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "4-4"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#corollary:10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "10",
+    "pages": "4-4"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#corollary:11",
+    "kind": "corollary",
+    "status": "none",
+    "number": "11",
+    "pages": "4-4"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "4-4"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#theorem:2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2",
+    "pages": "5-5",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.QEhrhart.beckKunze_segment_cleared",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.beckKunze_segment_cleared"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-2505.22900v2#theorem:13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "13",
+    "pages": "7-7"
+   },
+   {
+    "claim": "arxiv-2505.22900v2#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "8-8"
+   }
+  ],
+  "tally": {
+   "proved": 4,
+   "none": 11
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
  "source": {
   "title": "A closer look at Chapoton's $q$-Ehrhart polynomials",
   "reference": "beck-kunze2025",

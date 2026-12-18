@@ -1,0 +1,73 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-1",
+    "block": "thm-page-001-01"
+   },
+   {
+    "claim": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "2-2",
+    "block": "thm-page-002-01"
+   },
+   {
+    "claim": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co#cor-page-002-02",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "2-2",
+    "block": "cor-page-002-02"
+   },
+   {
+    "claim": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "6-6",
+    "block": "lem-page-006-01"
+   },
+   {
+    "claim": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co#corollary:2.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.4",
+    "pages": "9-9",
+    "block": "cor-page-009-01"
+   },
+   {
+    "claim": "neumann-zagier-1985-volumes-of-hyperbolic-three-manifolds-co#proposition:4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "17-17",
+    "block": "prop-page-017-01"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

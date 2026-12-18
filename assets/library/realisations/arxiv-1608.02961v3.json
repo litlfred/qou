@@ -1,0 +1,35 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1608.02961v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1608.02961v3#conj-sec-010-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "22-33",
+    "block": "conj-sec-010-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Perturbative and nonperturbative aspects of complex Chern-Simons Theory",
+  "reference": "dimofte2017",
+  "authors": [
+   "Tudor Dimofte"
+  ],
+  "issued": "2017",
+  "container": "Journal of Physics A: Mathematical and Theoretical",
+  "url": "https://doi.org/10.1088/1751-8121/aa6a5b"
+ }
+}

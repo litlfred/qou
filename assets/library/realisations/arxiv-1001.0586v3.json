@@ -51,6 +51,61 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1001.0586v3#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1001.0586v3#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1001.0586v3#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "5-7"
+   },
+   {
+    "claim": "arxiv-1001.0586v3#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "5-7"
+   },
+   {
+    "claim": "arxiv-1001.0586v3#theorem:1",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "1",
+    "pages": "7-7",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.TetrahedronDimerPacking.CEGNoOverlap",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.MassTheory.TetrahedronDimerPacking/QOU.MassTheory.TetrahedronDimerPacking.CEGNoOverlap"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
  "source": {
   "title": "Dense crystalline dimer packings of regular tetrahedra",
   "reference": "chen-engel-glotzer2010",

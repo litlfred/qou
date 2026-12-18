@@ -1,0 +1,92 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1-s20-s0166864101002632-main",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "1-s20-s0166864101002632-main#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "3-7",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "1-s20-s0166864101002632-main#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "3-7",
+    "block": "lem-sec-001-02"
+   },
+   {
+    "claim": "1-s20-s0166864101002632-main#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "3-7",
+    "block": "lem-sec-001-03"
+   },
+   {
+    "claim": "1-s20-s0166864101002632-main#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "3-7",
+    "block": "lem-sec-001-04"
+   },
+   {
+    "claim": "1-s20-s0166864101002632-main#lemma:5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5",
+    "pages": "3-7",
+    "block": "lem-sec-001-05"
+   },
+   {
+    "claim": "1-s20-s0166864101002632-main#lemma:6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6",
+    "pages": "3-7",
+    "block": "lem-sec-001-06"
+   },
+   {
+    "claim": "1-s20-s0166864101002632-main#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "3-7",
+    "block": "lem-sec-001-07"
+   },
+   {
+    "claim": "1-s20-s0166864101002632-main#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "7-11",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "1-s20-s0166864101002632-main#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "7-11",
+    "block": "thm-sec-002-02"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

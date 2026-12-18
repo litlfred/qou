@@ -1,0 +1,80 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ds15v1-2008",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ds15v1-2008#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "2-2",
+    "block": "cor-page-002-01"
+   },
+   {
+    "claim": "ds15v1-2008#corollary:2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2",
+    "pages": "5-5",
+    "block": "cor-page-005-01"
+   },
+   {
+    "claim": "ds15v1-2008#corollary:3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3",
+    "pages": "5-5",
+    "block": "cor-page-005-02"
+   },
+   {
+    "claim": "ds15v1-2008#corollary:4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4",
+    "pages": "5-5",
+    "block": "cor-page-005-03"
+   },
+   {
+    "claim": "ds15v1-2008#example:5",
+    "kind": "example",
+    "status": "none",
+    "number": "5",
+    "pages": "6-6",
+    "block": "ex-page-006-01"
+   },
+   {
+    "claim": "ds15v1-2008#prop-page-033-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "33-33",
+    "block": "prop-page-033-01"
+   },
+   {
+    "claim": "ds15v1-2008#lemma:13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "13",
+    "pages": "48-48",
+    "block": "lem-page-048-01"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Rogers-Ramanujan-Slater Type Identities",
+  "reference": "mclaughlin2008",
+  "authors": [
+   "James McLaughlin"
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1101.1563v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1101.1563v1#theorem:5.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.1",
+    "pages": "11-20",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1101.1563v1#corollary:5.2",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.2",
+    "pages": "11-20",
+    "block": "cor-sec-004-02"
+   },
+   {
+    "claim": "arxiv-1101.1563v1#corollary:5.3",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.3",
+    "pages": "11-20",
+    "block": "cor-sec-004-03"
+   },
+   {
+    "claim": "arxiv-1101.1563v1#theorem:5.4",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.4",
+    "pages": "11-20",
+    "block": "thm-sec-004-04"
+   }
+  ],
+  "tally": {
+   "paper-cited": 4
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Gröbner-Shirshov bases for categories",
+  "reference": "bokutchenli2011",
+  "authors": [
+   "L. A. Bokut",
+   "Yuqun Chen",
+   "Yu Li"
+  ],
+  "issued": "2011",
+  "url": "https://arxiv.org/abs/1101.1563"
+ }
+}

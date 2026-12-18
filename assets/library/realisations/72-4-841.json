@@ -1,0 +1,36 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "72-4-841",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "72-4-841#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "6-12",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "72-4-841#theorem:II",
+    "kind": "theorem",
+    "status": "none",
+    "number": "II",
+    "pages": "6-12",
+    "block": "thm-sec-000-04"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

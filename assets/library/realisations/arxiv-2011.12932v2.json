@@ -1,0 +1,43 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2011.12932v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2011.12932v2#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "20-24",
+    "block": "prop-sec-012-01"
+   },
+   {
+    "claim": "arxiv-2011.12932v2#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "20-24",
+    "block": "prop-sec-012-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "MODULAR CATEGORIES AND TQFTS BEYOND SEMISIMPLICITY",
+  "reference": "blanchet2020",
+  "authors": [
+   "CHRISTIAN BLANCHET",
+   "MARCO DERENZI"
+  ],
+  "url": "https://arxiv.org/abs/2011.12932"
+ }
+}

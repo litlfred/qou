@@ -1,0 +1,140 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ant-v14-n7-s-p03",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "8-29",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:2.20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.20",
+    "pages": "8-29",
+    "block": "prop-sec-001-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:2.26",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.26",
+    "pages": "8-29",
+    "block": "prop-sec-001-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:2.30",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.30",
+    "pages": "8-29",
+    "block": "prop-sec-001-04"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:2.31",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.31",
+    "pages": "8-29",
+    "block": "prop-sec-001-05"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:2.35",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.35",
+    "pages": "8-29",
+    "block": "prop-sec-001-06"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:3.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.12",
+    "pages": "29-38",
+    "block": "prop-sec-002-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#conjecture:3.19",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.19",
+    "pages": "29-38",
+    "block": "conj-sec-002-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#conjecture:3.21",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.21",
+    "pages": "29-38",
+    "block": "conj-sec-002-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "38-40",
+    "block": "prop-sec-003-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.9",
+    "pages": "40-43",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#conjecture:4.10",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.10",
+    "pages": "40-43",
+    "block": "conj-sec-004-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#proposition:4.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.12",
+    "pages": "40-43",
+    "block": "prop-sec-004-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p03#conjecture:4.13",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.13",
+    "pages": "40-43",
+    "block": "conj-sec-004-04"
+   }
+  ],
+  "tally": {
+   "none": 14
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Nouvelles cohomologies de Weil en caractéristique positive",
+  "reference": "ayoub2020",
+  "authors": [
+   "Joseph Ayoub"
+  ],
+  "issued": "2020",
+  "container": "Algebra & Number Theory",
+  "url": "https://doi.org/10.2140/ant.2020.14.1747"
+ }
+}

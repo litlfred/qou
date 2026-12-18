@@ -1,0 +1,53 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0808.1923v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0808.1923v3#theorem:3.2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2.2",
+    "pages": "15-18",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "arxiv-0808.1923v3#lemma:3.2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2.3",
+    "pages": "15-18",
+    "block": "lem-sec-008-02"
+   },
+   {
+    "claim": "arxiv-0808.1923v3#lemma:3.2.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2.4",
+    "pages": "15-18",
+    "block": "lem-sec-008-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Connections on non-abelian Gerbes and their Holonomy",
+  "reference": "schreiber-waldorf2013-nonabelian-gerbes",
+  "authors": [
+   "Urs Schreiber",
+   "Konrad Waldorf"
+  ],
+  "issued": "2013",
+  "container": "Theory and Applications of Categories",
+  "url": "https://arxiv.org/abs/0808.1923"
+ }
+}

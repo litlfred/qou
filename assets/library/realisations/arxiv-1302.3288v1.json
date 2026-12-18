@@ -1,0 +1,39 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1302.3288v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1302.3288v1#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "11-15"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The nitrogen-vacancy colour centre in diamond",
+  "reference": "doherty2013",
+  "authors": [
+   "Marcus W. Doherty",
+   "Neil B. Manson",
+   "Paul Delaney",
+   "Fedor Jelezko",
+   "Joerg Wrachtrup",
+   "Lloyd C. L. Hollenberg"
+  ],
+  "issued": "2013",
+  "container": "Physics Reports",
+  "url": "https://arxiv.org/abs/1302.3288"
+ }
+}

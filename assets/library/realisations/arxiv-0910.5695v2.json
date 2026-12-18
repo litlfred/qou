@@ -1,0 +1,260 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0910.5695v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0910.5695v2#example:2.12",
+    "kind": "example",
+    "status": "none",
+    "number": "2.12",
+    "pages": "7-11",
+    "block": "ex-sec-004-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#example:2.16",
+    "kind": "example",
+    "status": "none",
+    "number": "2.16",
+    "pages": "7-11",
+    "block": "ex-sec-004-03"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#proposition:2.20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.20",
+    "pages": "7-11",
+    "block": "prop-sec-004-05"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#example:2.22",
+    "kind": "example",
+    "status": "none",
+    "number": "2.22",
+    "pages": "11-12",
+    "block": "ex-sec-005-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "15-18",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "15-18",
+    "block": "thm-sec-008-02"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#proposition:3.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.10",
+    "pages": "15-18",
+    "block": "prop-sec-008-03"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "15-18",
+    "block": "thm-sec-008-04"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#example:3.11",
+    "kind": "example",
+    "status": "none",
+    "number": "3.11",
+    "pages": "15-18",
+    "block": "ex-sec-008-05"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "15-18",
+    "block": "thm-sec-008-06"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#lemma:3.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.13",
+    "pages": "18-19",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#example:3.14",
+    "kind": "example",
+    "status": "none",
+    "number": "3.14",
+    "pages": "18-19",
+    "block": "ex-sec-009-02"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:3.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.15",
+    "pages": "18-19",
+    "block": "thm-sec-009-03"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#corollary:3.17",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.17",
+    "pages": "18-19",
+    "block": "cor-sec-009-05"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#proposition:3.19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.19",
+    "pages": "19-21",
+    "block": "prop-sec-010-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#example:3.21",
+    "kind": "example",
+    "status": "none",
+    "number": "3.21",
+    "pages": "19-21",
+    "block": "ex-sec-010-02"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#proposition:3.23",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.23",
+    "pages": "19-21",
+    "block": "prop-sec-010-04"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:3.24",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.24",
+    "pages": "19-21",
+    "block": "thm-sec-010-05"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#proposition:4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.9",
+    "pages": "27-27",
+    "block": "prop-sec-015-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "28-29",
+    "block": "thm-sec-017-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "28-29",
+    "block": "lem-sec-017-02"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#prop-sec-019-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "34-37",
+    "block": "prop-sec-019-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#proposition:6.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1",
+    "pages": "37-39",
+    "block": "prop-sec-021-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "37-39",
+    "block": "lem-sec-021-02"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#lemma:6.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3",
+    "pages": "37-39",
+    "block": "lem-sec-021-03"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:6.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.4",
+    "pages": "37-39",
+    "block": "thm-sec-021-04"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "41-42",
+    "block": "lem-sec-024-01"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "41-42",
+    "block": "thm-sec-024-02"
+   },
+   {
+    "claim": "arxiv-0910.5695v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "41-42",
+    "block": "lem-sec-024-03"
+   }
+  ],
+  "tally": {
+   "none": 29
+  },
+  "notListed": {
+   "remark": 6
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "ON BLOCKS OF DELIGNE’S CATEGORY Rep(St)",
+  "reference": "comes2009",
+  "authors": [
+   "JONATHAN COMES",
+   "VICTOR OSTRIK"
+  ],
+  "url": "https://arxiv.org/abs/0910.5695"
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "0310279v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "0310279v5#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-5",
+    "block": "thm-sec-001-01"
+   },
+   {
+    "claim": "0310279v5#lemma:2.1.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1.1",
+    "pages": "19-23",
+    "block": "lem-sec-011-01"
+   },
+   {
+    "claim": "0310279v5#lemma:3.2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2.1",
+    "pages": "30-34",
+    "block": "lem-sec-016-01"
+   },
+   {
+    "claim": "0310279v5#lemma:3.2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2.2",
+    "pages": "30-34",
+    "block": "lem-sec-016-02"
+   },
+   {
+    "claim": "0310279v5#lemma:3.3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3.1",
+    "pages": "34-37",
+    "block": "lem-sec-017-01"
+   },
+   {
+    "claim": "0310279v5#lemma:3.3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3.2",
+    "pages": "34-37",
+    "block": "lem-sec-017-02"
+   },
+   {
+    "claim": "0310279v5#lemma:4.0.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.0.1",
+    "pages": "38-39",
+    "block": "lem-sec-019-01"
+   },
+   {
+    "claim": "0310279v5#lemma:4.1.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1.1",
+    "pages": "39-45",
+    "block": "lem-sec-020-02"
+   },
+   {
+    "claim": "0310279v5#lemma:4.1.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1.2",
+    "pages": "39-45",
+    "block": "lem-sec-020-03"
+   },
+   {
+    "claim": "0310279v5#lemma:4.2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2.1",
+    "pages": "45-46",
+    "block": "lem-sec-021-01"
+   },
+   {
+    "claim": "0310279v5#lemma:4.3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3.1",
+    "pages": "46-49",
+    "block": "lem-sec-022-01"
+   },
+   {
+    "claim": "0310279v5#lemma:4.5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5.1",
+    "pages": "52-58",
+    "block": "lem-sec-024-01"
+   },
+   {
+    "claim": "0310279v5#lemma:4.5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5.1",
+    "pages": "52-58",
+    "block": "lem-sec-024-02"
+   },
+   {
+    "claim": "0310279v5#lemma:6.3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3.1",
+    "pages": "59-67",
+    "block": "lem-sec-026-01"
+   },
+   {
+    "claim": "0310279v5#proposition:5.1.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1.1",
+    "pages": "59-67",
+    "block": "prop-sec-026-02"
+   },
+   {
+    "claim": "0310279v5#corollary:5.1.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.1.1",
+    "pages": "59-67",
+    "block": "cor-sec-026-03"
+   },
+   {
+    "claim": "0310279v5#corollary:5.1.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.1.1",
+    "pages": "59-67",
+    "block": "cor-sec-026-05"
+   },
+   {
+    "claim": "0310279v5#corollary:5.1.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.1.2",
+    "pages": "59-67",
+    "block": "cor-sec-026-06"
+   },
+   {
+    "claim": "0310279v5#lemma:5.3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3.1",
+    "pages": "69-77",
+    "block": "lem-sec-029-01"
+   },
+   {
+    "claim": "0310279v5#proposition:5.3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3.1",
+    "pages": "69-77",
+    "block": "prop-sec-029-02"
+   },
+   {
+    "claim": "0310279v5#proposition:5.3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3.2",
+    "pages": "77-88",
+    "block": "prop-sec-030-02"
+   },
+   {
+    "claim": "0310279v5#example:5.3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "5.3.1",
+    "pages": "77-88",
+    "block": "ex-sec-030-03"
+   },
+   {
+    "claim": "0310279v5#example:5.5.1",
+    "kind": "example",
+    "status": "none",
+    "number": "5.5.1",
+    "pages": "92-94",
+    "block": "ex-sec-032-01"
+   },
+   {
+    "claim": "0310279v5#proposition:5.6.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6.1",
+    "pages": "94-101",
+    "block": "prop-sec-033-02"
+   },
+   {
+    "claim": "0310279v5#proposition:5.6.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6.2",
+    "pages": "94-101",
+    "block": "prop-sec-033-04"
+   },
+   {
+    "claim": "0310279v5#proposition:4.5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5.1",
+    "pages": "102-106",
+    "block": "prop-sec-036-02"
+   },
+   {
+    "claim": "0310279v5#proposition:6.2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2.1",
+    "pages": "106-109",
+    "block": "prop-sec-037-01"
+   },
+   {
+    "claim": "0310279v5#corollary:6.2.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.2.1",
+    "pages": "106-109",
+    "block": "cor-sec-037-02"
+   },
+   {
+    "claim": "0310279v5#lemma:6.3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3.1",
+    "pages": "109-123",
+    "block": "lem-sec-038-01"
+   },
+   {
+    "claim": "0310279v5#lemma:6.3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3.2",
+    "pages": "109-123",
+    "block": "lem-sec-038-02"
+   },
+   {
+    "claim": "0310279v5#proposition:6.3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3.1",
+    "pages": "109-123",
+    "block": "prop-sec-038-06"
+   }
+  ],
+  "tally": {
+   "none": 31
+  },
+  "notListed": {
+   "remark": 25
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Stabilization in the braid groups I: MTWS",
+  "reference": "birman-menasco2006",
+  "authors": [
+   "Joan S. Birman",
+   "William W. Menasco"
+  ],
+  "issued": "2006",
+  "container": "Geometry & Topology"
+ }
+}

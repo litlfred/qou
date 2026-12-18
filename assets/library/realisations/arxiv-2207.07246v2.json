@@ -1,0 +1,55 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2207.07246v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2207.07246v2#prop-sec-007-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "11-12",
+    "block": "prop-sec-007-01"
+   },
+   {
+    "claim": "arxiv-2207.07246v2#prop-sec-040-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "91-98",
+    "block": "prop-sec-040-01"
+   },
+   {
+    "claim": "arxiv-2207.07246v2#prop-sec-044-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "110-116",
+    "block": "prop-sec-044-01"
+   },
+   {
+    "claim": "arxiv-2207.07246v2#prop-sec-070-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "163-165",
+    "block": "prop-sec-070-01"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Path Integral Quantum Monte Carlo Method for Light Nuclei",
+  "reference": "chen2022",
+  "authors": [
+   "Rong Chen"
+  ],
+  "issued": "2022",
+  "url": "https://arxiv.org/abs/2207.07246"
+ }
+}

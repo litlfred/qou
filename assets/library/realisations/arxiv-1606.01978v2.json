@@ -255,6 +255,223 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1606.01978v2#proposition:2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3",
+    "pages": "3-4"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#theorem:2.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.5",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.9",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#theorem:2.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.12",
+    "pages": "5-9"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.15",
+    "pages": "5-9"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.17",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2.17",
+    "pages": "5-9",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveB2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveB2_weight",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveB2_weight"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.18",
+    "pages": "5-9"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.10",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.12",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#proposition:4.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.15",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.16",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.17",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.12",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.19",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "4.19",
+    "pages": "16-19",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedPBWCrystal.f2Bracket",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.f2Bracket"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.lemma_4_19",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_19"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.lemma_4_19'",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_19'"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:2.16",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2.16",
+    "pages": "16-19",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveA2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveA2_involutive",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_involutive"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.moveA2_weight",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.moveA2_weight"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.20",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "4.20",
+    "pages": "16-19",
+    "lean": [
+     {
+      "name": "MathlibExt.CitedPBWCrystal.f2BracketB2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.f2BracketB2"
+     },
+     {
+      "name": "MathlibExt.CitedPBWCrystal.lemma_4_20",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CitedPBWCrystal/MathlibExt.CitedPBWCrystal.lemma_4_20"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1606.01978v2#lemma:4.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.21",
+    "pages": "16-19"
+   }
+  ],
+  "tally": {
+   "proved": 4,
+   "none": 16
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/MathlibExt"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Combinatorial descriptions of the crystal structure on certain PBW bases",
   "reference": "salisbury-schultze-tingley2017",

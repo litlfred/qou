@@ -1,0 +1,123 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2205.06874v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2205.06874v2#claim:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "9-9",
+    "block": "prop-sec-003-01"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#claim:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "9-9",
+    "block": "prop-sec-003-02"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#definition:2.8",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "18-19",
+    "block": "def-sec-013-01"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#definition:2.9",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "18-19",
+    "block": "def-sec-013-02"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#example:2.10",
+    "kind": "example",
+    "status": "none",
+    "number": "2.10",
+    "pages": "18-19",
+    "block": "ex-sec-013-03"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#definition:2.11",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.11",
+    "pages": "19-24",
+    "block": "def-sec-014-01"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#lemma:2.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.12",
+    "pages": "19-24",
+    "block": "lem-sec-014-02"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#definition:2.13",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.13",
+    "pages": "19-24",
+    "block": "def-sec-014-03"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#definition:2.14",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.14",
+    "pages": "19-24",
+    "block": "def-sec-014-04"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#corollary:2.15",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.15",
+    "pages": "19-24",
+    "block": "cor-sec-014-05"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-4",
+    "block": "thm-sec-front-matter-01"
+   },
+   {
+    "claim": "arxiv-2205.06874v2#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "1-4",
+    "block": "thm-sec-front-matter-02"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "State sum models with defects based on spherical fusion categories",
+  "reference": "meusburger2022",
+  "authors": [
+   "Catherine Meusburger"
+  ],
+  "issued": "2022",
+  "url": "https://arxiv.org/abs/2205.06874"
+ }
+}

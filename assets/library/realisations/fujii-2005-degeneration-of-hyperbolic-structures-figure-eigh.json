@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "fujii-2005-degeneration-of-hyperbolic-structures-figure-eigh",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "fujii-2005-degeneration-of-hyperbolic-structures-figure-eigh#thm-sec-007-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "9-10",
+    "block": "thm-sec-007-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Degeneration of hyperbolic structures on the figure-eight knot complement and points of finite order on an elliptic curve",
+  "reference": "fujii2005",
+  "authors": [
+   "Michihiko Fujii"
+  ]
+ }
+}

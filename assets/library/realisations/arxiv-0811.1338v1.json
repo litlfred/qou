@@ -1,0 +1,104 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0811.1338v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-006-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-6",
+    "block": "prop-page-006-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-007-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-7",
+    "block": "prop-page-007-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-012-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "12-12",
+    "block": "prop-page-012-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-019-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "19-19",
+    "block": "prop-page-019-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-025-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "25-25",
+    "block": "prop-page-025-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-030-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "30-30",
+    "block": "prop-page-030-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-031-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "31-31",
+    "block": "prop-page-031-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-033-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "33-33",
+    "block": "prop-page-033-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-033-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "33-33",
+    "block": "prop-page-033-02"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-036-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "36-36",
+    "block": "prop-page-036-01"
+   },
+   {
+    "claim": "arxiv-0811.1338v1#prop-page-039-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "39-39",
+    "block": "prop-page-039-01"
+   }
+  ],
+  "tally": {
+   "none": 11
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Modern theory of nuclear forces",
+  "reference": "epelbaum2008",
+  "authors": [
+   "Evgeny Epelbaum"
+  ],
+  "issued": "2008",
+  "url": "https://arxiv.org/abs/0811.1338"
+ }
+}

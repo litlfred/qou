@@ -1,0 +1,100 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "silliman1963-smoke-rings",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "6-6"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "7-7"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "11-11"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "12-12"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "13-13"
+   },
+   {
+    "claim": "silliman1963-smoke-rings#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "13-13"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "William Thomson: Smoke Rings and Nineteenth-Century Atomism",
+  "reference": "silliman1963",
+  "authors": [
+   "Robert H. Silliman"
+  ],
+  "issued": "1963",
+  "container": "Isis",
+  "url": "https://doi.org/10.1086/349764"
+ }
+}

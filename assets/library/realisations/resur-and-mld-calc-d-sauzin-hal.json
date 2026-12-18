@@ -1,0 +1,41 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "resur-and-mld-calc-d-sauzin-hal",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "resur-and-mld-calc-d-sauzin-hal#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "5-6",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "resur-and-mld-calc-d-sauzin-hal#theorem:11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11",
+    "pages": "12-13",
+    "block": "thm-sec-014-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Resurgence and Mould Calculus",
+  "reference": "sauzin2023",
+  "authors": [
+   "David Sauzin"
+  ]
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1108.5365v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1108.5365v2#proposition:4.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.13",
+    "pages": "31-34",
+    "block": "prop-sec-015-01"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#corollary:4.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.14",
+    "pages": "31-34",
+    "block": "cor-sec-015-02"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#corollary:4.15",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.15",
+    "pages": "31-34",
+    "block": "cor-sec-015-03"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:4.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.16",
+    "pages": "31-34",
+    "block": "prop-sec-015-04"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:4.17",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.17",
+    "pages": "31-34",
+    "block": "prop-sec-015-05"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#corollary:4.18",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.18",
+    "pages": "34-39",
+    "block": "cor-sec-016-01"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:4.19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.19",
+    "pages": "34-39",
+    "block": "prop-sec-016-02"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#theorem:4.21",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.21",
+    "pages": "34-39",
+    "block": "thm-sec-016-04"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:5.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.11",
+    "pages": "44-46",
+    "block": "prop-sec-020-01"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:5.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.12",
+    "pages": "44-46",
+    "block": "prop-sec-020-02"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:5.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.13",
+    "pages": "44-46",
+    "block": "prop-sec-020-03"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#corollary:5.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.14",
+    "pages": "44-46",
+    "block": "cor-sec-020-04"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.2",
+    "pages": "53-58",
+    "block": "prop-sec-027-01"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.3",
+    "pages": "53-58",
+    "block": "prop-sec-027-02"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.5",
+    "pages": "53-58",
+    "block": "prop-sec-027-03"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.6",
+    "pages": "53-58",
+    "block": "prop-sec-027-04"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#theorem:7.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.8",
+    "pages": "53-58",
+    "block": "thm-sec-027-06"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#lemma:7.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.9",
+    "pages": "53-58",
+    "block": "lem-sec-027-07"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.13",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.13",
+    "pages": "58-61",
+    "block": "prop-sec-028-03"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#corollary:7.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.14",
+    "pages": "58-61",
+    "block": "cor-sec-028-04"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.15",
+    "pages": "61-66",
+    "block": "prop-sec-029-01"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.16",
+    "pages": "61-66",
+    "block": "prop-sec-029-02"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#theorem:7.17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.17",
+    "pages": "61-66",
+    "block": "thm-sec-029-03"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.18",
+    "pages": "61-66",
+    "block": "prop-sec-029-04"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:7.19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.19",
+    "pages": "61-66",
+    "block": "prop-sec-029-05"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:8.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.2",
+    "pages": "75-77",
+    "block": "prop-sec-033-01"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#corollary:8.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "8.3",
+    "pages": "75-77",
+    "block": "cor-sec-033-02"
+   },
+   {
+    "claim": "arxiv-1108.5365v2#proposition:8.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.4",
+    "pages": "75-77",
+    "block": "prop-sec-033-03"
+   }
+  ],
+  "tally": {
+   "none": 28
+  },
+  "notListed": {
+   "remark": 6
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Representation of the Quantum Plane, its Quantum Double and Harmonic Analysis on $GL^+_q(2,R)$",
+  "reference": "ip2012",
+  "authors": [
+   "Ivan C. H. Ip"
+  ],
+  "url": "https://arxiv.org/abs/1108.5365"
+ }
+}

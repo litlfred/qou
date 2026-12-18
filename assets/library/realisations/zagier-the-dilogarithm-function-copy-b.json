@@ -1,0 +1,74 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "zagier-the-dilogarithm-function-copy-b",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "zagier-the-dilogarithm-function-copy-b#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "20-31",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function-copy-b#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "20-31",
+    "block": "prop-sec-008-02"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function-copy-b#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "20-31",
+    "block": "prop-sec-008-03"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function-copy-b#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "31-39",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function-copy-b#conj-sec-010-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "39-56",
+    "block": "conj-sec-010-01"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function-copy-b#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "39-56",
+    "block": "prop-sec-010-02"
+   },
+   {
+    "claim": "zagier-the-dilogarithm-function-copy-b#lem-sec-010-04",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "39-56",
+    "block": "lem-sec-010-04"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

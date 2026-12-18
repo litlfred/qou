@@ -1,0 +1,102 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1412.4229v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1412.4229v4#proposition:7.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.2",
+    "pages": "38-43",
+    "block": "prop-sec-007-01"
+   },
+   {
+    "claim": "arxiv-1412.4229v4#theorem:7.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.6",
+    "pages": "38-43",
+    "block": "thm-sec-007-03"
+   },
+   {
+    "claim": "arxiv-1412.4229v4#theorem:7.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.7",
+    "pages": "38-43",
+    "block": "thm-sec-007-04"
+   },
+   {
+    "claim": "arxiv-1412.4229v4#proposition:7.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.9",
+    "pages": "38-43",
+    "block": "prop-sec-007-05"
+   },
+   {
+    "claim": "arxiv-1412.4229v4#theorem:7.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.10",
+    "pages": "38-43",
+    "block": "thm-sec-007-06"
+   },
+   {
+    "claim": "arxiv-1412.4229v4#corollary:7.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.12",
+    "pages": "38-43",
+    "block": "cor-sec-007-07"
+   },
+   {
+    "claim": "arxiv-1412.4229v4#proposition:7.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.14",
+    "pages": "38-43",
+    "block": "prop-sec-007-08"
+   },
+   {
+    "claim": "arxiv-1412.4229v4#proposition:7.15",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.15",
+    "pages": "38-43",
+    "block": "prop-sec-007-09"
+   },
+   {
+    "claim": "arxiv-1412.4229v4#theorem:7.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.16",
+    "pages": "38-43",
+    "block": "thm-sec-007-10"
+   }
+  ],
+  "tally": {
+   "none": 9
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The Squaring Operation for Commutative DG Rings",
+  "reference": "yekutieli2016-squaring-operation",
+  "authors": [
+   "Amnon Yekutieli"
+  ],
+  "issued": "2016",
+  "container": "Journal of Algebra",
+  "url": "https://arxiv.org/abs/1412.4229"
+ }
+}

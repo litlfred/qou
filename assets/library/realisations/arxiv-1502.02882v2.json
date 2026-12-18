@@ -1,0 +1,132 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1502.02882v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1502.02882v2#conj-sec-000-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "1-4",
+    "block": "conj-sec-000-01"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "21-21",
+    "block": "lem-sec-013-01"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#example:4.4",
+    "kind": "example",
+    "status": "none",
+    "number": "4.4",
+    "pages": "21-24",
+    "block": "ex-sec-014-01"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "21-24",
+    "block": "lem-sec-014-02"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#corollary:4.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.7",
+    "pages": "21-24",
+    "block": "cor-sec-014-03"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#lemma:4.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.8",
+    "pages": "21-24",
+    "block": "lem-sec-014-04"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#example:4.10",
+    "kind": "example",
+    "status": "none",
+    "number": "4.10",
+    "pages": "21-24",
+    "block": "ex-sec-014-05"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#lemma:5.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.14",
+    "pages": "28-30",
+    "block": "lem-sec-019-01"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#corollary:5.15",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.15",
+    "pages": "28-30",
+    "block": "cor-sec-019-02"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#example:5.16",
+    "kind": "example",
+    "status": "none",
+    "number": "5.16",
+    "pages": "28-30",
+    "block": "ex-sec-019-03"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#lemma:5.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.17",
+    "pages": "28-30",
+    "block": "lem-sec-019-04"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#lemma:6.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.5",
+    "pages": "32-36",
+    "block": "lem-sec-022-01"
+   },
+   {
+    "claim": "arxiv-1502.02882v2#example:6.7",
+    "kind": "example",
+    "status": "none",
+    "number": "6.7",
+    "pages": "32-36",
+    "block": "ex-sec-022-02"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Fusion categories via string diagrams",
+  "reference": "bartlett2015",
+  "authors": [
+   "Bruce Bartlett"
+  ],
+  "issued": "2015",
+  "url": "https://arxiv.org/abs/1502.02882"
+ }
+}

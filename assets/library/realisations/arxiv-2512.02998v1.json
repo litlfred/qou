@@ -1,0 +1,34 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2512.02998v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2512.02998v1#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "15-17",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "arxiv-2512.02998v1#corollary:5.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.2",
+    "pages": "15-17",
+    "block": "cor-sec-009-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

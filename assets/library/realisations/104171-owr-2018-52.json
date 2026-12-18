@@ -1,0 +1,311 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "104171-owr-2018-52",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "104171-owr-2018-52#thm-sec-001-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "5-7",
+    "block": "thm-sec-001-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "8-10",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "10-14",
+    "block": "ex-sec-004-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#thm-sec-004-02",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "10-14",
+    "block": "thm-sec-004-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#conj-sec-005-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "14-18",
+    "block": "conj-sec-005-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#ex-sec-005-02",
+    "kind": "example",
+    "status": "none",
+    "pages": "14-18",
+    "block": "ex-sec-005-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "18-20",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "18-20",
+    "block": "thm-sec-006-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "18-20",
+    "block": "thm-sec-006-03"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "18-20",
+    "block": "thm-sec-006-04"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "18-20",
+    "block": "thm-sec-006-05"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "18-20",
+    "block": "thm-sec-006-06"
+   },
+   {
+    "claim": "104171-owr-2018-52#conjecture:9",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "9",
+    "pages": "18-20",
+    "block": "conj-sec-006-08"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "20-24",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "20-24",
+    "block": "thm-sec-007-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "24-27",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "24-27",
+    "block": "ex-sec-008-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#example:3",
+    "kind": "example",
+    "status": "none",
+    "number": "3",
+    "pages": "24-27",
+    "block": "ex-sec-008-03"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "24-27",
+    "block": "thm-sec-008-04"
+   },
+   {
+    "claim": "104171-owr-2018-52#example:5",
+    "kind": "example",
+    "status": "none",
+    "number": "5",
+    "pages": "24-27",
+    "block": "ex-sec-008-05"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "27-29",
+    "block": "thm-sec-009-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#thm-sec-010-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "29-33",
+    "block": "thm-sec-010-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#thm-sec-010-02",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "29-33",
+    "block": "thm-sec-010-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#thm-sec-010-03",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "29-33",
+    "block": "thm-sec-010-03"
+   },
+   {
+    "claim": "104171-owr-2018-52#conj-sec-010-04",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "29-33",
+    "block": "conj-sec-010-04"
+   },
+   {
+    "claim": "104171-owr-2018-52#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "33-39",
+    "block": "conj-sec-011-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "33-39",
+    "block": "thm-sec-011-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "33-39",
+    "block": "thm-sec-011-03"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "41-44",
+    "block": "thm-sec-013-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "41-44",
+    "block": "thm-sec-013-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#example:4",
+    "kind": "example",
+    "status": "none",
+    "number": "4",
+    "pages": "41-44",
+    "block": "ex-sec-013-03"
+   },
+   {
+    "claim": "104171-owr-2018-52#thm-sec-017-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "55-58",
+    "block": "thm-sec-017-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "58-66",
+    "block": "thm-sec-018-01"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "58-66",
+    "block": "thm-sec-018-02"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "58-66",
+    "block": "thm-sec-018-03"
+   },
+   {
+    "claim": "104171-owr-2018-52#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "58-66",
+    "block": "thm-sec-018-04"
+   }
+  ],
+  "tally": {
+   "none": 36
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Enveloping Algebras and Geometric Representation Theory (Oberwolfach Report No. 52/2018)",
+  "reference": "owr-2018-52",
+  "authors": [
+   "Iain Gordon",
+   "Bernard Leclerc",
+   "Wolfgang Soergel"
+  ],
+  "issued": "2018",
+  "container": "Oberwolfach Reports",
+  "url": "https://doi.org/10.4171/OWR/2018/52"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2305.14884v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2305.14884v2#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "4-5",
+    "block": "thm-sec-001-01"
+   },
+   {
+    "claim": "arxiv-2305.14884v2#proposition:6.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2",
+    "pages": "25-27",
+    "block": "prop-sec-010-01"
+   },
+   {
+    "claim": "arxiv-2305.14884v2#lemma:6.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3",
+    "pages": "25-27",
+    "block": "lem-sec-010-02"
+   },
+   {
+    "claim": "arxiv-2305.14884v2#proposition:6.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.4",
+    "pages": "27-33",
+    "block": "prop-sec-011-01"
+   },
+   {
+    "claim": "arxiv-2305.14884v2#lemma:6.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.5",
+    "pages": "27-33",
+    "block": "lem-sec-011-02"
+   },
+   {
+    "claim": "arxiv-2305.14884v2#proposition:6.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.6",
+    "pages": "33-41",
+    "block": "prop-sec-012-01"
+   },
+   {
+    "claim": "arxiv-2305.14884v2#lemma:6.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.7",
+    "pages": "33-41",
+    "block": "lem-sec-012-02"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "PERTURBATIVE INVARIANTS OF CUSPED HYPERBOLIC 3-MANIFOLDS",
+  "reference": "garoufalidis2023",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Matthias Storzer",
+   "Campbell Wheeler"
+  ],
+  "url": "https://arxiv.org/abs/2305.14884"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2109.04664v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2109.04664v4#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "16-27",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "arxiv-2109.04664v4#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "16-27",
+    "block": "lem-sec-007-02"
+   },
+   {
+    "claim": "arxiv-2109.04664v4#lemma:6.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3",
+    "pages": "16-27",
+    "block": "lem-sec-007-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "ON THE ASYMPTOTIC BEHAVIOR OF THE COLORED JONES POLYNOMIAL OF THE FIGURE-EIGHT KNOT ASSOCIATED WITH A REAL NUMBER",
+  "reference": "murakami2021",
+  "authors": [
+   "HITOSHI MURAKAMI",
+   "ANH T. TRAN"
+  ],
+  "url": "https://arxiv.org/abs/2109.04664"
+ }
+}

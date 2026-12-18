@@ -1,0 +1,48 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-ph-0702263v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-ph-0702263v1#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-3",
+    "block": "prop-sec-000-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0702263v1#prop-sec-001-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-7",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "arxiv-hep-ph-0702263v1#prop-sec-005-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-12",
+    "block": "prop-sec-005-01"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Chiral Low-Energy Constants",
+  "reference": "ecker-2007",
+  "authors": [
+   "Gerhard Ecker"
+  ],
+  "issued": "2007",
+  "url": "https://arxiv.org/abs/hep-ph/0702263"
+ }
+}

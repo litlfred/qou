@@ -1,0 +1,37 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2005.12667v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2005.12667v1#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "22-23"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Circuit quantum electrodynamics",
+  "reference": "blais2021",
+  "authors": [
+   "Alexandre Blais",
+   "Arne L. Grimsmo",
+   "S. M. Girvin",
+   "Andreas Wallraff"
+  ],
+  "issued": "2021",
+  "container": "Reviews of Modern Physics",
+  "url": "https://arxiv.org/abs/2005.12667"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1172-5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "1172-5#conjecture:5.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.1",
+    "pages": "8-10",
+    "block": "conj-sec-003-01"
+   },
+   {
+    "claim": "1172-5#conjecture:5.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.2",
+    "pages": "8-10",
+    "block": "conj-sec-003-02"
+   },
+   {
+    "claim": "1172-5#conjecture:1.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-2",
+    "block": "conj-sec-front-matter-01"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {
+   "remark": 10
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Optimistic calculations about the Witten-Reshetikhin-Turaev invariants of closed three-manifolds obtained from the figure-eight knot by integral Dehn surgeries",
+  "reference": "murakami-rims1172-5",
+  "authors": [
+   "Hitoshi Murakami"
+  ]
+ }
+}

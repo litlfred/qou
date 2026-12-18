@@ -1,0 +1,84 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "s40687-023-00400-3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "s40687-023-00400-3#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "4-7",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "s40687-023-00400-3#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "4-7",
+    "block": "thm-sec-005-02"
+   },
+   {
+    "claim": "s40687-023-00400-3#conjecture:1.4",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.4",
+    "pages": "4-7",
+    "block": "conj-sec-005-04"
+   },
+   {
+    "claim": "s40687-023-00400-3#theorem:1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5",
+    "pages": "4-7",
+    "block": "thm-sec-005-05"
+   },
+   {
+    "claim": "s40687-023-00400-3#theorem:1.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.6",
+    "pages": "7-9",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "s40687-023-00400-3#theorem:1.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.7",
+    "pages": "7-9",
+    "block": "thm-sec-006-02"
+   },
+   {
+    "claim": "s40687-023-00400-3#theorem:1.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.8",
+    "pages": "7-9",
+    "block": "thm-sec-006-03"
+   },
+   {
+    "claim": "s40687-023-00400-3#corollary:1.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.9",
+    "pages": "7-9",
+    "block": "cor-sec-006-04"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-nucl-th-0103005v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-nucl-th-0103005v2#prop-sec-004-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "20-27",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "arxiv-nucl-th-0103005v2#prop-sec-004-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "20-27",
+    "block": "prop-sec-004-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Quantum Monte Carlo Calculations of Light Nuclei",
+  "reference": "pieper-wiringa2001",
+  "authors": [
+   "Steven C. Pieper",
+   "R. B. Wiringa"
+  ],
+  "issued": "2001",
+  "container": "Annual Review of Nuclear and Particle Science",
+  "url": "https://doi.org/10.1146/annurev.nucl.51.101701.132506"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1211.1525v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1211.1525v2#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "3-7",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3",
+    "pages": "8-10",
+    "block": "cor-sec-005-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "11-12",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "12-17",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "12-17",
+    "block": "lem-sec-008-02"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "12-17",
+    "block": "thm-sec-008-03"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "12-17",
+    "block": "thm-sec-008-04"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "18-19",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#theorem:4.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2",
+    "pages": "19-21",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#corollary:4.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.3",
+    "pages": "19-21",
+    "block": "cor-sec-012-02"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "21-23",
+    "block": "thm-sec-013-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "23-29",
+    "block": "lem-sec-015-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "23-29",
+    "block": "lem-sec-015-02"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "23-29",
+    "block": "lem-sec-015-03"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "29-29",
+    "block": "lem-sec-016-01"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#lemma:B",
+    "kind": "lemma",
+    "status": "none",
+    "number": "B",
+    "pages": "29-29",
+    "block": "lem-sec-016-02"
+   },
+   {
+    "claim": "arxiv-1211.1525v2#corollary:B",
+    "kind": "corollary",
+    "status": "none",
+    "number": "B",
+    "pages": "29-29",
+    "block": "cor-sec-016-03"
+   }
+  ],
+  "tally": {
+   "none": 17
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Partial transpose of random quantum states: exact formulas and meanders",
+  "reference": "fukuda2012",
+  "authors": [
+   "Motohisa Fukuda",
+   "Piotr Śniady"
+  ],
+  "url": "https://arxiv.org/abs/1211.1525"
+ }
+}

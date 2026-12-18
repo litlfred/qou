@@ -1,0 +1,1254 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "van-der-hoeven2006",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "van-der-hoeven2006#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "25-27"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "25-27"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "25-27"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "25-27"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "27-29"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:1.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.6",
+    "pages": "27-29"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "27-29"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "27-29"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "29-32"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "29-32"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "32-35"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "32-35"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "32-35"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "32-35"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "32-35"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "35-39"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "35-39"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "35-39"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "35-39"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "39-40"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "40-43"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "40-43"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "40-43"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:1.26",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.26",
+    "pages": "40-43"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "40-43"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "44-46"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "46-50"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "46-50"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "46-50"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.7",
+    "pages": "50-52"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "52-52"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "52-54"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "56-57"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "58-59"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "59-60"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "60-63"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "60-63"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "60-63"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "63-67"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "73-75"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "75-76"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "75-76"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:3.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.6",
+    "pages": "76-77"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.7",
+    "pages": "76-77"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:3.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.8",
+    "pages": "77-79"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:3.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.9",
+    "pages": "77-79"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:3.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.1",
+    "pages": "77-79"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "82-82"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:3",
+    "kind": "example",
+    "status": "none",
+    "number": "3",
+    "pages": "82-83"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:3",
+    "kind": "example",
+    "status": "none",
+    "number": "3",
+    "pages": "82-83"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "83-84"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "83-84"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:3.20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.20",
+    "pages": "84-85"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:3.21",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.21",
+    "pages": "85-89"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:3.22",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.22",
+    "pages": "85-89"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "90-94"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "90-94"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:4.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "90-94"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "90-94"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:4",
+    "kind": "example",
+    "status": "none",
+    "number": "4",
+    "pages": "94-97"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:4.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.6",
+    "pages": "94-97"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:4.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.7",
+    "pages": "94-97"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:4.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.8",
+    "pages": "98-98"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.9",
+    "pages": "98-99"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "99-99"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:4",
+    "kind": "example",
+    "status": "none",
+    "number": "4",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:4",
+    "kind": "example",
+    "status": "none",
+    "number": "4",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:5.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.5",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:5.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.7",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:5.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.9",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:5.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:6",
+    "kind": "example",
+    "status": "none",
+    "number": "6",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:6",
+    "kind": "example",
+    "status": "none",
+    "number": "6",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:6",
+    "kind": "example",
+    "status": "none",
+    "number": "6",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:6.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.7",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:6.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.9",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:6.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:6.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:6",
+    "kind": "example",
+    "status": "none",
+    "number": "6",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.4",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.6",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.7",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.8",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:7",
+    "kind": "example",
+    "status": "none",
+    "number": "7",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:7.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:7.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:7",
+    "kind": "example",
+    "status": "none",
+    "number": "7",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.21",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.21",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.23",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.23",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.24",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.24",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.25",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.25",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.26",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.26",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.27",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.27",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:7.28",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.28",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:7",
+    "kind": "example",
+    "status": "none",
+    "number": "7",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:7.32",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.32",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:7.33",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.33",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:7.36",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.36",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:7.37",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.37",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:7.39",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.39",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:7.40",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.40",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.4",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:8.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.5",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.6",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:8",
+    "kind": "example",
+    "status": "none",
+    "number": "8",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.18",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:8.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:8.20",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.20",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.21",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.21",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:8.22",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.22",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.23",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.23",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:8.24",
+    "kind": "corollary",
+    "status": "none",
+    "number": "8.24",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.25",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.25",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.26",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.26",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.27",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.27",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.28",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.28",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:8.29",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8.29",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.30",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.30",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.31",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.31",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:8.32",
+    "kind": "corollary",
+    "status": "none",
+    "number": "8.32",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.33",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.33",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:8.35",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.35",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.36",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.36",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:8.37",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.37",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:8.38",
+    "kind": "corollary",
+    "status": "none",
+    "number": "8.38",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:9",
+    "kind": "example",
+    "status": "none",
+    "number": "9",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.3",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.4",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:9.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.5",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.6",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#corollary:9.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "9.7",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.8",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.9",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.16",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.18",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.21",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.21",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#example:9",
+    "kind": "example",
+    "status": "none",
+    "number": "9",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.23",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.23",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#proposition:9.24",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.24",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:9.25",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.25",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:9.26",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.26",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:9.31",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.31",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:9.33",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.33",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:9.34",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.34",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:9.36",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.36",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:9.37",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.37",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#lemma:9.38",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9.38",
+    "pages": "99-267"
+   },
+   {
+    "claim": "van-der-hoeven2006#theorem:9.39",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.39",
+    "pages": "99-267"
+   }
+  ],
+  "tally": {
+   "none": 175
+  },
+  "notListed": {
+   "remark": 16
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Transseries and Real Differential Algebra",
+  "reference": "van-der-hoeven2006",
+  "authors": [
+   "Joris van der Hoeven"
+  ],
+  "issued": "2006",
+  "url": "https://www.texmacs.org/joris/ln/ln.pdf"
+ }
+}

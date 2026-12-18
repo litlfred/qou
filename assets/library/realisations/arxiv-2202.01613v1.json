@@ -1,0 +1,76 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2202.01613v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2202.01613v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-2202.01613v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-2202.01613v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-2202.01613v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-5"
+   },
+   {
+    "claim": "arxiv-2202.01613v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-2202.01613v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-9"
+   },
+   {
+    "claim": "arxiv-2202.01613v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-10"
+   },
+   {
+    "claim": "arxiv-2202.01613v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The neutron-proton mass difference",
+  "reference": "romiti-2022",
+  "authors": [
+   "Simone Romiti"
+  ],
+  "issued": "2022",
+  "container": "Proceedings of Science",
+  "url": "https://arxiv.org/abs/2202.01613"
+ }
+}

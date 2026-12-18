@@ -1,0 +1,43 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1104.0755v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1104.0755v2#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "7-7",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1104.0755v2#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "10-12",
+    "block": "lem-sec-009-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "A connection formula between the Ramanujan function and the q-Airy function",
+  "reference": "morita-t2011",
+  "authors": [
+   "Takeshi Morita"
+  ],
+  "issued": "2011",
+  "url": "https://arxiv.org/abs/1104.0755"
+ }
+}

@@ -1,0 +1,600 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "lect-mathematical-ideas-notions-qft-2002",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-4",
+    "block": "thm-page-004-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "5-5",
+    "block": "thm-page-005-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3",
+    "pages": "7-7",
+    "block": "thm-page-007-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:2.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4",
+    "pages": "7-7",
+    "block": "thm-page-007-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "10-10",
+    "block": "thm-page-010-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "11-11",
+    "block": "thm-page-011-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-014-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "14-14",
+    "block": "ex-page-014-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "14-14",
+    "block": "thm-page-014-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.5",
+    "pages": "15-15",
+    "block": "thm-page-015-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#corollary:3.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.7",
+    "pages": "17-17",
+    "block": "cor-page-017-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#corollary:3.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.8",
+    "pages": "18-18",
+    "block": "cor-page-018-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:3.9",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.9",
+    "pages": "19-19",
+    "block": "def-page-019-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:3.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.10",
+    "pages": "20-20",
+    "block": "thm-page-020-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#lemma:3.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.11",
+    "pages": "20-20",
+    "block": "lem-page-020-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-021-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "21-21",
+    "block": "ex-page-021-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:3.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.12",
+    "pages": "21-21",
+    "block": "prop-page-021-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#corollary:4.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.2",
+    "pages": "23-23",
+    "block": "cor-page-023-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "24-24",
+    "block": "thm-page-024-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:4.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.4",
+    "pages": "24-24",
+    "block": "thm-page-024-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "25-25",
+    "block": "thm-page-025-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "25-25",
+    "block": "thm-page-025-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:4.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.7",
+    "pages": "26-26",
+    "block": "thm-page-026-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#corollary:4.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.8",
+    "pages": "26-26",
+    "block": "cor-page-026-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#corollary:4.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.8",
+    "pages": "26-26",
+    "block": "cor-page-026-03"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:4.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.9",
+    "pages": "27-27",
+    "block": "thm-page-027-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:4.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.10",
+    "pages": "28-28",
+    "block": "thm-page-028-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "31-31",
+    "block": "ex-page-031-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "31-31",
+    "block": "ex-page-031-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-031-03",
+    "kind": "example",
+    "status": "none",
+    "pages": "31-31",
+    "block": "ex-page-031-03"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "32-32",
+    "block": "thm-page-032-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-032-04",
+    "kind": "example",
+    "status": "none",
+    "pages": "32-32",
+    "block": "ex-page-032-04"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "34-34",
+    "block": "thm-page-034-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-034-04",
+    "kind": "example",
+    "status": "none",
+    "pages": "34-34",
+    "block": "ex-page-034-04"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#lemma:5.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3",
+    "pages": "35-35",
+    "block": "lem-page-035-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:5.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.4",
+    "pages": "35-35",
+    "block": "prop-page-035-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "36-36",
+    "block": "lem-page-036-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#lemma:5.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.6",
+    "pages": "37-37",
+    "block": "lem-page-037-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "39-39",
+    "block": "thm-page-039-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:6.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2",
+    "pages": "39-39",
+    "block": "prop-page-039-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "40-40",
+    "block": "prop-page-040-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:7.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "7.1",
+    "pages": "43-43",
+    "block": "def-page-043-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:7.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "7.2",
+    "pages": "44-44",
+    "block": "def-page-044-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "44-44",
+    "block": "ex-page-044-03"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:7.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.3",
+    "pages": "45-45",
+    "block": "prop-page-045-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "45-45",
+    "block": "ex-page-045-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "46-46",
+    "block": "ex-page-046-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "46-46",
+    "block": "ex-page-046-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:7.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.4",
+    "pages": "47-47",
+    "block": "prop-page-047-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:7.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.5",
+    "pages": "47-47",
+    "block": "prop-page-047-04"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-047-05",
+    "kind": "example",
+    "status": "none",
+    "pages": "47-47",
+    "block": "ex-page-047-05"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:7.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.6",
+    "pages": "48-48",
+    "block": "prop-page-048-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:7.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.7",
+    "pages": "50-50",
+    "block": "prop-page-050-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "50-50",
+    "block": "ex-page-050-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "50-50",
+    "block": "ex-page-050-03"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:8.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "55-55",
+    "block": "def-page-055-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:8.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.2",
+    "pages": "55-55",
+    "block": "prop-page-055-03"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-056-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "56-56",
+    "block": "ex-page-056-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:8.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.3",
+    "pages": "57-57",
+    "block": "thm-page-057-03"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:8.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.4",
+    "pages": "57-57",
+    "block": "thm-page-057-04"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-057-06",
+    "kind": "example",
+    "status": "none",
+    "pages": "57-57",
+    "block": "ex-page-057-06"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:9.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "9.1",
+    "pages": "62-62",
+    "block": "def-page-062-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:9.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.2",
+    "pages": "63-63",
+    "block": "prop-page-063-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:9.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "9.3",
+    "pages": "63-63",
+    "block": "def-page-063-03"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:9.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "9.4",
+    "pages": "64-64",
+    "block": "def-page-064-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:9.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.5",
+    "pages": "64-64",
+    "block": "prop-page-064-03"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:9.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.6",
+    "pages": "65-65",
+    "block": "thm-page-065-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#proposition:9.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "9.7",
+    "pages": "66-66",
+    "block": "prop-page-066-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#ex-page-067-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "67-67",
+    "block": "ex-page-067-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:9.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.9",
+    "pages": "67-67",
+    "block": "thm-page-067-02"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:10.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "10.1",
+    "pages": "71-71",
+    "block": "def-page-071-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#definition:10.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "10.2",
+    "pages": "72-72",
+    "block": "def-page-072-01"
+   },
+   {
+    "claim": "lect-mathematical-ideas-notions-qft-2002#theorem:10.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.3",
+    "pages": "73-73",
+    "block": "thm-page-073-01"
+   }
+  ],
+  "tally": {
+   "none": 73
+  },
+  "notListed": {
+   "remark": 45
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Mathematical ideas and notions of quantum field theory",
+  "reference": "qftnotions2002",
+  "issued": "2002"
+ }
+}

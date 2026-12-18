@@ -1,0 +1,41 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2407.04744v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2407.04744v2#prop-sec-012-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "11-12",
+    "block": "prop-sec-012-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Magnetic structure of $A \\le 10$ nuclei using the Norfolk nuclear models with quantum Monte Carlo methods",
+  "reference": "chambers-wall-et-al2024",
+  "authors": [
+   "G. Chambers-Wall",
+   "A. Gnech",
+   "G. B. King",
+   "S. Pastore",
+   "M. Piarulli",
+   "R. Schiavilla",
+   "R. B. Wiringa"
+  ],
+  "issued": "2024",
+  "container": "Physical Review C",
+  "url": "https://doi.org/10.1103/PhysRevC.110.054316"
+ }
+}

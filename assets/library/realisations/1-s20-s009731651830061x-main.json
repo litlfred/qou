@@ -1,0 +1,66 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1-s20-s009731651830061x-main",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "1-s20-s009731651830061x-main#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "4-5",
+    "block": "conj-sec-004-01"
+   },
+   {
+    "claim": "1-s20-s009731651830061x-main#corollary:6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6",
+    "pages": "14-15",
+    "block": "cor-sec-009-01"
+   },
+   {
+    "claim": "1-s20-s009731651830061x-main#corollary:10",
+    "kind": "corollary",
+    "status": "none",
+    "number": "10",
+    "pages": "16-18",
+    "block": "cor-sec-011-01"
+   },
+   {
+    "claim": "1-s20-s009731651830061x-main#lemma:12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "12",
+    "pages": "21-27",
+    "block": "lem-sec-016-01"
+   },
+   {
+    "claim": "1-s20-s009731651830061x-main#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "27-31",
+    "block": "thm-sec-017-01"
+   }
+  ],
+  "tally": {
+   "none": 5
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Constant term formulas for refined enumerations of Gog and Magog trapezoids",
+  "reference": "fischer2018",
+  "authors": [
+   "Ilse Fischer"
+  ],
+  "url": "https://doi.org/10.1016/j.jcta.2018.04.008"
+ }
+}

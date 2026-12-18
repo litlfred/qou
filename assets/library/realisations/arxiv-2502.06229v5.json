@@ -1,0 +1,83 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2502.06229v5",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2502.06229v5#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "8-10",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "arxiv-2502.06229v5#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "10-12",
+    "block": "def-sec-006-01"
+   },
+   {
+    "claim": "arxiv-2502.06229v5#proposition:2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "10-12",
+    "block": "prop-sec-006-02"
+   },
+   {
+    "claim": "arxiv-2502.06229v5#definition:2.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.3",
+    "pages": "10-12",
+    "block": "def-sec-006-03"
+   },
+   {
+    "claim": "arxiv-2502.06229v5#theorem:2.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4",
+    "pages": "10-12",
+    "block": "thm-sec-006-04"
+   },
+   {
+    "claim": "arxiv-2502.06229v5#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "12-14",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "arxiv-2502.06229v5#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "14-16",
+    "block": "thm-sec-008-01"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Constructing equivalences between fusion categories of quantum groups and of vertex operator algebras via quantum gauge groups",
+  "reference": "pinzari2025",
+  "authors": [
+   "Claudia Pinzari"
+  ],
+  "issued": "2025",
+  "url": "https://arxiv.org/abs/2502.06229"
+ }
+}

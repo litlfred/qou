@@ -1,0 +1,69 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1202.5547v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1202.5547v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "1-4",
+    "block": "thm-sec-front-matter-01"
+   },
+   {
+    "claim": "arxiv-1202.5547v1#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "1-4",
+    "block": "prop-sec-front-matter-02"
+   },
+   {
+    "claim": "arxiv-1202.5547v1#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "1-4",
+    "block": "thm-sec-front-matter-03"
+   },
+   {
+    "claim": "arxiv-1202.5547v1#fact:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "1-4",
+    "block": "prop-sec-front-matter-04"
+   },
+   {
+    "claim": "arxiv-1202.5547v1#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "1-4",
+    "block": "lem-sec-front-matter-05"
+   }
+  ],
+  "tally": {
+   "none": 5
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Markov property and Khovanov-Rozansky homology: Coxeter case",
+  "reference": "lasy2012",
+  "authors": [
+   "Trafim Lasy"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/1202.5547"
+ }
+}

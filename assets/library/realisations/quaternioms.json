@@ -1,0 +1,152 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "quaternioms",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "quaternioms#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "16-17",
+    "block": "thm-sec-018-01"
+   },
+   {
+    "claim": "quaternioms#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "16-17",
+    "block": "prop-sec-018-02"
+   },
+   {
+    "claim": "quaternioms#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "16-17",
+    "block": "thm-sec-018-03"
+   },
+   {
+    "claim": "quaternioms#corollary:1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1",
+    "pages": "16-17",
+    "block": "cor-sec-018-04"
+   },
+   {
+    "claim": "quaternioms#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "16-17",
+    "block": "lem-sec-018-05"
+   },
+   {
+    "claim": "quaternioms#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "16-17",
+    "block": "prop-sec-018-06"
+   },
+   {
+    "claim": "quaternioms#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "17-18",
+    "block": "lem-sec-019-01"
+   },
+   {
+    "claim": "quaternioms#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "17-18",
+    "block": "prop-sec-019-02"
+   },
+   {
+    "claim": "quaternioms#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "17-18",
+    "block": "thm-sec-019-03"
+   },
+   {
+    "claim": "quaternioms#corollary:2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2",
+    "pages": "17-18",
+    "block": "cor-sec-019-04"
+   },
+   {
+    "claim": "quaternioms#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "18-19",
+    "block": "prop-sec-020-01"
+   },
+   {
+    "claim": "quaternioms#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "18-19",
+    "block": "prop-sec-020-02"
+   },
+   {
+    "claim": "quaternioms#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "18-19",
+    "block": "thm-sec-020-03"
+   },
+   {
+    "claim": "quaternioms#proposition:6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6",
+    "pages": "18-19",
+    "block": "prop-sec-020-04"
+   },
+   {
+    "claim": "quaternioms#proposition:7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7",
+    "pages": "19-20",
+    "block": "prop-sec-021-01"
+   }
+  ],
+  "tally": {
+   "none": 15
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Quaternionic and Octonionic Frameworks for Quantum Computation: Mathematical Structures, Models, and Fundamental Limitations",
+  "reference": "ruamunoz2025",
+  "authors": [
+   "Johan Heriberto Rua Munoz",
+   "Jorge Eduardo Mahecha Gomez",
+   "Santiago Pineda Montoya"
+  ],
+  "issued": "2025",
+  "container": "Quantum Reports",
+  "url": "https://doi.org/10.3390/quantum7040055"
+ }
+}

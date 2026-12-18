@@ -1,0 +1,40 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "physrevd108106023",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "physrevd108106023#prop-sec-004-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-7",
+    "block": "prop-sec-004-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Knot-quiver correspondence for double twist knots",
+  "reference": "singh-physrevd108106023",
+  "authors": [
+   "Vivek Kumar Singh",
+   "Sachin Chauhan",
+   "Aditya Dwivedi",
+   "P. Ramadevi",
+   "B. P. Mandal",
+   "Siddharth Dwivedi"
+  ],
+  "issued": "2023",
+  "container": "Physical Review D",
+  "url": "https://doi.org/10.1103/PhysRevD.108.106023"
+ }
+}

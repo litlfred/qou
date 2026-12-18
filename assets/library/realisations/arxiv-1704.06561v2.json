@@ -1,0 +1,141 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1704.06561v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-8"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "13-19"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "19-22"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "22-29"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "22-29"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "29-31"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "31-36"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "36-39"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "39-42"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "39-42"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "39-42"
+   },
+   {
+    "claim": "arxiv-1704.06561v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 18
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Leading isospin-breaking corrections to pion, kaon and charmed-meson masses with Twisted-Mass fermions",
+  "reference": "giusti-et-al-2017",
+  "authors": [
+   "D. Giusti",
+   "V. Lubicz",
+   "C. Tarantino",
+   "G. Martinelli",
+   "F. Sanfilippo",
+   "S. Simula",
+   "N. Tantalo"
+  ],
+  "issued": "2017",
+  "url": "https://arxiv.org/abs/1704.06561"
+ }
+}

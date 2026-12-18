@@ -1,0 +1,109 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0111205v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0111205v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "lem-sec-021-01"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "lem-sec-021-03"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "prop-sec-021-04"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#definition:A",
+    "kind": "definition",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "def-sec-021-06"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "thm-sec-021-07"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "lem-sec-021-08"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#proposition:A",
+    "kind": "proposition",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "prop-sec-021-09"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#theorem:A",
+    "kind": "theorem",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "thm-sec-021-11"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#lemma:A",
+    "kind": "lemma",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "lem-sec-021-12"
+   },
+   {
+    "claim": "arxiv-math-0111205v1#corollary:A",
+    "kind": "corollary",
+    "status": "none",
+    "number": "A",
+    "pages": "54-62",
+    "block": "cor-sec-021-13"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "From Subfactors to Categories and Topology II. The quantum double of tensor categories and subfactors",
+  "reference": "mueger2001",
+  "authors": [
+   "Michael Mueger"
+  ],
+  "issued": "2001",
+  "url": "https://arxiv.org/abs/math/0111205"
+ }
+}

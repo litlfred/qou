@@ -1,0 +1,116 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "stateintegralsqseries",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "stateintegralsqseries#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-4",
+    "block": "thm-sec-001-01"
+   },
+   {
+    "claim": "stateintegralsqseries#corollary:1.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-4",
+    "block": "cor-sec-001-02"
+   },
+   {
+    "claim": "stateintegralsqseries#lemma:1.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.5",
+    "pages": "4-4",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "stateintegralsqseries#corollary:1.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.6",
+    "pages": "4-4",
+    "block": "cor-sec-002-02"
+   },
+   {
+    "claim": "stateintegralsqseries#corollary:1.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.7",
+    "pages": "4-5",
+    "block": "cor-sec-003-01"
+   },
+   {
+    "claim": "stateintegralsqseries#corollary:1.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.8",
+    "pages": "5-6",
+    "block": "cor-sec-004-01"
+   },
+   {
+    "claim": "stateintegralsqseries#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "6-8",
+    "block": "lem-sec-006-01"
+   },
+   {
+    "claim": "stateintegralsqseries#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "8-10",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "stateintegralsqseries#lemma:2.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4",
+    "pages": "10-12",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "stateintegralsqseries#lemma:2.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.5",
+    "pages": "10-12",
+    "block": "lem-sec-009-02"
+   },
+   {
+    "claim": "stateintegralsqseries#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "10-12",
+    "block": "lem-sec-009-03"
+   },
+   {
+    "claim": "stateintegralsqseries#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "12-13",
+    "block": "lem-sec-010-01"
+   }
+  ],
+  "tally": {
+   "none": 12
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

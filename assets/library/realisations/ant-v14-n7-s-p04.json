@@ -1,0 +1,118 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ant-v14-n7-s-p04",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ant-v14-n7-s-p04#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-2",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "1-2",
+    "block": "thm-sec-000-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "2-3",
+    "block": "thm-sec-001-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "2-3",
+    "block": "thm-sec-001-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "2-3",
+    "block": "thm-sec-001-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "3-4",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "3-4",
+    "block": "thm-sec-002-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "3-4",
+    "block": "lem-sec-002-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "4-8",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "4-8",
+    "block": "lem-sec-003-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p04#lemma:6.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.3",
+    "pages": "4-8",
+    "block": "lem-sec-003-03"
+   }
+  ],
+  "tally": {
+   "none": 11
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Elliptic curves over totally real cubic fields are modular",
+  "reference": "derickx-najman-siksek2020",
+  "authors": [
+   "Maarten Derickx",
+   "Filip Najman",
+   "Samir Siksek"
+  ],
+  "issued": "2020",
+  "container": "Algebra & Number Theory",
+  "url": "https://doi.org/10.2140/ant.2020.14.1791"
+ }
+}

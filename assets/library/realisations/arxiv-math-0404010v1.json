@@ -1,0 +1,108 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0404010v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0404010v1#theorem:2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3",
+    "pages": "2-3",
+    "block": "thm-sec-001-02"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#proposition:2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "2-3",
+    "block": "prop-sec-001-03"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "3-4",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "4-6",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#proposition:3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.6",
+    "pages": "4-6",
+    "block": "prop-sec-003-03"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#lemma:3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.7",
+    "pages": "4-6",
+    "block": "lem-sec-003-04"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#prop-sec-003-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-6",
+    "block": "prop-sec-003-05"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "6-8",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#example:4.2",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2",
+    "pages": "6-8",
+    "block": "ex-sec-005-02"
+   },
+   {
+    "claim": "arxiv-math-0404010v1#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "8-9",
+    "block": "thm-sec-006-01"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Yang–Baxter operators arising from algebra structures and the Alexander polynomial of knots",
+  "reference": "massuyeau2004",
+  "authors": [
+   "Gwénaël Massuyeau",
+   "Florin F. Nichita"
+  ],
+  "url": "https://arxiv.org/abs/math/0404010"
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "s0002-9947-96-01660-1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "5-5",
+    "block": "lem-page-005-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#example:2.6",
+    "kind": "example",
+    "status": "none",
+    "number": "2.6",
+    "pages": "6-6",
+    "block": "ex-page-006-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#theorem:2.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.9",
+    "pages": "7-7",
+    "block": "thm-page-007-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:2.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.11",
+    "pages": "7-7",
+    "block": "lem-page-007-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:2.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.14",
+    "pages": "8-8",
+    "block": "lem-page-008-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "10-10",
+    "block": "lem-page-010-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#proposition:3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3",
+    "pages": "10-10",
+    "block": "prop-page-010-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#definition:3.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "10-10",
+    "block": "def-page-010-03"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:3.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.6",
+    "pages": "12-12",
+    "block": "lem-page-012-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:3.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.8",
+    "pages": "13-13",
+    "block": "lem-page-013-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "13-13",
+    "block": "thm-page-013-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:3.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.11",
+    "pages": "14-14",
+    "block": "lem-page-014-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#example:4.2",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2",
+    "pages": "16-16",
+    "block": "ex-page-016-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "16-16",
+    "block": "thm-page-016-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "17-17",
+    "block": "thm-page-017-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "17-17",
+    "block": "thm-page-017-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "18-18",
+    "block": "thm-page-018-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#proposition:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "19-19",
+    "block": "prop-page-019-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "19-19",
+    "block": "thm-page-019-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:5.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3",
+    "pages": "20-20",
+    "block": "lem-page-020-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "20-20",
+    "block": "lem-page-020-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#definition:6.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "6.1",
+    "pages": "22-22",
+    "block": "def-page-022-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#example:6.2",
+    "kind": "example",
+    "status": "none",
+    "number": "6.2",
+    "pages": "22-22",
+    "block": "ex-page-022-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#example:6.5",
+    "kind": "example",
+    "status": "none",
+    "number": "6.5",
+    "pages": "23-23",
+    "block": "ex-page-023-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#example:6.6",
+    "kind": "example",
+    "status": "none",
+    "number": "6.6",
+    "pages": "23-23",
+    "block": "ex-page-023-03"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#proposition:6.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.7",
+    "pages": "23-23",
+    "block": "prop-page-023-04"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#proposition:6.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.8",
+    "pages": "24-24",
+    "block": "prop-page-024-01"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#proposition:6.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.9",
+    "pages": "24-24",
+    "block": "prop-page-024-02"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#proposition:6.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.10",
+    "pages": "24-24",
+    "block": "prop-page-024-03"
+   },
+   {
+    "claim": "s0002-9947-96-01660-1#theorem:6.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.11",
+    "pages": "25-25",
+    "block": "thm-page-025-01"
+   }
+  ],
+  "tally": {
+   "none": 30
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Invariants of piecewise-linear 3-manifolds",
+  "reference": "barrett-westbury1996",
+  "authors": [
+   "John W. Barrett",
+   "Bruce W. Westbury"
+  ],
+  "issued": "1996",
+  "container": "Transactions of the American Mathematical Society",
+  "url": "https://doi.org/10.1090/S0002-9947-96-01660-1"
+ }
+}

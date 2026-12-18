@@ -1,0 +1,82 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0510265v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0510265v3#ex-sec-front-matter-01",
+    "kind": "example",
+    "status": "none",
+    "pages": "1-17",
+    "block": "ex-sec-front-matter-01"
+   },
+   {
+    "claim": "arxiv-math-0510265v3#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "1-17",
+    "block": "prop-sec-front-matter-02"
+   },
+   {
+    "claim": "arxiv-math-0510265v3#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "1-17",
+    "block": "thm-sec-front-matter-03"
+   },
+   {
+    "claim": "arxiv-math-0510265v3#proposition:2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2",
+    "pages": "1-17",
+    "block": "prop-sec-front-matter-04"
+   },
+   {
+    "claim": "arxiv-math-0510265v3#proposition:3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3",
+    "pages": "1-17",
+    "block": "prop-sec-front-matter-05"
+   },
+   {
+    "claim": "arxiv-math-0510265v3#proposition:4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4",
+    "pages": "1-17",
+    "block": "prop-sec-front-matter-06"
+   },
+   {
+    "claim": "arxiv-math-0510265v3#ex-sec-front-matter-07",
+    "kind": "example",
+    "status": "none",
+    "pages": "1-17",
+    "block": "ex-sec-front-matter-07"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Triply-graded link homology and Hochschild homology of Soergel bimodules",
+  "reference": "khovanov2007-hhh",
+  "authors": [
+   "Mikhail Khovanov"
+  ],
+  "issued": "2007",
+  "container": "International Journal of Mathematics",
+  "url": "https://arxiv.org/abs/math/0510265"
+ }
+}

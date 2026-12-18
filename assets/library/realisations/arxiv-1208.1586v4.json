@@ -215,6 +215,94 @@
    ]
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1208.1586v4#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "1-4"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "4-6"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#theorem:2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3",
+    "pages": "6-9"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#proposition:2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "6-9"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "12-13"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#theorem:3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.5",
+    "pages": "13-16"
+   },
+   {
+    "claim": "arxiv-1208.1586v4#theorem:3.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.8",
+    "pages": "18-19"
+   }
+  ],
+  "tally": {
+   "none": 10
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Tetrahedron and 3D reflection equations from quantized algebra of functions",
   "reference": "kuniba-okado2012",

@@ -1,0 +1,61 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1712.04887v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1712.04887v3#lemma:5.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.1",
+    "pages": "25-28",
+    "block": "lem-sec-018-01"
+   },
+   {
+    "claim": "arxiv-1712.04887v3#theorem:5.2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.2",
+    "pages": "25-28",
+    "block": "thm-sec-018-02"
+   },
+   {
+    "claim": "arxiv-1712.04887v3#lemma:5.3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.3",
+    "pages": "25-28",
+    "block": "lem-sec-018-03"
+   },
+   {
+    "claim": "arxiv-1712.04887v3#lemma:5.4",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.4",
+    "pages": "25-28",
+    "block": "lem-sec-018-04"
+   }
+  ],
+  "tally": {
+   "paper-cited": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Bloch groups, algebraic K-theory, units, and Nahm's conjecture",
+  "reference": "calegari-garoufalidis-zagier2017",
+  "authors": [
+   "Frank Calegari",
+   "Stavros Garoufalidis",
+   "Don Zagier"
+  ],
+  "issued": "2017",
+  "url": "https://arxiv.org/abs/1712.04887"
+ }
+}

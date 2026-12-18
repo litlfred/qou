@@ -1,0 +1,35 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1403.7482v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1403.7482v1#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "9-12"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries",
+  "reference": "dupuis-girelli-livine2014",
+  "authors": [
+   "Maïté Dupuis",
+   "Florian Girelli",
+   "Etera R. Livine"
+  ],
+  "issued": "2014",
+  "url": "https://arxiv.org/abs/1403.7482"
+ }
+}

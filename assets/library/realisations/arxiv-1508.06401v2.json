@@ -1,0 +1,73 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1508.06401v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1508.06401v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-1508.06401v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-13"
+   },
+   {
+    "claim": "arxiv-1508.06401v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "7-13"
+   },
+   {
+    "claim": "arxiv-1508.06401v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "13-14"
+   },
+   {
+    "claim": "arxiv-1508.06401v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "13-14"
+   },
+   {
+    "claim": "arxiv-1508.06401v2#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Isospin splittings of meson and baryon masses from three-flavor lattice QCD + QED",
+  "reference": "horsley-et-al-2016-qcd-qed",
+  "authors": [
+   "R. Horsley",
+   "Y. Nakamura",
+   "H. Perlt",
+   "D. Pleiter",
+   "P. E. L. Rakow",
+   "G. Schierholz",
+   "A. Schiller",
+   "R. Stokes",
+   "H. Stüben",
+   "R. D. Young",
+   "J. M. Zanotti"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1508.06401"
+ }
+}

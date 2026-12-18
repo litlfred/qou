@@ -1,0 +1,54 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1108.1048v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1108.1048v3#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "28-44",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "arxiv-1108.1048v3#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "28-44",
+    "block": "lem-sec-007-02"
+   },
+   {
+    "claim": "arxiv-1108.1048v3#corollary:4.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.4",
+    "pages": "28-44",
+    "block": "cor-sec-007-03"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Construction of Irreducible Representations over Khovanov-Lauda-Rouquier Algebras of Finite Classical Type",
+  "reference": "benkart-et-al2011",
+  "authors": [
+   "Georgia Benkart",
+   "Seok-Jin Kang",
+   "Se-jin Oh",
+   "Euiyong Park"
+  ],
+  "issued": "2011",
+  "url": "https://arxiv.org/abs/1108.1048"
+ }
+}

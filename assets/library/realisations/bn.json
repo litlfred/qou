@@ -1,0 +1,403 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bn",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bn#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "14-18",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "bn#corollary:3.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.2",
+    "pages": "14-18",
+    "block": "cor-sec-002-02"
+   },
+   {
+    "claim": "bn#corollary:3.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.3",
+    "pages": "14-18",
+    "block": "cor-sec-002-03"
+   },
+   {
+    "claim": "bn#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "14-18",
+    "block": "thm-sec-002-06"
+   },
+   {
+    "claim": "bn#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "18-22",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "bn#proposition:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "18-22",
+    "block": "prop-sec-003-02"
+   },
+   {
+    "claim": "bn#corollary:4.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.3",
+    "pages": "18-22",
+    "block": "cor-sec-003-03"
+   },
+   {
+    "claim": "bn#theorem:4.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.4",
+    "pages": "18-22",
+    "block": "thm-sec-003-04"
+   },
+   {
+    "claim": "bn#corollary:4.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.5",
+    "pages": "18-22",
+    "block": "cor-sec-003-05"
+   },
+   {
+    "claim": "bn#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "22-27",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "bn#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "22-27",
+    "block": "thm-sec-004-02"
+   },
+   {
+    "claim": "bn#theorem:5.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.4",
+    "pages": "22-27",
+    "block": "thm-sec-004-03"
+   },
+   {
+    "claim": "bn#theorem:5.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.5",
+    "pages": "22-27",
+    "block": "thm-sec-004-04"
+   },
+   {
+    "claim": "bn#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "27-32",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "bn#corollary:6.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.2",
+    "pages": "27-32",
+    "block": "cor-sec-005-02"
+   },
+   {
+    "claim": "bn#corollary:6.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.3",
+    "pages": "27-32",
+    "block": "cor-sec-005-03"
+   },
+   {
+    "claim": "bn#theorem:6.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.4",
+    "pages": "27-32",
+    "block": "thm-sec-005-04"
+   },
+   {
+    "claim": "bn#corollary:6.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.5",
+    "pages": "27-32",
+    "block": "cor-sec-005-05"
+   },
+   {
+    "claim": "bn#lemma:6.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.6",
+    "pages": "27-32",
+    "block": "lem-sec-005-06"
+   },
+   {
+    "claim": "bn#lemma:6.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.7",
+    "pages": "27-32",
+    "block": "lem-sec-005-07"
+   },
+   {
+    "claim": "bn#corollary:6.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.8",
+    "pages": "27-32",
+    "block": "cor-sec-005-08"
+   },
+   {
+    "claim": "bn#lemma:6.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.9",
+    "pages": "27-32",
+    "block": "lem-sec-005-09"
+   },
+   {
+    "claim": "bn#ex-sec-005-10",
+    "kind": "example",
+    "status": "none",
+    "pages": "27-32",
+    "block": "ex-sec-005-10"
+   },
+   {
+    "claim": "bn#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "32-36",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "bn#corollary:7.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "7.2",
+    "pages": "32-36",
+    "block": "cor-sec-006-02"
+   },
+   {
+    "claim": "bn#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "36-40",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "bn#corollary:8.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "8.2",
+    "pages": "36-40",
+    "block": "cor-sec-007-02"
+   },
+   {
+    "claim": "bn#theorem:8.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.3",
+    "pages": "36-40",
+    "block": "thm-sec-007-03"
+   },
+   {
+    "claim": "bn#theorem:9.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.3",
+    "pages": "40-45",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "bn#theorem:10.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.1",
+    "pages": "45-50",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "bn#corollary:10.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "10.2",
+    "pages": "45-50",
+    "block": "cor-sec-009-02"
+   },
+   {
+    "claim": "bn#theorem:10.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.3",
+    "pages": "45-50",
+    "block": "thm-sec-009-03"
+   },
+   {
+    "claim": "bn#theorem:10.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.5",
+    "pages": "45-50",
+    "block": "thm-sec-009-04"
+   },
+   {
+    "claim": "bn#theorem:10.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10.6",
+    "pages": "45-50",
+    "block": "thm-sec-009-05"
+   },
+   {
+    "claim": "bn#proposition:10.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "10.7",
+    "pages": "45-50",
+    "block": "prop-sec-009-06"
+   },
+   {
+    "claim": "bn#theorem:11.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11.2",
+    "pages": "50-52",
+    "block": "thm-sec-010-01"
+   },
+   {
+    "claim": "bn#proposition:11.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "11.3",
+    "pages": "50-52",
+    "block": "prop-sec-010-02"
+   },
+   {
+    "claim": "bn#theorem:11.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11.4",
+    "pages": "50-52",
+    "block": "thm-sec-010-03"
+   },
+   {
+    "claim": "bn#corollary:11.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "11.5",
+    "pages": "50-52",
+    "block": "cor-sec-010-04"
+   },
+   {
+    "claim": "bn#corollary:11.6",
+    "kind": "corollary",
+    "status": "none",
+    "number": "11.6",
+    "pages": "50-52",
+    "block": "cor-sec-010-05"
+   },
+   {
+    "claim": "bn#corollary:11.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "11.7",
+    "pages": "50-52",
+    "block": "cor-sec-010-06"
+   },
+   {
+    "claim": "bn#corollary:11.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "11.8",
+    "pages": "50-52",
+    "block": "cor-sec-010-07"
+   },
+   {
+    "claim": "bn#theorem:12.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12.1",
+    "pages": "52-55",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "bn#proposition:12.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "12.2",
+    "pages": "52-55",
+    "block": "prop-sec-011-02"
+   },
+   {
+    "claim": "bn#proposition:12.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "12.3",
+    "pages": "52-55",
+    "block": "prop-sec-011-03"
+   },
+   {
+    "claim": "bn#theorem:12.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12.4",
+    "pages": "52-55",
+    "block": "thm-sec-011-04"
+   },
+   {
+    "claim": "bn#theorem:13.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "13.1",
+    "pages": "55-64",
+    "block": "thm-sec-012-01"
+   }
+  ],
+  "tally": {
+   "none": 47
+  },
+  "notListed": {
+   "remark": 8
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Braid groups and Hodge theory",
+  "reference": "mcmullen2009",
+  "authors": [
+   "Curtis T. McMullen"
+  ],
+  "issued": "2009"
+ }
+}

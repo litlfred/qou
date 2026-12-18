@@ -1,0 +1,227 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1203.1256v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "13-14",
+    "block": "thm-sec-014-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2",
+    "pages": "14-16",
+    "block": "thm-sec-016-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "16-20",
+    "block": "thm-sec-017-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "20-22",
+    "block": "thm-sec-018-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.4",
+    "pages": "20-22",
+    "block": "thm-sec-018-02"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "20-22",
+    "block": "thm-sec-018-03"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#lemma:4.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.6",
+    "pages": "22-24",
+    "block": "lem-sec-020-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#lemma:4.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.7",
+    "pages": "22-24",
+    "block": "lem-sec-020-02"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.8",
+    "pages": "25-26",
+    "block": "thm-sec-022-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#corollary:4.9",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.9",
+    "pages": "26-27",
+    "block": "cor-sec-023-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.10",
+    "pages": "27-29",
+    "block": "thm-sec-024-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#lemma:4.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.11",
+    "pages": "30-32",
+    "block": "lem-sec-027-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:4.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.12",
+    "pages": "32-37",
+    "block": "thm-sec-028-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:5.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.1",
+    "pages": "42-44",
+    "block": "thm-sec-036-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "44-47",
+    "block": "thm-sec-037-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "44-47",
+    "block": "thm-sec-037-02"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:5.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.4",
+    "pages": "44-47",
+    "block": "thm-sec-037-03"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#example:",
+    "kind": "example",
+    "status": "none",
+    "pages": "47-47",
+    "block": "ex-sec-038-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "47-48",
+    "block": "thm-sec-039-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "48-52",
+    "block": "thm-sec-041-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:6.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2",
+    "pages": "53-56",
+    "block": "thm-sec-043-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "62-63",
+    "block": "thm-sec-050-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#lemma:7.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.2",
+    "pages": "62-63",
+    "block": "lem-sec-050-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:7.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.3",
+    "pages": "63-64",
+    "block": "thm-sec-051-01"
+   },
+   {
+    "claim": "arxiv-1203.1256v1#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "64-68",
+    "block": "thm-sec-052-01"
+   }
+  ],
+  "tally": {
+   "none": 25
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "The Laplacian on planar graphs and graphs on surfaces",
+  "reference": "kenyon2012",
+  "authors": [
+   "Richard Kenyon"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/1203.1256"
+ }
+}

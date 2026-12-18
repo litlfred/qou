@@ -1,0 +1,202 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bsmf-2002-130-3-457-0",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bsmf-2002-130-3-457-0#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "4-5",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "5-7",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "7-8",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "8",
+    "pages": "10-15",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#proposition:10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "10",
+    "pages": "10-15",
+    "block": "prop-sec-004-02"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#theorem:11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11",
+    "pages": "10-15",
+    "block": "thm-sec-004-03"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#proposition:10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "10",
+    "pages": "15-25",
+    "block": "prop-sec-005-01"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "12",
+    "pages": "15-25",
+    "block": "lem-sec-005-02"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "13",
+    "pages": "15-25",
+    "block": "lem-sec-005-03"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "14",
+    "pages": "15-25",
+    "block": "lem-sec-005-04"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "15",
+    "pages": "15-25",
+    "block": "lem-sec-005-05"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "16",
+    "pages": "15-25",
+    "block": "lem-sec-005-06"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "17",
+    "pages": "15-25",
+    "block": "lem-sec-005-07"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "18",
+    "pages": "15-25",
+    "block": "lem-sec-005-08"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:19",
+    "kind": "lemma",
+    "status": "none",
+    "number": "19",
+    "pages": "15-25",
+    "block": "lem-sec-005-09"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#proposition:21",
+    "kind": "proposition",
+    "status": "none",
+    "number": "21",
+    "pages": "25-32",
+    "block": "prop-sec-006-01"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:22",
+    "kind": "lemma",
+    "status": "none",
+    "number": "22",
+    "pages": "25-32",
+    "block": "lem-sec-006-02"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#lemma:23",
+    "kind": "lemma",
+    "status": "none",
+    "number": "23",
+    "pages": "25-32",
+    "block": "lem-sec-006-03"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#corollary:24",
+    "kind": "corollary",
+    "status": "none",
+    "number": "24",
+    "pages": "25-32",
+    "block": "cor-sec-006-04"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#theorem:25",
+    "kind": "theorem",
+    "status": "none",
+    "number": "25",
+    "pages": "32-34",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#proposition:26",
+    "kind": "proposition",
+    "status": "none",
+    "number": "26",
+    "pages": "32-34",
+    "block": "prop-sec-007-02"
+   },
+   {
+    "claim": "bsmf-2002-130-3-457-0#proposition:27",
+    "kind": "proposition",
+    "status": "none",
+    "number": "27",
+    "pages": "34-35",
+    "block": "prop-sec-008-01"
+   }
+  ],
+  "tally": {
+   "none": 22
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Hyperideal polyhedra in hyperbolic 3-space",
+  "reference": "bao-bonahon2002",
+  "authors": [
+   "Xiliang Bao",
+   "Francis Bonahon"
+  ]
+ }
+}

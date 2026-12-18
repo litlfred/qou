@@ -1,0 +1,38 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2101.05931v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2101.05931v3#theorem:7.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.3",
+    "pages": "17-18",
+    "block": "thm-sec-020-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Categorical braid group actions and cactus groups",
+  "reference": "halacheva-et-al2021",
+  "authors": [
+   "Iva Halacheva",
+   "Anthony Licata",
+   "Ivan Losev",
+   "Oded Yacobi"
+  ],
+  "issued": "2021",
+  "url": "https://arxiv.org/abs/2101.05931"
+ }
+}

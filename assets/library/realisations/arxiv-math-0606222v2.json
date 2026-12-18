@@ -1,0 +1,35 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0606222v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0606222v2#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "24-27",
+    "block": "thm-sec-013-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "QUANTUM DIMENSIONS AND THEIR NON-ARCHIMEDEAN DEGENERATIONS",
+  "reference": "onn2006",
+  "authors": [
+   "URI ONN",
+   "JASPER V. STOKMAN"
+  ],
+  "url": "https://arxiv.org/abs/math/0606222"
+ }
+}

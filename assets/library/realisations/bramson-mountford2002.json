@@ -1,0 +1,240 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bramson-mountford2002",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bramson-mountford2002#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "6-14",
+    "block": "prop-sec-000-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:6.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2",
+    "pages": "6-14",
+    "block": "prop-sec-000-02"
+   },
+   {
+    "claim": "bramson-mountford2002#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "6-14",
+    "block": "lem-sec-000-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "6-14",
+    "block": "prop-sec-000-03"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:2.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "6-14",
+    "block": "prop-sec-000-04"
+   },
+   {
+    "claim": "bramson-mountford2002#lemma:",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "14-20",
+    "block": "lem-sec-001-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "14-20",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "bramson-mountford2002#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "20-30",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "bramson-mountford2002#corollary:4.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.1",
+    "pages": "20-30",
+    "block": "cor-sec-002-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "20-30",
+    "block": "prop-sec-002-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "20-30",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "20-30",
+    "block": "prop-sec-002-03"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "20-30",
+    "block": "prop-sec-002-04"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:5.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.3",
+    "pages": "30-38",
+    "block": "prop-sec-003-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "30-38",
+    "block": "prop-sec-003-02"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "30-38",
+    "block": "prop-sec-003-03"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "30-38",
+    "block": "prop-sec-003-04"
+   },
+   {
+    "claim": "bramson-mountford2002#corollary:5.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.1",
+    "pages": "30-38",
+    "block": "cor-sec-003-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "30-38",
+    "block": "prop-sec-003-05"
+   },
+   {
+    "claim": "bramson-mountford2002#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "38-49",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "38-49",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "38-49",
+    "block": "prop-sec-004-02"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:6.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.2",
+    "pages": "38-49",
+    "block": "prop-sec-004-03"
+   },
+   {
+    "claim": "bramson-mountford2002#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-6",
+    "block": "thm-sec-front-matter-01"
+   },
+   {
+    "claim": "bramson-mountford2002#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-6",
+    "block": "thm-sec-front-matter-02"
+   },
+   {
+    "claim": "bramson-mountford2002#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "1-6",
+    "block": "thm-sec-front-matter-03"
+   },
+   {
+    "claim": "bramson-mountford2002#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "1-6",
+    "block": "prop-sec-front-matter-01"
+   }
+  ],
+  "tally": {
+   "none": 27
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Stationary blocking measures for one-dimensional nonzero mean exclusion processes",
+  "reference": "bramson-mountford2002",
+  "authors": [
+   "Maury Bramson",
+   "Thomas Mountford"
+  ],
+  "issued": "2002",
+  "container": "The Annals of Probability"
+ }
+}

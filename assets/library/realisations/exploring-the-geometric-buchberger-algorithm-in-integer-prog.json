@@ -1,0 +1,92 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "exploring-the-geometric-buchberger-algorithm-in-integer-prog",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "exploring-the-geometric-buchberger-algorithm-in-integer-prog#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "2-2",
+    "block": "def-page-002-01"
+   },
+   {
+    "claim": "exploring-the-geometric-buchberger-algorithm-in-integer-prog#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "2-2",
+    "block": "def-page-002-02"
+   },
+   {
+    "claim": "exploring-the-geometric-buchberger-algorithm-in-integer-prog#definition:2.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "2-2",
+    "block": "def-page-002-03"
+   },
+   {
+    "claim": "exploring-the-geometric-buchberger-algorithm-in-integer-prog#theorem:2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3",
+    "pages": "2-2",
+    "block": "thm-page-002-04"
+   },
+   {
+    "claim": "exploring-the-geometric-buchberger-algorithm-in-integer-prog#definition:2.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "2-2",
+    "block": "def-page-002-05"
+   },
+   {
+    "claim": "exploring-the-geometric-buchberger-algorithm-in-integer-prog#definition:2.5",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "2-2",
+    "block": "def-page-002-06"
+   },
+   {
+    "claim": "exploring-the-geometric-buchberger-algorithm-in-integer-prog#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "3-3",
+    "block": "thm-page-003-01"
+   },
+   {
+    "claim": "exploring-the-geometric-buchberger-algorithm-in-integer-prog#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "4-4",
+    "block": "thm-page-004-01"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Exploring the Geometric Buchberger Algorithm in Integer Programming",
+  "reference": "langeloh2024",
+  "authors": [
+   "Gabriel Mattos Langeloh"
+  ],
+  "issued": "2024",
+  "container": "Proceedings of the 2024 International Symposium on Symbolic and Algebraic Computation",
+  "url": "https://doi.org/10.1145/3666000.3669706"
+ }
+}

@@ -1,0 +1,348 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "li-braid-closures",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "li-braid-closures#definition:1.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-2",
+    "block": "def-sec-000-01"
+   },
+   {
+    "claim": "li-braid-closures#example:1.2",
+    "kind": "example",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-2",
+    "block": "ex-sec-000-02"
+   },
+   {
+    "claim": "li-braid-closures#proposition:1.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3",
+    "pages": "1-2",
+    "block": "prop-sec-000-03"
+   },
+   {
+    "claim": "li-braid-closures#theorem:1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5",
+    "pages": "1-2",
+    "block": "thm-sec-000-04"
+   },
+   {
+    "claim": "li-braid-closures#theorem:1.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.6",
+    "pages": "1-2",
+    "block": "thm-sec-000-05"
+   },
+   {
+    "claim": "li-braid-closures#theorem:1.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.7",
+    "pages": "1-2",
+    "block": "thm-sec-000-06"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "2-3",
+    "block": "def-sec-002-01"
+   },
+   {
+    "claim": "li-braid-closures#example:2.3",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3",
+    "pages": "2-3",
+    "block": "ex-sec-002-02"
+   },
+   {
+    "claim": "li-braid-closures#theorem:2.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.4",
+    "pages": "2-3",
+    "block": "thm-sec-002-03"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.5",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "2-3",
+    "block": "def-sec-002-04"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.6",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.6",
+    "pages": "3-4",
+    "block": "def-sec-003-01"
+   },
+   {
+    "claim": "li-braid-closures#example:2.7",
+    "kind": "example",
+    "status": "none",
+    "number": "2.7",
+    "pages": "3-4",
+    "block": "ex-sec-003-02"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.9",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.9",
+    "pages": "4-6",
+    "block": "def-sec-004-01"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.10",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.10",
+    "pages": "4-6",
+    "block": "def-sec-004-03"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.11",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.11",
+    "pages": "4-6",
+    "block": "def-sec-004-04"
+   },
+   {
+    "claim": "li-braid-closures#example:2.12",
+    "kind": "example",
+    "status": "none",
+    "number": "2.12",
+    "pages": "4-6",
+    "block": "ex-sec-004-06"
+   },
+   {
+    "claim": "li-braid-closures#example:2.13",
+    "kind": "example",
+    "status": "none",
+    "number": "2.13",
+    "pages": "4-6",
+    "block": "ex-sec-004-07"
+   },
+   {
+    "claim": "li-braid-closures#example:2.14",
+    "kind": "example",
+    "status": "none",
+    "number": "2.14",
+    "pages": "4-6",
+    "block": "ex-sec-004-08"
+   },
+   {
+    "claim": "li-braid-closures#example:2.15",
+    "kind": "example",
+    "status": "none",
+    "number": "2.15",
+    "pages": "4-6",
+    "block": "ex-sec-004-09"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.16",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.16",
+    "pages": "6-8",
+    "block": "def-sec-005-01"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.17",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.17",
+    "pages": "6-8",
+    "block": "def-sec-005-02"
+   },
+   {
+    "claim": "li-braid-closures#definition:2.18",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.18",
+    "pages": "6-8",
+    "block": "def-sec-005-03"
+   },
+   {
+    "claim": "li-braid-closures#example:2.19",
+    "kind": "example",
+    "status": "none",
+    "number": "2.19",
+    "pages": "6-8",
+    "block": "ex-sec-005-05"
+   },
+   {
+    "claim": "li-braid-closures#example:2.20",
+    "kind": "example",
+    "status": "none",
+    "number": "2.20",
+    "pages": "6-8",
+    "block": "ex-sec-005-06"
+   },
+   {
+    "claim": "li-braid-closures#definition:3.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "8-9",
+    "block": "def-sec-006-01"
+   },
+   {
+    "claim": "li-braid-closures#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "8-9",
+    "block": "prop-sec-006-02"
+   },
+   {
+    "claim": "li-braid-closures#corollary:3.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.3",
+    "pages": "9-13",
+    "block": "cor-sec-007-01"
+   },
+   {
+    "claim": "li-braid-closures#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "9-13",
+    "block": "prop-sec-007-02"
+   },
+   {
+    "claim": "li-braid-closures#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "9-13",
+    "block": "lem-sec-007-03"
+   },
+   {
+    "claim": "li-braid-closures#proposition:3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.6",
+    "pages": "9-13",
+    "block": "prop-sec-007-04"
+   },
+   {
+    "claim": "li-braid-closures#proposition:3.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.7",
+    "pages": "9-13",
+    "block": "prop-sec-007-05"
+   },
+   {
+    "claim": "li-braid-closures#theorem:3.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.8",
+    "pages": "9-13",
+    "block": "thm-sec-007-06"
+   },
+   {
+    "claim": "li-braid-closures#proposition:3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.6",
+    "pages": "9-13",
+    "block": "prop-sec-007-07"
+   },
+   {
+    "claim": "li-braid-closures#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "9-13",
+    "block": "thm-sec-007-08"
+   },
+   {
+    "claim": "li-braid-closures#theorem:3.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.10",
+    "pages": "9-13",
+    "block": "thm-sec-007-09"
+   },
+   {
+    "claim": "li-braid-closures#proposition:3.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.11",
+    "pages": "9-13",
+    "block": "prop-sec-007-10"
+   },
+   {
+    "claim": "li-braid-closures#proposition:3.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.12",
+    "pages": "13-15",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "li-braid-closures#corollary:3.13",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.13",
+    "pages": "13-15",
+    "block": "cor-sec-008-03"
+   },
+   {
+    "claim": "li-braid-closures#proposition:3.14",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.14",
+    "pages": "13-15",
+    "block": "prop-sec-008-04"
+   },
+   {
+    "claim": "li-braid-closures#theorem:3.15",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.15",
+    "pages": "13-15",
+    "block": "thm-sec-008-06"
+   }
+  ],
+  "tally": {
+   "none": 40
+  },
+  "notListed": {
+   "remark": 7
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Knot polynomials on braid closures",
+  "reference": "li2025braid",
+  "authors": [
+   "Eddy Li"
+  ],
+  "issued": "2025"
+ }
+}

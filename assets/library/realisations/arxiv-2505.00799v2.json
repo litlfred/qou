@@ -62,6 +62,93 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2505.00799v2#corollary:1.6",
+    "kind": "corollary",
+    "status": "stated",
+    "number": "1.6",
+    "pages": "7-7",
+    "block": "cor-sec-002-01",
+    "lean": [
+     {
+      "name": "QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence/QOU.MassTheory.McSpiritRolenModularResurgence.McSpiritRolenCor16"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-2505.00799v2#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "7-11",
+    "block": "def-sec-004-01"
+   },
+   {
+    "claim": "arxiv-2505.00799v2#definition:2.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "7-11",
+    "block": "def-sec-004-02"
+   },
+   {
+    "claim": "arxiv-2505.00799v2#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "7-11",
+    "block": "lem-sec-004-03"
+   },
+   {
+    "claim": "arxiv-2505.00799v2#definition:2.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "7-11",
+    "block": "def-sec-004-04"
+   },
+   {
+    "claim": "arxiv-2505.00799v2#definition:2.5",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "7-11",
+    "block": "def-sec-004-05"
+   },
+   {
+    "claim": "arxiv-2505.00799v2#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "7-11",
+    "block": "lem-sec-004-06"
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "none": 6
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Quantum Modular Forms and Resurgence",
   "reference": "mcspirit-rolen2025",

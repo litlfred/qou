@@ -368,6 +368,409 @@
    }
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "modularqholonomicmodules#prop-sec-002-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-3",
+    "block": "prop-sec-002-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1.2",
+    "pages": "3-6",
+    "block": "thm-sec-003-01",
+    "lean": [
+     {
+      "name": "QCalculus.ModularCocycle.modularRel_of_generators",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.modularRel_of_generators"
+     },
+     {
+      "name": "QCalculus.ModularCocycle.gw_theorem_1_2_a",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.gw_theorem_1_2_a"
+     }
+    ]
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:1.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3",
+    "pages": "3-6",
+    "block": "lem-sec-003-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.4",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "1.4",
+    "pages": "6-7",
+    "block": "thm-sec-004-01",
+    "lean": [
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerHypergeometric.Param",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.Param"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerHypergeometric.GWTheorem14",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric/QOU.QCalculus.GaroufalidisWheelerHypergeometric.GWTheorem14"
+     }
+    ]
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.5",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "1.5",
+    "pages": "7-12",
+    "block": "thm-sec-005-01",
+    "lean": [
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.OmegaSModular",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.OmegaSModular"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.MonodromyOfJTP/QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy"
+     }
+    ]
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.6",
+    "pages": "7-12",
+    "block": "thm-sec-005-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.7",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "1.7",
+    "pages": "7-12",
+    "block": "thm-sec-005-03",
+    "lean": [
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.qPochFin",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.qPochFin"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17a",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17a"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17b",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17b"
+     },
+     {
+      "name": "QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight/QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17"
+     }
+    ]
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1.2",
+    "pages": "7-12",
+    "block": "thm-sec-005-04",
+    "lean": [
+     {
+      "name": "QCalculus.ModularCocycle.modularRel_of_generators",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.modularRel_of_generators"
+     },
+     {
+      "name": "QCalculus.ModularCocycle.gw_theorem_1_2_a",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QCalculus.GaroufalidisWheelerModularCocycle/QCalculus.ModularCocycle.gw_theorem_1_2_a"
+     }
+    ]
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.8",
+    "pages": "7-12",
+    "block": "thm-sec-005-05"
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.9",
+    "pages": "7-12",
+    "block": "thm-sec-005-06"
+   },
+   {
+    "claim": "modularqholonomicmodules#theorem:1.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.10",
+    "pages": "7-12",
+    "block": "thm-sec-005-07"
+   },
+   {
+    "claim": "modularqholonomicmodules#conjecture:1.11",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.11",
+    "pages": "7-12",
+    "block": "conj-sec-005-08"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "14-17",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "14-17",
+    "block": "lem-sec-009-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "14-17",
+    "block": "lem-sec-009-03"
+   },
+   {
+    "claim": "modularqholonomicmodules#corollary:2.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.4",
+    "pages": "14-17",
+    "block": "cor-sec-009-04"
+   },
+   {
+    "claim": "modularqholonomicmodules#proposition:2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "20-23",
+    "block": "prop-sec-011-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#proposition:2.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.6",
+    "pages": "20-23",
+    "block": "prop-sec-011-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "33-37",
+    "block": "lem-sec-020-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:4.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.2",
+    "pages": "33-37",
+    "block": "lem-sec-020-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#corollary:5.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.5",
+    "pages": "40-43",
+    "block": "cor-sec-023-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "40-43",
+    "block": "lem-sec-023-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.2",
+    "pages": "43-45",
+    "block": "lem-sec-024-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3",
+    "pages": "43-45",
+    "block": "lem-sec-024-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "45-46",
+    "block": "lem-sec-025-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#corollary:5.5",
+    "kind": "corollary",
+    "status": "none",
+    "number": "5.5",
+    "pages": "45-46",
+    "block": "cor-sec-025-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "47-52",
+    "block": "lem-sec-027-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.6",
+    "pages": "47-52",
+    "block": "lem-sec-027-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.7",
+    "pages": "47-52",
+    "block": "lem-sec-027-03"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.8",
+    "pages": "52-62",
+    "block": "lem-sec-028-01"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.9",
+    "pages": "52-62",
+    "block": "lem-sec-028-02"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.10",
+    "pages": "52-62",
+    "block": "lem-sec-028-03"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.11",
+    "pages": "52-62",
+    "block": "lem-sec-028-04"
+   },
+   {
+    "claim": "modularqholonomicmodules#lemma:5.12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.12",
+    "pages": "52-62",
+    "block": "lem-sec-028-05"
+   }
+  ],
+  "tally": {
+   "proved": 2,
+   "stated": 3,
+   "none": 29
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 12,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/stochastic-mechanics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/5aef744831fe467cb51742fffd8a2188b10f8e2f/folio/quantum-observable-universe/stochastic-mechanics"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "Modular q-holonomic modules",
   "reference": "garoufalidis-wheeler-modular",

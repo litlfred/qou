@@ -1,0 +1,52 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1011.4891v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1011.4891v1#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "12-13",
+    "block": "conj-sec-004-01"
+   },
+   {
+    "claim": "arxiv-1011.4891v1#conjecture:2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2",
+    "pages": "12-13",
+    "block": "conj-sec-004-02"
+   },
+   {
+    "claim": "arxiv-1011.4891v1#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "13-16",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "arxiv-1011.4891v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "13-16",
+    "block": "thm-sec-005-02"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

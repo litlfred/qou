@@ -1,0 +1,131 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "yuasa-rims-kokyuroku-2163-05",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "2-2",
+    "block": "def-page-002-01"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#definition:2.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.2",
+    "pages": "3-3",
+    "block": "def-page-003-01"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "5-5",
+    "block": "lem-page-005-01"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#definition:2.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "5-5",
+    "block": "def-page-005-02"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#definition:2.5",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "5-5",
+    "block": "def-page-005-03"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "6-6",
+    "block": "prop-page-006-01"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "7-7",
+    "block": "thm-page-007-01"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "7-7",
+    "block": "thm-page-007-02"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#theorem:3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.5",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#definition:4.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "8-8",
+    "block": "def-page-008-02"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#definition:4.3",
+    "kind": "definition",
+    "status": "none",
+    "number": "4.3",
+    "pages": "9-9",
+    "block": "def-page-009-01"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#theorem:4.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.4",
+    "pages": "9-9",
+    "block": "thm-page-009-02"
+   },
+   {
+    "claim": "yuasa-rims-kokyuroku-2163-05#theorem:4.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.5",
+    "pages": "9-9",
+    "block": "thm-page-009-03"
+   }
+  ],
+  "tally": {
+   "none": 13
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Twist formulas for one-row colored $A_2$ webs and $sl_3$ tails of $(2,2m)$-torus links",
+  "reference": "yuasa-rims2163",
+  "authors": [
+   "Wataru Yuasa"
+  ]
+ }
+}

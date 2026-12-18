@@ -1,0 +1,77 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "roth-lemma",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "roth-lemma#def-sec-000-01",
+    "kind": "definition",
+    "status": "none",
+    "pages": "11-21",
+    "block": "def-sec-000-01"
+   },
+   {
+    "claim": "roth-lemma#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "11-21",
+    "block": "lem-sec-000-02"
+   },
+   {
+    "claim": "roth-lemma#lemma:4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4",
+    "pages": "11-21",
+    "block": "lem-sec-000-03"
+   },
+   {
+    "claim": "roth-lemma#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "11-21",
+    "block": "thm-sec-000-04"
+   },
+   {
+    "claim": "roth-lemma#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "1-11",
+    "block": "lem-sec-front-matter-01"
+   },
+   {
+    "claim": "roth-lemma#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "1-11",
+    "block": "lem-sec-front-matter-02"
+   },
+   {
+    "claim": "roth-lemma#lemma:3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3",
+    "pages": "1-11",
+    "block": "lem-sec-front-matter-03"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Roth's Lemma",
+  "reference": "rothlemma-chapter"
+ }
+}

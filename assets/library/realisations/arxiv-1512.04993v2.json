@@ -1,0 +1,35 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1512.04993v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1512.04993v2#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-7",
+    "block": "prop-sec-000-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Complexity, action, and black holes",
+  "reference": "arxiv-1512.04993v2",
+  "authors": [
+   "Adam R. Brown",
+   "Daniel A. Roberts",
+   "Leonard Susskind"
+  ],
+  "url": "https://arxiv.org/abs/1512.04993"
+ }
+}

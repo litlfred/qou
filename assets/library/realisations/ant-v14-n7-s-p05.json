@@ -1,0 +1,239 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "ant-v14-n7-s-p05",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "ant-v14-n7-s-p05#proposition:1.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-1",
+    "block": "prop-sec-000-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "1-4",
+    "block": "thm-sec-001-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#corollary:1.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.4",
+    "pages": "1-4",
+    "block": "cor-sec-001-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5",
+    "pages": "1-4",
+    "block": "thm-sec-001-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:2.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.11",
+    "pages": "4-13",
+    "block": "lem-sec-002-06"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:2.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.15",
+    "pages": "4-13",
+    "block": "lem-sec-002-07"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:3.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.6",
+    "pages": "13-21",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:3.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.13",
+    "pages": "13-21",
+    "block": "lem-sec-003-05"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#proposition:3.19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.19",
+    "pages": "13-21",
+    "block": "prop-sec-003-10"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:4.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.1",
+    "pages": "21-26",
+    "block": "lem-sec-004-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "21-26",
+    "block": "lem-sec-004-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:4.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5",
+    "pages": "21-26",
+    "block": "lem-sec-004-04"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "26-27",
+    "block": "thm-sec-005-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#example:6.5",
+    "kind": "example",
+    "status": "none",
+    "number": "6.5",
+    "pages": "27-31",
+    "block": "ex-sec-006-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:7.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.1",
+    "pages": "31-36",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:7.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.3",
+    "pages": "31-36",
+    "block": "lem-sec-007-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:7.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.4",
+    "pages": "31-36",
+    "block": "lem-sec-007-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#lemma:7.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.5",
+    "pages": "31-36",
+    "block": "lem-sec-007-04"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "36-50",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:8.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.2",
+    "pages": "36-50",
+    "block": "thm-sec-008-02"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:8.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.3",
+    "pages": "36-50",
+    "block": "thm-sec-008-03"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:8.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.4",
+    "pages": "36-50",
+    "block": "thm-sec-008-04"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:8.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.6",
+    "pages": "36-50",
+    "block": "thm-sec-008-05"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#theorem:8.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.3",
+    "pages": "36-50",
+    "block": "thm-sec-008-06"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#corollary:8.7",
+    "kind": "corollary",
+    "status": "none",
+    "number": "8.7",
+    "pages": "36-50",
+    "block": "cor-sec-008-07"
+   },
+   {
+    "claim": "ant-v14-n7-s-p05#corollary:8.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "8.8",
+    "pages": "36-50",
+    "block": "cor-sec-008-08"
+   }
+  ],
+  "tally": {
+   "none": 26
+  },
+  "notListed": {
+   "remark": 20
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Motivic Gauss-Bonnet formulas",
+  "reference": "levine-raksit2020",
+  "authors": [
+   "Marc Levine",
+   "Arpon Raksit"
+  ],
+  "issued": "2020",
+  "container": "Algebra & Number Theory",
+  "url": "https://doi.org/10.2140/ant.2020.14.1801"
+ }
+}

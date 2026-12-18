@@ -1,0 +1,199 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "s00526-018-1443-6",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "s00526-018-1443-6#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "2-3",
+    "block": "thm-sec-002-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "2-3",
+    "block": "thm-sec-002-02"
+   },
+   {
+    "claim": "s00526-018-1443-6#corollary:1.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.3",
+    "pages": "2-3",
+    "block": "cor-sec-002-03"
+   },
+   {
+    "claim": "s00526-018-1443-6#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-5",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "5-6",
+    "block": "thm-sec-006-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3",
+    "pages": "5-6",
+    "block": "cor-sec-006-02"
+   },
+   {
+    "claim": "s00526-018-1443-6#corollary:2.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.4",
+    "pages": "5-6",
+    "block": "cor-sec-006-03"
+   },
+   {
+    "claim": "s00526-018-1443-6#lemma:2.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.6",
+    "pages": "6-7",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "7-8",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "7-8",
+    "block": "thm-sec-008-02"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "8-10",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#corollary:4.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.2",
+    "pages": "8-10",
+    "block": "cor-sec-009-02"
+   },
+   {
+    "claim": "s00526-018-1443-6#lemma:5.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.2",
+    "pages": "10-16",
+    "block": "lem-sec-010-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "10-16",
+    "block": "thm-sec-010-02"
+   },
+   {
+    "claim": "s00526-018-1443-6#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "10-16",
+    "block": "lem-sec-010-03"
+   },
+   {
+    "claim": "s00526-018-1443-6#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "10-16",
+    "block": "lem-sec-010-04"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:6.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.1",
+    "pages": "16-20",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:6.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.2",
+    "pages": "16-20",
+    "block": "thm-sec-011-02"
+   },
+   {
+    "claim": "s00526-018-1443-6#lemma:7.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.1",
+    "pages": "20-27",
+    "block": "lem-sec-012-01"
+   },
+   {
+    "claim": "s00526-018-1443-6#lemma:7.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7.3",
+    "pages": "20-27",
+    "block": "lem-sec-012-02"
+   },
+   {
+    "claim": "s00526-018-1443-6#theorem:7.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.4",
+    "pages": "20-27",
+    "block": "thm-sec-012-03"
+   }
+  ],
+  "tally": {
+   "none": 21
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On the analyticity of critical points of the Möbius energy",
+  "reference": "blatt-vorderobermeier2019",
+  "authors": [
+   "Simon Blatt",
+   "Nicole Vorderobermeier"
+  ],
+  "issued": "2019",
+  "container": "Calculus of Variations and Partial Differential Equations",
+  "url": "https://doi.org/10.1007/s00526-018-1443-6"
+ }
+}

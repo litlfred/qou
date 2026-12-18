@@ -1,0 +1,148 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-9911033v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-9911033v1#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-4",
+    "block": "thm-sec-004-01"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-4",
+    "block": "thm-sec-004-02"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "1-4",
+    "block": "thm-sec-004-03"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#theorem:1.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.4",
+    "pages": "1-4",
+    "block": "thm-sec-004-04"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#lemma:2.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4",
+    "pages": "7-11",
+    "block": "lem-sec-006-01"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#lemma:2.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.5",
+    "pages": "7-11",
+    "block": "lem-sec-006-02"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#proposition:2.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "7-11",
+    "block": "prop-sec-006-03"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "12-14",
+    "block": "lem-sec-008-01"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "12-14",
+    "block": "lem-sec-008-02"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "12-14",
+    "block": "lem-sec-008-03"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#lemma:3.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.4",
+    "pages": "14-17",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "22-24",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#lemma:5.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.3",
+    "pages": "29-29",
+    "block": "lem-sec-015-01"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#lemma:5.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.4",
+    "pages": "29-34",
+    "block": "lem-sec-016-01"
+   },
+   {
+    "claim": "arxiv-math-9911033v1#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "29-34",
+    "block": "prop-sec-016-02"
+   }
+  ],
+  "tally": {
+   "none": 15
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "On the lower bound estimates of sections of the canonical bundles over a Riemann surface",
+  "reference": "lu-1999-canonical-bundles",
+  "authors": [
+   "Zhiqin Lu"
+  ],
+  "issued": "1999",
+  "container": "arXiv preprint",
+  "url": "https://arxiv.org/abs/math/9911033"
+ }
+}

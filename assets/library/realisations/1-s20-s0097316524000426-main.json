@@ -1,0 +1,66 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1-s20-s0097316524000426-main",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "1-s20-s0097316524000426-main#conjecture:1.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.1",
+    "pages": "1-3",
+    "block": "conj-sec-001-01"
+   },
+   {
+    "claim": "1-s20-s0097316524000426-main#conjecture:1.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1.2",
+    "pages": "1-3",
+    "block": "conj-sec-001-02"
+   },
+   {
+    "claim": "1-s20-s0097316524000426-main#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "1-3",
+    "block": "thm-sec-001-03"
+   },
+   {
+    "claim": "1-s20-s0097316524000426-main#lemma:2.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.1",
+    "pages": "3-9",
+    "block": "lem-sec-002-01"
+   },
+   {
+    "claim": "1-s20-s0097316524000426-main#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "3-9",
+    "block": "lem-sec-002-02"
+   }
+  ],
+  "tally": {
+   "none": 5
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Proof of a conjecture of Ballantine and Merca on truncated sums of 6-regular partitions",
+  "reference": "yao2024",
+  "authors": [
+   "Olivia X.M. Yao"
+  ],
+  "url": "https://doi.org/10.1016/j.jcta.2024.105903"
+ }
+}

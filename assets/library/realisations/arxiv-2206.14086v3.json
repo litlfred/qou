@@ -1,0 +1,59 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2206.14086v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2206.14086v3#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "5-5",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "arxiv-2206.14086v3#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "6-6",
+    "block": "thm-sec-009-01"
+   },
+   {
+    "claim": "arxiv-2206.14086v3#theorem:8.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.1",
+    "pages": "11-12",
+    "block": "thm-sec-018-01"
+   },
+   {
+    "claim": "arxiv-2206.14086v3#theorem:9.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.1",
+    "pages": "12-13",
+    "block": "thm-sec-020-01"
+   }
+  ],
+  "tally": {
+   "none": 4
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "KPZ limit theorems",
+  "reference": "baik2022kpz",
+  "authors": [
+   "Jinho Baik"
+  ],
+  "issued": "2022",
+  "url": "https://arxiv.org/abs/2206.14086"
+ }
+}

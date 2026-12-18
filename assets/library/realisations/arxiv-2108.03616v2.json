@@ -1,0 +1,58 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2108.03616v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2108.03616v2#proposition:10.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "10.1",
+    "pages": "37-44",
+    "block": "prop-sec-026-01"
+   },
+   {
+    "claim": "arxiv-2108.03616v2#conjecture:10.1.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "10.1.1",
+    "pages": "37-44",
+    "block": "conj-sec-026-02"
+   },
+   {
+    "claim": "arxiv-2108.03616v2#proposition:10.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "10.2",
+    "pages": "37-44",
+    "block": "prop-sec-026-03"
+   },
+   {
+    "claim": "arxiv-2108.03616v2#proposition:10.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "10.3",
+    "pages": "37-44",
+    "block": "prop-sec-026-04"
+   },
+   {
+    "claim": "arxiv-2108.03616v2#proposition:3.20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.20",
+    "pages": "44-44",
+    "block": "prop-sec-027-01"
+   }
+  ],
+  "tally": {
+   "none": 5
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ }
+}

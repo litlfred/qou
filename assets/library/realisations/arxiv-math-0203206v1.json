@@ -1,0 +1,37 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0203206v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0203206v1#proposition:2.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.18",
+    "pages": "12-12",
+    "block": "prop-sec-006-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 0,
+   "places": []
+  }
+ },
+ "source": {
+  "title": "Representations of algebraic quantum groups and reconstruction theorems for tensor categories",
+  "reference": "mueger-roberts-tuset2002",
+  "authors": [
+   "M. Mueger",
+   "J. E. Roberts",
+   "L. Tuset"
+  ],
+  "issued": "2002",
+  "url": "https://arxiv.org/abs/math/0203206"
+ }
+}
