@@ -12,9 +12,10 @@
   ],
   "label": "prop:photon-response-determines-q",
   "kind": "proposition",
-  "title": "The one-photon Markov-trace response determines $q$ under convention D",
+  "title": "The one-photon two-row Markov-trace response determines $q$ up to $[4]_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring"
   ],
   "cites": [
     "references/kassel2008"
@@ -22,9 +23,11 @@
   "tags": [
     "photon",
     "markov-trace",
-    "convention-d",
+    "two-row-markov-trace",
     "spectral-rigidity",
-    "isospectral"
+    "isospectral",
+    "vacuum-ring",
+    "ring-first"
   ],
   "leanRef": "qou:QOU.PhotonResponseDeterminesQ.photon_response_determines_q",
   "text": "photon-response-determines-q.md",

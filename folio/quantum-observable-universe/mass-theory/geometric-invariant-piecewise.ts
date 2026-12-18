@@ -5,7 +5,7 @@ export default remark({
   title: "Piecewise geometric invariant $\\mathrm{Geom}(K)$",
   interprets: "conj:topological-mass-formula",
   uses: [
-    "conj:nuclear-knot-classification",
+    "conj:nuclear-word-classification",
     "rem:em-coupling-chern-simons",
   ],
   tags: [

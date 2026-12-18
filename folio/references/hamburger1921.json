@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hamburger1921",
+  "type": "article-journal",
+  "title": "Über die Riemannsche Funktionalgleichung der ζ-Funktion (Erste Mitteilung)",
+  "author": [
+    {
+      "family": "Hamburger",
+      "given": "Hans"
+    }
+  ],
+  "container-title": "Mathematische Zeitschrift",
+  "volume": "10",
+  "issue": "3-4",
+  "page": "240-254",
+  "issued": {
+    "date-parts": [
+      [
+        1921
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01211612"
+}

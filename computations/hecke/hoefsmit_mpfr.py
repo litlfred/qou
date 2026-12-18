@@ -147,7 +147,8 @@ def _selftest(nmax: int = 6, dps: int = 40) -> int:
 
     mp.mp.dps = dps
     qs = sp.Symbol("q", positive=True, real=True)
-    q0 = mp.mpf("1.10997859555733471989976322048322502665620840878015")
+    from qou_substrate.constants import q_at  # noqa: E402  (proton pin; was the retired muon pin A)
+    q0 = q_at(dps)
     tol = mp.mpf(10) ** (-(dps - 6))
     checked = worst_shape = 0
     worst = mp.mpf(0)

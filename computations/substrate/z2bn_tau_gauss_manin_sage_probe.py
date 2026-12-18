@@ -85,7 +85,11 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
-Q0 = mp.mpf("1.1099785955573347199")   # substrate q₀ (proton-pinned), 50-dps witness
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+# typed as a 20-digit literal under a "proton-pinned" label (beans qou-1c4y, qou-9ugp).
+from q_parameter import q_at  # noqa: E402
+Q0 = q_at(mp.mp.dps)
 TOL = mp.mpf("1e-12")                  # derivation tolerance; near-miss > TOL is NOT a hit
 
 

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath (80 dps)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T18:46:11.780581+00:00",
-  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T21:39:45.118069+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "q0_proton_anchor_80dps_matches_Q_MP_and_95dps",
@@ -70,25 +70,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 186,
+  "durationMs": 208,
   "computation": "gap3b-t29-composite-decay-threshold",
   "scriptFile": "gap3b_t29_composite_decay_threshold_probe.py",
   "scriptHash": "cf4904f66e7c",
-  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "scriptCommitSha": "1cb41e788930f7697c6518df3352d26b67a8950d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

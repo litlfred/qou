@@ -1,6 +1,7 @@
 import QOU.EightfoldWay.FureyMinimalLeftIdeal
 import Mathlib.LinearAlgebra.Basis.Bilinear
 import QOU.StandardModel.ColourBridge
+import QOU.Core.OctonionSU3RankSix
 
 set_option maxHeartbeats 8000000
 
@@ -1106,6 +1107,189 @@ instance colourBridgeQ_octonion [Fact (i * i = -1)] : ColourBridgeQ K (colourSpa
     fin_cases j
     · exact ⟨⟨⟨_, chevE0_mem hi⟩, rfl⟩, ⟨⟨_, chevF0_mem hi⟩, rfl⟩⟩
     · exact ⟨⟨⟨_, chevE1_mem hi⟩, rfl⟩, ⟨⟨_, chevF1_mem hi⟩, rfl⟩⟩⟩⟩
+
+/-- **The colour span is all of `sl₃(K)`.** -/
+theorem colourSpan_eq_slEnd (hi : i * i = -1) : colourSpan i = slEnd K :=
+  le_antisymm colourSpan_le_slEnd (slEnd_le_of_chev _
+    (fun j => by fin_cases j; exacts [chevE0_mem hi, chevE1_mem hi])
+    (fun j => by fin_cases j; exacts [chevF0_mem hi, chevF1_mem hi]))
+
+/-- `sl₃(K)` has dimension `8`. -/
+theorem finrank_slEnd :
+    Module.finrank K (slEnd K).toSubmodule = 8 := by
+  have hsurj : Function.Surjective (LinearMap.trace K (Fin 3 → K)) := by
+    intro c
+    refine ⟨(c / 3) • LinearMap.id, ?_⟩
+    rw [map_smul, LinearMap.trace_id]
+    simp
+  have hker : (slEnd K).toSubmodule = LinearMap.ker (LinearMap.trace K (Fin 3 → K)) := by
+    ext f; rfl
+  have h := LinearMap.finrank_range_add_finrank_ker (LinearMap.trace K (Fin 3 → K))
+  rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_self,
+    Module.finrank_linearMap, Module.finrank_fin_fun] at h
+  norm_num at h
+  rw [hker]
+  exact Nat.add_left_cancel (h.trans (by norm_num : (9 : ℕ) = 1 + 8))
+
+theorem psi_sum {ι : Type*} (s : Finset ι) (f : ι → ↥(su3 stdIm)) :
+    psi i (∑ k ∈ s, f k) = ∑ k ∈ s, psi i (f k) :=
+  map_sum (AddMonoidHom.mk' (psi i) psi_add) f s
+
+/-- **The `K`-extension of the triplet action is faithful.** The images of a `ℚ`-basis of `su3 e₁`
+are `K`-linearly independent, so `K ⊗ su3 e₁ ≅ sl₃(K)`. -/
+theorem psi_basis_linearIndependent (hi : i * i = -1) {ι : Type*} [Fintype ι]
+    (b : Module.Basis ι ℚ ↥(su3 stdIm)) : LinearIndependent K (fun k => psi i (b k)) := by
+  set P := Submodule.span K (Set.range (fun k => psi i (b k))) with hP
+  have hrange : ∀ D, psi i D ∈ P := by
+    intro D
+    rw [← b.sum_repr D, psi_sum]
+    refine Submodule.sum_mem _ fun k _ => ?_
+    rw [psi_smul]
+    exact P.smul_mem _ (Submodule.subset_span ⟨k, rfl⟩)
+  let PL : LieSubalgebra K (Module.End K (Fin 3 → K)) :=
+    { P with
+      lie_mem' := by
+        intro x y hx hy
+        induction hx using Submodule.span_induction with
+        | mem x hx =>
+          induction hy using Submodule.span_induction with
+          | mem y hy =>
+            obtain ⟨k, rfl⟩ := hx; obtain ⟨l, rfl⟩ := hy
+            rw [← psi_bracket hi]; exact hrange _
+          | zero => simp
+          | add y z _ _ h1 h2 => rw [lie_add]; exact P.add_mem h1 h2
+          | smul c y _ h => rw [lie_smul]; exact P.smul_mem c h
+        | zero => simp
+        | add x z _ _ h1 h2 => rw [add_lie]; exact P.add_mem h1 h2
+        | smul c x _ h => rw [smul_lie]; exact P.smul_mem c h }
+  have hle : slEnd K ≤ PL := by
+    rw [← colourSpan_eq_slEnd hi, colourSpan, LieSubalgebra.lieSpan_le]
+    rintro _ ⟨D, rfl⟩; exact hrange D
+  have hge : P ≤ (slEnd K).toSubmodule := by
+    rw [hP, Submodule.span_le]
+    rintro _ ⟨k, rfl⟩; exact psi_mem_slEnd _
+  have hPeq : P = (slEnd K).toSubmodule := le_antisymm hge (fun x hx => hle hx)
+  have h8 : Module.finrank ℚ ↥(su3 stdIm) = 8 := by
+    have : stdIm = (Pi.single 1 1 : Fin 8 → ℚ) := by funext k; fin_cases k <;> simp [stdIm]
+    rw [this]; exact finrank_su3_e1
+  rw [linearIndependent_iff_card_eq_finrank_span, Set.finrank, ← hP, hPeq, finrank_slEnd,
+    ← Module.finrank_eq_card_basis b, h8]
+
+/-- **The matching with the tower triplet is unique up to a scalar.** An endomorphism of `K³`
+commuting with the whole colour action `psi i` is a scalar: the centraliser of the action is a Lie
+subalgebra containing `colourSpan i`, hence the Chevalley vectors, so Schur's lemma
+(`eq_smul_one_of_commute_chev`) applies. -/
+theorem eq_smul_one_of_commute_psi (hi : i * i = -1) (A : Module.End K (Fin 3 → K))
+    (h : ∀ D, A ∘ₗ psi i D = psi i D ∘ₗ A) : A = A (Pi.single 0 1) 0 • 1 := by
+  let S : LieSubalgebra K (Module.End K (Fin 3 → K)) :=
+    { carrier := {x | A ∘ₗ x = x ∘ₗ A}
+      add_mem' := fun {x y} hx hy => by
+        simp only [Set.mem_setOf_eq] at *
+        rw [LinearMap.comp_add, LinearMap.add_comp, hx, hy]
+      zero_mem' := by simp
+      smul_mem' := fun c x hx => by
+        simp only [Set.mem_setOf_eq] at *
+        rw [LinearMap.comp_smul, LinearMap.smul_comp, hx]
+      lie_mem' := fun {x y} hx hy => by
+        simp only [Set.mem_setOf_eq] at *
+        have hxy : A ∘ₗ (x ∘ₗ y) = (x ∘ₗ y) ∘ₗ A := by
+          rw [← LinearMap.comp_assoc, hx, LinearMap.comp_assoc, hy, LinearMap.comp_assoc]
+        have hyx : A ∘ₗ (y ∘ₗ x) = (y ∘ₗ x) ∘ₗ A := by
+          rw [← LinearMap.comp_assoc, hy, LinearMap.comp_assoc, hx, LinearMap.comp_assoc]
+        rw [Ring.lie_def, Module.End.mul_eq_comp, Module.End.mul_eq_comp, LinearMap.comp_sub,
+          LinearMap.sub_comp, hxy, hyx] }
+  have hle : colourSpan i ≤ S := by
+    rw [colourSpan, LieSubalgebra.lieSpan_le]
+    rintro _ ⟨D, rfl⟩
+    exact h D
+  refine eq_smul_one_of_commute_chev A (fun j => ?_) (fun j => ?_)
+  · exact hle (by fin_cases j; exacts [chevE0_mem hi, chevE1_mem hi])
+  · exact hle (by fin_cases j; exacts [chevF0_mem hi, chevF1_mem hi])
+
+/-- **The triplets for `i` and `-i` are inequivalent (3 versus 3̄).** A linear map intertwining the
+actions `psi i` and `psi (-i)` on the two Cartan derivations `octDer 7`, `octDer 10` is zero: their
+joint eigenvalues `(i,0), (-i,-i), (0,i)` and `(-i,0), (i,i), (0,-i)` never agree. -/
+theorem intertwine_conj_eq_zero (hi : i * i = -1) (A : Module.End K (Fin 3 → K))
+    (h7 : A ∘ₗ psi i ⟨octDer 7, octDer7_mem⟩ = psi (-i) ⟨octDer 7, octDer7_mem⟩ ∘ₗ A)
+    (h10 : A ∘ₗ psi i ⟨octDer 10, octDer10_mem⟩ = psi (-i) ⟨octDer 10, octDer10_mem⟩ ∘ₗ A) :
+    A = 0 := by
+  have hi' : -i * -i = -1 := by rw [neg_mul_neg]; exact hi
+  have hi0 : i ≠ 0 := by rintro rfl; simp at hi
+  have hneg : -i - i ≠ 0 := fun h => hi0 (by linear_combination -h / 2)
+  have hA := eq_kerEnd_self A
+  set k : Fin 3 → Fin 3 → K := fun a b => A (Pi.single b 1) a with hk
+  have key : ∀ l m : Fin 3 → Fin 3 → K, A ∘ₗ kerEnd l = kerEnd m ∘ₗ A →
+      ∀ a b, kerMul k l a b = kerMul m k a b := by
+    intro l m hlm a b
+    rw [hA, kerEnd_comp, kerEnd_comp] at hlm
+    exact congrFun (congrFun (kerEnd_injective hlm) a) b
+  have e7 := key _ _ (by have := h7; simp only [psi, tripK7 hi, tripK7 hi'] at this; exact this)
+  have e10 := key _ _ (by have := h10; simp only [psi, tripK10 hi, tripK10 hi'] at this; exact this)
+  have hz : ∀ a b, k a b = 0 := by
+    intro a b
+    have u := e7 a b
+    have v := e10 a b
+    simp [kerMul, dgK] at u v
+    have u' : k a b * (![i, -i, 0] b - ![-i, i, 0] a) = 0 := by rw [mul_sub, u]; ring
+    have v' : k a b * (![0, -i, i] b - ![0, i, -i] a) = 0 := by rw [mul_sub, v]; ring
+    fin_cases a <;> fin_cases b <;> simp [hi0, hneg] at u' v' ⊢ <;> first | exact u' | exact v'
+  rw [hA]; ext v c; simp [kerEnd_apply, hz]
+/-- Furey's level-2 Fock indices `4, 5, 6`: the up-quark triplet (charge `2/3`), arXiv:1611.09182 §6.8. -/
+def t2Idx : Fin 3 → Fin 8 := ![4, 5, 6]
+
+/-- **The `-i` level-1 triplet is the `+i` level-2 triplet.** Each level-1 Fock vector built
+with `-i` is `-i/2` times the level-2 Fock vector built with `i`. -/
+theorem fock_neg_tIdx (hi : i * i = -1) (b : Fin 3) :
+    (fock (-i) (tIdx b) : Fin 8 → K) = (-i / 2) • fock i (t2Idx b) := by
+  funext m
+  fin_cases b <;> fin_cases m <;> simp [fock, tIdx, t2Idx] <;> ring_nf <;> simp [sq, hi]
+
+/-- **`psi (-i)` is the colour action on Furey's up-quark triplet.** In the basis
+`fock i 4, fock i 5, fock i 6` of level 2, `su3 e₁` acts by the kernel `tripK (-i)`. With
+`intertwine_conj_eq_zero`, the level-1 (anti-down) and level-2 (up) triplets are inequivalent:
+3̄ versus 3. -/
+theorem extD_level2_expand (hi : i * i = -1) {D : Der𝕆} (hD : D ∈ su3 stdIm) (b : Fin 3) :
+    extD D.1 (fock i (t2Idx b) : Fin 8 → K) =
+      ∑ a, tripK (-i) D.1 a b • fock i (t2Idx a) := by
+  have hi' : -i * -i = -1 := by rw [neg_mul_neg]; exact hi
+  have hc : (-i / 2 : K) ≠ 0 := by
+    have : i ≠ 0 := by rintro rfl; simp at hi
+    simpa [neg_div, div_eq_zero_iff] using this
+  have h := extD_fock_expand (i := -i) hi' hD b
+  simp only [fock_neg_tIdx hi, map_smul, smul_comm (tripK (-i) D.1 _ b) (-i / 2 : K),
+    ← Finset.smul_sum] at h
+  exact smul_right_injective _ hc h
+/-- **The octonion colour algebra on the three-strand state space (`colour_three_strand`).**
+Bean `qou-z4wf`. `D ↦ lie3End (psi i D)`, the action of `su3 e₁` on `(K³)^{⊗3}` by
+`x ⊗ 1 ⊗ 1 + 1 ⊗ x ⊗ 1 + 1 ⊗ 1 ⊗ x`, is injective and bracket-preserving, and every image commutes
+with both strand crossings `Ř₁`, `Ř₂` of the tower at `q = 1`. At generic `q` the commuting
+operators are the iterated Jimbo coproducts (`jimbo_three_strand_commutes`), whose `q = 1` face this
+is (`qDelta2_classical`). -/
+theorem colour_three_strand (hi : i * i = -1) :
+    Function.Injective (fun D : ↥(su3 stdIm) => lie3End (psi i D)) ∧
+    (∀ D D' : ↥(su3 stdIm), lie3End (psi i ⟨bracketDer D.1 D'.1, bracketDer_mem_su3 D.2 D'.2⟩) =
+      ⁅lie3End (psi i D), lie3End (psi i D')⁆) ∧
+    ∀ D : ↥(su3 stdIm), rc1End 1 1 ∘ₗ lie3End (psi i D) = lie3End (psi i D) ∘ₗ rc1End 1 1 ∧
+      rc2End 1 1 ∘ₗ lie3End (psi i D) = lie3End (psi i D) ∘ₗ rc2End 1 1 := by
+  refine ⟨fun D D' h => psi_injective hi (lie3End_injective ?_ h), fun D D' => ?_,
+    fun D => lie3End_commutes_of_mem_slEnd (psi_mem_slEnd D)⟩
+  · intro r hr
+    exact (mul_eq_zero.mp hr).resolve_left three_ne_zero
+  · rw [psi_bracket hi, LieHom.map_lie]
+
+/-- **The rank-3 case of the restated colour conjecture.** On a pure colour strand `K³`
+(no fibre gauge operators), the octonion colour algebra acts on `(K³)^{⊗3}` by an injective
+Lie map commuting with both crossings `Ř₁`, `Ř₂` at `q = 1`. -/
+theorem colourCrossingGauge_rank_three (hi : i * i = -1) :
+    CrossingGaugeCompatible K (colourSpan i) (Fin 3 × Fin 3 × Fin 3 → K)
+      (rc1End 1 1) (rc2End 1 1) (Empty.elim : Empty → Module.End K _) := by
+  refine ⟨lie3End.comp (colourSpan i).incl, ?_, fun x => ?_⟩
+  · intro x y h
+    have h3 : ∀ r : K, (3 : K) * r = 0 → r = 0 :=
+      fun r hr => (mul_eq_zero.mp hr).resolve_left three_ne_zero
+    exact Subtype.ext (lie3End_injective h3 h)
+  · obtain ⟨h1, h2⟩ := lie3End_commutes_of_mem_slEnd (colourSpan_le_slEnd x.2)
+    exact ⟨h1, h2, fun e => e.elim⟩
 
 end Field
 

@@ -274,6 +274,8 @@ theorem selfTranspose_selfTranspose (h : μ.transpose = μ) (T : StandardYoungTa
   exact selfTranspose_involutive h T c.1.1 c.1.2
 
 section Closure
+
+variable {R : Type*} [Field R]
 open scoped Classical
 
 /-- `SYT(μ)` is a `Fintype` (the `encode` injection into a finite function space,
@@ -352,14 +354,14 @@ This is the concrete, sorry-free realization of `prop:symbolic-character-table`'
 
 /-- The **concrete σ₁ seminormal character** on `S^λ`: purely diagonal (the
     off-diagonal class is empty for `σ₁`), `|R_row|·q + |R_col|·(h − q)`. -/
-noncomputable def sigmaOneCharacter (μ : YoungDiagram) {R : Type*} [Field R] (q hh : R) : R :=
-  ((rowClass μ).card : R) * q + ((colClass μ).card : R) * (hh - q)
+noncomputable def sigmaOneCharacter (μ : YoungDiagram) {S : Type*} [CommRing S] (q hh : S) : S :=
+  ((rowClass μ).card : S) * q + ((colClass μ).card : S) * (hh - q)
 
 /-- **`2·χ_λ(σ₁) = 2·|R_row|·h`** — fully general over any `[Field R]`. The σ₁
     character is an integer multiple of `h`; `fullCharacter_two_mul` at `Soff = ∅`
     plus `card_rowClass_eq_colClass`. -/
 theorem two_mul_sigmaOneCharacter (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.card)
-    {R : Type*} [Field R] (q hh : R) (hq : q ≠ 0) :
+    (q hh : R) (hq : q ≠ 0) :
     (2 : R) * sigmaOneCharacter μ q hh = ((2 * (rowClass μ).card : ℕ) : R) * hh := by
   have key := SeminormalWeight.fullCharacter_two_mul (ι := StandardYoungTableau μ)
     q hh (rowClass μ) (colClass μ) ∅ (fun _ => (0 : ℤ)) id
@@ -377,7 +379,7 @@ theorem two_mul_sigmaOneCharacter (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.c
     the tabulated `c_λ ∈ {1, 3, 8, 10}` is the per-shape count `|R_row|` for each
     self-conjugate `μ`. -/
 theorem sigmaOneCharacter_eq_card_mul (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.card)
-    {R : Type*} [Field R] (q hh : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) :
+    (q hh : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) :
     sigmaOneCharacter μ q hh = ((rowClass μ).card : R) * hh := by
   have key := two_mul_sigmaOneCharacter h hn q hh hq
   have hcast : ((2 * (rowClass μ).card : ℕ) : R) = 2 * ((rowClass μ).card : R) := by
@@ -528,7 +530,7 @@ theorem two_mul_card_rowClass_eq_card (h : μ.transpose = μ) (hn : 2 ≤ μ.cel
     factorisation `2·χ = 2·|R_row|·h` with the count `2·|R_row| = #SYT(μ)`. Fully
     general over any `[Field R]`. -/
 theorem two_mul_sigmaOneCharacter_eq_card (h : μ.transpose = μ) (hn : 2 ≤ μ.cells.card)
-    {R : Type*} [Field R] (q hh : R) (hq : q ≠ 0) :
+    (q hh : R) (hq : q ≠ 0) :
     (2 : R) * sigmaOneCharacter μ q hh
       = ((Fintype.card (StandardYoungTableau μ) : ℕ) : R) * hh := by
   rw [two_mul_sigmaOneCharacter h hn q hh hq, two_mul_card_rowClass_eq_card h hn]
@@ -812,7 +814,7 @@ theorem tauGen_involutive (i : ℕ) (hi : 1 ≤ i) (hi2 : i + 1 ≤ μ.cells.car
     over any `[Field R]`. -/
 theorem fullCharacterGen_two_mul (h : μ.transpose = μ) (i : ℕ)
     (hi : 1 ≤ i) (hi2 : i + 1 ≤ μ.cells.card)
-    {R : Type*} [Field R] (q hh : R) (hq : q ≠ 0)
+    (q hh : R) (hq : q ≠ 0)
     (hnd : ∀ T ∈ offClassGen μ i, q ^ (2 * generatorRho T i) ≠ 1) :
     (2 : R) * (((rowClassGen μ i).card : R) * q + ((colClassGen μ i).card : R) * (hh - q)
         + ∑ T ∈ offClassGen μ i,

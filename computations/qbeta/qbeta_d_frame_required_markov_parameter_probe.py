@@ -41,6 +41,7 @@ Anchor: experimental (proton) pin, per the 2026-08-07 owner directive.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -57,8 +58,14 @@ from witness_base import WitnessBuilder  # noqa: E402
 mp.dps = 60
 
 # From qbeta-d-frame-admissible-base-correction-search.witness.json (2026-08-29).
-F_REQUIRED_TRM = mp.mpf("1.75923699054610623")
-F_REQUIRED_AUG = mp.mpf("0.88912581036021176")
+_ADMISSIBLE_BASE_W = json.loads(
+    (
+        Path(__file__).resolve().parent
+        / "qbeta-d-frame-admissible-base-correction-search.witness.json"
+    ).read_text(encoding="utf-8")
+)
+F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
+F_REQUIRED_AUG = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_augmentation"]))
 
 
 def main() -> int:

@@ -17,6 +17,9 @@
     "papers/speculative-open-problems/blocks/conj-q-geometric-langlands",
     "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity"
   ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-q-gl-fiber-functor-sketch"
+  ],
   "cites": [
     "references/frenkel2007"
   ],

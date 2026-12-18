@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-24T10:49:20.614850+00:00",
-  "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "computedAt": "2026-12-15T23:20:53.713489+00:00",
+  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
   "assertions": [
     {
       "name": "colored_lr_at_root_scope_a_excluded_as_valuemap_carrier",
@@ -14,25 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 17,
   "computation": "keystone-colored-lr-modulus-s013",
   "scriptFile": "keystone_colored_lr_modulus_s013.py",
-  "scriptHash": "3770c109cbd7",
-  "scriptCommitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "scriptHash": "889a22e68190",
+  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e114ae83ee1a611f"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -42,29 +44,29 @@
   },
   "description": "s013 Front-2: the COLORED Lawrence-Rozansky modulus vs the McKay value map. Colours the p3=5 fibre of the machine-validated Sigma(2,3,5) S-matrix (keystone_valuemap_genuine_smatrix_s013, cited) by a Wilson line alpha=1..4 and computes the fifth-root quantum dims [alpha]_k = sin(alpha k pi/5)/sin(k pi/5) at both flat connections EXACTLY. K1: alpha=1 recovers the unit anchor. K2: reflection alpha=4=1, alpha=3=2 collapses to <=2 independent moduli per flat -> colouring the p3=5 fibre does NOT escape the D=2 vacuum row. K3: |[alpha]_k| <= 1/sin(pi/5)=1.7013 while the target ratios (1,[4]_q0,[5]_q0,[5]_q0+1)~(1,4.11,5.22,6.22) grow past it -- the value map is a REAL-q0 growing object, not a root-level modulus. K4: mark 6 (electron split node) exceeds the fibre order 5, and the 3+3' two-block 2[3]_k~3.24 does not reproduce the target [5]_q0+1=6.22 ('[6]_zeta vs [5]_zeta+1' criterion). Verdict: colored-LR-at-Sigma(2,3,5)-root is scope-(a) EXCLUDED as the value-map carrier; refines (not contradicts) the ledger -- the genuine open object is the q0-continuation. No fit; nothing wired; Lean loc_matches gate stays open.",
   "data": {
-    "q0": 1.1099785827513808,
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
     "p3_fibre_order": 5,
     "target_dq_q0": {
-      "1": 1.0,
-      "4": 4.109682411207941,
-      "5": 5.220441275326898,
-      "6": 6.220441275326898
+      "1": "1.00000000000000000000000000000000000000000000000000000000000",
+      "4": "4.10968241120794116176056878909633024336432807858638301743490",
+      "5": "5.22044127532689824496043325299390145123244830222315067379323",
+      "6": "6.22044127532689824496043325299390145123244830222315067379323"
     },
     "target_bwS0": {
-      "1": 0.10921536083324614,
-      "4": 0.4488404474501203,
-      "5": 0.5701523775935988,
-      "6": 0.679367738426845
+      "1": "0.109215360833246129811983269450661984251369698339278180605882",
+      "4": "0.448840447450120292735895301859180483924585954809544627264461",
+      "5": "0.570152377593598798083594050386993095400826658494728097887201",
+      "6": "0.679367738426844927895577319837655079652196356834006278493083"
     },
     "target_ratios_over_mark1": [
-      1.0,
-      4.109682411207941,
-      5.220441275326898,
-      6.220441275326898
+      "1.00000000000000000000000000000000000000000000000000000000000",
+      "4.10968241120794116176056878909633024336432807858638301743490",
+      "5.22044127532689824496043325299390145123244830222315067379323",
+      "6.22044127532689824496043325299390145123244830222315067379323"
     ],
     "split_node_is_qint5_plus_1_not_qint6": {
-      "qint5_plus_1": 6.220441275326898,
-      "qint6": 6.388086592175452,
+      "qint5_plus_1": "6.22044127532689824496043325299390145123244830222315067379323",
+      "qint6": "6.38808659217545208486325517864992272061590325240822942051032",
       "distinct": true
     },
     "colored_qdim_flat1_exact": {
@@ -80,16 +82,16 @@
       "4": "-1"
     },
     "colored_qdim_flat1_float": {
-      "1": 1.0,
-      "2": 1.618033988749895,
-      "3": 1.618033988749895,
-      "4": 1.0
+      "1": "1.00000000000000000000000000000000000000000000000000000000000",
+      "2": "1.61803398874989484820458683436563811772030917980576286213545",
+      "3": "1.61803398874989484820458683436563811772030917980576286213545",
+      "4": "1.00000000000000000000000000000000000000000000000000000000000"
     },
     "colored_qdim_flat2_float": {
-      "1": 1.0,
-      "2": 0.6180339887498949,
-      "3": -0.6180339887498949,
-      "4": -1.0
+      "1": "1.00000000000000000000000000000000000000000000000000000000000",
+      "2": "0.618033988749894848204586834365638117720309179805762862135449",
+      "3": "-0.618033988749894848204586834365638117720309179805762862135449",
+      "4": "-1.00000000000000000000000000000000000000000000000000000000000"
     },
     "K1_alpha1_anchor_is_unit_both_flats": true,
     "K2_reflection_collapse_flat1": true,
@@ -97,15 +99,17 @@
     "K2_independent_moduli_flat1": 2,
     "K2_independent_moduli_flat2": 2,
     "K2_D2_collapse_confirmed": true,
-    "K3_root_qdim_bound_1_over_sin_pi5": 1.7013016167040798,
-    "K3_max_target_ratio": 6.220441275326898,
+    "K3_root_qdim_bound_1_over_sin_pi5": "1.70130161670407986436308099412602214448080280752963376367348",
+    "K3_max_target_ratio": "6.22044127532689824496043325299390145123244830222315067379323",
     "K3_target_exceeds_root_bound": true,
     "K4_mark6_exceeds_fibre_order": true,
-    "K4_two_block_2x_qdim3_flat1": 3.23606797749979,
-    "K4_two_block_2x_qdim3_flat2": -1.2360679774997898,
-    "K4_target_split_value": 6.220441275326898,
+    "K4_two_block_2x_qdim3_flat1": "3.23606797749978969640917366873127623544061835961152572427090",
+    "K4_two_block_2x_qdim3_flat2": "-1.23606797749978969640917366873127623544061835961152572427090",
+    "K4_target_split_value": "6.22044127532689824496043325299390145123244830222315067379323",
     "K4_two_block_reproduces_split": false,
     "verdict_colored_lr_carries_valuemap": false,
     "verdict_scope_a_excluded_at_root": true
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

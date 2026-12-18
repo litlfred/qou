@@ -4,53 +4,55 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "e69d8c6bd45e",
-          "ts": "c0ef67a99719",
+          "md": "897f7e6b13a7",
+          "ts": "19bd380d7d1e",
           "lean": "bde3a2c63c30"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "proof-narrative-lean-equivalence:slot14",
+          "id": "agent:independent-reviewer-mainreds-2026-12-18",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T01:23:50.020Z",
-        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
-        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+        "reviewed_at": "2026-12-18T16:18:42.864Z",
+        "reviewed_sha": "6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365",
+        "severity": "minor",
+        "evidence": "Read .md:1-26, -proof.md:1-7, .ts lean.ref = weinberg_rg_and_strange_meson_channel_package, QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean:143-176,270-298,495-512,605-640,720-750,905-951. Items 1, 3, 4 match: thirtyBeta1=40N+3N_H, sixBeta2=-44+8N+N_H, thirtyBeta2=5*sixBeta2, eighteenBetaEM=thirtyBeta1+3*sixBeta2 (:148-174) are the .md:3 definitions, and 123, -19, 218, 66 are proved; splitBundleMinDeg n a b = (n-1)+2a+b (:610), with 3 <= k_min and (k_min=3 iff (n,a,b)=(2,0,2)) under 2<=n, 2<=a+b; [2]_q dim_q W(0,2) = [3][4] = [2]+[4]+[6], [4]! = [2]!([3][4]), q-(1+G_q(0,hbar)) = q hbar^2, with dim_q the division-free Weyl formula (:499) and not the answer. MISMATCH in item 2 (Class C, Lean weaker than the .md): .md:12 asserts 6 alpha_EM^-1 = 16 alpha_U^-1 + 22t from the three evolution laws alone, and adds 3 alpha_EM^-1 = 8 alpha_U^-1 + 11t and alpha_EM^-1 s_W^2 = alpha_2^-1 only for the s_W^2 identities. The package (:929-937) takes all five hypotheses before every conclusion, so its first conjunct 6*invAEM = 16*invAU + 22*t carries two extra hypotheses (hem3, hsin). Over a general CommRing, hem3 does not follow from the three laws, since 2 need not cancel. The underlying georgi_quinn_weinberg_cleared_running (:276) has the right shape; the package flattens it. Minor and unproved: the .md:10 gloss 'over Q, b1 = 41/10, b2 = -19/6, b1-b2 = 109/15, b_EM = 11/3' is not in the package (trivial division, but stated). Narrative explains the eliminations: the linear combination for item 2, the summand-wise lower bounds forcing equality for item 3, the q q^-1 = 1 reductions for item 4. No Lean names cited. Compile: sibling .lean and the 21-module cone lean-direct rc=0; #print axioms package = [propext, Classical.choice, Quot.sound]; no sorry. No measured values in this package (the conditional strange-meson class is outside lean.ref). MINIMAL FIX (Lean only): restate the item-2 conjunct of the package as ∀ invAU invA1 invA2 invAEM sinSqW t, h1 → h2 → hem → (6*invAEM = 16*invAU + 22*t ∧ (3*invAEM = 8*invAU + 11*t → invAEM*sinSqW = invA2 → 24*invAEM*sinSqW = 9*invAEM - 109*t ∧ 24*invAEM*(1-sinSqW) = 15*invAEM + 109*t)), proved by ⟨hg.1, hg.2.2⟩ from georgi_quinn_weinberg_cleared_running. Optionally move the Q gloss to a remark or add it over a field."
       },
       {
         "field_hash": {
-          "md": "5812bb484cc2",
-          "ts": "c0ef67a99719",
+          "md": "897f7e6b13a7",
+          "ts": "19bd380d7d1e",
           "lean": "bde3a2c63c30"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "proof-narrative-lean-equivalence:slot14",
+          "id": "agent:independent-reviewer-mainreds-2026-12-18",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T01:31:34.440Z",
-        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
-        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+        "reviewed_at": "2026-12-18T16:19:06.102Z",
+        "reviewed_sha": "6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365",
+        "severity": "minor",
+        "evidence": "(Supersedes my previous entry. Same verdict, package line reference corrected to :920-928.) Read .md:1-26, -proof.md:1-7, .ts lean.ref = weinberg_rg_and_strange_meson_channel_package, QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean:143-176,270-298,495-512,605-640,720-750,905-951. Items 1, 3, 4 match: thirtyBeta1=40N+3N_H, sixBeta2=-44+8N+N_H, thirtyBeta2=5*sixBeta2, eighteenBetaEM=thirtyBeta1+3*sixBeta2 (:148-174) are the .md:3 definitions, and 123, -19, 218, 66 are proved; splitBundleMinDeg n a b = (n-1)+2a+b (:610), with 3 <= k_min and (k_min=3 iff (n,a,b)=(2,0,2)) under 2<=n, 2<=a+b; [2]_q dim_q W(0,2) = [3][4] = [2]+[4]+[6], [4]! = [2]!([3][4]), q-(1+G_q(0,hbar)) = q hbar^2, with dim_q the division-free Weyl formula (:499) and not the answer. MISMATCH in item 2 (Class C, Lean weaker than the .md): .md:12 asserts 6 alpha_EM^-1 = 16 alpha_U^-1 + 22t from the three evolution laws alone, and adds 3 alpha_EM^-1 = 8 alpha_U^-1 + 11t and alpha_EM^-1 s_W^2 = alpha_2^-1 only for the s_W^2 identities. The package item-2 conjunct (:920-928) takes all five hypotheses before every conclusion, so 6*invAEM = 16*invAU + 22*t carries two extra hypotheses (hem3, hsin). Over a general CommRing, hem3 does not follow from the three laws, since 2 need not cancel. The underlying georgi_quinn_weinberg_cleared_running (:276-285) has the right shape; the package flattens it. Minor and unproved: the .md:10 gloss 'over Q, b1 = 41/10, b2 = -19/6, b1-b2 = 109/15, b_EM = 11/3' is not in the package. Narrative explains the eliminations: the linear combination for item 2, the summand-wise lower bounds forcing equality for item 3, the q q^-1 = 1 reductions for item 4. No Lean names cited. Compile: sibling .lean and the 21-module cone lean-direct rc=0; #print axioms package = [propext, Classical.choice, Quot.sound]; no sorry. No measured values in this package. MINIMAL FIX (Lean only): restate the item-2 conjunct as ∀ invAU invA1 invA2 invAEM sinSqW t, h1 → h2 → hem → (6*invAEM = 16*invAU + 22*t ∧ (3*invAEM = 8*invAU + 11*t → invAEM*sinSqW = invA2 → 24*invAEM*sinSqW = 9*invAEM - 109*t ∧ 24*invAEM*(1-sinSqW) = 15*invAEM + 109*t)), proved by ⟨hg.1, hg.2.2⟩ from georgi_quinn_weinberg_cleared_running. Optionally move the Q gloss to a remark or add it over a field."
       },
       {
         "field_hash": {
-          "md": "5812bb484cc2",
-          "ts": "c0ef67a99719",
+          "md": "897f7e6b13a7",
+          "ts": "19bd380d7d1e",
           "lean": "bde3a2c63c30"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "proof-narrative-lean-equivalence:slot14",
+          "id": "agent:independent-reviewer-mainreds-2026-12-18",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T05:11:46.582Z",
-        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
-        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:weinberg-rg-and-strange-meson-channel / prf:weinberg-rg-and-strange-meson-channel and weinberg_rg_and_strange_meson_channel_package in QOU/StandardModel/WeinbergAngleRgAndStrangeMesonChannel.lean (0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+        "reviewed_at": "2026-12-18T16:24:56.609Z",
+        "reviewed_sha": "6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365",
+        "evidence": "Re-review after the Lean-only fix (uncommitted worktree diff, WeinbergAngleRgAndStrangeMesonChannel.lean:920-928,942-944). The item-2 conjunct of weinberg_rg_and_strange_meson_channel_package now reads h1 → h2 → hem → (6*invAEM = 16*invAU + 22*t ∧ (3*invAEM = 8*invAU + 11*t → invAEM*sinSqW = invA2 → 24*invAEM*sinSqW = 9*invAEM - 109*t ∧ 24*invAEM*(1-sinSqW) = 15*invAEM + 109*t)). That matches .md:12 exactly: the first identity uses the three evolution laws only, and the s_W^2 identities add the two extra hypotheses. Proved by ⟨hg.1, hg.2.2⟩ from georgi_quinn_weinberg_cleared_running (:276). Items 1, 3 and 4 are unchanged and match, as in my previous entry: the beta defs (:148-174) are the .md:3 polynomials; splitBundleMinDeg = (n-1)+2a+b; the Weyl qDimSl3U is division-free (:499); the q-integer, factorial and formal-glide identities hold over R with q in R^×. The narrative (-proof.md:1-7) explains the linear combination for item 2, the summand lower bounds forcing equality for item 3, and the q q^-1 = 1 reductions for item 4. It cites no Lean names. No measured values in the package. Non-blocking: the 'over Q, b1 = 41/10 ...' gloss at .md:10 is read as an interpretation of the cleared values, not a separate claim. Compile: module rc=0, sibling .lean rc=0; #print axioms package = [propext, Classical.choice, Quot.sound]; no sorry (the only 'sorry' match is the '0 sorry' docstring)."
       }
     ]
   },
-  "updated_at": "2026-12-09T05:11:46.582Z"
+  "updated_at": "2026-12-18T16:24:56.609Z"
 }

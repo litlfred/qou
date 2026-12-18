@@ -14,7 +14,7 @@ relation `obstrₙ = κ ∘ c₁` of `QOU.MathlibExt.CechChernClass` (T3-D1).
 
 * `TwoCocycle.map`, `CechH2.map`: change of coefficients along a morphism of
   presheaves of groups, on cocycles and on the colimit `Ȟ²`.
-* `chernCocycle`: the Čech Chern cochain `c₁(γ)` as a 2-cocycle.
+* `chernTwoCocycle`: the Čech Chern cochain `c₁(γ)` as a 2-cocycle.
 * `cechKummer_eq_map_chern`: in the colimit, the Kummer obstruction class of a
   `U(1)`-cocycle `γ` (the obstruction to an `n`-th root of `γ`) is the image of
   `[c₁(γ)]` under reduction `κ : ℤ → μₙ`. This is the class-level form of
@@ -52,8 +52,11 @@ open CechGerbe
 
 variable {X : Type} [TopologicalSpace X]
 
-/-- The Čech Chern cochain `c₁(γ)` (relative to a real lift `ξ`) as a 2-cocycle. -/
-noncomputable def chernCocycle {I : Type} {U : I → Opens X}
+/-- The Čech Chern cochain `c₁(γ)` (relative to a real lift `ξ`) as a 2-cocycle.
+The same cocycle as `chernCocycle` in `QOU.Transcendental.MathlibExt.CechChernClassH2`; named
+`chernTwoCocycle` here because the two declarations shared one fully-qualified name, so the two
+modules could not be imported together. -/
+noncomputable def chernTwoCocycle {I : Type} {U : I → Opens X}
     (γ : PresheafOfGroups.OneCocycle (contPresheaf X Circle) U)
     (ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U)
     (hξ : IsRealLift γ ξ) : TwoCocycle U (contPresheaf X (Multiplicative ℤ)) where
@@ -76,7 +79,7 @@ variable {Cov : Cover.{0} (⊤ : Opens X) → Prop} (𝒰 : Cover.{0} (⊤ : Ope
 root of `γ` is the reduction mod `n` of the Chern class of `γ`. -/
 theorem cechKummer_eq_map_chern :
     (kummerExtension n X).cechObstruction 𝒰 h𝒰 γ (localRoot n ξ) (localRoot_lift n γ ξ hξ) =
-      CechH2.map (kappaMap n) (cechClass 𝒰 h𝒰 (chernCocycle γ ξ hξ)) := by
+      CechH2.map (kappaMap n) (cechClass 𝒰 h𝒰 (chernTwoCocycle γ ξ hξ)) := by
   rw [CechH2.map_cechClass]
   unfold PresheafCentralExtension.cechObstruction
   congr 1
@@ -107,7 +110,7 @@ class KummerSurfaceData (X : Type) [TopologicalSpace X] (n : ℕ) [NeZero n]
 trivial iff `n ∣ χ`. For `γ` the transition cocycle of the tangent bundle, `χ`
 is the Euler characteristic (Poincaré–Hopf, assumed through `hχ`). -/
 theorem kummer_class_trivial_iff [D : KummerSurfaceData X n Cov] (χ : ℤ)
-    (hχ : D.deg (cechClass 𝒰 h𝒰 (chernCocycle γ ξ hξ)) = χ) :
+    (hχ : D.deg (cechClass 𝒰 h𝒰 (chernTwoCocycle γ ξ hξ)) = χ) :
     (kummerExtension n X).cechObstruction 𝒰 h𝒰 γ (localRoot n ξ) (localRoot_lift n γ ξ hξ) =
       cechClass 𝒰 h𝒰 TwoCocycle.one ↔ (n : ℤ) ∣ χ := by
   rw [cechKummer_eq_map_chern n 𝒰 h𝒰 γ ξ hξ, ← D.degN_eq_zero_iff 𝒰 h𝒰, D.degN_map, hχ,
@@ -118,7 +121,7 @@ theorem kummer_class_trivial_iff [D : KummerSurfaceData X n Cov] (χ : ℤ)
 iff `n ∣ χ`. -/
 theorem exists_nthRoot_on_refinement_iff [D : KummerSurfaceData X n Cov]
     (hdir : IsCoverDirected Cov) (χ : ℤ)
-    (hχ : D.deg (cechClass 𝒰 h𝒰 (chernCocycle γ ξ hξ)) = χ) :
+    (hχ : D.deg (cechClass 𝒰 h𝒰 (chernTwoCocycle γ ξ hξ)) = χ) :
     (∃ (𝒲 : Cover.{0} (⊤ : Opens X)) (_ : Cov 𝒲) (ρ : 𝒲.Refines 𝒰)
         (η : PresheafOfGroups.OneCocycle (contPresheaf X Circle) 𝒲.obj),
         ∀ (j j' : 𝒲.ι) ⦃T : Opens X⦄ (a : T ⟶ 𝒲.obj j) (b : T ⟶ 𝒲.obj j'),
@@ -131,7 +134,7 @@ theorem exists_nthRoot_on_refinement_iff [D : KummerSurfaceData X n Cov]
 /-- **Genus 4 (for example Bring's curve, `χ = 2 − 2·4 = −6`).** The Kummer class
 of the tangent cocycle is trivial iff `n ∣ 6`. -/
 theorem bring_kummer_trivial_iff [D : KummerSurfaceData X n Cov]
-    (hχ : D.deg (cechClass 𝒰 h𝒰 (chernCocycle γ ξ hξ)) = -6) :
+    (hχ : D.deg (cechClass 𝒰 h𝒰 (chernTwoCocycle γ ξ hξ)) = -6) :
     (kummerExtension n X).cechObstruction 𝒰 h𝒰 γ (localRoot n ξ) (localRoot_lift n γ ξ hξ) =
       cechClass 𝒰 h𝒰 TwoCocycle.one ↔ n ∣ 6 := by
   rw [kummer_class_trivial_iff n 𝒰 h𝒰 γ ξ hξ (-6) hχ, dvd_neg]

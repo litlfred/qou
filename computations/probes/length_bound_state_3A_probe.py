@@ -5,6 +5,7 @@ sys.path.insert(0, 'computations')
 from y_lambda_su_n import y_lambda_su_n
 from qou_substrate.constants import q_at
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps()
 q = q_at()
 def hook_dim(lam):
@@ -27,4 +28,4 @@ for A in (2, 3, 4):
               "F_first": [str(v)[:12] for v in vals[:4]], "sign_changes": sign,
               "all_positive": all(v > 0 for v in vals)}
     print(A, out[A])
-json.dump(out, open('docs/audits/length-dimensional/2026-12-12-bound-state-3A-output.json', 'w'), indent=1)
+json.dump(out, open('docs/audits/length-dimensional/2026-12-12-bound-state-3A-output.json', 'w'), indent=1, default=_mpf_strict_json_default)

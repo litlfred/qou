@@ -30,6 +30,7 @@ export default conjecture({
     "gap-a4",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"**Lean statement.** `reebLinkingCWF_real` says the class `ReebLinkingCWF ℝ` is inhabited, by the amplitude $\\ell(z) = z/\\sqrt{1+z^2}$. `not_nonempty_reebLinkingCWF_rat` says `ReebLinkingCWF ℚ` is empty, because at $z = 1$ it would need a rational square root of $2$. So the class is a normalisation equation whose solvability depends only on the base ring; the physical identification of $\\ell$ with the Reeb linking amplitude is not formalised (conjecture audit M2, 2026-11-28).\"" },
     {
       kind: "note",
       date: "2026-11-28",

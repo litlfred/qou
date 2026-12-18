@@ -11,6 +11,7 @@ export {
   proposition,
   corollary,
   conjecture,
+  identification,
   proof,
 } from "../../folio-assistant-sci/schemas/mathpaper-vocabulary";
 export {

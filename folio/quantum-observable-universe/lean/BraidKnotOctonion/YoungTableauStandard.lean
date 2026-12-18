@@ -684,7 +684,6 @@ theorem c8_superexp (k : ℕ) (hk : 3 ≤ k) [RSKIdentitiesContext] :
       ≤ (∑ p : Nat.Partition k,
             (dimSYT p : ℝ) ^ 2 * (fDimSkew (partitionShape p) mu21 : ℝ))
           / (Nat.factorial k : ℝ) := by
-  classical
   have hIkpos : 0 < involutionNumber k := involutionNumber_pos k
   -- (A) Σ f g = k!/3, from `3 · Σ = k!` cast to ℝ.
   have hA : ∑ p : Nat.Partition k,

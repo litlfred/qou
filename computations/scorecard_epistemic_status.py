@@ -16,6 +16,11 @@ This producer moves the label out of the renderer. Each row gets exactly one of
                  a fit by AGENTS.md "NO FITTING", even with no continuous parameter
     Conditional  derived given a named, unproved hypothesis (a section-3b-cond class,
                  a conjecture, or an inherited conditional input)
+    Identification  computed from the model, every hypothesis it names an identification
+                 block (ident:, a reading of proved algebra as a physical quantity), resting on
+                 no inventory item and depending only on Calibration, Derived or Identification
+                 rows; assigned here from a Conditional row, never written in ROWS (owner
+                 ruling 2026-12-15, card option "New kind, ident: labels")
     Unclassified no corpus artefact decides it yet; shown as a visible gap
 
 and a BASIS: a repository file plus a verbatim excerpt that must occur in it. The
@@ -41,7 +46,7 @@ sys.path.insert(0, str(HERE))
 import _path_bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 
-STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Unclassified")
+STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Identification", "Unclassified")
 
 # Two-axis vocabulary (owner card "Two axes", 2026-11-29; litlfred/folio-assistant-sci#253):
 # the label above is the DERIVATION axis (how the value was made). The AGREEMENT axis (how
@@ -109,7 +114,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
              "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
              "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
              "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
-    "m_mu_type_b": ("Conditional", TYPE_B_MUON_DISCHARGE_LEAN, "theorem type_b_muon_equipartition_discharge_package",
+    # 2026-12-17 owner card "A: Inherited -> Selected": Conditional -> Selected.
+    "m_mu_type_b": ("Selected", RULINGS, "Rows built on a selected row become Selected",
+                    "selected by inheritance (the boundary scale was the one hit of 22 and it rests on the fitted proton constant 12); "
                     "conditional (relabelled from Derived 2026-12-12, owner card): the Lean theorem takes as hypotheses the "
                     "boundary scale Lambda_Bor = 8G m_e with unit coefficient and the replacement 12 -> 12 - delta_k of the "
                     "fitted proton constant 12 (ruling 2026-11-18); neither is derived. Lambda_Bor=8G is the only hit of 22 "
@@ -181,16 +188,20 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                         "the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); "
                                         "ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell"),
     # 2026-12-06 (owner card "Share alone, no ladder"): one-cell edge share, PR 12425, issue 12424.
-    "binding_one_cell_edge_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Core/OneCellEdgeShareRule.lean",
-                                    "class OneCellEdgeShareRule",
-                                    "conditional on OneCellEdgeShareRule (bond share the Markov parameter for an edge in at most one tetrahedron, 1/2 otherwise; no instance) "
+    # 2026-12-17 audit of the Conditional rows: Conditional -> Selected. The rule class audit records that
+    # the switch point was chosen after the lone-edge result and not scanned; the gloss below said so already.
+    "binding_one_cell_edge_share": ("Selected", "docs/audits/2026-12-06-one-cell-edge-share-rule-class.md",
+                                    '"t_e <= 1" was chosen after the lone-edge result',
+                                    "selected: stated as conditional on OneCellEdgeShareRule (bond share the Markov parameter for an edge in at most one tetrahedron, 1/2 otherwise; no instance) "
                                     "and on the production port cap and spectral measure; READING, not derived: the jump from 1/2 to the Markov parameter at one cell has no trace-rule account "
                                     "(it is a pure q-effect, constant at q=1) and the switch point t_e<=1 was chosen after the lone-edge result; "
                                     "light nuclei A<=20 stay at 13.7 % mean error; 4He remains 23.7 % under-bound; shell term fixed per nucleus from the production witness; "
                                     "corpus Coulomb at its default cell; the Pauli ladder is NOT applied (it worsens this share: 5.84 / 4.07 %)"),
     # 2026-12-13 (owner card "Conditional row, tr E bulk", A of "A B C"): PR 14142, issue 14141.
-    "binding_turnback_bulk_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/TurnbackTraceShare.lean",
-                                    "class ClosedEdgeCarriesTurnback",
+    # 2026-12-17 owner card "A: Inherited -> Selected": Conditional -> Selected.
+    "binding_turnback_bulk_share": ("Selected", RULINGS,
+                                    "Rows built on a selected row become Selected",
+                    "selected by inheritance (the one-cell switch point of the one-cell edge-share row); "
                                     "conditional on ClosedEdgeCarriesTurnback (an edge in at most one tetrahedron carries sigma, share tr sigma = z_D; "
                                     "an edge in two or more carries the turnback E = q - sigma, share tr E = 1/[2]; no instance) and on the production port cap and spectral measure; "
                                     "the trace values are proved (tr E = 1/[2] under convention D, tr sigma + tr E = q, 1/[2] mirror-invariant); the element assignment is a READING; "
@@ -206,8 +217,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                       "(2H -45.2 %, PR 14128); the scored rows and the bulk 1/2 are unchanged and the jump from share 1 to the bulk 1/2 is underived; "
                                       "3He uses the min(Z,N) mirror labelling; corpus Coulomb at its default cell"),
     # 2026-12-06 (owner request): bulk edge share as an unknown-mechanism Markov power, this thread.
-    "binding_edge_share_unknown_mechanism": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Core/BulkShareUnknownMechanism.lean",
-                                    "class BulkShareIsMarkovPowerSqrtTwo",
+    # 2026-12-17 owner card "A: Inherited -> Selected": Conditional -> Selected.
+    "binding_edge_share_unknown_mechanism": ("Selected", RULINGS,
+                                    "Rows built on a selected row become Selected",
+                    "selected by inheritance (the one-cell switch point of the one-cell edge-share row); "
                                     "conditional on BulkShareIsMarkovPowerSqrtTwo (bulk share = Markov parameter to the constant power sqrt 2; no instance, NO mechanism); "
                                     "numerically the same row as binding_one_cell_edge_share (zD^sqrt2 = 1/2 to 0.032 %), so the change from it is arithmetic, not evidence; "
                                     "the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 "
@@ -296,10 +309,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # is expected false and not needed, since 2/(3pi) is derived from the tiling and
     # Gauss-Bonnet. What stays conditional is the additive form itself.
     "alpha_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
-                     "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + "
-                     "alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture "
-                     "(formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, "
-                     "the 1-loop factor by EmFermionLoopFourTopology"),
+                     "rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): "
+                     "1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; "
+                     "Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling "
+                     "and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or "
+                     "open: mu1 = 1/(8pi), the index 9 and the additive assembly"),
     "alpha_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
     # Owner tap 2026-12-04 ("Retire both to backups"): parameter-free and refuted as exact
@@ -311,7 +325,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                         "retired backup (owner, 2026-12-04): legacy Witten 2x2 baseline, refuted as exact at -3052 sigma"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
-                       "-2x the alpha^-1 error; one-loop truncation of Form C"),
+                       "-2x the alpha^-1 error; rival zero-defect statement of Form C"),
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
@@ -330,9 +344,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # 2026-12-03 owner (thread: "wire up to accuracy.md"): c = q0^2, two meridian steps of the
     # unknot inside the exceptional divisor (holonomy q per step is the corpus fact; the step
     # count two is the conjecture). Non-blind: a comparison had pointed at c ~ q0^2.07. Issue #11005.
-    "mirror_coulomb_cell_q0sq": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombCellFibreSteps.lean",
-                                 "class CellFibreSteps",
-                                 "conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); "
+    # 2026-12-17 audit: Conditional -> Selected. The block itself says the value is a choice and not blind.
+    "mirror_coulomb_cell_q0sq": ("Selected", "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+                                 "it is not blind",
+                                 "selected: stated as conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); "
                                  "step holonomy q proved, step count two assumed; c = q0^2 not blind"),
     # 2026-12-05 owner tap ("Wire as Conditional row", PR #11819): charge on the FCC sites, pair sum
     # with no self-term, spacing d = (3/2) lambda_pi and range lambda_pi/2. Spacing and placement are
@@ -407,9 +422,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "(this row = the 8G backup x 1.000206) and the sinh normaliser among four bar-parity-allowed ones "
                                      "(red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
                                      "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
-    "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-                                 "class StrongChargeSymmetryK3",
-                                 "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
+    # 2026-12-17 audit: Conditional -> Selected. The row subtracts a Coulomb split from the Weyl-sinh
+    # free-neutron value, which is the Selected row above (one selected ingredient, owner rule 2026-12-10).
+    "q_beta_tritium_15_strand": ("Selected", "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
+                                 "Selected, not Conditional",
+                                 "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
                                  "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
@@ -516,26 +533,29 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 # clear"). Each label must be a conj: block in the folio whose lean.ref names its class. A
 # Conditional row with no entry, or with fewer conjectures than hypotheses (NOT_YET), is shown on
 # the scorecard and dashboard as "no paper conjecture yet" for the missing part.
+# Owner card 2026-12-14 "Add both, list them on the rows": conj:bridge-a-factorizable-action on
+# every row computed through the Hecke/Markov tower (audit 2026-12-07-bridge-a-one-postulate.md §6,
+# Tier 1); conj:weak-amplitude-weight-trace on the neutron rows.
 CONJECTURES: dict[str, list[str]] = {
-    "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "binding_one_cell_edge_share": ["conj:one-cell-edge-share-rule", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "binding_turnback_bulk_share": ["conj:closed-edge-carries-turnback", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    # binding_one_cell_edge_share left this map on 2026-12-17 (Selected; it named conj:one-cell-edge-share-rule and the production conjectures)
+    # binding_turnback_bulk_share left this map on 2026-12-17 (Selected); it named: ["conj:closed-edge-carries-turnback", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_light_full_bond_share": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:strong-charge-symmetric"],
-    "binding_edge_share_unknown_mechanism": ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    # binding_edge_share_unknown_mechanism left this map on 2026-12-17 (Selected); it named: ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "rank_two_fermi_hop_qbeta": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:fcc-discrete-poisson-coulomb"],
     "sylvester_blob_qbeta_qalpha": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:watson-fcc-thomson-blob-coulomb"],
-    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
+    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
-    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "q_beta_free_neutron": ["conj:decay-energy-scale"],
-    "m_n": ["conj:decay-energy-scale"],
-    "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
-    "delta_m_np": ["conj:decay-energy-scale"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "q_beta_free_neutron": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
+    "m_n": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
+    "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
+    "delta_m_np": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
     "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
@@ -543,54 +563,54 @@ CONJECTURES: dict[str, list[str]] = {
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
     "m_mu": ["conj:muon-lepton-relation"],
-    "m_mu_type_b": ["conj:type-b-higgs-pole-split"],
-    "delta_m_np_strong_type_b": ["conj:type-b-higgs-pole-split"],
-    "m_n_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
-    "delta_m_np_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
-    "q_beta_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
+    # m_mu_type_b left this map on 2026-12-17 (Selected); it named: ["ident:type-b-higgs-pole-split"],
+    "delta_m_np_strong_type_b": ["ident:type-b-higgs-pole-split"],
+    "m_n_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
+    "delta_m_np_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
+    "q_beta_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
-    "tau_n_inner_sym3": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "tau_n_inner_sym3": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
-    "tau_n_inner_sharedg": ["conj:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
+    "tau_n_inner_sharedg": ["ident:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
-    "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "tau_n_outer": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
-    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
-    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding"],
+    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond", "conj:bridge-a-factorizable-action"],
+    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding", "conj:bridge-a-factorizable-action"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
-    "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
+    # mirror_coulomb_cell_q0sq left this map on 2026-12-17 (Selected); it named: ["conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
-    "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge"],
-    "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge"],
-    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge"],
-    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:pauli-ladder-fermi-spacing"],
+    "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:pauli-ladder-fermi-spacing", "conj:bridge-a-factorizable-action"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
-    "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
-    "v_weak": ["conj:electroweak-vev-fixed-point"],
+    # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named conj:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
+    "v_weak": ["ident:electroweak-vev-fixed-point"],
     "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
     "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
     "mu_p_mu_n": ["conj:shared-spin-isospin-element"],
     "g_a_shared_g": ["conj:shared-g-within-large-nc-band"],
-    "tau_n_bare": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "tau_n_bare": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                    "conj:neutron-lifetime-weak-bridge"],
-    "tau_n_coulomb": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "tau_n_coulomb": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                       "conj:neutron-lifetime-weak-bridge"],
     "beta_tm_rows": ["conj:beta-transfer-matrix-per-quark-scale"],
-    "ft_00_superallowed": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "ft_00_superallowed": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                            "conj:fcc-gamow-teller-halflife-selection"],
-    "t_half_3h_mirror": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "t_half_3h_mirror": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                          "conj:fcc-gamow-teller-halflife-selection"],
-    "t_half_137cs_1u": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "t_half_137cs_1u": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                         "conj:fcc-gamow-teller-halflife-selection"],
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
@@ -598,11 +618,7 @@ NOT_YET: dict[str, str] = {
     "binding_one_density_octahedral": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
     "binding_one_density_octahedral_tf_ladder": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
     "binding_one_density_octahedral_tf": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
-    # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
-    # open step is the reading below, not yet stated as its own conjecture.
-    "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
-    "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
-    "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    # The weak-amplitude reading is conj:weak-amplitude-weight-trace (owner card 2026-12-14).
     "rank_two_fermi_hop_qbeta": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)",
 }
 
@@ -648,8 +664,9 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."),
     "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
             "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-            "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration "
-            "with the paper conjecture `conj:strong-charge-symmetric` is in flight. Not wired on main, so no row rests on it yet."),
+            "Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`). Wired in "
+            "production: `strong_contact_budget_mev` places min(Z, N) protons (PR #12717), so every row on the "
+            "production strong part rests on it."),
     "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
             "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),
@@ -703,7 +720,9 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "D2": ("Neutron offset: [2]/2 per strand, [2]⁶, loop release", "PR #12778 (passes 6–7), pass 8 merged",
            "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."),
     "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
-           "Open (labelled comparison column)."),
+           "Retired on Q (owner card 2026-12-07): premise R forces exponent 0 "
+           "(`QOU/Nuclear/WeakAmplitudeWeightTrace.lean`, `premiseR_forces_exponent_zero`); "
+           "kept as a candidate rate factor (tau_n) only."),
     "D4": ("`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β", "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
            "Open (labelled comparison column)."),
     "D5": ("n above p: the u/d split of the nucleon word", "PR #10488, `computations/probes/np_ordering/`",
@@ -720,8 +739,8 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "`QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean`", "Open."),
 }
 # Production strong binding: every scored binding and rest-mass row passes through these. A10 (mirror
-# placement) is ruled to join them but is not wired on main, so it sits on no row here.
-_PROD = ["A1", "A2", "A3", "A4"]
+# placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717).
+_PROD = ["A1", "A2", "A3", "A4", "A10"]
 # Mass and binding rows (calibration pins included, so their status shows), in scorecard order, with
 # the inventory items each rests on beyond the conjectures in CONJECTURES.
 RESTS_ON: dict[str, list[str]] = {
@@ -791,7 +810,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "binding_turnback_bulk_share": [("binding_one_cell_edge_share", True, "same one-cell rule with the bulk 1/2 replaced by tr E = 1/[2]")],
     "binding_light_full_bond_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share 1 (the cap3Strand occupancy) on every A<=4 edge")],
     "binding_pauli_ladder_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy")],
-    "alpha_form_b": [("alpha_form_c", True, "one-loop truncation of Form C")],
+    "alpha_form_b": [("alpha_form_c", True, "rival zero-defect statement of Form C")],
     "rydberg_form_b": [("alpha_form_b", True, "uses the Form B alpha")],
     "rydberg_form_c": [("alpha_form_c", True, "uses the Form C alpha")],
     "be8_wkb_width": [("alpha_form_b", True, "uses the Form B fine-structure constant")],
@@ -852,14 +871,14 @@ def _unescape(s: str) -> str:
 
 
 def _conjecture_index() -> dict[str, dict[str, str]]:
-    """conj: label -> {md, lean_ref, title} for every conjecture block in the qou folio."""
+    """conj:/ident: label -> {md, lean_ref, title} for every conjecture or identification block."""
     import re
     out: dict[str, dict[str, str]] = {}
     for ts in sorted((REPO / "folio/quantum-observable-universe").rglob("*.ts")):
         txt = ts.read_text(encoding="utf-8")
-        if "conjecture(" not in txt:
+        if "conjecture(" not in txt and "identification(" not in txt:
             continue
-        lab = re.search(r'label:\s*"(conj:[^"]+)"', txt)
+        lab = re.search(r'label:\s*"((?:conj|ident):[^"]+)"', txt)
         if not lab:
             continue
         ref = re.search(r'ref:\s*"([^"]+)"', txt)
@@ -902,7 +921,7 @@ def main() -> int:
         for lab in CONJECTURES.get(rid, []):
             c = conj_index.get(lab)
             if c is None:
-                failures.append(f"{rid}: {lab} is not a conjecture block in the folio")
+                failures.append(f"{rid}: {lab} is not a conjecture or identification block in the folio")
             elif not c["lean_ref"]:
                 failures.append(f"{rid}: {lab} has no lean.ref (a Conditional row needs a Lean class)")
             else:
@@ -931,6 +950,21 @@ def main() -> int:
             if i not in INVENTORY:
                 failures.append(f"{rid}: unknown inventory item {i}")
         rows_out[rid]["rests_on"] = list(ids)
+    # Identification: a Conditional row whose every named hypothesis is an ident: block, with no
+    # missing conjecture, no inventory item, and only Calibration/Derived/Identification rows
+    # under it. Iterate to a fixed point so a chain of such rows is promoted together.
+    _settled = ("Calibration", "Derived", "Identification")
+    changed = True
+    while changed:
+        changed = False
+        for rid, r in rows_out.items():
+            labs = CONJECTURES.get(rid, [])
+            if (r["status"] == "Conditional" and labs and all(lab.startswith("ident:") for lab in labs)
+                    and "conjecture_missing" not in r and not r.get("rests_on")
+                    and all(rows_out.get(d["row"], {}).get("status") in _settled for d in r.get("depends_on", []))):
+                r["status"], r["derivation_status"] = "Identification", "identification"
+                r["derivation_status_iri"] = f"{SKOS_SCHEME}/identification"
+                changed = True
     for rid in NAMES:
         if rid not in rows_out:
             failures.append(f"NAMES names an unknown row {rid}")
@@ -942,7 +976,7 @@ def main() -> int:
     counts = {s: sum(1 for r in rows_out.values() if r["status"] == s) for s in STATUSES}
     wb = WitnessBuilder("scorecard-epistemic-status", engine="python (no arithmetic)", output_dir=HERE)
     wb.set_description(
-        "Per-row derivation status (Calibration / Derived / Selected / Conditional / Unclassified), "
+        "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / Unclassified), "
         "the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off "
         "each row's pull by the rule in data.vocabulary.agreement_rule. "
         "for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. "

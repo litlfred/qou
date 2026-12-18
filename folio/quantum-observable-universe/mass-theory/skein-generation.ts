@@ -30,7 +30,7 @@ export default proposition({
   ],
   label: "prop:skein-generation",
   lean: { ref: "qou:QOU.LiftingDescent.skein_generation",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "The skein module of the 3-sphere is free on the unknot",
   uses: [

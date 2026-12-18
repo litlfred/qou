@@ -5,7 +5,7 @@ import QOU.MassTheory.lepton_continuant_recurrence
 # QOU.ParticleInteractions.even_tower_continuant_harmonics — the boson tower is uniformly harmonic
 
 **Interpretive derivation** for the electroweak/boson even-winding tower
-([`conj:electroweak-higgs-torus-link-triplet`](../../../particle-interactions/electroweak-higgs-torus-link-triplet.md)),
+([`ident:electroweak-higgs-torus-link-triplet`](../../../particle-interactions/electroweak-higgs-torus-link-triplet.md)),
 the boson-side mirror of the fermion-side generation-exclusion result
 (the odd-prime windings `3,5,7`; landing separately in PR #4456).
 

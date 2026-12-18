@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prop-ym-two-strand-quantum-pressure-gap",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ym-two-strand-quantum-pressure-gap",
+  "kind": "proposition",
+  "title": "Commutative-ring derivation of the two-strand skein gradient and crossing-energy gap from bulk quantum pressure",
+  "uses": [
+    "papers/speculative-open-problems/blocks/sec-yang-mills-framing-intro",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap"
+  ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-ym-two-strand-quantum-pressure-gap"
+  ],
+  "tags": [
+    "yang-mills",
+    "quantum-pressure",
+    "crossing-energy",
+    "commring",
+    "rung-3a"
+  ],
+  "leanRef": "qou:QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.quantum_pressure_determines_skein_and_mass_gap",
+  "text": "ym-two-strand-quantum-pressure-gap.md",
+  "provenance": "authored"
+}

@@ -11,5 +11,3 @@ The four parts hold in order.
 
 4. **Conditional Fermi inverse-lifetime bridge.**
    Positivity of $p, q, \alpha_v, m_e, m_p, \hbar, f, r$, together with $V_{ud}(q)^2 > 0$ from Item 2 and $1 + 3g_A^{(0)}(q)^2 \ge 1 > 0$, makes both $4p^3 \hbar m_p^4 > 0$ and $\alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f\,r > 0$. The rate equation $\Gamma_n (4p^3 \hbar m_p^4) = \alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f\,r$ therefore forces $\Gamma_n > 0$, and multiplying by $\tau_n$ with $\tau_n \Gamma_n = 1$ forces $\tau_n > 0$ and eliminates $\Gamma_n$. $\square$
-
-All four items are checked together in Lean as `QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_full`.

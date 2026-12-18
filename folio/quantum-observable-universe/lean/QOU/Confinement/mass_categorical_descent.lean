@@ -157,8 +157,6 @@ theorem mass_categorical_descent_unconstrained_false :
 
 section OperatorChannels
 
-open scoped Classical
-
 /-- **Tranche 2 of the route-(b) formalization** (bean `qou-x3gr`):
     centrality becomes *semantic*.  Each channel now carries an
     **operator** in a ring `A` (corpus: the block Casimir in `H_n(q)`
@@ -207,12 +205,12 @@ theorem isCentral_pair_comm {c c' : ch.Channel} (h : IsCentral A c) :
     predicate-based channel structure, with `isCentral` specialised to
     centre membership (decidability supplied classically — in the
     finite Wedderburn case it is a finite check). -/
-noncomputable def toChannels : MassDescentChannels :=
+noncomputable def toChannels [centralDec : DecidablePred (IsCentral A)] : MassDescentChannels :=
   { Channel := ch.Channel
     chFin := ch.chFin
     contrib := ch.contrib
     isCentral := IsCentral A
-    centralDec := Classical.decPred _ }
+    centralDec := centralDec }
 
 /-- **The descent decomposition for operator channels**: with
     centrality derived from centre membership, the additive identity
@@ -220,7 +218,7 @@ noncomputable def toChannels : MassDescentChannels :=
     theorem through the bridge.  Sorry-free end to end: the only
     remaining open item is the corpus *instance*
     (`A = H_n(q)`, `op λ = z_λ`, `contrib λ = m_e·y_λ χ^λ Δ_λ`). -/
-theorem descent_decomposition_operators :
+theorem descent_decomposition_operators [DecidablePred (IsCentral A)] :
     MassDescentChannels.B_total (ch := toChannels A)
       = MassDescentChannels.B_desc (ch := toChannels A)
         + MassDescentChannels.B_trans (ch := toChannels A) :=

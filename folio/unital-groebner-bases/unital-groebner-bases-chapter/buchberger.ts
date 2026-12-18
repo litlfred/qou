@@ -3,12 +3,12 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:buchberger",
   title: "Theorem 8 (Buchberger)",
-  lean: { ref: "leitner2005:Leitner2005.DistPresentation.compositionDiamond_of_unit_lc", validation: "leanok" },
+  lean: { ref: "ugb:UGB.UnitalGroebner.Buchberger.buchberger_forward", validation: "leanok" },
   tags: ["groebner-basis", "buchberger", "s-polynomial"],
   meta: {
     paperNumber: "8",
     paperLocation: "§2, p. 8",
-    formalStatus: "related-different-statement",
+    formalStatus: "proved",
   },
   uses: [
     "def:admissible-system",
@@ -28,6 +28,11 @@ export default theorem({
       kind: "caveat",
       date: "2026-11-28",
       body: "*Superseded 2026-12-04 by the next note; kept as the record of the 2026-11-28 state.* **Formal status: no formal proof.** No Lean statement formalizes Theorem 8, so the block carries no `lean` link. The library declarations `UGB.UnitalGroebner.buchberger` and `UGB.BuchbergerPBW.buchberger_theorem`, removed on 2026-11-28 because no block linked them, stated confluence of reduction for a system that already satisfies `IsGrobnerShirshovBasis` (the S-polynomial condition); neither direction of the paper's equivalence was stated.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "**Statement narrowed to the direction that is proved** (owner standing rule 2026-12-11, applied under the owner's \"Fix all 14 (standing rule)\" card of 2026-12-18: keep the proved part). The block states the forward direction of the source's Theorem 8; the converse, which the source's proof argues, is [Conjecture](#conj:buchberger-converse), tracked by bean `qou-bk8c`, and the source's argument for it is kept verbatim in [Remark](#rem:buchberger-converse-source-argument). Lean (`UGB/UnitalGroebner/Buchberger.lean`, sorry-free, axioms propext/Classical.choice/Quot.sound): `buchberger_forward` proves, for a unital Gröbner basis over any commutative ring and any `A` free on a well-ordered monomial basis, that every S-polynomial of elements of $\\mathcal{G}$ has a division decomposition and that every such decomposition has remainder $0$; the key step is `remainder_eq_zero_of_isGroebnerBasis`. The former link `Leitner2005.DistPresentation.compositionDiamond_of_unit_lc` (Composition–Diamond lemma on the free algebra, both directions, with 'Gröbner basis' read as 'normal forms are a basis of the quotient') is a related statement, not this one.",
     },
     {
       kind: "caveat",

@@ -177,6 +177,78 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0967737107df",
+          "ts": "ba69cd1b61d0",
+          "lean": "cf104c099f95",
+          "lean_statement": "2bbb25b15ad3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:01.767Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Library `lean/QOU/Braiding/beta_stability.lean` is intentionally empty. The sibling *defines* `betaStabilityLine` as the claimed formula (`.lean:29-30`) and proves only the a_C=0 limit and neutron excess. The derivation from ∂L_bind/∂n=0 and the a_C, a_A q-integer assignments are not encoded. The formula is the textbook Weizsäcker-SEMF line; the md gives no derivation from L_bind. The md says ∂/∂n; the Lean header says ∂/∂p"
+      },
+      {
+        "field_hash": {
+          "md": "dbf06c284b78",
+          "ts": "ba69cd1b61d0",
+          "lean": "cf104c099f95",
+          "lean_statement": "2bbb25b15ad3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:13:15.381Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: scope-note heading renamed to 'of the liquid-drop coefficient identification'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Library `lean/QOU/Braiding/beta_stability.lean` is intentionally empty. The sibling *defines* `betaStabilityLine` as the claimed formula (`.lean:29-30`) and proves only the a_C=0 limit and neutron excess. The derivation from ∂L_bind/∂n=0 and the a_C, a_A q-integer assignments are not encoded. The formula is the textbook Weizsäcker-SEMF line; the md gives no derivation from L_bind. The md says ∂/∂n; the Lean header says ∂/∂p"
+      },
+      {
+        "field_hash": {
+          "md": "b032f2cb9c45",
+          "ts": "d16b0d83d790",
+          "lean": "cf104c099f95",
+          "lean_statement": "2bbb25b15ad3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:59.147Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class A/B: beta-stability.md:12 claims 'the beta-stable configuration is the unique minimiser of $E_A$ over $Z$' and :30 the fixed-point form, but lean.ref beta-stability.lean:29 is 'noncomputable def betaStabilityLine' (a definition, not a theorem); only the limits classical_limit_symmetric/neutron_excess are proved. No Lean that betaStabilityLine is the critical point/unique minimiser of E_A, nor that A=p(2+cA^{2/3}) has a unique positive root. Fix: add theorem that E_A is strictly convex with unique minimiser at betaStabilityLine (and fixed-point uniqueness), point lean.ref at it."
+      },
+      {
+        "field_hash": {
+          "md": "b032f2cb9c45",
+          "ts": "25e38ed62d92",
+          "lean": "9bcd712819d4",
+          "lean_statement": "7ebc54a1b6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.770Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "beta-stability.lean beta_stability_complete covers unique global minimizer Z*(A) of E_A(Z), unique positive fixed point A* = p(2 + (a_C/(2 a_A)) A*^(2/3)), and light/heavy limits matching statement and proof (0 sorry).",
+        "notes": "Bundled all claims in beta_stability_complete and repointed lean.ref."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1003,6 +1075,44 @@
         "severity": "minor",
         "evidence": "Full-context read of prop:beta-stability (lead sentence + italic statement + two displays). Verified the algebra: A* = p(2 + (a_C/2a_A) A*^{2/3}) is the exact inversion of p* = A/(2 + a_C A^{2/3}/(2a_A)), and the latter is the standard SEMF valley-of-stability formula. Two content notes reported separately: (i) the block uses p for the PROTON COUNT while the notation register reserves p for the brane point and assigns Z to the proton count - and the same statement writes L = Z frak-p (+) N frak-n correctly one line earlier, so the two conventions collide inside one sentence; (ii) the extremisation is stated as dL_bind/dn = 0 at fixed p, whereas its interpretation sibling minimises the full mass M at fixed A over p - these differ by the (m_p - m_n) term, which that sibling also drops.",
         "notes": "No trap of this category; the block is a lead sentence plus a bare proposition statement."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "b032f2cb9c45",
+          "ts": "d16b0d83d790",
+          "lean": "cf104c099f95",
+          "lean_statement": "2bbb25b15ad3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:30.391Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "lean.ref qou:QOU.Braiding.betaStabilityLine resolves to beta-stability.lean:29 'noncomputable def betaStabilityLine', a definition of the formula; no theorem in the cone states the proposition's minimality claim, so the formal side proves nothing about E_A."
+      },
+      {
+        "field_hash": {
+          "md": "b032f2cb9c45",
+          "ts": "25e38ed62d92",
+          "lean": "9bcd712819d4",
+          "lean_statement": "7ebc54a1b6d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.739Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "beta-stability.lean beta_stability_complete proves strict convexity / unique global minimization of bindingCostEA at betaStabilityLine via completing the square and proves IVT existence + strict-monotonicity uniqueness (∃! A_star > 0) of fixed point A* = p(2 + (a_C/(2 a_A)) A*^(2/3)) alongside classical limits (0 sorry).",
+        "notes": "Proved unique minimization and unique positive fixed point; repointed lean.ref from def betaStabilityLine to theorem beta_stability_complete."
       }
     ]
   }

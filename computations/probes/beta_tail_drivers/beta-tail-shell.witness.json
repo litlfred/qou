@@ -17,5 +17,7 @@
     "tail_rows_with_nonzero_shell_step": 16,
     "P8_confirmed": true,
     "P9_confirmed": false
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only"
 }

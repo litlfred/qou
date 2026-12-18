@@ -328,6 +328,53 @@
         "severity": "major",
         "evidence": "'The positive $e^-$ means the nucleus is a trefoil supplier, not a deficit-bearer.'",
         "notes": "Assertion-by-denial whose positive half contradicts the same item's opening sentence ('The nucleus absorbs the trefoil deficit'). PROPOSED: state which of absorb/supply is meant and drop the other; math-adjacent, so flagged not fixed."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "severity": "major",
+        "evidence": "Item 4: 'The nucleus absorbs the electron-word (σ₀σ₁σ₀) deficit. The positive e⁻ means the nucleus supplies the electron word rather than bearing a deficit in it.' The earlier finding stands after relabelling: assertion by denial, and 'absorbs the deficit' and 'supplies the word' still pull in opposite directions. PROPOSED: state one reading; flagged, not fixed (claim-bearing).",
+        "notes": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. Resolved: item 4 now states one reading, 'Li-6 therefore carries no deficit in the electron word σ₀σ₁σ₀, unlike the confined nucleons, whose e⁻ coefficients are negative'; the 'supplier, not a deficit-bearer' construction and the unsupported emission claim are gone. The 'unlike' clause is a factual comparison checked against the confined-nucleon NFs (e⁻ = −0.043, −0.044)."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -347,6 +394,51 @@
         "severity": "major",
         "evidence": "Full read + .ts. Recomputed the NF coefficient sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching the stated net EXACTLY; L_- is indeed the largest coefficient. He-4/Li-6 shell facts correct.",
         "notes": "No setup-then-reframe construction; no sentence whose second clause carries the paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-em-dash": [
@@ -366,6 +458,51 @@
         "severity": "minor",
         "evidence": "Full read + .ts. Recomputed the NF coefficient sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching the stated net EXACTLY; L_- is indeed the largest coefficient. He-4/Li-6 shell facts correct.",
         "notes": "Spaced em-dashes absent or used only for true parentheticals/ranges; density within norms."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-triples": [
@@ -385,6 +522,51 @@
         "severity": "minor",
         "evidence": "Four-item numbered 'Physical interpretation' list.",
         "notes": "Four substantive items, not a reflex triple."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient. Four numbered interpretation items, each distinct."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-closing-aphorism": [
@@ -404,6 +586,51 @@
         "severity": "major",
         "evidence": "Full read + .ts. Recomputed the NF coefficient sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching the stated net EXACTLY; L_- is indeed the largest coefficient. He-4/Li-6 shell facts correct.",
         "notes": "Final line is substantive (a result, a scope statement, or a cross-reference), not a quotable placed for cadence."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-meta-commentary": [
@@ -423,6 +650,51 @@
         "severity": "major",
         "evidence": "Full read + .ts. Recomputed the NF coefficient sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching the stated net EXACTLY; L_- is indeed the largest coefficient. He-4/Li-6 shell facts correct.",
         "notes": "No narration of the text's own emphasis; any 'note that' is standard mathematical prose."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-thesis-restatement": [
@@ -442,6 +714,51 @@
         "severity": "major",
         "evidence": "Full read + .ts. Recomputed the NF coefficient sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching the stated net EXACTLY; L_- is indeed the largest coefficient. He-4/Li-6 shell facts correct.",
         "notes": "No block-final sentence restating what the text already established."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-performed-warmth": [
@@ -461,6 +778,51 @@
         "severity": "minor",
         "evidence": "Full read + .ts. Recomputed the NF coefficient sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching the stated net EXACTLY; L_- is indeed the largest coefficient. He-4/Li-6 shell facts correct.",
         "notes": "No personal or institutional-warmth register; prose is impersonal throughout."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-superlative": [
@@ -480,6 +842,53 @@
         "severity": "minor",
         "evidence": "'Lithium-6 ... is the lightest nucleus beyond the doubly-magic helium-4 core'; 'The fifth nucleon still uses a Hopf link, riding the stability of the doubly-magic core'; and item 4's internal contradiction.",
         "notes": "THREE separate problems, none fixable inline. (1) A=5 nuclides DO exist (5He, 5Li, both particle-unbound), so 'the lightest nucleus beyond He-4' is false as written -- the true claim needs 'stable'. (2) The block's own extracted table builds A=5 as pppnn = 5Li, which is proton-unbound with a ~10^-22 s lifetime, so 'riding the stability' describes an unbound intermediate. (3) Item 4 says 'The nucleus absorbs the trefoil deficit' and two sentences later 'the nucleus is a trefoil supplier, not a deficit-bearer' -- absorbing and supplying are opposite. VERIFIED SOUND separately: the NF coefficients sum to exactly the stated net 2.754 and L_- is genuinely the largest."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "severity": "minor",
+        "evidence": "Unchanged by this PR: 'the lightest nucleus beyond the doubly-magic helium-4 core' (A=5 nuclides ⁵He, ⁵Li exist, particle-unbound; needs 'stable'), and 'riding the stability of the doubly-magic core' for an A=5 intermediate that is unbound. The 'Hopf link' label in the same sentences is now corrected to L±.",
+        "notes": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. Resolved: 'lightest bound nucleus beyond … helium-4 core; no A = 5 nucleus is bound', and the A = 5 intermediate is described as a construction step, not a bound nucleus."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ],
     "trap-nonspeakable": [
@@ -499,6 +908,51 @@
         "severity": "minor",
         "evidence": "Full read + .ts. Recomputed the NF coefficient sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching the stated net EXACTLY; L_- is indeed the largest coefficient. He-4/Li-6 shell facts correct.",
         "notes": "Sentences parse aloud; no noun-chain stall."
+      },
+      {
+        "field_hash": {
+          "md": "8418340ec4f1",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after the migration (Regime II now L± with unknot closure; trefoil deficit/supplier relabelled to the electron word). Recomputed the NF sum: 0.087+0.130+0.455+0.205+1.288+0.589 = 2.754, matching net; L₋ is the largest coefficient. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "bbb68d17a4d7",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit a51bac10f. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "184011ff52b3",
+          "ts": "87963234566e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977. The only edit since the last agent review (3facd4a91) renames the identity-word NF coefficient from gamma to the bold 1 in formulas, and writes [1] where prose names the coefficient. No sentence structure changed. Construction, NF, and four numbered interpretation items; item 4 gives one reading of the positive e- coefficient. No instance of this trap in the current text."
       }
     ]
   }

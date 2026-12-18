@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, and let $q, q^{-1} \in R$ satisfy $q \cdot q^{-1} = 1$, with deformation coordinate $s := \hbar_q = 1 - q^{-1}$ given by the [quantum Planck constant](#def:quantum-planck-constant) of the [aether parameter](#def:aether-parameter). On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let*
+*Over any [aether algebra](#def:aether-parameter) $R$ (with $q, q^{-1} \in R$ satisfying $q \cdot q^{-1} = 1$), let $s := \hbar_q = 1 - q^{-1}$ be the deformation coordinate given by the [quantum Planck constant](#def:quantum-planck-constant) of the [aether parameter](#def:aether-parameter). On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let*
 
 $$
   B_1(q) := \begin{pmatrix} -q & 1 \\ 0 & 1 \end{pmatrix}, \qquad
@@ -31,4 +31,4 @@ $$
    $$
    *and $V(q, q^{-1})^3 \neq I_2$, placing $V(q, q^{-1})$ strictly inside the unlocked elliptic $q$-spiroid bounded-rotation regime.*
 
-While clause (4) establishes algebraically that any sub-horizon step from $q = 1$ enters the open elliptic $q$-spiroid window $2 < q + q^{-1} < 3$, the specific numerical location $q_0$ inside $(1, \varphi^2)$ at the empirical comparison boundary is determined by the CAL-2 calibration anchor rather than by the formal-group identity alone.
+While clause (4) establishes algebraically that any sub-horizon step from $q = 1$ enters the open elliptic $q$-spiroid window $2 < q + q^{-1} < 3$, the specific numerical location $q_0$ inside $(1, \varphi^2)$ at the empirical comparison boundary is determined by the $\mathrm{Cal}_q$ calibration anchor rather than by the formal-group identity alone.

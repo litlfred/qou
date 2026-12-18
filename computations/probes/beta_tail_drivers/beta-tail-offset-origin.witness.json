@@ -16,5 +16,7 @@
     "P14_confirmed": false,
     "P15_confirmed": false,
     "P16_confirmed": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only"
 }

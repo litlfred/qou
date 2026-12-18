@@ -1,0 +1,46 @@
+1 {'mean_C_eff_bond_strands': ['1.0927601', '1.0631317', '1.0548961', '1.0492466'], 'spread_g_over_Ceff': '2.54235'}
+3 {'mean_C_eff_bond_strands': ['1.320627', '1.2926585', '1.2841045', '1.2778898'], 'spread_g_over_Ceff': '2.5621'}
+10 {'mean_C_eff_bond_strands': ['1.4641016', '1.436274', '1.4271845', '1.4206125'], 'spread_g_over_Ceff': '2.56913'}
+{
+ "label": "comparison only; scope (a); nothing wired",
+ "bands_A": [
+  28,
+  65,
+  120,
+  200
+ ],
+ "nodes": [
+  84,
+  195,
+  360,
+  600
+ ],
+ "w_in=1": {
+  "mean_C_eff_bond_strands": [
+   "1.0927601",
+   "1.0631317",
+   "1.0548961",
+   "1.0492466"
+  ],
+  "spread_g_over_Ceff": "2.54235"
+ },
+ "w_in=3": {
+  "mean_C_eff_bond_strands": [
+   "1.320627",
+   "1.2926585",
+   "1.2841045",
+   "1.2778898"
+  ],
+  "spread_g_over_Ceff": "2.5621"
+ },
+ "w_in=10": {
+  "mean_C_eff_bond_strands": [
+   "1.4641016",
+   "1.436274",
+   "1.4271845",
+   "1.4206125"
+  ],
+  "spread_g_over_Ceff": "2.56913"
+ },
+ "pass_bar_1.3": false
+}
