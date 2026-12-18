@@ -22,7 +22,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No circular reasoning or self-assuming definitions detected in 'sec:planck-info-unit'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
@@ -53,7 +53,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No citations are present in 'sec:planck-info-unit', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
@@ -84,7 +84,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "Key terms and symbols in 'sec:planck-info-unit' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
@@ -115,7 +115,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The algebraic and logical relations in 'sec:planck-info-unit' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
@@ -146,7 +146,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No false claims identified in 'sec:planck-info-unit': mathematical reasoning is consistent.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
@@ -177,7 +177,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'sec:planck-info-unit'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
@@ -238,7 +238,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The argument flow in 'sec:planck-info-unit' is logically sound, mapping onto the cited dependencies.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
@@ -299,7 +299,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The physical concepts described in 'sec:planck-info-unit' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
@@ -362,7 +362,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The derivation steps and formal definitions in 'sec:planck-info-unit' are reproducible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-info-unit.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-info-unit.ts:1"
       },
       {
         "result": "pass",
