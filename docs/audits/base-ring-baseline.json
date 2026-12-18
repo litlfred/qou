@@ -151,8 +151,7 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/ColourStructureConstantCommutator.lean": {
-   "field-class": 4,
-   "field-tactic": 9
+   "field-class": 3
   },
   "BraidKnotOctonion/ColourTwistMarkov.lean": {
    "field-class": 1,
