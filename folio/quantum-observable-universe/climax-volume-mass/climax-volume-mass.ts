@@ -22,6 +22,7 @@ export default chapter({
       label: "sec:mobius-energy",
       blocks: [
         "mobius-energy-intro",
+        "climax-volume-mass-chapter-thread",
         "mobius-energy",
         "mobius-energy-frobenius-kernel",
         "mobius-energy-frobenius-kernel-proof",
@@ -111,6 +112,7 @@ export default chapter({
       title: "Задачи: trefoil crossing energy and building-block $q$-momenta",
       label: "sec:climax-zadachi",
       blocks: [
+        "climax-zadachi-intro",
         "crossing-energy-trefoil",
         "q-momentum-building-block-values",
       ],
@@ -119,6 +121,7 @@ export default chapter({
       title: "Notes et remarques: crossing weights and the three energy terms",
       label: "sec:climax-complements",
       blocks: [
+        "climax-complements-intro",
         "non-self-intersection-interpretation",
         "crossing-energy-categorical-origin",
         "commutative-crossing-energy",

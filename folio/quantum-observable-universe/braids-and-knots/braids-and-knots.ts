@@ -24,6 +24,7 @@ export default chapter({
       renamedFrom: ["sec:path-integrals-intro"],
       blocks: [
         "braids-and-knots-intro",
+        "braids-and-knots-chapter-thread",
         "categorical-braiding-intro",
         "colour-singlet-flavour-generator",
         "colour-singlet-flavour-generator-proof",
@@ -331,6 +332,7 @@ export default chapter({
       title: "Задачи: the braid group action and the trefoil operator algebra",
       label: "sec:braids-zadachi",
       blocks: [
+        "braids-zadachi-intro",
         "braid-group-su2",
         "trefoil-operator-algebra",
       ],
@@ -340,6 +342,7 @@ export default chapter({
       title: "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra",
       label: "sec:braids-complements-hecke",
       blocks: [
+        "braids-complements-hecke-intro",
         "braid-relations-as-structure-laws",
         "why-b3",
         "categorical-boson-fermion",
@@ -374,6 +377,7 @@ export default chapter({
       title: "Compléments sur la trace de Markov: Complements on the Markov Trace",
       label: "sec:braids-complements-markov",
       blocks: [
+        "braids-complements-markov-intro",
         "affine-hecke-homology-prior-art",
         "burau-invariant-form-prior-art",
         "borromean-word-selection-remark",
@@ -404,6 +408,7 @@ export default chapter({
       title: "Compléments sur les groupes quantiques: Complements on Quantum Groups",
       label: "sec:braids-complements-quantum-groups",
       blocks: [
+        "braids-complements-quantum-groups-intro",
         "uqsl2-roots-of-unity-sources",
         "enveloping-algebra",
         "quantum-su2-classical-limit",

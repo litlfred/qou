@@ -34,6 +34,7 @@ export default chapter({
       label: "sec:five-step-arc",
       blocks: [
         "framing-arc-intro",
+        "models-of-qous-chapter-thread",
         "step-categorical",
         "step-algebraic",
         "step-geometric",
@@ -151,6 +152,7 @@ export default chapter({
       title: "Задачи: geometric, $p$-adic and finite-field realisations",
       label: "sec:models-qou-zadachi",
       blocks: [
+        "models-qou-zadachi-intro",
         "calabi-yau",
         "ale",
         "irreducible-connection",
@@ -165,6 +167,7 @@ export default chapter({
       title: "Notes et remarques: aether geometry and the spatial realisation",
       label: "sec:models-qou-complements",
       blocks: [
+        "models-qou-complements-intro",
         "gr-substrate-geometry",
         "symmetric-point-channel-collapse-remark",
         "symmetric-point-resolution-loss",

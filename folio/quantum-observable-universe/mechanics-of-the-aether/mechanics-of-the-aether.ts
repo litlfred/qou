@@ -9,7 +9,9 @@ import { chapter, section } from "../../schema/builders";
  * regrouped by topic. Labels are unchanged, so every uses[] edge is kept.
  * Sections so far: 1 quantum pressure, 2 q-Navier--Stokes and vortices,
  * 3 the Navier--Stokes obstruction, 4 the Reeb clock, 5 heat, entropy and
- * temperature, 6 computation and channels, 7 the classical limit.
+ * temperature, 6 computation and channels, 7 the classical limit, 8 gravity and
+ * horizons. Every chapter and section opens with a narrative intro (owner
+ * 2026-12-18, 21:11Z).
  */
 export default chapter({
   title: "Mechanics of the Aether",
@@ -19,6 +21,7 @@ export default chapter({
       title: "Quantum pressure",
       label: "sec:aether-quantum-pressure",
       blocks: [
+        "mechanics-of-the-aether-chapter-thread",
         "aether-pressure-intro",
         "quantum-volume",
         "quantum-pressure",
