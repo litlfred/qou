@@ -4,7 +4,6 @@ import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -40,8 +39,8 @@ theorem x_diag_rev {i k j l : Fin n} (hik : i < k) (h : j < l) :
       x R q n i j * x R q n k l - ((q : R) - ((q⁻¹ : Rˣ) : R)) • (x R q n i l * x R q n k j) := by
   rw [x_diag hik h]; abel
 
-section FieldPart
-variable {R : Type*} [Field R] {q : Rˣ}
+section CopFRT3
+variable {R : Type*} [CommRing R] {q : Rˣ}
 
 open TensorProduct in
 /-- Closing tactic for the coproduct FRT relations at `n = 3`. -/
@@ -51,8 +50,9 @@ macro "cop_tac" : tactic => `(tactic| (
   simp (disch := decide) only [x_row_rev, x_col_rev, x_anti_rev, x_diag_rev]
   simp only [← TensorProduct.smul_tmul', TensorProduct.tmul_smul, TensorProduct.tmul_sub,
     TensorProduct.sub_tmul, smul_sub, smul_smul, smul_add]
-  have hq0 : (q:R) ≠ 0 := q.ne_zero
-  match_scalars <;> (try simp only [Units.val_inv_eq_inv_val]) <;> first | ring1 | (field_simp; ring1) | field_simp))
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  match_scalars <;> first | ring1 | linear_combination (-1 : R) * hq |
+    linear_combination ((q : R) - ((q⁻¹ : Rˣ) : R)) * hq | grind))
 
 set_option maxHeartbeats 0
 
@@ -181,7 +181,7 @@ theorem cop_isFRT3 : IsFRT (R := R) (q := q) (cop R q 3) where
     fin_cases i <;> fin_cases k <;> fin_cases j <;> fin_cases l <;>
       first | (exfalso; revert h1 h2; decide) | exact cop_diag_0101 | exact cop_diag_0102 | exact cop_diag_0112 | exact cop_diag_0201 | exact cop_diag_0202 | exact cop_diag_0212 | exact cop_diag_1201 | exact cop_diag_1202 | exact cop_diag_1212
 
-end FieldPart
+end CopFRT3
 
 end QOU.AlgebraicSubstrate.OqMat
 #print axioms QOU.AlgebraicSubstrate.OqMat.cop_isFRT3
