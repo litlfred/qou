@@ -58,23 +58,23 @@ theorem five_term_rearrangedR {φ : R → A}
   have Ey1 := Ring.mul_inverse_cancel _ hy1
   have hux : IsUnit (1 - ri x) := by
     rw [show 1 - ri x = -((1 - x) * ri x) by linear_combination -Ex]
-    exact (hx1.mul hx0.ring_inverse).neg
+    exact (hx1.mul hx0.ringInverse).neg
   have huy : IsUnit (1 - ri y) := by
     rw [show 1 - ri y = -((1 - y) * ri y) by linear_combination -Ey]
-    exact (hy1.mul hy0.ring_inverse).neg
+    exact (hy1.mul hy0.ringInverse).neg
   have EX := Ring.mul_inverse_cancel _ hux
   have EY := Ring.mul_inverse_cancel _ huy
-  have ha0 : IsUnit ((1 - ri y) * ri (1 - ri x)) := huy.mul hux.ring_inverse
+  have ha0 : IsUnit ((1 - ri y) * ri (1 - ri x)) := huy.mul hux.ringInverse
   have ha1 : IsUnit (1 - (1 - ri y) * ri (1 - ri x)) := by
     rw [show 1 - (1 - ri y) * ri (1 - ri x) = (x - y) * ri x * ri y * ri (1 - ri x) by
       linear_combination -EX - (ri (1 - ri x) * ri y) * Ex + (ri (1 - ri x) * ri x) * Ey]
-    exact ((hxy.mul hx0.ring_inverse).mul hy0.ring_inverse).mul hux.ring_inverse
+    exact ((hxy.mul hx0.ringInverse).mul hy0.ringInverse).mul hux.ringInverse
   have ria : ri ((1 - ri y) * ri (1 - ri x)) = (1 - ri x) * ri (1 - ri y) :=
     ri_eq (by linear_combination ((1 - ri x) * ri (1 - ri x)) * EY + EX)
-  have hb0 : IsUnit ((1 - y) * ri (1 - x)) := hy1.mul hx1.ring_inverse
+  have hb0 : IsUnit ((1 - y) * ri (1 - x)) := hy1.mul hx1.ringInverse
   have hb1 : IsUnit (1 - (1 - y) * ri (1 - x)) := by
     rw [show 1 - (1 - y) * ri (1 - x) = -((x - y) * ri (1 - x)) by linear_combination -Ex1]
-    exact (hxy.mul hx1.ring_inverse).neg
+    exact (hxy.mul hx1.ringInverse).neg
   have rib : ri ((1 - y) * ri (1 - x)) = (1 - x) * ri (1 - y) :=
     ri_eq (by linear_combination ((1 - x) * ri (1 - x)) * Ey1 + Ex1)
   have e := h5 x y hx0 hx1 hy0 hy1 hxy
@@ -102,9 +102,9 @@ theorem two_termR {φ : R → A}
   have E1 := Ring.mul_inverse_cancel _ ht1
   have ht1' : IsUnit (t - 1) := by rw [show t - 1 = -(1 - t) by ring]; exact ht1.neg
   have V := Ring.mul_inverse_cancel _ ht1'
-  have hu := ht0.ring_inverse
-  have hv := ht1'.ring_inverse
-  have hw := ht1.ring_inverse
+  have hu := ht0.ringInverse
+  have hv := ht1'.ringInverse
+  have hw := ht1.ringInverse
   have h1t : IsUnit (1 - (1 - t)) := by rw [sub_sub_cancel]; exact ht0
   have hw1 : IsUnit (1 - ri (1 - t)) := by
     rw [show 1 - ri (1 - t) = -t * ri (1 - t) by linear_combination -E1]; exact ht0.neg.mul hw

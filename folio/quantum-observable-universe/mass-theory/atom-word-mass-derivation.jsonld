@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/conj-alpha-k-derivation-procedure",
     "papers/quantum-observable-universe/blocks/def-recursive-atom-atlas"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-atom-word-mass-derivation-sketch"
+  ],
   "tags": [
     "mass-derivation",
     "two-leg",
