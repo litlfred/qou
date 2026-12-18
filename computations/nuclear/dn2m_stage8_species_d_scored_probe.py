@@ -15,8 +15,16 @@ A copy of C1's producer (`c1_qalpha_b2b4gamma_energy_min_probe.py`, PR #13422). 
 unchanged. In section 6 the Strutinsky table de(M; g) is built with `deformed_oscillator_dn2.py`
 (stage 1' spectrum) in place of the single-j library. E_def, grid, scope, arms and scoring are C1's.
 
-STRICT CALIBRATION & ANTI-FIT PROTOCOL (`NO FITTING, EXCEPT CAL-1/2/3`, `selected = "none"`).
-AME2020 enters only at the comparison, after every prediction is fixed.
+ZERO-FREE-PARAMETER CALIBRATION PROTOCOL (`(Cal_e, Cal_q, Cal_pi)`, `selected = "none"`)
+----------------------------------------------------------------------------------------
+- Working precision: `95` decimal places (`QOU_OUTPUT_DPS = 85`), zero `float64` paths, zero
+  numerical quadratures, zero numerical root-finder tokens, `fitted_parameters = 0`,
+  `selected = "none"`.
+- Calibration inputs: `Cal_e` (`m_e`), `Cal_q` (proton-pinned `q_0` from `m_p / m_e`), and
+  `Cal_pi` (`m_{pi^+-}`) only. The Nilsson orbit-orbit coefficient uses the zero-fit `N43(b)+(d)`
+  raw Thomas formula `D_Thomas(q_0) = (q_0 - 1) / (4 * q_0^2)` (retiring the rounded literature
+  fit `11/500`). All AME2020 and NUBASE2020 measurements enter strictly at the post-prediction
+  comparison boundary.
 """
 from __future__ import annotations
 
@@ -49,6 +57,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from bcs_alpha_preformation_probe import (  # noqa: E402
@@ -200,6 +209,10 @@ def main() -> int:
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
     q_n_cott = cott["q_n_a1_MeV"]
+    # One neutron in the arm (owner card 2026-12-14, "Scored (C3) neutron everywhere"): the composite
+    # Q_beta uses the scored neutron, the same m_n^pred as the rest masses, so the whole arm rests on
+    # conj:decay-energy-scale (C3). The Cottingham Q_n is kept in the witness for comparison only.
+    q_n_arm = m_n_pred - m_p_pred - m_e
 
     # Zero-fit Hartree-TFSD (Roberts-Dirac-Schwinger) neutral-atomic electron binding from w8a6:
     e_hartree_mev = m_e_codata * (alpha_q ** 2)
@@ -239,6 +252,11 @@ def main() -> int:
     w_hinge = w_tet * eta_tv
     w_oct = b_pair * (rho_q1 ** 4)
     e_td_mev = (h_skein ** 2) * (m_pi ** 2) / (two * m_p_pred)
+    # Pairing scale, label only (owner card 2026-12-11, "A: relabel arm_4 row honestly"):
+    #   shape: theorem on one shell -- quasi-spin seniority, Delta = G*Omega/2 at every filling
+    #          (prop:quasi-spin-pairing-gap, Lean QOU.Nuclear.QuasiSpinSeniorityStaggering);
+    #   strength G: a labelled reading, NOT derived -- the gap used below, (3/2) w_tet(q0)/sqrt(A), is the empirical
+    #          1/sqrt(A) form with the model w_tet scale (docs/audits/2026-12-11-derived-pairing-gap.md).
     kramers_scale = (three * w_tet) / two
 
     delta_e3_mev = three * e_td_mev
@@ -380,15 +398,16 @@ def main() -> int:
                     needed_zn.add((zi, ni))
                     needed_zn.add((zi - 2, ni - 2))
 
-    # ── 3. Zero-Fit Microscopic Lipkin-Nogami Solver on Lean-Proved `(1, C_K(q_0), 11/500)` Nilsson Spectrum ──
+    # ── 3. Zero-Fit Microscopic Lipkin-Nogami Solver on Lean-Proved `(1, C_K(q_0), D_Thomas(q_0) = (q_0-1)/(4 q_0^2))` Nilsson Spectrum ──
     hw_bm_pref = (five / four) * ((hbar_c_mev_fm ** 2) / (m_p_pred * (r0_fcc_fm ** 2))) * ((three / two) ** (one / three))
     c_kenyon_unit = rho_q1 * ((q0 - one) / two)
-    # Main #15352: production arm_4 uses D_Thomas(q0) = (q0-1)/(4 q0^2); the base follows main.
+    # Zero-fit N43(b)+(d) raw-normalised Thomas orbit-orbit coefficient retiring N50 (11/500):
     d_nilsson_unit = (q0 - one) / (four * (q0 ** 2))
 
     # Precompute dimensionless spherical centroids & trace-zero Nilsson quadrupole splittings for all 98 Kramers doublets:
     unit_doublets_98: list[tuple[mp.mpf, mp.mpf, int, int]] = []
     subshell_bounds_30: list[tuple[int, int, int]] = []
+    subshell_centroids_30: list[tuple[int, int, mp.mpf]] = []
     cum_occ = 0
     rad_y20_pref = mp.sqrt(five / (four * mp.pi))
     for s_sub in CHAMBER_ORDERED_SUBSHELLS_30:
@@ -398,6 +417,7 @@ def main() -> int:
         e0_unit = half * twice_nilsson_centroid(one, c_kenyon_unit, d_nilsson_unit, s_sub)
         sh_floor = magic_floor(cum_occ)
         subshell_bounds_30.append((cum_occ, cum_occ + deg, om_k))
+        subshell_centroids_30.append((cum_occ, cum_occ + deg, e0_unit))
         for r_idx in range(om_k):
             if om_k <= 1:
                 q_split_unit = zero
@@ -408,13 +428,28 @@ def main() -> int:
             unit_doublets_98.append((e0_unit, q_split_unit, om_k, sh_floor))
         cum_occ += deg
 
+    # Verify 7/7 spherical magic closures [2, 8, 20, 28, 50, 82, 126] on (1, C_K(q_0), D_Thomas(q_0)):
+    seven_magic_closures = (2, 8, 20, 28, 50, 82, 126)
+    magic_7_gaps_unit: dict[str, str] = {}
+    magic_7_chamber_ok = all(
+        subshell_centroids_30[idx_s + 1][2] > subshell_centroids_30[idx_s][2]
+        for idx_s in range(len(subshell_centroids_30) - 1)
+    )
+    for m_mag in seven_magic_closures:
+        below_e = [e_u for _lo_u, hi_u, e_u in subshell_centroids_30 if hi_u <= m_mag]
+        above_e = [e_u for lo_u, _hi_u, e_u in subshell_centroids_30 if lo_u >= m_mag]
+        gap_u = min(above_e) - max(below_e)
+        magic_7_gaps_unit[str(m_mag)] = fmt(gap_u)
+        if gap_u <= zero:
+            magic_7_chamber_ok = False
+
     def subshell_fermi_info(m_val: int) -> tuple[int, int, int]:
         for lo_c, hi_c, om_c in subshell_bounds_30:
             if lo_c < m_val <= hi_c:
                 return lo_c, hi_c, om_c
         return 0, 2, 1
 
-    # Precompute Strutinsky-smoothed spherical Lipkin-Nogami table on the `(1, C_K(q_0), 11/500)`
+    # Precompute Strutinsky-smoothed spherical Lipkin-Nogami table on the `(1, C_K(q_0), D_Thomas(q_0) = (q_0-1)/(4 q_0^2))`
     # Mayer-Jensen spectrum (`10` deterministic Picard updates + `24` dyadic + `4` tangent steps,
     # `0` non-exact rootfinder tokens):
     a_ref_ln = mp.mpf(150)
@@ -567,7 +602,10 @@ def main() -> int:
             nu_hat = min(one, var_intra / om_sh)
 
         deff_ln = delta_cur + two * lam2_cur
-        q_ln_ratio = min(mp.mpf(23) / mp.mpf(20), deff_ln / deff_unif)
+        # N53 dropped (owner card 2026-12-15 01:23Z, "Drop the cap"): no 23/20 cap.
+        # Lipkin 1960 and Nogami 1964 have none, and the LN equations do not bound the
+        # ratio by 23/20 (the old cap bound at 54 of 94 fillings).
+        q_ln_ratio = deff_ln / deff_unif
         ln_unit_even_tbl[m_even] = {
             "q_ln": q_ln_ratio,
             "nu_hat": nu_hat,
@@ -989,12 +1027,12 @@ def main() -> int:
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
-        ("210Po", 84, 126, mp.mpf("11955712.32")),
-        ("212Po", 84, 128, mp.mpf("2.944e-7")),
-        ("214Po", 84, 130, mp.mpf("0.0001636")),
-        ("222Rn", 86, 136, mp.mpf("330177.6")),
-        ("226Ra", 88, 138, mp.mpf("50492160000.0")),
-        ("238U", 92, 146, mp.mpf("1.409993568e17")),
+        ("210Po", 84, 126, _nubase_t_half(210, 84)),
+        ("212Po", 84, 128, _nubase_t_half(212, 84)),
+        ("214Po", 84, 130, _nubase_t_half(214, 84)),
+        ("222Rn", 86, 136, _nubase_t_half(222, 86)),
+        ("226Ra", 88, 138, _nubase_t_half(226, 88)),
+        ("238U", 92, 146, _nubase_t_half(238, 92)),
     ]
 
     # (arm_name, use_ln_proj, use_shared_hf_relax, use_pauli_4n_block, coul_mode)
@@ -1027,22 +1065,25 @@ def main() -> int:
             pu = (three * w_tet) / mp.sqrt(am)
             dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
 
+            sh_sph = (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
             db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
             db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
+            # main's spherical variational floor (owner ruling 2026-12-15, betastar_min):
+            tot_def_sh = max(sh_sph, sh_d + db_def) if use_hf_relax else (sh_d + db_def)
             b_oct_v = octupole_binding_zn(zi, ni)
             pauli_blk = pauli_4n_core_and_seniority_blocking_mev(zi, ni, th2_sq) if use_pauli_blk else zero
 
-            parts_arm4[(zi, ni)] = (sh_d, db_def, pauli_blk, dpair, ec_val, th2_sq)
+            # Stage 8 / A1: c1bP removes main's whole spherical+deformed shell term tot_def_sh (db_def slot 0).
+            parts_arm4[(zi, ni)] = (tot_def_sh, zero, pauli_blk, dpair, ec_val, th2_sq)
             bmap[(zi, ni)] = (
                 am * a_vol_tfcg
                 - a_surf_tfcg * (am ** (two / three))
                 + e_sym_val
-                + sh_d
-                + db_def
+                + tot_def_sh
                 + b_oct_v
                 + dpair
                 - pauli_blk
@@ -1320,8 +1361,8 @@ def main() -> int:
     wb.add_data("d_sets", {k_: repr(v_) for k_, v_ in d_sets.items()})
     wb.add_data("diagnostics", {
         "convergence_keV_at_A_min_S_per_set": {k_: mp.nstr(v_, 6) for k_, v_ in trunc_kev.items()},
-        "ln_final_gap_residual_over_dbar_max_per_set": resid_sets,
-        "eigenvalue_bound_hw_max_per_set": bound_sets,
+        "ln_final_gap_residual_over_dbar_max_per_set": {k_: repr(v_) for k_, v_ in resid_sets.items()},
+        "eigenvalue_bound_hw_max_per_set": {k_: repr(v_) for k_, v_ in bound_sets.items()},
         "arm4_reference_vs_production_witness_resid": fmt(ref_resid),
         "deformed_and_boundary_counts": {arm: list(v_) for arm, v_ in bcounts.items()},
         "median_E_def_per_bin_MeV": edef_bands,

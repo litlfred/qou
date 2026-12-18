@@ -368,3 +368,17 @@ The first run was cut off before ²³⁸U, at 23:33Z on Dec 11. ²³⁸U was rer
 - **The closed-form part.** The prefactor V_C(0)/ħω = (3/2)(Z−1)αħc/(R_C·ħω(A)) is a ring expression in Z and A at fixed q₀. The slope S_N[⟨f⟩] is a property of the well, not of the oscillator: in a pure oscillator well its analogue vanishes.
 
 Nothing is wired.
+
+## Stage 8, part 1: c1bP rescored on main (D_Thomas) and wired as a Conditional row (2026-12-18)
+
+Amendment A1 (preregistration, before any scoring run): main merged #15352 and three earlier producer changes (N53 cap dropped, one scored neutron, the βstar_min spherical variational floor), so the stage-8 producer was rebuilt on main's producer, with c1bP removing main's whole shell term `max(sh_sph, sh_d + db_def)`. The arm_4 reference reproduces main's witness exactly (assertion passes).
+
+| arm | binding 2548 med | Q_α 1051 med | Q_α A<150 | Q_α A≥150 | Q_α 150–209 | cert (keV) |
+|---|---|---|---|---|---|---|
+| arm_4 (main, D_Thomas) | 0.5571 % | 17.93 % | 31.58 % | 15.53 % | 23.01 % | — |
+| c1bP, D = 11/500 | 0.5275 % | 20.07 % | 27.60 % | 19.13 % | 21.99 % | 0.88 |
+| c1bP, D_Thomas | 0.5275 % | 20.10 % | 29.30 % | 19.22 % | 22.11 % | 0.95 |
+
+Binding improves; Q_α rises 17.9 → 20.1 %, the same error scale (owner rule 2026-12-04). It improves below A = 150 and in 150–209, and loses at A ≥ 210. On Carl's "wire in compute if lean" (2026-12-18), c1bP-Thomas is wired as Conditional rows `binding_deformed_level_pairing` and `q_alpha_deformed_level_pairing` on `conj:deformed-level-pairing-shell` (Lean class `QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShell`, compiled, no sorry, axioms propext/Classical.choice/Quot.sound). Production is unchanged. The well arm (12 per-bin D sets) follows in part 2.
+
+Lean (`DeformedLevelPairingShell.lean`), in words: cutting an operator to |ΔN| ≤ k keeps it symmetric and leaves anything already in the band alone, and band widths add under products, so the cut removes only the |ΔN| = 4 tail; the ladder-referenced pairing correction vanishes on the ladder; the grid minimum is attained and never positive because the sphere is on the grid at zero liquid-drop cost; so the arm's binding is at least its spherical value (`binding_ge_spherical`), which is main's βstar_min floor restated for the deformed levels.

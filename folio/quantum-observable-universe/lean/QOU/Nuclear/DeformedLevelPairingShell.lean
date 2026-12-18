@@ -1,0 +1,245 @@
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import QOU.StandardModel.NilssonThomasChamberAndIsotropicTotality
+
+set_option autoImplicit false
+
+/-!
+# QOU.Nuclear.DeformedLevelPairingShell — shell and pairing on the ΔN ≤ 2 deformed levels
+
+Conjecture carrier for `conj:deformed-level-pairing-shell` (bean `qou-dn2m`, arm `c1bP`; Carl's
+"wire in compute if lean", 2026-12-18). Producer `computations/nuclear/deformed_oscillator_dn2.py`
+with the stage-4 and stage-8 probes; preregistrations
+`computations/nuclear/PREREGISTRATION_dn2m_stage{1,4,8}_*.md`.
+
+The arm replaces production's spherical shell and pairing terms by the same two terms evaluated
+on the levels of a deformed oscillator, minimised over a finite deformation grid:
+
+* the levels diagonalise `H = s·H_osc(f) − 2C l·s − D(l² − ⟨l²⟩_N)` with the hexadecapole part
+  `r² Y₄₀` kept only between oscillator shells with `|ΔN| ≤ 2`;
+* the shell energy is Strutinsky's, the pairing correction is Lipkin–Nogami's measured from a
+  uniform ladder (`δP = −(E_corr − E_corr^ladder)`), and an odd particle number takes the mean of
+  its two even neighbours;
+* the binding is the production core minus `ħω` times the shell-plus-pairing at the chosen grid
+  point minus the liquid-drop deformation energy there.
+
+What is proved here, over an ordered commutative ring and with no measured value:
+
+* **Band truncation** (`bandTrunc_*`, `isBand_mul`): truncating an operator to `|ΔN| ≤ k`
+  keeps it symmetric, is idempotent, does nothing to an operator already in that band, and the
+  product of operators of widths `a` and `b` has width `a + b`. So `r²` (width 2) is kept whole,
+  while a product such as `r² · r² Y₄₀`-type couplings reaches `|ΔN| = 4`: the truncation is a
+  statement about that tail, which is exactly what the stage-1 probe measured.
+* **Ladder reference** (`pairCorr_ladder`): the pairing correction vanishes on the uniform ladder.
+* **Grid minimum** (`edef_le`, `edef_nonpos`, `exists_minimiser`): the deformation energy is the
+  minimum over the grid, it is attained, and it is never positive because the spherical point is
+  in the grid with no liquid-drop cost.
+* **Binding** (`binding_split`, `binding_ge_spherical`): the arm's binding is the core minus the
+  spherical shell-plus-pairing minus the deformation energy; so deforming can only add binding.
+* **Species symmetry** (`shellPair_swap`): with one level scheme for both species the shell-plus-
+  pairing is symmetric under `Z ↔ N`.
+* **Thomas strength** (`thomas_strength_in_chamber`): with `4q²D = q − 1` and `q` in
+  `[11/10, 9/8]`, `D` lies in the magic-number window `(0.02014, 0.02556)`, by
+  `NilssonThomasChamberAndIsotropicTotality.thomas_l2_wide_farey_window`.
+
+The class `DeformedLevelPairingShell` (no instance) states what the arm assumes and nothing more.
+The levels, shell energies, pairing corrections, liquid-drop energies and `ħω` are parameters: an
+instance is a claim about them, not a choice of them. Their numerical evaluation (floating-point
+diagonalisation, certified to `< 1 keV` against `N_max = 25`) is a Reading in the producer.
+-/
+
+namespace QOU.Nuclear.DeformedLevelPairing
+
+open Finset
+
+/-! ## 1. Truncation to `|ΔN| ≤ k` -/
+
+section Band
+
+variable {ι R : Type*} [CommRing R]
+
+/-- `A` couples only states whose oscillator shells `N` differ by at most `k`. -/
+def IsBand (N : ι → ℤ) (k : ℤ) (A : ι → ι → R) : Prop :=
+  ∀ i j, k < |N i - N j| → A i j = 0
+
+/-- Keep the matrix elements of `A` between shells with `|ΔN| ≤ k`, drop the rest. -/
+def bandTrunc (N : ι → ℤ) (k : ℤ) (A : ι → ι → R) : ι → ι → R :=
+  fun i j => if |N i - N j| ≤ k then A i j else 0
+
+/-- Truncation keeps a symmetric operator symmetric (`|ΔN|` is symmetric). -/
+theorem bandTrunc_symm (N : ι → ℤ) (k : ℤ) (A : ι → ι → R) (hA : ∀ i j, A i j = A j i)
+    (i j : ι) : bandTrunc N k A i j = bandTrunc N k A j i := by
+  unfold bandTrunc
+  rw [abs_sub_comm (N i) (N j), hA i j]
+
+/-- The truncated operator lies in the band. -/
+theorem bandTrunc_isBand (N : ι → ℤ) (k : ℤ) (A : ι → ι → R) : IsBand N k (bandTrunc N k A) := by
+  intro i j h
+  unfold bandTrunc
+  rw [if_neg (not_le.mpr h)]
+
+/-- An operator already in the band is left unchanged. -/
+theorem bandTrunc_of_isBand (N : ι → ℤ) (k : ℤ) (A : ι → ι → R) (hA : IsBand N k A) :
+    bandTrunc N k A = A := by
+  funext i j
+  unfold bandTrunc
+  by_cases h : |N i - N j| ≤ k
+  · rw [if_pos h]
+  · rw [if_neg h, hA i j (not_le.mp h)]
+
+/-- Truncating twice is truncating once. -/
+theorem bandTrunc_idem (N : ι → ℤ) (k : ℤ) (A : ι → ι → R) :
+    bandTrunc N k (bandTrunc N k A) = bandTrunc N k A :=
+  bandTrunc_of_isBand N k _ (bandTrunc_isBand N k A)
+
+/-- Widths add under products: if `A` has width `a` and `B` width `b`, then `A·B` (on a finite
+basis) has width `a + b`. With `r²` of width 2, products of two width-2 pieces reach `|ΔN| = 4`. -/
+theorem isBand_mul [Fintype ι] (N : ι → ℤ) {a b : ℤ} (A B : ι → ι → R)
+    (hA : IsBand N a A) (hB : IsBand N b B) :
+    IsBand N (a + b) (fun i j => ∑ l, A i l * B l j) := by
+  intro i j h
+  refine Finset.sum_eq_zero (fun l _ => ?_)
+  by_cases hil : a < |N i - N l|
+  · rw [hA i l hil, zero_mul]
+  · by_cases hlj : b < |N l - N j|
+    · rw [hB l j hlj, mul_zero]
+    · exfalso
+      have h1 : |N i - N l| ≤ a := not_lt.mp hil
+      have h2 : |N l - N j| ≤ b := not_lt.mp hlj
+      have h3 : |N i - N j| ≤ |N i - N l| + |N l - N j| := abs_sub_le (N i) (N l) (N j)
+      linarith
+
+end Band
+
+/-! ## 2. Pairing measured from the uniform ladder -/
+
+section Pairing
+
+variable {L F : Type*} [CommRing F]
+
+/-- Lipkin–Nogami correction on a level scheme `lv`, measured from the uniform ladder `lad`. -/
+def pairCorr (eCorr : L → F) (lad lv : L) : F := -(eCorr lv - eCorr lad)
+
+/-- On the uniform ladder itself the correction is zero: the ladder is the smooth reference. -/
+theorem pairCorr_ladder (eCorr : L → F) (lad : L) : pairCorr eCorr lad lad = 0 := by
+  unfold pairCorr; ring
+
+end Pairing
+
+/-! ## 3. The arm: grid minimum and binding -/
+
+section Arm
+
+variable {F G : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+
+/-- Shell energy plus pairing correction of `Z` protons and `N` neutrons at grid point `g`, with
+proton levels `shZ, pZ` and neutron levels `shN, pN` (pairing indexed by particle number and
+`A = Z + N`). -/
+def shellPair (shZ shN : G → ℕ → F) (pZ pN : G → ℕ → ℕ → F) (g : G) (Z N : ℕ) : F :=
+  shZ g Z + pZ g Z (Z + N) + shN g N + pN g N (Z + N)
+
+/-- Energy of grid point `g` relative to the spherical point `s`: liquid-drop cost plus `ħω`
+times the change of shell-plus-pairing. -/
+def gridEnergy (eLD : G → F) (hw : F) (sp : G → F) (s g : G) : F := eLD g + hw * (sp g - sp s)
+
+/-- **Conjecture (no instance).** The binding of `(Z, N)` is the production core minus `ħω`
+times the shell-plus-pairing on the ΔN ≤ 2 deformed levels at the grid minimum, minus the
+liquid-drop deformation energy there; odd particle numbers take the mean of their even
+neighbours (cleared of the `1/2`). All energies are parameters. -/
+class DeformedLevelPairingShell (F G : Type*) [CommRing F] [LinearOrder F]
+    [IsStrictOrderedRing F] (grid : Finset G) (sph : G)
+    (shZ shN : G → ℕ → F) (pZ pN : G → ℕ → ℕ → F) (eLD : ℕ → ℕ → G → F) (hw : ℕ → F)
+    (coreBinding binding : ℕ → ℕ → F) : Prop where
+  sph_mem : sph ∈ grid
+  eLD_sph : ∀ Z N : ℕ, eLD Z N sph = 0
+  oddZ_mean : ∀ (g : G) (M A : ℕ), 2 * pZ g (2 * M + 1) A = pZ g (2 * M) A + pZ g (2 * M + 2) A
+  oddN_mean : ∀ (g : G) (M A : ℕ), 2 * pN g (2 * M + 1) A = pN g (2 * M) A + pN g (2 * M + 2) A
+  binding_eq : ∀ Z N : ℕ, binding Z N = coreBinding Z N
+    - hw (Z + N) * shellPair shZ shN pZ pN sph Z N
+    - grid.inf' ⟨sph, sph_mem⟩
+        (gridEnergy (eLD Z N) (hw (Z + N)) (fun g => shellPair shZ shN pZ pN g Z N) sph)
+
+variable {grid : Finset G} {sph : G} {shZ shN : G → ℕ → F} {pZ pN : G → ℕ → ℕ → F}
+  {eLD : ℕ → ℕ → G → F} {hw : ℕ → F} {coreBinding binding : ℕ → ℕ → F}
+
+/-- The deformation energy of `(Z, N)`: the grid minimum of `gridEnergy`. -/
+def eDef [h : DeformedLevelPairingShell F G grid sph shZ shN pZ pN eLD hw coreBinding binding]
+    (Z N : ℕ) : F :=
+  grid.inf' ⟨sph, h.sph_mem⟩
+    (gridEnergy (eLD Z N) (hw (Z + N)) (fun g => shellPair shZ shN pZ pN g Z N) sph)
+
+/-- The deformation energy is at most the energy of every grid point. -/
+theorem edef_le [h : DeformedLevelPairingShell F G grid sph shZ shN pZ pN eLD hw coreBinding binding]
+    (Z N : ℕ) {g : G} (hg : g ∈ grid) :
+    eDef (h := h) Z N ≤
+      gridEnergy (eLD Z N) (hw (Z + N)) (fun g => shellPair shZ shN pZ pN g Z N) sph g :=
+  Finset.inf'_le _ hg
+
+/-- The deformation energy is never positive: the spherical point costs nothing. -/
+theorem edef_nonpos [h : DeformedLevelPairingShell F G grid sph shZ shN pZ pN eLD hw coreBinding binding]
+    (Z N : ℕ) : eDef (h := h) Z N ≤ 0 := by
+  have h0 := edef_le (h := h) Z N h.sph_mem
+  unfold gridEnergy at h0
+  rw [h.eLD_sph Z N, sub_self, mul_zero, add_zero] at h0
+  exact h0
+
+/-- The minimum is attained at some grid point (the producer's `best_i`). -/
+theorem exists_minimiser
+    [h : DeformedLevelPairingShell F G grid sph shZ shN pZ pN eLD hw coreBinding binding]
+    (Z N : ℕ) : ∃ g ∈ grid, eDef (h := h) Z N =
+      gridEnergy (eLD Z N) (hw (Z + N)) (fun g => shellPair shZ shN pZ pN g Z N) sph g :=
+  Finset.exists_mem_eq_inf' ⟨sph, h.sph_mem⟩ _
+
+/-- The binding is the core minus the spherical shell-plus-pairing minus the deformation energy. -/
+theorem binding_split
+    [h : DeformedLevelPairingShell F G grid sph shZ shN pZ pN eLD hw coreBinding binding]
+    (Z N : ℕ) : binding Z N = coreBinding Z N
+      - hw (Z + N) * shellPair shZ shN pZ pN sph Z N - eDef (h := h) Z N :=
+  h.binding_eq Z N
+
+/-- Deforming can only add binding: the arm binds at least as much as its spherical evaluation. -/
+theorem binding_ge_spherical
+    [h : DeformedLevelPairingShell F G grid sph shZ shN pZ pN eLD hw coreBinding binding]
+    (Z N : ℕ) : coreBinding Z N - hw (Z + N) * shellPair shZ shN pZ pN sph Z N ≤ binding Z N := by
+  rw [binding_split (h := h)]
+  have := edef_nonpos (h := h) Z N
+  linarith
+
+end Arm
+
+/-- With one level scheme for both species, shell-plus-pairing is symmetric under `Z ↔ N`. -/
+theorem shellPair_swap {F G : Type*} [CommRing F] (sh : G → ℕ → F) (p : G → ℕ → ℕ → F)
+    (g : G) (Z N : ℕ) : shellPair sh sh p p g Z N = shellPair sh sh p p g N Z := by
+  unfold shellPair
+  rw [Nat.add_comm N Z]
+  ring
+
+/-- The Thomas strength `4q²D = q − 1` used by the arm on main (#15352) lies in the magic-number
+window `0.02014 < D < 0.02556` for `q ∈ [11/10, 9/8]`. -/
+theorem thomas_strength_in_chamber {F : Type*} [CommRing F] [LinearOrder F]
+    [IsStrictOrderedRing F] {q D : F} (hq_lo : 11 ≤ 10 * q) (hq_hi : 8 * q ≤ 9)
+    (hD : 4 * q ^ 2 * D = q - 1) : 2014 < 100000 * D ∧ 100000 * D < 2556 :=
+  QOU.StandardModel.NilssonThomasChamberAndIsotropicTotality.thomas_l2_wide_farey_window
+    hq_lo hq_hi hD
+
+/-! ## 4. Non-vacuity
+
+A constructive model over `ℤ` (a `def`, not an instance): one grid point, zero levels, zero
+liquid drop, and the binding equal to the core. It shows the class is consistent. -/
+
+/-- The one-point model satisfies the class. -/
+theorem trivialModel :
+    DeformedLevelPairingShell ℤ Unit {()} () (fun _ _ => 0) (fun _ _ => 0) (fun _ _ _ => 0)
+      (fun _ _ _ => 0) (fun _ _ _ => 0) (fun _ => 1) (fun _ _ => 0) (fun _ _ => 0) where
+  sph_mem := Finset.mem_singleton_self ()
+  eLD_sph := fun _ _ => rfl
+  oddZ_mean := fun _ _ _ => by ring
+  oddN_mean := fun _ _ _ => by ring
+  binding_eq := fun Z N => by
+    simp [shellPair, gridEnergy]
+
+end QOU.Nuclear.DeformedLevelPairing
