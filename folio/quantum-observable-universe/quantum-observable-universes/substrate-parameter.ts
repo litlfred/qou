@@ -15,7 +15,7 @@ export default definition({
     "cor:vacuum-ring",
     "def:categorical-trace",
     "ex:universal-temperley-lieb-vacuum-ring",
-    "thm:su2-emergence",
+    "def:fundamental-object",
   ],
   examples: ["ex:aether-parameter-su2"],
   authorNotes: [
