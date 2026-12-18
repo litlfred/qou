@@ -2550,6 +2550,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "sambataro-sandulescu2015-four-body" },
   { id: "xu-et-al2015-po212" },
   { id: "qi2016-alpha-probe" },
+  { id: "bruno2017-qcd-lambda3" },
   { id: "riane-david2017-sierpinski" },
   { id: "yang-et-al2019-alpha-doubly-magic" },
   { id: "qi-liotta-wyss2020-single-particle-unit" },
@@ -4221,6 +4222,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cusachs1965" },
   // 2026-12-09: Two-loop QCD beta function & MS-bar heavy-quark flavor-threshold decoupling (qou-w6s2).
   { id: "caswell1974" },
+  { id: "grosswilczek1973" },
   { id: "chetyrkin-kniehl-steinhauser1997" },
   // 2026-12-18: alpha_s prior art (thread 'Attack the alpha_s conditional').
   { id: "gross-wilczek1973" },
