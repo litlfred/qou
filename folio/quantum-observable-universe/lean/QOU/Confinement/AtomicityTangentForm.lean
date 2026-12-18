@@ -122,8 +122,8 @@ The diagonal torus `T = {diag(t, t⁻¹)}` of `SL₂` is faithful and self-centr
 (`AtomicityFromSelfDuality`, #4285). Its `K[ε]`-tangent space is cut out by "diagonal" and
 "`det = 1`". The theorem below shows it is exactly the line `K · diag(1, -1)`, the Cartan line
 `K · H` whose dimension `1` is `LieAlgebra.rank (𝔰𝔩₂) = 1` (`sl2_rank_eq_one`). So at `SL₂`
-`dim Lie(T) = rank Lie(G) = 1`. The general statement `RankGroupEqRankLie` (maximal tori of an
-arbitrary algebraic group) stays open. -/
+`dim Lie(T) = rank Lie(G) = 1`. `AtomicityRankGroupLie` extends this to every `SLₙ` and `Sp₂ₗ`;
+for an arbitrary algebraic group `RankGroupEqRankLie` stays open. -/
 
 /-- **Tangent vectors of the diagonal `SL₂` torus are the multiples of `H = diag(1, -1)`.** -/
 theorem tangent_diagonal_sl2 (A : Matrix (Fin 2) (Fin 2) K) :

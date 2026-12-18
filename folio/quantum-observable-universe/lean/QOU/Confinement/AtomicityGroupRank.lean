@@ -103,7 +103,10 @@ must actually *prove* that the group's maximal-torus dimension equals the Lie-al
 generic-`ad`-nullity — the whole content of the theorem. Establishing that in general
 requires the maximal-torus / Lie-functor theory Mathlib lacks.
 
-**OPEN PREMISE — no canonical instance is provided.** Per the anti-laundering rule
+**Instances (Dec 18 2026):** `AtomicityRankGroupLie` proves this class for
+`Matrix.SpecialLinearGroup n F` and `Matrix.symplecticGroup l F` in characteristic zero (rank
+datum = dimension of the Lie algebra of the diagonal torus). For other groups it stays an
+**OPEN PREMISE — no general instance is provided.** Per the anti-laundering rule
 (`AGENTS.md §"Axiomatization is NOT a Proof"`), writing this class does **not** prove
 `rank G = rank Lie(G)`; the theorem remains mathematically open in this corpus. Any
 downstream result depending on it is a *rigorous conditional* (proved modulo this class),
