@@ -380,7 +380,8 @@ theorem symmGroupChord_ne_zero (R : Type*) [CommRing R] [Nontrivial R] {n : ℕ}
   unfold symmGroupChord
   rw [if_neg h01]
   intro hzero
-  have h1 := Finsupp.ext_iff.mp hzero (swap ⟨0, by omega⟩ ⟨1, by omega⟩)
+  have h1 := congrArg (fun x : MonoidAlgebra R (Perm (Fin n)) =>
+    x.coeff (swap (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩)) hzero
   simp [MonoidAlgebra.of_apply] at h1
 
 /-- Classical Young–Jucys–Murphy commutativity in `R[S_n]` over arbitrary `[CommRing R]`,
@@ -518,7 +519,7 @@ theorem cyclicClosureDK3_mem_fourTermSubmodule (R : Type*) [CommRing R]
   · -- (0, 2, 1): = 0
     have heq : cyclicClosureDK3Relator R 0 2 1 = 0 := by
       unfold cyclicClosureDK3Relator strand3ChordOf cyclicClosureTwoChords3
-      dsimp only
+      simp only [Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two]
       abel
     change cyclicClosureDK3Relator R 0 2 1 ∈ _
     rw [heq]; exact Submodule.zero_mem _
@@ -526,7 +527,7 @@ theorem cyclicClosureDK3_mem_fourTermSubmodule (R : Type*) [CommRing R]
     have heq : cyclicClosureDK3Relator R 1 0 2 = cyclicClosureDK3Relator R 0 1 2 := by
       rw [h012]
       unfold cyclicClosureDK3Relator strand3ChordOf cyclicClosureTwoChords3
-      dsimp only
+      simp only [Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two]
       abel
     change cyclicClosureDK3Relator R 1 0 2 ∈ _
     rw [heq]; exact hbase
@@ -534,14 +535,14 @@ theorem cyclicClosureDK3_mem_fourTermSubmodule (R : Type*) [CommRing R]
     have heq : cyclicClosureDK3Relator R 1 2 0 = - cyclicClosureDK3Relator R 0 1 2 := by
       rw [h012]
       unfold cyclicClosureDK3Relator strand3ChordOf cyclicClosureTwoChords3
-      dsimp only
+      simp only [Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two]
       abel
     change cyclicClosureDK3Relator R 1 2 0 ∈ _
     rw [heq]; exact Submodule.neg_mem _ hbase
   · -- (2, 0, 1): = 0
     have heq : cyclicClosureDK3Relator R 2 0 1 = 0 := by
       unfold cyclicClosureDK3Relator strand3ChordOf cyclicClosureTwoChords3
-      dsimp only
+      simp only [Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two]
       abel
     change cyclicClosureDK3Relator R 2 0 1 ∈ _
     rw [heq]; exact Submodule.zero_mem _
@@ -549,7 +550,7 @@ theorem cyclicClosureDK3_mem_fourTermSubmodule (R : Type*) [CommRing R]
     have heq : cyclicClosureDK3Relator R 2 1 0 = - cyclicClosureDK3Relator R 0 1 2 := by
       rw [h012]
       unfold cyclicClosureDK3Relator strand3ChordOf cyclicClosureTwoChords3
-      dsimp only
+      simp only [Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two]
       abel
     change cyclicClosureDK3Relator R 2 1 0 ∈ _
     rw [heq]; exact Submodule.neg_mem _ hbase
@@ -1156,7 +1157,7 @@ in `ℤ[S₃]` (`symmGroupChordSpec ℤ 3`) equals `3 • (0 1 2) - 3 • (0 2 1
 over `ℤ` that the Borromean link is non-trivial beyond Vassiliev degree 1! -/
 theorem chordJet2_borromeanWord_coeff_threeCycle :
     let jet2 := (braidWordChordJet2 (symmGroupChordSpec ℤ 3) borromeanBraidWord3).chord2
-    jet2 (swap 0 1 * swap 1 2) = 3 ∧ jet2 ≠ 0 := by
+    jet2.coeff (swap 0 1 * swap 1 2) = 3 ∧ jet2 ≠ 0 := by
   let c : Perm (Fin 3) := swap 0 1 * swap 1 2
   let c2 : Perm (Fin 3) := swap 1 2 * swap 0 1
   set S3 := symmGroupChordSpec ℤ 3
@@ -1250,12 +1251,13 @@ theorem chordJet2_borromeanWord_coeff_threeCycle :
     simp only [m01_01, m01_02, m01_12, m02_01, m02_02, m02_12]
     simp only [map_sub, hact_ofP, p3, p4, pc]
     abel
-  have hval : ((braidWordChordJet2 S3 borromeanBraidWord3).chord2) c = 3 := by
+  have hval : ((braidWordChordJet2 S3 borromeanBraidWord3).chord2).coeff c = 3 := by
     rw [hborr_eq]
     have hne : c2 ≠ c := by decide
     simp only [ofP, MonoidAlgebra.of_apply, zsmul_eq_mul, MonoidAlgebra.smul_single, mul_one]
-    change (MonoidAlgebra.single c (3 : ℤ)) c - (MonoidAlgebra.single c2 (3 : ℤ)) c = 3
-    rw [MonoidAlgebra.single_apply, MonoidAlgebra.single_apply, if_pos rfl, if_neg hne]
+    change (MonoidAlgebra.single c (3 : ℤ)).coeff c - (MonoidAlgebra.single c2 (3 : ℤ)).coeff c = 3
+    rw [MonoidAlgebra.coeff_single, MonoidAlgebra.coeff_single, Finsupp.single_apply,
+      Finsupp.single_apply, if_pos rfl, if_neg hne]
     omega
   refine ⟨hval, ?_⟩
   intro hzero

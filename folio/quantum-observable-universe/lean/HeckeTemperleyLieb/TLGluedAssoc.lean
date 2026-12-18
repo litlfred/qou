@@ -291,13 +291,13 @@ noncomputable def gl (N : ℕ) {a b : ℕ} (ha : a ≤ N) (pa : a % 2 = N % 2) (
     (GObj.mk a : GObj T hε) ⟶ GObj.mk b :=
   (leg T hε N).map (X := ⟨a, ha, pa⟩) (Y := ⟨b, hb, pb⟩) (lmk φ hφ)
 
+set_option maxHeartbeats 1000000 in
 theorem pre_gl (N : ℕ) {a b : ℕ} (ha : a ≤ N) (pa : a % 2 = N % 2) (hb : b ≤ N)
     (pb : b % 2 = N % 2) (φ : Q T N) (hφ : φ ∈ HomSp T N a b) :
     pre (X := GObj.mk a) (Y := GObj.mk b) N ha pa hb pb (gl T hε N ha pa hb pb φ hφ) =
-      lmk φ hφ := by
-  apply (leg T hε N).map_injective
-  rw [leg_pre]
-  rfl
+      lmk φ hφ :=
+  (leg_faithful (T := T) (hε := hε) N).map_injective (X := ⟨a, ha, pa⟩) (Y := ⟨b, hb, pb⟩)
+    (leg_pre (X := GObj.mk a) (Y := GObj.mk b) N ha pa hb pb (gl T hε N ha pa hb pb φ hφ))
 
 theorem gl_pre (N : ℕ) {X Y : GObj T hε} (hX : X.a ≤ N) (pX : X.a % 2 = N % 2) (hY : Y.a ≤ N)
     (pY : Y.a % 2 = N % 2) (f : X ⟶ Y) :

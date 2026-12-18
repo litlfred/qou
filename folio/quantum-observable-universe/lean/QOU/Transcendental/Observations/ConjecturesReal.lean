@@ -21,11 +21,11 @@ variable (K : Type u) [SurrealField K]
 
 /-- Surreal exponential via standard-part projection (`ofReal (Real.exp (st x))`). -/
 noncomputable def surrealExp {K : Type u} [SurrealField K] (x : K) : K :=
-  SurrealField.ofReal (Real.exp (standardPart x))
+  SurrealField.ofReal (K := K) (Real.exp (standardPart x))
 
 /-- Surreal logarithm via standard-part projection (`ofReal (Real.log (st x))`). -/
 noncomputable def surrealLog {K : Type u} [SurrealField K] (x : K) : K :=
-  SurrealField.ofReal (Real.log (standardPart x))
+  SurrealField.ofReal (K := K) (Real.log (standardPart x))
 
 /-- Punctured-neighbourhood real-analytic limit at `x : ℝ`. -/
 noncomputable def classicalLimit (f : ℝ → ℝ) (x : ℝ) : ℝ :=
@@ -58,7 +58,7 @@ class ClassicalLimitIsStandardPart where
     ∀ (f : ℝ → ℝ) (F : K → K),
       Filter.Tendsto f (nhdsWithin 1 {1}ᶜ) (nhds (f 1)) →
       SurrealField.IsInfinitesimal
-        (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1)) →
+        (F (1 + epsilonSurreal K) - SurrealField.ofReal (K := K) (f 1)) →
       standardPart (F (1 + epsilonSurreal K)) = classicalLimit f 1
 
 instance ClassicalLimitIsStandardPart.instProvable :
@@ -67,12 +67,12 @@ instance ClassicalLimitIsStandardPart.instProvable :
   have hfin_ofReal : SurrealField.IsFinite (SurrealField.ofReal (K := K) (f 1)) :=
     ofReal_isFinite (f 1)
   have hfin_diff : SurrealField.IsFinite
-      (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1)) :=
+      (F (1 + epsilonSurreal K) - SurrealField.ofReal (K := K) (f 1)) :=
     hinf.isFinite
   have hfin_F : SurrealField.IsFinite (F (1 + epsilonSurreal K)) := by
     have hsum := hfin_ofReal.add hfin_diff
     have heq : SurrealField.ofReal (K := K) (f 1)
-                + (F (1 + epsilonSurreal K) - SurrealField.ofReal (f 1))
+                + (F (1 + epsilonSurreal K) - SurrealField.ofReal (K := K) (f 1))
                 = F (1 + epsilonSurreal K) := by ring
     rwa [heq] at hsum
   have hsp : standardPart (F (1 + epsilonSurreal K)) = f 1 := by
@@ -94,8 +94,8 @@ theorem kashaev_subleading_remainder_divergence_real
     (hlog_inf_large : ∀ n : ℕ, (n : K) < logOmega)
     (hlog_over_omega_small : SurrealField.IsInfinitesimal (logOmega / omegaSurreal K)) :
     let δ : K :=
-      (3 * SurrealField.ofReal Real.pi * logOmega -
-        SurrealField.ofReal Real.pi * SurrealField.ofReal (Real.log 3) / 2) / omegaSurreal K
+      (3 * SurrealField.ofReal (K := K) Real.pi * logOmega -
+        SurrealField.ofReal (K := K) Real.pi * SurrealField.ofReal (K := K) (Real.log 3) / 2) / omegaSurreal K
     SurrealField.IsInfinitesimal δ ∧
     standardPart (SurrealField.ofReal (K := K) vol41 + δ) = vol41 ∧
     (∀ n : ℕ, (n : K) < omegaSurreal K * δ) ∧

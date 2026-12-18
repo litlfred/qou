@@ -46,7 +46,7 @@ theorem finrank_weightedHomogeneousSubmodule_eq_ncard
       {d : σ →₀ ℕ | Finsupp.weight w d = m}.ncard := by
   haveI : Fintype {d : σ →₀ ℕ | Finsupp.weight w d = m} := hfin.fintype
   rw [weightedHomogeneousSubmodule_eq_finsupp_supported]
-  have h := (Finsupp.supportedEquivFinsupp (M := R) (R := R)
+  have h := (AddMonoidAlgebra.supportedEquivFinsupp (S := R) (R := R)
     {d : σ →₀ ℕ | Finsupp.weight w d = m}).finrank_eq
   refine h.trans ?_
   rw [Module.finrank_finsupp_self, Set.ncard_eq_toFinset_card', Set.toFinset_card]
@@ -75,7 +75,7 @@ theorem finite_fiber_of_pos_degree {A : Type*} [AddCommMonoid A] [Finite σ]
     by_cases hi : i ∈ d.support
     · have := Finset.single_le_sum (f := fun j => d j * deg j) (fun _ _ => Nat.zero_le _) hi
       have h3 : d i ≤ d i * deg i := Nat.le_mul_of_pos_right _ (hdeg i)
-      simp only at this
+      try simp only at this
       show d i ≤ n
       omega
     · have : d i = 0 := by simpa using hi

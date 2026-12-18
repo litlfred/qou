@@ -58,7 +58,7 @@ theorem ncard_weight_eq_coeff_prod (deg : σ → ℕ) (hdeg : ∀ i, 0 < deg i) 
   · intro a b _ _ h
     ext i
     have := congrArg (fun f => f i) h
-    simp only [Finsupp.equivFunOnFinite_symm_apply_toFun] at this
+    simp only [Finsupp.coe_equivFunOnFinite_symm] at this
     exact Nat.eq_of_mul_eq_mul_right (hdeg i) this
   · intro l hl
     simp only [Finset.coe_filter, Set.mem_setOf_eq, mem_finsuppAntidiag] at hl
