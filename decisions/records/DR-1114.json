@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1114",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N52: Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared…",
+  "decides": "Can named choice N52 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N52: Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared medians move by under $0.3\\,\\%$. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice (as for N40).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L54",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L54"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 15"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 49,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N52]{#named-choice-n52}",
+    "statementCell": "Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared medians move by under $0.3\\,\\%$. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice (as for :refterm[N40]{#named-choice-n40}).",
+    "restsOnCell": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
+    "ids": [
+      "N52"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "relabelled",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N40, N43, N47.",
+  "workItem": "qou-nq52",
+  "summary": "N52: Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L54",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq52"
+      }
+    ]
+  }
+}

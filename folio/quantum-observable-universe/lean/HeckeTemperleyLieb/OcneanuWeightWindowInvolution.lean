@@ -200,20 +200,34 @@ theorem sum_hookLength (mu : YoungDiagram) :
   omega
 
 
-variable {R : Type*} [Field R]
+section Ring
 
-/-- **Sign-transpose identity.** `w_{μ'}(q, h − z) = w_μ(q, z)`, `h = q − q⁻¹`. -/
-theorem ocneanuWeight_transpose_reflect (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
-    ocneanuWeight q (q - q⁻¹ - z) mu.transpose = ocneanuWeight q z mu := by
-  rw [ocneanuWeight_eq_div, ocneanuWeight_eq_div]
+variable {R : Type*} [CommRing R]
+
+/-- **Sign-transpose identity over a commutative ring.** `w_{μ'}(q, h − z) = w_μ(q, z)` with
+`h = q − qi` and `q · qi = 1`.  No unit hypothesis on the hook factors: the two weights have the
+same denominator product (`hookLength_transpose`), and the numerators agree cell by cell. -/
+theorem ocneanuWeight_transpose_reflect_of_mul_eq_one (q qi z : R) (hqi : q * qi = 1)
+    (mu : YoungDiagram) :
+    ocneanuWeight q (q - qi - z) mu.transpose = ocneanuWeight q z mu := by
+  unfold ocneanuWeight
   rw [prod_cells_transpose, prod_cells_transpose]
   congr 1
   · refine Finset.prod_congr rfl fun c _ => ?_
     simp only [Prod.fst_swap, Prod.snd_swap]
-    field_simp
-    ring
-  · refine Finset.prod_congr rfl fun c hc => ?_
+    linear_combination (q ^ (2 * c.2) - q ^ (2 * c.1)) * hqi
+  · congr 1
+    refine Finset.prod_congr rfl fun c hc => ?_
     rw [hookLength_transpose mu hc]
+
+end Ring
+
+variable {R : Type*} [Field R]
+
+/-- **Sign-transpose identity.** `w_{μ'}(q, h − z) = w_μ(q, z)`, `h = q − q⁻¹`. -/
+theorem ocneanuWeight_transpose_reflect (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
+    ocneanuWeight q (q - q⁻¹ - z) mu.transpose = ocneanuWeight q z mu :=
+  ocneanuWeight_transpose_reflect_of_mul_eq_one q q⁻¹ z (mul_inv_cancel₀ hq) mu
 
 /-- **Bar identity.** `w_μ(q⁻¹, z − h) = w_μ(q, z)`, `h = q − q⁻¹`. -/
 theorem ocneanuWeight_bar (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
@@ -302,8 +316,9 @@ theorem transpose_symmetric_iff_half (q z : R) (hq : q ≠ 0) (hq2 : q ^ 2 - 1 �
     · exact absurd h' hq2
     rcases mul_eq_zero.mp h' with h'' | h''
     · exact absurd h'' hq2
-    field_simp
-    linear_combination -h''
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q*2⁻¹ - z) * (mul_inv_cancel₀ hq) + (-q*z*q⁻¹) * (mul_inv_cancel₀ h2)
+        + (-q⁻¹*2⁻¹) * h''
   · rintro rfl mu
     have := ocneanuWeight_transpose_reflect q ((q - q⁻¹) / 2) hq mu
     have hh : q - q⁻¹ - (q - q⁻¹) / 2 = (q - q⁻¹) / 2 := by field_simp; ring
@@ -318,8 +333,8 @@ theorem barInvariant_half (q : R) (h2 : (2 : R) ≠ 0) :
     BarInvariantParam (fun x : R => (x - x⁻¹) / 2) q := by
   unfold BarInvariantParam
   simp only [inv_inv]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ h2)
 
 /-- The rank-`k` Ocneanu parameter `z_k = h q^{2k}/(q^{2k} − 1)` is bar-invariant. -/
 theorem barInvariant_rank (k : ℕ) (q : R) (hq : q ≠ 0) (hk : q ^ (2 * k) - 1 ≠ 0) :
@@ -335,8 +350,21 @@ theorem barInvariant_rank (k : ℕ) (q : R) (hq : q ≠ 0) (hk : q ^ (2 * k) - 1
     rw [inv_eq_one] at this
     rw [this]; ring
   have h1Q : 1 - Q ≠ 0 := fun h => hk (by linear_combination -h)
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*q^(2*k)*(Q - 1)⁻¹ - q*Q⁻¹*(Q⁻¹ - 1)⁻¹
+      + q - q^(2*k)*Q*q⁻¹*(Q - 1)⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ + q^(2*k)*Q*q⁻¹*(Q - 1)⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹
+      + q^(2*k)*q⁻¹*(Q - 1)⁻¹
+      + Q^2*q⁻¹*(Q - 1)⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ - Q^2*q⁻¹*(Q - 1)⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹ - Q*q⁻¹*(Q
+      - 1)⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ + q⁻¹*(Q - 1)⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹
+      + q⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹ - q⁻¹) * (mul_inv_cancel₀ hq)
+      + (q*q⁻¹*(q - q⁻¹)*(q^(2*k)*Q*(Q - 1)⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ - q^(2*k)*Q*(Q - 1)⁻¹*Q⁻¹*(Q⁻¹
+      - 1)⁻¹ - q^(2*k)*(Q - 1)⁻¹ - Q⁻¹*(Q⁻¹ - 1)⁻¹ + 1)) * (mul_inv_cancel₀ hk)
+      + (-(Q - 1)⁻¹*(q^2*Q*q⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ - q^2*Q*q⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹ - q
+      - Q*q⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ + Q*q⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹ + q⁻¹)) * hQ
+      + (-q⁻¹*(Q - 1)⁻¹*(q^2*q^(2*k)*Q*(Q - 1)⁻¹ - q^2*q^(2*k)*(Q - 1)⁻¹ - q^2*Q - q^2*Q⁻¹*(Q⁻¹
+      - 1)⁻¹ + q^2 - q*q^(2*k)*Q*q⁻¹*(Q - 1)⁻¹ + q*q^(2*k)*q⁻¹*(Q - 1)⁻¹ + q*Q*q⁻¹ - q*q⁻¹
+      + Q⁻¹*(Q⁻¹ - 1)⁻¹)) * (mul_inv_cancel₀ hQ0)
+      + (-q*Q*q⁻¹*(Q - 1)⁻¹*Q⁻¹*(q - q⁻¹)*(Q - 1)*(q^(2*k)*(Q - 1)⁻¹ - 1)) * (mul_inv_cancel₀ hk')
 
 /-- Convention D, `z_D = q³/(q²+1)`, is bar-invariant. -/
 theorem barInvariant_conventionD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
@@ -372,8 +400,8 @@ theorem barInvariant_iff_even (u : R → R) (q : R) (h2 : (2 : R) ≠ 0) :
   generalize u q = a
   generalize u q⁻¹ = b
   have e : (q - q⁻¹) / 2 + a - ((q⁻¹ - q) / 2 + b) - (q - q⁻¹) = a - b := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ h2)
   constructor
   · intro h
     linear_combination -e + h

@@ -23,8 +23,7 @@ LaTeX: `\label{conj:magic-numbers-from-q}`
 
 This file encodes:
 
-* `q_zero` — the pinned substrate value (opaque; only its existence
-  matters here, the 50-digit witness is in `q-pinning`);
+* no pinned substrate value: every statement takes `q` as a variable;
 * `Phi_signal` — defined as a **concrete tabulation of manuscript
   Table 1**, taking the values `(Z=8 → 33.2, Z=20 → 20.4,
   Z=28 → 4.4)` at `K = 10` and `0` elsewhere. The tabulation is
@@ -49,13 +48,10 @@ open scoped BigOperators
 
 /-! ## Substrate parameter -/
 
-/-- Pinned substrate parameter `q₀ ≈ 1.1097`. The 4-digit decimal
-    is the same value used throughout the manuscript
-    (`MassDerivation.substrate_q`); the unified 50-digit witness
-    lives in `q-pinning` and tightens this without changing the
-    `Phi_signal` tabulation, which branches only on `K` and `Z`. -/
--- Ref: [leitner2026] algebraic-substrate/q-pinning
-noncomputable def q_zero : ℝ := (11097 : ℝ) / 10000
+/- No pinned decimal `q₀` here. The former `q_zero := 11097/10000` (the stale decimal
+   `1.1097`) is retired (owner card 2026-12-11, "Restate symbolic, retire windows"; copy in fsh-guts
+   `retired-lean/q-1-1097-literals-2026-12-11/`). The `Phi_signal` tabulation branches only
+   on `K` and `Z`, so every statement below holds at every substrate parameter `q`. -/
 
 /-! ## Hoefsmit character signal — concrete tabulation
 
@@ -140,7 +136,7 @@ theorem Phi_signal_at_26 (q : ℝ) : Phi_signal 10 26 q = 0 := by
     `δ² Φ(8) = 33.2 > 0`. Now proved from the `Phi_signal`
     tabulation. -/
 -- Ref: [leitner2026] observations/magic-numbers-from-q (Table 1, Z=8)
-theorem hoefsmit_witness_8 : delta2_Phi 10 8 q_zero > 0 := by
+theorem hoefsmit_witness_8 (q : ℝ) : delta2_Phi 10 8 q > 0 := by
   unfold delta2_Phi
   rw [show (8 : ℕ) - 1 = 7 from rfl, show (8 : ℕ) - 2 = 6 from rfl]
   rw [Phi_signal_at_8, Phi_signal_at_7, Phi_signal_at_6]
@@ -149,7 +145,7 @@ theorem hoefsmit_witness_8 : delta2_Phi 10 8 q_zero > 0 := by
 /-- **Hoefsmit witness at Z = 20.** From manuscript Table 1:
     `δ² Φ(20) = 20.4 > 0`. -/
 -- Ref: [leitner2026] observations/magic-numbers-from-q (Table 1, Z=20)
-theorem hoefsmit_witness_20 : delta2_Phi 10 20 q_zero > 0 := by
+theorem hoefsmit_witness_20 (q : ℝ) : delta2_Phi 10 20 q > 0 := by
   unfold delta2_Phi
   rw [show (20 : ℕ) - 1 = 19 from rfl, show (20 : ℕ) - 2 = 18 from rfl]
   rw [Phi_signal_at_20, Phi_signal_at_19, Phi_signal_at_18]
@@ -158,7 +154,7 @@ theorem hoefsmit_witness_20 : delta2_Phi 10 20 q_zero > 0 := by
 /-- **Hoefsmit witness at Z = 28.** From manuscript Table 1:
     `δ² Φ(28) = 4.4 > 0`. -/
 -- Ref: [leitner2026] observations/magic-numbers-from-q (Table 1, Z=28)
-theorem hoefsmit_witness_28 : delta2_Phi 10 28 q_zero > 0 := by
+theorem hoefsmit_witness_28 (q : ℝ) : delta2_Phi 10 28 q > 0 := by
   unfold delta2_Phi
   rw [show (28 : ℕ) - 1 = 27 from rfl, show (28 : ℕ) - 2 = 26 from rfl]
   rw [Phi_signal_at_28, Phi_signal_at_27, Phi_signal_at_26]
@@ -166,7 +162,7 @@ theorem hoefsmit_witness_28 : delta2_Phi 10 28 q_zero > 0 := by
 
 /-- **Exact value of the Z=8 second difference.** -/
 -- Ref: [leitner2026] observations/magic-numbers-from-q (Table 1)
-theorem delta2_Phi_at_8 : delta2_Phi 10 8 q_zero = (332 : ℝ) / 10 := by
+theorem delta2_Phi_at_8 (q : ℝ) : delta2_Phi 10 8 q = (332 : ℝ) / 10 := by
   unfold delta2_Phi
   rw [show (8 : ℕ) - 1 = 7 from rfl, show (8 : ℕ) - 2 = 6 from rfl]
   rw [Phi_signal_at_8, Phi_signal_at_7, Phi_signal_at_6]
@@ -174,7 +170,7 @@ theorem delta2_Phi_at_8 : delta2_Phi 10 8 q_zero = (332 : ℝ) / 10 := by
 
 /-- **Exact value of the Z=20 second difference.** -/
 -- Ref: [leitner2026] observations/magic-numbers-from-q (Table 1)
-theorem delta2_Phi_at_20 : delta2_Phi 10 20 q_zero = (204 : ℝ) / 10 := by
+theorem delta2_Phi_at_20 (q : ℝ) : delta2_Phi 10 20 q = (204 : ℝ) / 10 := by
   unfold delta2_Phi
   rw [show (20 : ℕ) - 1 = 19 from rfl, show (20 : ℕ) - 2 = 18 from rfl]
   rw [Phi_signal_at_20, Phi_signal_at_19, Phi_signal_at_18]
@@ -182,7 +178,7 @@ theorem delta2_Phi_at_20 : delta2_Phi 10 20 q_zero = (204 : ℝ) / 10 := by
 
 /-- **Exact value of the Z=28 second difference.** -/
 -- Ref: [leitner2026] observations/magic-numbers-from-q (Table 1)
-theorem delta2_Phi_at_28 : delta2_Phi 10 28 q_zero = (44 : ℝ) / 10 := by
+theorem delta2_Phi_at_28 (q : ℝ) : delta2_Phi 10 28 q = (44 : ℝ) / 10 := by
   unfold delta2_Phi
   rw [show (28 : ℕ) - 1 = 27 from rfl, show (28 : ℕ) - 2 = 26 from rfl]
   rw [Phi_signal_at_28, Phi_signal_at_27, Phi_signal_at_26]
@@ -193,12 +189,12 @@ theorem delta2_Phi_at_28 : delta2_Phi 10 28 q_zero = (44 : ℝ) / 10 := by
     magic sequence `8 → 20 → 28`, reflecting the hierarchical
     Hecke-level resolution of higher shells. -/
 -- Ref: [leitner2026] observations/magic-numbers-from-q (Interpretation §)
-theorem delta2_declining :
-    delta2_Phi 10 8 q_zero > delta2_Phi 10 20 q_zero
-    ∧ delta2_Phi 10 20 q_zero > delta2_Phi 10 28 q_zero := by
+theorem delta2_declining (q : ℝ) :
+    delta2_Phi 10 8 q > delta2_Phi 10 20 q
+    ∧ delta2_Phi 10 20 q > delta2_Phi 10 28 q := by
   refine ⟨?_, ?_⟩
-  · rw [delta2_Phi_at_8, delta2_Phi_at_20]; norm_num
-  · rw [delta2_Phi_at_20, delta2_Phi_at_28]; norm_num
+  · rw [delta2_Phi_at_8 q, delta2_Phi_at_20 q]; norm_num
+  · rw [delta2_Phi_at_20 q, delta2_Phi_at_28 q]; norm_num
 
 /-! ## Predicted magic numbers — sanity lemmas -/
 
@@ -227,14 +223,14 @@ theorem mem_predictedMagicNumbers (Z : ℕ) :
 -- Ref: [leitner2026] observations/magic-numbers-from-q
 -- Ref: [mayer1949] On closed shells in nuclei. II — see folio/schema/references.ts
 -- Ref: [mayer1955] Elementary Theory of Nuclear Shell Structure — see folio/schema/references.ts
-theorem magic_numbers_from_q :
-    ∀ Z, Z ∈ [8, 20, 28] → delta2_Phi 10 Z q_zero > 0 := by
+theorem magic_numbers_from_q (q : ℝ) :
+    ∀ Z, Z ∈ [8, 20, 28] → delta2_Phi 10 Z q > 0 := by
   intro Z hZ
   simp [List.mem_cons] at hZ
   rcases hZ with h | h | h
-  · subst h; exact hoefsmit_witness_8
-  · subst h; exact hoefsmit_witness_20
-  · subst h; exact hoefsmit_witness_28
+  · subst h; exact hoefsmit_witness_8 q
+  · subst h; exact hoefsmit_witness_20 q
+  · subst h; exact hoefsmit_witness_28 q
 
 /-! ## 🛑 SCOPE OF THE ABOVE — machine-checked, not merely asserted
 
@@ -249,8 +245,8 @@ inference:
 
 1. **Nothing here depends on `q`.** `Phi_signal` branches only on `K`
    and `Z`, so every result above holds at EVERY real `q` — including
-   `q = 0` and `q = 1`, where the Hecke algebra degenerates. Pinning
-   `q_zero` in the statements is presentational; it carries no content.
+   `q = 0` and `q = 1`, where the Hecke algebra degenerates. The
+   statements therefore take `q` as a variable; no pinned value appears.
 2. **The positivity at `Z ∈ {8, 20, 28}` is forced by the tabulation's
    own support.** Only those three `Z` are given a non-zero value at
    `K = 10`, so `δ² Φ(Z) = Φ(Z) − 2Φ(Z−1) + Φ(Z−2)` reduces to `Φ(Z)`
@@ -281,9 +277,7 @@ theorem delta2_Phi_q_independent (K Z : ℕ) (q q' : ℝ) :
     presentational: the same statement is provable at `q = 0`. -/
 theorem magic_numbers_from_q_holds_at_every_q (q : ℝ) :
     ∀ Z, Z ∈ [8, 20, 28] → delta2_Phi 10 Z q > 0 := by
-  intro Z hZ
-  rw [delta2_Phi_q_independent 10 Z q q_zero]
-  exact magic_numbers_from_q Z hZ
+  exact magic_numbers_from_q q
 
 /-- **The tabulation's support is exactly the magic set it recovers.**
     At `K = 10` only `Z ∈ {8, 20, 28}` is given a non-zero value, so the

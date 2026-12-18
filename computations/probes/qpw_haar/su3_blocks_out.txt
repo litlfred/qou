@@ -1,0 +1,10 @@
+N=6
+k=1 h(u11^k S(u11)^k) = 1/21 predicted 1/21 True
+k=1 h(u33^k S(u33)^k) = 16/21 predicted 16/21 True
+k=2 h(u11^k S(u11)^k) = 1/357 predicted 1/357 True
+k=2 h(u33^k S(u33)^k) = 256/357 predicted 256/357 True
+N=7
+k=1 h(u11^k S(u11)^k) = 1/21 predicted 1/21 True
+k=1 h(u33^k S(u33)^k) = 16/21 predicted 16/21 True
+k=2 h(u11^k S(u11)^k) = 1/357 predicted 1/357 True
+k=2 h(u33^k S(u33)^k) = 256/357 predicted 256/357 True

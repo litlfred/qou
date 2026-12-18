@@ -8,7 +8,7 @@ import QOU.Core.SpuriousClosureBinding
 The algebraic part of this module lives in `QOU.Core.SpuriousClosureBinding` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `spuriousBinding_eq` (kept with it, because their statements or proofs are analytic or use it: `loopValue_gt_one`, `spuriousBinding_pos`, `spuriousPerNucleon_lt_log`, `spuriousPerNucleon_mono`, `closureNorm_absorb`, `freeEnergy_absorb`, `spuriousBinding_absorbed_eq_zero`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `spuriousBinding_eq` (kept with it, because their statements or proofs are analytic or use it: `spuriousBinding_pos`, `spuriousPerNucleon_lt_log`, `spuriousPerNucleon_mono`, `closureNorm_absorb`, `freeEnergy_absorb`, `spuriousBinding_absorbed_eq_zero`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 spuriousBinding_eq
 -/
@@ -28,14 +28,6 @@ theorem spuriousBinding_eq {δ : ℝ} (hδ : 0 < δ) (s : Finset ι) (k : ι →
       = m * Real.log δ := by
   rw [freeEnergy_closureNorm_assemble hδ s k ht m]
   ring
-
-/-- **The substrate loop value exceeds one.** For `q > 1`, `δ = q + q⁻¹ > 1`. `loopValue_ne_one`
-gives only `≠ 1`; the strict inequality is what pins the SIGN of the artefact below. -/
-theorem loopValue_gt_one {q : ℝ} (hq : 1 < q) : 1 < loopValue q := by
-  have hq0 : (0:ℝ) < q := lt_trans one_pos hq
-  have hinv : 0 < q⁻¹ := inv_pos.mpr hq0
-  unfold loopValue
-  linarith
 
 /-- **The artefact always has the sign of binding.** For `δ > 1` and at least one joining, the
 spurious term is strictly positive — it can never present as anti-binding, so a sign check cannot

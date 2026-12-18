@@ -11,11 +11,18 @@ export default conjecture({
   lean: { ref: "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation" },
   tags: ["muon-mass"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): after \"move the total by $2.4\\times10^{-5}$\": \"([computation of the higher-loop terms](../../../docs/audits/2026-12-06-muon-identity-correction-scope-a-negative.md))\"; after \"so the relation keeps $\\mathrm{Vol}(4_1)$\": \"([computation of the quantum-volume alternative](../../../docs/audits/2026-12-07-muon-relation-quantum-volume.md))\"" },
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"(Lean: `two_pin_elimination_div` in [`MuonQuantumVolume.lean`](../lean/QOU/MassTheory/MuonQuantumVolume.lean))\"" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `MuonLeptonRelation` in [`MuonLeptonRelation.lean`](../lean/QOU/MassTheory/MuonLeptonRelation.lean)." },
     {
       kind: "status",
       date: "2026-12-07",
       body: "Tracked by bean qou-sd9s: what proves, refutes or supersedes this conjecture.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-14",
+      body: "Owner card 2026-12-14 19:37Z, \"Label as derived leading order\": Vol(4_1)/hbar_q^2 is the derived leading term of the connector's derivative readout; the exact use at q0 stays a calibration (the truncation). No number moves. Bean qou-sd9s.",
     },
   ],
 });

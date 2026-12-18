@@ -23,7 +23,7 @@ $$
 
 *where $\lambda'$ is the conjugate partition. Both hold for every $n$, with no restriction.*
 
-### Why this is a theorem and not a definition
+**Why this is a theorem and not a definition**
 
 Writing $\Delta_\lambda = (-1)^{n(\lambda)}\dim V_\lambda$ by itself asserts nothing — it names
 a product of a sign and a dimension. The content is that **neither factor is free**:
@@ -38,7 +38,7 @@ $n(\lambda) = \sum_i \binom{\lambda'_i}{2}$, which is what removes the earlier $
 restriction: the chirality leg had been established only for small $n$ until that identity was
 proved in general.
 
-### Scope — the value only
+**Scope — the value only**
 
 This fixes the **per-partition value**. It does **not** address the many-body binding
 **magnitude**, which remains open: no per-block weight converts an intensive quantity into an

@@ -40,7 +40,6 @@ are proved for an arbitrary relations submodule.
 
 namespace QOU.KnotTheory.Vassiliev
 
-open scoped Classical
 open Equiv Finsupp
 
 variable (R : Type*) [CommRing R] {n : ℕ}

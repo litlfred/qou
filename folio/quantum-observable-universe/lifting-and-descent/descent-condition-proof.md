@@ -1,4 +1,4 @@
-**Proof.** All three items come from one mechanism: transition functions that are lifts through a central extension fail to compose by a factor in the kernel, and that factor is a Čech $2$-cocycle whose class decides whether the lifts can be corrected. Item 1 is this mechanism at a single level, item 2 compares two levels, and item 3 is the lifting criterion. Item 3 uses the definition of global consistency given in the statement.
+All three items come from one mechanism: transition functions that are lifts through a central extension fail to compose by a factor in the kernel, and that factor is a Čech $2$-cocycle whose class decides whether the lifts can be corrected. Item 1 is this mechanism at a single level, item 2 compares two levels, and item 3 is the lifting criterion. Item 3 uses the definition of global consistency given in the statement.
 
 *Item 1: the deviation is a $2$-cocycle, and its class is $\kappa_n$.* Let $\{U_i\}$ be a good cover trivialising the tower. At level $n$ the transition functions $g_{ij}^{(n)}$ patch the connection on overlaps,
 $$

@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0819",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The accuracy page shows every relative error in percent, written with a power of ten (e.g",
+  "decides": "Which unit should every relative-error column on the accuracy page use?",
+  "statement": "The accuracy page shows every relative error in percent, written with a power of ten (e.g. −2.4 × 10⁻⁹ %), one unit on every table; the tables are reworked for readability: no ppQ column, a pull only where σ_exp is recorded, a short status word with notes, a notation key, the meaning of Derived and Conditional, and a guide to how the page is organised. No number changes.",
+  "topics": [
+    "decision-cards",
+    "accuracy",
+    "conjectures",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Percent, like −2.4 × 10−9 %",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L278",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L278",
+      "quote": "Hard to read table, different units on different columns, unexplained notatons. How is it orh … Percent, like −2.4 × 10−9 % … Also unclear what derived vs conditiknal from table"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 278"
+    }
+  ],
+  "summary": "The accuracy page shows every relative error in percent, written with a power of ten (e.g",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L278",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

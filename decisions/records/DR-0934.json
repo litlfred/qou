@@ -1,0 +1,108 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0934",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Category foundations, second batch: one shared Lean cache; End(𝟏) ≅ ℤ[d] only as an example block (with the four-strand Gram matrix, snake sign ν, general n cited); the rank-two…",
+  "decides": "Category foundations, second batch: one shared Lean cache; End(𝟏) ≅ ℤ[d] only as an example block (with the four-strand Gram matrix, snake sign ν, general n cited); the rank-two…",
+  "statement": "Category foundations, second batch: one shared Lean cache; End(𝟏) ≅ ℤ[d] only as an example block (with the four-strand Gram matrix, snake sign ν, general n cited); the rank-two self-dual loop −ν(A²+A⁻²) with Lean; the three-strand full twist acts by twists (Lean); cited remarks on pentagon = Biedenharn–Elliott = 2↔3 Pachner with the channel 3-cycle z ↦ 1/(1−z), and on the S₄ symmetry of the Kauffman–Lins tetrahedral net; group-like elements of any bialgebra carry no quantum stress (Lean), with a pointer to the tower quantum pressure; a causal-site proposition on trace monoids with a Lean core.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restore one shared cache (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L971",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L971",
+      "quote": "Restore one shared cache (Recommended) … Example block (Recommended) … Yes, with Lean (Recommended) … Yes, n = 4 + cite general n (Recommended) … Lemma: zero pressure on group-likes (Recommended) … Pointer to tower pressure (Recommended) … Yes, stronger form (Recommended) … Proposition + Lean core (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "branch `claude/category-foundations-batch2-2026-12-10`; shared cache `/home/claude/lean-cache/root-lake`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 971"
+    }
+  ],
+  "summary": "Category foundations, second batch: one shared Lean cache; End(𝟏) ≅ ℤ[d] only as an example block (with the four-strand Gram matrix, snake sign ν, general n cited); the rank-two…",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L971",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

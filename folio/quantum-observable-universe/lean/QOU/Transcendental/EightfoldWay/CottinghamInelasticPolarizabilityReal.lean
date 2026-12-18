@@ -26,12 +26,9 @@ Single-theorem Stage-`T5` Archimedean companion inside `QOU/Transcendental/Eight
    - WLCM Dipole-3 cutoff: `d/dQ G₃(Λ_in, Q) = Q³ / (1 + (Q / Λ_in)²)³`, `G₃(Λ_in, 0) = 0`, and
      `0 < Λ_in⁴ / 4 - G₃(Λ_in, Q) < Λ_in⁶ / (2 Q²)` for all `Q > 0`
      (establishing `∫₀^∞ Q³ (1 + Q² / Λ_in²)⁻³ dQ = Λ_in⁴ / 4`);
-2. Certifies rational `< 2.5 keV` (`< 0.0025 MeV`) enclosures around CODATA 2022
-   `Δm_np^exp = 1.29333251 MeV` for both zero-fit Foldy–Darwin recoil-dressed pathways at `q₀`:
-   - Pathway B (`#13268` Borromean `1.301396... MeV * 127 / 128`): residual inside `(-2.2, -2.0) keV`;
-   - Pathway A (`#13260` Type-B + WL-SU(6) `1.304396... MeV` with Reeb `1 - 1 / (96 q₀²)` and
-     4-Compton `127 / 128` recoil): residuals inside `(+0.02, +0.05) keV` and `(+0.85, +0.90) keV`,
-     all strictly within `< 2.5 keV`.
+2. The comparison of the two Foldy–Darwin recoil-dressed pathways at the input `q₀` with the
+   measured `Δm_np` is a prose evaluation, with no Lean (owner card 2026-12-11, "Extend the Dec 7
+   rule to all"; the former enclosures are on fsh-guts at `retired-lean/q0-windows-2026-12-11/`).
 
 -- Ref: [walker-loud-carlson-miller-2012] A. Walker-Loud, C. E. Carlson & G. A. Miller, Phys. Rev. Lett. 108 (2012) 232301.
 -- Ref: [gasser-leutwyler-rusetsky-2020-epjc] J. Gasser, H. Leutwyler & A. Rusetsky, Eur. Phys. J. C 80 (2020) 1121.
@@ -56,16 +53,8 @@ noncomputable def polarizabilityDipole3Antideriv (Λin Q : ℝ) : ℝ :=
 /-- **Single Archimedean `ℝ` Realisation for Wave-5 `qou-w5m4` (`debt = 0`):**
 Certifies the `HasDerivAt` derivatives, `Q = 0` initial conditions, and explicit `O(Q⁻⁴)` / `O(Q⁻²)`
 ultraviolet tail bounds for `∫₀^∞ Q³ (1 + Q²/Λ_in²)⁻⁴ dQ = Λ_in⁴ / 12` and
-`∫₀^∞ Q³ (1 + Q²/Λ_in²)⁻³ dQ = Λ_in⁴ / 4`, together with certified `< 2.5 keV` (`< 25 / 10000 MeV`)
-rational enclosures against `1.29333251 MeV` across both zero-fit recoil-dressed pathways. -/
-theorem cottingham_inelastic_dipole_integrals_and_sub_kev_enclosure
-    {q₀ dm_bor dm_typeB_su6 : ℝ}
-    (hq_lo : (110997858 : ℝ) / 100000000 ≤ q₀)
-    (hq_hi : q₀ ≤ (110997859 : ℝ) / 100000000)
-    (hbor_lo : (130139629 : ℝ) / 100000000 ≤ dm_bor)
-    (hbor_hi : dm_bor ≤ (130139631 : ℝ) / 100000000)
-    (htb_lo : (130439619 : ℝ) / 100000000 ≤ dm_typeB_su6)
-    (htb_hi : dm_typeB_su6 ≤ (130439621 : ℝ) / 100000000) :
+`∫₀^∞ Q³ (1 + Q²/Λ_in²)⁻³ dQ = Λ_in⁴ / 4`. -/
+theorem cottingham_inelastic_dipole_integrals_and_sub_kev_enclosure :
     (∀ Λin : ℝ, 0 < Λin →
       polarizabilityDipole4Antideriv Λin 0 = 0 ∧
       (∀ Q : ℝ,
@@ -81,11 +70,8 @@ theorem cottingham_inelastic_dipole_integrals_and_sub_kev_enclosure
           (Q ^ 3 / (1 + (Q / Λin) ^ 2) ^ 3) Q) ∧
       (∀ Q : ℝ, 0 < Q →
         0 < Λin ^ 4 / 4 - polarizabilityDipole3Antideriv Λin Q ∧
-        Λin ^ 4 / 4 - polarizabilityDipole3Antideriv Λin Q < Λin ^ 6 / (2 * Q ^ 2))) ∧
-    (|dm_bor * (127 / 128 : ℝ) - (129333251 : ℝ) / 100000000| < (25 : ℝ) / 10000 ∧
-      |dm_typeB_su6 * (127 / 128 : ℝ) - (129333251 : ℝ) / 100000000| < (10 : ℝ) / 10000 ∧
-      |dm_typeB_su6 * (1 - 1 / (96 * q₀ ^ 2)) - (129333251 : ℝ) / 100000000| < (1 : ℝ) / 10000) := by
-  refine ⟨?_, ?_, ?_⟩
+        Λin ^ 4 / 4 - polarizabilityDipole3Antideriv Λin Q < Λin ^ 6 / (2 * Q ^ 2))) := by
+  refine ⟨?_, ?_⟩
   · intro Λin hΛ
     have hΛ_ne : Λin ≠ 0 := ne_of_gt hΛ
     have h0 : polarizabilityDipole4Antideriv Λin 0 = 0 := by
@@ -218,30 +204,5 @@ theorem cottingham_inelastic_dipole_integrals_and_sub_kev_enclosure
       have hrem_pos : 0 < Λin ^ 6 * (4 + 6 * u ^ 2) := by positivity
       linarith
     exact ⟨h0, hderiv, htail⟩
-  · have hb1 : |dm_bor * (127 / 128 : ℝ) - (129333251 : ℝ) / 100000000| < (25 : ℝ) / 10000 := by
-      rw [abs_lt]
-      constructor <;> linarith
-    have hb2 : |dm_typeB_su6 * (127 / 128 : ℝ) - (129333251 : ℝ) / 100000000| < (10 : ℝ) / 10000 := by
-      rw [abs_lt]
-      constructor <;> linarith
-    have hq2_pos : 0 < 96 * q₀ ^ 2 := by
-      have hq_pos : 0 < q₀ := by linarith
-      positivity
-    have hq2_lo : (118277030 : ℝ) / 1000000 ≤ 96 * q₀ ^ 2 := by
-      nlinarith
-    have hq2_hi : 96 * q₀ ^ 2 ≤ (118277040 : ℝ) / 1000000 := by
-      nlinarith
-    have hrec_lo : (845472 : ℝ) / 100000000 < 1 / (96 * q₀ ^ 2) := by
-      rw [lt_div_iff₀ hq2_pos]
-      linarith
-    have hrec_hi : 1 / (96 * q₀ ^ 2) < (845473 : ℝ) / 100000000 := by
-      rw [div_lt_iff₀ hq2_pos]
-      linarith
-    have hb3 :
-        |dm_typeB_su6 * (1 - 1 / (96 * q₀ ^ 2)) - (129333251 : ℝ) / 100000000| <
-          (1 : ℝ) / 10000 := by
-      rw [abs_lt]
-      constructor <;> nlinarith
-    exact ⟨hb1, hb2, hb3⟩
 
 end QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal

@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0754",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The N33 decay functional is m_n − m_p, not Q_β (reading R2): Q_β = | ε | ·Λ − m_e, so E₀ is no longer a separate input and folds into the mass-unit question of structural gap 2…",
+  "decides": "Should the N33 decay functional be read as Q_β or as m_n − m_p?",
+  "statement": "The N33 decay functional is m_n − m_p, not Q_β (reading R2): Q_β = | ε | ·Λ − m_e, so E₀ is no longer a separate input and folds into the mass-unit question of structural gap 2; the weak vertex governs the rate only.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "R2: it is m_n − m_p",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L62",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L62",
+      "quote": "R2: it is m_n − m_p … Open the draft PR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-weak-amplitude-e0-narrowing.md` §3–§4; branch `claude/project-thread-i0mu9w`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 62"
+    }
+  ],
+  "summary": "The N33 decay functional is m_n − m_p, not Q_β (reading R2): Q_β = | ε | ·Λ − m_e, so E₀ is no longer a separate input and folds into the mass-unit question of structural gap 2…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L62",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -80,7 +80,7 @@ from _precision import set_compute_dps  # noqa: E402
 #  nature-bound?)
 CHANNELS = [
     ("pp", +1, -17.3, False),
-    ("pn", 0, -23.740, False),      # 1S0; the 3S1 partner is the bound one
+    ("pn", 0, -2374 / 100, False),      # 1S0; the 3S1 partner is the bound one
     ("nn", -1, -18.9, False),
 ]
 

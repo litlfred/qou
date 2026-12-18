@@ -5,11 +5,11 @@ import QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit
 /-!
 # QOU.FlavorDressing.FlavorSplitSubstrateMass — Retired Additive-Strand Ansatz & Borromean Supersession Bridge
 
-Lean carrier for `conj:flavor-split-aether-mass`, together with its formal Stage-`T2`
+Lean carrier for `ident:flavor-split-aether-mass`, together with its formal Stage-`T2`
 (`[CommRing R]` + `ℚ[X]`) **retirement and supersession bridge**:
 
 1. **Historical Additive-Strand Ansatz (Retired / Excluded for Additive Strands):**
-   `conj:flavor-split-aether-mass` posited the leading-order additive-strand nucleon split
+   `ident:flavor-split-aether-mass` posited the leading-order additive-strand nucleon split
    `(m_n − m_p) / M_N ≈ (q − 1)² · (1 − q⁻⁴) / 3` (`M_N = (m_p + m_n)/2`) via the fitted
    Step-2 per-quark ansatz of `prf:flavor-split-aether`.
    `QOU.FlavorDressing.PivotSplitOrder.ansatz_ne_pivotSplit` refutes that Step-2 ansatz for every
@@ -29,7 +29,7 @@ Lean carrier for `conj:flavor-split-aether-mass`, together with its formal Stage
    retaining `class FlavorSplitSubstrateMass` (with **zero instances**) so its four legacy callers
    continue to type-check with their conditional hypothesis visible in the type.
 
-LaTeX: `\label{conj:flavor-split-aether-mass}`
+LaTeX: `\label{ident:flavor-split-aether-mass}`
 -/
 
 namespace QOU.FlavorDressing
@@ -43,7 +43,7 @@ open QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit
 noncomputable def flavorSplitClosedForm (q : ℝ) : ℝ :=
   (q - 1) ^ 2 * (1 - q ^ (-4 : ℤ)) / 3
 
-/-- **Historical Conjecture `conj:flavor-split-aether-mass`** (retired / superseded; **no instance**).
+/-- **Historical Conjecture `ident:flavor-split-aether-mass`** (retired / superseded; **no instance**).
 
     Retained as an uninstantiated `Prop` class solely for type compatibility of its four legacy
     conditional callers (`FlavorDressing`, `DressedMassFromSubstrateSplit`,

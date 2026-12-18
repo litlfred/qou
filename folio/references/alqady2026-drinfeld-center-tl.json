@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alqady2026-drinfeld-center-tl",
+  "type": "article",
+  "title": "The Drinfeld center of the generic Temperley-Lieb category",
+  "author": [
+    {
+      "family": "Alqady",
+      "given": "Moaaz"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2603.28970",
+  "note": "ACCESS: light ingest. arXiv:2603.28970v1 [math.QA], 30 Mar 2026, identified from the first page; no journal venue. TL(q) at q not a root of unity embeds in an ultraproduct of modular tensor categories; its Drinfeld center is semisimple. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 9ada33321 (uploads/2603.28970v1.pdf), not committed here."
+}

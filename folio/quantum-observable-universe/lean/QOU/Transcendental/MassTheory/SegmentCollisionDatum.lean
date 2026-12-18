@@ -65,6 +65,9 @@ angle, with the two clauses that make the selection well posed (minimiser, uniqu
 -- Ref: [manuscript] rem:light-cone-affine; meridian-exceptional-divisor-note;
    lem:bring-cone-reeb-quaternionic-twist; bean qou-jfx8 (reformulation), qou-pzsi
    (route 1, flowed O'Hara link energy), qou-uh5f (Möbius constant)
+
+Archimedean step: T3 `channel_weights`. The remaining 6 statement(s) of this file are one per module in the `SegmentCollisionDatum/` chain; import `QOU.Transcendental.MassTheory.SegmentCollisionDatum.ChiralOfResidueOdd` for all of them.
+
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -76,12 +79,17 @@ namespace QOU.MassTheory.SegmentCollision
 
 /-! ## Part A — the single-segment marginal is universal -/
 
+
 section PartA
+
 
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.DisjointBlockTrace
 
+
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
 variable (T : MarkovTrace R A)
+
 
 /-! ### Part E — a k-segment window is blind until it reaches a bond
 
@@ -109,11 +117,15 @@ Prior art: the same law was MEASURED on the production chains,
 
 end PartA
 
+
 /-! ## Part B — the two fundamental channels -/
+
 
 section PartB
 
+
 variable {K : Type*} [Field K]
+
 
 /-- **Channel weights from a state on `span {1, g}`.** With `g = q·P_S − q⁻¹·P_A`,
 `P_S + P_A = 1`, a state of total `t` and `g`-value `z t` has these weights. -/
@@ -130,6 +142,9 @@ theorem channel_weights (q z t wS wA : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
   field_simp
   linear_combination -hS
 
+section PartB
+variable {K : Type*} [Field K]
+
 /-- **Convention D channel weights.** At `z = q³/(q²+1)` the Sym and Alt weights are
 `t (q⁴+q²+1)/(q²+1)²` and `t q²/(q²+1)²`. -/
 theorem channel_weights_conventionD (q t wS wA : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
@@ -141,19 +156,32 @@ theorem channel_weights_conventionD (q t wS wA : K) (hq : q ≠ 0) (hq2 : q ^ 2 
   · rw [hS]; field_simp; ring
   · rw [hA]; field_simp; ring
 
+
+end PartB
+
+section PartB
+variable {K : Type*} [Field K]
+
 /-- **Both channels are live under convention D** (`t ≠ 0`): the Alt weight
 `t q²/(q²+1)²` does not vanish, so the two-box bridge is not annihilated. -/
 theorem alt_weight_ne_zero_conventionD (q t : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     (ht : t ≠ 0) : t * q ^ 2 / (q ^ 2 + 1) ^ 2 ≠ 0 := by
   exact div_ne_zero (mul_ne_zero ht (pow_ne_zero 2 hq)) (pow_ne_zero 2 hq2)
 
+
 end PartB
+
+end PartB
+
 
 /-! ## Part C — the local O'Hara cross term is chirality-blind -/
 
+
 section PartC
 
+
 open Real
+
 
 /-- The O'Hara/Möbius cross-term kernel of two straight segments. -/
 noncomputable def segKernel (d θ s t : ℝ) : ℝ :=
@@ -163,110 +191,8 @@ noncomputable def segKernel (d θ s t : ℝ) : ℝ :=
 noncomputable def segEnergy (d θ ℓ : ℝ) : ℝ :=
   ∫ s in (-ℓ)..ℓ, ∫ t in (-ℓ)..ℓ, segKernel d θ s t
 
-/-- **The local O'Hara term is chirality-blind**: `E(π − θ) = E(θ)`. -/
-theorem segEnergy_reflect (d θ ℓ : ℝ) : segEnergy d (π - θ) ℓ = segEnergy d θ ℓ := by
-  /- Reversing one segment is the reflection `t ↦ −t`. -/
-  have segKernel_reflect (d θ s t : ℝ) :
-      segKernel d (π - θ) s t = segKernel d θ s (-t) := by
-    simp only [segKernel, Real.cos_pi_sub]
-    ring_nf
-  unfold segEnergy
-  congr 1
-  funext s
-  simp_rw [segKernel_reflect]
-  rw [intervalIntegral.integral_comp_neg (fun t => segKernel d θ s t), neg_neg]
-
-/-- **The local O'Hara term is blind to over/under**: `E(−d) = E(d)`. -/
-theorem segEnergy_neg_d (d θ ℓ : ℝ) : segEnergy (-d) θ ℓ = segEnergy d θ ℓ := by
-  /- Swapping which segment passes over (`d ↦ −d`) leaves the kernel unchanged. -/
-  have segKernel_neg_d (d θ s t : ℝ) : segKernel (-d) θ s t = segKernel d θ s t := by
-    simp only [segKernel, neg_sq]
-  simp only [segEnergy, segKernel_neg_d]
-
-/-- **A reflection-symmetric energy with a unique minimiser on `(0, π)` selects the
-perpendicular crossing.** -/
-theorem minimiser_eq_pi_div_two (E : ℝ → ℝ) (hE : ∀ θ, E (π - θ) = E θ) (θs : ℝ)
-    (hmem : θs ∈ Set.Ioo 0 π)
-    (huniq : ∀ θ ∈ Set.Ioo 0 π, E θ = E θs → θ = θs) : θs = π / 2 := by
-  have hmem' : π - θs ∈ Set.Ioo 0 π := ⟨by linarith [hmem.2], by linarith [hmem.1]⟩
-  have h := huniq (π - θs) hmem' (hE θs)
-  linarith
-
-end PartC
-
-/-! ## Part D — the datum: a primary conjecture class, no instance -/
-
-section PartD
-
-open Real
-
-/-- **The segment collision datum** at closest distance `d` and segment half-length `ℓ`:
-a Bring contribution to the local energy, and the selected angle, which is the unique
-minimiser on `(0, π)` of O'Hara + Bring. No instance is supplied: the Bring term
-has no derivation yet (bean `qou-pzsi`, route 2 undefined). -/
-class SegmentCollisionDatum (d ℓ : ℝ) where
-  /-- The Bring-surface part of the local energy, as a function of the angle. -/
-  bring : ℝ → ℝ
-  /-- The selected incoming angle, which starts the Reeb (geodesic) flow. -/
-  θstar : ℝ
-  θstar_mem : θstar ∈ Set.Ioo 0 π
-  /-- It is a minimiser of the total local energy. -/
-  isMin : ∀ θ ∈ Set.Ioo 0 π, segEnergy d θstar ℓ + bring θstar ≤ segEnergy d θ ℓ + bring θ
-  /-- And the only one. -/
-  unique : ∀ θ ∈ Set.Ioo 0 π,
-    segEnergy d θ ℓ + bring θ = segEnergy d θstar ℓ + bring θstar → θ = θstar
-
-/-- **If the Bring term is achiral, the selected angle is perpendicular** — so a chiral
-selection (`σ` over `σ⁻¹`) is possible only if the Bring term breaks `θ ↦ π − θ`. -/
-theorem θstar_eq_pi_div_two_of_achiral (d ℓ : ℝ) [D : SegmentCollisionDatum d ℓ]
-    (hB : ∀ θ, D.bring (π - θ) = D.bring θ) : D.θstar = π / 2 :=
-  minimiser_eq_pi_div_two (fun θ => segEnergy d θ ℓ + D.bring θ)
-    (fun θ => by simp only [segEnergy_reflect, hB]) D.θstar D.θstar_mem D.unique
-
-end PartD
-
-/-! ## Part G — chirality wired in (owner ruling 2026-10-12: strands follow the fibre Reeb flow)
-
-Part D derived `θ* = π/2` from an ACHIRAL Bring term. Under the fibre ruling
-(`BringUTContactChirality` §6, orientation superseded by §9: the canonical orientation is the
-geodesic one) the ambient `UT(Σ₄)` carries a chiral invariant, the fibre linking residue, canonically
-`ℓ = −1/6 ∈ ℚ/ℤ` (`canonicalResidue`; `+1/6` in the superseded fibre orientation). Its
-orientation-reverse is `−ℓ`, and `ℓ ≢ −ℓ` in either orientation.
-
-A local Bring energy on the oriented manifold is a function `E θ ℓ` of the crossing angle and the
-residue. The mirror configuration (crossing sign flipped) lives in the orientation-reversed
-manifold, so `E` is **covariant**: `E (π − θ) ℓ = E θ (−ℓ)`. Then:
-
-* `mirror_symmetric_iff_residue_even`: `E` is reflection-symmetric at `ℓ` iff it is even in the
-  residue at `ℓ`;
-* `chiral_of_residue_odd`: if `E` sees the residue (`E θ ℓ ≠ E θ (−ℓ)` for some `θ`), it is not
-  reflection-symmetric, Part D's achirality hypothesis is unavailable, and `θ*` is no longer forced
-  to `π/2`;
-* `bring_residue_not_self_mirror`: at the Bring residue `1/6`, `ℓ` and `−ℓ` are different points of
-  `ℚ/ℤ`, so for an `E` that is periodic in `ℓ` the residue-evenness test is a genuine condition and
-  not a tautology.
-
-**Still not derived:** the residue dependence of the Bring energy itself, i.e. a formula for `E`.
-What is derived is where chirality enters (through `ℓ` alone) and that it cannot cancel
-(`ℓ ≠ −ℓ` mod 1). -/
-
 section PartG
-
 open Real QOU.Brings.UTContactChirality
-
-/-- **Reflection symmetry at a residue is residue-evenness**, for a covariant energy. -/
-theorem mirror_symmetric_iff_residue_even (E : ℝ → ℚ → ℝ)
-    (hcov : ∀ θ ℓ, E (π - θ) ℓ = E θ (-ℓ)) (ℓ : ℚ) :
-    (∀ θ, E (π - θ) ℓ = E θ ℓ) ↔ (∀ θ, E θ (-ℓ) = E θ ℓ) := by
-  constructor
-  · intro h θ; rw [← hcov]; exact h θ
-  · intro h θ; rw [hcov]; exact h θ
-
-/-- **A residue-sensitive energy is chiral**: Part D's achirality hypothesis fails. -/
-theorem chiral_of_residue_odd (E : ℝ → ℚ → ℝ) (hcov : ∀ θ ℓ, E (π - θ) ℓ = E θ (-ℓ))
-    (ℓ : ℚ) (θ₀ : ℝ) (hodd : E θ₀ (-ℓ) ≠ E θ₀ ℓ) : ¬ ∀ θ, E (π - θ) ℓ = E θ ℓ := by
-  intro h
-  exact hodd ((mirror_symmetric_iff_residue_even E hcov ℓ).1 h θ₀)
 
 /-- **The Bring residue is not its own mirror in `ℚ/ℤ`**: no integer shift takes `1/6` to `−1/6`. -/
 theorem bring_residue_not_self_mirror :
@@ -274,12 +200,21 @@ theorem bring_residue_not_self_mirror :
   intro n h
   exact fibre_linking_residue_chiral ⟨-n, by push_cast; linarith⟩
 
+
+end PartG
+
+section PartG
+open Real QOU.Brings.UTContactChirality
+
 /-- **The canonical residue is not its own mirror either** (geodesic ruling, `ℓ = −1/6`). -/
 theorem canonical_residue_not_self_mirror :
     ∀ n : ℤ, -canonicalResidue ≠ canonicalResidue + n := by
   intro n h
   exact canonicalResidue_chiral ⟨-n, by push_cast; linarith⟩
 
+
 end PartG
+
+end PartC
 
 end QOU.MassTheory.SegmentCollision

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-chiral-quark-b3-slots-and-jarlskog-cp",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chiral-quark-b3-slots-and-jarlskog-cp",
+  "kind": "proof",
+  "title": "Two-dimensional Specht hook power induction, $3 \\times 3$ Gaussian Hermitian commutator determinant expansion, and $R[\\zeta_5]$ cyclotomic residue arithmetic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp",
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.specht21_odd_winding_positivity_and_local_patch_monotonicity",
+  "leanVerified": true,
+  "text": "chiral-quark-b3-slots-and-jarlskog-cp-proof.md",
+  "provenance": "authored"
+}

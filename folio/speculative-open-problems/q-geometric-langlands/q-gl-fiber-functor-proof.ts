@@ -1,9 +1,11 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  interprets: "conj:q-gl-fiber-functor",
-  label: "rem:q-gl-fiber-functor-sketch",
-  title: "Proof sketch for fibre-functor mediation",
+export default proof({
+  label: "prf:q-gl-fiber-functor-sketch",
+  renamedFrom: ["rem:q-gl-fiber-functor-sketch"],
+  sketch: true,
+  of: "conj:q-gl-fiber-functor",
+  title: "Fibre-functor mediation",
   uses: [],
   tags: ["geometric-langlands", "proof-sketch"],
 });

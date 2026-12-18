@@ -9,7 +9,7 @@ $+2.224566\ \mathrm{MeV}$, while $pn({}^1S_0)$ is unbound, a virtual state at
 $-0.066\ \mathrm{MeV}$. A function of the content alone assigns them the same value.
 One channel must therefore be mis-assigned, whatever $\tilde B$ is.
 
-## Scope of the refutation
+**Scope of the refutation**
 
 This is a **structural exclusion**, not a scope-limited negative. The invariant
 forbidding the construction is named and is a property of the hypothesis class rather
@@ -24,7 +24,7 @@ every variant of it that keys the interface on species content. What is not excl
 is a crossing count as such: a rule that reads the *state* of the pair rather than its
 content is untouched by the argument.
 
-## What replaces it
+**What replaces it**
 
 The variable that separates the two $pn$ channels is the isospin label $T$, which
 distinguishes the exchange-symmetric $T = 1$ combination from the antisymmetric

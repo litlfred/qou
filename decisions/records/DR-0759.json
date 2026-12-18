@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0759",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The quantum pressure uses tr_M; tr_Ad is repaired as the quantum trace on the adjoint object V_1, the spin-1 channel of tr_M (`[2]^n tr_M = tr_Ad + Σ_{j≠1}[2j+1]χ_j`, zero for odd…",
+  "decides": "Which trace should the quantum pressure use?",
+  "statement": "The quantum pressure uses tr_M; tr_Ad is repaired as the quantum trace on the adjoint object V_1, the spin-1 channel of tr_M (`[2]^n tr_M = tr_Ad + Σ_{j≠1}[2j+1]χ_j`, zero for odd n).",
+  "topics": [
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Use tr_M, and repair tr_Ad",
+      "chosen": true
+    },
+    {
+      "label": "Use tr_M only",
+      "chosen": false
+    },
+    {
+      "label": "Keep tr_Ad, defined as spin-1 channel",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L67",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L67",
+      "quote": "Use tr_M, and repair tr_Ad"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`quantum-observable-universes/adjoint-trace.md`; Lean `QOU/Information/AdjointTraceSpinOne.lean`; pressure blocks via PR 12983 and the boundary-pairing thread"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 67"
+    }
+  ],
+  "summary": "The quantum pressure uses tr_M; tr_Ad is repaired as the quantum trace on the adjoint object V_1, the spin-1 channel of tr_M (`[2]^n tr_M = tr_Ad + Σ_{j≠1}[2j+1]χ_j`, zero for odd…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L67",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass" },
   tags: ["weak-interaction", "axial-coupling", "cabibbo"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"(owner card 2026-12-04)\" after \"$V_{ub} = 0$\"." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `WeakAxialAndCabibboCayleyClass` and theorem `weak_axial_and_cabibbo_derived` in [`WeakDecayKMSPassivityAndCouplings.lean`](../lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean)." },
     {
       kind: "status",

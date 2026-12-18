@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0765",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N29 retired as a gauge (every primitive root gives the same neutral sector) and N31 retired as a definition (the annular label is the universal trace); the other four proposed…",
+  "decides": "Apply the six register reductions the audits recommend (20 to about 15)?",
+  "statement": "N29 retired as a gauge (every primitive root gives the same neutral sector) and N31 retired as a definition (the annular label is the universal trace); the other four proposed reductions (N30 into N34, N9 with N26, N34 with N35, N36 to a cited premise) wait for more checking. Active named choices 20 → 18.",
+  "topics": [
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Only N29 and N31",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L73",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L73",
+      "quote": "Only N29 and N31"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12973",
+      "url": "https://github.com/litlfred/qou/pull/12973"
+    },
+    {
+      "kind": "file",
+      "ref": "docs/audits/2026-12-07-n-table-words-orientation.md, docs/audits/2026-12-07-n-table-colour-flavour.md; PR #12973"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 73"
+    }
+  ],
+  "summary": "N29 retired as a gauge (every primitive root gives the same neutral sector) and N31 retired as a definition (the annular label is the universal trace); the other four proposed…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L73",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12973",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -51,7 +51,7 @@ theorem admissible_of_pos {a : ℚ} (ha : 0 < a) : Admissible a := by
 theorem not_int_one_div {n : ℕ} (hn : 2 ≤ n) : ∀ z : ℤ, (1 / n : ℚ) ≠ z := by
   intro z h
   have hn0 : (n : ℚ) ≠ 0 := by positivity
-  have h1 : (z : ℚ) * n = 1 := by rw [← h]; field_simp
+  have h1 : (z : ℚ) * n = 1 := by rw [← h]; exact one_div_mul_cancel hn0
   have h2 : z * (n : ℤ) = 1 := by exact_mod_cast h1
   have h3 := Int.eq_one_of_mul_eq_one_left (by positivity) h2
   omega

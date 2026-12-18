@@ -25,6 +25,32 @@ caveat. This is a CONSISTENCY relation + a falsifiable target, not a derivation.
 Falsification: if the relation holds, 4He (Sigma|Dtheta| = 17.2334 rad) should show
 a leading-trace deficit ~= 0.206 * 17.2334 ~= 3.56 MeV. That is the next test.
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import json
 import sys
 from pathlib import Path
@@ -83,9 +109,9 @@ def main():
         },
     }
     from witness_base import WitnessBuilder
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "reeb-phase-deficit-consistency", witness, script_path=__file__,
-        engine="mpmath", output_dir=str(REPO / "computations")).save()
+        engine="mpmath", output_dir=str(REPO / "computations")))
     print(f"\nwrote {out.relative_to(REPO)}")
 
 

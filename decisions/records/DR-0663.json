@@ -1,0 +1,108 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0663",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Register: N13 reworded as \"the centre state is Markov\" and N25 as \"the slot fugacity is the channel fidelity x_k = cos²θ_k ∈ (0,1]\"; count unchanged (20)",
+  "decides": "Reword N13 and N25 in the register now that the centre average is in?",
+  "statement": "Register: N13 reworded as \"the centre state is Markov\" and N25 as \"the slot fugacity is the channel fidelity x_k = cos²θ_k ∈ (0,1]\"; count unchanged (20).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Apply both rewordings",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L800",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L800",
+      "quote": "Apply both rewordings"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMJ5HKrCPwpkZkxQNtnAt9MK"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11420",
+      "url": "https://github.com/litlfred/qou/pull/11420"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 800"
+    }
+  ],
+  "summary": "Register: N13 reworded as \"the centre state is Markov\" and N25 as \"the slot fugacity is the channel fidelity x_k = cos²θ_k ∈ (0,1]\"; count unchanged (20)",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L800",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11420",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

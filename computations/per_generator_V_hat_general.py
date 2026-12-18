@@ -29,8 +29,16 @@ mass tower to test F_ℓ derivation.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 import json
 import sys
 from datetime import datetime, timezone
@@ -38,6 +46,7 @@ from pathlib import Path
 
 import numpy as np
 import mpmath as mp
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 
 # Reuse Plancherel + seminormal infrastructure from mass_at_3A_proper
 from mass_at_3A_proper import (
@@ -129,15 +138,8 @@ def per_generator_V_hat_general(
 
 def li2q_mpmath(z_arg: mp.mpf, q: mp.mpf, max_terms: int = 500) -> mp.mpf:
     """Symmetric q-dilogarithm Li_2^q(z) at high precision."""
-    h = q - 1 / q
-    s = mp.mpf(0)
-    for n in range(1, max_terms + 1):
-        q_int_n = (q**n - q**(-n)) / h
-        t = z_arg**n / (n * q_int_n)
-        s += t
-        if mp.fabs(t) < mp.mpf(10) ** (-55):
-            break
-    return s
+    # Was a local loop stopping at |t| < 1e-55; now the certified series.
+    return _li_2_q_cert(z_arg, q)
 
 
 def per_braid_mass_li2q(V_hats: list[float], q: mp.mpf, z: mp.mpf) -> dict:
@@ -172,9 +174,12 @@ def main() -> int:
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
     cal2_target = M_MU_OVER_M_E
     cal_tau_e   = mp.mpf("3477.23")
-    hbar_q_sq = Vol_4_1 / cal2_target
-    hbar_q = mp.sqrt(hbar_q_sq)
-    q0 = mp.mpf(1) / (mp.mpf(1) - hbar_q)
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin. It was solved inline from
+    # m_mu/m_e = Vol(4_1)/hbar_q^2, the CAL-2 muon layer (bean qou-1c4y).
+    q0 = q_at(mp.mp.dps)
+    hbar_q = 1 - 1 / q0
+    hbar_q_sq = hbar_q ** 2
     h = q0 - 1 / q0
     # convention D (owner ruling 2026-08-15, reaffirmed 2026-08-23):
     #   z_D = q^3/(q^2+1).  Was z_C = 1/(sqrt q + 1/sqrt q), excised.
@@ -316,7 +321,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nWitness: {out}")
     return 0
 

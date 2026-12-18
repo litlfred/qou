@@ -19,13 +19,16 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-tl-bratteli-walk"
   ],
+  "cites": [
+    "references/mathlib2020"
+  ],
   "tags": [
     "temperley-lieb",
     "bratteli",
     "markov-trace",
     "random-walk"
   ],
-  "leanRef": "qou:QOU.Core.QStepIdentities.tl_bratteli_walk",
+  "leanRef": "qou:QOU.Core.QStepIdentities.BratteliProcess.tl_bratteli_walk_statement",
   "text": "tl-bratteli-walk.md",
   "provenance": "authored"
 }

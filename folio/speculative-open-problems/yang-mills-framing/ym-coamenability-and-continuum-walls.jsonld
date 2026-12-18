@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-ym-coamenability-and-continuum-walls",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ym-coamenability-and-continuum-walls",
+  "kind": "remark",
+  "title": "The four bridge walls: signed tower transport, physical $q(x) > 1$ continuum and doubling, Bichon coamenability, and dimensional transmutation",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
+    "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap",
+    "papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap",
+  "cites": [
+    "references/jaffe2006",
+    "references/bichon2003",
+    "references/bichon-derijdt-vaes2006"
+  ],
+  "tags": [
+    "yang-mills",
+    "coamenability",
+    "continuum-limit",
+    "fermion-doubling",
+    "dimensional-transmutation",
+    "rung-3a"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FibreCoamenabilityBraided",
+  "text": "ym-coamenability-and-continuum-walls.md",
+  "provenance": "authored"
+}

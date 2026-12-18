@@ -126,7 +126,7 @@ def qBetaC3Categorical (_q : ℝ) : ℝ := jonesHopfClassicalLimit
 
 /-- **`N = 3` structural-form class for `Q_β`** (§3b-cond). -/
 -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 class QbetaC3StructuralFormClass : Prop where
   c3_is_jones_hopf :
     ∀ (q : ℝ), q > 0 → qBetaC3Categorical q = jonesHopfClassicalLimit := by

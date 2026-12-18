@@ -1,0 +1,17 @@
+A1 classical: A_N s A_N = c A_N
+  N=2: c = ['1/2'], idempotent=True, == 1/N: True
+  N=3: c = ['1/3'], idempotent=True, == 1/N: True
+  N=4: c = ['1/4'], idempotent=True, == 1/N: True
+A2 q = 11/10 (test point)
+  N=2 op=T   : c=1331/2210 pred=1331/2210 holds=True idem=True (= -1/[N]: False)
+  N=2 op=q-T : c=110/221 pred=110/221 holds=True idem=True (= -1/[N]: False)
+  N=2 op=Tinv: c=1000/2431 pred=1000/2431 holds=True idem=True (= -1/[N]: False)
+  N=3 op=T   : c=161051/367410 pred=161051/367410 holds=True idem=True (= -1/[N]: False)
+  N=3 op=q-T : c=24310/36741 pred=24310/36741 holds=True idem=True (= -1/[N]: False)
+  N=3 op=Tinv: c=100000/404151 pred=100000/404151 holds=True idem=True (= -1/[N]: False)
+  N=4 op=T   : c=19487171/54456610 pred=19487171/54456610 holds=True idem=True (= -1/[N]: False)
+  N=4 op=q-T : c=4041510/5445661 pred=4041510/5445661 holds=True idem=True (= -1/[N]: False)
+  N=4 op=Tinv: c=10000000/59902271 pred=10000000/59902271 holds=True idem=True (= -1/[N]: False)
+F FCC (degree, NN inside quartet, #2nd NN, 2nd NN inside): [(12, 3, 6, 0)]
+  inside 1 / across 1/4 average share = 7/16
+all predictions held: True

@@ -6,7 +6,7 @@ $$
 
 This holds for every $q > 0$.
 
-## Scope of the explicit choice
+**Scope of the explicit choice**
 
 This explicitly constructs weights satisfying the canonical Markov-weight hypothesis. It establishes that:
 
@@ -20,7 +20,7 @@ It does not establish:
 - A formula for $\Delta\mathrm{tr}_M^{\text{can}}(q)$ at this instance, though it is computable from the canonical $(q^2 - 1)$ factorisation.
 - Any bearing on the $c_k$ ladder closure.
 
-## The canonical inhabitant, identified
+**The canonical inhabitant, identified**
 
 The canonical choice carries the weights of the Jones–Wenzl Markov trace at $z = q^3/(q^2+1)$:
 

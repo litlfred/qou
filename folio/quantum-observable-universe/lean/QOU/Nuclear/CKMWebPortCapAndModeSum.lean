@@ -65,8 +65,8 @@ commutative ring; owner ruling 2026-12-07: no fractions) (`0 sorry`,
      `∑_{n≥1} n² X^n = X(1 + X) · ∑_{k≥0} ((k + 1)(k + 2) / 2) X^k`.
    - Closed-form specialization at `p = q⁻¹` (`ħ_q = 1 - q⁻¹`):
      `ℳ₁(q) := q · Li_{-2}(q⁻¹) = (1 + q⁻¹) / ħ_q³` (§7c: `/` and `⁻¹` are `Ring.inverse`).
-     The rational bounds at the input `q₀` (`modeSumMultiplierM1_proton_bracket`) are an
-     evaluation, not cited by the block (owner card 2026-12-07: theorems stay symbolic in `q`).
+     The rational bounds at the input `q₀` are an evaluation in the block's prose, with no Lean
+     (owner cards 2026-12-07 and 2026-12-11: theorems stay symbolic in `q`).
 
 -- Ref: [cautis-kamnitzer-morrison2014] S. Cautis, J. Kamnitzer, S. Morrison, Math. Ann. 360 (2014) 351–390.
 -- Ref: [morrison-peters-snyder2017] S. Morrison, E. Peters, N. Snyder, Selecta Math. 23 (2017) 817–868.
@@ -767,62 +767,6 @@ theorem shiftedModeSum_mono {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOr
       ((1 + x) * Ring.inverse ((1 - x) ^ 3)) * eY
   have := mul_nonneg hprod (mul_pos hiX hiY).le
   linarith
-
-/-- **Proton-`q₀` Rational Enclosure for `ℳ₁(q)` and `Li_{-2}(q⁻¹)`
-(`modeSumMultiplierM1_proton_bracket`).**
-Over any strict ordered commutative ring `K`, for `1109978 ≤ 10⁶ q ≤ 1109979` with `q` and
-`1 - q⁻¹` units (automatic over a field; §7c),
-`1954 < modeSumMultiplierM1 q < 1955` and `1760 < polylogNegTwoClosed q⁻¹ < 1761`. -/
-theorem modeSumMultiplierM1_proton_bracket
-    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hlo : (1109978 : K) ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
-    (hq : IsUnit q) (hu : IsUnit (1 - Ring.inverse q)) :
-    1954 < modeSumMultiplierM1 q ∧ modeSumMultiplierM1 q < 1955 ∧
-      1760 < polylogNegTwoClosed (Ring.inverse q) ∧
-      polylogNegTwoClosed (Ring.inverse q) < 1761 := by
-  have hqpos : 0 < q := by linarith
-  have e := Ring.mul_inverse_cancel _ hq
-  have hiq : 0 < Ring.inverse q := pos_of_mul_pos_right (by rw [e]; exact one_pos) hqpos.le
-  have hiq_hi : (1109978 : K) * Ring.inverse q ≤ 1000000 := by
-    nlinarith [mul_le_mul_of_nonneg_right hlo hiq.le]
-  have hiq_lo : (1000000 : K) ≤ 1109979 * Ring.inverse q := by
-    nlinarith [mul_le_mul_of_nonneg_right hhi hiq.le]
-  rcases modeSumMultiplierM1_closed hq with ⟨hM1, _⟩
-  rw [hM1]
-  unfold polylogNegTwoClosed
-  have eU := Ring.mul_inverse_cancel _ (hu.pow 3)
-  generalize Ring.inverse ((1 - Ring.inverse q) ^ 3) = I at eU ⊢
-  generalize hu_def : 1 - Ring.inverse q = u at eU
-  have hx : Ring.inverse q = 1 - u := by rw [← hu_def]; ring
-  rw [hx] at hiq_hi hiq_lo ⊢
-  have e2 : (1 + (1 - u)) = 2 - u := by ring
-  rw [e2]
-  have hu_lo : (109978 : K) ≤ 1109978 * u := by linarith
-  have hu_hi : 1109979 * u ≤ (109979 : K) := by linarith
-  have hu_pos : 0 < u := by linarith
-  have hI : 0 < I := pos_of_mul_pos_right (by rw [eU]; exact one_pos) (pow_pos hu_pos 3).le
-  have c3l := pow_le_pow_left₀ (by norm_num) hu_lo 3
-  have c3u := pow_le_pow_left₀ (by positivity) hu_hi 3
-  have c2l := pow_le_pow_left₀ (by norm_num) hu_lo 2
-  simp only [mul_pow] at c3l c3u c2l
-  norm_num at c3l c3u c2l
-  have b1 : 0 < (2 - u) - 1954 * u ^ 3 := by linarith
-  have b2 : 0 < 1955 * u ^ 3 - (2 - u) := by linarith
-  have b3 : 0 < (1 - u) * (2 - u) - 1760 * u ^ 3 := by nlinarith
-  have b4 : 0 < 1761 * u ^ 3 - (1 - u) * (2 - u) := by nlinarith
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [← sub_pos, show (2 - u) * I - 1954 = ((2 - u) - 1954 * u ^ 3) * I by
-      linear_combination 1954 * eU]
-    exact mul_pos b1 hI
-  · rw [← sub_pos, show (1955 : K) - (2 - u) * I = (1955 * u ^ 3 - (2 - u)) * I by
-      linear_combination (-1955) * eU]
-    exact mul_pos b2 hI
-  · rw [← sub_pos, show (1 - u) * (2 - u) * I - 1760 = ((1 - u) * (2 - u) - 1760 * u ^ 3) * I by
-      linear_combination 1760 * eU]
-    exact mul_pos b3 hI
-  · rw [← sub_pos, show (1761 : K) - (1 - u) * (2 - u) * I =
-      (1761 * u ^ 3 - (1 - u) * (2 - u)) * I by linear_combination (-1761) * eU]
-    exact mul_pos b4 hI
 
 end OrbitalModeSum
 

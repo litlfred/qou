@@ -72,6 +72,13 @@ PRECISION.  mpmath 40 dps.  No float64, per AGENTS.md "PROBES ARE NOT EXEMPT".
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -160,7 +167,7 @@ def main() -> int:
     print(f"\n  allPassed: {ok}  ({sum(a['passed'] for a in assertions)}/{len(assertions)})")
 
     out = HERE / "demazure-length-cannot-carry-decay.witness.json"
-    out.write_text(json.dumps({
+    atomic_write_json(out, {
         "description": "Range test of the Demazure/reduction-length route to a categorical "
                        "decay rate. With N_ops = q_0^L and q_0 pinned, L is determined "
                        "(fit-free): 34.5 (Z) to 598.0 (neutron). The corpus assigns a "
@@ -193,7 +200,7 @@ def main() -> int:
         },
         "assertions": assertions,
         "allPassed": ok,
-    }, indent=2) + "\n")
+    }, indent=2, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

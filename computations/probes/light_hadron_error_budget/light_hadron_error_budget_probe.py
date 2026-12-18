@@ -19,6 +19,13 @@ Run from the repository root:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -367,5 +374,5 @@ OUT["mass_tower_f3b"] = dict(rows=tow, unit_scale_model_over_CODATA=s(Qp / Q_EXP
                              tower_n_minus_p_in_units_of_Qbeta_CODATA={k: s(v / Q_EXP, 10) for k, v in tower_np.items()})
 
 if __name__ == "__main__":
-    print(json.dumps(OUT, indent=1, ensure_ascii=False))
-    (Path(__file__).with_suffix(".out.json")).write_text(json.dumps(OUT, indent=1, ensure_ascii=False) + "\n")
+    print(json.dumps(OUT, indent=1, ensure_ascii=False, default=_mpf_strict_json_default))
+    atomic_write_json(Path(__file__).with_suffix(".out.json"), OUT, indent=1, ensure_ascii=False)

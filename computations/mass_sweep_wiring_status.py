@@ -14,7 +14,7 @@ reports what's CANONICAL vs EXPLORATORY vs GAP.
 | **extrapolated** | knot framework-derived, ν_SDP extrapolated | R5-full SDP solver landing |
 | **exploratory** | census-assigned knot; ν_SDP guessed | R5-full SDP solver + Rule-14 census audit |
 | **alpha-cluster** | built on n × ⁴He extrapolation | ⁴He canonical first |
-| **gap** | no atom→knot rule | Rule-14 atom-knot census expansion to A ∈ {5, 6, 7} |
+| **gap** | no atom→knot rule | Rule-14 atom-word census expansion to A ∈ {5, 6, 7} |
 | **unwired** | not even in ATOM_ASSIGN | atom→knot rule authoring |
 
 ## KLR positivity check

@@ -40,10 +40,4 @@ structure GapA4MuonMass (q0 : ℝ) where
   /-- The true mass is the product of the geometric scalar and the categorical trace correction -/
   true_mass : ℝ := topological_mass * wedderburn_correction
 
-/-- The target constraint: the Wedderburn correction must resolve the tension
-    by shifting the prediction by exactly ~1.000000210.
-    In practice, this requires discovering the exact polynomial evaluation of E_{(3,2)}. -/
-def target_correction_constraint (gap_a4 : GapA4MuonMass 1.109978) : Prop :=
-  abs (gap_a4.wedderburn_correction - 0.999999788) < 1e-8
-
 end QOU.BraidsAndKnots

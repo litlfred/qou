@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0681",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "mathlib4 volumes: woven prose, glossary links (never straight to Lean), module tables without blank Subjects, header \"mathlib4: Vol",
+  "decides": "mathlib4 volumes: woven prose, glossary links (never straight to Lean), module tables without blank Subjects, header \"mathlib4: Vol",
+  "statement": "mathlib4 volumes: woven prose, glossary links (never straight to Lean), module tables without blank Subjects, header \"mathlib4: Vol. X\", one RHS icon with bibliography, Bourbaki primary source with English translations, provenance, QA report per defect class; open-access sources are fair use (record URL and terms).",
+  "topics": [
+    "lean",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L882",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L882"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`topics/mathlib4-*.md`"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 882"
+    }
+  ],
+  "summary": "mathlib4 volumes: woven prose, glossary links (never straight to Lean), module tables without blank Subjects, header \"mathlib4: Vol",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L882",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -101,9 +101,9 @@ theorem derivative_expNeg : d⁄dX K (expNeg K) = -expNeg K := by
   simp only [map_inv₀, map_mul, map_natCast, eq_ratCast, Nat.cast_succ]
   have h1 : ((n : K) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
   have h2 : ((n.factorial : ℕ) : K) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
-  field_simp
   push_cast
-  ring
+  rw [mul_inv]
+  linear_combination (-((-1 : K) ^ n * ((n.factorial : ℕ) : K)⁻¹)) * mul_inv_cancel₀ h1
 
 /-- The renormalised tower `G_k(h) = h^{k+1} · Li_{−k}(e^{−h})`, defined without Laurent
 series: `G_0 = h/(e^h − 1)` (Mathlib `bernoulliPowerSeries`) and
@@ -156,7 +156,9 @@ theorem tower_constTerm (k : ℕ) :
   have h1 : ((k : K) + 1) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero k
   have h2 : ((k.factorial : ℕ) : K) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero k
   push_cast
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination ((-1 : K) ^ k * (bernoulli (k + 1) : K) * ((k : K) + 1)⁻¹)
+    * mul_inv_cancel₀ h2
 
 /-- **The tower is the rational polylog at `q = e^{−h}`.**
 `(1 − e^{−h})^{k+1} · G_k(h) = h^{k+1} · e^{−h} · A_k(e^{−h})`, so
@@ -200,14 +202,16 @@ omit [CharZero K] in
 /-- If `y x = 1` and `x ≠ 1` then `x/(1 − x) + y/(1 − y) = −1`. -/
 theorem pair_sum {x y : K} (hxy : y * x = 1) (hx : x ≠ 1) :
     x / (1 - x) + y / (1 - y) = -1 := by
-  have hx0 : x ≠ 0 := by rintro rfl; simp at hxy
-  have hy : y = x⁻¹ := eq_inv_of_mul_eq_one_left hxy
   have h1 : (1 - x) ≠ 0 := sub_ne_zero.mpr (Ne.symm hx)
-  have h2 : (x - 1) ≠ 0 := sub_ne_zero.mpr hx
-  subst hy
-  rw [show (1 : K) - x⁻¹ = (x - 1) / x by field_simp]
-  field_simp
-  ring
+  have h1y : (1 - y) ≠ 0 := by
+    intro h
+    apply hx
+    linear_combination hxy + x * h
+  have e1 := mul_inv_cancel₀ h1
+  have e2 := mul_inv_cancel₀ h1y
+  simp only [div_eq_mul_inv]
+  linear_combination (-1 - y * (1 - y)⁻¹) * e1 + (-x * y * (1 - x)⁻¹) * e2
+    + (-y * (1 - x)⁻¹ * (1 - y)⁻¹ - (1 - x)⁻¹) * hxy
 
 /-- **`k = 0`:** `Σ_{a=1}^{N−1} ζ^a/(1 − ζ^a) = −(N − 1)/2` for a primitive `N`-th root of unity,
 which is `(N − 1) · ζ(0)`. Proof: pair `a` with `N − a`. -/

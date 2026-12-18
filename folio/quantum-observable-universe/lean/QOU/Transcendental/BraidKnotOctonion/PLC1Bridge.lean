@@ -165,8 +165,13 @@ theorem eventually_exists_sample (Q : Polygon ℝ E) (R : Finset ℝ)
   have hp1' : (0 : ℝ) < 1 / p := by positivity
   refine ⟨S.card - 3, S, by omega, hRS,
     fun x hx => ⟨(hS x hx).1, (hS x hx).2.trans_lt (by linarith)⟩, ?_⟩
-  refine isSample_of_finset S _ (by positivity) hS ?_ (hV.trans hRS) hsep ?_
+  refine isSampleN_of_finset Q.n S _ (by positivity) hS ?_ (fun i => ?_) hsep ?_
   · exact hRS (hV (Finset.mem_image.mpr ⟨0, Finset.mem_univ _, by simp [vtime]⟩))
+  · have hv : QOU.Core.PLParamGeneric.vtime Q.n i = Q.vtime i := by
+      simp [Polygon.vtime, QOU.Core.PLParamGeneric.vtime, QOU.Core.PLParamGeneric.invN,
+        div_eq_mul_inv]
+    rw [hv]
+    exact hRS (hV (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
   · intro x hx
     obtain ⟨y, h1, h2, h3⟩ := hnext x hx
     exact ⟨y, h1, h2, h3⟩

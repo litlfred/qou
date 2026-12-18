@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:yukawa-resolvent-formfactor-a3-coulomb-shape",
+  "kind": "theorem",
+  "title": "Discrete graph-Laplacian $k$-pole Yukawa resolvent form-factor hierarchy, exact lattice second-moment invariance, minimal cusp-free $k = 3$ origin regularity, and rational-square Wallis Coulomb shape descent",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-yukawa-resolvent-formfactor-a3-coulomb-shape"
+  ],
+  "cites": [
+    "references/bozejko-speicher1991",
+    "references/nolen-schiffer1969",
+    "references/koelink-swarttouw-1994"
+  ],
+  "tags": [
+    "mirror-nuclei",
+    "coulomb",
+    "yukawa-potential",
+    "form-factor",
+    "three-body",
+    "borromean"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.yukawaWallisBinom_shape_sq_strict_descent",
+  "text": "yukawa-resolvent-formfactor-a3-coulomb-shape.md",
+  "provenance": "authored"
+}

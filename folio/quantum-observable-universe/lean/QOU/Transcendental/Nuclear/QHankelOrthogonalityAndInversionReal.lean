@@ -64,94 +64,6 @@ open QOU.Nuclear.QHankel
 
 /-! ## §1. Base Reciprocity (`Q = p² = q₀⁻²`), Zigzag `ℕ ≃ ℤ`, & Symmetric Windows -/
 
-/-- Explicit base reciprocity between the radial `E_q(2)` Jackson step `p = q₀⁻¹` (`Q = p²`)
-and the `O_q(SU(2))` sphere Haar base `q₀²`: `Q = (q₀²)⁻¹`, `Q * q₀² = 1`, and `0 < Q < 1`
-whenever `1 < q₀`. -/
-theorem radial_base_inv_sphere_base {q0 : ℝ} (hq0 : 1 < q0) :
-    let p := q0⁻¹
-    let Q := p ^ 2
-    0 < p ∧ p < 1 ∧ 0 < Q ∧ Q < 1 ∧ Q = (q0 ^ 2)⁻¹ ∧ Q * q0 ^ 2 = 1 := by
-  dsimp only
-  have hq0_pos : 0 < q0 := lt_trans zero_lt_one hq0
-  have hp_pos : 0 < q0⁻¹ := inv_pos.mpr hq0_pos
-  have hp_lt : q0⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq0
-  have hQ_pos : 0 < (q0⁻¹) ^ 2 := sq_pos_of_pos hp_pos
-  have hQ_lt : (q0⁻¹) ^ 2 < 1 := by nlinarith
-  refine ⟨hp_pos, hp_lt, hQ_pos, hQ_lt, ?_, ?_⟩
-  · rw [inv_pow]
-  · have hne : q0 ≠ 0 := ne_of_gt hq0_pos
-    field_simp
-
-/-- Zigzag bijection `ℕ → ℤ` mapping `2n ↦ n` and `2n + 1 ↦ -(n + 1)`. -/
-def intZigzag (m : ℕ) : ℤ :=
-  if m % 2 = 0 then ((m / 2 : ℕ) : ℤ) else -((m / 2 + 1 : ℕ) : ℤ)
-
-/-- Inverse of `intZigzag`. -/
-def intZigzagInv (z : ℤ) : ℕ :=
-  if 0 ≤ z then 2 * z.toNat else 2 * (-z - 1).toNat + 1
-
-/-- Explicit zigzag equivalence `ℕ ≃ ℤ` aligning `Finset.range (2 * M)` with `[-M, M - 1]`. -/
-def intZigzagEquiv : ℕ ≃ ℤ where
-  toFun := intZigzag
-  invFun := intZigzagInv
-  left_inv m := by
-    unfold intZigzag intZigzagInv
-    by_cases hm : m % 2 = 0
-    · have h0 : 0 ≤ ((m / 2 : ℕ) : ℤ) := Nat.cast_nonneg _
-      simp only [hm, h0, ↓reduceIte, Int.toNat_natCast]
-      omega
-    · have hneg : ¬(0 ≤ -((m / 2 + 1 : ℕ) : ℤ)) := by omega
-      have hsub : -(-((m / 2 + 1 : ℕ) : ℤ)) - 1 = ((m / 2 : ℕ) : ℤ) := by omega
-      simp only [hm, hneg, ↓reduceIte, hsub, Int.toNat_natCast]
-      omega
-  right_inv z := by
-    unfold intZigzag intZigzagInv
-    by_cases hz : 0 ≤ z
-    · simp only [hz, ↓reduceIte]
-      have hmod : (2 * z.toNat) % 2 = 0 := by omega
-      have hdiv : (2 * z.toNat) / 2 = z.toNat := by omega
-      simp only [hmod, hdiv, ↓reduceIte]
-      omega
-    · simp only [hz, ↓reduceIte]
-      have hmod : ¬((2 * (-z - 1).toNat + 1) % 2 = 0) := by omega
-      have hdiv : (2 * (-z - 1).toNat + 1) / 2 = (-z - 1).toNat := by omega
-      simp only [hmod, hdiv, ↓reduceIte]
-      omega
-
-theorem sum_range_intZigzag_eq_window (f : ℤ → ℝ) (M : ℕ) :
-    ∑ m ∈ range (2 * M), f (intZigzagEquiv m) =
-      ∑ i ∈ range (2 * M), f (-(M : ℤ) + i) := by
-  apply Finset.sum_nbij (fun m => if m % 2 = 0 then M + m / 2 else M - 1 - m / 2)
-  · intro m hm
-    simp only [mem_range] at hm ⊢
-    by_cases hpar : m % 2 = 0 <;> simp [hpar] <;> omega
-  · intro m₁ hm₁ m₂ hm₂ heq
-    simp only [mem_coe, mem_range] at hm₁ hm₂
-    dsimp only at heq
-    by_cases h1 : m₁ % 2 = 0 <;> by_cases h2 : m₂ % 2 = 0 <;> simp [h1, h2] at heq <;> omega
-  · intro i hi
-    simp only [mem_coe, mem_range] at hi
-    by_cases hge : M ≤ i
-    · refine ⟨2 * (i - M), ?_, ?_⟩
-      · simp only [mem_coe, mem_range]; omega
-      · dsimp only
-        have hpar : (2 * (i - M)) % 2 = 0 := by omega
-        simp only [hpar, ↓reduceIte]; omega
-    · refine ⟨2 * (M - 1 - i) + 1, ?_, ?_⟩
-      · simp only [mem_coe, mem_range]; omega
-      · dsimp only
-        have hpar : ¬((2 * (M - 1 - i) + 1) % 2 = 0) := by omega
-        simp only [hpar, ↓reduceIte]; omega
-  · intro m hm
-    simp only [mem_range] at hm
-    change f (intZigzag m) = _
-    unfold intZigzag
-    by_cases hpar : m % 2 = 0
-    · simp only [hpar, ↓reduceIte]
-      congr 1; omega
-    · simp only [hpar, ↓reduceIte]
-      congr 1; omega
-
 /-- **Symmetric window convergence on `ℤ`:** for any `Summable` sequence `f : ℤ → ℝ`,
 `∑_{i < 2M} f(-M + i)` converges to `∑'_{k : ℤ} f k` as `M → ∞`. -/
 theorem tendsto_symmetric_window_tsum {f : ℤ → ℝ} (hf : Summable f) :
@@ -298,56 +210,13 @@ theorem hahnExtonSeries_qdifference {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
   rw [h0_eq, h1_eq, h2_eq]
   linear_combination hsum_zero
 
-/-- **Analytic discharge of the lattice hypothesis of `QOU.Nuclear.QHankel.jacobi_form`.** -/
-theorem hahnExtonSeries_satisfies_jacobi_form {Q t : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
-    (ht0 : 0 < t) (hat : Q * t ^ 2 < 1) :
-    let s : ℤ → ℝ := fun k => hahnExtonSeries Q (Q * t ^ 2) (Q ^ k)
-    ∀ k : ℤ,
-      t * (t ^ (k + 1) * s (k + 1) + t ^ (k - 1) * s (k - 1)) -
-        (1 + t ^ 2) * (t ^ k * s k) = -(Q ^ k * (t ^ k * s k)) := by
-  dsimp only
-  set Qu : ℝˣ := Units.mk0 Q (ne_of_gt hQ0)
-  set tu : ℝˣ := Units.mk0 t (ne_of_gt ht0)
-  have hs : ∀ k : ℤ,
-      (tu : ℝ) ^ 2 * hahnExtonSeries Q (Q * t ^ 2) (Q ^ (k + 2)) -
-        (1 + (tu : ℝ) ^ 2 - ((Qu ^ (k + 1) : ℝˣ) : ℝ)) *
-          hahnExtonSeries Q (Q * t ^ 2) (Q ^ (k + 1)) +
-        hahnExtonSeries Q (Q * t ^ 2) (Q ^ k) = 0 := by
-    intro k
-    have hqd := hahnExtonSeries_qdifference hQ0 hQ1 (by positivity) hat (Q ^ k)
-    have hpow1 : Q * Q ^ k = Q ^ (k + 1) := by
-      rw [zpow_add_one₀ (ne_of_gt hQ0), mul_comm]
-    have hpow12 : Q * Q ^ (k + 1) = Q ^ (k + 2) := by
-      conv_rhs => rw [show k + 2 = (k + 1) + 1 by ring, zpow_add_one₀ (ne_of_gt hQ0), mul_comm]
-    have hpow2 : Q ^ 2 * Q ^ k = Q ^ (k + 2) := by
-      rw [← hpow12, ← hpow1]; ring
-    rw [hpow1, hpow2] at hqd
-    simp only [Qu, tu, Units.val_zpow_eq_zpow_val, Units.val_mk0]
-    have hQne : Q ≠ 0 := ne_of_gt hQ0
-    apply mul_left_cancel₀ hQne
-    linear_combination hqd + hahnExtonSeries Q (Q * t ^ 2) (Q ^ (k + 1)) * hpow12
-  intro k
-  simpa only [Qu, tu, Units.val_zpow_eq_zpow_val, Units.val_mk0] using
-    QOU.Nuclear.QHankel.jacobi_form Qu tu (fun m => hahnExtonSeries Q (Q * t ^ 2) (Q ^ m)) hs k
+/-! The lattice hypothesis of `QOU.Nuclear.QHankel.jacobi_form` for the Hahn–Exton series is the
+Core lemma `hahnExtonSeries_jacobi_form` (`QOU.Core.QHankelPochhammer`) applied to
+`hahnExtonSeries_qdifference` above, at the units `Q`, `t`; the former real-number copy
+`hahnExtonSeries_satisfies_jacobi_form` had no consumer and is in the fsh-guts Recycle Bin
+(`retired-lean/transcendental-per-theorem`). -/
 
 /-! ## §3. Euler `q`-Exponential `qExpEuler`, Symmetric `hahnExtonPhi`, & Darboux Identities -/
-
-/-- `i`-th term `(-1)^i Q^{i(i-1)/2} w^i / (Q; Q)_i` of Euler's `q`-exponential series. -/
-noncomputable def qExpEulerTerm (Q w : ℝ) (i : ℕ) : ℝ :=
-  (-1 : ℝ) ^ i * Q ^ (i * (i - 1) / 2) * w ^ i / qPoch Q Q i
-
-@[simp] theorem qExpEulerTerm_zero (Q w : ℝ) : qExpEulerTerm Q w 0 = 1 := by
-  simp [qExpEulerTerm]
-
-/-- Non-negative Gaussian majorant `Q^{i(i-1)/2} (B / (1 - Q))^i` for `qExpEulerTerm`. -/
-noncomputable def eulerMajorant (Q B : ℝ) (i : ℕ) : ℝ :=
-  Q ^ (i * (i - 1) / 2) * (B / (1 - Q)) ^ i
-
-theorem eulerMajorant_nonneg {Q B : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hB : 0 ≤ B) (i : ℕ) :
-    0 ≤ eulerMajorant Q B i := by
-  have h1Q : 0 < 1 - Q := sub_pos.mpr hQ1
-  unfold eulerMajorant
-  positivity
 
 theorem summable_eulerMajorant {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (B : ℝ) (hB : 0 ≤ B) :
     Summable (eulerMajorant Q B) := by
@@ -361,6 +230,7 @@ theorem summable_eulerMajorant {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (B : ℝ) (
     have hstep : eulerMajorant Q (B + 1) (i + 1) =
         (Q ^ i * ((B + 1) / (1 - Q))) * eulerMajorant Q (B + 1) i := by
       unfold eulerMajorant
+      simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
       simp only [Nat.add_sub_cancel, tri_succ_eq, pow_add, pow_succ]
       ring
     rw [hstep, norm_mul, Real.norm_of_nonneg (by positivity)]
@@ -369,28 +239,14 @@ theorem summable_eulerMajorant {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (B : ℝ) (
   have hnn : 0 ≤ eulerMajorant Q B i := eulerMajorant_nonneg hQ0 hQ1 hB i
   rw [Real.norm_of_nonneg hnn]
   unfold eulerMajorant
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   exact pow_le_pow_left₀ (by positivity) (div_le_div_of_nonneg_right (by linarith) (le_of_lt h1Q)) i
-
-theorem norm_qExpEulerTerm_le {Q B w : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
-    (hB : 0 ≤ B) (hw : |w| ≤ B) (i : ℕ) :
-    ‖qExpEulerTerm Q w i‖ ≤ eulerMajorant Q B i := by
-  rcases qPoch_self_bounds hQ0 hQ1 i with ⟨hp_ge, hp_pos, _⟩
-  unfold qExpEulerTerm eulerMajorant
-  rw [Real.norm_eq_abs, abs_div, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
-    abs_of_pos (pow_pos hQ0 _), abs_pow, abs_of_pos hp_pos]
-  rw [div_pow, mul_div_assoc]
-  apply mul_le_mul_of_nonneg_left _ (by positivity)
-  calc |w| ^ i / qPoch Q Q i
-      ≤ B ^ i / qPoch Q Q i :=
-        div_le_div_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg w) hw i) (le_of_lt hp_pos)
-    _ ≤ B ^ i / (1 - Q) ^ i :=
-        div_le_div_of_nonneg_left (pow_nonneg hB i) (pow_pos (by linarith) i) hp_ge
 
 theorem summable_qExpEulerTerm {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
     Summable (qExpEulerTerm Q w) :=
   Summable.of_norm_bounded (summable_eulerMajorant hQ0 hQ1 |w| (abs_nonneg w))
-    (norm_qExpEulerTerm_le hQ0 hQ1 (abs_nonneg w) (le_refl _))
+    ((fun k => (Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') (abs_nonneg w) (le_refl _) k)))
 
 /-- Euler's analytic `q`-exponential `E_Q(w) = ∑'_{i=0}^∞ (-1)^i Q^{i(i-1)/2} w^i / (Q; Q)_i = (w; Q)_∞`. -/
 noncomputable def qExpEuler (Q w : ℝ) : ℝ :=
@@ -401,15 +257,15 @@ noncomputable def qExpEuler (Q w : ℝ) : ℝ :=
   rw [tsum_eq_single 0]
   · simp [qExpEulerTerm]
   · intro i hi
-    simp [qExpEulerTerm, zero_pow hi]
+    simp [Ring.inverse_eq_inv', qExpEulerTerm, zero_pow hi]
 
 theorem norm_qExpEuler_le_majorant {Q B w : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
     (hB : 0 ≤ B) (hw : |w| ≤ B) :
     ‖qExpEuler Q w‖ ≤ ∑' i : ℕ, eulerMajorant Q B i := by
   have hmaj := summable_eulerMajorant hQ0 hQ1 B hB
   have hsn : Summable (fun i : ℕ => ‖qExpEulerTerm Q w i‖) :=
-    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (norm_qExpEulerTerm_le hQ0 hQ1 hB hw) hmaj
-  exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_tsum (norm_qExpEulerTerm_le hQ0 hQ1 hB hw) hmaj)
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) ((fun k => (Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') hB hw k))) hmaj
+  exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_tsum ((fun k => (Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') hB hw k))) hmaj)
 
 /-- **Euler's first-order `q`-difference equation `qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w)`.**
 Its cut form, at rational `0 < Q < 1` with no real number, is
@@ -427,6 +283,7 @@ theorem qExpEuler_qdiff {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
         -w * qExpEulerTerm Q (Q * w) i := by
     intro i
     unfold qExpEulerTerm
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     simp only [Nat.add_sub_cancel, tri_succ_eq, qPoch_succ]
     have h1 : 1 - Q * Q ^ i ≠ 0 := by
       have : Q * Q ^ i < 1 := by
@@ -458,29 +315,6 @@ theorem qExpEuler_qdiff {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
   rw [qExpEulerTerm_zero] at h0a h0b
   linarith
 
-/-- Cut form at rational `0 < Q < 1`: `QOU.Core.QExpEulerStep.euler_iter_agree`. -/
-theorem qExpEuler_iter {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) (r : ℕ) :
-    qExpEuler Q w = qPoch w Q r * qExpEuler Q (w * Q ^ r) := by
-  induction r with
-  | zero => simp
-  | succ k ih =>
-      rw [ih, qExpEuler_qdiff hQ0 hQ1 (w * Q ^ k), qPoch_succ]
-      have hmul : Q * (w * Q ^ k) = w * Q ^ (k + 1) := by rw [pow_succ]; ring
-      rw [hmul]
-      ring
-
-/-- **Zeroes of `qExpEuler` at `w = Q^{-s}` (`s : ℕ`).** Cut form at rational `0 < Q < 1`:
-`QOU.Core.QExpEulerStep.euler_zero_agree`. -/
-theorem qExpEuler_neg_pow_zero {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (s : ℕ) :
-    qExpEuler Q (Q ^ (-(s : ℤ))) = 0 := by
-  rw [qExpEuler_iter hQ0 hQ1 _ (s + 1)]
-  have hp0 : qPoch (Q ^ (-(s : ℤ))) Q (s + 1) = 0 := by
-    unfold qPoch
-    refine Finset.prod_eq_zero (mem_range.mpr (Nat.lt_succ_self s)) ?_
-    have hne : Q ≠ 0 := ne_of_gt hQ0
-    rw [← zpow_natCast, ← zpow_add₀ hne, neg_add_cancel, zpow_zero, sub_self]
-  rw [hp0, zero_mul]
-
 /-- Lipschitz bound `|qExpEuler Q w - 1| ≤ |w| * C` on `|w| ≤ 1`, giving continuity at `0`. -/
 theorem abs_qExpEuler_sub_one_le {Q w : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hw : |w| ≤ 1) :
     |qExpEuler Q w - 1| ≤ |w| * ((1 - Q)⁻¹ * ∑' i : ℕ, eulerMajorant Q 1 i) := by
@@ -496,6 +330,7 @@ theorem abs_qExpEuler_sub_one_le {Q w : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hw : |
     intro i
     rcases qPoch_self_bounds hQ0 hQ1 (i + 1) with ⟨hp_ge, hp_pos, _⟩
     unfold qExpEulerTerm eulerMajorant
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     simp only [Nat.add_sub_cancel, tri_succ_eq]
     rw [Real.norm_eq_abs, abs_div, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
       abs_of_pos (pow_pos hQ0 _), abs_pow, abs_of_pos hp_pos, pow_add Q, pow_succ |w|]
@@ -543,20 +378,20 @@ theorem qExpEuler_self_pos_and_qPoch_lower_bound {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : 
     have := abs_sub_le_iff.mp (hclose.trans hr)
     linarith
   have hpos_E : 0 < qExpEuler Q Q := by
-    rw [qExpEuler_iter hQ0 hQ1 Q r, show Q * Q ^ r = Q ^ (r + 1) by rw [← pow_succ']]
+    rw [qExpEuler_iter (qExpEuler_qdiff hQ0 hQ1) Q r, show Q * Q ^ r = Q ^ (r + 1) by rw [← pow_succ']]
     exact mul_pos (qPoch_self_bounds hQ0 hQ1 r).2.1 (by linarith)
   refine ⟨hpos_E, ?_⟩
   set M₁ := ∑' i : ℕ, eulerMajorant Q 1 i
   have hM1_pos : 0 < M₁ := by
     have hnn : ∀ i, 0 ≤ eulerMajorant Q 1 i := eulerMajorant_nonneg hQ0 hQ1 zero_le_one
     have h0 := (summable_eulerMajorant hQ0 hQ1 1 zero_le_one).tsum_eq_zero_add
-    have ht0 : eulerMajorant Q 1 0 = 1 := by simp [eulerMajorant]
+    have ht0 : eulerMajorant Q 1 0 = 1 := by simp [Ring.inverse_eq_inv', eulerMajorant]
     have htail : 0 ≤ ∑' i : ℕ, eulerMajorant Q 1 (i + 1) :=
       tsum_nonneg (fun i => hnn (i + 1))
     change 0 < ∑' i : ℕ, eulerMajorant Q 1 i
     linarith
   refine ⟨qExpEuler Q Q / M₁, div_pos hpos_E hM1_pos, fun n => ?_⟩
-  have hiter := qExpEuler_iter hQ0 hQ1 Q n
+  have hiter := qExpEuler_iter (qExpEuler_qdiff hQ0 hQ1) Q n
   have hQn1 : |Q * Q ^ n| ≤ 1 := by
     rw [abs_of_pos (by positivity), ← pow_succ']
     exact pow_le_one₀ (le_of_lt hQ0) (le_of_lt hQ1)
@@ -571,31 +406,6 @@ theorem qExpEuler_self_pos_and_qPoch_lower_bound {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : 
   rw [div_le_iff₀ hM1_pos, hiter]
   exact mul_le_mul_of_nonneg_left hbound (le_of_lt (qPoch_self_bounds hQ0 hQ1 n).2.1)
 
-/-- Symmetric two-variable double-sum kernel behind `hahnExtonPhi`. -/
-noncomputable def phiKernel (Q b z : ℝ) (ij : ℕ × ℕ) : ℝ :=
-  (-1 : ℝ) ^ (ij.1 + ij.2) *
-    Q ^ (ij.1 * (ij.1 - 1) / 2 + ij.2 * (ij.2 - 1) / 2 + ij.1 * ij.2) *
-    b ^ ij.1 * z ^ ij.2 / (qPoch Q Q ij.1 * qPoch Q Q ij.2)
-
-theorem norm_phiKernel_le {Q B₁ B₂ b z : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
-    (hB₁ : 0 ≤ B₁) (hB₂ : 0 ≤ B₂) (hb : |b| ≤ B₁) (hz : |z| ≤ B₂) (ij : ℕ × ℕ) :
-    ‖phiKernel Q b z ij‖ ≤ eulerMajorant Q B₁ ij.1 * eulerMajorant Q B₂ ij.2 := by
-  have hsplit : phiKernel Q b z ij =
-      Q ^ (ij.1 * ij.2) * (qExpEulerTerm Q b ij.1 * qExpEulerTerm Q z ij.2) := by
-    unfold phiKernel qExpEulerTerm
-    rw [pow_add (-1 : ℝ), pow_add Q, pow_add Q]
-    ring
-  rw [hsplit, norm_mul, norm_mul, Real.norm_of_nonneg (by positivity)]
-  have hQij : Q ^ (ij.1 * ij.2) ≤ 1 := pow_le_one₀ (le_of_lt hQ0) (le_of_lt hQ1)
-  have h1 := norm_qExpEulerTerm_le hQ0 hQ1 hB₁ hb ij.1
-  have h2 := norm_qExpEulerTerm_le hQ0 hQ1 hB₂ hz ij.2
-  calc Q ^ (ij.1 * ij.2) * (‖qExpEulerTerm Q b ij.1‖ * ‖qExpEulerTerm Q z ij.2‖)
-      ≤ 1 * (eulerMajorant Q B₁ ij.1 * eulerMajorant Q B₂ ij.2) := by
-        apply mul_le_mul hQij
-          (mul_le_mul h1 h2 (norm_nonneg _) (eulerMajorant_nonneg hQ0 hQ1 hB₁ ij.1))
-          (by positivity) zero_le_one
-    _ = eulerMajorant Q B₁ ij.1 * eulerMajorant Q B₂ ij.2 := one_mul _
-
 theorem summable_phiKernel {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : ℝ) :
     Summable (phiKernel Q b z) := by
   have hm := Summable.mul_of_nonneg
@@ -604,7 +414,7 @@ theorem summable_phiKernel {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : ℝ) :
     (eulerMajorant_nonneg hQ0 hQ1 (abs_nonneg b))
     (eulerMajorant_nonneg hQ0 hQ1 (abs_nonneg z))
   exact Summable.of_norm_bounded hm
-    (norm_phiKernel_le hQ0 hQ1 (abs_nonneg b) (abs_nonneg z) (le_refl _) (le_refl _))
+    ((fun k => (Real.norm_eq_abs _).trans_le (norm_phiKernel_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') (abs_nonneg b) (abs_nonneg z) (le_refl _) (le_refl _) k)))
 
 /-- Symmetric two-variable Hahn–Exton entire function
 `Φ(b, z; Q) = ∑'_{j=0}^∞ (-1)^j Q^{j(j-1)/2} E_Q(b Q^j) z^j / (Q; Q)_j`. -/
@@ -623,9 +433,9 @@ theorem summable_hahnExtonPhiTerm {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : �
   have hEj := norm_qExpEuler_le_majorant hQ0 hQ1 (abs_nonneg b) hbj
   have hfac : (-1 : ℝ) ^ j * Q ^ (j * (j - 1) / 2) * qExpEuler Q (b * Q ^ j) * z ^ j / qPoch Q Q j =
       qExpEuler Q (b * Q ^ j) * qExpEulerTerm Q z j := by
-    unfold qExpEulerTerm; ring
+    unfold qExpEulerTerm; simp only [Ring.inverse_eq_inv']; ring
   rw [hfac, norm_mul]
-  exact mul_le_mul hEj (norm_qExpEulerTerm_le hQ0 hQ1 (abs_nonneg z) (le_refl _) j)
+  exact mul_le_mul hEj (((Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') (abs_nonneg z) (le_refl _) j)))
     (norm_nonneg _) (tsum_nonneg (eulerMajorant_nonneg hQ0 hQ1 (abs_nonneg b)))
 
 /-- **Two-variable Hahn symmetry `Φ(b, z; Q) = Φ(z, b; Q)` (`qou-t3nx`).** -/
@@ -643,6 +453,7 @@ theorem hahnExtonPhi_symm {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : ℝ) :
             qExpEulerTerm Q (u * Q ^ j) i := by
       intro i
       unfold phiKernel qExpEulerTerm
+      simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
       rw [pow_add (-1 : ℝ), pow_add Q, pow_add Q, mul_pow u (Q ^ j) i, ← pow_mul Q j i]
       ring
     simp_rw [hmul, tsum_mul_left]
@@ -656,7 +467,7 @@ theorem hahnExtonPhi_symm {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : ℝ) :
   congr 1; ext i; congr 1; ext j
   dsimp only
   unfold phiKernel
-  dsimp only
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   rw [add_comm i j, add_comm (i * (i - 1) / 2) (j * (j - 1) / 2), mul_comm i j]
   ring
 
@@ -667,6 +478,7 @@ theorem hahnExtonPhi_symm {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : ℝ) :
   rw [hq]
   congr 1; ext j
   unfold qExpEulerTerm
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   simp [qExpEuler_zero]
 
 /-- Uniform Lipschitz continuity of `b ↦ hahnExtonPhi Q b z` for `|b| ≤ 1`, `|z| ≤ 1`. -/
@@ -683,6 +495,7 @@ theorem abs_hahnExtonPhi_sub_zero_left_le {Q b z : ℝ} (hQ0 : 0 < Q) (hQ1 : Q <
     rw [hq, ← hs1.tsum_sub hs2]
     congr 1; ext j
     unfold qExpEulerTerm
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     ring
   set M₁ := ∑' i : ℕ, eulerMajorant Q 1 i
   have hM1_nn : 0 ≤ M₁ := tsum_nonneg (eulerMajorant_nonneg hQ0 hQ1 zero_le_one)
@@ -703,7 +516,7 @@ theorem abs_hahnExtonPhi_sub_zero_left_le {Q b z : ℝ} (hQ0 : 0 < Q) (hQ1 : Q <
     rw [norm_mul, Real.norm_eq_abs]
     calc |qExpEuler Q (b * Q ^ j) - 1| * ‖qExpEulerTerm Q z j‖
         ≤ (|b| * ((1 - Q)⁻¹ * M₁)) * eulerMajorant Q 1 j :=
-          mul_le_mul hlip' (norm_qExpEulerTerm_le hQ0 hQ1 zero_le_one hz j) (norm_nonneg _) (by positivity)
+          mul_le_mul hlip' (((Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') zero_le_one hz j))) (norm_nonneg _) (by positivity)
       _ = (|b| * (1 - Q)⁻¹ * M₁) * eulerMajorant Q 1 j := by ring
   have hmaj_mul := (summable_eulerMajorant hQ0 hQ1 1 zero_le_one).mul_left (|b| * (1 - Q)⁻¹ * M₁)
   have hsn : Summable (fun j : ℕ => ‖(qExpEuler Q (b * Q ^ j) - 1) * qExpEulerTerm Q z j‖) :=
@@ -732,7 +545,7 @@ theorem qExpEuler_mul_hahnExtonSeries {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
   rw [← tsum_mul_left]
   congr 1; ext j
   rw [hahnExtonCoeff_closed Q a j, Ring.inverse_eq_inv', ← div_eq_mul_inv,
-    qExpEuler_iter hQ0 hQ1 a j]
+    qExpEuler_iter (qExpEuler_qdiff hQ0 hQ1) a j]
   have hp_ne : qPoch a Q j ≠ 0 := by
     unfold qPoch
     rw [prod_ne_zero_iff]
@@ -758,13 +571,6 @@ theorem hahnExtonPhi_contiguity_left {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z 
   rw [hmul] at heul
   rw [heul, mul_pow Q z j]
   ring
-
-/-- **Second Darboux contiguity on `hahnExtonPhi`: `Φ(b, Q z) - Φ(b, z) = z Φ(b Q, Q z)`.** -/
-theorem hahnExtonPhi_contiguity_right {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : ℝ) :
-    hahnExtonPhi Q b (Q * z) - hahnExtonPhi Q b z = z * hahnExtonPhi Q (b * Q) (Q * z) := by
-  rw [hahnExtonPhi_symm hQ0 hQ1 b (Q * z), hahnExtonPhi_symm hQ0 hQ1 b z,
-    hahnExtonPhi_symm hQ0 hQ1 (b * Q) (Q * z), mul_comm Q z, mul_comm b Q]
-  exact hahnExtonPhi_contiguity_left hQ0 hQ1 z b
 
 /-! ## §4. Lattice `q`-Bessel State, Orthogonality, Unit Normalization, & `q`-Hankel Inversion -/
 
@@ -799,7 +605,7 @@ theorem qBesselLattice_darboux_lower {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
   have hne_p : p ≠ 0 := ne_of_gt hp0
   have hne_t : t ≠ 0 := ne_of_gt ht0
   have hne_Q : p ^ 2 ≠ 0 := ne_of_gt hQ0
-  have hcont := hahnExtonPhi_contiguity_right hQ0 hQ1 (p ^ 2 * t ^ 2) ((p ^ 2) ^ k)
+  have hcont := hahnExtonPhi_contiguity_right (hahnExtonPhi_symm hQ0 hQ1) (hahnExtonPhi_contiguity_left hQ0 hQ1) (p ^ 2 * t ^ 2) ((p ^ 2) ^ k)
   have hz1 : p ^ 2 * (p ^ 2) ^ k = (p ^ 2) ^ (k + 1) := by
     rw [zpow_add_one₀ hne_Q, mul_comm]
   have hb1 : p ^ 2 * t ^ 2 * p ^ 2 = p ^ 2 * (p * t) ^ 2 := by ring
@@ -856,33 +662,6 @@ theorem qBesselLattice_darboux_raise {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
     ← mul_assoc (p ^ (1 - k) * t), hp2_id]
   ring
 
-/-- **Symmetric Jacobi lattice equation (`QHankelGreenIdentity` hypothesis) for all `p, t > 0`.** -/
-theorem qBesselLattice_jacobi_eq {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
-    (ht0 : 0 < t) (k : ℤ) :
-    t * (qBesselLattice p t (k + 1) + qBesselLattice p t (k - 1)) -
-      (1 + t ^ 2) * qBesselLattice p t k = -((p ^ 2) ^ k * qBesselLattice p t k) := by
-  have hd1 := qBesselLattice_darboux_lower hp0 hp1 ht0 k
-  have hd1_next := qBesselLattice_darboux_lower hp0 hp1 ht0 (k + 1)
-  rw [show k + 1 - 1 = k by ring] at hd1_next
-  have hd2 := qBesselLattice_darboux_raise hp0 hp1 ht0 k
-  have hne_p : p ≠ 0 := ne_of_gt hp0
-  have hp_sq1 : (p ^ 2) ^ k * p ^ (-k) = p ^ k := by
-    rw [sq, mul_zpow, mul_assoc, ← zpow_add₀ hne_p, add_neg_cancel, zpow_zero, mul_one]
-  have hp_sq2 : (p ^ 2) ^ k * p ^ (1 - k) = p ^ (k + 1) := by
-    rw [sq, mul_zpow, ← zpow_add₀ hne_p, ← zpow_add₀ hne_p]
-    congr 1; ring
-  have hmul_d2 : (p ^ 2) ^ k * qBesselLattice p t k =
-      p ^ k * qBesselLattice p (p * t) k -
-        t * (p ^ (k + 1) * qBesselLattice p (p * t) (k + 1)) := by
-    calc (p ^ 2) ^ k * qBesselLattice p t k
-        = (p ^ 2) ^ k * (p ^ (-k) * qBesselLattice p (p * t) k -
-            p ^ (1 - k) * t * qBesselLattice p (p * t) (k + 1)) := by rw [hd2]
-      _ = ((p ^ 2) ^ k * p ^ (-k)) * qBesselLattice p (p * t) k -
-            t * (((p ^ 2) ^ k * p ^ (1 - k)) * qBesselLattice p (p * t) (k + 1)) := by ring
-      _ = p ^ k * qBesselLattice p (p * t) k -
-            t * (p ^ (k + 1) * qBesselLattice p (p * t) (k + 1)) := by rw [hp_sq1, hp_sq2]
-  linear_combination t * hd1_next - hd1 + hmul_d2
-
 /-- **Uniform two-sided decay of `p^k qBesselLattice p τ k` across all `0 < τ ≤ 1` (`qou-t3nx`).** -/
 theorem qBesselLattice_uniform_bounds {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
     ∃ C_p > 0, ∀ τ : ℝ, 0 < τ → τ ≤ 1 →
@@ -898,7 +677,7 @@ theorem qBesselLattice_uniform_bounds {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
   set M₁ := ∑' i : ℕ, eulerMajorant Q 1 i
   have hM1_pos : 0 < M₁ := by
     have h0 := (summable_eulerMajorant hQ0 hQ1 1 zero_le_one).tsum_eq_zero_add
-    have ht0 : eulerMajorant Q 1 0 = 1 := by simp [eulerMajorant]
+    have ht0 : eulerMajorant Q 1 0 = 1 := by simp [Ring.inverse_eq_inv', eulerMajorant]
     have htail : 0 ≤ ∑' i : ℕ, eulerMajorant Q 1 (i + 1) :=
       tsum_nonneg fun i => eulerMajorant_nonneg hQ0 hQ1 zero_le_one (i + 1)
     change 0 < ∑' i : ℕ, eulerMajorant Q 1 i
@@ -939,9 +718,9 @@ theorem qBesselLattice_uniform_bounds {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
             ((p ^ 2) ^ ((k : ℤ) + 1)) ^ j / qPoch Q Q j =
             qExpEuler Q (p ^ 2 * τ ^ 2 * Q ^ j) *
               qExpEulerTerm Q ((p ^ 2) ^ ((k : ℤ) + 1)) j := by
-          unfold qExpEulerTerm; ring
+          unfold qExpEulerTerm; simp only [Ring.inverse_eq_inv']; ring
         rw [hrew, norm_mul]
-        exact mul_le_mul hEj (norm_qExpEulerTerm_le hQ0 hQ1 zero_le_one hz_le1 j)
+        exact mul_le_mul hEj (((Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') zero_le_one hz_le1 j)))
           (norm_nonneg _) (le_of_lt hM1_pos)
       have hmaj_mul := (summable_eulerMajorant hQ0 hQ1 1 zero_le_one).mul_left M₁
       have hsn := Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hterm hmaj_mul
@@ -976,7 +755,10 @@ theorem qBesselLattice_uniform_bounds {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
       have hpow_eq : Q ^ (-(r : ℤ)) * Q ^ j = Q ^ (-((r - j : ℕ) : ℤ)) := by
         rw [← zpow_natCast, ← zpow_add₀ (ne_of_gt hQ0)]
         congr 1; omega
-      rw [hpow_eq, qExpEuler_neg_pow_zero hQ0 hQ1 (r - j)]
+      rw [hpow_eq, show qExpEuler Q (Q ^ (-((r - j : ℕ) : ℤ))) = 0 by
+        rw [zpow_neg, zpow_natCast, ← inv_pow, ← Ring.inverse_eq_inv']
+        exact qExpEuler_neg_pow_zero (qExpEuler_qdiff hQ0 hQ1)
+          (isUnit_iff_ne_zero.mpr (ne_of_gt hQ0)) (r - j)]
       ring
     have hsplit_sum : ∑' j : ℕ, g j = ∑' idx : ℕ, g (idx + (r + 1)) := by
       have hadd := hg_sum.sum_add_tsum_nat_add (r + 1)
@@ -1112,15 +894,6 @@ theorem qBesselLattice_uniform_bounds {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
       _ = C_p * (p ^ ((r + 1) ^ 2) * τ ^ (r + 1)) := mul_assoc _ _ _
       _ ≤ C_p * p ^ (r + 1) := mul_le_mul_of_nonneg_left hp_sq_le (le_of_lt hCp_pos)
 
-private lemma pow_shift_natAbs_le {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (k m : ℤ) :
-    p ^ (k + m).natAbs ≤ p ^ k.natAbs * (p⁻¹) ^ m.natAbs := by
-  have htri : k.natAbs ≤ (k + m).natAbs + m.natAbs := by omega
-  have hle := pow_le_pow_of_le_one (le_of_lt hp0) (le_of_lt hp1) htri
-  rw [pow_add] at hle
-  have hne : p ^ m.natAbs ≠ 0 := pow_ne_zero _ (ne_of_gt hp0)
-  have hmul := mul_le_mul_of_nonneg_right hle (by positivity : 0 ≤ (p⁻¹) ^ m.natAbs)
-  rwa [mul_assoc, ← mul_pow, mul_inv_cancel₀ (ne_of_gt hp0), one_pow, mul_one] at hmul
-
 /-- **Summability of the `q`-Hankel inner product on `ℤ` for all `0 < p < 1`, `0 < t ≤ 1`.** -/
 theorem summable_qBessel_inner {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
     (ht0 : 0 < t) (ht1 : t ≤ 1) (m n : ℤ) :
@@ -1145,9 +918,9 @@ theorem summable_qBessel_inner {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
       _ = _ := by ring
   rw [hid, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (zpow_pos hp0 _)]
   have hb1 : |p ^ (k + m) * qBesselLattice p t (k + m)| ≤ C_p * (p ^ k.natAbs * (p⁻¹) ^ m.natAbs) :=
-    (hall (k + m)).trans (mul_le_mul_of_nonneg_left (pow_shift_natAbs_le hp0 hp1 k m) (le_of_lt hCp))
+    (hall (k + m)).trans (mul_le_mul_of_nonneg_left (by simpa only [Ring.inverse_eq_inv'] using pow_shift_natAbs_le hp0 hp1 (isUnit_iff_ne_zero.mpr hp0.ne') k m) (le_of_lt hCp))
   have hb2 : |p ^ (k + n) * qBesselLattice p t (k + n)| ≤ C_p * (p ^ k.natAbs * (p⁻¹) ^ n.natAbs) :=
-    (hall (k + n)).trans (mul_le_mul_of_nonneg_left (pow_shift_natAbs_le hp0 hp1 k n) (le_of_lt hCp))
+    (hall (k + n)).trans (mul_le_mul_of_nonneg_left (by simpa only [Ring.inverse_eq_inv'] using pow_shift_natAbs_le hp0 hp1 (isUnit_iff_ne_zero.mpr hp0.ne') k n) (le_of_lt hCp))
   have hprod := mul_le_mul hb1 hb2 (abs_nonneg _) (by positivity)
   calc p ^ (-m - n) * |p ^ (k + m) * qBesselLattice p t (k + m)| *
           |p ^ (k + n) * qBesselLattice p t (k + n)|
@@ -1360,8 +1133,15 @@ theorem qhankel_orthogonality_int {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
     intro M
     have hw := QOU.Nuclear.QHankel.qhankel_window Qu t (qBesselLattice p t)
       (fun k => by
-        simpa only [Qu, Units.val_zpow_eq_zpow_val, Units.val_mk0] using
-          qBesselLattice_jacobi_eq hp0 hp1 ht0 k)
+        simpa only [Qu, Q, Units.val_zpow_eq_zpow_val, Units.val_pow_eq_pow_val, Units.val_mk0,
+            neg_mul] using
+          qBesselLattice_jacobi_eq (u := Units.mk0 p (ne_of_gt hp0))
+            (fun j => by
+              simpa only [Units.val_zpow_eq_zpow_val, Units.val_mk0] using
+                qBesselLattice_darboux_lower hp0 hp1 ht0 j)
+            (fun j => by
+              simpa only [Units.val_zpow_eq_zpow_val, Units.val_mk0] using
+                qBesselLattice_darboux_raise hp0 hp1 ht0 j) k)
       m n (-(M : ℤ)) (2 * M)
     have htop : -(M : ℤ) + ((2 * M : ℕ) : ℤ) - 1 = (M : ℤ) - 1 := by omega
     rw [htop] at hw

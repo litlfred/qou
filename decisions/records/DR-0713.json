@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0713",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Items 4 and 8 (hyperbolic volume, fluid dynamics): a file that really needs transcendental numbers moves to the cut (`QOU.Transcendental`); everything else should be formal or…",
+  "decides": "Items 4 and 8 (hyperbolic volume, fluid dynamics): a file that really needs transcendental numbers moves to the cut (`QOU.Transcendental`); everything else should be formal or…",
+  "statement": "Items 4 and 8 (hyperbolic volume, fluid dynamics): a file that really needs transcendental numbers moves to the cut (`QOU.Transcendental`); everything else should be formal or algebraic, stated on the category.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L838",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L838",
+      "quote": "T---> move to cuts … i mean actually requiring transcenental #'s..... most should be formal/algebraic … .... on the category"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11783",
+      "url": "https://github.com/litlfred/qou/pull/11783"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dk7p"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 838"
+    }
+  ],
+  "summary": "Items 4 and 8 (hyperbolic volume, fluid dynamics): a file that really needs transcendental numbers moves to the cut (`QOU.Transcendental`); everything else should be formal or…",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L838",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11783",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

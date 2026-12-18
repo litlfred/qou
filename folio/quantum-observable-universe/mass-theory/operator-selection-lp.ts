@@ -2,7 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:operator-selection-lp",
-  lean: { ref: "qou:QOU.Confinement.operator_selection_lp", validation: "not_checked" },
+  lean: {
+    ref: "qou:QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial",
+    validation: "not_checked",
+  },
   title: "Knot operator selection as linear program with LP duality",
   tags: [
     "linear-programming",
@@ -21,6 +24,11 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rules 3 and 4). The old lean.ref QOU.Confinement.operator_selection_lp did not resolve, and the declaration of that name assumed the zero-gap identity it was meant to prove. The statement is narrowed to items 1-4, exactly QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial, now the lean.ref. The unproved claim that the optimal value is zero whenever feasible, the n = 3 vertex count, strong duality (cited) and complementary slackness moved to rem:operator-selection-lp-degeneracy.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

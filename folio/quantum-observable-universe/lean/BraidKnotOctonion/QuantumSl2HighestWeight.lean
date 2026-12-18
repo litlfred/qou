@@ -78,9 +78,12 @@ theorem hwVec_E (q : 𝕜) (hq : q ≠ 0) (m m' j : ℕ) (hjm : j ≤ m) (hjm' :
     rw [hwCoef, show m - (p + 1) + 1 = m - p by omega, show m' - (p + r + 1) + p + 1 = m' - r by omega,
       show m' - (r + 1) + 1 = m' - r by omega, show p + r + 1 - 1 - p = r by omega,
       kp_eq_zpow q hq (by omega : r ≤ m')]
-    field_simp
-    rw [mul_assoc, ← zpow_add₀ hq, add_neg_cancel, zpow_zero]
-    ring
+    have eD := mul_inv_cancel₀ hmp
+    have ew : q ^ (wt m' r) * q ^ (-wt m' r) = 1 := by
+      rw [← zpow_add₀ hq, add_neg_cancel, zpow_zero]
+    simp only [div_eq_mul_inv]
+    linear_combination (-(hwCoef q m m' (p + r + 1) p * qint q (m' - r) * q ^ (wt m' r)
+      * q ^ (-wt m' r))) * eD - hwCoef q m m' (p + r + 1) p * qint q (m' - r) * ew
   · simp [show ¬(p + 1 + r = j) by omega, show ¬(p + (r + 1) = j) by omega]
 
 /-- The entries of `Δ(E) u` on `V_{m+1} ⊗ V_{m'+1}`. -/
@@ -130,11 +133,13 @@ theorem hw_unique (q : 𝕜) (hq : q ≠ 0) (m m' j : ℕ) (hjm' : j ≤ m')
       rw [e1, e2, ih (by omega) (by omega) (by omega)] at hE'
       have hmp : qint q (m - p) ≠ 0 := hint p (by omega)
       rw [hwCoef, show m' - j + p + 1 = m' - (j - 1 - p) by omega]
-      field_simp
       have hz : q ^ (wt m' (j - 1 - p)) * q ^ (-wt m' (j - 1 - p)) = 1 := by
         rw [← zpow_add₀ hq, add_neg_cancel, zpow_zero]
-      linear_combination (q ^ (-wt m' (j - 1 - p))) * hE' - (u (⟨p + 1, h1⟩, ⟨j - (p + 1), h2⟩)
-        * qint q (m - p)) * hz
+      have eD := mul_inv_cancel₀ hmp
+      simp only [div_eq_mul_inv]
+      linear_combination q ^ (-wt m' (j - 1 - p)) * (qint q (m - p))⁻¹ * hE'
+        - u (⟨p + 1, h1⟩, ⟨j - (p + 1), h2⟩) * qint q (m - p) * (qint q (m - p))⁻¹ * hz
+        - u (⟨p + 1, h1⟩, ⟨j - (p + 1), h2⟩) * eD
   funext ⟨⟨p, hp⟩, ⟨r, hr⟩⟩
   simp only [Pi.smul_apply, smul_eq_mul, hwVec]
   by_cases hpr : p + r = j
@@ -261,7 +266,9 @@ theorem hwCoef_mul_prod (q : 𝕜) (hq : q ≠ 0) (m m' j p : ℕ) (hp : ∀ i <
             / qint q (m - p) * ((∏ i ∈ Finset.range p, qint q (m - i)) * qint q (m - p))
           = -(hwCoef q m m' j p * ∏ i ∈ Finset.range p, qint q (m - i))
           * qint q (m' - j + p + 1) * q ^ (-wt m' (j - 1 - p)) := by
-      field_simp
+      rw [mul_comm (∏ i ∈ Finset.range p, qint q (m - i)) (qint q (m - p)), ← mul_assoc,
+        div_mul_cancel₀ _ hmp]
+      ring
     rw [this, ih (fun i hi => hp i (by omega))]
     ring
 
@@ -423,5 +430,23 @@ theorem monodromy_deltaF_pow_hwVec (m m' j i : ℕ) (hjm : j ≤ m) (hjm' : j �
     monodromy_hwVec s hs hq2 m m' j hjm hjm' hint hint1 hint2, mulVec_smul]
 
 end Monodromy
+
+/-! ### The braiding over a commutative ring -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- **The braiding** `Ř = P ∘ R` over a commutative ring, `si` standing for `s⁻¹`. -/
+noncomputable def rCheckMatOf (s si : R) (hsi : s * si = 1) (m m' : ℕ) :
+    Matrix (Fin (m' + 1) × Fin (m + 1)) (Fin (m + 1) × Fin (m' + 1)) R :=
+  (rMatOf s si hsi m m').submatrix Prod.swap id
+
+end RingForm
+
+/-- **Over a field with `s² − s⁻² ≠ 0`, `rCheckMat` is the ring braiding at `si = s⁻¹`.** -/
+theorem rCheckMat_eq_rCheckMatOf {s : 𝕜} (hs : s ≠ 0) (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0)
+    (m m' : ℕ) : rCheckMat s hs m m' = rCheckMatOf s s⁻¹ (mul_inv_cancel₀ hs) m m' := by
+  rw [rCheckMat, rCheckMatOf, rMat_eq_rMatOf hs hq2]
 
 end QOU.Mass.QuantumSl2

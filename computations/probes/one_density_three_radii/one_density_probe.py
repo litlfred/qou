@@ -56,7 +56,7 @@ def _inputs_key() -> str:
     h = hashlib.sha256()
     for f in PART_WITNESSES:
         d = json.loads(f.read_text())
-        h.update(json.dumps(d.get("data", d), sort_keys=True).encode())
+        h.update(json.dumps(d.get("data", d), sort_keys=True, default=_mpfj).encode())
     for f in PART_CODE:
         h.update(f.read_bytes())
     return h.hexdigest()[:16]
@@ -91,10 +91,10 @@ class ShellAtCell(nst.ShellTerm):
             self._hw[A] = float(hw)  # float64-intentional
         return self._hw[A]
 
-    def _grid(self, A):
+    def _grid(self, A, k=1):
         R = nst.LAM * self.c * A ** (1.0 / 3.0)
         Rb = R + 8 * nst.LAM
-        n = int(Rb * nst.NGRID_PER_FM)
+        n = int(Rb * nst.NGRID_PER_FM * k)
         h = Rb / (n + 1)
         return R, h, h * __import__("numpy").arange(1, n + 1)
 

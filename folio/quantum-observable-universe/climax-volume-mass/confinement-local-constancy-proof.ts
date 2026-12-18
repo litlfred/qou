@@ -7,6 +7,7 @@ export default proof({
     "prop:confinement-local-constancy",
     "prop:phase-boundary-variety",
     "prop:shadow-price-continuity",
+    "rem:shadow-price-rationality",
     "def:confinement-level",
   ],
   authorNotes: [

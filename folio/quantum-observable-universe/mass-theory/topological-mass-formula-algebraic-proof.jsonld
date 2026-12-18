@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Topological mass formula (algebraic, $\\mathbb{Q}(q)$-side)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-topological-mass-formula-algebraic"
+    "papers/quantum-observable-universe/blocks/prop-topological-mass-formula-algebraic",
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
   ],
   "text": "topological-mass-formula-algebraic-proof.md",
   "provenance": "authored"

@@ -46,7 +46,8 @@ import _path_bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt as _fmt  # noqa: E402
+from _precision import fmt as _fmt, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402  (AME registry)
 
 t0 = time.time()
@@ -62,6 +63,7 @@ B_D_AME_MEV = float(AME_B_DEUTERON_MEV_VALIDATION)  # AME2020 deuteron binding (
 
 
 def main():
+    set_compute_dps(85)
     # NO FLOAT64 (AGENTS.md "PROBES ARE NOT EXEMPT", bean qou-stqr).
     # Was:  h = float(pyhecke.gram.h); q0 = (h + math.sqrt(h*h + 4))/2
     # Two leaks in two lines — `gram.h` is the float64 module constant (5.0e-17
@@ -220,6 +222,7 @@ def _emit_witness(results, q0, h, word_bound, word_free, sum_dim_sq,
             "f64_gap_reading": "this IS the float64 floor, not a disagreement about "
                                "the mathematics",
         },
+        "weight_family": "markov_y_lambda_convention_D",
         "characters": [
             {"partition": list(lam), "dim": dim,
              "chi_bound": _fmt(chi_b), "chi_free": _fmt(chi_f),
@@ -234,12 +237,11 @@ def _emit_witness(results, q0, h, word_bound, word_free, sum_dim_sq,
     _sys.path.insert(0, os.path.join(here, "..", "substrate"))
     from _precision import fmt as _fmt_unused  # noqa: E402,F401
     from witness_base import WitnessBuilder  # noqa: E402
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python")
     out["scriptFile"] = os.path.basename(__file__)
     dest = os.path.join(here, "..", "h6-deuteron-free-word-chi-lambda.witness.json")
-    with open(dest, "w", encoding="utf-8") as f:
-        json.dump(out, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    _atomic_write_json(dest, out, indent=2, ensure_ascii=False)
     print(f"[witness] wrote {os.path.normpath(dest)}", flush=True)
 
 

@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0226",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Epic `08a2` M4: keep the period map Φ an open hypothesis and try the germ route; no core definition changes",
+  "decides": "Epic `08a2` M4: keep the period map Φ an open hypothesis and try the germ route; no core definition changes",
+  "statement": "Epic `08a2` M4: keep the period map Φ an open hypothesis and try the germ route; no core definition changes.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Choose how the Hecke q maps to the period domain (milestone M4)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L431",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L431",
+      "quote": "Choose how the Hecke q maps to the period domain (milestone M4) … Keep Φ open, try the germ route"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9948",
+      "url": "https://github.com/litlfred/qou/pull/9948"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-rrgk"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 431"
+    }
+  ],
+  "summary": "Epic `08a2` M4: keep the period map Φ an open hypothesis and try the germ route; no core definition changes",
+  "createdAt": "2026-11-28",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L431",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9948",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

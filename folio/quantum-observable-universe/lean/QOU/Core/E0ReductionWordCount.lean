@@ -4,6 +4,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic
 import Mathlib.Data.Real.Basic
+import QOU.Core.RingInverse
 /-
 # `E₀` as a count of Hecke reduction words, and what that does and does not give
 
@@ -59,9 +60,62 @@ which a reduction step occurs.
 **Algebraic part, moved out of `QOU.Transcendental.Nuclear.E0ReductionWordCount`** (per-theorem strangler,
 `skills/local/qou-lean-rules.md` §7e). Every declaration keeps its old name and namespace.
 -/
+noncomputable section
+
 namespace QOU.QBeta.E0Words
 
 section Generic
+
+variable {R : Type*} [CommRing R]
+
+/-- `E₀/m_e = 1/(q(q-1))` equals `c_q − q⁻¹ = 1/(q-1) − 1/q`, over any commutative ring
+(`1/x` read as `Ring.inverse x`, `x ≠ 0` as `IsUnit x`). -/
+theorem E0_ratio_eq_cq_sub (q : R) (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    Ring.inverse (q * (q - 1)) = Ring.inverse (q - 1) - Ring.inverse q := by
+  have e1 := Ring.mul_inverse_cancel q hq0
+  have e2 := Ring.mul_inverse_cancel _ hq1
+  have e3 := Ring.mul_inverse_cancel _ (hq0.mul hq1)
+  · linear_combination (q^3*Ring.inverse q*Ring.inverse (q - 1)*Ring.inverse (q * (q - 1))
+      - 2*q^2*Ring.inverse q*Ring.inverse (q - 1)*Ring.inverse (q * (q - 1))
+      + q*Ring.inverse q*Ring.inverse (q - 1)*Ring.inverse (q * (q - 1)) - Ring.inverse q
+      + Ring.inverse (q - 1) - Ring.inverse (q * (q - 1))) * e1
+      + (-q*Ring.inverse q*(q^2*Ring.inverse (q - 1)*Ring.inverse (q * (q - 1))
+      - q*Ring.inverse (q - 1)*Ring.inverse (q * (q - 1)) + Ring.inverse q - Ring.inverse (q - 1)
+      + Ring.inverse (q * (q - 1)))) * e2
+      + (-q*Ring.inverse q*Ring.inverse (q - 1)*(q - 1)*(Ring.inverse q - Ring.inverse (q
+      - 1))) * e3
+
+/-- The two-term tower factor is also a rational identity: with `ℏ_q = 1 - 1/q`,
+`1 - ℏ_q² = (2q - 1)/q²`. -/
+theorem one_sub_hbar_sq (q : R) (hq0 : IsUnit q) :
+    1 - (1 - Ring.inverse q) ^ 2 = (2 * q - 1) * Ring.inverse (q ^ 2) := by
+  have e1 := Ring.mul_inverse_cancel q hq0
+  have e2 := Ring.mul_inverse_cancel _ (hq0.pow 2)
+  · linear_combination (-q^3*Ring.inverse q^3*Ring.inverse (q ^ 2)
+      + 2*q^3*Ring.inverse q^2*Ring.inverse (q ^ 2) - q^2*Ring.inverse q^2*Ring.inverse (q ^ 2)
+      + 2*q^2*Ring.inverse q*Ring.inverse (q ^ 2)
+      + q*Ring.inverse q^3 - 2*q*Ring.inverse q^2 - q*Ring.inverse q*Ring.inverse (q ^ 2)
+      + 2*q*Ring.inverse (q ^ 2)
+      + Ring.inverse q^2 - 2*Ring.inverse q - Ring.inverse (q ^ 2)) * e1
+      + (q^2*Ring.inverse q^3*(Ring.inverse q - 2)) * e2
+
+/-- **The ideal-powers grading reproduces the tower factor only at `q = 2`.**
+`(1/q)² = ℏ_q² = (1 - 1/q)²` iff `q = 2`, over any integral domain (the branch
+`1/q = -(1 - 1/q)` would force `1 = 0`). -/
+theorem idealPowers_factor_eq_tower_iff [IsDomain R] (q : R) (hq0 : IsUnit q) :
+    Ring.inverse q ^ 2 = (1 - Ring.inverse q) ^ 2 ↔ q = 2 := by
+  have e := Ring.mul_inverse_cancel q hq0
+  rw [sq_eq_sq_iff_eq_or_eq_neg]
+  constructor
+  · rintro (h | h)
+    · linear_combination (-q) * h + 2 * e
+    · exfalso
+      have : (1 : R) = 0 := by linear_combination h
+      exact one_ne_zero this
+  · intro h
+    left
+    subst h
+    linear_combination e
 
 end Generic
 
@@ -73,3 +127,5 @@ noncomputable def wt (q : ℝ) (k : ℕ) : ℝ := (1 / q) ^ k
 end Archimedean
 
 end QOU.QBeta.E0Words
+
+end

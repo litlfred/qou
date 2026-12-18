@@ -1,3 +1,6 @@
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
+
 /-
   WHY THE WHITEHEAD SUM HAS NO POWER OF `N` IN FRONT — the exact half-product.
 
@@ -23,13 +26,13 @@
   exact half-product is proved here.
 
   Archimedean (ℝ).
+
+Archimedean step: T3 whiteheadDen_sq
+
+The other archimedean statements of this file are one per module in the `WhiteheadSharpConstant/` chain; import `QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant.WhiteheadKashaevEqSqrtMulSumQbinomSq` for all of them.
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
-import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
-
 namespace QOU.Knot.FigureEightVolume
-
 open Real
 
 /-- **The half-product squares to `N`.** For `N = 2M + 1`,
@@ -68,19 +71,6 @@ theorem whiteheadDen_sq (M : ℕ) :
   rw [hlow, hhigh] at hsplit
   rw [sq, hsplit, hfull]
 
-/-- **The half-product is `√N`.** For `N = 2M + 1`,
-`∏_{j=1}^{M} 2 sin(jπ/N) = √N`: the Whitehead-chain denominator is exact. -/
-theorem whiteheadDen_eq_sqrt (M : ℕ) :
-    whiteheadDen (2 * M + 1) M = Real.sqrt ((2 * M + 1 : ℕ) : ℝ) := by
-  have hpos := whiteheadDen_pos (N := 2 * M + 1) (M := M) (by omega)
-  rw [← whiteheadDen_sq M, Real.sqrt_sq hpos.le]
-
-/-- The term-log identity with the exact constant:
-`log S_{M,k} = 2·(s_{k+M} − s_k) − ½·log N`, `N = 2M + 1`. -/
-theorem log_whiteheadDen_eq (M : ℕ) :
-    Real.log (whiteheadDen (2 * M + 1) M) = Real.log ((2 * M + 1 : ℕ) : ℝ) / 2 := by
-  rw [whiteheadDen_eq_sqrt, Real.log_sqrt (by positivity)]
-
 /-! ## The `U_q(su₂)` form: each term is `√N` times a squared quantum binomial -/
 
 /-- The quantum binomial `[k+M choose M]_q` at `q = e^{iπ/N}`, written with the
@@ -90,29 +80,5 @@ balanced quantum integers `[j] = sin(jπ/N)/sin(π/N)`; the common factor
 noncomputable def whiteheadQBinom (N M k : ℕ) : ℝ :=
   (∏ j ∈ Finset.Icc (k + 1) (k + M), (2 * Real.sin ((j : ℝ) * (π / N))))
     / whiteheadDen N M
-
-/-- **Exact `U_q(su₂)` form of the Whitehead term.** For `N = 2M + 1`,
-`S_{M,k} = √N · [k+M choose M]_q²` at `q = e^{iπ/N}`, so
-`P_M = √N · Σ_{k=0}^{M} [k+M choose M]_q²`. -/
-theorem whiteheadTerm_eq_sqrt_mul_qbinom_sq (M k : ℕ) :
-    whiteheadTerm (2 * M + 1) M k
-      = Real.sqrt ((2 * M + 1 : ℕ) : ℝ) * whiteheadQBinom (2 * M + 1) M k ^ 2 := by
-  have hD := whiteheadDen_eq_sqrt M
-  unfold whiteheadTerm whiteheadNum whiteheadQBinom
-  rw [Finset.prod_pow, hD]
-  set P := ∏ j ∈ Finset.Icc (k + 1) (k + M), (2 * Real.sin ((j : ℝ) * (π / ((2 * M + 1 : ℕ) : ℝ))))
-  set r := Real.sqrt ((2 * M + 1 : ℕ) : ℝ) with hr
-  have hrpos : 0 < r := Real.sqrt_pos.mpr (by positivity)
-  field_simp
-
-/-- The Whitehead-chain sum in `U_q(su₂)` form:
-`P_M = √N · Σ_{k=0}^{M} [k+M choose M]_q²`, `N = 2M + 1`. -/
-theorem whiteheadKashaev_eq_sqrt_mul_sum_qbinom_sq (M : ℕ) :
-    whiteheadKashaev (2 * M + 1) M
-      = Real.sqrt ((2 * M + 1 : ℕ) : ℝ)
-        * ∑ k ∈ Finset.range (M + 1), whiteheadQBinom (2 * M + 1) M k ^ 2 := by
-  unfold whiteheadKashaev
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun k _ => whiteheadTerm_eq_sqrt_mul_qbinom_sq M k
 
 end QOU.Knot.FigureEightVolume

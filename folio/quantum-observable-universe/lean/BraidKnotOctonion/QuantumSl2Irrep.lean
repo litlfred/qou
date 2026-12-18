@@ -1,5 +1,6 @@
 import BraidKnotOctonion.QuantumSl2Fundamental
 import Mathlib.Tactic.Module
+import Mathlib.Algebra.Ring.GeomSum
 
 /-!
 # The `(m+1)`-dimensional irreducible representation of `U_q(sl₂)`
@@ -39,23 +40,179 @@ def qint (q : 𝕜) (k : ℕ) : 𝕜 := (q ^ k - q⁻¹ ^ k) / (q - q⁻¹)
 
 @[simp] theorem qint_zero (q : 𝕜) : qint q 0 = 0 := by simp [qint]
 
+/-! ### Over a commutative ring
+
+`qintOf q qi k = Σ_{i<k} q^i qi^(k-1-i)` is the quantum integer with no division
+(`qi` stands for `q⁻¹`); `qintOf q qi k · (q − qi) = q^k − qi^k`, and over a field with
+`q − q⁻¹ ≠ 0` it is `qint` (`qint_eq_qintOf`).  The irreducible `V_{m+1}` is a `RepOf`
+over any commutative ring (`irrepOf`). -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- The quantum integer over a commutative ring, `[k] = Σ_{i<k} q^i qi^(k-1-i)`. -/
+def qintOf (q qi : R) (k : ℕ) : R := ∑ i ∈ Finset.range k, q ^ i * qi ^ (k - 1 - i)
+
+@[simp] theorem qintOf_zero (q qi : R) : qintOf q qi 0 = 0 := by simp [qintOf]
+
+@[simp] theorem qintOf_one (q qi : R) : qintOf q qi 1 = 1 := by simp [qintOf]
+
+/-- `[k](q − qi) = q^k − qi^k`. -/
+theorem qintOf_mul_sub (q qi : R) (k : ℕ) : qintOf q qi k * (q - qi) = q ^ k - qi ^ k :=
+  geom_sum₂_mul q qi k
+
+/-- `[p+1] = q^p + qi [p]`. -/
+theorem qintOf_succ (q qi : R) (p : ℕ) : qintOf q qi (p + 1) = q ^ p + qi * qintOf q qi p := by
+  unfold qintOf
+  simp only [Nat.add_sub_cancel]
+  exact geom_sum₂_succ_eq q qi
+
+/-- `[k]` is symmetric in `q ↔ qi`. -/
+theorem qintOf_comm (q qi : R) (k : ℕ) : qintOf q qi k = qintOf qi q k :=
+  geom_sum₂_comm q qi k
+
+/-- `[p+1] = qi^p + q [p]`. -/
+theorem qintOf_succ' (q qi : R) (p : ℕ) : qintOf q qi (p + 1) = qi ^ p + q * qintOf q qi p := by
+  rw [qintOf_comm, qintOf_succ, qintOf_comm]
+
+/-- **The quantum-integer commutator identity, cleared**:
+`(q − qi)([a][p+1] − [p][a+1]) = q^a qi^p − qi^a q^p`. -/
+theorem qintOf_commutator (q qi : R) (a p : ℕ) :
+    (q - qi) * (qintOf q qi a * qintOf q qi (p + 1) - qintOf q qi p * qintOf q qi (a + 1))
+      = q ^ a * qi ^ p - qi ^ a * q ^ p := by
+  rw [qintOf_succ q qi p, qintOf_succ q qi a]
+  linear_combination q ^ p * qintOf_mul_sub q qi a - q ^ a * qintOf_mul_sub q qi p
+
+variable (q qi : R)
+
+/-- `E` on `V_{m+1}` over a commutative ring. -/
+def irrepEOf (m : ℕ) : Matrix (Fin (m + 1)) (Fin (m + 1)) R :=
+  fun i j => if (i : ℕ) + 1 = j then qintOf q qi (m - j + 1) else 0
+
+/-- `F` on `V_{m+1}` over a commutative ring. -/
+def irrepFOf (m : ℕ) : Matrix (Fin (m + 1)) (Fin (m + 1)) R :=
+  fun i j => if (i : ℕ) = j + 1 then qintOf q qi (j + 1) else 0
+
+/-- `K` on `V_{m+1}`: `K v_j = q^{m−j} qi^j v_j`. -/
+def irrepKpOf (m : ℕ) : Matrix (Fin (m + 1)) (Fin (m + 1)) R :=
+  Matrix.diagonal fun j => q ^ (m - (j : ℕ)) * qi ^ (j : ℕ)
+
+/-- `K⁻¹` on `V_{m+1}`. -/
+def irrepKmOf (m : ℕ) : Matrix (Fin (m + 1)) (Fin (m + 1)) R :=
+  Matrix.diagonal fun j => qi ^ (m - (j : ℕ)) * q ^ (j : ℕ)
+
+variable {q qi}
+
+theorem irrepEOf_mul_irrepFOf (m : ℕ) :
+    irrepEOf q qi m * irrepFOf q qi m
+      = Matrix.diagonal fun j : Fin (m + 1) =>
+          qintOf q qi (m - (j : ℕ)) * qintOf q qi ((j : ℕ) + 1) := by
+  ext ⟨i, hi⟩ ⟨j, hj⟩
+  simp only [mul_apply, irrepEOf, irrepFOf, diagonal_apply, Fin.mk.injEq]
+  rw [Fin.sum_univ_eq_sum_range (fun k => (if i + 1 = k then qintOf q qi (m - k + 1) else 0) *
+    (if k = j + 1 then qintOf q qi (j + 1) else 0))]
+  simp only [ite_mul, zero_mul, mul_ite, mul_zero]
+  rw [Finset.sum_ite_eq']
+  simp only [Finset.mem_range]
+  by_cases hij : i = j
+  · subst hij
+    by_cases him : i + 1 < m + 1
+    · simp [him, show m - (i + 1) + 1 = m - i by omega]
+    · have : m - i = 0 := by omega
+      simp [him, this]
+  · simp only [hij, if_false]
+    split_ifs <;> first | rfl | omega
+
+theorem irrepFOf_mul_irrepEOf (m : ℕ) :
+    irrepFOf q qi m * irrepEOf q qi m
+      = Matrix.diagonal fun j : Fin (m + 1) =>
+          qintOf q qi (j : ℕ) * qintOf q qi (m - (j : ℕ) + 1) := by
+  ext ⟨i, hi⟩ ⟨j, hj⟩
+  simp only [mul_apply, irrepEOf, irrepFOf, diagonal_apply, Fin.mk.injEq]
+  rw [Fin.sum_univ_eq_sum_range (fun k => (if i = k + 1 then qintOf q qi (k + 1) else 0) *
+    (if k + 1 = j then qintOf q qi (m - j + 1) else 0))]
+  by_cases hij : i = j
+  · subst hij
+    rcases Nat.eq_zero_or_pos i with h0 | hpos
+    · subst h0
+      simp
+    · obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
+      rw [Finset.sum_eq_single k]
+      · simp
+      · intro b _ hb; rw [if_neg (by omega), zero_mul]
+      · intro h; exact absurd (Finset.mem_range.mpr (by omega)) h
+  · simp only [hij, if_false]
+    apply Finset.sum_eq_zero
+    intro k _
+    split_ifs <;> first | omega | simp
+
+/-- **The `(m+1)`-dimensional irreducible representation over a commutative ring.** -/
+def irrepOf (hqi : q * qi = 1) (m : ℕ) : RepOf q qi (Fin (m + 1)) where
+  E := irrepEOf q qi m
+  F := irrepFOf q qi m
+  Kp := irrepKpOf q qi m
+  Km := irrepKmOf q qi m
+  Kp_Km := by
+    rw [irrepKpOf, irrepKmOf, diagonal_mul_diagonal, ← diagonal_one]
+    congr 1; funext j
+    rw [show q ^ (m - (j : ℕ)) * qi ^ (j : ℕ) * (qi ^ (m - (j : ℕ)) * q ^ (j : ℕ))
+        = (q * qi) ^ (m - (j : ℕ)) * (q * qi) ^ (j : ℕ) by ring, hqi, one_pow, one_pow, one_mul]
+  Km_Kp := by
+    rw [irrepKpOf, irrepKmOf, diagonal_mul_diagonal, ← diagonal_one]
+    congr 1; funext j
+    rw [show qi ^ (m - (j : ℕ)) * q ^ (j : ℕ) * (q ^ (m - (j : ℕ)) * qi ^ (j : ℕ))
+        = (q * qi) ^ (m - (j : ℕ)) * (q * qi) ^ (j : ℕ) by ring, hqi, one_pow, one_pow, one_mul]
+  KE := by
+    ext ⟨i, hi⟩ ⟨j, hj⟩
+    simp only [irrepKpOf, irrepKmOf, diagonal_mul, mul_diagonal, irrepEOf, smul_apply,
+      smul_eq_mul]
+    by_cases h : i + 1 = j
+    · subst h
+      simp only [if_true]
+      rw [show m - i = (m - (i + 1)) + 1 by omega]
+      rw [show q ^ (m - (i + 1) + 1) * qi ^ i * qintOf q qi (m - (i + 1) + 1)
+            * (qi ^ (m - (i + 1)) * q ^ (i + 1))
+          = (q * qi) ^ (m - (i + 1)) * (q * qi) ^ i * (q ^ 2 * qintOf q qi (m - (i + 1) + 1))
+          by ring, hqi, one_pow, one_pow, one_mul, one_mul]
+    · simp [h]
+  KF := by
+    ext ⟨i, hi⟩ ⟨j, hj⟩
+    simp only [irrepKpOf, irrepKmOf, diagonal_mul, mul_diagonal, irrepFOf, smul_apply,
+      smul_eq_mul]
+    by_cases h : i = j + 1
+    · subst h
+      simp only [if_true]
+      rw [show m - j = (m - (j + 1)) + 1 by omega]
+      rw [show q ^ (m - (j + 1)) * qi ^ (j + 1) * qintOf q qi (j + 1)
+            * (qi ^ (m - (j + 1) + 1) * q ^ j)
+          = (q * qi) ^ (m - (j + 1)) * (q * qi) ^ j * (qi ^ 2 * qintOf q qi (j + 1))
+          by ring, hqi, one_pow, one_pow, one_mul, one_mul]
+    · simp [h]
+  EF := by
+    rw [irrepEOf_mul_irrepFOf, irrepFOf_mul_irrepEOf, diagonal_sub, irrepKpOf, irrepKmOf,
+      diagonal_sub, ← diagonal_smul]
+    congr 1; funext ⟨j, hj⟩
+    simp only [Pi.smul_apply, smul_eq_mul]
+    exact qintOf_commutator q qi (m - j) j
+
+end RingForm
+
+/-- Over a field with `q − q⁻¹ ≠ 0`, `qint` is the ring quantum integer at `qi = q⁻¹`. -/
+theorem qint_eq_qintOf {q : 𝕜} (hq2 : q - q⁻¹ ≠ 0) (k : ℕ) : qint q k = qintOf q q⁻¹ k := by
+  rw [qint, div_eq_iff hq2, qintOf_mul_sub]
+
 /-- The quantum-integer identity behind `[E,F] = (K − K⁻¹)/(q − q⁻¹)`:
 `[a][p+1] − [p][a+1] = (q^a q^{−p} − q^{−a} q^p)/(q − q⁻¹)`, i.e. `[a − p]` when `a ≥ p`.
 Used with `a = m − p`. -/
-theorem qint_commutator (q : 𝕜) (hq : q ≠ 0) (a p : ℕ) :
+theorem qint_commutator (q : 𝕜) (_hq : q ≠ 0) (a p : ℕ) :
     qint q a * qint q (p + 1) - qint q p * qint q (a + 1)
       = (q - q⁻¹)⁻¹ * (q ^ a * q⁻¹ ^ p - q⁻¹ ^ a * q ^ p) := by
-  unfold qint
-  simp only [pow_succ, inv_pow]
-  have ha : q ^ a ≠ 0 := pow_ne_zero _ hq
-  have hp : q ^ p ≠ 0 := pow_ne_zero _ hq
-  set A := q ^ a
-  set P := q ^ p
-  have key : (A - A⁻¹) * (P * q - P⁻¹ * q⁻¹) - (P - P⁻¹) * (A * q - A⁻¹ * q⁻¹)
-      = (q - q⁻¹) * (A * P⁻¹ - A⁻¹ * P) := by
-    field_simp; ring
-  rw [div_mul_div_comm, div_mul_div_comm, ← sub_div, key]
-  field_simp
+  by_cases hq2 : q - q⁻¹ = 0
+  · simp [qint, hq2]
+  rw [qint_eq_qintOf hq2, qint_eq_qintOf hq2, qint_eq_qintOf hq2, qint_eq_qintOf hq2,
+    eq_inv_mul_iff_mul_eq₀ hq2]
+  exact qintOf_commutator q q⁻¹ a p
 
 variable (q : 𝕜)
 
@@ -125,14 +282,8 @@ def irrep (hq : q ≠ 0) (m : ℕ) : Rep q (Fin (m + 1)) where
   F := irrepF q m
   Kp := irrepKp q m
   Km := irrepKm q m
-  Kp_Km := by
-    rw [irrepKp, irrepKm, diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext j
-    simp only [inv_pow]; field_simp
-  Km_Kp := by
-    rw [irrepKp, irrepKm, diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext j
-    simp only [inv_pow]; field_simp
+  Kp_Km := (irrepOf (mul_inv_cancel₀ hq) m).Kp_Km
+  Km_Kp := (irrepOf (mul_inv_cancel₀ hq) m).Km_Kp
   KE := by
     ext ⟨i, hi⟩ ⟨j, hj⟩
     simp only [irrepKp, irrepKm, diagonal_mul, mul_diagonal, irrepE, smul_apply, smul_eq_mul]
@@ -140,8 +291,10 @@ def irrep (hq : q ≠ 0) (m : ℕ) : Rep q (Fin (m + 1)) where
     · subst h
       simp only [if_true]
       rw [show m - i = (m - (i + 1)) + 1 by omega]
-      simp only [inv_pow, pow_succ]
-      field_simp
+      rw [show q ^ (m - (i + 1) + 1) * q⁻¹ ^ i * qint q (m - (i + 1) + 1)
+            * (q⁻¹ ^ (m - (i + 1)) * q ^ (i + 1))
+          = (q * q⁻¹) ^ (m - (i + 1)) * (q * q⁻¹) ^ i * (q ^ 2 * qint q (m - (i + 1) + 1))
+          by ring, mul_inv_cancel₀ hq, one_pow, one_pow, one_mul, one_mul]
     · simp [h]
   KF := by
     ext ⟨i, hi⟩ ⟨j, hj⟩
@@ -150,8 +303,10 @@ def irrep (hq : q ≠ 0) (m : ℕ) : Rep q (Fin (m + 1)) where
     · subst h
       simp only [if_true]
       rw [show m - j = (m - (j + 1)) + 1 by omega]
-      simp only [inv_pow, pow_succ]
-      field_simp
+      rw [show q ^ (m - (j + 1)) * q⁻¹ ^ (j + 1) * qint q (j + 1)
+            * (q⁻¹ ^ (m - (j + 1) + 1) * q ^ j)
+          = (q * q⁻¹) ^ (m - (j + 1)) * (q * q⁻¹) ^ j * (q⁻¹ ^ 2 * qint q (j + 1))
+          by ring, mul_inv_cancel₀ hq, one_pow, one_pow, one_mul, one_mul]
     · simp [h]
   EF := by
     rw [irrepE_mul_irrepF, irrepF_mul_irrepE, diagonal_sub, irrepKp, irrepKm, diagonal_sub,
@@ -159,6 +314,16 @@ def irrep (hq : q ≠ 0) (m : ℕ) : Rep q (Fin (m + 1)) where
     congr 1; funext ⟨j, hj⟩
     simp only [Pi.smul_apply, smul_eq_mul]
     rw [show m - j + 1 = (m - j) + 1 from rfl, qint_commutator q hq (m - j) j]
+
+/-- Over a field with `q − q⁻¹ ≠ 0`, `irrepE` is the ring `irrepEOf` at `qi = q⁻¹`. -/
+theorem irrepE_eq_irrepEOf {q : 𝕜} (hq2 : q - q⁻¹ ≠ 0) (m : ℕ) :
+    irrepE q m = irrepEOf q q⁻¹ m := by
+  ext i j; simp only [irrepE, irrepEOf, qint_eq_qintOf hq2]
+
+/-- Over a field with `q − q⁻¹ ≠ 0`, `irrepF` is the ring `irrepFOf` at `qi = q⁻¹`. -/
+theorem irrepF_eq_irrepFOf {q : 𝕜} (hq2 : q - q⁻¹ ≠ 0) (m : ℕ) :
+    irrepF q m = irrepFOf q q⁻¹ m := by
+  ext i j; simp only [irrepF, irrepFOf, qint_eq_qintOf hq2]
 
 /-- Consistency: `V_2` is the textbook fundamental `fund'` (all four generators agree). -/
 theorem irrep_one_eq_fund' (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0) :
@@ -195,8 +360,20 @@ theorem Dk_F (hq : q ≠ 0) (ρ : Rep q ι) (n : ℕ) : ρ.Dk n * ρ.F = ρ.F * 
 /-- The scalar recursion `[n+1] D_{n+2} + D_0 = [n+2] D_{n+1}`. -/
 theorem Dk_comb (hq : q ≠ 0) (ρ : Rep q ι) (n : ℕ) :
     qint q (n + 1) • ρ.Dk (n + 2) + ρ.Dk 0 = qint q (n + 2) • ρ.Dk (n + 1) := by
-  unfold Dk qint
-  match_scalars <;> (simp only [inv_pow, pow_succ, pow_zero]; field_simp; ring)
+  by_cases hq2 : q - q⁻¹ = 0
+  · simp [Dk, hq2]
+  unfold Dk
+  rw [qint_eq_qintOf hq2, qint_eq_qintOf hq2]
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hn : q ^ (n + 1) * q⁻¹ ^ (n + 1) = 1 := by rw [← mul_pow, e, one_pow]
+  have h1 : qintOf q q⁻¹ (n + 2) = q ^ (n + 1) + q⁻¹ * qintOf q q⁻¹ (n + 1) :=
+    qintOf_succ q q⁻¹ (n + 1)
+  have h2 : qintOf q q⁻¹ (n + 2) = q⁻¹ ^ (n + 1) + q * qintOf q q⁻¹ (n + 1) :=
+    qintOf_succ' q q⁻¹ (n + 1)
+  set c := (q - q⁻¹)⁻¹
+  match_scalars
+  · linear_combination (-(c * q⁻¹ ^ (n + 1))) * h1 - c * hn
+  · linear_combination (c * q ^ (n + 1)) * h2 + c * hn
 
 /-- **`[E, F^{n+1}] = [n+1] F^n D_n`** (Kassel, Lemma VI.1.3). -/
 theorem E_F_pow (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0) (ρ : Rep q ι) (n : ℕ) :

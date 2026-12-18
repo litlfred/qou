@@ -148,7 +148,7 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: geometric, $p$-adic and finite-field realisations",
       label: "sec:models-qou-zadachi",
       blocks: [
         "calabi-yau",
@@ -162,7 +162,7 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: aether geometry and the spatial realisation",
       label: "sec:models-qou-complements",
       blocks: [
         "gr-substrate-geometry",

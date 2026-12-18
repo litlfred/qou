@@ -1,0 +1,39 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:gs-graph-moves",
+ "need": {
+  "audience": "a reader of the braids-and-knots chapter or its annex",
+  "purpose": "see how each Gröbner–Shirshov rewriting step of the Hecke algebra acts on a graph",
+  "point": "Each GS rule is a local graph piece (panel, hexagon, square, hexagon-plus-squares strip, curl), and reducing a word to normal form is the same as walking delta_e on the chamber graph.",
+  "placement": "annex (owner to choose; bean qou-q3em: full set in an annex, one or two in the main paper)",
+  "medium": ["web", "print"],
+  "kind": "math"
+ },
+ "spec": {
+  "sources": [
+   "simulators/gs_graph_moves.html",
+   "computations/figures/gs_graph_moves/gs_graph_moves.py",
+   "/mnt/project-files/braid-graph-rewrites-2026-11-29/report.md"
+  ],
+  "parameters": {
+   "word": "s2 s2 s0 s1 s2 in H_4 (illustrative choice; uses every rule kind except Markov)"
+  },
+  "mustShow": [
+   "M1 The five confirmed dictionary rows: quadratic = panel / edge, braid = hexagon, far commutation = square, Bokut–Shiao = hexagon plus squares strip, Markov = curl removal.",
+   "M2 The flag graph of F_2^3 (21 flags) with one point panel and one line panel highlighted.",
+   "M3 The worked word reduced step by step, each step named by its rule.",
+   "M4 The same word as a walk of delta_e on the permutahedron of S_4, agreeing with the normal form."
+  ],
+  "claims": [
+   {"text": "A_i^2 = A_i + 2I and A0 A1 A0 = A1 A0 A1 on the 21 flags of F_2^3", "status": "computed", "ref": "gs_graph_moves.py"},
+   {"text": "s2 s2 s0 s1 s2 = h s0 s1 s2 s1 + q0 s0 s1 s2 in H_4", "status": "computed", "ref": "gs_graph_moves.py"},
+   {"text": "the GS system with the Bokut–Shiao rule is complete for H_n", "status": "cited", "ref": "Bokut–Shiao; rem:glossary-groebner-shirshov-basis"}
+  ],
+  "invariants": [
+   "I1 normal form of the word equals the walk of delta_e",
+   "I2 21 flags; each panel a K_3",
+   "I3 the permutahedron has 24 vertices and 36 edges"
+  ]
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt in the page, sympy mirror)."
+}

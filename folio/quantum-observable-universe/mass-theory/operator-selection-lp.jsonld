@@ -26,7 +26,7 @@
     "knot-operator",
     "motivic-shadows"
   ],
-  "leanRef": "qou:QOU.Confinement.operator_selection_lp",
+  "leanRef": "qou:QOU.MassTheory.Backing.OperatorSelectionLp.operator_selection_lp_partial",
   "text": "operator-selection-lp.md",
   "provenance": "authored"
 }

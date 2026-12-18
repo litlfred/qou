@@ -5,15 +5,16 @@ import Mathlib.Tactic
   Spectator normalization factor.
 
   S(Z_spec, N_spec) = a^{Z_spec} × b^{N_spec} where
-  a = Σ_c G_P(c) = −h/2 and b = Σ_c G_N(c).
+  a = Σ_c G_P(c) = −h³/4 and b = Σ_c G_N(c), both regular (Frobenius) traces
+  over the four channels of H₃(q).
 
   Ref: [leitner2026] Ch 11 §9 / spectator-normalization
 -/
 
 namespace QOU.ParticleInteractions
 
-/-- The proton channel sum: a = −(q − q⁻¹)/2. -/
-noncomputable def protonChannelSum' (q : ℝ) : ℝ := -(q - q⁻¹) / 2
+/-- The proton channel sum: a = −(q − q⁻¹)³/4. -/
+noncomputable def protonChannelSum' (q : ℝ) : ℝ := -(q - q⁻¹) ^ 3 / 4
 
 /-- The neutron channel sum: b = −3(q²−1)(q²+1)²/(4q³). -/
 noncomputable def neutronChannelSum (q : ℝ) : ℝ :=
@@ -31,13 +32,14 @@ theorem spectatorSign (q : ℝ) (hq : q > 1) :
     protonChannelSum' q < 0 ∧ neutronChannelSum q < 0 := by
   have hq0 : q > 0 := by linarith
   constructor
-  · -- a = -(q - q⁻¹)/2 < 0 for q > 1
+  · -- a = -(q - q⁻¹)³/4 < 0 for q > 1
     unfold protonChannelSum'
     have hinv : q⁻¹ < 1 := by
       rw [inv_lt_one₀ hq0]
       exact hq
     have hge : q⁻¹ < q := by linarith
-    have : q - q⁻¹ > 0 := by linarith
+    have hd : q - q⁻¹ > 0 := by linarith
+    have hc : (q - q⁻¹) ^ 3 > 0 := pow_pos hd 3
     linarith
   · -- b < 0: (q²-1) > 0 and (q²+1)² > 0 and q³ > 0
     unfold neutronChannelSum

@@ -1,0 +1,110 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0527",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The genus-4 chain drops the irreducibility input (G3) and the question stays open as its own research front: derive irreducibility of H¹ from the period equations (no proper…",
+  "decides": "Should the genus-4 chain keep the irreducibility input?",
+  "statement": "The genus-4 chain drops the irreducibility input (G3) and the question stays open as its own research front: derive irreducibility of H¹ from the period equations (no proper invariant subsystem of periods) without reading the rank off Bring's curve.",
+  "topics": [
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do A and B together",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L135",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L135",
+      "quote": "Do A and B together"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11138",
+      "url": "https://github.com/litlfred/qou/pull/11138"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-w8es"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Close the Bring surface gaps\"; PR #11138; bean `qou-w8es`"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 135"
+    }
+  ],
+  "summary": "The genus-4 chain drops the irreducibility input (G3) and the question stays open as its own research front: derive irreducibility of H¹ from the period equations (no proper…",
+  "createdAt": "2026-12-03",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L135",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11138",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

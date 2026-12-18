@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Next Faddeev-WKB order: $S_1 = -\\tfrac{1}{2}\\log\\det \\mathfrak{D}_\\nabla$ is the categorical Green's function",
   lean: {
-    ref: "qou:QPochhammer.WKBGreensFunction",
+    ref: "qou:QOU.QPochhammer.WKBGreensFunction",
     validation: "not_checked",
   },
   uses: [
@@ -19,8 +19,7 @@ export default conjecture({
     "def:adelic-base-ring",
     "rem:chern-simons-as-knot-invariant",
     "def:phi-q-piece",
-    "prop:reeb-u1-chart-swap",
-    "speculative-open-problems:rem:yang-mills-surreal-bound",
+    "conj:reeb-u1-chart-swap",
   ],
   cites: [
     "faddeev1994",

@@ -128,12 +128,13 @@ end Values
 
 /-! ### Signs decided by certificates -/
 
+/-- A coefficient list read as a function `ℕ → R` (zero past the end). Needs
+only a zero, so the generated certificates can use it over any ring. -/
+def coeffs {R : Type*} [Zero R] (l : List R) : ℕ → R := fun i => l.getD i 0
+
 section Signs
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- A coefficient list read as a function `ℕ → K` (zero past the end). -/
-def coeffs (l : List K) : ℕ → K := fun i => l.getD i 0
 
 /-! #### `N = 5`, `Ψ₅ = c² + c - 1` -/
 

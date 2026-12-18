@@ -22,7 +22,7 @@
     "LP-dual",
     "electron-configuration"
   ],
-  "leanRef": "qou:QOU.Molecular.shell_filling_rule_fill_to_level",
+  "leanRef": "qou:QOU.Molecular.shell_filling_lp_fill_to_level",
   "text": "shell-filling-rule.md",
   "provenance": "authored"
 }

@@ -20,6 +20,13 @@ Empirical C(n) = lim_{h→0} (1 − Z(n))/h², via Richardson extrapolation
 
 No fit; q-hooks + mpmath only; nothing wired, nothing archimedean tuned.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import mpmath as mp
@@ -164,8 +171,7 @@ def main():
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath")
     out["scriptFile"] = _os.path.basename(__file__)
     wpath = _os.path.join(_here, "keystone-wlambda-defect-cn-closedform-crosscheck.witness.json")
-    with open(wpath, "w") as fh:
-        json.dump(out, fh, indent=2)
+    atomic_write_json(wpath, out, indent=2, ensure_ascii=True)
     print(f"\nwitness -> {wpath}")
     return 0
 

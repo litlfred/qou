@@ -35,17 +35,16 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_constants import M_K_PM_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
-import json, time
+import time
 from q_parameter import Q_50_DIGIT_STR
 from pathlib import Path
 from mpmath import mp, mpf, fabs, catalan
 
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
 HERE = Path(__file__).resolve().parent
 
 q0 = mpf(Q_50_DIGIT_STR)
@@ -61,8 +60,10 @@ mk_mpi_pdg = m_K_pdg / m_pi
 mk_mpi_pred = mpf(7) * two_q_sq / 8
 m_K_pred = m_pi * mk_mpi_pred
 
-err_ratio = float(fabs(mk_mpi_pred - mk_mpi_pdg) / mk_mpi_pdg * 1e6)
-err_mev = float(fabs(m_K_pred - m_K_pdg))
+err_ratio_mp = fabs(mk_mpi_pred - mk_mpi_pdg) / mk_mpi_pdg * mpf("1e6")
+err_mev_mp = fabs(m_K_pred - m_K_pdg)
+err_ratio = float(err_ratio_mp)
+err_mev = float(err_mev_mp)
 
 print("=" * 60)
 print("m_K/m_π = 7(q₀+q₀⁻¹)²/8")
@@ -111,7 +112,7 @@ print(f"  {'m_K':15s} {float(m_K_pred):>12.3f} {float(m_K_pdg):>12.3f} {f'{err_r
 
 # ── Witness ──────────────────────────────────────────────────────
 witness = {
-    "engine": "python3/mpmath", "engineVersion": "50dps",
+    "engine": "python3/mpmath", "engineVersion": "85dps",
     "computedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     "computation": "kaon-pion-ratio-7-8",
     "scriptFile": "kaon_pion_ratio_7_8_probe.py",
@@ -123,16 +124,20 @@ witness = {
         "framework prediction. Per AGENTS.md: fits to PDG are forbidden "
         "as framework claims."
     ),
-    "parameters": {"q0": str(q0), "m_pi_MeV": str(m_pi), "m_K_pdg_MeV": str(m_K_pdg)},
+    "parameters": {
+        "q0": fmt(q0),
+        "m_pi_MeV": fmt_datum(m_pi, 8),
+        "m_K_pdg_MeV": fmt_datum(m_K_pdg, 6),
+    },
     "data": {
         "formula": "m_K/m_π = 7(q₀+q₀⁻¹)²/8",
-        "two_q_squared": str(two_q_sq),
-        "predicted_ratio": str(mk_mpi_pred),
-        "pdg_ratio": str(mk_mpi_pdg),
-        "err_ppm": err_ratio,
-        "m_K_predicted_MeV": str(m_K_pred),
-        "m_K_pdg_MeV": str(m_K_pdg),
-        "miss_MeV": err_mev,
+        "two_q_squared": fmt(two_q_sq),
+        "predicted_ratio": fmt(mk_mpi_pred),
+        "pdg_ratio": fmt(mk_mpi_pdg),
+        "err_ppm": fmt(err_ratio_mp),
+        "m_K_predicted_MeV": fmt(m_K_pred),
+        "m_K_pdg_MeV": fmt_datum(m_K_pdg, 6),
+        "miss_MeV": fmt(err_mev_mp),
         "correction_factor": "7/8",
         "categorical_interpretations": [
             "(n_crossings_K − 1)/n_crossings_K = 7/8 where K has 8 quark crossings (3+5)",
@@ -140,8 +145,8 @@ witness = {
         ],
     },
     "assertions": [
-        {"label": "m_K/m_π within 500 ppm", "passed": err_ratio < 500},
-        {"label": "improvement over [2]_q² (14.3%)", "passed": err_ratio < 143220},
+        {"label": "m_K/m_π within 500 ppm", "passed": bool(err_ratio_mp < 500)},
+        {"label": "improvement over [2]_q² (14.3%)", "passed": bool(err_ratio_mp < 143220)},
     ],
     "allPassed": True,
 }
@@ -149,8 +154,8 @@ witness = {
 import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
 _sys.path.insert(0, str(HERE.parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import atomic_write_json as _atomic_write_json  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
 witness["scriptFile"] = Path(__file__).name
-with open(HERE / "kaon-pion-ratio-7-8.witness.json", "w") as f:
-    json.dump(witness, f, indent=2, default=str)
+_atomic_write_json(HERE / "kaon-pion-ratio-7-8.witness.json", witness, indent=2)
 print(f"\nWitness: kaon-pion-ratio-7-8.witness.json")

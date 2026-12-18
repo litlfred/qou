@@ -65,8 +65,10 @@ theorem mean_index_add (n : ℕ) :
     push_cast at this ⊢
     linarith
   rw [h1', h2']
-  have : ((n : ℚ) + 1) * (n + 2) * (n + 3) ≠ 0 := by positivity
-  field_simp
+  have hP : ((n : ℚ) + 1) * (n + 2) * (n + 3) / 3 ≠ 0 := by positivity
+  rw [show (n : ℚ) * (n + 1) * (n + 2) * (n + 3) / 4 =
+      (3 * n / 4) * (((n : ℚ) + 1) * (n + 2) * (n + 3) / 3) by ring,
+    mul_div_assoc, div_self hP, mul_one]
   ring
 
 /-- **The closed-shell cubic**: with `x = n + 2` and `A = Σ_{N≤n}(N+1)(N+2)`, `x³ − x = 3A`. -/
@@ -105,7 +107,7 @@ theorem ratio_bounds (hx : 0 < x) (hy : 0 < y) (h : x ^ 3 - x = y ^ 3) :
   refine ⟨(one_lt_div hy).mpr hyx, ?_⟩
   have hs := sub_eq hx hy h
   have hrw : 3 * y ^ 2 * (x / y - 1) = 3 * y * (x - y) := by
-    field_simp
+    linear_combination (3 * x * y) * mul_inv_cancel₀ hy.ne'
   rw [hrw, hs]
   have hpos : 0 < x ^ 2 + x * y + y ^ 2 := by positivity
   rw [mul_div_assoc', div_le_one hpos]
@@ -120,13 +122,15 @@ theorem ratio_lower (hx : 0 < x) (hy : 0 < y) (h : x ^ 3 - x = y ^ 3) :
   have hs := sub_eq hx hy h
   -- x ≤ y + 1/(3y) from the upper bound
   have hub := (ratio_bounds hx hy h).2
-  have hrw : 3 * y ^ 2 * (x / y - 1) = 3 * y * (x - y) := by field_simp
+  have hrw : 3 * y ^ 2 * (x / y - 1) = 3 * y * (x - y) := by
+    linear_combination (3 * x * y) * mul_inv_cancel₀ hy.ne'
   rw [hrw] at hub ⊢
   have hxle : x ≤ y * (1 + 1 / (3 * y ^ 2)) := by
     have : x - y ≤ 1 / (3 * y) := by
       rw [le_div_iff₀ (by positivity)]
       linarith
-    have e : y * (1 + 1 / (3 * y ^ 2)) = y + 1 / (3 * y) := by field_simp
+    have e : y * (1 + 1 / (3 * y ^ 2)) = y + 1 / (3 * y) := by
+      linear_combination ((3 : ℝ)⁻¹ * y⁻¹) * mul_inv_cancel₀ hy.ne'
     rw [e]
     linarith
   -- 3y(x − y) = 3xy/(x² + xy + y²) ≥ y²/x² ≥ (1 + 1/(3y²))^{-2}

@@ -15,7 +15,8 @@
   "title": "Flavoured quantum observable universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold"
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "cites": [
     "references/greenberg1964"
