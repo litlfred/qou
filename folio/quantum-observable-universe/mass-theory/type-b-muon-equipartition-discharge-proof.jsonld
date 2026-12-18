@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
   "leanRef": "qou:QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package",
+  "leanVerified": true,
   "text": "type-b-muon-equipartition-discharge-proof.md",
   "provenance": "authored"
 }
