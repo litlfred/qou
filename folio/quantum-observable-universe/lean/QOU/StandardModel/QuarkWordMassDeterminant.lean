@@ -13,7 +13,7 @@ Under the current reading (`knot-particle-dictionary.md`, Table 4; `def:up-quark
 `def:down-quark`), a quark of generation `k` is one strand of the Borromean word
 `𝓑₃ = (σ₀σ₁⁻¹)³`, with positive crossings, descending from the lepton link `T(2,2k)`. Up and
 down **share this word**: they differ only by the strand weight `T₃ = ±½`, read through the
-Cartan dictionary `K = q^{2T₃}` (owner tap 2026-12-05, PR #11686: `d` on the `K = q` line).
+Cartan dictionary `K = q^{−2T₃}` (owner tap 2026-12-05, PR #11686: `d` on the `K = q` line).
 So there are no separate braid words for `u` and `d`. A flavour-resolved quark is the pair
 (generation word, weight line), and its mass is a word part times a weight part.
 

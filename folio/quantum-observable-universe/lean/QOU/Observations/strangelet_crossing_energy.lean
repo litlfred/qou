@@ -7,7 +7,7 @@ import BraidKnotOctonion.crossing_energy_channels
 # QOU.Observations.strangelet_crossing_energy
 
 **Canonical declaration** for content block
-[`prop:strangelet-crossing-energy`](../../../quantum-observable-universe/observations/strangelet-crossing-energy.md): *QOU.Observations.strangelet_crossing_energy*.
+[`prop:strangelet-crossing-energy`](../../../quantum-observable-universe/nuclear-interactions/strangelet-crossing-energy.md): *QOU.Observations.strangelet_crossing_energy*.
 
 This module states the manuscript claim conditional on the §3b hypothesis class.
 
@@ -75,7 +75,7 @@ $\mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{s})$ linked
 by the Hopf link $\mathcal{L}_H$.  Then:
 
 The Lean encoding below derives the equalities and inequalities from the hypothesis class. -/
--- Ref: [leitner2026] quantum-observable-universe/observations/strangelet-crossing-energy.ts
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/strangelet-crossing-energy.ts
 theorem strangelet_crossing_energy (ctx : StrangeletCrossingEnergyContext)
     [hc : StrangeletCrossingEnergyConjecture ctx] :
     ctx.Q_uds = 0 ∧
