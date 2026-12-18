@@ -4,8 +4,10 @@ Copyright (c) 2026 Carl Leitner. Released under CC BY 4.0.
 # The Jucys–Murphy spectral theorem, ring-first
 
 A `JMTower` is a tower of generators `s_i` with `s_i² = (q − q⁻¹) s_i + 1` and the braid
-relation, and Jucys–Murphy elements `L_0 = 1`, `L_{i+1} = s_i L_i s_i`, which commute with each
-other and with the `s_i` they do not touch. The base is any commutative ring in which
+relation below `bound`, and Jucys–Murphy elements `L_0 = 1`, `L_{i+1} = s_i L_i s_i`, which
+commute with each other and with the `s_i` they do not touch (`L_j` for `j ≤ bound`). The bound
+lets a finite Hecke algebra `H_n` be a tower (`heckeTower`, with `s_i = q` past the window);
+results hold at levels `≤ bound + 1`. The base is any commutative ring in which
 `q^{2d} − 1` is a unit for every `d ≠ 0` (`hgen`); no field, no division, no matrices.
 
 * `adj_zero`, `rowcol_zero`, `swap_ne`: the local rules on joint eigenvectors. Equal neighbouring
@@ -44,11 +46,12 @@ structure JMTower (R : Type*) [CommRing R] (B : Type*) [Ring B] [Algebra R B] wh
   s : ℕ → B
   L : ℕ → B
   quad : ∀ i, s i * s i = (q - qi) • s i + 1
-  braid : ∀ i, s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1)
+  bound : ℕ
+  braid : ∀ i, i + 1 < bound → s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1)
   L0 : L 0 = 1
   Lsucc : ∀ i, L (i + 1) = s i * L i * s i
   Lcomm : ∀ i j, L i * L j = L j * L i
-  sL : ∀ i j, j ≠ i → j ≠ i + 1 → s i * L j = L j * s i
+  sL : ∀ i j, j ≠ i → j ≠ i + 1 → j ≤ bound → s i * L j = L j * s i
 
 variable {B : Type*} [Ring B] [Algebra R B] (T : JMTower R B)
 
@@ -89,16 +92,18 @@ theorem rl (k : ℕ) : T.s k * T.L k = T.L (k + 1) * T.s k - (T.q - T.qi) • T.
 theorem rr (k : ℕ) : T.s k * T.L (k + 1) = T.L k * T.s k + (T.q - T.qi) • T.L (k + 1) :=
   rel_right _ _ _ _ (T.quad k) (T.Lsucc k)
 
-theorem Φ_comm_L {k j : ℕ} (h1 : j ≠ k) (h2 : j ≠ k + 1) : T.Φ k * T.L j = T.L j * T.Φ k := by
+theorem Φ_comm_L {k j : ℕ} (h1 : j ≠ k) (h2 : j ≠ k + 1) (hj : j ≤ T.bound) :
+    T.Φ k * T.L j = T.L j * T.Φ k := by
   unfold Φ phi
-  have e1 := T.sL k j h1 h2
+  have e1 := T.sL k j h1 h2 hj
   have e2 := T.Lcomm k j
   have e3 := T.Lcomm (k + 1) j
   simp only [add_mul, mul_add, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, e2, e3]
   rw [← mul_assoc, e1, mul_assoc, ← mul_assoc (T.s k), e1, mul_assoc]
 
 /-- **Intertwiners move joint eigenvectors** to the swapped content vector. -/
-theorem JE_Φ {m : ℕ} {w : ℕ → ℤ} {x : B} (hx : T.JE m w x) {k : ℕ} (hk : k + 1 < m) :
+theorem JE_Φ {m : ℕ} (hm : m ≤ T.bound + 1) {w : ℕ → ℤ} {x : B} (hx : T.JE m w x) {k : ℕ}
+    (hk : k + 1 < m) :
     T.JE m (sw k w) (T.Φ k * x) := by
   intro j hj
   have hα := hx k (by omega)
@@ -109,7 +114,7 @@ theorem JE_Φ {m : ℕ} {w : ℕ → ℤ} {x : B} (hx : T.JE m w x) {k : ℕ} (h
   by_cases h2 : j = k + 1
   · subst h2; rw [sw_apply_right]; exact he.2
   rw [show sw k w j = w j by unfold sw; rw [if_neg h1, if_neg h2], ← mul_assoc,
-    ← T.Φ_comm_L h1 h2, mul_assoc, hx j hj, mul_smul_comm]
+    ← T.Φ_comm_L h1 h2 (by omega), mul_assoc, hx j hj, mul_smul_comm]
 
 theorem Φ_sq_JE {m : ℕ} {w : ℕ → ℤ} {x : B} (hx : T.JE m w x) {k : ℕ} (hk : k + 1 < m) :
     T.Φ k * (T.Φ k * x)
@@ -178,12 +183,12 @@ theorem JE_mono {m m' : ℕ} {w : ℕ → ℤ} {x : B} (hx : T.JE m w x) (h : m'
   fun k hk => hx k (by omega)
 
 /-- **Equal neighbours are empty.** -/
-theorem adj_zero {k : ℕ} (hCH : T.CH k) {w : ℕ → ℤ} {x : B} (hx : T.JE (k + 2) w x)
+theorem adj_zero {k : ℕ} (hkN : k ≤ T.bound) (hCH : T.CH k) {w : ℕ → ℤ} {x : B} (hx : T.JE (k + 2) w x)
     (heq : w (k + 1) = w k) : x = 0 := by
   set α := T.ev (w k)
   set y := T.s k * x
   have hy : T.JE k w y := fun j hj => by
-    simp only [y]; rw [← mul_assoc, ← T.sL k j (by omega) (by omega), mul_assoc, hx j (by omega),
+    simp only [y]; rw [← mul_assoc, ← T.sL k j (by omega) (by omega) (by omega), mul_assoc, hx j (by omega),
       mul_smul_comm]
   obtain ⟨N, hN⟩ := hCH w y hy
   have hxk : T.L k * x = α • x := hx k (by omega)
@@ -233,30 +238,31 @@ theorem s_col {m k : ℕ} {w : ℕ → ℤ} {x : B} (hx : T.JE m w x) (hk : k + 
   rw [hx (k + 1) hk, hw, ev_pred]
 
 /-- `Φ_k x = 0` and `Φ_{k+1} x = 0` on `(c, c±1, c)`. -/
-theorem phi_zero_left {k : ℕ} (hCH : T.CH (k + 1)) {w : ℕ → ℤ} {x : B} (hx : T.JE (k + 3) w x)
+theorem phi_zero_left {k : ℕ} (hkN : k + 2 ≤ T.bound) (hCH : T.CH (k + 1)) {w : ℕ → ℤ} {x : B} (hx : T.JE (k + 3) w x)
     (h2 : w (k + 2) = w k) : T.Φ k * x = 0 :=
-  adj_zero hgen (k := k + 1) hCH (T.JE_Φ hx (k := k) (by omega)) (by
+  adj_zero hgen (k := k + 1) (by omega) hCH (T.JE_Φ (by omega) hx (k := k) (by omega)) (by
     rw [show k + 1 + 1 = k + 2 by rfl, sw_apply_of_gt _ (by omega), sw_apply_right, h2])
 
-theorem phi_zero_right {k : ℕ} (hCH : T.CH k) {w : ℕ → ℤ} {x : B} (hx : T.JE (k + 3) w x)
+theorem phi_zero_right {k : ℕ} (hkN : k + 2 ≤ T.bound) (hCH : T.CH k) {w : ℕ → ℤ} {x : B} (hx : T.JE (k + 3) w x)
     (h2 : w (k + 2) = w k) : T.Φ (k + 1) * x = 0 :=
-  adj_zero hgen (k := k) hCH (JE_mono (T.JE_Φ hx (k := k + 1) (by omega)) (by omega)) (by
+  adj_zero hgen (k := k) (by omega) hCH (JE_mono (T.JE_Φ (by omega) hx (k := k + 1) (by omega))
+    (by omega)) (by
     rw [sw_apply_left, sw_apply_of_lt _ (by omega : k < k + 1), h2])
 
 /-- **No `(c, c±1, c)`.** -/
-theorem rowcol_zero {k : ℕ} (hCH : T.CH k) (hCH' : T.CH (k + 1)) {w : ℕ → ℤ} {x : B}
+theorem rowcol_zero {k : ℕ} (hkN : k + 2 ≤ T.bound) (hCH : T.CH k) (hCH' : T.CH (k + 1)) {w : ℕ → ℤ} {x : B}
     (hx : T.JE (k + 3) w x) (h2 : w (k + 2) = w k)
     (h1 : w (k + 1) = w k + 1 ∨ w (k + 1) = w k - 1) : x = 0 := by
-  have hl := phi_zero_left hgen hCH' hx h2
-  have hr := phi_zero_right hgen hCH hx h2
+  have hl := phi_zero_left hgen hkN hCH' hx h2
+  have hr := phi_zero_right hgen hkN hCH hx h2
   obtain ⟨u, hu⟩ := (isUnit_h' hgen).exists_right_inv
   rcases h1 with h1 | h1
   · have a := s_row hgen hx (by omega) h1 hl
     have b := s_col hgen hx (k := k + 1) (by omega) (by rw [h2, h1]; ring) hr
-    exact eq_zero_of_row_col T.hq (T.braid k) a b hu
+    exact eq_zero_of_row_col T.hq (T.braid k (by omega)) a b hu
   · have a := s_col hgen hx (by omega) h1 hl
     have b := s_row hgen hx (k := k + 1) (by omega) (by rw [h2, h1]; ring) hr
-    exact eq_zero_of_row_col T.hq (T.braid k).symm b a hu
+    exact eq_zero_of_row_col T.hq (T.braid k (by omega)).symm b a hu
 
 /-- The joint spectrum of `L_0, …, L_{m-1}`. -/
 def Spec (m : ℕ) : Set (ℕ → ℤ) := {w | ∃ x : B, x ≠ 0 ∧ T.JE m w x}
@@ -289,20 +295,20 @@ theorem swap_ne {m k : ℕ} {w : ℕ → ℤ} {x : B} (hx : T.JE m w x) (hx0 : x
   exact hx0 (hu.smul_left_cancel.1 (by rw [← hsq, smul_zero]))
 
 /-- **The joint spectrum obeys the local rules**, given semisimplicity below. -/
-theorem localRules {m : ℕ} (hCH : ∀ k, k + 2 ≤ m → T.CH k) : LocalRules m (T.Spec m) where
+theorem localRules {m : ℕ} (hm : m ≤ T.bound + 1) (hCH : ∀ k, k + 2 ≤ m → T.CH k) : LocalRules m (T.Spec m) where
   adj := fun v ⟨x, hx0, hx⟩ k hk heq =>
-    hx0 (adj_zero hgen (hCH k (by omega)) (JE_mono hx (by omega)) heq.symm)
+    hx0 (adj_zero hgen (by omega) (hCH k (by omega)) (JE_mono hx (by omega)) heq.symm)
   rowcol := fun v ⟨x, hx0, hx⟩ k hk h2 =>
-    ⟨fun h => hx0 (rowcol_zero hgen (hCH k (by omega)) (hCH (k + 1) (by omega))
+    ⟨fun h => hx0 (rowcol_zero hgen (by omega) (hCH k (by omega)) (hCH (k + 1) (by omega))
         (JE_mono hx (by omega)) h2 (Or.inl h)),
-     fun h => hx0 (rowcol_zero hgen (hCH k (by omega)) (hCH (k + 1) (by omega))
+     fun h => hx0 (rowcol_zero hgen (by omega) (hCH k (by omega)) (hCH (k + 1) (by omega))
         (JE_mono hx (by omega)) h2 (Or.inr h))⟩
-  swap := fun v ⟨x, hx0, hx⟩ k hk h2 => ⟨T.Φ k * x, swap_ne hgen hx hx0 hk h2, T.JE_Φ hx hk⟩
+  swap := fun v ⟨x, hx0, hx⟩ k hk h2 => ⟨T.Φ k * x, swap_ne hgen hx hx0 hk h2, T.JE_Φ hm hx hk⟩
 
 /-- **Spectrum ⊆ content vectors.** -/
-theorem spec_isCont {m : ℕ} (hm : 0 < m) (hCH : ∀ k, k + 2 ≤ m → T.CH k) {w : ℕ → ℤ}
+theorem spec_isCont {m : ℕ} (hm : 0 < m) (hmN : m ≤ T.bound + 1) (hCH : ∀ k, k + 2 ≤ m → T.CH k) {w : ℕ → ℤ}
     (hw : w ∈ T.Spec m) : IsCont m w :=
-  isCont_of_localRules (localRules hgen hCH) (fun _ hv => w0_zero hgen hm hv) hw
+  isCont_of_localRules (localRules hgen hmN hCH) (fun _ hv => w0_zero hgen hm hv) hw
 
 /-- Lagrange components over a Finset of contents. -/
 noncomputable def comp (N : Finset ℤ) (L y : B) (d : N) : B :=
@@ -354,26 +360,26 @@ omit hgen in
 theorem CH_zero : T.CH 0 := fun _ x _ => ⟨{0}, by simp [T.L0, ev_zero]⟩
 
 /-- **Induction step.** -/
-theorem CH_succ {n : ℕ} (hCH : ∀ k ≤ n, T.CH k) : T.CH (n + 1) := by
+theorem CH_succ {n : ℕ} (hn : n + 1 ≤ T.bound) (hCH : ∀ k ≤ n, T.CH k) : T.CH (n + 1) := by
   intro u x hx
   have hCH' : ∀ k, k + 2 ≤ n + 1 → T.CH k := fun k hk => hCH k (by omega)
   by_cases hu : IsCont (n + 1) u
   swap
   · refine ⟨∅, ?_⟩
     have : x = 0 := by
-      by_contra h0; exact hu (spec_isCont hgen (by omega) hCH' ⟨x, h0, hx⟩)
+      by_contra h0; exact hu (spec_isCont hgen (by omega) (by omega) hCH' ⟨x, h0, hx⟩)
     simp [this]
   set c := u n with hc
   set y := T.Φ n * x with hy_def
   have hy : T.JE n u y := fun j hj => by
-    rw [hy_def, ← mul_assoc, ← T.Φ_comm_L (by omega) (by omega), mul_assoc, hx j (by omega),
+    rw [hy_def, ← mul_assoc, ← T.Φ_comm_L (by omega) (by omega) (by omega), mul_assoc, hx j (by omega),
       mul_smul_comm]
   obtain ⟨N, hN⟩ := hCH n le_rfl u y hy
   set N₀ := N.filter (fun d => IsCont (n + 1) (Function.update u n d)) with hN₀_def
   have hN₀ : aeval (T.L n) (∏ d ∈ N₀, (X - C (T.ev d))) * y = 0 := by
     refine nodal_filter hgen hN _ fun d hd => ?_
     by_contra h0
-    exact hd (spec_isCont hgen (by omega) hCH' ⟨_, h0, comp_JE hy hN d⟩)
+    exact hd (spec_isCont hgen (by omega) (by omega) hCH' ⟨_, h0, comp_JE hy hN d⟩)
   -- c ± 1 are not nodes
   have hnot : ∀ e ∈ N₀, e ≠ c + 1 ∧ e ≠ c - 1 := by
     intro e he
@@ -432,18 +438,18 @@ theorem CH_succ {n : ℕ} (hCH : ∀ k ≤ n, T.CH k) : T.CH (n + 1) := by
   exact h2
 
 /-- **Semisimplicity at every level.** -/
-theorem CH_all (n : ℕ) : T.CH n := by
+theorem CH_all (n : ℕ) (hn : n ≤ T.bound) : T.CH n := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     cases n with
     | zero => exact T.CH_zero
-    | succ n => exact CH_succ hgen fun k hk => ih k (by omega)
+    | succ n => exact CH_succ hgen hn fun k hk => ih k (by omega) (by omega)
 
 /-- **Every joint eigenvalue vector is a content vector.** -/
-theorem eq_zero_of_not_isCont {m : ℕ} (hm : 0 < m) {w : ℕ → ℤ} {x : B} (hx : T.JE m w x)
+theorem eq_zero_of_not_isCont {m : ℕ} (hm : 0 < m) (hmN : m ≤ T.bound + 1) {w : ℕ → ℤ} {x : B} (hx : T.JE m w x)
     (hw : ¬ IsCont m w) : x = 0 := by
   by_contra h0
-  exact hw (spec_isCont hgen hm (fun k _ => CH_all hgen k) ⟨x, h0, hx⟩)
+  exact hw (spec_isCont hgen hm hmN (fun k hk => CH_all hgen k (by omega)) ⟨x, h0, hx⟩)
 
 /-- The candidate contents at level `k`: `[−k, k]`. -/
 def nodes (k : ℕ) : Finset ℤ := Finset.Icc (-(k : ℤ)) k
@@ -453,12 +459,12 @@ theorem zero_mem_nodes (k : ℕ) : (0 : ℤ) ∈ nodes k := by simp [nodes]
 
 /-- **Uniform semisimplicity**: on every joint eigenspace, `L_n` is killed by the nodal polynomial
 of `[−n, n]`. -/
-theorem CHI (n : ℕ) {u : ℕ → ℤ} {x : B} (hx : T.JE n u x) :
+theorem CHI (n : ℕ) (hn : n ≤ T.bound) {u : ℕ → ℤ} {x : B} (hx : T.JE n u x) :
     aeval (T.L n) (∏ d ∈ nodes n, (X - C (T.ev d))) * x = 0 := by
-  obtain ⟨N, hN⟩ := CH_all hgen n u x hx
+  obtain ⟨N, hN⟩ := CH_all hgen n hn u x hx
   have hf := nodal_filter hgen hN (· ∈ nodes n) fun d hd => by
     by_contra h0
-    have hc := (spec_isCont hgen (by omega) (fun k _ => CH_all hgen k)
+    have hc := (spec_isCont hgen (by omega) (by omega) (fun k hk => CH_all hgen k (by omega))
       ⟨_, h0, comp_JE hx hN d⟩).abs_le n (by omega)
     rw [Function.update_self] at hc
     exact hd (by simp only [nodes, Finset.mem_Icc]; rw [abs_le] at hc; exact hc)
@@ -482,11 +488,11 @@ theorem JE_congr {m : ℕ} {u u' : ℕ → ℤ} (h : ∀ k < m, u k = u' k) {x :
     T.JE m u' x := fun k hk => by rw [← h k hk]; exact hx k hk
 
 /-- `L_k π_v = q^{2 v_k} π_v`. -/
-theorem JE_proj : ∀ (n : ℕ) (v : Idx n), T.JE n (vec v) (T.proj n v)
-  | 0, _ => fun k hk => absurd hk (Nat.not_lt_zero _)
-  | n + 1, v => by
-    have ih := JE_proj n (Fin.init v)
-    have hJ := comp_JE ih (CHI hgen n ih) (v (Fin.last n))
+theorem JE_proj : ∀ (n : ℕ), n ≤ T.bound + 1 → ∀ v : Idx n, T.JE n (vec v) (T.proj n v)
+  | 0, _, _ => fun k hk => absurd hk (Nat.not_lt_zero _)
+  | n + 1, hn, v => by
+    have ih := JE_proj n (by omega) (Fin.init v)
+    have hJ := comp_JE ih (CHI hgen n (by omega) ih) (v (Fin.last n))
     refine JE_congr (fun k hk => ?_) hJ
     unfold vec
     rcases Nat.lt_succ_iff_lt_or_eq.1 hk with hk | rfl
@@ -534,14 +540,14 @@ theorem proj_mul_JE : ∀ (n : ℕ) (v w : Idx n) {x : B}, T.JE n (vec v) x →
       simp [hl, this]
 
 /-- **Orthogonal idempotents.** -/
-theorem proj_mul_proj (n : ℕ) (v w : Idx n) :
+theorem proj_mul_proj (n : ℕ) (hn : n ≤ T.bound + 1) (v w : Idx n) :
     T.proj n w * T.proj n v = (if w = v then (1 : R) else 0) • T.proj n v :=
-  proj_mul_JE hgen n v w (JE_proj hgen n v)
+  proj_mul_JE hgen n v w (JE_proj hgen n hn v)
 
 /-- **Only content vectors survive.** -/
-theorem proj_eq_zero {n : ℕ} (hn : 0 < n) (v : Idx n) (hv : ¬ IsCont n (vec v)) :
-    T.proj n v = 0 :=
-  eq_zero_of_not_isCont hgen hn (JE_proj hgen n v) hv
+theorem proj_eq_zero {n : ℕ} (hn : 0 < n) (hnN : n ≤ T.bound + 1) (v : Idx n)
+    (hv : ¬ IsCont n (vec v)) : T.proj n v = 0 :=
+  eq_zero_of_not_isCont hgen hn hnN (JE_proj hgen n hnN v) hv
 
 end JMTower
 
