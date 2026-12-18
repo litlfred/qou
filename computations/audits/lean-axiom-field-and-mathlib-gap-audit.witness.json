@@ -7136,7 +7136,7 @@
    "consumers": 826,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.lean:88",
+    "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean:88",
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/GarnirShape.lean:61",
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/MathlibBridge.lean:49"
    ]
@@ -12169,7 +12169,7 @@
    "name": "QOU.InformationTheoreticTime",
    "short": "InformationTheoreticTime",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/information-theory/information-theoretic-time.lean",
+   "file": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean",
    "line": 19,
    "prop_fields": 2,
    "fields": 4,
@@ -17749,7 +17749,7 @@
    "consumers": 826,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.lean:88",
+    "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean:88",
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/GarnirShape.lean:61",
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/PartitionHookProductBridge.lean:123"
    ]
