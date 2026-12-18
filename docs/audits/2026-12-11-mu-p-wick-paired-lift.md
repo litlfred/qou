@@ -2,7 +2,7 @@
 
 Beans `qou-6gf9`, `qou-2002`, `qou-hebw`. Owner card 2026-12-11 14:25Z: "Yes, open the PR" (math PR with the sign theorem and this note).
 Lean: `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MuPWickPairedLift.lean` (sorry-free, linearly ordered commutative ring, no fractions).
-Probe: `computations/probes/mu_p_wick_paired_lift_probe.py`, output `mu_p_wick_paired_lift_probe.out.txt` (mpmath 40 dps).
+Probe: `computations/probes/mu_p_wick_paired_lift_probe.py`, output `mu_p_wick_paired_lift_probe.out.txt` (exact: Fraction and integer square-root enclosures).
 
 q₀ is the proton pin and is used as given. Nothing is fitted or wired. Process note: the three candidates were written down from the existing 2026-12-05 lifts after the needed coefficient (−1.885·w²) was already known from that audit, so this is a record, not a preregistration. All three are negatives, so nothing was selected.
 
