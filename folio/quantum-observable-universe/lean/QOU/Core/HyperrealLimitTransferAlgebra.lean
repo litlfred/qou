@@ -1,6 +1,9 @@
 import QOU.Observations.SurrealLimitTransfer
 import Mathlib.Analysis.Real.Hyperreal
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Algebraic half of `QOU.Transcendental.HyperrealLimitTransfer`
 

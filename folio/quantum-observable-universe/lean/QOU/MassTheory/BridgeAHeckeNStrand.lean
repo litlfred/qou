@@ -1,6 +1,9 @@
 import QOU.MassTheory.BridgeAHeckeTypeFromFusion
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Bridge A's P1 for every number of strands: braid monodromy and Hecke type in the aether's category
 

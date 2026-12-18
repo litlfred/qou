@@ -3,6 +3,9 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Projection
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Schur–Weyl trace split on `V^{⊗r}`, and the standard modules `W_{r,j}`
 

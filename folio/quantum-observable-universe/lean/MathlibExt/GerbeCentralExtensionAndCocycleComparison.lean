@@ -5,6 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import MathlibExt.CechGerbe
 import MathlibExt.TorsorLift
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Nikolaus–Waldorf Gerbe–Cocycle Comparison & Site-Level Yekutieli Theorem 4.17 (`qou-0xk8`)
 

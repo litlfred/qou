@@ -375,6 +375,12 @@ def kzM0 {R : Type*} [Ring R] (A B : R) : ℕ → R
   | 0 => A
   | _ + 1 => -B
 
+/- Lean v4.35 port: realise `kzM0`'s equation lemmas here, in the defining module, so that two
+downstream modules that both unfold `kzM0` do not each generate `kzM0.eq_1` and clash on import. -/
+theorem kzM0_zero {R : Type*} [Ring R] (A B : R) : kzM0 A B 0 = A := kzM0.eq_1 ..
+
+theorem kzM0_succ {R : Type*} [Ring R] (A B : R) (n : ℕ) : kzM0 A B (n + 1) = -B := kzM0.eq_2 ..
+
 /-- **The three-point `𝔤𝔩_n` KZ system has a unique normalised formal solution at `z = 0`**
 (residue `A = ℏ P₁₂`) **and at `z = 1`** (residue `B = ℏ P₂₃`, after `w = 1 − z`, which swaps
 the roles of `A` and `B`), in `End_K(V^{⊗3})`, whenever `ℏ` is not rational. -/

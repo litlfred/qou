@@ -447,7 +447,7 @@ def yd211 : YoungDiagram := ofRowLens [2, 1, 1] (by decide)
 def yd1111 : YoungDiagram := ofRowLens [1, 1, 1, 1] (by decide)
 
 private lemma schurHookProd_ofRowLens {R : Type*} [CommRing R] (Q : R) (l : List ℕ)
-    (hl : List.Pairwise (· ≥ ·) l) :
+    (hl : l.SortedGE) :
     schurHookProd Q (ofRowLens l hl) = ((QOU.Mass.hooks l).map (qIntGeo Q)).prod := by
   unfold schurHookProd
   exact (QOU.Mass.QHookDiagram.hooks_prod_eq (qIntGeo Q) l hl).symm

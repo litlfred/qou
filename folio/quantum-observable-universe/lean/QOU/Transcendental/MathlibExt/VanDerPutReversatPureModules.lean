@@ -4,6 +4,9 @@ import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.Analysis.Complex.Basic
 import QOU.Core.VanDerPutReversatAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # van der Put–Reversat, Prop. 1.3: the irreducible `q`-difference modules over `ℂ((z))`
 

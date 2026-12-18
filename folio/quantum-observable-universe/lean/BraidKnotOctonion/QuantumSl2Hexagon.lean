@@ -1,6 +1,9 @@
 import BraidKnotOctonion.QuantumSl2YangBaxter
 import BraidKnotOctonion.QuantumSl2HighestWeight
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The hexagon identity and the Yang–Baxter equation for the `U_q(sl₂)` R-matrix
 
@@ -92,16 +95,20 @@ theorem leg13_sum {S : Finset ℕ} (c : ℕ → 𝕜) (B C : ℕ → Matrix ι �
     leg13 (∑ n ∈ S, c n • (B n ⊗ₖ C n))
       = ∑ n ∈ S, c n • ((B n ⊗ₖ (1 : Matrix ι ι 𝕜)) ⊗ₖ C n) := by
   ext x y
-  simp only [leg13_apply, sum_apply, smul_apply, kroneckerMap_apply, smul_eq_mul, Finset.sum_mul]
+  rw [leg13_apply, sum_apply (x.1.1, x.2) (y.1.1, y.2) _ _, sum_apply x y _ _, Finset.sum_mul]
   refine Finset.sum_congr rfl fun n _ => ?_
+  rw [smul_apply (A := _), smul_apply (A := _)]
+  simp only [kroneckerMap_apply, smul_eq_mul]
   ring
 
 theorem leg23_sum {S : Finset ℕ} (c : ℕ → 𝕜) (B C : ℕ → Matrix ι ι 𝕜) :
     leg23 (∑ n ∈ S, c n • (B n ⊗ₖ C n))
       = ∑ n ∈ S, c n • (((1 : Matrix ι ι 𝕜) ⊗ₖ B n) ⊗ₖ C n) := by
   ext x y
-  simp only [leg23_apply, sum_apply, smul_apply, kroneckerMap_apply, smul_eq_mul, Finset.sum_mul]
+  rw [leg23_apply, sum_apply (x.1.2, x.2) (y.1.2, y.2) _ _, sum_apply x y _ _, Finset.sum_mul]
   refine Finset.sum_congr rfl fun n _ => ?_
+  rw [smul_apply (A := _), smul_apply (A := _)]
+  simp only [kroneckerMap_apply, smul_eq_mul]
   ring
 
 theorem leg13_diagonal (d : ι × ι → 𝕜) :
@@ -351,9 +358,9 @@ theorem rMat_apply_eq_zero (x y : Fin (m + 1) × Fin (m + 1))
     (h : (x.1 : ℕ) + x.2 ≠ y.1 + y.2) : rMat s hs m m x y = 0 := by
   unfold rMat
   rw [rSum_irrep s hs m, cartanTheta, diagonal_mul]
-  simp only [sum_apply, smul_apply, kroneckerMap_apply, smul_eq_mul]
-  rw [Finset.sum_eq_zero, mul_zero]
+  rw [sum_apply x y _ _, Finset.sum_eq_zero, mul_zero]
   intro n _
+  rw [smul_apply (A := _), kroneckerMap_apply, smul_eq_mul]
   by_cases h1 : (x.1 : ℕ) + n = y.1
   · rw [irrepF_pow_apply _ m n x.2 y.2 (by omega), mul_zero, mul_zero]
   · rw [irrepE_pow_apply _ m n x.1 y.1 h1, zero_mul, mul_zero]

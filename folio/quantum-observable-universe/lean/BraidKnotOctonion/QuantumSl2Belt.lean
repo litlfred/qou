@@ -247,7 +247,7 @@ theorem beltOp_eq_smul_one (m m' : ℕ) (hint : ∀ k < rOrder m m', qint (s ^ 2
       rw [← ih (by omega)]
       exact mul_left_cancel₀ (hstr i (by omega)) hst
   ext i j
-  rw [smul_apply, one_apply, smul_eq_mul]
+  rw [smul_apply (A := _), one_apply, smul_eq_mul]
   by_cases h : i = j
   · subst h; rw [if_pos rfl, mul_one]; exact hdiag i i.isLt
   · rw [if_neg h, mul_zero]; exact beltOp_offdiag s hs m m' i j h

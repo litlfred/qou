@@ -1,6 +1,9 @@
 import QOU.Transcendental.Zeta.HasseConvergence.NormTailTermLe
 import QOU.Transcendental.Realisation.HasseDeltaRealisation
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Convergence of the Hasse–Sondow series, and its value
 

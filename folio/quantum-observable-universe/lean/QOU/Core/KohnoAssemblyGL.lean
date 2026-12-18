@@ -1,6 +1,9 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import BraidKnotOctonion.TensorEmbeddingGL
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -44,7 +47,7 @@ def permRepN : Equiv.Perm (Fin k) →* Matrix (Fin k → Fin d) (Fin k → Fin d
     simp only [Matrix.of_apply, Matrix.mul_apply, Equiv.Perm.coe_mul, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_eq_single (a ∘ σ)]
     · simp only [Function.comp_assoc, if_true]
-      split_ifs with h <;> simp [h]
+      try (split_ifs with h <;> simp [h])
     · intro c _ hc; simp [hc]
     · simp
 

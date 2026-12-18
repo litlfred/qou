@@ -32,6 +32,9 @@ dependency.
 -/
 import MathlibExt.RothAuxiliaryPolynomial
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace MvPolynomial
 
 variable {σ R S : Type*} [CommRing R] [CommRing S]

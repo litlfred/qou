@@ -1,6 +1,9 @@
 import BraidKnotOctonion.CompositionCoset
 import HeckeTemperleyLieb.CompositionMurphy
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Prop 3.3, existence: a non-distinguished element is shortenable inside `S_μ`
 
@@ -107,7 +110,7 @@ theorem exists_block_adjacent_descent {c : Composition (n + 1)}
   -- no consecutive descent inside the block ⇒ `d⁻¹` weakly increases across `[d b, d a]`
   have := le_of_adjacent_le (fun x => ((d⁻¹) x : ℕ)) (le_of_lt hba)
     (fun i hi hiq => ?_)
-  · simp only at this
+  · try simp only at this
     omega
   · have hblk : c.index i.castSucc = c.index i.succ := by
       have h1 := index_eq_of_between c hidx.symm hi (le_trans (le_of_lt (Fin.castSucc_lt_succ (i := i))) hiq)

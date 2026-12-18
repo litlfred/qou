@@ -2,6 +2,9 @@ import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.BraidsAndKnots.KZShiftFormal
 import Mathlib.RingTheory.PowerSeries.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Shift invariance of the KZ associator
 
