@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate-proof",
-    "path": "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate-proof"
+    "id": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band-proof",
+    "path": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band-proof"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -22,8 +22,8 @@
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "26f136e24e1e",
-          "ts": "1dc74630f2cb"
+          "md": "2d718e345a6a",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -39,8 +39,8 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "26f136e24e1e",
-          "ts": "1dc74630f2cb"
+          "md": "2d718e345a6a",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -57,8 +57,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -84,8 +84,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -99,8 +99,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -114,8 +114,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -129,8 +129,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -144,8 +144,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -159,8 +159,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -171,40 +171,40 @@
       },
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
-        "result": "fail",
+        "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "agent:sidecar-review-2026-11-15",
           "version": "v1"
         },
-        "reviewed_at": "2026-11-15T21:56:04.221Z",
+        "reviewed_at": "2026-11-15T21:56:03.973Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "severity": "major",
-        "evidence": "(S↔P column of prop:bar-t-duality-aether row) Sibling `.lean:93` (ref resolves only there) proves generic facts about q ↦ q⁻¹ on ℝ (involutive, fixes 1, order-reversing, and \"f(a)=0 ⇒ (f∘bar)(a⁻¹)=0\", which is f(a)=0 restated). No elliptic curve, discriminant, j-invariant or band. Narrative: claim 3 (md:11) \"𝓔_q is non-degenerate if and only if q ∈ 𝓑 = (1/φ², φ²)\" is contradicted by the corpus: `prf:golden-skew-dual-node` (prf:14) says 𝓔_q does not acquire a node at q = φ², and `descartes-elliptic-curve-interpretation.md` lists 𝓔_q smooth with j → 0 as q → ∞. The proof's (3) (prf:8) proves something else: 𝓑 is the maximal ι-invariant locus where 𝓔_q and 𝓔_{1/q} are both non-degenerate. Proof (1) is a tautology (evaluating Δ(𝓔_{1/q}) at q=φ²), so it does not show a zero of Δ(𝓔_q) itself at φ². The ℤ/2×ℤ/2 action (md:13) is unargued"
+        "severity": "minor",
+        "evidence": "(S↔P column of prop:bar-self-dual-confinement-band row) The headline claim is maximality (md:7), but the Lean ref `bar_self_dual_confinement_band` (sibling .lean:167-173) proves only qGold·qGoldDual = 1, qGold < qGoldDual, 1 ∈ ℬ and bar-invariance. Maximality among ι-invariant connected intervals that avoid the nodes is not encoded anywhere (missing conclusion). Proof (prf:2) is correct in substance, but it considers only intervals of the form (a, 1/a). It never shows that every ι-invariant open interval (a,b) has ab = 1. That step is easy but omitted (warn). The phase table (prf:6-10) attaches physical labels (QGP, confined hadronic, CFL/strangelet) that are not proved here; this is empirical/physical content. Margins at q₀ checked: 0.728, 1.508, 0.519, 1.717 are correct."
       },
       {
         "field_hash": {
-          "md": "118f16935bac",
-          "ts": "1dc74630f2cb"
+          "md": "32f56e5a71b8",
+          "ts": "602d71b57f7a"
         },
-        "result": "fail",
+        "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "agent:sidecar-review-2026-11-21",
           "version": "v1"
         },
-        "reviewed_at": "2026-11-21T08:10:14.449Z",
+        "reviewed_at": "2026-11-21T08:10:14.753Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
-        "severity": "major",
-        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references replaced by titles, and witness/Lean file names removed from the prose. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:bar-t-duality-aether row) Sibling `.lean:93` (ref resolves only there) proves generic facts about q ↦ q⁻¹ on ℝ (involutive, fixes 1, order-reversing, and \"f(a)=0 ⇒ (f∘bar)(a⁻¹)=0\", which is f(a)=0 restated). No elliptic curve, discriminant, j-invariant or band. Narrative: claim 3 (md:11) \"𝓔_q is non-degenerate if and only if q ∈ 𝓑 = (1/φ², φ²)\" is contradicted by the corpus: `prf:golden-skew-dual-node` (prf:14) says 𝓔_q does not acquire a node at q = φ², and `descartes-elliptic-curve-interpretation.md` lists 𝓔_q smooth with j → 0 as q → ∞. The proof's (3) (prf:8) proves something else: 𝓑 is the maximal ι-invariant locus where 𝓔_q and 𝓔_{1/q} are both non-degenerate. Proof (1) is a tautology (evaluating Δ(𝓔_{1/q}) at q=φ²), so it does not show a zero of Δ(𝓔_q) itself at φ². The ℤ/2×ℤ/2 action (md:13) is unargued"
+        "severity": "minor",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references replaced by titles, and witness/Lean file names removed from the prose. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:bar-self-dual-confinement-band row) The headline claim is maximality (md:7), but the Lean ref `bar_self_dual_confinement_band` (sibling .lean:167-173) proves only qGold·qGoldDual = 1, qGold < qGoldDual, 1 ∈ ℬ and bar-invariance. Maximality among ι-invariant connected intervals that avoid the nodes is not encoded anywhere (missing conclusion). Proof (prf:2) is correct in substance, but it considers only intervals of the form (a, 1/a). It never shows that every ι-invariant open interval (a,b) has ab = 1. That step is easy but omitted (warn). The phase table (prf:6-10) attaches physical labels (QGP, confined hadronic, CFL/strangelet) that are not proved here; this is empirical/physical content. Margins at q₀ checked: 0.728, 1.508, 0.519, 1.717 are correct."
       },
       {
         "field_hash": {
-          "md": "157291186dfc",
-          "ts": "3fe2d986435f"
+          "md": "70ef5c2483e9",
+          "ts": "d47f3a188dec"
         },
         "result": "pass",
         "reviewer": {
@@ -212,17 +212,17 @@
           "id": "agent:proof-qa-rerun-2026-12-07",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T18:33:09Z",
+        "reviewed_at": "2026-12-07T18:26:46Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
-        "notes": "Objection no longer applies to the current text: claim 3 is now Delta<0 for every q>0 (p>0 from the negative discriminant of 2z^2+z+2, so -4p^3-27r^2<0), which the proof derives; claim 1 is the zero of r at z=-1 (q=1/phi^2) and of r(q^-1) at z=1 (q=phi^2), via the factorisation r=5(z+1)(4z^2-z+4)/27 (checked in exact arithmetic); the Z/2xZ/2 action is stated as open in both statement and proof. Fix: the band-maximality step now says why an iota-invariant interval contains q=1 (it contains q and 1/q)."
+        "notes": "The 'Invariant intervals' step now shows (a,b) is iota-invariant iff b = 1/a, the gap the earlier warn named; the maximality step follows from the nodes being exchanged by iota. The phase table and q0 margins are no longer in the proof."
       }
     ],
     "da-lean-narrative-divergence": [
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -236,8 +236,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -251,8 +251,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -266,8 +266,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -281,8 +281,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -296,8 +296,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -311,8 +311,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -341,8 +341,8 @@
       {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-13T01:54:27.000Z",
-        "reviewed_sha": "96a8bc8a13ad6fff3d7f3e2bc569f2a778b40e0e",
+        "reviewed_at": "2026-07-13T01:53:35.000Z",
+        "reviewed_sha": "7dccf62ad58dafbfb9e0918b4d5920362159574c",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -355,8 +355,8 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "reviewer": {
@@ -364,16 +364,16 @@
           "id": "agent:e00",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:39.550Z",
+        "reviewed_at": "2026-08-22T01:32:38.325Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "reviewer": {
@@ -381,16 +381,16 @@
           "id": "agent:e00",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:39.599Z",
+        "reviewed_at": "2026-08-22T01:32:38.377Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "reviewer": {
@@ -398,16 +398,16 @@
           "id": "agent:e00",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:39.692Z",
+        "reviewed_at": "2026-08-22T01:32:38.417Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "reviewer": {
@@ -415,32 +415,16 @@
           "id": "agent:e00",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:39.734Z",
+        "reviewed_at": "2026-08-22T01:32:38.453Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
-      },
-      {
-        "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:e00",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-22T01:32:40.213Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "The deleted closer was the only reflex triple ('yields ... bridges ... enforces'); the surviving three clauses are the proposition's own three parts. MATH FINDING in notes.",
-        "notes": "fix applied: see trap-closing-aphorism. STANDING-TRAP FINDING, report only: clause (1) defines Delta(E_q) = -4p(q)^3 - 27r(q)^2 while clause (2) writes j(E_q) = -1728 * 64 * p(q)^3 / Delta(q). Those are inconsistent by a factor of 16. Verified symbolically: for y^2 = x^3 + ax + b the standard discriminant is Delta_std = -16(4a^3 + 27b^2) and j = c4^3/Delta_std = -1728*64*a^3/Delta_std; with the block's unscaled Delta = -4a^3 - 27b^2 = Delta_std/16 the correct coefficient is -1728*4, i.e. j = -6912 p^3 / Delta. Clause (1) is unaffected because it only uses Delta = 0, which is scale-invariant. Proposed fix: either write Delta(E_q) = -16(4p^3 + 27r^2) throughout, or change the j numerator to -1728*4."
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "reviewer": {
@@ -448,32 +432,16 @@
           "id": "agent:e00",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:39.778Z",
+        "reviewed_at": "2026-08-22T01:32:38.529Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
-      },
-      {
-        "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:e00",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-22T01:32:40.163Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Block previously closed on a quotable three-verb line; removed. It now ends on the substantive claim that the Hecke bar involution descends to iota on the moduli parameter.",
-        "notes": "fix applied: deleted 'Framing the standard $q \\\\to q^{-1}$ involution as a Hecke-bar origin yields an algebraic geometry for the substrate that bridges T-duality with involution algebra and enforces algebraic parity on the substrate.'"
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "reviewer": {
@@ -481,16 +449,16 @@
           "id": "agent:e00",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:39.818Z",
+        "reviewed_at": "2026-08-22T01:32:38.593Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
         "result": "pass",
         "reviewer": {
@@ -498,67 +466,31 @@
           "id": "agent:e00",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:39.857Z",
+        "reviewed_at": "2026-08-22T01:32:38.654Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
-      }
-    ],
-    "trap-performed-warmth": [
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
+      },
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "agent:e00",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:39.934Z",
+        "reviewed_at": "2026-08-22T01:32:38.974Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
-      }
-    ],
-    "trap-superlative": [
+        "severity": "minor",
+        "evidence": "Closing sentence 'We state any phase-boundary argument once for $\\\\mathcal{B}$ and apply it to both endpoints by bar symmetry.' restates the preceding sentence ('Confinement statements holding at q_0 automatically hold at iota(q_0)') and, in doing so, mis-names the objects: q_0 and iota(q_0) are interior points of the bar-orbit, not endpoints of B - the endpoints of B are the excluded golden nodes 1/phi^2 and phi^2.",
+        "notes": "proposed: delete the sentence, or replace with 'A phase-boundary argument therefore needs stating only once on B.' Not fixed inline because the 'endpoints' slip is a terminology correction rather than a construction removal, and an editor should confirm which object was meant."
+      },
       {
         "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:e00",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-22T01:32:40.010Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
-      }
-    ],
-    "trap-nonspeakable": [
-      {
-        "field_hash": {
-          "md": "6b556e59030b",
-          "ts": "1dc74630f2cb"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:e00",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-22T01:32:40.087Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read of the proof: iota_* construction, three clauses, bar-conjugate transfer, Hecke-bar origin. All ten categories judged."
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "field_hash": {
-          "md": "157291186dfc",
-          "ts": "3fe2d986435f"
+          "md": "70ef5c2483e9",
+          "ts": "d47f3a188dec"
         },
         "result": "pass",
         "reviewer": {
@@ -566,9 +498,93 @@
           "id": "agent:proof-qa-rerun-2026-12-07",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T18:33:09Z",
+        "reviewed_at": "2026-12-07T18:26:46Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
-        "notes": "New sorry-free theorem QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_descartes in bar-t-duality-substrate.lean (ordered field K): zOf s^-1 = -zOf s, r(z)=0 iff z=-1, r(-z)=0 iff z=1, p(z)>0, -4p^3-27r^2<0; plus zOf_eq_neg_one_iff (z=-1 iff s^2+s-1=0) and weierR_factor. Matches proof steps (1) and (3) in the z variable. Not formal: the j=1728 evaluation and the band-maximality sentence. Requires lean.ref repoint from bar_t_duality_substrate."
+        "notes": "The closing sentence the objection named (phase-boundary argument stated once for B, with the endpoints slip) is gone; the proof ends on the maximality conclusion B = (1/phi^2, phi^2) with no restatement."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:32:38.718Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
+      },
+      {
+        "field_hash": {
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:32:38.910Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "'Our universe sits at q_0 approx 1.1100' is standard physics register, not personal warmth; no thanks, excitement or journey language anywhere. NUMERIC AUDIT in notes.",
+        "notes": "NUMERIC CHECK, all four margins correct. Recomputed at mpmath dps=30 with phi = (1+sqrt 5)/2: 1/phi^2 = 0.381966011250, phi^2 = 2.618033988750. At the proton pin q_0 = 1.1099785827513808: d_-(q_0) = 0.72801257 (block 0.728), d_+(q_0) = 1.5080554 (block 1.508), iota(q_0) = 0.90091828 (block 0.901), d_-(iota q_0) = 0.51895227 (block 0.519), d_+(iota q_0) = 1.7171157 (block 1.717). The muon pin agrees to every displayed digit, so this block CANNOT distinguish the pins and 'q_0 approx 1.1100' is correct under either - no pin defect here. The maximality argument is also correct: (a, 1/a) is iota-invariant iff a < 1, and any a < 1/phi^2 admits the node."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:32:38.797Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "ef29153c7256",
+          "ts": "602d71b57f7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:32:38.865Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof plus the post-QED phase table, margins and bar-orbit discussion. All ten categories judged; every margin recomputed."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70ef5c2483e9",
+          "ts": "d47f3a188dec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:26:46Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Maximality is now formal: subset_confBand_of_barInvariant and bar_self_dual_confinement_band_maximal (sibling .lean, verified exit 0, sorry-free) prove that every connected bar-invariant subset of R_{>0} avoiding both golden nodes lies in B, a superset of the narrative's interval case. lean.ref should point to bar_self_dual_confinement_band_maximal."
       }
     ]
   }

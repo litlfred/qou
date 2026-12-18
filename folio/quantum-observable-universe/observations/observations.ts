@@ -40,7 +40,6 @@ export default chapter({
         "torus-link-t2n-genus",
         "torus-link-t2n-genus-proof",
         "higgs-t28",
-        "three-generations-even-ladder-proof",
       ],
     }),
 
@@ -261,7 +260,6 @@ export default chapter({
       label: "sec:mass-predictions-derivations-terminal-resolution-proof",
       blocks: [
         "mass-predictions-derivations-terminal-resolution-proof-intro",
-        "terminal-resolution-proof",
         "terminal-resolution-cz",
 
       ],
@@ -404,8 +402,6 @@ export default chapter({
       label: "sec:strangelet-stability",
       blocks: [
         "strangelet-intro",
-        "crossing-energy-decomposition-proof",
-        "strangelet-crossing-energy-proof",
         "strangelet-quark-charges",
         "strangelet-witten-stability",
         "hopf-diquark-remark",
@@ -462,7 +458,6 @@ export default chapter({
         "proton-radius-data",
         "entropic-gravity",
         "entropic-gravity-data",
-        "local-substrate-q-proof",
         "local-aether-q-comparison",
         "w-boson-mass-discrepancy",
         "w-boson-mass-discrepancy-table1-data",

@@ -71,6 +71,7 @@ export default chapter({
         "toffoli-transfer-matrix-proof",
         "photonic-hall",
         "local-substrate-q",
+        "local-substrate-q-proof",
         "toffoli-transfer-matrix-interpretation",
         "toffoli-q-and",
         "toffoli-lp-stability",

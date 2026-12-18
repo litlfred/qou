@@ -853,7 +853,7 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/observations/knot-volumes-verification.ts",
-        "folio/quantum-observable-universe/observations/local-substrate-q-proof.ts"
+        "folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts"
       ],
       "scriptExists": true
     },
