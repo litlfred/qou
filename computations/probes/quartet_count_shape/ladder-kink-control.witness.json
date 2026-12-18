@@ -1,0 +1,22 @@
+{
+"ladder": {
+"n": 73,
+"median_dslope": 2.5287270344265713,
+"frac_pos": 0.958904109589041
+},
+"rank_same_size": {
+"n": 73,
+"median_dslope": 2.5287270344265713,
+"frac_pos": 0.958904109589041
+},
+"shift_plus4": {
+"n": 55,
+"median_dslope": 2.8837475305582507,
+"frac_pos": 1.0
+},
+"shift_minus4": {
+"n": 50,
+"median_dslope": 2.1046933368859957,
+"frac_pos": 0.92
+}
+}
