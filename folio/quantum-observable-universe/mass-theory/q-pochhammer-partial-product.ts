@@ -5,7 +5,7 @@ export default definition({
   defines: ["q-pochhammer-partial-product"],
   title: "$q$-Pochhammer partial product $\\Phi_n(x; q)$",
   lean: {
-    ref: "qou:QPochhammer.partialProduct",
+    ref: "qou:QOU.QPochhammer.partialProduct",
     validation: "not_checked",
   },
   uses: ["conj:quantum-dilogarithm-stratified", "conj:quantum-dilogarithm", "def:hecke-normal-form"],

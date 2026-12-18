@@ -33,6 +33,7 @@ for p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, p)
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
 # Upstream hash records captured before the WitnessBuilder exists;
@@ -121,8 +122,9 @@ def main() -> int:
     w.add_parameter("most_constant_scaling_A_ge_4", best[0])
     w.add_data("rows", rows)
     built = w.build()
-    (HERE / "binding-multibody-scaling.witness.json").write_text(
-        json.dumps(built, indent=2, sort_keys=True) + "\n")
+    built.pop("allPassed", None)
+    built.pop("assertions", None)
+    atomic_write_json(HERE / "binding-multibody-scaling.witness.json", built)
 
     print(f"{'iso':<5}{'A':>3}{'B(MeV)':>10}{'B/A':>8}{'B/C(A,2)':>10}"
           f"{'B/C(A,3)':>10}{'B/B2':>8}{'C(A,2)':>8}  cap?")

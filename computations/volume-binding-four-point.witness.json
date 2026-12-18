@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-09T19:13:39.276970+00:00",
-  "commitSha": "457f4cc4a74c311cbd0a1c3a595627b877e90a9b",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T00:55:08.080673+00:00",
+  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
   "assertions": [
     {
       "name": "usable_points_of_four",
@@ -22,7 +22,7 @@
     },
     {
       "name": "mirror_pair_ratio_of_ratios",
-      "computed": "1.02899118054999910285050879126",
+      "computed": "1.02899118054999910285383988285",
       "expected": "1.0290",
       "passed": true,
       "tolerance": "1e-3",
@@ -30,30 +30,40 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 8,
   "computation": "volume-binding-four-point",
   "scriptFile": "volume_binding_four_point.py",
-  "scriptHash": "97023a026b63",
-  "scriptCommitSha": "da09290333c8c5ae1723c77777a86ab68034636d",
+  "scriptHash": "359aef8bf5c3",
+  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/volume_binding_four_point.py"
+    ],
+    "reproduce": "python3 -u computations/volume_binding_four_point.py"
   },
   "data": {
     "targets": [
       {
         "name": "D",
         "A": 2,
-        "B_AME_MeV": "2.224566199999999999999999999999999999999999999999997340954056611765576",
+        "B_AME_MeV": "2.2245662",
         "link": "Hopf L2a1",
         "volume": "0.0",
         "usable": false
@@ -61,41 +71,41 @@
       {
         "name": "T",
         "A": 3,
-        "B_AME_MeV": "8.481796200000000000000000000000000000000000000000009585209925309324894",
+        "B_AME_MeV": "8.4817962",
         "link": "8_11",
-        "volume": "8.2863168178065925881",
+        "volume": "8.286316817806593",
         "usable": true
       },
       {
         "name": "3He",
         "A": 3,
-        "B_AME_MeV": "7.718041319999999999999999999999999999999999999999995711041411183331376",
+        "B_AME_MeV": "7.71804132",
         "link": "L6a4=Borr",
-        "volume": "7.327724753417752120436828119459072886193194994253377074131984956974104",
+        "volume": "7.32772475341775212043682811945907288619319499425337707413198",
         "usable": true
       },
       {
         "name": "4He",
         "A": 4,
-        "B_AME_MeV": "28.2956623999999999999999999999999999999999999999999915823563342238137",
+        "B_AME_MeV": "28.2956624",
         "link": "(none)",
         "volume": null,
         "usable": false
       }
     ],
     "exclusions": {
-      "D": "Reading 2 assigns the Hopf link L2a1, which is Seifert-fibred: Vol = 0 exactly. The corpus's +0.2% deuteron match was obtained by substituting Vol(B_3) for Vol(Hopf) -- an unjustified substitution (2026-08-07 ledger §6), so it may not be used as a data point here.",
+      "D": "Reading 2 assigns the Hopf link L2a1, which is Seifert-fibred: Vol = 0 exactly. The corpus's claimed deuteron match was obtained by substituting Vol(B_3) for Vol(Hopf) -- an unjustified substitution (2026-08-07 ledger §6), so it may not be used as a data point here. TWO reasons now, not one: that match was also quoted as +0.2% under trace convention C, excised by owner ruling 2026-08-09; under the canonical convention D the same computation gives -6.3% and the witness records the assertion as failing (bean qou-jdhm). So the exclusion below is if anything better founded than when written -- there is no deuteron success to exclude, only a near-miss.",
       "4He": "No SDP binding link exists. The registry stops at A = 3 (solver scope A <= 3; A = 4 needs B_5 Hoefsmit + Clarabel, conj #604 / GAP-A-1). The only 4He volume in the corpus is Vol_4 ~ 8.046, a BACK-OUT from the bond-count model (assuming the law under test), and it disagrees with the provisional doubly-magic 2*Vol(Borromean) = 14.655 by ~1.8x."
     },
     "mirror_pair": {
-      "B_ratio": "1.098957086174293764988550229736266817498717407747697092996563381640716",
-      "Vol_ratio": "1.130817149476273638369281836617223336463206694660909520155137738341745",
-      "ratio_of_ratios": "1.028991180549999102850508791255467648997660652244097583034867471085379",
-      "miss_percent": "2.899118054999910285050879125546764899766065224409758303486747108537923"
+      "B_ratio": "1.09895708617429376498855022973626681749871740774769524037739",
+      "Vol_ratio": "1.13081714947627363837294256333033516649785238030121250789026",
+      "ratio_of_ratios": "1.02899118054999910285383988285055040870700292968900999790561",
+      "miss_percent": "2.89911805499991028538398828505504087070029296890099979056105"
     },
     "implied_bondcount_constants": {
-      "T": "2.003116879892433934761206113744795402143931878485677598249749795440765",
-      "3He": "2.061189603020146354447525534179198942581982090561857918519147838296061"
+      "T": "2.00311687989243393475472154329491887295433306424667440599441",
+      "3He": "2.06118960302014635444752553417919894258198209056186134473331"
     },
     "verdict": "scope-(a). The four-point falsification the 2026-08-07 ledger set as its next task cannot be run: Reading 1 supplies zero hyperbolic points and Reading 2 supplies two. The blocker is the absence of an A=4 SDP binding link and the Vol=0 deuteron, not the pending Reading-1-vs-Reading-2 ruling. No claim is made for or against the volume law; the evidence base for it is unchanged and remains two points.",
     "wired_to_production": false,

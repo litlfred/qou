@@ -1,4 +1,5 @@
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!
@@ -62,37 +63,40 @@ namespace QOU.MassTheory.LPActiveSetDimension
 
 open Finset
 
-variable {d : ℕ} {K : Type*} [Field K] [DecidableEq K]
+variable {d : ℕ} {R : Type*} [CommRing R] [DecidableEq R]
 
-/-- **Not every Frobenius constraint can be tight.**  If the Gram `G` is
+/-- **Not every Frobenius constraint can be tight.**  If the Gram operator `G` is
 invertible and the net constraint `∑ i, x i = n` is non-zero, some coordinate of
-`G.mulVec x` is non-zero.
+`G x` is non-zero.
 
 This is the whole content: `G x = 0` forces `x = 0` by injectivity, and then the
 net constraint reads `0 = n`. -/
-theorem exists_slack {G : Matrix (Fin d) (Fin d) K} (hG : IsUnit G)
-    {x : Fin d → K} {n : K} (hn : n ≠ 0) (hx : ∑ i, x i = n) :
-    ∃ i, G.mulVec x i ≠ 0 := by
+theorem exists_slack {G : Module.End R (Fin d → R)} (hG : IsUnit G)
+    {x : Fin d → R} {n : R} (hn : n ≠ 0) (hx : ∑ i, x i = n) :
+    ∃ i, G x i ≠ 0 := by
   by_contra h
   push_neg at h
-  have hzero : G.mulVec x = G.mulVec 0 := by
+  have hzero : G x = 0 := by
     funext i
-    simp [h i]
-  have hx0 : x = 0 := (Matrix.mulVec_injective_iff_isUnit.2 hG) hzero
+    exact h i
+  rcases hG with ⟨u, rfl⟩
+  have hx0 : x = 0 := by
+    have hu := congrArg (fun v => (↑u⁻¹ : Module.End R (Fin d → R)) v) hzero
+    simpa [← Module.End.mul_apply, u.inv_mul] using hu
   rw [hx0] at hx
   simp only [Pi.zero_apply, Finset.sum_const_zero] at hx
   exact hn hx.symm
 
 /-- **The tight set is a proper subset of the index set**, hence has cardinality
 `< d`. -/
-theorem tightSetCard_lt {G : Matrix (Fin d) (Fin d) K} (hG : IsUnit G)
-    {x : Fin d → K} {n : K} (hn : n ≠ 0) (hx : ∑ i, x i = n) :
-    (univ.filter fun i => G.mulVec x i = 0).card < d := by
+theorem tightSetCard_lt {G : Module.End R (Fin d → R)} (hG : IsUnit G)
+    {x : Fin d → R} {n : R} (hn : n ≠ 0) (hx : ∑ i, x i = n) :
+    (univ.filter fun i => G x i = 0).card < d := by
   obtain ⟨i, hi⟩ := exists_slack hG hn hx
-  have hss : (univ.filter fun j => G.mulVec x j = 0) ⊂ (univ : Finset (Fin d)) := by
+  have hss : (univ.filter fun j => G x j = 0) ⊂ (univ : Finset (Fin d)) := by
     refine ⟨filter_subset _ _, ?_⟩
     intro hcon
-    have : i ∈ univ.filter fun j => G.mulVec x j = 0 := hcon (mem_univ i)
+    have : i ∈ univ.filter fun j => G x j = 0 := hcon (mem_univ i)
     exact hi (mem_filter.1 this).2
   simpa using card_lt_card hss
 
@@ -104,19 +108,19 @@ neither the cost vector `t`, nor `n_target` beyond its non-vanishing, nor any
 property of `G` beyond invertibility — in particular not its sparsity.  So
 passing from an orthogonal basis to a non-orthogonal one cannot raise this
 bound. -/
-theorem activeSetCard_lt {G : Matrix (Fin d) (Fin d) K} (hG : IsUnit G)
-    {x y : Fin d → K} {n : K} (hn : n ≠ 0) (hx : ∑ i, x i = n)
-    (hcs : ∀ i, y i ≠ 0 → G.mulVec x i = 0) :
+theorem activeSetCard_lt {G : Module.End R (Fin d → R)} (hG : IsUnit G)
+    {x y : Fin d → R} {n : R} (hn : n ≠ 0) (hx : ∑ i, x i = n)
+    (hcs : ∀ i, y i ≠ 0 → G x i = 0) :
     (univ.filter fun i => y i ≠ 0).card < d := by
-  have hsub : (univ.filter fun i => y i ≠ 0) ⊆ (univ.filter fun i => G.mulVec x i = 0) := by
+  have hsub : (univ.filter fun i => y i ≠ 0) ⊆ (univ.filter fun i => G x i = 0) := by
     intro i hi
     exact mem_filter.2 ⟨mem_univ i, hcs i (mem_filter.1 hi).2⟩
   exact lt_of_le_of_lt (card_le_card hsub) (tightSetCard_lt hG hn hx)
 
 /-- The same bound in the `≤ d - 1` form the probe reports. -/
-theorem activeSetCard_le_pred {G : Matrix (Fin d) (Fin d) K} (hG : IsUnit G)
-    {x y : Fin d → K} {n : K} (hn : n ≠ 0) (hx : ∑ i, x i = n)
-    (hcs : ∀ i, y i ≠ 0 → G.mulVec x i = 0) :
+theorem activeSetCard_le_pred {G : Module.End R (Fin d → R)} (hG : IsUnit G)
+    {x y : Fin d → R} {n : R} (hn : n ≠ 0) (hx : ∑ i, x i = n)
+    (hcs : ∀ i, y i ≠ 0 → G x i = 0) :
     (univ.filter fun i => y i ≠ 0).card ≤ d - 1 :=
   Nat.le_sub_one_of_lt (activeSetCard_lt hG hn hx hcs)
 

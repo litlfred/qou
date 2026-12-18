@@ -25,7 +25,7 @@ export default remark({
   uses: ["def:delta-q-decoration"],
   title:
     "Bound-state Wedderburn channels $(3,1) \\leftrightarrow (2,1,1)$ are Frobenius-self-dual transpose pair",
-  interprets: "conj:force-carrier-intertwining-correspondence",
+  interprets: "rem:force-carrier-channels-generic-q",
   tags: [
     "frobenius-self-dual",
     "transpose-partition",

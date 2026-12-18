@@ -20,7 +20,7 @@ per the watched-branch's methodology audit
 (`methodology-deprecation.witness.json`); the GB-NF derivation in
 H_{n_0}(q_0) is pending the watched-branch's H_5+ phase 4+ runs.
 
-Reference: prop:atom-knot-mass-derivation, recursive-atom-knot-atlas.md.
+Reference: prop:atom-word-mass-derivation, recursive-atom-atlas.md.
 See docs/b-over-a-error-budget.md.
 """
 from __future__ import annotations
@@ -45,8 +45,13 @@ import _path_bridge  # noqa: F401, E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()  # before the constants are multiplied together, not after
+set_compute_dps(80)  # before the constants are multiplied together, not after
 
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+)
 from magic_A_formula import M_E_MEV, VOL_BORROMEAN  # noqa: E402
 
 
@@ -71,7 +76,7 @@ KNOT_VOL = {
 }
 
 
-# Per-atom knot identification + structural prefactor ρ_F (in units of m_e).
+# Per-atom word identification + structural prefactor ρ_F (in units of m_e).
 # Values from binding_ladder_catalog.py:60+.
 FAMILY_1_REGISTRY: dict[tuple[int, int], dict] = {
     (1, 1): {
@@ -96,9 +101,9 @@ FAMILY_1_REGISTRY: dict[tuple[int, int], dict] = {
 
 
 AME_BA_MEV: dict[tuple[int, int], mp.mpf] = {
-    (1, 1):  mp.mpf("2.22452"),
-    (1, 2):  mp.mpf("8.48181"),
-    (2, 1):  mp.mpf("7.71804"),
+    (1, 1):  +AME_B_DEUTERON_MEV_VALIDATION,
+    (1, 2):  +AME_B_TRITIUM_MEV_VALIDATION,
+    (2, 1):  +AME_B_HE3_MEV_VALIDATION,
 }
 
 

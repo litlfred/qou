@@ -1,0 +1,360 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "fr",
+ "official": false,
+ "note": "Refresh 2026-12-16 (Slice A): paper title, rewritten two-paragraph abstract, Volume 0 Introduction (intro-opening, all 9 rewritten Key results segments, worked miniature, observation as cut, pre-transcription functor boundary spine), and Chapter 21 Gödel–Turing spine section title. Machine translations by agents, back-translated blind by Sibling W7 (TOOLS_USED: send_message only, 0 repo files read) seeing only target-language text, and adjudicated against the English source (4 terminology/quantifier drifts fixed before final blind re-check: ar T01 acyclicity, ru B01 faithful vs exact functor, fr/ru K04 non-trivial qualifier, fr C01 strictness qualifier). Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universe.ts",
+   "line": 15,
+   "segment": "A01",
+   "locale": "fr",
+   "backTranslation": "The Mechanics and Elements of Quantum Observable Universes",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/quantum-observable-universe.ts",
+   "line": 20,
+   "segment": "A02",
+   "locale": "fr",
+   "backTranslation": "This is a $\\textcolor{b3261e}{\\textbf{work in progress}}$ (see the <a0>work plan</a0>), whose <a1>source code is on GitHub</a1>. $\\textbf{All definitions are provisional}$ and $\\textbf{the content is in constant evolution}$: results, conventions, and status labels may evolve from version to version, and open questions as well as known inconsistencies are flagged in the text. Substantive contributions are welcome: see the Authors' Note for the contribution policy, open problems, and a summary of how the model's mass, charge, $\\beta$-decay, and binding-energy values compare with experiment.\n\nThis monograph examines whether matter and its interactions can be reconstructed from how processes fit together, one after another and side by side, once ordinary symmetry is bent by a single number, the aether parameter $q$. A quantum observable universe consists of a rigid braided monoidal category $\\mathbf{C}$ of processes, a Frobenius–Hopf object $A \\in \\mathbf{C}$ (the aether, shared by every observer), and a transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ that transcribes processes over any commutative ring $R$. Dynamics is governed by a single endomorphism of $A$, the categorical Lagrangian $\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, built from the categorical Dirac operator $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ and a state $\\psi \\colon \\mathbf{1} \\to A$; the action is its trace $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$. Particles are braids on the genus-four Bring surface, and a mass is the Jones–Markov trace of a braid in the Iwahori–Hecke algebra $H_n(q)$, computed exactly over $\\mathbb{Q}(q)$ and confronted with experiment only at the end. The architecture of the Standard Model follows from five strands: color on three strands and the weak interaction on two, one generation represented by the sixteen even states, hypercharges imposed by anomaly cancellation, and $27$ interaction terms matching the Standard Model with massive neutrinos; the assumptions on which these steps rest are explicitly named in the text. With three measured calibrations and no fitted constants, the tau-to-electron mass ratio is derived within its experimental error bar; the fine-structure constant, the electroweak scale, and nuclear binding energies across the chart of nuclides follow conditionally from named premises. Every agreement and every discrepancy is reported as computed, and the results are formalized in Lean 4 alongside the text.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-opening.md",
+   "line": 5,
+   "segment": "O01",
+   "locale": "fr",
+   "backTranslation": "<a0>Key results</a0> summarizes the main mathematical and empirical results together with their derivation status, paired with the full experimental comparison in the <a1>accuracy dashboard</a1>. <a2>Philosophical digressions</a2> motivates the axiomatic definitions and mathematical tools from everyday observation; the <a3>chapter overview</a3> walks through the paper chapter by chapter; <a4>For physicists</a4> introduces the parameter $q$, the knot dictionary, the chain leading from trace to number, the Standard Model comparison tables, and the registers of forced structures and <a5>named choices</a5>; finally, <a6>Mathematics</a6> explains why exact arithmetic over commutative rings replaces continuum real analysis and surveys results of independent mathematical interest.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 1,
+   "segment": "K01",
+   "locale": "fr",
+   "backTranslation": "Each result below explicitly states the firmness of its status: proved from the axioms, conditional on a named hypothesis, or still open. The <a0>accuracy dashboard</a0> collects all comparisons with experiment.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 3,
+   "segment": "K02",
+   "locale": "fr",
+   "backTranslation": "The architecture of the Standard Model follows from five strands. Every particle state in this model is carried by five strands. Split them into a block of three and a block of two. Require that the block of three differ from its mirror image and that the block of two possess a symmetry where order matters. Then $3 + 2$ is the unique possible decomposition (<a0>color strand count</a0>). From it come color $\\mathrm{SU}(3)$ on three strands, the weak interaction $\\mathrm{SU}(2)$ on two, and their overall phase. The even-rank combinations of five strands yield exactly $1 + 10 + 5 = 16$ states: one complete generation of quarks and leptons, right-handed neutrino included (<a1>one generation</a1>). Hypercharges are then no longer free: over the rational numbers, cancelling gauge anomalies reduces to the Fermat cubic, which forces the observed charges (<a2>Fermat cubic</a2>). If a generation is represented by a two-strand link drawn on the genus-four surface, there exist exactly three generations (<a3>three generations</a3>). Moreover, every generation containing the bottom quark must also contain the top quark (<a4>top quark</a4>). The counting steps are proved; the color and weak-interaction conditions, the five-strand count, and the geometric rule for generations are named inputs.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 5,
+   "segment": "K03",
+   "locale": "fr",
+   "backTranslation": "Why the Standard Model table has $36$ rows. Enumerate all interaction terms permitted by the five-strand algebra, without opening a physics textbook (<a0>Standard Model completeness synopsis</a0>). At leading order $27$ families appear, partitioning in exactly the same way as those of the Standard Model: $4$ gauge-field terms (three interactions plus the strong-interaction CP angle), $6$ matter kinetic terms, $10$ couplings of matter to interactions, $3$ Higgs terms, and $4$ mass and mixing terms, giving $4 + 6 + 10 + 3 + 4 = 27$. This is exactly the Standard Model with massive neutrinos; the massless-neutrino version omits two terms (<a1>operator exhaustion</a1>). Traversing the entire tower adds $8$ further terms beyond the Standard Model, $35$ in total, linked together by a single transfer matrix (<a2>unification</a2>). The final row corresponds to an open question: either these $27$ terms exhaust everything observable at low energy, or some knots whose twists cancel survive unseen by any interaction. That row is :refterm[balanced-writhe knot energy]{#balanced-writhe-knot-energy} (writhe: net twist) (<a3>completeness question</a3>). The same algebra excludes a stable fourth generation and sets the strong-interaction CP angle to zero at tree level.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 7,
+   "segment": "K04",
+   "locale": "fr",
+   "backTranslation": "Spin, charge, and circuits follow from the rules. Start with processes that can be chained together. Add a way to close a process into a loop so as to read off a number (a trace), together with a means of transcribing the result as lists of numbers. Add a single hypothesis: that state spaces grow only polynomially (named choice :refterm[N46]{#named-choice-n46}). The smallest state space is then two-dimensional, like the two sides of a coin (<a0>rank two</a0>). From this emerge spin $1/2$ and its symmetry group, $\\mathrm{SU}(2)$ bent into its quantum form $\\mathrm{SU}_q(2)$. Charge is quantized in integer units, counted by the winding of the braid. Kirchhoff's circuit laws, the cross product, and a discrete form of Maxwell's equations follow as well.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Dropped added 'non trivial' qualifier from 'Le plus petit espace d'états' after blind round-trip pass 1 to match the English source; re-verified blind in pass 2. Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 9,
+   "segment": "K05",
+   "locale": "fr",
+   "backTranslation": "Particles are braids, and confinement is a knot that cannot come undone. A proton or a neutron is formed of three strands arranged in the Borromean pattern: three rings locked together, even though no pair of them is linked. Its stability persists across an entire window of values around $q_0$. The electron is a three-strand braid whose closure never comes undone. The photon is a four-term element of the three-strand algebra (<a0>photon</a0>), and pairwise products of photons generate all elementary interactions of three strands. Braid-word choices that are not forced are catalogued one by one in <a1>Named choices</a1>.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 11,
+   "segment": "K06",
+   "locale": "fr",
+   "backTranslation": "Masses from three measurements and zero fitting. Three measured inputs fix the scale, and nothing else is tuned. The main one is $q_0 \\approx 1.10998$, measuring the algebra's departure from the ordinary case $q = 1$; it is determined by the proton-to-electron mass ratio. From this, the unique loop-closure rule indifferent to the loop's starting point (<a0>generation weight</a0>) predicts the tau-to-electron mass ratio, about ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$. The measured value is ${lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio} \\pm {lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio.uncertainty}$: a discrepancy of ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_err_ppm | precision: 2}$ parts per million, within the error bar. Two tighter agreements come with caveats: the muon mass deviates by ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_err_ppb | precision: 3}$ parts per billion, conditionally on two structural integers; the kaon-to-pion ratio differs by ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_err_ppb | precision: 2}$ parts per billion, but its fusion channel was selected by a finite scan. Not everything succeeds yet: the neutron–proton mass difference comes out ${lqd_qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct | precision: 2}\\%$ too low, and the reason still remains open.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 13,
+   "segment": "K07",
+   "locale": "fr",
+   "backTranslation": "The strength of electromagnetism. The fine-structure constant $\\alpha$ measures the strength of the coupling of light to charge, and its inverse is close to $137$. Adding loop corrections on the genus-four surface gives $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$ at two loops, compared with the measured value ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$: agreement to within ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ parts per billion. A companion equation yields the electroweak scale to within ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$ parts per billion. Both results are conditional: they rest on named premises whose proof still remains open.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 15,
+   "segment": "K08",
+   "locale": "fr",
+   "backTranslation": "Nuclei as networks of strands. Represent a nucleus as a circuit of strands. For four nucleons or fewer, it is proved that an ordinary resistor network cannot bind helium-4 strongly enough, whereas loops where order matters can. A three-dimensional network of tetrahedral cells, with zero fitted parameters, yields binding energies across ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_n_nuclides}$ nuclides (nuclear species) with a median error of ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct | precision: 2}\\%$. It reproduces the gaps at mass numbers $5$ and $8$, where no stable nucleus exists, and predicts that ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic}$ light fusion fuels out of ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_reactions}$ release energy. The production model reaches a median error of ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_production_median_err_pct | precision: 2}\\%$; it is conditional on a named conjecture and several chosen constants. Decay energies do not yet reach this accuracy: ${lqd_qou.computations.accuracy.accuracy-headlines.data.qbeta_production_median_err_pct | precision: 2}\\%$ median error for $\\beta$ decay and ${lqd_qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct | precision: 2}\\%$ for $\\alpha$ decay.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-key-results.md",
+   "line": 17,
+   "segment": "K09",
+   "locale": "fr",
+   "backTranslation": "Collisions, fluids, and random motion. Two slow nucleons feel a gentle attraction, then a repulsive hard core. This matches the opposite signs of the two measured scattering lengths (the effective size of a collision at low energy); their value in femtometers still remains open. At large scale, braided vortices lead to a $q$-deformed Navier–Stokes equation, although its viscosity still remains open. The <a0>Markov trace</a0> turns into a random walk at the quantum scale.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+   "line": 1,
+   "segment": "M01",
+   "locale": "fr",
+   "backTranslation": "Here is the entire calculation chain unfolded on the smallest non-trivial example. Every step except the last is exact algebra in $\\mathbb{Q}(q)$, and the last step is the only place where a measured number enters.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-observation-as-cut.md",
+   "line": 1,
+   "segment": "C01",
+   "locale": "fr",
+   "backTranslation": "An observer probes nature by designing instruments for a definite purpose and using them to make observations. The greater the energy invested in building and operating an instrument, the finer the observation it returns. So far, no observation has encountered a floor threshold: nature's resolving power appears unbounded. Our resolving capacity, by contrast, always remains finite and grows with the energy committed to the measurement. An observation is therefore never a completed real number: it is a pair of rational bounds—'greater than this and less than that'—and a higher-energy instrument tightens this bracket. In mathematical terms, an observation is a cut: a located pair of lower and upper bounds in the sense of Dedekind and Lawvere, whereas the completed real line is an idealization corresponding to an infinite expenditure of energy.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Replaced 'strictement supérieur à ceci et strictement inférieur à cela' with 'plus grand que ceci et plus petit que cela' after pass 1 to avoid adding an unstated strictness qualifier; re-verified blind in pass 2. Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.md",
+   "line": 1,
+   "segment": "B01",
+   "locale": "fr",
+   "backTranslation": "Let $R$ be a commutative ring, $(\\mathbf{C}, \\otimes, \\mathbb{I}, \\beta)$ a braided monoidal category equipped with an internal Hopf–Haar coordinate object $(\\mathcal{A}, \\mu, \\eta, \\Delta, \\varepsilon, S, \\int_{\\mathcal{A}})$ and a natural frame coaction $\\delta_X \\colon X \\to \\mathcal{A} \\otimes X$, $\\tau \\colon \\mathbf{C} \\to \\mathbf{D}_R$ a functor valued in an $R$-linear braided monoidal category $\\mathbf{D}_R$ possessing binary biproducts, and $\\omega \\colon \\mathbf{D}_R \\to \\mathbf{E}$ a faithful $R$-linear functor valued in an $R$-linear symmetric monoidal category $\\mathbf{E}$. Define on $(\\mathbf{C}, \\mathcal{A})$ the Haar evaluation pairing $\\mathrm{ev}_{\\mathcal{A}} := \\int_{\\mathcal{A}} \\circ \\mu$, the left-invariant coalgebra translations $X_\\varphi := \\rho_{\\mathcal{A}} \\circ (\\mathrm{id}_{\\mathcal{A}} \\otimes \\varphi) \\circ \\Delta$, the functional convolution product $\\psi \\star \\varphi := \\rho_{\\mathbb{I}} \\circ (\\psi \\otimes \\varphi) \\circ \\Delta$, the adjoint costate sections $\\psi^* := \\int_{\\mathcal{A}} \\circ \\mu \\circ \\bigl((S \\circ \\psi) \\otimes \\mathrm{id}_{\\mathcal{A}}\\bigr) \\circ \\lambda_{\\mathcal{A}}^{-1}$, and the Haar-dual convolution actions $\\triangleright_X := \\lambda_X \\circ (\\mathrm{ev}_{\\mathcal{A}} \\otimes \\mathrm{id}_X) \\circ \\alpha_{\\mathcal{A},\\mathcal{A},X}^{-1} \\circ (\\mathrm{id}_{\\mathcal{A}} \\otimes \\delta_X)$. Then:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/information-theory/information-theory.ts",
+   "line": 1,
+   "segment": "T01",
+   "locale": "fr",
+   "backTranslation": "Causal acyclicity and graded Gödel completeness",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c7db6e73eb39434b8460db4eab035ffc"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Every epistemic status word (proved, conditional, derived, selected, calibrated, no fitted constants, named choices, still open), quantifier, number, math span, Liquid placeholder, :refterm/#id anchor, and <aN> link tag survives the untainted blind round trip (synonyms and word-order variations declined as drift per ROUNDTRIP_DISPATCH).",
+   "uncertainties": []
+  }
+ ]
+}

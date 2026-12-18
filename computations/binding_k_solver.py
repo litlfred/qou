@@ -113,8 +113,14 @@ Raw float64 fields: 773 → 524.  The remaining 524 are two layers that cannot b
 made exact at this problem size, and they are left as honest float64 rather than
 rendered at 60 digits (which is the laundering the gate forbids):
 
-  * **The matrix layer** — `chi`, `det`, `min_eig_sym`, `eigenvalues_sym` come
-    from `numpy` on the seminormal blocks.  `build_seminormal_matrices`
+  * **The matrix layer** — `chi` comes from `numpy` on the seminormal
+    blocks. (`min_eig_sym` / `eigenvalues_sym` no longer do: they are
+    certified enclosures in ball arithmetic at the exact pin, with the proved
+    radius in `min_eig_sym_radius` and the PSD verdict decided from the ball;
+    bean qou-vhbw, `certified_spectra.py`.) (`det` no longer does: it is
+    ±q^k exactly, from the content formula in `exact_block_det`, and is
+    emitted as an mpf at the exact pin with `det_exact` = "±q^k"; bean
+    qou-vhbw.)  `build_seminormal_matrices`
     dispatches on the operand and *would* give exact arithmetic for an `mpf`
     `q` (bean `qou-8xb1`), but the largest block at `n_0 = 9` has **dim 216**;
     an mpmath `eigsy`/`det` there is O(10⁷) mpf operations per block, over 30
@@ -126,6 +132,32 @@ rendered at 60 digits (which is the laundering the gate forbids):
     instead, which is NOT understood and was deliberately not shipped.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -135,41 +167,26 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q_FLOAT  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
+from qou_substrate.precision import f64_repr_strings, fmt_datum  # noqa: E402
+from mpmath import mp, mpf  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0_PROTON_EXACT = q_at(85)
+Q0 = float(Q0_PROTON_EXACT)
+
 from experimental_constants import M_E_MEV  # noqa: E402
 from hecke_characters import (  # noqa: E402
     partitions_of, build_seminormal_matrices, dim_q,
 )
 from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-from codata_constants import (
+from codata_constants import (  # noqa: E402  (AME registry)
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
 )
-
-Q0 = float(Q_FLOAT)
-
-# EXACT proton pin, for the quantities that need no matrix (2026-09-13).
-# `qou_substrate.constants.Q` is the FLOAT64 pin — 17 digits of a 50-digit
-# constant — and `dim_q` fed through it lands 2e-16 BELOW an exact integer on
-# four blocks, which `int()` then floors to zero. See MEASURED DEFECT in the
-# module docstring. The matrix layer still runs at `Q0`; see WHAT IS NOT
-# DRAINED HERE for why, and note the two are the same pin at different
-# precision, not two anchors.
-from _precision import set_compute_dps, fmt  # noqa: E402
-from mpmath import mp, mpf  # noqa: E402
-from qou_substrate.constants import Q_50_DIGIT_STR as _Q50  # noqa: E402
-from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
-
-# BEFORE the mpf below, not after: this producer never called
-# `set_compute_dps()` at all, so `mp.dps` was the mpmath default of 15 and
-# `mpf(<50-digit string>)` would have been silently truncated to 15 — the
-# `mp.dps` no-op the precision gates exist to catch, reintroduced by the very
-# line meant to fix a precision bug.
-set_compute_dps()
-
-Q0_PROTON_EXACT = mpf(_Q50)
 
 HERE = Path(__file__).parent
 
@@ -313,6 +330,57 @@ def block_rep_braid_word(shape, braid_word, q=Q0):
     return M
 
 
+def _hook_free_dim(shape) -> int:
+    """f_λ, the number of standard tableaux (hook length formula), exact."""
+    from math import factorial
+    n = sum(shape)
+    conj = [sum(1 for r in shape if r > j) for j in range(shape[0])] if shape else []
+    hooks = 1
+    for i, r in enumerate(shape):
+        for j in range(r):
+            hooks *= (r - j - 1) + (conj[j] - i - 1) + 1
+    return factorial(n) // hooks
+
+
+def exact_block_det(shape, braid_word):
+    """det ρ_λ(β) exactly, as (sign, k) with det = sign · q^k (bean qou-vhbw).
+
+    Each σ_i satisfies (σ_i − q)(σ_i + q⁻¹) = 0, so det ρ_λ(σ_i) =
+    q^{m₊}(−q⁻¹)^{m₋} with m₊ + m₋ = f_λ. The multiplicities are rigid in q,
+    so they are the classical ones: m₊ − m₋ = χ_λ(τ) for a transposition τ,
+    and χ_λ(τ) = f_λ · c(λ)/C(n,2) with c(λ) = Σ contents (Frobenius). σ_i⁻¹
+    (built here as σ_i − h) has the inverse determinant, and every σ_i is
+    conjugate to σ_1 in the braid group, so det ρ_λ(β) = det ρ_λ(σ_1)^{e(β)},
+    e the exponent sum: sign = (−1)^{e·m₋}, k = e·χ_λ(τ). Integers only.
+    """
+    n = sum(shape)
+    f = _hook_free_dim(shape)
+    contents = sum(j - i for i, r in enumerate(shape) for j in range(r))
+    pairs = n * (n - 1) // 2
+    if (f * contents) % pairs:
+        raise AssertionError(f"χ_λ(τ) not an integer for {shape}")
+    chi_tau = f * contents // pairs
+    m_minus = (f - chi_tau) // 2
+    e = sum(1 if g > 0 else -1 for g in braid_word)
+    return (-1) ** ((e * m_minus) % 2), e * chi_tau
+
+
+import certified_spectra as _cs  # noqa: E402  ball-arithmetic spectra (qou-vhbw)
+_PIN_BALL: list = []
+
+
+def _pin_ball():
+    if not _PIN_BALL:
+        _PIN_BALL.append(_cs.pin_ball(256))
+    return _PIN_BALL[0]
+
+
+def _det_at(sign, k, q):
+    """sign · q^k as an mpf at the exact pin when q is the float pin."""
+    qq = Q0_PROTON_EXACT if q == Q0 else mpf(q)
+    return sign * qq ** k
+
+
 def per_block_evaluation(braid_word, n_0, q=Q0):
     """Per-Wedderburn-block evaluation at H_{n_0}(q) for braid word β.
 
@@ -326,17 +394,41 @@ def per_block_evaluation(braid_word, n_0, q=Q0):
         if M.size == 0:
             continue
         chi = float(np.trace(M))
-        det = float(np.linalg.det(M))
-        Msym = (M + M.T) / 2.0
-        eigs = sorted(np.linalg.eigvalsh(Msym).tolist())
+        # det exactly (qou-vhbw): ±q^k from the content formula, no LU.
+        det_sign, det_k = exact_block_det(lam, braid_word)
+        det = _det_at(det_sign, det_k, q)
+        # Spectrum of the symmetric part, CERTIFIED (bean qou-vhbw): the block
+        # is rebuilt in ball arithmetic at the exact pin and each eigenvalue
+        # is enclosed by Weyl + Ostrowski (certified_spectra), so `min_eig`
+        # comes with a proved radius and the PSD verdict is decided, not
+        # guessed. Off the pin (q != Q0) the old float path is kept.
+        if q == Q0:
+            M_ball = _cs.word_image(lam, braid_word, _pin_ball())
+            balls = _cs.certified_sym_eigs((M_ball + M_ball.transpose()) / 2)
+            eigs = [float(b.mid()) for b in balls]
+            min_ball = balls[0]
+            min_eig_radius = float(min_ball.rad())
+            if min_ball > -1e-9:
+                psd = True
+            elif min_ball < -1e-9:
+                psd = False
+            else:
+                raise AssertionError(f"PSD verdict undecided for {lam}: {min_ball}")
+        else:
+            Msym = (M + M.T) / 2.0
+            eigs = sorted(np.linalg.eigvalsh(Msym).tolist())
+            min_eig_radius = None
+            psd = eigs[0] >= -1e-9
         min_eig = eigs[0]
         min_eig_overall = min(min_eig_overall, min_eig)
         out[lam] = {
             "chi": chi,
             "det": det,
+            "det_exact": f"{'-' if det_sign < 0 else ''}q^{det_k}",
             "eigenvalues_sym": eigs,
             "min_eig_sym": min_eig,
-            "psd_within_tol": min_eig >= -1e-9,
+            "min_eig_sym_radius": min_eig_radius,
+            "psd_within_tol": psd,
             "matrix": M.tolist(),
         }
     return {
@@ -440,6 +532,10 @@ def _serialise(obj):
         return [_serialise(v) for v in obj]
     if isinstance(obj, mp.mpf):
         return fmt(obj)
+    if isinstance(obj, (float, np.floating)):
+        # float64 by construction (numpy matrix layer, Clarabel LP): carried as
+        # its shortest round-trip repr, never padded to 60 digits.
+        return f64_repr_strings(float(obj))
     return obj
 
 
@@ -649,7 +745,7 @@ def analyze_atom(atom: dict) -> dict:
     )
     dom = rho_analysis["dominant_lambda_K"]
     print(f"    dominant λ*(K) = {tuple(dom)}, dim_q = "
-          f"{rho_analysis['dominant_dim_q_K_at_q0']:.6f}, "
+          f"{mp.nstr(mpf(rho_analysis['dominant_dim_q_K_at_q0']), 7)}, "
           f"is_hook = {rho_analysis['dominant_is_hook']}")
     for rk, rv in rho_analysis["candidate_rules"].items():
         tick = "✓" if rv["matches_obs"] else "✗"
@@ -663,7 +759,7 @@ def analyze_atom(atom: dict) -> dict:
         print(f"  ─ explicit-K heuristic ({explicit['K_word_explicit']}): "
               f"α_gap = {explicit['K_alpha_gap_explicit']:.4f}, "
               f"dominant λ* = {tuple(ex_dom)}, dim_q = "
-              f"{explicit['dominant_dim_q_explicit']:.4f}")
+              f"{mp.nstr(mpf(explicit['dominant_dim_q_explicit']), 5)}")
 
     return {
         "atom": atom["name"],
@@ -682,7 +778,9 @@ def analyze_atom(atom: dict) -> dict:
             str(lam): {
                 "chi": v["chi"],
                 "det": v["det"],
+                "det_exact": v["det_exact"],
                 "min_eig_sym": v["min_eig_sym"],
+                "min_eig_sym_radius": v["min_eig_sym_radius"],
                 "psd_within_tol": v["psd_within_tol"],
             }
             for lam, v in K["per_block"].items()
@@ -735,8 +833,8 @@ def main():
             "first-class infra' rule."
         )
         .set_content_block("conj:rho-prefactor-structural")
-        .add_parameter("q_0", Q0)
-        .add_parameter("m_e_MeV", M_E_MEV)
+        .add_parameter("q_0", fmt(Q0_PROTON_EXACT, strip_zeros=True))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
         .add_parameter("n_atoms", len(REGISTRY))
     )
 
@@ -808,8 +906,18 @@ def main():
             "discharge the rounding question categorically.",
         ],
     }
+    registry_out = [
+        {
+            **r,
+            "B_AME_MeV": fmt_datum(
+                AME_B_HE3_MEV_VALIDATION if r["name"] == "he3" else r["B_AME_MeV"],
+                8,
+            ),
+        }
+        for r in REGISTRY
+    ]
     (
-        w.add_data("registry", REGISTRY)
+        w.add_data("registry", registry_out)
          .add_data("per_atom_results", _serialise(per_atom))
          .add_data("cross_particle_consistency", _serialise(consistency))
          .add_data("summary", _serialise(summary))
@@ -826,7 +934,7 @@ def main():
             "inversion (avoids ill-conditioned blocks)."
         )
     )
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"  Witness: {out.name}")
     print(f"  Verdict: {summary['verdict']}")
     if valid_rules:

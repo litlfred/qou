@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.PhiQConvergence.QuantumDilogMultipliable
+import QOU.Transcendental.MassTheory.PhiQConvergence.QuantumDilogTprodNeZero
 
 /-!
 # Gap 4 closure: Φ_q convergence at single-tick

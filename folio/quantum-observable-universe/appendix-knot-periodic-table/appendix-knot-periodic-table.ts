@@ -32,6 +32,11 @@ export default chapter({
       ],
     }),
     section({
+      title: "The particle dictionary, drawn",
+      label: "sec:particle-dictionary-atlas",
+      blocks: ["particle-dictionary-atlas-figure"],
+    }),
+    section({
       title: "Calibration protocol, Fréchet--Jacobian error propagation, and Master Tables A.1--A.5",
       label: "sec:master-atlas-calibration",
       blocks: [
@@ -50,16 +55,16 @@ export default chapter({
       ],
     }),
     section({
-      title: "Nuclide registry ($Z = 0\ldots 118$) and light-atom knot diagrams",
+      title: "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams",
       label: "sec:knot-periodic-table",
       blocks: [
         "intro-knot-periodic-table",
         "knot-atom-diagrams",
         "knot-atom-diagrams-sim",
         "knot-periodic-table",
-        "recursive-atom-knot-atlas",
-        "recursive-atom-knot-atlas-registry",
-        "recursive-atom-knot-atlas-interpretation",
+        "recursive-atom-atlas",
+        "recursive-atom-atlas-registry",
+        "recursive-atom-atlas-interpretation",
       ],
     }),
     section({

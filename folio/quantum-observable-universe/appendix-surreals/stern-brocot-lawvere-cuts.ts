@@ -17,5 +17,6 @@ export default proposition({
       date: "2026-12-02",
       body: "Formalised in QOU.Core.SternBrocotCut (issue #10849): braid_relation, matR_mul_matL_ne, matJ_conj_matL, q_braid_relation, burau_at_neg_q, sternBrocot_genetic_sum_counterexample, stagedCut_width, limitCut_located. Sorry-free; standard axioms only. Not formalised: the Stern–Brocot bijection with the positive rationals, and Morier-Genoud–Ovsienko stabilisation for irrationals.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «are not formalised here.»" },
   ],
 });

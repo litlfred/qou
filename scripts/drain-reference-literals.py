@@ -23,9 +23,11 @@ from __future__ import annotations
 
 import argparse
 import ast
+import io
 import json
 import re
 import sys
+import tokenize
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,10 +57,14 @@ def rewrite_file(path: Path, rows: list[dict]) -> tuple[str, int] | None:
     by_line: dict[int, list[dict]] = {}
     for r in rows:
         by_line.setdefault(r["line"], []).append(r)
+    comment_at = _comment_columns(src)
     for ln, items in by_line.items():
         if ln > len(lines):
             continue
-        text = lines[ln - 1]
+        # Never rewrite inside a comment: "# was 0.51099895000" records what
+        # a line used to say, and turning it into a symbol erases that.
+        cut = comment_at.get(ln, len(lines[ln - 1]))
+        text, tail = lines[ln - 1][:cut], lines[ln - 1][cut:]
         for r in items:
             sym = r["use_instead"].split(".")[-1]
             lit = re.escape(r["literal"])
@@ -72,7 +78,7 @@ def rewrite_file(path: Path, rows: list[dict]) -> tuple[str, int] | None:
                 text = new
                 needed.add(sym)
                 n += k
-        lines[ln - 1] = text
+        lines[ln - 1] = text + tail
     if not n:
         return None
     out = "".join(lines)
@@ -86,24 +92,44 @@ def rewrite_file(path: Path, rows: list[dict]) -> tuple[str, int] | None:
     return out, n
 
 
+def _comment_columns(src: str) -> dict[int, int]:
+    """Line number -> column where that line's `#` comment starts."""
+    out: dict[int, int] = {}
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(src).readline):
+            if tok.type == tokenize.COMMENT:
+                out[tok.start[0]] = tok.start[1]
+    except (tokenize.TokenError, SyntaxError):
+        pass
+    return out
+
+
 def ensure_import(src: str, syms: list[str]) -> str:
-    """Add the registry import, extending an existing one where present."""
-    have = re.search(r"^from codata_constants import \(?([^)\n]*)\)?$",
-                     src, re.M)
-    if have:
-        cur = {s.strip() for s in have.group(1).split(",") if s.strip()}
-        allsym = sorted(cur | set(syms))
-        return src[:have.start()] + _imp(allsym) + src[have.end():]
+    """Add the registry import, extending an existing one where present.
+
+    Placement is read from the AST, not from line prefixes: a parenthesised
+    import spans several lines, and anchoring to its first line put the new
+    import INSIDE the parentheses, so the parse guard skipped the file (bean
+    qou-d2yx: 23 files on 2026-10-04, 7 on 2026-12-15).
+    """
+    tree = ast.parse(src)
     lines = src.splitlines(keepends=True)
+    for node in tree.body:
+        if (isinstance(node, ast.ImportFrom) and node.level == 0
+                and node.module == "codata_constants"
+                and all(a.asname is None for a in node.names)):
+            cur = {a.name for a in node.names}
+            allsym = sorted(cur | set(syms))
+            noqa = "  # noqa: E402" if "noqa" in lines[node.lineno - 1] else ""
+            return ("".join(lines[:node.lineno - 1]) + _imp(allsym, noqa)
+                    + "\n" + "".join(lines[node.end_lineno:]))
     idx = 0
-    for i, l in enumerate(lines):
+    for node in tree.body:
         # TOP-LEVEL only. A sys.path push inside a function or an `if` block
         # is at an indent the inserted import cannot share, so anchoring to it
         # produced "unexpected indent" and the parse guard skipped 112 of 212
         # files -- the tool silently doing an eighth of the job it reported.
-        if l[:1].isspace():
-            continue
-        st = l
+        #
         # The import must land AFTER the sys.path bootstrap, not merely after
         # the last import. Files under computations/<cluster>/ get sys.path[0]
         # = their own directory, so a bare-name import of codata_constants
@@ -114,23 +140,21 @@ def ensure_import(src: str, syms: list[str]) -> str:
         # ModuleNotFoundError, each of which ran clean before the rewrite.
         # That is the _path_bridge bootstrap-ordering defect (bean qou-0e1t),
         # reintroduced by the tool meant to clean the tree.
-        if st.startswith(("import ", "from ")):
-            idx = i + 1
-        elif ("sys.path" in st and ("insert" in st or "append" in st
-                                    or "[:0]" in st)):
-            idx = i + 1
-        elif st.startswith(("_sys.path", "sys.path")):
-            idx = i + 1
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            idx = node.end_lineno
+        elif (isinstance(node, (ast.Expr, ast.Assign, ast.AugAssign))
+              and "sys.path" in (ast.get_source_segment(src, node) or "")):
+            idx = node.end_lineno
     lines.insert(idx, _imp(syms) + "\n")
     return "".join(lines)
 
 
-def _imp(syms: list[str]) -> str:
+def _imp(syms: list[str], suffix: str = "") -> str:
     one = f"from codata_constants import {', '.join(syms)}"
-    if len(one) <= 79:
-        return one
+    if len(one) + len(suffix) <= 79:
+        return one + suffix
     body = ",\n    ".join(syms)
-    return f"from codata_constants import (\n    {body},\n)"
+    return f"from codata_constants import ({suffix}\n    {body},\n)"
 
 
 def main() -> int:

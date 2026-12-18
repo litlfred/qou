@@ -407,10 +407,11 @@ def main() -> int:
     while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
         _d = _os.path.dirname(_d)
     _sys.path.insert(0, _os.path.join(_d, "substrate"))
+    from qou_substrate.witness import atomic_write_json  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2)
     print(f"\n  witness: {out}")
     print("=" * 84)
     return 0

@@ -1,4 +1,3 @@
-**Definition.**
 *The **:defterm[$(q, z)$-bicompletion]{#qz-bicompletion}** is the inverse limit*
 
 $$

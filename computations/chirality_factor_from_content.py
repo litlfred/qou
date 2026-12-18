@@ -33,7 +33,7 @@ from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
-# atom knots; empirical first-order chirality coefficient (coeff of h in a_K)
+# atom words; empirical first-order chirality coefficient (coeff of h in a_K)
 ISO = [("D", 1, 1, 1), ("3H", 1, 2, 0), ("3He", 2, 1, 0), ("4He", 2, 2, 0)]
 
 
@@ -50,7 +50,7 @@ def writhe(word) -> int:
     property of the BRAID WORD, not of its closure: Markov-I (conjugation)
     invariant, but Markov-II stabilisation β ∈ B_n ↦ βσ_n^{±1} ∈ B_{n+1} shifts
     it by ±1 while presenting the same link. The four rows of `ISO` sit at
-    n = 3(Z+N) strands (`atom-knot.md`), and not at a common one:
+    n = 3(Z+N) strands (`atom-word.md`), and not at a common one:
 
         D  n = 6      ³H  n = 9      ³He n = 9      ⁴He n = 12
 

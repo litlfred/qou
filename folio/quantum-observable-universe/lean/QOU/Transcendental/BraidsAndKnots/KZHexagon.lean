@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
+import QOU.Core.KZHalfMonodromy
 import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport
 
 /-!
@@ -144,20 +145,6 @@ theorem norm_lt_one_of_normSq {a : ℂ} (h : Complex.normSq a < 1) : ‖a‖ < 1
 theorem one_lt_norm_of_normSq {a : ℂ} (h : 1 < Complex.normSq a) : 1 < ‖a‖ := by
   simpa using norm_lt_norm_of_normSq (a := 1) (by simpa using h)
 
-theorem rho_eq {z : ℂ} (hz : z ≠ 0) : rho z = (z - 1) / z := by
-  simp only [rho]; field_simp
-
-theorem rho_rho_eq {z : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) : rho (rho z) = (1 - z)⁻¹ := by
-  have h1 : 1 - z ≠ 0 := sub_ne_zero.mpr (Ne.symm hz1)
-  have h2 : z - 1 ≠ 0 := sub_ne_zero.mpr hz1
-  simp only [rho]; field_simp; ring
-
-theorem rho_rho_rho {z : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) : rho (rho (rho z)) = z := by
-  have h1 : 1 - z ≠ 0 := sub_ne_zero.mpr (Ne.symm hz1)
-  rw [rho_rho_eq hz0 hz1]; simp only [rho, inv_inv]; ring
-
-theorem one_sub_rho {z : ℂ} : 1 - rho z = z⁻¹ := by simp [rho]
-
 theorem normSq_sub_one (z : ℂ) :
     Complex.normSq (z - 1) = (z.re - 1) * (z.re - 1) + z.im * z.im := by
   simp [Complex.normSq_apply]
@@ -173,14 +160,14 @@ theorem normSq_one_sub_pos_of_im {z : ℂ} (hz : 0 < z.im) : 0 < Complex.normSq 
   Complex.normSq_pos.mpr (sub_ne_zero.mpr (Ne.symm (ne_one_of_im_pos hz)))
 
 theorem im_rho {z : ℂ} : (rho z).im = z.im / Complex.normSq z := by
-  simp [rho, Complex.inv_im, neg_div]
+  simp [rho, Ring.inverse_eq_inv', Complex.inv_im, neg_div]
 
 theorem re_rho {z : ℂ} : (rho z).re = 1 - z.re / Complex.normSq z := by
-  simp [rho, Complex.inv_re]
+  simp [rho, Ring.inverse_eq_inv', Complex.inv_re]
 
 theorem norm_rho_lt_one {z : ℂ} (hz : 0 < z.im)
     (h : Complex.normSq (z - 1) < Complex.normSq z) : ‖rho z‖ < 1 := by
-  rw [rho_eq (ne_zero_of_im_pos hz), norm_div,
+  rw [rho_eq (ne_zero_of_im_pos hz).isUnit, Ring.inverse_eq_inv', ← div_eq_mul_inv, norm_div,
     div_lt_one (norm_pos_iff.mpr (ne_zero_of_im_pos hz))]
   exact norm_lt_norm_of_normSq h
 
@@ -192,15 +179,16 @@ theorem mem_D₀_rho {z : ℂ} (hz : 0 < z.im) (h : Complex.normSq (z - 1) < Com
 theorem mem_D₁_rho {z : ℂ} (hz : 0 < z.im) (h : 1 < Complex.normSq z) : rho z ∈ D₁ := by
   refine ⟨?_, ?_⟩
   · show ‖1 - rho z‖ < 1
-    rw [one_sub_rho, norm_inv]; exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h)
+    rw [one_sub_rho, Ring.inverse_eq_inv', norm_inv]; exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h)
   · show 1 - rho z ∈ Complex.slitPlane
-    rw [one_sub_rho, Complex.mem_slitPlane_iff]
+    rw [one_sub_rho, Ring.inverse_eq_inv', Complex.mem_slitPlane_iff]
     right; rw [Complex.inv_im]
     exact (div_neg_of_neg_of_pos (neg_neg_of_pos hz) (normSq_pos_of_im hz)).ne
 
 theorem mem_D₀_rho2 {z : ℂ} (hz : 0 < z.im) (h : 1 < Complex.normSq (1 - z)) :
     rho (rho z) ∈ D₀ := by
-  rw [rho_rho_eq (ne_zero_of_im_pos hz) (ne_one_of_im_pos hz)]
+  rw [rho_rho_eq (ne_zero_of_im_pos hz).isUnit
+    (sub_ne_zero.mpr (Ne.symm (ne_one_of_im_pos hz))).isUnit, Ring.inverse_eq_inv']
   refine ⟨?_, ?_⟩
   · show ‖(1 - z)⁻¹‖ < 1
     rw [norm_inv]; exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h)
@@ -211,11 +199,14 @@ theorem mem_D₀_rho2 {z : ℂ} (hz : 0 < z.im) (h : 1 < Complex.normSq (1 - z))
 theorem mem_D₁_rho2 {z : ℂ} (hz : 0 < z.im) (hre : z.re < 1 / 2) : rho (rho z) ∈ D₁ := by
   have hz0 := ne_zero_of_im_pos hz
   have hz1 := ne_one_of_im_pos hz
+  have hos : 1 - rho (rho z) = -z / (1 - z) := by
+    rw [one_sub_rho_rho hz0.isUnit (sub_ne_zero.mpr (Ne.symm hz1)).isUnit,
+      Ring.inverse_eq_inv', ← div_eq_mul_inv]
   refine ⟨?_, ?_⟩
   · show ‖1 - rho (rho z)‖ < 1
-    rw [one_sub_rho_rho hz0 hz1]; exact norm_neg_div_lt_one hre
+    rw [hos]; exact norm_neg_div_lt_one hre
   · show 1 - rho (rho z) ∈ Complex.slitPlane
-    rw [one_sub_rho_rho hz0 hz1, Complex.mem_slitPlane_iff]
+    rw [hos, Complex.mem_slitPlane_iff]
     right; rw [im_neg_div]
     exact (div_neg_of_neg_of_pos (by linarith) (normSq_one_sub_pos_of_im hz)).ne
 
@@ -234,13 +225,14 @@ theorem mem_L_rho {z : ℂ} (hz : 0 < z.im) (h1 : Complex.normSq (z - 1) < Compl
     (h2 : 1 < Complex.normSq z) : rho z ∈ L := by
   refine ⟨by simpa using norm_rho_lt_one hz h1, ?_⟩
   show dist (rho z) 1 < 1
-  rw [dist_eq_norm, ← norm_neg, neg_sub, one_sub_rho, norm_inv]
+  rw [dist_eq_norm, ← norm_neg, neg_sub, one_sub_rho, Ring.inverse_eq_inv', norm_inv]
   exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h2)
 
 theorem mem_T_rho2 {z : ℂ} (hz : 0 < z.im) (h1 : 1 < Complex.normSq (1 - z))
     (h2 : 1 < Complex.normSq z) : rho (rho z) ∈ T := by
   have hm := normSq_one_sub_pos_of_im hz
-  rw [rho_rho_eq (ne_zero_of_im_pos hz) (ne_one_of_im_pos hz)]
+  rw [rho_rho_eq (ne_zero_of_im_pos hz).isUnit
+    (sub_ne_zero.mpr (Ne.symm (ne_one_of_im_pos hz))).isUnit, Ring.inverse_eq_inv']
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · show 0 < ((1 - z)⁻¹).im
     rw [Complex.inv_im]
@@ -255,7 +247,8 @@ theorem mem_T_rho2 {z : ℂ} (hz : 0 < z.im) (h1 : 1 < Complex.normSq (1 - z))
 theorem mem_L_rho2 {z : ℂ} (hz : 0 < z.im) (h1 : 1 < Complex.normSq (1 - z))
     (h2 : Complex.normSq z < Complex.normSq (1 - z)) : rho (rho z) ∈ L := by
   have h1z : 1 - z ≠ 0 := sub_ne_zero.mpr (Ne.symm (ne_one_of_im_pos hz))
-  rw [rho_rho_eq (ne_zero_of_im_pos hz) (ne_one_of_im_pos hz)]
+  rw [rho_rho_eq (ne_zero_of_im_pos hz).isUnit
+    (sub_ne_zero.mpr (Ne.symm (ne_one_of_im_pos hz))).isUnit, Ring.inverse_eq_inv']
   refine ⟨?_, ?_⟩
   · show ‖(1 - z)⁻¹ - 0‖ < 1
     rw [sub_zero, norm_inv]; exact inv_lt_one_of_one_lt₀ (one_lt_norm_of_normSq h1)
@@ -403,7 +396,7 @@ theorem hexagon (A B : R)
       have h5 : 5 < 3 * (1 - z.re) + 4 * z.im := by have := hz.1; simp at this; linarith
       rw [normSq_one_sub]; exact normSq_gt_of_lin h5
     have h1 := isKZSolOn_G₀ C A L₀ l₀ hL₀ _ (mem_D₀_rho2 him hgt)
-    have h2 := hasDerivAt_comp_rho (rho_ne_zero hz1) (rho_ne_one z hz0) h1
+    have h2 := hasDerivAt_comp_rho (rho_ne_zero hz1) (rho_ne_one z hz0.isUnit) h1
     have h3 := hasDerivAt_comp_rho (G := fun u => G₀ C L₀ (rho u)) hz0 hz1 h2
     rw [eCA, eBC] at h3; exact h3
   have s6 : ∀ z ∈ {z : ℂ | z.re < 1 / 2} ∩ Dh,
@@ -413,7 +406,7 @@ theorem hexagon (A B : R)
     have hz0 := ne_zero_of_im_pos him
     have hz1 := ne_one_of_im_pos him
     have h1 := isKZSolOn_G₁ C A L₁ l₁ hL₁ _ (mem_D₁_rho2 him hz.1)
-    have h2 := hasDerivAt_comp_rho (rho_ne_zero hz1) (rho_ne_one z hz0) h1
+    have h2 := hasDerivAt_comp_rho (rho_ne_zero hz1) (rho_ne_one z hz0.isUnit) h1
     have h3 := hasDerivAt_comp_rho (G := fun u => G₁ A L₁ (rho u)) hz0 hz1 h2
     rw [eCA, eBC] at h3; exact h3
   -- connection constants on the six pieces
@@ -448,7 +441,8 @@ theorem hexagon (A B : R)
     have h := half_monodromy B C hB K₀ H₁ k₀ hK₀ h₁ (by rw [eBC]; exact hH₁)
       (mem_T_rho him (by norm_num [Complex.normSq_apply]) (by norm_num [Complex.normSq_apply]))
     beta_reduce at h
-    rw [rho_rho_rho (ne_zero_of_im_pos him) (ne_one_of_im_pos him)] at h
+    rw [rho_rho_rho (ne_zero_of_im_pos him).isUnit
+      (sub_ne_zero.mpr (Ne.symm (ne_one_of_im_pos him))).isUnit] at h
     exact link hp (e₂ ⟨mem_ball_of_normSq (by norm_num [Complex.normSq_apply]), hp⟩)
       (e₃ ⟨by norm_num, hp⟩) h
   -- c₃ : the associator `Φ(B,C)` at `p₃ = 3/5 + 9i/10`
@@ -467,8 +461,8 @@ theorem hexagon (A B : R)
     have h := half_monodromy C A hC L₀ K₁ l₀ hL₀ k₁ (by rw [eCA]; exact hK₁)
       (mem_T_rho2 him (by norm_num [Complex.normSq_apply]) (by norm_num [Complex.normSq_apply]))
     beta_reduce at h
-    rw [rho_rho_rho (rho_ne_zero (ne_one_of_im_pos him))
-      (rho_ne_one _ (ne_zero_of_im_pos him))] at h
+    rw [rho_rho_rho (rho_ne_zero (ne_one_of_im_pos him)).isUnit
+      (sub_ne_zero.mpr (Ne.symm (rho_ne_one _ (ne_zero_of_im_pos him).isUnit))).isUnit] at h
     exact link hp (e₄ ⟨by norm_num, hp⟩) (e₅ ⟨by norm_num, hp⟩) h
   -- c₅ : the associator `Φ(C,A)` at `p₅ = 2/5 + 9i/10`
   have r5 : α₅ = α₆ * ΦCA := by

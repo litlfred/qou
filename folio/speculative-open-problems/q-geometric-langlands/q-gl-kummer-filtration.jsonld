@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Kummer filtration on $q$-local systems",
   "uses": [
-    "papers/speculative-open-problems/blocks/prop-q-gl-obstruction-calc",
+    "papers/speculative-open-problems/blocks/conj-q-gl-obstruction-calc",
     "papers/speculative-open-problems/blocks/conj-q-geometric-langlands"
   ],
   "cites": [

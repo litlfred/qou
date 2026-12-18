@@ -146,7 +146,7 @@ def main() -> int:
         "m_p/m_e.  Quarantines T2/T3/T5/T6 as known-broken-or-empirical "
         "and exposes a T1+T4 Path A residual for downstream chains."
     )
-    w.set_content_block("prop:atom-knot-mass-derivation")
+    w.set_content_block("prop:atom-word-mass-derivation")
 
     if not SIX_TERM_WITNESS.exists():
         print(f"missing input: {SIX_TERM_WITNESS}")

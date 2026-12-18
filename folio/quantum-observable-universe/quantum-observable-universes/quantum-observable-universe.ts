@@ -19,12 +19,7 @@ export default definition({
     "unital-groebner-bases:def:admissible-system",
   ],
   cites: ["reshetikhin-turaev1990"],
-  examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],
-  rendered: [
-    { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-0.svg", blockIndex: 0, hash: "6d717475f32e" },
-    { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-1.svg", blockIndex: 1, hash: "198957633587" },
-  ],
-  authorNotes: [
+  examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],  authorNotes: [
     {
       kind: "note",
       date: "2026-11-20",
@@ -80,4 +75,8 @@ export default definition({
         "so that structure now adds nothing to QuantumObservableUniverse.",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-0.svg", blockIndex: 0, hash: "45d30c460827" },
+  ],
+
 });

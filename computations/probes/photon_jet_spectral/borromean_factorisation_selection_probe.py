@@ -13,6 +13,13 @@ Rules tested:
          (y_(1^3) = 0 under convention D).
  R7c:    weights lie in Z[q, q^-1] (the section 7c generic-ring convention).
 Reads q0 from qou_substrate (proton). mpmath 60 dps."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json, itertools
 from pathlib import Path
 import mpmath as mp, sympy as sp
@@ -77,6 +84,6 @@ for name, p, s in pts:
                           'nonneutral_terms': nonneutral, 'P3_passes': bool(P3),
                           'chi': [mp.nstr(v, 8) for v in (chi3(p), chi21(p), chi3(s), chi21(s))],
                           'R7c_weights_in_Zq': R7c}
-(here/'borromean-factorisation-selection.witness.json').write_text(json.dumps(out, indent=1))
+atomic_write_json(here/'borromean-factorisation-selection.witness.json', out, indent=1, ensure_ascii=True)
 for k, v in out['rules'].items():
     print(k, '| N-term:', v['N_term_passes'], v['max_nonneutral_coef'], '| P3:', v['P3_passes'], v['chi'], '| R7c:', v['R7c_weights_in_Zq'])

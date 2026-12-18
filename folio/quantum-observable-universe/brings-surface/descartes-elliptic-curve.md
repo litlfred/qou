@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with $\chi_{\mathrm{eu}}(M_0) = -6$ and :refterm[aether parameter]{#aether-parameter} $q$. Set $s = \sqrt{q}$. The fibrewise color curve $\mathcal{E}_z\colon y^2=F(X,z)$ ([color elliptic](#prop:color-elliptic)) of :refterm[Bring's surface]{#brings-surface} at spacetime ratio $z = s - s^{-1}$ is the elliptic curve
+Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with $\chi_{\mathrm{eu}}(M_0) = -6$ and :refterm[aether parameter]{#aether-parameter} $q > 0$. Set $s = \sqrt{q}$. The shift $X = x - (z+1)/3$ carries the fibrewise color curve $\mathcal{E}_z\colon y^2=F(X,z)$ ([color elliptic](#prop:color-elliptic)) of :refterm[Bring's surface]{#brings-surface} at spacetime ratio $z = s - s^{-1}$ to the Weierstrass cubic
 
 $$
   \mathcal{E}_q  : 
@@ -7,7 +7,7 @@ $$
   +  \frac{5(s^2 + s - 1)(4s^4 - s^3 - 4s^2 + s + 4)}{27s^3}
 $$
 
-with Weierstrass coefficients expressible directly in $q$:
+which is an elliptic curve exactly when its discriminant $-16(4p^3+27r^2)$ is nonzero, with Weierstrass coefficients expressible directly in $q$:
 
 $$
   p(q) = 

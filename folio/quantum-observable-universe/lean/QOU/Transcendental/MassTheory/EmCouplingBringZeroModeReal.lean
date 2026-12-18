@@ -21,7 +21,11 @@ set_option autoImplicit false
 namespace QOU.Archimedean
 
 theorem bringZeroMode_fully_tiling_derived :
-    ((2 - bringTilingEuler : ℤ) : ℝ) / bringSurfaceArea = bringZeroModeValue :=
-  bringZeroMode_fully_tiling_derivedP Real.pi_ne_zero
+    ((2 - bringTilingEuler : ℤ) : ℝ) / bringSurfaceArea = bringZeroModeValue := by
+  have h := bringZeroMode_fully_tiling_derivedP (K := ℝ) Real.pi (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr (by norm_num : (5 : ℝ) ≠ 0))
+  unfold bringSurfaceAreaP bringFundamentalTriangleAreaP bringZeroModeValueP at h
+  unfold bringSurfaceArea bringFundamentalTriangleArea bringZeroModeValue
+  simp only [Ring.inverse_eq_inv', div_eq_mul_inv] at h ⊢
+  exact h
 
 end QOU.Archimedean

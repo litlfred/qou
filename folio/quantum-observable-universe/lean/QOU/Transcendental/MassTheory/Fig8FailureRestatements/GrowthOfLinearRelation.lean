@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
+import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand.Vol41MemSharpLevelCut
 import QOU.Transcendental.MassTheory.Fig8SmallStatements
 
 /-!

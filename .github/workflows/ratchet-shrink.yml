@@ -1,0 +1,13 @@
+name: ratchet-shrink
+# Dispatch-only (Actions billing directive 2026-06-30). Lowers drain-only
+# ratchet baselines and opens the diff as an artifact; never raises one.
+on: workflow_dispatch
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ratchet-shrink-all.sh
+      - run: git diff > ratchet-shrink.patch
+      - uses: actions/upload-artifact@v4
+        with: { name: ratchet-shrink, path: ratchet-shrink.patch }

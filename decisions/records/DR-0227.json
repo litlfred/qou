@@ -1,0 +1,84 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0227",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "CAL-2's relation `m_μ/m_e = Vol(4₁)/ℏ_q²` is kept, labelled as a calibration, not a derivation",
+  "decides": "CAL-2's relation `m_μ/m_e = Vol(4₁)/ℏ_q²` is kept, labelled as a calibration, not a derivation",
+  "statement": "CAL-2's relation `m_μ/m_e = Vol(4₁)/ℏ_q²` is kept, labelled as a calibration, not a derivation.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "q0",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L432",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L432",
+      "quote": "Keep, label it a calibration … In the meantime I think we need to swap everything back to the proton pin unless we can prove that relation"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 432"
+    }
+  ],
+  "summary": "CAL-2's relation `m_μ/m_e = Vol(4₁)/ℏ_q²` is kept, labelled as a calibration, not a derivation",
+  "createdAt": "2026-11-28",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L432",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

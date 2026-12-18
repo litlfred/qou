@@ -12,7 +12,7 @@
   ],
   "label": "prop:toffoli-lp-stability",
   "kind": "proposition",
-  "title": "LP-dual stability of the $q$-Toffoli braid and the golden-ratio threshold",
+  "title": "LP-dual stability of the $q$-Toffoli braid and its cone threshold",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
     "papers/quantum-observable-universe/blocks/prop-lp-dual-stability",
@@ -23,12 +23,11 @@
     "lp-duality",
     "stability",
     "gram-matrix",
-    "golden-ratio",
     "substrate-q",
     "hecke-algebra",
     "q-AND"
   ],
-  "leanRef": "qou:QOU.InformationTheory.toffoli_lp_stability",
+  "leanRef": "qou:QOU.InformationTheory.toffoli_lp_stability_statement",
   "text": "toffoli-lp-stability.md",
   "leanSource": "toffoli-lp-stability.lean",
   "provenance": "authored"

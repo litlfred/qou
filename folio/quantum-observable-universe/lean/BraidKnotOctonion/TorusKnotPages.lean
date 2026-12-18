@@ -161,4 +161,16 @@ theorem alexContinuant_dvd_X_pow_sub_one (g : ℕ) :
     _ = (alexContinuant (2 * g) * (X + 1)) * (X ^ (2 * g + 1) - 1) := by rw [h]
     _ = alexContinuant (2 * g) * ((X + 1) * (X ^ (2 * g + 1) - 1)) := by ring
 
+open Polynomial in
+/-- **The Seifert and Alexander algebra of `T(2, n)`, `n = 2g + 1`**
+(`prop:torus-knot-seifert-alexander`). The bidiagonal Seifert form `seifertT2 (2g)` of the
+2-strand positive braid has determinant `1`; the continuant `D_{2g}` satisfies
+`(X + 1) D_{2g} = X^n + 1`; and `D_{2g}` divides `X^{2n} - 1`. -/
+theorem torus_knot_seifert_alexander (g : ℕ) :
+    (seifertT2 (2 * g)).det = 1 ∧
+      alexContinuant (2 * g) * (X + 1) = X ^ (2 * g + 1) + 1 ∧
+      alexContinuant (2 * g) ∣ X ^ (2 * (2 * g + 1)) - 1 :=
+  ⟨seifertT2_det_eq_one_of_even (even_two_mul g), alexContinuant_torus g,
+    alexContinuant_dvd_X_pow_sub_one g⟩
+
 end QOU.Mass.TorusKnotPages

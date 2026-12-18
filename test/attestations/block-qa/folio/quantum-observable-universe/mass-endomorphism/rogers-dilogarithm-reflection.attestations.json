@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-reflection",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-reflection"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "62a2fcb365b5",
+          "ts": "f6df056fb70d",
+          "lean": "35244511326b",
+          "lean_statement": "89b57d498eca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:01.976Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Agree. rogersL x = LiTwo x + log x log(1-x)/2 with LiTwo x = sum_k x^(k+1)/(k+1)^2, the statement's L; rogersL_reflection proves L(x) + L(1-x) = pi^2/6 for 0 < x < 1 by linear_combination with LiTwo_reflection' (Euler's reflection), which is exactly the narrative's cancellation of the two half log*log terms against Euler's correction; rogersL_one_sub is the 'equivalently' form. Real-valued on (0,1) as stated. Sorry-free per validation leanok."
+      },
+      {
+        "field_hash": {
+          "md": "5a350e151007",
+          "ts": "f6df056fb70d",
+          "lean": "35244511326b",
+          "lean_statement": "89b57d498eca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:21.517Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Only change (line 23): 'The formalisation proves the reflection from the corpus's own series Li_2' became 'The reflection follows from the series definition of Li_2 used here'. Same claim, same hypothesis (the series definition); statement and proof unchanged; lean.ref FiveTwoRogersReflection.rogersL_reflection (lean/QOU/Transcendental/MathlibExt/FiveTwoRogersReflection.lean) proves the reflection from that series definition. Earlier pass carries over."
+      }
+    ]
+  }
+}

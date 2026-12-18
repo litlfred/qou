@@ -1,4 +1,5 @@
 import Mathlib.Computability.Halting
+import QOU.InformationTheory.ToffoliHadamardUniversality
 
 /-!
 # QOU.Information.ReebTuringClassical — classical (q=1) Reeb Turing-completeness

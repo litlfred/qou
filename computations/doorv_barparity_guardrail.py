@@ -60,6 +60,13 @@ Ref: content/.../lean/QOU/Mass/DoorVParityNoIdentity.lean
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 from datetime import datetime, timezone
@@ -332,9 +339,7 @@ def main() -> None:
             "the producer performs no q0-dependent computation "
             "(zero q_parameter / q_at / Q_50_DIGIT references)"),
     )
-    with open(out, "w") as fh:
-        json.dump(witness, fh, indent=2)
-        fh.write("\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
     ok = result["structural_confirmation"]
     print(f"[doorv-barparity-guardrail] structural_confirmation = {ok}")

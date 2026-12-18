@@ -1,13 +1,13 @@
 {
   "engine": "mpmath+flint.arb_mat",
   "engineVersion": "mpmath85dps/arb120dps-sparse-chi",
-  "computedAt": "2026-12-02T19:39:54.588888+00:00",
+  "computedAt": "2026-12-16T00:08:30.555358+00:00",
   "computation": "su4-1111-markov-trace",
   "scriptFile": "su4_1111_markov_trace_probe.py",
-  "description": "PROBE 2b: GENUINE Schur-Weyl [1^4]-flavour-projected 3A-strand Markov trace. e_A[h_3] antisymmetric SU(4) plethysm (exact power-sum + Murnaghan-Nakayama) \u2192 Schur mult m_\u03bb, y_\u03bb-normalised (Wenzl bridge) sum of exact Hoefsmit characters \u03c7_\u03bb(\u03b2_atom), gated by C(4,A). Replaces the PROBE-2 Mayer-cluster stand-in. Audit-only, no fit, single canonical operator.",
+  "description": "PROBE 2b: GENUINE Schur-Weyl [1^4]-flavour-projected 3A-strand Markov trace. e_A[h_3] antisymmetric SU(4) plethysm (exact power-sum + Murnaghan-Nakayama) → Schur mult m_λ, y_λ-normalised (Wenzl bridge) sum of exact Hoefsmit characters χ_λ(β_atom), gated by C(4,A). Replaces the PROBE-2 Mayer-cluster stand-in. Audit-only, no fit, single canonical operator.",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561076887987449912187357873607281",
-  "tier": "structural (exact plethysm + 85-dps Wenzl y_\u03bb + 85-dps sparse Hoefsmit \u03c7_\u03bb)",
+  "tier": "structural (exact plethysm + 85-dps Wenzl y_λ + 85-dps sparse Hoefsmit χ_λ)",
   "precision": "chi=exact_sparse_arb_mat (85 dps, certified ball radius < 1e-90, cross-checked vs pure-mpmath sparse and pyhecke_native MPFR to < 1e-80); y_lambda=mpmath_85dps; plethysm=exact rational",
   "data": {
     "q0": "1.10997858275138080759166909561076887987449912187357873607281",
@@ -34,6 +34,7 @@
       "sparse_dim891_831_chi": "-0.0154462553013668659455427130362665810556454105323121770012212",
       "sparse_dim891_vs_mpfr_rel_err": "1.79083729614061064656933760917899335455735861895979920135269e-85",
       "sparse_dim132_66_vs_pure_mp_rel_err": "3.02752442080763511125073125078450922215469165032681105458126e-86",
+      "weight_family": "markov_y_lambda_convention_D",
       "per_partition": [
         {
           "lambda": [
@@ -179,7 +180,7 @@
     },
     "needed_super_pairwise": "2.09250000000000000000000000000000000000000000000000000000000",
     "verdict": "DOES-NOT",
-    "verdict_note": "PARTIAL / scope-(a): the genuine e_A[h_3]-plethysm [1^4]-projected trace is right-KIND (categorical antisymmetric supermultiplet, not the pairwise-derived Mayer cluster) and right-LOCALITY (A=6 \u2192 0 EXACTLY via the proved C(4,6)=0 gate; the internal plethysm e_6[h_3] is itself non-zero). It does NOT close the magnitude parameter-free: every enhancement metric vs 2.093 carries a denominator convention (pair count / pairwise-scale) \u2014 a Rule-14 hidden DOF \u2014 so a within-5% hit is a units-mismatched near-match and must NOT be wired. Constrains the magnitude and confirms the ingredient KIND; does NOT exclude it."
+    "verdict_note": "PARTIAL / scope-(a): the genuine e_A[h_3]-plethysm [1^4]-projected trace is right-KIND (categorical antisymmetric supermultiplet, not the pairwise-derived Mayer cluster) and right-LOCALITY (A=6 → 0 EXACTLY via the proved C(4,6)=0 gate; the internal plethysm e_6[h_3] is itself non-zero). It does NOT close the magnitude parameter-free: every enhancement metric vs 2.093 carries a denominator convention (pair count / pairwise-scale) — a Rule-14 hidden DOF — so a within-5% hit is a units-mismatched near-match and must NOT be wired. Constrains the magnitude and confirms the ingredient KIND; does NOT exclude it."
   },
   "assertions": [
     {
@@ -215,14 +216,14 @@
   ],
   "auditOnly": true,
   "context": {
-    "axis": "GAP-A-4 class-D \u2014 A=4 [1^4] supermultiplet (\u0394_\u03bb magnitude leg)",
+    "axis": "GAP-A-4 class-D — A=4 [1^4] supermultiplet (Δ_λ magnitude leg)",
     "gate_lean": "qou:QOU.MassTheory.SU4SupermultipletGate",
     "supersedes_standin": "probes/su4-connected-1111-magnitude.witness.json",
-    "scoping": "docs/scope/2026-07-05-gap-a4-interface-operator-attack-scoping.md \u00a73"
+    "scoping": "docs/scope/2026-07-05-gap-a4-interface-operator-attack-scoping.md §3"
   },
   "allPassed": true,
-  "scriptHash": "6b54c5ba53df",
-  "scriptCommitSha": "2716174440e8b4278398ccdd57723492c52e7cdc",
-  "commitSha": "2716174440e8b4278398ccdd57723492c52e7cdc",
+  "scriptHash": "af11fdec58f4",
+  "scriptCommitSha": "a1d79b174ec286e9b880174f9921963c123ad724",
+  "commitSha": "a1d79b174ec286e9b880174f9921963c123ad724",
   "durationMs": 0
 }
