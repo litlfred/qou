@@ -17,8 +17,14 @@ here: the Hilbert-series identity is the named hypothesis `CupHilbert`, with no 
 
 Given it, the graded ranks of the vacuum ring obey the same Chebyshev recurrence as the fibre
 ranks `rank τ(V_k)` (`cupHilbert_eq_fibreRanks`), so finite Gelfand–Kirillov dimension of the
-vacuum ring is equivalent to `n = 2` (`gkFinite_iff_eq_two`), hence to N46. Zhang's theorem
-that these algebras are Noetherian only at `n = 2` is cited, not formalised.
+vacuum ring is equivalent to `n = 2` (`gkFinite_iff_eq_two`), hence to N46.
+
+At `n = 2` the hypothesis has an instance: the quantum plane has the PBW basis `vᵇ uᵃ`, so its
+degree-`k` piece is free of rank `k + 1` (`QOU.BraidsAndKnots.QuantumPlanePBW.cupHilbert`).
+Zhang's direction, that the cup algebra is not Noetherian for `n ≥ 3`, is proved in
+`QOU.BraidsAndKnots.CupAlgebraNotNoetherian` (left and right, over any algebraically closed
+field, and ring-first whenever the cup form has an isotropic flag). That `n = 2` algebras are
+Noetherian is cited, not formalised.
 
 Ring-first: everything is over `ℤ` and `ℕ`; no `q`, no field, no real numbers.
 -/
