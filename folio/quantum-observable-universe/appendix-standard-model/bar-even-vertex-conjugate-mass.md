@@ -7,6 +7,8 @@ A Yukawa vertex such as $\mathbf{10} \otimes \overline{\mathbf 5}$ has a *conjug
 
 **Premise B.** *The mass squared of a Dirac pair is the coupling $g$ of its Yukawa vertex times the coupling $g^{C}$ of its conjugate block, $m^2 = g\, g^{C}$ (as a ratio of mass squares), and it is bar-even: $\overline{g\, g^{C}} = g\, g^{C}$.*
 
+The two readings above are not derived for general $q$ (they come from an exact computation at four values of $q$), so the formal statement of B also assumes them: $g^{C} \in \{\overline{g}, g\}$.
+
 The premise is not proved in the paper. The paper has no conjugate-block mass operator, and it proves that a chiral vertex is not bar-fixed, so bar-evenness of the mass is an added hypothesis, not a consequence.
 
 What B buys is a choice between the two readings. With $g^{C} = \overline{g}$ the mass ratio is the norm $g\,\overline{g} = [3]_q^2$, which is bar-even. With $g^{C} = g$ it is $g^2 = q^8[3]_q^2$, and $g^2 - \overline{g}^{\,2} = (q^8 - q^{-8})[3]_q^2$, which is not zero for generic $q$. So B selects the bar image, and the coefficient of the charm lock is then $c_{10} = [3]_q^2$, as the proposition that follows proves. That coefficient was a free named factor before; under B it is derived.
