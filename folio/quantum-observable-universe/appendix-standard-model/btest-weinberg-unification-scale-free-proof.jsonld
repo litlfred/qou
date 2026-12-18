@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof of the two-stage B-test: the Weinberg ratio without the unification scale or the unified coupling",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-btest-weinberg-unification-scale-free",
-    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg"
+    "papers/quantum-observable-universe/blocks/prop-btest-weinberg-unification-scale-free"
   ],
   "leanRef": "qou:QOU.StandardModel.BTestWeinbergRG.btest_weinberg_package",
   "text": "btest-weinberg-unification-scale-free-proof.md",

@@ -29,7 +29,8 @@ and `N := 3 u2`, so `sin² θ_W = N / D`. One-loop running is `u_i = u_U + Σ_s 
   SM `N_H = 1`: `402 u2 = 218 u3 + 69 uEM` (this is the existing `sm1Triangle`).
   SM `N_H = 2`: `17 u2 = 9 u3 + 3 uEM`.
   Mohapatra–Senjanović triplet LR over SM `N_H = 2`: `12 u2 = 4 u3 + 3 uEM - 600 t_R`.
-  That is `sin² θ_W = 1/4 + (α_s⁻¹ - 5 L_R)/(3 α_EM⁻¹)`.
+  With `ℓ_R := ln(M_R/M_Z)/2π = 30 t_R` this reads `sin² θ_W = 1/4 + (α_s⁻¹ - 5 ℓ_R)/(3 α_EM⁻¹)`
+  (`btest_triplet_lr_sin2_reading`, divisions as explicit inverses of `4` and `3 uEM`).
 
 The single-stage law is the classical B-test of grand unification; the multi-stage form with
 the unification scale eliminated is its intermediate-scale analogue.
@@ -135,6 +136,21 @@ theorem btest_triplet_lr_over_sm_nh2 {R : Type*} [CommRing R] (uU tU tR uEM : R)
     (hEM : 3 * uEM = 5 * (uU + 42 * tU + 126 * tR) + 3 * (uU - 70 * tU - 90 * tR)) :
     12 * (uU - 70 * tU - 90 * tR) = 4 * (uU - 210 * tU - 210 * tR) + 3 * uEM - 600 * tR := by
   linear_combination (-1 : R) * hEM
+
+/-- **The `sin² θ_W` reading** of `btest_triplet_lr_over_sm_nh2`, with the divisions made explicit
+as inverses in a commutative ring. `c` is an inverse of `4` (so `2` is invertible), `d` an inverse
+of `3 uEM` (so `3` and `uEM` are invertible), and `30 tR = lR` relates `tR` to the log
+`lR = ln(M_R/M_Z)/2π`. Then
+`N_W · (3 uEM)⁻¹ = 1/4 + (u3 - 5 lR) · (3 uEM)⁻¹`, i.e.
+`sin² θ_W = 1/4 + (α_s⁻¹ - 5 ℓ_R)/(3 α_EM⁻¹)`. -/
+theorem btest_triplet_lr_sin2_reading {R : Type*} [CommRing R] (uU tU tR lR uEM c d : R)
+    (hEM : 3 * uEM = 5 * (uU + 42 * tU + 126 * tR) + 3 * (uU - 70 * tU - 90 * tR))
+    (hc : 4 * c = 1) (hd : 3 * uEM * d = 1) (hR : 30 * tR = lR) :
+    3 * (uU - 70 * tU - 90 * tR) * d = c + ((uU - 210 * tU - 210 * tR) - 5 * lR) * d := by
+  have h3 := btest_triplet_lr_over_sm_nh2 uU tU tR uEM hEM
+  linear_combination (c * d) * h3
+    - (3 * (uU - 70 * tU - 90 * tR) * d - (uU - 210 * tU - 210 * tR) * d + 150 * tR * d) * hc
+    + c * hd - 5 * d * hR
 
 /-- Triplet LR over SM `N_H = 1`: `12 u2 = 4 u3 + 3 uEM - 630 tR`. -/
 theorem btest_triplet_lr_over_sm_nh1 {R : Type*} [CommRing R] (uU tU tR uEM : R)
