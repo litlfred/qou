@@ -1124,20 +1124,23 @@ theorem yukawa_shape_sq_defined_strict_descent {R : Type*}
 
 /-- **Statement theorem (`yukawa_resolvent_formfactor_a3_coulomb_shape_statement`).** Bundles the
 four items of `thm:yukawa-resolvent-formfactor-a3-coulomb-shape` over a strict linearly ordered
-commutative ring `R`, with `q · q⁻¹ = 1`, `q > 1`, `0 < q⁻¹`, `Λ > 0`, `Λ · Λ⁻¹ = 1`, `ℓ₀ > 0`,
+commutative ring `R`, with `q · q⁻¹ = 1`, `q > 1` (so `0 < q⁻¹` is derived), `Λ > 0`, `Λ · Λ⁻¹ = 1` (the
+`.md`'s `Λ⁻²` presupposes that `Λ` is a unit), `ℓ₀ > 0`,
 `Δ_lat ≥ 0`:
 1. `0 < a_q`, `0 < Λ^{2k} ≤ (Λ² + Δ_lat)^k` for every `k`, and `1 - q < 0`, `1 - q² < 0`;
 2. for every cleared lattice resolvent jet `G` (any `c_lat`), any jet `G'` for other
    `(c'_lat, ℓ₀', q'⁻¹)` and the continuum jet `G_c`: `M₂ = 6k Λ⁻²`, `M₂(G') = M₂(G)`,
    `M₄ - M₄,cont = 120 k c_lat ℓ₀² ħ_q² Λ⁻²`, `3k M₄,cont = 5(k+1) M₂²` (and the jet exists);
-3. minimal cusp-free origin regularity at `k = 3` (`minimal_cusp_free_pole_order_eq_three`);
+3. the Helmholtz pole ladder `𝓓 F₂ = 2 F₁`, `𝓓 F₃ = 4 F₂` with uniqueness of the origin-regular
+   step, and minimal cusp-free origin regularity at `k = 3`
+   (`minimal_cusp_free_pole_order_eq_three`);
 4. the values `f_{(1)}²..f_{(5)}²`, descent `f_{(k+1)}² < f_{(k)}²` for every `k ≥ 1` of the
    defined sequence, the cleared chain `1/12 < 27/125 < 1/4 < f_{(5)}² < … < f_{(1)}²`, and the
    Helmholtz ladder `𝓓²P₆ = 80 P₄`, `𝓓²P₄ = 24 P₂`, `𝓓P₂ = 2`. -/
 theorem yukawa_resolvent_formfactor_a3_coulomb_shape_statement {R : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qInv Lam LamInv ell0 DeltaLat cLat : R)
-    (hq_unit : q * qInv = 1) (hq_gt1 : 1 < q) (hq_inv_pos : 0 < qInv)
+    (hq_unit : q * qInv = 1) (hq_gt1 : 1 < q)
     (hLam_pos : 0 < Lam) (hLam_unit : Lam * LamInv = 1) (hell_pos : 0 < ell0)
     (hDelta_nn : 0 ≤ DeltaLat) :
     -- Item 1
@@ -1155,7 +1158,14 @@ theorem yukawa_resolvent_formfactor_a3_coulomb_shape_statement {R : Type*}
         3 * k * jetFourthMoment Gc = 5 * ((k : R) + 1) * (jetSecondMoment G) ^ 2) ∧
     (∀ k : ℕ, ∃ G : QuadJet R, IsClearedResolventJet Lam cLat ell0 qInv k G) ∧
     -- Item 3
-    (¬ originFinite (yukawaPoleProfileK1 R) ∧
+    (helmholtzShiftedStep (yukawaPoleProfileK2 R) = smulPoly5 2 (yukawaPoleProfileK1 R) ∧
+      helmholtzShiftedStep (yukawaPoleProfileK3 R) = smulPoly5 4 (yukawaPoleProfileK2 R) ∧
+      (∀ (μ : R) (F : Poly5 R),
+        (originFinite F → helmholtzShiftedStep F = smulPoly5 (2 * μ) (yukawaPoleProfileK1 R) →
+          F = smulPoly5 μ (yukawaPoleProfileK2 R)) ∧
+        (originFinite F → helmholtzShiftedStep F = smulPoly5 (4 * μ) (yukawaPoleProfileK2 R) →
+          F = smulPoly5 μ (yukawaPoleProfileK3 R))) ∧
+      ¬ originFinite (yukawaPoleProfileK1 R) ∧
       expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfileK2 R)) = -1 ∧
       expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfileK3 R)) = 0 ∧
       expDampedOriginCurvature (envelopeJetOfProfile (yukawaPoleProfileK3 R)) = -1 ∧
@@ -1185,13 +1195,20 @@ theorem yukawa_resolvent_formfactor_a3_coulomb_shape_statement {R : Type*}
           evalPoly5 (helmholtzShiftedIter 2 (clearedPairPolyK2 R)) x =
             evalPoly5 (smulPoly5 24 (clearedPairPolyK1 R)) x ∧
           evalPoly5 (helmholtzShiftedIter 1 (clearedPairPolyK1 R)) x = 2)) := by
+  have hq_inv_pos : 0 < qInv := by
+    by_contra hnot
+    have hle : qInv ≤ 0 := le_of_not_gt hnot
+    have : q * qInv ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (le_of_lt (lt_trans zero_lt_one hq_gt1)) hle
+    rw [hq_unit] at this
+    exact absurd this (not_le.mpr zero_lt_one)
   obtain ⟨haq, -, -, -, hbs1, hbs2⟩ := graph_laplacian_resolvent_positivity_vs_bozejko_speicher
     q qInv Lam ell0 DeltaLat 0 hq_unit hq_gt1 hq_inv_pos hLam_pos hell_pos hDelta_nn
-  obtain ⟨-, -, -, h3a, ⟨-, -, h3b, -⟩, ⟨-, -, h3c, h3d, h3e⟩, h3f⟩ :=
+  obtain ⟨l2, l3, luniq, h3a, ⟨-, -, h3b, -⟩, ⟨-, -, h3c, h3d, h3e⟩, h3f⟩ :=
     minimal_cusp_free_pole_order_eq_three (R := R)
   obtain ⟨-, -, -, -, -, v1, v2, v3, v4, v5, r3, -, -⟩ :=
     yukawa_resolvent_exact_shape_squares_k1_to_k5
-  refine ⟨⟨haq, hbs1, hbs2, fun k _ => ?_⟩, ?_, ?_, ⟨h3a, h3b, h3c, h3d, h3e, h3f⟩,
+  refine ⟨⟨haq, hbs1, hbs2, fun k _ => ?_⟩, ?_, ?_, ⟨l2, l3, luniq, h3a, h3b, h3c, h3d, h3e, h3f⟩,
     ⟨v1, v2, v3, v4, v5, r3, fun k hk => yukawa_shape_sq_defined_strict_descent k hk,
       ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
         by norm_num⟩, fun x => ?_⟩⟩
