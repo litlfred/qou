@@ -80,13 +80,13 @@ def b4Sym (f2 f3 f4 : R) : R := f4 - 4 * f3 + 6 * f2
 /-- Exact three-body cluster reconstruction `F(3) = 3 b₂ + b₃`. -/
 theorem f3_decomp (f2 f3 : R) :
     f3 = 3 * b2Sym f2 + b3Sym f2 f3 := by
-  unfold b2Sym b3Sym
+  simp only [b2Sym, b3Sym]
   ring
 
 /-- Exact four-body cluster reconstruction `F(4) = 6 b₂ + 4 b₃ + b₄`. -/
 theorem f4_decomp (f2 f3 f4 : R) :
     f4 = 6 * b2Sym f2 + 4 * b3Sym f2 f3 + b4Sym f2 f3 f4 := by
-  unfold b2Sym b3Sym b4Sym
+  simp only [b2Sym, b3Sym, b4Sym]
   ring
 
 end ConnectedCumulants
@@ -106,7 +106,7 @@ theorem contractible_ep_reduced_eq_sub_one {aVerts c1 c2 c3 : R}
     reducedEpSum c1 c2 c3 = aVerts - 1 := by
   calc
     reducedEpSum c1 c2 c3 = aVerts - (aVerts - c1 + c2 - c3) := by
-      unfold reducedEpSum
+      simp only [reducedEpSum]
       ring
     _ = aVerts - 1 := by rw [hchi]
 
@@ -117,7 +117,7 @@ theorem contractible_ep_b3_eq_neg_one {c1Two c2Two c3Two c1Three c2Three c3Three
     (h3 : (3 : R) - c1Three + c2Three - c3Three = 1) :
     b3Sym (reducedEpSum c1Two c2Two c3Two) (reducedEpSum c1Three c2Three c3Three) = -1 := by
   rw [contractible_ep_reduced_eq_sub_one h2, contractible_ep_reduced_eq_sub_one h3]
-  unfold b3Sym
+  simp only [b3Sym]
   ring
 
 /-- Graded alternating Euler–Poincaré cell sum `∑_{d=1}^3 (-1)^{d-1} w_d binom(A, d+1)`
@@ -141,27 +141,27 @@ the pairwise weight `w₁` cancels in `b₃` and the 2-simplex weight enters wit
 `b₃ = -w₂`. -/
 theorem simplexEp_b3_eq_neg_w2 (w1 w2 w3 : R) :
     b3Sym (simplexEpCarrier w1 w2 w3 2) (simplexEpCarrier w1 w2 w3 3) = -w2 := by
-  unfold b3Sym simplexEpCarrier
+  simp only [b3Sym, simplexEpCarrier]
   ring
 
 /-- Under `(-1)^{d-1}` Euler–Poincaré grading, `b₄ = +w₃`. -/
 theorem simplexEp_b4_eq_pos_w3 (w1 w2 w3 : R) :
     b4Sym (simplexEpCarrier w1 w2 w3 2) (simplexEpCarrier w1 w2 w3 3)
       (simplexEpCarrier w1 w2 w3 4) = w3 := by
-  unfold b4Sym simplexEpCarrier
+  simp only [b4Sym, simplexEpCarrier]
   ring
 
 /-- Under the unsigned simplex measure, `b₃ = +w₂`. -/
 theorem simplexUnsigned_b3_eq_pos_w2 (w1 w2 w3 : R) :
     b3Sym (simplexUnsignedCarrier w1 w2 w3 2) (simplexUnsignedCarrier w1 w2 w3 3) = w2 := by
-  unfold b3Sym simplexUnsignedCarrier
+  simp only [b3Sym, simplexUnsignedCarrier]
   ring
 
 /-- Under the unsigned simplex measure, `b₄ = +w₃`. -/
 theorem simplexUnsigned_b4_eq_pos_w3 (w1 w2 w3 : R) :
     b4Sym (simplexUnsignedCarrier w1 w2 w3 2) (simplexUnsignedCarrier w1 w2 w3 3)
       (simplexUnsignedCarrier w1 w2 w3 4) = w3 := by
-  unfold b4Sym simplexUnsignedCarrier
+  simp only [b4Sym, simplexUnsignedCarrier]
   ring
 
 /-- Affine layered-word cell count `C(A) = α A + β`. -/
@@ -171,7 +171,7 @@ def affineCellCount (α β aMass : R) : R := α * aMass + β
 `b₃ = C(3) - 3 C(2) = -3 α - 2 β`. -/
 theorem affineCellCount_b3_eq (α β : R) :
     b3Sym (affineCellCount α β 2) (affineCellCount α β 3) = -3 * α - 2 * β := by
-  unfold b3Sym affineCellCount
+  simp only [b3Sym, affineCellCount]
   ring
 
 /-- On the pure-braid subword of `atom_canonical_crossings` (`10 A - 2` crossings for `A ≥ 2`,
@@ -219,7 +219,7 @@ so it is quadratic rather than extensive. -/
 theorem globalContent_second_diff_eq_neg_four (m : R) :
     globalContentFullShells (m + 2) - 2 * globalContentFullShells (m + 1)
       + globalContentFullShells m = -4 := by
-  unfold globalContentFullShells
+  simp only [globalContentFullShells]
   ring
 
 /-- Intra-shell Bratteli cell sum `∑_{j=0}^{r-1} φ(j)` along a single Wigner `SU(4)` spatial row
@@ -358,7 +358,7 @@ theorem pauliWignerCellSum_alpha_mul {φ : Nat → R} (h0 : φ 0 = 0) (m : Nat) 
 theorem pauliWigner_b3_eq {φ : Nat → R} (h0 : φ 0 = 0) :
     b3Sym (pauliWignerCellSum φ 1 1) (pauliWignerCellSum φ 1 2) = φ 2 - 2 * φ 1 := by
   rw [pauliWignerCellSum_deuteron h0, pauliWignerCellSum_triton h0]
-  unfold b3Sym
+  simp only [b3Sym]
   ring
 
 /-- **Exact connected 4-body cumulant.** For any cell kernel `φ` with `φ 0 = 0`,
@@ -367,7 +367,7 @@ theorem pauliWigner_b4_eq {φ : Nat → R} (h0 : φ 0 = 0) :
     b4Sym (pauliWignerCellSum φ 1 1) (pauliWignerCellSum φ 1 2) (pauliWignerCellSum φ 2 2) =
       φ 3 - 3 * φ 2 + 3 * φ 1 := by
   rw [pauliWignerCellSum_deuteron h0, pauliWignerCellSum_triton h0, pauliWignerCellSum_he4 h0]
-  unfold b4Sym
+  simp only [b4Sym]
   ring
 
 /-- Classical linear content `φ_lin(j) = j` reproduces bounded-degree intra-shell pair counting
@@ -435,8 +435,8 @@ theorem qBinom2_defining_rel (q : F) :
     qBinom2 q 1 * qIntBal q 2 = qIntBal q 1 * qIntBal q 0 ∧
     qBinom2 q 2 * qIntBal q 2 = qIntBal q 2 * qIntBal q 1 ∧
     qBinom2 q 3 * qIntBal q 2 = qIntBal q 3 * qIntBal q 2 := by
-  unfold qBinom2 qIntBal
-  refine ⟨by ring, by ring, by ring⟩
+  simp only [qBinom2, qIntBal]
+  refine ⟨by ring, by ring, trivial⟩
 
 /-- Closed form in `ℚ(q)` for `b₃` of the `[j]_q` cell carrier: `(q - 1)² / q`. -/
 theorem qInt_b3_eq {q : F} (hq : q ≠ 0) :
@@ -471,7 +471,7 @@ theorem qBinom2_cumulants_eq {q : F} (hq : q ≠ 0) :
   have h0 : qBinom2 q 0 = 0 := rfl
   refine ⟨pauliWignerCellSum_deuteron h0, ?_, ?_⟩
   · rw [pauliWigner_b3_eq h0]
-    unfold qBinom2
+    simp only [qBinom2]
     ring
   · rw [pauliWigner_b4_eq h0]
     unfold qBinom2
@@ -522,11 +522,11 @@ theorem qSimplex_b2_and_b3_eq [LinearOrder F] [IsStrictOrderedRing F]
   have h0 : qSimplexKernel q 0 = 0 := by unfold qSimplexKernel qIntBal qBinom2 qBinom3; simp
   refine ⟨?_, ?_⟩
   · rw [pauliWignerCellSum_deuteron h0]
-    unfold qSimplexKernel qIntBal qBinom2 qBinom3
+    simp only [qSimplexKernel, qIntBal, qBinom2, qBinom3]
     field_simp [hqne, hq2ne]
     ring
   · rw [pauliWigner_b3_eq h0]
-    unfold qSimplexKernel qIntBal qBinom2 qBinom3
+    simp only [qSimplexKernel, qIntBal, qBinom2, qBinom3]
     field_simp [hqne, hq2ne, hq4ne]
     ring
 
@@ -570,7 +570,7 @@ theorem epQSimplex_b3_eq [LinearOrder F] [IsStrictOrderedRing F]
   have hq4ne : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (by nlinarith)
   have h0 : epQSimplexKernel q 0 = 0 := by unfold epQSimplexKernel qIntBal qBinom2 qBinom3; simp
   rw [pauliWigner_b3_eq h0]
-  unfold epQSimplexKernel qIntBal qBinom2 qBinom3
+  simp only [epQSimplexKernel, qIntBal, qBinom2, qBinom3]
   field_simp [hqne, hq2ne, hq4ne]
   ring
 
@@ -596,7 +596,7 @@ theorem epQSimplex_b3_neg_of_mem_Icc [LinearOrder F] [IsStrictOrderedRing F]
     have hquad : 0 ≤ (3 * q - 2) * (3 - 2 * q) :=
       mul_nonneg (by linarith) (by linarith)
     have hid : 13 / 6 - u = (3 * q - 2) * (3 - 2 * q) / (6 * q) := by
-      unfold u
+      simp only [u]
       field_simp [hqne]
       ring
     have hden : 0 ≤ 6 * q := by linarith
@@ -687,7 +687,7 @@ theorem shellBinding_b3_pos
   have heq : b3Sym (shellBinding (R := R) 1 1) (shellBinding (R := R) 1 2) =
       h.energyScale * b3Sym (pauliWignerCellSum h.cellKernel 1 1)
         (pauliWignerCellSum h.cellKernel 1 2) := by
-    unfold shellBinding b3Sym
+    simp only [shellBinding, b3Sym]
     ring
   rw [heq]
   have hb3 : 0 < b3Sym (pauliWignerCellSum h.cellKernel 1 1)
@@ -707,7 +707,7 @@ theorem shellBinding_triton_gt_trineutron
       shellBinding (R := R) 1 2 - shellBinding (R := R) 0 3 =
           h.energyScale * (pauliWignerCellSum h.cellKernel 1 2 -
             pauliWignerCellSum h.cellKernel 0 3) := by
-        unfold shellBinding
+        simp only [shellBinding]
         ring
       _ = h.energyScale * h.cellKernel 2 := by
         rw [pauliWigner_triton_sub_trineutron h.kernel_zero]

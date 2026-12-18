@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import QOU.Nuclear.NineStrandConjectureReductions
 import QOU.StandardModel.OpenStrandTraceUniqueness
 import Mathlib.Data.Matrix.Block
+import Mathlib.Tactic.Ring
 
 /-!
 # Reductions of `C9-F` and `C9-H` under a Split-Vacuum Identification, Exact `H₃ ⊗ H₆` Unitarity Obstructions, and the `C9-Λ` Volume–Tower Bridge
@@ -691,6 +692,12 @@ def wl6MinInvMatrix {R : Type*} [CommRing R] (q : Rˣ) : Matrix WL6Idx WL6Idx R 
     (Matrix.fromBlocks ((((q⁻¹ : Rˣ) : R) ^ 6) • q6W3Inv (q : R)) 0 0
       ((((q⁻¹ : Rˣ) : R) ^ 6) • q6W2Inv (q : R)))
 
+/-- Lean v4.35 port: `simp` no longer reduces `↑(3 : Fin 4)` inside the matrix `match`es. -/
+private theorem fin4_val_three : ((3 : Fin 4) : ℕ) = 3 := rfl
+private theorem fin6_val_three : ((3 : Fin 6) : ℕ) = 3 := rfl
+private theorem fin6_val_four : ((4 : Fin 6) : ℕ) = 4 := rfl
+private theorem fin6_val_five : ((5 : Fin 6) : ℕ) = 5 := rfl
+
 private theorem diag_smul_one_apply {R : Type*} [CommRing R] {n : Type*} [DecidableEq n]
     (c : R) (i j : n) :
     (c • (1 : Matrix n n R)) i j = if i = j then c else 0 := by
@@ -701,88 +708,88 @@ private theorem cleared_down3_s0_inv {R : Type*} [CommRing R] (u : R) :
   ext i j; rw [Matrix.mul_apply, Fin.sum_univ_four, diag_smul_one_apply]
   by_cases hij : i = j
   · subst hij; rw [if_pos rfl]
-    fin_cases i <;> (dsimp only [qAct4Down3S0, qAct4Down3S0Inv, Matrix.of_apply]; ring)
+    fin_cases i <;> (simp only [qAct4Down3S0, qAct4Down3S0Inv, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring)
   · rw [if_neg hij]
     fin_cases i <;> fin_cases j <;>
       (first | exact absurd rfl hij |
-        (dsimp only [qAct4Down3S0, qAct4Down3S0Inv, Matrix.of_apply]; ring))
+        (simp only [qAct4Down3S0, qAct4Down3S0Inv, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring))
 
 private theorem cleared_down3_s1_inv_left {R : Type*} [CommRing R] (u : R) :
     qAct4Down3S1Inv u * qAct4Down3S1 u = (u ^ 2) • 1 := by
   ext i j; rw [Matrix.mul_apply, Fin.sum_univ_four, diag_smul_one_apply]
   by_cases hij : i = j
   · subst hij; rw [if_pos rfl]
-    fin_cases i <;> (dsimp only [qAct4Down3S1Inv, qAct4Down3S1, Matrix.of_apply]; ring)
+    fin_cases i <;> (simp only [qAct4Down3S1Inv, qAct4Down3S1, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring)
   · rw [if_neg hij]
     fin_cases i <;> fin_cases j <;>
       (first | exact absurd rfl hij |
-        (dsimp only [qAct4Down3S1Inv, qAct4Down3S1, Matrix.of_apply]; ring))
+        (simp only [qAct4Down3S1Inv, qAct4Down3S1, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring))
 
 private theorem cleared_down3_s1_inv_right {R : Type*} [CommRing R] (u : R) :
     qAct4Down3S1 u * qAct4Down3S1Inv u = (u ^ 2) • 1 := by
   ext i j; rw [Matrix.mul_apply, Fin.sum_univ_four, diag_smul_one_apply]
   by_cases hij : i = j
   · subst hij; rw [if_pos rfl]
-    fin_cases i <;> (dsimp only [qAct4Down3S1, qAct4Down3S1Inv, Matrix.of_apply]; ring)
+    fin_cases i <;> (simp only [qAct4Down3S1, qAct4Down3S1Inv, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring)
   · rw [if_neg hij]
     fin_cases i <;> fin_cases j <;>
       (first | exact absurd rfl hij |
-        (dsimp only [qAct4Down3S1, qAct4Down3S1Inv, Matrix.of_apply]; ring))
+        (simp only [qAct4Down3S1, qAct4Down3S1Inv, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring))
 
 private theorem cleared_down3_s2_inv {R : Type*} [CommRing R] (u : R) :
     qAct4Down3S2Inv u * qAct4Down3S2 u = (u ^ 2) • 1 := by
   ext i j; rw [Matrix.mul_apply, Fin.sum_univ_four, diag_smul_one_apply]
   by_cases hij : i = j
   · subst hij; rw [if_pos rfl]
-    fin_cases i <;> (dsimp only [qAct4Down3S2Inv, qAct4Down3S2, Matrix.of_apply]; ring)
+    fin_cases i <;> (simp only [qAct4Down3S2Inv, qAct4Down3S2, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring)
   · rw [if_neg hij]
     fin_cases i <;> fin_cases j <;>
       (first | exact absurd rfl hij |
-        (dsimp only [qAct4Down3S2Inv, qAct4Down3S2, Matrix.of_apply]; ring))
+        (simp only [qAct4Down3S2Inv, qAct4Down3S2, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring))
 
 private theorem cleared_down2_s0_inv {R : Type*} [CommRing R] (u : R) :
     qAct4Down2S0 u * qAct4Down2S0Inv u = (u ^ 2) • 1 := by
   ext i j; rw [Matrix.mul_apply, Fin.sum_univ_six, diag_smul_one_apply]
   by_cases hij : i = j
   · subst hij; rw [if_pos rfl]
-    fin_cases i <;> (dsimp only [qAct4Down2S0, qAct4Down2S0Inv, Matrix.of_apply]; ring)
+    fin_cases i <;> (simp only [qAct4Down2S0, qAct4Down2S0Inv, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring)
   · rw [if_neg hij]
     fin_cases i <;> fin_cases j <;>
       (first | exact absurd rfl hij |
-        (dsimp only [qAct4Down2S0, qAct4Down2S0Inv, Matrix.of_apply]; ring))
+        (simp only [qAct4Down2S0, qAct4Down2S0Inv, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring))
 
 private theorem cleared_down2_s1_inv_left {R : Type*} [CommRing R] (u : R) :
     qAct4Down2S1Inv u * qAct4Down2S1 u = (u ^ 2) • 1 := by
   ext i j; rw [Matrix.mul_apply, Fin.sum_univ_six, diag_smul_one_apply]
   by_cases hij : i = j
   · subst hij; rw [if_pos rfl]
-    fin_cases i <;> (dsimp only [qAct4Down2S1Inv, qAct4Down2S1, Matrix.of_apply]; ring)
+    fin_cases i <;> (simp only [qAct4Down2S1Inv, qAct4Down2S1, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring)
   · rw [if_neg hij]
     fin_cases i <;> fin_cases j <;>
       (first | exact absurd rfl hij |
-        (dsimp only [qAct4Down2S1Inv, qAct4Down2S1, Matrix.of_apply]; ring))
+        (simp only [qAct4Down2S1Inv, qAct4Down2S1, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring))
 
 private theorem cleared_down2_s1_inv_right {R : Type*} [CommRing R] (u : R) :
     qAct4Down2S1 u * qAct4Down2S1Inv u = (u ^ 2) • 1 := by
   ext i j; rw [Matrix.mul_apply, Fin.sum_univ_six, diag_smul_one_apply]
   by_cases hij : i = j
   · subst hij; rw [if_pos rfl]
-    fin_cases i <;> (dsimp only [qAct4Down2S1, qAct4Down2S1Inv, Matrix.of_apply]; ring)
+    fin_cases i <;> (simp only [qAct4Down2S1, qAct4Down2S1Inv, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring)
   · rw [if_neg hij]
     fin_cases i <;> fin_cases j <;>
       (first | exact absurd rfl hij |
-        (dsimp only [qAct4Down2S1, qAct4Down2S1Inv, Matrix.of_apply]; ring))
+        (simp only [qAct4Down2S1, qAct4Down2S1Inv, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring))
 
 private theorem cleared_down2_s2_inv {R : Type*} [CommRing R] (u : R) :
     qAct4Down2S2Inv u * qAct4Down2S2 u = (u ^ 2) • 1 := by
   ext i j; rw [Matrix.mul_apply, Fin.sum_univ_six, diag_smul_one_apply]
   by_cases hij : i = j
   · subst hij; rw [if_pos rfl]
-    fin_cases i <;> (dsimp only [qAct4Down2S2Inv, qAct4Down2S2, Matrix.of_apply]; ring)
+    fin_cases i <;> (simp only [qAct4Down2S2Inv, qAct4Down2S2, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring)
   · rw [if_neg hij]
     fin_cases i <;> fin_cases j <;>
       (first | exact absurd rfl hij |
-        (dsimp only [qAct4Down2S2Inv, qAct4Down2S2, Matrix.of_apply]; ring))
+        (simp only [qAct4Down2S2Inv, qAct4Down2S2, Matrix.of_apply, Fin.val_mk, Fin.val_zero, Fin.val_one, Fin.val_two, fin4_val_three, fin6_val_three, fin6_val_four, fin6_val_five]; ring))
 
 private theorem cleared_vertex_mul_inv {R : Type*} [CommRing R] (u : R) :
     q2V0Down3 u * q2V0InvDown3 u = (u ^ 4) • 1 ∧

@@ -31,7 +31,9 @@ set_option autoImplicit false
 
 namespace QOU.MTower.CableTrap
 
-open Algebra
+-- Lean v4.35 port: a full `open Algebra` now brings the scoped `R[x]` adjoin notation, which
+-- would parse `w s [i]` as `w (s[i])`; open only the names used.
+open Algebra (adjoin subset_adjoin adjoin_mono)
 
 variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
