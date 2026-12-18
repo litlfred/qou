@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "half-power",
+  "title": "Half-powers of q only shrink (restate over Z[q^±1] where the elements are Laurent in q)",
+  "mode": "strict",
+  "because": "owner ruling 2026-12-11: \"where can restate w/o q^½ do so\"; bean qou-ewqp, milestone qou-ifwe",
+  "command": "python3 scripts/half-power-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 17.0,
+  "output_sha256": "4658c52961901572d7456a522dcf62d3bee643e56afa3f2a57b1fad380e53746",
+  "output_head": "NEW  folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope.md  (0 -> 1)  restate over Z[q^±1] (bean qou-ewqp)\nNEW  folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md  (0 -> 1)  restate over Z[q^±1] (bean qou-ewqp)\nNEW  folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.md  (0 -> 2)  restate over Z[q^±1] (bean qou-ewqp)\nSHRANK folio/quantum-observable-universe/braids-and-knots/chi-std-pernucleon-closed-form.lean  (1 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/information-theory/substrate-computation.md  (1 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/lean/QOU/Nuclear/DFrameClosedFormExponents.lean  (1 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof.md  (2 -> 0)  run --shrink and commit the baseline\nSHRANK folio/quantum-observable-universe/predicted-spectra/gram-determinant-plancherel-ratio.md  (1 -> 0)  run --shrink and commit the baseline\nhalf-power uses: 1405 in 251 files (baseline 1407 in 253), new/grew 3",
+  "counts": {
+    "fail": 1
+  }
+}

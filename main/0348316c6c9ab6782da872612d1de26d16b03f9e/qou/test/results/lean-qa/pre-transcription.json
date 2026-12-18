@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "pre-transcription",
+  "title": "Pre-transcription functor boundaries (Bruguières–Bressler T0..T4 zones and stage non-regression)",
+  "mode": "strict",
+  "because": "owner 2026-12-08: stability milestone qou-5vkl / qou-pt00 functor-boundary strangulation (Bruguières-Bressler T0..T4 + T5 Archimedean)",
+  "command": "python3 scripts/pre-transcription-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 17.1,
+  "output_sha256": "2a1e421c34bf38b81f19d4fad39c39322d6f712f0f48a1cee0ab39c27897ce37",
+  "output_head": "DRAINED  QOU/Nuclear/StateIntegralRecursionLattice.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/Nuclear/SubstratePeriodsIndependent.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/Nuclear/SuperBerezinianA3Magnitude.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Nuclear/ToddDilogExpansion.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Nuclear/TransferMatrixEdgeSignature.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/Observations/CrossingEnergyBarSplit.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Probes/FoldDilation.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/QLanglands/QDifferenceConnection.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/StandardModel/HiggsS5EquivarianceTest.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/StandardModel/NeutralVLineSearch.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/StandardModel/SixStrandClusterChargeGellMannNishijima.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/StandardModel/StokesMatrixDescent.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/StandardModel/TwoPhotonIndependence.lean  stage: 4 -> 3  (run --shrink)\npre-transcription: T0=773 T1=14 T2=1990 T3=293 T4=1057 T5=3712; zone violations 0, new 0, grew 0, drained 149",
+  "counts": {
+    "pass": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 94.4,
+  "output_sha256": "6b2d4980524053b09bddf1a027e8e1fd2947cbbeb98ce5133b4e3df15c79fbe5",
+  "output_head": "GREW   QOU/Transcendental/MassTheory/BorromeanLPStabilityReal.lean  0 -> 1\nper-theorem debt: 4836 (baseline 4835), grew 1, drained 0, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

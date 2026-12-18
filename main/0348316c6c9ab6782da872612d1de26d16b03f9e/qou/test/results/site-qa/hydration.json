@@ -1,0 +1,135 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "hydration",
+  "subject": {
+    "kind": "site",
+    "id": "Pages that do not finish loading in a browser"
+  },
+  "ghPages": "57dc8bc75558891771bbcc7d72e21d78799a14f5",
+  "written_at": "2026-12-18T13:25:59Z",
+  "count": 1,
+  "baseline": 1,
+  "state": "same",
+  "counts": {
+    "warn": 1
+  },
+  "criteria": {
+    "hydration": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "cat-harness-tools/index.html",
+          "detail": "still shows \"loading...\""
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "pass",
+      "findings": [
+        "1, baseline 1"
+      ]
+    },
+    "requests for missing files": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "/qou/assets/qa/translation-qa-pages.json",
+          "detail": "asked for by 37 page(s), e.g. en/fothleitner2003-quaternionic-flags/index.html"
+        },
+        {
+          "where": "/qou/assets/todos/index.json",
+          "detail": "asked for by 37 page(s), e.g. en/fothleitner2003-quaternionic-flags/index.html"
+        },
+        {
+          "where": "/qou/en/beans/burndown.json",
+          "detail": "asked for by 1 page(s), e.g. en/beans/index.html"
+        },
+        {
+          "where": "/qou/staging.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/rendered-impact.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/rendered-measured.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/changeset.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/review-brief.json",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/branches/index.jsonld",
+          "detail": "asked for by 1 page(s), e.g. en/review/index.html"
+        },
+        {
+          "where": "/qou/assets/navbar/rail-a6zsmzf0uk.js",
+          "detail": "asked for by 1 page(s), e.g. cat-harness-tools/index.html"
+        },
+        {
+          "where": "/qou/directory/search-",
+          "detail": "asked for by 1 page(s), e.g. directory/search-index.html"
+        },
+        {
+          "where": "/qou/figures/affine-causal-cone.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/braid-closure-electron.png",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/bring-tessellation-at-branch-point.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/facet-split-net-depth2.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/gs-graph-moves.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/jet-tower.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/knot-in-exceptional-divisor.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/lrd-throat.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/q-double-slit-pattern.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/q-parallel-transport.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/q-triangle-orbit.svg",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        },
+        {
+          "where": "/qou/figures/ring-mesh-slit-steps.png",
+          "detail": "asked for by 1 page(s), e.g. qou/index.html"
+        }
+      ]
+    }
+  },
+  "pagesOpened": 100,
+  "notJudged": [
+    "cdn.jsdelivr.net"
+  ]
+}

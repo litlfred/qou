@@ -1,0 +1,29 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "unresolved_values",
+  "subject": {
+    "kind": "site",
+    "id": "Raw :val[…] or {{ qou.… }} tokens left in pages"
+  },
+  "ghPages": "57dc8bc75558891771bbcc7d72e21d78799a14f5",
+  "written_at": "2026-12-18T13:25:59Z",
+  "count": 0,
+  "baseline": 0,
+  "state": "same",
+  "counts": {
+    "pass": 1
+  },
+  "criteria": {
+    "unresolved_values": {
+      "result": "pass",
+      "findings": []
+    },
+    "ratchet": {
+      "result": "pass",
+      "findings": [
+        "0, baseline 0"
+      ]
+    }
+  }
+}

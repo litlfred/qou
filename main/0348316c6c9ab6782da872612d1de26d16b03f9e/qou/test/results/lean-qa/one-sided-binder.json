@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "one-sided-binder",
+  "title": "Statements quantifying over a meant-to-be-fixed constant (prove False)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-one-sided-binder-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 10.1,
+  "output_sha256": "72bfcb5d9f7e587620ae84db39ee12d1856b9947d9187c2a9130ada1ed120289",
+  "output_head": "scanned 7839 .lean files\none-sided-binder candidates: 0  (0 UNSOUND, 0 advisory, 0 high-priority, 0 lower)",
+  "counts": {
+    "warn": 1
+  }
+}

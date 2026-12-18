@@ -1,0 +1,185 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "missing_translations",
+  "subject": {
+    "kind": "site",
+    "id": "Pages missing in a locale that translates their directory"
+  },
+  "ghPages": "57dc8bc75558891771bbcc7d72e21d78799a14f5",
+  "written_at": "2026-12-18T13:25:59Z",
+  "count": 35,
+  "baseline": 35,
+  "state": "same",
+  "counts": {
+    "warn": 35
+  },
+  "criteria": {
+    "missing_translations": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "ar/accuracy/index.html",
+          "detail": "no ar page for en/accuracy/index.html"
+        },
+        {
+          "where": "ar/beans/index.html",
+          "detail": "no ar page for en/beans/index.html"
+        },
+        {
+          "where": "ar/lean/index.html",
+          "detail": "no ar page for en/lean/index.html"
+        },
+        {
+          "where": "ar/python-api/index.html",
+          "detail": "no ar page for en/python-api/index.html"
+        },
+        {
+          "where": "ar/qa/index.html",
+          "detail": "no ar page for en/qa/index.html"
+        },
+        {
+          "where": "ar/review/index.html",
+          "detail": "no ar page for en/review/index.html"
+        },
+        {
+          "where": "ar/rust-api/index.html",
+          "detail": "no ar page for en/rust-api/index.html"
+        },
+        {
+          "where": "es/accuracy/index.html",
+          "detail": "no es page for en/accuracy/index.html"
+        },
+        {
+          "where": "es/beans/index.html",
+          "detail": "no es page for en/beans/index.html"
+        },
+        {
+          "where": "es/lean/index.html",
+          "detail": "no es page for en/lean/index.html"
+        },
+        {
+          "where": "es/python-api/index.html",
+          "detail": "no es page for en/python-api/index.html"
+        },
+        {
+          "where": "es/qa/index.html",
+          "detail": "no es page for en/qa/index.html"
+        },
+        {
+          "where": "es/review/index.html",
+          "detail": "no es page for en/review/index.html"
+        },
+        {
+          "where": "es/rust-api/index.html",
+          "detail": "no es page for en/rust-api/index.html"
+        },
+        {
+          "where": "fr/accuracy/index.html",
+          "detail": "no fr page for en/accuracy/index.html"
+        },
+        {
+          "where": "fr/beans/index.html",
+          "detail": "no fr page for en/beans/index.html"
+        },
+        {
+          "where": "fr/lean/index.html",
+          "detail": "no fr page for en/lean/index.html"
+        },
+        {
+          "where": "fr/python-api/index.html",
+          "detail": "no fr page for en/python-api/index.html"
+        },
+        {
+          "where": "fr/qa/index.html",
+          "detail": "no fr page for en/qa/index.html"
+        },
+        {
+          "where": "fr/review/index.html",
+          "detail": "no fr page for en/review/index.html"
+        },
+        {
+          "where": "fr/rust-api/index.html",
+          "detail": "no fr page for en/rust-api/index.html"
+        },
+        {
+          "where": "ru/accuracy/index.html",
+          "detail": "no ru page for en/accuracy/index.html"
+        },
+        {
+          "where": "ru/beans/index.html",
+          "detail": "no ru page for en/beans/index.html"
+        },
+        {
+          "where": "ru/lean/index.html",
+          "detail": "no ru page for en/lean/index.html"
+        },
+        {
+          "where": "ru/python-api/index.html",
+          "detail": "no ru page for en/python-api/index.html"
+        },
+        {
+          "where": "ru/qa/index.html",
+          "detail": "no ru page for en/qa/index.html"
+        },
+        {
+          "where": "ru/review/index.html",
+          "detail": "no ru page for en/review/index.html"
+        },
+        {
+          "where": "ru/rust-api/index.html",
+          "detail": "no ru page for en/rust-api/index.html"
+        },
+        {
+          "where": "zh/accuracy/index.html",
+          "detail": "no zh page for en/accuracy/index.html"
+        },
+        {
+          "where": "zh/beans/index.html",
+          "detail": "no zh page for en/beans/index.html"
+        },
+        {
+          "where": "zh/lean/index.html",
+          "detail": "no zh page for en/lean/index.html"
+        },
+        {
+          "where": "zh/python-api/index.html",
+          "detail": "no zh page for en/python-api/index.html"
+        },
+        {
+          "where": "zh/qa/index.html",
+          "detail": "no zh page for en/qa/index.html"
+        },
+        {
+          "where": "zh/review/index.html",
+          "detail": "no zh page for en/review/index.html"
+        },
+        {
+          "where": "zh/rust-api/index.html",
+          "detail": "no zh page for en/rust-api/index.html"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "pass",
+      "findings": [
+        "35, baseline 35"
+      ]
+    }
+  },
+  "perLocale": {
+    "ar": 7,
+    "es": 7,
+    "fr": 7,
+    "ru": 7,
+    "zh": 7
+  },
+  "translatedPages": {
+    "english": 27234,
+    "ar": 8,
+    "es": 8,
+    "fr": 8,
+    "ru": 8,
+    "zh": 8
+  }
+}

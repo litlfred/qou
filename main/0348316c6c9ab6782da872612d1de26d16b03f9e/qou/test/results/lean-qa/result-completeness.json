@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "result-completeness",
+  "title": "Every result is proved here (statement + narrative proof + resolving Lean, agreeing per its QA report), a tracked conjecture, or provedIn an external paper",
+  "mode": "strict",
+  "because": "owner 2026-12-07: \"commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent\"; issue #13032",
+  "command": "python3 scripts/result-completeness-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 3.3,
+  "output_sha256": "952014b1c88a00f73eac8838bbc95aa7b373cf1f81d323d75298ab78be2f4bf0",
+  "output_head": "NEW folio/quantum-observable-universe/mass-theory/ideal-tetrahedron-law-of-sines.ts agreement:stale\nNEW folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.ts agreement:unreviewed\nNEW folio/quantum-observable-universe/mass-theory/kummer-bloch-wigner-identity.ts agreement:stale\nNEW folio/quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.ts agreement:unreviewed\nNEW folio/quantum-observable-universe/nuclear-interactions/parity-regime-selection.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-theory/rivin-concavity-one-tetrahedron.ts agreement:stale\nNEW folio/quantum-observable-universe/appendix-surreals/staged-surreal-lawvere-cuts.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks.ts agreement:stale\nNEW folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.ts agreement:stale\nNEW folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedron-plaquette-hinge-spectral-bridge.ts agreement:stale\nNEW folio/quantum-observable-universe/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha.ts agreement:stale\nNEW folio/quantum-observable-universe/appendix-standard-model/weinberg-rg-and-strange-meson-channel.ts agreement:stale\nNEW folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape.ts agreement:unreviewed\n162 result block(s) are not complete and consistent. Each must be (a) statement + narrative proof + resolving lean.ref with a current agreeing QA verdict, (b) a conjecture with a bean / tracking[] or a citation, or (c) provedIn an external paper. Skill: skills/local/result-completeness.md",
+  "counts": {
+    "fail": 1
+  }
+}

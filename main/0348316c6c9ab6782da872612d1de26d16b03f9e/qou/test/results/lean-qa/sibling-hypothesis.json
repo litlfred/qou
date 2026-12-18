@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "sibling-hypothesis",
+  "title": "Hypotheses that a sibling block proves (advisory)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-sibling-hypothesis-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 0.7,
+  "output_sha256": "2a986b4c34e6d2f6b08600ffc0d2500bc90dbcdb394289917a454534419811f0",
+  "output_head": "content-block .lean files 1070, explicit hypotheses 9542, conclusions 4902, sibling matches 7\n- folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean :: trWord_add (hw : Supp N w)\n    = conclusion of markov-trace-recursive-reducer.lean :: Supp.mono\n- folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean :: trWord_add (hw : Supp N w)\n    = conclusion of markov-trace-recursive-reducer.lean :: supp_split_low\n- folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean :: trWord_congr (hN : Supp N w)\n    = conclusion of markov-trace-recursive-reducer.lean :: Supp.mono\n- folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean :: trWord_congr (hN : Supp N w)\n    = conclusion of markov-trace-recursive-reducer.lean :: supp_split_low\n- folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean :: trWord_congr (hM : Supp M w)\n    = conclusion of markov-trace-recursive-reducer.lean :: Supp.mono\n- folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean :: trWord_congr (hM : Supp M w)\n    = conclusion of markov-trace-recursive-reducer.lean :: supp_split_low\n- folio/quantum-observable-universe/mass-theory/phi-q-tower-jsj-bridge.lean :: positiveCardRealisation_pos (hS : S.Nonempty)",
+  "counts": {
+    "warn": 1
+  }
+}

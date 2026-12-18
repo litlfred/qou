@@ -1,0 +1,34 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "missing_block_pages",
+  "subject": {
+    "kind": "site",
+    "id": "Blocks with no page at their IRI"
+  },
+  "ghPages": "57dc8bc75558891771bbcc7d72e21d78799a14f5",
+  "written_at": "2026-12-18T13:25:59Z",
+  "count": 1,
+  "baseline": 1,
+  "state": "same",
+  "counts": {
+    "warn": 1
+  },
+  "criteria": {
+    "missing_block_pages": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-wigner-su4-alpha-cluster-probe/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "pass",
+      "findings": [
+        "1, baseline 1"
+      ]
+    }
+  }
+}
