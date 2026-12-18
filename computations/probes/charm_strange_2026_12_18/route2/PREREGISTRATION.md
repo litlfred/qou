@@ -1,7 +1,7 @@
 # Route 2 preregistration: separate up-type words (written 2026-12-18, before any evaluation)
 
 Nothing below has been evaluated when this file is written. No PDG number has been looked at for this route
-before the comparison block of §5 is fixed. Corpus: /home/user/qou @ 4794cec50 (branch claude/mk-mpi-round-2026-12-18), read-only.
+before the comparison block of §5 is fixed. Corpus: qou @ 4794cec50 (branch claude/mk-mpi-round-2026-12-18), read-only.
 
 ## 1. Fixed ingredients (corpus data, no choice made here)
 

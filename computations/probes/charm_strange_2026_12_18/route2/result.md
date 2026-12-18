@@ -2,7 +2,7 @@
 
 Files: `PREREGISTRATION.md` (written before any evaluation), `route2.py` (exact sympy; data only in the last block),
 `route2.out.txt` (full output), `UpWordHolonomy.lean` (draft, not built: no Lean toolchain in this session).
-Corpus read-only at /home/user/qou @ 4794cec50.
+Corpus read-only at qou @ 4794cec50.
 
 ## Verdict
 

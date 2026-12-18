@@ -1,6 +1,6 @@
 # Round 2 preregistration (written before any evaluation; Dec 18 2026)
 
-Corpus: read-only clone /home/user/qou @ 4794cec50 (paths below relative to folio/quantum-observable-universe/).
+Corpus: read-only clone qou @ 4794cec50 (paths below relative to folio/quantum-observable-universe/).
 Rules: common-brief.md. No empirical value enters any derivation. Ordering tests (u<d, c>s, t>b) are the same
 qualitative kill criterion KC5 used in route 2 / route 3 and are applied symbolically for all q > 1.
 Weight convention: primary w₊ = q⁻¹, w₋ = q (as route 2); the alternative is reported, never chosen by outcome.

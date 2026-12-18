@@ -36,7 +36,7 @@ Files (all in this folder):
 - `prym_higgs_invariants.py` → `.out.txt`: A, the Prym/A₄ count.
 - `OrderingFlipNeedsRankTwo.lean`.
 
-Corpus: /home/user/qou @ 4794cec50. Paths are relative to folio/quantum-observable-universe/ unless they start with `lean/`.
+Corpus: qou @ 4794cec50. Paths are relative to folio/quantum-observable-universe/ unless they start with `lean/`.
 
 ## Refinement of round 1 (needed to read A)
 Write M = Σᵢ bᵢ ⊗ cᵢ, with generation vectors bᵢ and weight vectors cᵢ ∈ R² on (+,−). The holonomy h_jk = r_k/r_j
