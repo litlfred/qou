@@ -227,4 +227,57 @@ theorem cabibbo_cayley_permits_vcb_nonzero :
 
 end ThreeGen
 
+
+/-! ## Section 5: Does the nucleon select `tr f₂`? (owner card 2026-12-18, "Look for a selection rule first")
+
+Two corpus-internal candidate rules, both evaluated here, select weight `1/2`, not `tr f₂`
+(classical value `3/4`). (a) In the nucleon's own spin-flavour state `SpinFlavour.pUp`, the
+spin-exchange of a spectator pair has expectation `0`, so the pair is spin-symmetric with
+probability exactly `1/2`. (b) On the `(2,1)` block of `TL₃` (the nucleon's spin-`1/2` block,
+the standard module `W₃,₁` with cup basis), `δ f₂ = δ·1 − U₁` has trace `δ`, half the trace `2δ`
+of `δ·1`, for every `δ`: the block-restricted weight is `1/2` identically in `q`.
+`tr f₂` is the weight of the full tracial (Markov) state on three strands, which averages the
+nucleon block with the spin-`3/2` block; see the dossier for the probe of all five rules. -/
+
+section SelectionRule
+
+open QOU.QFTMath.SpinFlavour
+
+/-- Exchange of the spins of slots 1 and 2 (flavours stay in their slots). -/
+def spinSwap12 (x : Q3) : Q3 := ((x.2.1.1, x.1.2), (x.1.1, x.2.1.2), x.2.2)
+
+/-- **(a) Nucleon pair statistic.** `⟨p↑| P₁₂^spin |p↑⟩ = 0`, so the probability that a spectator
+pair is spin-symmetric, `(1 + ⟨P₁₂^spin⟩/⟨p|p⟩)/2`, is `1/2` in the nucleon state. Cleared:
+`2 · Σ ψ (1 + P)ψ = Σ ψψ` with the swap term `0`. -/
+theorem nucleon_spectator_pair_spinSwap_zero :
+    ∑ x : Q3, pUp x * pUp (spinSwap12 x) = 0 := by decide
+
+variable {R : Type*} [CommRing R]
+
+/-- `U₁` on the standard module `W₃,₁` of `TL₃` (cup basis), entries `(i, j)`. -/
+def stdU1 (δ : R) : Fin 2 → Fin 2 → R := ![![δ, 1], ![0, 0]]
+
+/-- `U₂` on the standard module `W₃,₁`. -/
+def stdU2 (δ : R) : Fin 2 → Fin 2 → R := ![![0, 0], ![1, δ]]
+
+/-- `2 × 2` product, written out (no `Matrix`). -/
+def mul2 (A B : Fin 2 → Fin 2 → R) : Fin 2 → Fin 2 → R :=
+  fun i j => A i 0 * B 0 j + A i 1 * B 1 j
+
+/-- The standard module is a `TL₃` module: `U₁² = δ U₁` and `U₁ U₂ U₁ = U₁`. -/
+theorem stdU1_relations (δ : R) :
+    mul2 (stdU1 δ) (stdU1 δ) = (fun i j => δ * stdU1 δ i j) ∧
+      mul2 (mul2 (stdU1 δ) (stdU2 δ)) (stdU1 δ) = stdU1 δ := by
+  constructor <;> funext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [mul2, stdU1, stdU2]
+
+/-- **(b) Block-restricted weight is `1/2`.** On the nucleon block, the trace of `δ f₂ = δ·1 − U₁`
+is `δ`, and the trace of `δ·1` is `2δ`: `2 · Tr(δ f₂) = Tr(δ·1)` for every `δ`, so the Markov
+weight of `f₂` restricted to the `(2,1)` block is `1/2`, not `[3]_q/[2]_q²`. -/
+theorem nucleon_block_jw2_trace_half (δ : R) :
+    2 * ((δ - stdU1 δ 0 0) + (δ - stdU1 δ 1 1)) = δ + δ := by
+  simp [stdU1]; ring
+
+end SelectionRule
+
 end QOU.StandardModel.WeakAxialCabibboCayleyStructure

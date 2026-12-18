@@ -205,3 +205,47 @@ from a block).
 3. **Sum-rule row.** Should the parameter-free test 5/|V_ud|² = 48 g_A^(0) − 55 (R3) become a scored
    comparison row? It also settles which g_A comparator applies: the rule forbids g_A^(0) < 5/4, and FLAG's central value is below that.
 4. **Bib additions** in §4 (math/prose change, so it needs a tap).
+
+## 7. Follow-up after the owner's taps (2026-12-18)
+
+**Taps** (recorded in `docs/coordination/owner-rulings.md`): "Restate as two-generation, leading
+order"; "Look for a selection rule first"; "Open the PR".
+
+**Restatement done.** The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` now speaks only of the
+2 × 2 Cabibbo block at leading order. It makes no claim about V_ub, V_cb or CP violation and points to
+`conj:common-scale-skew-cayley-ckm-texture` for the three-generation matrix. The q-free sum rule
+5/|V_ud|² = 48 g_A^(0) − 55 is stated as a consequence; its Lean name, `q_free_sum_rule`, is in the
+block's authorNotes. The old wording is in fsh-guts at
+`superseded-wording/2026-12-18-weak-axial-cabibbo-cayley/` (bin commit `a67e7e6562`). The class
+docstring now says it makes no three-generation claim. The axial clause is unchanged.
+
+**Bibliography.** Eight entries were added to `folio/references/` and `references.bib` was regenerated:
+`beg-lee-pais1964`, `brodsky-schlumpf1994`, `gatto-sartori-tonin1968`, `wilczek-zee1977`,
+`blum-hagedorn-hohenegger2008`, `gavrilik-kachurik2003`, `gavrilik2004-cabibbo` and `seng2022-first-row`.
+Every field was verified by web search, and each note says where. Not verified, so left out: the DOI of
+Gatto–Sartori–Tonin, and journal references for the three arXiv-only entries (none is listed on arXiv).
+The "Ma" attribution in `2026-12-04-beta-decay-conjecture-tests.md` is corrected to Brodsky–Schlumpf.
+
+### Step 5: is there a selection rule for tr(f₂)? Answer: not from the nucleon's own data (preregistered)
+
+Preregistration: `computations/probes/vud_ga_cabibbo_cayley/PREREGISTRATION-selection-rule.md`
+(commit `4fd5b3b44`, made before the run). Probe: `selection_rule_probe.py`, results in `selection_rule_result.json`.
+All results are exact over ℚ(q). The probe also checks the braid relation and that f₃ is idempotent.
+
+| Rule (fixed before the run) | Value | q = 1 | Selects tr f₂? |
+|---|---|---|---|
+| R1 nucleon state `pUp`: P(spectator pair spin-symmetric) | 1/2 (⟨p\|P₁₂^spin\|p⟩ = 0) | 1/2 | no |
+| R2 Markov trace of f₂ restricted to the nucleon's (2,1) block | 1/2 for every q | 1/2 | no |
+| R3 the same on the spin-3/2 block (control) | 1 | 1 | no |
+| R4 full tracial (Markov) state on 3 strands | [3]/[2]² | 3/4 | **yes, by definition** |
+| R5a proton braid weighting tr(β f₂)/tr(β), β = (σ₀σ₁⁻¹)³ | q⁴[3]·(q⁶−3q⁴+2q²−2)/((q²+1)(q¹²−3q¹⁰+2q⁸−4q⁶+2q⁴−3q²+1)), [3] = q²+1+q⁻² | 3/4 | no (agrees only at q = 1) |
+| R5b the same inside the (2,1) block | a different rational function | 1/2 | no |
+
+Lean, in `WeakAxialCabibboCayleyStructure.lean` §5, with no sorry and axioms propext, Classical.choice and Quot.sound only:
+- `nucleon_spectator_pair_spinSwap_zero` (by `decide` on the corpus's `SpinFlavour.pUp`) proves R1.
+- `stdU1_relations` shows the 2-dimensional standard module is a TL₃ module. `nucleon_block_jw2_trace_half` gives 2·Tr(δ f₂) = Tr(δ·1) on that block for every δ, which is R2.
+
+**Verdict (by the preregistered rule).** No rule built from the nucleon's own data selects tr f₂. The nucleon state and the nucleon block both select the weight **1/2**, which would give g_A = 5/6 classically. tr f₂ is selected only by the **tracial state on free strands**. That state averages the nucleon's spin-1/2 block with the spin-3/2 (Δ) block, using Markov weights. So "tr f₂" is not a property of the nucleon. It is the choice to evaluate the two-strand projector in the unconditioned Markov state. The proton braid gives a weighting with the same classical value 3/4 (R5a) but a different q-dependence. Even among weights that are 3/4 classically, the q-deformation is not unique.
+**Tier:** R1, R2 and R3 are standard (true for any SU(6) nucleon or any TL₃). R4 is a restatement. The negative is framework-level: within the structures named in the owner's card (Hecke/TL idempotents, the braid word, spin-flavour slots, the Markov trace on the relevant block), the corpus's data cannot select tr f₂. Its only support is the numerical match of 3/4 with the Brodsky–Schlumpf light-front reduction. That match comes from a different mechanism, a relativistic Melosh rotation at a fitted radius.
+
+**What would still count as a selection rule** (not found here): a reason the axial current probes the tracial state rather than the nucleon state. For example, a theorem that the weak vertex inserts the trace over the free spectator pair, as the current-inserted loop of `WeakCurrentInsertedTrace.lean` (T4) suggests. T4 reads [2]² and [3] off the loop on the χ_(3) line, but it does not explain why the loop and not the nucleon block is the right state. This is the one open lead. A reasonable next attack is to prove or refute "the current-inserted loop equals the tracial state on the spectator pair".
