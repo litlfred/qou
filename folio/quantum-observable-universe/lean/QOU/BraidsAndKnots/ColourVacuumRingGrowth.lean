@@ -365,6 +365,54 @@ theorem le_three_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPrese
   push_cast at this
   linarith
 
+/-- **Golod–Shafarevich, general form.** `d ≥ 4` generators and `r` quadratic
+relations with `4 r ≤ d²` (the quadratic `1 − d t + r t²` has a real root
+below `1`) force `2 ^ k ≤ a k`. The inductive step is `d a k ≤ 2 a (k+1)`. -/
+theorem two_pow_le_of_gs {d r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = d)
+    (hp : ∀ k, PresentedDegree K (d * a (k + 1)) (a (k + 2)) (r * a k))
+    (hd : 4 ≤ d) (hr : 4 * r ≤ d ^ 2) (k : ℕ) : 2 ^ k ≤ a k := by
+  have key : ∀ k, (d : ℤ) * a k ≤ 2 * a (k + 1) := by
+    intro k
+    induction k with
+    | zero => rw [h0, h1]; push_cast; linarith
+    | succ j ih =>
+      have hb := le_of_presentedDegree (hp j)
+      push_cast at hb
+      have hr' : (4 : ℤ) * r ≤ (d : ℤ) ^ 2 := by exact_mod_cast hr
+      have hd' : (4 : ℤ) ≤ d := by exact_mod_cast hd
+      have ha : (0 : ℤ) ≤ a j := by positivity
+      have hr0 : (0 : ℤ) ≤ r := by positivity
+      have ha1 : (0 : ℤ) ≤ a (j + 1) := by positivity
+      -- d · (2 a(j+2)) ≥ 2 d² a(j+1) − 2 r (d a j) ≥ 2 d² a(j+1) − 4 r a(j+1) ≥ d² a(j+1)
+      have h2 : (d : ℤ) * (2 * a (j + 2)) ≥ (d : ℤ) * (d * a (j + 1)) := by
+        have e1 : (d : ℤ) * (2 * a (j + 2)) ≥ 2 * d * (d * a (j + 1)) - 2 * r * (d * a j) := by
+          nlinarith
+        have e2 : (2 : ℤ) * r * (d * a j) ≤ 4 * r * a (j + 1) := by nlinarith
+        have e3 : (4 : ℤ) * r * a (j + 1) ≤ (d : ℤ) ^ 2 * a (j + 1) := by nlinarith
+        nlinarith
+      have hdpos : (0 : ℤ) < d := by linarith
+      have := le_of_mul_le_mul_left (by linarith [h2] : (d : ℤ) * (d * a (j + 1)) ≤ d * (2 * a (j + 2))) hdpos
+      linarith
+  have dbl : ∀ k, 2 * a k ≤ a (k + 1) := by
+    intro k
+    have := key k
+    have hd' : (4 : ℤ) ≤ d := by exact_mod_cast hd
+    have ha : (0 : ℤ) ≤ a k := by positivity
+    have : (2 : ℤ) * a k ≤ a (k + 1) := by nlinarith
+    exact_mod_cast this
+  induction k with
+  | zero => simp [h0]
+  | succ j ih => rw [pow_succ]; have := dbl j; omega
+
+/-- **One cup on the coloured strand is not enough.** On `U = V ⊗ W`
+(`d = 6`), any quadratic algebra with at most nine relations, in particular
+the single relation `η_V ⊗ η_W` or the nine relations `R_V ⊗ (W ⊗ W)` alone,
+grows at least like `2 ^ k`, so it is not Noetherian. -/
+theorem coloured_strand_two_pow_le {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = 6)
+    (hp : ∀ k, PresentedDegree K (6 * a (k + 1)) (a (k + 2)) (r * a k)) (hr : r ≤ 9)
+    (k : ℕ) : 2 ^ k ≤ a k :=
+  two_pow_le_of_gs h0 h1 hp (by norm_num) (by omega) k
+
 end GolodShafarevich
 
 /-! ### The antisymmetric form `ε` on `R³` is 3-regular
@@ -649,5 +697,39 @@ theorem cubicRanks_two_not_generated : ¬ GeneratedInDegreeOne (cubicRanks 2) :=
   intro hg
   have := hg 5 (by decide)
   revert this; decide
+
+/-! ### The coloured strand algebra is the Segre product
+
+On `U = V ⊗ W` the relation space in `U ⊗ U ≅ (V ⊗ V) ⊗ (W ⊗ W)` (middle legs
+swapped) of the Segre product `Vac(V) ∘ Col(W) = ⊕ₖ Vac(V)ₖ ⊗ Col(W)ₖ` is
+`R_V ⊗ (W ⊗ W) + (V ⊗ V) ⊗ R_W`, of rank `9 + 12 − 3 = 18` for ranks `2, 3`.
+Its graded ranks are the products `aₖ bₖ`. Both summands are needed: with
+only `(V ⊗ V) ⊗ R_W` the algebra maps onto `T(V) ∘ Col(W)`, of ranks
+`2ᵏ bₖ`, and with only `R_V ⊗ (W ⊗ W)` onto `Vac(V) ∘ T(W)`, of ranks
+`(k+1) 3ᵏ`; both are exponential. The Segre ranks at `(2, 3)` are
+`(k + 1)² (k + 2) / 2`, polynomial of degree three (GK dimension four). -/
+
+/-- Segre ranks: the product of the two rank sequences. -/
+def segreRanks (a b : ℕ → ℕ) (k : ℕ) : ℕ := a k * b k
+
+/-- At ranks `(2, 3)`: `2 c_k = (k + 1)² (k + 2)`. -/
+theorem two_mul_segre_two_three (k : ℕ) :
+    2 * (segreRanks (fun k => k + 1) (fun k => (cubicRanks 3 k).toNat) k : ℤ) =
+      ((k : ℤ) + 1) ^ 2 * ((k : ℤ) + 2) := by
+  have h := two_mul_eq_of_three (cubicRanks_cubicHilbert 3) k
+  have hpos := cubicRanks_three_pos k
+  simp only [segreRanks]
+  push_cast
+  rw [Int.toNat_of_nonneg hpos.le]
+  nlinarith
+
+/-- A Segre product grows at least as fast as either factor's ranks times the
+other's (positive) ranks; with a free factor it is exponential. -/
+theorem segre_two_pow_le {a b : ℕ → ℕ} (ha : ∀ k, 2 ^ k ≤ a k) (hb : ∀ k, 1 ≤ b k) (k : ℕ) :
+    2 ^ k ≤ segreRanks a b k := by
+  simp only [segreRanks]
+  calc 2 ^ k ≤ a k := ha k
+    _ = a k * 1 := (mul_one _).symm
+    _ ≤ a k * b k := Nat.mul_le_mul_left _ (hb k)
 
 end QOU.BraidsAndKnots.ColourVacuumRingGrowth
