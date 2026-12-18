@@ -10,6 +10,8 @@
 > applied mechanically to the 45 documents in this arc that reference the ladder;
 > it asserts dependence on the ladder, not that any particular conclusion changes
 > under D.
+>
+> **Re-checked under convention D (2026-12-15, `qou-3qla`): the result stands; its Q_β use does not.** The mathematics is about a knot series (4₁, 5₂) and does not depend on the trace convention. The Q_β target it was aimed at (the C-frame c₃ bar-odd swing, its phase or `S`) has no counterpart in the D-frame row, which has no phase and whose rungs are rational. Per-document verdict: [`2026-12-15-resurgence-arc-convention-d-recheck.md`](2026-12-15-resurgence-arc-convention-d-recheck.md).
 
 
 **Date:** 2026-07-07 · **Axis:** z→c_k f-map keystone (Borel–Padé instanton action)

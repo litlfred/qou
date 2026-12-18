@@ -1,0 +1,545 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-proof",
+    "path": "folio/quantum-observable-universe/models-of-qous/main-commutative-diagram-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a",
+          "lean": "6e522ecb9d2b"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a",
+          "lean": "6e522ecb9d2b"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "aa625864ac87",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:05:17.336Z",
+        "reviewed_sha": "d452093fabf877690aeba624197ad015c6b9aa74",
+        "severity": "major",
+        "evidence": "Commutativity is asserted, not shown. The right vertical map sends L_Theta to a set of psi, and 'non-degeneracy guarantees the solution sets agree' does not follow."
+      },
+      {
+        "field_hash": {
+          "md": "a033240b50ca",
+          "ts": "d3e5fb3e7c69",
+          "lean": "8afcf8c5be75",
+          "lean_statement": "8b2ac9d6be2a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:58:07.255Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-16 review: voice, and one parenthetical removed; commutativity is still asserted rather than shown. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Commutativity is asserted, not shown. The right vertical map sends L_Theta to a set of psi, and 'non-degeneracy guarantees the solution sets agree' does not follow."
+      },
+      {
+        "field_hash": {
+          "md": "95a1d8b6f28e",
+          "ts": "0af17d3e6147"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:18:54.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Proof rewritten: it now says the right column outputs a value of q (selecting a solution space), not a state, so strict commutativity of maps into states is not shown; it proves the weaker reading (same q on both paths, left-bottom lands in the selected solution space) and names the two hypotheses (coupling holds on field-equation solutions; transport property from rem:schrodinger-jet-coaction). Lean takes commutativity as a structure field. Statement needs owner wording."
+      },
+      {
+        "field_hash": {
+          "md": "195800d47abe",
+          "ts": "0af17d3e6147"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:48:18.000Z",
+        "reviewed_sha": "a422e548f403b080a8b6084def8fd86802917609",
+        "notes": "Statement now carries the two hypotheses (the aether datum satisfies the coupling on the Levi-form solution; transport along A satisfies the q-Schrodinger equation) and states commutativity as selection of the same q and solution space; the proof derives exactly that, naming where each hypothesis enters."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:19:30.000Z",
+        "reviewed_sha": "5b0ab5ad243c4ec9f05827883d5f771c37d9ed3c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:10.872Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:10.908Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:10.947Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:10.984Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:11.020Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:11.056Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:11.092Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:11.129Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:11.165Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "4c5279b67bd3",
+          "ts": "80d6e7e03e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:26:11.200Z",
+        "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
+        "evidence": "Full read (proof, ~2.2kB). Checked every internal reference: rem:gr-aether-geometry, rem:schrodinger-jet-coaction, prop:variational-equations and def:frobenius-pairing all exist as labels. hbar_q = 1 - q^-1 matches the corpus definition. No rhetorical construction in any of the ten categories - all clean. Two substantive defects (a commutativity argument that assumes its conclusion, and an item-2 equation that is not the diagram's bottom edge) are reported as anomalies."
+      }
+    ]
+  }
+}

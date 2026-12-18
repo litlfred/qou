@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy+rust",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T19:52:52.184976+00:00",
-  "commitSha": "3d8a0c7b721939d313d9060dea4de412690d6933",
+  "computedAt": "2026-12-15T16:24:05.998834+00:00",
+  "commitSha": "eed957449e39bfbe2d3de31967732a49f930418c",
   "assertions": [
     {
       "name": "q0_pin_roundtrip",
@@ -39,23 +39,23 @@
   "durationMs": 12,
   "computation": "deuteron-from-scratch-ledger",
   "scriptFile": "deuteron_from_scratch_ledger.py",
-  "scriptHash": "b385d5d8138a",
-  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "scriptHash": "991eee31a6fd",
+  "scriptCommitSha": "da07591aacf49db9d54bbd0d0bd39a54b488a3a9",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -155,19 +155,25 @@
       "available": true,
       "witness": "deuteron-real-sdp.witness.json",
       "full_space": {
-        "duality_gap": 3.675471791111477e-43,
-        "primal_obj": 3.675483346202144e-43,
-        "dual_obj": 1.155509066632219e-48,
-        "strong_duality_holds": true,
-        "diagnostic": "Real SDP bounded; strong duality holds."
+        "duality_gap": 377078.9619235016,
+        "primal_obj": -377078.9701097965,
+        "dual_obj": -0.008186294895363176,
+        "duality_gap_str": "377078.96192350159999999999999831837598317222160712",
+        "primal_obj_str": "-377078.97010979649536317695154725015481296821557019",
+        "dual_obj_str": "-0.0081862948953631769515489317788297959939630766780514",
+        "strong_duality_holds": false,
+        "diagnostic": "Real SDP UNBOUNDED at q_0 — Frobenius Gram is indefinite (negative-norm blocks forbidden). Phase B color-flavor constraints required for a well-posed bounded program."
       },
       "bounded_positive_norm_subspace": {
-        "duality_gap": 1.3648726245612145e-42,
-        "primal_obj": 0.03696468028280623,
-        "dual_obj": 0.03696468028280623
+        "duality_gap": 3.4899014970009115e-44,
+        "primal_obj": -0.008186294895363176,
+        "dual_obj": -0.008186294895363176,
+        "duality_gap_str": "3.4899014970009115857185524851126136916722285194207e-44",
+        "primal_obj_str": "-0.008186294895363176951548931778863999999999971891261",
+        "dual_obj_str": "-0.008186294895363176951548931778864000000000006790276"
       },
       "production_default_encoding": "5_lr_branching_canonical",
-      "tr_M_beta_D": 0.5751722457697739,
+      "tr_M_beta_D": 0.15196834099476378,
       "frobenius_gram_indefinite": false,
       "note": "ERROR SOURCE (structural, documented): the full-space real SDP at q₀ is UNBOUNDED (Frobenius Gram indefinite — negative-norm conjugate blocks, bar-involution signature); the bounded positive-norm program achieves duality gap 0. Per the witness the canonical LR-branching encoding (production default 5) does NOT yet reproduce B_D — that open item IS the Δ_λ gate, quantified at S5"
     },
@@ -210,7 +216,7 @@
       "R4_diag_Qbeta_dtr": {
         "B_MeV": "0.11503952891212266302",
         "err_rel_pct": "-94.828675859944169653174230955876844568684249797568",
-        "ratio_AME_over_pred": "19.337407072479580801607300866630552804583322961597",
+        "ratio_AME_over_pred": "19.337407072479580801607300866630552804583322961598",
         "tier": "DIAGNOSTIC (Q_β scale, self-labeled wrong-scale)",
         "error_source": "scale mismatch: Q_β = ℏ/P_skew^β vs the E₀ family; the residual B_AME/B_pred IS the Δ_λ(D) object probed symbolically (P1)"
       },

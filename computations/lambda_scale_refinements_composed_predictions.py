@@ -190,7 +190,7 @@ def main() -> int:
         "~3 %. Layer-2 flavor split matches Δm to 0.03 % (PROVED). "
         "Production today is option (a)."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_data("results", results)
     w.add_data("delta_m_over_M_N_substrate", mp.nstr(delta_m_over_M_N, 25))

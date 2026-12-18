@@ -40,6 +40,13 @@ Usage:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import sys
@@ -112,7 +119,7 @@ def process(path: Path, write: bool) -> tuple[bool, str]:
     doc["markov_parameter_symbolic"] = "q**3/(q**2 + 1)"
     doc["scriptFile"] = f"computations/{Path(__file__).name}"
     if write:
-        path.write_text(json.dumps(doc, indent=2) + "\n")
+        atomic_write_json(path, doc, indent=2, ensure_ascii=True)
     return True, f"n={n}, {len(rows)} λ, tr_M -> {mp.nstr(total, 12)}"
 
 

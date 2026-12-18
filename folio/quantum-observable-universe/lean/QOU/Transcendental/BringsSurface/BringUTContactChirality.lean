@@ -79,6 +79,9 @@ Both lemmas live in `QOU.Core.UTContactForm`, over any commutative ring (`1/y` a
 circle `s² + c² = 1`; at `c = cos θ`, `s = sin θ` apply them to `sin_sq_add_cos_sq θ`. -/
 export QOU.Core.UTContactForm (contact_volume_coeff contact_volume_ne_zero)
 
+/-! `iota_lift_det`, `euler_chiral`, `bring_link_chiral` (integers) live in `QOU.Core.UTContactForm`,
+namespace `QOU.Brings.UTContactChirality`. -/
+
 /-- **Conjugation preserves `α`.** Under `(x, y, θ) ↦ (−x, y, π − θ)`, the `dx` coefficient
 `cos θ / y` pulls back to `cos (π − θ)·(−1)/y` and the `dy` coefficient `sin θ / y` to
 `sin (π − θ)/y`; both are unchanged. -/
@@ -86,19 +89,6 @@ theorem iota_pullback_alpha (y θ : ℝ) :
     cos (π - θ) * (-1) / y = cos θ / y ∧ sin (π - θ) / y = sin θ / y := by
   refine ⟨?_, by rw [sin_pi_sub]⟩
   rw [cos_pi_sub]; ring
-
-/-- The lift `(x, y, θ) ↦ (−x, y, π − θ)` has Jacobian `diag(−1, 1, −1)`, determinant `+1`. -/
-theorem iota_lift_det : ((-1 : ℤ) * 1 * (-1)) = 1 := by norm_num
-
-/-- **Orientation reversal negates the Euler number; a nonzero Euler number forbids a
-fibre-preserving orientation reversal.** -/
-theorem euler_chiral (e : ℤ) (he : e ≠ 0) : e ≠ -e := by
-  intro h; omega
-
-/-- **`UT(Σ₄)` is chiral**: Euler number `−6`, so `e ≠ −e`. -/
-theorem bring_link_chiral :
-    linkEulerNumber (canonicalDegree 4) ≠ -linkEulerNumber (canonicalDegree 4) := by
-  rw [bring_link_euler]; norm_num
 
 /-! ## 4. The geodesic spray is the Reeb field, and Reeb strands are positively transverse
 
@@ -158,19 +148,15 @@ direction the corpus's `fermion-boson-knot-link-proof` has strands wind around. 
 one the particle strands follow is a modelling decision; §4's derivation holds for geodesic
 strands, and the same argument with `η` gives the mirror answer for fibre strands. -/
 
-/-- **`η ∧ dη = +1/y²`.** With `η = (1/y, 0, 1)`, `dη_{xy} = ∂ₓη_y − ∂_yη_x = 1/y²` and
-`dη_{xθ} = dη_{yθ} = 0`, the coefficient `η_x dη_{yθ} − η_y dη_{xθ} + η_θ dη_{xy}` is `1/y²`. -/
-theorem fibre_contact_volume_coeff (y : ℝ) :
-    (1 / y) * 0 - 0 * 0 + 1 * (0 - (-(1 / y ^ 2))) = 1 / y ^ 2 := by
-  ring
-
 /-- **The two canonical contact forms orient `UT(Σ)` oppositely.** -/
 theorem contact_orientations_opposite (y θ : ℝ) (hy : y ≠ 0) :
     (cos θ / y) * (0 - cos θ / y) - (sin θ / y) * (0 - -(sin θ / y))
       = -((1 / y) * 0 - 0 * 0 + 1 * (0 - (-(1 / y ^ 2)))) := by
   have h := contact_volume_coeff (y := y) (sin_sq_add_cos_sq θ)
   simp only [Ring.inverse_eq_inv] at h
-  rw [fibre_contact_volume_coeff y]; simp only [div_eq_mul_inv]; rw [h]; ring
+  have h2 := fibre_contact_volume_coeff y
+  simp only [Ring.inverse_eq_inv] at h2
+  rw [one_div, one_div, h2]; simp only [div_eq_mul_inv]; rw [h]; ring
 
 /-- **Legendrian duality**: the geodesic spray is `η`-horizontal and the fibre is `α`-horizontal. -/
 theorem legendrian_duality (y θ : ℝ) (hy : y ≠ 0) :
@@ -205,13 +191,6 @@ energy that depends on the residue (`SegmentCollisionDatum` Part G).
 
 -- Ref: Seifert-fibred spaces, `H₁` and the torsion linking form: Scott (1983) §3; Hopf link
    sign convention as in `BringConeLinkEulerNumber.hopf_link_euler`. -/
-
-/-- **The orientation does not depend on the fibre direction**: `(−η) ∧ d(−η) = η ∧ dη`
-(each factor changes sign). -/
-theorem eta_volume_neg_invariant (c : ℝ) : (-1 : ℝ) * (-1) * c = c := by ring
-
-/-- **Fibre strands are positively transverse**: `η(∂_θ) = 1 > 0`. -/
-theorem fibre_positively_transverse : (0 : ℝ) < (1 / 1) * 0 + 0 * 0 + 1 * 1 := by norm_num
 
 /-- The torsion linking residue of the fibre class: `−1/e`. -/
 def fibreLinkingResidue (e : ℚ) : ℚ := -1 / e

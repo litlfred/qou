@@ -1,4 +1,3 @@
-*Proof.*
 The classical Plancherel identity for the symmetric-group regular
 representation, lifted to the Hecke algebra via the Wedderburn--Artin
 decomposition

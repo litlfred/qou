@@ -13,6 +13,7 @@ sys.path.insert(0, str(COMP))
 import derived_masses as dm  # noqa: E402
 
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 q = sp.symbols("q", positive=True)
@@ -53,4 +54,4 @@ for name, u in units.items():
         row[tw + "_rel"] = mp.nstr(v / TARGET - 1, 5)
     out[name] = row
     print(name, row)
-(HERE / "unit_handedness.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "unit_handedness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

@@ -28,6 +28,7 @@ Emits: qbeta-residue-followup-pslq-periods.witness.json
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -41,8 +42,10 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
 Q_PROTON_50 = mp.mpf("1.10997858275138080759166909561")
-# Step-1 (PR #1727) tail_mean — the precision-limiting empirical input.
-TAIL_MEAN = mp.mpf("2.11794472225e-13")          # ~12 sig figs
+_SINGULARITY_WITNESS_PATH = Path(__file__).resolve().parent / "qbeta-singularity-type-probe.witness.json"
+_SINGULARITY_DATA = json.loads(_SINGULARITY_WITNESS_PATH.read_text(encoding="utf-8"))["data"]
+# Step-1 (PR #1727) tail_mean — read directly from upstream witness (never copied).
+TAIL_MEAN = mp.mpf(str(_SINGULARITY_DATA["simple_pole_constant_prefactor_tail_mean_(k_8_to_10)"]))
 TAIL_MEAN_SIGFIGS = 12
 # Usable digits of agreement on A/P (conservative — below the 12 sig figs).
 D_DIGITS = mp.mpf("11")
@@ -254,6 +257,7 @@ def main() -> int:
 
     # ─── Witness ──────────────────────────────────────────────────────
     w = WitnessBuilder("qbeta-residue-followup-pslq-periods", engine="mpmath")
+    w.add_upstream(_SINGULARITY_WITNESS_PATH)
     w.set_description(
         f"Direction 3 of the residue-A follow-up: PSLQ integer-relation probe "
         f"testing whether residue A / prefactor P=A/ℏ_q^15 ≈ {mp.nstr(P, 8)} is "

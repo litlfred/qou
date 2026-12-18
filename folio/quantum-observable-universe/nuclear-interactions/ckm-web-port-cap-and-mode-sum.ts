@@ -26,6 +26,7 @@ export default proposition({
     "nuclear-binding",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \", with no Lean\" (the numerical evaluation is not machine-checked)." },
     { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the q0-window theorems queued on 2026-12-07 are retired to fsh-guts (retired-lean/q0-windows-2026-12-11); the evaluation at the input q_0 stays in prose with no Lean." },
     { kind: "note", date: "2026-12-07", body: "Owner card 2026-12-07 (q0 window): the bounds 1760 < Li_{-2}(q^{-1}) < 1761 and 1954 < M_1(q) < 1955 on 1109978/10^6 <= q <= 1109979/10^6 are now the paragraph 'Evaluation at the input q_0', an evaluation with no Lean. Item 3 is backed by orbitalModeSum_finite_identity, polylogNegTwoSeries_identities and modeSumMultiplierM1_closed; modeSumMultiplierM1_proton_bracket is no longer cited by the block and is queued for the Recycle Bin with the other q0-only theorems." },
     {

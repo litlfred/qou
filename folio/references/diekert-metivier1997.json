@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "diekert-metivier1997",
+  "type": "chapter",
+  "title": "Partial commutation and traces",
+  "author": [
+    {
+      "family": "Diekert",
+      "given": "Volker"
+    },
+    {
+      "family": "Métivier",
+      "given": "Yves"
+    }
+  ],
+  "editor": [
+    {
+      "family": "Rozenberg",
+      "given": "Grzegorz"
+    },
+    {
+      "family": "Salomaa",
+      "given": "Arto"
+    }
+  ],
+  "container-title": "Handbook of Formal Languages, Vol. 3: Beyond Words",
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-642-59126-6_8",
+  "URL": "https://doi.org/10.1007/978-3-642-59126-6_8",
+  "note": "ACCESS: owner-supplied PDF read for this ingest 2026-12-13, not placed in library/ or redistributed (light ingest, owner 2026-12-04). Uploaded copy is the authors' 79-page preprint (handbook070396.dvi). DOI from the Springer and dblp listings by web search 2026-12-13; page range UNVERIFIED. Depth: contents and Sec. 2 (Prop. 2.1 Projection Lemma: a trace is determined by its projections to the cliques of the dependence relation; Prop. 2.2 Levi's Lemma; Prop. 2.3 Levi plus a positive weight characterises free partially commutative monoids; Prop. 2.5 unique Foata normal form; Sec. 2.5 Möbius functions). Offers the general (non-commuting) trace-monoid gluing tools for the QU presheaf. Nothing wired."
+}

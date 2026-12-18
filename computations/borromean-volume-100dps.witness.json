@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:06:04.681429+00:00",
-  "commitSha": "766a531446726071965fd29785f076e1780bc036",
+  "computedAt": "2026-12-16T02:34:25.718409+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "Λ(π/4) = G/2 (exact identity, to numerical precision)",
-      "computed": "9.079301521129945959374005895725158621564971701031301401778250017208691627236263373314257219790262611128339686e-112",
+      "computed": "9.07930152112994595937400589572515862156497170103130140177825e-112",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-30",
@@ -15,7 +15,7 @@
     },
     {
       "name": "Vol(𝓑₃) via Lobachevsky == 8·G (at 100 dps)",
-      "computed": "9.079301521129945959374005895725158621564971701031301401778250017208691627236263373314257219790262611128339686e-112",
+      "computed": "9.07930152112994595937400589572515862156497170103130140177825e-112",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-30",
@@ -24,26 +24,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 1097,
   "computation": "borromean-volume-100dps",
   "scriptFile": "borromean_volume_100dps.py",
-  "scriptHash": "c21d8daf1eec",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "5a794829d5fe",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 110,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 50,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -70,16 +71,16 @@
       "claim": "Λ(π/4) =?= G/2 (standard identity)",
       "Λ(π/4)": "0.4579827970886095075273017574661920553870746871408360671332490598108815098881273847396782564630575531",
       "G/2": "0.4579827970886095075273017574661920553870746871408360671332490598108815098881273847396782564630575531",
-      "delta": "-4.1581639062579596874121618322727625471158171233503e-112",
-      "rel_diff": "-9.0793015211299459594e-112"
+      "delta": "4.1581639062579596874121618322727625471158171233503e-112",
+      "rel_diff": "9.0793015211299459594e-112"
     },
     "vol_B3": {
       "formula_lobachevsky": "Vol(𝓑₃) = 16 · Λ(π/4) (Adams 1985)",
       "formula_catalan": "Vol(𝓑₃) = 8 · G  (via Λ(π/4) = G/2)",
       "value_lobachevsky_100dps": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155834852103408920850",
       "value_catalan_100dps": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155834852103408920850",
-      "delta": "-6.6530622500127354998594589316364200753853073973604e-111",
-      "rel_diff": "-9.0793015211299459594e-112"
+      "delta": "6.6530622500127354998594589316364200753853073973604e-111",
+      "rel_diff": "9.0793015211299459594e-112"
     },
     "vs_audit_literature_value": {
       "audit_source": "docs/audits/2026-05-18-lambda-scale-derivation-search.md §93–104",

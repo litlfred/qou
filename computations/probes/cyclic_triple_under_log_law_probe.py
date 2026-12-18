@@ -87,7 +87,7 @@ def main() -> int:
         W_free = atom_braid_word_3A(Z, N, include_inter=False)
         tr_atom = ct.tr_monotone_closed(W)
         tr_free = ct.tr_monotone_closed(W_free)
-        ta, tf, _, _ = tr_m_atom_zn(Z, N)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, max_rows=2)
         checks.append((f"{name}: closed-form traces = production tr_m_atom_zn (atom, free)",
                        abs(tr_atom - ta) < TOL and abs(tr_free - tf) < TOL))
         B_log = E0 * mp.log(tr_free / tr_atom)

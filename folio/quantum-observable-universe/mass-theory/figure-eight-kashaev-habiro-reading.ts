@@ -17,4 +17,7 @@ export default proposition({
   },
   uses: ["def:habiro-ring"],
   cites: ["kashaev1997", "murakami-murakami2001", "habiro2008"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status of the cited input: \"that identification is cited, not formalised.\"" },
+  ],
 });

@@ -68,9 +68,13 @@ evaluation, and none touches E_unit).
 Scope (a) throughout: exact algebra + structural reading; nothing wired;
 E_unit untouched.
 """
-import json
 import os
 import sys
+import pathlib as _qou_pl, sys as _qou_sys
+_QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in _qou_sys.path:
+    _qou_sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import sympy as sp
 
@@ -102,7 +106,7 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402  (canonical q0, via s
 # float64 `Q0**3/(Q0**2+1)` until 2026-08-23 (AGENTS.md "PROBES ARE NOT EXEMPT").
 with _mp.workdps(50):
     _q0 = Q_MP
-    z_live = _mp.mpf(repr(float(gram.z)))
+    z_live = _mp.mpf(repr(float(gram.z)))  # float64-ok: deliberate live tripwire testing pyhecke.gram.z f64 constant against 50-dps closed form
     z_formula = _q0**3 / (_q0**2 + 1)
     # 1e-12 is far looser than float64 eps at this magnitude (~1.1e-16); it is
     # the historical threshold and is kept so the tripwire's sensitivity does
@@ -190,9 +194,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy+pyhecke")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(_HERE, "deuteron-tower-fusion-frame-probe.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2, ensure_ascii=False)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 
 for kk, val in assertions.items():
     print(f"  {kk}: {'PASS' if val else 'FAIL'}")

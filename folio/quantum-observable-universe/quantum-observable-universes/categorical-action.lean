@@ -82,10 +82,11 @@ structure CategoricalAction (C : Type u) [CategoryTheory.Category.{v} C]
     LaTeX: `\label{prop:variational-equations}`
     Ref: [kock2004] -/
 
-/-! The Einstein and Yang–Mills equations are stated and proved in the
-    library, conditional on `HasCategoricalEOM`:
-    `QOU.variational_einstein` / `QOU.variational_yang_mills` in
-    `QOU/QuantumObservableUniverse/GaugeTheory.lean`. The tautologies that
+/-! The Einstein and Yang–Mills equations are hypotheses in the library:
+    the fields `HasCategoricalEOM.einstein` / `HasCategoricalEOM.yang_mills`
+    in `QOU/Core/GaugeTheory.lean`, which a caller assumes by supplying the
+    instance (the projection theorems that restated them were retired
+    2026-12-15). The tautologies that
     stood here (`P → P`) shadowed them and asserted nothing; removed. -/
 
 /-- **Categorical transport equation**, as a predicate on the action data:

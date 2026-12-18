@@ -1,5 +1,5 @@
 > "I am now convinced that theoretical physics is actual philosophy."  
-> — Max Born, *My Life: Recollections of a Nobel Laureate* (1978) \cite{born1978}
+> — Max Born \cite{born1978}
 
 Start with the simplest act of observation: watching nature to
 see what happens. A ball is thrown and lands. A nucleus decays and a
@@ -138,7 +138,7 @@ for the rotations of space this is familiar from any course on
 symmetry. The symmetry is recovered from how its pieces
 combine, rather than assumed in advance.
 
-Notice what has *not* happened yet: nothing has been counted. So far
+So far
 there is only a description of which processes exist and how they fit
 together through the shared aether, with no numbers, no distances, and
 no probabilities. In particular, no ontological assumption can or should

@@ -77,14 +77,14 @@ $$
 
 (at $N = 4$ this is $\mathrm{Cl}_3(\pi/2) = -\frac{3}{32}\zeta(3)$).
 
-### Verifications at small $N$
+**Verifications at small $N$**
 
 See [Table](#tbl:cyclotomic-cl3-orbit-sum-general-table-data).
 
 The $N = 5$ row recovers $\mathrm{Cl}_3(2\pi/5) + \mathrm{Cl}_3(4\pi/5)
 = -\frac{12}{25}\zeta(3)$ as $2 \times -\frac{12}{25} = -\frac{24}{25}$.
 
-### $N = 2$ special case: $\mathrm{Cl}_3(\pi)$
+**$N = 2$ special case: $\mathrm{Cl}_3(\pi)$**
 
 At $N = 2$, the sum has a single term $\mathrm{Cl}_3(\pi)$:
 
@@ -97,7 +97,7 @@ This is the classical evaluation $\mathrm{Li}_3(-1) = -\frac{3}{4}\zeta(3)$
 [Trilogarithm imaginary part at $\zeta_n$: closed form $(n - 1)(n - 2)\pi^3 / (3 n^3)$ for every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form)
 giving $\mathrm{Im}\,\mathrm{Li}_3(\zeta_2) = 0$).
 
-### Asymptotic behaviour
+**Asymptotic behaviour**
 
 As $N \to \infty$:
 

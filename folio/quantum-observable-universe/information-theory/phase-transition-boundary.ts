@@ -34,5 +34,6 @@ export default definition({
     "prop:quantum-ideal-gas-law",
     "prop:knot-eigenbasis-complete",
     "rem:hecke-algebra-from-braiding",
+    "rem:quantum-pressure-remark",
   ],
 });

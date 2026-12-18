@@ -25,7 +25,7 @@
     "casimir",
     "schur-elements",
     "markov-trace",
-    "convention-D",
+    "two-row-markov-trace",
     "hecke-algebra"
   ],
   "leanRef": "qou:QOU.MassCore.H3FrobeniusCasimir.tr_casimir_D",

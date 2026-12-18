@@ -68,6 +68,10 @@ from chi_monotone_transfer import _addable, _add, word_to_mpfr, chi_all_lambda  
 from gram_transfer_quadratic import _subset, _axial, _middles, gram_all_lambda  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A, jones_wenzl_weight  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 COMP = str(_COMP)
 m_e = mpf(str(M_E_MEV))
@@ -84,7 +88,7 @@ FILES = {
     "3He": "atom-chi-rust-3he.witness.json",
     "4He": "atom-chi-rust-4he.witness.json",
 }
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 YFILE = {
     "D": "rho-k-h3a-lp-dual.witness.json",
     "T": "wenzl-y-lambda-h9.witness.json",

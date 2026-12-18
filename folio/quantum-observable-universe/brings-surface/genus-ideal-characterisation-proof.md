@@ -1,4 +1,4 @@
-**Proof.** This is the general fact that an ideal is the kernel of the quotient map it defines, and the point of recording it is the concrete description it gives of $\mathfrak{I}_4$ in terms of coefficients.
+This is the general fact that an ideal is the kernel of the quotient map it defines, and the point of recording it is the concrete description it gives of $\mathfrak{I}_4$ in terms of coefficients.
 
 Let $\pi_4\colon\mathbb{Z}[u]\to\mathbb{Z}[u]/(u^5)$ be the quotient map, $\pi_4(f)=f+(u^5)$. Then $\pi_4(f)=0$ means $f+(u^5)=0+(u^5)$, that is, $f\in(u^5)$; so $\ker\pi_4=(u^5)=\mathfrak{I}_4$.
 

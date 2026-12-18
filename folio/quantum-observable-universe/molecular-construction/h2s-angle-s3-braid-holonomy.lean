@@ -34,8 +34,17 @@ class H2SAngleS3HolonomyConjecture (d : H2SChiralData) : Prop where
   /-- The substantive claim: opening `=` chiral `S³` braid-holonomy phase. -/
   angle_eq_holonomy : d.angleOpeningDeg = d.s3BraidHolonomyDeg
 
-/-- If the conjecture holds for `d`, the opening is exactly the holonomy phase
-(this much is unconditional given the class instance). -/
+/-- **The conjecture is a genuine constraint, not a vacuous carrier.** It fails for
+data whose opening and holonomy differ, for example `⟨1, 0⟩`. So an instance is
+real evidence about the specific H₂S data, and no instance exists today: the
+conjecture is open. -/
+theorem not_h2sAngleS3HolonomyConjecture_one_zero :
+    ¬ H2SAngleS3HolonomyConjecture ⟨1, 0⟩ :=
+  fun h => one_ne_zero h.angle_eq_holonomy
+
+/-- How a consumer uses the conjecture: under an instance for `d`, the opening is the
+holonomy phase. This is the field itself and derives nothing beyond it; the
+content is the conjecture class above, which has no instance. -/
 theorem opening_eq_holonomy_of_conj (d : H2SChiralData)
     [h : H2SAngleS3HolonomyConjecture d] :
     d.angleOpeningDeg = d.s3BraidHolonomyDeg :=

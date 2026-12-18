@@ -93,7 +93,7 @@ def main() -> int:
     corpus = sp.Function("z")(m + 1) - (2 - q ** m) * sp.Function("z")(m) + sp.Function("z")(m - 1)
     a_ok = sp.simplify(sp.expand(gw - corpus)) == 0
     print(f"A  GGM eq 49 = GW eq (28) at p = 1/q, t = p^m, f = q^m z: {a_ok}")
-    mp.mp.dps = 50
+    mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     qq = mp.mpf(2) / 5
     samples = [(mp.mpc("0.7", "0.3"), mp.mpc("1.3", "-0.4"), mp.mpc("0.55", "0.8")),
                (mp.mpc("-1.9", "0.6"), mp.mpc("0.45", "0.35"), mp.mpc("2.2", "0.1")),

@@ -701,10 +701,11 @@ if _lost and os.environ.get("QOU_ALLOW_WITNESS_DOWNGRADE") != "1":
 else:
     if _lost:
         print(f"\n\nWitness DOWNGRADE forced: dropping {', '.join(_lost)}")
-    with open(out_path, 'w') as f:
-        from qou_substrate.precision import f64_repr_strings  # float64 by construction
-        json.dump(f64_repr_strings(witness), f, indent=2)
-        f.write("\n")
+    from qou_substrate.precision import f64_repr_strings  # float64 by construction
+    from qou_substrate.witness import atomic_write_json
+    # Stamp first, then write atomically: the import used to sit inside a
+    # truncating open(), so an import failure left a 0-byte witness.
+    atomic_write_json(out_path, f64_repr_strings(witness), indent=2, ensure_ascii=True)
     print(f"\n\nWitness written to: {out_path.name}")
     print("Done.")
 
