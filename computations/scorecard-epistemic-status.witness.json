@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-18T15:50:58.025445+00:00",
-  "commitSha": "f9d248983d6521e4d3d865bc54533956acf58d25",
+  "computedAt": "2026-12-18T16:40:08.816428+00:00",
+  "commitSha": "ab7d5445b5e2aad7d710cb4bd9ff2e1db78a2bb0",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 62,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f9cba75283bf",
-  "scriptCommitSha": "e70bc7a4ba0e2dbeec4722215dfb9079e701c06d",
+  "scriptHash": "acf1afcc784c",
+  "scriptCommitSha": "4ec368f1d47c6c6db97a020ff0e167b64a6c8b6e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 60,
@@ -784,6 +784,194 @@
           "A20"
         ],
         "name": "binding with quartet cell, Coulomb law H"
+      },
+      "binding_quartet_loop_law_h": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
+        "basis_excerpt": "class QuartetBondsCloseLoop",
+        "gloss": "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (u_Q - u_b)(4 + 2 w_like) b_pair with u_Q = 2/[2] (the cup-cap closed inside the quartet, loop value [2]); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: (q^2+1)^2 (1 - 2 Delta) = (q - 1)^4, so the cell's 1/2 is the q = 1 value; only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commit 38992a6721); production unchanged",
+        "conjectures": [
+          {
+            "label": "conj:quartet-bonds-close-loop",
+            "md": "folio/quantum-observable-universe/observations/quartet-bonds-close-loop.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
+            "title": "A complete quartet closes its bonds' cup–caps into loops"
+          },
+          {
+            "label": "conj:closes-only-on-zero-weight",
+            "md": "folio/quantum-observable-universe/observations/closes-only-on-zero-weight.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
+            "title": "Bond loops close only on a spin–isospin singlet"
+          },
+          {
+            "label": "conj:bond-energy-counts-both-ends",
+            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
+            "title": "A bond's energy counts both of its ends"
+          },
+          {
+            "label": "conj:bond-share-is-projector-trace",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
+            "title": "A bond's share is the trace of its channel projector"
+          },
+          {
+            "label": "conj:coulomb-radius-law-h",
+            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-h.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
+            "title": "Coulomb radius law H: one density, read by its second moment"
+          },
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:strong-charge-symmetric",
+            "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
+            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
+            "title": "The strong part of the binding is charge symmetric"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "two-ended projector share plus n_q closed-loop quartet cells, Coulomb at law H"
+          }
+        ],
+        "rests_on": [
+          "A2",
+          "A8",
+          "A9",
+          "A15",
+          "A17",
+          "A18",
+          "A20",
+          "A21"
+        ],
+        "name": "binding with closed-loop quartet cell, Coulomb law H"
+      },
+      "binding_quartet_loop_law_l2": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
+        "basis_excerpt": "class QuartetBondsCloseLoop",
+        "gloss": "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); preregistered (commit 38992a6721); production unchanged",
+        "conjectures": [
+          {
+            "label": "conj:quartet-bonds-close-loop",
+            "md": "folio/quantum-observable-universe/observations/quartet-bonds-close-loop.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
+            "title": "A complete quartet closes its bonds' cup–caps into loops"
+          },
+          {
+            "label": "conj:closes-only-on-zero-weight",
+            "md": "folio/quantum-observable-universe/observations/closes-only-on-zero-weight.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
+            "title": "Bond loops close only on a spin–isospin singlet"
+          },
+          {
+            "label": "conj:bond-energy-counts-both-ends",
+            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
+            "title": "A bond's energy counts both of its ends"
+          },
+          {
+            "label": "conj:bond-share-is-projector-trace",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
+            "title": "A bond's share is the trace of its channel projector"
+          },
+          {
+            "label": "conj:coulomb-radius-law-l2",
+            "md": "folio/quantum-observable-universe/observations/coulomb-radius-law-l2.md",
+            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
+            "title": "Coulomb radius law L2: a linear skin"
+          },
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:strong-charge-symmetric",
+            "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
+            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
+            "title": "The strong part of the binding is charge symmetric"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "two-ended projector share plus n_q closed-loop quartet cells, Coulomb at law L2"
+          }
+        ],
+        "rests_on": [
+          "A2",
+          "A8",
+          "A9",
+          "A15",
+          "A17",
+          "A18",
+          "A20",
+          "A21"
+        ],
+        "name": "binding with closed-loop quartet cell, Coulomb law L2"
       },
       "binding_quartet_cell_law_l2": {
         "status": "Conditional",
@@ -2585,7 +2773,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 11,
-      "Conditional": 57,
+      "Conditional": 59,
       "Identification": 1,
       "Unclassified": 8
     },
@@ -2692,6 +2880,11 @@
           "item": "`CoulombRadiusLawH` / `CoulombRadiusLawL2`: the Coulomb radius coefficient runs from q0^2 (light) to c_fcc (heavy)",
           "where": "`QOU/Nuclear/QuartetK4Share.lean`; `computations/probes/one_radius_law/`",
           "status": "Open; choosing H or L2 for production changes the Coulomb cell and is not made here. Neither is wired into production."
+        },
+        "A21": {
+          "item": "`QuartetBondsCloseLoop`: inside a complete quartet a bond end sees the closed cup-cap e (tr e = 1/[2]), elsewhere P0 (tr P0 = 1/[2]^2)",
+          "where": "`QOU/Nuclear/QuartetLoopHalf.lean`; `QOU/Nuclear/QuartetSingletClosure.lean`",
+          "status": "Open (Reading). Proved: the increment is 1/2 exactly at q = 1; only a complete quartet reaches the vacuum ring (centre Schur step); routing through the cell's object is the remaining premise."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
@@ -2803,6 +2996,8 @@
         "binding_turnback_bulk_share",
         "binding_projector_bond_share",
         "binding_two_ended_projector_share",
+        "binding_quartet_loop_law_h",
+        "binding_quartet_loop_law_l2",
         "binding_quartet_cell_law_h",
         "binding_quartet_cell_law_l2",
         "binding_edge_share_unknown_mechanism",
