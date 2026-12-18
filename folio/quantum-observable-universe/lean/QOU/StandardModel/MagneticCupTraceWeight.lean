@@ -80,4 +80,27 @@ theorem coeff_nonpos_of_pair_weight_nonneg {S : Type*} [CommRing S] [LinearOrder
   rw [this, neg_nonpos]
   exact mul_nonneg (sq_nonneg d) hπ
 
+/-! ### Per-cup readout and two-block traces (owner card "A B C", 2026-12-18) -/
+
+/-- **Per-cup readout is trace-independent.** For every trace, the first-order part of `V`
+measured against the weight `tₑ` of one cup is `−d`: `t(first V) = (−d)·tₑ`, whatever `t` is.
+In the corpus convention `α = q, β = β' = 1, d = −(q + q⁻¹)` this is `q + q⁻¹ = [2]`. -/
+theorem per_cup_corpus (q qi tₑ : R) :
+    (q * 1 + 1 * qi) * tₑ = -(-(q + qi)) * tₑ := by ring
+
+/-- **Two-block traces on `TL₃`.** A trace `t = w₃·χ_{3/2} + w₁·χ_{1/2}` has `t 1 = w₃ + 2 w₁`
+and `tₑ = w₁ d` (cups vanish on the spin-3/2 block). Then `C·t 1 = −d²·w₁`. -/
+theorem coeff_two_block (α α' β β' d c' w₁ : R) (hα : α * α' = 1)
+    (hbr : α ^ 2 + α * β * d + β ^ 2 = 0) (hβ' : β' * (α + β * d) = -(β * α'))
+    (hc : (α + β * d) * c' = 1) :
+    (α * β' + β * α') * (w₁ * d) = -(d ^ 2) * w₁ := by
+  rw [firstV_trace_eq α α' β β' d c' (w₁ * d) hα hbr hβ' hc]; ring
+
+/-- At `d² = 4` (q = 1) a two-block trace gives `C·t 1 = 2·t 1` exactly when
+`2·(w₃ + 4 w₁) = 0`: the spin-3/2 weight must be `−4` times the spin-½ weight. -/
+theorem coeff_two_block_classical_eq_two (C w₃ w₁ : R)
+    (hC : C * (w₃ + 2 * w₁) = -4 * w₁) :
+    C * (w₃ + 2 * w₁) = 2 * (w₃ + 2 * w₁) ↔ 2 * (w₃ + 4 * w₁) = 0 := by
+  rw [hC]; constructor <;> intro h <;> linear_combination -h
+
 end QOU.StandardModel.MagneticCupTraceWeight
