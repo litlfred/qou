@@ -3192,9 +3192,6 @@
   "QOU/MassTheory/QWeberInterpolation.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/QuantumSl2LaurentResidue.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/QuantumSl2LinkDiagram.lean": {
    "field-class": 1
   },
