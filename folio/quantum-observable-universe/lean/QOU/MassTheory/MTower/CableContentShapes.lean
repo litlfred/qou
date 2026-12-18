@@ -396,7 +396,7 @@ theorem reach_of_cnt : ∀ m (u w : ℕ → ℤ), IsCont (m + 1) u → IsCont (m
       rw [abs_sub_comm]; exact two_le_abs h1 h2 h3
     let t : ℕ → ℤ := fun l => if l < i then u l else if l < m + 1 then u (l + 1) else c
     have hR : Reach (m + 2) u t := reach_bubble (m := m + 1) (m + 1 - i) i u (by omega) hui hfar t
-      (fun l hl => by simp [t, hl]) (fun l hl1 hl2 => by simp [t, show ¬ l < i by omega, hl2])
+      (fun l hl => by simp [t, hl]) (fun l hl1 hl2 => by simp [t, show ¬ l < i by omega, hl2]; try (intro h; exfalso; omega))
       (by simp [t]; omega)
     have ht : IsCont (m + 2) t := hR.isCont (by omega) hu
     have htm : t (m + 1) = c := by simp [t]; omega

@@ -150,6 +150,7 @@ def circ12M2 : Finset (Finset (Fin 12)) := {{0, 8}, {1, 9}, {2, 10}, {3, 11}, {4
 def circ12 : Finset (Finset (Fin 12)) := circ12M0 ∪ circ12M1 ∪ circ12M2
 
 set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 100000 in
 /-- The bipartite circulant `aᵢ – b_(i+k mod 6)`, `k = 0, 1, 2`, attains the cap at `A = 12`. -/
 theorem nTait_attained_twelve :
     (∀ e ∈ circ12, e.card = 2) ∧ ProperThreeColouring circ12 (colourOf circ12M0 circ12M1) ∧
