@@ -2260,7 +2260,7 @@
   "QOUBlocks:FluidDynamics.HelicityConservation": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.HelicityConservation",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2282,7 +2282,7 @@
   "QOUBlocks:FluidDynamics.KelvinDispersionDerivation": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.KelvinDispersionDerivation",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2370,7 +2370,7 @@
   "QOUBlocks:FluidDynamics.QNavierStokes": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.QNavierStokes",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2381,7 +2381,7 @@
   "QOUBlocks:FluidDynamics.QnsUnitLayers": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.QnsUnitLayers",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/qns-unit-layers.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/qns-unit-layers.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
