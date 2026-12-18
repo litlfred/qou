@@ -25,6 +25,26 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.OneDim.one_lt_anisotropy (QOU/Confinement/TLIsXXZChain.lean:126): '{q : ℝ} (hpos : 0 < q) (hne : q ≠ 1) : 1 < xxzAnisotropy q' with xxzAnisotropy q = (q + q⁻¹)/2; proof via (q-1)^2 > 0 and nlinarith, sorry-free, no axiom. Exactly the italic statement 'Let q ∈ ℝ with q > 0 and q ≠ 1 ... Then Δ(q) > 1'. The contrapositive (eq_one_of_anisotropy_le, :141) and the algebraic identities 2Δ ± h = 2q^{±1} (twoMul_eq, twoInv_eq, over a Field) also match the prose. Narrative proof is explanatory (AM-GM as a perfect square). Note: the .ts title says 'for every real q ≠ 1', which is false for q < 0 (Δ < -1); the statement itself correctly assumes q > 0.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "de2614ee4497",
+          "ts": "e84a6d683257"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:braids-knots-drain-reviewer-2026-12-07 at 2026-12-07T23:53:22.408Z (md hash 28e9993213ae) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "reviewed_at": "2026-12-07T23:53:22.408Z",
+          "md": "28e9993213ae"
+        }
       }
     ]
   }

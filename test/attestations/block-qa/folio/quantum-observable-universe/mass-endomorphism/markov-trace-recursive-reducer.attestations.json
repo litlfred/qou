@@ -218,6 +218,26 @@
         "reviewed_at": "2026-12-09T23:26:57.020Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.BraidKnot.markovTrace_disjointProduct, markovTrace_shift, markovTrace_disjointProduct_split, trWord_isMarkovTrace, markovTrace_unique, and isMarkovTrace_eq_trWord (markov-trace-recursive-reducer.lean, sorry-free over [CommRing R]): structural-recursion Markov trace evaluator and shared-strand + split disjoint-product laws."
+      },
+      {
+        "field_hash": {
+          "md": "98c8707ad41e",
+          "ts": "eb5e6ca61b5e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:session at 2026-12-09T23:26:57.020Z (md hash d61381db2e8f) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:session",
+          "reviewed_at": "2026-12-09T23:26:57.020Z",
+          "md": "d61381db2e8f"
+        }
       }
     ],
     "proof-statement-integrity": [
