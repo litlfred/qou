@@ -22,6 +22,10 @@ statement that it is twice the irreducible `χ₆`.
 
 Each statement is a finite computation checked by `decide`.
 
+The matrices `A`, `B` and their entries stay in the transcription module
+`QOU.BringsSurface.RieraRodriguezHomologyAction`; this file only reads them, so it names no
+`Matrix` type of its own (`matrix-to-end`: entry literals in a thin concrete file).
+
 -- Ref: [riera-rodriguez-1992] Pacific J. Math. 154 (1992) 179–200, pp. 181–182
 -/
 
@@ -44,10 +48,10 @@ theorem alphaBeta_pow_four : (α * β) ^ 4 = 1 := by decide +kernel
 theorem alphaBeta_presentation_rel : (β * α ^ 3 * β * α ^ 2) ^ 2 = 1 := by decide +kernel
 
 /-- Trace of the paper's matrix equals `2ψ` on one word per conjugacy class of `S₅`:
-identity, `B` (transposition), `ABAB` (double transposition), `A³BAB` (3-cycle),
+identity (the empty word `A⁰`), `B` (transposition), `ABAB` (double transposition), `A³BAB` (3-cycle),
 `A²B` (type (3,2)), `AB` (4-cycle), `A` (5-cycle). -/
 theorem trace_eq_two_psi :
-    (1 : Matrix (Fin 8) (Fin 8) ℤ).trace = 2 * psi 1 ∧
+    (A ^ 0).trace = 2 * psi 1 ∧
     B.trace = 2 * psi β ∧
     (A * B * A * B).trace = 2 * psi (α * β * α * β) ∧
     (A ^ 3 * B * A * B).trace = 2 * psi (α ^ 3 * β * α * β) ∧
