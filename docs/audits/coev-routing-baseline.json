@@ -1,11 +1,5 @@
 {
  "boundary": "QOU/Transcendental/",
- "quantities": {
-  "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
-   "braidJonesRT": [
-    "classical-choice"
-   ]
-  }
- },
+ "quantities": {},
  "schema": "coev-routing/v1"
 }
