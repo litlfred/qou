@@ -14,9 +14,9 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:flavoured-quantum-observable-universe",
   title: "Flavoured quantum observable universe",
-  defines: ["flavoured-quantum-observable-universe", "colour-fundamental"],
+  defines: ["flavoured-quantum-observable-universe", "colour-fundamental", "colour-vacuum-ring"],
   uses: ["def:quantum-observable-universe", "prop:schur-weyl-eightfold", "conj:fibre-polynomial-growth"],
-  cites: ["greenberg1964"],
+  cites: ["greenberg1964", "dubois-violette2007-multilinear", "stephenson-zhang1997", "artin-tate-vandenbergh1991"],
   lean: {
     ref: "qou:QOU.FlavouredQuantumObservableUniverse",
   },
@@ -31,6 +31,7 @@ export default definition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Owner taps 19:33Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMDidyw9tdwpeqr7zh3yMvrw, option \"Colour ring Noetherian + Koszul\") and 19:38Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSpFkHXJ95PtnmMnDK7xAyK, option \"Extend 3(b), retire rank clause\"): clause 4 added; rank W = 3 derived (Lean QOU.BraidsAndKnots.ColourVacuumRingGrowth); N34 keeps the volume form, non-self-duality and the braiding datum." },
     { kind: "status", date: "2026-12-07", body: "Owner card tap 22:10:21Z 2026-12-07, verbatim \"All fixes, rely on the N46 link\" on \"Apply the rank-two fixes now that Lean derives rank two from N46?\". Under the classical count Λ³W ≅ 𝟙 is consistent only with n = 3 and Λ²V ≅ 𝟙 only with dim V = 2; the rank of V is carried by named choice N46 (conj:fibre-polynomial-growth), that of W by the datum N34. Record: docs/audits/2026-12-07-qou-ihvf-rank-two-status.md §4, fix R12." },
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: Since the 2026-12-05 owner ruling > $W$ is read; (owner ruling 2026-12-05: keep shared, do not split)" },
     {
