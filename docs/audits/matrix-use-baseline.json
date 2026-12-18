@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 32674,
+  "type": 32588,
   "literal": 1883
  },
  "files": {
@@ -2041,15 +2041,12 @@
   "lean/QOU/Core/KohnoAssemblyGL.lean": {
    "type": 11
   },
-  "lean/QOU/Core/KohnoIntertwiner.lean": {
-   "type": 45
-  },
   "lean/QOU/Core/KohnoTwoPoint.lean": {
    "type": 43,
    "literal": 6
   },
   "lean/QOU/Core/KohnoWeighted.lean": {
-   "type": 43
+   "type": 10
   },
   "lean/QOU/Core/LatticeBasisChange.lean": {
    "type": 9
@@ -3791,9 +3788,6 @@
   "lean/QOU/Transcendental/MassTheory/KohnoAssemblyGL.lean": {
    "type": 5
   },
-  "lean/QOU/Transcendental/MassTheory/KohnoIntertwiner.lean": {
-   "type": 12
-  },
   "lean/QOU/Transcendental/MassTheory/KohnoThm128.lean": {
    "type": 44
   },
@@ -3801,7 +3795,7 @@
    "type": 33
   },
   "lean/QOU/Transcendental/MassTheory/KohnoWeighted.lean": {
-   "type": 14
+   "type": 5
   },
   "lean/QOU/Transcendental/MassTheory/LeptonBundleRegulator/RegulatorNahmClass.lean": {
    "type": 1

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:q-gl-obstruction-calc",
+  proofs: ["prf:q-gl-obstruction-calc-sketch"],
   renamedFrom: ["prop:q-gl-obstruction-calc"],
   lean: { ref: "qou:QOU.InformationTheory.q_gl_obstruction_calc", validation: "not_checked" },
   title: "Obstruction to $q$-flatness",
