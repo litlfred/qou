@@ -15,7 +15,8 @@
   "title": "A complete quartet closes its bonds' cup–caps into loops",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-bond-energy-counts-both-ends",
-    "papers/quantum-observable-universe/blocks/conj-bond-share-is-projector-trace"
+    "papers/quantum-observable-universe/blocks/conj-bond-share-is-projector-trace",
+    "papers/quantum-observable-universe/blocks/prop-quartet-singlet-closure"
   ],
   "tags": [
     "nuclear-binding",

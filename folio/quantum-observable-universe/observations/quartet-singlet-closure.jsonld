@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quartet-singlet-closure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quartet-singlet-closure",
+  "kind": "proposition",
+  "title": "Only a complete quartet has a zero-weight spin–isospin state",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-closes-only-on-zero-weight",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "wigner-quartet"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuartetSingletClosure.closes_iff_complete_quartet",
+  "text": "quartet-singlet-closure.md",
+  "provenance": "authored"
+}

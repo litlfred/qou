@@ -2442,6 +2442,8 @@ import QOU.Nuclear.TwoBodyIsovectorCount
 import QOU.Nuclear.TwoEndedProjectorShare
 import QOU.Nuclear.QuartetK4Share
 import QOU.Nuclear.QuartetLoopHalf
+import QOU.Nuclear.QuartetSingletClosure
+import QOU.Nuclear.QuartetSingletClosure
 import QOU.Nuclear.TwoRowContentSum
 import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
 import QOU.Nuclear.TwoRowRootsAndAugmentation
