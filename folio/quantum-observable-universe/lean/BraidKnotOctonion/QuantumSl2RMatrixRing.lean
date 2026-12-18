@@ -343,31 +343,6 @@ section Cartan
 
 variable (s si : R) (hsi : s * si = 1)
 
-theorem zpowOf_neg_natCast (n : ℕ) : zpowOf s si hsi (-(n : ℤ)) = si ^ n := by
-  rw [zpowOf, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
-  rfl
-
-include hsi in
-/-- The `K` eigenvalue `q^{m−2p}`, `q = s²`, as `s^{2(m−2p)}`. -/
-theorem irrepKpOf_diag_eq {m p : ℕ} (hp : p ≤ m) :
-    (s ^ 2) ^ (m - p) * (si ^ 2) ^ p = zpowOf s si hsi (2 * wt m p) := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hp
-  unfold wt
-  rw [Nat.add_sub_cancel_left,
-    show (2 : ℤ) * (((p + k : ℕ) : ℤ) - 2 * p) = ((2 * k : ℕ) : ℤ) + -((2 * p : ℕ) : ℤ) by
-      push_cast; ring,
-    zpowOf_add, zpowOf_natCast, zpowOf_neg_natCast, ← pow_mul, ← pow_mul]
-
-include hsi in
-/-- The `K⁻¹` eigenvalue as `s^{−2(m−2p)}`. -/
-theorem irrepKmOf_diag_eq {m p : ℕ} (hp : p ≤ m) :
-    (si ^ 2) ^ (m - p) * (s ^ 2) ^ p = zpowOf s si hsi (-(2 * wt m p)) := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hp
-  unfold wt
-  rw [Nat.add_sub_cancel_left,
-    show -((2 : ℤ) * (((p + k : ℕ) : ℤ) - 2 * p)) = ((2 * p : ℕ) : ℤ) + -((2 * k : ℕ) : ℤ) by
-      push_cast; ring,
-    zpowOf_add, zpowOf_natCast, zpowOf_neg_natCast, ← pow_mul, ← pow_mul, mul_comm]
 
 /-- **`Θ (E⊗1) = (E⊗K) Θ`** over a ring. -/
 theorem cartanThetaOf_E_one (m m' : ℕ) :
