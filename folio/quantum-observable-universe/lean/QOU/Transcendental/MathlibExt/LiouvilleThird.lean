@@ -39,7 +39,6 @@ namespace LiouvilleThird
 compact set in finitely many points. -/
 theorem finite_inter_of_locally_isolated {B K : Set ℂ} (hK : IsCompact K)
     (hloc : ∀ x ∈ K, ∀ᶠ z in 𝓝[≠] x, z ∉ B) : (K ∩ B).Finite := by
-  classical
   have hU : ∀ x ∈ K, {z | z ≠ x → z ∉ B} ∈ 𝓝 x := by
     intro x hx
     have := hloc x hx
@@ -234,7 +233,6 @@ theorem divisor_sum_eq_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
       {z | z ∈ fundamentalParallelogram ω₁ ω₂ ∧
         (MeromorphicOn.divisor f Set.univ) z ≠ 0}) :
     ∑ z ∈ S, (MeromorphicOn.divisor f Set.univ) z = 0 := by
-  classical
   set D := MeromorphicOn.divisor f Set.univ with hD
   have hSD : ∀ z ∈ S, z ∈ fundamentalParallelogram ω₁ ω₂ ∧ D z ≠ 0 := by
     intro z hz
@@ -300,12 +298,14 @@ theorem divisor_sum_eq_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
     intro w hw h
     have := (mem_closedAnnulus.mp hw).1; rw [h, norm_zero] at this; linarith
   have hKm : MeromorphicOn g K := fun w hw => (hmg w (hK0 w hw)).1
-  set S' : Finset ℂ :=
-    ((MeromorphicOn.divisor g K).finiteSupport (isCompact_closedAnnulus _ _)).toFinset.filter
-      (fun w => ρ < ‖w‖ ∧ ‖w‖ < ‖p‖ * ρ) with hS'def
+  have hS'fin : {z : ℂ | (ρ < ‖z‖ ∧ ‖z‖ < ‖p‖ * ρ) ∧
+      (MeromorphicOn.divisor g K) z ≠ 0}.Finite :=
+    ((MeromorphicOn.divisor g K).finiteSupport (isCompact_closedAnnulus _ _)).subset
+      fun _ hz => hz.2
+  set S' : Finset ℂ := hS'fin.toFinset with hS'def
   have hS' : (S' : Set ℂ) = {z | (ρ < ‖z‖ ∧ ‖z‖ < ‖p‖ * ρ) ∧
-      (MeromorphicOn.divisor g K) z ≠ 0} := by
-    ext w; simp [hS'def, Function.mem_support, and_comm]
+      (MeromorphicOn.divisor g K) z ≠ 0} :=
+    Set.Finite.coe_toFinset hS'fin
   have h0 := annulus_divisor_sum_eq_zero hp1 hρ0 (fun w hw => (hmg w hw).1) hinv S' hbd hS'
   -- the divisor of `g` on the open annulus is the divisor of `f` at the reduced point
   have hDg : ∀ w, ρ < ‖w‖ → ‖w‖ < ‖p‖ * ρ →

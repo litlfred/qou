@@ -54,10 +54,11 @@
 
 import Mathlib.LinearAlgebra.Alternating.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 namespace QOU.Archimedean.HopfLinkComplexVolume
 
@@ -65,8 +66,8 @@ namespace QOU.Archimedean.HopfLinkComplexVolume
 
 section Forms
 
-variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
-  [AddCommGroup W] [Module K W] [FiniteDimensional K W]
+variable {K V W : Type*} [CommRing K] [IsDomain K] [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W] [Module.Finite K W]
 
 /-- **An alternating 3-form on a 2-dimensional space is zero.**  Three vectors in a
     space of dimension `2` are linearly dependent, and an alternating map vanishes on a
@@ -100,63 +101,96 @@ end Forms
 
 section Centraliser
 
-variable {K : Type*} [Field K]
+/-- Two-by-two endomorphism coordinate carrier over `K`, avoiding `Matrix`. -/
+@[ext]
+structure Mat2 (K : Type*) where
+  a00 : K
+  a01 : K
+  a10 : K
+  a11 : K
 
-open Matrix
+namespace Mat2
+
+section Ops
+
+variable {K : Type*} [CommRing K]
+
+instance : Mul (Mat2 K) where
+  mul A B :=
+    ⟨A.a00 * B.a00 + A.a01 * B.a10,
+     A.a00 * B.a01 + A.a01 * B.a11,
+     A.a10 * B.a00 + A.a11 * B.a10,
+     A.a10 * B.a01 + A.a11 * B.a11⟩
+
+@[simp] lemma mul_a00 (A B : Mat2 K) : (A * B).a00 = A.a00 * B.a00 + A.a01 * B.a10 := rfl
+@[simp] lemma mul_a01 (A B : Mat2 K) : (A * B).a01 = A.a00 * B.a01 + A.a01 * B.a11 := rfl
+@[simp] lemma mul_a10 (A B : Mat2 K) : (A * B).a10 = A.a10 * B.a00 + A.a11 * B.a10 := rfl
+@[simp] lemma mul_a11 (A B : Mat2 K) : (A * B).a11 = A.a10 * B.a01 + A.a11 * B.a11 := rfl
+
+instance : SMul K (Mat2 K) where
+  smul c B := ⟨c * B.a00, c * B.a01, c * B.a10, c * B.a11⟩
+
+/-- Determinant `a₀₀ a₁₁ - a₀₁ a₁₀` of a `2 × 2` element. -/
+def det (B : Mat2 K) : K := B.a00 * B.a11 - B.a01 * B.a10
+
+end Ops
+
+end Mat2
+
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The unipotent `U_b = [[1, b], [0, 1]]`. -/
-def unipotent (b : K) : Matrix (Fin 2) (Fin 2) K := !![1, b; 0, 1]
+def unipotent (b : K) : Mat2 K := ⟨1, b, 0, 1⟩
 
 /-- **What commutes with a nontrivial unipotent.**  For `b ≠ 0`, `B` commutes with `U_b`
     exactly when `B` is upper triangular with equal diagonal entries. -/
-theorem commute_unipotent_iff {b : K} (hb : b ≠ 0) (B : Matrix (Fin 2) (Fin 2) K) :
-    B * unipotent b = unipotent b * B ↔ B 1 0 = 0 ∧ B 0 0 = B 1 1 := by
+theorem commute_unipotent_iff {b : K} (hb : b ≠ 0) (B : Mat2 K) :
+    B * unipotent b = unipotent b * B ↔ B.a10 = 0 ∧ B.a00 = B.a11 := by
   constructor
   · intro h
-    have h00 := congrFun (congrFun h 0) 0
-    have h01 := congrFun (congrFun h 0) 1
-    simp [unipotent, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
-    -- after `simp`: h00 : b = 0 ∨ B 1 0 = 0 ;  h01 : B 0 0 * b + B 0 1 = B 0 1 + b * B 1 1
-    have h10 : B 1 0 = 0 := h00.resolve_left hb
+    have h00 : B.a00 * 1 + B.a01 * 0 = 1 * B.a00 + b * B.a10 := congrArg Mat2.a00 h
+    have h01 : B.a00 * b + B.a01 * 1 = 1 * B.a01 + b * B.a11 := congrArg Mat2.a01 h
+    have h10_mul : b * B.a10 = 0 := by linear_combination -h00
+    have h10 : B.a10 = 0 := (mul_eq_zero.mp h10_mul).resolve_left hb
     refine ⟨h10, ?_⟩
-    have : b * (B 0 0 - B 1 1) = 0 := by linear_combination h01
-    rcases mul_eq_zero.1 this with h | h
-    · exact absurd h hb
-    · exact sub_eq_zero.1 h
+    have hdiag : b * (B.a00 - B.a11) = 0 := by linear_combination h01
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hdiag).resolve_left hb)
   · rintro ⟨h10, hd⟩
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [unipotent, Matrix.mul_apply, Fin.sum_univ_two, h10, hd, mul_comm]
-    all_goals ring
+    (ext <;> simp [unipotent, h10, hd, mul_comm]); ring
 
-/-- **A determinant-one matrix commuting with a nontrivial unipotent is `±` a unipotent.**
+/-- **A determinant-one element commuting with a nontrivial unipotent is `±` a unipotent.**
     So a representation of `ℤ²` into `SL₂` that sends one element to a nontrivial
     parabolic sends everything into `±P`. -/
-theorem eq_pm_unipotent_of_commute {b : K} (hb : b ≠ 0) (B : Matrix (Fin 2) (Fin 2) K)
+theorem eq_pm_unipotent_of_commute {b : K} (hb : b ≠ 0) (B : Mat2 K)
     (hdet : B.det = 1) (hc : B * unipotent b = unipotent b * B) :
-    (B 0 0 = 1 ∨ B 0 0 = -1) ∧ B = B 0 0 • unipotent (B 0 0 * B 0 1) := by
+    (B.a00 = 1 ∨ B.a00 = -1) ∧ B = B.a00 • unipotent (B.a00 * B.a01) := by
   obtain ⟨h10, hd⟩ := (commute_unipotent_iff hb B).1 hc
-  have hsq : B 0 0 * B 0 0 = 1 := by
-    rw [Matrix.det_fin_two, h10, ← hd] at hdet
-    simpa using hdet
-  have hpm : B 0 0 = 1 ∨ B 0 0 = -1 := by
-    have : (B 0 0 - 1) * (B 0 0 + 1) = 0 := by linear_combination hsq
-    rcases mul_eq_zero.1 this with h | h
+  have hsq : B.a00 * B.a00 = 1 := by
+    dsimp [Mat2.det] at hdet
+    rw [h10, ← hd] at hdet
+    linear_combination hdet
+  have hpm : B.a00 = 1 ∨ B.a00 = -1 := by
+    have hfac : (B.a00 - 1) * (B.a00 + 1) = 0 := by linear_combination hsq
+    rcases mul_eq_zero.1 hfac with h | h
     · exact Or.inl (sub_eq_zero.1 h)
     · exact Or.inr (eq_neg_of_add_eq_zero_left h)
   refine ⟨hpm, ?_⟩
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotent, h10, ← hd]
-  all_goals first
-    | exact hsq.symm
-    | (rw [← mul_assoc, hsq, one_mul])
+  ext
+  · dsimp [unipotent, HSMul.hSMul, SMul.smul]; ring
+  · dsimp [unipotent, HSMul.hSMul, SMul.smul]
+    calc B.a01 = 1 * B.a01 := (one_mul _).symm
+      _ = (B.a00 * B.a00) * B.a01 := by rw [hsq]
+      _ = B.a00 * (B.a00 * B.a01) := by ring
+  · dsimp [unipotent, HSMul.hSMul, SMul.smul]; rw [h10]; ring
+  · dsimp [unipotent, HSMul.hSMul, SMul.smul]; rw [← hd]; ring
 
 /-- Non-vacuity check: `U_1` has determinant one and commutes with itself, so the
     hypotheses of `eq_pm_unipotent_of_commute` are met by a genuine parabolic. -/
 example : (unipotent (1 : K)).det = 1 ∧
     unipotent (1 : K) * unipotent 1 = unipotent 1 * unipotent 1 := by
   refine ⟨?_, rfl⟩
-  simp [unipotent, Matrix.det_fin_two]
+  dsimp [unipotent, Mat2.det]
+  ring
 
 end Centraliser
 

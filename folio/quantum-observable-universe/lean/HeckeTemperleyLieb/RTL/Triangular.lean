@@ -29,29 +29,23 @@ open Finset
 theorem linearIndependent_of_triangular {ι P 𝕜 : Type*} [Fintype ι] [CommRing 𝕜] [NoZeroDivisors 𝕜]
     (v : ι → P → 𝕜) (p : ι → P) (κ : ι → ℕ) (hdiag : ∀ d, v d (p d) ≠ 0)
     (htri : ∀ d d', v d' (p d) ≠ 0 → d' = d ∨ κ d' < κ d) : LinearIndependent 𝕜 v := by
-  classical
   rw [Fintype.linearIndependent_iff]
-  intro g hg
-  by_contra hne
-  push_neg at hne
-  -- a support element of minimal key
-  have hS : (univ.filter fun d => g d ≠ 0).Nonempty := by
-    obtain ⟨d, hd⟩ := hne; exact ⟨d, by simpa using hd⟩
-  obtain ⟨d, hdS, hmin⟩ := (univ.filter fun d => g d ≠ 0).exists_min_image κ hS
-  have hgd : g d ≠ 0 := by simpa using hdS
+  intro g hg d₀
+  suffices H : ∀ k : ℕ, ∀ d : ι, κ d = k → g d = 0 from H (κ d₀) d₀ rfl
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro d hk
   have hval := congrFun hg (p d)
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hval
   rw [Finset.sum_eq_single d] at hval
-  · exact mul_ne_zero hgd (hdiag d) hval
+  · exact (mul_eq_zero.mp hval).resolve_right (hdiag d)
   · intro d' _ hd'
-    by_cases hg' : g d' = 0
-    · simp [hg']
-    · by_cases hv : v d' (p d) = 0
-      · simp [hv]
-      · rcases htri d d' hv with h | h
-        · exact absurd h hd'
-        · have := hmin d' (by simpa using hg')
-          omega
+    rcases eq_or_ne (v d' (p d)) 0 with hv | hv
+    · rw [hv, mul_zero]
+    · rcases htri d d' hv with h | h
+      · exact absurd h hd'
+      · rw [ih (κ d') (hk ▸ h) d' rfl, zero_mul]
   · intro h; exact absurd (mem_univ d) h
 
 /-! ## (B) cups and zeros -/
@@ -111,7 +105,6 @@ left-end set is exactly Z. -/
 theorem left_eq_of_sum_eq (Z : Finset (Fin n)) (C : Finset (Fin n × Fin n)) (hd : Disjoint C)
     (h : OneZero Z C) (hlt : ∀ c ∈ C, c.1 < c.2) (hcard : C.card = Z.card)
     (hsum : ∑ c ∈ C, (c.1 : ℕ) = ∑ z ∈ Z, (z : ℕ)) : C.image Prod.fst = Z := by
-  classical
   have himg : C.image (zeroEnd Z) = Z := by
     refine Finset.eq_of_subset_of_card_le ?_ ?_
     · intro z hz

@@ -14,8 +14,8 @@ export default lemma({
   title:
     "Trace of the central element $C_2 = \\sum_i L_i^2$ on $S^\\mu$ and on the regular representation",
   lean: {
-    ref: "qou:QOU.BraidKnot.PieceA.trace_centralC2_specht_module",
-    validation: "not_checked",
+    ref: "qou:QOU.EightfoldWay.jucys_specht_and_regular_centralC2_trace",
+    validation: "leanok",
   },
   uses: ["prop:jucys-murphy-central-elements-qou"],
   cites: ["macdonald1995", "jucys1974", "murphy1992", "sagan2001", "serre1977"],
@@ -34,6 +34,11 @@ export default lemma({
     "cell-content",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-16",
+      body: "Lean (`qou-9k9a`, `qou-pcit`): `QOU.EightfoldWay.jucys_specht_and_regular_centralC2_trace` (paired with `QOU.EightfoldWay.young_seminormal_jm_step_commRing`) formalises Jucys's Specht and regular-representation $C_2 = \\sum_i L_i^2$ trace identities at Stage T2 over any `[CommRing R]` (`0` `[Field]`, `0` `[CharZero]`): (i) division-free Young seminormal $2 \\times 2$ and $1 \\times 1$ inductive Jucys–Murphy step $L_{k+1} = s_k L_k s_k + s_k$ swapping axial contents $(a, b)$ and shifting $1 \\times 1$ row/column blocks by $a \\pm 1$; (ii) per-tableau content-square constancy $\\sum_{i=1}^n c(T(i))^2 = \\sum_{\\square \\in \\mu} c(\\square)^2$ across every standard bijection `Fin n ≃ μ.cells`; (iii) Specht trace $\\mathrm{Tr}_{S^\\mu}(C_2) = \\dim(S^\\mu) \\cdot \\sum_{\\square \\in \\mu} c(\\square)^2$ and Artin–Wedderburn block trace $\\sum_{\\mu \\vdash n} (\\sum_{\\square \\in \\mu} c(\\square)^2) \\dim(S^\\mu)^2$; and (iv) explicit left-regular permutation trace on $R[S_n]$ (`Equiv.Perm (Fin n)`) evaluating to $n! \\binom{n}{2}$. Axioms: propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "status",
       date: "2026-12-09",

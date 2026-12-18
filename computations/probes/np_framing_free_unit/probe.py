@@ -12,6 +12,7 @@ COMP = next(p for p in HERE.parents if p.name == "computations")
 sys.path.insert(0, str(COMP))
 import derived_masses as dm  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 q = sp.symbols("q", positive=True)
@@ -84,4 +85,4 @@ for name, c in (("current", cell_now), ("geometric_[4]", cell_geo), ("arithmetic
 out["F4_geo_over_ari"] = mp.nstr(f((q**3 + q**-3) / 2), 8)
 for k, v in out.items():
     print(k, v)
-(HERE / "result.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

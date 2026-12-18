@@ -32,6 +32,7 @@ export default proposition({
     "temperley-lieb",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): cited from \\cite{temperley-lieb1971} with its Lean statement pending | This identification is taken from those sources; its Lean statement is pending;" },
     {
       kind: "status",
       date: "2026-12-01",

@@ -29,49 +29,23 @@ argument proves and the Siegel call is stated in the form Mathlib consumes, with
 between — rather than one theorem that silently does both and can be wrong in either half.
 -/
 import MathlibExt.RothAuxiliaryConstruction
+import MathlibExt.RothHouseBound
 import Mathlib.NumberTheory.SiegelsLemma
 import Mathlib.NumberTheory.NumberField.Basic
+
+/-! Archimedean step: T3 exists_auxiliary_polynomial_int -/
 
 open NumberField Finset
 
 /- Siegel's lemma states its bound against the sup norm on matrices, the same local instance
 `Mathlib/NumberTheory/SiegelsLemma.lean` sets. -/
-attribute [local instance] Matrix.seminormedAddCommGroup
+scoped[RothSiegelNorm] attribute [instance] Matrix.seminormedAddCommGroup
+open scoped RothSiegelNorm
 
 namespace MvPolynomial
 
-section IntegralBasis
-
-variable {K : Type*} [Field K] [NumberField K]
-
-/-- **One `𝓞 K`-linear condition is `deg α` integer ones.**  The element of `𝓞 K` vanishes exactly
-when every coordinate in an integral basis does, and the coordinates of a `ℤ`-combination are the
-`ℤ`-combinations of the coordinates.  This is the step that puts `finrank ℚ K` into the count. -/
-theorem sum_smul_eq_zero_iff_repr {ι : Type*} (s : Finset ι) (c : ι → ℤ) (v : ι → 𝓞 K) :
-    (∑ n ∈ s, (c n : 𝓞 K) * v n = 0)
-      ↔ ∀ l, ∑ n ∈ s, c n * (RingOfIntegers.basis K).repr (v n) l = 0 := by
-  classical
-  have hrepr : ∀ l, (RingOfIntegers.basis K).repr (∑ n ∈ s, (c n : 𝓞 K) * v n) l
-      = ∑ n ∈ s, c n * (RingOfIntegers.basis K).repr (v n) l := by
-    intro l
-    rw [map_sum, Finsupp.finset_sum_apply]
-    refine Finset.sum_congr rfl (fun n _ => ?_)
-    rw [← zsmul_eq_mul, map_zsmul, Finsupp.smul_apply, smul_eq_mul]
-  constructor
-  · intro h l
-    rw [← hrepr l, h, map_zero, Finsupp.coe_zero, Pi.zero_apply]
-  · intro h
-    have hz : (RingOfIntegers.basis K).repr (∑ n ∈ s, (c n : 𝓞 K) * v n) = 0 := by
-      ext l
-      rw [hrepr l, h l, Finsupp.coe_zero, Pi.zero_apply]
-    exact (map_eq_zero_iff _ (RingOfIntegers.basis K).repr.injective).mp hz
-
-/-- The number of integral-basis coordinates is `deg α`. -/
-theorem card_chooseBasisIndex_eq_finrank :
-    Fintype.card (Module.Free.ChooseBasisIndex ℤ (𝓞 K)) = Module.finrank ℚ K := by
-  rw [← RingOfIntegers.rank K, Module.finrank_eq_card_chooseBasisIndex]
-
-end IntegralBasis
+/- `sum_smul_eq_zero_iff_repr`, `card_chooseBasisIndex_eq_finrank`, and
+`card_prod_lt_card_idxBoxF` are proved in `MathlibExt.RothHouseBound` (same namespace). -/
 
 section Siegel
 
@@ -177,18 +151,6 @@ theorem exists_auxiliary_polynomial_int (r : Fin m → ℕ) (α : Fin m → 𝓞
                 × Module.Free.ChooseBasisIndex ℤ (𝓞 K)) : ℝ))) :=
         Real.rpow_nonneg (by positivity) _
       simpa using hb
-
-/-- **The counting condition, discharged.**  `deg α · #conditions < #unknowns` from the variance
-argument, in the shape Siegel over `ℤ` consumes.  This is where `m > deg α/(4ε²)` lives — and it is
-the whole difference between this route and the `house` route, where the degree cancelled. -/
-theorem card_prod_lt_card_idxBoxF (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0) {ε : ℚ} (hε : 0 < ε)
-    (hm : ((Module.finrank ℚ K : ℕ) : ℚ) < 4 * ε ^ 2 * (m : ℚ)) :
-    Fintype.card ({i // i ∈ (idxBoxF r).filter
-          (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))}
-        × Module.Free.ChooseBasisIndex ℤ (𝓞 K))
-      < Fintype.card {n // n ∈ idxBoxF r} := by
-  rw [Fintype.card_prod, card_chooseBasisIndex_eq_finrank, mul_comm]
-  exact nsmul_fintypeCard_idxWeight_lt r hr (Module.finrank ℚ K) hε hm
 
 end Siegel
 

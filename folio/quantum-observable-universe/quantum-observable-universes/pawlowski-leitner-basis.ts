@@ -19,4 +19,8 @@ export default proposition({
   cites: [
     "leitnerpawloski2004",
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/pawlowski-leitner-basis-0.svg", blockIndex: 0, hash: "c00108891ca8" },
+  ],
+
 });

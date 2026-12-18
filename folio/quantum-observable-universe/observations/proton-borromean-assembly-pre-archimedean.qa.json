@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0147cd4de76d",
+          "ts": "817fba533206",
+          "lean": "401a8ba29ee1",
+          "lean_statement": "b3933f0bd2fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-proton-bloch",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:24:45.708Z",
+        "reviewed_sha": "cee39120e1521f784a5ed4de504aa33fa0cdc71c",
+        "evidence": "Independent review against QOU/MassTheory/ProtonBlochRelation.lean (deps MuonBlochRelation, MuonLeptonRelation, PreArchimedeanBloch; sorry-free). Setup matches class ProtonBlochRelation (hbar_unit, phi6, relation via algebraMap K E with letterClass = 2 fig8Class = 4[zeta]); 4[zeta] in B(F) is letterClass_mem_blochGroup. Item 1 matches toProtonIdentity (additive reg, K-linear, reg 1 = 1). Item 2: if-direction of_protonIdentity, converse toProtonIdentity at reg = id. Item 3 matches protonBlochRelation_of_muon and ProtonBlochRelation.eq_two_pin against MuonBlochRelation.relation. Item 4 matches protonBlochRelation_of_isUnit. M_V gluing is cited context, also proved in MappingTorusLetterVolume.gluing_holds; D(4[zeta]) = 2Vol(4_1) cited (neumann-zagier1985). No measured values; F_Bor and 12 labelled parameter and fitted input.",
+        "notes": "Independent review at HEAD cee39120e152; wording nit (item 3 reduces to the muon hypothesis plus the linear relation) applied before recording"
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T13:24:45.708Z"
+}

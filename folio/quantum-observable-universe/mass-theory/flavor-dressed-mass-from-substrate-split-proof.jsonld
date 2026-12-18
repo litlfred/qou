@@ -15,7 +15,7 @@
   "title": "Proof of the aether-pure dressed-quark mass splitting",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-flavor-dressed-mass-from-aether-split",
-    "papers/quantum-observable-universe/blocks/conj-flavor-split-aether-mass",
+    "papers/quantum-observable-universe/blocks/ident-flavor-split-aether-mass",
     "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula",
     "papers/quantum-observable-universe/blocks/prop-terminal-resolution",
     "papers/quantum-observable-universe/blocks/def-flavor-dressing-functor"

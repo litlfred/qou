@@ -1,0 +1,135 @@
+{
+ "T1_beta_coefficients": {
+  "(0, 1, 2)": {
+   "0": 1,
+   "4": -1
+  },
+  "(0, 2, 1)": {
+   "3": 1
+  },
+  "(1, 0, 2)": {
+   "3": -1,
+   "5": -1
+  },
+  "(1, 2, 0)": {
+   "2": 1,
+   "4": 1
+  },
+  "(2, 0, 1)": {
+   "2": -1
+  }
+ },
+ "T1_symbol_deg2": {
+  "(1, 2, 0)": 1,
+  "(2, 0, 1)": -1
+ },
+ "T1_valuation": 2,
+ "T2_trace": {
+  "(0, 0)": 1,
+  "(4, 0)": -1,
+  "(4, 2)": 1,
+  "(5, 1)": -1
+ },
+ "T3_T4_census": {
+  "0": {
+   "all mu=3 b0cross=3 2g=0": 1,
+   "pure b0cross=3 b0link=3 2g=0": 1
+  },
+  "1": {
+   "all mu=2 b0cross=2 2g=0": 4
+  },
+  "2": {
+   "all mu=1 b0cross=1 2g=0": 8,
+   "all mu=3 b0cross=2 2g=0": 4,
+   "pure b0cross=2 b0link=2 2g=0": 4
+  },
+  "3": {
+   "all mu=2 b0cross=1 2g=0": 32,
+   "all mu=2 b0cross=2 2g=2": 4
+  },
+  "4": {
+   "all mu=1 b0cross=1 2g=2": 80,
+   "all mu=3 b0cross=1 2g=0": 24,
+   "all mu=3 b0cross=2 2g=2": 4,
+   "pure b0cross=1 b0link=1 2g=0": 16,
+   "pure b0cross=1 b0link=2 2g=0": 8,
+   "pure b0cross=2 b0link=2 2g=2": 4
+  },
+  "5": {
+   "all mu=2 b0cross=1 2g=2": 320,
+   "all mu=2 b0cross=2 2g=4": 4
+  },
+  "6": {
+   "all mu=1 b0cross=1 2g=4": 632,
+   "all mu=3 b0cross=1 2g=2": 336,
+   "all mu=3 b0cross=2 2g=4": 4,
+   "pure b0cross=1 b0link=1 2g=2": 240,
+   "pure b0cross=1 b0link=2 2g=2": 80,
+   "pure b0cross=1 b0link=3 2g=2": 16,
+   "pure b0cross=2 b0link=2 2g=4": 4
+  }
+ },
+ "T4_first_length_with_canonical_genus_ge_1": {
+  "all": 3,
+  "pure": 4,
+  "pure-connected": 6
+ },
+ "T5_all_strand_deletions_trivial": true,
+ "T5_four_strand_brunnian_length": 20,
+ "T5_symbol_deg3": {
+  "(1, 2, 3, 0)": 1,
+  "(1, 3, 0, 2)": -1,
+  "(2, 0, 3, 1)": -1,
+  "(3, 0, 1, 2)": 1
+ },
+ "T5_symbol_deg3_support_size": 4,
+ "T5_valuation": 3,
+ "T6_ppm_vs_CODATA2022_mp_over_me_at_Vol_bracket_ends": {
+  "lower": {
+   "-2 F_Bor(q)": "1667.2224",
+   "-2 c_sign(q)": "1660.2131",
+   "-2*14 (proper sublinks at four components, for scale)": "-8714.1163",
+   "-2*5 (unsigned Moebius weights 3+2)": "1088.9901",
+   "Moebius cumulant coefficient -2*1": "5445.9263",
+   "constant -12 (= -2 F_Bor(1))": "-0.2439"
+  },
+  "upper": {
+   "-2 F_Bor(q)": "1667.2224",
+   "-2 c_sign(q)": "1660.2131",
+   "-2*14 (proper sublinks at four components, for scale)": "-8714.1163",
+   "-2*5 (unsigned Moebius weights 3+2)": "1088.9901",
+   "Moebius cumulant coefficient -2*1": "5445.9263",
+   "constant -12 (= -2 F_Bor(1))": "-0.2439"
+  }
+ },
+ "T7_degree1_symbol_is_linking_numbers_L_le_8": true,
+ "T8_zero_linking_pure_words": {
+  "L=10 m=-1": 150,
+  "L=10 m=-2": 10,
+  "L=10 m=1": 150,
+  "L=10 m=2": 10,
+  "L=10 trivial": 256,
+  "L=6 m=-1": 2,
+  "L=6 m=1": 2,
+  "L=6 trivial": 12,
+  "L=8 m=-1": 28,
+  "L=8 m=1": 28,
+  "L=8 trivial": 56
+ },
+ "T9_TL5_diagrams": 42,
+ "T9_joint_counts_(wall,through)": {
+  "(0, 1)": 4,
+  "(0, 3)": 5,
+  "(0, 5)": 1,
+  "(2, 1)": 16,
+  "(2, 3)": 11,
+  "(4, 1)": 5
+ },
+ "T9_level0_closed_under_product": true,
+ "T9_subadditive_under_product": true,
+ "T9_wall_crossing_level_counts": {
+  "0": 10,
+  "2": 27,
+  "4": 5
+ }
+}

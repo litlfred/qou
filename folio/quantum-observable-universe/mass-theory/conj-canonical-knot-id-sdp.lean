@@ -46,7 +46,7 @@ verified by Lean modulo this single conjectural input.
 - [leitner2026] conj:canonical-knot-id-sdp
 - [leitner2026] prop:confinement-sdp
 - [leitner2026] conj:joint-tower-sdp-confinement
-- [leitner2026] conj:atom-knot-mass-derivation
+- [leitner2026] conj:atom-word-mass-derivation
 -/
 
 namespace QOU.BraidKnot

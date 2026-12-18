@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-confinement-lp-quadratic",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:confinement-lp-quadratic",
+  "kind": "remark",
+  "title": "Quadratic extension of the confinement program",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-lp",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-confinement-lp",
+  "tags": [
+    "quadratic-programming",
+    "confinement",
+    "gram-matrix"
+  ],
+  "text": "confinement-lp-quadratic.md",
+  "provenance": "authored"
+}

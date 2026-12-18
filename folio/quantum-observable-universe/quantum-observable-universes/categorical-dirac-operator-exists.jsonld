@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Existence of the categorical Dirac operator",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/def-odd-dirac-operator",
     "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian"

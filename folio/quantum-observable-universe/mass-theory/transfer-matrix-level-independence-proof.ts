@@ -9,6 +9,7 @@ export default proof({
     "thm:markov-trace-ring-level",
     "thm:markov-trace-product",
     "prop:markov-theorem",
+    "prop:writhe-normalised-markov-invariance",
   ],
   cites: ["birman1974"],
 });

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:57:21.997737+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-16T02:09:02.470139+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "canonical_factor_reaches_closure",
@@ -14,26 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "qbeta-residue-followup-residual-2x",
   "scriptFile": "qbeta_residue_followup_residual_2x.py",
-  "scriptHash": "b150d207eb79",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "b6d33afdfa20",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -43,9 +44,9 @@
   },
   "description": "Direction 2 of the residue-A follow-up: characterise the recurring '2×1.03' residual. Prefactor A/ℏ_q^15 ≈ 2.0717328; R2 = A/(2·ℏ_q^15) ≈ 1.0358664 (literal doubling), R2q = A/([2]_q·ℏ_q^15) ≈ 1.0302531 (quantum doubling). TIERED-matched against a FIXED canonical basket of small q_0-factors (no free parameters — diagnostic characterisation, not a fit). 8 NEAR-1PCT-or-better. TIERED; cross-anchor; ℏ_q=(q-1)/q; diagnostic-only.",
   "data": {
-    "prefactor_target_proton": "2.07173277736137383025273591548",
-    "R2_literal": "1.03586638868068691512636795774",
-    "R2q_quantum": "1.03025312320162463888748019446",
+    "prefactor_target_proton": "2.07173277736137383025273591528",
+    "R2_literal": "1.03586638868068691512636795764",
+    "R2q_quantum": "1.03025312320162463888748019436",
     "q2_proton": "2.01089686670712229975249197809",
     "R2_canonical_matches": [
       {
@@ -168,13 +169,13 @@
       "R2:q^(1/3)": {
         "proton_relerr_pct": "0.045782",
         "proton_tier": "NEAR-0.1PCT",
-        "muon_relerr_pct": "0.045625",
+        "muon_relerr_pct": "0.045623",
         "muon_tier": "NEAR-0.1PCT"
       },
       "R2:1+h^2*b": {
         "proton_relerr_pct": "0.19814",
         "proton_tier": "NEAR-1PCT",
-        "muon_relerr_pct": "0.19829",
+        "muon_relerr_pct": "0.1983",
         "muon_tier": "NEAR-1PCT"
       },
       "R2:1+h^2": {

@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
-    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem",
+    "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance"
   ],
   "cites": [
     "references/birman1974"

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "le2000-integrality-splitting",
+  "type": "article",
+  "title": "Quantum invariants of 3-manifolds: integrality, splitting, and perturbative expansion",
+  "author": [
+    {
+      "family": "Le",
+      "given": "Thang T. Q."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0004099",
+  "note": "ACCESS: light ingest. arXiv:math/0004099v1 [math.QA], 15 Apr 2000, identified from the first page; journal venue (Topology Appl. 127, 2003) recalled, not verified here. Distinct from le2000 (Duke). Integrality and splitting of quantum 3-manifold invariants for simple Lie algebras. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 873ba3173 (uploads/math-0004099v1.pdf), not committed here."
+}

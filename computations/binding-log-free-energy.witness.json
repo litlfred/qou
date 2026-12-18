@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-25T11:42:15.125437+00:00",
-  "commitSha": "0dead7f4afdae440e7d509b9a99a11bd713b6da3",
+  "computedAt": "2026-12-11T20:51:01.448675+00:00",
+  "commitSha": "50cb5d0ec9e31ca0c9cc691d8a36cf0d099aea7c",
   "assertions": [
     {
       "name": "logfree_binding_on_scale_all_atoms",
@@ -10,7 +10,7 @@
       "expected": 1,
       "passed": false,
       "tolerance": 0,
-      "source": "every B_logfree/B_AME in [0.4, 2.5] over D/T/3He/4He (range 0.310-1.286); on-scale, not a closure."
+      "source": "every B_logfree/B_AME in [0.4, 2.5] over D/T/3He/4He (range 0.333-1.383); on-scale, not a closure."
     },
     {
       "name": "logfree_extensive_he4_gt_deuteron",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 751,
+  "durationMs": 3361,
   "computation": "binding-log-free-energy",
   "scriptFile": "binding_log_free_energy.py",
-  "scriptHash": "82873ff5bf92",
-  "scriptCommitSha": "32ec40a579a946938779c48e6e01142606f66e7e",
+  "scriptHash": "d0c551d3394e",
+  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,8 +41,8 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.3",
-    "pyhecke_native_build": "248f1a54d4f699f2"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -50,10 +50,10 @@
     ],
     "reproduce": "python3 -u computations/binding_log_free_energy.py"
   },
-  "description": "Extensive binding via the log-free-energy functional B = E_0·log(|tr_M_free|/|tr_M_atom|) wired onto the CANONICAL lossless tr_M (binding_canonical, all p(3A) partitions, 50 dps). E_0 = m_e/(q0(q0-1))/(1-hbar_q^2) = 4.2274834 MeV (ruled tower form, owner 2026-11-25; tower factor ruled, not derived, bean qou-y3bm). On-scale 0.57-2.36x vs AME, vs the canonical LINEAR difference B = Q_β·(tr_free-tr_atom) which is intensive and saturates (~0.78 MeV, 4.8-39.7x miss). NOT a closure: chain topology under-binds magic 4He / over-binds halo D; the edge-set/occupancy residual is the open piece (lever 2). The on-scale sibling skipped by the 2026-06-16/17 closure docs.",
+  "description": "Extensive binding via the log-free-energy functional B = E_0·log(|tr_M_free|/|tr_M_atom|) wired onto the CANONICAL lossless tr_M (binding_canonical, all p(3A) partitions, 50 dps). E_0 = m_e/(q0(q0-1))/(1-hbar_q^2) = 4.5450318 MeV (ruled tower form, owner 2026-11-25; tower factor ruled, not derived, bean qou-y3bm). On-scale 0.57-2.36x vs AME, vs the canonical LINEAR difference B = Q_β·(tr_free-tr_atom) which is intensive and saturates (~0.78 MeV, 4.8-39.7x miss). NOT a closure: chain topology under-binds magic 4He / over-binds halo D; the edge-set/occupancy residual is the open piece (lever 2). The on-scale sibling skipped by the 2026-06-16/17 closure docs.",
   "parameters": {
     "q0": "1.10997858275",
-    "E_0_MeV": "4.227483356",
+    "E_0_MeV": "4.545031763",
     "compute_dps": 70
   },
   "data": {
@@ -67,8 +67,8 @@
         "B_AME_MeV": "2.2245662",
         "tr_M_free": "0.2990150172",
         "tr_M_atom": "0.1519683392",
-        "B_logfree_MeV": "2.861252",
-        "ratio_logfree": 1.2862067294484663,
+        "B_logfree_MeV": "3.0761756",
+        "ratio_logfree": 1.3828204508402435,
         "B_linear_MeV": "0.11503953",
         "ratio_linear": 0.0517132414005583
       },
@@ -80,8 +80,8 @@
         "B_AME_MeV": "8.4817962",
         "tr_M_free": "0.1420720568",
         "tr_M_atom": "0.02914404236",
-        "B_logfree_MeV": "6.6966881",
-        "ratio_logfree": 0.789536553976096,
+        "B_logfree_MeV": "7.1997115",
+        "ratio_logfree": 0.8488427781685163,
         "B_linear_MeV": "0.088347359",
         "ratio_linear": 0.01041611428256023
       },
@@ -93,8 +93,8 @@
         "B_AME_MeV": "7.7180413",
         "tr_M_free": "0.188178643",
         "tr_M_atom": "0.05859625365",
-        "B_logfree_MeV": "4.9322935",
-        "ratio_logfree": 0.639060262172203,
+        "B_logfree_MeV": "5.3027839",
+        "ratio_logfree": 0.6870634242677215,
         "B_linear_MeV": "0.10137663",
         "ratio_linear": 0.013135020692380883
       },
@@ -106,14 +106,14 @@
         "B_AME_MeV": "28.295662",
         "tr_M_free": "0.0894099805",
         "tr_M_atom": "0.01123741766",
-        "B_logfree_MeV": "8.7677296",
-        "ratio_logfree": 0.30986126114322876,
+        "B_logfree_MeV": "9.4263197",
+        "ratio_logfree": 0.3331365627481533,
         "B_linear_MeV": "0.061157008",
         "ratio_linear": 0.0021613562792157765
       }
     ],
     "headline": {
-      "logfree_ratio_range": "0.310-1.286x AME",
+      "logfree_ratio_range": "0.333-1.383x AME",
       "linear_ratio_range": "0.002-0.052x AME",
       "verdict": "log-free-energy is extensive + on-scale; linear difference saturates. Functional wired to canonical tr_M; edge-set open."
     }

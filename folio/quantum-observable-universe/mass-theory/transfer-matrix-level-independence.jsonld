@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
     "papers/quantum-observable-universe/blocks/def-bundle-isotopy-equivalence",
-    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem",
+    "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-transfer-matrix-level-independence"

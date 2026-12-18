@@ -29,11 +29,10 @@ export default proposition({
   ],
   computation: {
     engine: "python",
-    script: "computations/atom_level_wedderburn_tower.py",
-    witness:
-      "computations/atom-level-wedderburn-tower.witness.json",
+    script: "computations/tr_m_atom_via_transfer.py",
+    witness: "computations/tr-m-atom-via-transfer.witness.json",
     status: "verified",
-    requires: ["mpmath", "numpy", "scipy"],
+    requires: ["mpmath"],
   },
   authorNotes: [
     {

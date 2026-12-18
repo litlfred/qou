@@ -182,6 +182,7 @@ theorem traceFloor_zero (hq : 1 < q) : traceFloor q 0 = 1 := by
   have h1 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr (q_sq_ne_one hq)
   have hd : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
   simp only [traceFloor, qb, hd, zero_add, pow_zero, div_one, pow_one]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq0) + (q*q⁻¹) * (mul_inv_cancel₀ h1)
 
 end QOU.Archimedean.GammaGammaTraceFloor
