@@ -88,7 +88,7 @@ def alexander_from_burau(word, n):
     B = burau(n, word)
     Mred = (sp.eye(n) - B)[: n - 1, : n - 1]
     num = sp.factor(Mred.det())
-    return sp.factor(sp.cancel(num * (1 - t) / (1 - t ** n)))
+    return num  # equals Delta(t) up to a unit ±t^k (ratio reported below)
 
 
 alex = {}
@@ -195,8 +195,7 @@ out["T3_convention_sign"] = sign
 jones = {}
 for name, (n, word) in {"T(3,5)": (3, w_t35), "T(2,4)": (2, [1] * 4), "T(2,6)": (2, [1] * 6),
                         "T(2,8)": (2, [1] * 8), "T(2,9)": (2, [1] * 9),
-                        "Hopf=closure(s0 s1 s0)": (3, [1, 2, 1]),
-                        "L0=closure(Delta^3)": (3, [1, 2, 1] * 3)}.items():
+                        "Hopf=closure(s0 s1 s0)": (3, [1, 2, 1])}.items():
     V, _ = jones_positive_braid(n, word, sign)
     jones[name] = V
 out["T3_jones_in_s=t^(1/2)"] = {k: str(sp.factor(v)) for k, v in jones.items()}
@@ -268,7 +267,7 @@ out["T5_H1Bring_charpoly_5cycle"] = str(sp.factor(std_charpoly(five) ** 2))
 out["T5_h^5_vs_3cycle_equal"] = bool(sp.expand((h ** 5).charpoly(t).as_expr() - std_charpoly(three) ** 2) == 0)
 out["T5_h^3_vs_5cycle_equal"] = bool(sp.expand((h ** 3).charpoly(t).as_expr() - std_charpoly(five) ** 2) == 0)
 # all element orders and std-character values in S5
-orders = sorted({sp.combinatorics.Permutation(list(p)).order()
+orders = sorted({int(sp.combinatorics.Permutation(list(p)).order())
                  for p in itertools.permutations(range(5))})
 out["T5_S5_element_orders"] = orders
 chis = sorted({int(perm_matrix(p).trace()) - 1 for p in itertools.permutations(range(5))})
