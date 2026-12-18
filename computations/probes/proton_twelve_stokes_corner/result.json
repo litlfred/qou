@@ -1,0 +1,43 @@
+{
+ "gate_m004_abs_tau_sq": "0.75",
+ "gate_pass": true,
+ "n1": {
+  "tets": 4,
+  "cusps": 2,
+  "regular": true,
+  "abs_tau_sq": "3.0",
+  "recognised": "3"
+ },
+ "n2": {
+  "tets": 8,
+  "cusps": 2,
+  "regular": true,
+  "abs_tau_sq": "588.0",
+  "recognised": "588"
+ },
+ "n3": {
+  "tets": 12,
+  "cusps": 4,
+  "regular": true,
+  "abs_tau_sq": "34992.0",
+  "recognised": "34992"
+ },
+ "n4": {
+  "tets": 16,
+  "cusps": 2,
+  "regular": true,
+  "abs_tau_sq": "1470000.0",
+  "recognised": "2**4*3*5**4*7**2"
+ },
+ "ratios": [
+  "196.0",
+  "59.51020408163265306122448979591836734694",
+  "42.00960219478737997256515775034293552812"
+ ],
+ "ratios_recognised": [
+  "196",
+  "(2916/49)",
+  "(30625/729)"
+ ],
+ "T1_extensive": false
+}
