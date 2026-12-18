@@ -47,7 +47,7 @@ theorem eulerOrderedProd_error_bound {X U : ℝ → A} (hXc : ContinuousOn X (Ic
         ≤ ‖(1 : A)‖ + ‖∫ s in a..b, X s‖ := norm_add_le _ _
       _ ≤ 1 + M * |b - a| := by
           rw [norm_one]
-          exact add_le_add_left (intervalIntegral.norm_integral_le_of_norm_le_const hbd) 1
+          exact add_le_add_right (intervalIntegral.norm_integral_le_of_norm_le_const hbd) 1
       _ = 1 + M / (N : ℝ) := by rw [hab_eq, abs_of_pos (by positivity)]; ring
       _ ≤ α := by linarith [Real.add_one_le_exp (M / (N : ℝ))]
   have hrec : ∀ k ≤ N, ‖U (meshPt N k) - eulerOrderedStep X N k‖ ≤ (k : ℝ) * α ^ k * τ := by
@@ -73,11 +73,11 @@ theorem eulerOrderedProd_error_bound {X U : ℝ → A} (hXc : ContinuousOn X (Ic
         _ ≤ τ + ‖S‖ * ‖U (meshPt N k) - eulerOrderedStep X N k‖ :=
             add_le_add (norm_isFundSol_step_truncation_le hXc hU hM0 hX hk) (norm_mul_le _ _)
         _ ≤ τ + α * ((k : ℝ) * α ^ k * τ) :=
-            add_le_add_left (mul_le_mul (hstep_norm k hk) (ih hk.le) (norm_nonneg _)
+            add_le_add_right (mul_le_mul (hstep_norm k hk) (ih hk.le) (norm_nonneg _)
               (by positivity)) τ
         _ = 1 * τ + (k : ℝ) * α ^ (k + 1) * τ := by rw [pow_succ']; ring
         _ ≤ α ^ (k + 1) * τ + (k : ℝ) * α ^ (k + 1) * τ :=
-            add_le_add_right (mul_le_mul_of_nonneg_right hα_pow hτ0) _
+            add_le_add_left (mul_le_mul_of_nonneg_right hα_pow hτ0) _
         _ = ((k + 1 : ℕ) : ℝ) * α ^ (k + 1) * τ := by push_cast; ring
   have hN_step := hrec N le_rfl
   have hmN : meshPt N N = 1 := div_self hNpos.ne'

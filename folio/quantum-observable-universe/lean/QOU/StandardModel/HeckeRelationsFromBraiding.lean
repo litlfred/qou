@@ -80,10 +80,15 @@ variable {C : Type*} [Category C] [Preadditive C] [Linear R C] [MonoidalCategory
   [MonoidalPreadditive C] [MonoidalLinear R C] [BraidedCategory C]
 
 /-- `σ₀ = c ▷ V` on `(V ⊗ V) ⊗ V`. -/
-def genA (V : C) : End ((V ⊗ V) ⊗ V) := (β_ V V).hom ▷ V
+def genA (V : C) : End ((V ⊗ V) ⊗ V) := End.of ((β_ V V).hom ▷ V)
+
+theorem genA_asHom (V : C) : (genA V).asHom = (β_ V V).hom ▷ V := rfl
 
 /-- `σ₁ = α ≫ (V ◁ c) ≫ α⁻¹` on `(V ⊗ V) ⊗ V`. -/
-def genB (V : C) : End ((V ⊗ V) ⊗ V) := (α_ V V V).hom ≫ V ◁ (β_ V V).hom ≫ (α_ V V V).inv
+def genB (V : C) : End ((V ⊗ V) ⊗ V) := End.of ((α_ V V V).hom ≫ V ◁ (β_ V V).hom ≫ (α_ V V V).inv)
+
+theorem genB_asHom (V : C) :
+    (genB V).asHom = (α_ V V V).hom ≫ V ◁ (β_ V V).hom ≫ (α_ V V V).inv := rfl
 
 /-- **The `H₃(q)` relations from a braiding.** If the self-braiding of `V` satisfies
 `c ∘ c = h·c + 1`, then `σ₀ = c ▷ V` and `σ₁ = α ≫ (V ◁ c) ≫ α⁻¹` satisfy the `H₃(q)`
@@ -92,10 +97,12 @@ theorem heckeH3Rel_of_braiding (V : C) (h : R)
     (hc : (β_ V V).hom ≫ (β_ V V).hom = h • (β_ V V).hom + 𝟙 (V ⊗ V)) :
     HeckeH3Rel h (genA V) (genB V) where
   quad_a := by
+    apply End.ext
     show (β_ V V).hom ▷ V ≫ (β_ V V).hom ▷ V = h • ((β_ V V).hom ▷ V) + 𝟙 _
     rw [← comp_whiskerRight, hc, MonoidalPreadditive.add_whiskerRight,
       MonoidalLinear.smul_whiskerRight, id_whiskerRight]
   quad_b := by
+    apply End.ext
     show ((α_ V V V).hom ≫ V ◁ (β_ V V).hom ≫ (α_ V V V).inv) ≫
         ((α_ V V V).hom ≫ V ◁ (β_ V V).hom ≫ (α_ V V V).inv)
       = h • ((α_ V V V).hom ≫ V ◁ (β_ V V).hom ≫ (α_ V V V).inv) + 𝟙 _
@@ -105,9 +112,11 @@ theorem heckeH3Rel_of_braiding (V : C) (h : R)
       Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
       Iso.hom_inv_id]
   braid := by
-    show genA V ≫ genB V ≫ genA V = genB V ≫ genA V ≫ genB V
+    apply End.ext
+    show (genA V).asHom ≫ (genB V).asHom ≫ (genA V).asHom =
+      (genB V).asHom ≫ (genA V).asHom ≫ (genB V).asHom
     have yb := BraidedCategory.yang_baxter V V V
-    unfold genA genB
+    rw [genA_asHom, genB_asHom]
     rw [← cancel_epi (α_ V V V).inv, ← cancel_mono (α_ V V V).hom]
     simp only [Category.assoc, Iso.inv_hom_id, Iso.inv_hom_id_assoc, Category.comp_id] at yb ⊢
     simpa only [Category.assoc] using yb

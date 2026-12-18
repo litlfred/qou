@@ -31,18 +31,26 @@ theorem hasDerivAt_F {x : ℝ} (hx : 0 < x) : HasDerivAt F (g x / x ^ 2) x := by
         + (2 * x + 1) * (4 * x + 3) * (2 / (2 * x + 1)) / 2) x := by
     have a : HasDerivAt (fun y : ℝ => -y * (8 * y + 3)) (-(8 * x + 3) - x * 8) x := by
       have := ((hasDerivAt_id x).neg).mul (((hasDerivAt_id x).const_mul 8).add_const 3)
-      convert this using 1; simp; ring
+      convert this using 1
+      · funext y; simp only [Pi.mul_apply, Pi.neg_apply, id]
+      · simp; ring
     have b : HasDerivAt (fun y : ℝ => (2 * y + 1) * (4 * y + 3)) (2 * (4 * x + 3) + (2 * x + 1) * 4) x := by
       have := (((hasDerivAt_id x).const_mul 2).add_const 1).mul (((hasDerivAt_id x).const_mul 4).add_const 3)
-      convert this using 1; simp
+      convert this using 1
+      · funext y; simp only [Pi.mul_apply, id]
+      · simp
     have c := (b.mul hL).div_const 2
-    convert a.add c using 1; simp; ring
+    convert a.add c using 1
+    ring
   have hQ : HasDerivAt (fun y : ℝ => y ^ 2 * (2 * y + 1)) (2 * x * (2 * x + 1) + x ^ 2 * 2) x := by
     have := ((hasDerivAt_pow 2 x)).mul (((hasDerivAt_id x).const_mul 2).add_const 1)
-    convert this using 1; simp
+    convert this using 1
+    · funext y; simp only [Pi.mul_apply, id]
+    · simp
   have hQ0 : x ^ 2 * (2 * x + 1) ≠ 0 := by positivity
   have := hN.div hQ hQ0
   convert this using 1
+  · funext y; simp only [F, Pi.div_apply]
   unfold g
   have hx0 : x ≠ 0 := hx.ne'
   have h1 : (1 + 2 * x) = 2 * x + 1 := by ring
