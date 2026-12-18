@@ -16,7 +16,7 @@ Koszul dual ranks 1, 2, 1 at n = 2 and Noetherianity of the quantum plane at eve
 
 ## Lean
 
-`QOU/BraidsAndKnots/CupEigenspace.lean`, any commutative ring, any module M = τ(V⊗V); no sorry; axioms propext, Classical.choice, Quot.sound. Hypotheses: ε(η) = δ a unit; b regular on M (eigenspaces) or a unit (relation space). Not formalised: the rank count n² − 1 of ker ε on a free module of rank n² (the complement and the rank-one line are formalised).
+`MathlibExt/CupEigenspace.lean`, any commutative ring, any module M = τ(V⊗V); no sorry; axioms propext, Classical.choice, Quot.sound. Hypotheses: ε(η) = δ a unit; b regular on M (eigenspaces) or a unit (relation space). Not formalised: the rank count n² − 1 of ker ε on a free module of rank n² (the complement and the rank-one line are formalised).
 
 ## Literature
 
