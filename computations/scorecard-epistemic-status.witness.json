@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-17T23:09:44.979868+00:00",
-  "commitSha": "678a0ab8824124232f08feb84cfac34df1abf005",
+  "computedAt": "2026-12-18T17:05:02.960461+00:00",
+  "commitSha": "5b4a771ddd74ed1e8f68f54c3ef39f46de29fb9a",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "7bbb5e8ebeab",
-  "scriptCommitSha": "ffa747f42daa00870f4cdc028b47791d803fcfe7",
+  "scriptHash": "97ae5e1db6fa",
+  "scriptCommitSha": "5b4a771ddd74ed1e8f68f54c3ef39f46de29fb9a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 60,
@@ -481,6 +481,31 @@
         "basis": "computations/mass-table-comprehensive.witness.json",
         "basis_excerpt": "Comprehensive mass/binding table",
         "gloss": "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"
+      },
+      "binding_deformed_level_pairing": {
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
+        "basis_excerpt": "class DeformedLevelPairingShell",
+        "gloss": "production core with its shell and pairing replaced by Strutinsky shell plus ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator levels (D_Thomas), minimised over a deformation grid containing the sphere; uses production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A), LN window and step counts); stated as conditional on conj:deformed-level-pairing-shell",
+        "name": "binding with pairing on deformed levels"
+      },
+      "q_alpha_deformed_level_pairing": {
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
+        "basis_excerpt": "class DeformedLevelPairingShell",
+        "gloss": "derived Q_alpha on the deformed-level pairing binding; same premises and selected constants as binding_deformed_level_pairing",
+        "depends_on": [
+          {
+            "row": "binding_deformed_level_pairing",
+            "verified": true,
+            "note": "Q_alpha computed on the deformed-level pairing binding"
+          }
+        ],
+        "name": "alpha-decay Q-values with pairing on deformed levels"
       },
       "binding_pauli_ladder": {
         "status": "Conditional",
@@ -2317,7 +2342,7 @@
     "counts": {
       "Calibration": 3,
       "Derived": 13,
-      "Selected": 11,
+      "Selected": 13,
       "Conditional": 53,
       "Identification": 1,
       "Unclassified": 8

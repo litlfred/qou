@@ -180,13 +180,19 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # c1bP (bean qou-dn2m, PR 13543) as a Conditional row beside production, production unchanged. Rescored on
     # main (D_Thomas, #15352): binding 2548 median 0.528 % vs 0.557 %; Q_alpha 1051 median 20.10 % vs 17.93 %
     # (same scale, owner rule 2026-12-04). conj:deformed-level-pairing-shell.
-    "binding_deformed_level_pairing": ("Conditional", DLP_LEAN, "class DeformedLevelPairingShell",
+    # Selected, not Conditional (review by thread "Wire last week's results into production", 17:00Z): c1bP keeps
+    # production arm_4's core and its pairing rule, so it inherits the selected constants: the 1/sqrt(A) pairing
+    # strength 3 w_tet/sqrt(A) (labelled reading, owner card 2026-12-11), the LN window of +-10 doublets and the fixed
+    # 10/8 damped steps, and the rest of arm_4's core. It drops arm_4's k_skew = 4 spherical shell table.
+    "binding_deformed_level_pairing": ("Selected", DLP_LEAN, "class DeformedLevelPairingShell",
                                        "production core with its shell and pairing replaced by Strutinsky shell plus "
                                        "ladder-referenced Lipkin-Nogami pairing on the Delta N <= 2 deformed oscillator "
-                                       "levels (D_Thomas), minimised over a deformation grid containing the sphere; no fitted parameter"),
-    "q_alpha_deformed_level_pairing": ("Conditional", DLP_LEAN, "class DeformedLevelPairingShell",
-                                       "derived Q_alpha on the deformed-level pairing binding; same premises as "
-                                       "binding_deformed_level_pairing; no fitted parameter"),
+                                       "levels (D_Thomas), minimised over a deformation grid containing the sphere; uses "
+                                       "production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A), LN window "
+                                       "and step counts); stated as conditional on conj:deformed-level-pairing-shell"),
+    "q_alpha_deformed_level_pairing": ("Selected", DLP_LEAN, "class DeformedLevelPairingShell",
+                                       "derived Q_alpha on the deformed-level pairing binding; same premises and selected "
+                                       "constants as binding_deformed_level_pairing"),
     "binding_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
                              "production binding minus the two-species Pauli-ladder energy at spacing 8 eps_F/(3A); "
                              "conditional on FermiSpacing (radius-law density and Fermi-gas level spacing, both Readings) "
@@ -549,8 +555,6 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 # every row computed through the Hecke/Markov tower (audit 2026-12-07-bridge-a-one-postulate.md §6,
 # Tier 1); conj:weak-amplitude-weight-trace on the neutron rows.
 CONJECTURES: dict[str, list[str]] = {
-    "binding_deformed_level_pairing": ["conj:deformed-level-pairing-shell", "conj:lipkin-nogami-shared-core-qbeta-qalpha"],
-    "q_alpha_deformed_level_pairing": ["conj:deformed-level-pairing-shell", "conj:lipkin-nogami-shared-core-qbeta-qalpha"],
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     # binding_one_cell_edge_share left this map on 2026-12-17 (Selected; it named conj:one-cell-edge-share-rule and the production conjectures)
     # binding_turnback_bulk_share left this map on 2026-12-17 (Selected); it named: ["conj:closed-edge-carries-turnback", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],

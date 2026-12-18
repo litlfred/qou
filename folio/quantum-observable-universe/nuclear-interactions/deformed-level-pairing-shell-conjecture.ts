@@ -20,7 +20,7 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-12-18",
-      body: "Tracked by bean qou-dn2m. Wired as a Conditional row beside production on Carl's \"wire in compute if lean\" (2026-12-18); production unchanged. Preregistrations computations/nuclear/PREREGISTRATION_dn2m_stage{1,4,8}_*.md.",
+      body: "Tracked by bean qou-dn2m. Wired as a row beside production (labelled Selected: it inherits production's selected pairing constants; stated as conditional on this conjecture) on Carl's \"wire in compute if lean\" (2026-12-18); production unchanged. Preregistrations computations/nuclear/PREREGISTRATION_dn2m_stage{1,4,8}_*.md.",
     },
   ],
 });
