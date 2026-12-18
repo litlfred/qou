@@ -5,7 +5,7 @@ export default proposition({
   title: "The vacuum extension of a loop value",
   tags: ["aether-parameter", "ground-ring", "vacuum-ring", "chirality"],
   lean: {
-    ref: "qou:QOU.Core.VacuumLoopExtension.q_mem_span_one_h_iff",
+    ref: "qou:QOU.Core.VacuumLoopExtension.vacuum_loop_extension",
     validation: "not_checked",
   },
   uses: ["prop:loop-parameter-lift", "def:aether-parameter"],

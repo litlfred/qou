@@ -8,6 +8,6 @@ The identity $h = (q+1)(1 - q^{-1})$ expands to $q - q^{-1} + 1 - 1$. The mirror
 
 For the idempotent, $e^2 = (r^2 + 2rh + h^2)/(4r^2)$, and $h^2 = \delta^2 - 4 = r^2$ turns the numerator into $2r(r + h)$, so $e^2 = e$. The mirror sends $r + h$ to $r - h$, and $(r - h)/(2r) = 1 - e$.
 
-Finally, with $A^2 = -q$, the element $-A q^{-1}$ is an inverse of $A$ because $A \cdot (-A q^{-1}) = q q^{-1} = 1$. Then $A^{-2} = A^2 q^{-2} = -q^{-1}$, so $-A^2 - A^{-2} = q + q^{-1} = -\delta$.
+Finally, with $A^2 = -q$, the element $-A q^{-1}$ is an inverse of $A$ because $A \cdot (-A q^{-1}) = q q^{-1} = 1$. Then $A^{-2} = A^2 q^{-2} = -q^{-1}$, so $-A^2 - A^{-2} = q + q^{-1} = -\delta$. The polynomial $X^2 + q$ is again monic of degree $2$, now over $S$, so the same power-basis argument makes $S[A]/(A^2 + q)$ free over $S$ on $1, A$: this is the one quadratic step. It needs $S$ nontrivial, which holds because $1$ is a basis vector of $S$ over the nontrivial ring $R$.
 
-The identities are ring identities, checked in Lean (mostly by `linear_combination` from the defining relation; the basis comes from the power basis of a monic quadratic); no step uses an ordering, a square root in $\mathbb{R}$, or a measured value.
+The Lean theorem `vacuum_loop_extension` states the seven items together. The identities are ring identities, checked in Lean (mostly by `linear_combination` from the defining relation; the basis comes from the power basis of a monic quadratic); no step uses an ordering, a square root in $\mathbb{R}$, or a measured value.

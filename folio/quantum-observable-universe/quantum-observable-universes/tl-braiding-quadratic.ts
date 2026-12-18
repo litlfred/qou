@@ -5,7 +5,7 @@ export default proposition({
   title: "Braidings on Temperley–Lieb as roots of the loop quadratic",
   tags: ["temperley-lieb", "braiding", "chirality", "ground-ring"],
   lean: {
-    ref: "qou:QOU.Core.TLBraidingQuadratic.stdRep_braid_iff",
+    ref: "qou:QOU.Core.TLBraidingQuadratic.tl_braiding_quadratic",
     validation: "not_checked",
   },
   uses: ["prop:vacuum-loop-extension", "def:categorical-trace"],

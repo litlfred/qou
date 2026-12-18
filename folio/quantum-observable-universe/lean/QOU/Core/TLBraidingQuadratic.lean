@@ -195,4 +195,85 @@ theorem real_disc_pos (q : ℝ) (hq : 1 < q) :
   have : 0 < q - q⁻¹ := by linarith
   positivity
 
+/-! ### The proposition, all five items -/
+
+/-- The inverse of a ring element is unique: a root `u` of the loop quadratic has
+`u⁻¹ = −u − δ`. -/
+theorem inv_eq_of_quadratic {δ u v : R} (hq : u ^ 2 + δ * u + 1 = 0) (huv : u * v = 1) :
+    v = -u - δ := by
+  have hw : u * (-u - δ) = 1 := by linear_combination -hq
+  linear_combination (-v) * hw + (-u - δ) * huv
+
+/-- **Prop. `tl-braiding-quadratic`, all five items.** Let `e₁, e₂` be a Temperley–Lieb pair
+with loop value `δ` in an `R`-algebra `E`, and `σᵢ = α + β eᵢ`.
+1. `σ₁σ₂σ₁ − σ₂σ₁σ₂ = β(α² + δαβ + β²)(e₁ − e₂)`;
+2. if `β` has an inverse `b` and no non-zero scalar kills `e₁ − e₂` (true in the standard
+   representation, which is a Temperley–Lieb pair), the braid relation holds iff
+   `u = α b` satisfies `u² + δu + 1 = 0`;
+3. for such `u` and `e = e₁` or `e₂`, `u` is a unit, `σ = u + e` has inverse `u⁻¹ + e`,
+   `σ − σ⁻¹ = u − u⁻¹`, and `(u − u⁻¹)² = δ² − 4`;
+4. in a faithful algebra (as the standard representation is) `σ = σ⁻¹` forces `δ² = 4`;
+   over a reduced ring the converse holds; over a domain `δ² = 4 ↔ δ = ±2`;
+5. over `ℝ`, with `δ = −(q + q⁻¹)` and `q > 1`, `δ² − 4 = (q − q⁻¹)² > 0`. -/
+theorem tl_braiding_quadratic {δ : R} {e₁ e₂ : E} (T : TLPair δ e₁ e₂) (α β : R) :
+    -- 1
+    (cross α β e₁ * cross α β e₂ * cross α β e₁ - cross α β e₂ * cross α β e₁ * cross α β e₂ =
+      (β * (α ^ 2 + δ * α * β + β ^ 2)) • (e₁ - e₂)) ∧
+    -- 2
+    (∀ b : R, β * b = 1 → (∀ c : R, c • (e₁ - e₂) = 0 → c = 0) →
+      (cross α β e₁ * cross α β e₂ * cross α β e₁ =
+          cross α β e₂ * cross α β e₁ * cross α β e₂ ↔
+        (α * b) ^ 2 + δ * (α * b) + 1 = 0)) ∧
+    (TLPair δ (std₁ δ) (std₂ δ) ∧ ∀ c : R, c • (std₁ δ - std₂ δ) = 0 → c = 0) ∧
+    -- 3
+    (∀ u : R, u ^ 2 + δ * u + 1 = 0 → ∀ e : E, (e = e₁ ∨ e = e₂) →
+      IsUnit u ∧ ∀ v : R, u * v = 1 →
+        cross u 1 e * cross v 1 e = 1 ∧ cross v 1 e * cross u 1 e = 1 ∧
+        cross u 1 e - cross v 1 e = algebraMap R E (u - v) ∧ (u - v) ^ 2 = δ ^ 2 - 4) ∧
+    -- 4
+    (Function.Injective (algebraMap R (Module.End R (Fin 2 → R)))) ∧
+    (Function.Injective (algebraMap R E) →
+      ∀ u v : R, u ^ 2 + δ * u + 1 = 0 → u * v = 1 → ∀ e : E, (e = e₁ ∨ e = e₂) →
+        cross u 1 e = cross v 1 e → δ ^ 2 = 4) ∧
+    (IsReduced R → Function.Injective (algebraMap R E) →
+      ∀ u v : R, u ^ 2 + δ * u + 1 = 0 → u * v = 1 → ∀ e : E, (e = e₁ ∨ e = e₂) →
+        (cross u 1 e = cross v 1 e ↔ δ ^ 2 = 4)) ∧
+    (IsDomain R → (δ ^ 2 = 4 ↔ δ = 2 ∨ δ = -2)) ∧
+    -- 5
+    (∀ q : ℝ, 1 < q → (-(q + q⁻¹)) ^ 2 - 4 = (q - q⁻¹) ^ 2 ∧ 0 < (q - q⁻¹) ^ 2) := by
+  have hsq : ∀ e : E, (e = e₁ ∨ e = e₂) → e * e = δ • e := by
+    rintro e (rfl | rfl)
+    · exact T.sq₁
+    · exact T.sq₂
+  refine ⟨braid_defect T α β, ?_, ⟨stdRep δ, stdRep_noTorsion δ⟩, ?_, stdRep_faithful, ?_, ?_,
+    ?_, real_disc_pos⟩
+  · -- 2: the iff in the u-form
+    intro b hb htor
+    have hβ : IsUnit β := isUnit_of_mul_eq_one _ _ hb
+    constructor
+    · intro hbr
+      have hq := quadratic_of_braid T htor hβ hbr
+      linear_combination b ^ 2 * hq - (δ * α * b + 1 + β * b) * hb
+    · intro hu
+      apply braid_of_quadratic T
+      linear_combination β ^ 2 * hu + (-(α ^ 2) * β * b - α ^ 2 - δ * α * β) * hb
+  · -- 3: σ = u + e is invertible with inverse u⁻¹ + e
+    intro u hq e he
+    obtain ⟨h1, h2, hu⟩ := inverse_of_quadratic (hsq e he) hq
+    refine ⟨isUnit_of_mul_eq_one _ _ hu, fun v huv => ?_⟩
+    obtain rfl := inv_eq_of_quadratic hq huv
+    exact ⟨h1, h2, sigma_sub_sigmaInv δ u e, h_sq δ u hq⟩
+  · -- 4: faithful algebra, σ = σ⁻¹ → δ² = 4
+    intro hinj u v hq huv e _ h
+    obtain rfl := inv_eq_of_quadratic hq huv
+    exact delta_sq_of_sigma_eq_inv hinj hq h
+  · -- 4: over a reduced ring, σ = σ⁻¹ ↔ δ² = 4
+    intro hred hinj u v hq huv e _
+    obtain rfl := inv_eq_of_quadratic hq huv
+    exact sigma_eq_inv_iff_of_reduced hinj hq
+  · -- 4: over a domain, δ² = 4 ↔ δ = ±2
+    intro hdom
+    refine ⟨branch_points, ?_⟩
+    rintro (rfl | rfl) <;> norm_num
+
 end QOU.Core.TLBraidingQuadratic

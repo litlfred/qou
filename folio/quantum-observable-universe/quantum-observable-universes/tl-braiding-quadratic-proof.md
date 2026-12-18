@@ -7,3 +7,5 @@ For item 3, $(u + e)(u^{-1} + e) = 1 + (u + u^{-1} + \delta)e$, and $u + u^{-1} 
 Item 4: $\sigma = \sigma^{-1}$ means $(u - u^{-1}) \cdot 1 = 0$ in the algebra; since the map from $R$ is injective, $u - u^{-1} = 0$ in $R$, so $\delta^2 - 4 = (u - u^{-1})^2 = 0$. Conversely, if $\delta^2 = 4$ then $(u - u^{-1})^2 = 0$, and in a reduced ring a square-zero element is zero. Over a domain, $\delta^2 - 4 = (\delta - 2)(\delta + 2) = 0$ gives $\delta = \pm 2$ (`branch_points`).
 
 Item 5 is $(q + q^{-1})^2 - 4 = (q - q^{-1})^2$, positive because $q \neq q^{-1}$ for $q > 1$.
+
+The Lean theorem `tl_braiding_quadratic` states the five items together. There the inverse $u^{-1}$ of item 3 is any $v$ with $uv = 1$; it equals $-u - \delta$, since an inverse in a commutative ring is unique.

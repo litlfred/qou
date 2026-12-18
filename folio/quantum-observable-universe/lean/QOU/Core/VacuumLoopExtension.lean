@@ -223,6 +223,10 @@ theorem kauffman_loop :
   unfold kAInv
   linear_combination (-1 - ι d (qInv d) ^ 2) * kA_sq d + h2 + ι d (qInv d) * h1
 
+/-- `X² + q` is monic over `S`. -/
+theorem kauffmanPoly_monic : (kauffmanPoly d).Monic := by
+  unfold kauffmanPoly; monicity!
+
 variable [Nontrivial R]
 
 /-- `S` is free over `R` with basis `{1, q}`. -/
@@ -272,5 +276,89 @@ theorem q_mem_span_one_h_iff :
     have hd : AdjoinRoot.of (loopPoly d) d = algebraMap R (Ext d) d := rfl
     rw [hd]
     linear_combination (q d) * hc'
+
+/-! ### The Kauffman step is free of rank 2
+
+`A² + q` is monic of degree 2 over `S`, so `S[A]/(A² + q)` is free over `S` with basis
+`{1, A}`, by the same power-basis argument as for `S` over `R`. -/
+
+/-- `S` is nontrivial when `R` is: the basis vector `1` is non-zero. -/
+instance : Nontrivial (Ext d) := nontrivial_of_ne _ _ ((basis d).ne_zero 0)
+
+theorem kauffmanPoly_natDegree : (kauffmanPoly d).natDegree = 2 := by
+  unfold kauffmanPoly; exact natDegree_X_pow_add_C
+
+/-- `S[A]/(A² + q)` is free over `S` with basis `{1, A}`. -/
+noncomputable def kBasis : Module.Basis (Fin 2) (Ext d) (KExt d) :=
+  ((AdjoinRoot.powerBasis' (kauffmanPoly_monic d)).basis).reindex
+    (finCongr (kauffmanPoly_natDegree d))
+
+theorem kBasis_apply (i : Fin 2) : kBasis d i = kA d ^ (i : ℕ) := by
+  simp only [kBasis, Module.Basis.reindex_apply, finCongr_symm, finCongr_apply,
+    PowerBasis.basis_eq_pow, AdjoinRoot.powerBasis'_gen]
+  rfl
+
+theorem kBasis_zero : kBasis d 0 = 1 := by simp [kBasis_apply]
+
+theorem kBasis_one : kBasis d 1 = kA d := by simp [kBasis_apply]
+
+/-- **Prop. `vacuum-loop-extension`, all seven items.** For a nontrivial commutative ring
+`R`, a loop value `d : R` and `S = R[X]/(X² + dX + 1)` with `q` the class of `X`:
+1. `S` is free of rank 2 over `R` with basis `1, q`; `q` is a unit with inverse `−q − d`,
+   and `d = −(q + q⁻¹)`;
+2. `q ↦ q⁻¹` extends to an `R`-algebra involution (the mirror);
+3. `h = 2q + d = q − q⁻¹` has `h² = d² − 4` and `σ h = −h`;
+4. `q` is in the `R`-span of `1, h` iff `2` is a unit;
+5. `h = (q + 1)ħ_q` and `σ ħ_q = −q ħ_q`, with `ħ_q = 1 − q⁻¹`;
+6. if `r² = d² − 4` and `u·(2r) = 1`, then `e = u(r + h)` is an idempotent with `σ e = 1 − e`,
+   and `e`, `1 − e` are complementary idempotents exchanged by the mirror;
+7. adjoining `A` with `A² = −q` gives `A⁻¹ = −A q⁻¹`, `−A² − A⁻² = −d`, and
+   `S[A]/(A² + q)` is free of rank 2 over `S` with basis `1, A`. -/
+theorem vacuum_loop_extension :
+    -- 1
+    ((basis d 0 = 1 ∧ basis d 1 = q d) ∧
+      Module.Free R (Ext d) ∧ Module.finrank R (Ext d) = 2 ∧
+      IsUnit (q d) ∧ q d * (-q d - AdjoinRoot.of (loopPoly d) d) = 1 ∧
+      qInv d = -q d - AdjoinRoot.of (loopPoly d) d ∧
+      AdjoinRoot.of (loopPoly d) d = -(q d + qInv d)) ∧
+    -- 2
+    (mirror d (q d) = qInv d ∧ (mirror d).comp (mirror d) = AlgHom.id R (Ext d)) ∧
+    -- 3
+    (h d = 2 * q d + AdjoinRoot.of (loopPoly d) d ∧ h d = q d - qInv d ∧
+      h d ^ 2 = AdjoinRoot.of (loopPoly d) d ^ 2 - 4 ∧ mirror d (h d) = -h d) ∧
+    -- 4
+    ((∃ a b : R, algebraMap R (Ext d) a + b • h d = q d) ↔ ∃ c : R, 2 * c = 1) ∧
+    -- 5
+    (hbar d = 1 - qInv d ∧ h d = (q d + 1) * hbar d ∧
+      mirror d (hbar d) = -(q d * hbar d)) ∧
+    -- 6
+    (∀ r u : R, r ^ 2 = d ^ 2 - 4 → u * (2 * r) = 1 →
+      splitIdem d r u = AdjoinRoot.of (loopPoly d) u * (AdjoinRoot.of (loopPoly d) r + h d) ∧
+      splitIdem d r u * splitIdem d r u = splitIdem d r u ∧
+      (1 - splitIdem d r u) * (1 - splitIdem d r u) = 1 - splitIdem d r u ∧
+      splitIdem d r u * (1 - splitIdem d r u) = 0 ∧
+      mirror d (splitIdem d r u) = 1 - splitIdem d r u ∧
+      mirror d (1 - splitIdem d r u) = splitIdem d r u) ∧
+    -- 7
+    (kA d ^ 2 = -ι d (q d) ∧ kA d * kAInv d = 1 ∧ kAInv d = -(kA d * ι d (qInv d)) ∧
+      -(kA d ^ 2) - kAInv d ^ 2 = -ι d (AdjoinRoot.of (loopPoly d) d) ∧
+      (kBasis d 0 = 1 ∧ kBasis d 1 = kA d) ∧
+      Module.Free (Ext d) (KExt d) ∧ Module.finrank (Ext d) (KExt d) = 2) := by
+  refine ⟨⟨⟨basis_zero d, basis_one d⟩, Module.Free.of_basis (basis d), ?_, isUnit_q d,
+      q_mul_qInv d, rfl, by rw [q_add_qInv, neg_neg]⟩,
+    ⟨mirror_q d, mirror_mirror d⟩,
+    ⟨h_eq d, rfl, h_sq d, mirror_h d⟩,
+    q_mem_span_one_h_iff d,
+    ⟨rfl, h_eq_succ_mul_hbar d, mirror_hbar_eq d⟩,
+    fun r u hr hu => ?_,
+    ⟨kA_sq d, kA_mul_kAInv d, rfl, kauffman_loop d, ⟨kBasis_zero d, kBasis_one d⟩,
+      Module.Free.of_basis (kBasis d), ?_⟩⟩
+  · rw [Module.finrank_eq_card_basis (basis d), Fintype.card_fin]
+  · have he := splitIdem_sq d r u hr hu
+    have hm := mirror_splitIdem d r u hu
+    refine ⟨rfl, he, ?_, splitIdem_mul_one_sub d r u hr hu, hm, ?_⟩
+    · linear_combination he
+    · rw [map_sub, map_one, hm, sub_sub_cancel]
+  · rw [Module.finrank_eq_card_basis (kBasis d), Fintype.card_fin]
 
 end QOU.Core.VacuumLoopExtension
