@@ -1,0 +1,45 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Algebraic Topology",
+    "author": "Allen Hatcher",
+    "date": "2002",
+    "publisher": "Cambridge University Press (author's free online edition)",
+    "bib_key": "hatcher2002"
+  },
+  "source": {
+    "file": "Hatcher_Allen_-_Algebraic_Topology.pdf",
+    "sha256": "6807776e7ba6d864aa5415592702e0ecfb9fba3765005882b46b32fc5131e6be",
+    "pages": 552,
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record and the excerpts below."
+  },
+  "withheld": {
+    "what": "all text, figures and tables except the short excerpts below",
+    "why": "Owner fair-use ruling (Carl, 2026-12-04; 2026-12-18 21:28Z 'update KG w/ fair use example of good intro/exposition'). Short quotations for commentary on expository practice, attributed and linked back to the source."
+  },
+  "exposition_exemplars": [
+    {
+      "locator": "Chapter 1, opening (p. 21)",
+      "role": "chapter overview: hook and central object",
+      "text": "Algebraic topology can be roughly defined as the study of techniques for forming algebraic images of topological spaces. [...] This first chapter introduces one of the simplest and most important functors of algebraic topology, the fundamental group, which creates an algebraic image of a space from the loops in the space, the paths in the space starting and ending at the same point.",
+      "quoted_by": "skills/local/section-overview.md"
+    },
+    {
+      "locator": "Chapter 1, \"The Idea of the Fundamental Group\" (pp. 21-22)",
+      "role": "intuition before formalism, from a concrete picture",
+      "text": "To get a feeling for what the fundamental group is about, let us look at a few preliminary examples before giving the formal definitions. Consider two linked circles A and B in R^3 [...] At least that is what intuition suggests, and the fundamental group will give a way of making this intuition mathematically rigorous.",
+      "quoted_by": "skills/local/section-overview.md"
+    }
+  ]
+}

@@ -79,6 +79,48 @@ result(s), and the logical path through its sections ("the knot
 eigenbasis needs the Markov trace, which needs the Hecke quotient").
 About 150–300 words. Name each section's role, not just its title.
 
+## Exemplars (fair use)
+
+Two owner-supplied textbooks serve as models of good overview writing.
+Only short, attributed quotations are kept here and in the KG
+([`library/hatcher2002-algebraic-topology`](../../library/hatcher2002-algebraic-topology/referenced.json),
+[`library/vakil-foag-2023`](../../library/vakil-foag-2023/referenced.json));
+the PDFs stay in qou-private. Read the originals at the links.
+
+- **Hatcher, *Algebraic Topology*, Chapter 1 opening** \cite{hatcher2002}
+  ([author's site](https://pi.math.cornell.edu/~hatcher/AT/ATpage.html)):
+  > "Algebraic topology can be roughly defined as the study of techniques
+  > for forming algebraic images of topological spaces. [...] This first
+  > chapter introduces one of the simplest and most important functors of
+  > algebraic topology, the fundamental group, which creates an algebraic
+  > image of a space from the loops in the space."
+
+  *Why it works:* the hook names the subject's problem in one sentence,
+  a single image (functors as "lanterns") carries the intuition, and the
+  last sentence states the chapter's central object and what it does.
+  The next subsection, "The Idea of the Fundamental Group", starts from
+  two linked circles in $\mathbb{R}^3$ before any definition: "let us
+  look at a few preliminary examples before giving the formal
+  definitions." This is the model for our chapters on braids and knots.
+
+- **Vakil, *The Rising Sea*, §1.1 Motivation** \cite{vakil-foag2023}
+  ([author's site](https://math.stanford.edu/~vakil/216blog/)):
+  > "We will be creating some new mathematical objects [...] and we
+  > expect them to act like objects we have seen before. [...] I will
+  > begin by telling you things you already know, and describing what is
+  > essential about the examples, in a way that we can abstract a more
+  > general definition."
+
+  *Why it works:* motivation, then the approach, then a concrete
+  bottleneck ("if I cut up the manifolds in one way, and you cut them up
+  in another, how do we know our resulting manifolds are the 'same'?")
+  that the new tool removes, with a pointer to where the argument is
+  formalised. The forward reference states a logical dependency, not a
+  table of contents.
+
+Imitate the moves, not the voice: our paper keeps the timeless present
+and does not address the reader in the first person.
+
 ## Review procedure
 
 For each intro block:
