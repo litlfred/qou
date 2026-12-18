@@ -1,0 +1,166 @@
+# SM conditional C: `ident:bring-a4-seesaw-pmns-weinberg-lock` (S2 sibling dossier, 2026-12-18)
+
+- Branch `claude/sm-cond-pmns-2026-12-18`. No PR (math PRs need Carl's card). No content block, register value, `q₀` or Lean class was changed.
+- Block: `folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.{md,ts}`; theorem `thm:bring-a4-seesaw-pmns-weinberg-lock`; Lean `QOU/StandardModel/BringA4SeesawPMNS.lean` (`BringA4SeesawPMNSClass`); bean `qou-w6s6` (completed 2026-12-09, PR #13305); probe `computations/standard_model/seesaw_pmns_weinberg_lock_probe.py`.
+- New here: Lean `QOU/StandardModel/BringA4SeesawPMNSAudit.lean` (10 theorems, 0 sorry, axioms ⊆ {propext, Classical.choice, Quot.sound}); probe `computations/probes/pmns_bring_residual_symmetry/` (PREREGISTRATION.md committed before the first run, `probe.py`, `out.json`).
+- Stage-T2 caution (#15413): `qou-w6s6` is part of the Wave-6 batch. Its design spec (bean body) states the targets up front ("v²/M_R ≈ 0.050 eV = √Δm²₃₁", "θ₁₃ ≈ 8.52°"). Treat every number in the block as reverse-engineered until shown otherwise. Nothing below builds on it except to test it.
+
+## Summary
+
+| Attack | Result | Tier |
+|---|---|---|
+| (a) What does `Aut(Bring) = S₅` force for mixing? | **Derived, exact.** The only subgroups of S₅ with a 3-dim irrep are A₄ (5 conjugates), S₄ (5) and A₅ (1). Under the standard residual-symmetry construction, **A₄ gives only TM₂ (one column `(1,1,1)/√3`, one free angle and phase) or the all-1/3 matrix. It never gives TBM.** TBM needs S₄ = Stab(point), with a neutrino Klein group that contains transpositions (odd, outside A₄). The A₅-irreducible 3 and 3′ live in Λ²K⁵ (the corpus's **10**), not in K⁵ or H¹. There A₅ gives GR1 (tan θ₁₂ = 1/φ) from (Z₅, K₄), and two other patterns. Bring does not prefer one (H, G_e, G_ν) over another. | standard group theory, applied to the corpus modules |
+| (a′) The block's "A₄-magic" matrix | **Refuted as an A₄ statement.** `a4MagicMajorana` has μ–τ symmetry built in, and μ–τ is not in A₄. Lean `magic_mu_tau_eigen_iff` and `magic_not_mu_tau_witness`. The label should read S₄ (or "A₄ × μτ"). | standard (Lam 2008) |
+| (b) "M_R without independent scale tuning" as a ring identity | **No.** The seesaw relation is invariant under `M_R ↦ λM_R`, `m ↦ λ⁻¹m` (`seesaw_rescaling`). Its M_R-free content is only `m₃d₂² = m₂d₃²` (`seesaw_ratio_free_of_MR`). The actual lock `M_R = M_Z(q₀²−1)^{−k}` chooses an integer k. Some k always brackets any target within a factor `r = q₀²−1 ≈ 0.232` (`exponent_selection_brackets_archimedean`). k = 14 is a fit, as the owner already ruled on 2026-12-15 ("the seesaw exponent k = 14 shown openly as a fit"). | standard |
+| (c) Dirac vs Majorana from self-conjugacy | **Conditional / conflict found.** Under the owner rulings of 2026-12-07 (ν = closure of σ₁, framing +1; ν̄ = σ₁⁻¹, the CP image), the neutrino word is **not** CP-self-conjugate (`cp_framing_fixed_iff`, `neutrino_framing_one_not_self_conjugate`). The empty word (framing 0) is self-conjugate, but the owner explicitly did not choose it for ν. PR #11308 (merged 2026-12-05) predates both rulings. A Majorana ν_R ν_R term changes framing by 2n (`majorana_bilinear_framing`). Clause 1 therefore needs a named framing-violating ΔLk = ∓2 insertion. The B−L condensate is that insertion, and it is not derived. | framework |
+| (d) Clause 2 octant | **Derived prediction.** A 1–2 charged-lepton rotation on any μ–τ-symmetric ν frame leaves `|U_τ3|² = 1/2`. It forces a strictly lower octant, `1/2 − sin²θ₂₃ = s₁₃²/(2(1−s₁₃²))` (`octant_deficit_eq`, `lower_octant_strict`). The comparison block's "upper octant" option comes from a different, unnamed choice: a 1–3 rotation instead of 1–2. | standard (Antusch–King 2005) |
+| (e) The charged-lepton arm C3 `sin θ₁₂ᵉ = 3√(m_e/m_μ)` | **Flag: selected against data.** Four arms {1, √3, 3, h₀/√(m_e/m_μ)} are computed. The block headlines C3, the one that hits θ₁₃. C3 equals `√(m_d/m_s)` via the GJ relations, i.e. θ₁₂ᵉ ≈ θ_C. The standard GJ reading gives θ₁₂ᵉ ≈ θ_C/3, the **inverse** of the block's "reciprocal GJ". This is King's TBC mixing (2012), s₁₃ = s_C/√2: known prior art, not a derivation. | fitting flag |
+
+## 1. Physics statement
+
+Neutrinos oscillate, so at least two of them have mass, and the leptonic mixing matrix U_PMNS has two large angles (θ₁₂ ≈ 33°, θ₂₃ ≈ 45°) and one small one (θ₁₃ ≈ 8.5°). The conditional makes two claims:
+1. **Seesaw clause.** The SM-singlet right-handed neutrino ν_R (the Λ⁰K⁵ state of the 16) gets a Majorana mass M_R at the scale where SU(2)_R × U(1)_{B−L} breaks to U(1)_Y. That scale is supposed to be fixed by the framework, with no free scale. Light masses then follow from the type-I seesaw, `m_νi = m_D,i²/M_R`, in normal order.
+2. **Mixing clause.** `U_PMNS = U_e† U_TBM`. The tribimaximal frame comes from an A₄ inside Aut(Bring) = S₅. A 1–2 complex charged-lepton rotation U_e then lifts θ₁₃ by `sin²θ₁₃ = ½ sin²θ₁₂ᵉ`.
+
+The physics question underneath: does Bring's S₅ (with the corpus's generation module) *determine* a mixing pattern and a seesaw scale, or only accommodate one?
+
+## 2. Mathematical framings
+
+**F1. Representation theory and residual symmetries.** Take a finite group H ≤ S₅ acting on an irreducible 3-dim subspace W of a Bring module: K⁵ (coordinates), H¹(Bring) ≅ 2(W_std ⊗ sgn), or Λ²K⁵. Mixing is `U = U_e†U_ν`, where U_e diagonalises an abelian G_e ≤ H acting on W with three distinct characters, U_ν diagonalises a Klein G_ν ≅ Z₂² (Majorana residual) or a Z₂, and ⟨G_e, G_ν⟩ = H. Then |U_ij|² = tr(P_i Q_j), a trace of products of rank-one projectors, and lies in the character field (here ℚ or ℚ(√5)). This is a finite enumeration over the subgroup lattice of S₅: attack (a).
+
+**F2. Commutant / invariant theory.** The Majorana matrices allowed by G_ν are the G_ν-invariant symmetric bilinear forms on W, the fixed space of Sym²(W*). TBM means the commutant contains the μ–τ involution. The question "A₄ or S₄?" becomes: which invariant ring of symmetric 3×3 matrices? The magic ones (commutant of J) are 4-dimensional. Magic plus μ–τ is 3-dimensional (Lean §3).
+
+**F3. Polynomial system / Gröbner.** The mixing clause is the variety cut out by unitarity, `|U_e3|² = ½ s₁₂ᵉ²`, and the TM₂ and Jarlskog polynomials in (t₁, t₂). These are already cleared in the existing Lean. Eliminating (t₁, t₂) gives the *sum rules*: atmospheric `|U_τ3|² = 1/2` (§4 Lean), solar `|U_τ1|² = 1/6`, `|U_τ2|² = 1/3`, and the cos δ sum rule. Comparing sum-rule varieties is how TBM+corrections is told apart from GR1+corrections (Ballett et al. 2014).
+
+**F4. Integer programme / Diophantine selection (seesaw scale).** `M_R = M_Z r^{−k}`, `m_D ∈ {m_τ, √q₀ m_τ, …}`, `m₂/m₃ ∈ {4h₀², …}`. Choosing (k, framing, ratio) to land on Δm² is an integer programme over a lattice of exponents. The density lemma (Lean §2) says the feasible set is never empty within a factor r⁻¹. So hitting the target carries about log₂(1/r) ≈ 2.1 bits of selection per exponent, plus one bit per binary framing choice.
+
+**F5. Braids / framed links (Dirac vs Majorana).** On framed links, CP acts by mirror and dual. Framing n ↦ −n, and a Majorana mass is a ΔLk = ±2 vertex. Self-conjugacy means framing 0. Lepton-number conservation is framing conservation (Lean §5; corpus `NeutrinoUnknotSweedlerLift.stabilized_unknot_dirac_vs_majorana`).
+
+**F6. Modular forms (not attempted, high value).** Bring's curve is `H/(Γ₀(2) ∩ Γ(5))` (Braden–Disney-Hogg, citing Narasimhan). PSL(2, ℤ/5) ≅ A₅ is the finite modular group Γ₅ of level-5 modular flavour symmetry (Feruglio 2017; Novichkov–Penedo–Petcov–Titov 2019; Ding–King–Liu–Lu 2019). Bring's period point (Riera–Rodríguez point in X₀(5)) could supply the modulus τ that modular flavour models otherwise fit. See attack A7.
+
+## 3. Catalogue: what the corpus already tried, and every attack option
+
+**Already in the corpus**
+- `BringA4SeesawPMNS.lean` (qou-w6s6): binomial 16-state count, cleared seesaw splitting, 6×-cleared TBM projectors, "A₄-magic" decomposition, 1–2 skew-Cayley reactor transfer, TM₂ at t₁ = 0, cleared Jarlskog. All correct ring identities, and all *standard*: none of them uses Bring. The A₄ label is wrong (§3 below).
+- Witness arms: seesaw k ∈ {12, 14} × {bare, √q₀-framed} m_D × Hecke 4h₀² ratio; θ₁₂ᵉ arms C1–C4; phase φ_e ∈ {π/2, 2π/5}. `selected = none`, but the prose headlines k = 14, the framed arm, C3 and φ_e = π/2.
+- `docs/audits/2026-12-12-seesaw-dm31-plus-1p92-sigma-scope.md`: the +1.6 % Δm²₃₁ cell is set by the √q₀ framing premise alone. Every one-loop RG arm moves it by −17 % to +277 %, and none is selected.
+- `docs/audits/2026-12-16-bring-ngen3-pmns-overlap-drain.md` (`BringThreeGenAndPmnsOverlapBridge.lean`): S₃ commutant no-go, and TM₁ vs TM₂ under `2s₁₃² = h²`. TM₁ gives s₁₂² = 0.318 and TM₂ gives 0.341. Note that `2s₁₃² = h₀²` is itself a chosen identification.
+- `docs/audits/2026-11-24-neutrino-unknot-sweedler-lift.md` (`NeutrinoUnknotSweedlerLift.lean`): a 16-candidate scale menu, four of which land "in band". That is a menu, not a derivation, and the audit's own table shows how dense the menu is. It also has the Dirac/Majorana framing-parity lemma.
+- Owner rulings: 2026-12-07 (ν = σ₁, framing ±1; ν̄ = CP image), 2026-12-07 (N32 CP readout at q⁻¹), 2026-12-15 (k = 14 shown openly as a fit; free SM factors F1–F13 named in the N-table).
+- Beans: `qou-qydm` (neutrino-mass gap; roast (iii) warns against exactly "a seesaw with a hand-picked heavy scale … Dirac vs Majorana asserted"), `qou-y0mq` (PMNS flavour basis), `qou-gen3`, `qou-nu01`.
+
+**Attack options**
+
+| # | Attack | Framing | Tractable? |
+|---|---|---|---|
+| A1 | Enumerate the subgroups of S₅ with 3-dim irreps and all residual pairs; compute the forced patterns exactly | F1 | yes: **run** |
+| A2 | Decide whether the "A₄-magic" matrix is A₄-invariant or needs μ–τ | F2 | yes: **Lean** |
+| A3 | Can "no independent scale tuning" be a ring identity? | F4 | yes: **Lean** |
+| A4 | Self-conjugacy of the ruled neutrino word under CP | F5 | yes: **Lean** |
+| A5 | Octant forced by a 1–2 charged-lepton rotation | F3 | yes: **Lean** |
+| A6 | Fitting audit of the θ₁₂ᵉ arms and the seesaw arms | F4 | yes: **done** (§6) |
+| A7 | Modular A₅ at Bring's modulus: evaluate level-5 weight-2 forms (Novichkov et al. basis) at the Riera–Rodríguez τ and read off the mixing, with no τ fit | F6 | hard (needs the period point to 85 dps and the Γ₅ form basis); top remaining |
+| A8 | Find which residual subgroups Bring's *geometry* singles out: fixed points of S₅ elements on Bring (the 24 + 30 + 20 special points), the hyperelliptic-like involutions, and the real structure (`BringRealStructureTransport.lean`), as a principled G_e / G_ν choice | F1 | medium |
+| A9 | Sum-rule varieties: eliminate (t₁, t₂) for TBM+1–2, GR1+1–2 and A₅(Z₃,K₄)+1–2, and give the cos δ predictions as polynomial identities (Gröbner) | F3 | medium; Lean-able ring identities |
+| A10 | Derive θ₁₂ᵉ from the corpus's charged-lepton words (Hopf, T(2,4), T(2,6) class) without a Clebsch choice, e.g. as an overlap of the e and μ Bring eigenlines | F1 + braids | hard; the derivation clause 2 needs |
+| A11 | Derive a framing-violating ΔLk = 2 operator in the Hecke/skein calculus, or prove none exists (then the neutrino is Dirac and clause 1 is refuted under the 2026-12-07 rulings) | F5 | medium |
+| A12 | Seesaw scale from a ruled structure (Bring–Schwinger α_v, or the two-stage Weinberg threshold of `two-stage-weinberg-chiral-threshold-rg`) with k fixed *before* any comparison | F4 | blocked on a derivation of k |
+
+## 4. Literature and prior art
+
+Searched (WebSearch, 2026-12-18): A₄ TBM, S₄ minimality, A₅ golden ratio, modular A₅, charged-lepton corrections, θ₁₃ ≈ θ_C/√2, GJ Clebsch problem, sum rules, Bring as a modular curve, Majorana and braids.
+
+**Findings that bear directly on the conditional**
+1. **Lam 2008** (arXiv:0804.2622, "The horizontal symmetry for neutrino mixing", PRL 101 (2008) 121602): the only finite group that gives TBM for all Yukawa couplings is S₄ (or a group containing it). A₄ "leads to trimaximal but not bimaximal mixing". Our probe reproduces this inside S₅ exactly.
+2. **Golden ratio from A₅**: Everett–Stuart 2009 (arXiv:0812.1057, PRD 79 085005); Ding–Everett–Stuart 2012 (arXiv:1110.1688): GR1 (cot θ₁₂ = φ) from A₅ with G_e = Z₅ and G_ν = K₄. A₅ is the minimal group for it. GR2 (cos θ₁₂ = φ/2) has no small group. Kajiyama–Raidal–Strumia 2007 (arXiv:0705.4559, PRD 76 117301; refs to verify) first proposed the golden-ratio solar angle. Our probe finds GR1 exactly in Λ²K⁵.
+3. **Bring's curve is a modular curve**: Braden–Disney-Hogg (arXiv:2208.13692, Eur. J. Math. 2023, *already* `braden-disney-hogg-2022`): Bring = `H/(Γ₀(2) ∩ Γ(5))`, credited to Narasimhan 1978. Its period point is distinguished in X₀(5). This links Bring to level-5 modular flavour symmetry (Γ₅ ≅ A₅): Feruglio 2017 (arXiv:1706.08749, *already* `feruglio2017-modular-neutrinos`), Novichkov–Penedo–Petcov–Titov 2019 (JHEP 04 (2019) 174, *already* `novichkov-penedo-petcov-titov2019-modular-a5`), Ding–King–Liu 2019 (arXiv:1903.12588, "Neutrino mass and mixing with A₅ modular symmetry"; journal ref to verify).
+4. **Charged-lepton corrections and the ½ sum rule**: Antusch–King 2005 (hep-ph/0508044, PLB 631 (2005) 42): θ₁₃ ≈ θ₁₂ᵉ/√2 (exactly θ₁₂ᵉ sin θ₂₃). The block's Item 3 is this. King 2005 (hep-ph/0506297, JHEP 0508:105); Masina 2006 (PLB 633:134).
+5. **θ₁₃ = θ_C/√2**: King 2012, "Tri-bimaximal-Cabibbo mixing" (arXiv:1205.0506, PLB 718 (2012) 136). Same s₁₂ = 1/√3 and s₂₃ = 1/√2, with δ ≈ ±90° from TBM plus a Cabibbo-like charged-lepton correction. This is the block's arm C3 at φ_e = π/2.
+6. **GJ Clebsch gives θ₁₂ᵉ ≈ θ_C/3, not 3θ_C**: Antusch–Maurer 2011 (arXiv:1107.3728, PRD 84 075002): with GJ, θ₁₃ = θ_C/(3√2) ≈ 3°. Larger θ₁₃ needs Clebsch 9/2 or 6 (SU(5)). This contradicts calling C3 "reciprocal Georgi–Jarlskog".
+7. **Sum rules**: Ballett–King–Luhn–Pascoli–Schmidt 2014 (arXiv:1410.7573, JHEP 12 (2014) 122): solar sum rules for TBM, BM and GR plus charged-lepton corrections, with cos δ predictions. These are the tests for A9.
+8. **Classification**: Fonseca–Grimus 2014 (arXiv:1405.3678, JHEP 09 (2014) 033): all mixing matrices from finite residual symmetries. Only one column can be fixed by data (TM₁/TM₂-type). de Adelhart Toorop–Feruglio–Hagedorn 2011 (arXiv:1112.1340).
+9. **A₄ origins**: Ma–Rajasekaran 2001 (hep-ph/0106291, PRD 64 113012); Altarelli–Feruglio 2005 (hep-ph/0504165, NPB 720:64) and 2006 (*already* `altarelli-feruglio2006`); Harrison–Perkins–Scott 2002 (*already* `harrison2002`).
+10. **TM₁/TM₂**: Albright–Rodejohann 2009 (EPJC 62:599), already cited in the 12-16 audit text but not as a bib key.
+11. **Seesaw and left–right scale**: Minkowski 1977 (*already*); Mohapatra–Senjanović 1980 (*already* `mohapatra-senjanovic1980`); Yanagida 1979, Gell-Mann–Ramond–Slansky 1979, Schechter–Valle 1980 (missing). In LR models M_R = f v_R has a free Yukawa f. The literature never claims M_R is fixed without a coupling choice, which matches our A3 result.
+12. **Majorana vs CP/self-dual**: Kitaev 2006 App. E (*already* `kitaev2006`): self-dual anyons have θ = θ̄. Kauffman (arXiv:1301.6214, Majorana fermions and braid group representations) is background only. No prior art derives Dirac vs Majorana from framed-knot self-conjugacy. The corpus construction would be new, and it is not yet a derivation.
+
+**PRIOR-ART table (entries the paper should add)**
+
+| Proposed key | Reference | Covers | Where it belongs |
+|---|---|---|---|
+| `lam2008-horizontal-symmetry` | C.S. Lam, PRL 101 (2008) 121602, arXiv:0804.2622 | S₄ minimal for TBM; A₄ gives only trimaximal | `bring-a4-seesaw-pmns-weinberg-lock` Item 2; conjecture clause 2 |
+| `everett-stuart2009-a5` | L.L. Everett, A.J. Stuart, PRD 79 (2009) 085005, arXiv:0812.1057 | A₅ → GR1 | comparison block (alternative pattern); intro |
+| `kajiyama-raidal-strumia2007` | Y. Kajiyama, M. Raidal, A. Strumia, PRD 76 (2007) 117301, arXiv:0705.4559 | golden-ratio solar angle | same |
+| `ding-everett-stuart2012` | G.-J. Ding, L.L. Everett, A.J. Stuart, NPB 857 (2012) 219, arXiv:1110.1688 | GR1 vs GR2 residual symmetries in A₅ | same |
+| `antusch-king2005-charged-lepton` | S. Antusch, S.F. King, PLB 631 (2005) 42, hep-ph/0508044 | θ₁₃ = θ₁₂ᵉ s₂₃ (the block's Item 3) | theorem Item 3 (cite as known) |
+| `king2012-tbc` | S.F. King, PLB 718 (2012) 136, arXiv:1205.0506 | s₁₃ = s_C/√2 (TBC) | conjecture clause 2, comparison arm C3 |
+| `antusch-maurer2011` | S. Antusch, V. Maurer, PRD 84 (2011) 075002, arXiv:1107.3728 | GJ gives θ₁₂ᵉ = θ_C/3; Clebsch alternatives | comparison arm C2/C3 wording |
+| `ballett-etal2014-sum-rules` | P. Ballett, S.F. King, C. Luhn, S. Pascoli, M.A. Schmidt, JHEP 12 (2014) 122, arXiv:1410.7573 | solar sum rules, cos δ | comparison; A9 |
+| `fonseca-grimus2014` | R.M. Fonseca, W. Grimus, JHEP 09 (2014) 033, arXiv:1405.3678 | classification of residual-symmetry mixing | theorem Item 2 remark |
+| `ma-rajasekaran2001` | E. Ma, G. Rajasekaran, PRD 64 (2001) 113012, hep-ph/0106291 | A₄ origin | Item 2 |
+| `altarelli-feruglio2005` | G. Altarelli, F. Feruglio, NPB 720 (2005) 64, hep-ph/0504165 | A₄ TBM model | Item 2 |
+| `albright-rodejohann2009` | C.H. Albright, W. Rodejohann, EPJC 62 (2009) 599 | TM₁/TM₂ | Item 4 (TM₂) |
+| `ding-king-liu2019-modular-a5` | G.-J. Ding, S.F. King, X.-G. Liu, arXiv:1903.12588 (journal ref to verify) | modular A₅ neutrino models | A7 |
+| `narasimhan1978-bring` | (Narasimhan 1978, as cited by Braden–Disney-Hogg; full ref to fetch) | Bring = H/(Γ₀(2)∩Γ(5)) | `brings-surface/` chapter |
+| `yanagida1979`, `gellmann-ramond-slansky1979`, `schechter-valle1980` | standard type-I seesaw | seesaw clause 1 | conjecture clause 1 |
+
+(Already present and correctly used: `minkowski1977`, `harrison2002`, `altarelli-feruglio2006`, `georgi-jarlskog1979`, `mohapatra-senjanovic1980`, `feruglio2017-modular-neutrinos`, `novichkov-penedo-petcov-titov2019-modular-a5`, `braden-disney-hogg-2022`, `kitaev2006`, `esteban-nufit2024`.)
+
+## 5. Re-ranked attacks (after the literature)
+
+1. **A7, modular A₅ at Bring's τ.** This is the only route found where Bring could *fix* the one parameter (τ) that the literature fits. Strong prior-art base, and Bring is literally a level-10 modular curve. Needs the period point at high precision and the Novichkov et al. weight-2 basis.
+2. **A10, θ₁₂ᵉ from the lepton words.** Without it, clause 2 is TBC with a hand-picked Clebsch.
+3. **A11, a ΔLk = 2 operator, or a no-go.** This decides Dirac vs Majorana inside the ruled framing model. A no-go would refute clause 1 as stated.
+4. **A9, sum-rule Gröbner identities** for TBM, GR1 and A₅(Z₃,K₄) plus 1–2 corrections. Cheap, Lean-able, and gives the pattern-discriminating cos δ.
+5. **A8, a geometric choice of residuals** from Bring's special points and real structure.
+6. **A12, the seesaw scale.** Blocked until k is derived. Today it is a fit by ruling.
+
+## 6. Results of the attacks run
+
+**A1 (probe, preregistered; `computations/probes/pmns_bring_residual_symmetry/out.json`).** Exact over ℚ(√5) (integer relation at 85 digits, re-verified to 10⁻⁷⁰). Subgroups with 3-dim irreps:
+- A₄ (×5): degrees (1,1,1,3);
+- S₄ (×5): (1,1,2,3,3);
+- A₅ (×1): (1,3,3,4,5).
+
+S₅ itself has none. Its degree arithmetic leaves (2,3,4,5,8) or (4,4,5,5,6). A 2-dim irrep of S₅ is impossible: it would be faithful, and S₅ is not a finite subgroup of GL₂(ℂ). Forced patterns, with ⟨G_e, G_ν⟩ = H required:
+
+| H | W | (G_e, G_ν) | Pattern |
+|---|---|---|---|
+| A₄ | 3 ⊂ 4 ⊂ K⁵ | (Z₃, K₄ normal) | all-1/3 (θ₁₃ = 35°, excluded) |
+| A₄ | same | (Z₃, Z₂) | **TM₂ only**: column (1/3,1/3,1/3), the rest free |
+| S₄ | 3 or 3′ in K⁵ / K⁵⊗sgn | (Z₃, K₄ ∋ transpositions) | **TBM** |
+| S₄ | same | (Z₄ or K₄, K₄) | BM |
+| A₅ | 3, 3′ ⊂ Λ²K⁵ | (Z₅, K₄) | **GR1**: s₁₂² = (5−√5)/10 = 0.2764 |
+| A₅ | same | (Z₃, K₄) | θ₁₃ = 0, s₁₂² = (3−√5)/6 = 0.1273 (or its complement) |
+| A₅ | same | (K₄, K₄) | entries {1/4, (3±√5)/8}, θ₁₃ large, excluded |
+
+Plus the single-column (G_ν = Z₂) variants listed in `out.json`. The A₅ 3 has multiplicity 0 in the standard 4 (and hence in H⁰(K) and H¹(Bring) restricted to A₅). The golden-ratio 3 sits only in the **10** = Λ²K⁵. **Reading:** Bring permits TBM (through S₄), BM, GR1 and others. It selects none of them. The "A₄" in the block cannot give TBM.
+
+**A2 (Lean).** `magic_democratic_eigen`: magic means (1,1,1) is an eigenvector (TM₂). `magic_mu_tau_eigen_iff`: (0,1,−1) is an eigenvector ⟺ b = c. `magic_not_mu_tau_witness`: [[0,1,2],[1,2,0],[2,0,1]] is magic but not μ–τ symmetric.
+
+**A3 (Lean).** `seesaw_rescaling`, `seesaw_ratio_free_of_MR`, `exponent_selection_brackets` (ring, with the Archimedean step as a named hypothesis), `exponent_selection_brackets_archimedean`. Comparison step, labelled and outside any proof: at r = q₀² − 1 = 0.23205, consecutive k move m_ν by ×4.31. The corpus also lets k skip by 2 (k ∈ {12, 14}), which moves it by ×18.6. With the binary √q₀ framing (×q₀² = 1.232 on Δm²) and the m_D carrier choice (m_τ, not m_t), the 1.6 % agreement of Δm²₃₁ sits well inside what the menu can reach.
+
+**A4 (Lean).** `cp_framing_fixed_iff`, `majorana_bilinear_framing`, `neutrino_framing_one_not_self_conjugate`. Conclusion: under the rulings, ν is not self-conjugate. A Majorana mass is consistent only with a named framing-number-violating condensate. Clause 1 asserts that condensate, and it is not derived. The bean `qou-qydm` roast (iii) trap, "Dirac vs Majorana asserted", applies.
+
+**A5 (Lean).** `octant_deficit_eq`, `lower_octant_strict`: clause 2 forces sin²θ₂₃ < ½. Comparison step, labelled: at s₁₃² = 0.022 this gives sin²θ₂₃ = 0.4888, against the PDG value 0.546 ± 0.021 the corpus uses (−2.7σ). NuFIT octant preferences are themselves unsettled; check the current NuFIT 6.0 NO value before quoting.
+
+**A6 (audit).** Hidden choices in the headline numbers:
+- k = 14 (fit by ruling);
+- √q₀ framing on m_D;
+- m_D,3 = m_τ;
+- m₂/m₃ = 4h₀²;
+- θ₁₂ᵉ arm C3, out of four;
+- φ_e = π/2 vs 2π/5;
+- a 1–2 vs 1–3 charged-lepton rotation (octant).
+
+That makes 7 choices, each with ≥ 2 options. The block's sentence "`selected = none`" is accurate for the witness but not for the prose, which headlines one arm per choice.
+
+**Lean file:** `folio/quantum-observable-universe/lean/QOU/StandardModel/BringA4SeesawPMNSAudit.lean`. Compiled with lean-direct (v4.24.0, restored Mathlib). `#print axioms` on all 10 theorems gives a subset of {propext, Classical.choice, Quot.sound}. It imports only `Mathlib.Tactic` and has no ℝ (the Archimedean lemma is over a generic ordered field, per §7c row "Ordering").
+
+## Decisions only Carl can make
+
+1. **Relabel clause 2's "A₄" to S₄?** TBM needs S₄ (Lam 2008; probe A1). Or restate the clause as TM₂ (what A₄ actually forces), or switch the pattern to A₅ GR1, which lives in the corpus's own **10**. Choosing among TBM, GR1 and TM₂ *by data* would be fitting. Choosing by a structural principle (A7/A8) is not.
+2. **Dirac or Majorana.** Under your 2026-12-07 framing rulings the neutrino is not self-conjugate. Do you want (i) clause 1 kept with a named ΔLk = 2 condensate premise, (ii) attack A11 for a derivation or no-go first, or (iii) the Dirac reading, which retires clause 1's Majorana M_R?
+3. **Arm C3 and the "reciprocal GJ" wording.** It is King's TBC (θ₁₂ᵉ ≈ θ_C), not Georgi–Jarlskog (θ_C/3). Demote C3 from the headline to one arm among four, and cite King 2012 and Antusch–Maurer 2011?
+4. **Approve A7** (modular A₅ at Bring's modulus) as the next front for this conditional?
+5. **A math PR** for the new audit Lean file plus the bibliography additions above (offer on a card; nothing opened).
