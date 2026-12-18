@@ -1,58 +1,67 @@
 import HeckeTemperleyLieb.OcneanuDualTrace
+import Mathlib.Algebra.Ring.GeomSum
 
 /-!
-# Bar invariance and transpose symmetry of the Plancherel weight
+# Bar invariance and transpose symmetry of the Plancherel weight, ring-first
 
 For a Young diagram `μ` with `n` cells, the `q`-Plancherel weight is
-`w_μ(q) = [n]_q! / (∏_{c ∈ μ} [h(c)]_q)²`, with the balanced quantum integer
-`[k]_q = (q^k − q^{−k})/(q − q^{−1})`. This file proves, over any field and for every `q`:
+`w_μ(q) = [n]_q! / (∏_{c ∈ μ} [h(c)]_q)²`. Over any commutative ring `R`, with `q` and its
+inverse given as a pair `u, v` (`u * v = 1` in the folio), the balanced quantum integer is the
+two-variable geometric sum `[k] = Σ_{i<k} u^i v^{k-1-i}`; `qInt_mul_sub` checks that it is the
+usual `(q^k − q^{−k})/(q − q^{−1})`: `[k] · (u − v) = u^k − v^k`. This file proves:
 
-1. `w_μ(q⁻¹) = w_μ(q)`: each `[k]_q` is fixed by `q ↦ q⁻¹`, because numerator and
-   denominator both change sign;
-2. `w_{μᵀ}(q) = w_μ(q)`: transposition is a bijection of cells that preserves hook lengths
-   (`hookLength_transpose`).
+1. bar invariance: exchanging `u` and `v` (the bar involution `q ↦ q⁻¹`) fixes every `[k]`,
+   hence the numerator `[n]!` and the hook product `∏ [h(c)]`;
+2. transpose symmetry: transposition is a bijection of cells that preserves hook lengths
+   (`hookLength_transpose`), so `μ` and `μᵀ` have the same `[n]!` and hook product.
 
-These are items (1) and (2) of `conj:bar-involution-invariance`, with the `[n]_q!` factor
-of the narrative included and with no hypothesis class.
+The weight is their quotient, so it is bar invariant and transpose invariant wherever the hook
+product is invertible. These are items (1) and (2) of `prop:bar-involution-plancherel`.
 
--- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/bar-involution-invariance.md
+Base ring: generic `[CommRing R]`. No division.
+
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/bar-involution-plancherel.md
 -/
+
+set_option autoImplicit false
 
 namespace QOU.SchurWeyl.PlancherelWeightBar
 
 open YoungDiagram
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- The balanced quantum integer `[k]_q = (q^k − q⁻¹^k)/(q − q⁻¹)`. -/
-noncomputable def qInt (q : K) (k : ℕ) : K := (q ^ k - q⁻¹ ^ k) / (q - q⁻¹)
+/-- The balanced quantum integer `[k] = Σ_{i<k} u^i v^{k-1-i}` (with `v = u⁻¹`:
+`q^{k-1} + q^{k-3} + ⋯ + q^{1-k}`). -/
+def qInt (u v : R) (k : ℕ) : R := ∑ i ∈ Finset.range k, u ^ i * v ^ (k - 1 - i)
 
-/-- `[k]_{q⁻¹} = [k]_q`, for every `q` in a field (at `q = 0` or `q² = 1` both sides are
-computed with the field convention `x / 0 = 0`). -/
-theorem qInt_inv (q : K) (k : ℕ) : qInt q⁻¹ k = qInt q k := by
+/-- `[k] · (u − v) = u^k − v^k`: with `v = u⁻¹` this is `[k]_q = (q^k − q^{−k})/(q − q^{−1})`. -/
+theorem qInt_mul_sub (u v : R) (k : ℕ) : qInt u v k * (u - v) = u ^ k - v ^ k :=
+  geom_sum₂_mul u v k
+
+/-- **Bar invariance of `[k]`**: exchanging `u` and `v` fixes it. -/
+theorem qInt_swap (u v : R) (k : ℕ) : qInt v u k = qInt u v k := by
   unfold qInt
-  rw [inv_inv, show q⁻¹ ^ k - q ^ k = -(q ^ k - q⁻¹ ^ k) by ring,
-    show q⁻¹ - q = -(q - q⁻¹) by ring, neg_div_neg_eq]
+  rw [← Finset.sum_range_reflect]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have hi' := Finset.mem_range.mp hi
+  rw [show k - 1 - (k - 1 - i) = i by omega, mul_comm]
 
-/-- The quantum factorial `[n]_q! = ∏_{k=1}^{n} [k]_q`. -/
-noncomputable def qFact (q : K) (n : ℕ) : K := ∏ k ∈ Finset.range n, qInt q (k + 1)
+/-- The quantum factorial `[n]! = ∏_{k=1}^{n} [k]`. -/
+def qFact (u v : R) (n : ℕ) : R := ∏ k ∈ Finset.range n, qInt u v (k + 1)
 
-/-- The hook product `∏_{c ∈ μ} [h(c)]_q`. -/
-noncomputable def hookProd (q : K) (μ : YoungDiagram) : K :=
-  ∏ c ∈ μ.cells, qInt q (hookLength μ c)
+/-- The hook product `∏_{c ∈ μ} [h(c)]`. -/
+def hookProd (u v : R) (μ : YoungDiagram) : R :=
+  ∏ c ∈ μ.cells, qInt u v (hookLength μ c)
 
-/-- The `q`-Plancherel weight `w_μ(q) = [n]_q! / (∏_{c ∈ μ} [h(c)]_q)²`, `n = |μ|`. -/
-noncomputable def plancherelWeight (q : K) (μ : YoungDiagram) : K :=
-  qFact q μ.cells.card / hookProd q μ ^ 2
-
-/-- **Item (1)**: the Plancherel weight is bar-invariant, `w_μ(q⁻¹) = w_μ(q)`. -/
-theorem plancherelWeight_inv (q : K) (μ : YoungDiagram) :
-    plancherelWeight q⁻¹ μ = plancherelWeight q μ := by
-  simp only [plancherelWeight, qFact, hookProd, qInt_inv]
+/-- **Item (1)**: `[n]!` and the hook product are bar invariant. -/
+theorem bar_qFact_hookProd (u v : R) (μ : YoungDiagram) :
+    qFact v u μ.cells.card = qFact u v μ.cells.card ∧ hookProd v u μ = hookProd u v μ := by
+  simp only [qFact, hookProd, qInt_swap, and_self]
 
 /-- Transposition preserves the hook product. -/
-theorem hookProd_transpose (q : K) (μ : YoungDiagram) :
-    hookProd q μ.transpose = hookProd q μ := by
+theorem hookProd_transpose (u v : R) (μ : YoungDiagram) :
+    hookProd u v μ.transpose = hookProd u v μ := by
   unfold hookProd
   refine Finset.prod_nbij' Prod.swap Prod.swap ?_ ?_ ?_ ?_ ?_
   · intro c hc
@@ -76,15 +85,18 @@ theorem card_cells_transpose (μ : YoungDiagram) :
   · intro c _; simp
   · intro c _; simp
 
-/-- **Item (2)**: transpose pairs have equal weight, `w_{μᵀ}(q) = w_μ(q)`. -/
-theorem plancherelWeight_transpose (q : K) (μ : YoungDiagram) :
-    plancherelWeight q μ.transpose = plancherelWeight q μ := by
-  simp only [plancherelWeight, hookProd_transpose, card_cells_transpose]
+/-- **Item (2)**: `μ` and `μᵀ` have the same `[n]!` and hook product. -/
+theorem transpose_qFact_hookProd (u v : R) (μ : YoungDiagram) :
+    qFact u v μ.transpose.cells.card = qFact u v μ.cells.card ∧
+      hookProd u v μ.transpose = hookProd u v μ := by
+  rw [card_cells_transpose, hookProd_transpose]
+  exact ⟨rfl, rfl⟩
 
 /-- Items (1) and (2) together. -/
-theorem bar_involution_plancherel (q : K) (μ : YoungDiagram) :
-    plancherelWeight q⁻¹ μ = plancherelWeight q μ ∧
-      plancherelWeight q μ.transpose = plancherelWeight q μ :=
-  ⟨plancherelWeight_inv q μ, plancherelWeight_transpose q μ⟩
+theorem bar_involution_plancherel (u v : R) (μ : YoungDiagram) :
+    (qFact v u μ.cells.card = qFact u v μ.cells.card ∧ hookProd v u μ = hookProd u v μ) ∧
+      (qFact u v μ.transpose.cells.card = qFact u v μ.cells.card ∧
+        hookProd u v μ.transpose = hookProd u v μ) :=
+  ⟨bar_qFact_hookProd u v μ, transpose_qFact_hookProd u v μ⟩
 
 end QOU.SchurWeyl.PlancherelWeightBar
