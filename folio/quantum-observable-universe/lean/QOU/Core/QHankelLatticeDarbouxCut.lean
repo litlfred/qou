@@ -22,6 +22,8 @@ square partial sums `latticeBox p t k n = t^k Φ_n(Q t², Q^{k+1})`. (The real
   of `qBesselLattice_darboux_lower`.
 * `null_latticeBox_darboux_raise`: `G_t(k) − p^{−k} G_{pt}(k) + p^{1−k} t G_{pt}(k+1)` is null,
   the cut form of `qBesselLattice_darboux_raise`.
+* `null_latticeBox_jacobi`: `t (G_t(k+1) + G_t(k−1)) − (1 + t²) G_t(k) + Q^k G_t(k)` is null,
+  the cut form of `qBesselLattice_jacobi_eq`.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -125,6 +127,40 @@ theorem null_latticeBox_darboux_raise [Archimedean K] (hU : ∀ x : K, 0 < x →
     rw [hwQ, ← hQ, ← hb2]
     linear_combination phiBox Q (Q * (t : K) ^ 2 * Q) w n * hA * (-1) +
       phiBox Q (Q * (t : K) ^ 2 * Q) (Q * w) n * hB
+  rw [heq]
+  exact h
+
+/-- **The lattice Jacobi equation on cuts:**
+`t (G_t(k+1) + G_t(k−1)) − (1 + t²) G_t(k) + Q^k G_t(k)` is null, the cut form of the real
+`qBesselLattice_jacobi_eq` (the three-term recurrence the window identity runs on). -/
+theorem null_latticeBox_jacobi [Archimedean K] (hU : ∀ x : K, 0 < x → IsUnit x)
+    {p : Kˣ} (hp0 : 0 < (p : K)) (hp1 : (p : K) < 1) (t : Kˣ) (k : ℤ) :
+    Null (fun n => (t : K) * (latticeBox p t (k + 1) n + latticeBox p t (k - 1) n) -
+      (1 + (t : K) ^ 2) * latticeBox p t k n +
+      (((p ^ 2) ^ k : Kˣ) : K) * latticeBox p t k n) := by
+  have d1 := null_latticeBox_darboux_lower hU hp0 hp1 t k
+  have d1n := null_latticeBox_darboux_lower hU hp0 hp1 t (k + 1)
+  have d2 := null_latticeBox_darboux_raise hU hp0 hp1 t k
+  have e1 : (((p ^ 2) ^ k : Kˣ) : K) * ((p ^ (-k) : Kˣ) : K) = ((p ^ k : Kˣ) : K) := by
+    rw [← Units.val_mul]; congr 1; group
+  have e2 : (((p ^ 2) ^ k : Kˣ) : K) * ((p ^ (1 - k) : Kˣ) : K) = ((p ^ (k + 1) : Kˣ) : K) := by
+    rw [← Units.val_mul]; congr 1; group
+  have h := ((d1n.const_mul hU (t : K)).add hU (d1.const_mul hU (-1))).add hU
+    (d2.const_mul hU (((p ^ 2) ^ k : Kˣ) : K))
+  have heq : (fun n => (t : K) * (latticeBox p t (k + 1) n + latticeBox p t (k - 1) n) -
+      (1 + (t : K) ^ 2) * latticeBox p t k n +
+      (((p ^ 2) ^ k : Kˣ) : K) * latticeBox p t k n) = fun n =>
+      (t : K) * (latticeBox p t (k + 1) n - (t : K) * latticeBox p t (k + 1 - 1) n -
+          ((p ^ (k + 1) : Kˣ) : K) * latticeBox p (p * t) (k + 1) n) +
+        -1 * (latticeBox p t k n - (t : K) * latticeBox p t (k - 1) n -
+          ((p ^ k : Kˣ) : K) * latticeBox p (p * t) k n) +
+        (((p ^ 2) ^ k : Kˣ) : K) * (latticeBox p t k n -
+          ((p ^ (-k) : Kˣ) : K) * latticeBox p (p * t) k n +
+          ((p ^ (1 - k) : Kˣ) : K) * (t : K) * latticeBox p (p * t) (k + 1) n) := by
+    funext n
+    rw [show k + 1 - 1 = k by ring]
+    linear_combination latticeBox p (p * t) k n * e1 -
+      (t : K) * latticeBox p (p * t) (k + 1) n * e2
   rw [heq]
   exact h
 
