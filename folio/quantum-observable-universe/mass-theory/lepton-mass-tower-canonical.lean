@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.MassTheory.PhysicsProofGapsClosure
 
 
 /-!
@@ -17,18 +18,19 @@ Algebraic content PROVED here:
   - lepton_mass_ratio_electron_eq_one: F_e(q) = 1 by calibration
   - lepton_type_decidable_eq: DecidableEq for LeptonType
 
-Algebraic content STATED (proof body deferred to lake-equipped follow-up):
-  - figure_eight_reduction: (σ_1 σ_2⁻¹)² normal-form expansion in H_3(q)
+Also proved:
+  - figure_eight_reduction: (σ_1 σ_2⁻¹)² normal form in H_3(q), in a
+    noncommutative algebra
+  - lepton_mass_ratio_modulus_bar_invariant: the modulus projection of a
+    bar-equivariant ratio function is bar-invariant
 
 Conjectural content (with sorry):
-  - lepton_mass_ratio (muon/tau cases) — Ref: conj:lepton-mass-tower-canonical
-  - im_q_invariance_at_leading_order — modulus projection invariance
+  - lepton_mass_ratio (muon/tau cases) — Ref: ident:lepton-mass-tower-canonical
 
-Ref: [leitner2026] conj:lepton-mass-tower-canonical
+Ref: [leitner2026] ident:lepton-mass-tower-canonical
 Ref: [leitner2026] docs/audits/2026-05-24-m-mu-over-m-e-operator-rederivation.md
 
 Generic over `[CommRing R]` per AGENTS.md §7c base-ring discipline.
-NOT YET LAKE-VERIFIED — defer to follow-up branch with lake toolchain.
 -/
 
 namespace QOU.BraidKnot.LeptonMassTowerCanonical
@@ -49,15 +51,15 @@ class LeptonMassRatioConjecture {R : Type*} [CommRing R] (q : R) where
 
     For the electron, by calibration convention `F_electron(q) = 1`
     (electron is CAL-1, the mass unit). For muon and tau, the formula
-    is conjectural per `conj:lepton-mass-tower-canonical`. -/
+    is conjectural per `ident:lepton-mass-tower-canonical`. -/
 noncomputable def lepton_mass_ratio
     {R : Type*} [CommRing R] (q : R) [hi : LeptonMassRatioConjecture q] : LeptonType → R
   | LeptonType.electron => (1 : R)  -- calibration convention
   | LeptonType.muon     =>
-      -- Ref: [leitner2026] conj:lepton-mass-tower-canonical
+      -- Ref: [leitner2026] ident:lepton-mass-tower-canonical
       hi.muon_ratio
   | LeptonType.tau      =>
-      -- Ref: [leitner2026] conj:lepton-mass-tower-canonical
+      -- Ref: [leitner2026] ident:lepton-mass-tower-canonical
       hi.tau_ratio
 
 /-- **THEOREM.** The electron mass ratio is the multiplicative identity
@@ -126,53 +128,43 @@ theorem torus_knot_odd_reduction_exists
       rw [e2, hh]; ring
     linear_combination P_k * hσ3 + Q_k * hh
 
-/-- **CONJECTURE.** Figure-eight reduction. -/
-class FigureEightReductionConjecture {R : Type*} [CommRing R] (σ_1 σ_2 h : R) : Prop where
-  reduction : (hh1 : σ_1^2 = h * σ_1 + 1) → (hh2 : σ_2^2 = h * σ_2 + 1) → (hbr : σ_1 * σ_2 * σ_1 = σ_2 * σ_1 * σ_2) → (σ_1 * (σ_2 - h))^2 = σ_2 * σ_1 - h^2 * (σ_1 * σ_2) - h * σ_2 + h^3 * σ_1 + h^2
+/-- **THEOREM.** Figure-eight `(σ₁ σ₂⁻¹)²` normal form in `H₃(q)`.
 
-/-- Figure-eight (σ_1 σ_2⁻¹)² reduction in H_3(q).
-    Requires:
-    - σ_1, σ_2 satisfy Hecke relation: σ_i² = h σ_i + 1
-    - σ_2⁻¹ = σ_2 - h (Hecke definition)
-    - braid relation: σ_1 σ_2 σ_1 = σ_2 σ_1 σ_2
+    In an algebra `A` over a commutative ring `R` (not necessarily
+    commutative, which the braid relation needs: in a commutative ring it
+    forces `σ₁ = σ₂`), with the Hecke relations `σᵢ² = h σᵢ + 1`,
+    `σ₂⁻¹ = σ₂ − h` and the braid relation,
 
-    Result: (σ_1 σ_2⁻¹)² = σ_2 σ_1 - h² σ_1 σ_2 - h σ_2 + h³ σ_1 + h²
+      `(σ₁ σ₂⁻¹)² = σ₂ σ₁ − h² σ₁ σ₂ − h σ₂ + h³ σ₁ + h²`.
 
-    PROOF DEFERRED. The full expansion requires a non-commutative
-    ring setting (CommRing makes braid relation imply σ_1 = σ_2,
-    trivialising the theorem); statement is in CommRing for
-    Lean-syntactic compatibility with the rest of the file, but
-    the actual proof requires `Ring R` + `noncomm_ring` tactic
-    or explicit calc steps with the braid relation. Numerical
-    correctness verified at q_0 in
-    docs/audits/2026-05-24-m-mu-over-m-e-operator-rederivation.md.
-
-    The pattern of the proof:
-    1. σ_1 (σ_2 - h) = σ_1 σ_2 - h σ_1
-    2. expand (σ_1 σ_2 - h σ_1)²
-    3. apply braid σ_1 σ_2 σ_1 = σ_2 σ_1 σ_2
-    4. apply Hecke σ_1² = h σ_1 + 1, σ_2² = h σ_2 + 1
-    5. simplify
--/
+    Proved by `hecke_h3_figure_eight_reduction_noncomm`. -/
 theorem figure_eight_reduction
-    {R : Type*} [CommRing R] (σ_1 σ_2 h : R)
-    [hi : FigureEightReductionConjecture σ_1 σ_2 h]
-    (hh1 : σ_1^2 = h * σ_1 + 1)
-    (hh2 : σ_2^2 = h * σ_2 + 1)
+    {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (σ_1 σ_2 : A) (h : R)
+    (hh1 : σ_1 ^ 2 = h • σ_1 + 1)
+    (hh2 : σ_2 ^ 2 = h • σ_2 + 1)
     (hbr : σ_1 * σ_2 * σ_1 = σ_2 * σ_1 * σ_2) :
-    (σ_1 * (σ_2 - h))^2 = σ_2 * σ_1 - h^2 * (σ_1 * σ_2) - h * σ_2 + h^3 * σ_1 + h^2 := by
-  -- Ref: [leitner2026] — deferred to a non-commutative ring setting +
-  -- lake verification; full proof strategy in the docstring above.
-  exact hi.reduction hh1 hh2 hbr
+    (σ_1 * (σ_2 - algebraMap R A h)) ^ 2 =
+      σ_2 * σ_1 - (h ^ 2) • (σ_1 * σ_2) - h • σ_2 + (h ^ 3) • σ_1 + algebraMap R A (h ^ 2) :=
+  QOU.MassTheory.PhysicsProofGapsClosure.hecke_h3_figure_eight_reduction_noncomm σ_1 σ_2 h hh1 hh2 hbr
 
-/-- **CONJECTURE (Im(q) invariance at LO).** The lepton mass ratio
-    via modulus projection is invariant under q ↦ q̄ at leading order.
-    Statement-only; full proof requires complex extension + explicit F_ℓ. -/
-def lepton_mass_ratio_im_q_invariance_at_LO
-    (ℓ : LeptonType) :
-    True := by
-  trivial
-  -- Ref: [leitner2026] conj:lepton-mass-tower-canonical, property 1
+/-- **THEOREM (modulus projection is bar-invariant).** Let `bar` be an
+    involutive ring endomorphism of a commutative ring `R` (the bar involution
+    `q ↦ q⁻¹`), and let the modulus projection of `x` be `x · bar x`.  If a
+    ratio function `F` commutes with `bar` (as a polynomial or Laurent
+    polynomial with bar-fixed coefficients does), then the modulus projection
+    of `F` takes the same value at `q` and at `bar q`.
+
+    What stays conjectural is the hypothesis `hF` for the lepton ratio
+    functions `F_ℓ`, whose explicit form is not derived
+    (`ident:lepton-mass-tower-canonical`, property 1). -/
+theorem lepton_mass_ratio_modulus_bar_invariant
+    {R : Type*} [CommRing R] (bar : R →+* R) (hbar : ∀ x, bar (bar x) = x)
+    (F : R → R) (hF : ∀ q, F (bar q) = bar (F q)) (q : R) :
+    F (bar q) * bar (F (bar q)) = F q * bar (F q) := by
+  rw [hF, hbar]
+  ring
+  -- Ref: [leitner2026] ident:lepton-mass-tower-canonical, property 1
 
 /-- **THEOREM.** The lepton-tower index walk: leptons are indexed by
     natural numbers via the T(2, 2m+1) torus-knot tower

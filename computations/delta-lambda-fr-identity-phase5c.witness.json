@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-25T01:49:16.782562+00:00",
-  "commitSha": "9f5ecd2f4b49406e66c32c653d6b658d9549ad49",
+  "computedAt": "2026-12-15T12:42:28.916326+00:00",
+  "commitSha": "868dba75ae5274292f274cc341f3151bdf5d3371",
   "assertions": [
     {
       "name": "markov_interface_identity_max_rel_err",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1232531,
+  "durationMs": 1089367,
   "computation": "delta-lambda-fr-identity-phase5c",
   "scriptFile": "delta_lambda_fr_identity_phase5c.py",
-  "scriptHash": "2549f6b0416a",
-  "scriptCommitSha": "22efc06d2d9ca97608f589601e40fccf306fc1f9",
+  "scriptHash": "70a1f0fcc8f2",
+  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -37,14 +37,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

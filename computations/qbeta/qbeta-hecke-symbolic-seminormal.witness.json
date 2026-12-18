@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-26T09:12:12.011749+00:00",
-  "commitSha": "878b7ad528eb777a1721c9cd5276710f6cae68cd",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T02:08:59.902399+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "quadratic_relation_symbolic",
@@ -34,7 +34,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "n = 2..4, worst |Delta trace| = 3.4745941e-50 at 50 dps"
+      "source": "n = 2..4, worst |Delta trace| = 8.8473646e-85 at 50 dps"
     },
     {
       "name": "character_not_class_function_on_words",
@@ -87,21 +87,24 @@
   "durationMs": 0,
   "computation": "qbeta-hecke-symbolic-seminormal",
   "scriptFile": "qbeta_hecke_symbolic_seminormal_probe.py",
-  "scriptHash": "3fbd258bae79",
-  "scriptCommitSha": "0169f7fe9ed7ebf5c09a087c287635554ed7ac0f",
+  "scriptHash": "4ca555fed78c",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -118,5 +121,7 @@
   },
   "caveats": [
     "Validated for n = 2..5. Does not yet evaluate the nucleon words beta_n / beta_p against chi_block_*: those words are q0-BAKED (their d are literal -h(q0)/2, -h(q0)), so a symbolic comparison needs them reconstructed from the four typed-crossing templates first. Not done here, not claimed here."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

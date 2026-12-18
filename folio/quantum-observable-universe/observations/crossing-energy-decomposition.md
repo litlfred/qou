@@ -57,7 +57,7 @@ Let $\mathfrak{H}$ be a knot composite carrying $p$ positive and $m$ negative cr
 
    so it is not independent of $\mathfrak{H}$ in general.
 
-## Algebraic-to-hyperbolic bridge
+**Algebraic-to-hyperbolic bridge**
 
 Writing $\lambda = \ln q$, every algebraic $q$-power maps to a hyperbolic exponential:
 

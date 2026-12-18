@@ -2,8 +2,9 @@
 import json, sys, os, mpmath as mp
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()
-q = mp.mpf("1.1099785827513808075916690956107688798744991218736"); alpha = 1/mp.mpf("137.035999177"); a0 = mp.mpf("0.529177210903")
+q = mp.mpf("1.1099785827513808075916690956107688798744991218736"); alpha = 1/mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10)
 r = mp.sqrt(q+1+1/q); base = a0*(q-1)**2/q/alpha; o = mp.tanh(mp.log(q))
 per = dict(H=1, Cl=3, Br=4, I=5)
 S = {"HCl": ("hydrogen-chloride","H","Cl"), "HBr": ("hydrogen-bromide","H","Br"), "HI": ("hydrogen-iodide","H","I"), "ICl": ("iodine-monochloride","I","Cl")}

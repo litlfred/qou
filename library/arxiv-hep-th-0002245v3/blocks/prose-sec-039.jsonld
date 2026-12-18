@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-hep-th-0002245v3/blocks/prose-sec-039",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Appendix 6.B: Proofs of theorems 6.4, 6.5 and 6.6",
+  "pageStart": 53,
+  "pageEnd": 57,
+  "text": "../sections/sec-039-67-appendix-6b-proofs-of-theorems-64-65-and-66.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-hep-th-0002245v3",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-hep-th-0002245v3",
+  "provenance": "ingested"
+}

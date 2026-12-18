@@ -33,10 +33,8 @@ $T$ has volume $3\,D(y_1)$. Item 4: clearing denominators, the first and third e
 $y_1$; the second is $(z z' z'')^2 = (-1)^2$ and holds for every shape. $\square$
 
 The defining cubic is equivalent to $y^2 = (1-y)^3$. Item 4 therefore says that the geometric gluing
-condition is this algebraic equation. Since $|y_1| > 1$ ([shape bounds](#lem:five-two-shape-bounds)),
-the :refterm[power series]{#power-series} of $\mathrm{Li}_2$ does not converge at $y_1$, which is why
-item 1 uses the continued function.
-The formalisation proves the edge equations at $y_1$; it does not state the converse.
+condition is this algebraic equation.
+Only the edge equations at $y_1$ are proved; the converse is not claimed.
 
 The shapes and the three edge rows are those SnapPy reports for the $5_2$ complement
 \cite{culler2024}. They are used as the definition of $T$, and every statement above is then proved
@@ -52,5 +50,4 @@ cycles and its cusp condition are proved. The identification of the volume of $\
 with $\mathrm{V}_{5_2}$ is conditional only on Poincaré's polyhedron theorem \cite{ratcliffe}. That $\Gamma$ is the holonomy of the
 complete hyperbolic structure on $S^3 \setminus 5_2$, so that $\mathrm{V}_{5_2}$ is its hyperbolic
 volume, is Thurston's hyperbolisation together with Mostow rigidity \cite{thurston1978}, with the
-volume formula of Neumann and Zagier \cite{neumann-zagier1985}; it is cited. The volume conjecture for $5_2$ \cite{ohtsuki2016} is not
-formalised.
+volume formula of Neumann and Zagier \cite{neumann-zagier1985}; it is cited. The volume conjecture for $5_2$ \cite{ohtsuki2016} is cited.

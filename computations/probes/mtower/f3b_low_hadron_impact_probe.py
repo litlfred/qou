@@ -18,12 +18,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import f3b_slot_sum_variants_probe as G  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 mp, X, M, f = G.mp, G.X, G.M, G.f
 z = X.z
 E0 = mp.mpf(M.E_0_CALIBRATION_MEV)
-LOW = [("p", 1, 0), ("n", 0, 1), ("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-       ("6Li", 3, 3), ("7Li", 3, 4)]
+LOW = [(_lab, *_nuclide(_lab).zn) for _lab in ("p", "n", "2H", "3H", "3He", "4He", "6Li", "7Li")]
 
 
 def vhat(word, n):

@@ -360,6 +360,24 @@ def Lepton.word : (l : Lepton) → BraidWord l.strands
   | .charged g => chargedLeptonWord g
   | .neutrino => torusWord2 1 true
 
+/-- The positron's word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`: the CP image of the electron, its mirror word with dual
+weights (owner rulings 2026-12-07). The same word as `electronTimeReversedWord`, under the name the
+blocks cite. -/
+def positronWord : BraidWord 3 := electronTimeReversedWord
+
+/-- The neutrino's word `σ₀ ∈ B₂` (the paper's `σ₁`, named choice N8): its closure is the unknot
+with framing `+1`. The same word as `Lepton.neutrino.word`. -/
+def neutrinoWord : BraidWord 2 := torusWord2 1 true
+
+/-- The antineutrino's word `σ₀⁻¹ ∈ B₂`: the mirror of the neutrino's, the unknot with framing
+`−1`. -/
+def antineutrinoWord : BraidWord 2 := crossingReversal neutrinoWord
+
+/-- The Higgs field's word `σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃`, whose closure is the figure-eight knot `4₁`
+(owner card 2026-12-14, "Add all, statuses as ruled"). Its identification with the Higgs field is
+open; this declaration fixes the word only. -/
+def higgsFieldWord : BraidWord 3 := [⟨0, true⟩, ⟨1, false⟩, ⟨0, true⟩, ⟨1, false⟩]
+
 /-! ## What the words are -/
 
 theorem pionTimeReversedWord_eq : pionTimeReversedWord = torusWord2 2 false := rfl
@@ -376,6 +394,13 @@ theorem writhe_electronWord : BraidWord.writhe electronWord = 3 := by decide
 theorem writhe_wBosonWord : BraidWord.writhe wBosonWord = 4 := by decide
 theorem writhe_zBosonWord : BraidWord.writhe zBosonWord = 6 := by decide
 theorem writhe_higgsBosonWord : BraidWord.writhe higgsBosonWord = 8 := by decide
+theorem writhe_positronWord : BraidWord.writhe positronWord = -3 := by decide
+theorem writhe_neutrinoWord : BraidWord.writhe neutrinoWord = 1 := by decide
+theorem writhe_antineutrinoWord : BraidWord.writhe antineutrinoWord = -1 := by decide
+/-- The Higgs field's word is balanced: writhe `0`, as for the amphichiral `4₁`. -/
+theorem writhe_higgsFieldWord : BraidWord.writhe higgsFieldWord = 0 := by decide
+theorem neutrinoWord_eq_lepton : neutrinoWord = Lepton.neutrino.word := rfl
+theorem antineutrinoWord_eq : antineutrinoWord = torusWord2 1 false := rfl
 theorem writhe_pionTimeReversedWord : BraidWord.writhe pionTimeReversedWord = -2 := by decide
 
 /-- **Linking number = generation.** Twice the linking number of the generation-`g` charged lepton

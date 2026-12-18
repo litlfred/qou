@@ -1,13 +1,11 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:q-heat-equation-unique-argument",
-  renamedFrom: ["prf:q-heat-equation-unique"],
-  title: "Argument for well-posedness of the $q$-heat equation on each $V_j$ (not yet formalised)",
-  uses: ["conj:q-heat-equation-unique"],
-  tags: ["partial-results", "conjecture-support"],
+export default proof({
+  label: "prf:q-heat-equation-unique",
+  renamedFrom: ["rem:q-heat-equation-unique-argument"],
+  title: "Proof of uniqueness of the formal solution of the $q$-heat equation",
+  uses: ["prop:q-heat-equation-unique"],
   authorNotes: [
-    { kind: "status", date: "2026-12-08", body: "Was prf:q-heat-equation-unique, the proof of the former prop:q-heat-equation-unique. The block is now conj:q-heat-equation-unique (bean qou-mpxa) because its Lean is vacuous, so this text is kept as a remark: the argument towards the conjecture, not a proof of it." },
-    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): The argument is complete; the statement stays a conjecture until it is formalised, because the Lean declaration it cites does not reach the initial-value problem." },
+    { kind: "status", date: "2026-12-15", body: "The argument is the human version of the Lean in q-heat-equation-unique.lean (issue #14544): exists_unique (induction on the coefficient index), exists_unique_ordinary (cancelling the unit n + 1), comm_of_invariant and proj_solution. The previous remark (real-time uniqueness through d/dt of exp(t Delta) u(t)) is in the Recycle Bin at fsh-guts/retired-blocks/quantum-observable-universes/2026-12-15-qlog-qheat-conjecture-form/." },
   ],
 });

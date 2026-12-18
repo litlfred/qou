@@ -1,8 +1,9 @@
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Algebra.Module.Pi
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic
 
 /-!
@@ -43,8 +44,6 @@ Base ring: any field (§7c). `CharZero` only where `2 ≠ 0` is used. No empiric
 
 namespace QOU.MassTheory.ProtonReebKZWeight
 
-open Matrix
-
 /-- The transpositions `(i, j)`, `i < j`, of three strands. -/
 def pairs : List (Fin 3 × Fin 3) := [(0, 1), (0, 2), (1, 2)]
 
@@ -55,42 +54,48 @@ def pairCount (a b : Fin 3) : ℕ :=
 
 theorem pairCount_eq_one : ∀ a b : Fin 3, pairCount a b = 1 := by decide
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `Σ_{i<j} P_{ij}` on `W_p`, in the position basis. -/
-def transpositionSum : Matrix (Fin 3) (Fin 3) K := fun a b => (pairCount a b : K)
+/-- `Σ_{i<j} P_{ij}` on `W_p = Fin 3 → K`, as a linear endomorphism. -/
+def transpositionSum : Module.End K (Fin 3 → K) where
+  toFun v a := ∑ b, (pairCount a b : K) * v b
+  map_add' v w := by funext a; simp [mul_add, Finset.sum_add_distrib]
+  map_smul' r v := by
+    funext a
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun b _ => by ring
 
-/-- The all-ones `3 × 3` matrix. -/
-def J : Matrix (Fin 3) (Fin 3) K := fun _ _ => 1
+/-- The all-ones linear endomorphism `J(v)_a = Σ_b v_b` on `Fin 3 → K`. -/
+def J : Module.End K (Fin 3 → K) where
+  toFun v _ := ∑ b, v b
+  map_add' v w := by funext _; simp [Finset.sum_add_distrib]
+  map_smul' r v := by funext _; simp [Finset.mul_sum]
 
-theorem transpositionSum_eq_ones : (transpositionSum : Matrix (Fin 3) (Fin 3) K) = J := by
-  ext a b
+theorem transpositionSum_eq_ones :
+    (transpositionSum : Module.End K (Fin 3 → K)) = J := by
+  apply LinearMap.ext; intro v; funext a
   simp [transpositionSum, J, pairCount_eq_one]
 
-theorem J_sq : (J : Matrix (Fin 3) (Fin 3) K) * J = (3 : K) • J := by
-  ext a b
-  simp [J, Matrix.mul_apply]
+theorem J_sq : (J : Module.End K (Fin 3 → K)) * J = (3 : K) • J := by
+  apply LinearMap.ext; intro v; funext a
+  simp [J, Module.End.mul_apply, Fin.sum_univ_three]
+  ring
 
 theorem shifted_sq (s : K) :
-    (J - s • (1 : Matrix (Fin 3) (Fin 3) K)) * (J - s • 1) =
-      (3 - 2 * s) • J + (s ^ 2) • (1 : Matrix (Fin 3) (Fin 3) K) := by
-  have h := (J_sq (K := K))
-  ext a b
-  have hab := congrFun (congrFun h a) b
-  simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
-    Matrix.mul_one, h] at *
-  simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
-  fin_cases a <;> fin_cases b <;> simp [J] <;> ring
+    (J - s • (1 : Module.End K (Fin 3 → K))) * (J - s • 1) =
+      (3 - 2 * s) • J + (s ^ 2) • (1 : Module.End K (Fin 3 → K)) := by
+  apply LinearMap.ext; intro v; funext a
+  fin_cases a <;> simp [J, Module.End.mul_apply, Fin.sum_univ_three] <;> ring
 
-/-- `(J − s·1)²` is a scalar matrix iff `2s = 3`. -/
-theorem shifted_sq_scalar_iff [CharZero K] (s : K) :
-    (∃ μ : K, (J - s • (1 : Matrix (Fin 3) (Fin 3) K)) * (J - s • 1) =
-        μ • (1 : Matrix (Fin 3) (Fin 3) K)) ↔ 2 * s = 3 := by
+/-- `(J − s·1)²` is a scalar endomorphism iff `2s = 3`. -/
+theorem shifted_sq_scalar_iff (s : K) :
+    (∃ μ : K, (J - s • (1 : Module.End K (Fin 3 → K))) * (J - s • 1) =
+        μ • (1 : Module.End K (Fin 3 → K))) ↔ 2 * s = 3 := by
   rw [shifted_sq]
   constructor
   · rintro ⟨μ, hμ⟩
-    have h01 := congrFun (congrFun hμ 0) 1
-    simp [J] at h01
+    have h01 := congrArg (fun f : Module.End K (Fin 3 → K) => f (Pi.single 1 1) 0) hμ
+    simp [J, Fin.sum_univ_three] at h01
     linear_combination -h01
   · intro h
     refine ⟨s ^ 2, ?_⟩
@@ -98,64 +103,62 @@ theorem shifted_sq_scalar_iff [CharZero K] (s : K) :
     rw [this, zero_smul, zero_add]
 
 /-- The Reeb part on `W_p`: `R = Σ_{i<j} 2κ(P_{ij} − c) = 2κ (J − 3c·1)`. -/
-def reeb (κ c : K) : Matrix (Fin 3) (Fin 3) K :=
+def reeb (κ c : K) : Module.End K (Fin 3 → K) :=
   (2 * κ) • (transpositionSum - (3 * c) • 1)
 
 theorem reeb_eq (κ c : K) :
-    reeb κ c = (2 * κ) • (J - (3 * c) • (1 : Matrix (Fin 3) (Fin 3) K)) := by
+    reeb κ c = (2 * κ) • (J - (3 * c) • (1 : Module.End K (Fin 3 → K))) := by
   simp [reeb, transpositionSum_eq_ones]
 
-/-- For `κ ≠ 0`, `R∘R` is scalar on `W_p` iff `c = 1/2` (the 𝔰𝔩₂ normalisation). -/
-theorem reeb_sq_scalar_iff [CharZero K] (κ c : K) (hκ : κ ≠ 0) :
-    (∃ μ : K, reeb κ c * reeb κ c = μ • (1 : Matrix (Fin 3) (Fin 3) K)) ↔ 2 * c = 1 := by
-  rw [reeb_eq, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
-  have h2κ : (2 * κ) * (2 * κ) ≠ 0 := by
-    have : (2 : K) ≠ 0 := two_ne_zero
-    exact mul_ne_zero (mul_ne_zero this hκ) (mul_ne_zero this hκ)
+/-- For `κ ≠ 0`, `R∘R` is scalar on `W_p` iff `2c = 1` (the 𝔰𝔩₂ normalisation). -/
+theorem reeb_sq_scalar_iff [IsDomain K] [CharZero K] (κ c : K) (hκ : κ ≠ 0) :
+    (∃ μ : K, reeb κ c * reeb κ c = μ • (1 : Module.End K (Fin 3 → K))) ↔ 2 * c = 1 := by
+  rw [reeb_eq, smul_mul_assoc, mul_smul_comm, smul_smul]
+  have h3 : (3 : K) ≠ 0 := by norm_num
   constructor
   · rintro ⟨μ, hμ⟩
-    have key : ∃ ν : K, (J - (3 * c) • (1 : Matrix (Fin 3) (Fin 3) K)) *
-        (J - (3 * c) • 1) = ν • (1 : Matrix (Fin 3) (Fin 3) K) := by
-      refine ⟨((2 * κ) * (2 * κ))⁻¹ * μ, ?_⟩
-      calc (J - (3 * c) • (1 : Matrix (Fin 3) (Fin 3) K)) * (J - (3 * c) • 1)
-          = ((2 * κ) * (2 * κ))⁻¹ • (((2 * κ) * (2 * κ)) •
-              ((J - (3 * c) • (1 : Matrix (Fin 3) (Fin 3) K)) * (J - (3 * c) • 1))) := by
-            rw [smul_smul, inv_mul_cancel₀ h2κ, one_smul]
-        _ = ((2 * κ) * (2 * κ))⁻¹ • (μ • (1 : Matrix (Fin 3) (Fin 3) K)) := by rw [hμ]
-        _ = _ := by rw [smul_smul]
-    have := (shifted_sq_scalar_iff (3 * c)).1 key
-    linear_combination this / 3
+    rw [shifted_sq] at hμ
+    have h01 := congrArg (fun f : Module.End K (Fin 3 → K) => f (Pi.single 1 1) 0) hμ
+    simp [J, Fin.sum_univ_three] at h01
+    have hsub : (3 : K) - 2 * (3 * c) = 0 := h01.resolve_left hκ
+    have hfac : (3 : K) * (1 - 2 * c) = 0 := by linear_combination hsub
+    have h12 : (1 : K) - 2 * c = 0 := (mul_eq_zero.mp hfac).resolve_left h3
+    linear_combination -h12
   · intro h
     obtain ⟨ν, hν⟩ := (shifted_sq_scalar_iff (K := K) (3 * c)).2 (by linear_combination 3 * h)
     exact ⟨(2 * κ) * (2 * κ) * ν, by rw [hν, smul_smul]⟩
 
-/-- At `c = 1/2`, `R∘R = 9κ²·1` on `W_p`. -/
-theorem reeb_sq_sl2 [CharZero K] (κ c : K) (hc : 2 * c = 1) :
-    reeb κ c * reeb κ c = (9 * κ ^ 2) • (1 : Matrix (Fin 3) (Fin 3) K) := by
-  rw [reeb_eq, Matrix.smul_mul, Matrix.mul_smul, smul_smul, shifted_sq]
-  have h3 : (3 : K) - 2 * (3 * c) = 0 := by linear_combination -3 * hc
-  have hc' : c = 1 / 2 := by
-    field_simp
-    linear_combination hc
-  rw [h3, zero_smul, zero_add, smul_smul, hc']
-  congr 1
-  ring
+/-- At `2c = 1`, `R∘R = 9κ²·1` on `W_p`. -/
+theorem reeb_sq_sl2 (κ c : K) (hc : 2 * c = 1) :
+    reeb κ c * reeb κ c = (9 * κ ^ 2) • (1 : Module.End K (Fin 3 → K)) := by
+  have hlin : reeb κ c = κ • ((2 : K) • J - (3 : K) • (1 : Module.End K (Fin 3 → K))) := by
+    rw [reeb_eq]
+    apply LinearMap.ext; intro v; funext a
+    simp only [LinearMap.smul_apply, LinearMap.sub_apply, Module.End.one_apply,
+      Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+    linear_combination -3 * κ * v a * hc
+  rw [hlin, smul_mul_assoc, mul_smul_comm, smul_smul]
+  apply LinearMap.ext; intro v; funext a
+  fin_cases a <;> simp [J, Module.End.mul_apply, Fin.sum_univ_three] <;> ring
 
 /-- Its trace on `W_p` is `27κ²`. -/
-theorem trace_reeb_sq_sl2 [CharZero K] (κ c : K) (hc : 2 * c = 1) :
-    (reeb κ c * reeb κ c).trace = 27 * κ ^ 2 := by
-  rw [reeb_sq_sl2 κ c hc, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin]
-  simp only [smul_eq_mul]
+theorem trace_reeb_sq_sl2 [Nontrivial K] (κ c : K) (hc : 2 * c = 1) :
+    LinearMap.trace K (Fin 3 → K) (reeb κ c * reeb κ c) = 27 * κ ^ 2 := by
+  rw [reeb_sq_sl2 κ c hc, map_smul, Module.End.one_eq_id, LinearMap.trace_id,
+    Module.finrank_fin_fun, smul_eq_mul]
   push_cast
   ring
 
 /-- The `−12` of the production identity, read as `τ(R∘R)` on `W_p`, holds iff `9κ² = −4`.
 In the `−k²·3` reading, `k² = −9κ²`, so this is `k² = 4`. -/
-theorem trace_eq_neg_twelve_iff [CharZero K] (κ c : K) (hc : 2 * c = 1) :
-    (reeb κ c * reeb κ c).trace = -12 ↔ 9 * κ ^ 2 = -4 := by
+theorem trace_eq_neg_twelve_iff [IsDomain K] [CharZero K] (κ c : K) (hc : 2 * c = 1) :
+    LinearMap.trace K (Fin 3 → K) (reeb κ c * reeb κ c) = -12 ↔ 9 * κ ^ 2 = -4 := by
   rw [trace_reeb_sq_sl2 κ c hc]
+  have h3 : (3 : K) ≠ 0 := by norm_num
   constructor
-  · intro h; linear_combination h / 3
+  · intro h
+    have hfac : (3 : K) * (9 * κ ^ 2 - (-4)) = 0 := by linear_combination h
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left h3)
   · intro h; linear_combination 3 * h
 
 end QOU.MassTheory.ProtonReebKZWeight

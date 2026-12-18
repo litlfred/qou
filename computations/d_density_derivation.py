@@ -33,8 +33,9 @@ Output: d-density-derivation.witness.json
 Status:
   • Hecke characters χ_sym, χ_alt — DERIVED (closed form)
   • The rule "ρ_F = m_e · n_chir" itself — CONJECTURE
-    (see conj:mass-volume-factorization and
-     rem:frobenius-packing-density)
+    (the mass-volume-factorization conjecture was retired to
+     fsh-guts retired-blocks/mass-theory/2026-12-07/ on the owner's card
+     of 2026-12-07, bean qou-z4ti; see rem:frobenius-packing-density)
   • Reading (I) vs (II) — ambiguous in the manuscript
 """
 from __future__ import annotations

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.358Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -21,17 +21,7 @@ msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Why this universe"
-msgstr ""
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Physical regimes and limiting context"
-msgstr ""
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Bring's surface algebraic substructure"
+msgid "Bring's surface from symmetry constraints and algebraic substructure"
 msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
@@ -41,12 +31,7 @@ msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Color tube coordinates"
-msgstr ""
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Color fibration and elliptic curves"
+msgid "Color tube coordinates and elliptic fibration"
 msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
@@ -56,7 +41,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Spectral resolvents and gauge structures"
+msgid "Quaternionic spectral resolvents and tetraplectic abelianisation"
+msgstr ""
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Seiberg--Witten residue periods and the Descartes elliptic curve"
 msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
@@ -71,7 +61,17 @@ msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Descartes condition: torus-knot generators and genus completeness"
+msgid "Torus-knot generators and the Hecke photon vertex"
+msgstr ""
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Harmonic types, spectral sunsets, and orbifold quotients on Bring"
+msgstr ""
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Photon stopping depth, cohomological embedding, and Chebyshev genus"
 msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
@@ -91,10 +91,35 @@ msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Orbital Symmetry and Cohomological Embedding"
+msgid "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks"
+msgstr ""
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Two-photon Hecke normal-form channels and colour content"
 msgstr ""
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
+msgstr ""
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Задачи: Bring's surface as a concrete genus-4 curve"
+msgstr ""
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur la surface de Bring: Complements on Bring's Surface"
+msgstr ""
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur le cône tétraplectique: Complements on Bring's Cone"
+msgstr ""
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur la filtration de genre: Complements on Genus Filtration"
 msgstr ""

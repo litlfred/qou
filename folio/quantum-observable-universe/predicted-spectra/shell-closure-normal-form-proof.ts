@@ -11,6 +11,7 @@ export default proof({
     "thm:optimal-normal-form-valley",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): after \"is treated separately\": \" in the [optimal normal form](#thm:optimal-normal-form-valley)\" (later section). Reversed: that theorem now links back to prop:shell-closure-normal-form." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): We formally prove this in Lean." },
   ],
 });

@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hatayama-kuniba-okado-takagi-yamada2000",
+  "type": "article",
+  "title": "Scattering rules in soliton cellular automata associated with crystal bases",
+  "author": [
+    {
+      "family": "Hatayama",
+      "given": "G."
+    },
+    {
+      "family": "Kuniba",
+      "given": "A."
+    },
+    {
+      "family": "Okado",
+      "given": "M."
+    },
+    {
+      "family": "Takagi",
+      "given": "T."
+    },
+    {
+      "family": "Yamada",
+      "given": "Y."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0007175",
+  "note": "arXiv:math/0007175 (v2 2001). The arXiv page lists no journal reference."
+}

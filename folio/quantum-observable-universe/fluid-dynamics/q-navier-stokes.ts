@@ -28,6 +28,10 @@ export default definition({
     // The quantum Euler equation this definition adds dissipation to; the
     // opening sentence introduces the block as exactly that extension.
     "rem:madelung-fluid",
+    // The viscosity sentence: nu_q is Nelson's D of the q-Schroedinger
+    // equation, read in the q-connection chart, in units with c_q = 1.
+    "rem:schrodinger-jet-coaction",
+    "ex:q-connection",
   ],
   tags: ["navier-stokes", "q-deformation", "dissipation", "fluid-dynamics"],
 });

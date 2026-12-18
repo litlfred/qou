@@ -1,15 +1,13 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T07:08:22.540984+00:00",
-  "commitSha": "2b80f097d2ec5349d901901b7c519b23e00c41f2",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 139,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T07:30:47.631366+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 6,
   "computation": "m-p-m-e-li2q",
   "scriptFile": "m_p_m_e_li2q.py",
-  "scriptHash": "c86cd6c91cff",
-  "scriptCommitSha": "d882d17218e4ba101e32cf5905bce4f9b4ccfb81",
+  "scriptHash": "743091afb322",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -32,7 +31,7 @@
     ],
     "reproduce": "python3 -u computations/m_p_m_e_li2q.py"
   },
-  "description": "Re-derives m_p/m_e under symmetric Li_2^q (replacing Faddeev Φ_q per conj:mass-endomorphism-tower SUPERSEDED banner). Compares to legacy Faddeev result and CODATA 1836.152.",
+  "description": "Re-derives m_p/m_e under symmetric Li_2^q (replacing Faddeev Φ_q per ident:mass-endomorphism-tower SUPERSEDED banner). Compares to legacy Faddeev result and CODATA 1836.152.",
   "data": {
     "results": {
       "Phi_q": {
@@ -75,13 +74,13 @@
         },
         "neutron": {
           "desc": 0.7594132088907363,
-          "single": 2.4840571875986686,
+          "single": 2.484057187598669,
           "cross": 0.3724811545571974,
-          "total": 3.615951551046602
+          "total": 3.6159515510466025
         },
         "m_p/m_e": 3.332207110132841,
-        "m_n/m_e": 2.3873161986191733,
-        "m_n/m_p": 0.7164369199500331,
+        "m_n/m_e": 2.3873161986191738,
+        "m_n/m_p": 0.7164369199500332,
         "err_pct_mp_me": 99.81852226231092,
         "err_pct_mn_me": 99.87016169180679
       }
@@ -98,7 +97,7 @@
     "lean_uniqueness_ref": {
       "proton": "qou:QOU.BraidKnot.PeriodicTableUniqueness.h_uniqueness_closed",
       "electron": "qou:QOU.BraidKnot.nucleus_uniqueness_closed (lepton — n/a; no nucleus)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "These theorems certify T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   }

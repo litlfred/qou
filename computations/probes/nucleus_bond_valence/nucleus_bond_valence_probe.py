@@ -31,6 +31,13 @@ The upper bounds themselves are proved in Lean (QOU/MassTheory/NucleusBondValenc
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
@@ -44,7 +51,7 @@ ROOT = HERE.parents[2]
 for p in ("computations", "computations/qbeta", "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 A_MAX = 60
 PREMISES = ("chain", "T3", "V3", "V6", "planar", "KA")
 
@@ -253,7 +260,7 @@ def main():
         "checks": [{"name": n, "pass": bool(o)} for n, o in checks],
         "allPassed": all_ok,
     }
-    (HERE / "nucleus-bond-valence.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "nucleus-bond-valence.witness.json", out, indent=1, ensure_ascii=True)
     return 0 if all_ok else 1
 
 

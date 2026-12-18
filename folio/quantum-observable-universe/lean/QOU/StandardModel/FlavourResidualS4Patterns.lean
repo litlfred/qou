@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # Residual-symmetry mixing patterns in `S₄` (test T2)
 
-The generation `S₄` (named choice N55) acts on its 3-dimensional representation as the
+The generation `S₄` (an uncounted choice of point stabiliser) acts on its 3-dimensional representation as the
 rotation group of the cube. A charged-lepton residual group `G_e` (cyclic, three distinct
 eigenvalues) and a neutrino residual group `G_ν` (a Klein four-group with three distinct
 characters) fix the moduli `|U_ij|²` of the lepton mixing matrix.
@@ -16,7 +16,7 @@ the needed root of unity (§7c base-ring rule). Nothing is evaluated at measured
 
 Four tables appear: tri-bimaximal and democratic for `G_e = Z₃`, bimaximal and one-angle-zero
 for `G_e = Z₄`. So residual symmetry alone does not select tri-bimaximal mixing
-(`residual_tables_differ`); the choice of pair is the named choice N56.
+(`residual_tables_differ`); the choice of pair is an uncounted premise (register row F10).
 Audit: `docs/audits/2026-12-13-flavour-texture-derivation-results.md` §T2.
 -/
 
@@ -144,7 +144,7 @@ theorem table_one_zero (ι : R) (hι : ι ^ 2 = -1) (i j : Fin 3) :
 /-- **Residual symmetry does not single out tri-bimaximal mixing.** The two `Z₃` tables
 differ (`2/3` against `1/3` in the first row), and the two `Z₄` tables differ as well. The
 reactor entries of the four tables are `0`, `1/3`, `1/2` and `1`, never small and nonzero, so
-`θ₁₃` needs a further input (named choice N57). -/
+`θ₁₃` needs a further input (the reactor generator, register row F10). -/
 theorem residual_tables_differ : tbm18 ≠ dem18 ∧ bm16 ≠ oz16 := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · have := congrFun (congrFun h 0) 1; simp [tbm18, dem18] at this

@@ -305,7 +305,7 @@ def stage3_trace(q) -> dict:
     """Deuteron H₆ Markov trace, two independent routes + conventions."""
     # the transfer route evaluates χ at the pinned 50-digit q (as its mpf route
     # did), read here as the rational it is
-    ta, tf, _, _ = tr_m_atom_zn(1, 1, q=_q(Q_50_DIGIT_STR))
+    ta, tf, _, _ = tr_m_atom_zn(1, 1, q=_q(Q_50_DIGIT_STR), max_rows=2)
     tau_p = compute_tau_M_nucleon_H3("p", q)
     tau_n = compute_tau_M_nucleon_H3("n", q)
     cf = {}
@@ -368,6 +368,10 @@ def stage4_sdp() -> dict:
             "duality_gap": d.get("duality_gap"),
             "primal_obj": d.get("primal_obj"),
             "dual_obj": d.get("dual_obj"),
+            # Full-precision companions, carried from the source witness.
+            "duality_gap_str": d.get("duality_gap_str"),
+            "primal_obj_str": d.get("primal_obj_str"),
+            "dual_obj_str": d.get("dual_obj_str"),
             "strong_duality_holds": d.get("strong_duality_holds"),
             "diagnostic": d.get("diagnostic"),
         },
@@ -375,6 +379,9 @@ def stage4_sdp() -> dict:
             "duality_gap": interim.get("duality_gap"),
             "primal_obj": interim.get("primal_obj"),
             "dual_obj": interim.get("dual_obj"),
+            "duality_gap_str": interim.get("duality_gap_str"),
+            "primal_obj_str": interim.get("primal_obj_str"),
+            "dual_obj_str": interim.get("dual_obj_str"),
         },
         "production_default_encoding": d.get("production_default_encoding"),
         "tr_M_beta_D": d.get("tr_M_beta_D"),

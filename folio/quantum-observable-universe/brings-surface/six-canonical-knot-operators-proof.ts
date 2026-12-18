@@ -8,4 +8,7 @@ export default proof({
     "def:q-reeb-flow-on-color-coords",
     "rem:six-canonical-knot-operators-context",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Formal counterpart (moved from prose): Steps 2-3 = six_canonical_knot_operators; wordPerm, wordPerm_append, letterPerm_involutive, wordPerm_braid_relation, boundaryPerm_eq_wordPerm; Step 1 is not in the Lean" },
+  ],
 });
