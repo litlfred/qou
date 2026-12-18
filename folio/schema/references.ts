@@ -4369,9 +4369,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pdg2026-quark-model" },
   { id: "susskind2010-sm-lectures" },
   // 2026-12-18: cited by condition 3(b) of def:quantum-observable-universe (405c1ae00a5, 6b7e07d43b5);
-  // the files were added without ORDER lines.
-  { id: "stephenson-zhang1997" },
+  // the file was added without an ORDER line.
   { id: "zhang1998" },
+  // 2026-12-18: file added without an ORDER line.
+  { id: "wess-zumino1991" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
