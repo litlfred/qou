@@ -156,7 +156,6 @@ export default chapter({
       label: "sec:borromean-nucleon-pair-skein-flavor",
       blocks: [
         "borromean-nucleon-pair-skein-flavor-intro",
-        "neutrino-knot",
         "borromean-quark",
         "borromean-quark-table-data",
         "nucleon-borromean-topology",
@@ -179,6 +178,8 @@ export default chapter({
         "em-spectral-completeness",
         "em-spectral-completeness-proof",
         "rem-em-spectral-singlet-unit-object",
+        "gauge-coupling-uniqueness",
+        "gauge-coupling-uniqueness-proof",
         "trace-flavour-no-go",
       ],
     }),

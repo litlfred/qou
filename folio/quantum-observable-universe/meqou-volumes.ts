@@ -96,6 +96,12 @@ export const meqouVolumes: MeqouVolume[] = [
     number: "II",
     title: "Elements",
     chapters: [
+      "particles-defined",
+      "sm-forces-and-charges",
+      "sm-qed",
+      "sm-qcd",
+      "sm-weak-force",
+      "sm-one-generation",
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",

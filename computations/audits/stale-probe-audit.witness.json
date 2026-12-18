@@ -3010,7 +3010,7 @@
         "witness": "computations/probes/gauge-coupling-uniqueness-probe.witness.json",
         "label": "cor:gauge-coupling-uniqueness",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.md",
+        "md": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"

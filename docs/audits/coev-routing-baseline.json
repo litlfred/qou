@@ -2,16 +2,7 @@
  "boundary": "QOU/Transcendental/",
  "quantities": {
   "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
-   "BraidGeneric": [
-    "classical-choice"
-   ],
-   "braidBadSet": [
-    "classical-choice"
-   ],
    "braidJonesRT": [
-    "classical-choice"
-   ],
-   "kashaevSigma": [
     "classical-choice"
    ]
   },

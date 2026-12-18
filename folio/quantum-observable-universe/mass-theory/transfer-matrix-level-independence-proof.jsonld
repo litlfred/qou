@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
     "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance"
   ],
+  "proofSketch": true,
   "text": "transfer-matrix-level-independence-proof.md",
   "provenance": "authored"
 }
