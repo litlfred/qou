@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T16:29:37.534Z",
+  "generated": "2026-12-18T17:57:56.984Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -1119,6 +1119,15 @@
       "lean": "qou:QOU.BraidsAndKnots.ConfinementCategory"
     },
     {
+      "slug": "confinement-ilp",
+      "chapter": "quantum-networks-and-entanglement",
+      "chapterTitle": "Quantum Networks and Entanglement",
+      "section": "The confinement ILP",
+      "block": "def:confinement-ilp",
+      "kind": "definition",
+      "lean": "qou:QOU.PreTranscription.ConfinementConeILP.Feasible"
+    },
+    {
       "slug": "confinement-level",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
@@ -2215,6 +2224,24 @@
       "block": "rem:glossary-ideal",
       "kind": "remark",
       "lean": null
+    },
+    {
+      "slug": "ilp-feasible-set",
+      "chapter": "quantum-networks-and-entanglement",
+      "chapterTitle": "Quantum Networks and Entanglement",
+      "section": "The confinement ILP",
+      "block": "def:confinement-ilp",
+      "kind": "definition",
+      "lean": "qou:QOU.PreTranscription.ConfinementConeILP.Feasible"
+    },
+    {
+      "slug": "ilp-ground-state",
+      "chapter": "quantum-networks-and-entanglement",
+      "chapterTitle": "Quantum Networks and Entanglement",
+      "section": "The confinement ILP",
+      "block": "def:confinement-ilp",
+      "kind": "definition",
+      "lean": "qou:QOU.PreTranscription.ConfinementConeILP.Feasible"
     },
     {
       "slug": "information-bandwidth",

@@ -50,6 +50,19 @@ export default chapter({
       ],
     }),
     section({
+      title: "The confinement ILP",
+      label: "sec:confinement-ilp",
+      blocks: [
+        "confinement-ilp-intro",
+        "confinement-ilp",
+        "confinement-ilp-cone",
+        "confinement-ilp-cone-proof",
+        "q-ilp-crystal-limit",
+        "q-ilp-crystal-limit-proof",
+        "confinement-ilp-transcription-remark",
+      ],
+    }),
+    section({
       title: "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
       label: "sec:suq2-circuits-groebner",
       blocks: [
