@@ -55,7 +55,3 @@ m(mu) = (q**2 + 1)*(q**8 + q**4 - q**2 + 1)/q**12
   m(mu*[s1 V s1^-1])/m(mu) = (q**4 + 1)*(q**10 + q**6 - q**4 + q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))   q=1: 1
   m(mu*[s0^-1 V s0])/m(mu) = (q**4 + 1)*(q**10 + q**6 - q**4 + q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))   q=1: 1
   m(mu*[s1^-1 V s1])/m(mu) = (q**4 + 1)*(q**10 + q**6 - q**4 + q**2 - 1)/(q**2*(q**8 + q**4 - q**2 + 1))   q=1: 1
-
-[orientation only] conditional qou 1/alpha at q0 = 137.035999126951  alpha/(2pi) = 0.00116140973252
-[orientation only] a(e) at q0 with lambda=[2]/(8pi): 0.0
-[orientation only] a(mu) at q0 with lambda=[2]/(8pi): 0.337954150716

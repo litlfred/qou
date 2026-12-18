@@ -3,8 +3,8 @@
 2026-12-18. Preregistration: `PREREGISTRATION.md` (19:15Z, written before any trace was computed;
 its disclosure lists the two facts I had worked out by hand). Probe: `g_factor_probe.py`, with
 output in `g_factor_probe_output.txt`. Post-hoc explanations: `posthoc_diagnostics.py`, with output
-in `posthoc_diagnostics_output.txt`. Lean: `LeptonGFactorTree.lean` (Mathlib draft, not compiled
-here) and `LeptonGFactorTree_coreCheck.lean` (same argument, core Lean 4.24.0, exit 0, no sorry).
+in `posthoc_diagnostics_output.txt`. Lean: `QOU/StandardModel/LeptonGFactorTree.lean` (lean-verify exit 0, sorry-free, 2026-12-18).
+The numeric orientation block for α (mpmath) stays in the project working folder only.
 Exact `sympy` arithmetic over `ℚ(q)`; `q₀` is the exact rational `1.1099785827513808076`.
 
 ## 1. The definition, and the status of each part

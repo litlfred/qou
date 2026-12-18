@@ -21,7 +21,7 @@
     quadratic response of C5u equals the mass for EVERY photon direction (vacuous T1 pass).
 -/
 import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Group.Hom.Defs
 import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.GroupWithZero.Defs
 import Mathlib.Tactic.LinearCombination
@@ -108,10 +108,10 @@ section Traces
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- **D4c is invisible to every class-level response:** a trace (any `R`-linear map with
+/-- **D4c is invisible to every class-level response:** a trace (any additive map with
 `tr (x y) = tr (y x)`) kills the double commutator `XXV − (XVX + XVX) + VXX`. Products are kept in
 the written order; only cyclicity is used. -/
-theorem character_double_commutator (tr : A →ₗ[R] R)
+theorem character_double_commutator (tr : A →+ R)
     (hcyc : ∀ x y : A, tr (x * y) = tr (y * x)) (X V : A) :
     tr (X * X * V - (X * V * X + X * V * X) + V * X * X) = 0 := by
   have h1 : tr (X * X * V) = tr (X * V * X) := by

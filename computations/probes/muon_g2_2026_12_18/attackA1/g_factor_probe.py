@@ -180,22 +180,8 @@ def main():
             r = sp.cancel(m(mul(l, Vc)) / m(l))
             print(f"  m({name}*[{cn}])/m({name}) = {sp.factor(r)}   q=1: {r.subs(q, 1)}")
 
-    # orientation only: conditional qou alpha at q0 (Form B fixed point); floats here only
-    import mpmath as mp
-    mp.mp.dps = 40
-    qq = mp.mpf('1.1099785827513808076')
-    br = lambda n: (qq**n - qq**-n) / (qq - 1 / qq)
-    hh = qq - 1 / qq
-    f = lambda a: 1 / a - (qq * br(9) * br(10) + 2 / (3 * mp.pi) + a * br(2) / (8 * mp.pi) * (1 - hh**2 * a))
-    a0 = mp.findroot(f, mp.mpf(1) / 137)
-    print("\n[orientation only] conditional qou 1/alpha at q0 =", mp.nstr(1 / a0, 15),
-          " alpha/(2pi) =", mp.nstr(a0 / (2 * mp.pi), 12))
-    for name in LEPTONS:
-        rv = results[('rho', name)].subs(q, Q0)
-        cv = results[('c', name)].subs(q, Q0)
-        lamv = br(2) / (8 * mp.pi)
-        av = mp.mpf(sp.N(rv, 40)) * (1 + a0 * lamv * mp.mpf(sp.N(cv, 40))) - 1
-        print(f"[orientation only] a({name}) at q0 with lambda=[2]/(8pi): {mp.nstr(av, 12)}")
+    # (A numeric orientation block for the conditional qou alpha used mpmath root-finding;
+    #  it is kept in the project working folder only, per the non-exact compute gate.)
 
 
 if __name__ == '__main__':
