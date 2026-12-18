@@ -244,6 +244,66 @@ Decision for Carl added by this round: whether "up spurion = Hodge dual of down 
 acceptable identification to state, tied to the corpus's orientation-reversal reading of
 hypercharge.
 
+## 6c. Third round (after the 18:36Z tap "Name both, keep attacking")
+
+Owner card 2026-12-18 18:36Z (`cmsg_01CLiYvjTLE97k3bqmy2GDQMXcU61QyDe8vsAcKaoXoAKu`), verbatim
+option *"Name both, keep attacking"*. Both premises are now named conjectures with beans:
+`conj:ckm-hodge-dual-coupling` (class `HodgeDualSpurionBridge`, bean `qou-jyhx`) and
+`conj:ckm-three-plus-one-lines` (new class `ThreePlusOneLinesPremise`, bean `qou-juqp`), placed
+after `conj:common-scale-skew-cayley-ckm-texture`, which now `uses` both. No probe was run against
+data, so nothing is preregistered or scored. Lean: same file, §8–§9; axioms
+`propext, Classical.choice, Quot.sound`; no proof holes.
+
+**Literature (this round).** CP in modular flavour models: generalised CP acts on the modulus as
+`τ ↦ −τ̄`, and the modulus is the only source of CP violation (Novichkov, Penedo, Petcov, Titov,
+JHEP 07 (2019) 165, arXiv:1905.11970; arXiv:1910.11553, authors not checked). The Siegel (higher-genus,
+period-matrix) version, CP as `Ω ↦ −Ω̄` on the Siegel upper half space: Ding, Feruglio, Liu,
+*CP symmetry and symplectic modular invariance*, SciPost Phys. 10, 133 (2021), arXiv:2102.06716
+(title, authors and journal verified on the arXiv abstract page; the explicit form `Ω ↦ −Ω̄` is the standard extension of `τ ↦ −τ̄` and was not checked in the full text);
+Baur, Kade, Nilles, Ramos-Sánchez, Vaudrevange, *Siegel modular flavor group and CP from string
+theory*, arXiv:2012.09586. Four generations under `A₅` / binary icosahedral with the quartet split
+`4 → 1 ⊕ 3` by an `A₄`-breaking scalar: Chen, Kephart, Yuan, arXiv:1110.6233 (the closest prior art
+to "three-plus-one"; there the split comes from a vev, not from a `C₅` grading). No paper found that
+puts flavour on Bring's curve, or derives a CP phase from the Hodge star of a fixed curve.
+Consequence for us: Bring's curve is defined over `ℚ`, so its period matrix is a CP-conserving point
+in the Ding–Feruglio–Liu sense. Spontaneous CP violation from the modulus is not available; CP
+violation has to come from how the two sectors use the cohomology, which is what the Hodge-dual
+premise says.
+
+- **R9 proved, standard: CP-parity dichotomy (Hodge-dual premise reduced).**
+  `holomorphic_definite_cp_parity`: on the `S₅`-multiplicity plane of `H¹(Bring; ℝ)` (`J` the
+  rotation, the real structure `σ` a reflection `(a, b; b, −a)`, `a² + b² = 1`; `σ` exists because
+  Bring's equations are real and `S₅`-symmetric, and it anticommutes with `J`), a map commuting with
+  `J` and of definite `σ`-parity is a scalar (even) or a multiple of `J` (odd).
+  `cp_even_map_gives_no_cp`: the even case gives real couplings and plaquette `0`. So the premise is
+  **equivalent** to: the down→up map is `S₅`-equivariant, holomorphic, CP-odd, non-zero. The open
+  content shrinks to "why CP-odd". Not a derivation: a CP-odd relating map is still assumed.
+- **R10 proved (arithmetic) + standard argument: the coupling line is a marked fixed point.**
+  The face rotation `C₅` has exactly four fixed points (Riemann–Hurwitz `6 = 5(2·0 − 2) + 4r`,
+  `r = 4`; they are the centres of the `24/6 = 4` pentagons it stabilises). `N_{S₅}(C₅)` acts by
+  holomorphic maps, maps these points to one another and multiplies the tangent character by every
+  unit, and `zmod5_doubling_orbit_full` gives one orbit of size 4. So the tangent characters are
+  `1, 2, 3, 4` once each, in bijection with the four `C₅` lines of `H^{1,0}`. Marking the coupling
+  line = marking one of the four `C₅`-fixed face centres. `zmod5_units_simply_transitive`: the mark
+  has stabiliser `C₅` in `N_{S₅}(C₅)`; `zmod5_negation_does_not_mark`: an orientation-type bit
+  (`x ↦ −x`) leaves two choices, and the doubling class (odd permutations of `S₅`) must also be
+  broken. Sharpens R6: two bits, not one, must come from outside `Aut(Bring)`. The geometric part
+  (fixed-point count, tangent equivariance) is argued, not formalised.
+- **R11 proved, conditional: the two premises together.** `three_plus_one_gives_common_texture`
+  (no hop non-vanishing assumed, unlike `CyclicSpurionTextureBridge`),
+  `three_plus_one_coupling_iff_connects` (given the lines, "coupling-line charge" = "charged and
+  connecting"), `three_plus_one_and_hodge_dual_give_ckm_shape`: texture, phase `w₁₂ = i a_u` and
+  positivity of `ComplexSkewCayleyJarlskogClass`; the `J ≠ 0` field and the magnitudes are not
+  derived. Witness `threePlusOneLinesPremise_consistent` (charges `(2,3,4)`, `d = s = 1`).
+- **Observability axiom / fibre rank `n = 2` (owner ruling 18:47Z, relayed; another thread adds
+  the axiom).** Checked: no bearing found on either premise. The Hodge premise lives on the
+  2-dimensional multiplicity plane of `H¹(Bring; ℝ)`, whose rank 2 is `H^{1,0} ⊕ H^{0,1}` (Hodge
+  theory on any curve), not the fibre `τ(V) ≅ R²`. Identifying the two would be a new
+  identification, not made here. (For an antisymmetric pairing `E` on `R²`, `U_* = E^{−T}E = −1`, not
+  `J`, so the fibre's modular tick does not supply the Hodge `i` either.) The three-plus-one premise
+  is about the four `C₅` characters of the genus-4 `H^{1,0}`; `n = 2` does not touch it.
+  Not cited in any block until the axiom is on main.
+
 ## 7. Decisions only Carl can make
 
 1. Whether the generation basis is graded by the Bring face rotation `C₅` (needed for R5)
@@ -253,9 +313,9 @@ hypercharge.
    a tap).
 3. (Bib entries: done after the 14:32Z "Open both PRs" tap.) Whether to correct any corpus
    wording that calls Bring "X(5)" (it is `X(Γ₀(2)∩Γ(5))`, a cubic cover of `X(5)`).
-4. Whether to state `HodgeDualSpurionBridge` (up spurion = Hodge dual of down) as an
-   identification, and whether to accept `W = 3 generations ⊕ 1 spurion line` (R7) as the
-   generation premise, given R6 shows no `A₅` symmetry picks the three lines.
+4. (Decided 18:36Z, "Name both, keep attacking": both stated as named conjectures, §6c.)
+5. Open for a later card: whether to adopt "the down→up map is CP-odd" (R9) as the restated
+   Hodge premise, and whether any corpus datum marks one of the four `C₅`-fixed face centres (R10).
 
 ## Sources
 
@@ -272,3 +332,8 @@ hypercharge.
 - https://arxiv.org/abs/hep-th/0404229
 - https://arxiv.org/abs/0811.2417
 - https://arxiv.org/pdf/1301.5111
+- https://arxiv.org/abs/1905.11970
+- https://arxiv.org/pdf/1910.11553
+- https://arxiv.org/abs/2102.06716
+- https://arxiv.org/pdf/2012.09586
+- https://ar5iv.arxiv.org/html/1110.6233
