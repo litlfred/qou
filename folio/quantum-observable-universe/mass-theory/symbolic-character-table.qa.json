@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0dd2f6ce9c55",
+          "ts": "d3ec08fc2b9a",
+          "lean": "4d93c4e1068f",
+          "lean_statement": "fed919f25820"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:36:21.523Z",
+        "reviewed_sha": "e8b992d5e07ae18569d5a5b4dc1e880b21ad7bee",
+        "evidence": "Narrative (sigma_1 seminormal diagonal; trace = sum of row/column contents = ((r q^2 - k)/(q^2-1))(q - q^-1)) matches QOU.SchurWeyl.SigmaOneTrace.trace_genMat_one_eq_coeff_mul and trace_genMat_one_selfConj; both compile sorry-free against Lean v4.24.0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T19:36:21.523Z"
+}
