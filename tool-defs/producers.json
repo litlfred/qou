@@ -338,7 +338,7 @@
         "computations/chemistry/organic-toolbox-95dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.ts",
+        "folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.ts",
         "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox.ts"
       ],
       "scriptExists": true
@@ -3352,7 +3352,7 @@
       "blocks": [
         "folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.ts",
         "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table1-data.ts",
-        "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts"
+        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts"
       ],
       "scriptExists": true
     },

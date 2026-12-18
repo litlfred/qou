@@ -4369,7 +4369,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts",
         "ref": "qou:QOU.FluidDynamics.ns_kummer_specialisation",
         "kind": "proposition",
         "pkg": "qou",
@@ -4388,7 +4388,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction-computation.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-computation.ts",
         "ref": "qou:QOU.FluidDynamics.ns_obstruction_computation",
         "kind": "proposition",
         "pkg": "qou",
@@ -4407,7 +4407,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction-tower.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts",
         "ref": "qou:QOU.FluidDynamics.ns_obstruction_tower",
         "kind": "proposition",
         "pkg": "qou",
@@ -4426,7 +4426,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts",
         "ref": "qou:QOU.FluidDynamics.NSObstruction",
         "kind": "definition",
         "pkg": "qou",
@@ -4437,7 +4437,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.lean"
+          "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -4445,7 +4445,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.ts",
         "ref": "qou:QOU.GaugeFieldFluidDynamics.BoundaryObservability",
         "kind": "definition",
         "pkg": "qou",
@@ -4464,7 +4464,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-singularity-descartes.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-singularity-descartes.ts",
         "ref": "qou:QOU.FluidDynamics.descartes_kummer_root_levels",
         "kind": "theorem",
         "pkg": "qou",
@@ -4521,7 +4521,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts",
         "ref": "qou:QOU.FluidDynamics.p1_nonlinear_uniqueness",
         "kind": "proposition",
         "pkg": "qou",
@@ -4540,7 +4540,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.ts",
         "ref": "qou:QOU.FluidDynamics.p1_spectral_sobolev",
         "kind": "proposition",
         "pkg": "qou",
@@ -4642,7 +4642,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/q-bkm-criterion.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-bkm-criterion.ts",
         "ref": "qou:QOU.FluidDynamics.q_bkm_criterion",
         "kind": "theorem",
         "pkg": "qou",
@@ -4680,7 +4680,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-wellposedness.ts",
         "ref": "qou:QOU.FluidDynamics.q_ns_wellposedness",
         "kind": "theorem",
         "pkg": "qou",
@@ -4756,7 +4756,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-peter-weyl.ts",
         "ref": "qou:QOU.FluidDynamics.quantum_peter_weyl",
         "kind": "theorem",
         "pkg": "qou",
@@ -4775,7 +4775,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/reeb-beltrami-regular-flow.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-beltrami-regular-flow.ts",
         "ref": "qou:QOU.FluidDynamics.BeltramiSteadyEuler.L3.deformation_V",
         "kind": "proposition",
         "pkg": "qou",
