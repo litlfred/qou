@@ -1,0 +1,13 @@
+---
+# qou-hd2t
+$schema: bean/1.0.0
+title: 'Formalise the combinatorial Hodge Laplacian traces (Tr Delta_0 = 2E, Tr Delta_2 = 3F, 3F + 4N_alpha) for rem:equatorial-polar-simplicial-hodge-trace-reading'
+status: todo
+type: task
+priority: low
+created_at: 2026-12-18T15:34:47Z
+updated_at: 2026-12-18T15:34:47Z
+parent: qou-rtxm
+---
+
+2026-12-18 (fix f3, branch claude/fix14-f3-2026-12-18): item 2 of thm:equatorial-polar-kinetic-and-simplicial-hodge now states only the linear face-incidence identities (Lean simplicial_hodge_general_face_grading, whose rfl conjunct 2*E = 2*E was removed). The trace reading (diagonal entry of the unit-weight combinatorial Laplacian = number of faces + number of cofaces; Eckmann 1944, Horak-Jost 2013) moved to the cited remark rem:equatorial-polar-simplicial-hodge-trace-reading. To close: define the incidence data of a finite simplicial complex over Finsets (no Matrix: strangler pre-transcription ratchet), the up and down Laplacian diagonal entries as sums of squared +-1 incidence coefficients, and prove the trace identities by double counting; then the remark can cite the Lean.
