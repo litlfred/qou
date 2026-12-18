@@ -1277,6 +1277,7 @@ import QOU.Core.QHankelOrthogonalityCut
 import QOU.Core.QHankelPhiCut
 import QOU.Core.QHankelPochhammer
 import QOU.Core.QHankelSeriesCut
+import QOU.Core.QHankelUnitNormCut
 import QOU.Core.QHankelWindowCut
 import QOU.Core.QIntegerConventionBridge
 import QOU.Core.QIntegralTransforms
