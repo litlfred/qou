@@ -1,7 +1,9 @@
 import Batteries.Tactic.Alias
 import Leitner2005.Algebra.Lie.SkewedPoisson
+import Leitner2005.RingTheory.FormalGroup.CartierDuality
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
+import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 
 /-!
@@ -30,9 +32,12 @@ alias prop_2_2_3_left := PoissonAlgebra.skewedBracket_mul_left
 alias prop_2_2_3_right := PoissonAlgebra.skewedBracket_mul_right
 alias prop_2_2_3 := PoissonAlgebra.skewedBracket_biderivation
 alias lem_2_2_4 := PoissonAlgebra.skewedBracket_cohomologous
+alias thm_3_1_3_buchberger := GroebnerShirshov.buchberger_criterion_unital
+alias prop_3_1_6_gs_criterion := GroebnerShirshov.isGroebnerBasis_iff_LM_divides_unital
 alias prop_3_2_1_of_jacobi := GroebnerShirshov.lie_isGrobnerShirshovBasis
 alias lie_normalForm_iff_sorted := GroebnerShirshov.lie_normalForm_iff_sorted
 alias cor_3_2_2_pbw := GroebnerShirshov.lie_normalFormBasis_sorted
+alias prop_4_2_7_cartier_duality := FormalGroup.CartierDuality.cartierDualityEquivalence
 alias coeff_mul_factorial_pow := FormalGroup.distPowCoeff_mul_factorial_pow
 alias coeff_zero := FormalGroup.distPowCoeff_zero
 alias coeff_cast_eq_zero := FormalGroup.distPowCoeff_cast_eq_zero

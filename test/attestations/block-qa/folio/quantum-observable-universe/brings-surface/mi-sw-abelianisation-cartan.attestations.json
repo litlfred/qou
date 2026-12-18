@@ -1,0 +1,2285 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan",
+    "path": "folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-cartan"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e",
+          "lean": "003eace2df52"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. Declarative scholarly register."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e",
+          "lean": "003eace2df52"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No filler, hype or stock AI phrasing."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "a46cf3f032dc",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-statement-audit",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-27T13:05:07.188Z",
+        "reviewed_sha": "5c56efca34ea54868ebf1b46224834536965bbb4"
+      },
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-proof-wall-fit-audit",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "fcfffff2d6161119deebf0b79b76012244c907be"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. The statement carries the claim; no interpretive asides."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-proof-wall-fit-audit",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "fcfffff2d6161119deebf0b79b76012244c907be"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. Placement unchanged and fits the section."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-proof-wall-fit-audit",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "fcfffff2d6161119deebf0b79b76012244c907be",
+        "notes": "Narrative statement is geometric (SU(2)-bundle trivialisation, exceptional divisor, SW differential A^0 = X dz = λ_SW). No Real.*, numeric q≈, MeV, or 0<q order hypothesis. brings-surface is a substrate/generic chapter; statement matches its regime."
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. Wall side of the statement unchanged by this edit."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-proof-wall-fit-audit",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "fcfffff2d6161119deebf0b79b76012244c907be",
+        "notes": "Narrative proof (in -proof sibling) uses bundle trivialisation via π₁(SU(2))=0 and weight-space decomposition — purely categorical/geometric. No linarith/IVT/continuity/Real./numeric-eval machinery."
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. Wall side of the proof unchanged by this edit."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "49e1722d0baa",
+          "ts": "42faa8684adf",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:00.339Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: items 1 (bundle triviality) and 2 (unique H,E+- decomposition) not formalised; item 3 is transitivity of two class fields (mi_sw_cartan_reduction.lean:121-149).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "772c0ff5a8bf",
+          "ts": "d468ebae1d90",
+          "lean": "4d8d0f9ff840",
+          "lean_statement": "d26d84e4a728"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:30:15.238Z",
+        "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
+        "evidence": "Bundle triviality now a hypothesis (md:1). Item 2 = mi_sw_cartan_weight_split (mi-sw-abelianisation-cartan.lean:79): unique a H + b E+ + c E- for traceless M, and for skew-Hermitian M Re a = 0, c = -conj b; proof md explains pointwise. Item 1 is the pullback along a section (prose, definitional). Former item 3 and classification in rem:mi-sw-cartan-seiberg-witten; prf:mi-sw-abelianisation cites the remark. Compiled, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "a9c801a7beb1",
+          "ts": "d468ebae1d90",
+          "lean": "4d8d0f9ff840",
+          "lean_statement": "d26d84e4a728"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r4-vol3left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:26:58.092Z",
+        "reviewed_sha": "a6bcf15db406a966307d53340be9ac4df40af402",
+        "evidence": "Lean mi_sw_cartan_weight_split (mi-sw-abelianisation-cartan.lean:71-75) compiled, axioms propext/Classical.choice/Quot.sound: traceless 2x2 complex M = aH+bE+ +cE- uniquely, and skew-Hermitian M gives Re a=0, c=-conj b; matches item 2 (.md:3-13) and the proof item 2 (-proof.md). Item 1 is the pullback along the assumed trivialisation (stated hypothesis). Fix round 3 changed only the closing pointer (.md:15): SW differential can be the Cartan coefficient only of a complexified sl2(C) connection since A^0 is purely imaginary; correct (holomorphic f dz imaginary on d/dx and d/dy forces f=0), no new claim in the lemma."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-false-claim evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-vacuous evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-circular evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-overclaim evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-hidden-dof evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-non-sequitur evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The referenced Lean file is missing, leading to complete divergence.",
+        "severity": "minor",
+        "evidence": "The referenced Lean file is missing, leading to complete divergence."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-citation-misuse evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-definitional-ambiguity evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-empirical-fragility evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-physical-implausibility evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "da-reproducibility evaluated: pass.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Referee verdict: open-objection. Objection: Sibling Lean file is missing.",
+        "verdict": "open-objection",
+        "referee_argument": "The referenced Lean sibling file is missing, preventing formal verification of the claims.",
+        "severity": "critical",
+        "evidence": "Referee verdict: open-objection. Objection: Sibling Lean file is missing."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote brings-surface_seq7.md applying Milnor standard. Replaced passive verbs, enhanced clarity. Simplified the narrative transition lines.",
+        "reviewed_at": "2026-07-07T14:26:55.047944Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.047944Z"
+        },
+        "field_hash": {
+          "md": "ed468e679e04",
+          "ts": "56428a164a1e"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. Flow of the block unchanged in structure; the edit adds scope text in place."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound geometric abelianisation capturing the SW differential in the Cartan U(1) component of the connection.",
+        "reviewed_at": "2026-07-08T09:49:59.000Z",
+        "reviewed_sha": "cb51d4df2d760ef32e2113d84dcc4473a0f4ffd2",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.357Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no negation-contrast construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.393Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no rhetorical-pivot construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.430Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no em-dash construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.466Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no triples construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.503Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no closing-aphorism construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.542Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no meta-commentary construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. \"The identity holds in the trivialising gauge\" is a mathematical scope condition on the claim, not commentary on the text."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.578Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no thesis-restatement construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.617Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no performed-warmth construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.653Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no superlative construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "0fee7e7fd97a",
+          "ts": "56428a164a1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:49.689Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no nonspeakable construction found"
+      },
+      {
+        "field_hash": {
+          "md": "775410267316",
+          "ts": "a2abf98f4eb5",
+          "lean": "940ab9d90a12",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:50:01.000Z",
+        "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
+        "evidence": "Full read of the lemma after #8888 commit 794e9a00 (C18): generators now sl_2(C) = su(2) (x) C; gauge-dependence of A^0 stated. No instance of this pattern."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: 0b38345..edec245 only changes the display spacing around '+'. Mathematics unchanged. No instance at this head; the earlier verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "af92dc6ac618",
+          "ts": "a2abf98f4eb5",
+          "lean": "a157f80b6513",
+          "lean_statement": "7403effca32e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:29:49.000Z",
+        "reviewed_sha": "d8c74f6949d",
+        "evidence": "Re-read at d8c74f6949d. .md and .ts unchanged since the b7fc183094e agent review. The source_hashes now carry a lean hash for lean/QOU/ArchimedeanUniverse/mi_sw_cartan_reduction.lean because this sweep ran with --preload; the earlier sweep resolved no Lean. That Lean file is not touched by #8888 since b7fc. No instance at this head; the earlier verdict stands."
+      }
+    ]
+  }
+}

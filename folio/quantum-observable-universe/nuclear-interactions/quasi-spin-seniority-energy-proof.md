@@ -2,7 +2,7 @@ The idea is to push $S_-$ to the right through the $k$ copies of $S_+$ until it 
 
 **Step 1. Counting particles.** The second relation says $\hat N S_+ = S_+ \hat N + 2 S_+$: moving $\hat N$ past one $S_+$ adds $2$. Starting from $\hat N\varphi = v\varphi$ and adding one pair at a time, induction on $k$ gives $\hat N S_+^k\varphi = (v+2k)\,S_+^k\varphi$.
 
-**Step 2. Removing a pair.** We show $S_-\,S_+^{k+1}\varphi = (k+1)(\Omega - v - k)\,S_+^k\varphi$ by induction on $k$. Write $S_+^{k+1}\varphi = S_+ \cdot S_+^k\varphi$ and use the first relation, $S_- S_+ = S_+ S_- + (\Omega - \hat N)$:
+**Step 2. Removing a pair.** Induction on $k$ shows $S_-\,S_+^{k+1}\varphi = (k+1)(\Omega - v - k)\,S_+^k\varphi$. Write $S_+^{k+1}\varphi = S_+ \cdot S_+^k\varphi$ and use the first relation, $S_- S_+ = S_+ S_- + (\Omega - \hat N)$:
 $$
   S_-\,S_+^{k+1}\varphi = S_+\bigl(S_- S_+^k\varphi\bigr) + (\Omega - \hat N)\,S_+^k\varphi .
 $$
@@ -10,4 +10,4 @@ For $k = 0$ the first term is $S_+ S_-\varphi = 0$, and Step 1 turns the second 
 
 **Step 3. The energy.** For $k = 0$, $S_+S_-\varphi = 0$, which is $E_v(0) = 0$. For $k \ge 1$, Step 2 gives $S_+ S_- S_+^k\varphi = k(\Omega - v - k + 1)\,S_+^k\varphi$, and multiplying by $-G$ gives $E_v(k)$. $\square$
 
-Nothing beyond the two commutation relations is used: no basis, no representation and no division, so the statement holds over any commutative ring. In Lean the three steps are `number_iterate`, `lower_iterate_succ` and `pairing_eigen` in `QOU.Nuclear.QuasiSpinSeniorityStaggering`; each induction step there is a single rewrite with the commutation relation followed by the `module` normaliser.
+Nothing beyond the two commutation relations is used: no basis, no representation and no division, so the statement holds over any commutative ring. Each induction step is a single application of a commutation relation followed by collecting terms.

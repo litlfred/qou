@@ -24,7 +24,7 @@ See [Table 2](#tbl:mass-comparison-table-table2-data).
 
 † **Tautological under the LO chain.** The proton, neutron, and $n$-$p$ split rows return the CODATA inputs because the LO formula collapses to $Z m_p + N m_n$ (no binding correction).
 
-#### FULL $\mathfrak{Q}_\beta$ prediction (framework, no CODATA mass injection)
+**FULL $\mathfrak{Q}_\beta$ prediction (framework, no CODATA mass injection)**
 
 Per [Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md), the framework evaluates the $\beta$-decay Q-value from the electron scale $m_e$ and proton-anchored $q_0$ alone:
 

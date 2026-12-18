@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barnich-brandt-henneaux2000",
+  "type": "article-journal",
+  "title": "Local BRST cohomology in gauge theories",
+  "author": [
+    {
+      "family": "Barnich",
+      "given": "Glenn"
+    },
+    {
+      "family": "Brandt",
+      "given": "Friedemann"
+    },
+    {
+      "family": "Henneaux",
+      "given": "Marc"
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "338",
+  "page": "439-569",
+  "DOI": "10.1016/S0370-1573(00)00049-1",
+  "URL": "https://arxiv.org/abs/hep-th/0002245",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "note": "Owner upload 2026-12-13; held in library/arxiv-hep-th-0002245v3/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083)."
+}

@@ -1,0 +1,55 @@
+S1/S2 shape census (exact)
+A=1 n=3 shapes=3 classical Plancherel mass on >=3 rows = 0.166667 (total 1)
+  z_D: sum f*y = 1 (==1: True); shapes y=0: 1/3; Markov mass on >=3 rows = 0
+  z=q: sum f*y = 1 (==1: True); shapes y=0: 2/3; Markov mass on >=3 rows = 0
+  z=1: sum f*y = 1 (==1: True); shapes y=0: 0/3; Markov mass on >=3 rows = -0.0139948
+A=2 n=6 shapes=11 classical Plancherel mass on >=3 rows = 0.816667 (total 1)
+  z_D: sum f*y = 1 (==1: True); shapes y=0: 7/11; Markov mass on >=3 rows = 0
+  z=q: sum f*y = 1 (==1: True); shapes y=0: 10/11; Markov mass on >=3 rows = 0
+  z=1: sum f*y = 1 (==1: True); shapes y=0: 0/11; Markov mass on >=3 rows = -0.267437
+A=3 n=9 shapes=30 classical Plancherel mass on >=3 rows = 0.986602 (total 1)
+  z_D: sum f*y = 1 (==1: True); shapes y=0: 25/30; Markov mass on >=3 rows = 0
+  z=q: sum f*y = 1 (==1: True); shapes y=0: 29/30; Markov mass on >=3 rows = 0
+  z=1: sum f*y = 1 (==1: True); shapes y=0: 0/30; Markov mass on >=3 rows = -1.3772
+A=4 n=12 shapes=77 classical Plancherel mass on >=3 rows = 0.999566 (total 1)
+  z_D: sum f*y = 1 (==1: True); shapes y=0: 70/77; Markov mass on >=3 rows = 0
+  z=q: sum f*y = 1 (==1: True); shapes y=0: 76/77; Markov mass on >=3 rows = 0
+  z=1: sum f*y = 1 (==1: True); shapes y=0: 0/77; Markov mass on >=3 rows = -5.47931
+S3 colour-singlet rectangle (A,A,A): f*y
+  A=1 z_D: f*y = 0  (zero: True)
+  A=1 z=q: f*y = 0  (zero: True)
+  A=1 z=1: f*y = -0.01399478722  (zero: False)
+  A=2 z_D: f*y = 0  (zero: True)
+  A=2 z=q: f*y = 0  (zero: True)
+  A=2 z=1: f*y = -0.0005815768109  (zero: False)
+  A=3 z_D: f*y = 0  (zero: True)
+  A=3 z=q: f*y = 0  (zero: True)
+  A=3 z=1: f*y = -0.0004013962849  (zero: False)
+  A=4 z_D: f*y = 0  (zero: True)
+  A=4 z=q: f*y = 0  (zero: True)
+  A=4 z=1: f*y = -0.0006525217525  (zero: False)
+S4 ladder ratios f*y(A+1)/f*y(A) vs rho
+  rho^2 = [2][3]/[4] = 1.48930712; rho = 1.220371714 (display only)
+  z_D A=1->2: undefined (0 -> 0)
+  z_D A=2->3: undefined (0 -> 0)
+  z_D A=3->4: undefined (0 -> 0)
+  z=q A=1->2: undefined (0 -> 0)
+  z=q A=2->3: undefined (0 -> 0)
+  z=q A=3->4: undefined (0 -> 0)
+  z=1 A=1->2: ratio 0.041556674; ratio^2/rho^2 = 0.00115957
+  z=1 A=2->3: ratio 0.69018619; ratio^2/rho^2 = 0.319851
+  z=1 A=3->4: ratio 1.6256298; ratio^2/rho^2 = 1.77443
+A=1 n=3: singlet f*y at z_3 = 0.0354643; Markov mass on exactly 3 rows at z_3 = 0.0354643; singlet share of 3-row mass = 1; 3/4 = 0.75 (port-cap ratio, reported only)
+      mass on <=2 rows at z_3 = 0.964536 (at z_D this is 1)
+A=2 n=6: singlet f*y at z_3 = 0.00628859; Markov mass on exactly 3 rows at z_3 = 0.306779; singlet share of 3-row mass = 0.0204988; 3/4 = 0.75 (port-cap ratio, reported only)
+      mass on <=2 rows at z_3 = 0.693221 (at z_D this is 1)
+A=3 n=9: singlet f*y at z_3 = 0.00187337; Markov mass on exactly 3 rows at z_3 = 0.602339; singlet share of 3-row mass = 0.00311017; 3/4 = 0.75 (port-cap ratio, reported only)
+      mass on <=2 rows at z_3 = 0.397661 (at z_D this is 1)
+A=4 n=12: singlet f*y at z_3 = 0.000730818; Markov mass on exactly 3 rows at z_3 = 0.799318; singlet share of 3-row mass = 0.000914302; 3/4 = 0.75 (port-cap ratio, reported only)
+      mass on <=2 rows at z_3 = 0.200682 (at z_D this is 1)
+HELD   P2 z_2 == z_D
+HELD   P6 z_2 != z_3
+HELD   P1 zero iff > N rows (N=2,3,4)
+HELD   P3 normalisation z_2,z_3
+HELD   P4 positive on <=3 rows at z_3
+HELD   P5 singlet positive at z_3

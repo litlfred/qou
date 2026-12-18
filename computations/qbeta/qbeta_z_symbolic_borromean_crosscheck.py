@@ -59,6 +59,7 @@ to test a convention, which the proton pin presupposes.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -70,10 +71,11 @@ sys.path[:0] = [str(_COMP / "qbeta"), str(_COMP), str(_COMP / "hecke"),
                 str(_COMP / "substrate")]
 import _path_bridge  # noqa: F401,E402
 
+from _precision import set_compute_dps  # noqa: E402
 from hecke_character_symbolic import q_character_on_braid_word as chi  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(85)
 
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 Q = sp.Symbol("q", positive=True)
@@ -147,7 +149,8 @@ def main() -> int:
     trM_req = ((r_p / 2 + 6) / r_mu) / (b2 * b3 / q0 ** 3)
     z_mass = mp.findroot(lambda zz: f(zz) - trM_req, zD)
 
-    z_decay = mp.mpf("0.998500302563013")
+    _req_wit = json.loads((_COMP / "qbeta" / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(encoding="utf-8"))
+    z_decay = mp.mpf(str(_req_wit["data"]["required"]["tr_M base"]["z_required"]))
     print(f"\n[4] THREE determinations of ONE parameter (muon pin, q0 = {mp.nstr(q0, 18)})")
     print(f"    z from the CAP  (y_(1^3)=0, derived) = {mp.nstr(zD, 18)}")
     print(f"    z from MASS     (measured m_p)       = {mp.nstr(z_mass, 18)}"

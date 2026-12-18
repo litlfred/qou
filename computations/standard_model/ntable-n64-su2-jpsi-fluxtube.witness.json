@@ -1,0 +1,230 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T16:11:03.593473+00:00",
+  "commitSha": "61a03dfabfb086df37d6780546ca11bc60d0871b",
+  "assertions": [
+    {
+      "name": "qou_nr64_retained_spacing_symanzik_jet_p_iso_and_n65_patch_monotonicity_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube.n64_lattice_jet_fourth_diff_and_symanzik_separation"
+    },
+    {
+      "name": "qou_0tiw_noncircular_rank_one_su2_fusion_and_su3_exclusion_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube.noncircular_rank_one_excludes_su3_and_separates_channels"
+    },
+    {
+      "name": "qou_qpj9_h3_hook_specht_single_braid_jucys_murphy_hyperfine_split_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube.single_braid_jucys_murphy_hyperfine_projector_split"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "ntable-n64-su2-jpsi-fluxtube",
+  "scriptFile": "ntable_n64_su2_jpsi_fluxtube_probe.py",
+  "scriptHash": "44e564fb27af",
+  "scriptCommitSha": "61a03dfabfb086df37d6780546ca11bc60d0871b",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_n64_su2_jpsi_fluxtube_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_n64_su2_jpsi_fluxtube_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Wave-7 gaps: retained-spacing (a > 0) long-wavelength effective-action jet N64 and local-patch correlation decay N65 across varying q(x) > 1 (qou-nr64), non-circular RankOneGaugeData SU(2) Clebsch-Gordan fusion and SU(3) exclusion vs rank3Countermodel (qou-0tiw), and parameter-free single-braid H_3(q) hook-Specht Jucys-Murphy spin-projector hyperfine splitting (qou-qpj9, selected='none', fitted_parameters=0).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_patch_scope": {
+      "q_field_nature": "q(x) > 1 is a locally varying substrate deformation field across cosmic patches; q_0 is solely the local ambient patch benchmark in our solar/galactic patch.",
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "work_dps": 95,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_nr64_retained_spacing_long_wavelength_jet_and_n65_decay": {
+      "symbolic_jet_identities": {
+        "delta4_eq_delta2_sq": true,
+        "four_delta2_minus_double_step_eq_delta4": true,
+        "twelve_delta2_eq_symanzik12_minus_delta2_sq": true,
+        "symanzik_cancels_quartic_1_over_12_artefact": true,
+        "unimproved_quartic_coeff": "-1/12",
+        "symanzik_quartic_coeff": "0",
+        "symanzik_residual_sextic_coeff": "-1/90",
+        "p_iso_single_axis_reflection_isolates_4b": true,
+        "p_iso_four_axis_reflection_sum_kills_cross_term": true
+      },
+      "local_ambient_patch_q0_n64_n65_85dps": {
+        "ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+        "chiral_step_hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "discrete_corr_decay_xi_disc_over_a_85dps": "10.09267945615024539110397035565738256371514636866790226479990530084935726697486263755",
+        "continuum_log_corr_xi_log_over_a_85dps": "9.583985973431364818325232867608594331248481828498427398390365935091715194783851525278",
+        "bulk_pressure_P_press_q0_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+        "ir_quartic_artefact_ln_q0_sq_over_12_85dps": "0.0009072488263996826700228146800348744975572352113456050962425320797381884419484378722644",
+        "exact_evanescent_P_press_over_12_85dps": "0.0009080722255935249793743315076552346574367290403444097303277021587185023525596783256293",
+        "evanescent_to_continuum_jet_ratio_P_over_ln_q_sq_85dps": "1.000907578130588361985964097931196996305046084351846033783400344431827302025829416617",
+        "pressure_identity_residual": "8.631840778963740665693597356801934925780824280901775489496630368055081666367686853741e-97",
+        "cleared_xi_identity_residual": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96"
+      },
+      "varying_patch_q_x_correlation_profile_85dps": {
+        "underdense_patch_46_over_43": {
+          "q_patch_85dps": "1.069767441860465116279069767441860465116279069767441860465116279069767441860465116279",
+          "chiral_step_hbar_q_85dps": "0.06521739130434782608695652173913043478260869565217391304347826086956521739130434782609",
+          "discrete_corr_decay_xi_over_a_85dps": "15.33333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "log_corr_decay_1_over_ln_q_85dps": "14.82771365258890030894814061561581295125673433748903191996324522193353832899247392710",
+          "bulk_quantum_pressure_P_press_85dps": "0.004550050556117290192113245702730030333670374115267947421638018200202224469160768452983"
+        },
+        "mild_underdense_patch_67_over_61": {
+          "q_patch_85dps": "1.098360655737704918032786885245901639344262295081967213114754098360655737704918032787",
+          "chiral_step_hbar_q_85dps": "0.08955223880597014925373134328358208955223880597014925373134328358208955223880597014925",
+          "discrete_corr_decay_xi_over_a_85dps": "11.16666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+          "log_corr_decay_1_over_ln_q_85dps": "10.65884958375380390879610321474244594795118793297306739230278606133399312049246274179",
+          "bulk_quantum_pressure_P_press_85dps": "0.008808416931734768779055541962319549792023489111817959383410814778566185466112062637632"
+        },
+        "local_solar_galactic_patch_q0": {
+          "q_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "chiral_step_hbar_q_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+          "discrete_corr_decay_xi_over_a_85dps": "10.09267945615024539110397035565738256371514636866790226479990530084935726697486263755",
+          "log_corr_decay_1_over_ln_q_85dps": "9.583985973431364818325232867608594331248481828498427398390365935091715194783851525278",
+          "bulk_quantum_pressure_P_press_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755"
+        },
+        "overdense_cusp_44_over_37": {
+          "q_patch_85dps": "1.189189189189189189189189189189189189189189189189189189189189189189189189189189189189",
+          "chiral_step_hbar_q_85dps": "0.1590909090909090909090909090909090909090909090909090909090909090909090909090909090909",
+          "discrete_corr_decay_xi_over_a_85dps": "6.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "log_corr_decay_1_over_ln_q_85dps": "5.771282195658787075825221576118087010288445508882226912040163789670511761443454860370",
+          "bulk_quantum_pressure_P_press_85dps": "0.03009828009828009828009828009828009828009828009828009828009828009828009828009828009828"
+        },
+        "steep_cusp_49_over_37": {
+          "q_patch_85dps": "1.324324324324324324324324324324324324324324324324324324324324324324324324324324324324",
+          "chiral_step_hbar_q_85dps": "0.2448979591836734693877551020408163265306122448979591836734693877551020408163265306122",
+          "discrete_corr_decay_xi_over_a_85dps": "4.083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "log_corr_decay_1_over_ln_q_85dps": "3.559955528108559958957969716485180506131753685716706544807631181193750279996816405003",
+          "bulk_quantum_pressure_P_press_85dps": "0.07942636514065085493656922228350799779371207942636514065085493656922228350799779371208"
+        }
+      },
+      "patch_monotonicity_checks": {
+        "strict_q_patch_increasing": true,
+        "strict_xi_disc_contracting_above_1": true,
+        "strict_bulk_pressure_increasing": true,
+        "max_cleared_identity_residual": "4.959650888252047602830727972806535491253727849535087950744674058933343533726518378675e-96"
+      },
+      "premise_classification": {
+        "N64": "zero-instance Stage-T2 premise carrier N64LongWavelengthEffectiveActionPremise (retained a > 0 jet)",
+        "N65": "derived reading under N64 (-Delta_2(q(x), q(x)^-1) = q(x) hbar_{q(x)}^2, (q(x)-1) xi_disc = q(x))"
+      },
+      "all_exact": true
+    },
+    "qou_0tiw_noncircular_rank_one_su2_emergence": {
+      "legacy_circular_defect_witness": {
+        "legacy_field_expression": "({ twice_j := 1 : SpinLabels }).cat_dim = 2",
+        "rank3_countermodel_classical_dims_fund_ext2_sym2": [
+          3,
+          3,
+          6
+        ],
+        "rank3_countermodel_satisfies_legacy_literal": true,
+        "rank3_countermodel_violates_noncircular_fund_qdim": true
+      },
+      "symbolic_noncircular_identities": {
+        "derived_sym2_qdim_eq_q2_plus_1_plus_qinv2": true,
+        "su3_exclusion_cleared_polynomial_exact": true
+      },
+      "local_ambient_patch_q0_su2_emergence_85dps": {
+        "qdim_fund_V1_two_q0_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "qdim_extSq_V0_exact": "1",
+        "qdim_symSq_V2_three_q0_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "rank3_countermodel_symSq_six_q0_85dps": "6.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+        "su3_exclusion_polynomial_q0_sq_times_gap_85dps": "1.272475284282343873258521570791779943884865289783808401925181625416697273579701544706",
+        "clebsch_gordan_V1_sq_residual": "0.0",
+        "su3_exclusion_polynomial_residual": "0.0",
+        "max_chebyshev_fusion_residual_k1_to_8": "0.0",
+        "chebyshev_spin_tower_qdims_85dps": {
+          "k=1_j=0_trivial": "1",
+          "k=2_twice_j=1": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "k=3_twice_j=2": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "k=4_twice_j=3": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+          "k=5_twice_j=4": "5.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+          "k=6_twice_j=5": "6.388086592175452084863255178649922720615903252408229420510319343956020541715918043486",
+          "k=7_twice_j=6": "7.625342037132496956701417629892559246231369862099751206274393560130805025384450350733",
+          "k=8_twice_j=7": "8.945689817864391069818646559840249950035658998054519425669732732218641456581729724346",
+          "k=9_twice_j=8": "10.36351758814481461547600523561812333604877363511273756949721832282550002549818579397"
+        }
+      },
+      "all_exact": true
+    },
+    "qou_qpj9_single_braid_meson_flux_tube_hyperfine_split": {
+      "obstructions_verified": {
+        "connected_sum_of_zero_volume_torus_links": "0",
+        "two_strand_hecke_H2_abelian_zero_commutator": true,
+        "three_strand_H3_hook_specht_T1_T2_noncommuting": true
+      },
+      "symbolic_h3_hook_specht_identities": {
+        "hecke_quadratic_T1_and_T2": true,
+        "hecke_invertibility_T1_and_T2": true,
+        "artin_three_strand_braid_relation": true,
+        "spin_projectors_orthogonal_bar_invariant": true,
+        "jucys_murphy_J2_J3_commuting_unit_det": true,
+        "H_hyp_eq_hq_sq_times_Eplus_minus_Eminus": true
+      },
+      "local_ambient_patch_q0_single_braid_hyperfine_85dps": {
+        "skein_step_h_q0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "skein_step_sq_h_q0_sq_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+        "normalized_triplet_vector_eigen_shift_plus_hq2_dq_85dps": "0.08788867779369656225558483291260461158584658161811718390703501394936011496763448436346",
+        "normalized_singlet_pseudoscalar_eigen_shift_minus_hq2_dq_85dps": "-0.08788867779369656225558483291260461158584658161811718390703501394936011496763448436346",
+        "spin_averaged_center_of_gravity_shift_exact": "0",
+        "normalized_triplet_minus_singlet_gap_2_hq2_dq_85dps": "0.1757773555873931245111696658252092231716931632362343678140700278987202299352689687269",
+        "cleared_trace_splitting_2_hq2_dq2_85dps": "0.3534701335887525111168278346330262829284686830192891295145620511690310501825366341008",
+        "cleared_q2_minus_qinv2_sq_identity_residual": "4.681676354692198327155849413858676569915023338794183316337155453860383276673999649487e-97",
+        "selected_base_quarkonium_word": "none",
+        "fitted_parameters": 0
+      },
+      "varying_patch_q_x_normalized_hyperfine_gap_85dps": {
+        "classical_q_eq_1_exact": "0",
+        "underdense_patch_46_over_43": "0.07304943281766522010083903789659046331305484050557310225613249929174111197908132123850",
+        "mild_underdense_patch_67_over_61": "0.1418670962724605176606673287585884389302107187322528396267122194563273300186761381634",
+        "local_solar_galactic_patch_q0": "0.1757773555873931245111696658252092231716931632362343678140700278987202299352689687269",
+        "overdense_cusp_44_over_37": "0.4924978916040211309123285651969797361559460938267933782546004774934620572082917161970",
+        "steep_cusp_49_over_37": "1.347526541995106455903882695208425039507370111296446731050117070142553454730374300610"
+      },
+      "strict_hyperfine_gap_increasing_with_q_x": true,
+      "all_exact": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

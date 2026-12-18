@@ -15,7 +15,7 @@
   "title": "Kashaev density prefactor equals joint-tower SDP Wedderburn multiplicity ($\\rho_F = \\nu_{\\mathrm{SDP}}$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization",
-    "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation",
+    "papers/quantum-observable-universe/blocks/conj-atom-word-mass-derivation",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
   "cites": [

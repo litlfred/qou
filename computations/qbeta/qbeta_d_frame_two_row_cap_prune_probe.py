@@ -79,15 +79,18 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]
                         / "tools" / "qou-substrate" / "python"))
 from qou_substrate.witness import _q0_value_for_anchor as _q0_for  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
+
+from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
+from q_parameter import q_at as _q_at  # noqa: E402
 
 # Substrate anchors (proton = experimental pin; muon = ideal CAL-2 pin).
 ANCHORS = {
-    "proton": mp.mpf("1.10997858275138080759166909561076887987449912187357873607281"),
+    "proton": _q_at(85),
     "muon": mp.mpf(_q0_for("muon")),
 }
-M_E = mp.mpf("0.51099895069")
-Q_CODATA = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
+M_E = M_E_MEV
+Q_CODATA = mp.mpf(str(Q_BETA_MEV))
 DIM3 = {(3,): 1, (2, 1): 2, (1, 1, 1): 1}
 
 

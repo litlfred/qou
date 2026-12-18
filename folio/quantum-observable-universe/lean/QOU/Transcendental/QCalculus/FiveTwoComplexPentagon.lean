@@ -635,8 +635,11 @@ theorem fiveTwoSaddleSumRule_holds :
   obtain ⟨t, a, h0, h1, him, hct, hca, hcb, hV⟩ := fiveTwo_sum_V
   refine ⟨t, a, h0, h1, him, hct, hca, hcb, ⟨?_⟩⟩
   rw [Fin.sum_univ_three]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-  rw [show (![a, (starRingEnd ℂ) a, (t : ℂ)] 2) = (t : ℂ) from rfl,
+  rw [show (![a, (starRingEnd ℂ) a, (t : ℂ)] 0) = a from rfl,
+    show (![a, (starRingEnd ℂ) a, (t : ℂ)] 1) = (starRingEnd ℂ) a from rfl,
+    show (![a, (starRingEnd ℂ) a, (t : ℂ)] 2) = (t : ℂ) from rfl,
+    show (![(-1 : ℂ), 1, 1] 0) = (-1 : ℂ) from rfl,
+    show (![(-1 : ℂ), 1, 1] 1) = (1 : ℂ) from rfl,
     show (![(-1 : ℂ), 1, 1] 2) = (1 : ℂ) from rfl, hV]
   simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
     Complex.I_re, Complex.I_im, mul_zero, sub_zero, mul_one, add_zero]

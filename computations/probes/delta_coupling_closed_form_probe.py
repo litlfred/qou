@@ -31,7 +31,7 @@ The cross-coupling residuals consumed below are the canonical
 The 2-decomposition for ⁴He counts the ³He sub-clusters
 (combinatorial: (4 choose 3) = 4 sub-clusters / 2 per pair = 2);
 the (D, free-nucleon) decompositions for ³He and T follow the
-atomic-braid-recipe topology (`recursive-atom-knot-atlas.md`).
+atomic-braid-recipe topology (`recursive-atom-atlas.md`).
 There is no "modeling choice" — the decomposition is determined
 by the substrate braid topology, and the residuals are per-atom
 Δ_cat differences derived from the same Markov-trace formula.
@@ -143,7 +143,7 @@ def _build_anchors(dc: dict[str, mp.mpf]) -> list[tuple[str, mp.mpf, str]]:
     differences.  Returns a list of (label, value_MeV, formula_str).
 
     The decompositions are determined by the atomic-braid-recipe
-    topology (`recursive-atom-knot-atlas.md`):
+    topology (`recursive-atom-atlas.md`):
       ⁴He: 4 strands of 3-baryon NF → 2 ³He sub-clusters per pair
       ³He = D + p (³He braid factors as deuteron-braid + proton-braid)
       T   = D + n (T   braid factors as deuteron-braid + neutron-braid)

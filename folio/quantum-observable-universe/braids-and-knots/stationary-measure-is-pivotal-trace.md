@@ -1,4 +1,4 @@
-Let $V$ be the two-dimensional carrier object of [the asymmetric-exclusion convention-$D$ derivation](#rem:exclusion-forces-convention-d) in the ribbon category $\mathbf{C}$ of $U_q(\mathfrak{sl}_2)$-modules, with :refterm[categorical bra–ket]{#categorical-bra-ket} basis states $|0\rangle, |1\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V)$ representing a hole and a particle. The pivotal element $K$ acts by $q^{-1}$ on a hole and by $q$ on a particle, and the quantum dimension of $V$ is $[2] = q + q^{-1}$.
+Let $V$ be the two-dimensional carrier object of [the asymmetric-exclusion Markov-trace derivation](#rem:exclusion-forces-convention-d) in the ribbon category $\mathbf{C}$ of $U_q(\mathfrak{sl}_2)$-modules, with :refterm[categorical bra–ket]{#categorical-bra-ket} basis states $|0\rangle, |1\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V)$ representing a hole and a particle. The pivotal element $K$ acts by $q^{-1}$ on a hole and by $q$ on a particle, and the quantum dimension of $V$ is $[2] = q + q^{-1}$.
 
 **The measure is the trace.** Write $\mu_\rho$ for the product measure of density $\rho = q^{2}/(1 + q^{2})$ on configurations $c \in \{0,1\}^{n}$. For every operator $M$ on $V^{\otimes n}$,
 $$
@@ -21,7 +21,7 @@ The dictionary between the two descriptions is:
 
 **Where sampling fails.** The inverse $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$ has the diagonal entry $-(q - q^{-1}) < 0$ on the configuration $10$. A change of basis by a diagonal matrix leaves diagonal entries unchanged, so no rescaling of the basis makes $\sigma_i^{-1}$ non-negative. The same holds for the neutron–neutron crossing of the transfer matrix. A sample average over such a word has terms of both signs, and its variance is not controlled by the trace.
 
-## Scope
+**Scope**
 
 - The identity holds for every $n$ and every operator $M$. It does not depend on $M$ being stochastic.
 - A sample average converges at the rate $N^{-1/2}$ in the number of samples $N$. It is a check on the exact trace, never a substitute for it.

@@ -1,9 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:em-coupling-bring-zero-mode-argument",
-  renamedFrom: ["prf:em-coupling-bring-zero-mode"],
-  interprets: "conj:em-coupling-bring-zero-mode",
+export default proof({
+  label: "prf:em-coupling-bring-zero-mode-sketch",
+  sketch: true,
+  of: "conj:em-coupling-bring-zero-mode",
+  renamedFrom: ["prf:em-coupling-bring-zero-mode", "rem:em-coupling-bring-zero-mode-argument"],
   title:
     "Proof of the additive Bring zero-mode form $1/\\alpha_{EM} = q\\cdot[9]_q\\cdot[10]_q + 2g/(4\\pi(g-1))$ (conditional)",
   uses: [

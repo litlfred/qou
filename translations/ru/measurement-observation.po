@@ -13,15 +13,18 @@ msgstr "Измерение и наблюдение"
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Введение"
-
-#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
-msgctxt "title"
-msgid "Bundle Structure and Observation"
-msgstr "Структура расслоения и наблюдение"
+msgid "State-bundle initial conditions and projective observation"
+msgstr "Начальные условия расслоения состояний и проективное наблюдение"
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
 msgid "Intention and the Energetic Cost of Observation"
 msgstr "Намерение и энергетическая цена наблюдения"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Введение"
+
+#~ msgctxt "title"
+#~ msgid "Bundle Structure and Observation"
+#~ msgstr "Структура расслоения и наблюдение"

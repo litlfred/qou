@@ -165,7 +165,7 @@ def main() -> None:
     }
 
     out = (
-        WitnessBuilder.wrap_legacy(
+        _save_silent_witness(WitnessBuilder.wrap_legacy(
             "term7-chi5-basis",
             payload,
             script_path=__file__,
@@ -173,8 +173,7 @@ def main() -> None:
         )
         .set_audit_only(
             "docs/audits/2026-05-09-refocused-1ppb-workplan-v3.md"
-        )
-        .save()
+        ))
     )
 
     print("Term 7 χ_5 partition-weight basis:")
@@ -183,6 +182,27 @@ def main() -> None:
               f"{r['n_partitions_height_6']} partitions, "
               f"Σw_λ = {r['total_wedderburn_weight']}")
     print(f"\nWitness: {out}")
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:cyclotomic-depth3-dimension-synthesis",
+  proofs: ["prf:cyclotomic-depth3-dimension-synthesis-sketch"],
   title:
     "Cyclotomic depth-3 dimension synthesis: $(K - 3)/2$ at every prime $K \\geq 5$",
   computation: {

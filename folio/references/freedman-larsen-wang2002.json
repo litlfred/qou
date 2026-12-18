@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "freedman-larsen-wang2002",
+  "type": "article-journal",
+  "title": "The two-eigenvalue problem and density of Jones representation of braid groups",
+  "author": [
+    {
+      "family": "Freedman",
+      "given": "Michael H."
+    },
+    {
+      "family": "Larsen",
+      "given": "Michael J."
+    },
+    {
+      "family": "Wang",
+      "given": "Zhenghan"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "228",
+  "page": "177-199",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.1007/s002200200636",
+  "URL": "https://doi.org/10.1007/s002200200636"
+}

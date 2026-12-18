@@ -4,6 +4,13 @@
 Pre-registered in PREREGISTRATION.md (same directory, committed first).
 Diagnostics only: no arm is adopted on these numbers. mpmath, 50 dps, no float64.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import pathlib
 import sys
@@ -78,8 +85,7 @@ gate_q = abs(mp.mpf(a0["q0"]) - q_prod) < mp.mpf("1e-22")
 gate_qb = abs(mp.mpf(a0["Qbeta_MeV_at_q0"]) - mp.mpf("0.325433929")) < mp.mpf("1e-9")
 print("gate A0 q0 == q_at:", gate_q, " gate A0 Q_beta == 0.325433929:", gate_qb)
 for r in rows:
-    print(json.dumps(r, ensure_ascii=False))
+    print(json.dumps(r, ensure_ascii=False, default=_mpf_strict_json_default))
 out = pathlib.Path(__file__).with_name("result.json")
-out.write_text(json.dumps({"gate_q0": gate_q, "gate_qbeta": gate_qb, "rows": rows},
-                          indent=1, ensure_ascii=False))
+atomic_write_json(out, {"q0Anchor": "comparison", "q0AnchorReason": "evaluates alternative /q^3 normalisers against both proton and muon pins", "gate_q0": gate_q, "gate_qbeta": gate_qb, "rows": rows}, indent=1, ensure_ascii=False)
 sys.exit(0 if (gate_q and gate_qb) else 1)

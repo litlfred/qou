@@ -32,7 +32,6 @@ open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
 open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open Complex Set
 section Assembly
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 variable {m : ℕ}
 
 /-- Rigidity on a closed interval `S` through the base point `0`, given that the points with

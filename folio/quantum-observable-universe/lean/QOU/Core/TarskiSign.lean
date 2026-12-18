@@ -77,7 +77,7 @@ open Finset QOU.AppendixSurreals
 
 section Certificates
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The Bernstein-basis polynomial on `[a, b]` of degree `n` with coefficients
 `c`: `∑_{i ≤ n} cᵢ (x - a)^i (b - x)^(n-i)`. Binomial factors are absorbed

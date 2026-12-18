@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
     "papers/quantum-observable-universe/blocks/rem-descended-level-zero-commutative-model",
     "papers/quantum-observable-universe/blocks/prf-topological-mass",
-    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
+    "papers/quantum-observable-universe/blocks/ident-mass-endomorphism-tower",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],
   "proofs": [

@@ -14,6 +14,10 @@
   "kind": "remark",
   "title": "Open problems in the $q$-deformed Navier--Stokes programme",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-qns-unit-layers",
+    "papers/quantum-observable-universe/blocks/conj-ns-obstruction-tower",
+    "papers/quantum-observable-universe/blocks/conj-ns-obstruction-computation",
+    "papers/quantum-observable-universe/blocks/prop-q-bkm-criterion",
     "papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli",
     "papers/quantum-observable-universe/blocks/rem-vortex-reconnection",
     "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions",
