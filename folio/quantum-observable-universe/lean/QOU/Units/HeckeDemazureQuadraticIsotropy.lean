@@ -13,7 +13,7 @@ file shows nothing is lost: a quadratic fixed by `Tᵢ` with eigenvalue `Q` is e
 
 Write a quadratic relative to the pair `(x, y) = (xᵢ, xᵢ₊₁)` as
 `a x² + b y² + c xy + x·u + y·v + w`, with `u, v` linear and `w` quadratic in the other three
-variables (elements of `R`-modules `L`, `W`). The Demazure operator acts by
+variables (coefficient vectors `ι → R`, `κ → R` over the other monomials). The Demazure operator acts by
 `x² ↦ x² + xy + y²`, `y² ↦ −xy`, `xy ↦ xy`, `x·u ↦ (x + y)·u`, `y·v ↦ 0`, `w ↦ w`
 (checked symbolically), so `π f = (a, a, a − b + c, u, u, w)` and `s f = (b, a, c, v, u, w)`.
 
@@ -26,19 +26,23 @@ Commutative ring, no hypothesis on `Q`, division-free; no measured value.
 
 namespace QOU.Units.HeckeDemazureQuadraticIsotropy
 
-variable {R : Type*} [CommRing R] {L W : Type*} [AddCommGroup L] [Module R L]
-  [AddCommGroup W] [Module R W]
+variable {R : Type*} [CommRing R] {ι κ : Type*}
+
+/-- Coefficient vectors of the linear parts `u, v` (indexed by the other variables). -/
+local notation "L" => ι → R
+/-- Coefficient vectors of the quadratic part `w` in the other variables. -/
+local notation "W" => κ → R
 
 /-- A quadratic written relative to one adjacent pair `(x, y)`:
 `a x² + b y² + c xy + x·u + y·v + w`. -/
 @[ext]
-structure PairQuad (R L W : Type*) where
-  a : R
-  b : R
-  c : R
-  u : L
-  v : L
-  w : W
+structure PairQuad (S A B : Type*) where
+  a : S
+  b : S
+  c : S
+  u : A
+  v : A
+  w : B
 
 /-- The adjacent transposition `s : x ↔ y`. -/
 def swap (f : PairQuad R L W) : PairQuad R L W := ⟨f.b, f.a, f.c, f.v, f.u, f.w⟩
@@ -79,7 +83,7 @@ theorem hecke_eigen_iff_swap (Q : R) (f : PairQuad R L W) :
   · intro h
     have hab : f.b = f.a := congrArg PairQuad.a h
     have huv : f.v = f.u := congrArg PairQuad.u h
-    ext <;> simp only [hecke, smul, hab, huv]
+    refine PairQuad.ext ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [hecke, smul, hab, huv]
     · ring
     · ring
     · ring
