@@ -925,8 +925,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/ChannelRangeGrowthClass.lean": {
-   "field-class": 7,
-   "field-tactic": 2
+   "field-class": 6
   },
   "HeckeTemperleyLieb/CoCasimirSurvivingBlocks.lean": {
    "field-class": 1,
@@ -1083,11 +1082,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/HeckeLinearReduction.lean": {
-   "field-class": 2,
-   "field-tactic": 7
-  },
-  "HeckeTemperleyLieb/HeckeMarkov3.lean": {
-   "field-tactic": 6
+   "field-class": 1
   },
   "HeckeTemperleyLieb/HeckeQuadraticClassicalShadow.lean": {
    "field-class": 1
@@ -1116,7 +1111,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/HookContentMarkovParam.lean": {
-   "field-tactic": 7
+   "field-tactic": 4
   },
   "HeckeTemperleyLieb/InstanceH2.lean": {
    "field-class": 1
@@ -1135,8 +1130,7 @@
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/KZLevelFromHeckeNormalisation.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "HeckeTemperleyLieb/KnotFactor.lean": {
    "field-class": 2,
@@ -1160,8 +1154,7 @@
    "field-tactic": 4
   },
   "HeckeTemperleyLieb/MarkovNormalisation.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "HeckeTemperleyLieb/MarkovOrientationForced.lean": {
    "field-class": 1,
@@ -1199,10 +1192,6 @@
   },
   "HeckeTemperleyLieb/MaschkeSnSemisimple.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/Mathlib/HeckeAlgebra.lean": {
-   "field-class": 24,
-   "field-tactic": 8
   },
   "HeckeTemperleyLieb/MatrixSchurCommutant.lean": {
    "field-class": 1
@@ -1266,7 +1255,7 @@
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/Orbit3Braid.lean": {
-   "field-tactic": 8
+   "field-tactic": 5
   },
   "HeckeTemperleyLieb/Orbit6Braid.lean": {
    "field-tactic": 3
@@ -1332,9 +1321,6 @@
   "HeckeTemperleyLieb/QuaternionFromHecke.lean": {
    "field-class": 3,
    "field-tactic": 2
-  },
-  "HeckeTemperleyLieb/R2TwistTower.lean": {
-   "field-tactic": 6
   },
   "HeckeTemperleyLieb/SchurInvariantFormProportional.lean": {
    "field-class": 1
