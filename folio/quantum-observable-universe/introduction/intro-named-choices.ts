@@ -11,6 +11,15 @@ export default introduction({
     { kind: "status", date: "2026-12-18", body: "One root choice (owner card tap 21:07Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMSmVSMMww6Mgga3JGTNMXCN, option \"PR and reword the three rows\"): N32 states the deck bit q ↦ q⁻¹ once; N5's positive-versus-mirror bit and N66's root sign cite it. Lean MathlibExt/DeckInvolution.lean (ring-first, std axioms): DeckInvolution.IsHecke.mir / IsHecke.deck (T⁻¹ = T − h is Hecke at q⁻¹), mir_mir, jones_param_deck (sl₂ Markov parameter q²/[2] ↦ q⁻²/[2]), sym_deck (S(q⁻¹,z) = −S(q,z⁻¹)), hq_sq (h² = |Q|(|Q|+4), quantum pressure), sym_mul_sym and sym_mul_sym_deck (deck-invariant dispersion). Not covered: colour sl₃ trace; N28's ζ is a centre twist, not the deck. Count unchanged (14). Audit docs/audits/2026-12-18-deck-involution-one-bit.md." },
     {
       kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card tap 21:12Z 2026-12-18 (card cmsg_01CLiYvjTLE97k3bqmy2GDQM2AL2ioDL6eJfDUMZAK7zgh), verbatim \"PR plus reword both rows\" on \"What should happen to the N43 and N63 Lean and wording?\": " +
+        "N63's cut restated as the finiteness premise \"the action has finitely many couplings\" (equivalent to the cut and to no negative-dimension coupling, Lean `QOU.StandardModel.N63CouplingCutFiniteness`); " +
+        "N43 clause (c) stated as \"the Reeb lift is a polynomial in the central well\", with l·s source p'(W)[D, W]Γ (Lean `QOU.MassTheory.SpinOrbitReebLiftPolynomial`). " +
+        "Both stay counted; count unchanged. Audit `docs/audits/2026-12-18-n43-n63-ring-pullback.md`.",
+    },
+    {
+      kind: "status",
       date: "2026-12-17",
       body:
         "Tier-2 monograph cross-link & proved-narrowing currency pass (issue #15375, honoring the 2026-12-11 anti-relabel rule — active count unchanged at `16` counted, `18` active IDs): " +
