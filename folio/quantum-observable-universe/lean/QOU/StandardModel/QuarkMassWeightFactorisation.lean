@@ -11,14 +11,18 @@ quark mass is a word part times a weight part. This file derives that product
 form from one structural reading, and shows that the sign conclusion then needs
 no duality `w₊ w₋ = 1`.
 
-## The reading
+## The reading (NOT the current definitions)
 
-The dictionary reads the `T₃` weight through a **line** (`K = q^{2T₃}`, "the
-`K = q` line"). Take that literally as the strand-slot reading of the colour
-thread: a flavour-resolved quark strand is `V ⊠ L_x`, a tensor product of the
-word strand `V` and an invertible weight line `L_x`, `x = T₃`. A braid then acts
-by the Kronecker product `ρ_V(β) ⊗ ρ_L(β)`, and on a line every crossing acts by
-a scalar `b_x^{±1}`.
+The current definitions (`def:quark`, `def:labelled-mass-trace`) put `T₃` as a
+weight **state** of `V`, and on that reading the factorisation fails: on the
+Borromean word at `q = 2` the up and down weight masses of strand 1 have a
+negative product (branch `claude/t3-weight-state-reading-2026-12-18`). This file
+works under the **alternative slot reading**: a flavour-resolved quark strand is
+`V ⊠ L_x`, the word strand tensored with an invertible weight line `L_x`,
+`x = T₃`. Adopting that reading is a core-definition change, for the owner to
+decide; until then nothing here shows `θ̄ = 0` for the corpus as defined. Under
+the slot reading a braid acts by `ρ_V(β) ⊗ ρ_L(β)`, and on a line every crossing
+acts by a scalar `b_x^{±1}`.
 
 ## What is proved
 
@@ -32,15 +36,13 @@ a scalar `b_x^{±1}`.
   the same for both signs, times the line's quantum dimension `d_±`) and
   `d₊ d₋ = 1`, `w₊ w₋ = s²`.
 * `det_product_nonneg_of_slot`: hence `det M_u · det M_d ≥ 0` over an ordered
-  ring, and `> 0` when nonzero: `arg det M = 0` and, with the framing result of
-  `ColourSingletFramingPhase.lean`, `θ̄ = 0`.
+  ring, and `> 0` when nonzero: on the slot reading `arg det M = 0`.
 
 ## What stays assumed
 
-The slot reading itself: that `T₃` is carried by a tensor-factor line rather than
-by a weight *state* of `V` (a state label is not a tensor factor, and then the
-trace need not factorise). This is a modelling choice about the dictionary, not
-an axiom change; it matches the colour thread's slot model. The word parts
+The slot reading itself, which differs from the current definitions (there `T₃`
+is a state of `V`, and the factorisation fails). Adopting it is a core-definition
+change, pending the owner's card. The word parts
 `m k` (that is, `μ_u`, `μ_d`) stay open inputs; nothing is fitted.
 
 ## Literature

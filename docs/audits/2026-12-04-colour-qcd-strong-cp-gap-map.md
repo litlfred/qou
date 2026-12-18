@@ -72,7 +72,7 @@ framing leaves no residual `θ` at any order in `h = ln q`.
 | CP-even colour framing phase | `tqcp`, `qou-tcpx` | **conditional on `Λ³W ≅ 𝟙`** (today) | `ColourSingletFramingPhase` |
 | `θ = 0`, not `π` | `tqcp` | **conditional on `Λ³W ≅ 𝟙`** (today) | `singlet_theta_zero` |
 | `θ` from framing, every singlet | `tqcp` | **proved exactly 0**, conditional on `W` | `twist_eq_id_of_iso_unit` |
-| `θ̄ = θ + arg det M` | `tqcp` | **conditional only on the word × weight factorisation**: with the top row restored (owner tap 2026-12-05 09:29Z), `det M_u det M_d = (m₀m₁m₂)² ≥ 0` | PR #11730, `det_square_three_generations` |
+| `θ̄ = θ + arg det M` | `tqcp` | **open**: needs the word × weight factorisation, which fails for the current definitions (§5); earlier note:: with the top row restored (owner tap 2026-12-05 09:29Z), `det M_u det M_d = (m₀m₁m₂)² ≥ 0` | PR #11730, `det_square_three_generations` |
 | Three-dim Hecke-type object in `Rep U_q(sl₂)` | `qou-ni4b` | **excluded** (Lean, eigenvalue formula cited) | `HeckeTypeColourExclusion` |
 | `W` = level-3 strand; `Λ³W ≅ 𝟙` by condensing a boson | `qou-ni4b`, `qou-lxh5` | **reduced** to two inputs (level 3, condensation); boson condition proved | `blockBraid_detSq`, `boson_iff` |
 | `arg det(M_u M_d) = 0` with `J_CP ≠ 0` (Hermitian Yukawas) | `qou-tcpx` §2 | **standard**, proved | `Transcendental/StandardModel/StrongCPWritheCancellationAndStringTension.lean` |
@@ -230,7 +230,7 @@ de-equivariantisation itself is cited (Müger 2000; Bruguières 2000; EGNO §8.2
 What stays the named hypothesis: that the physical colour sector *is* the
 condensed one.
 
-**`θ̄`: the word × weight factorisation is derived on the slot reading**
+**`θ̄`: the word × weight factorisation holds only on an alternative slot reading — NOT derived for the current definitions**
 (`QOU/StandardModel/QuarkMassWeightFactorisation.lean`). If the `T₃` weight is
 an invertible line `L_x` tensored onto the word strand (the strand-slot model of
 §3b and `colour-on-strand-slots.md`), the mass trace factorises by the Kronecker
@@ -239,6 +239,9 @@ the quadratic form, so it is the same for `T₃ = ±½` (`line_scalar_even`); wi
 dual quantum dimensions `w₊w₋ = s²` (`weight_product_square`), so
 `det M_u det M_d ≥ 0` without assuming `w₊w₋ = 1`
 (`det_product_nonneg_of_slot`). The generation-3 up-type row is on main
-(`QuarkTopRowFromWeightSymmetry.lean`, PR #11730). **Remaining assumption:**
-`T₃` is a tensor-factor line, not a weight state of `V`; on a state label the
-trace need not factorise.
+(`QuarkTopRowFromWeightSymmetry.lean`, PR #11730). **Correction (2026-12-18):** the current definitions
+(`def:quark`, `def:labelled-mass-trace`) make `T₃` a weight state of `V`, and
+there the factorisation fails (negative up × down product on the Borromean word
+at `q = 2`, branch `claude/t3-weight-state-reading-2026-12-18`). Adopting the slot
+line is a core-definition change pending the owner's card. `θ̄ = 0` is therefore
+**not derived**; `arg det M` stays open.
