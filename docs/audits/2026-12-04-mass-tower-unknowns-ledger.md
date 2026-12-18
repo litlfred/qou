@@ -894,3 +894,30 @@ cell derived from it. Proposal: count −1 (retire N25 into N20 reworded as "tot
 until then the register is unchanged. Caveat: direction (i) asks for the whole half-line x ≥ 0,
 while the chart only realises x ∈ (0, 1]; that is the content of the principle, not a derivation
 (M5 flag above stands: positivity on the realised range alone does not select exclusion).
+
+## qou-wp3y follow-on (2026-12-18): the weak label V ⊗ V* separates W/μ and Z/τ
+
+Lean `QOU/MassTheory/WeakAdjointLabel.lean` (Mathlib). For U_q(sl₂), V* ≅ V and V ⊗ V* ≅ V₂ ⊕ V₀,
+so a boson strand (label 𝟙 ⊠ V⊗V*, read as its 2-cable) evaluates as the sum over the summands of
+each component. W = σ₁⁴, Z = σ₁⁶ are T(2,4), T(2,6) with both components coloured V ⊗ V*; μ, τ
+are the same links coloured V, V. Two-colour traces from `LeptonTwoColourTorus` (Rosso–Jones,
+cited). Separator: the h² coefficient of log(J/U), which no monomial normalisation and no unlink
+normalisation changes.
+
+| pair (link) | boson, V ⊗ V* | lepton, V |
+|---|---|---|
+| general T(2,2k) | 6k² | 3k²/2 |
+| W / μ, T(2,4) | 24 | 6 |
+| Z / τ, T(2,6) | 54 | 27/2 |
+
+Proved for every k: `boson_kappa_two`, `lepton_kappa_two`, `boson_ne_lepton` (k ≥ 1), `W_ne_mu`,
+`Z_ne_tau`; the boson multiset has 16 terms and no h¹ term. `boson_reads_double_lk`: a boson on
+T(2,2k) has the h² coefficient of a lepton of linking number 2k (the 2-cable doubles the linking
+between the bundles' strands, and only the V₂ ⊗ V₂ summand pair contributes). Caveat checked in
+Python: the V⊗V*-coloured Hopf link has the same h² coefficient as the V-coloured T(2,4), but the
+two normalised traces differ as polynomials, so higher cumulants separate them.
+
+Gap move for qou-wp3y: the labelled trace now separates all three coincidences. Meson/electron
+by the colour factor (N30, `meson_colour_factor_ne_one`), and W/μ, Z/τ by the weak label (this
+file). No new named choice: the label V ⊗ V* was already part of def:labelled-mass-trace; this
+makes its evaluation explicit. Nothing is scored, since no row uses the labelled mass yet.
