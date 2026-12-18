@@ -113,13 +113,13 @@ noncomputable def restr (p : Perm α) (C : α → Prop) (hC : ∀ x, C (p x) ↔
   left_inv x := by
     by_cases h : C x
     · have h' : C (p x) := (hC x).2 h
-      simp only [if_pos h, if_pos h', Perm.inv_apply_self]
+      simp only [if_pos h, if_pos h', Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
     · simp only [if_neg h]
   right_inv x := by
     by_cases h : C x
     · have h' : C (p⁻¹ x) := by
-        have := hC (p⁻¹ x); rw [Perm.apply_inv_self] at this; exact this.1 h
-      simp only [if_pos h, if_pos h', Perm.apply_inv_self]
+        have := hC (p⁻¹ x); rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply] at this; exact this.1 h
+      simp only [if_pos h, if_pos h', Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
     · simp only [if_neg h]
 
 variable {p q : Perm α} {C : α → Prop} {hC : ∀ x, C (p x) ↔ C x}
@@ -160,7 +160,7 @@ theorem sameCycle_inv (hC : ∀ x, C (p x) ↔ C x) {x y : α} (h : p.SameCycle 
   | pred i ih =>
     rw [sub_eq_add_neg, add_comm, zpow_add, zpow_neg, zpow_one, Perm.mul_apply, ih]
     have := hC (p⁻¹ ((p ^ (-(i : ℤ))) x))
-    rw [Perm.apply_inv_self] at this
+    rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply] at this
     exact this
 
 variable [Finite α]

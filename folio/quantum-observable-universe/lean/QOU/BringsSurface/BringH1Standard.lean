@@ -1081,7 +1081,7 @@ theorem d1_single (e : D) :
     · intro h; exact absurd (Finset.mem_univ e) h
   have hBs : ∑ e', B e' = if cyc (σ * τ) (τ⁻¹ e) = c then 1 else 0 := by
     rw [← Equiv.sum_comp τ⁻¹ B, Finset.sum_eq_single e]
-    · simp only [hB]; rw [Perm.apply_inv_self]; simp
+    · simp only [hB]; rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]; simp
     · intro b _ hb; simp [hB, Pi.single_apply, hb]
     · intro h; exact absurd (Finset.mem_univ e) h
   rw [hsplit, hAs, hBs]
@@ -1104,9 +1104,9 @@ theorem ker_eps_le_range (hconn : numComp σ τ = 1) :
   have hx : ∀ e, delta (σ := σ) (τ := τ) (K := K) ((σ * τ) e) = delta e := by
     intro e; simp only [delta, cyc_apply]
   have hkτ : ∀ u, k (τ u) = k u := fun u => by
-    have := hinv (τ u); rw [Perm.inv_apply_self] at this; exact propext this.symm
+    have := hinv (τ u); rw [Equiv.Perm.coe_inv, Equiv.symm_apply_apply] at this; exact propext this.symm
   have hkσ : ∀ u, k (σ u) = k u := fun u => by
-    have hsu : σ u = (σ * τ) (τ⁻¹ u) := by rw [Perm.mul_apply, Perm.apply_inv_self]
+    have hsu : σ u = (σ * τ) (τ⁻¹ u) := by rw [Perm.mul_apply, Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
     have : k ((σ * τ) (τ⁻¹ u)) = k (τ⁻¹ u) := by simp only [hk, hx]
     rw [hsu, this]; exact propext (hinv u)
   have hall : ∀ e, k e := fun e => by

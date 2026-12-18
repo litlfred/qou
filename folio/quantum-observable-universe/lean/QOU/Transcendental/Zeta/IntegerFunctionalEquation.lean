@@ -31,7 +31,7 @@ open Complex Nat Real ZetaInvolutionParity
 theorem riemannZeta_neg_two_mul_of_bar (n : ℕ) :
     riemannZeta (-(2 * (n + 1) : ℕ)) = 0 := by
   rw [riemannZeta_neg_nat_eq_bernoulli',
-    bernoulli'_odd_eq_zero_of_bar (n := 2 * (n + 1) + 1) (by
+    bernoulli'_eq_zero_of_odd_of_bar (n := 2 * (n + 1) + 1) (by
       exact ⟨n + 1, by ring⟩) (by omega)]
   simp
 

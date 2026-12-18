@@ -293,7 +293,7 @@ theorem ymon_mem_hol {H : Subgroup (Perm (Lift G E))} (hH : H ≤ eqv G E)
     H.mul_mem (H.mul_mem (H.inv_mem hγ) (H.pow_mem hp _)) hγ, ?_⟩
   rw [Perm.mul_apply, Perm.mul_apply]
   change γ⁻¹ ((liftPerm p ν ^ _) (γ (sheet 1 e₀))) = sheet (ymon p ν (γ (sheet 1 e₀))) e₀
-  rw [liftPerm_pow_period_smul, hH (H.inv_mem hγ), Perm.inv_apply_self]
+  rw [liftPerm_pow_period_smul, hH (H.inv_mem hγ), Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
   exact Lift.ext' (by simp [sheet]) rfl
 
 /-- **Merge, based form.** In the notation of `mon_merge`,

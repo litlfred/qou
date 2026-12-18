@@ -347,13 +347,13 @@ theorem bkDown_add_bkUp (r : ℕ) :
     omega
   unfold bkDown bkUp
   rw [this]
-  exact filter_card_add_filter_neg_card_eq_card _
+  exact Finset.card_filter_add_card_filter_not _
 
 theorem bkUp_bk (hn : k + 1 < n) (hT : IsSSYT T) (r : ℕ) :
     bkUp k x (bk k x T) r = bkDown k x T r := by
   have hB : bkUp k x T r ≤ (bkRow k x T r).card := card_filter_le _ _
   have key := card_rank_lt (k := k) (x := x) (T := T) r (bkUp k x T r)
-  have hsplit := filter_card_add_filter_neg_card_eq_card (s := bkRow k x T r)
+  have hsplit := Finset.card_filter_add_card_filter_not (s := bkRow k x T r)
     (fun d => bkRank k x T d < bkUp k x T r)
   have hsum := bkDown_add_bkUp (k := k) (x := x) (T := T) r
   have e : bkUp k x (bk k x T) r =
@@ -429,7 +429,7 @@ theorem bk_move_k1 (hn : k + 1 < n) :
       fun c => c.1.1 = r) = (bkRow k x T r).filter fun c => (T c : ℕ) = k := by
     ext c; simp only [mem_filter, mem_univ, true_and, bkRow]; tauto
   rw [e1, e2]
-  have hsplit := filter_card_add_filter_neg_card_eq_card (s := bkRow k x T r)
+  have hsplit := Finset.card_filter_add_card_filter_not (s := bkRow k x T r)
     (fun d => bkRank k x T d < bkUp k x T r)
   rw [card_rank_lt, min_eq_left (show bkUp k x T r ≤ _ from card_filter_le _ _)] at hsplit
   have hsum := bkDown_add_bkUp (k := k) (x := x) (T := T) r
@@ -590,10 +590,10 @@ theorem bk_wt_k (h : BKAdmissible k x T) :
     (univ.filter fun c : SkewCell nu la => After x c.1 ∧ (bk k x T c : ℕ) = k).card =
       (univ.filter fun c : SkewCell nu la => After x c.1 ∧ (T c : ℕ) = k + 1).card := by
   have hn := h.1
-  have s1 := filter_card_add_filter_neg_card_eq_card
+  have s1 := Finset.card_filter_add_card_filter_not
     (s := univ.filter fun c : SkewCell nu la => After x c.1 ∧ (bk k x T c : ℕ) = k)
     (BKMove k x T)
-  have s2 := filter_card_add_filter_neg_card_eq_card
+  have s2 := Finset.card_filter_add_card_filter_not
     (s := univ.filter fun c : SkewCell nu la => After x c.1 ∧ (T c : ℕ) = k + 1)
     (BKMove k x T)
   have e1 : (univ.filter fun c : SkewCell nu la => After x c.1 ∧ (bk k x T c : ℕ) = k).filter
@@ -625,10 +625,10 @@ theorem bk_wt_k1 (h : BKAdmissible k x T) :
     (univ.filter fun c : SkewCell nu la => After x c.1 ∧ (bk k x T c : ℕ) = k + 1).card =
       (univ.filter fun c : SkewCell nu la => After x c.1 ∧ (T c : ℕ) = k).card := by
   have hn := h.1
-  have s1 := filter_card_add_filter_neg_card_eq_card
+  have s1 := Finset.card_filter_add_card_filter_not
     (s := univ.filter fun c : SkewCell nu la => After x c.1 ∧ (bk k x T c : ℕ) = k + 1)
     (BKMove k x T)
-  have s2 := filter_card_add_filter_neg_card_eq_card
+  have s2 := Finset.card_filter_add_card_filter_not
     (s := univ.filter fun c : SkewCell nu la => After x c.1 ∧ (T c : ℕ) = k)
     (BKMove k x T)
   have e1 : (univ.filter fun c : SkewCell nu la =>

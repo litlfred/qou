@@ -60,7 +60,7 @@ theorem sameCycle_map {π h : Perm D} (hc : Commute h π) {a b : D} (hab : SameC
 def cycPerm (π h : Perm D) (hc : Commute h π) : Perm (Cyc π) :=
   Quotient.congr h (fun a b => ⟨fun hab => sameCycle_map hc hab, fun hab => by
     have := sameCycle_map hc.inv_left hab
-    simpa only [Perm.inv_apply_self] using this⟩)
+    simpa only [Equiv.Perm.coe_inv, Equiv.symm_apply_apply] using this⟩)
 
 @[simp] theorem cycPerm_cyc (π h : Perm D) (hc : Commute h π) (a : D) :
     cycPerm π h hc (cyc π a) = cyc π (h a) := rfl

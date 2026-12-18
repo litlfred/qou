@@ -1092,7 +1092,7 @@ noncomputable def symmGroupChordSpec (R : Type*) [CommRing R] (n : ℕ) :
       congr 1
       ext x
       obtain ⟨y, rfl⟩ := σ.surjective x
-      simp only [Perm.mul_apply, Perm.inv_apply_self]
+      simp only [Perm.mul_apply, Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
       by_cases hyi : y = i
       · subst hyi; simp
       · by_cases hyj : y = j

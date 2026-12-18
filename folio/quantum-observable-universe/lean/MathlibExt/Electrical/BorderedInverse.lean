@@ -1,5 +1,9 @@
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.Tactic.Module
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Inverse of a bordered matrix via the Schur complement

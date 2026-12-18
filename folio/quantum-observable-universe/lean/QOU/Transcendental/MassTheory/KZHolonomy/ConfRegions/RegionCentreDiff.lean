@@ -24,7 +24,7 @@ variable {m : ℕ}
 
 lemma regionCentre_diff (τ : Equiv.Perm (Fin (m + 1))) (j : Fin m) :
     regionCentre τ j (τ j.castSucc) - regionCentre τ j (τ j.succ) = -I := by
-  simp only [regionCentre, Function.comp_apply, Equiv.Perm.inv_apply_self]
+  simp only [regionCentre, Function.comp_apply, Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
   rw [genPath_diff, eArc_half]
 
 

@@ -224,7 +224,7 @@ theorem card_split {α : Type*} [DecidableEq α] (R : Finset α) (p q : α → P
     rw [disjoint_filter]; intro c hc hp hq; exact hpq c hc ⟨hp, hq⟩
   have hor : R.filter (fun c => p c ∨ q c) = R.filter p ∪ R.filter q := filter_or _ _ _
   have e1 := card_union_of_disjoint hdis
-  have e2 := filter_card_add_filter_neg_card_eq_card (s := R) (fun c => p c ∨ q c)
+  have e2 := Finset.card_filter_add_card_filter_not (s := R) (fun c => p c ∨ q c)
   rw [hor, e1] at e2
   have e3 : (R.filter fun c => ¬ (p c ∨ q c)) = R.filter fun c => ¬ p c ∧ ¬ q c := by
     ext c; simp only [mem_filter, not_or]

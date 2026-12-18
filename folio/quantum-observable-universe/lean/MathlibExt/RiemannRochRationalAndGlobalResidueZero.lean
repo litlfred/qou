@@ -9,6 +9,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import MathlibExt.CombinatorialMapEuler
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Constructive Riemann–Roch on `ℙ¹(K)`, Algebraic Global Residue-Sum-Zero, and Dart-Map Riemann–Hurwitz
 
@@ -1019,8 +1022,8 @@ theorem sum_resAt_add_resInfty_eq_zero [DecidableEq K] (S : Finset K)
   rw [← hEval f]
   refine Submodule.span_induction (p := fun g _ => totalRes g = 0)
     (fun g hg => ?_) (map_zero totalRes)
-    (fun g₁ g₂ _ _ h₁ h₂ => by dsimp only; rw [map_add, h₁, h₂, add_zero])
-    (fun c g _ h => by dsimp only; rw [map_smul, h, smul_eq_mul, mul_zero]) hf
+    (fun g₁ g₂ _ _ h₁ h₂ => by (try dsimp only); rw [map_add, h₁, h₂, add_zero])
+    (fun c g _ h => by (try dsimp only); rw [map_smul, h, smul_eq_mul, mul_zero]) hf
   rcases hg with ⟨P, rfl⟩ | ⟨a, haS, n, rfl⟩
   · rw [hEval]
     simp [resAt_algebraMap, resInfty_algebraMap]

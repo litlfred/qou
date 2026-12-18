@@ -207,7 +207,7 @@ theorem centralC2_apply_threecycle (n : ℕ) (σ : Equiv.Perm (Fin n))
       · rw [swap_prod_apply_top _ _ _ hij hjm]
       · rw [swap_prod_apply_snd]
         conv_lhs => rw [← hcube]
-        rw [Equiv.Perm.inv_apply_self]
+        rw [Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
     · have hfix : σ x = x := Equiv.Perm.notMem_support.mp hx
       have hx1 : x ≠ σ m := fun h => hx (h ▸ hjmem)
       have hx2 : x ≠ m := fun h => hx (h ▸ hmmem)
@@ -273,7 +273,7 @@ theorem centralC2_apply_threecycle (n : ℕ) (σ : Equiv.Perm (Fin n))
           norm_num at h0
         have e1 : σ i' = m := by rw [← heq]; exact swap_prod_apply_fst _ _ _ hij' hi'm
         have e2 : σ m = j' := by rw [← heq]; exact swap_prod_apply_top _ _ _ hij' hj'm
-        have ei : i' = σ⁻¹ m := by rw [← e1, Equiv.Perm.inv_apply_self]
+        have ei : i' = σ⁻¹ m := by rw [← e1, Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
         exact Prod.ext ei e2.symm
     rw [hone, Nat.cast_one]
 

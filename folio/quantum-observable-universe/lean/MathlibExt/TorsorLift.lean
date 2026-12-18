@@ -58,7 +58,7 @@ theorem app_inv (T : Cᵒᵖ) (x : E.obj T) : π.app T x⁻¹ = (π.app T x)⁻�
 /-- **The image of a cocycle** under `π`: `(π e)ᵢⱼ = π (eᵢⱼ)`. -/
 def TorsCocycle.map (e : TorsCocycle U E) : TorsCocycle U G where
   ev i j _ a b := π.app _ (e.ev i j a b)
-  ev_precomp i j _ _ φ a b := by rw [← FunctorToTypes.naturality, e.ev_precomp]
+  ev_precomp i j _ _ φ a b := by rw [← NatTrans.naturality_apply, e.ev_precomp]
   ev_trans i j k _ a b c := by rw [← hπ, e.ev_trans]
 
 theorem TorsCocycle.map_ev (e : TorsCocycle U E) (i j : I) {V : C} (a : V ⟶ U i)
@@ -89,7 +89,7 @@ theorem transition_map_of_liftAlong {P : MulSheafTorsor J G} (L : LiftAlong π P
       (transition P (fun k => L.hom.app _ (t k))).ev i j a b := by
   symm
   apply torsorQuot_eq
-  rw [← FunctorToTypes.naturality, ← FunctorToTypes.naturality, ← L.hom_smul,
+  rw [← NatTrans.naturality_apply, ← NatTrans.naturality_apply, ← L.hom_smul,
     transition_spec]
 
 /-! ### From a lifted cocycle to a reduction -/
@@ -102,7 +102,7 @@ variable {e : TorsCocycle U E} {g : TorsCocycle U G}
 /-- Apply `π` to a twisted section of `e`, giving a twisted section of `g`. -/
 def twistedSectionMap {T : C} (x : TwistedSection e T) : TwistedSection g T where
   val i _ h a := π.app _ (x.val i h a)
-  val_precomp i _ _ φ h a := by rw [← FunctorToTypes.naturality, x.val_precomp]
+  val_precomp i _ _ φ h a := by rw [← NatTrans.naturality_apply, x.val_precomp]
   val_twist i j _ h a b := by rw [x.val_twist i j h a b, hπ, he]
 
 /-- The morphism of glued torsors induced by `π`. -/
@@ -123,7 +123,7 @@ theorem twistedMapOf_smul (hE : IsPresheafOfGroups E) (hG : IsPresheafOfGroups G
       (twistedAction g hG).smul T (π.app T c) ((twistedMapOf π hπ he).app T x) := by
   refine TwistedSection.ext ?_; funext i V h a
   rw [twistedMapOf_val, twistedAction_val, twistedAction_val, twistedMapOf_val, hπ, app_inv π hπ,
-    ← FunctorToTypes.naturality]
+    ← NatTrans.naturality_apply]
 
 end Build
 
@@ -140,9 +140,9 @@ theorem descentIso_inv_smul (T : Cᵒᵖ) (c : G.obj T) (x : (twistedPresheaf (t
   apply descentMap_injective P s hG hU
   change (descentIso P s hG hU).hom.app T ((descentIso P s hG hU).inv.app T _) =
     descentMap P s hG (P.torsor.action.smul (op T.unop) c _)
-  rw [descentMap_smul, FunctorToTypes.inv_hom_id_app_apply]
+  rw [descentMap_smul, Iso.inv_hom_id_app_apply]
   exact (congrArg ((twistedAction (transition P s) hG).smul T c)
-    (FunctorToTypes.inv_hom_id_app_apply (α := descentIso P s hG hU) (X := T) (x := x))).symm
+    (Iso.inv_hom_id_app_apply (α := descentIso P s hG hU) (X := T) (x := x))).symm
 
 theorem torsorQuot_inv {T : Cᵒᵖ} (y z : P.carrier.obj T) :
     (torsorQuot P y z)⁻¹ = torsorQuot P z y := by
@@ -178,7 +178,7 @@ theorem liftAlongOfCocycle_section (e : TorsCocycle U E)
     rw [descentMap_val, twistedMapOf_val, torsorQuot_inv]
     simp only [cocycleSection, localSection_val, Category.comp_id, he]
     rfl
-  rw [← key, ← descentIso_hom_app P s hG hU, FunctorToTypes.hom_inv_id_app_apply]
+  rw [← key, ← descentIso_hom_app P s hG hU, Iso.hom_inv_id_app_apply]
 
 include hπ hG hU hE hEs in
 /-- **Lifting criterion for a trivialised torsor.** `P` has a reduction along

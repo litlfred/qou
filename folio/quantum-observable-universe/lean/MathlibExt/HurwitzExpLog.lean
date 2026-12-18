@@ -7,6 +7,9 @@ import Mathlib.RingTheory.DividedPowers.Basic
 import Mathlib.Combinatorics.Enumerative.Bell
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Exponential and logarithm of a series in the Hurwitz ring, over a commutative ring
 

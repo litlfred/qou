@@ -69,7 +69,7 @@ def twistedSectionRel (hα : CocycleRel g h α) {T : C} (x : TwistedSection g T)
     TwistedSection h T where
   val i _ k a := A.map a.op (α i) * x.val i k a
   val_precomp i _ _ φ k a := by
-    rw [hA.map_mul, x.val_precomp, ← FunctorToTypes.map_comp_apply]
+    rw [hA.map_mul, x.val_precomp, ← types_comp_apply, ← Functor.map_comp]
     rfl
   val_twist i j _ k a b := by
     rw [x.val_twist i j k a b, ← mul_assoc, hα i j a b, mul_assoc]
@@ -153,7 +153,7 @@ def symm (e : TorsorIso P Q) : TorsorIso Q P where
     change e.iso.hom.app T (e.iso.inv.app T _) = e.iso.hom.app T
       (P.torsor.action.smul T c (e.iso.inv.app T q))
     rw [e.map_smul]
-    simp only [FunctorToTypes.inv_hom_id_app_apply]
+    simp only [Iso.inv_hom_id_app_apply]
 
 /-- Composition of isomorphisms. -/
 def trans (e : TorsorIso P Q) (e' : TorsorIso Q R) : TorsorIso P R where
@@ -200,8 +200,8 @@ theorem transition_iso_ev {Q : MulSheafTorsor J (F ⋙ forget GrpCat)} (e : Tors
     (s : ∀ i, P.carrier.obj (op (U i))) (i j : I) {V : C} (a : V ⟶ U i) (b : V ⟶ U j) :
     (transition Q (fun i => e.iso.hom.app _ (s i))).ev i j a b = (transition P s).ev i j a b := by
   apply torsorQuot_eq
-  have na := FunctorToTypes.naturality _ _ e.iso.hom a.op (s i)
-  have nb := FunctorToTypes.naturality _ _ e.iso.hom b.op (s j)
+  have na := NatTrans.naturality_apply e.iso.hom a.op (s i)
+  have nb := NatTrans.naturality_apply e.iso.hom b.op (s j)
   rw [← na, ← nb, ← e.map_smul, transition_spec]
 
 /-- **Isomorphic torsors have the same class.** -/
@@ -241,7 +241,7 @@ theorem nonempty_torsorIso_of_transitionClass_eq (hU : ∀ T : C, Sieve.ofObject
   change eQ.hom.app T (eQ.inv.app T _) = eQ.hom.app T (Q.torsor.action.smul T c
     (eQ.inv.app T ((twistedIsoOfRel hA hα').hom.app T (eP.hom.app T p))))
   rw [heQ]
-  simp only [FunctorToTypes.inv_hom_id_app_apply]
+  simp only [Iso.inv_hom_id_app_apply]
   change (twistedIsoOfRel hA hα').hom.app T (eP.hom.app T _) = _
   rw [heP, twistedIsoOfRel_smul]
 

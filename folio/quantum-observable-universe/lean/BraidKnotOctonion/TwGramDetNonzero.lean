@@ -63,7 +63,7 @@ theorem twGram_det_ne_zero {K : Type*} [Field K] [CharZero K] (q : K)
     (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
     (twGram K (q ^ 2) n).det ≠ 0 := by
   haveI : FiniteDimensional K (QOU.Hecke.IwahoriHecke K (q ^ 2) n) :=
-    FiniteDimensional.of_fintype_basis (basisTwOfField K (q ^ 2) n)
+    Module.Finite.of_basis (basisTwOfField K (q ^ 2) n)
   exact regTraceGram_det_ne_zero_of_algEquiv_pi_matrix
     ((skeinIwahoriEquiv q hq0 n).symm.trans (heckeWedderburn q hq0 hq2 n))
     (basisTwOfField K (q ^ 2) n)

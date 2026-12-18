@@ -32,7 +32,7 @@ namespace MathlibExt.AlexandrovCone
 
 open CategoryTheory TopologicalSpace Opposite TopCat
 
-attribute [local instance] Types.instFunLike Types.instConcreteCategory
+-- Lean v4.35 port: `Types` morphisms are now a structure with their own `FunLike`.
 
 set_option linter.unusedSectionVars false
 
@@ -53,7 +53,7 @@ variable (F : TopCat.Sheaf (Type u) X)
 /-- Restrictions compose: any two composites of inclusions act the same way. -/
 theorem res_res {U V W : Opens X} (f : V ⟶ U) (g : W ⟶ V) (h : W ⟶ U) (s : F.1.obj (op U)) :
     F.1.map g.op (F.1.map f.op s) = F.1.map h.op s := by
-  rw [← FunctorToTypes.map_comp_apply]
+  rw [← types_comp_apply, ← Functor.map_comp]
   exact congrArg (fun k => F.1.map k s) (Quiver.Hom.unop_inj (Subsingleton.elim _ _))
 
 /-- Compatible cone families over `U`. -/

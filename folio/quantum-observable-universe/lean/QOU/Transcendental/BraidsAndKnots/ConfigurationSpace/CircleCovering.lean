@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Instances.Int
 
 /-!

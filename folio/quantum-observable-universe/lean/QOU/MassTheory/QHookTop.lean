@@ -175,7 +175,7 @@ theorem qHook_nextCoeff_of_eq {s : Finset (ℕ × ℕ)} (hs : IsLowerSet (s : Se
   have h2 : ∑ c ∈ s, (if 2 ≤ hook s c then (1 : ℤ) else 0) =
       (s.card : ℤ) - (s.filter (fun c => hook s c = 1)).card := by
     rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one]
-    have := filter_card_add_filter_neg_card_eq_card (s := s) (fun c => hook s c = 1)
+    have := Finset.card_filter_add_card_filter_not (s := s) (fun c => hook s c = 1)
     have e : s.filter (fun c => 2 ≤ hook s c) = s.filter (fun c => ¬ hook s c = 1) := by
       ext c
       simp only [mem_filter]

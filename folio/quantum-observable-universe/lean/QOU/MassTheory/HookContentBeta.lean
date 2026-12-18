@@ -58,7 +58,7 @@ lemma lo_le (B : Finset ℕ) (b : ℕ) : lo B b ≤ b := by
 
 lemma lo_add_hi (B : Finset ℕ) {b : ℕ} (hb : b ∈ B) : lo B b + hi B b + 1 = B.card := by
   unfold lo hi
-  have h1 := filter_card_add_filter_neg_card_eq_card (s := B) (fun x => x < b)
+  have h1 := Finset.card_filter_add_card_filter_not (s := B) (fun x => x < b)
   have h2 : B.filter (fun x => ¬ x < b) = insert b (B.filter (b < ·)) := by
     ext x; simp only [mem_filter, mem_insert]
     constructor

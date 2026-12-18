@@ -91,7 +91,7 @@ theorem card_row_tail_fiber (i : ℕ) :
 /-- **Cell count by the corner's column.** `n = Σ_{j<s} colLen j + Σ_{i≤r} (λ_i - s)`. -/
 theorem card_cells_split (hnext : μ.rowLen (r + 1) ≤ s) :
     μ.cells.card = ∑ j ∈ range s, μ.colLen j + ∑ i ∈ range (r + 1), (μ.rowLen i - s) := by
-  rw [← filter_card_add_filter_neg_card_eq_card (fun c : ℕ × ℕ => c.2 < s)]
+  rw [← Finset.card_filter_add_card_filter_not (fun c : ℕ × ℕ => c.2 < s)]
   congr 1
   · rw [card_eq_sum_card_fiberwise (f := fun c : ℕ × ℕ => c.2) (t := range s)
       (fun c hc => mem_range.mpr (mem_filter.mp hc).2)]

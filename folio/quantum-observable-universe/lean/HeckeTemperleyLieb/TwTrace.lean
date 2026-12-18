@@ -114,7 +114,7 @@ theorem two_mul_card_descent (i : Fin n) :
         (fun w : Equiv.Perm (Fin (n + 1)) => ¬ w i.castSucc < w i.succ)).card
       = Nat.factorial (n + 1) := by
   classical
-  have hsplit := Finset.filter_card_add_filter_neg_card_eq_card
+  have hsplit := Finset.card_filter_add_card_filter_not
     (s := (Finset.univ : Finset (Equiv.Perm (Fin (n + 1)))))
     (p := fun w => w i.castSucc < w i.succ)
   have hcard : (Finset.univ : Finset (Equiv.Perm (Fin (n + 1)))).card

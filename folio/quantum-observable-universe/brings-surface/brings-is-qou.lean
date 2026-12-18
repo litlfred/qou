@@ -135,7 +135,7 @@ theorem brings_jacobian_smoothness {K : Type*} [CommRing K] [IsDomain K]
     let S : Finset (Fin 5) := Finset.univ.filter (fun k => x k = a)
     let T : Finset (Fin 5) := Finset.univ.filter (fun k => ¬ x k = a)
     have hcard_sum : S.card + T.card = 5 := by
-      have h := Finset.filter_card_add_filter_neg_card_eq_card (s := Finset.univ)
+      have h := Finset.card_filter_add_card_filter_not (s := Finset.univ)
         (fun k : Fin 5 => x k = a)
       simpa [S, T] using h
     have h0S : (0 : Fin 5) ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩

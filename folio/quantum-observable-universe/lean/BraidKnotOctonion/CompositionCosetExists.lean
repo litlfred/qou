@@ -101,7 +101,7 @@ theorem exists_block_adjacent_descent {c : Composition (n + 1)}
   have hba : d b < d a := lt_of_le_of_ne hle (fun h => hne h.symm)
   -- `d⁻¹` starts high at `d b` and ends low at `d a`
   have hfp : (d⁻¹) (d a) < (d⁻¹) (d b) := by
-    simp only [Perm.inv_apply_self]; exact hab
+    simp only [Equiv.Perm.coe_inv, Equiv.symm_apply_apply]; exact hab
   by_contra hcon
   push_neg at hcon
   -- no consecutive descent inside the block ⇒ `d⁻¹` weakly increases across `[d b, d a]`

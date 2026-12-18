@@ -121,7 +121,7 @@ theorem prod_units_zmod_prime_pow (hp2 : p ≠ 2) {e : ℕ} (he : 1 ≤ e) :
     refine prod_involution (fun u _ => u⁻¹) ?_ ?_ ?_ ?_
     · intro u _; simp
     · intro u hu _ heq
-      simp only at heq
+      (try simp only at heq)
       have hu' : u ≠ 1 ∧ u ≠ -1 := by simpa [S] using hu
       have hsq : (u : ZMod (p ^ e)) * u = 1 := by
         have : u * u = 1 := by
@@ -279,7 +279,7 @@ theorem gammaNat_half_sq (hp2 : p ≠ 2) {e : ℕ} (he : 1 ≤ e) :
       rw [← card_map, this, Nat.Ioc_filter_dvd_card_eq_div, hM]
       rw [show p * a + b = b + p * a by ring, Nat.add_mul_div_left _ _ hp.out.pos,
         Nat.div_eq_of_lt (by omega)]; simp
-    have htot := filter_card_add_filter_neg_card_eq_card (s := range M) (fun j => p ∣ j + 1)
+    have htot := Finset.card_filter_add_card_filter_not (s := range M) (fun j => p ∣ j + 1)
     rw [hdiv, card_range] at htot
     have hpa : p * a = 2 * a * b + a := by rw [hb]; ring
     omega

@@ -318,7 +318,7 @@ theorem four_mul_shapeTerm_twoTwo (m : ℕ) :
     (by omega)
   rw [show m + 6 - 4 - 0 = m + 2 by omega, show (0 : ℕ) + 2 = 2 by rfl] at hd ho
   have hc : 2 * (m + 6).choose 2 = (m + 6) * (m + 5) := by
-    have h := Nat.succ_mul_choose_eq (m + 5) 1
+    have h := Nat.add_one_mul_choose_eq (m + 5) 1
     simp only [Nat.succ_eq_add_one, Nat.choose_one_right] at h
     ring_nf at h ⊢
     linarith

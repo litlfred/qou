@@ -72,7 +72,7 @@ lemma sorted_letters (J : σ →₀ ℕ) : List.Sorted (· ≤ ·) (letters J) :
   unfold List.Sorted letters
   rw [List.pairwise_flatMap]
   refine ⟨fun α _ => List.pairwise_replicate.mpr (Or.inr le_rfl), ?_⟩
-  refine (Finset.sort_sorted (· ≤ ·) _).imp ?_
+  refine (Finset.pairwise_sort (· ≤ ·) _).imp ?_
   intro a b hab u hu v hv
   rw [List.eq_of_mem_replicate hu, List.eq_of_mem_replicate hv]
   exact hab
@@ -237,7 +237,7 @@ lemma word_mul_x_insert (γ : σ) (J : σ →₀ ℕ) :
       ε * ordSym k x (∑ α, if γ < α then pderiv α (monomial J (1 : k)) * br α γ else 0) := by
   have hγ : γ ∈ Finset.univ.sort (α := σ) (· ≤ ·) := (Finset.mem_sort _).mpr (Finset.mem_univ _)
   obtain ⟨s, t, hst⟩ := List.append_of_mem hγ
-  have hsort := Finset.sort_sorted (α := σ) (· ≤ ·) Finset.univ
+  have hsort := Finset.pairwise_sort (α := σ) (· ≤ ·) Finset.univ
   have hnd := Finset.sort_nodup (α := σ) (· ≤ ·) Finset.univ
   rw [hst] at hsort hnd
   have hs : ∀ a ∈ s, a < γ := by

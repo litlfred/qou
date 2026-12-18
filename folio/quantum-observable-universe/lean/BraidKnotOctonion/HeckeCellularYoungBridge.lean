@@ -153,14 +153,14 @@ theorem isDistinguishedL_iff_isRowStandard (h : Specht.nOf μ = n + 1) (t : Spec
       · exact hlt
       · exact absurd (e.injective heq) (ne_of_lt hXY)
       · have := hd (e Y) (e X) (by simpa using hidx.symm) hgt
-        simp only [Equiv.Perm.inv_apply_self] at this
+        simp only [Equiv.Perm.coe_inv, Equiv.symm_apply_apply] at this
         exact absurd hXY (not_lt.mpr this.le)
     · intro hd a b hidx hab
       rcases lt_trichotomy (e⁻¹ a) (e⁻¹ b) with hlt | heq | hgt
       · exact hlt
       · exact absurd (e⁻¹.injective heq) (ne_of_lt hab)
       · have := hd (e⁻¹ b) (e⁻¹ a) hidx.symm hgt
-        simp only [Equiv.Perm.apply_inv_self] at this
+        simp only [Equiv.Perm.coe_inv, Equiv.apply_symm_apply] at this
         exact absurd hab (not_lt.mpr this.le)
   rw [hunfold]
   constructor

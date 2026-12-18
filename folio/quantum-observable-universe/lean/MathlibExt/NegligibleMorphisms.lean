@@ -286,10 +286,10 @@ instance negligibleRel_congruence : Congruence (negligibleRel C) where
       trans := fun {f g k} h h' => by
         have := h.add h'
         rwa [sub_add_sub_cancel] at this }
-  compLeft f g g' h := by
+  comp_left f h := by
     show IsRightNegligible _
     rw [← Preadditive.comp_sub]; exact h.comp_left f
-  compRight g h := by
+  comp_right g h := by
     show IsRightNegligible _
     rw [← Preadditive.sub_comp]; exact h.comp_right g
 

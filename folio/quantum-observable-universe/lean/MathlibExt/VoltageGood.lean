@@ -172,7 +172,7 @@ theorem exists_reach_of_comp {e e' : E} (h : s.comp e e') :
         have h3 : ((s.lift j)⁻¹ (sheet g d)).2 = (s.base j)⁻¹ d := by
           apply (s.base j).injective
           have := congrArg Prod.snd ((s.lift j).apply_inv_self (sheet g d))
-          rw [Perm.apply_inv_self]
+          rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
           exact this
         rwa [← h3]
     rintro p (rfl | rfl) d hd

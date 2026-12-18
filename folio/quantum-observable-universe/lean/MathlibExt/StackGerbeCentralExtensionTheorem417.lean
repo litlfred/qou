@@ -378,7 +378,7 @@ def surjIsoSieve {ObjE ObjG : Type w'} {IsoE : ObjE → ObjE → (Cᵒᵖ ⥤ Ty
     refine ⟨(IsoE i₁ i₂).map k.op g, ?_⟩
     have nat := congr_fun (mapIso.naturality k.op) g
     simp only [types_comp_apply] at nat
-    rw [nat, hg, ← FunctorToTypes.map_comp_apply, ← op_comp]
+    rw [nat, hg, ← types_comp_apply, ← Functor.map_comp, ← op_comp]
 
 /-- **Stack-level abelian-banded central extension of gerbes (Yekutieli 2010, Def 3.21):**
 over a Grothendieck site `(C, J)` and commutative group presheaf `𝒜 : Cᵒᵖ ⥤ GrpCat.{w}`,
@@ -969,8 +969,8 @@ theorem gerbeLiftExists_iff_obstructionClass_eq_one
           have hη_pre : (E.IsoE (D.locObj k₀) (D.locObj k₁)).map ψ.op (η k₀ k₁ a b) =
               η k₀ k₁ (ψ ≫ a) (ψ ≫ b) := by
             dsimp only [η]
-            rw [E.map_compE, E.map_invE, ← FunctorToTypes.map_comp_apply,
-              ← FunctorToTypes.map_comp_apply, ← op_comp, ← op_comp]
+            rw [E.map_compE, E.map_invE, ← types_comp_apply, ← Functor.map_comp,
+              ← types_comp_apply, ← Functor.map_comp, ← op_comp, ← op_comp]
           rw [nat, (hmem k₀ k₁ a b).choose_spec, (hmem k₀ k₁ (ψ ≫ a) (ψ ≫ b)).choose_spec,
             E.map_compE, E.map_invE, D.overlapLift_precomp, hη_pre] }
     have hα_lift : ∀ (k₀ k₁ : I) ⦃T : C⦄ (a : T ⟶ U k₀) (b : T ⟶ U k₁),
@@ -1124,13 +1124,13 @@ theorem gerbeLiftExists_iff_obstructionClass_eq_one
       intro V W h φ hh
       obtain ⟨k, ⟨a⟩⟩ := hh
       rw [hfam_eq T (φ ≫ h) ⟨k, ⟨φ ≫ a⟩⟩ k (φ ≫ a), hfam_eq T h ⟨k, ⟨a⟩⟩ k a,
-        ← FunctorToTypes.map_comp_apply, ← op_comp]
+        ← types_comp_apply, ← Functor.map_comp, ← op_comp]
     refine ⟨i, ⟨{
       app := fun T => (hSheaf _ (hU T)).amalgamate (fam T) (hfam_comp T)
       natural := fun T T' f => by
         refine (hSheaf _ (hU T)).isSeparatedFor.ext ?_
         rintro V h ⟨k, ⟨a⟩⟩
-        rw [← FunctorToTypes.map_comp_apply, ← op_comp,
+        rw [← types_comp_apply, ← Functor.map_comp, ← op_comp,
           (hSheaf _ (hU T')).valid_glue (hfam_comp T') (h ≫ f) ⟨k, ⟨a⟩⟩,
           (hSheaf _ (hU T)).valid_glue (hfam_comp T) h ⟨k, ⟨a⟩⟩] }⟩⟩
 

@@ -98,7 +98,7 @@ theorem F_mul_swap {w : Equiv.Perm α} {a b : α} (hb : w b = b) (hab : a ≠ b)
     ext f
     simp only [Fix, Finset.mem_filter, Finset.mem_univ, true_and]
     exact mem_fix_mul_swap hb hab f
-  have hsplit := Finset.filter_card_add_filter_neg_card_eq_card
+  have hsplit := Finset.card_filter_add_card_filter_not
     (s := Fix w) (fun f : α → Fin 2 => f b = f a)
   let flip : (α → Fin 2) → (α → Fin 2) := fun f => Function.update f b (1 - f b)
   have hflip_b : ∀ f, flip f b = 1 - f b := by intro f; simp [flip]

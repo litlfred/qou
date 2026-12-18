@@ -3,6 +3,9 @@ import Mathlib.LinearAlgebra.BilinearForm.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Associator
 import Mathlib.LinearAlgebra.Prod
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 
 /-!
@@ -85,7 +88,7 @@ def tensorAux (c₁ : DerivConnection D E) (c₂ : DerivConnection D F) :
   AddMonoidHom.mk' (fun s => AddMonoidHom.mk' (fun u => c₁ s ⊗ₜ u + s ⊗ₜ c₂ u)
       (fun u v => by
         show c₁ s ⊗ₜ (u + v) + s ⊗ₜ c₂.toAddHom (u + v) = _
-        rw [map_add, tmul_add, tmul_add]; dsimp only; abel))
+        rw [map_add, tmul_add, tmul_add]; (try dsimp only); abel))
     (fun s t => by
       ext u
       show c₁.toAddHom (s + t) ⊗ₜ u + (s + t) ⊗ₜ c₂ u = _

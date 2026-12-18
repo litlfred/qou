@@ -113,7 +113,7 @@ lemma ReSorted.lexSorted {z : Fin (m + 1) → ℂ} {σ : Equiv.Perm (Fin (m + 1)
 
 lemma reSorted_basePt (σ : Equiv.Perm (Fin (m + 1))) : ReSorted (basePt σ⁻¹) σ := by
   intro a b hab
-  simp only [basePt, Equiv.Perm.inv_apply_self, natCast_re]
+  simp only [basePt, Equiv.Perm.coe_inv, Equiv.symm_apply_apply, natCast_re]
   exact_mod_cast hab
 
 

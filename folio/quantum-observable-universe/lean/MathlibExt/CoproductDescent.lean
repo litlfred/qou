@@ -4,7 +4,11 @@ Released under Apache 2.0 license.
 -/
 import MathlibExt.SplayPoisson
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.TensorProduct.Associator
+
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 # The coproduct descends to `U = T / J` (Prop. 1.13 of arXiv:math/0602138)

@@ -26,9 +26,9 @@ variable {m : ℕ}
 theorem genPath_comp_mem_region (τ : Equiv.Perm (Fin (m + 1))) (j : Fin m) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : genPath j t ∘ ⇑τ⁻¹ ∈ region τ j := by
   refine ⟨fun k l hkl hns => ?_, ?_⟩
-  · simp only [Function.comp_apply, Equiv.Perm.inv_apply_self]
+  · simp only [Function.comp_apply, Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
     exact genPath_re_lt j t hkl hns
-  · simp only [Function.comp_apply, Equiv.Perm.inv_apply_self]
+  · simp only [Function.comp_apply, Equiv.Perm.coe_inv, Equiv.symm_apply_apply]
     rw [genPath_diff]; exact neg_eArc_not_mem_slit ht
 
 /-- The centre of `region τ j`: the midpoint of the half-turn. -/

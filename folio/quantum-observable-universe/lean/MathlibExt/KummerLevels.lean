@@ -102,7 +102,7 @@ theorem padicNorm_sum_pow_sub_le (hp5 : 5 ≤ p) (j k : ℕ) (hj : 1 ≤ j) (hk2
         div_one]
     · have hodd : Odd k₀ := by
         rcases hke with ⟨r, hr⟩; exact ⟨r - 1, by omega⟩
-      rw [bernoulli_eq_bernoulli'_of_ne_one (by omega), bernoulli'_odd_eq_zero hodd (by omega)]
+      rw [bernoulli_eq_bernoulli'_of_ne_one (by omega), bernoulli'_eq_zero_of_odd hodd (by omega)]
       simp only [mul_zero, zero_mul, padicNorm.zero]
       have := inv_nonneg' (p := p); positivity
 

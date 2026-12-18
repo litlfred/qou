@@ -4,6 +4,9 @@ import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Hasse differences in divided powers
 
@@ -241,7 +244,7 @@ theorem hasseTerm_one (n : ℕ) :
   have hk : ∀ k ∈ range (n + 1), (-1 : ℚ) ^ k * (n.choose k : ℚ) / ((k : ℚ) + 1) =
       -((-1 : ℚ) ^ (k + 1) * ((n + 1).choose (k + 1) : ℚ)) / ((n : ℚ) + 1) := by
     intro k _
-    have h := Nat.succ_mul_choose_eq n k
+    have h := Nat.add_one_mul_choose_eq n k
     have h' : ((n : ℚ) + 1) * (n.choose k : ℚ) = ((n + 1).choose (k + 1) : ℚ) * ((k : ℚ) + 1) := by
       exact_mod_cast h
     have hk1 : ((k : ℚ) + 1) ≠ 0 := by positivity

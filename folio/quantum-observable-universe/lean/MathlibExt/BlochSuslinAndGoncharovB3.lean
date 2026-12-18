@@ -111,12 +111,12 @@ def wedgeZ : Additive G →+ Additive G →+ ExteriorSquareZ G :=
       AddMonoidHom.mk'
         (fun b => QuotientAddGroup.mk (a ⊗ₜ[ℤ] b))
         (fun b₁ b₂ => by
-          dsimp only
+          (try simp only [AddMonoidHom.mk'_apply])
           rw [TensorProduct.tmul_add, QuotientAddGroup.mk_add]))
     (fun a₁ a₂ =>
       AddMonoidHom.ext fun b => by
-        dsimp only [AddMonoidHom.mk'_apply, AddMonoidHom.add_apply]
-        rw [TensorProduct.add_tmul, QuotientAddGroup.mk_add])
+        exact (congrArg QuotientAddGroup.mk (TensorProduct.add_tmul a₁ a₂ b)).trans
+          (QuotientAddGroup.mk_add _ _ _))
 
 /--Alternating law $a \wedge_{\mathbb{Z}} a = 0$ in `ExteriorSquareZ G`. -/
 @[simp]
@@ -168,12 +168,12 @@ def antisymWedgeZ : Additive G →+ Additive G →+ SuslinAntisymSquareZ G :=
       AddMonoidHom.mk'
         (fun b => QuotientAddGroup.mk (a ⊗ₜ[ℤ] b))
         (fun b₁ b₂ => by
-          dsimp only
+          (try simp only [AddMonoidHom.mk'_apply])
           rw [TensorProduct.tmul_add, QuotientAddGroup.mk_add]))
     (fun a₁ a₂ =>
       AddMonoidHom.ext fun b => by
-        dsimp only [AddMonoidHom.mk'_apply, AddMonoidHom.add_apply]
-        rw [TensorProduct.add_tmul, QuotientAddGroup.mk_add])
+        exact (congrArg QuotientAddGroup.mk (TensorProduct.add_tmul a₁ a₂ b)).trans
+          (QuotientAddGroup.mk_add _ _ _))
 
 /-- Defining antisymmetry $(a \tilde{\wedge} b) + (b \tilde{\wedge} a) = 0$ in `SuslinAntisymSquareZ G`. -/
 theorem antisymWedgeZ_add_swap (a b : Additive G) :

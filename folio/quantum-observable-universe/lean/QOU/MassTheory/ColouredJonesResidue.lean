@@ -348,7 +348,7 @@ theorem apply_zpow_of_comp_eq {π : Equiv.Perm (Fin (m + 1))} {a : Fin (m + 1) �
   rcases n with k | k
   · exact hN k p
   · rw [zpow_negSucc]
-    conv_rhs => rw [← Equiv.Perm.apply_inv_self (π ^ (k + 1)) p]
+    conv_rhs => rw [← Equiv.apply_symm_apply (π ^ (k + 1)) p]
     exact (hN (k + 1) _).symm
 
 omit [CharZero K] in

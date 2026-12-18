@@ -523,7 +523,7 @@ theorem bruhat_unique {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
   ext a j
   have := congrFun (congrFun hH (w a)) j
   rw [DPV_apply hD, DPV_apply hD] at this
-  simp only [Equiv.Perm.inv_apply_self] at this
+  simp only [Equiv.Perm.coe_inv, Equiv.symm_apply_apply] at this
   exact mul_left_cancel₀ ((hD.2 _).ne_zero) this
 
 end Core

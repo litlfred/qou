@@ -61,7 +61,7 @@ def KummerCongruence (p : ℕ) : Prop :=
 /-! ## Bernoulli values, computed from the recursion -/
 
 private theorem b'_5 : bernoulli' 5 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_6 : bernoulli' 6 = 1/42 := by
   rw [bernoulli'_def]
@@ -69,7 +69,7 @@ private theorem b'_6 : bernoulli' 6 = 1/42 := by
   norm_num [Nat.choose]
 
 private theorem b'_7 : bernoulli' 7 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_8 : bernoulli' 8 = -1/30 := by
   rw [bernoulli'_def]
@@ -77,7 +77,7 @@ private theorem b'_8 : bernoulli' 8 = -1/30 := by
   norm_num [Nat.choose]
 
 private theorem b'_9 : bernoulli' 9 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_10 : bernoulli' 10 = 5/66 := by
   rw [bernoulli'_def]
@@ -85,7 +85,7 @@ private theorem b'_10 : bernoulli' 10 = 5/66 := by
   norm_num [Nat.choose]
 
 private theorem b'_11 : bernoulli' 11 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_12 : bernoulli' 12 = -691/2730 := by
   rw [bernoulli'_def]
@@ -93,7 +93,7 @@ private theorem b'_12 : bernoulli' 12 = -691/2730 := by
   norm_num [Nat.choose]
 
 private theorem b'_13 : bernoulli' 13 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_14 : bernoulli' 14 = 7/6 := by
   rw [bernoulli'_def]
@@ -101,7 +101,7 @@ private theorem b'_14 : bernoulli' 14 = 7/6 := by
   norm_num [Nat.choose]
 
 private theorem b'_15 : bernoulli' 15 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_16 : bernoulli' 16 = -3617/510 := by
   rw [bernoulli'_def]
@@ -109,7 +109,7 @@ private theorem b'_16 : bernoulli' 16 = -3617/510 := by
   norm_num [Nat.choose]
 
 private theorem b'_17 : bernoulli' 17 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_18 : bernoulli' 18 = 43867/798 := by
   rw [bernoulli'_def]
@@ -117,7 +117,7 @@ private theorem b'_18 : bernoulli' 18 = 43867/798 := by
   norm_num [Nat.choose]
 
 private theorem b'_19 : bernoulli' 19 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_20 : bernoulli' 20 = -174611/330 := by
   rw [bernoulli'_def]
@@ -125,7 +125,7 @@ private theorem b'_20 : bernoulli' 20 = -174611/330 := by
   norm_num [Nat.choose]
 
 private theorem b'_21 : bernoulli' 21 = 0 :=
-  bernoulli'_odd_eq_zero (by decide) (by norm_num)
+  bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
 
 private theorem b'_22 : bernoulli' 22 = 854513/138 := by
   rw [bernoulli'_def]

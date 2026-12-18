@@ -12,6 +12,9 @@ import Mathlib.RingTheory.Kaehler.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Simplicial Hochschild Chain Complex, Morita `HH_0` Invariance, and Characteristic-Free HKR
 
@@ -1220,7 +1223,7 @@ noncomputable def tensorToKaehlerA (R A : Type*) [CommRing R] [CommRing A] [Alge
   toAddHom := (tensorToKaehlerR R A).toAddHom
   map_smul' c z := by
     change tensorToKaehlerR R A (c • z) = c • tensorToKaehlerR R A z
-    refine TensorProduct.induction_on z ?_ ?_ ?_
+    apply TensorProduct.induction_on (z := z)
     · simp
     · intro a0 a1
       simp only [TensorProduct.smul_tmul', smul_eq_mul, tensorToKaehlerR_tmul, mul_smul]
@@ -1307,7 +1310,7 @@ noncomputable def leibnizQuotEquivKaehler (R A : Type*) [CommRing R] [CommRing A
       apply Submodule.linearMap_qext
       apply LinearMap.ext
       intro z
-      refine TensorProduct.induction_on z ?_ ?_ ?_
+      apply TensorProduct.induction_on (z := z)
       · simp
       · intro a0 a1
         have hfwd : hkrDeg1FwdA R A ((leibnizRelSubmodule R A).mkQ (a0 ⊗ₜ[R] a1)) =
@@ -1385,7 +1388,7 @@ noncomputable def koszulDiff (R : Type*) [CommRing R] : PolyEnv R →ₗ[R] Poly
     TODO upstream: `Mathlib.RingTheory.Hochschild.Polynomial` — right `R[X]`-linearity of `koszulDiff`. -/
 theorem koszulDiff_polyEnvMulRight (R : Type*) [CommRing R] (q : Polynomial R) (z : PolyEnv R) :
     koszulDiff R (polyEnvMulRight R q z) = polyEnvMulRight R q (koszulDiff R z) := by
-  refine TensorProduct.induction_on z ?_ ?_ ?_
+  apply TensorProduct.induction_on (z := z)
   · simp
   · intro u v
     simp only [polyEnvMulRight_tmul, koszulDiff_tmul, map_sub]
@@ -1535,7 +1538,7 @@ noncomputable def koszulHomotopy (R : Type*) [CommRing R] : PolyEnv R →ₗ[R] 
     TODO upstream: `Mathlib.RingTheory.Hochschild.Polynomial` — `δ_1 ∘ h + s ∘ μ = id` on `R[X] ⊗_R R[X]`. -/
 theorem koszulDiff_comp_koszulHomotopy_add_section (R : Type*) [CommRing R] (z : PolyEnv R) :
     koszulDiff R (koszulHomotopy R z) + koszulSection R (koszulAug R z) = z := by
-  refine TensorProduct.induction_on z ?_ ?_ ?_
+  apply TensorProduct.induction_on (z := z)
   · simp
   · intro p q
     rw [koszulHomotopy_tmul, koszulDiff_polyEnvMulRight, koszulDiff_polyDiffQuot,
@@ -1591,7 +1594,8 @@ theorem koszulHomotopy_comp_koszulDiff (R : Type*) [CommRing R] :
     have hmul_comp :
         polyEnvMulRight R q (polyEnvMulRight R Polynomial.X (diffQuotMonomial R m)) =
           polyEnvMulRight R (Polynomial.X * q) (diffQuotMonomial R m) := by
-      refine TensorProduct.induction_on (diffQuotMonomial R m) ?_ ?_ ?_
+      generalize diffQuotMonomial R m = w
+      apply TensorProduct.induction_on (z := w)
       · simp
       · intro u v
         simp only [polyEnvMulRight_tmul]

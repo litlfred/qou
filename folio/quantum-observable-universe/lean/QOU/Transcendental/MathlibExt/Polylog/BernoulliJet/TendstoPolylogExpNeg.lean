@@ -43,7 +43,7 @@ theorem tendsto_polylog_exp_neg {s : ℕ} (hs : 2 ≤ s) :
     exact div_le_div_of_nonneg_right (pow_le_one₀ (Real.exp_pos _).le hy') (by positivity)
   have h : Tendsto (fun y => realPolylog s (Real.exp (-y))) (𝓝[>] 0)
       (𝓝 (realPolylog s (Real.exp (-0)))) :=
-    ((hc 0 left_mem_Ici).mono Ioi_subset_Ici_self).tendsto
+    ((hc 0 self_mem_Ici).mono Ioi_subset_Ici_self).tendsto
   rwa [neg_zero, Real.exp_zero, realPolylog_one_right_eq_re hs] at h
 
 end BernoulliJet

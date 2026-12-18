@@ -83,7 +83,7 @@ theorem norm_tsum_sub_partial_le (s : ℂ) : ∃ C : ℝ, ∀ N : ℕ,
     refine sum_congr rfl fun i _ => ?_
     rw [hmM]
     have hc' : ((j + 1).choose (i + 1) : ℝ) * ((i : ℝ) + 1) = ((j : ℝ) + 1) * (j.choose i : ℝ) := by
-      have := congrArg (fun x : ℕ => (x : ℝ)) (Nat.succ_mul_choose_eq j i)
+      have := congrArg (fun x : ℕ => (x : ℝ)) (Nat.add_one_mul_choose_eq j i)
       push_cast at this; linarith
     rw [pow_succ]
     linear_combination (-(1 / 2 : ℝ) ^ (j + 1) * M i) * hc'

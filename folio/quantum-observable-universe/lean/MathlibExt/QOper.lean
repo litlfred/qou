@@ -100,7 +100,7 @@ theorem det_eq_wronskian (A : QOper2 K) (x : K) :
   simp [QConnection2.det, QOper2.quantumWronskian]
   have h1 := congr_fun A.oper_gauge x
   have h2 := congr_fun A.oper_zero x
-  simp at h1 h2
+  (try simp at h1 h2)
   rw [h1, h2]
   simp [mul_zero, mul_one]
 

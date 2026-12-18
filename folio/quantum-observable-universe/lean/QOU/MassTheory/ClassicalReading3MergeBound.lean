@@ -153,7 +153,7 @@ theorem subsetSums_cons (r : ℕ) (ℓ : Fin c → ℕ) (k : ℕ) :
     intro t h0
     rw [← hmap, herase, Finset.erase_eq_of_notMem h0]
   unfold subsetSums
-  rw [← Finset.filter_card_add_filter_neg_card_eq_card (p := fun t : Finset (Fin (c + 1)) => 0 ∉ t),
+  rw [← Finset.card_filter_add_card_filter_not (p := fun t : Finset (Fin (c + 1)) => 0 ∉ t),
     Finset.filter_filter, Finset.filter_filter]
   congr 1
   · refine Finset.card_nbij' (fun t => pre t) (fun s => s.map (Fin.succEmb c)) ?_ ?_ ?_ ?_

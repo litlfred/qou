@@ -145,7 +145,7 @@ theorem filling_inv_sum (ε : ℝ) (hε : 0 < ε) : ∃ N₀ : ℝ, ∀ P : Fins
       have : (0 : ℝ) < N := by nlinarith
       have : (0 : ℤ) < N := by exact_mod_cast this
       simpa [normSq] using this
-    have hsplit := Finset.filter_card_add_filter_neg_card_eq_card (s := P) (fun a : Site => a ≠ 0)
+    have hsplit := Finset.card_filter_add_card_filter_not (s := P) (fun a : Site => a ≠ 0)
     have hone : P.filter (fun a : Site => ¬ a ≠ 0) = {0} := by
       ext p; simp only [Finset.mem_filter, not_not, Finset.mem_singleton]
       constructor

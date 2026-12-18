@@ -113,7 +113,7 @@ theorem prod_polysLT_add {M : Type*} [CommMonoid M] (f : F[X] → M) {g : F[X]} 
     simp [h1, h2]
   · intro b _
     simp only
-    rw [add_comm]; exact modByMonic_add_div b hg
+    rw [add_comm]; exact modByMonic_add_div b g
   · intro _ _; rfl
 
 /-! ### The truncated Carlitz products in a field `K` over `A = F[X]` -/
@@ -264,7 +264,7 @@ theorem carlitzE_mul_eq_carlitzP (hinj : Function.Injective (algebraMap F[X] K))
       carlitzP (F := F) d z := by
   have hs : polysLT F d \ {0} = nonzeroLT (F := F) d := by
     ext b; simp [nonzeroLT, and_comm]
-  rw [carlitzP, Finset.prod_eq_mul_prod_diff_singleton (zero_mem_polysLT d), hs, carlitzE,
+  rw [carlitzP, Finset.prod_eq_mul_prod_sdiff_singleton_of_mem (zero_mem_polysLT d), hs, carlitzE,
     mul_assoc, ← Finset.prod_mul_distrib, map_zero, sub_zero]
   congr 1
   refine Finset.prod_congr rfl fun b hb => ?_

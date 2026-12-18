@@ -1,5 +1,5 @@
 import MathlibExt.FinitelyGeneratedConeClosed
-import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
 
 /-!
 # Strong duality with attainment and Goldman–Tucker strict complementarity

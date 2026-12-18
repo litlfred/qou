@@ -78,7 +78,7 @@ theorem twGram_det_eq_sq_mul_prod {K : Type*} [Field K] [CharZero K] (q : K)
               * (Fintype.card (blockIdx lam) : K)
                   ^ (Fintype.card (blockIdx lam) * Fintype.card (blockIdx lam)) := by
   haveI : FiniteDimensional K (QOU.Hecke.IwahoriHecke K (q ^ 2) n) :=
-    FiniteDimensional.of_fintype_basis (basisTwOfField K (q ^ 2) n)
+    Module.Finite.of_basis (basisTwOfField K (q ^ 2) n)
   set E := (skeinIwahoriEquiv q hq0 n).symm.trans (heckeWedderburn q hq0 hq2 n) with hE
   set bProd := Pi.basis fun lam : Nat.Partition (n + 1) =>
     Matrix.stdBasis K (blockIdx lam) (blockIdx lam) with hbProd

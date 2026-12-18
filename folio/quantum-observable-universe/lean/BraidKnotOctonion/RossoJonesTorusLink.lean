@@ -101,7 +101,7 @@ theorem prod_qo_eq {n : ℕ} (q : R) (c : Fin n → Fin 2) : (∏ i, qo q (c i))
 
 theorem ones_add_zeros {n : ℕ} (c : Fin n → Fin 2) :
     ones c + (Finset.univ.filter (fun i => ¬ c i = 1)).card = n := by
-  rw [ones, Finset.filter_card_add_filter_neg_card_eq_card]; simp
+  rw [ones, Finset.card_filter_add_card_filter_not]; simp
 
 theorem prod_qz_eq {n : ℕ} (q : R) (c : Fin n → Fin 2) :
     (∏ i, qz q (c i)) = q ^ (n - ones c) := by
@@ -157,7 +157,7 @@ theorem prod_wRot_weights {n : ℕ} (α β : ℕ → R) (p : ℕ) (b : Fin (n + 
     intro x u v; rcases Fin.exists_fin_two.mp ⟨x, rfl⟩ with h | h <;> simp [h]
   simp only [ones_rot_iterate, rot_iterate_last, h01]
   rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const, mul_comm]
-  have hc := Finset.filter_card_add_filter_neg_card_eq_card
+  have hc := Finset.card_filter_add_card_filter_not
     (s := Finset.range p) (fun k => b (Fin.last n - k • (1 : Fin (n + 1))) = 1)
   rw [Finset.card_range] at hc
   unfold lastOnes

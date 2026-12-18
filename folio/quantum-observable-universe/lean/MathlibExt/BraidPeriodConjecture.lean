@@ -7,6 +7,9 @@ import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.LinearAlgebra.Dimension.Finrank
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braid period conjecture: "the braid relations generate all the relations"
 
@@ -94,7 +97,7 @@ abbrev PeriodAlg (rel : Set (MvPolynomial W ℚ)) : Type _ :=
   MvPolynomial W ℚ ⧸ Ideal.span rel
 
 /-- The class of a polynomial in the formal period algebra. -/
-abbrev cls (rel : Set (MvPolynomial W ℚ)) : MvPolynomial W ℚ →ₐ[ℚ] PeriodAlg rel :=
+noncomputable abbrev cls (rel : Set (MvPolynomial W ℚ)) : MvPolynomial W ℚ →ₐ[ℚ] PeriodAlg rel :=
   Ideal.Quotient.mkₐ ℚ (Ideal.span rel)
 
 theorem Realises.span_le_ker {rel : Set (MvPolynomial W ℚ)} {v : W → A} (hv : Realises rel v) :
@@ -156,6 +159,7 @@ theorem PeriodConjecture.algebraicIndependent_of_comp {rel : Set (MvPolynomial W
     AlgebraicIndependent.of_comp (x := fun i => cls rel (p i)) φ hB
   have h2 := h1.map' ((periodConjecture_iff_injective hv).mp h)
   convert h2 using 1
+  funext i; exact (realise_cls rel v hv (p i)).symm
 
 /-- **Linear-independence transfer**, the same argument one degree down. -/
 theorem PeriodConjecture.linearIndependent_of_comp {rel : Set (MvPolynomial W ℚ)} {v : W → A}
@@ -168,6 +172,7 @@ theorem PeriodConjecture.linearIndependent_of_comp {rel : Set (MvPolynomial W �
   have hinj := (periodConjecture_iff_injective hv).mp h
   have h2 := h1.map' (realise rel v hv).toLinearMap (LinearMap.ker_eq_bot.mpr hinj)
   convert h2 using 1
+  funext i; exact (realise_cls rel v hv (p i)).symm
 
 end Generic
 

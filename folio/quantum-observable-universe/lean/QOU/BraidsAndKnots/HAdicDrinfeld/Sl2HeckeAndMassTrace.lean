@@ -1434,7 +1434,7 @@ theorem prod_siteWeight_eq_of_hammingWt_eq {R : Type*} [CommRing R] {n : ℕ}
         · rw [hz]
         · exact absurd ho hne
       have hcard : (Finset.univ.filter (fun i : Fin n => ¬c i = 1)).card = n - hammingWt c := by
-        have htot := Finset.filter_card_add_filter_neg_card_eq_card
+        have htot := Finset.card_filter_add_card_filter_not
           (s := (Finset.univ : Finset (Fin n))) (fun i : Fin n => c i = 1)
         rw [Finset.card_univ, Fintype.card_fin] at htot
         unfold hammingWt

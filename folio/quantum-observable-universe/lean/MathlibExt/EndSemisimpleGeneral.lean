@@ -29,7 +29,7 @@ noncomputable instance instIsSemisimpleRing_end_of_isSemisimpleModule
     [IsSemisimpleModule R M] [Module.Finite R M] :
     IsSemisimpleRing (Module.End R M) := by
   classical
-  obtain ⟨N, S, d, hS, _, ⟨e⟩⟩ := IsSemisimpleModule.exists_end_ringEquiv R M
+  obtain ⟨N, S, d, hS, _, ⟨e⟩⟩ := IsSemisimpleModule.exists_end_ringEquiv_pi_matrix_end R M
   have hblock : ∀ i, IsSemisimpleRing
       (Matrix (Fin (d i)) (Fin (d i)) (Module.End R (S i))) := by
     intro i

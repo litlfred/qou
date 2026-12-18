@@ -122,7 +122,7 @@ theorem coeff_bernoulliPowerSeries_odd {n : ℕ} (ho : Odd n) (h1 : n ≠ 1) :
     coeff n (bernoulliPowerSeries K) = 0 := by
   have hb : bernoulli n = 0 := by
     rw [bernoulli_eq_bernoulli'_of_ne_one h1]
-    exact bernoulli'_odd_eq_zero ho (by obtain ⟨m, rfl⟩ := ho; omega)
+    exact bernoulli'_eq_zero_of_odd ho (by obtain ⟨m, rfl⟩ := ho; omega)
   simp [bernoulliPowerSeries, coeff_mk, hb]
 
 theorem coeff_bernoulliPowerSeries_zero : coeff 0 (bernoulliPowerSeries K) = 1 := by

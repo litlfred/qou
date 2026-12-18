@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FinCases

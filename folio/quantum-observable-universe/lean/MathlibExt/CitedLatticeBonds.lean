@@ -96,6 +96,9 @@ theorem isNN_iff (a b c a' b' c' : ℕ) :
   · intro h
     simp only [isNN, emb, ad, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
     obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
+    replace h1 := of_decide_eq_true h1
+    replace h2 := of_decide_eq_true h2
+    replace h3 := of_decide_eq_true h3
     have hu : a' + b' = a + b + 1 ∨ a' + b' = a + b ∨ a' + b' + 1 = a + b := by omega
     have hv : a' + c' = a + c + 1 ∨ a' + c' = a + c ∨ a' + c' + 1 = a + c := by omega
     have hw : b' + c' = b + c + 1 ∨ b' + c' = b + c ∨ b' + c' + 1 = b + c := by omega
@@ -110,7 +113,8 @@ theorem isNN_iff (a b c a' b' c' : ℕ) :
       | exact ⟨10, by simp only [D]; omega⟩ | exact ⟨11, by simp only [D]; omega⟩
   · rintro ⟨i, hi⟩
     fin_cases i <;> simp only [D] at hi <;>
-      simp only [isNN, emb, ad, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] <;> omega
+      simp only [isNN, emb, ad, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] <;>
+      refine ⟨⟨⟨decide_eq_true ?_, decide_eq_true ?_⟩, decide_eq_true ?_⟩, ?_⟩ <;> omega
 
 /-- (A) The neighbour indicator is the sum of the twelve direction indicators. -/
 theorem isNN_ind (a b c a' b' c' : ℕ) :

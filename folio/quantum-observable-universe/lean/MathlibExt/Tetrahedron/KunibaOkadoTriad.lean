@@ -22,7 +22,7 @@ This file proves, with no physical input:
    inputs `(x₁,x₂,x₃) = (c,b,a)`): it is the unique solution of the unipotent braid move
    `G₁(c)G₂(b)G₁(a) = G₂(ã)G₁(b̃)G₂(c̃)` in `SL₃` (KO (2.43), `unipotent_braid_move`), and it is an
    involution (`birR_involutive`).
-2. **Tropicalisation.** In Mathlib's tropical semiring `Tropical ℤ` (`+` is `min`, `·` is `+`),
+2. **Tropicalisation.** In Mathlib's tropical semiring `MinTropical ℤ` (`+` is `min`, `·` is `+`),
    the same formula is the combinatorial R
    `(i,j,k) ↦ (i+j−min(i,k), min(i,k), j+k−min(i,k))` (`birR_trop`). That map is an involution
    (`combR_involutive`), conserves the two weights `i+j`, `j+k` (`combR_weight`) and satisfies the
@@ -161,18 +161,18 @@ theorem combR_tetrahedron (x : Fin 6 → ℤ) :
 
 /-! ## 3. Tropicalisation: birational R → combinatorial R; electric map → combinatorial R -/
 
-open Tropical
+open MinTropical
 
 /-- **KO §2.5: the combinatorial R is the ultradiscretisation of the birational R.** Read in the
-tropical semiring `Tropical ℤ` (`untrop (x + y) = min`, `untrop (x * y) = +`,
+tropical semiring `MinTropical ℤ` (`untrop (x + y) = min`, `untrop (x * y) = +`,
 `untrop (x / y) = −`), the formula `birR` is `combR`.
 Cited result: arxiv-1208.1586v4#equation:2.32 -/
 theorem birR_trop (i j k : ℤ) :
     birR (trop i, trop j, trop k)
       = (trop (combR (i, j, k)).1, trop (combR (i, j, k)).2.1, trop (combR (i, j, k)).2.2) := by
   simp only [birR, combR, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> apply Tropical.untrop_injective <;>
-    simp [Tropical.untrop_add, Tropical.untrop_mul, Tropical.untrop_div]
+  refine ⟨?_, ?_, ?_⟩ <;> apply MinTropical.untrop_injective <;>
+    (try simp [MinTropical.untrop_add, MinTropical.untrop_mul, MinTropical.untrop_div])
 
 /-- The Kashaev–Korepanov–Sergeev electric map, eq. (7), for any `+, ·, /` (same formula as the
 corpus `Cited.kksR`). Cited result: arxiv-solv-int-9801015v1#equation:7 -/
@@ -192,8 +192,8 @@ theorem kks_trop_eq_combR (i j k : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) (_hk : 0 �
     kksGen (trop i, trop j, trop k)
       = (trop (combR (i, j, k)).1, trop (combR (i, j, k)).2.1, trop (combR (i, j, k)).2.2) := by
   simp only [kksGen, combR, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> apply Tropical.untrop_injective <;>
-    simp [Tropical.untrop_add, Tropical.untrop_mul, Tropical.untrop_div] <;> omega
+  refine ⟨?_, ?_, ?_⟩ <;> apply MinTropical.untrop_injective <;>
+    (try simp [MinTropical.untrop_add, MinTropical.untrop_mul, MinTropical.untrop_div]) <;> omega
 
 /-! ## 4. Cited results not proved here (named hypotheses) -/
 

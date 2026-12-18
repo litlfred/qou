@@ -1,6 +1,9 @@
 import MathlibExt.RegTraceGramNondegenerate
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.MathlibExt.RegTraceMatrix — the regular trace form of a matrix algebra
 

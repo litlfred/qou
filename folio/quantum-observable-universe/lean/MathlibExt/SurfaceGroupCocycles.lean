@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.Commutator.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finrank
 
+-- Lean v4.35 port: the group commutator bracket is now a scoped instance.
+open commutatorElement
+
 /-!
 # Functional equations on a surface group: `H¹(Γ_g, M) = M^{2g}`
 

@@ -217,7 +217,7 @@ lemma count_word_lt (hp : 1 < p) (J : ι →₀ ℕ) (η : ι × ℕ) : (word p 
 lemma pairwise_word (J : ι →₀ ℕ) : (word p J).Pairwise lexLe := by
   rw [word, List.pairwise_flatMap]
   refine ⟨fun i _ => pairwise_digitWord i _ 0, ?_⟩
-  have hs : (coords : List ι).Pairwise (· < ·) := Finset.sort_sorted_lt _
+  have hs : (coords : List ι).Pairwise (· < ·) := Finset.pairwise_sort_lt _
   refine hs.imp fun {i i'} hii' x hx y hy => ?_
   rw [lexLe, Prod.Lex.toLex_le_toLex, (mem_digitWord hx).1, (mem_digitWord hy).1]
   exact Or.inl hii'

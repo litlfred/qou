@@ -79,7 +79,7 @@ theorem card_runnerBelow {d : ℕ} (hd : 0 < d) (b : ℕ) : (runnerBelow d b).ca
 theorem card_gaps_add_card_beads {d : ℕ} (hd : 0 < d) (B : Finset ℕ) (b : ℕ) :
     (gaps B d b).card + (beads B d b).card = b / d := by
   rw [← card_runnerBelow hd b, gaps, beads, add_comm]
-  exact filter_card_add_filter_neg_card_eq_card _
+  exact Finset.card_filter_add_card_filter_not _
 
 theorem beads_ssubset {B : Finset ℕ} {d b b' : ℕ} (hb : b ∈ B) (hlt : b < b')
     (hm : b % d = b' % d) : beads B d b ⊂ beads B d b' := by
