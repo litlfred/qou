@@ -22,3 +22,7 @@ The fulton-harris1991 locators have not been checked against the book (it is not
 ## Done when
 
 A Lean definition of the Demazure character D_w(lambda) by Demazure operators on MvPolynomial (Fin n) Z, a theorem that D_{w0}(lambda) equals the tableau generating function over SSYT(lambda, n), so that the hypothesis hD of demazure_trace_at_w0_eq_y_of_ssyt_sum is discharged (with D the Lean Demazure character and e the entry sum), optionally also an instance of DemazureModel; lean.ref repointed to the unconditional theorem. The fulton-harris1991 locators above are checked against the book.
+
+## Fill-lean 2026-12-11 (qou PR #13687, branch claude/fill-lean-A-2026-12-11)
+
+RESEARCH: Mathlib has no Schur polynomials, Demazure or divided-difference operators. Route: D_w on MvPolynomial (Fin n) Z, bialternant a_{lambda+delta}/a_delta matched to the tableau sum (LGV or Jacobi-Trudi). Multi-week. Locator lead for Fulton-Harris Prop 15.15: Grinberg note FH1515 (secondary support only).

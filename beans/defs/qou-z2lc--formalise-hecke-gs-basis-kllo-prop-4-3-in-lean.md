@@ -2,7 +2,7 @@
 # qou-z2lc
 $schema: bean/1.0.0
 title: 'Formalise the Gröbner–Shirshov basis of H_n(q) (kangleeleeoh2002 Prop. 4.3) in Lean (prop:shell-closure-normal-form, provedIn)'
-status: todo
+status: completed
 type: task
 parent: qou-rtxm
 priority: normal
@@ -20,6 +20,10 @@ prop:shell-closure-normal-form (folio/quantum-observable-universe/predicted-spec
 Lean defines the rewriting system on words in σ_1..σ_{n-1} (convention σ² = (q − q⁻¹)σ + 1, i.e. T = Qσ, q = Q²), proves that every element of H_n(q) reduces to a combination of normal words, that the normal words are exactly n! (in bijection with S_n), and that the remainder is unique; lean.ref of prop:shell-closure-normal-form points at it.
 
 2026-12-11 (owner card "Cite + Lean bean", class-C apply): also tracks prop:nuclear-groebner-reduction (folio/quantum-observable-universe/nuclear-interactions/nuclear-groebner-reduction), now provedIn kangleeleeoh2002 §4 Prop. 4.3 (in place of bokut2001, which treats Coxeter groups at q = 1). Its lean.ref QOU.Archimedean.nuclear_groebner_reduction is a Prop naming existence of a bounded reduced form and is relabelled a wrapper.
+
+## Fill-lean 2026-12-11 (qou PR #13692, branch claude/fill-lean-D2-2026-12-11)
+
+Formalised: QOU.SchurWeyl.HeckeGS.normalWords_basis_card (HeckeTemperleyLieb/HeckeGroebnerShirshovNormalWords.lean, any CommRing): standard monomials, (m+1)! of them, a basis of H_{m+1}(q); rules hold in the algebra. Completeness side: heckeCompleted_isGrobnerShirshovBasis. provedIn dropped, citation kept as attribution.
 
 ## Filed 2026-12-15
 

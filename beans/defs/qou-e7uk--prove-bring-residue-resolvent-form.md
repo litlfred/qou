@@ -23,6 +23,10 @@ A definition of the residue/Schwarz integral on Bring surface at the pole attach
 
 2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).
 
+## Fill-lean 2026-12-11 (qou PR #13689, branch claude/fill-lean-B2-2026-12-11)
+
+Wording fixed to 'pole of order n'. RESEARCH: the integrand and contour of the residue/Schwarz integral on Bring's surface are not defined anywhere; needs an owner definition. If the (h_q)-adic Cauchy-Clark inverse limit is accepted as the definition, the proof is short.
+
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).

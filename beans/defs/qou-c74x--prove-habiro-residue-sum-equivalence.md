@@ -19,4 +19,8 @@ Demoted from prop:habiro-residue-sum-equivalence by the result-completeness drai
 
 Lean proofs of the two expansions of f_w and of their agreement with f_w(u_0) for q_0 > 0 (both are rewritings of the same rational function, so this should follow once the expansions exist); then the block returns to a proposition.
 
+## Fill-lean 2026-12-11 (qou PR #13687, branch claude/fill-lean-A-2026-12-11)
+
+Proved: habiro_residue_sum_equivalence (finite Habiro expansion with deg a_k <= k, partial fractions, both evaluations equal tr; c = 1).
+
 Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. prop:habiro-residue-sum-equivalence is proved in Lean (habiro_residue_sum_equivalence in QOU/MassTheory/MarkovTracePoleStructure.lean, fill-lean wave 2026-12-11); the result-completeness ratchet reports no finding.

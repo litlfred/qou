@@ -27,3 +27,11 @@ Also (prose-only steps of prf:descartes-knot-eigenbasis):
 Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this work item covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.
 
 2026-12-11 (owner card "Cite + Lean bean", class-C apply): also tracks lem:feynman-eigenbasis-decomposition (folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition), provedIn jimbo1986 at N = 2; its lean.ref QOU.FeynmanPathIntegrals.eigenbasis_decomposition only returns the summand-count field of its input and is relabelled a wrapper.
+
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+RESEARCH: pieces exist (JimboGLWeyl.qtr_jimbo_blockIdempotent, WenzlWeightVanishing.schurPrincipal_eq_zero_iff, Hecke Wedderburn map). Missing: rank form of multiplicities, the H_n-module isomorphism, detection and direct-limit spanning. Est. 3-5 days.
+
+## Fill-lean 2026-12-18 (qou PR #15527, branch claude/fill-lean-W2-2026-12-11)
+
+The real case (q>0, q!=1, U_q(gl2) image) is proved: descartes_knot_eigenbasis_schurWeyl, cor:descartes-knot-eigenbasis (R11 pass). Remaining: the general field with q not a root of unity, and gl2 image = sl2 image (conj:descartes-knot-eigenbasis-general-q, Jimbo 1986). Also lem:feynman-eigenbasis-decomposition, which needs dim M_lambda = lambda1-lambda2+1.

@@ -19,4 +19,8 @@ Demoted from prop:full-pole-structure-mass-trace by the result-completeness drai
 
 Item 1 proved in Lean or provedIn jones1987 with a checked locator plus a Lean bean; item 3 proved in Lean; item 2 proved or cited; then the block returns to a proposition.
 
+## Fill-lean 2026-12-11 (qou PR #13687, branch claude/fill-lean-A-2026-12-11)
+
+Proved in Lean: QOU.MassTheory.MarkovTracePoleStructure.full_pole_structure_mass_trace (items 1-3; Habiro ring defined as compatible families, habiroRing; item 3 via a ring map to Z[i]). Block restored to prop:full-pole-structure-mass-trace.
+
 Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. prop:full-pole-structure-mass-trace is proved in Lean (full_pole_structure_mass_trace in QOU/MassTheory/MarkovTracePoleStructure.lean, fill-lean wave 2026-12-11); the result-completeness ratchet reports no finding.

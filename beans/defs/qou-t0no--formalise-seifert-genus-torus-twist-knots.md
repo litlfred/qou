@@ -25,3 +25,7 @@ Also (prose-only steps of prf:embeddability-closure):
 - *Twist knots*: 4_1 and 5_2 have Seifert genus exactly 1 (an explicit genus-1 Seifert surface from the standard twist-knot diagram, and non-triviality, e.g. by the Alexander polynomial).
 
 Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this bean covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.
+
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+RESEARCH: no Seifert surfaces/genus/Alexander polynomial in Mathlib or the repo; lower bound 2g >= deg Delta is topological. Multi-week.

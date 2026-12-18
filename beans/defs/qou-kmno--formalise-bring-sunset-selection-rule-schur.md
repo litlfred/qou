@@ -2,7 +2,7 @@
 # qou-kmno
 $schema: bean/1.0.0
 title: 'Formalise the selection rule (S) of prop:bring-spectral-sunset-selection (invariance plus Schur) in Lean'
-status: todo
+status: completed
 type: task
 parent: qou-rtxm
 priority: normal
@@ -19,6 +19,10 @@ Result-completeness drain vol3, 2026-12-11 (owner standing rule, rule 2: hidden 
 ## Done when
 
 A Lean theorem shows, for a finite group G acting linearly on finite-dimensional spaces over a field of characteristic 0, that a G-invariant trilinear form restricted to isotypic pieces with <chi_a chi_b chi_c, 1> = 0 vanishes (and the parity version), and TypedCut.selection is derived from it for a type-adapted basis; then (S) moves from hypothesis to conclusion in the block.
+
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+(S) proved from integral invariance plus Schur's lemma and reflection parity: MathlibExt/InvariantTrilinearSchur.lean, QOU/Core/BringSunsetSchur.lean (spectral_sunset_statement_of_schur). Remaining stated hypothesis: no invariants when N = 0 (character formula, serre1977).
 
 ## Filed 2026-12-15
 

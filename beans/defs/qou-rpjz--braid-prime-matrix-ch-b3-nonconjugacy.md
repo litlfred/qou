@@ -20,6 +20,10 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 
 A ring-first Lean (no Matrix / !![ ) proves both, passing the pre-transcription ratchet, and the remark cites it.
 
+## Fill-lean 2026-12-11 (qou PR #13695, branch claude/fill-lean-F2-2026-12-11)
+
+Proved ring-first: prop:braid-prime-matrix-specialisation-and-b3-nonconjugacy, Lean BraidPrimeFrobenius.braid_matrix_specialisation_and_nonconjugacy (2x2 matrices as the quaternion algebra; Burau traces 40/36).
+
 ## Filed 2026-12-15
 
 Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

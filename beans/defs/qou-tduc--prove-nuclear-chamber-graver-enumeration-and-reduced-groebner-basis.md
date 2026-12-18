@@ -19,6 +19,10 @@ Split from prop:nuclear-chamber-groebner-basis items 1, 2 and 4 by the 2026-12-1
 
 (i)–(iii) proved in Lean (finite enumeration by `decide` over the kernel lattice and a Buchberger S-pair check for (ii)), and the conjecture promoted back into the proposition; or one refuted and the conjecture retired to fsh-guts with the owner's consent.
 
+## Fill-lean 2026-12-11 (qou PR #13691, branch claude/fill-lean-D1-2026-12-11)
+
+(ii) proved in fiber form and (iii) proved (ToricConicOpt/NuclearChamberReducedGB.lean, nuclear_chamber_reduced_gb_statement, with shellNormal_unique); both back in prop:nuclear-chamber-groebner-basis as items 4-5. Remaining: (i) counts 28/17/27/73; needs a provable Graver-degree bound and all 73 chamber reduced bases.
+
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

@@ -2,7 +2,7 @@
 # qou-kc16
 $schema: bean/1.0.0
 title: 'Formalise the real form −cos(kπ/m) of the Coxeter geometric representation'
-status: todo
+status: completed
 type: task
 parent: qou-rtxm
 priority: normal
@@ -19,6 +19,10 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 ## Done when
 
 Lean (archimedean step in QOU/Transcendental) proves the real specialisation; the remark cites it.
+
+## Fill-lean 2026-12-11 (qou PR #13695, branch claude/fill-lean-F2-2026-12-11)
+
+Proved: prop:coxeter-geometric-representation-real (generic construction over a CommRing in QOU/Core/CoxeterGeometricGeneric.lean; -cos(pi/m) as one T3 step; positive definiteness on finite-bond planes).
 
 ## Filed 2026-12-15
 

@@ -19,6 +19,10 @@ Restated from prop:wenzl-bridge-applicability-qou under the result-completeness 
 
 Lean proof of uniqueness of the Markov trace with given parameter on H_n(R,q) (or provedIn a checked citation with a formalisation bean) together with the identification of the categorical trace through τ; then restate as a proposition.
 
+## Fill-lean 2026-12-11 (qou PR #13690, branch claude/fill-lean-C-2026-12-11)
+
+Partial: markov_trace_unique_wenzl (MarkovTraceInstance.lean) proves uniqueness, existence and the Ocneanu-weight formula at z_D. Open: the categorical trace through tau equals this Markov trace. Draft split block thm:markov-trace-instance in project files fill-lean-drain-beans-2026-12-11/C-draft-thm-markov-trace-instance/.
+
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

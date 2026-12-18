@@ -24,6 +24,10 @@ Lean formalises the cited result and the degree statements; exact Stanley locato
 
 - 2026-12-11: exact Stanley locator verified (qou branch claude/vol-i-ii-follow-ups-2026-12-11): EC2 Cor. 7.21.5 (q-hook-length formula for maj over SYT(λ)), §7.13 (RSK symmetry, P = Q on involutions), Lemma 7.23.1 (Des(w) = Des(Q(w))). provedIn locator and the proof's citations updated. Remaining: the Lean formalisation of the general identity and the degree statements.
 
+## Fill-lean 2026-12-11 (qou PR #13695, branch claude/fill-lean-F2-2026-12-11)
+
+Done: H_min(n) closed form, minimiser, hook = level identity, staircase value, n^2 - H_min = 1,4,8,14 (prop:binding-period-involution-statistic-hook-minimum). Left: general q-hook-length identity, degree = n^2 - H_min for general n, n^{3/2} asymptotic.
+
 ## Filed 2026-12-15
 
 Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

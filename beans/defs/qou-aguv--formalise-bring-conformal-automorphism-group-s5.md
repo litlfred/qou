@@ -22,6 +22,10 @@ Also used by thm:descartes (provedIn riera-rodriguez-1992): every genus-4 curve 
 
 A Lean statement of Aut(B) = S5 for the Bring map / curve (for instance: every automorphism of the regular map {5,4} on 120 darts that preserves orientation is left multiplication by an element of S5, together with the map-to-surface identification), proved, and cited from prop:bring-reflection-parity.
 
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+Map-level Aut = S5 x <c> proved (BringMapAutomorphisms.lean map_automorphisms, in reflection_parity_statement). Open: Aut(curve) = S5 (map-to-curve identification); Out(S5) = 1 for thm:descartes.
+
 ## Filed 2026-12-15
 
 Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
@@ -33,3 +37,7 @@ Status unchanged. Math or content, not a chore. Lean-formalisation group: card "
 
 ## 2026-12-15 — scrapped (owner card, round 3 slice 01, tapped "B. Scrap 5 cited, keep 8 gaps")
 The result block already cites its proof from the literature. Under the three-status rule (proved, conjecture with beans, or citation), the citation is a complete status, so a Lean formalisation is optional. Nothing is deleted, and the block and its citation stay as they are. Reopen this bean if a Lean version is wanted later.
+
+## Note 2026-12-18 (qou PR #15482)
+
+Bean stays scrapped per the 2026-12-15 owner card. Optional Lean that was already written before the scrap: s5_aut_inner (Out(S5) = 1) in descartes.lean, in PR #15482; merging it is optional.

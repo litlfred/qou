@@ -20,6 +20,10 @@ Result-completeness drain vol3, 2026-12-11 (owner standing rule 2026-12-11, rule
 
 Either a proof of the commuting-case reduction for the multiplicative integral (with a precise definition of the J^n Killing-form norm) and the norm identity, with a non-vacuous Lean statement, or a counterexample; then restore a proposition or record the refutation.
 
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+RESEARCH: Yekutieli's multiplicative integral is not defined in Lean/Mathlib; the J^n Killing-form norm is not defined precisely. Needs definitions first (owner card).
+
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).

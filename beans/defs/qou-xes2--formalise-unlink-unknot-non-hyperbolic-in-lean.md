@@ -19,6 +19,10 @@ lem:degree-one-braid-trivial-volume (folio/quantum-observable-universe/mass-theo
 
 Lean states and proves that the closure of a braid word with at most one crossing is an unlink and that an unlink is not hyperbolic (so its volume is 0 by the Kashaev convention), and lean.ref points at it.
 
+## Fill-lean 2026-12-11 (qou PR #13692, branch claude/fill-lean-D2-2026-12-11)
+
+Partial: closureLink_of_length_le_one (QOU/Transcendental/BraidKnotOctonion/DegreeOneClosureComponents.lean): n - length components; components away from the crossing are PL unknots. Open: crossing component unknotted and split (est. 1-2k lines PL geometry); non-hyperbolicity stays cited (martelli2016).
+
 ## Filed 2026-12-15
 
 Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

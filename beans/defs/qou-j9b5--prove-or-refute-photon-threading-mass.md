@@ -19,6 +19,10 @@ Restated from prop:photon-threading-mass as a conjecture by the 2026-12-11 resul
 
 The threading reduction is defined on braid words (with the Hecke steps and their coefficients c_w computed, not supplied), the identity with the categorical mass is proved in Lean for every braid word, and the conjecture is promoted back to a proposition; or a counterexample braid is exhibited and the conjecture retired to fsh-guts with the owner's consent.
 
+## Fill-lean 2026-12-11 (qou PR #13691, branch claude/fill-lean-D1-2026-12-11)
+
+RESEARCH: the threading reduction is not defined (order of crossing changes, coefficients c_w, how the photon element is threaded). Route: change each crossing of gamma with beta via sigma = sigma^-1 + (q - q^-1). Needs an owner definition.
+
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

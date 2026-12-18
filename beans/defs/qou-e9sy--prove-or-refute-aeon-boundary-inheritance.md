@@ -19,6 +19,10 @@ Split from prop:qou-is-ccc by the 2026-12-11 result-completeness drain (owner st
 
 The CMB-of-aeon construction is defined (beyond the field structure of JetHorizon), the identity is proved in Lean for adjacent aeons, and the conjecture is folded back into prop:qou-is-ccc; or a counterexample chain is exhibited and the conjecture retired to fsh-guts with the owner's consent.
 
+## Fill-lean 2026-12-11 (qou PR #13691, branch claude/fill-lean-D1-2026-12-11)
+
+RESEARCH: no construction of the CMB datum of an aeon from its predecessor; providing one is a core-definition change (owner card). Route: CMB(S_0^(k+1)) as the degree >= 1 jet restriction of JetHorizon on the shared boundary.
+
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

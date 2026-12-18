@@ -19,6 +19,10 @@ Demoted from prop:plancherel-term-7-formulation by the result-completeness drain
 
 Split the block: (a) a definition of Phi_k with the Molien weight; (b) a proposition, proved in Lean, that the Molien weights are positive for q > 1 and sum to 1 (fake-degree identity, citing steinberg1964 or proved); (c) the extraction claim kept as a conjecture with a precise statement of what "extracts the high-tower contribution" means, with no measured constant in the formal statement.
 
+## Fill-lean 2026-12-11 (qou PR #13688, branch claude/fill-lean-B1-2026-12-11)
+
+Parts (a)+(b) done: prop:molien-weight-probability, Lean QOU.MassTheory.MolienWeightProbability (positivity for q > 1, sum = 1 via molienSum_eq_qFactorial; molienPhi = Phi_k with the Molien weight). (c) restated with an unspecified constant alpha; open: a definition of the high-tower part m^{>=4} independent of Phi.
+
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: mass, binding and molecule conjectures (card G2).

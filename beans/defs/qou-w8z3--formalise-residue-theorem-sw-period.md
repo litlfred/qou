@@ -27,6 +27,10 @@ Also (prose-only steps of prf:sw-period-residue-sum):
 
 Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this bean covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.
 
+## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
+
+Circle case circleIntegral_principal_parts (new prop:sw-period-residue-sum-circle) and the branch-locus algebra (QOU/Core/SWBranchLocus.lean). Open: general bounding cycle; 2+4 position of the branch points relative to |z| = 1.
+
 ## Filed 2026-12-15
 
 Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
@@ -38,3 +42,7 @@ Status unchanged. Math or content, not a chore. Lean-formalisation group: card "
 
 ## 2026-12-15 — scrapped (owner card, round 3 slice 01, tapped "B. Scrap 5 cited, keep 8 gaps")
 The result block already cites its proof from the literature. Under the three-status rule (proved, conjecture with beans, or citation), the citation is a complete status, so a Lean formalisation is optional. Nothing is deleted, and the block and its citation stay as they are. Reopen this bean if a Lean version is wanted later.
+
+## Note 2026-12-18 (qou PR #15482)
+
+Bean stays scrapped per the 2026-12-15 owner card. Optional Lean already written: the 2+4 position of the SW branch points (SWBranchPosition.lean, cubic_root_unique, branch_points_on_unit_circle) in PR #15482; the residue theorem itself is not formalised.

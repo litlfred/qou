@@ -19,4 +19,8 @@ Demoted from prop:q-rogers-pentagon-archimedean by the result-completeness drain
 
 Lean: the Rogers five-term identity for the real dilogarithm on (0,1)^2 (or a citation with provedIn), the bound |1/[n]_q - 1/n| <= C n h^2 uniformly, and the resulting O(h^2) estimate uniform on compacts; then restore the block to a proposition.
 
+## Fill-lean 2026-12-11 (qou PR #13689, branch claude/fill-lean-B2-2026-12-11)
+
+Proved: QOU.Transcendental.MassTheory LiTwoFiveTermLogForm.liTwo_fiveTerm (Rogers-Abel, Li2 form), SymQIntReciprocalBound.inv_symQInt_bound (|1/[n]_q - 1/n| <= n log^2 q, all q > 0), QRogersPentagonEstimate.qRogers_pentagon_estimate (C_K (q-1)^2 on every compact K in (0,1)^2, q >= 1/2), QRogersSeriesLocatedCut. Block restored to prop:q-rogers-pentagon-archimedean.
+
 Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. prop:q-rogers-pentagon-archimedean is restored to a proposition with Lean QOU.Transcendental.MassTheory.QRogersPentagonEstimate.qRogers_pentagon_estimate (folio/quantum-observable-universe/mass-theory/q-rogers-pentagon-archimedean.ts, status note 2026-12-11).
