@@ -349,6 +349,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "volume_rotate: for every ideal tetrahedron T (shape in the upper half plane), vol(1/(1-z)) = vol(z) with vol = Λ(θ1)+Λ(θ2)+Λ(θ3); its proof uses rotate_angles (θ1,θ2,θ3 of the relabelled shape are θ2,θ3,θ1 of z). Sorry-free, standard axioms only."
+      },
+      {
+        "field_hash": {
+          "md": "ce6319e1de48",
+          "ts": "d22af668f91e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:13:48.784Z (md hash 01f239f40608) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:13:48.784Z",
+          "md": "01f239f40608"
+        }
       }
     ]
   }

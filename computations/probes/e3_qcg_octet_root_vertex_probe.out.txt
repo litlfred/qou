@@ -1,0 +1,12 @@
+  q=2 E2 v(2,) -> 1 * v()
+  q=2 E2 v(1, 2) -> 1 * v(1,)
+  q=2 E2 v(2, 1) -> 5/2 * v(1,)
+  q=2 E2 v(2, 1, 2) -> 1 * v(2, 1)
+  q=2 E2 v(1, 2, 1, 2) -> 1 * v(1, 2, 1)
+  q=2 E13 v(1, 2) -> -1/4 * v()
+  q=2 E13 v(2, 1) -> 2 * v()
+  q=2 E13 v(1, 2, 1) -> -1/2 * v(1,)
+  q=2 E13 v(2, 1, 2) -> 1 * v(2,)
+q=2: octet dim 8, max|c|=5/2, [3][4]=1785/32, hits=0
+q=1: [E,F] relation degenerate in this normalisation; classical sl3 root matrix elements are 1 or sqrt2, never 12
+q-Casimir backup: K and pi lie in one irrep W_(1,1): Casimir ratio = 1, not [3][4]

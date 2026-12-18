@@ -921,11 +921,11 @@ theorem weinberg_rg_and_strange_meson_channel_package
       10 * invA1 = 10 * invAU + 41 * t →
       6 * invA2 = 6 * invAU - 19 * t →
       3 * invAEM = 5 * invA1 + 3 * invA2 →
-      3 * invAEM = 8 * invAU + 11 * t →
-      invAEM * sinSqW = invA2 →
       6 * invAEM = 16 * invAU + 22 * t ∧
-      24 * invAEM * sinSqW = 9 * invAEM - 109 * t ∧
-      24 * invAEM * (1 - sinSqW) = 15 * invAEM + 109 * t) ∧
+      (3 * invAEM = 8 * invAU + 11 * t →
+        invAEM * sinSqW = invA2 →
+        24 * invAEM * sinSqW = 9 * invAEM - 109 * t ∧
+        24 * invAEM * (1 - sinSqW) = 15 * invAEM + 109 * t)) ∧
     (∀ n a b : ℕ, 2 ≤ n → 2 ≤ a + b →
       3 ≤ splitBundleMinDeg n a b ∧
       (splitBundleMinDeg n a b = 3 ↔ (n = 2 ∧ a = 0 ∧ b = 2))) ∧
@@ -939,9 +939,9 @@ theorem weinberg_rg_and_strange_meson_channel_package
   have hfg := formalGlide_tangent_uv_cutoff_and_gap q
   refine ⟨⟨hb.1, hb.2.1, hb.2.2.2.2.2.1, hb.2.2.2.2.2.2⟩, ?_, ?_,
     ⟨hsp.2.2.2.2.2.2.1, hsp.2.2.2.2.2.2.2.1, hsp.2.2.2.2.2.2.2.2, hfg.2.2.2.1⟩⟩
-  · intro invAU invA1 invA2 invAEM sinSqW t h1 h2 hem hem3 hsin
+  · intro invAU invA1 invA2 invAEM sinSqW t h1 h2 hem
     have hg := georgi_quinn_weinberg_cleared_running invAU invA1 invA2 invAEM sinSqW t h1 h2 hem
-    exact ⟨hg.1, (hg.2.2 hem3 hsin).1, (hg.2.2 hem3 hsin).2⟩
+    exact ⟨hg.1, hg.2.2⟩
   · intro n a b hn hrank
     have hm := minimal_nonsinglet_rankTwo_splitBundle_channel_unique q n a b hn hrank
     exact ⟨hm.1, hm.2.1⟩

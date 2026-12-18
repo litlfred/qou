@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tong-sm-lectures",
+  "type": "manuscript",
+  "title": "The Standard Model",
+  "author": [
+    {
+      "family": "Tong",
+      "given": "David"
+    }
+  ],
+  "genre": "Lecture notes, Part III Mathematical Tripos",
+  "publisher": "University of Cambridge",
+  "URL": "https://www.damtp.cam.ac.uk/user/tong/standardmodel.html",
+  "note": "Free lecture notes in seven chapters: 1 Symmetries, 2 Broken Symmetries, 3 The Strong Force, 4 Anomalies, 5 Electroweak Interactions, 6 Flavour, 7 Neutrinos. Chapter PDFs at https://davidtong.org/pdfs/teaching/standard-model/standardmodelN.pdf (N = 1..7). Cited in Volume II as further reading, with chapter and section locators."
+}

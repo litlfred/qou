@@ -1,0 +1,7 @@
+P8 Delta(D)=D(x)D: True
+monomials 715
+ideal pivots 10
+weight-0 unknowns 79
+modular rank 79 of 79 rows 2430 in 0.0s
+H1 checks 1980 mismatches 0
+H2 pairs mismatches 0
