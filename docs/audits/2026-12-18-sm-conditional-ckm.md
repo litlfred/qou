@@ -365,6 +365,82 @@ I did not attempt that step this round. It needs a statement of how the up/down 
 - (B) Keep the CP-odd map as the premise and stop here.
 - (C) Look for a type-I group inside the framework's flavour data (`A₅` and `S₅` are not type I).
 
+## 6e. Fifth round (after the 19:52Z tap "Orientation-odd flip premise")
+
+Owner card 2026-12-18 19:52Z (`cmsg_01CLiYvjTLE97k3bqmy2GDQMMAMXWU7SnAM2tjPhAnBeb6`), verbatim option
+*"Orientation-odd flip premise"*. `conj:ckm-hodge-dual-coupling` now has one remaining premise:
+the up/down flip `X` on the `S₅`-multiplicity plane of `H¹(Bring)` carries the orientation character
+of `S₅ × ⟨c⟩` (`σXσ = −X`). The block cites `prop:hypercharge-sign-is-bring-orientation`. Its
+`lean.ref` points to the new zero-instance class `OrientationOddFlipPremise` (Lean §12). Holomorphy
+and non-vanishing stay explicit fields, because `orientation_odd_not_holomorphic_example` shows that
+`σJ` is orientation-odd, non-zero and antiholomorphic. No probe ran against data.
+
+Proved in Lean:
+- `orientationOddFlip_iff_cpOddCouplingMap`: the new class is equivalent to the 19:31Z CP-odd class
+  with the same data, and therefore to the Hodge-dual bridge (`cpOddCouplingMap_iff_hodgeDualSpurionBridge`).
+- `orientation_odd_flip_gives_phase_shape`: `X = rJ`, `w₁₂ = i a_u`, `w₂₃ = i c_u`, and positive
+  down hops.
+- `orientation_odd_exchanges_copies`: an orientation-odd map swaps the `σ = ±1` lines, which are
+  the copies `[2,1,1,1]^±` of the corpus.
+- `plaquette_odd_under_orientation_flip`: `i ↦ −i` on the up steps negates the Jarlskog plaquette.
+- Sibling `weak_swap_is_orientation_paired`: the corpus fact, see below.
+- Axioms: `propext, Classical.choice, Quot.sound` or a subset. No proof holes.
+
+**Does the corpus fix how the up/down flip acts on `H¹`? Partly. There is a derivation of one half
+and a no-go for the other.**
+
+1. **Derived (the flip element is orientation-reversing).** Read the up/down flip as the swap
+   `(34)` of the two weak strands; in the corpus charge vector `Y = (−2,−2,−2,3,3)` these are
+   strands 3 and 4.
+   - `(34)` is odd: `Perm.sign (swap 3 4) = −1`.
+   - In the reflection-odd copy, which the corpus selects so that hypercharge keeps its colour and
+     isospin symmetry, `((34), c)` fixes `Y` and `((34), 1)` sends it to `−Y`
+     (`minus_copy_restores_colour_isospin`, `minus_copy_odd_flips`).
+   - So as an isometry of the surface the up/down flip is `((34), c)`. It reverses orientation, and
+     its orientation character is `−1`.
+   - Lean: sibling `weak_swap_is_orientation_paired`.
+   - The reading "up/down flip = weak-strand swap" is the corpus's own isospin swap, not a new
+     identification.
+2. **No-go (the element does not produce the coupling map).**
+   - On the multiplicity plane `((34), c)` acts as `σ` itself. The `S₅` part acts on `W`, not on
+     the plane.
+   - The holomorphic map it induces is `σ·σ = 1` (`reflection_sq`), which is CP-even and gives no CP
+     violation (`cp_even_map_gives_no_cp`).
+   - More generally, `sigma_invariant_holomorphic_is_scalar` (§11): a coupling map invariant under
+     the isometries is CP-even.
+   - So the corpus result fixes the flip's orientation character, but not that the coupling map
+     **transforms** by that character, `Φ X Φ⁻¹ = χ(Φ) X` (pseudo-scalar covariance). With
+     `χ(Φ) = −1` from point 1, that covariance gives `σXσ = −X`, i.e. the premise. The covariance
+     is the remaining step. It is not derived, and the corpus has no statement of how couplings
+     transform under isometries.
+3. **Sibling S7's claim (relayed by the hub; docs-only PR #15589, not on main): checked and holds
+   for the part my Lean covers.**
+   - Conditional on the conjecture, the CP-odd coupling is `rJ`, and `J` anticommutes with `σ`.
+   - Flipping the orientation bit (`rJ ↦ −rJ`) negates the plaquette:
+     `plaquette_odd_under_orientation_flip`, new.
+   - `c` negates `Y` in the reflection-odd copy (`minus_copy_c_flips`, corpus).
+   - So `sign(J_CKM)·sign(Y)` is invariant under the orientation bit. Under the premise, the CKM
+     phase sign relative to the hypercharge sign is a derived relative sign, not a second choice.
+   - S7's further statement that "χ does not act" (no `q` on `H¹(Bring)`) uses their `χ`, which my
+     files do not formalise. I did not check it.
+   - The block's narrative states the relative-sign consequence in words and does not cite #15589
+     until it is on main.
+
+**Verdict.** The orientation-odd premise is now one precise step from the corpus: that the
+down→up coupling map transforms as a pseudo-scalar under the orientation-reversing up/down isometry
+`((34), c)`, whose orientation character is already fixed (−1). A derivation needs a statement of
+how couplings transform under isometries of Bring's surface. That would be new framework content,
+not a consequence of the axioms or definitions in the corpus, so I stopped there as instructed.
+Core definitions, axioms and master parameters are unchanged.
+
+**Candidate card for Carl, later.**
+- (A, recommended) State "couplings between sectors transform by the character of the isometry
+  that relates the sectors" as the framework's coupling-covariance rule, a new named premise, and
+  derive `σXσ = −X` from it and point 1.
+- (B) Keep the orientation-odd flip as the premise.
+- (C) Look for the covariance in the vacuum-ring formalism, i.e. how `τ` acts on maps between
+  sectors.
+
 ## 7. Decisions only Carl can make
 
 1. Whether the generation basis is graded by the Bring face rotation `C₅` (needed for R5)
@@ -377,7 +453,9 @@ I did not attempt that step this round. It needs a statement of how the up/down 
 4. (Decided 18:36Z, "Name both, keep attacking": both stated as named conjectures, §6c.)
 5. (Decided 19:31Z, "Restate as CP-odd map", §6d.) Still open: whether any corpus datum marks one
    of the four `C₅`-fixed face centres (R10).
-6. Open for a later card: whether to try the orientation route for the CP-odd parity (§6d, R12).
+6. (Decided 19:52Z, "Orientation-odd flip premise", §6e.)
+7. Open for a later card: whether to adopt a coupling-covariance rule (couplings between sectors
+   transform by the character of the relating isometry), which with §6e point 1 derives the premise.
 
 ## Sources
 
