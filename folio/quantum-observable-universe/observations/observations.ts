@@ -182,6 +182,7 @@ export default chapter({
         "nucleon-elements-gamma-gamma-base",
         "decay-energy-scale",
         "np-split-galois-pairing",
+        "np-bound-electron-linking",
         "weak-amplitude-weight-trace",
         "em-insertion-adds-to-qbeta",
         "one-sided-vertex-normalisation",
