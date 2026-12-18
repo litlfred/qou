@@ -14,12 +14,20 @@ with `κ'(r) = qi^{m−r} q^r` the `K⁻¹`-eigenvalue of `v_r`, is annihilated 
 denominators `[m−i]` are kept as the tail product. `w_j` spans the highest-weight line of the
 summand `V_{2(m−j)+1}` of `V ⊗ V`.
 
+`Ř` keeps the grade `p + r` of `v_p ⊗ v_r` (`InG_rCheck`) and commutes with `Δ(E)`
+(`rCheck_dE`), so `Ř w_j` is again a highest-weight vector of grade `j`. When `[m], …, [m−j+1]`
+are units such a vector is a multiple of `w_j` (`hw_unique`), and reading off the `v_0 ⊗ v_j`
+coefficient gives the eigenvalue (`rCheck_hwV`):
+
+    b_0 · Ř w_j = s^{wt(j) wt(0)} b_j · w_j.
+
 Vectors are indexed by natural numbers through `vbN m n` (`v_n` for `n ≤ m`, `0` above), so
 that `E v_n = [m+1−n] v_{n−1}` and `K v_n = q^{m−n} qi^n v_n` hold for every `n`.
 
 ## Base ring (§7c)
 
-`[CommRing R]`, `q * qi = 1`; no unit hypothesis is needed for `Δ(E) w_j = 0`.
+`[CommRing R]`, `q * qi = 1`; no unit hypothesis is needed for `Δ(E) w_j = 0`. The eigenvalue
+uses `s² − si²` and `[2m]!` units, as the rest of the End chain does.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII.7
 -/
@@ -260,5 +268,273 @@ theorem hw_unique (hqi : q * qi = 1) (j : ℕ) (hj : j ≤ m)
   exact gv_congr m j key
 
 end Unique
+
+/-! ### Powers of `E` and `F` on `vbN` -/
+
+section Pow
+
+variable (q qi : R) (m : ℕ)
+
+theorem vbN_eq_wv (n : ℕ) : vbN (R := R) m n = wv m n := by
+  by_cases h : n ≤ m
+  · rw [vbN_of_le m h]; exact (wv_fin m ⟨n, by omega⟩).symm
+  · rw [vbN_of_lt m (by omega), wv_of_gt m (by omega)]
+
+theorem irrepF_vbN (r : ℕ) : irrepF q qi m (vbN m r) = qintOf q qi (r + 1) • vbN m (r + 1) := by
+  rw [vbN_eq_wv, vbN_eq_wv, F_wv]
+
+theorem irrepF_pow_vbN (n r : ℕ) : ∃ b : R, (irrepF q qi m ^ n) (vbN m r) = b • vbN m (r + n) := by
+  induction n with
+  | zero => exact ⟨1, by rw [pow_zero, Module.End.one_apply, one_smul, add_zero]⟩
+  | succ n ih =>
+    obtain ⟨b, hb⟩ := ih
+    refine ⟨qintOf q qi (r + n + 1) * b, ?_⟩
+    rw [pow_succ', Module.End.mul_apply, hb, LinearMap.map_smul, irrepF_vbN, smul_smul, mul_comm,
+      ← add_assoc]
+
+theorem irrepE_pow_vbN (n p : ℕ) :
+    (n ≤ p → ∃ a : R, (irrepE q qi m ^ n) (vbN m p) = a • vbN m (p - n))
+      ∧ (p < n → (irrepE q qi m ^ n) (vbN m p) = 0) := by
+  induction n with
+  | zero => exact ⟨fun _ => ⟨1, by rw [pow_zero, Module.End.one_apply, one_smul, Nat.sub_zero]⟩,
+      fun h => absurd h (Nat.not_lt_zero _)⟩
+  | succ n ih =>
+    refine ⟨fun hn => ?_, fun hn => ?_⟩
+    · obtain ⟨a, ha⟩ := ih.1 (by omega)
+      refine ⟨qintOf q qi (m - (p - n - 1)) * a, ?_⟩
+      rw [pow_succ', Module.End.mul_apply, ha, LinearMap.map_smul,
+        show p - n = (p - n - 1) + 1 by omega, irrepE_vbN, smul_smul, mul_comm,
+        show p - (n + 1) = p - n - 1 by omega, Nat.add_sub_cancel]
+    · rw [pow_succ', Module.End.mul_apply]
+      rcases Nat.lt_or_ge p n with h | h
+      · rw [ih.2 h, LinearMap.map_zero]
+      · obtain ⟨a, ha⟩ := ih.1 h
+        rw [ha, LinearMap.map_smul, show p - n = 0 by omega, irrepE_vbN_zero, smul_zero]
+
+end Pow
+
+/-! ### `Ř` preserves the grade -/
+
+section Grade
+
+variable (m : ℕ)
+
+/-- `y` lies in the grade-`j` span of `{v_p ⊗ v_{j−p}}`. -/
+def InG (j : ℕ) (y : V R m ⊗[R] V R m) : Prop := ∃ c : ℕ → R, y = gv m c j
+
+theorem InG_zero (j : ℕ) : InG m j (0 : V R m ⊗[R] V R m) :=
+  ⟨fun _ => 0, by simp [gv]⟩
+
+theorem InG_add {j : ℕ} {y z : V R m ⊗[R] V R m} (hy : InG m j y) (hz : InG m j z) :
+    InG m j (y + z) := by
+  obtain ⟨c, rfl⟩ := hy
+  obtain ⟨d, rfl⟩ := hz
+  exact ⟨fun p => c p + d p, by simp only [gv, add_smul, Finset.sum_add_distrib]⟩
+
+theorem InG_smul {j : ℕ} (a : R) {y : V R m ⊗[R] V R m} (hy : InG m j y) : InG m j (a • y) := by
+  obtain ⟨c, rfl⟩ := hy
+  exact ⟨_, smul_gv m a c j⟩
+
+theorem InG_sum {j : ℕ} {ι : Type*} (S : Finset ι) (f : ι → V R m ⊗[R] V R m)
+    (h : ∀ i ∈ S, InG m j (f i)) : InG m j (∑ i ∈ S, f i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => rw [Finset.sum_empty]; exact InG_zero m j
+  | insert a S ha ih =>
+    rw [Finset.sum_insert ha]
+    exact InG_add m (h a (Finset.mem_insert_self _ _))
+      (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+theorem InG_tmul (p r : ℕ) : InG m (p + r) (vbN m p ⊗ₜ vbN m r : V R m ⊗[R] V R m) := by
+  refine ⟨fun x => if x = p then 1 else 0, ?_⟩
+  simp only [gv, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_range,
+    show p < p + r + 1 by omega, if_true, Nat.add_sub_cancel_left]
+
+theorem InG_of_eq {j j' : ℕ} (h : j = j') {y : V R m ⊗[R] V R m} (hy : InG m j y) : InG m j' y :=
+  h ▸ hy
+
+/-- A linear map sending each `v_p ⊗ v_r` into grade `p + r` preserves every grade. -/
+theorem InG_map (f : V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m)
+    (hf : ∀ p r, InG m (p + r) (f (vbN m p ⊗ₜ vbN m r))) {j : ℕ} {y : V R m ⊗[R] V R m}
+    (hy : InG m j y) : InG m j (f y) := by
+  obtain ⟨c, rfl⟩ := hy
+  unfold gv
+  rw [map_sum]
+  refine InG_sum m _ _ fun p hp => ?_
+  rw [LinearMap.map_smul]
+  exact InG_smul m _ (InG_of_eq m (by have := Finset.mem_range.mp hp; omega) (hf p (j - p)))
+
+end Grade
+
+section RCheck
+
+variable {s si : R} (hsi : s * si = 1) (m : ℕ)
+
+local notation "Ř" => rCheck s si hsi m
+
+theorem InG_rSum (p r : ℕ) : InG m (p + r)
+    (emb m m (rSum s si (irrepE (s ^ 2) (si ^ 2) m) (irrepF (s ^ 2) (si ^ 2) m) m)
+      (vbN m p ⊗ₜ vbN m r)) := by
+  unfold rSum
+  rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply]
+  refine InG_sum m _ _ fun n _ => ?_
+  rw [map_smul, LinearMap.smul_apply, emb_tmul_apply]
+  refine InG_smul m _ ?_
+  obtain ⟨b, hb⟩ := irrepF_pow_vbN (s ^ 2) (si ^ 2) m n r
+  rw [hb, TensorProduct.tmul_smul]
+  refine InG_smul m _ ?_
+  rcases Nat.lt_or_ge p n with h | h
+  · rw [(irrepE_pow_vbN (s ^ 2) (si ^ 2) m n p).2 h, TensorProduct.zero_tmul]
+    exact InG_zero m _
+  · obtain ⟨a, ha⟩ := (irrepE_pow_vbN (s ^ 2) (si ^ 2) m n p).1 h
+    rw [ha, ← TensorProduct.smul_tmul']
+    exact InG_smul m _ (InG_of_eq m (by omega) (InG_tmul m (p - n) (r + n)))
+
+theorem InG_cartanTheta (p r : ℕ) :
+    InG m (p + r) (cartanTheta s si hsi m m (vbN m p ⊗ₜ vbN m r)) := by
+  by_cases h : p ≤ m ∧ r ≤ m
+  · rw [vbN_of_le m h.1, vbN_of_le m h.2, cartanTheta_tb, ← vbN_of_le m h.1, ← vbN_of_le m h.2]
+    exact InG_smul m _ (InG_tmul m p r)
+  · rcases not_and_or.mp h with h | h
+    · rw [vbN_of_lt m (by omega), TensorProduct.zero_tmul, LinearMap.map_zero]; exact InG_zero m _
+    · rw [vbN_of_lt m (n := r) (by omega), TensorProduct.tmul_zero, LinearMap.map_zero]
+      exact InG_zero m _
+
+theorem InG_flip (p r : ℕ) :
+    InG m (p + r) (flip m m (vbN m p ⊗ₜ vbN m r : V R m ⊗[R] V R m)) :=
+  InG_of_eq m (Nat.add_comm r p) (InG_tmul m r p)
+
+/-- **`Ř` preserves the grade** `p + r` of `v_p ⊗ v_r`. -/
+theorem InG_rCheck {j : ℕ} {y : V R m ⊗[R] V R m} (hy : InG m j y) : InG m j (Ř y) := by
+  rw [rCheck, Module.End.mul_apply, rMat_eq hsi m, Module.End.mul_apply]
+  exact InG_map m _ (InG_flip m) (InG_map m _ (InG_cartanTheta hsi m)
+    (InG_map m _ (InG_rSum m) hy))
+
+end RCheck
+
+
+/-! ### The eigenvalue of `Ř` on `w_j` -/
+
+section Eigen
+
+variable {s si : R} (hsi : s * si = 1) (m : ℕ)
+
+local notation "Ř" => rCheck s si hsi m
+
+/-- **`Ř` commutes with `Δ(E)`.** -/
+theorem rCheck_dE (hu : IsUnit (s ^ 2 - si ^ 2))
+    (hint : ∀ k < rOrder m m, IsUnit (qfactOf (s ^ 2) (si ^ 2) (k + 1))) :
+    Ř * dE (s ^ 2) (si ^ 2) m = dE (s ^ 2) (si ^ 2) m * Ř := by
+  rw [dE, rCheck, mul_assoc, rMat_E hsi hu m m hint, ← mul_assoc, ← mul_assoc]
+  congr 1
+  refine ext_tb fun _ _ => ?_
+  simp only [Module.End.mul_apply, emb_add, LinearMap.add_apply, emb_tmul_apply,
+    Module.End.one_apply, LinearMap.map_add]
+  rfl
+
+theorem crd_tmul (x z : V R m) (a b : ℕ) :
+    crd m (x ⊗ₜ z) a b = if h : a ≤ m ∧ b ≤ m then x ⟨a, by omega⟩ * z ⟨b, by omega⟩ else 0 := by
+  unfold crd
+  split_ifs
+  · rw [tbasis_repr_tmul]
+  · rfl
+
+theorem crd_flip (y : V R m ⊗[R] V R m) (a b : ℕ) : crd m (flip m m y) a b = crd m y b a := by
+  induction y using TensorProduct.induction_on with
+  | zero => simp [crd]
+  | tmul x z =>
+    rw [flip, LinearEquiv.coe_coe, TensorProduct.comm_tmul, crd_tmul, crd_tmul]
+    by_cases h : a ≤ m ∧ b ≤ m
+    · rw [dif_pos h, dif_pos ⟨h.2, h.1⟩, mul_comm]
+    · rw [dif_neg h, dif_neg fun h' => h ⟨h'.2, h'.1⟩]
+  | add y z hy hz => rw [LinearMap.map_add, crd_add, crd_add, hy, hz]
+
+theorem crd_cartanTheta (y : V R m ⊗[R] V R m) (a b : ℕ) :
+    crd m (cartanTheta s si hsi m m y) a b = zpowOf s si hsi (wt m a * wt m b) * crd m y a b := by
+  unfold crd
+  split_ifs with h
+  · set i : Fin (m + 1) × Fin (m + 1) := (⟨a, by omega⟩, ⟨b, by omega⟩)
+    have key : (Finsupp.lapply i ∘ₗ (tbasis m m).repr.toLinearMap ∘ₗ cartanTheta s si hsi m m)
+        = zpowOf s si hsi (wt m a * wt m b) • (Finsupp.lapply i ∘ₗ (tbasis m m).repr.toLinearMap) := by
+      refine (tbasis m m).ext fun x => ?_
+      obtain ⟨x1, x2⟩ := x
+      simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_coe,
+        Finsupp.lapply_apply, tbasis_apply, cartanTheta_tb, LinearEquiv.map_smul,
+        Finsupp.smul_apply, smul_eq_mul]
+      rw [← tbasis_apply m m (x1, x2), (tbasis m m).repr_self, Finsupp.single_apply]
+      by_cases hx : (x1, x2) = i
+      · rw [if_pos hx]
+        simp only [i, Prod.mk.injEq] at hx
+        rw [hx.1, hx.2]
+      · rw [if_neg hx, mul_zero, mul_zero]
+    exact LinearMap.congr_fun key y
+  · rw [mul_zero]
+
+theorem irrepF_apply_zero (q qi : R) (z : V R m) : irrepF q qi m z 0 = 0 := by
+  have key : (LinearMap.proj (R := R) (φ := fun _ : Fin (m + 1) => R) 0 ∘ₗ irrepF q qi m) = 0 := by
+    refine (Pi.basisFun R (Fin (m + 1))).ext fun k => ?_
+    rw [Pi.basisFun_apply, LinearMap.comp_apply, LinearMap.zero_apply, LinearMap.proj_apply]
+    have := irrepF_vb (q := q) (qi := qi) m k
+    rw [vb] at this
+    rw [this]
+    split_ifs
+    · rw [Pi.smul_apply, vb_apply, if_neg (fun h => absurd (congrArg Fin.val h) (by simp)),
+        smul_zero]
+    · rfl
+  exact LinearMap.congr_fun key z
+
+theorem irrepF_pow_apply_zero (q qi : R) (n : ℕ) (hn : 1 ≤ n) (z : V R m) :
+    (irrepF q qi m ^ n) z 0 = 0 := by
+  obtain ⟨n, rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
+  rw [pow_succ', Module.End.mul_apply, irrepF_apply_zero]
+
+theorem crd_rSum_zero (y : V R m ⊗[R] V R m) (a : ℕ) :
+    crd m (emb m m (rSum s si (irrepE (s ^ 2) (si ^ 2) m) (irrepF (s ^ 2) (si ^ 2) m) m) y) a 0
+      = crd m y a 0 := by
+  induction y using TensorProduct.induction_on with
+  | zero => simp [crd]
+  | tmul x z =>
+    unfold rSum
+    rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply, crd_sum, Finset.sum_range_succ']
+    rw [Finset.sum_eq_zero, zero_add, rcoefOf_zero, one_smul, pow_zero, pow_zero, emb_tmul_apply,
+      Module.End.one_apply, Module.End.one_apply]
+    intro n _
+    rw [map_smul, LinearMap.smul_apply, emb_tmul_apply, crd_smul, crd_tmul]
+    split_ifs
+    · have : (⟨0, by omega⟩ : Fin (m + 1)) = 0 := rfl
+      rw [this, irrepF_pow_apply_zero m _ _ (n + 1) (by omega), mul_zero, mul_zero]
+    · rw [mul_zero]
+  | add y z hy hz => rw [LinearMap.map_add, crd_add, crd_add, hy, hz]
+
+/-- The `(0, j)` coefficient of `Ř y` is `s^{wt j · wt 0}` times the `(j, 0)` coefficient of `y`. -/
+theorem crd_rCheck (y : V R m ⊗[R] V R m) (j : ℕ) :
+    crd m (Ř y) 0 j = zpowOf s si hsi (wt m j * wt m 0) * crd m y j 0 := by
+  rw [rCheck, Module.End.mul_apply, rMat_eq hsi m, Module.End.mul_apply, crd_flip,
+    crd_cartanTheta, crd_rSum_zero]
+
+variable (hu : IsUnit (s ^ 2 - si ^ 2)) (hfact : IsUnit (qfactOf (s ^ 2) (si ^ 2) (2 * m)))
+include hu hfact
+
+/-- **`Ř` on the highest-weight vector**: `b_0 · Ř w_j = s^{wt j · wt 0} b_j · w_j`. -/
+theorem rCheck_hwV (j : ℕ) (hj : j ≤ m) :
+    hwB (s ^ 2) (si ^ 2) m j 0 • Ř (hwV (s ^ 2) (si ^ 2) m j)
+      = (zpowOf s si hsi (wt m j * wt m 0) * hwB (s ^ 2) (si ^ 2) m j j)
+          • hwV (s ^ 2) (si ^ 2) m j := by
+  have hqi : s ^ 2 * si ^ 2 = 1 := by rw [← mul_pow, hsi, one_pow]
+  obtain ⟨c, hc⟩ := InG_rCheck hsi m (j := j) (y := hwV (s ^ 2) (si ^ 2) m j) ⟨_, rfl⟩
+  have hd : dE (s ^ 2) (si ^ 2) m (gv m c j) = 0 := by
+    rw [← hc, ← Module.End.mul_apply, ← rCheck_dE hsi m hu (hint_of_hfact m hu hfact),
+      Module.End.mul_apply, dE_hwV _ _ m hqi j hj, LinearMap.map_zero]
+  have hint : ∀ p < j, IsUnit (qintOf (s ^ 2) (si ^ 2) (m - p)) := fun p hp => by
+    have := hF_of_hfact m hu hfact (m - p - 1) (by omega)
+    rwa [show m - p - 1 + 1 = m - p by omega] at this
+  have h0 : c 0 = zpowOf s si hsi (wt m j * wt m 0) * hwB (s ^ 2) (si ^ 2) m j j := by
+    have e := crd_rCheck hsi m (hwV (s ^ 2) (si ^ 2) m j) j
+    rw [hc, crd_gv m c j hj, if_pos (by omega), hwV, crd_gv m _ j hj, if_pos (by omega)] at e
+    exact e
+  rw [hc, hw_unique _ _ m hqi j hj hint c hd, h0]
+
+end Eigen
+
 
 end QOU.Mass.QuantumSl2.Alg
