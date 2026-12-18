@@ -30,6 +30,7 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import functools
 import json
 import sys
@@ -41,10 +42,10 @@ sys.path.insert(0, str(HERE))
 import mpmath as mp  # noqa: E402
 
 import pyhecke_native  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV, AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
-from hecke.hecke_characters import dim_q, qfac  # noqa: E402
 from q_parameter import Q_MP as Q0, Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.constants import Q_MP as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
@@ -55,8 +56,9 @@ B_AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 
 # Distinguished hyperbolic-knot candidates, by depth.  Braid words
@@ -108,6 +110,36 @@ def alpha_k(k: int) -> mp.mpf:
     if k == 2:
         return z_mark ** 2
     return M_E_MEV * 8 * G
+
+
+def _hooks(shape: tuple[int, ...]) -> list[int]:
+    conj = [sum(1 for r in shape if r > c) for c in range(shape[0])]
+    return [shape[i] - j + conj[j] - i - 1
+            for i in range(len(shape)) for j in range(shape[i])]
+
+
+@functools.lru_cache(maxsize=None)
+def _qint_mp(k: int) -> mp.mpf:
+    q = Q0_PROTON
+    return (q ** k - (1 / q) ** k) / (q - 1 / q)
+
+
+@functools.lru_cache(maxsize=None)
+def qfac(n: int, _q=None) -> mp.mpf:
+    out = mp.mpf(1)
+    for k in range(1, n + 1):
+        out *= _qint_mp(k)
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def dim_q(shape: tuple[int, ...], _q=None) -> mp.mpf:
+    shape = tuple(shape)
+    num = qfac(sum(shape))
+    den = mp.mpf(1)
+    for hk in _hooks(shape):
+        den *= _qint_mp(hk)
+    return num / den
 
 
 @functools.lru_cache(maxsize=None)
@@ -259,7 +291,7 @@ def compute_B_with_K(atom: str, K_per_depth: dict) -> dict:
     B_ame = B_AME[atom]
     ratio_mp = B_MeV / B_ame
     return {
-        "B_MeV": fmt(B_MeV), "B_AME_MeV": fmt(B_ame),
+        "B_MeV": fmt(B_MeV), "B_AME_MeV": fmt_datum(B_ame, AME_SIG[atom]),
         "ratio_pred_over_AME": fmt(ratio_mp),
         "_ratio_mp": ratio_mp,
         "per_depth_contrib": per_depth_contrib,
@@ -267,7 +299,7 @@ def compute_B_with_K(atom: str, K_per_depth: dict) -> dict:
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("fr-pullback-k1-k2")
     builder.set_description(
         "Phase 5f: FR-pullback variance test at k=1 and k=2, "

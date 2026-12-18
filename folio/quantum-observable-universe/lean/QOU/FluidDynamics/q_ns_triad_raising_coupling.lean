@@ -164,16 +164,26 @@ theorem raiseX_mem (k : ℕ) : raiseX q k ∈ degreeLT K (k + 2) := by
     rw [raiseX, mul_add, ← mul_assoc, ← C_mul]
     exact Submodule.add_mem _ (CX_mem _ (by omega)) (CX_mem _ (by omega))
 
+private lemma degreeLT_le_of_X_pow {K : Type*} [Semiring K] {n : ℕ} {W : Submodule K K[X]}
+    (h : ∀ k < n, (X : K[X]) ^ k ∈ W) : degreeLT K n ≤ W := by
+  intro P hP
+  have hsum : P = ∑ k ∈ Finset.range n, P.coeff k • (X : K[X]) ^ k := by
+    ext j
+    simp only [finset_sum_coeff, coeff_smul, coeff_X_pow, smul_eq_mul, mul_ite, mul_one, mul_zero,
+      Finset.sum_ite_eq, Finset.mem_range]
+    split_ifs with hj
+    · rfl
+    · exact coeff_eq_zero_of_degree_lt
+        ((mem_degreeLT.mp hP).trans_le (by exact_mod_cast not_lt.mp hj))
+  rw [hsum]
+  exact W.sum_mem fun k hk => W.smul_mem _ (h k (Finset.mem_range.mp hk))
+
 /-- `Raise` raises degree by at most one. -/
 theorem raise_mem (m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 1)) :
     Raise q P ∈ degreeLT K (m + 2) := by
-  classical
   have hsub : degreeLT K (m + 1) ≤ (degreeLT K (m + 2)).comap (Raise q) := by
-    rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-    intro x hx
-    simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-    obtain ⟨k, hk, rfl⟩ := hx
-    rw [SetLike.mem_coe, Submodule.mem_comap, Raise_X_pow]
+    refine degreeLT_le_of_X_pow fun k hk => ?_
+    rw [Submodule.mem_comap, Raise_X_pow]
     exact degreeLT_mono (by omega) (raiseX_mem q k)
   exact hsub hP
 
@@ -181,16 +191,11 @@ theorem raise_mem (m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 1)) :
 theorem raise_mem_and_coeff (m : ℕ) {P : K[X]} (hP : P ∈ degreeLT K (m + 2)) :
     Raise q P ∈ degreeLT K (m + 3) ∧
       (Raise q P).coeff (m + 2) = kap q m * qi * P.coeff (m + 1) := by
-  classical
   let M : K[X] →ₗ[K] K := (lcoeff K (m + 2)).comp (Raise q) - (kap q m * qi) • lcoeff K (m + 1)
   have hM : ∀ R, M R = (Raise q R).coeff (m + 2) - kap q m * qi * R.coeff (m + 1) := by
     intro R; simp [M, smul_eq_mul]
   have hsub : degreeLT K (m + 2) ≤ (degreeLT K (m + 3)).comap (Raise q) ⊓ LinearMap.ker M := by
-    rw [degreeLT_eq_span_X_pow, Submodule.span_le]
-    intro x hx
-    simp only [coe_image, coe_range, Set.mem_image, Set.mem_Iio] at hx
-    obtain ⟨k, hk, rfl⟩ := hx
-    refine ⟨?_, ?_⟩
+    refine degreeLT_le_of_X_pow fun k hk => ⟨?_, ?_⟩
     · rw [SetLike.mem_coe, Submodule.mem_comap, Raise_X_pow]
       exact degreeLT_mono (by omega) (raiseX_mem q k)
     · rw [SetLike.mem_coe, LinearMap.mem_ker, hM, Raise_X_pow, coeff_X_pow]

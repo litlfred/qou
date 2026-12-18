@@ -14,7 +14,7 @@
   "kind": "corollary",
   "title": "Atomic-braid Habiro expansion: integrality and termination",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace"
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
   ],
   "cites": [
     "references/habiro2002",

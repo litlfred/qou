@@ -1,0 +1,212 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T11:09:28.150910+00:00",
+  "commitSha": "86fea9c881b29fa85c06d8611fbf2a45a979d99a",
+  "assertions": [
+    {
+      "name": "finite_slab_mobius_4x4_gw_defect_identity_residual_85dps",
+      "computed": "3.266050441575650930036147098453522969232214573210532401908344936952910946779749897531e-201",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.finite_slab_ginsparg_wilson_defect_noncommutative"
+    },
+    {
+      "name": "finite_slab_chirality_defect_at_Ls_945_sub_1e85",
+      "computed": "9.067086191783355586758423446283150905161303726944389406746211508711048127195791996116e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.finite_slab_mobius_reflection_residual_and_strict_decay"
+    },
+    {
+      "name": "a4star_naive_4gamma_dispersion_exact_30_zeros_residual",
+      "computed": "1.586880968820632416489340344725501668644001142189099492450204224719190405703946082766e-201",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.a4star_non_origin_zeros_wilson_ge_four"
+    },
+    {
+      "name": "a4star_30_to_1_chiral_species_lift_trapped_vs_expelled",
+      "computed": "1|29",
+      "expected": "1|29",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.a4star_thirty_to_one_chiral_species_lift"
+    },
+    {
+      "name": "coprime_torus_knots_saturating_bring_genus_4",
+      "computed": "['T(2,9)', 'T(3,5)']",
+      "expected": "['T(2,9)', 'T(3,5)']",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.torus_knot_genus_four_iff_t29_or_t35"
+    },
+    {
+      "name": "sub_saturating_two_strand_electroweak_triplet",
+      "computed": "['T(2,4)', 'T(2,6)', 'T(2,8)']",
+      "expected": "['T(2,4)', 'T(2,6)', 'T(2,8)']",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.sub_saturating_two_strand_electroweak_triplet_and_t35_exclusion"
+    },
+    {
+      "name": "wave4b_premise_uninstantiated_no_fit",
+      "computed": "none",
+      "expected": "none",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.Wave4BA4StarSlabAndForceKnotPremise"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "ntable-wave4b-a4star-slab-overlap-t35",
+  "scriptFile": "ntable_wave4b_a4star_slab_overlap_t35_probe.py",
+  "scriptHash": "9305a0b99522",
+  "scriptCommitSha": "86fea9c881b29fa85c06d8611fbf2a45a979d99a",
+  "precisionMetadata": {
+    "compute_dps": 200,
+    "output_dps": 85,
+    "guard_digits": 115,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_wave4b_a4star_slab_overlap_t35_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_wave4b_a4star_slab_overlap_t35_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe for Wave-4B Salvage 2 (N64 + N66 + N12): finite-L_s Reeb-slab rational Mobius reflection residual and non-commutative 4x4 Dirac-Clifford Ginsparg-Wilson defect gamma_5(1 - S_{L_s}^2) at the local ambient patch benchmark q_0 across L_s in {8, 16, 32, 64, 410, 470, 945}, exhaustive 30-zero analytic census of the naive 4-gamma A_4^* hyperdiamond dispersion and 30 -> 1 chiral species lift (min non-origin W_{A_4^*} = (25 - 5 sqrt(5))/2 = 6.90983... > 4), and N12 T(3,5) genus-4 Bring saturation vs sub-saturating 2-strand electroweak triplet {T(2,4), T(2,6), T(2,8)}.",
+  "parameters": {
+    "work_dps": 200,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "probe": "ntable-wave4b-a4star-slab-overlap-t35",
+    "target": "Wave-4B Salvage 2 (N64 + N66 + N12): Finite-L_s Reeb-Slab Rational Overlap, Bring A_4^* 30 -> 1 Chiral Species Lift, and T(3,5) Genus-4 Saturation",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.lean",
+    "work_dps": 200,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_field_note": "q(x) > 1 is a locally varying substrate deformation field across cosmic and gravitational patches; q_0 is solely our local ambient patch benchmark.",
+    "local_ambient_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "all_invariants_exact": true,
+    "part1_finite_slab_mobius_overlap_and_gw_defect": {
+      "all_exact": true,
+      "max_cleared_polynomial_residual_85dps": "2.049038515260597089051746049943176924157265894733562131623150569990622430738301964281e-201",
+      "max_4x4_gw_defect_identity_residual_85dps": "3.266050441575650930036147098453522969232214573210532401908344936952910946779749897531e-201",
+      "strict_bounds_and_Ls_decay_verified": true,
+      "defect_bound_at_Ls_470_85dps": "1.014698137234290380324022328831969135361989884303715644624195049282077081264535712113e-42",
+      "defect_bound_at_Ls_945_sub_1e85_85dps": "9.067086191783355586758423446283150905161303726944389406746211508711048127195791996116e-86",
+      "slab_defect_table": [
+        {
+          "L_s": 8,
+          "one_minus_s_Ls_sq_85dps": "0.5335036740738545442427407586613831631349546128692699101660680090588780232795624885788",
+          "upper_bound_4_qi0_pow_2Ls_85dps": "0.7534013709871665331431230854923789679611523016329575572242820855900725945336643230771",
+          "matrix_4x4_defect_identity_residual_85dps": "1.633025220787825465018073549226761484616107286605266200954172468476455473389874948765e-201"
+        },
+        {
+          "L_s": 16,
+          "one_minus_s_Ls_sq_85dps": "0.1323466249935355091417885923179696850522930390041628877240523003181493436647269055150",
+          "upper_bound_4_qi0_pow_2Ls_85dps": "0.1419034064513355344877141103837459018145673516768408332787696362305328733003483260692",
+          "matrix_4x4_defect_identity_residual_85dps": "3.266050441575650930036147098453522969232214573210532401908344936952910946779749897531e-201"
+        },
+        {
+          "L_s": 32,
+          "one_minus_s_Ls_sq_85dps": "0.005021496767618837413736895402168059607045269622126118505086145092406594815671182667487",
+          "upper_bound_4_qi0_pow_2Ls_85dps": "0.005034144190623233847244489881684398537172057934418595626718935664618649143882918284726",
+          "matrix_4x4_defect_identity_residual_85dps": "8.165126103939127325090367746133807423080536433026331004770862342382277366949374743827e-202"
+        },
+        {
+          "L_s": 64,
+          "one_minus_s_Ls_sq_85dps": "0.000006335631862801389686359831458904025721265584679219201782273006736307124753681902575205",
+          "upper_bound_4_qi0_pow_2Ls_85dps": "0.000006335651932996413550655703230785443191796922336111356983612542499776957023703106688595",
+          "matrix_4x4_defect_identity_residual_85dps": "0.0"
+        },
+        {
+          "L_s": 410,
+          "one_minus_s_Ls_sq_85dps": "2.780281384130589644745844671655161466210011176210493847468012403752694362323746469296e-37",
+          "upper_bound_4_qi0_pow_2Ls_85dps": "2.780281384130589644745844671655161466596509404957649216091869621714280447435579900835e-37",
+          "matrix_4x4_defect_identity_residual_85dps": "1.633025220787825465018073549226761484616107286605266200954172468476455473389874948765e-201"
+        },
+        {
+          "L_s": 470,
+          "one_minus_s_Ls_sq_85dps": "1.014698137234290380324022328831969135361989369497560791254798090029172512876553415779e-42",
+          "upper_bound_4_qi0_pow_2Ls_85dps": "1.014698137234290380324022328831969135361989884303715644624195049282077081264535712113e-42",
+          "matrix_4x4_defect_identity_residual_85dps": "1.633025220787825465018073549226761484616107286605266200954172468476455473389874948765e-201"
+        },
+        {
+          "L_s": 945,
+          "one_minus_s_Ls_sq_85dps": "9.067086191783355586758423446283150905161303726944389406746211508711048127195791996116e-86",
+          "upper_bound_4_qi0_pow_2Ls_85dps": "9.067086191783355586758423446283150905161303726944389406746211508711048127195791996116e-86",
+          "matrix_4x4_defect_identity_residual_85dps": "0.0"
+        }
+      ]
+    },
+    "part2_a4star_thirty_zeros_and_chiral_species_lift": {
+      "all_exact": true,
+      "total_naive_a4star_zeros": 30,
+      "trapped_chiral_origin_modes": 1,
+      "expelled_non_origin_doublers": 29,
+      "zero_family_breakdown": {
+        "origin_0": 1,
+        "pi_corners_W8_and_W16": 15,
+        "pi_over_3_family_W7": 10,
+        "fifth_root_2pi_over_5_W_6p9098": 2,
+        "fifth_root_4pi_over_5_W_18p0902": 2
+      },
+      "max_4simplex_geometry_residual_85dps": "1.633025220787825465018073549226761484616107286605266200954172468476455473389874948765e-201",
+      "max_naive_dispersion_residual_across_30_zeros_85dps": "1.586880968820632416489340344725501668644001142189099492450204224719190405703946082766e-201",
+      "min_non_origin_wilson_W_a4star_85dps": "6.909830056250525758977065828171809411398454100971185689322756886473697685905487751464",
+      "c5_balanced_fifth_root_W10_residual_85dps": "1.306420176630260372014458839381409187692885829284212960763337974781164378711899959012e-200",
+      "golden_polynomial_bound_identity_residual_85dps": "1.306420176630260372014458839381409187692885829284212960763337974781164378711899959012e-199"
+    },
+    "part3_t35_bring_genus4_saturation_and_ew_triplet": {
+      "all_exact": true,
+      "coprime_knots_genus_le_4": [
+        "T(2,3)",
+        "T(2,5)",
+        "T(2,7)",
+        "T(2,9)",
+        "T(3,4)",
+        "T(3,5)"
+      ],
+      "coprime_knots_saturating_bring_genus_4": [
+        "T(2,9)",
+        "T(3,5)"
+      ],
+      "two_strand_sub4_knots": [
+        "T(2,3)",
+        "T(2,5)",
+        "T(2,7)"
+      ],
+      "two_strand_sub4_even_electroweak_links": [
+        "T(2,4)",
+        "T(2,6)",
+        "T(2,8)"
+      ],
+      "t35_strand_rank": 3,
+      "t35_seifert_genus": 4
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

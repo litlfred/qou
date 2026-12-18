@@ -57,20 +57,24 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps()
 
-from mpmath import mp, mpf, acoth, log, findroot  # noqa: E402
+from mpmath import mp, mpf, acoth, exp, log  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 UPSTREAM = HERE / "em-linking-kappa-regime-reachability.witness.json"
 
 LAWS = {
     "A^(1/3)": ("Euclidean nuclear radius law, as used by finding 2",
-                lambda A: A ** (mpf(1) / 3)),
+                lambda A: A ** (mpf(1) / 3),
+                lambda u: u ** 3),
     "A^(1/4)": ("finding 3's tabulated alternative",
-                lambda A: A ** (mpf(1) / 4)),
+                lambda A: A ** (mpf(1) / 4),
+                lambda u: u ** 4),
     "ln A": ("hyperbolic self-consistent (V ~ A in H^3 => R ~ ln)",
-             lambda A: log(A)),
+             lambda A: log(A),
+             lambda u: exp(u)),
     "A^(1/2)": ("finding 3's tabulated alternative",
-                lambda A: A ** (mpf(1) / 2)),
+                lambda A: A ** (mpf(1) / 2),
+                lambda u: u ** 2),
 }
 
 TOLERANCES = {"10pct": mpf("1.10"), "5pct": mpf("1.05"), "1pct": mpf("1.01")}
@@ -86,11 +90,12 @@ def main() -> None:
     thresholds = {k: acoth(v) for k, v in TOLERANCES.items()}
 
     rows = {}
-    for name, (why, f) in LAWS.items():
+    for name, (why, f, f_inv) in LAWS.items():
         c = alpha_max / f(A_max)
         entry = {"scale_c": mp.nstr(c, 10), "provenance": why, "required_A": {}}
         for tol, a_req in thresholds.items():
-            A = findroot(lambda A: c * f(A) - a_req, mpf(300))
+            A = f_inv(a_req / c)
+            assert abs(c * f(A) - a_req) < mpf("1e-55")
             entry["required_A"][tol] = {
                 "A": mp.nstr(A, 10),
                 "reachable_in_the_nuclear_chart": bool(A <= heaviest),

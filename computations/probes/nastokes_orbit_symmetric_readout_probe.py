@@ -106,6 +106,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -115,7 +116,7 @@ from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP             # noqa: E40
 Q0 = Q_MP          # EXPERIMENTAL PROTON ANCHOR
 TOL_ZERO = 1e-8
 
-ISOTOPES = [("D", 1, 1), ("T", 1, 2), ("He3", 2, 1), ("He4", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "He3", "He4")]
 N_STRANDS = 12                       # H_12: A = 2,3,4 words all embed
 SHAPE = (10, 1, 1)                   # #4849's representative lambda |- 12
 

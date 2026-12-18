@@ -1,5 +1,6 @@
 import QOU.Core.Fig8Shadow
 import QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge
+import QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.GpcDischargesProtonPinQ0TranscendentalAndCds1
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 

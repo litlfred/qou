@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schneider2014",
+  "type": "book",
+  "title": "Convex Bodies: The Brunn–Minkowski Theory",
+  "author": [{ "family": "Schneider", "given": "R." }],
+  "edition": "2",
+  "collection-title": "Encyclopedia of Mathematics and its Applications",
+  "volume": "151",
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "DOI": "10.1017/CBO9781139003858",
+  "issued": { "date-parts": [[2014]] },
+  "note": "Support functions, the planar area formula, zonotopes and projection bodies. Cited by QOU/Nuclear/FCCMissingBondStiffness.lean. Light ingest: citation only."
+}

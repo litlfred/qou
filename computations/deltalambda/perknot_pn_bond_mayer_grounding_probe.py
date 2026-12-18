@@ -54,6 +54,13 @@ HONEST BOUNDS (keeps this a scope-(a) grounded LEAD, not a closure):
 
 EXPLORATORY; production_wired: false; no fit, no BW, scope-(a).
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -258,8 +265,7 @@ def main():
         os.path.dirname(os.path.abspath(__file__)),
         "perknot-pn-bond-mayer-grounding.witness.json",
     )
-    with open(out, "w") as f:
-        json.dump(witness, f, indent=2)
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print("\nwitness ->", out)
     print("allPassed =", all_passed)
 

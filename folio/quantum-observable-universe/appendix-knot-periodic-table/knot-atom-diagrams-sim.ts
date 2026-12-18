@@ -19,7 +19,7 @@ export default simulator({
   ],
   defaultView: {
     name: "default",
-    title: "Light atom knot diagrams (H, He, Li, Be)",
+    title: "Light atom word diagrams (H, He, Li, Be)",
     params: {
       display: "all",
     },

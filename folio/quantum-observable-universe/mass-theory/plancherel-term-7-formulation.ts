@@ -11,8 +11,14 @@ export default conjecture({
   },
   uses: [
     "prop:spectral-sequence-collapse",
+    "prop:molien-weight-probability",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Split per bean qou-j4cz: positivity and normalisation of the Molien weight are now prop:molien-weight-probability, proved in Lean (QOU.MassTheory.MolienWeightProbability; the Molien-weighted Phi_k is molienPhi there). The extraction claim stays a conjecture, stated with an unspecified constant alpha; the value m_e 8G is a proposed physical normalisation outside the formal statement.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

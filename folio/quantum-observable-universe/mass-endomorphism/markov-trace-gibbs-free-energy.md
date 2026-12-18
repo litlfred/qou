@@ -14,7 +14,7 @@ The normalized channel measure $\hat y_\lambda \chi^\lambda$ over Wedderburn blo
 
 Two limiting statements render the information reading exact. A trace concentrated on a single :refterm[one-dimensional channel]{#one-dim-qou-channel} has zero channel entropy and contributes zero free-energy difference. A configuration that does not oscillate between channels carries no information and no binding-scale energy.
 
-## The other prerequisite: the partition-function slot needs positive summands
+**The other prerequisite: the partition-function slot needs positive summands**
 
 One prerequisite of the thermodynamic reading is addressed explicitly above, while
 a second fails. It says that reading $E_0$ as a finite temperature

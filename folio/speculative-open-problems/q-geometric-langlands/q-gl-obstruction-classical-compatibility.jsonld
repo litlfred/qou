@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Perpetual obstruction and the classical limit",
   "uses": [
-    "papers/speculative-open-problems/blocks/prop-q-gl-obstruction-calc"
+    "papers/speculative-open-problems/blocks/conj-q-gl-obstruction-calc"
   ],
-  "interprets": "papers/speculative-open-problems/blocks/prop-q-gl-obstruction-calc",
+  "interprets": "papers/speculative-open-problems/blocks/conj-q-gl-obstruction-calc",
   "tags": [
     "geometric-langlands",
     "classical-limit",
