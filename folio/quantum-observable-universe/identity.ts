@@ -19,10 +19,12 @@ export const paperIdentity: {
   authors: string[];
   date: string;
 } = {
-  title: "The Mechanics and Elements of Quantum Observable Universes",
+  title: "The Mechanics, Elements, and Empirics of Quantum Observable Universes",
   authors: ["Frederick Leitner"],
   date: "2026-03-21",
-  // Title changed 2026-11-28 (owner ruling, MEQOU). Earlier the same day it
+  // Title changed 2026-12-18 (owner tap "Empirics", three volumes Mechanics /
+  // Elements / Empirics); before that "The Mechanics and Elements of Quantum
+  // Observable Universes" (2026-11-28, owner ruling, MEQOU). Earlier the same day it
   // was "Mechanics and Elements of Quantum Observable Worlds" (MEQOW); before
   // that "On the Mechanics of Quantum Observables" (2026-11-27), and before
   // that "On the Mechanics of Quantum Observable Universes". The volume split is declared in ./meqou-volumes.ts.
