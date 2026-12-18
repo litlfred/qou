@@ -1,4 +1,3 @@
-**Remark (:refterm[curvature-rank]{#curvature-rank} as confinement layer).**
 By [confinement-categorical](#prop:confinement-categorical), the collapse of the GB-filtration spectral sequence provides the categorical content of color confinement. Translating this algebraic statement into QCD vocabulary yields the following dictionary.
 
 **Confinement layers.**

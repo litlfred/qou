@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bialynicki-birula1994",
+  "type": "article-journal",
+  "title": "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata",
+  "author": [
+    {
+      "family": "Bialynicki-Birula",
+      "given": "Iwo"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "49",
+  "issue": "12",
+  "page": "6920-6927",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.49.6920"
+}

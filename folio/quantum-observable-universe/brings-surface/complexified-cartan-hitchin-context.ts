@@ -17,6 +17,8 @@ export default remark({
       date: "2026-12-11",
       body: "Moved out of `prop:complexified-cartan-modular-double-hitchin` by the result-completeness drain (owner standing rule 2026-12-11, rule 3). Not in Lean: `BringUnitTangentH1` is a model type defined as $\\mathbb{Z}^8 \\oplus \\mathbb{Z}/6$, and `verlindeSU2K2` is defined as the even-spin count.",
     },
+    { kind: "note", date: "2026-12-14", body: "The Lean records this homology as a model type, not as a computation of H_1(T^1 B) (moved from prose)." },
+    { kind: "note", date: "2026-12-14", body: "In the Lean the level-2 Verlinde dimension is defined as the even-spin count, so the match holds by definition there (moved from prose)." },
   ],
   tags: ["brings-surface", "hitchin", "goldman", "verlinde", "unit-tangent-bundle"],
 });

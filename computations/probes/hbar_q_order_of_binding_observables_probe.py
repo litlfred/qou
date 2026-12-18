@@ -182,7 +182,7 @@ def trace_difference(Z: int, N: int, eta) -> mp.mpf:
     for a decade `η` is a genuine 60-dps value, so the guard is satisfied rather
     than bypassed — no `allow_float64` override is used anywhere here.
     """
-    ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=60, q=mp.exp(mp.mpf(eta)))
+    ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=60, q=mp.exp(mp.mpf(eta)), max_rows=2)
     return tf - ta
 
 

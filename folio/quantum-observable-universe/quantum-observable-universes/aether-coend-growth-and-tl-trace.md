@@ -17,7 +17,7 @@ $$
 $$
 Finally, let $m_p, M_1 \in R$ satisfy $(1 - q_i)^3 M_1 = q_i (1 + q_i)$. If $\mathrm{coendRank}(d, J)$ grows at most polynomially in $J$, then:
 
-1. **Unconditional categorical Convention-D trace from $d_L = 1$ (independent of classical fibre rank):** Without invoking $n = 2$ or [polynomial growth N46](#conj:fibre-polynomial-growth), the categorical exterior-unit hypothesis $d_L = 1$ alone forces
+1. **Unconditional categorical two-row Markov trace from $d_L = 1$ (independent of classical fibre rank):** Without invoking $n = 2$ or [polynomial growth N46](#conj:fibre-polynomial-growth), the categorical exterior-unit hypothesis $d_L = 1$ alone forces
    $$
    b_N = q + q_i, \qquad
    z (q + q_i) = q^2, \qquad

@@ -1,89 +1,14 @@
 {
  "boundary": "QOU/Transcendental/",
  "quantities": {
-  "BirthdayAxiomAudit.lean": {
-   "flatScalarGrading": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/CechDominantCover.lean": {
-   "IsOpenCover": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/CechNerveValues.lean": {
-   "nval": [
-    "classical-choice"
-   ],
-   "nval1": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
-   "lk": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/PLPush.lean": {
-   "pullTime": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
    "braidJonesRT": [
-    "classical-choice"
-   ]
-  },
-  "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
-   "genFund": [
-    "classical-choice"
-   ]
-  },
-  "MassTheory/HyperbolicMetric.lean": {
-   "dH": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/McSpiritRolenModularResurgence.lean": {
-   "MaassWaveformHalf.periodic": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/CechChernGoodCoverLift.lean": {
-   "nullHomotopicRealLift": [
     "classical-choice"
    ]
   },
   "MathlibExt/CechPrincipalCircleClassification.lean": {
    "paracompactCocycleChern": [
     "classical-choice"
-   ]
-  },
-  "Nuclear/PressureRadiusGrowth.lean": {
-   "lam0": [
-    "limit-existence"
-   ]
-  },
-  "Observations/ConjecturesReal.lean": {
-   "ClassicalLimitIsStandardPart.instProvable": [
-    "classical-choice"
-   ],
-   "KashaevSurrealReal": [
-    "classical-choice"
-   ],
-   "classicalLimit": [
-    "classical-choice"
-   ],
-   "surrealExp": [
-    "classical-choice"
-   ],
-   "surrealLog": [
-    "classical-choice"
-   ]
-  },
-  "QCalculus/GaroufalidisWheelerFigureEight.lean": {
-   "f1": [
-    "limit-existence"
    ]
   }
  },

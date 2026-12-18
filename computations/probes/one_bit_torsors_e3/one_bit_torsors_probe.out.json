@@ -1,0 +1,74 @@
+{
+ "T1_square": {
+  "a": false,
+  "b": false,
+  "c2": false,
+  "a*b": false,
+  "a*c2": false,
+  "b*c2": false,
+  "a*b*c2": false
+ },
+ "T1_integer_merges": [
+  [
+   -3,
+   "a~c2"
+  ],
+  [
+   0,
+   "a~b"
+  ],
+  [
+   3,
+   "a~c2"
+  ]
+ ],
+ "T2": {
+  "W": "Hecke roots {q, -1/q}",
+  "dual W*": "Hecke roots {q, -1/q}  (duality fixes bit a)",
+  "mirror W": "Hecke roots {1/q, -q}  (mirror moves bit a)",
+  "W vs W*": "weights e_i vs -e_i, inequivalent at generic q (duality moves bit b); mirror keeps W"
+ },
+ "T3": {
+  "S5_orbits": [
+   5,
+   5,
+   5,
+   10,
+   10,
+   10,
+   20,
+   20,
+   20,
+   30,
+   30,
+   30,
+   60
+  ],
+  "A5_orbits": [
+   5,
+   5,
+   5,
+   10,
+   10,
+   10,
+   20,
+   20,
+   20,
+   30,
+   30,
+   30,
+   60
+  ],
+  "S5xrefl_orbits": [
+   5,
+   10,
+   10,
+   20,
+   20,
+   30,
+   40,
+   60,
+   60
+  ]
+ }
+}

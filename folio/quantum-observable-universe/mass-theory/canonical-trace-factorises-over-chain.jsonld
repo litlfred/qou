@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "The canonical mass trace factorises over the chain: the bond constants are $-\\log(z+d)$ and the canonical closure carries no many-body binding",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain",
+    "papers/quantum-observable-universe/blocks/conj-canonical-closure-torus-chain",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
     "papers/quantum-observable-universe/blocks/rem-ks-multiplicativity-via-markov",
     "papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-canonical-closure-torus-chain",
   "cites": [
     "references/birman1974",
     "references/lickorish1997"

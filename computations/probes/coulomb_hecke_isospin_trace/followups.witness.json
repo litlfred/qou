@@ -257,5 +257,7 @@
   "F1b_mid_falls_7_to_13": true,
   "F2a_negative": true,
   "F2b_scaled_within_factor_2": false
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

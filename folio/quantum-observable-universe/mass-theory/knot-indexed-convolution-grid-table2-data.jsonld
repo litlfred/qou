@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Algebraic closure properties of the bi-filtered $q$-shuffle spaces $\\mathcal{H}_q^{(n, K)}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid"
+    "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid"
   ],
   "tags": [
     "extracted-table"

@@ -12,7 +12,7 @@ import QOU.Core.QStep
 (bean `qou-m3sh`) measured, at 200 bits, that the Markov trace of the full `3A`-strand
 canonical atom word is the product over generators of TWO-strand traces of the
 per-generator Hecke polynomials — because the closure is a linear connected sum
-(`QOU.Mass.TorusKnotPages`, `prop:canonical-closure-torus-chain`) and multiplicative
+(`QOU.Mass.TorusKnotPages`, `conj:canonical-closure-torus-chain`) and multiplicative
 invariants are multiplicative under connected sum. That multiplicativity is a theorem
 about the Hecke algebra which this file does NOT formalise. What it does formalise is
 the pure ordered-field algebra of the factors (`qou-dk7p`), so that the arc's three bond

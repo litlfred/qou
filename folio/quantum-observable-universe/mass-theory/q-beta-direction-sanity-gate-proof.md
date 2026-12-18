@@ -1,4 +1,4 @@
-## Proof
+**Proof**
 
 Write $q_0$ for the aether modulus, $u = b(q)\,\hbar_q^2$ for the
 ladder variable of the precision-ladder factorisation

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:bar-involution-invariance",
+  proofs: ["prf:bar-involution-invariance-sketch"],
   renamedFrom: ["prop:bar-involution-invariance"],
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:cpt-orbit-closure-density` (owner: propagation runs both ways). Items 1 and 2 are proved unconditionally (Lean `bar_involution_invariance`); item 3 is stated under the conditional hypothesis and its argument is a sketch, and the Lean does not take the `conj:cpt-orbit-closure-density` class. Flip back when `conj:cpt-orbit-closure-density` is proved." },

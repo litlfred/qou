@@ -15,7 +15,7 @@ lepton/boson label). Issue #12662, audit `docs/audits/2026-12-07-anomaly-forcing
 
 Under the lepton ladder N5 the muon `σ₁⁴σ₂⁻¹` and the tau `σ₁⁶σ₂⁻¹` are words on **three**
 strands closing to the torus links `T(2,4)` and `T(2,6)`; the `W` and `Z` of
-`conj:electroweak-higgs-torus-link-triplet` are the words `σ₁⁴` and `σ₁⁶` on **two** strands,
+`ident:electroweak-higgs-torus-link-triplet` are the words `σ₁⁴` and `σ₁⁶` on **two** strands,
 closing to the same links. A Markov-invariant quantity (the mass) cannot separate them.
 
 ## Background (cited, not formalised here)

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1805.06739v2/blocks/table-003",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "kind": "table",
+  "label": "Table 3",
+  "file": "../tables/table-3.csv",
+  "headers": [
+    "[L18]",
+    "F. Lizzi, Noncommutattive geometry and particle physics, Proc.of Sci."
+  ],
+  "pageStart": 52,
+  "pageEnd": 52,
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1805.06739v2",
+  "provenance": "ingested"
+}

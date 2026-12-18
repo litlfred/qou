@@ -1,0 +1,350 @@
+{
+ "$schema": "../../schemas/particle-catalogue/particle-catalogue.schema.json",
+ "$comment": "The particle catalogue index: links to one JSON file per particle (particles/<id>.json, schema particle.schema.json); every particle, nucleus, atom and molecule definition of the paper, with the structural data its Lean definition fixes. Source of crates/qou-particles/src/generated.rs and tools/qou-substrate/python/qou_substrate/_particles_generated.py (scripts/gen-particle-catalogue.py; --check). A braid letter i > 0 is sigma_{i-1}, i < 0 its inverse (Lean BraidCrossing gen = |i| - 1, positive = i > 0). Charges are exact rationals [num, den] read from Lean. 'comparison' lists data-refs to measured values: comparison only, never an input. 'elementSymbols' are the IUPAC element symbols indexed by Z = 0..118 (Z = 0 is the bare neutron 'n'); nomenclature, not data.",
+ "particles": [
+  "particles/electron.json",
+  "particles/positron.json",
+  "particles/muon.json",
+  "particles/tau.json",
+  "particles/neutrino.json",
+  "particles/antineutrino.json",
+  "particles/up-quark.json",
+  "particles/down-quark.json",
+  "particles/strange-quark.json",
+  "particles/photon.json",
+  "particles/gluon.json",
+  "particles/w-boson.json",
+  "particles/z-boson.json",
+  "particles/higgs-boson.json",
+  "particles/higgs-field.json",
+  "particles/pion-plus.json",
+  "particles/pion-minus.json",
+  "particles/kaon-plus.json",
+  "particles/proton.json",
+  "particles/neutron.json",
+  "particles/deuteron.json",
+  "particles/triton.json",
+  "particles/helion.json",
+  "particles/alpha-particle.json",
+  "particles/w-minus.json",
+  "particles/antimuon.json",
+  "particles/antitau.json",
+  "particles/antiproton.json",
+  "particles/antineutron.json",
+  "particles/charm-quark.json",
+  "particles/bottom-quark.json",
+  "particles/top-quark.json",
+  "particles/graviton.json"
+ ],
+ "families": [
+  {
+   "label": "def:lepton",
+   "kind": "lepton"
+  },
+  {
+   "label": "def:quark",
+   "kind": "quark"
+  },
+  {
+   "label": "def:antiparticle",
+   "kind": "operation"
+  },
+  {
+   "label": "def:borromean-quark",
+   "kind": "quark"
+  },
+  {
+   "label": "def:hadron",
+   "kind": "hadron"
+  },
+  {
+   "label": "def:borromean-baryon",
+   "kind": "baryon"
+  },
+  {
+   "label": "def:nucleon-hecke-element",
+   "kind": "baryon"
+  },
+  {
+   "label": "def:categorical-meson",
+   "kind": "meson"
+  },
+  {
+   "label": "def:hopf-diquark",
+   "kind": "hadron"
+  },
+  {
+   "label": "def:localized-hadron",
+   "kind": "hadron"
+  },
+  {
+   "label": "def:nuclide",
+   "kind": "nucleus"
+  },
+  {
+   "label": "def:stable-nucleus",
+   "kind": "nucleus"
+  },
+  {
+   "label": "def:isotope-word",
+   "kind": "nucleus"
+  },
+  {
+   "label": "def:atom-word",
+   "kind": "atom"
+  },
+  {
+   "label": "def:atomic-braid",
+   "kind": "atom"
+  },
+  {
+   "label": "def:derived-atom",
+   "kind": "atom"
+  },
+  {
+   "label": "def:stable-atom",
+   "kind": "atom"
+  },
+  {
+   "label": "def:unstable-atom",
+   "kind": "atom"
+  },
+  {
+   "label": "def:molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:h2-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:h2o-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:co-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:co2-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:ch4-molecular-braid",
+   "kind": "molecule"
+  },
+  {
+   "label": "def:benzene-molecular-braid",
+   "kind": "molecule"
+  }
+ ],
+ "elementSymbols": [
+  "n",
+  "H",
+  "He",
+  "Li",
+  "Be",
+  "B",
+  "C",
+  "N",
+  "O",
+  "F",
+  "Ne",
+  "Na",
+  "Mg",
+  "Al",
+  "Si",
+  "P",
+  "S",
+  "Cl",
+  "Ar",
+  "K",
+  "Ca",
+  "Sc",
+  "Ti",
+  "V",
+  "Cr",
+  "Mn",
+  "Fe",
+  "Co",
+  "Ni",
+  "Cu",
+  "Zn",
+  "Ga",
+  "Ge",
+  "As",
+  "Se",
+  "Br",
+  "Kr",
+  "Rb",
+  "Sr",
+  "Y",
+  "Zr",
+  "Nb",
+  "Mo",
+  "Tc",
+  "Ru",
+  "Rh",
+  "Pd",
+  "Ag",
+  "Cd",
+  "In",
+  "Sn",
+  "Sb",
+  "Te",
+  "I",
+  "Xe",
+  "Cs",
+  "Ba",
+  "La",
+  "Ce",
+  "Pr",
+  "Nd",
+  "Pm",
+  "Sm",
+  "Eu",
+  "Gd",
+  "Tb",
+  "Dy",
+  "Ho",
+  "Er",
+  "Tm",
+  "Yb",
+  "Lu",
+  "Hf",
+  "Ta",
+  "W",
+  "Re",
+  "Os",
+  "Ir",
+  "Pt",
+  "Au",
+  "Hg",
+  "Tl",
+  "Pb",
+  "Bi",
+  "Po",
+  "At",
+  "Rn",
+  "Fr",
+  "Ra",
+  "Ac",
+  "Th",
+  "Pa",
+  "U",
+  "Np",
+  "Pu",
+  "Am",
+  "Cm",
+  "Bk",
+  "Cf",
+  "Es",
+  "Fm",
+  "Md",
+  "No",
+  "Lr",
+  "Rf",
+  "Db",
+  "Sg",
+  "Bh",
+  "Hs",
+  "Mt",
+  "Ds",
+  "Rg",
+  "Cn",
+  "Nh",
+  "Fl",
+  "Mc",
+  "Lv",
+  "Ts",
+  "Og"
+ ],
+ "lightNuclei": [
+  "2H",
+  "3H",
+  "3He",
+  "4He"
+ ],
+ "bringGenerators": {
+  "ruling": {
+   "date": "2026-12-07",
+   "key": "Separate table"
+  },
+  "rows": [
+   {
+    "id": "T34",
+    "name": "T(3,4), Hopf² colour",
+    "word": {
+     "strands": 3,
+     "letters": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+     ]
+    },
+    "closure": "T(3,4)",
+    "components": 1,
+    "idStatus": "Open"
+   },
+   {
+    "id": "T35",
+    "name": "T(3,5)",
+    "word": {
+     "strands": 3,
+     "letters": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2
+     ]
+    },
+    "closure": "T(3,5)",
+    "components": 1,
+    "idStatus": "Open"
+   },
+   {
+    "id": "T29",
+    "name": "T(2,9)",
+    "word": {
+     "strands": 2,
+     "letters": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "closure": "T(2,9)",
+    "components": 1,
+    "idStatus": "Open"
+   }
+  ]
+ },
+ "dictionaryConventions": {
+  "closureNames": "T(p,q) torus link/knot, 4_1, Borromean, unknot; \"mirror X\" is the mirror image",
+  "antiparticle": "CP image: mirror word (every crossing reversed, same order) with dual strand weights (ruling 2026-12-07)",
+  "idStatus": {
+   "Ruled": "an owner ruling (a working conjecture)",
+   "Defined": "a definition block of the paper",
+   "Conditional": "on a named conjecture or choice",
+   "Open": "not identified",
+   "Superseded": "replaced"
+  }
+ }
+}

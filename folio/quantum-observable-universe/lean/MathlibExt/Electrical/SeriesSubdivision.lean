@@ -66,7 +66,9 @@ theorem inl_mem_old (x : V) : (Sum.inl x : V ⊕ N.Edge) ∈ N.old := by simp [o
 
 theorem inr_not_mem_old (p : N.Edge) : (Sum.inr p : V ⊕ N.Edge) ∉ N.old := by simp [old]
 
-theorem old_nonempty [Nonempty V] : N.old.Nonempty := ⟨_, N.inl_mem_old (Classical.arbitrary V)⟩
+theorem old_nonempty [Nonempty V] : N.old.Nonempty := by
+  obtain ⟨x⟩ := ‹Nonempty V›
+  exact ⟨_, N.inl_mem_old x⟩
 
 /-- Old vertices are the vertices of `N`. -/
 noncomputable def oldEquiv : V ≃ N.old :=

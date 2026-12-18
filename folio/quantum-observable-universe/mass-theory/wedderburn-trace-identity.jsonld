@@ -28,7 +28,7 @@
     "hecke-algebra",
     "partition"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe",
+  "leanRef": "qou:QOU.EightfoldWay.wedderburn_markov_trace_normalisation_finite_ring",
   "text": "wedderburn-trace-identity.md",
   "provenance": "authored"
 }

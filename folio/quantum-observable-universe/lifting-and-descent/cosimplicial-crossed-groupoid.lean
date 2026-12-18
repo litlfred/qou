@@ -119,7 +119,7 @@ in the category of crossed groupoids. -/
     - Codegeneracy maps `σʲ : 𝔊ₙ₊₁ → 𝔊ₙ` from descent
     - Crossed structure from conjugation via Ad(SU_{qₙ}(2))
 
-    LaTeX: `\label{prop:cosimplicial-crossed-groupoid}`
+    LaTeX: `\label{conj:cosimplicial-crossed-groupoid}`
 
     **🛑 Vacuity status (audited 2026-11-20, bean `qou-dx7g`; triage rank 41).**
     This structure does **not** encode the proposition.  (1) The three

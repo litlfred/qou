@@ -67,7 +67,6 @@ theorem index_real_of_index_field (r : Fin m → ℕ) (ψ : K →+* ℝ)
     (α : Fin m → 𝓞 K) (P : MvPolynomial (Fin m) ℤ) :
     index r (fun h => ψ ((algebraMap (𝓞 K) K) (α h))) (map (Int.castRingHom ℝ) P)
       = index r (fun h => (algebraMap (𝓞 K) K) (α h)) (map (algebraMap ℤ K) P) := by
-  classical
   have hcomp : ψ.comp (algebraMap ℤ K) = Int.castRingHom ℝ := RingHom.ext_int _ _
   have hmap : map ψ (map (algebraMap ℤ K) P) = map (Int.castRingHom ℝ) P := by
     rw [map_map, hcomp]
@@ -91,7 +90,6 @@ theorem exists_rothPolySet_auxiliary (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
         ≤ index r (fun h => ψ ((algebraMap (𝓞 K) K) (α h))) (map (Int.castRingHom ℝ) P) ∧
       (∀ n, |((coeff n P : ℤ) : ℝ)|
         ≤ ((⌈siegelHeight r α ((m : ℚ) / 2 - ε * (m : ℚ))⌉ : ℤ) : ℝ)) := by
-  classical
   obtain ⟨P, hne, hdeg, hidx, hbound⟩ :=
     exists_auxiliary_polynomial_int r α ((m : ℚ) / 2 - ε * (m : ℚ)) hpos
       (card_prod_lt_card_idxBoxF r hr hε hεm)
@@ -141,7 +139,6 @@ theorem roth_contradiction_int (hm : 1 ≤ m) {p q F : ℕ} (hp : 0 < p) (hpq : 
         + ∑ h, (r h : ℝ) * Real.log (qd h)
       < Kc * ((((m : ℚ) / 2 - ε * (m : ℚ) : ℚ) : ℝ) - ((ν : ℚ) : ℝ))) :
     False := by
-  classical
   obtain ⟨P, hA, hidx, hH⟩ := exists_rothPolySet_auxiliary r hr α ψ hε hεm hpos
   exact roth_contradiction hm hp hpq hr hg pn qd hq
     (fun h => ψ ((algebraMap (𝓞 K) K) (α h))) hG0 hGT hclose hK0 hT hB1 hα

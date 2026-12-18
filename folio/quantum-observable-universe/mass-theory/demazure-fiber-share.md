@@ -30,4 +30,4 @@ which at $q = 1$ is $\dim V_w(\lambda)/\dim V(\lambda)$.
 
 *Intended use.* The functional is meant to replace heuristic cutoffs in the LP/SDP
 programmes by explicit Bruhat-prefix Demazure sub-crystals. That it bounds the LP/SDP
-costs is not proved here.
+costs is pending.

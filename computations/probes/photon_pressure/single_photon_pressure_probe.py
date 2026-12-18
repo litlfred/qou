@@ -20,6 +20,13 @@ Exact sympy over Q(q); point values at the proton-pinned q0, mpmath 80 dps. No f
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -58,8 +65,8 @@ def main():
            "status": "exploratory; correction factor conditional on the unproved boundary term"}
     from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor="proton")
-    (HERE / "single-photon-pressure.witness.json").write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps({k: out[k] for k in ("trM_photon_vertex", "S_ex_general_photon", "PV_ideal_N1_at_q0")}, indent=1))
+    atomic_write_json(HERE / "single-photon-pressure.witness.json", out, indent=2, ensure_ascii=True)
+    print(json.dumps({k: out[k] for k in ("trM_photon_vertex", "S_ex_general_photon", "PV_ideal_N1_at_q0")}, indent=1, default=_mpf_strict_json_default))
     for k, v in rows.items():
         print(k, v["S_ex"], "| PV/T at q0 =", v["PV_over_T_at_q0"])
 

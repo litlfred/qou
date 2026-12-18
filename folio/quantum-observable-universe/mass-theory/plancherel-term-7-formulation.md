@@ -15,13 +15,16 @@ $$
   w_\lambda(q) \cdot \log\Bigl|\!\int_{A_\lambda}\! \rho(\beta_\mathcal{K}) \cdot \mathcal{T}\Bigr|.
 $$
 
-*The universal residue extracts the high-tower contribution as:*
+*Here $\mathrm{depth}$ is the curvature-rank grading of the Wedderburn blocks. By [the Molien-weight proposition](#prop:molien-weight-probability) the weights $w_\lambda(q)$ are positive and sum to one for $q > 1$, so each $\Phi_k$ is a weighted average over its stratum, and the $\Phi_k$ add up over $k$ to the full Molien average of $\log|\int_{A_\lambda}\rho(\beta_\mathcal{K})\cdot\mathcal{T}|$.*
+
+*Conjecture (extraction of the high tower). There is a constant $\alpha$, independent of the knot $\mathcal{K}$ and of $\mathcal{T}$, such that the high-tower part of the mass functional, $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})$ (the mass functional minus its contributions from the strata $k \leq 3$), is*
 
 $$
   \mathfrak{m}^{\geq 4}_{q,\mathcal{K}}(\mathcal{T})
-  \;=\; \alpha \cdot \!\!\sum_{k \geq 4}\!\Phi_k(\mathcal{K}, \mathcal{T}),
-  \qquad \alpha \;=\; m_e \cdot 8G.
+  \;=\; \alpha \cdot \!\!\sum_{k \geq 4}\!\Phi_k(\mathcal{K}, \mathcal{T}).
 $$
+
+The proposed value of the constant is $\alpha = m_e \cdot 8G$. It is a physical normalisation and is not part of the conjecture's formal content.
 
 At low strata ($k \leq 3$), the restricted Frobenius integral routes through distinct hyperbolic-knot ideals. At deep strata ($k \geq 4$), specific knot identities evaporate. The surviving residue isolates the universal Frobenius co-Casimir tail, dependent solely on the block weight topology.
 

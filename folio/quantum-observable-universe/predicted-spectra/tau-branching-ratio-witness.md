@@ -1,6 +1,6 @@
 Evaluating both the factorized and the product models at $q_0 \approx 1.1100$ allows comparison with the PDG \cite{pdg2024} experimental branching ratio.
 
-## Weak vertex data
+**Weak vertex data**
 
 The $T_{3,5} = (\sigma_0 \sigma_1)^5$ weak vertex in $H_3(q)$ reduces to 6 normal form terms in the standard basis $\{\gamma, \sigma_0, \sigma_1, L_+, L_-, e^-\}$. This requires 38 Hecke and 18 Yang–Baxter steps.
 
@@ -14,7 +14,7 @@ $$
   |\mathcal{W}|^2 = 0.938.
 $$
 
-## Branching ratio comparison
+**Branching ratio comparison**
 
 Factorized model:
 
@@ -54,12 +54,12 @@ $$
   = 1.025 \pm 0.003.
 $$
 
-## Result
+**Result**
 
 See Table 2.
 
 The factorized model treats the Markov trace of $T_{3,5}$ as the universal matrix element. It reproduces the PDG ratio to $0.34\%$. The product model is excluded by data.
 
-## Decay channel normal form structure
+**Decay channel normal form structure**
 
 Both decay channels $\tau \to e$ and $\tau \to \mu$ reduce to 6 normal form terms in $H_3(q)$. The dominant term in both channels is $L_+ = \sigma_0\sigma_1$. It contributes $\sim 30\%$ of the total weight. The $L_-$ contribution is larger in $\tau \to \mu$ ($15.6\%$) than in $\tau \to e$ ($13.9\%$). The heavier daughter lepton requires more re-crossing energy.

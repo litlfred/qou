@@ -1,0 +1,5060 @@
+{
+  "schema": "vacuum-aether-hypothesis/v1",
+  "totals": {
+    "lean_pre_archimedean_modules": 4114,
+    "lean_transcendental_skipped": 3712,
+    "monograph_statement_blocks": 4470
+  },
+  "strata": {
+    "lean": {
+      "V0": 749,
+      "V1": 1415,
+      "V2": 569,
+      "A1": 14,
+      "A2": 27,
+      "T3_T4": 1340
+    },
+    "lean_t3_t4_split": {
+      "T3": 291,
+      "T4": 1049
+    },
+    "monograph_md": {
+      "V0": 1572,
+      "V1": 123,
+      "V2": 1081,
+      "A1": 57,
+      "A2": 739,
+      "T3_T4": 898
+    }
+  },
+  "debt_counts": {
+    "lean": {
+      "field_on_ring_algebra": 593,
+      "chiral_q_on_bar_even": 18,
+      "overbundled_qou_axiom": 7,
+      "gratuitous_post_tau_fibre": 1148
+    },
+    "monograph_md": {
+      "field_on_ring_algebra": 112,
+      "chiral_q_on_bar_even": 0,
+      "overbundled_qou_axiom": 150,
+      "gratuitous_post_tau_fibre": 0
+    },
+    "total_files_or_blocks": {
+      "field_on_ring_algebra": 705,
+      "chiral_q_on_bar_even": 18,
+      "overbundled_qou_axiom": 157,
+      "gratuitous_post_tau_fibre": 1148
+    }
+  },
+  "files": {
+    "QOU/BraidsAndKnots/AJMinimality.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/AJTorusAnnihilation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/AdjointTorsionSaddlePrefactors.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/BraidsAndKnots/AppliedDeuteronRealSDP.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/BlockResiduesAlgebra.lean": {
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/BraidsAndKnots/BondCutSymmetry.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/BondCutSymmetryFibreTower.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/BondCutSymmetryNoSignDefinite.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/BondLetterIdentification.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/BorromeanRingColouredTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 62
+    },
+    "QOU/BraidsAndKnots/BraidDispersion.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/BurauB3Faithful.lean": {
+      "gratuitous_post_tau_fibre": 94
+    },
+    "QOU/BraidsAndKnots/CapturePlacement.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/ChiralityWritheRibbon.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/ColourFlavourMirror.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/BraidsAndKnots/ColourFlavourMirrorRow.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/BraidsAndKnots/ConedBallTransfer.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/BraidsAndKnots/CrossingCovariantQED.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 46
+    },
+    "QOU/BraidsAndKnots/CrossingReversalParity.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/DerivedCharacterCatalogue.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/Drinfeld/Casimir.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/BraidsAndKnots/Drinfeld/Category.lean": {
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/BraidsAndKnots/Drinfeld/DualsAlgebra.lean": {
+      "gratuitous_post_tau_fibre": 69
+    },
+    "QOU/BraidsAndKnots/Drinfeld/Kron.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/BraidsAndKnots/Drinfeld/LegBlocks.lean": {
+      "gratuitous_post_tau_fibre": 54
+    },
+    "QOU/BraidsAndKnots/Drinfeld/LegCombinatorics.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/BraidsAndKnots/Drinfeld/Legs.lean": {
+      "gratuitous_post_tau_fibre": 27
+    },
+    "QOU/BraidsAndKnots/Drinfeld/Reindex.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/BraidsAndKnots/Drinfeld/TwistAlgebra.lean": {
+      "gratuitous_post_tau_fibre": 31
+    },
+    "QOU/BraidsAndKnots/FigureEightPachnerAndJetTranscendence.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/FlavourSplitBarParity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/BraidsAndKnots/FrobeniusSelfDualityForcesLPDualExtraction.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/BraidsAndKnots/FuchsianFormal.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 33
+    },
+    "QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/BraidsAndKnots/GLnResidues.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/BraidsAndKnots/GSNormalForm.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/GammaGammaEndpointSelection.lean": {
+      "field_on_ring_algebra": 17,
+      "gratuitous_post_tau_fibre": 57
+    },
+    "QOU/BraidsAndKnots/GradedMarkovTraceFromGSFiltration.lean": {
+      "gratuitous_post_tau_fibre": 38
+    },
+    "QOU/BraidsAndKnots/GradedTraceResidueSplit.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/BraidsAndKnots/HAdicDrinfeld/ExpLogTrunc.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/HAdicDrinfeld/ExpTrunc.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/HabiroJetGsFiltrationBridge.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/BraidsAndKnots/HeckeASEP.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/BraidsAndKnots/HeckeKZGauge.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/BraidsAndKnots/HeckePresentationBridge.lean": {
+      "field_on_ring_algebra": 4
+    },
+    "QOU/BraidsAndKnots/HeckeQuantumInvolutionBlock.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/BraidsAndKnots/HeckeReebHolonomyLaplacian.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/HeckeS3BringBridge.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BraidsAndKnots/HeckeTwoMassPositivity.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/HydrogenCaptureFactorisation.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/BraidsAndKnots/InterNucleonChannelColorTube.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/IsospinMurphyOctet.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/IsospinMurphyOctetThreeStrand.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 32
+    },
+    "QOU/BraidsAndKnots/IsospinTwistFromBalancing.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BraidsAndKnots/JimboGLWeyl.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/BraidsAndKnots/JonesNuclearQuotient.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/LaurentWalkDegreeBound.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean": {
+      "gratuitous_post_tau_fibre": 46
+    },
+    "QOU/BraidsAndKnots/LengthSpectralSequenceH3Degree2.lean": {
+      "gratuitous_post_tau_fibre": 221
+    },
+    "QOU/BraidsAndKnots/LengthSpectralSequenceH3H4Obstruction.lean": {
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/BraidsAndKnots/LengthSpectralSequenceH4.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/BraidsAndKnots/LinkCarrierJones.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/BraidsAndKnots/LongestWordNotTwoPhoton.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/LongestWordNotTwoPhotonHecke.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/MarkovInteriorBond.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/MarkovMirrorRefutation.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/MarkovTraceClassNotUnique.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BraidsAndKnots/MarkovTraceH2.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/BraidsAndKnots/MarkovTraceIsMarkov.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/BraidsAndKnots/MarkovTraceOnH3A.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/MarkovTraceOnH4A.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/MassGapKeystone.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/MirrorTraceBar.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/BraidsAndKnots/MmuR9V9Closure.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/MuPCarrierBarParity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/MuPFullHeckeWeights.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/MuPPositiveDressingNoGo.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/MuPProjectorInsertionWOrder.lean": {
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/BraidsAndKnots/MuonFigureEightFBorPoincareIdentities.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/NonResonantInt.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/NucleonIdempotentModifiedTrace.lean": {
+      "gratuitous_post_tau_fibre": 37
+    },
+    "QOU/BraidsAndKnots/NucleonIsospinExclusions.lean": {
+      "gratuitous_post_tau_fibre": 35
+    },
+    "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 219
+    },
+    "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 33
+    },
+    "QOU/BraidsAndKnots/NucleonWeightSpaceSecondOrder.lean": {
+      "gratuitous_post_tau_fibre": 37
+    },
+    "QOU/BraidsAndKnots/NucleonWeightSpaceTraces.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
+      "gratuitous_post_tau_fibre": 266
+    },
+    "QOU/BraidsAndKnots/NucleusEmptySDPUniqueness.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/BraidsAndKnots/PhotonHeckeClosure.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/PhotonSixJ.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BraidsAndKnots/PlancherelViaRecipe.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/QBetaCanonicalMarkovWeightsDerived.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/QBetaCanonicalMarkovWeightsInstance.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/QBetaCategoricalPrecisionLadder.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/BraidsAndKnots/QBetaReebSinhParity.lean": {
+      "field_on_ring_algebra": 9,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/BraidsAndKnots/QEDHigherOrderCovariance.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 36
+    },
+    "QOU/BraidsAndKnots/QHeckeSeminormalCharacterClosure.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/QSphereChiralPatch.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/BraidsAndKnots/QSubstrate.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/QTetFoldRibbon.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/QuantumTorusAJ.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/AssociatorChain.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/AssociatorInduction.lean": {
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/AssociatorRealign.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/AssociatorTower.lean": {
+      "gratuitous_post_tau_fibre": 37
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/Descent.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/ExpHalfTrunc.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/ExplicitLevelFive.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/ExplicitLevelFour.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/FurushoGroupStep.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/FurushoP5.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/FurushoSingleLevel.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/GRTClosure.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/GeneralStep.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/KZLevelFive.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/KZLevelSix.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/KZTowerLowLevels.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/KZTowerTarget.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/NaturalDenominatorsLink.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/NilpotentUnits.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/Obstruction.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/PentagonObstruction.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/PentagonObstructionClass.lean": {
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/Prop57Cocycle.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BraidsAndKnots/RationalAssociator/SlTwoInvariantThreeForm.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/BraidsAndKnots/RigidMonoidalStructuralGapInvariance.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/SeminormalDimSmall.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/BraidsAndKnots/SkeinNormalisation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/SpinInvolutionLPDualInvariance.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/BraidsAndKnots/SpinSectorMassFormula.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/StateIntegralResidueHolomorphicBlocks.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/BraidsAndKnots/StrangeStrandOctet.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/BraidsAndKnots/StrongAJFigureEight.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/TFromTraceCyclicity.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/TFromTraceCyclicityAll.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/TLBlockCatalan.lean": {
+      "gratuitous_post_tau_fibre": 58
+    },
+    "QOU/BraidsAndKnots/TaitGraphTower.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/BraidsAndKnots/TwistSplitSignDictionary.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/BraidsAndKnots/TwoComponentSeifertOrbitalAndSpinStats.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/BraidsAndKnots/TwoTimeReversals.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BraidsAndKnots/TypedCrossingsEncoding.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/WeakVertexCouplingNormalisation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/WeakVertexJonesMarkov.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/BraidsAndKnots/WeakVertexSubstitutionScale.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BraidsAndKnots/WeakVertexT35TraceClosedForm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 43
+    },
+    "QOU/BraidsAndKnots/WedderburnTrace.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/algebraic_quantum_volume_specialization.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BraidsAndKnots/mobius_frobenius_kernel.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BraidsAndKnots/nsi_q_deformed_kernel.lean": {
+      "field_on_ring_algebra": 12,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/BraidsAndKnots/recursive_atom_atlas.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BringsSurface/BlockConeIdempotents.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BringsSurface/BringBraidIcosahedral.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BringsSurface/BringChiralityBits.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/BringsSurface/BringCone.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BringsSurface/BringConeA5Obstruction.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/BringsSurface/BringConeGauge.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BringsSurface/BringConeSplitChirality.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BringsSurface/BringConeTwoIAction.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/BringsSurface/BringGraphRamanujan.lean": {
+      "gratuitous_post_tau_fibre": 29
+    },
+    "QOU/BringsSurface/BringHarmonicTypes.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/BringsSurface/BringHeckeCommensurability.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 28
+    },
+    "QOU/BringsSurface/BringHeckeNoOrderThree.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 57
+    },
+    "QOU/BringsSurface/BringJacobianSmooth.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BringsSurface/BringLatticeSpan.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/BringsSurface/BringLatticeSpanFiniteQuotient.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean": {
+      "gratuitous_post_tau_fibre": 58
+    },
+    "QOU/BringsSurface/BringResolventWeyl.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BringsSurface/BringSchurNoGo.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/BringsSurface/BringTetraplecticMotivicBridge.lean": {
+      "gratuitous_post_tau_fibre": 39
+    },
+    "QOU/BringsSurface/BringTriangleTraces.lean": {
+      "gratuitous_post_tau_fibre": 30
+    },
+    "QOU/BringsSurface/CartanContraction.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/BringsSurface/ChainTraceProduct.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/BringsSurface/ComplexifiedCartanModularDoubleHitchinBridge.lean": {
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/BringsSurface/DescentComptonOrthogonalSplit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 43
+    },
+    "QOU/BringsSurface/DominationTowers.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BringsSurface/EvenLadderMonodromyFixedPoints.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BringsSurface/GlobalSymmetrizer.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BringsSurface/GluedKnotModels.lean": {
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/BringsSurface/GluedSphereKnotsTransfer.lean": {
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/BringsSurface/HermitianSquarePositivity.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/BringsSurface/JointGaloisBraidDischarged.lean": {
+      "gratuitous_post_tau_fibre": 36
+    },
+    "QOU/BringsSurface/KirillovOstrikADE.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/BringsSurface/LocalSlotProjectors.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BringsSurface/MetallicHierarchy.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BringsSurface/MetallicLPIdentities.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/BringsSurface/OhtsukiKappaFormal.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BringsSurface/PatchLocality.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BringsSurface/PlanckStepAtomicity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/BringsSurface/QuaternionConjugationOrientation.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/BringsSurface/ReebSpectrum.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/BringsSurface/RewritingDictionary.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/BringsSurface/RieraRodriguezHomologyAction.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/BringsSurface/SeminormalHermitian.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/BringsSurface/SubstrateClockUniqueness.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/BringsSurface/SurrealRateCalculus.lean": {
+      "field_on_ring_algebra": 6,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/BringsSurface/SurrealSqueeze.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BringsSurface/TorusEvaluationBlockRank.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/BringsSurface/TraceCochainObstructions.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/BringsSurface/TraceRelaxation.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/BringsSurface/WignerAxiom.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/BringsSurface/qou_obstruction_reduction.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Confinement/AtomicAndHadronicLpStabilityCommRing.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Confinement/AtomicityFormInvariance.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Confinement/AtomicityFromSelfDuality.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/Confinement/AtomicityGroupRank.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/Confinement/AtomicityLieChain.lean": {
+      "field_on_ring_algebra": 6
+    },
+    "QOU/Confinement/AtomicityLieRank.lean": {
+      "field_on_ring_algebra": 10
+    },
+    "QOU/Confinement/AtomicitySelfDualToSymplectic.lean": {
+      "gratuitous_post_tau_fibre": 29
+    },
+    "QOU/Confinement/BalancedIndexCharacter.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Confinement/BetaEntangledSectorTrace.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Confinement/BorromeanUnique.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/CentralElement.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Confinement/ChannelSeparation.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/ChargedCurrentW.lean": {
+      "gratuitous_post_tau_fibre": 61
+    },
+    "QOU/Confinement/ChiralityPairBit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/ChiralityParityOfCrossing.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/CollisionSDPStructure.lean": {
+      "gratuitous_post_tau_fibre": 63
+    },
+    "QOU/Confinement/ConePointChiralityBit.lean": {
+      "field_on_ring_algebra": 4
+    },
+    "QOU/Confinement/ConfinementSDP.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Confinement/ConventionDLineWeights.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Confinement/DecayGammaGammaFourStrand.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 36
+    },
+    "QOU/Confinement/DeltaSIsWeakVertexSum.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Confinement/ElectronHalfTwistDressing.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/Confinement/FlavourDoubletFourStrands.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 68
+    },
+    "QOU/Confinement/FlavourDoubletOnLeftLine.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Confinement/FlavourRoundTrip.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/Confinement/GammaGammaFourStrandFlavour.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 34
+    },
+    "QOU/Confinement/GammaGammaFourStrandMixedSign.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Confinement/GammaGammaFourStrandMixedTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 68
+    },
+    "QOU/Confinement/GammaGammaFourStrandPureBound.lean": {
+      "gratuitous_post_tau_fibre": 240
+    },
+    "QOU/Confinement/GramIndefinite.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/Confinement/GramMatrixH3Symbolic.lean": {
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/Confinement/GramQuotientDetD.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Confinement/HelicityCommonSource.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/Confinement/HyperchargeGradingNoGo.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Confinement/IsospinRaisingRoundTrip.lean": {
+      "gratuitous_post_tau_fibre": 70
+    },
+    "QOU/Confinement/KIndependenceNearOne.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/LeftLineDefinition.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Confinement/LeptonStrandPremise.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 41
+    },
+    "QOU/Confinement/MatrixTestCertificate.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/Confinement/NuclearOperatorRegimes.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Confinement/NuclearRegimeShellRule.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/NucleonPhotonColourWeights.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/Confinement/NucleonStateWeightedSelection.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 80
+    },
+    "QOU/Confinement/OneSidedWeakVertex.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/OverStrandWeight.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 30
+    },
+    "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 62
+    },
+    "QOU/Confinement/PhotonPairNormalForm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 52
+    },
+    "QOU/Confinement/PhotonPairPolygon.lean": {
+      "gratuitous_post_tau_fibre": 42
+    },
+    "QOU/Confinement/PhotonVertexCubic.lean": {
+      "gratuitous_post_tau_fibre": 32
+    },
+    "QOU/Confinement/PimsnerPopaGap.lean": {
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/Confinement/QBetaChiralityReduction.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Confinement/QBetaChiralitySymmetricPoint.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/QBetaIsospinHalfBlind.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/QBetaLabelBDecayChannel.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 51
+    },
+    "QOU/Confinement/QBetaNineStrandBlindExpectation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/Confinement/QBetaSharedTraceRule.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Confinement/RightHandedSingletChannel.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/Confinement/RightLineTraceObstruction.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 35
+    },
+    "QOU/Confinement/T35WeakVertexTrace.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Confinement/TLIsXXZChain.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Confinement/TPlusChargedCurrentElement.lean": {
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/Confinement/ThreeStrandLadderCharacter.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Confinement/TrefoilCanonicalMassUnit.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/WeakChiralityRootLabel.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Confinement/WeakScaleFactorisation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Confinement/WeakVertexInverseLetter.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/WeakVertexLeftProjector.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/WeakVertexMidpoint.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Confinement/WedderburnMassFormula.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/YukawaStrandOrder.lean": {
+      "gratuitous_post_tau_fibre": 44
+    },
+    "QOU/Confinement/YukawaTypeStrength.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/Confinement/YukawaVacuumPairing.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 33
+    },
+    "QOU/Confinement/atomic_lp_stability.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Confinement/atomic_nf_witness.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/deuterium_derived_binding.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Confinement/four_term_pair_nucleon.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Confinement/neutron_qvalue_symbolic.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Confinement/nucleon_ordering_factorization.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Confinement/qbeta_counit_vs_trace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Confinement/silver_ratio_beta_decay_null.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Confinement/transfer_matrix_identities.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/Confinement/tritium_qvalue_symbolic.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/AffineCausalityCone.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Core/AlgebraErrorFiltration.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Core/AlphaEmT35Linchpin.lean": {
+      "gratuitous_post_tau_fibre": 42
+    },
+    "QOU/Core/AlternatingDomCoprodComp.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/Core/AlternatingFormPullback.lean": {
+      "gratuitous_post_tau_fibre": 48
+    },
+    "QOU/Core/AlternationSymmetricVanish.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Core/ArchimedeanStep.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/ArgAtlas.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/ArnoldFormLinear.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/Core/BinomialProductDiv.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/BlochRigidityAlgebra.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/Core/BlockWeakCounit.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Core/BondLengthSumTail.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/Core/BoostCovarianceRigidity.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/BracketCut.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/BraidCounit.lean": {
+      "gratuitous_post_tau_fibre": 142
+    },
+    "QOU/Core/BraidLeibniz.lean": {
+      "gratuitous_post_tau_fibre": 62
+    },
+    "QOU/Core/BraidingQuadraticOfFinrankTwo.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Core/BridgeAStokesAlgebraic.lean": {
+      "gratuitous_post_tau_fibre": 38
+    },
+    "QOU/Core/BridgeAStokesNBody.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/Core/BridgeCarrierConstructiveDischarges.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/BringMaassTypes.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/C1ConnectionAlgebraicIdentities.lean": {
+      "gratuitous_post_tau_fibre": 53
+    },
+    "QOU/Core/CatalanConstantTermPeriodResidues.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/CategoricalCoordinateForced.lean": {
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/Core/CategoricalHamiltonianLegendre.lean": {
+      "field_on_ring_algebra": 9,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Core/CategoricalHiggsIdempotent.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/CategoricalLagrangianTwoTermBridge.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/Core/CausalGlideAndSpiroidOpening.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/Core/ChargeCartanCommutant.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/Core/ChargeStepRootGauge.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/ClassicalLimitObstruction.lean": {
+      "overbundled_qou_axiom": 1
+    },
+    "QOU/Core/ClusterCumulant.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/ConcaveHermiteHadamardStagedCut.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/CoordinationBulkCriterion.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Core/CoordinationSurfaceDeficit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/CrossNucleonPairWedderburnZRemoval.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Core/CutApply.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/CutLimit.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/DSSTailMatching.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/DenominatorFreeCommRingFormulations.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/DiprotonSecondOrder.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/DiracHorizontalVerticalWeights.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/ECatBlockDecomposition.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Core/ElectricalFoldingRebound.lean": {
+      "field_on_ring_algebra": 23,
+      "gratuitous_post_tau_fibre": 156
+    },
+    "QOU/Core/ErrorFiltration.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/ExpAtlas.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/ExpCutAdd.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/ExpLogCut.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/ExpStep.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Core/FeffermanFibreSourceObstruction.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Core/FeffermanLorentzianHorizonEntropy.lean": {
+      "field_on_ring_algebra": 17,
+      "gratuitous_post_tau_fibre": 67
+    },
+    "QOU/Core/Fig8Shadow.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/FiveTwoFormalGaussian.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Core/FiveTwoShapeDilogJet.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/FlavourCentralPhase.lean": {
+      "overbundled_qou_axiom": 1
+    },
+    "QOU/Core/FlavouredQuantumObservableUniverse.lean": {
+      "overbundled_qou_axiom": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/FormalPeriods.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Core/FunctorialQOUModelsAndNaturality.lean": {
+      "field_on_ring_algebra": 8
+    },
+    "QOU/Core/GammaGammaIsospinChannel.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/GammaGammaVertexEigenvalues.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/Core/GammaMonomialAlgebra.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/GammaStep.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/GellMannFormalRoot.lean": {
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/Core/GeometricDepletion.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/GroebnerErrorNear.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/HasseDavenportProduct.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/HeckeBlockBondCubicY2111.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 187
+    },
+    "QOU/Core/HeckeBlockBondCubicY221.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 255
+    },
+    "QOU/Core/HeckeBlockBondCubicY311.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 403
+    },
+    "QOU/Core/HeckeBlockHoefsmitOrth42.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 843
+    },
+    "QOU/Core/HeckeBlockPairTraces.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/Core/HeckeBlockTLHecke32.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 470
+    },
+    "QOU/Core/HeckeBlockTLHecke33.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 576
+    },
+    "QOU/Core/HeckeBlockTLHecke41.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 330
+    },
+    "QOU/Core/HeckeBlockTLHecke51.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 584
+    },
+    "QOU/Core/HeckeDiracCovarianceObstructions.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 34
+    },
+    "QOU/Core/HeckeGoldmanIwahori.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Core/HiggsVacuumResidual.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Core/HuygensTautochroneAndAbelCatalanBridge.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/InterfaceVertexArity.lean": {
+      "gratuitous_post_tau_fibre": 25
+    },
+    "QOU/Core/JetOrderIndependenceAlgebra.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Core/JetTowerTrace.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Core/JonesIndexConventionD.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/KashaevHermitianCertificate.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/KashaevReflection.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Core/KinematicInertiaDispersion.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/KohnoAssembly.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/Core/KohnoAssemblyGL.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/Core/KohnoIntertwiner.lean": {
+      "gratuitous_post_tau_fibre": 44
+    },
+    "QOU/Core/KohnoTwoPoint.lean": {
+      "gratuitous_post_tau_fibre": 48
+    },
+    "QOU/Core/LagrangeSpectralWeight.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Core/LatticeBasisChange.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Core/LawvereCut.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/LieDerivative.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/Core/LieDerivativeComplex.lean": {
+      "gratuitous_post_tau_fibre": 44
+    },
+    "QOU/Core/LieDerivativeFunctionLinear.lean": {
+      "gratuitous_post_tau_fibre": 29
+    },
+    "QOU/Core/LogCutAdd.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/LogSinCut.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/MarkovBondLinear.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/MarkovBondRule.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/MarkovTrace.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Core/MarkovUnusedGenerator.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/MassInRing.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Core/MathConstants.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/MatrixPolynomialConj.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/Core/MobiusDivisionRing.lean": {
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/Core/MultiplicativeCounitCollapse.lean": {
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/Core/NSymSlotDerivation.lean": {
+      "gratuitous_post_tau_fibre": 40
+    },
+    "QOU/Core/NSymTraceAlgebra.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/ObserverCoendColimit.lean": {
+      "gratuitous_post_tau_fibre": 348
+    },
+    "QOU/Core/OctahedralShapeDilogJet.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/OctonionColourActionBaseModule.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/OctonionComplexStructure.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Core/OctonionSU3BracketClosure.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Core/PL/LinkPositions.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Core/PL/PolygonIndex.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/PLPolygonParam.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/QBesselAndQJacobiPerturbationJets.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/QBetaEnergyDictionary.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Core/QCltQBesselAndLittleQJacobiBridge.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/QExteriorCR.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Core/QGammaStep.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/QStepIdentities.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/QWalkDoobTransform.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/Core/QuantaleCut.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/QuantumLanglandsDual.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/Core/QuaternionPoincareExtension.lean": {
+      "gratuitous_post_tau_fibre": 42
+    },
+    "QOU/Core/RadfordAntipode.lean": {
+      "gratuitous_post_tau_fibre": 43
+    },
+    "QOU/Core/ReebHamiltonianChartBridge.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/ReebLengthTimeAndLightConeEntropy.lean": {
+      "field_on_ring_algebra": 8,
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/Core/ReebWorldlineSignature.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 31
+    },
+    "QOU/Core/ReesFiltration.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/RibbonPantBernKosowerGluonVertex.lean": {
+      "gratuitous_post_tau_fibre": 59
+    },
+    "QOU/Core/RileyIdealTriangulations.lean": {
+      "gratuitous_post_tau_fibre": 242
+    },
+    "QOU/Core/RileyKnotGroups.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Core/RileyParabolicRepresentation.lean": {
+      "gratuitous_post_tau_fibre": 30
+    },
+    "QOU/Core/RileyPoincareWords.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Core/RingMassLinkingThreeStrand.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Core/SDPStrongDuality.lean": {
+      "gratuitous_post_tau_fibre": 218
+    },
+    "QOU/Core/SU2EmergenceRankForced.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Core/Sl2Cross.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/SlotCoeffBounds.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/SpectatorEnergyMap.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Core/SpectralLIGeneric.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/SternBrocotCut.lean": {
+      "gratuitous_post_tau_fibre": 54
+    },
+    "QOU/Core/StrongCPWritheCancellationAndStringTension.lean": {
+      "gratuitous_post_tau_fibre": 149
+    },
+    "QOU/Core/Suq2NetworkElectrodynamics.lean": {
+      "field_on_ring_algebra": 6,
+      "gratuitous_post_tau_fibre": 65
+    },
+    "QOU/Core/TarskiSign.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/TarskiSignBernstein.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Core/TarskiSignKashaev.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Core/TarskiSignUnbounded.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/TowerDerivations.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Core/TrigStep.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/UniversalRMatrixPentagonBridge.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Core/UqSl2HochschildComplex.lean": {
+      "gratuitous_post_tau_fibre": 57
+    },
+    "QOU/Core/WeakSpectralCompleteness.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Core/WedderburnBlockDecomposition.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/WeightTwoMotivicLayer.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Core/WenzlBridgeConcrete.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Core/WhiteheadDeformationCurve.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/Core/YekutieliZhangReesDualizing.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/Core/exists_axiom_2_observability.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Core/fai_projector_coadjoint_orbit.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 88
+    },
+    "QOU/Core/observation_energy.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/DiscussionReview/FormalGroupTraceAdditive.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/EightfoldWay/AlternatingChannelRowCap.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/EightfoldWay/AnsatzContentDichotomy.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/EightfoldWay/ChiralitySignIsHyperchargeSign.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/EightfoldWay/ColourSingletSelectionRule.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/EightfoldWay/DualityIntertwinerIsHermitianForm.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/EightfoldWay/FlavorMassSplittingBound.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/EightfoldWay/FlavourFundamentalMultiplets.lean": {
+      "gratuitous_post_tau_fibre": 36
+    },
+    "QOU/EightfoldWay/FureyIdealTowerTest.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/EightfoldWay/GellMannOkuboSecondOrder.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/EightfoldWay/HyperchargeUniqueness.lean": {
+      "gratuitous_post_tau_fibre": 141
+    },
+    "QOU/EightfoldWay/IndecomposableQuotientPrune.lean": {
+      "gratuitous_post_tau_fibre": 25
+    },
+    "QOU/EightfoldWay/MesonJonesTraceUnitRatio.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/EightfoldWay/MesonLabelEmbeddings.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/EightfoldWay/MesonOctetTracelessSplit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 27
+    },
+    "QOU/EightfoldWay/MesonRatioSelectionStatus.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/EightfoldWay/MesonThreeByFourCharacterization.lean": {
+      "field_on_ring_algebra": 8,
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/EightfoldWay/MesonTwelveDimChannels.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/EightfoldWay/NeutralLeptonFixesCharges.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/EightfoldWay/ObstructionH2.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/EightfoldWay/PionTypedCrossingReduction.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/EightfoldWay/PivotSplitOrder.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/EightfoldWay/PtolemyTwist.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/EightfoldWay/WeylInvarianceQDeformation.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Electromagnetism/DiscreteAmpere.lean": {
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/Electromagnetism/WeightedAmpere.lean": {
+      "gratuitous_post_tau_fibre": 31
+    },
+    "QOU/FieldWithOneElement/ProjectiveCount.lean": {
+      "field_on_ring_algebra": 3
+    },
+    "QOU/FluidDynamics/AetherTLCellMarkovTower.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/FluidDynamics/BringTessellationNonAbelianStokes.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/FluidDynamics/CrowInstabilityDispersion.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/FluidDynamics/DECNavierStokes.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/FluidDynamics/DECYekutieliStokes.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/FluidDynamics/HeckeMultispeciesLift.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/FluidDynamics/HeckeStochasticTick.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/FluidDynamics/KMOThreeDRGauge.lean": {
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/FluidDynamics/KhesinHelicityAlgebraic.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/FluidDynamics/LambCalculus.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/FluidDynamics/QArithmetic.lean": {
+      "field_on_ring_algebra": 12,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/FluidDynamics/ReebPressureBraided.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/FluidDynamics/RelationalQuantumPressureGradient.lean": {
+      "gratuitous_post_tau_fibre": 51
+    },
+    "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/FluidDynamics/low_mode_block_global.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/FluidDynamics/pair_phase1_riccati.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/FluidDynamics/pair_viscous_core_race.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/FluidDynamics/physical_layer_leray.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/FluidDynamics/q_ns_block_ladder_negative.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/FluidDynamics/q_ns_block_pairing_nondegenerate.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/FluidDynamics/q_ns_block_self_adjoint.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 33
+    },
+    "QOU/FluidDynamics/q_ns_block_viscous_dissipation.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/FluidDynamics/q_ns_cartan_transport_budget.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/FluidDynamics/q_ns_chain_cut_flux.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/FluidDynamics/q_ns_component_haar_biorth.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/FluidDynamics/q_ns_component_lap.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 25
+    },
+    "QOU/FluidDynamics/q_ns_component_lap_quadrants.lean": {
+      "field_on_ring_algebra": 4
+    },
+    "QOU/FluidDynamics/q_ns_eigenvalue_cut.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/FluidDynamics/q_ns_gamma_sign_law.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/FluidDynamics/q_ns_haar_budget_full.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/FluidDynamics/q_ns_lagrange_square.lean": {
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/FluidDynamics/q_ns_peter_weyl_haar_complete.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/FluidDynamics/q_ns_qlegendre_band_edge.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/FluidDynamics/q_ns_qlegendre_classical_limit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/FluidDynamics/q_ns_qlegendre_dissipation_window.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/FluidDynamics/q_ns_qlegendre_link_flux.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/FluidDynamics/q_ns_qlegendre_norm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/FluidDynamics/q_ns_qlegendre_recurrence.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/FluidDynamics/q_ns_qlegendre_scales.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/FluidDynamics/q_ns_qlegendre_surreal_band.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/FluidDynamics/q_ns_spin_chain.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/FluidDynamics/q_ns_triad_core.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/FluidDynamics/q_ns_triad_derivation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/FluidDynamics/q_ns_triad_eigen_signs.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/FluidDynamics/q_ns_triad_noncomm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 27
+    },
+    "QOU/FluidDynamics/q_ns_triad_raising_coupling.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/FluidDynamics/q_ns_triple_product_positivity.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/FluidDynamics/q_ns_twisted_transport.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/FluidDynamics/surreal_enstrophy_finite_modes.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/GaussManin/HeckeBurauCusp.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Gravity/EinsteinBianchiHalf.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Gravity/PalatiniFrameVariation.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Gravity/PalatiniTraceReversal.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/GrobnerShirshov/FlagPanelQuadratic.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/GrobnerShirshov/Flatness.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/GrobnerShirshov/HeckeGS.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/GrobnerShirshov/LiePBW.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/GrobnerShirshov/QSerreCriticalPairs.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/GrobnerShirshov/QSerreGS.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/GrobnerShirshov/QSerrePBW.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/GrobnerShirshov/QSerreStandard.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/GrobnerShirshov/UqSu2PBWCorollary.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Information/AdjointTraceSpinOne.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/InformationTheory/AdiabaticBoundaryObservationalUncertainty.lean": {
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/InformationTheory/AntisymmetricInvolutionForcesZero.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/InformationTheory/DimqRegularisationIdentities.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/InformationTheory/EnergyLengthMap.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/InformationTheory/HeckeLogDecomposition.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/InformationTheory/HochschildH1.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/InformationTheory/OuterDerivationResidue.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/InformationTheory/QGLPolyJetAndBringGaugeBridges.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/InformationTheory/ToffoliAllOrderingsConeAndRadical.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/InformationTheory/UnifiedClockScaleLayers.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/InformationTheory/WeylCentre.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/InformationTheory/WordEvalCost.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/Lichnerowicz/DolbeaultDiracSquare.lean": {
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/LiftingDescent/ArchimedeanMassIdentity.lean": {
+      "overbundled_qou_axiom": 1
+    },
+    "QOU/LiftingDescent/BraneTower.lean": {
+      "overbundled_qou_axiom": 1
+    },
+    "QOU/LiftingDescent/Cartier.lean": {
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 401
+    },
+    "QOU/LiftingDescent/DescentByNaturality.lean": {
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/LiftingDescent/DirectLimitAlgebra.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/LiftingDescent/Distributions.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/LiftingDescent/FormalGroupLaw.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/LiftingDescent/JetProlongation.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/LiftingDescent/KahlerComulRestriction.lean": {
+      "gratuitous_post_tau_fibre": 43
+    },
+    "QOU/LiftingDescent/MassGap.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/LiftingDescent/NoncommJet.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/LiftingDescent/PBWAssembly.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/LiftingDescent/PBWFilteredData.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/LiftingDescent/PBWFormalGroup.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/LiftingDescent/Torsion/JetProlongation.lean": {
+      "overbundled_qou_axiom": 1
+    },
+    "QOU/LiftingDescent/antiparticle_crossing_reversal.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/LiftingDescent/brane_boundary_structure.lean": {
+      "gratuitous_post_tau_fibre": 49
+    },
+    "QOU/MassTheory/AdditiveConnectionMixedResidueZero.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 57
+    },
+    "QOU/MassTheory/AltCharShiftMultiset.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/ArchimedeanMassFormula.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/ArchimedeanUniverse.lean": {
+      "overbundled_qou_axiom": 1
+    },
+    "QOU/MassTheory/AveragedLetterSpectrum.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/AveragedLetterSpectrumOrdered.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/AwZeroLocalization.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/AxialCoupling.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/B3ExtensiveCellSumCarrier.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/B3SignOneRoot.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/Backing/AlphaClusterActivationGate.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/Backing/BorromeanH4CategoricalDerivation.lean": {
+      "gratuitous_post_tau_fibre": 29
+    },
+    "QOU/MassTheory/Backing/ChiLambdaW0SignWeighting.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/Backing/DeuteronFusionFrame.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/Backing/ExplicitAlphaKH3.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/Backing/FiniteConnesForcesTrivialKernel.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/Backing/FrobeniusGramMatrix.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/MassTheory/Backing/Gen3MesonPhiHeckeSeifert.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/MassTheory/Backing/GramDegeneracyBlocksConnes.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/Backing/GroundStateOrdering.lean": {
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/MassTheory/Backing/H3MarkovWenzlWeights.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/MassTheory/Backing/HeckeMarkovTransition.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/Backing/HoefsmitSeminormalForm.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/Backing/KnotFactorSpectralDerivation.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/Backing/KoideFibreGenerationWeight.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/Backing/MassElementNF.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/Backing/MesonKaonPionHeckeSeifert.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/MassTheory/Backing/ReebPnMagnitudeCriticality.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/Backing/Sl2ProlongationRecurrence.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/MassTheory/Backing/SpinInvolutionLPDualInvariance.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/Backing/StateIntegralResidueBlocks.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/Backing/TBetaMarkovFrobeniusCollapse.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/Backing/VhatPairCommutationTrace.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/Backing/WedderburnAsNoncommFourier.lean": {
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/MassTheory/Backing/Wigner2Coefficient.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/BalancedCarrierJacobi.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/BalancedMomentConfluence.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/BarParitySplitGap.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/MassTheory/BaseilhacBenedettiSurgery.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/BindingRecurrenceSpectral.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/BindingScalarKernelParityExclusion.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/BindingTauAnchorClosure.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/BlochRigidity/Algebra.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/MassTheory/BlochRigidity/ComplexAlgebra.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/BondChannelTzParity.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/BondCubicTL.lean": {
+      "gratuitous_post_tau_fibre": 48
+    },
+    "QOU/MassTheory/BondCubicTL6.lean": {
+      "gratuitous_post_tau_fibre": 96
+    },
+    "QOU/MassTheory/BondCubicY2111Poly.lean": {
+      "gratuitous_post_tau_fibre": 39
+    },
+    "QOU/MassTheory/BondCubicY221Poly.lean": {
+      "gratuitous_post_tau_fibre": 39
+    },
+    "QOU/MassTheory/BondCubicY311Poly.lean": {
+      "gratuitous_post_tau_fibre": 75
+    },
+    "QOU/MassTheory/BondFactorClassicalFloor.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/BondRecurrence.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/BorelProperTimeMoment.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/BorromeanA4TightSlice.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/BorromeanNormalForm.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/MassTheory/BorromeanSL2ZFibre.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 45
+    },
+    "QOU/MassTheory/BorromeanThreeBodyCluster.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/BorromeanWordForcing.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 35
+    },
+    "QOU/MassTheory/BraidThreeSL2ZKernel.lean": {
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/MassTheory/BraidedStrands.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/BranchLocusStabiliser.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/BranchLocusStabiliserFull.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/BridgeADeligneGauge.lean": {
+      "gratuitous_post_tau_fibre": 104
+    },
+    "QOU/MassTheory/BridgeADeligneTrivialCover.lean": {
+      "gratuitous_post_tau_fibre": 65
+    },
+    "QOU/MassTheory/BringS4LegendreFamily.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/BringSchwingerNormalizationDerivation.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/MassTheory/BrunnianWordN3TwoRow.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/MassTheory/C1FormalSolutionGrowth.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/C1KernelAsShiftSum.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/C1KernelDictionaryParity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/C1KernelLevelReading.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/CableWidthBraneTowerLift.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/CanonicalTitsIso.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/MassTheory/CentreAveragingRing.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/MassTheory/ChainTraceFactor.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/ClassicalTraceFloorParity.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/MassTheory/ColorCubicIrreducible.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/ColorSpectralCubicGeometry.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/ColourCubicProjectiveIso.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/ColouredJonesResidue.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/MassTheory/CompositionFeasibilityProgram.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/ConfinementCentreProjection.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/MassTheory/CoordinationSaturation.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/CounitFrobeniusForm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/CountChannelCarrierLocus.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/CouplerChartCancellation.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/MassTheory/CyclotomicBoundaryKeystone.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/CyclotomicJets.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/DeckRealityEquivariance.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/DeltaLambdaMirrorTransport.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/DeltaLambdaRStarOrderBounds.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/DeltaNPMatrixIdentity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 34
+    },
+    "QOU/MassTheory/DeuteronBindingDressing.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/DeuteronConwaySkeinJet.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/MassTheory/DeuteronTwoBodyKernel.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/DiagonalInsertionExpansionCommRing.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/MassTheory/DilationBranchLocusRigidity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/DoorVParityNoIdentity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/EHartreeTraceRatio.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/ElectronNotTwoPhoton.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 27
+    },
+    "QOU/MassTheory/ElectronTwoPhotonTL.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/EmFermionLoopFourTopology.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/MassTheory/EmSpectralCompleteness.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/MassTheory/EmVertexPairScalarChain.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/FibreMonodromyOrderTwo.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/FigureEightGluingFromMonodromy.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/FiveTwoOffset/Bounds.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/FiveTwoOffset/Defs.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/FiveTwoOffset/Perturb.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/FiveTwoOffset/Signs.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/FlipSymmetryAtOne.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/MassTheory/FlipSymmetryAtOneBridge.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/MassTheory/FormCTwoLoopChannelShare.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/FourOneAPolynomialFromGluing.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/FramingSpinOrbitDiracScale.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/GGMAlternationOnset.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/GammaGammaBondTraceOrder.lean": {
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/MassTheory/GammaGammaFrobeniusSelection.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/MassTheory/GammaGammaIsospinChannel.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/GammaGammaNucleonThreshold.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/GammaGammaSelectionTen.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/GammaGammaSelectorH3.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 44
+    },
+    "QOU/MassTheory/GammaGammaStageLadderAlg.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/GammaGammaTraceFloor.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/GammaGammaVertexEigenvalues.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/MassTheory/GammaGammaVertexOrder.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 39
+    },
+    "QOU/MassTheory/GammaGammaWordSelection.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/GaugeGroupThreeScale.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/MassTheory/GermConnectionGaugeCovariance.lean": {
+      "gratuitous_post_tau_fibre": 27
+    },
+    "QOU/MassTheory/GermRootVectorGaugeFixing.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 35
+    },
+    "QOU/MassTheory/GradedBindingFunctionalPairTerm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/GramChiralAntiShare.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/MassTheory/GroundStateOrderingRefutation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/GrowingWidthCutShapeExclusion.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/H4GPMTCumulantRatio.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/H4GPMTModifiedDimensionCumulants.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/MassTheory/HeckeH3.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/HeckePairTraces.lean": {
+      "gratuitous_post_tau_fibre": 44
+    },
+    "QOU/MassTheory/HeckeRep.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/MassTheory/HeckeSectorRep.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/MassTheory/HeckeTransport.lean": {
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/MassTheory/HeliumFourBodyCluster.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/HoefsmitOrth42.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/MassTheory/HolonomyConnectionSplit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/MassTheory/IdempotentTraceRigidity.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/MassTheory/InfinitesimalPureBraid.lean": {
+      "field_on_ring_algebra": 5
+    },
+    "QOU/MassTheory/InvariantFormTransport.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/InvariantsBeyondMassTrace.lean": {
+      "field_on_ring_algebra": 9,
+      "gratuitous_post_tau_fibre": 77
+    },
+    "QOU/MassTheory/IrreducibleCubicNoQuadraticRoot.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/IsospinBondCompositionOrientation.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/IsospinMirrorInvariance.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/KZHolonomy/HAdicHolonomyCutBridge.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/KeystoneBridgeC1Binding.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/KohnoComparison.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/MassTheory/LPActiveSetDimension.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/LagrangianKZIdentification.lean": {
+      "field_on_ring_algebra": 7
+    },
+    "QOU/MassTheory/LagrangianKZInputs.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/LeptonBundleNahm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/MassTheory/LeptonBundleNahmTauR6L.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/LeptonBundleNahmTauSelector.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/Lever1TauClosedForm.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/LiftFromReality.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/MassTheory/MTower/CableCut.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/MTower/CableSymmetriserWeight.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/MTower/CableTrap.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/MTower/CableTrapHecke.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/MTower/CentreTraceChart.lean": {
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/MassTheory/MTower/ConductanceComplexity.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/MassTheory/MTower/ContactSpectralFunctional.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/MTower/CumulantH3.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/MTower/Cushion.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/MTower/CushionDrives.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/MTower/FaceTerms.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/MassTheory/MTower/GluedModes.lean": {
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/MassTheory/MTower/HalfRatioState.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/MTower/KenyonChainKron.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/MassTheory/MTower/KenyonLambdaDividedPower.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/MassTheory/MTower/Links12.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/MTower/LogDetSubmodular.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/MTower/MassiveKenyonChain.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/MTower/RibbonBond.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/MTower/SlotTransport.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/MTower/SpectralLoopCurrentBridge.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/MTower/SuqStatesUpstream.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/MTower/TriangularStrip.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/MagnusOmega2LocalDecomposition.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/MassTheory/MagnusPairingSignStructure.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/MassTheory/MagnusSumAbsEigBound.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/MassGapGm.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/MassLeftMulEndomorphism.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/MayerThreeBodySign.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/MilnorExactCoefficient.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/MilnorOrderLawGeneral.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/MilnorParitySignLaw.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/MilnorSignRepObstructionTripleChannel.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/MassTheory/MirrorAsymmetrySign.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/MixedSpectrumCharacterNotLetterMultiplicative.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/MobiusEnergy.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/NaStokesKeystone.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/NahmBlochBridge.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/MassTheory/NeumannZagierBloch.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/MassTheory/NeutronCartanConstant.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/NeutronFourStrand.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 33
+    },
+    "QOU/MassTheory/NeutronOwnIdentity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/NormalisedLagrangian.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/MassTheory/NucleonDiracVanishesAtOne.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/MassTheory/NucleonSectorBurnsideCount.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/NucleonSplittingLegendreCoulomb.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 30
+    },
+    "QOU/MassTheory/NucleonWordTraceClosedForm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/MassTheory/OcneanuCoherentTower.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/MassTheory/OwnSectorFromWeightGrading.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/PairCharsTL6.lean": {
+      "gratuitous_post_tau_fibre": 596
+    },
+    "QOU/MassTheory/PairOddBound.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/PairOddFails.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/PairOddWindow.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/PairwiseChainLeadingOrder.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/PalindromicInvolutionLift.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/PhotonBarClosure.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/MassTheory/PhotonCartanSplit.lean": {
+      "gratuitous_post_tau_fibre": 108
+    },
+    "QOU/MassTheory/PhotonCrossingMonomials.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/PhotonIRZeroMode.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/PhotonPairIdleFactor.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/PhotonPairNoFactor.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/PhotonPairNoFactorSector.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/PhotonTraceLemmas.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/MassTheory/PhysicsProofGapsClosure.lean": {
+      "gratuitous_post_tau_fibre": 29
+    },
+    "QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/PnInterfaceBarStructure.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/PoincareCenteringOfQ3.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/MassTheory/ProtonNormaliserBarSchur.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/MassTheory/ProtonQ3OcneanuSlopes.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/ProtonQ3SchurElement.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/PsdDetOneTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/QDiffProlongationBaseOperator.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/QGaugeSpectralRigidity.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/QOneFlipSymmetry.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/MassTheory/QTetrahedronAlgebraBridge.lean": {
+      "gratuitous_post_tau_fibre": 57
+    },
+    "QOU/MassTheory/QWeberInterpolation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/QuantumSl2LaurentResidue.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 52
+    },
+    "QOU/MassTheory/QuantumSl2LinkDiagram.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/QuantumSl2LinkDiagramInvariant.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/MassTheory/QuantumSl2Trefoil.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/MassTheory/QuantumTraceTower.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/QuarkChargeReduction.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/RaLDeterminant.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/RaLSymplectic.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/RacahSchultenGordonBoundary.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/RacahSchultenGordonHalf.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 32
+    },
+    "QOU/MassTheory/RacahSchultenGordonProof.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/MassTheory/RadialVolRhoMirrorTest.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/ReebLinkingCWF.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/ReebPnMagnitude.lean": {
+      "gratuitous_post_tau_fibre": 37
+    },
+    "QOU/MassTheory/RossoJonesH4.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 132
+    },
+    "QOU/MassTheory/RossoJonesLinks.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/S5So3GeometricWLambda.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/SWCoreJacobi.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/SWJacksonMomentFactorization.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/SWPeriodSuperExponential.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/SaddleQShiftOffset.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/SelfConjugateStratumVanishes.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/SelfMutualPartition.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/SkewHoweProtonSchurNorm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/SlotLogTiedFugacity.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/StaticChargeTermNP.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/MassTheory/SubsetCumulantRecursion.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/TMCorrespondence.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/TauFunctorAssembly.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/MassTheory/TauFunctorReduction.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/MassTheory/TauFunctorTargetSpec.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/TauRhoHodgeNaturality.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/TauS5EquivarianceReduction.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 31
+    },
+    "QOU/MassTheory/TensorPictureGenerator.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/MassTheory/TetraplecticNahmQuadraticClassification.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 39
+    },
+    "QOU/MassTheory/TjonSimplexForm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/TorusInflection.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/TransferMatrix.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/MassTheory/TransferMatrixOperator.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/TriangulationBlochClass.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/MassTheory/TripleCollisionResidueConstant.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 58
+    },
+    "QOU/MassTheory/TropicalClassTransport.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/TwistKnotNahm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/TwoRowCapDerived.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/TwoTermMatterOwnSector.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/MassTheory/UICFunctionalSelection.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/UrsellPartitionFunctionB3.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/VertexLocalTauModel.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/MassTheory/WStdSuperExponential.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/WedderburnMassFormulaCoefficients.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/WeightedTwoTermBridge.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/YLambdaSignThreshold.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/YangMillsVacuumFlat.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/MassTheory/YoungIdempotent.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/YoungTL6.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 845
+    },
+    "QOU/MassTheory/ZHabiroCauchy.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/Zeta4ComplexVolumeModerator.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/beta_decay_transfer_matrix.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/MassTheory/brings_euler_characteristic.lean": {
+      "field_on_ring_algebra": 4
+    },
+    "QOU/MassTheory/cat_eigenspace_decomposition.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/MassTheory/cat_transient_localises_blowup.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/MassTheory/confinement_categorical.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/MassTheory/lepton_continuant_binet.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/MassTheory/lepton_continuant_positivity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/lepton_tower_bend_invariant.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/MassTheory/lepton_tower_log_convexity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/mi_sw_cartan_reduction.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/MassTheory/pair_skein_mass_formula.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/MassTheory/rj_canonical_inner_product.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/MassTheory/shell_structure_eigenvalues.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/MassTheory/tau_leptonic_universality.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
+      "field_on_ring_algebra": 8,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Nuclear/AfreeThetaConstraint.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean": {
+      "gratuitous_post_tau_fibre": 126
+    },
+    "QOU/Nuclear/AxialBlockEigenweight.lean": {
+      "gratuitous_post_tau_fibre": 55
+    },
+    "QOU/Nuclear/BarInvolutionDomainObstruction.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/BetaDecayConjectureAudit.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/BetaReadingNormalisationForced.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/BetaRoutesTwoTerm.lean": {
+      "gratuitous_post_tau_fibre": 43
+    },
+    "QOU/Nuclear/BirkhoffAmplitudeE.lean": {
+      "field_on_ring_algebra": 11,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Nuclear/BlockChargeSectorTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 61
+    },
+    "QOU/Nuclear/BlockSectorRestriction.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 59
+    },
+    "QOU/Nuclear/BondLetterPositiveBasisNoGo.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 41
+    },
+    "QOU/Nuclear/BondWordOptions.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/BorromeanFlavourPivotalUnification.lean": {
+      "gratuitous_post_tau_fibre": 69
+    },
+    "QOU/Nuclear/BringLatticeRanks.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/Nuclear/C1DeterminantRelation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/C1RamifiedLeadingBlocks.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
+      "gratuitous_post_tau_fibre": 25
+    },
+    "QOU/Nuclear/ChargeSectorWeights.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/Nuclear/ChargedCurrentChiralitySelection.lean": {
+      "field_on_ring_algebra": 5
+    },
+    "QOU/Nuclear/ChiralHolonomyChargeSymmetry.lean": {
+      "gratuitous_post_tau_fibre": 107
+    },
+    "QOU/Nuclear/CoefficientPurity.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Nuclear/ColourFactorDeligne.lean": {
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/Nuclear/ColourReconnectionStokesAssembly.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 35
+    },
+    "QOU/Nuclear/ContinuumECatIntraNucleonEM.lean": {
+      "field_on_ring_algebra": 30,
+      "gratuitous_post_tau_fibre": 47
+    },
+    "QOU/Nuclear/ConventionDAdmissibleRoots.lean": {
+      "field_on_ring_algebra": 6,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/CoulombCellVertexNorm.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Nuclear/CoulombMirrorCartanLinear.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/CoulombNeedsZRemoval.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/CoulombShellShapeFactor.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/CrossingWeightAffine.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Nuclear/DFrameRungOnePhase.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/DecayConjectures.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/Nuclear/DecayLadderConventionDPositivity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/DeformedShellQuadrupole.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/DeltaLambdaBindingAssembly.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/DeltaSTwoRowCharacterVanishes.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Nuclear/DilogTheory.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Nuclear/DiscriminantCurveInQ.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/E0WeightAllWords.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Nuclear/E0WeightCandidates.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/Nuclear/E0WeightOneSided.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Nuclear/ECatLPDualRadical.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/ECatProbeAssertions.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/ECatRadicalShadowPriceEvaluation.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Nuclear/EMInsertionNeutronMass.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/Nuclear/EdgeIsospinChannelSymmetry.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/Nuclear/ElectronChargeSectorTrace.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/ElectronHalfTwistBlock.lean": {
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/Nuclear/ExchangeSignFromTensor.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Nuclear/FccGamowTellerSelection.lean": {
+      "chiral_q_on_bar_even": 2
+    },
+    "QOU/Nuclear/Fig8CyclotomicBarInvariance.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Nuclear/FiveTwoCuspShapeBarParity.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/FiveTwoDeformedSaddle.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/FiveTwoDiscriminant.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/FiveTwoStokesIndex.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/FiveTwoStokesMatrixIdentities.lean": {
+      "gratuitous_post_tau_fibre": 32
+    },
+    "QOU/Nuclear/FiveTwoSumRuleIntegrand.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Nuclear/FlavourC1LabelledTrace.lean": {
+      "gratuitous_post_tau_fibre": 77
+    },
+    "QOU/Nuclear/FlavourDecayIsospinCommutator.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Nuclear/FlavourWeightSplit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/Nuclear/FlavourWeightSplitPivotalSkewHowe.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/FramingSpinOrbitShellAndYukawaMirrorCoulomb.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/Nuclear/GaSkeinIdentity.lean": {
+      "chiral_q_on_bar_even": 2
+    },
+    "QOU/Nuclear/GammaGammaSdpQBetaBase.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/Nuclear/GammaGammaSelectedDeltaVanishes.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/GibbsVertexState.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/Nuclear/GluonVertexPsdParity.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/GramSignature.lean": {
+      "field_on_ring_algebra": 6,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Nuclear/H3TwoOneBlock.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Nuclear/HadronChargeLineCoulomb.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/HolonomySpectrumSignObstruction.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/HydrogenCaptureFactor.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/HydrogenFlavourSplit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 127
+    },
+    "QOU/Nuclear/ImQCannotSupplyEllipticGenerator.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/IntegralityDoesNotEscapeRelativeInterior.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/InterfaceScalar.lean": {
+      "field_on_ring_algebra": 8,
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Nuclear/IotaOddSaddleOffsetAmphichiral.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/IsospinCasimirTwist.lean": {
+      "field_on_ring_algebra": 9,
+      "gratuitous_post_tau_fibre": 27
+    },
+    "QOU/Nuclear/IsospinCountLogShape.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Nuclear/IsospinGroundBlock.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/IsospinStabilizerG5.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/IsospinTwistWrithe.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/JimboEveryN.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/Nuclear/JucysMurphyFourRowWigner.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/K2TensorSquareGGMGauge.lean": {
+      "field_on_ring_algebra": 8
+    },
+    "QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/KirchhoffTellegenLightBinding.lean": {
+      "gratuitous_post_tau_fibre": 35
+    },
+    "QOU/Nuclear/LadderPhaseFromWeights.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/LadderPhaseMirrorCovariance.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/LayerSpacingCrossRatio.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/LeptonTwoTermStokesCovariance.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 72
+    },
+    "QOU/Nuclear/LevelMapValuation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/MBetaV21Spectrum.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 30
+    },
+    "QOU/Nuclear/MarkovLensBernoulliTwist.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/MeridianHolonomyAnchorCarrier.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/ModularDoubleReciprocity.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/NPCurrentLoopUnit.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/NPHookProjection.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/Nuclear/NPRibbonQuadraticExtension.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/Nuclear/NPSplittingSignOrientation.lean": {
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/Nuclear/NPU1UnitCovariance.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/Nuclear/NeutralExchangeSplit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/NeutronE0Conservation.lean": {
+      "gratuitous_post_tau_fibre": 24
+    },
+    "QOU/Nuclear/NeutronHeavierSign.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Nuclear/NeutronProtonIsospinTwoRowBridge.lean": {
+      "gratuitous_post_tau_fibre": 60
+    },
+    "QOU/Nuclear/NeutronStaticReading.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/Nuclear/NineStrandC9Principles.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/Nuclear/NineStrandConditionalDischarge.lean": {
+      "gratuitous_post_tau_fibre": 339
+    },
+    "QOU/Nuclear/NucleonChargeDressedWords.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 56
+    },
+    "QOU/Nuclear/NucleonDownStrandSelfEnergy.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/NucleonFlavourTypedLetters.lean": {
+      "gratuitous_post_tau_fibre": 40
+    },
+    "QOU/Nuclear/NucleonPositionSplit.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/NucleonSpectralVariety.lean": {
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/Nuclear/NucleonSplitFourStrand.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 236
+    },
+    "QOU/Nuclear/NucleonSplitFullTower.lean": {
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/Nuclear/NucleonSplitV3Diagonal.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 37
+    },
+    "QOU/Nuclear/NucleusFlavourTerm.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/Nuclear/OddDecayWeightParity.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/OhtsukiKappaSign.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/OneRadiusLawMoments.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/OneSidedLeptonFactor.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/OneSidedNonlinearMaps.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/OneSidedReading.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/OptionELevelAcceptanceTest.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/PairCreationExclusions.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/Nuclear/PairMonodromySymmetry.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 203
+    },
+    "QOU/Nuclear/PairReadoutTensorReduction.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 63
+    },
+    "QOU/Nuclear/PairingSeesCommutator.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Nuclear/ParityMapCandidates.lean": {
+      "field_on_ring_algebra": 4
+    },
+    "QOU/Nuclear/PauliLockSpinIsospinDiagnostic.lean": {
+      "field_on_ring_algebra": 15,
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/Nuclear/PhibSaddleA1Formal.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/PhotonVertexEigenphase.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 44
+    },
+    "QOU/Nuclear/PretzelLevelTwoOrthogonality.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Nuclear/ProjectorBridgeTraces.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/QBetaErrorBudget.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Nuclear/QBetaSixStrandHaarCatalanSynthesis.lean": {
+      "gratuitous_post_tau_fibre": 100
+    },
+    "QOU/Nuclear/QBetaZeta4ResidueRefutation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/QDimNormalisation.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/QValueNoCurrentInsertion.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 42
+    },
+    "QOU/Nuclear/SectorCutLaw.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Nuclear/SeparableInterfaceHypothesesHaveContent.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/SilverRatioCounitExclusion.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/SpectralDualityTransfer.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/Nuclear/SpectralDualityTransferThree.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Nuclear/SpinOrbitReadingsReduction.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Nuclear/StateIntegralRecursionLattice.lean": {
+      "gratuitous_post_tau_fibre": 46
+    },
+    "QOU/Nuclear/StokesAmplitudeE.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/StokesIndexCount52.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Nuclear/StokesSymmetryConstant.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/StrandPairCapHalfBudget.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/StrandWeightSplit.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Nuclear/SweedlerWeakDegreeCount.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Nuclear/TLTowerRadicalDescent.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Nuclear/TensorCouplingCannotUnbindSinglet.lean": {
+      "gratuitous_post_tau_fibre": 25
+    },
+    "QOU/Nuclear/TermCompleteness.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/Nuclear/TermCompletenessClebschGordan.lean": {
+      "gratuitous_post_tau_fibre": 219
+    },
+    "QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 53
+    },
+    "QOU/Nuclear/TetrahedronEdgeQWeylBridge.lean": {
+      "gratuitous_post_tau_fibre": 25
+    },
+    "QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean": {
+      "field_on_ring_algebra": 8,
+      "gratuitous_post_tau_fibre": 51
+    },
+    "QOU/Nuclear/ThomaeJacksonCoulombAndAlphaTunneling.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Nuclear/ToroidalHarmonicsBasis.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/TowerFactorStructure.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Nuclear/TowerFibreLaplacian.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Nuclear/TraceNondegeneracyInsufficient.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/TransferMatrixEdgeSignature.lean": {
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/Nuclear/TransferMatrixGroebnerAndValleyDemand.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Nuclear/TransferMatrixNoSurfaceTerm.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/TwelveQuarkWignerPauliBinding.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 39
+    },
+    "QOU/Nuclear/TwoRowNormalisation.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Nuclear/TypeBHiggsPoleSplit.lean": {
+      "gratuitous_post_tau_fibre": 68
+    },
+    "QOU/Nuclear/WeakCurrentInsertedTrace.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Nuclear/WeightShiftZeroTrace.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/Nuclear/WeightSpaceMarkov.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 51
+    },
+    "QOU/Nuclear/WeightSpaceNucleon.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 54
+    },
+    "QOU/Nuclear/WeightSpaceWordIsospin.lean": {
+      "gratuitous_post_tau_fibre": 25
+    },
+    "QOU/Nuclear/WeylBalancedReleaseParity.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Observations/AxisConvolutionOperator.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/AxisKashaevReading.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/BarParityRankOne.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/Basic.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/BirthdayGrading.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Observations/BlowupCalculus.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Observations/BraidNielsenThurston.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/Observations/CasimirZetaPrefactor.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Observations/ColouredLadderTwist.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/ConditionalRowConjectures.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Observations/ConfinementLayerMullikenStoichiometry.lean": {
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/Observations/Conjectures.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Observations/ConnectingBraidCatMap.lean": {
+      "gratuitous_post_tau_fibre": 30
+    },
+    "QOU/Observations/ConnectorObstructions.lean": {
+      "gratuitous_post_tau_fibre": 33
+    },
+    "QOU/Observations/ConnectorParityTraces.lean": {
+      "gratuitous_post_tau_fibre": 18
+    },
+    "QOU/Observations/ConnectorStokesJacobian.lean": {
+      "field_on_ring_algebra": 12,
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/Observations/ConnectorVol41Chain.lean": {
+      "gratuitous_post_tau_fibre": 40
+    },
+    "QOU/Observations/CrystalPhotonCollision.lean": {
+      "gratuitous_post_tau_fibre": 93
+    },
+    "QOU/Observations/DyadicBirthdayHyperreal.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/ElectronMassChartWeight.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Observations/ElectronRingMassReading.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/ElectronUnitSplit.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Observations/ElectronWeightAdditivity.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Observations/FigureEightCasimirWeight.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Observations/FiniteJetNormPoleOrder.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Observations/GonshorConvergence.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/H2RuledElectronBond.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/Observations/InhomogeneousLeptonLoopResolvent.lean": {
+      "field_on_ring_algebra": 8,
+      "gratuitous_post_tau_fibre": 31
+    },
+    "QOU/Observations/KnotConvolutionHabiro41.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/KnotConvolutionLog.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/KnotConvolutionOperator.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/Observations/LeptonChargeClassTrace.lean": {
+      "gratuitous_post_tau_fibre": 38
+    },
+    "QOU/Observations/LeptonColouredBurau.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/Observations/LeptonFareyWords.lean": {
+      "gratuitous_post_tau_fibre": 7
+    },
+    "QOU/Observations/LeptonLinkLadderReadings.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Observations/LeptonMassAtI.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/Observations/LeptonMassGrowthBound.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 48
+    },
+    "QOU/Observations/LeptonUniversalityLadder.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/Observations/LeptonWordsCatMap.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/Observations/MassReadingForced.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/Observations/MesonElectronMassCoincidence.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/Observations/MobiusLeadingCancellation.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Observations/QCltCut.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Observations/QCltMarkovCumulantBound.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Observations/QCltMarkovCumulantSlopeSharp.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/QCltMarkovCumulants.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Observations/QCltMarkovCumulantsAllOrders.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Observations/QCltMarkovCumulantsGeneral.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Observations/QCltMarkovFourthMoment.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/QCltMarkovGapFactor.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Observations/QCltMarkovJonesFaithful.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Observations/QCltMarkovSecondMoment.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/QCltMarkovShift.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/Observations/QCltMarkovTopWindow.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/QCltMarkovTopWindowCumulant.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/QCltMarkovTopWindowMoment.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/Observations/QCltTouchardRiordanMarkovTower.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/Observations/QPlancherelAsymptoticSkeleton.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Observations/RingMassLinkingNumber.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/Observations/RingMassLinkingThreeStrand.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/Observations/RydbergContentLadder.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 69
+    },
+    "QOU/Observations/SternBrocotLawvereCuts.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/Observations/SubstrateParameterLocality.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/Observations/benzene_threading_emergence.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/Observations/centered_hecke_variance_positive.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/PreTranscription/T2ChiralLoopRoot.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/QBeta/ClaspTrace.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/QGeometricLanglands/QOperHeckeCommRingAndSkyscraper.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/QLanglands/QDifferenceConnection.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/QuantumGroup/GreitherPareigisDegreeThree.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/QuantumGroup/PodlesSpinorModule.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/QuantumGroup/PodlesStrongGrading.lean": {
+      "gratuitous_post_tau_fibre": 21
+    },
+    "QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/StandardModel/AlphaEmBlochCatalanConditionalDischarge.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/AnnularLabelUniversalTrace.lean": {
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/StandardModel/AntiparticleCPImageMass.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/StandardModel/AntiparticleDualWeightTrace.lean": {
+      "gratuitous_post_tau_fibre": 92
+    },
+    "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
+      "field_on_ring_algebra": 8
+    },
+    "QOU/StandardModel/BringThreeGenerationsAndTauSatellite.lean": {
+      "field_on_ring_algebra": 7,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/StandardModel/CSGramKappaAlgebraic.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/StandardModel/CabibboFlavorBreakingAndExchangeMagneticMoment.lean": {
+      "chiral_q_on_bar_even": 2
+    },
+    "QOU/StandardModel/ChargeConjugationTrace.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/StandardModel/CliffordTraces.lean": {
+      "gratuitous_post_tau_fibre": 47
+    },
+    "QOU/StandardModel/ColourBridgeObstructions.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/StandardModel/ColourContentMesonProbe.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/StandardModel/ColourLeviA2.lean": {
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/StandardModel/ColourLeviGl3Action.lean": {
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/StandardModel/ColourObstruction.lean": {
+      "gratuitous_post_tau_fibre": 11
+    },
+    "QOU/StandardModel/ColourSingletFramingPhase.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 142
+    },
+    "QOU/StandardModel/ColourTripletCommutant.lean": {
+      "gratuitous_post_tau_fibre": 134
+    },
+    "QOU/StandardModel/CompositeT29ThresholdInstability.lean": {
+      "field_on_ring_algebra": 4,
+      "gratuitous_post_tau_fibre": 37
+    },
+    "QOU/StandardModel/ElectronTwoOneInvolution.lean": {
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/StandardModel/ElectronWordTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/StandardModel/ElectroweakBringSchwingerBridge.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/StandardModel/ElectroweakConditionalDischarge.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
+      "field_on_ring_algebra": 14,
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": {
+      "field_on_ring_algebra": 6,
+      "gratuitous_post_tau_fibre": 10
+    },
+    "QOU/StandardModel/ElectroweakVevGaps.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/StandardModel/FeynmanPathIntegrals.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/GaugeHeckeHookExteriorBurau.lean": {
+      "gratuitous_post_tau_fibre": 8
+    },
+    "QOU/StandardModel/HeckeH3Model.lean": {
+      "gratuitous_post_tau_fibre": 49
+    },
+    "QOU/StandardModel/HeckeH3StandardPolynomial.lean": {
+      "gratuitous_post_tau_fibre": 30
+    },
+    "QOU/StandardModel/HeckeTypeColourExclusion.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/HiggsChiralConnection.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/StandardModel/HiggsCupCapChannel.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/StandardModel/HiggsS5EquivarianceTest.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/StandardModel/HiggsSplitLinkBond.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/StandardModel/HopfFramingAndHirzebruchDefect.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/StandardModel/IotaEvenMass.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/IotaOddTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 29
+    },
+    "QOU/StandardModel/KoideIdempotentRankProtectionAndWhiteheadBridge.lean": {
+      "gratuitous_post_tau_fibre": 43
+    },
+    "QOU/StandardModel/KoideQVersion.lean": {
+      "gratuitous_post_tau_fibre": 51
+    },
+    "QOU/StandardModel/KoideSingletDoubletEquipartition.lean": {
+      "gratuitous_post_tau_fibre": 63
+    },
+    "QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
+      "gratuitous_post_tau_fibre": 133
+    },
+    "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/StandardModel/MatterPairChannelClasses.lean": {
+      "gratuitous_post_tau_fibre": 17
+    },
+    "QOU/StandardModel/NegativeKinkAndNTableDerivations.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/StandardModel/NeutrinoUnknotSweedlerLift.lean": {
+      "field_on_ring_algebra": 5,
+      "gratuitous_post_tau_fibre": 12
+    },
+    "QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean": {
+      "field_on_ring_algebra": 6,
+      "gratuitous_post_tau_fibre": 52
+    },
+    "QOU/StandardModel/OctonionColourTripletComplexType.lean": {
+      "gratuitous_post_tau_fibre": 22
+    },
+    "QOU/StandardModel/OctonionColourTripletSplitting.lean": {
+      "gratuitous_post_tau_fibre": 67
+    },
+    "QOU/StandardModel/OctonionCubeRootPhase.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/StandardModel/OneOrderingSignBits.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/StandardModel/OpenStrandTraceUniqueness.lean": {
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/StandardModel/OqSU2HaarYukawaAndPodlesHiggs.lean": {
+      "gratuitous_post_tau_fibre": 32
+    },
+    "QOU/StandardModel/ParticleSPolyRelations.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/StandardModel/Particles/Gluon.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 30
+    },
+    "QOU/StandardModel/PentagonUvCommutation.lean": {
+      "gratuitous_post_tau_fibre": 23
+    },
+    "QOU/StandardModel/PhotonAssertions.lean": {
+      "field_on_ring_algebra": 1
+    },
+    "QOU/StandardModel/PhotonAudibility.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 13
+    },
+    "QOU/StandardModel/PhotonBraidedConjecture.lean": {
+      "gratuitous_post_tau_fibre": 76
+    },
+    "QOU/StandardModel/PhotonElectronTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/StandardModel/PhotonJet.lean": {
+      "field_on_ring_algebra": 2
+    },
+    "QOU/StandardModel/PhotonNeutralSelection.lean": {
+      "gratuitous_post_tau_fibre": 5
+    },
+    "QOU/StandardModel/PhotonStoppingDepth.lean": {
+      "gratuitous_post_tau_fibre": 26
+    },
+    "QOU/StandardModel/PhotonStoppingDepthThree.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/PhotonThreading.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/PhotonWeightsForced.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/StandardModel/PolarizationActionHecke.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 15
+    },
+    "QOU/StandardModel/QuarkHyperchargeFromDeterminant.lean": {
+      "gratuitous_post_tau_fibre": 3
+    },
+    "QOU/StandardModel/QuarkTopRowFromWeightSymmetry.lean": {
+      "gratuitous_post_tau_fibre": 16
+    },
+    "QOU/StandardModel/QuarkWordMassDeterminant.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/StandardModel/ReebRootNeutralSectorGauge.lean": {
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/S3CirculantKoideTraceIdentity.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 47
+    },
+    "QOU/StandardModel/SchurWeylCommutantJimbo.lean": {
+      "gratuitous_post_tau_fibre": 35
+    },
+    "QOU/StandardModel/SectorTracialStateUniqueness.lean": {
+      "gratuitous_post_tau_fibre": 14
+    },
+    "QOU/StandardModel/SixStrandClusterChargeGellMannNishijima.lean": {
+      "gratuitous_post_tau_fibre": 25
+    },
+    "QOU/StandardModel/SpinorMinkowski.lean": {
+      "gratuitous_post_tau_fibre": 31
+    },
+    "QOU/StandardModel/StokesConstantQDimCategoricity.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 2
+    },
+    "QOU/StandardModel/Su3StructureConstants.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 9
+    },
+    "QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean": {
+      "field_on_ring_algebra": 3,
+      "gratuitous_post_tau_fibre": 38
+    },
+    "QOU/StandardModel/T35TenLinchpinFromH3.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 19
+    },
+    "QOU/StandardModel/ThetaQcdFramingCp.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/TorusFamilyTrace.lean": {
+      "field_on_ring_algebra": 1,
+      "gratuitous_post_tau_fibre": 1
+    },
+    "QOU/StandardModel/TransferMatrixLie.lean": {
+      "field_on_ring_algebra": 2,
+      "gratuitous_post_tau_fibre": 4
+    },
+    "QOU/StandardModel/TwoPhotonExponent.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/StandardModel/WZMassFromLoop.lean": {
+      "chiral_q_on_bar_even": 1
+    },
+    "QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean": {
+      "chiral_q_on_bar_even": 2
+    },
+    "QOU/StandardModel/su2_emergence_dagger_unitarity.lean": {
+      "gratuitous_post_tau_fibre": 6
+    },
+    "QOU/StandardModel/su2_emergence_volume_determinant.lean": {
+      "gratuitous_post_tau_fibre": 20
+    },
+    "QOU/Variational/PairingGaugeFluctuationMassless.lean": {
+      "gratuitous_post_tau_fibre": 2
+    },
+    "folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/appendix-mass-binding-algorithms/habiro-tail-star-identity.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/appendix-standard-model/physics-sm-completeness-against-qou-question.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/appendix-standard-model/post-landing-sm-class-discharges.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/appendix-standard-model/sm-colour-homfly-level-three.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/appendix-standard-model/sm-colour-three-strand-action.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/appendix-standard-model/sm-colour-triplet-identification.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/appendix-standard-model/sm-gauge-truncation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/appendix-surreals/ecalle-borel-resummation.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/appendix-surreals/homogeneous-lawvere-eudoxus-surreal-cuts.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/bar-involution-properties.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/braid-base-field.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/braid-stiffness-damping.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/categorical-braiding-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/colour-braid-commuting-singlet.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/colour-relabel-singlet.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/colour-singlet-exterior-flavour-symmetric.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/enveloping-algebra.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/hoefsmit-toroidal-ladder-locus.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-detection.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-spanning.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/q-casimir-eigenvalue.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/q-casimir-exists.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/q-casimir-unique.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/braids-and-knots/reducible-reps.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/brings-surface/archimedean-condition.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/bring-isospectrality-question.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/brings-qou-4tuple.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/brings-realisations.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/brings-surface-qou-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/colour-ratio-mobius-matrix.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/descartes-theorem-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/descartes.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/descent-one-dim.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/fourier-mukai-and-orlov.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/genus-maximal-descent.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/brings-surface/hopf-trace-formula.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/climax-volume-mass/braiding-relations-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-exists.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/climax-volume-mass/mobius-energy.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-presentation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/eightfold-way/magnetic-axial-joint-closure.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/eightfold-way/nucleon-q-tensor-element.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/fluid-dynamics/qns-shell-tail-collapse-interpretation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/information-theory/braid-rest-energy.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/information-theory/information-causality.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/information-theory/information-theoretic-time.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/information-theory/q-game-of-life.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/information-theory/quantum-entropy.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/information-theory/quantum-ideal-gas-law.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/information-theory/quantum-temperature.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/introduction/intro-math-highlights.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/introduction/intro-why-not-the-reals.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/knots-particles-confinement/colour-factor-nucleon-blind.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/knots-particles-confinement/confinement-grading-correspondence-conditional-witness.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/knots-particles-confinement/electron-higgs-conjugation.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/knots-particles-confinement/higgs-vacuum-residual-idempotent.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/knots-particles-confinement/interactions-are-pairwise-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/brane-boundary.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/brane-tower-levels.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/categorical-jet-prolongation.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/descent-condition.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/descent-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/descent-reduction-two.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/descent-reduction-zero.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/descent-reduction.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/direct-limit-algebra-remark.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/direct-limit-algebra.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/global-gluing-twisted-quantization-remark.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/global-gluing.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/hkr-theorem.md": {
+      "field_on_ring_algebra": 1,
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-C.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/lifting-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/localized-knot.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/mass-energy-equivalence.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/motivic-galois-character.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/quantum-characteristic-classes-exists.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/quantum-characteristic-classes-unique.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/quantum-characteristic-classes.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/recursive-brane-tower.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/s1-action-and-loop-space.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/sdescent-prelim-intro.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/vacuum-state.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/weak-equiv-invariance.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/yekutieli-archimedean-band.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/yekutieli-mapping-table.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/lifting-and-descent/yekutieli-triple.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov.md": {
+      "field_on_ring_algebra": 1,
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent-cross-checks.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix-spectra.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/hecke-baer-star-generic.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/hecke-length-limit-page-vanishing.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-tl-kernel.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/light-nuclei-a2-bond-tail.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/mass-identity-exists.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/mass-identity-unique.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/spectral-sequence-collapse.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/topological-mass-conjecture.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/topological-mass-upper-bound.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-endomorphism/topological-mass.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/baxterised-hecke-ybe.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/binding-closure-conditional.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/bond-order-eq-jet-degree-context.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/bring-residue-resolvent-context.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/cell-depth-truncation.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/mass-theory/cellular-depth-filtration.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/confinement-categorical.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/descended-level-zero-commutative-model.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/gen3-meson-phi-hecke-seifert.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/h3-frobenius-casimir-markov-trace.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/habiro-tail-cyclotomic-iff-n-le-5.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/hahn-exton-second-order-qdifference.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/hecke-mass-element.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/hecke-monodromy-step-two.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/hoefsmit-V21-cos-symmetrization.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/kz-flat-every-n.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/markov-quotient-frobenius-self-duality.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/pn-averaging-uniqueness.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/q-bessel-c-k-recurrence-cfinite.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/reeb-linking-cwf-normalization.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/terminal-resolution.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/topological-mass-formula-context.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/topological-mass-formula.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/unit-modulus-eigenvalue.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/weak-spectral-completeness-ranks.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/weak-spectral-completeness.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/mass-theory/zeta8-witness-level2-su2.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/ale.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/cosmological-limits.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/main-commutative-diagram.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/q-yang-mills-levi.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/skew-poisson-integration.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/models-of-qous/witt-lift-qou.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/notation/glossary-categorical-transport.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/notation/glossary-descent.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/notation/glossary-vector-space.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/notation/glossary-wedderburn-decomposition.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/notation/volume-index-vi.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/beta-stability.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/branching-identity-isospin-weights.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/composite-beta-shape-and-benchmark-upgrade.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/tetrahedron-edge-q-weyl-bridge.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/tetrahedron-mirror-invariance.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/nuclear-interactions/uqsu4-casimir-from-full-twist.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/observations/double-slit-q-phase.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/observations/outro-observations.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/observations/terminal-resolution-cz.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/predicted-spectra/force-carrier-spectral-interpretation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-network-bridge.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/facet-stellar-area-split.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-groebner-elimination.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/qem-cartan-line-projection.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.md": {
+      "field_on_ring_algebra": 3
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-electrical-stokes-binding-benchmark.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-simplicial-network-saturation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedron-plaquette-hinge-spectral-bridge.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/aether-coend-growth-and-tl-trace.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/aether-parameter-formal-group.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/braid-action-tensor.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-remark.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-peter-weyl.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform-unique-invariance.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md": {
+      "field_on_ring_algebra": 1,
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-exists.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-connection-exists.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-connection-gauge-inheritance.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-ext-deriv-exists.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/commutative-qou-remark.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/commutative-qou.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/dirac-power-expansion.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas-conjecture.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/hilbert-series-vertex-weight.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/hyperbolic-coordinate-o.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/maximal-torus.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/observation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-figure-eight-bloch-class.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/projective-line-object.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/q-exp-finite-field-obstruction.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-exponential-exists.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/q-harmonic-form.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-exists.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/qou-canonical-action-unique.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/reeb-contact-universal-computer.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/reeb-epsilon.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/reeb-flow-bridge.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/substrate-line-bundle.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-limits-and-lusztig.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/substrate-preamble.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/substrate-self-duality-physical.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/substrate-self-duality.md": {
+      "field_on_ring_algebra": 2
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/wavefront-propagation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-observable-universes/weight-decomposition.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-universes/frobenius-hopf-two-coproducts.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-universes/hochschild-homology.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/quantum-universes/scheme-notation.md": {
+      "overbundled_qou_axiom": 1
+    },
+    "folio/quantum-observable-universe/quantum-universes/tannaka-krein-overview.md": {
+      "field_on_ring_algebra": 1
+    },
+    "folio/quantum-observable-universe/stochastic-mechanics/classical-shadow-of-the-substrate.md": {
+      "field_on_ring_algebra": 1
+    }
+  }
+}

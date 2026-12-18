@@ -65,6 +65,13 @@ Magnus-wall audit (the untested A≥3 half), qou-v7ro / #6077 (the sign conventi
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import argparse
 import datetime as _dt
 import hashlib
@@ -345,7 +352,7 @@ def main(argv: list[str] | None = None) -> None:
 
     def _checkpoint(row):
         with open(_prog, "a") as _pf:
-            _pf.write(json.dumps({"st": _stamp, "row": row}) + "\n")
+            _pf.write(json.dumps({"st": _stamp, "row": row}, default=_mpf_strict_json_default) + "\n")
 
     out_witness_path = os.path.join(os.path.dirname(__file__), "triton-magnus-omega2-sign.witness.json")
     if args.refresh_from_committed_rows and os.path.exists(out_witness_path):
@@ -567,9 +574,7 @@ def main(argv: list[str] | None = None) -> None:
     _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor="proton")
 
     out = os.path.join(os.path.dirname(__file__), "triton-magnus-omega2-sign.witness.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(witness, fh, indent=1)
-        fh.write("\n")
+    atomic_write_json(out, witness, indent=1, ensure_ascii=True)
 
     print(f"\nq0={mp.nstr(Q0,17)}  triton word: {mult}  ({len(gens)} crossings, 9 strands, H_9)")
     print(f"P_control (ρ=I, must be 0) = {mp.nstr(P_ctrl, 6)}  -> vanishes: {ctrl_ok}")
