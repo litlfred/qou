@@ -23,10 +23,11 @@ forced by the Hoefsmit mixing structure, not imposed.*
 
 **Context**
 
-The Hoefsmit seminormal block at axial distance $d$ mixes the two channels $V_{(2)}$ and $V_{(1,1)}$ with amplitude $b$ satisfying
+The Hoefsmit seminormal block at axial distance $d$ mixes the two lepton
+channels with amplitude $b$ satisfying
 $b^2 = [d-1]_q [d+1]_q / [d]_q^2$
 ([the Hoefsmit binding amplitude $b^2 = [3]_q / [2]_q^2$](#prop:hoefsmit-binding-amplitude) is the
-case $d = 2$, $b^2 = [3]_q/[2]_q^2$). At $q \to 1$ the squared mixing
+$d = 2$ meson case $b^2 = [3]_q/[2]_q^2$). At $q \to 1$ the squared mixing
 numerator is $d^2 - 1$. The associated-Legendre order-ladder factor is
 $(n - \mu)(n + \mu + 1)$, and the toroidal harmonics — the separated
 eigenfunctions around a vortex ring \cite{lebedev1965} — are exactly the
