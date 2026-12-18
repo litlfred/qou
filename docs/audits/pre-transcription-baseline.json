@@ -1681,6 +1681,9 @@
   "QOU/EightfoldWay/TraceSplitting.lean": {
    "stage": 4
   },
+  "QOU/EightfoldWay/UqSl3ConcreteInstance.lean": {
+   "stage": 3
+  },
   "QOU/EightfoldWay/WeylInvarianceQDeformation.lean": {
    "stage": 4
   },
