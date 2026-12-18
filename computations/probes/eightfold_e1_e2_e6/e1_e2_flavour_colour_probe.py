@@ -25,9 +25,9 @@ def Rcheck(N):
 for N in (2,3):
     Rh=Rcheck(N); I=eye(N)
     R1=kp(Rh,I); R2=kp(I,Rh)
-    quad=(Rh-q*eye(N*N))*(Rh+eye(N*N)/q)
+    hecke_quadratic=(Rh-q*eye(N*N))*(Rh+eye(N*N)/q)
     braid=R1*R2*R1-R2*R1*R2
-    print(f"N={N} Hecke quadratic zero:",quad==zeros(N*N,N*N)," braid zero:",braid==zeros(N**3,N**3))
+    print(f"N={N} Hecke quadratic zero:",hecke_quadratic==zeros(N*N,N*N)," braid zero:",braid==zeros(N**3,N**3))
 def commutant_dim(N):
     Rh=Rcheck(N);I=eye(N);gens=[kp(Rh,I),kp(I,Rh)]
     n=N**3
