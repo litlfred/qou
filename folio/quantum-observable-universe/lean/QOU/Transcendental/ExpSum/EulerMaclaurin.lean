@@ -44,10 +44,10 @@ theorem em3 (g g' g'' g''' : ℝ → ℝ) (hg : ∀ x, HasDerivAt g (g' x) x)
     rw [P1, abs_le]; constructor <;> linarith
   have ii_P1_mul : ∀ (g' : ℝ → ℝ) (hc : Continuous g') (a b : ℝ), IntervalIntegrable (fun x => P1 x * g' x) volume a b := by
     intro g' hc a b
-    have hb : ∃ C, ∀ x, ‖P1 x‖ ≤ C := ⟨1 / 2, fun x => by rw [Real.norm_eq_abs]; exact abs_P1_le x⟩
+    have hb : ∀ x, ‖P1 x‖ ≤ 1 / 2 := fun x => by rw [Real.norm_eq_abs]; exact abs_P1_le x
     have h := hc.intervalIntegrable (μ := volume) a b
-    exact ⟨h.1.bdd_mul measurable_P1.aestronglyMeasurable hb,
-      h.2.bdd_mul measurable_P1.aestronglyMeasurable hb⟩
+    exact ⟨h.1.bdd_mul measurable_P1.aestronglyMeasurable (Filter.Eventually.of_forall hb),
+      h.2.bdd_mul measurable_P1.aestronglyMeasurable (Filter.Eventually.of_forall hb)⟩
   have affine_ibp : ∀ (g g' : ℝ → ℝ) (hg : ∀ x, HasDerivAt g (g' x) x) (hc : Continuous g') (a b c : ℝ), ∫ x in a..b, (g x + (x - c) * g' x) = (b - c) * g b - (a - c) * g a := by
     intro g g' hg hc a b c
     have hd : ∀ x ∈ Set.uIcc a b, HasDerivAt (fun x => (x - c) * g x)
@@ -144,10 +144,10 @@ theorem em3 (g g' g'' g''' : ℝ → ℝ) (hg : ∀ x, HasDerivAt g (g' x) x)
   have ii_Pk_mul : ∀ (k : ℕ) (G : ℝ → ℝ) (hc : Continuous G) (a b : ℝ), IntervalIntegrable (fun x => Pk k x * G x) volume a b := by
     intro k G hc a b
     obtain ⟨C, hC⟩ := abs_Pk_le k
-    have hb : ∃ C, ∀ x, ‖Pk k x‖ ≤ C := ⟨C, fun x => by rw [Real.norm_eq_abs]; exact hC x⟩
+    have hb : ∀ x, ‖Pk k x‖ ≤ C := fun x => by rw [Real.norm_eq_abs]; exact hC x
     have h := hc.intervalIntegrable (μ := volume) a b
-    exact ⟨h.1.bdd_mul (measurable_Pk k).aestronglyMeasurable hb,
-      h.2.bdd_mul (measurable_Pk k).aestronglyMeasurable hb⟩
+    exact ⟨h.1.bdd_mul (measurable_Pk k).aestronglyMeasurable (Filter.Eventually.of_forall hb),
+      h.2.bdd_mul (measurable_Pk k).aestronglyMeasurable (Filter.Eventually.of_forall hb)⟩
   have em_step : ∀ (k : ℕ) (hk : 2 ≤ k) (G G' : ℝ → ℝ) (hG : ∀ x, HasDerivAt G (G' x) x) (hc : Continuous G') (a b : ℝ) (hab : a ≤ b), ∫ x in a..b, Pk (k - 1) x * G x = (Pk k b * G b - Pk k a * G a) / k - (1 / k) * ∫ x in a..b, Pk k x * G' x := by
     intro k hk G G' hG hc a b hab
     have Gc : Continuous G := continuous_iff_continuousAt.2 fun x => (hG x).continuousAt
@@ -169,7 +169,7 @@ theorem em3 (g g' g'' g''' : ℝ → ℝ) (hg : ∀ x, HasDerivAt g (g' x) x)
           simpa only [mul_assoc] using this) (ii_Pk_mul k G' hc a b)]
       rw [← intervalIntegral.integral_const_mul]; simp only [mul_assoc]
     rw [hsplit] at hF
-    simp only at hF
+    try simp only at hF
     field_simp
     linarith
   have Pk_one : ∀ (x : ℝ), Pk 1 x = P1 x := by

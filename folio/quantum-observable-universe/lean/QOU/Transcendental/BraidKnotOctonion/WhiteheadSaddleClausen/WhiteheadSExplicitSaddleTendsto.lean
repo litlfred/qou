@@ -20,27 +20,27 @@ theorem whiteheadS_explicit_saddle_tendsto :
       (fun N : ℕ => (2 * π / N) * Real.log (QOU.Knot.WhiteheadVC.whiteheadS N (N / 2) (N / 4)))
       Filter.atTop (nhds (4 * QOU.Knot.WhiteheadVC.catalanG)) := by
   have hkn := gridPrim_tendsto (fun N => N / 4 + N / 2) (3 * π / 2)
-    (Filter.eventually_atTop.2 ⟨4, fun N hN => by simp only []; omega⟩)
-    (Filter.eventually_atTop.2 ⟨4, fun N hN => by simp only []; omega⟩)
+    (Filter.eventually_atTop.2 ⟨4, fun N hN => by (try simp only []); omega⟩)
+    (Filter.eventually_atTop.2 ⟨4, fun N hN => by (try simp only []); omega⟩)
     (by
       have h := gridpt_tendsto (a := 3) (b := 4) (c := 5) (by norm_num) (fun N => N / 4 + N / 2)
-        (fun N => by simp only []; omega) (fun N => by simp only []; omega)
+        (fun N => by (try simp only []); omega) (fun N => by (try simp only []); omega)
       have heq : 2 * (((3 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) * π = 3 * π / 2 := by push_cast; ring
       rwa [heq] at h)
   have hk := gridPrim_tendsto (fun N => N / 4) (π / 2)
-    (Filter.eventually_atTop.2 ⟨4, fun N hN => by simp only []; omega⟩)
-    (Filter.eventually_atTop.2 ⟨1, fun N hN => by simp only []; omega⟩)
+    (Filter.eventually_atTop.2 ⟨4, fun N hN => by (try simp only []); omega⟩)
+    (Filter.eventually_atTop.2 ⟨1, fun N hN => by (try simp only []); omega⟩)
     (by
       have h := gridpt_tendsto (a := 1) (b := 4) (c := 3) (by norm_num) (fun N => N / 4)
-        (fun N => by simp only []; omega) (fun N => by simp only []; omega)
+        (fun N => by (try simp only []); omega) (fun N => by (try simp only []); omega)
       have heq : 2 * (((1 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) * π = π / 2 := by push_cast; ring
       rwa [heq] at h)
   have hn := gridPrim_tendsto (fun N => N / 2) π
-    (Filter.eventually_atTop.2 ⟨2, fun N hN => by simp only []; omega⟩)
-    (Filter.eventually_atTop.2 ⟨1, fun N hN => by simp only []; omega⟩)
+    (Filter.eventually_atTop.2 ⟨2, fun N hN => by (try simp only []); omega⟩)
+    (Filter.eventually_atTop.2 ⟨1, fun N hN => by (try simp only []); omega⟩)
     (by
       have h := gridpt_tendsto (a := 1) (b := 2) (c := 1) (by norm_num) (fun N => N / 2)
-        (fun N => by simp only []; omega) (fun N => by simp only []; omega)
+        (fun N => by (try simp only []); omega) (fun N => by (try simp only []); omega)
       have heq : 2 * (((1 : ℕ) : ℝ) / ((2 : ℕ) : ℝ)) * π = π := by push_cast; ring
       rwa [heq] at h)
   have hrhs := ((hkn.const_mul 4).sub (hk.const_mul 4)).sub (hn.const_mul 2)
