@@ -5,7 +5,7 @@ Bean `qou-l4t2`. Follows [`2026-12-04-formc-c2-structure.md`](2026-12-04-formc-c
 [`2026-12-04-formc-mellin-order.md`](2026-12-04-formc-mellin-order.md).
 
 Lean: [`QOU/Transcendental/MassTheory/FormCThermalInsertion.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCThermalInsertion.lean)
-and its step module `FormCThermalInsertion/PlaneFreeEnergyShift.lean`. No sorry, no axiom, no
+and its chain of step modules under `FormCThermalInsertion/` (one archimedean step each; the free-energy shift is stated inline as its Bose sum, with no `tsum`-valued definition). No sorry, no axiom, no
 instance; nothing is wired into compute; no measured value enters any statement. Form C, the core
 definitions, the axioms and q₀ are unchanged. Opened on Carl's tap ("Open PR, Lean + audit, no
 wiring", 2026-12-11 14:28Z).
