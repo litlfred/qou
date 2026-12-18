@@ -105,7 +105,7 @@ Markov trace as a weighted sum of sector characters) is again a trace. -/
 theorem isTrace_sum {ι : Type*} (s : Finset ι) (c : ι → R) (tr : ι → A →ₗ[R] R)
     (h : ∀ i ∈ s, IsTrace (tr i)) : IsTrace (∑ i ∈ s, c i • tr i) := by
   intro x y
-  simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply]
+  simp only [LinearMap.sum_apply, FunLike.coe_sum, Finset.sum_apply, LinearMap.smul_apply]
   exact Finset.sum_congr rfl (fun i hi => by rw [h i hi x y])
 
 /-- **A closure invariant is conserved along conjugation dynamics.** If a word evolves in

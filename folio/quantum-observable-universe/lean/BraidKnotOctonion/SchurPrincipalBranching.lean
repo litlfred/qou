@@ -82,8 +82,8 @@ theorem betaPairProd_addCell (Q : F) {r : ℕ} {μ : YoungDiagram} {s : ℕ × �
   refine prod_pairs_split_ne ha
     (fun i j => 1 - Q ^ (betaR r μ i - betaR r μ j))
     (fun i j => 1 - Q ^ (betaR r (addCell μ s hs) i - betaR r (addCell μ s hs) j))
-    (fun i j hi hj => by dsimp only; rw [hfix i (by omega), hfix j hj])
-    (fun i j hi hj => by dsimp only; rw [hfix i (by omega), hfix j (by omega)])
+    (fun i j hi hj => by rw [hfix i (by omega), hfix j hj])
+    (fun i j hi hj => by rw [hfix i (by omega), hfix j (by omega)])
 
 /-- **The box-addition ratio for `schurPrincipal`, cross-multiplied.**
 

@@ -10,6 +10,7 @@ import BraidKnotOctonion.JucysMurphyOV
 import BraidKnotOctonion.RegularRepBlockTrace
 import BraidKnotOctonion.OVTopAssembly
 
+
 /-!
 # Piece A: Specht Module Character Evaluation
 
@@ -65,7 +66,12 @@ theorem trace_centralC2_specht_module (μ : YoungDiagram) :
         Submodule.coe_smul,
         centralC2_acts_by_contentSqSum (k := k) μ (x : Specht.Mtab (k := k) μ) x.2,
         ← Int.cast_smul_eq_zsmul k]
-  rw [hg, map_smul, LinearMap.trace_id, smul_eq_mul]
+  rw [hg, map_smul]
+  simp only [smul_eq_mul]
+  rw [mul_eq_mul_left_iff]
+  left
+  convert LinearMap.trace_id k (SpechtSubmodule (k := k) μ)
+  exact Module.Free.of_divisionRing k (SpechtSubmodule (k := k) μ)
 
 /-- The central element `C_2` evaluated on the full group algebra is given by 
 a sum of dimensions and squared contents, bridging representation theory to hooks. -/
