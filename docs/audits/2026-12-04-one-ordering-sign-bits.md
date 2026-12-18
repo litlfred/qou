@@ -98,6 +98,7 @@ relative signs s₀ below are derived; the values of χ and C stay unadopted (ow
 | Witt factor orientations (Y vs colour, colour vs isospin) | none | **+1, forced** by the glue | `witt_relative_bits_derived` (`glue_orientations_iff`, PR #11752) |
 | common Witt orientation of the glue | χ·C | flipped by each bit, fixed by the product | `witt_common_orientation_sign`, `conj_zpow_eq_inv` |
 | sign of Y as seen by the glue | none | invisible in both orientations | `witt_blind_to_Y_sign` |
+| `m_n − m_p` on the γγ base (qou-q6pp) | label of the `K = q` line = β⁻ crossing sign | `sign(m_n − m_p) = −(label)` for `1 < q ≤ 23/20`; with the owner's label (d, e⁻ on `K = q`, 2026-12-05) it is `+` | `NPSplittingSign.np_sign_gammaGamma`, `np_pos_of_positive_betaMinus` (#11677, #11686) |
 | CKM CP phase (sign of the Jarlskog invariant) | C (not χ, not χ·C), conditional on `conj:ckm-hodge-dual-coupling` | flips with C; same character as Y, so sign(J_CKM)·sign(Y) is a C-invariant | PR #15461 R9 `holomorphic_definite_cp_parity`, `real_spurions_no_cp` |
 
 **Answer to the Witt-class lead (PR #11752):** the two relative orientation bits of the
@@ -126,3 +127,27 @@ derived relative sign, not a second choice. The value of C stays unadopted (owne
 2026-12-04). Conditional on the named conjecture `conj:ckm-hodge-dual-coupling` (bean
 `qou-jyhx`); if CP violation came from a `q`-dependent source instead, this row would need
 re-checking against χ.
+
+## The n–p row, and what the `K = q` dictionary does to the T₃ order (2026-12-18)
+
+Row moved in from `docs/audits/2026-12-05-np-splitting-sign-is-one-label-bit.md` (M6). The
+sign of `m_n − m_p` is the label of the pivotal `K = q` line, and that label is the β⁻ vertex
+crossing sign. The owner fixed the label on 2026-12-05 (*"Switch label to d, e− on K = q"*,
+card `cmsg_01CLiYvjTLE97k3bqmy2GDQMQPb4t4Nn6xfPSXzLAiCUWc`): the dictionary is
+`K = q^{−2T³}`.
+
+**Observation (argued, not formalised).** The time bit χ sends `q ↦ q⁻¹`, so at a fixed
+dictionary `K = q^{−2T³}` it exchanges which isospin member sits on `K = q`. Read through the
+dictionary, the T₃ order is therefore χ-odd. Y was the row "C relative to the T₃ order"
+(`hypercharge_sign_is_neutrino_isospin`, `minus_copy_c_flips`). Composing the two, Y read
+through the dictionary is the row **s₀·χ·C**: the same character as the common Witt
+orientation of the hypercharge glue (`witt_common_orientation_sign`), and fixed by the product
+bit. The CKM CP phase stays on C alone, so on this reading sign(J_CKM)·sign(Y) is χ-odd, not
+invariant. Which reading holds depends on whether the T₃ order is an independent lex datum or
+is read off `K`. That is the next thing to formalise; nothing is adopted.
+
+## The ε row (qou-4065)
+
+Complete as a sign row: GMO > 0 ⇔ χ = σ (forward), and the Λ–Σ⁰ order is locked to it
+(`MurphyOctetQDeformedGmo.signs_of_orientation`). What qou-4065 still has open is the size
+(about 4× and 2× short in S1's scoring), not the sign.
