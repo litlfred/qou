@@ -1,0 +1,4 @@
+Let $V$ be the $(d+1)$-dimensional irreducible representation of $\mathcal{U}_q(\mathfrak{sl}_2)$ over a commutative ring in which $q = s^2$ with $s$ a unit, $q - q^{-1}$ is a unit and the $q$-factorials $[k]!$ for $k \le d$ are units. Let $\check R = \tau R$ be the braiding on $V \otimes V$. Then:
+
+1. $\check R$ commutes with $\Delta(E)$, $\Delta(F)$ and $\Delta(K^{\pm 1})$, hence with the two-site [$q$-Laplacian](#def:covariant-q-laplacian) $\Delta_q(V \otimes V)$.
+2. On $V \otimes V \otimes V$, both $\check R_1 = \check R \otimes 1$ and $\check R_2 = 1 \otimes \check R$ commute with the three-fold coproduct of every generator. So every element of the algebra they generate commutes with the three-site $q$-Laplacian. This covers every open-chain transfer matrix built from the braiding, that is, every polynomial in $\check R_1^{\pm 1}, \check R_2^{\pm 1}$.

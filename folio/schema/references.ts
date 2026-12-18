@@ -2022,6 +2022,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "walton-wang2016" },
   { id: "chirvasitu-walton-wang2019" },
 
+  // ── Colour vacuum ring (clause 4 of the flavoured universe) ───
+  { id: "dubois-violette2007-multilinear" },
+  { id: "stephenson-zhang1997" },
+  { id: "artin-tate-vandenbergh1991" },
+  { id: "bichon-dubois-violette2013" },
+
   { id: "etingof-ostrik2004" },
 
   // ── Murasugi 1996 — Knot Theory and Its Applications ──────────
@@ -4344,6 +4350,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morishita2012" },
   { id: "grimus-joshipura-lavoura-tanimoto2004" },
   { id: "branco-emmanuel-costa-simoes2010" },
+  { id: "branco-lavoura-mota1989" },
   { id: "lu-liu-ding2020-modular-texture-zeros" },
   { id: "yao-liu-ding2021-a5-double-cover" },
   { id: "ding-king-liu2019-a5-modular" },

@@ -530,10 +530,44 @@ therefore `χ`-even, hypercharge stays on `C`, and `sign(J_CKM)·sign(Y)` is `C`
 checked whether the vacuum-ring mirror of §6f (transposing `τ(coev)`) coincides with that bar
 involution.
 
+## 6g. Seventh round: sibling S5's ladder, the `S₄` singlet, and the NNI basis caveat
+
+Source: sibling S5, branch `claude/ckm-linking-charge-ladder-2026-12-18` (stacked on #15461, head
+`81055748ee`), Lean `QOU/StandardModel/CkmLinkingChargeLadder.lean`, audit
+`docs/audits/2026-12-18-s5-ckm-linking-charge-ladder.md`. Recorded here as their result; I have
+read the theorem statements on their branch but not rebuilt their file.
+
+1. **Ladder (bears on `conj:ckm-three-plus-one-lines`, bean qou-juqp).** Assume that the `C₅`
+   charge of the torus link `T(2,2k)` is additive in the linking number (zero-instance class
+   `LinkingChargeBridge`), and assume S5's `EquivariantGenerationBridge`. Then
+   `ThreePlusOneLinesPremise` follows (`linking_charge_gives_three_plus_one`,
+   `linking_charge_gives_texture`). The coupling line is rung `k = 4` (`T(2,8)`,
+   `coupling_rung_unique`), and `q₂ = 3d` is generation 2
+   (`linking_charge_middle_is_generation_two`). The converse also holds
+   (`three_plus_one_middle_is_ladder`): every three-plus-one configuration with `q₂ = 3d` is a
+   ladder `(u, 2u, 3u)` with `u = −d` (or its reverse). So, among configurations with
+   `q₂ = 3d`, the premise is equivalent to a linking-number charge assignment. The new open
+   input is `LinkingChargeBridge` itself.
+2. **`S₄` singlet (answers decision 1).** The `S₄`-invariant vector is the sum of the four
+   non-trivial `C₅` lines with coefficient 1 each (`s4_singlet_is_sum_of_c5_lines`, over a
+   commutative ring with `1 + ζ + ζ² + ζ³ + ζ⁴ = 0`). So the `S₄` grading marks no `C₅` line
+   (`s4_c5_joint_stabiliser_marks_no_line`): the two gradings are mutually unbiased, not
+   alternative choices of the same marking. The selection rule R5 needs the `C₅` grading;
+   the `S₄` stabiliser grading of the PMNS drain cannot supply the marked line. Decision 1 is
+   therefore answered: the CKM texture uses the `C₅` grading.
+3. **Basis caveat (Branco–Lavoura–Mota 1989).** With fewer than five generations, arbitrary
+   Yukawa couplings always admit a weak basis of nearest-neighbour form (Branco, Lavoura, Mota,
+   Phys. Rev. D 39 (1989) 3443, doi:10.1103/PhysRevD.39.3443; verified by web search and the
+   Scilit record, 2026-12-18). So `z₁₃ = 0` alone is a basis choice with no physical content.
+   The content of the `ℤ/5` rule is that it fixes this basis, together with the phase
+   `w₁₂ = i a_u` and the positivity of `a_d, c_d`. One caveat sentence and the citation were
+   added to `conj:common-scale-skew-cayley-ckm-texture`; the statement is unchanged.
+
 ## 7. Decisions only Carl can make
 
-1. Whether the generation basis is graded by the Bring face rotation `C₅` (needed for R5)
-   or by the `S₄` stabiliser (`4 = 3⊕1`, used in the PMNS drain) — they are incompatible.
+1. (Answered, §6g, sibling S5: the `S₄` singlet is the sum of the four `C₅` lines, so `S₄`
+   marks no line; the CKM texture uses the `C₅` grading.) Was: whether the generation basis is
+   graded by `C₅` or by the `S₄` stabiliser.
 2. Whether to restate `conj:common-scale-skew-cayley-ckm-texture` so its premise is the
    `C₅` spurion bridge (R5) plus the phase, with the texture as a theorem (math PR, needs
    a tap).
@@ -573,3 +607,4 @@ involution.
 - https://arxiv.org/pdf/1302.3991
 - https://arxiv.org/html/2505.19295v3
 - https://arxiv.org/abs/math/0503167
+- https://scilit.com/publications/bc778ff7c9555b1d49326a30b4303af0 (Branco–Lavoura–Mota 1989)

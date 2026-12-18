@@ -21,6 +21,7 @@ export default conjecture({
     "fritzsch-xing2000",
     "grimus-joshipura-lavoura-tanimoto2004",
     "branco-emmanuel-costa-simoes2010",
+    "branco-lavoura-mota1989",
     "lu-liu-ding2020-modular-texture-zeros",
     "yao-liu-ding2021-a5-double-cover",
     "ding-king-liu2019-a5-modular",
@@ -35,6 +36,11 @@ export default conjecture({
     "flavor",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "Coordinator relay of sibling S5's finding on qou-juqp (2026-12-18): Branco, Lavoura and Mota (PRD 39 (1989) 3443) show that with fewer than five generations a nearest-neighbour weak basis always exists, so $z_{13} = 0$ alone is a basis choice. Added one caveat sentence and the citation; the statement is unchanged. The content of the $\\mathbb{Z}/5$ rule is fixing the basis, with the phase and positivity. Audit docs/audits/2026-12-18-sm-conditional-ckm.md §6g.",
+    },
     {
       kind: "status",
       date: "2026-12-18",
