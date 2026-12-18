@@ -5,11 +5,6 @@
    "braidJonesRT": [
     "classical-choice"
    ]
-  },
-  "MathlibExt/CechPrincipalCircleClassification.lean": {
-   "paracompactCocycleChern": [
-    "classical-choice"
-   ]
   }
  },
  "schema": "coev-routing/v1"
