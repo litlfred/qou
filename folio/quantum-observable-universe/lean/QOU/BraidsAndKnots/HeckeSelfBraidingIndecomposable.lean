@@ -1,0 +1,105 @@
+/-
+Copyright (c) 2026 litlfred. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import Mathlib.CategoryTheory.Monoidal.Linear
+import Mathlib.CategoryTheory.Monoidal.Preadditive
+
+/-!
+# A Hecke self-braiding leaves no room for internal parts
+
+If an object `X` of a braided, `R`-linear monoidal category braids with itself by a Hecke
+symmetry, `β² = s • β + 𝟙` with `s` a unit (for `s = q - q⁻¹` this is `(β - q)(β + q⁻¹) = 0`),
+then every idempotent `e` of `X` has `e ⊗ (𝟙 - e) = 0`.
+
+Proof: put `P = e ⊗ (𝟙 - e)` and `Q = (𝟙 - e) ⊗ e`. Naturality of the braiding gives
+`P ≫ β = β ≫ Q` and `Q ≫ β = β ≫ P`, so `P ≫ β ≫ β ≫ Q = β ≫ β ≫ P ≫ Q = 0`, since
+`P ≫ Q = (e ≫ (𝟙 - e)) ⊗ ((𝟙 - e) ≫ e) = 0`. The Hecke relation turns the same composite into
+`s • (β ≫ Q)`, so `β ≫ Q = 0`, and `Q = 0` because `β` is an isomorphism. Swapping `e` and
+`𝟙 - e` gives `P = 0`.
+
+Read with a faithful monoidal fibre into free modules over a domain, `e ⊗ (𝟙 - e) = 0` forces
+`e = 0` or `e = 𝟙`: the object has no non-trivial direct-sum decomposition. This is the
+idempotent half of named choice N68 (`conj:fundamental-object-simple`), derived from a Hecke
+self-braiding; the existence witness of `prop:quantum-observable-universe-exists` escapes it
+because its braiding on `V ⊗ V` has the extra eigenvalue `+q⁻¹` and is not Hecke.
+
+Generic commutative ring, no `q` value, no reals, no measured input.
+
+-- Ref: [kassel1995] Kassel, Quantum Groups (Springer GTM 155), Ch. XIII (braided categories)
+-/
+
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory
+
+namespace QOU.BraidsAndKnots.HeckeSelfBraiding
+
+universe v u w
+
+variable {R : Type w} [CommRing R]
+variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C] [MonoidalCategory C]
+  [MonoidalPreadditive C] [BraidedCategory C]
+
+/-- The Hecke relation on the self-braiding of `X`, with parameter `s`. -/
+def IsHeckeSelfBraiding (X : C) (s : R) : Prop :=
+  (β_ X X).hom ≫ (β_ X X).hom = s • (β_ X X).hom + 𝟙 (X ⊗ X)
+
+omit [BraidedCategory C] in
+lemma tensor_complement_comp {X : C} {e : X ⟶ X} (he : e ≫ e = e) :
+    (e ⊗ₘ (𝟙 X - e)) ≫ ((𝟙 X - e) ⊗ₘ e) = 0 := by
+  rw [tensorHom_comp_tensorHom]
+  have : e ≫ (𝟙 X - e) = 0 := by
+    rw [Preadditive.comp_sub, he, Category.comp_id, sub_self]
+  rw [this, MonoidalPreadditive.zero_tensor]
+
+omit [MonoidalCategory C] [MonoidalPreadditive C] [BraidedCategory C] in
+lemma one_sub_idem {X : C} {e : X ⟶ X} (he : e ≫ e = e) :
+    (𝟙 X - e) ≫ (𝟙 X - e) = 𝟙 X - e := by
+  rw [Preadditive.sub_comp, Preadditive.comp_sub, Preadditive.comp_sub, Category.id_comp,
+    Category.id_comp, Category.comp_id, he]
+  abel
+
+/-- **A Hecke self-braiding kills the cross term of an idempotent**:
+`(𝟙 - e) ⊗ e = 0` for every idempotent `e` of `X`. -/
+theorem complement_tensor_eq_zero {X : C} {s : R} (hs : IsUnit s)
+    (hH : IsHeckeSelfBraiding X s) {e : X ⟶ X} (he : e ≫ e = e) :
+    (𝟙 X - e) ⊗ₘ e = 0 := by
+  set P := e ⊗ₘ (𝟙 X - e) with hPdef
+  set Q := (𝟙 X - e) ⊗ₘ e with hQdef
+  set b := (β_ X X).hom with hb
+  have hP : P ≫ b = b ≫ Q := BraidedCategory.braiding_naturality _ _
+  have hQ : Q ≫ b = b ≫ P := BraidedCategory.braiding_naturality _ _
+  have hPQ : P ≫ Q = 0 := tensor_complement_comp he
+  have hQQ : Q ≫ Q = Q := by
+    rw [hQdef, tensorHom_comp_tensorHom, one_sub_idem he, he]
+  -- `P ≫ b ≫ b ≫ Q = b ≫ b ≫ P ≫ Q = 0`
+  have h0 : P ≫ (b ≫ b) ≫ Q = 0 := by
+    calc P ≫ (b ≫ b) ≫ Q = ((P ≫ b) ≫ b) ≫ Q := by simp only [Category.assoc]
+      _ = ((b ≫ Q) ≫ b) ≫ Q := by rw [hP]
+      _ = (b ≫ (Q ≫ b)) ≫ Q := by simp only [Category.assoc]
+      _ = (b ≫ (b ≫ P)) ≫ Q := by rw [hQ]
+      _ = b ≫ b ≫ (P ≫ Q) := by simp only [Category.assoc]
+      _ = 0 := by rw [hPQ]; simp
+  -- by the Hecke relation the same composite is `s • (b ≫ Q)`
+  have h1 : P ≫ (b ≫ b) ≫ Q = s • (b ≫ Q) := by
+    have hH' : b ≫ b = s • b + 𝟙 (X ⊗ X) := hH
+    rw [hH', Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul,
+      Category.id_comp, hPQ, add_zero, ← Category.assoc, hP, Category.assoc, hQQ]
+  have h2 : s • (b ≫ Q) = 0 := h1 ▸ h0
+  have h3 : b ≫ Q = 0 := by
+    obtain ⟨t, rfl⟩ := hs
+    have := congrArg (fun x => (↑t⁻¹ : R) • x) h2
+    simpa [smul_smul] using this
+  calc Q = (β_ X X).inv ≫ (b ≫ Q) := by rw [hb]; simp
+    _ = 0 := by rw [h3]; simp
+
+/-- Swapping `e` and `𝟙 - e`: also `e ⊗ (𝟙 - e) = 0`. -/
+theorem tensor_complement_eq_zero {X : C} {s : R} (hs : IsUnit s)
+    (hH : IsHeckeSelfBraiding X s) {e : X ⟶ X} (he : e ≫ e = e) :
+    e ⊗ₘ (𝟙 X - e) = 0 := by
+  have h := complement_tensor_eq_zero hs hH (one_sub_idem he)
+  simpa using h
+
+end QOU.BraidsAndKnots.HeckeSelfBraiding
