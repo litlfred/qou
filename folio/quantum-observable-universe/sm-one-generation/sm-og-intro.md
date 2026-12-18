@@ -1,0 +1,1 @@
+This chapter is a short tutorial on one *generation* of matter: the sixteen particle states that repeat three times in nature, and the charges they carry. As in the previous chapter, each paragraph names the free lecture or section that covers it in full, and the last sections say where the same facts are derived in this paper.

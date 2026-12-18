@@ -1,0 +1,1 @@
+This chapter is a short tutorial on what physicists mean by a *force* and a *charge*. It summarises material that the free courses cited below explain in full; each paragraph names the lecture or section to read for the details. The last sections say where the same ideas sit in this paper.

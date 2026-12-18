@@ -1,0 +1,42 @@
+import { chapter, section } from "../../schema/builders";
+
+/**
+ * Chapter: Forces and Charges. Volume II Standard Model tutorial.
+ *
+ * Owner, 2026-12-18: Volume II explains the Standard Model for a reader with
+ * only a passing acquaintance, as a self-contained tutorial in outline form
+ * that summarises free courseware, each item with a deep link (card tap
+ * "Yes, both chapters"; "A + sketch of C"; "prvenance w/ deep links").
+ * Prose only: no statement block is added or changed.
+ */
+export default chapter({
+  title: "Forces and Charges",
+  label: "chap:sm-forces-and-charges",
+  sections: [
+    section({
+      title: "Reading this chapter",
+      label: "sec:sm-fc-reading-guide",
+      blocks: ["sm-fc-intro"],
+    }),
+    section({
+      title: "Forces and their carriers",
+      label: "sec:sm-fc-forces",
+      blocks: ["sm-fc-forces"],
+    }),
+    section({
+      title: "Symmetry groups and charges",
+      label: "sec:sm-fc-groups",
+      blocks: ["sm-fc-groups", "sm-fc-example"],
+    }),
+    section({
+      title: "In this paper",
+      label: "sec:sm-fc-this-paper",
+      blocks: ["sm-fc-this-paper"],
+    }),
+    section({
+      title: "Further reading",
+      label: "sec:sm-fc-further-reading",
+      blocks: ["sm-fc-reading"],
+    }),
+  ],
+});

@@ -1,0 +1,13 @@
+**Worked example: the anomaly sums.** Write every state as left-handed, so the right-handed quarks and leptons enter as their conjugates with opposite hypercharge: $u^c$ with $-\tfrac23$, $d^c$ with $\tfrac13$, $e^c$ with $1$, $\nu^c$ with $0$. Weighting each by its number of states,
+
+$$
+  \sum Y = 6\cdot\tfrac16 + 3\cdot\left(-\tfrac23\right) + 3\cdot\tfrac13 + 2\cdot\left(-\tfrac12\right) + 1 = 1 - 2 + 1 - 1 + 1 = 0 ,
+$$
+
+$$
+  \sum Y^3 = \tfrac{6}{216} - \tfrac{24}{27} + \tfrac{3}{27} - \tfrac{2}{8} + 1 = \tfrac{1 - 32 + 4 - 9 + 36}{36} = 0 .
+$$
+
+The first sum is the mixed gravitational anomaly and the second the pure hypercharge anomaly; both vanish. Change any one value, say $Y_{e_R}$, and the cubic sum is no longer zero.
+
+*Further reading:* \cite[Ch.~4, §4.1]{tong-sm-lectures} ([chapter PDF](https://davidtong.org/pdfs/teaching/standard-model/standardmodel4.pdf)).
