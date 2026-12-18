@@ -162,7 +162,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Descartes condition: leptons and chirality",
+      title: "Descartes condition: chirality and braid structure",
       label: "sec:archimedean-condition-leptons",
       blocks: [
         "archimedean-condition-leptons-intro",
