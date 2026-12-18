@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Audit: docs/audits/2026-12-18-muon-conditional-six-step.md (§4c)
 -/
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
@@ -45,9 +46,9 @@ coordinates. The concrete operators are kernels `Kern n R = Fin n → Fin n → 
 coefficients of an operator on `Fin n → R`), with composition
 `(A * B) i j = ∑ k, A i k * B k j` and unit `δ`, made into a ring here (`Kern.instRing`), and
 the determinant `Kern.det` is defined here as the cofactor expansion along the first row
-(Laplace), computed recursively over `R` with no division (fraction-free). That expansion is
-the usual (Leibniz) determinant; the identification is the textbook cofactor theorem and is
-not restated here. Every determinant in the theorems below is this `Kern.det`.
+(Laplace), computed recursively over `R` with no division (fraction-free). The file proves
+that this expansion is the Leibniz determinant (`Kern.det_eq_leibniz`). Every determinant in
+the theorems below is this `Kern.det`.
 
 ## What Lean checks and what is supplied as data
 
@@ -69,11 +70,28 @@ not restated here. Every determinant in the theorems below is this `Kern.det`.
 by an exact-arithmetic script (`lean-gen/gen_fig8.py` in the muon-conditional working folder).
 Lean does not trust them: each literal is proved equal to the Lean-computed object.
 
-*Not checked here:* that `Sym^{N−1}` is multiplicative in general, that the Wada quotient is
-the Reidemeister torsion (Wada 1994, Kitano 1996), and the spin-structure bookkeeping that
-identifies `±` with Park's acyclic spin structures (arXiv 1712.08270, §5). `N = 8`
-(`T₈⁺ = 9604`, `T₈⁻ = 72900`) is computed by the same script but not checked here: the same
-`decide +kernel` pipeline at N = 8 ran out of memory (11 GB cap) on 2026-12-18.
+*Also checked here:* `Kern.det` (the cofactor recursion) equals the Leibniz sum
+`∑_σ sign σ ∏ᵢ M i (σ i)` over any commutative ring (`Kern.det_eq_leibniz`), so every
+determinant below is the usual one; and the spin-lift bookkeeping on the ring side: the
+longitude `y⁻¹ x y x⁻¹ x⁻¹ y x y⁻¹` goes to `[[−1, 4ω + 2], [0, −1]]` in both lifts (trace `−2`,
+commuting with the meridian), while the meridian has trace `+2` in `ρ⁺` and `−2` in `ρ⁻`
+(`holLong_eq`, `tr_holLong`, `tr_holLongMinus`, `tr_meridian_plus`, `tr_meridian_minus`).
+
+*Cited, not proved here:*
+* that the Wada quotient `det Φ(∂r/∂x) / det(Φ(z) − 1)` is the Reidemeister torsion of the
+  exterior: M. Wada, *Twisted Alexander polynomial for finitely presentable groups*,
+  Topology 33 (1994) 241–256, doi:10.1016/0040-9383(94)90013-2; T. Kitano, *Twisted Alexander
+  polynomial and Reidemeister torsion*, Pacific J. Math. 174 (1996) 431–442,
+  doi:10.2140/pjm.1996.174.431;
+* which of Park's spin structures (J. Park, *Reidemeister torsion, complex volume and Zograf
+  infinite product for hyperbolic 3-manifolds*, Geom. Topol. 23 (2019) 3687–3734,
+  arXiv:1712.08270, §5) carries the label `±`: Lean fixes the lifts by their meridian and
+  longitude signs above; reading those signs as Park's `(ε_m, ε_ℓ)` is the citation.
+
+`Sym^{N−1}` being multiplicative in general is not needed (each `Φ(r₂) = 1` is checked
+directly). `N = 8` (`T₈⁺ = 9604`, `T₈⁻ = 72900`) is computed by the same script but not
+checked here: the same `decide +kernel` pipeline at N = 8 ran out of memory (11 GB cap) on
+2026-12-18.
 -/
 
 namespace QOU.MassTheory.MuonConditional.Fig8ExactTorsion
@@ -202,6 +220,87 @@ theorem det_map [Ring S] (f : R →+* S) (M : Kern n R) : (map f M).det = f M.de
 
 end Ring
 
+/-! ### The cofactor expansion is the Leibniz determinant -/
+
+section Leibniz
+
+open Equiv
+
+variable [CommRing R]
+
+/-- The Leibniz sum `∑_σ sign σ · ∏ᵢ M i (σ i)` over permutations of `Fin n`. -/
+def leibniz (M : Kern n R) : R :=
+  ∑ σ : Perm (Fin n), ((Perm.sign σ : ℤ) : R) * ∏ i, M i (σ i)
+
+/-- The permutation of `Fin (n + 1)` that sends `0 ↦ p` and `k.succ ↦ p.succAbove (σ k)`:
+first `σ` on the rows below the top, then the cycle that moves `0` to position `p`. -/
+def liftPerm (p : Fin (n + 1)) (σ : Perm (Fin n)) : Perm (Fin (n + 1)) :=
+  p.cycleRange.symm * Perm.decomposeFin.symm (0, σ)
+
+theorem liftPerm_zero (p : Fin (n + 1)) (σ : Perm (Fin n)) : liftPerm p σ 0 = p := by
+  simp only [liftPerm, Perm.mul_apply, Perm.decomposeFin_symm_apply_zero]
+  exact (Equiv.symm_apply_eq _).mpr (Fin.cycleRange_self p).symm
+
+theorem liftPerm_succ (p : Fin (n + 1)) (σ : Perm (Fin n)) (k : Fin n) :
+    liftPerm p σ k.succ = p.succAbove (σ k) := by
+  simp only [liftPerm, Perm.mul_apply, Perm.decomposeFin_symm_apply_succ, Equiv.swap_self,
+    Equiv.refl_apply]
+  exact (Equiv.symm_apply_eq _).mpr (Fin.cycleRange_succAbove p (σ k)).symm
+
+/-- The sign of the inserted permutation is `(−1)^p · sign σ` (the cycle moving `0` to `p`
+has length `p + 1`). -/
+theorem sign_liftPerm (p : Fin (n + 1)) (σ : Perm (Fin n)) :
+    Perm.sign (liftPerm p σ) = (-1) ^ (p : ℕ) * Perm.sign σ := by
+  simp [liftPerm, Perm.sign_mul, Perm.sign_symm, Fin.sign_cycleRange, Perm.decomposeFin.symm_sign]
+
+/-- Every permutation of `Fin (n + 1)` is `liftPerm p σ` for exactly one pair: `p` is where
+it sends `0`, and `σ` is what it does on the remaining rows and columns. -/
+theorem liftPerm_bijective :
+    Function.Bijective (fun x : Fin (n + 1) × Perm (Fin n) => liftPerm x.1 x.2) := by
+  constructor
+  · rintro ⟨p, σ⟩ ⟨p', σ'⟩ h
+    simp only at h
+    have hp : p = p' := by rw [← liftPerm_zero p σ, ← liftPerm_zero p' σ', h]
+    subst hp
+    refine Prod.ext rfl (Equiv.ext fun k => Fin.succAbove_right_injective (p := p) ?_)
+    rw [← liftPerm_succ, ← liftPerm_succ, h]
+  · intro τ
+    set ρ : Perm (Fin (n + 1)) := (τ 0).cycleRange * τ with hρ
+    have hρ0 : (Perm.decomposeFin ρ).1 = 0 := by
+      have h1 := Perm.decomposeFin_symm_apply_zero (Perm.decomposeFin ρ).1 (Perm.decomposeFin ρ).2
+      rw [Prod.mk.eta, Equiv.symm_apply_apply] at h1
+      rw [← h1, hρ, Perm.mul_apply, Fin.cycleRange_self]
+    refine ⟨(τ 0, (Perm.decomposeFin ρ).2), ?_⟩
+    simp only [liftPerm]
+    have : Perm.decomposeFin.symm (0, (Perm.decomposeFin ρ).2) = ρ := by
+      rw [← hρ0, Prod.mk.eta, Equiv.symm_apply_apply]
+    rw [this, hρ, ← mul_assoc]
+    simp
+
+/-- **The first-row cofactor expansion is the Leibniz determinant.** By induction on the
+size: split each permutation by where it sends row `0` (`liftPerm_bijective`); the factor
+`M 0 p` comes out, the sign splits as `(−1)^p · sign σ`, and what is left is the Leibniz sum
+of the minor, which is its cofactor expansion by induction. -/
+theorem detL_eq_leibniz : ∀ (n : ℕ) (M : Kern n R), detL n M = leibniz M
+  | 0, M => by simp [detL, leibniz]
+  | n + 1, M => by
+    rw [leibniz, ← Fintype.sum_bijective _ liftPerm_bijective
+      (fun x : Fin (n + 1) × Perm (Fin n) =>
+        ((Perm.sign (liftPerm x.1 x.2) : ℤ) : R) * ∏ i, M i (liftPerm x.1 x.2 i)) _ (fun _ => rfl),
+      Fintype.sum_prod_type, detL]
+    refine Finset.sum_congr rfl fun p _ => ?_
+    rw [detL_eq_leibniz n, leibniz, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    rw [sign_liftPerm, Fin.prod_univ_succ, liftPerm_zero]
+    simp only [liftPerm_succ, minor]
+    push_cast
+    ring
+
+/-- `Kern.det` is the Leibniz determinant. -/
+theorem det_eq_leibniz (M : Kern n R) : M.det = leibniz M := detL_eq_leibniz n M
+
+end Leibniz
+
 end Kern
 
 /-- A 2×2 kernel `[[a, b], [c, d]]`. -/
@@ -269,6 +368,71 @@ theorem knot_relation (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : holW ω * holX = ho
       | linear_combination ω * hω
 
 end Holonomy
+
+/-! ## Which spin lifts: meridian and longitude traces
+
+A lift of the hyperbolic holonomy to `SL₂` is fixed by the sign of the meridian. With the
+Wirtinger longitude `ℓ = w̃ w = y⁻¹ x y x⁻¹ · x⁻¹ y x y⁻¹` (`w̃` is `w` read backwards), the
+holonomy sends `ℓ` to `−1 + (4ω + 2)·e₁₂`: it commutes with the meridian, its trace is `−2`,
+and its off-diagonal entry `4ω + 2` (a square root of `−12`) is the cusp shape. The word `ℓ`
+has eight letters in `x, y`, so flipping the sign of the meridian (which flips `y = x⁻¹z`
+too) leaves `ℓ` unchanged. Hence `ρ⁺` and `ρ⁻` are the two lifts with longitude sign
+`ε_ℓ = −1`, separated by the meridian sign `ε_m = tr/2 = +1, −1`. -/
+
+section SpinLift
+
+variable {R : Type*} [CommRing R]
+
+/-- The trace of a 2×2 kernel. -/
+def tr2 (A : Kern 2 R) : R := A 0 0 + A 1 1
+
+/-- The holonomy of the longitude `y⁻¹ x y x⁻¹ x⁻¹ y x y⁻¹`. -/
+def holLong (ω : R) : Kern 2 R :=
+  holYinv ω * holX * holY ω * holXinv * holXinv * holY ω * holX * holYinv ω
+
+/-- The longitude in the lift `x ↦ −X` (so `y ↦ −Y`). -/
+def holLongMinus (ω : R) : Kern 2 R :=
+  (-holYinv ω) * (-holX) * (-holY ω) * (-holXinv) * (-holXinv) * (-holY ω) * (-holX) *
+    (-holYinv ω)
+
+/-- Eight sign flips cancel: both lifts send the longitude to the same kernel. -/
+theorem holLongMinus_eq (ω : R) : holLongMinus ω = holLong ω := by
+  simp only [holLongMinus, holLong, neg_mul, mul_neg, neg_neg]
+
+/-- **The longitude holonomy** is `[[−1, 4ω + 2], [0, −1]]` when `ω² + ω + 1 = 0`. -/
+theorem holLong_eq (ω : R) (hω : ω ^ 2 + ω + 1 = 0) :
+    holLong ω = k2 (-1) (4 * ω + 2) 0 (-1) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [holLong, holX, holXinv, holY, holYinv, k2, Kern.mul_apply, Fin.sum_univ_two] <;>
+    first
+      | linear_combination (2 - 2 * ω) * hω
+      | linear_combination (-2 : R) * hω
+      | linear_combination (-2 * ω ^ 2) * hω
+
+/-- The longitude commutes with the meridian (it is a peripheral element). -/
+theorem holLong_comm (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : holLong ω * holX = holX * holLong ω := by
+  rw [holLong_eq ω hω]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [holX, k2, Kern.mul_apply, Fin.sum_univ_two]
+  all_goals ring
+
+/-- **Longitude sign `−1`**: the longitude has trace `−2` (in both lifts). -/
+theorem tr_holLong (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : tr2 (holLong ω) = -2 := by
+  rw [holLong_eq ω hω]; simp [tr2, k2]; ring
+
+theorem tr_holLongMinus (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : tr2 (holLongMinus ω) = -2 := by
+  rw [holLongMinus_eq, tr_holLong ω hω]
+
+/-- **Meridian sign `+1`** in `ρ⁺`: `tr X = 2`. -/
+theorem tr_meridian_plus : tr2 (holX : Kern 2 R) = 2 := by
+  simp [tr2, holX, k2]; ring
+
+/-- **Meridian sign `−1`** in `ρ⁻`: `tr (−X) = −2`. -/
+theorem tr_meridian_minus : tr2 (-holX : Kern 2 R) = -2 := by
+  simp [tr2, holX, k2]; ring
+
+end SpinLift
 /-! ## The Eisenstein integers `ℤ[ω]` as a computable ring -/
 
 /-- An Eisenstein integer `re + im·ω` with `ω² = −1 − ω`, stored as a pair of integers so
