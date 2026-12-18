@@ -484,3 +484,29 @@ The derived gaps at (1, C_K, D_Thomas), in ħω: 28 → 0.357, 50 → 0.447, 82 
 
 - **Reading (b).** The WKB median of 3.82 dex is above 2 × 1.35, so (a) fails. With the derived gap cusp, ²¹⁰Po goes from 16 dex to 3.95 dex, and the WKB median from 5.2 to 3.8 dex. But Q_α in 150–209 worsens (23.8 → 26.1 %), and the 1051 median goes to 20.5 %, still under the same-scale bound (22.4 %).
 - The derived cusp supplies most of the ²¹⁰Po effect that k = 4 carries, without any selected constant, at a cost in mid-mass Q_α. k_skew = 4 stays selected, and production is unchanged.
+
+## Stage 15: exact closure slopes from the smooth Fermi level λ̃ (2026-12-18)
+
+Preregistration `PREREGISTRATION_dn2m_stage15_fermi_level_closure_slopes.md` (Carl's tap, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVKNMBRepnFHqAvZQ48QPe2; q-spherical arm per Carl's msg cmsg_01CLiYvjTLE97k3bqmy2GDQM9S8nRAmKWmtHY2Zba24den). Modes lamA, lamQ of `dn2m_stage11_arm4_fermi_momentum_skew_probe.py`; witnesses `dn2m-stage11-arm4-skew-lam{A,Q}.witness.json`.
+
+λ̃(m_c) (order 6, width 1.2 ħω, spherical subshells N = 0..16), in ħω; pos = (λ̃ − e_below)/gap (stage 14 assumed 0.5):
+
+| m_c | lamA gap | lamA pos | lamQ gap | lamQ pos |
+|---|---|---|---|---|
+| 28 | 0.3574 | 0.494 | 0.3685 | 0.485 |
+| 50 | 0.4466 | 0.495 | 0.4764 | 0.482 |
+| 82 | 0.5359 | 0.570 | 0.5993 | 0.530 |
+| 126 | 0.3519 | 0.418 | 0.3490 | 0.275 |
+| 184 | 0.1061 | **−0.444** | not a closure | — |
+
+- lamA's gaps equal the 30-subshell derived gaps (check). At 184 the smooth Fermi level lies *below* the last filled level, so the slope below 184 has the wrong sign: 184 is not a closure of the smooth density at this width. In the q-spherical spectrum 184 is not a closure at all (order changes above N = 6). 28–126 stay closures in both.
+
+arm_4 (stage-11 table; ref = main 0.5571 %, 17.93 %, 1.348 dex, ²¹⁰Po 0.509):
+
+| mode | B2548 | Qα1051 | A≥150 | 150–209 | WKB6 | ²¹⁰Po dex |
+|---|---|---|---|---|---|---|
+| gapHO (st. 14) | 0.5973 % | 20.52 % | — | 26.12 % | 3.82 | 3.95 |
+| lamA | 0.6174 % | 22.93 % | 20.63 % | 29.96 % | 1.80 | 4.65 |
+| lamQ | 0.6582 % | 22.38 % | 19.86 % | 32.99 % | 3.51 | −2.60 |
+
+Reading **(b)** for both (lamQ Qα 22.38 % is inside 1.25 × 17.93 = 22.41 %, but WKB 3.51 > 2.70). The exact λ̃ moves the slopes off mid-gap mainly at 126 (λ̃ sits low in the gap, more so in q) and 184 (no closure). k_skew = 4 stays selected; nothing wired.

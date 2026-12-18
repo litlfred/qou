@@ -857,6 +857,77 @@ def main() -> int:
 
     s14_cache: dict[int, list[mp.mpf]] = {}
 
+    # ── Stage 15: smooth Fermi level λ̃(m_c) (Strutinsky order 6, width 1.2) on the full spherical spectrum ──
+    def _qint_s15(n_v: int) -> mp.mpf:
+        return (q0 ** n_v - q0 ** (-n_v)) / (q0 - one / q0)
+
+    def _cas_s15(l_v: int, qmode: bool) -> mp.mpf:
+        return _qint_s15(l_v) * _qint_s15(l_v + 1) if qmode else mp.mpf(l_v * (l_v + 1))
+
+    def spectrum_s15(qmode: bool) -> list[tuple[mp.mpf, int]]:
+        levs: list[tuple[mp.mpf, int]] = []
+        for n_o in range(0, 17):
+            ls = list(range(n_o % 2, n_o + 1, 2))
+            mean_c = mp.fsum(mp.mpf(2 * l_v + 1) * _cas_s15(l_v, qmode) for l_v in ls) / mp.mpf(
+                sum(2 * l_v + 1 for l_v in ls))
+            for l_v in ls:
+                for aligned in ((True,) if l_v == 0 else (True, False)):
+                    deg = 2 * l_v + 2 if aligned else 2 * l_v
+                    so = zero if l_v == 0 else (-mp.mpf(2 * l_v) * c_kenyon_unit if aligned
+                                                else mp.mpf(2 * (l_v + 1)) * c_kenyon_unit)
+                    cent = two * (_cas_s15(l_v, qmode) - mean_c) * d_nilsson_unit
+                    levs.append((half * (mp.mpf(2 * n_o) - cent + so), deg))
+        levs.sort(key=lambda t: t[0])
+        return levs
+
+    def _herm_s15(n_v: int, x_v: mp.mpf) -> mp.mpf:
+        h0, h1 = one, two * x_v
+        if n_v == 0:
+            return h0
+        for k_v in range(1, n_v):
+            h0, h1 = h1, two * x_v * h1 - mp.mpf(2 * k_v) * h0
+        return h1
+
+    gs_s15 = mp.mpf(6) / mp.mpf(5)
+    a_s15 = [mp.mpf((-1) ** m_v) / (mp.mpf(4) ** m_v * mp.factorial(m_v)) for m_v in range(4)]
+
+    def ntilde_s15(lam: mp.mpf, levs: list[tuple[mp.mpf, int]]) -> mp.mpf:
+        tot = zero
+        for e_v, deg in levs:
+            x_v = (lam - e_v) / gs_s15
+            ex = mp.exp(-x_v * x_v) / mp.sqrt(mp.pi)
+            n_k = half * (one + mp.erf(x_v))
+            for m_v in range(1, 4):
+                n_k -= a_s15[m_v] * ex * _herm_s15(2 * m_v - 1, x_v)
+            tot += mp.mpf(deg) * n_k
+        return tot
+
+    s15_info: dict[tuple[bool, int], tuple[mp.mpf, mp.mpf, mp.mpf] | None] = {}
+
+    def closure_s15(m_c: int, qmode: bool):
+        """(e_below, e_above, λ̃) in ħω for closure m_c on the (q-)spherical spectrum, or None if m_c is not a closure."""
+        key = (qmode, m_c)
+        if key in s15_info:
+            return s15_info[key]
+        levs = spectrum_s15(qmode)
+        cum, res = 0, None
+        for i_v, (e_v, deg) in enumerate(levs):
+            cum += deg
+            if cum == m_c and i_v + 1 < len(levs) and levs[i_v + 1][0] > e_v:
+                lo, hi = levs[0][0] - mp.mpf(10), levs[-1][0]
+                for _ in range(120):
+                    mid = (lo + hi) / two
+                    if ntilde_s15(mid, levs) < mp.mpf(m_c):
+                        lo = mid
+                    else:
+                        hi = mid
+                res = (e_v, levs[i_v + 1][0], (lo + hi) / two)
+                break
+            if cum > m_c:
+                break
+        s15_info[key] = res
+        return res
+
     def gap_shell_table(a_nuc: int) -> list[mp.mpf]:
         """Stage 14: shell table with endpoint slopes set by the derived gaps at hw(A)."""
         if a_nuc in s14_cache:
@@ -888,15 +959,33 @@ def main() -> int:
             # slopes (per unit f) of amp*P at the ends; g0'(0) = -1, g1'(1) = -1, g0(0)=g1(0)=g0(1)=g1(1)=0.
             sp0 = mp.diff(lambda fv: amp_of(fv) * p_of(fv), zero)
             sp1 = mp.diff(lambda fv: amp_of(fv) * p_of(fv), one)
-            g0v, g1v = derived_gap_hw(m0), derived_gap_hw(m1)
-            a_c = zero if g0v is None else (sp0 + half * g0v * hw_a * dm) / amp0
-            b_c = zero if g1v is None else (sp1 - half * g1v * hw_a * dm) / amp1
+            if mode14 in ("lamA", "lamQ"):
+                c0v, c1v = closure_s15(m0, mode14 == "lamQ"), closure_s15(m1, mode14 == "lamQ")
+                t0 = None if c0v is None else -(c0v[1] - c0v[2]) * hw_a * dm
+                t1 = None if c1v is None else (c1v[2] - c1v[0]) * hw_a * dm
+                a_c = zero if t0 is None else (sp0 - t0) / amp0
+                b_c = zero if t1 is None else (sp1 - t1) / amp1
+            else:
+                g0v, g1v = derived_gap_hw(m0), derived_gap_hw(m1)
+                a_c = zero if g0v is None else (sp0 + half * g0v * hw_a * dm) / amp0
+                b_c = zero if g1v is None else (sp1 - half * g1v * hw_a * dm) / amp1
             for m_v in range(m0, min(m1 + 1, 215)):
                 fv = mp.mpf(m_v - m0) / dm
                 g0 = -fv * ((one - fv) ** 2)
                 g1 = (fv ** 2) * (one - fv)
                 base[m_v] = amp_of(fv) * (p_of(fv) + a_c * g0 + b_c * g1)
         s14_cache[a_nuc] = base
+        if a_nuc == 208 and mode14 in ("lamA", "lamQ"):
+            for m_v in (28, 50, 82, 126, 184):
+                cv = closure_s15(m_v, mode14 == "lamQ")
+                if cv is None:
+                    print("S15", mode14, m_v, "NOT A CLOSURE")
+                else:
+                    gv = cv[1] - cv[0]
+                    print("S15", mode14, m_v, "e_below", mp.nstr(cv[0], 6), "e_above", mp.nstr(cv[1], 6),
+                          "lam", mp.nstr(cv[2], 6), "gap", mp.nstr(gv, 6),
+                          "pos", mp.nstr((cv[2] - cv[0]) / gv, 4), "slope+_hw", mp.nstr(-(cv[1] - cv[2]), 6),
+                          "slope-_hw", mp.nstr(cv[2] - cv[0], 6), "derived_gap_30", mp.nstr(derived_gap_hw(m_v), 6))
         if a_nuc == 208:
             print("S14 gaps_hw", {m: mp.nstr(derived_gap_hw(m), 6) for m in (28, 50, 82, 126, 184)},
                   "hw208", mp.nstr(hw_a, 6))
@@ -1140,7 +1229,7 @@ def main() -> int:
             pu = (three * w_tet) / mp.sqrt(am)
             dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
 
-            tbl_use = gap_shell_table(ai) if os.environ.get("DN2M_S11_MODE", "ref") in ("gapHO", "gapF") else sh_tbl_skew4
+            tbl_use = gap_shell_table(ai) if os.environ.get("DN2M_S11_MODE", "ref") in ("gapHO", "gapF", "lamA", "lamQ") else sh_tbl_skew4
             sh_sph = (tbl_use[zi] + tbl_use[ni]) if (zi < 215 and ni < 215) else zero
             sh_d = ((tbl_use[zi] + tbl_use[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
