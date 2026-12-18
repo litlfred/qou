@@ -679,6 +679,8 @@ export default chapter({
         "commutative-qou-remark",
         "heisenberg-commutator",
         "frobenius-hopf-substrate-remark",
+        "hecke-action-bring-cone",
+        "hecke-action-bring-cone-proof",
         "brings-coordinate-ring-remark",
         "substrate-parameter-planck-remark",
         "substrate-line-bundle-base-not-fibre",
