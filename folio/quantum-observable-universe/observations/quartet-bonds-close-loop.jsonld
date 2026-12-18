@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-quartet-bonds-close-loop",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:quartet-bonds-close-loop",
+  "kind": "conjecture",
+  "title": "A complete quartet closes its bonds' cup–caps into loops",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-bond-energy-counts-both-ends",
+    "papers/quantum-observable-universe/blocks/conj-bond-share-is-projector-trace"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "edge-share",
+    "wigner-quartet"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
+  "text": "quartet-bonds-close-loop.md",
+  "provenance": "authored"
+}

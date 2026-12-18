@@ -11,7 +11,7 @@ Follows RESULTS-quartet-weight.md and `QOU/Nuclear/QuartetK4Share.lean` (W4 is n
   loops inside the quartet. A closed cup–cap gives the loop value [2] (`BondWordReadingsTrace.close_factor_E`). Reading
   L: a quartet bond end sees e instead of P₀, occupancy tr e = 1/[2], so the quartet bond share is u_Q = 2/[2] = [2]·u_b.
 - The quartet increment per bond is Δ = u_Q − u_b = 2([2] − 1)/[2]². Ring identity (to be proved in Lean):
-  (q²+1)²·(1 − 2Δ) = (q − 1)⁴·… for the q-form below, so Δ ≤ ½ with equality exactly at q = 1. At q = 1 this is
+  (q²+1)²·Δ = 2q(q² − q + 1) and (q²+1)²·(1 − 2Δ) = (q − 1)⁴, so Δ ≤ ½ with equality exactly at q = 1. At q = 1 this is
   W4's ½ exactly. Nothing is chosen: [2] is the corpus loop value and the four-strand closure is Wigner's quartet.
 
 ## Rows (2542 nuclides; production components from rows_cache; Coulomb E_C ∝ 1/c)
