@@ -50,6 +50,14 @@ Results.
    the down spurion, then `w₁₂ = i a_u`, `w₂₃ = i c_u`, `a_d, c_d > 0`;
    `complexSkewCayley_hodge_subcase_consistent_int` (plaquette `-96768 ≠ 0`) and
    `real_spurions_no_cp`.
+8. `ThreePlusOneLinesPremise` (`[Conditional]`, zero instances; `conj:ckm-three-plus-one-lines`):
+   three `C₅` lines of `H^{1,0}(Bring)` are generations, the fourth is the coupling line.
+   `three_plus_one_coupling_iff_connects`: given the lines, "the spurion has the coupling-line
+   charge" is equivalent to "the spurion connects all three generations";
+   `three_plus_one_gives_common_texture`: the nearest-neighbour texture in both sectors, with no
+   hop non-vanishing assumed; `three_plus_one_and_hodge_dual_give_ckm_shape`: with
+   `HodgeDualSpurionBridge` (`conj:ckm-hodge-dual-coupling`), the texture, phase and positivity
+   fields of `ComplexSkewCayleyJarlskogClass`.
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no `sorry`, no axioms beyond Lean's core three.
 
@@ -419,5 +427,122 @@ theorem real_spurions_no_cp {R : Type*} [CommRing R] (au cu ad cd : R) :
     CkmMat3.sum3, CkmMat3.conjTranspose, CkmGauss.mul, CkmGauss.conj, CkmGauss.add,
     CkmGauss.ofReal, CkmGauss.scaleReal, CkmGauss.normSq]
   ring
+
+/-! ## §8. `[Conditional]` three-plus-one lines (zero instances)
+
+Owner card 2026-12-18 ("Name both, keep attacking"): the four non-zero `C₅` charges of
+`H^{1,0}(Bring)` split as three generation lines and one coupling line. -/
+
+/-- **`[Conditional]` `ThreePlusOneLinesPremise` (zero instances).** Framework premise
+(`conj:ckm-three-plus-one-lines`): the three generations carry three distinct non-zero `C₅`
+charges `q₁, q₂, q₃` (three of the four eigenlines of the face rotation on `H^{1,0}(Bring)`),
+the remaining non-zero charge `d` is the coupling line, and the quark spurion carries the
+charge of the coupling line, `s = ±d` (it lies in the real rotation plane `P_{±d}`). -/
+class ThreePlusOneLinesPremise (q1 q2 q3 d s : ZMod 5) : Prop where
+  gen_lines : q1 ≠ 0 ∧ q2 ≠ 0 ∧ q3 ≠ 0
+  gen_distinct : Distinct3 q1 q2 q3
+  coupling_line : d ≠ 0 ∧ d ≠ q1 ∧ d ≠ q2 ∧ d ≠ q3
+  coupling_charge : s = d ∨ s = -d
+
+/-- The finite core of the premise (standard, `decide`): three distinct non-zero charges of
+`ℤ/5` and the fourth non-zero charge `d`. A non-zero step `t` connects the three if and only if
+`t = ±d`; with `t = ±d`, the charge `3d` is the unique middle vertex. -/
+theorem zmod5_three_plus_one_core :
+    ∀ q1 q2 q3 d : ZMod 5, q1 ≠ 0 → q2 ≠ 0 → q3 ≠ 0 → Distinct3 q1 q2 q3 →
+      d ≠ 0 → d ≠ q1 → d ≠ q2 → d ≠ q3 →
+      (∀ t : ZMod 5, t ≠ 0 → (Connected3 t q1 q2 q3 ↔ (t = d ∨ t = -d))) ∧
+      ((Adj d q1 q2 ∧ Adj d q2 q3) ↔ q2 = 3 * d) := by
+  decide
+
+/-- **What the coupling field says (standard given the lines).** Under the line part of the
+premise, "the spurion carries the charge of the coupling line" is equivalent to "the spurion
+is charged and connects all three generations". So the premise has one content beyond the
+selection rule: which three of the four lines are generations. -/
+theorem three_plus_one_coupling_iff_connects (q1 q2 q3 d s : ZMod 5)
+    [inst : ThreePlusOneLinesPremise q1 q2 q3 d s] (t : ZMod 5) :
+    (t = d ∨ t = -d) ↔ (t ≠ 0 ∧ Connected3 t q1 q2 q3) := by
+  obtain ⟨h1, h2, h3⟩ := inst.gen_lines
+  obtain ⟨hd, hd1, hd2, hd3⟩ := inst.coupling_line
+  have core := zmod5_three_plus_one_core q1 q2 q3 d h1 h2 h3 inst.gen_distinct hd hd1 hd2 hd3
+  constructor
+  · intro ht
+    have ht0 : t ≠ 0 := by
+      rcases ht with rfl | rfl
+      · exact hd
+      · exact neg_ne_zero.mpr hd
+    exact ⟨ht0, (core.1 t ht0).2 ht⟩
+  · rintro ⟨ht0, hc⟩
+    exact (core.1 t ht0).1 hc
+
+/-- **Three-plus-one ⇒ the common nearest-neighbour texture.** Under the premise, label as
+generation 2 the middle line `3d`. Then every pair of generators supported on the selection
+rule of the coupling charge is nearest-neighbour in this common ordering: zero diagonal and
+`w₁₃ = z₁₃ = 0`. Unlike `CyclicSpurionTextureBridge`, no non-vanishing of hops is assumed: the
+connectivity comes from the lines. -/
+theorem three_plus_one_gives_common_texture {R : Type*} [CommRing R]
+    (q1 q2 q3 d s : ZMod 5) [inst : ThreePlusOneLinesPremise q1 q2 q3 d s]
+    (hmid : q2 = 3 * d)
+    (du1 du2 du3 : R) (w12 w13 w23 : CkmGauss R)
+    (dd1 dd2 dd3 : R) (z12 z13 z23 : CkmGauss R)
+    (hu : SelectionSupported s q1 q2 q3 du1 du2 du3 w12 w13 w23)
+    (hd : SelectionSupported s q1 q2 q3 dd1 dd2 dd3 z12 z13 z23) :
+    skewGeneral3 du1 du2 du3 w12 w13 w23 = skewNearest3 w12 w23 ∧
+    skewGeneral3 dd1 dd2 dd3 z12 z13 z23 = skewNearest3 z12 z23 := by
+  obtain ⟨h1, h2, h3⟩ := inst.gen_lines
+  obtain ⟨hd0, hd1, hd2, hd3⟩ := inst.coupling_line
+  have core := zmod5_three_plus_one_core q1 q2 q3 d h1 h2 h3 inst.gen_distinct hd0 hd1 hd2 hd3
+  have hpath : Adj d q1 q2 ∧ Adj d q2 q3 := core.2.mpr hmid
+  -- adjacency for `s = ±d` is adjacency for `d`
+  have hadj : ∀ a b : ZMod 5, Adj s a b ↔ Adj d a b := by
+    intro a b
+    rcases inst.coupling_charge with rfl | rfl
+    · exact Iff.rfl
+    · unfold Adj; rw [neg_neg]; exact or_comm
+  have hs : s ≠ 0 := by
+    rcases inst.coupling_charge with rfl | rfl
+    · exact hd0
+    · exact neg_ne_zero.mpr hd0
+  have h12 : Adj s q1 q2 := (hadj _ _).mpr hpath.1
+  have h23 : Adj s q2 q3 := (hadj _ _).mpr hpath.2
+  have h13 : ¬ Adj s q1 q3 := fun h => zmod5_no_triangle s q1 q2 q3 hs ⟨h12, h23, h⟩
+  exact ⟨selection_supported_is_nearest_neighbour s q1 q2 q3 hs h13 _ _ _ _ _ _ hu,
+    selection_supported_is_nearest_neighbour s q1 q2 q3 hs h13 _ _ _ _ _ _ hd⟩
+
+/-- Consistency witness (not an instance): generation charges `(2, 3, 4)`, coupling line
+`d = 1`, spurion charge `s = 1`; the middle is `3 = 3 · 1`. -/
+theorem threePlusOneLinesPremise_consistent :
+    ThreePlusOneLinesPremise 2 3 4 1 1 ∧ (3 : ZMod 5) = 3 * 1 :=
+  ⟨{ gen_lines := by decide
+     gen_distinct := by decide
+     coupling_line := by decide
+     coupling_charge := Or.inl rfl }, by decide⟩
+
+/-- **Both named premises ⇒ the texture and phase shape of the CKM conjecture.** Under
+`ThreePlusOneLinesPremise` (lines) and `HodgeDualSpurionBridge` (phase), with generation 2 the
+middle line, selection-supported generators are `K_u = skewNearest3 (i a_u) (i c_u)` and
+`K_d = skewNearest3 a_d c_d` with `a_u, a_d, c_d > 0`: the texture, phase and positivity fields
+of `ComplexSkewCayleyJarlskogClass`. The `J ≠ 0` field is not derived (it is generic). -/
+theorem three_plus_one_and_hodge_dual_give_ckm_shape {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R]
+    (q1 q2 q3 d s : ZMod 5) [ThreePlusOneLinesPremise q1 q2 q3 d s] (hmid : q2 = 3 * d)
+    (yu12 yu23 yd12 yd23 phid : R)
+    (du1 du2 du3 : R) (w12 w13 w23 : CkmGauss R)
+    (dd1 dd2 dd3 : R) (z12 z13 z23 : CkmGauss R)
+    [HodgeDualSpurionBridge yu12 yu23 yd12 yd23 phid w12 w23 z12 z23]
+    (hu : SelectionSupported s q1 q2 q3 du1 du2 du3 w12 w13 w23)
+    (hd : SelectionSupported s q1 q2 q3 dd1 dd2 dd3 z12 z13 z23) :
+    skewGeneral3 du1 du2 du3 w12 w13 w23 =
+        skewNearest3 ⟨0, yu12 * phid⟩ ⟨0, yu23 * phid⟩ ∧
+    skewGeneral3 dd1 dd2 dd3 z12 z13 z23 =
+        skewNearest3 ⟨yd12 * phid, 0⟩ ⟨yd23 * phid, 0⟩ ∧
+    0 < yu12 * phid ∧ 0 < yd12 * phid ∧ 0 < yd23 * phid := by
+  obtain ⟨tu, td⟩ :=
+    three_plus_one_gives_common_texture q1 q2 q3 d s hmid du1 du2 du3 w12 w13 w23
+      dd1 dd2 dd3 z12 z13 z23 hu hd
+  obtain ⟨hw12, hau, hw23, hz12, had, hz23, hcd⟩ :=
+    hodge_dual_spurion_gives_phase_shape yu12 yu23 yd12 yd23 phid w12 w23 z12 z23
+  refine ⟨?_, ?_, hau, had, hcd⟩
+  · rw [tu, hw12, hw23]
+  · rw [td, hz12, hz23]
 
 end QOU.StandardModel.CkmCyclicSelectionRuleTexture
