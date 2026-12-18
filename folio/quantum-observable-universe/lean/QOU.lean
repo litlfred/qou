@@ -2363,6 +2363,7 @@ import QOU.Nuclear.ReebTensorSpinOrbitReading
 import QOU.Nuclear.ReebTowerJacobiAnger
 import QOU.Nuclear.RouteANewtonPolygonDT
 import QOU.Nuclear.RouteCM3CategoryIdentification
+import QOU.Nuclear.RuledBondShareTrace
 import QOU.Nuclear.S3HaarUniformThreePortPlacement
 import QOU.Nuclear.SLeakMagnitudeOffsetRatio
 import QOU.Nuclear.SLeakMagnitudeTaylorRatio
@@ -2437,6 +2438,7 @@ import QOU.Nuclear.TransferMatrixEdgeSignature
 import QOU.Nuclear.TransferMatrixGroebnerAndValleyDemand
 import QOU.Nuclear.TransferMatrixNoSurfaceTerm
 import QOU.Nuclear.TritonAxialMecAndRow2BondEnergy
+import QOU.Nuclear.TurnbackTraceShare
 import QOU.Nuclear.TwoBodyIsovectorCount
 import QOU.Nuclear.TwoRowContentSum
 import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
