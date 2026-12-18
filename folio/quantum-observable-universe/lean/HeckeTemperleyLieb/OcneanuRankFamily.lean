@@ -201,9 +201,8 @@ finite rank sits strictly above it. -/
 theorem markovParam_sub_hecke {N : ℕ} (hN : 1 ≤ N) :
     markovParam N q - heckeCoeff q = heckeCoeff q / (q ^ (2 * N) - 1) := by
   have hd : q ^ (2 * N) - 1 ≠ 0 := ne_of_gt (denom_pos hq hN)
-  simp only [markovParam, heckeCoeff]
-  field_simp
-  ring
+  simp only [markovParam, heckeCoeff, QStep.stepTwo, div_eq_mul_inv]
+  linear_combination (q - q⁻¹) * (mul_inv_cancel₀ hd)
 
 /-- Every member of the family lies strictly above the Hecke coefficient. -/
 theorem markovParam_gt_hecke {N : ℕ} (hN : 1 ≤ N) : heckeCoeff q < markovParam N q := by

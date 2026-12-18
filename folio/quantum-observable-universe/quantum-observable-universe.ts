@@ -91,7 +91,7 @@ export default paper({
     chapterRef({ dir: "authors-note" }),
 
     // Owner ruling 2026-12-18 (17:31Z): three volumes, Mechanics,
-    // Elements, Empirical Comparisons (meqou-volumes.ts). Each volume opens
+    // Elements, Empirics (meqou-volumes.ts). Each volume opens
     // with a `partTitle` banner; LaTeX supplies the "Part N" prefix, so the
     // value is the bare title. Later chapters belong to the same Part until
     // the next `partTitle`.
@@ -111,6 +111,7 @@ export default paper({
     chapterRef({ dir: "brings-surface" }), // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
     chapterRef({ dir: "mass-endomorphism" }), // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
+    chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
 
     // ── Volume II: Elements. Particle definitions, the Standard Model and the
     // eightfold way, nuclei, atoms and molecules, then the emergence chapters.
@@ -135,11 +136,11 @@ export default paper({
     chapterRef({ dir: "information-theory" }), // Information-theoretic perspectives
     chapterRef({ dir: "measurement-observation" }), // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour
 
-    // ── Volume III: Empirical Comparisons, over R = the real numbers. Each
+    // ── Volume III: Empirics, over R = the real numbers. Each
     // comparison cites the defining lemma or definition and shows results.
     chapterRef({
       dir: "predicted-spectra",
-      partTitle: "Empirical Comparisons",
+      partTitle: "Empirics",
     }), // [NEW Ch 13 — Phase 5] Predicted spectra: fundamental fermions, mesons/nucleons, atomic shells, EM coupling — split from archimedean-universe
     chapterRef({ dir: "observations" }), // Ch 14 Physical observations / CODATA
 
