@@ -55,6 +55,16 @@ export default chapter({
     }),
 
     section({
+      title: "Transfer elements",
+      label: "sec:vacuum-transfer",
+      blocks: [
+        "vacuum-transfer-intro",
+        "transfer-matrix-difference-equation",
+        "transfer-element-identities",
+      ],
+    }),
+
+    section({
       title: "Calculus on the aether",
       label: "sec:vacuum-calculus",
       blocks: [

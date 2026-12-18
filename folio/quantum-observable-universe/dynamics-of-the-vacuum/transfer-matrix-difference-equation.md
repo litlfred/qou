@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, $h \in R$, and let $\sigma$ in an $R$-algebra satisfy $\sigma^2 = h\sigma + 1$. For $c, d \in R$ the [transfer matrix](#def:transfer-matrix-operator) $T = c\sigma + d$ satisfies*
+*Let $R$ be a commutative ring, $h \in R$, and let $\sigma$ in an $R$-algebra satisfy $\sigma^2 = h\sigma + 1$, as the braiding does under the [Hecke relation from the braiding](#prop:hecke-relations-from-braiding). For $c, d \in R$ the transfer element $T = c\sigma + d$ satisfies*
 
 $$
   T^2 = (ch + 2d)\,T - (d^2 + cdh - c^2),
@@ -17,3 +17,5 @@ $$
 For the roots, take $h = q - q^{-1}$. Then $x = q$ and $x = -q^{-1}$ both satisfy $x^2 = hx + 1$, so they are the two values a character of the relation can give to $\sigma$, and $T$ takes the values $cq + d$ and $d - cq^{-1}$ under them. Their sum is $c(q - q^{-1}) + 2d = ch + 2d$. Their product is $cdq - c^2 + d^2 - cdq^{-1} = d^2 + cdh - c^2$, where the only cancellation is $q \cdot q^{-1} = 1$. So they are the two roots of $X^2 - (ch + 2d)X + (d^2 + cdh - c^2)$, the characteristic polynomial of the recurrence. Everything uses only the ring operations and the inverse of the unit $q$; no division is needed. $\square$
 
 For $T = \sigma$ the solution is $\sigma^n = a_n\sigma + a_{n-1}$ for $n \ge 1$, where $a_0 = 0$, $a_1 = 1$ and $a_{n+1} = h\,a_n + a_{n-1}$. Its closed form, in cleared form, is $(q + q^{-1})\,a_n = q^n - (-q^{-1})^n$; both hold over any commutative ring, by induction on $n$ from $\sigma^2 = h\sigma + 1$ and $h = q - q^{-1}$. A transfer matrix is therefore a finite-step operator in the sense of difference equations: its powers are fixed by two initial values and the two Hecke eigenvalues.
+
+After transcription, $T$ is the [transfer matrix](#def:transfer-matrix-operator) of the mass theory, the image of the transfer element in the regular representation.
