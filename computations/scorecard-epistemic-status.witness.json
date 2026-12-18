@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-17T23:09:44.979868+00:00",
-  "commitSha": "678a0ab8824124232f08feb84cfac34df1abf005",
+  "computedAt": "2026-12-18T14:47:22.827227+00:00",
+  "commitSha": "d45eb8f50e26cf8f2e12b025c84e8e921c916ca6",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "7bbb5e8ebeab",
-  "scriptCommitSha": "ffa747f42daa00870f4cdc028b47791d803fcfe7",
+  "scriptHash": "203f5285f41f",
+  "scriptCommitSha": "9eb812e30a4336387da0190f04de3d7ef5b7ca02",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 60,
@@ -607,6 +607,46 @@
           "A14"
         ],
         "name": "binding with one-cell edge share"
+      },
+      "binding_projector_bond_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ProjectorBondShare.lean",
+        "basis_excerpt": "class BondShareIsProjectorTrace",
+        "gloss": "bond share tr P0 = 1/[2]^2 on every edge (P0 = e/[2], the j=0 channel projector of the ruled cup-cap bond e = q - sigma); conditional on BondShareIsProjectorTrace (a share is the trace probability of its channel projector; no instance) and on the production spectral measure; proved: tr P0 + tr P1 = 1 and 4 tr P0 <= 1 for every q (equality only at q^2 = 1), so the port count holds; preregistered (commit df6bb889c4); edges carry half the production edge term, the flat ~34 % shortfall is the missing cell binding (qou-h1e0); shell term fixed per nucleus; corpus Coulomb at its default cell",
+        "conjectures": [
+          {
+            "label": "conj:bond-share-is-projector-trace",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
+            "title": "A bond's share is the trace of its channel projector"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding with the bond share 1/2 replaced by tr P0 = 1/[2]^2 on every edge"
+          }
+        ],
+        "rests_on": [
+          "A2",
+          "A17"
+        ],
+        "name": "binding with projector bond share"
       },
       "binding_turnback_bulk_share": {
         "status": "Selected",
@@ -2318,7 +2358,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 11,
-      "Conditional": 53,
+      "Conditional": 54,
       "Identification": 1,
       "Unclassified": 8
     },
@@ -2405,6 +2445,11 @@
           "item": "Symmetry term a_kin/(1+κA^(-1/3))·[D² + D(D+4)]/A, D = |N − Z| (production Q_β/Q_α and #13355 arms)",
           "where": "`computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `QOU/Nuclear/PauliKineticSymmetryShape.lean` (#13413)",
           "status": "D² half derived: kinetic a_kin = ε_F/3 = 11.6732 MeV at r₀^FCC (#13387); Pauli filling gives pure D². D(D+4) = 4T(T+2) half: shape and coefficient Reading (virial), not derived (owner card 2026-12-11)."
+        },
+        "A17": {
+          "item": "`BondShareIsProjectorTrace`: a bond's share is tr P0 = 1/[2]^2, the trace of its j = 0 channel projector",
+          "where": "`QOU/Nuclear/ProjectorBondShare.lean`",
+          "status": "Open (Reading). Proved under it: partition of unity tr P0 + tr P1 = 1 and the port bound 4s <= 1 for every q (PR 15460)."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
@@ -2514,6 +2559,7 @@
         "binding_one_cell_edge_share",
         "binding_light_full_bond_share",
         "binding_turnback_bulk_share",
+        "binding_projector_bond_share",
         "binding_edge_share_unknown_mechanism",
         "binding_pauli_ladder",
         "binding_pauli_ladder_edge_share",

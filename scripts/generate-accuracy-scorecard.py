@@ -97,6 +97,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json", "§3.2c (ladder plus edge share row, conditional)"),
     ("computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json", "§3.2c (one-cell edge share row, conditional)"),
     ("computations/probes/bulk_share_turnback_trace/bulk-share-turnback-trace.witness.json", "§3.2c (turnback bulk share row, conditional)"),
+    ("computations/probes/projector_bond_share/projector-bond-share.witness.json", "§3.2c (projector bond share row, conditional)"),
     ("computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json", "§3.2c (full bond share on A<=4 row, conditional)"),
     ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
@@ -1781,6 +1782,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(tb['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(tb['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(tb_l['mean_abs_pct']), 1)}%`) | "
         f"`{_fmt_ppq(_m(tb['mean_abs_pct']) / HUNDRED)}` | {_st('binding_turnback_bulk_share')} |"
+    )
+
+    pj_w = loaded["computations/probes/projector_bond_share/projector-bond-share.witness.json"]
+    pj, pj_l, pj_p = pj_w["Q|all"], pj_w["Q|light A<=20"], pj_w["P|all"]
+    binding_3d_band_rows.append(
+        f"| Projector bond share: bond share $\\mathrm{{tr}}\\,P_0 = 1/[2]_q^2$ on every edge, the trace of the $j = 0$ channel projector of the cup–cap bond $e = [2]_q P_0$ ($\\tfrac14$ at $q = 1$; partition of unity and the port bound $4s \\le 1$ proved for every $q$; preregistered), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row; production on the same set `{_fmt_fixed(_m(pj_p['mean_abs_pct']), 2)}%`; under-binds in every band, the flat shortfall is the missing cell binding) | `{int(pj['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(pj['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(pj['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $A \\le 20$ `{_fmt_fixed(_m(pj_l['mean_abs_pct']), 1)}%`) | "
+        f"`{_fmt_ppq(_m(pj['mean_abs_pct']) / HUNDRED)}` | {_st('binding_projector_bond_share')} |"
     )
 
     um_w = loaded["computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"]["arms"]

@@ -26,6 +26,19 @@ Ring-first, over an ordered commutative ring; no measured value.
 
 namespace QOU.Nuclear.ProjectorBondShare
 
+/-- **Primary conjecture (no instance).** A bond's share is the Markov trace of its `j = 0` channel
+projector `P₀ = e/[2]`: the probability that the bonded pair sits in the bond channel. With the
+convention-D trace this value satisfies `(q²+1)²·s = q²` (`TurnbackTraceShare.idempotent_trace_mul`). -/
+class BondShareIsProjectorTrace {R A : Type*} [CommRing R] [Ring A] (tr : A → R) (P₀ : A) (s : R) :
+    Prop where
+  share : s = tr P₀
+
+/-- Under the reading, a share inherits any identity of `tr P₀`. -/
+theorem share_of_projector_trace {R A : Type*} [CommRing R] [Ring A] {tr : A → R} {P₀ : A} {s : R}
+    {q : R} [h : BondShareIsProjectorTrace tr P₀ s] (hP : (q ^ 2 + 1) ^ 2 * tr P₀ = q ^ 2) :
+    (q ^ 2 + 1) ^ 2 * s = q ^ 2 := by
+  rw [h.share]; exact hP
+
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The `j = 0` and `j = 1` channel shares sum to one. -/
