@@ -1,0 +1,6 @@
+S5: dim H0(K)^G = 0; dim Sym2 H0(K)^G = 1; dim H0(2K)^G = 0
+S4: dim H0(K)^G = 0; dim Sym2 H0(K)^G = 2; dim H0(2K)^G = 1
+A4: dim H0(K)^G = 1; dim Sym2 H0(K)^G = 2; dim H0(2K)^G = 1
+A4 multiplicity of character w^0 in H0(2K): 1
+A4 multiplicity of character w^1 in H0(2K): 1
+A4 multiplicity of character w^2 in H0(2K): 1
