@@ -6,10 +6,10 @@
 
 ## Arms (only the spherical shell table changes; everything else is main's arm_4)
 
-- **ref:** main's table, `amp(f)·[(1 − 6f(1−f)) − 4 f(1−f)(1−2f)]` on the shells from 50 up (where main applies the skew). It must reproduce main's witness (binding 0.5571 %, Q_α 17.93 %), or the run is void.
+- **ref:** main's table, `amp(f)·[(1 − 6f(1−f)) − 4 f(1−f)(1−2f)]` for N, Z ≥ 28 (the shells 28–50 onward, where main applies the skew). It must reproduce main's witness (binding 0.5571 %, Q_α 17.93 %), or the run is void.
 - **u (primary, derived):** `amp(f)·[1 − 6u(1−u)]` with u = (M^{1/3} − m₀^{1/3})/(m₁^{1/3} − m₀^{1/3}). This is the symmetric profile written in the Fermi-momentum variable (k_F R ∝ M^{1/3}), with no k at all. The amplitude interpolation stays linear in f, as in main.
 - **k0 (control):** the skew set to 0, which is main's `sh_tbl_sym`.
-- **kproj (diagnostic):** the polynomial skew with the per-shell projections of the u profile recorded in stage 10 (0.99, 0.86, 0.76 for 50–82, 82–126, 126–184, and 0.76 above). It is shown only to check that the u arm and its polynomial stand-in agree.
+- **kproj (diagnostic):** the polynomial skew with the per-shell projections of the u profile recorded in stage 10 (1.16, 0.99, 0.86, 0.76, 0.68 for 28–50, 50–82, 82–126, 126–184, 184–258). It is shown only to check that the u arm and its polynomial stand-in agree.
 
 ## Reported, side by side, no arm chosen by its miss
 
