@@ -10595,7 +10595,7 @@
    "name": "QOU.FluidDynamics.AcousticHorizonContext",
    "short": "AcousticHorizonContext",
    "kind": "class",
-   "file": "folio/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean",
+   "file": "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean",
    "line": 42,
    "prop_fields": 9,
    "fields": 19,

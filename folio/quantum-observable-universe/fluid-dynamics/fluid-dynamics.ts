@@ -68,9 +68,6 @@ export default chapter({
         "q-turbulence-spectrum",
         "q-turbulence-prediction",
         "berry-vortex-moduli",
-        "acoustic-horizon-conditions",
-        "acoustic-horizon-thermodynamics",
-        "acoustic-gravitational-emergence",
       ],
     }),
 

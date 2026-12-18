@@ -1293,12 +1293,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.ts",
         "label": "prop:acoustic-horizon-conditions",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean",
+        "lean_path": "content/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 0,

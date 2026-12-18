@@ -2216,7 +2216,7 @@
   "QOUBlocks:FluidDynamics.AcousticHorizonConditions": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.AcousticHorizonConditions",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2579,7 +2579,7 @@
   "QOUBlocks:InformationTheory.BigBangState": {
    "library": "QOUBlocks",
    "module": "InformationTheory.BigBangState",
-   "source": "folio/quantum-observable-universe/information-theory/big-bang-state.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/big-bang-state.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2667,7 +2667,7 @@
   "QOUBlocks:InformationTheory.GravitationalConstant": {
    "library": "QOUBlocks",
    "module": "InformationTheory.GravitationalConstant",
-   "source": "folio/quantum-observable-universe/information-theory/gravitational-constant.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
