@@ -146,6 +146,19 @@ theorem IsCont.interval {n : ℕ} {v : ℕ → ℤ} (hv : IsCont n v) :
     (by rcases hvi with h | h <;> rw [h] <;> simp only [min_le_iff, le_max_iff] at hx1 hx2 ⊢ <;> omega)
   exact ⟨j, by omega, hvj⟩
 
+/-- The `k`-th entry of a content vector lies in `[−k, k]`. -/
+theorem IsCont.abs_le {n : ℕ} {v : ℕ → ℤ} (hv : IsCont n v) : ∀ k < n, |v k| ≤ k := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    intro hk
+    rcases Nat.eq_zero_or_pos k with rfl | hk0
+    · simp [hv.1]
+    obtain ⟨i, hi, hvi⟩ := hv.2.1 k hk0 hk
+    have := ih i hi (by omega)
+    rw [_root_.abs_le] at this ⊢
+    constructor <;> rcases hvi with h | h <;> omega
+
 /-- **Addable contents are never adjacent.** A content vector cannot be extended both by `c`
 and by `c + 1`. -/
 theorem not_adjacent_nodes {n : ℕ} {v w : ℕ → ℤ} (hvw : ∀ i < n, v i = w i) {c : ℤ}
@@ -188,5 +201,66 @@ theorem not_adjacent_nodes {n : ℕ} {v w : ℕ → ℤ} (hvw : ∀ i < n, v i =
     · obtain ⟨k, hk, hvk⟩ := hv.interval i (by omega) c (by rw [hi']; simp only [min_le_iff]; omega)
         (by rw [hi']; simp only [le_max_iff]; omega)
       exact (hex k (by omega)).1 hvk
+
+/-- Bounded pieces of `IsCont`, each decidable. -/
+def ContNb (n : ℕ) (v : ℕ → ℤ) : Prop := ∀ k < n, 0 < k → ∃ i < k, v i = v k + 1 ∨ v i = v k - 1
+
+/-- Between equal entries a `c + 1` occurs. -/
+def ContUp (n : ℕ) (v : ℕ → ℤ) : Prop := ∀ j < n, ∀ i < j, v i = v j → ∃ k < j, i < k ∧ v k = v i + 1
+
+/-- Between equal entries a `c − 1` occurs. -/
+def ContDn (n : ℕ) (v : ℕ → ℤ) : Prop := ∀ j < n, ∀ i < j, v i = v j → ∃ k < j, i < k ∧ v k = v i - 1
+
+instance (n : ℕ) : DecidablePred (ContNb n) := fun _ => by unfold ContNb; infer_instance
+instance (n : ℕ) : DecidablePred (ContUp n) := fun _ => by unfold ContUp; infer_instance
+instance (n : ℕ) : DecidablePred (ContDn n) := fun _ => by unfold ContDn; infer_instance
+
+theorem isCont_iff_bounded {n : ℕ} {v : ℕ → ℤ} :
+    IsCont n v ↔ v 0 = 0 ∧ ContNb n v ∧ ContUp n v ∧ ContDn n v := by
+  constructor
+  · rintro ⟨h0, h1, h2⟩
+    refine ⟨h0, fun k hk hk0 => h1 k hk0 hk, fun j hj i hij hv => ?_, fun j hj i hij hv => ?_⟩
+    · obtain ⟨⟨a, ha1, ha2, ha3⟩, -⟩ := h2 i j hij hj hv; exact ⟨a, ha2, ha1, ha3⟩
+    · obtain ⟨-, ⟨a, ha1, ha2, ha3⟩⟩ := h2 i j hij hj hv; exact ⟨a, ha2, ha1, ha3⟩
+  · rintro ⟨h0, h1, h2, h3⟩
+    refine ⟨h0, fun k hk0 hk => h1 k hk hk0, fun i j hij hj hv => ⟨?_, ?_⟩⟩
+    · obtain ⟨a, ha1, ha2, ha3⟩ := h2 j hj i hij hv; exact ⟨a, ha2, ha1, ha3⟩
+    · obtain ⟨a, ha1, ha2, ha3⟩ := h3 j hj i hij hv; exact ⟨a, ha2, ha1, ha3⟩
+
+instance (n : ℕ) : DecidablePred (IsCont n) := fun v =>
+  decidable_of_iff' _ (isCont_iff_bounded (n := n) (v := v))
+
+/-- An entry at distance `≥ 2` from every earlier entry can be swapped to the front. -/
+theorem move_left (hS : LocalRules n S) :
+    ∀ k, ∀ v ∈ S, k < n → (∀ i < k, 2 ≤ |v i - v k|) → ∃ v' ∈ S, v' 0 = v k := by
+  intro k
+  induction k with
+  | zero => intro v hv _ _; exact ⟨v, hv, rfl⟩
+  | succ k ih =>
+    intro v hv hk hfar
+    have hsw := hS.swap v hv k hk (hfar k (by omega))
+    obtain ⟨v', hv', h0⟩ := ih (sw k v) hsw (by omega) (fun i hi => by
+      rw [sw_apply_of_lt _ hi, sw_apply_left]; exact hfar i (by omega))
+    exact ⟨v', hv', by rw [h0, sw_apply_left]⟩
+
+/-- **Okounkov–Vershik.** A set of vectors obeying the local rules whose members all start at `0`
+consists of content vectors. -/
+theorem isCont_of_localRules (hS : LocalRules n S) (h0 : ∀ v ∈ S, v 0 = 0) {v : ℕ → ℤ}
+    (hv : v ∈ S) : IsCont n v := by
+  refine ⟨h0 v hv, fun k hk0 hk => ?_, fun i j hij hj hvij =>
+    between hS (j - i) v hv i j (by omega) (by omega) hj hvij⟩
+  by_contra hno
+  push_neg at hno
+  have hfar : ∀ i < k, 2 ≤ |v i - v k| := by
+    intro i hi
+    have hne : v k ≠ v i := by
+      intro he
+      obtain ⟨⟨a, ha1, ha2, ha3⟩, -⟩ := between hS (k - i) v hv i k (by omega) (by omega) hk he.symm
+      exact (hno a (by omega)).1 (by rw [ha3, he])
+    exact two_le_abs hne (fun h => (hno i hi).2 (by omega)) (fun h => (hno i hi).1 (by omega))
+  obtain ⟨v', hv', hv'0⟩ := move_left hS k v hv hk hfar
+  have := hfar 0 hk0
+  rw [h0 v hv, ← hv'0, h0 v' hv'] at this
+  simp at this
 
 end QOU.MassTheory.MTower.CableContentVectors
