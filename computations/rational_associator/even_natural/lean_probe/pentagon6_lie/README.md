@@ -10,6 +10,17 @@ Pentagon (1 + phiDeg2 + phiDeg4 + phiDeg6) (t 7 0) (t 7 1) (t 7 3) (t 7 4) (t 7 
 Kernel work: 431 small `decide +kernel` checks, about 43 min in total (most take 2 to 18 s), peak
 10.9 GB on one check. The word-form harness needed 172 checks, about 2.5 h, peak 13.5 GB.
 
+**Dec 18, later: the full associator in `U4 7`.** `L6.assocU4_seven :
+AssocU4 7 (expHalfTrunc 7) (1 + phiDeg2 + phiDeg4 + phiDeg6)` (constant term, inversion (5.12),
+hexagon, pentagon) compiles, with the same three axioms. It is unconditional: it does not use the library's
+Furusho route (`assocU4_of_pentagon'`), which needs the `GroupLikeKAssociatorTower` hypothesis.
+- Hexagon (`HGlue.hexagon_seven`): a three-strand computation (only `t₁₂, t₁₃, t₂₃`, so no `A`
+  letters and cheap products). `gen3.lean` writes 242 checks (2 to 3 s each, about 10 min) and
+  `HAssemble.hex_ev`: `5806080³·46080 · e(t₁₃+t₂₃) = (KΦ)(46080e)(KΦ)(46080e)(KΦ)`, exactly in
+  the normal form.
+- Inversion (`Inv.inv_mem_FF`): `Φ(X,Y)Φ(Y,X) − 1 ∈ FF 7` in `ℚ⟨X,Y⟩`, by one word-level kernel
+  check of the part below length 7. This gives `Inv512 (Fil 7 1) Φ` through `eval_mem_Fil`.
+
 ## The mathematics
 
 - `Φ = exp ψ`, with `ψ` written in the Lyndon basis (standard bracketing). Integer Lie polynomials
@@ -46,7 +57,10 @@ python3 run.py Lits checks.txt            # 360 checks, sequential
 lean -s 1000000 --root=src src/L6/Assemble.lean -o out/L6/Assemble.olean -i out/L6/Assemble.ilean
 lean -s 1000000 --run gen2.lean           # 17 s
 python3 run.py ELits echecks.txt          # 71 checks
-for m in EDefect GlueA GlueAlg GlueB; do lean -s 1000000 --root=src src/L6/$m.lean -o out/L6/$m.olean -i out/L6/$m.ilean; done
+for m in EDefect GlueA GlueAlg GlueB HDefs Inv; do lean -s 1000000 --root=src src/L6/$m.lean -o out/L6/$m.olean -i out/L6/$m.ilean; done
+lean -s 1000000 --run gen3.lean           # hexagon, 4 s
+python3 run.py HLits hchecks.txt          # 242 checks
+for m in HAssemble HGlue; do lean -s 1000000 --root=src src/L6/$m.lean -o out/L6/$m.olean -i out/L6/$m.ilean; done
 ```
 
 ## Lessons
