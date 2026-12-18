@@ -15,6 +15,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-aether-horizontal-vertical-operator"
   ],
+  "leanVerified": true,
   "text": "aether-horizontal-vertical-operator-proof.md",
   "provenance": "authored"
 }
