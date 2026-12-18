@@ -18,6 +18,7 @@
     "papers/unital-groebner-bases/blocks/thm-ugb-main"
   ],
   "cites": [
+    "references/bergman1978",
     "references/bokutchenli2011"
   ],
   "text": "pbw-corollary-proof.md",

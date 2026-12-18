@@ -43,7 +43,7 @@ trivial: $\mathcal{G}$ is a Gröbner–Shirshov basis of $J$.
 
 *The Composition–Diamond lemma gives the basis.* For a set of relations in a free
 algebra over a commutative ring whose leading coefficients are units, the
-Composition–Diamond lemma \cite{bokutchenli2011} says that all compositions are
+Composition–Diamond lemma (George M. Bergman's diamond lemma, stated over a commutative base ring \cite{bergman1978}; see also \cite{bokutchenli2011} for the field case) says that all compositions are
 trivial if and only if the words containing no leading word map to an $R$-basis
 of the quotient. Here those words are the non-decreasing words
 $x_{i_1} x_{i_2} \cdots x_{i_n}$, $i_1 \leq i_2 \leq \cdots \leq i_n$, so their
@@ -59,7 +59,7 @@ $R$-basis. Sending the class of the non-decreasing word
 $x_1^{a_1} \cdots x_N^{a_N}$ in $\mathfrak{U}\mathfrak{g}$ to the monomial
 $x_1^{a_1} \cdots x_N^{a_N}$ in $S\mathfrak{g}$ is a bijection between the two
 bases, so it extends to an isomorphism of $R$-modules
-$\mathfrak{U}\mathfrak{g} \cong S\mathfrak{g}$.
+$\mathfrak{U}\mathfrak{g} \cong S\mathfrak{g}$. The Lean formalisation stops at the sorted-word basis of $\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J$; this last identification is not formalised.
 
 The source's proof argues that $\mathcal{G}$ is a Gröbner basis through the
 converse direction of Theorem 8, which is open in the generality of this paper
