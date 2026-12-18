@@ -1232,7 +1232,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Knot/FigureEightSelfDuality.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-volume.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.ts"
   },
   {
    "label": "prop:skein-crossing-asymmetry",

@@ -734,7 +734,7 @@
         "QOU.ParticleInteractions.BorromeanQuark"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
       "lean_sha": "f47f222f5fec",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"

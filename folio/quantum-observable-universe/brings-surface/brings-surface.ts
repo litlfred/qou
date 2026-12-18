@@ -255,9 +255,6 @@ export default chapter({
         "orientation-annulus-index",
         "annulus-index-classification",
         "annulus-index-classification-proof",
-        "lepton-ladder-annulus-index",
-        "lepton-ladder-confinement-chirality",
-        "lepton-ladder-burau-alexander",
       ],
     }),
     section({
@@ -292,7 +289,6 @@ export default chapter({
       label: "sec:orbital-symmetry-embedding",
       blocks: [
         "orbital-symmetry-embedding-intro",
-        "orbital-fourier-decomposition",
         "fivefold-symmetry",
         "fivefold-symmetry-table2-data",
         "fivefold-symmetry-table1-data",
@@ -340,7 +336,6 @@ export default chapter({
         "chi-minus-six-chain",
         "terminal-morphism-brings",
         "archimedean-yekutieli",
-        "photon-wavefront-example",
       ],
     }),
     section({
@@ -394,7 +389,6 @@ export default chapter({
         "descartes-elliptic-curve-interpretation",
         "archimedean-calabi-yau",
         "descent-one-dim",
-        "archimedean-leptons",
         "archimedean-chirality",
         "light-cone-affine",
         "descartes-braid-structure-generality",
@@ -410,8 +404,6 @@ export default chapter({
       label: "sec:brings-complements-filtration",
       blocks: [
         "bring-heat-trace-remark",
-        "cohomological-embedding-hadron-remark",
-        "torus-knot-generators-interpretation",
         "embeddability-closure-spectral-filter",
         "embeddability-closure-interpretation",
         "genus-filtration-ideal-derivation",

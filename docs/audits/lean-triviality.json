@@ -4571,7 +4571,7 @@
     },
     "QOU.orbital_fourier_decomposition": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
       "checked_at": "2026-11-21T18:59:16.544Z"
     },
     "QOU.orbital_space_normal_bundle": {

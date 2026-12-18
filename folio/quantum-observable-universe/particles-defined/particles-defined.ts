@@ -44,6 +44,7 @@ export default chapter({
         "photon-lie-closure",
         "photon-lie-closure-trace-kernel",
         "photons-cannot-hear-tl-kernel",
+        "photon-wavefront-example",
       ],
     }),
     section({
@@ -70,6 +71,8 @@ export default chapter({
         "beta-decay-skein",
         "sector-labelled-mass",
         "electron-anomalous-moment-sum-rule",
+        "archimedean-leptons",
+        "labelled-mass-trace",
       ],
     }),
     section({

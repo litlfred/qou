@@ -122,7 +122,6 @@ export default chapter({
         "q-energy-terms-and-limits",
         "noether-theorem-callout",
         "knot-operator-energy-vanishing",
-        "knot-operator-energy-consumers",
         "skein-archimedean-shadow",
         "t211-ideal-annihilation",
       ],

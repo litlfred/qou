@@ -615,7 +615,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-volume.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.ts",
         "label": "prop:self-dual-higgs-real-volume",
         "kind": "proposition",
         "sibling_lean_exists": false,

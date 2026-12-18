@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/brings-surface/lepton-ladder-confinement-chirality",
-    "path": "folio/quantum-observable-universe/brings-surface/lepton-ladder-confinement-chirality"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-confinement-chirality",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/lepton-ladder-confinement-chirality"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

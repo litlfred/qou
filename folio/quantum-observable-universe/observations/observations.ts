@@ -600,6 +600,7 @@ export default chapter({
         "comparisons-mass-endomorphism-intro",
         "recomputed-low-isotope-mass-table-table1-data",
         "recomputed-low-isotope-mass-table-table2-data",
+        "categorical-mass-markov-comparison",
       ],
     }),
 
