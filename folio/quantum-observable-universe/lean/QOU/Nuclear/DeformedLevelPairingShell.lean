@@ -242,4 +242,55 @@ theorem trivialModel :
   binding_eq := fun Z N => by
     simp [shellPair, gridEnergy]
 
+/-! ## q-sphere spin-orbit doublet splitting (stage 18)
+
+With `a = q^{1/2}` a unit and `b = a⁻¹`, write `ν k = a^k − b^k` for the cleared numerator of the
+balanced `q`-number of the half-integer `k/2`, so that `[k/2]_q = ν k / ν 2`. For the two spin
+channels `j± = l ± ½` of an orbital `l ≥ 1` (set `m = 2l − 1`, so `2j₋ = m`, `2j₊ = m + 2`), the
+difference of the `q`-Casimir eigenvalues `J_q²(j) = [j]_q[j+1]_q` is the quantum dimension
+`[2l+1]_q`:
+`[j₊][j₊+1] − [j₋][j₋+1] = [2l+1]_q`,
+which, cleared of the common denominator `ν 2 ²`, reads
+`ν(m+2)·ν(m+4) − ν m·ν(m+2) = ν(2m+4)·ν 2`.
+Classically (`q → 1`) the left side is `j₊(j₊+1) − j₋(j₋+1) = 2l + 1`, the doublet splitting of
+`l·s`. -/
+
+/-- `a^(k+j) * b^k = a^j` when `a * b = 1`. -/
+theorem pow_add_mul_pow_cancel {R : Type*} [CommRing R] (a b : R) (hab : a * b = 1)
+    (k j : ℕ) : a ^ (k + j) * b ^ k = a ^ j := by
+  rw [pow_add, mul_comm (a ^ k) (a ^ j), mul_assoc, ← mul_pow, hab, one_pow, mul_one]
+
+/-- The `q`-Casimir doublet splitting is the quantum dimension `[2l+1]_q` (cleared form). -/
+theorem qCasimir_doublet_splitting {R : Type*} [CommRing R] (a b : R) (hab : a * b = 1)
+    (m : ℕ) :
+    (a ^ (m + 2) - b ^ (m + 2)) * (a ^ (m + 4) - b ^ (m + 4))
+        - (a ^ m - b ^ m) * (a ^ (m + 2) - b ^ (m + 2))
+      = (a ^ (2 * m + 4) - b ^ (2 * m + 4)) * (a ^ 2 - b ^ 2) := by
+  have hba : b * a = 1 := by rw [mul_comm]; exact hab
+  have h1 : a ^ (m + 2) * b ^ (m + 4) = b ^ 2 := by
+    have := pow_add_mul_pow_cancel b a hba (m + 2) 2
+    rw [show m + 2 + 2 = m + 4 by ring] at this; rw [mul_comm]; exact this
+  have h2 : b ^ (m + 2) * a ^ (m + 4) = a ^ 2 := by
+    have := pow_add_mul_pow_cancel a b hab (m + 2) 2
+    rw [show m + 2 + 2 = m + 4 by ring] at this; rw [mul_comm]; exact this
+  have h3 : a ^ m * b ^ (m + 2) = b ^ 2 := by
+    have := pow_add_mul_pow_cancel b a hba m 2
+    rw [mul_comm]; exact this
+  have h4 : b ^ m * a ^ (m + 2) = a ^ 2 := by
+    have := pow_add_mul_pow_cancel a b hab m 2
+    rw [mul_comm]; exact this
+  have h5 : a ^ (2 * m + 4) * b ^ 2 = a ^ (2 * m + 2) := by
+    have := pow_add_mul_pow_cancel a b hab 2 (2 * m + 2)
+    rw [show 2 + (2 * m + 2) = 2 * m + 4 by ring] at this; exact this
+  have h6 : b ^ (2 * m + 4) * a ^ 2 = b ^ (2 * m + 2) := by
+    have := pow_add_mul_pow_cancel b a hba 2 (2 * m + 2)
+    rw [show 2 + (2 * m + 2) = 2 * m + 4 by ring] at this; exact this
+  have e1 : a ^ (m + 2) * a ^ (m + 4) = a ^ (2 * m + 6) := by rw [← pow_add]; ring_nf
+  have e2 : b ^ (m + 2) * b ^ (m + 4) = b ^ (2 * m + 6) := by rw [← pow_add]; ring_nf
+  have e3 : a ^ m * a ^ (m + 2) = a ^ (2 * m + 2) := by rw [← pow_add]; ring_nf
+  have e4 : b ^ m * b ^ (m + 2) = b ^ (2 * m + 2) := by rw [← pow_add]; ring_nf
+  have e5 : a ^ (2 * m + 4) * a ^ 2 = a ^ (2 * m + 6) := by rw [← pow_add]
+  have e6 : b ^ (2 * m + 4) * b ^ 2 = b ^ (2 * m + 6) := by rw [← pow_add]
+  linear_combination e1 + e2 - h1 - h2 + h3 + h4 - e3 - e4 - e5 - e6 + h5 + h6
+
 end QOU.Nuclear.DeformedLevelPairing

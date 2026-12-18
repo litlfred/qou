@@ -6,7 +6,7 @@ export default conjecture({
   lean: {
     ref: "qou:QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShell",
   },
-  uses: ["conj:lipkin-nogami-shared-core-qbeta-qalpha"],
+  uses: ["conj:lipkin-nogami-shared-core-qbeta-qalpha", "def:q-angular-momentum"],
   cites: ["nilsson1955", "strutinsky1967", "bohr-mottelson-pines1958"],
   computation: {
     engine: "mpmath",
