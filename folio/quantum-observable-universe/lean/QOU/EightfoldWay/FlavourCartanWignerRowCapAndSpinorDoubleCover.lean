@@ -11,6 +11,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+
 /-!
 # Stage-`T2` Extended Flavour Cartan Hypercharge (`36` States & Third-Grading Orthogonality), Wigner Row-Cap Coefficient Identities, and `D10` `SU(2) → SO(3)` vs `D11` Logical Independence
 
@@ -373,7 +374,8 @@ theorem staircase_321_suN_qdim_vanishes_at_N2_survives_N3_N4
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simp [staircase321ContentNum, wQInt]
   · unfold staircase321ContentNum staircase321HookProd
-    simp only [wQInt]
+    have h1 : wQInt q qInv 1 = 1 := rfl
+    simp only [wQInt, h1]
     ring
   · unfold staircase321ContentNum staircase321HookProd
     ring

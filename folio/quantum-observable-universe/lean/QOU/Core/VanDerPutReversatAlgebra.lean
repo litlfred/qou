@@ -4,6 +4,7 @@ import Mathlib.Data.Int.ModEq
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+
 /-!
 # QOU.Core.VanDerPutReversatAlgebra — pre-fibre (`T2`) `q`-difference algebra over `K((z))`
 
@@ -81,13 +82,13 @@ def twistHomR (q : Kˣ) : KhatR K →+* KhatR K where
     ext m
     simp only [twistFunR_coeff, coeff_mul, Finset.mul_sum]
     have hs : ∀ x, (twistFunR q x).support = x.support := twistFunR_support q
-    have hA : Finset.addAntidiagonal (twistFunR q f).isPWO_support
+    have hA : Finset.antidiagonal (twistFunR q f).isPWO_support
         (twistFunR q g).isPWO_support m =
-        Finset.addAntidiagonal f.isPWO_support g.isPWO_support m := by
-      ext ij; simp only [Finset.mem_addAntidiagonal, hs]
+        Finset.antidiagonal f.isPWO_support g.isPWO_support m := by
+      ext ij; simp only [Finset.mem_antidiagonal, hs]
     rw [hA]
     refine Finset.sum_congr rfl fun ij hij => ?_
-    rw [Finset.mem_addAntidiagonal] at hij
+    rw [Finset.mem_antidiagonal] at hij
     have hpow : ((q ^ m : Kˣ) : K) = ((q ^ ij.1 : Kˣ) : K) * ((q ^ ij.2 : Kˣ) : K) := by
       rw [← hij.2.2, zpow_add, Units.val_mul]
     rw [hpow]
@@ -97,7 +98,7 @@ def twistHomR (q : Kˣ) : KhatR K →+* KhatR K where
 
 /-- **The difference automorphism** `φ` of `K̂ = K((z))`, `φ f(z) = f(qz)`, for `q : Kˣ`. -/
 def phiR (q : Kˣ) : KhatR K ≃+* KhatR K :=
-  RingEquiv.ofHomInv (twistHomR q) (twistHomR q⁻¹)
+  RingEquiv.ofRingHom (twistHomR q) (twistHomR q⁻¹)
     (by ext f m; simp [twistHomR, ← mul_assoc])
     (by ext f m; simp [twistHomR, ← mul_assoc])
 

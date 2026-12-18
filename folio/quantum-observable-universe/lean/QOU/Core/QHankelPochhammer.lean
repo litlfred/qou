@@ -6,6 +6,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+
 set_option autoImplicit false
 
 /-!
@@ -406,7 +407,7 @@ theorem hahnExtonSeries_jacobi_form {Q t : Rˣ} {S : R → R}
   have e3 : (Q : R) * ((Q ^ (j + 1) : Rˣ) : R) = ((Q ^ (j + 2) : Rˣ) : R) := by
     rw [show j + 2 = j + 1 + 1 by ring, zpow_add_one (Q) (j + 1), Units.val_mul]
     ring
-  dsimp only
+  try dsimp only
   linear_combination ((Q⁻¹ : Rˣ) : R) * h
     + ((Q⁻¹ : Rˣ) : R) * S ((Q ^ (j + 1) : Rˣ) : R) * e3
     - ((t : R) ^ 2 * S ((Q ^ (j + 2) : Rˣ) : R)
