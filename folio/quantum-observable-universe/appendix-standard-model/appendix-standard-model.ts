@@ -95,6 +95,7 @@ export default chapter({
         "bring-a4-seesaw-pmns-weinberg-lock",
         "bring-a4-seesaw-pmns-weinberg-lock-proof",
         "bring-a4-seesaw-pmns-comparison",
+        "majorana-condensate-scale",
         "bring-a4-seesaw-pmns-conjecture",
         "strand-slot-separates-gen1",
         "slot-from-even-shape",

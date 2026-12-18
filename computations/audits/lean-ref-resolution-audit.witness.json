@@ -4292,7 +4292,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.ts",
         "ref": "qou:QOU.FluidDynamics.helicity_conservation",
         "kind": "proposition",
         "pkg": "qou",
@@ -4303,7 +4303,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean"
+          "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -4311,7 +4311,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.ts",
         "ref": "qou:QOU.FluidDynamics.kelvin_dispersion_derivation",
         "kind": "proposition",
         "pkg": "qou",
@@ -4322,7 +4322,7 @@
         "lake_root_declares": true,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.lean",
+          "folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.lean",
           "folio/quantum-observable-universe/lean/QOU/FluidDynamics/kelvin_dispersion_derivation.lean"
         ],
         "grep_hit": true,
@@ -4661,7 +4661,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.ts",
         "ref": "qou:QOU.FluidDynamics.QNavierStokes",
         "kind": "definition",
         "pkg": "qou",
@@ -4672,7 +4672,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes.lean"
+          "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -4718,7 +4718,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/qns-shell-tail-collapse.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/qns-shell-tail-collapse.ts",
         "ref": "qou:QOU.FluidDynamics.PhysicalLayerLeray.trajectory_tail_collapse",
         "kind": "proposition",
         "pkg": "qou",
@@ -4737,7 +4737,7 @@
         "resolved_via": "grep_under_lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/qns-unit-layers.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/qns-unit-layers.ts",
         "ref": "qou:QOU.FluidDynamics.qns_unit_layers",
         "kind": "definition",
         "pkg": "qou",
@@ -4748,7 +4748,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/fluid-dynamics/qns-unit-layers.lean"
+          "folio/quantum-observable-universe/mechanics-of-the-aether/qns-unit-layers.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -4855,7 +4855,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/two-vortex-channel-algebra.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/two-vortex-channel-algebra.ts",
         "ref": "qou:QOU.FluidDynamics.TwoVortexChannelAlgebra.channel_algebra",
         "kind": "proposition",
         "pkg": "qou",
