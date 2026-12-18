@@ -217,6 +217,22 @@
         "reviewed_at": "2026-12-07T23:56:13.519Z",
         "reviewed_sha": "590d8293eba90fc9bf27dd6d95c8fdce86d280b5",
         "notes": "Independent review (observations drain, bean qou-dtrs). Statement: for r > Vol(4_1) > 0 the equation (1-q^-1)^2 = Vol(4_1)/r has exactly one root q > 1, equal to (1 - sqrt(Vol(4_1)/r))^-1. Lean QOU.Experimental.local_aether_q_unique_root states exactly this for real 0 < V < r (existence-uniqueness plus the closed form), sorry-free via unique_q_solution. Narrative proof argues by monotonicity of f(q)=(1-q^-1)^2 on (1,inf) onto (0,1) and solves; Lean solves via sqrt of the positive hbar; same content. No measured value enters the referenced theorem (codata_ratio_in_range in the same file is separate and not referenced)."
+      },
+      {
+        "field_hash": {
+          "md": "10531fe3ac46",
+          "ts": "8a2bbd2dc1bc",
+          "lean": "fde7f08c9745"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:45:38.928790Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Diff since the 2026-12-07 pass (590d8293eba): CAL-2 -> Cal_q in .md and proof; sibling .lean retired the measured field q_approx (|q - 1.1097| < 0.001) from LocalAetherQ to fsh-guts. Statement (r > Vol(4_1) gives exactly one real root q > 1, equal to (1 - sqrt(Vol/r))^-1) = local_aether_q_unique_root (local-substrate-q.lean:94) for any real V, r with 0 < V < r (V > 0 is the hyperbolic volume's positivity, used in the proof as Vol(4_1) > 0); proof explains monotonicity of (1-q^-1)^2 on (1,inf) and the square-root inversion, matching unique_q_solution. No measured value in the lean.ref or the proof. Compiled sibling with lean-direct, rc=0; #print axioms = propext, Classical.choice, Quot.sound. Not agreement-blocking but noted: the same sibling still carries codata_ratio_in_range (decimal literals 2.02988 / 206.7682827, L118) and measured decimals in the module docstring."
       }
     ],
     "proof-rater-strategy-clarity": [
