@@ -4327,6 +4327,27 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  // Strong-CP light ingest, 2026-12-18 (docs/audits/2026-12-18-strong-cp-light-ingest.md).
+  { id: "feruglio-parriciatu-strumia-titov2024-strong-cp-without-axions" },
+  { id: "vecchi2025-cp-theta-zero-not-pi" },
+  { id: "khriplovich-vainshtein1994-theta-jarlskog" },
+  { id: "feldmann-mannel-schwertfeger2015-rg-flavour-invariants" },
+  { id: "jenkins-manohar2009-flavor-invariants" },
+  { id: "gaiotto-kapustin-komargodski-seiberg2017-theta-time-reversal" },
+  { id: "feng-rowell-ming2022-braided-su-n-k" },
+  { id: "cordova-hong-koren2024-non-invertible-pq" },
+  { id: "feruglio-strumia-titov2023-modular-qcd-angle" },
+  { id: "valenti-vecchi2023-running-topological-angles" },
+  { id: "tuba-wenzl1999-b3-representations" },
+  { id: "nelson1984-naturally-weak-cp" },
+  { id: "barr1984-strong-cp-without-pq" },
+  { id: "bento-branco-parada1991-minimal-strong-cp" },
+  { id: "branco-lavoura-mota1989-nni" },
+  { id: "babu-mohapatra1990-strong-cp-parity" },
+  { id: "barr-chang-senjanovic1991-strong-cp-parity" },
+  { id: "khriplovich1986-induced-theta" },
+  { id: "georgi-randall1986-flavor-conserving-cp" },
+  { id: "teranishi1986-invariants-matrices" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
