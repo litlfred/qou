@@ -602,7 +602,7 @@
     {
       "id": "categorical-hodge-star",
       "prefLabel": "categorical Hodge star",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over $R$ with higher differential forms $\\Omega^k(A)$ ([higher forms](#def:higher-forms)). The **categorical Hodge star** is the involution $\\star \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$ defined by",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with higher differential forms $\\Omega^k(A)$ ([higher forms](#def:higher-forms)). The **categorical Hodge star** is the involution $\\star \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$ defined by",
       "notation": "categorical-hodge-star",
       "scopeNote": "Defined at def:categorical-hodge-star (definition) in \"Quantum Universes\", section \"Structures on a Quantum Universe\"; Lean: qou:QOU.CatHodgeInvolution.",
       "source": "folio/quantum-observable-universe/quantum-universes/categorical-hodge-star.md#def:categorical-hodge-star",
@@ -620,7 +620,7 @@
     {
       "id": "categorical-jet",
       "prefLabel": "jet object",
-      "definition": "A jet object packages an element of $A$ together with its infinitesimal variation. Let $(\\mathbf{C}, A, \\tau)$ be a [quantum universe](#def:quantum-universe) over a commutative ring $R$ with connection $\\nabla$ ([categorical connection](#def:categorical-connection)), and assume $A$ is commutative, so that $I = \\ker(\\mu \\colon A \\otimes A \\to A)$ is an ideal of $A \\otimes A$. The **jet object** is the first-jet module",
+      "definition": "A jet object packages an element of $A$ together with its infinitesimal variation. Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with connection $\\nabla$ ([categorical connection](#def:categorical-connection)), and assume $A$ is commutative, so that $I = \\ker(\\mu \\colon A \\otimes A \\to A)$ is an ideal of $A \\otimes A$. The **jet object** is the first-jet module",
       "notation": "categorical-jet",
       "scopeNote": "Defined at def:categorical-jet (definition) in \"Quantum Universes\", section \"Structures on a Quantum Universe\"; Lean: qou:QOU.CategoricalJet.",
       "source": "folio/quantum-observable-universe/quantum-universes/categorical-jet.md#def:categorical-jet",
@@ -674,7 +674,7 @@
     {
       "id": "categorical-point",
       "prefLabel": "categorical point",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe. A **categorical point** of $A$ is a morphism $p \\colon \\mathbf{1} \\to A$. The augmentation ideal at $p$ is $\\mathfrak{m}_p = \\ker(p^* \\colon A \\to \\mathbf{1})$, and the germ of $A$ at $p$ is the quotient $A / \\mathfrak{m}_p^2$.",
+      "definition": "Let $(\\mathbf{C}, A)$ be a quantum universe. A **categorical point** of $A$ is a morphism $p \\colon \\mathbf{1} \\to A$. The augmentation ideal at $p$ is $\\mathfrak{m}_p = \\ker(p^* \\colon A \\to \\mathbf{1})$, and the germ of $A$ at $p$ is the quotient $A / \\mathfrak{m}_p^2$.",
       "notation": "categorical-point",
       "scopeNote": "Defined at def:categorical-point (definition) in \"Quantum Observable Universes\", section \"Harmonic particle states and categorical points\"; Lean: qou:QOU.CategoricalPoint.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-point.md#def:categorical-point",
@@ -890,7 +890,7 @@
     {
       "id": "classical-limit-obstruction",
       "prefLabel": "classical limit obstruction",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over a Noetherian ring $R$ with aether parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring assumed Noetherian, with aether parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group",
       "notation": "classical-limit-obstruction",
       "scopeNote": "Defined at def:classical-limit-obstruction (definition) in \"Lifting and Descent\", section \"Kummer filtration and motivic Galois enrichment\"; Lean: qou:QOU.ClassicalLimitObstruction.",
       "source": "folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction.md#def:classical-limit-obstruction",
@@ -1736,7 +1736,7 @@
     {
       "id": "frobenius-pairing",
       "prefLabel": "Frobenius pairing",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a [quantum universe](#def:quantum-universe) with multiplication $\\mu \\colon A \\otimes A \\to A$ and Frobenius form $\\int_A \\colon A \\to \\mathbf{1}$. The **Frobenius pairing** is the composite:",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with multiplication $\\mu \\colon A \\otimes A \\to A$ and Frobenius form $\\int_A \\colon A \\to \\mathbf{1}$. The **Frobenius pairing** is the composite:",
       "notation": "frobenius-pairing",
       "scopeNote": "Defined at def:frobenius-pairing (definition) in \"Quantum Universes\", section \"The Quantum Universe\"; Lean: qou:QOU.FrobeniusPairing.",
       "source": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing.md#def:frobenius-pairing",
@@ -2114,7 +2114,7 @@
     {
       "id": "higher-forms",
       "prefLabel": "higher differential forms",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a [quantum universe](#def:quantum-universe) with differential calculus $\\Omega^1(A)$. The **higher differential forms** are the graded $A$-bimodule:",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with differential calculus $\\Omega^1(A)$. The **higher differential forms** are the graded $A$-bimodule:",
       "notation": "higher-forms",
       "scopeNote": "Defined at def:higher-forms (definition) in \"Quantum Universes\", section \"Uniqueness and the $\\mathrm{SU}(2)$ realisation\"; Lean: qou:QOU.HigherForms.",
       "source": "folio/quantum-observable-universe/quantum-universes/higher-forms.md#def:higher-forms",
@@ -4188,6 +4188,15 @@
       "notation": "quantum-universe",
       "scopeNote": "Defined at def:quantum-universe (definition) in \"Quantum Universes\", section \"The Quantum Universe\"; Lean: qou:QOU.QuantumUniverse.",
       "source": "folio/quantum-observable-universe/quantum-universes/quantum-universe.md#def:quantum-universe",
+      "status": "authored"
+    },
+    {
+      "id": "quantum-universe-model",
+      "prefLabel": "model of a quantum universe",
+      "definition": "Given a commutative counting ring $R$, a **model of a quantum universe** over $R$ is a triple $(\\mathbf{C}, A, \\tau)$ equipping a [quantum universe](#def:quantum-universe) $(\\mathbf{C}, A)$ with a strong monoidal **transcription functor** (\\cite{lawvere1963}, \\cite{lack2004}) $$ \\tau \\colon \\mathbf{C} \\xrightarrow{\\ \\tau_{\\mathcal{D}}\\ } \\mathcal{D}_R \\xrightarrow{\\ F\\ } R\\text{-}\\mathbf{Mod} $$ factoring through an $R$-linear balanced braided monoidal category $\\mathcal{D}_R$ equipped with a faithful $R$-linear strong monoidal fibre functor $F \\colon \\mathcal{D}_R \\to R\\text{-}\\mathbf{Mod}$, such that on the transcribed target $\\mathcal{D}_R$: 1. **(Unit simplicity)** Scalar multiplication identifies the counting ring with the transcribed vacuum endomorphisms: $R \\xrightarrow{\\ \\sim\\ } \\mathrm{End}_{\\mathcal{D}_R}(\\mathbf{1}_R)$, $r \\mapsto r \\cdot \\mathrm{id}_{\\mathbf{1}_R}$. 2. **(Universal first-order calculus)** The transcribed multiplication $\\tau_{\\mathcal{D}}(\\mu) \\colon \\tau_{\\mathcal{D}}(A) \\otimes \\tau_{\\mathcal{D}}(A) \\to \\tau_{\\mathcal{D}}(A)$ admits a kernel $\\Omega^1(\\tau_{\\mathcal{D}} A) = \\ker \\tau_{\\mathcal{D}}(\\mu)$ in $\\mathcal{D}_R$.",
+      "notation": "quantum-universe-model",
+      "scopeNote": "Defined at def:quantum-universe-model (definition) in \"Quantum Universes\", section \"The Quantum Universe\"; Lean: qou:QOU.Core.FunctorialModels.QUModel.",
+      "source": "folio/quantum-observable-universe/quantum-universes/quantum-universe-model.md#def:quantum-universe-model",
       "status": "authored"
     },
     {
