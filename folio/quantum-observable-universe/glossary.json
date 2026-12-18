@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T22:56:18.314Z",
+  "generated": "2026-12-18T23:07:27.903Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -3442,18 +3442,18 @@
     },
     {
       "slug": "ns-obstruction",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Navier--Stokes obstruction",
       "block": "def:ns-obstruction",
       "kind": "definition",
       "lean": "qou:NSObstruction"
     },
     {
       "slug": "ns-regular-qou",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Levi vorticity twist and NS-regular observability",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The Navier--Stokes obstruction",
       "block": "def:ns-regular-qou",
       "kind": "definition",
       "lean": "qou:QOU.GaugeFieldFluidDynamics.BoundaryObservability"

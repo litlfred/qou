@@ -1246,7 +1246,7 @@
         "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FccPauliKineticSymReal.lean",
         "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md",
         "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
       ]
     },
@@ -1449,7 +1449,7 @@
         "docs/coordination/2026-05-20-lambda-p-followons-ledger.md",
         "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md",
         "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
       ]
     },
@@ -3755,7 +3755,7 @@
       "record_sites": 2,
       "files": [
         "folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
-        "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.md"
+        "folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.md"
       ]
     },
     {
@@ -3768,7 +3768,7 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.md",
+        "folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.md",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/molecular-bond-binding-from-trefoil-insertion.attestations.json"
       ]
     },
