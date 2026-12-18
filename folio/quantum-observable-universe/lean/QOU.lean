@@ -385,7 +385,6 @@ import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.ConcentratedColumnCollapse
 import MathlibExt.ContactForms
 import MathlibExt.Core
-import MathlibExt.CupAlgebraGeneratorObservability
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
 import MathlibExt.DirectionalWronskian
