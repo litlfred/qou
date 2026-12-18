@@ -1,0 +1,353 @@
+import Mathlib.Tactic
+import QOU.BraidsAndKnots.FibreRankGrowth
+
+/-!
+# Colour rank three from the colour vacuum ring
+
+Let `W` be the colour object with `τ(W) ≅ Rⁿ` free of rank `n`, and let
+`w ∈ τ(W)^{⊗3}` be the image of its degree-three volume form. The colour
+vacuum ring is the derivation-quotient algebra (Dubois-Violette, *Multilinear
+forms and graded algebras*; Bocklandt–Schedler–Wemyss, *Superpotentials and
+higher order derivations*)
+
+  `A_w = R⟨τ(W)⟩ / (∂₁ w, …, ∂ₙ w)`,
+
+one quadratic relation for each generator. When `A_w` is Koszul and
+Artin–Schelter regular of global dimension three (Artin–Schelter, *Graded
+algebras of global dimension 3*), its Hilbert series is
+
+  `1 / (1 − n t + n t² − t³) = 1 / ((1 − t)(1 − (n − 1) t + t²))`.
+
+That identity is the named hypothesis `CubicHilbert` (no instance here, as
+for `CupHilbert` in `VacuumRingCupHilbert`). Its first difference is the
+quadratic (cup) Hilbert recurrence with `m = n − 1`, so the rank-two result
+of `FibreRankGrowth` transfers.
+
+Results, over `ℤ`, with no `q`, no field and no real numbers:
+
+* `diff_fibreRanks` : the first differences `a k − a (k − 1)` satisfy
+  `FibreRanks (n − 1)`;
+* `three_le_of_generated` : non-negative ranks of an algebra generated in
+  degree one (a zero graded piece stays zero) force `3 ≤ n`; for `n ≤ 2`
+  the ranks reach `0` and later turn positive again;
+* `two_mul_eq_of_three` : at `n = 3`, `2 a k = (k + 1)(k + 2)`, the ranks of
+  the polynomial ring in three variables;
+* `two_pow_le_of_four_le` : for `n ≥ 4`, `2 ^ k ≤ a k`;
+* `polyBounded_iff_eq_three` and `subexp_iff_eq_three` : for non-negative
+  ranks generated in degree one, polynomial growth, and already the weaker
+  "some `a k < 2 ^ k`", each hold exactly when `n = 3`.
+
+The second form is the one a Noetherian ring supplies: a locally finite
+connected graded Noetherian algebra has subexponential growth (Stephenson–
+Zhang, *Growth of graded Noetherian rings*, cited, not formalised), so it
+cannot have `2 ^ k ≤ a k` for every `k`.
+-/
+
+namespace QOU.BraidsAndKnots.ColourVacuumRingGrowth
+
+open QOU.BraidsAndKnots.FibreRankGrowth
+
+/-- **Named hypothesis (Koszul AS-regular colour vacuum ring).** The graded
+ranks `a k` of `R⟨τ(W)⟩/(∂w)` satisfy
+`(Σ a_k t^k)(1 − n t + n t² − t³) = 1`, coefficientwise. -/
+structure CubicHilbert (n : ℤ) (a : ℕ → ℤ) : Prop where
+  zero : a 0 = 1
+  one : a 1 = n
+  two : a 2 = n ^ 2 - n
+  step : ∀ k, a (k + 3) = n * a (k + 2) - n * a (k + 1) + a k
+
+/-- Generated in degree one: `A_{k+1} = A_1 · A_k`, so a zero graded piece
+forces the next one to be zero. -/
+def GeneratedInDegreeOne (a : ℕ → ℤ) : Prop :=
+  ∀ k, a k = 0 → a (k + 1) = 0
+
+/-- First differences: `δ a 0 = a 0`, `δ a (k + 1) = a (k + 1) − a k`. -/
+def diff (a : ℕ → ℤ) : ℕ → ℤ
+  | 0 => a 0
+  | k + 1 => a (k + 1) - a k
+
+variable {n : ℤ} {a : ℕ → ℤ}
+
+/-- **The factor `1/(1 − t)`.** The first differences of the cubic ranks are
+the quadratic (cup) ranks with `m = n − 1`. -/
+theorem diff_fibreRanks (h : CubicHilbert n a) : FibreRanks (n - 1) (diff a) where
+  zero := by simp [diff, h.zero]
+  one := by simp [diff, h.zero, h.one]
+  step k := by
+    cases k with
+    | zero => simp [diff, h.zero, h.one, h.two]; ring
+    | succ j =>
+      show a (j + 3) - a (j + 2) = (n - 1) * (a (j + 2) - a (j + 1)) - (a (j + 1) - a j)
+      rw [h.step j]; ring
+
+/-- Each rank is the previous one plus a difference. -/
+theorem eq_add_diff (a : ℕ → ℤ) (k : ℕ) : a (k + 1) = a k + diff a (k + 1) := by
+  simp [diff]
+
+/-- Non-negative ranks of an algebra generated in degree one force `3 ≤ n`.
+For `n < 0`, `a 1 < 0`; for `n = 0`, `a 1 = 0` but `a 3 = 1`; for `n = 1`,
+`a 3 = 0` but `a 4 = 1`; for `n = 2`, `a 5 = 0` but `a 6 = 1`. -/
+theorem three_le_of_generated (h : CubicHilbert n a) (hd : ∀ k, 0 ≤ a k)
+    (hg : GeneratedInDegreeOne a) : 3 ≤ n := by
+  have h1 := h.one
+  have h2 := h.two
+  have h3 := h.step 0
+  have h4 := h.step 1
+  have h5 := h.step 2
+  have h6 := h.step 3
+  simp only [h.zero] at h3
+  by_contra hn
+  have hn0 : 0 ≤ n := by have := hd 1; omega
+  have hcases : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+  rcases hcases with rfl | rfl | rfl
+  · have ha1 : a 1 = 0 := by rw [h1]
+    have ha2 := hg 1 ha1
+    have ha3 := hg 2 ha2
+    rw [h3] at ha3; norm_num at ha3
+  · have ha2 : a 2 = 0 := by rw [h2]; norm_num
+    have ha3 : a 3 = 0 := hg 2 ha2
+    have ha4 := hg 3 ha3
+    rw [h4, ha3, ha2, h1] at ha4; norm_num at ha4
+  · have ha2 : a 2 = 2 := by rw [h2]; norm_num
+    have ha3 : a 3 = 1 := by rw [h3, ha2, h1]; norm_num
+    have ha4 : a 4 = 0 := by rw [h4, ha3, ha2, h1]; norm_num
+    have ha5 : a 5 = 0 := by rw [h5, ha4, ha3, ha2]; norm_num
+    have ha6 := hg 5 ha5
+    rw [h6, ha5, ha4, ha3] at ha6; norm_num at ha6
+
+/-- At `n = 3` the ranks are those of the polynomial ring in three variables:
+`2 a k = (k + 1)(k + 2)`. -/
+theorem two_mul_eq_of_three (h : CubicHilbert 3 a) (k : ℕ) :
+    2 * a k = ((k : ℤ) + 1) * ((k : ℤ) + 2) := by
+  have hδ := diff_fibreRanks h
+  norm_num at hδ
+  induction k with
+  | zero => rw [h.zero]; norm_num
+  | succ j ih =>
+    rw [eq_add_diff a, mul_add, ih, eq_succ_of_two hδ (j + 1)]
+    push_cast; ring
+
+/-- At `n = 3` the ranks are bounded by `(k + 1)²`. -/
+theorem polyBounded_of_three (h : CubicHilbert 3 a) : PolyBounded a := by
+  refine ⟨1, 2, fun k => ?_⟩
+  have := two_mul_eq_of_three h k
+  have hk : (0 : ℤ) ≤ k := by positivity
+  push_cast
+  nlinarith
+
+/-- For `n ≥ 4` and non-negative ranks, `2 ^ k ≤ a k`. -/
+theorem two_pow_le_of_four_le (h : CubicHilbert n a) (hd : ∀ k, 0 ≤ a k)
+    (hn : 4 ≤ n) (k : ℕ) : (2 : ℤ) ^ k ≤ a k := by
+  have hδ := diff_fibreRanks h
+  have hm : 3 ≤ n - 1 := by omega
+  cases k with
+  | zero => rw [h.zero]; norm_num
+  | succ j =>
+    rw [eq_add_diff a]
+    have := two_pow_le_of_three_le hδ hm (j + 1)
+    have := hd j
+    linarith
+
+/-- **Colour rank three from growth.** For non-negative ranks of an algebra
+generated in degree one, polynomial growth holds exactly when `n = 3`. -/
+theorem polyBounded_iff_eq_three (h : CubicHilbert n a) (hd : ∀ k, 0 ≤ a k)
+    (hg : GeneratedInDegreeOne a) : PolyBounded a ↔ n = 3 := by
+  constructor
+  · rintro ⟨C, m, hb⟩
+    have h3 := three_le_of_generated h hd hg
+    by_contra hne
+    obtain ⟨k, hk⟩ := exists_poly_lt_two_pow C m
+    have hlow := two_pow_le_of_four_le h hd (by omega) k
+    have hk' : ((C : ℤ) * ((k : ℤ) + 1) ^ m) < (2 : ℤ) ^ k := by exact_mod_cast hk
+    linarith [hb k]
+  · rintro rfl
+    exact polyBounded_of_three h
+
+/-- Subexponential in the weakest sense: the ranks are not all at least `2 ^ k`. -/
+def NotTwoPowGrowth (a : ℕ → ℤ) : Prop :=
+  ∃ k, a k < (2 : ℤ) ^ k
+
+/-- **Colour rank three from subexponential growth.** The hypothesis is the
+one Stephenson–Zhang derive from the Noetherian property. -/
+theorem subexp_iff_eq_three (h : CubicHilbert n a) (hd : ∀ k, 0 ≤ a k)
+    (hg : GeneratedInDegreeOne a) : NotTwoPowGrowth a ↔ n = 3 := by
+  constructor
+  · rintro ⟨k, hk⟩
+    have h3 := three_le_of_generated h hd hg
+    by_contra hne
+    have := two_pow_le_of_four_le h hd (by omega) k
+    linarith
+  · rintro rfl
+    refine ⟨4, ?_⟩
+    have := two_mul_eq_of_three h 4
+    norm_num at this ⊢
+    linarith
+
+/-! ### The same weakening for the cup (weak) vacuum ring
+
+Stephenson–Zhang subexponential growth already fixes the weak rank: the
+polynomial-growth hypothesis of `FibreRankGrowth` can be replaced by the
+weaker one, so condition 3(b) gives `n = 2` through a cited theorem about
+Noetherian rings, with no growth premise of its own. -/
+
+/-- For non-negative cup ranks, "some `d k < 2 ^ k`" holds exactly at `n = 2`. -/
+theorem cup_subexp_iff_eq_two {d : ℕ → ℤ} (h : FibreRanks n d) (hd : ∀ k, 0 ≤ d k) :
+    NotTwoPowGrowth d ↔ n = 2 := by
+  constructor
+  · rintro ⟨k, hk⟩
+    have h2 := two_le_of_nonneg h hd
+    by_contra hne
+    have := two_pow_le_of_three_le h (by omega) k
+    linarith
+  · rintro rfl
+    refine ⟨2, ?_⟩
+    rw [eq_succ_of_two h 2]; norm_num
+
+/-! ### The Hilbert identity from the Koszul resolution
+
+Dubois-Violette (`dubois-violette2007-multilinear`, Theorem 5 and eq. (16)): a
+connected graded algebra generated in degree one, of global dimension three and
+Gorenstein, is `A(w, 2)` for a 3-regular trilinear form `w`, and is Koszul with
+resolution of the trivial module
+
+  `0 → A ⊗ w → A ⊗ R → A ⊗ E → A → K → 0`,
+
+`E = A₁` of dimension `n`, `R` the `n` relations, `w` one-dimensional. In
+degree `k` this is an exact sequence of finite-dimensional spaces of
+dimensions `a (k−3), n a (k−2), n a (k−1), a k` and `δ_{k0}`. Its Euler
+characteristic is the Hilbert identity: `CubicHilbert` is a consequence of
+"Koszul, global dimension three, Gorenstein", which is what we now prove. The
+dimension count (rank–nullity at each map) is over a field `K`, as in the
+source; the result it outputs is the integer recurrence. -/
+
+section Koszul
+
+variable (K : Type*) [Field K]
+
+/-- An exact sequence `0 → K^{r₃} → K^{r₂} → K^{r₁} → K^{r₀} → K^{r₄} → 0`. -/
+def ExactRanks (r₃ r₂ r₁ r₀ r₄ : ℕ) : Prop :=
+  ∃ (f₃ : (Fin r₃ → K) →ₗ[K] (Fin r₂ → K)) (f₂ : (Fin r₂ → K) →ₗ[K] (Fin r₁ → K))
+    (f₁ : (Fin r₁ → K) →ₗ[K] (Fin r₀ → K)) (f₀ : (Fin r₀ → K) →ₗ[K] (Fin r₄ → K)),
+    LinearMap.ker f₃ = ⊥ ∧ LinearMap.range f₃ = LinearMap.ker f₂ ∧
+    LinearMap.range f₂ = LinearMap.ker f₁ ∧ LinearMap.range f₁ = LinearMap.ker f₀ ∧
+    LinearMap.range f₀ = ⊤
+
+variable {K}
+
+/-- **Euler characteristic of an exact sequence.** -/
+theorem euler_of_exactRanks {r₃ r₂ r₁ r₀ r₄ : ℕ} (h : ExactRanks K r₃ r₂ r₁ r₀ r₄) :
+    (r₀ : ℤ) - r₁ + r₂ - r₃ = r₄ := by
+  obtain ⟨f₃, f₂, f₁, f₀, h3, h2, h1, h0, hs⟩ := h
+  have e3 := LinearMap.finrank_range_add_finrank_ker f₃
+  have e2 := LinearMap.finrank_range_add_finrank_ker f₂
+  have e1 := LinearMap.finrank_range_add_finrank_ker f₁
+  have e0 := LinearMap.finrank_range_add_finrank_ker f₀
+  rw [h3, finrank_bot] at e3
+  rw [h2] at e3
+  rw [h1] at e2
+  rw [h0] at e1
+  rw [hs, finrank_top] at e0
+  simp only [Module.finrank_fin_fun] at e3 e2 e1 e0
+  omega
+
+/-- Shifted rank: `a (k − j)` for `j ≤ k`, and `0` in negative degree. -/
+def shiftRank (a : ℕ → ℕ) (j k : ℕ) : ℕ := if j ≤ k then a (k - j) else 0
+
+/-- **Koszul of global dimension three and Gorenstein** (Dubois-Violette,
+eq. (16)): in every degree `k` the Koszul resolution of the trivial module is
+an exact sequence with the dimensions above. Only the dimensions of the
+resolution enter: this is what the count uses, and it is implied by (not
+equivalent to) Koszulity of `A(w, 2)`, which is cited from Dubois-Violette and
+Artin–Tate–Van den Bergh, not formalised. -/
+def KoszulGorenstein3 (K : Type*) [Field K] (n : ℕ) (a : ℕ → ℕ) : Prop :=
+  ∀ k, ExactRanks K (shiftRank a 3 k) (n * shiftRank a 2 k) (n * shiftRank a 1 k) (a k)
+    (if k = 0 then 1 else 0)
+
+/-- **The Hilbert identity is the Euler characteristic of the Koszul
+resolution.** This replaces the named hypothesis `CubicHilbert` by
+Dubois-Violette's "Koszul, global dimension three, Gorenstein". -/
+theorem cubicHilbert_of_koszul {n : ℕ} {a : ℕ → ℕ} (h : KoszulGorenstein3 K n a) :
+    CubicHilbert (n : ℤ) (fun k => (a k : ℤ)) := by
+  have E := fun k => euler_of_exactRanks (h k)
+  have E0 := E 0
+  have E1 := E 1
+  have E2 := E 2
+  simp [shiftRank] at E0 E1 E2
+  refine ⟨by simpa using E0, ?_, ?_, fun k => ?_⟩
+  · rw [E0] at E1; push_cast at E1 ⊢; linarith
+  · rw [E0] at E1 E2
+    push_cast at E1 E2 ⊢
+    have h1 : (a 1 : ℤ) = n := by linarith
+    rw [h1] at E2; linarith
+  · have Ek := E (k + 3)
+    simp only [shiftRank, show 3 ≤ k + 3 by omega, show 2 ≤ k + 3 by omega,
+      show 1 ≤ k + 3 by omega, if_true, show k + 3 - 3 = k by omega,
+      show k + 3 - 2 = k + 1 by omega, show k + 3 - 1 = k + 2 by omega,
+      show k + 3 ≠ 0 by omega, if_false] at Ek
+    push_cast at Ek ⊢
+    linarith
+
+/-- **Colour rank three from Koszul–Gorenstein data and subexponential
+growth.** For the derivation-quotient algebra of a trilinear form, generated
+in degree one, with Koszul resolution of length three. -/
+theorem eq_three_of_koszul {n : ℕ} {a : ℕ → ℕ} (h : KoszulGorenstein3 K n a)
+    (hg : GeneratedInDegreeOne (fun k => (a k : ℤ)))
+    (hsub : NotTwoPowGrowth (fun k => (a k : ℤ))) : n = 3 := by
+  have := (subexp_iff_eq_three (cubicHilbert_of_koszul h) (fun k => by positivity) hg).1 hsub
+  exact_mod_cast this
+
+end Koszul
+
+/-! ### Non-vacuity: the recurrence exists at every `n` -/
+
+/-- The cubic rank sequence, the coefficients of `1/(1 − n t + n t² − t³)`. -/
+def cubicRanks (n : ℤ) : ℕ → ℤ
+  | 0 => 1
+  | 1 => n
+  | 2 => n ^ 2 - n
+  | k + 3 => n * cubicRanks n (k + 2) - n * cubicRanks n (k + 1) + cubicRanks n k
+
+theorem cubicRanks_cubicHilbert (n : ℤ) : CubicHilbert n (cubicRanks n) :=
+  ⟨rfl, rfl, rfl, fun _ => rfl⟩
+
+/-- At `n = 3` all hypotheses hold: the ranks are positive, so generation in
+degree one holds vacuously, and growth is polynomial. -/
+theorem cubicRanks_three_pos (k : ℕ) : 0 < cubicRanks 3 k := by
+  have := two_mul_eq_of_three (cubicRanks_cubicHilbert 3) k
+  have hk : (0 : ℤ) ≤ k := by positivity
+  nlinarith
+
+theorem cubicRanks_three_generated : GeneratedInDegreeOne (cubicRanks 3) :=
+  fun k hk => absurd hk (ne_of_gt (cubicRanks_three_pos k))
+
+theorem cubicRanks_three_polyBounded : PolyBounded (cubicRanks 3) :=
+  polyBounded_of_three (cubicRanks_cubicHilbert 3)
+
+/-- At `n = 4` the ranks are positive (so non-negativity and generation in
+degree one hold) and the growth hypothesis is what excludes it. -/
+theorem cubicRanks_four_pos (k : ℕ) : 0 < cubicRanks 4 k := by
+  have hδ := diff_fibreRanks (cubicRanks_cubicHilbert 4)
+  have hm : (3 : ℤ) ≤ 4 - 1 := by norm_num
+  induction k with
+  | zero => simp [cubicRanks]
+  | succ j ih =>
+    rw [eq_add_diff (cubicRanks 4)]
+    have := two_pow_le_of_three_le hδ hm (j + 1)
+    have : (0 : ℤ) < 2 ^ (j + 1) := by positivity
+    linarith
+
+theorem cubicRanks_four_not_polyBounded : ¬ PolyBounded (cubicRanks 4) := by
+  intro hp
+  have hpos := cubicRanks_four_pos
+  have := (polyBounded_iff_eq_three (cubicRanks_cubicHilbert 4)
+    (fun k => (hpos k).le) (fun k hk => absurd hk (ne_of_gt (hpos k)))).1 hp
+  norm_num at this
+
+/-- At `n = 2` the ranks are non-negative (`1, 2, 2, 1, 0, 0, 1, …`) but the
+algebra is not generated in degree one: generation is a needed hypothesis. -/
+theorem cubicRanks_two_not_generated : ¬ GeneratedInDegreeOne (cubicRanks 2) := by
+  intro hg
+  have := hg 5 (by decide)
+  revert this; decide
+
+end QOU.BraidsAndKnots.ColourVacuumRingGrowth
