@@ -224,3 +224,27 @@ The answer depends on which algebra carries the neutrino word ν = σ₁ ∈ B�
 **Fibre rank 2** (coordinator relay of the owner ruling 2026-12-18 18:47Z: sixth, observability axiom ⇔ fibre rank n = 2; to be cited once on main). For two strands H₂ ≅ TL₂ already, so rank 2 imposes no new relation on H₂. It does fix the trace: the corpus Markov trace parameter is exactly the rank-two Jones/TL trace (`rank_two_trace_parameter`). The pairing value (q⁴+1)/(q²+1) = ([3]q² + q⁻²)/[2]² is therefore forced, with no normalisation freedom left. Rank 2 adds nothing that fixes k: `seesaw_scale_exponent_free` holds for every q. On m strands, rank 2 restricts the full-twist eigenvalues to two-row λ, with |c(λ)| ≤ m(m−1)/2, which is still unbounded in m. So the premise stays open.
 
 **Decision for Carl after step 6.** Should the next front for the premise be (i) the strand count of a ruled condensate word (B−L = 2 as a word in B_n), or (ii) fixing k from the two-stage Weinberg threshold before comparison, or should the premise stay as it is? Recommendation: (ii). The threshold structure already exists in the corpus. Route (i) is ruled out at k = 14 by the comparison above.
+
+## 9. Step 7: fix k from the two-stage Weinberg threshold (front (ii)), PREREGISTRATION
+
+Written 2026-12-18 before any computation or Lean for this step. Front (ii) is the recommended option, taken under Carl's standing "take the recommended option" rule as relayed by the coordinator. Card `cmsg_01CLiYvjTLE97k3bqmy2GDQMLnG8Q3gEsaTuTGp9ER2uuC` is still open; if Carl taps otherwise, his tap overrides this step.
+
+**Target.** Derive the exponent k ∈ ℕ in the premise M_R·(q²−1)^k = M_Z (`conj:majorana-condensate-scale`) from the two-stage threshold matching of `thm:two-stage-weinberg-chiral-threshold-rg` / `ident:two-stage-weinberg-chiral-threshold-rg`. The derivation may use only ring data and corpus-derived inputs, with k fixed before any comparison with data.
+
+**Setting (from the corpus, unchanged).** u_i = u_U + B_i^LR t_UV + B_i^SM t_IR for i = 1, 2, 3, with the thirty-fold cleared slopes of the theorem's Item 2, B_3^LR = B_3^SM = 40N_g − 330 (the LR scalars Φ, χ, Δ are colour singlets), and t_IR the IR log interval from M_R to M_Z. The premise gives t_IR = k·ℓ, where ℓ is the log of 1/(q²−1) in the same normalisation. That conversion is an archimedean step, and it is stated only as that identification, never used inside a ring proof.
+
+**Method.**
+1. Eliminate u_U. Write the matching as a linear system in (t_UV, t_IR) whose left-hand side is two IR coupling differences Δ₁₂ = u₁ − u₂ and Δ₂₃ = u₂ − u₃.
+2. Solve it by Cramer's rule over a commutative ring, with the determinant D(N_Φ, N_χ, N_Δ, N_H) as an explicit integer polynomial.
+3. Then decide:
+   - (a) whether t_IR is fixed by ring data alone;
+   - (b) if not, which inputs fix it, and whether each input is corpus-derived, measured, or an output that already used k (circular);
+   - (c) whether the scalar content (N_Φ, N_χ, N_Δ, N_H) is ruled;
+   - (d) whether anything forces t_IR/ℓ ∈ ℕ.
+
+**Decision rule** (fixed now).
+- **Derived:** t_IR is fixed by ring data and corpus-derived, non-circular inputs, and an exact relation gives k ∈ ℕ.
+- **Conditional:** t_IR is fixed only given named inputs that are not derived. These are listed as premises, and no k is computed from data.
+- **No-go:** the threshold structure leaves t_IR free given ring data.
+
+**Not done in this step.** No k is computed from measured couplings. That would be a fit, and it is excluded by the calibration-and-fitting rule. No conjecture statement, master parameter or production wiring is changed. If the result would require any of these, the step stops and reports for a card.
