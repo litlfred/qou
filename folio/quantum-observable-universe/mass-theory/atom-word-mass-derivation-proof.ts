@@ -1,8 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  interprets: "conj:atom-word-mass-derivation",
-  label: "rem:atom-word-mass-derivation-proof-sketch",
+export default proof({
+  label: "prf:atom-word-mass-derivation-sketch",
+  renamedFrom: ["rem:atom-word-mass-derivation-proof-sketch"],
+  sketch: true,
+  of: "conj:atom-word-mass-derivation",
   title: "Proof sketch: the end-to-end mass derivation $B = m_e \\cdot \\nu_{\\mathrm{SDP}} \\cdot \\mathrm{tr}_M(T_w)|_{q_0}$",
   uses: [
     "conj:atom-word-mass-derivation",

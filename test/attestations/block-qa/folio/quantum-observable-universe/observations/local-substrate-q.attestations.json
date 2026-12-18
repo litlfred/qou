@@ -233,6 +233,38 @@
         "reviewed_at": "2026-12-18T14:45:38.928790Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Diff since the 2026-12-07 pass (590d8293eba): CAL-2 -> Cal_q in .md and proof; sibling .lean retired the measured field q_approx (|q - 1.1097| < 0.001) from LocalAetherQ to fsh-guts. Statement (r > Vol(4_1) gives exactly one real root q > 1, equal to (1 - sqrt(Vol/r))^-1) = local_aether_q_unique_root (local-substrate-q.lean:94) for any real V, r with 0 < V < r (V > 0 is the hyperbolic volume's positivity, used in the proof as Vol(4_1) > 0); proof explains monotonicity of (1-q^-1)^2 on (1,inf) and the square-root inversion, matching unique_q_solution. No measured value in the lean.ref or the proof. Compiled sibling with lean-direct, rc=0; #print axioms = propext, Classical.choice, Quot.sound. Not agreement-blocking but noted: the same sibling still carries codata_ratio_in_range (decimal literals 2.02988 / 206.7682827, L118) and measured decimals in the module docstring."
+      },
+      {
+        "field_hash": {
+          "md": "10531fe3ac46",
+          "ts": "8a2bbd2dc1bc",
+          "lean": "f5f02dee9ffc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:57.664879Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Lean sibling folio/quantum-observable-universe/observations/local-substrate-q.lean edited: codata_ratio_in_range (decimal literals 2.02988/206.7682827) and the measured docstring decimals removed; byte copy of the pre-edit file is in fsh-guts at fsh-guts/retired-lean/codata-ratio-in-range-2026-12-18/observations/local-substrate-q.lean with a RETIRED.md row (branch cat/cat-harness/fsh-guts, verified). No remaining reference to codata_ratio_in_range in folio/. lean.ref QOU.Experimental.local_aether_q_unique_root (0<V<r => unique root q>1 = (1-sqrt(V/r))^-1) matches the md statement and proof; no numerical value in the Lean. Compiled lean-direct exit 0; axioms propext/Classical.choice/Quot.sound. Minor: the 2026-11-29 caveat author note in the .ts is stale (superseded by the 2026-12-07 status) and the structure LocalAetherQ docstring still says 'CODATA' (names only, no values)."
+      },
+      {
+        "field_hash": {
+          "md": "10531fe3ac46",
+          "ts": "94aab7c4d051",
+          "lean": "f5f02dee9ffc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.454662Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "local-substrate-q.ts:5 caveat matches the code: local-substrate-q.lean:39-53 LocalAetherQ has no measured field; codata_ratio_in_range and q_approx are in fsh-guts (cat/cat-harness/fsh-guts: retired-lean/codata-ratio-in-range-2026-12-18/observations/local-substrate-q.lean, retired-lean/q-1-1097-literals-2026-12-11/observations/local-substrate-q.lean). local_aether_q_unique_root (:98) compiles, axioms propext/Classical.choice/Quot.sound; statement matches (0<V<r)."
       }
     ],
     "proof-rater-strategy-clarity": [

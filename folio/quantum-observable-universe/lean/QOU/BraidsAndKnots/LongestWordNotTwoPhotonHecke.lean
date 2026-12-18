@@ -120,8 +120,9 @@ noncomputable def sg (i : Fin 2) : IwahoriHecke K (t ^ 2) 2 := t⁻¹ • σ K (
 
 theorem sg_quadratic (ht : t ≠ 0) (i : Fin 2) :
     sg t i * sg t i = (t - t⁻¹) • sg t i + 1 := by
-  have h1 : t⁻¹ * t⁻¹ * (t ^ 2 - 1) = (t - t⁻¹) * t⁻¹ := by field_simp
-  have h2 : t⁻¹ * t⁻¹ * t ^ 2 = 1 := by field_simp
+  have e := mul_inv_cancel₀ ht
+  have h1 : t⁻¹ * t⁻¹ * (t ^ 2 - 1) = (t - t⁻¹) * t⁻¹ := by linear_combination (t * t⁻¹) * e
+  have h2 : t⁻¹ * t⁻¹ * t ^ 2 = 1 := by linear_combination (t * t⁻¹ + 1) * e
   rw [sg, smul_mul_smul_comm, σ_quadratic, smul_add, smul_smul, smul_smul, smul_smul, h1, h2,
     one_smul]
 
@@ -169,7 +170,9 @@ theorem photon_mul_photon_ne_smul_T_longest (ht : t ≠ 0) (φ ψ : Colour K) (c
   have hlong : σ K (t ^ 2) 2 0 * σ K (t ^ 2) 2 1 * σ K (t ^ 2) 2 0
       = (t * t * t) • (sg t 0 * sg t 1 * sg t 0) := by
     simp only [sg, smul_mul_smul_comm, smul_smul]
-    rw [show t * t * t * (t⁻¹ * t⁻¹ * t⁻¹) = 1 by field_simp, one_smul]
+    have e := mul_inv_cancel₀ ht
+    rw [show t * t * t * (t⁻¹ * t⁻¹ * t⁻¹) = 1 by
+      linear_combination ((t * t⁻¹) ^ 2 + t * t⁻¹ + 1) * e, one_smul]
   rw [hlong, smul_smul] at hprod
   have := photon_mul_photon_ne_smul_longest_H3 t ht φ ψ _ hprod
   rcases mul_eq_zero.mp this with h | h

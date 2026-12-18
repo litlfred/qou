@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mass-identity-kz-every-coupling",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mass-identity-kz-every-coupling",
+  "kind": "proposition",
+  "title": "The braid-class mass is a limit of multiplicative integrals of the KZ connection at every coupling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/def-kz-connection-sl2"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mass-identity-kz-every-coupling"
+  ],
+  "tags": [
+    "mass-identity",
+    "kz-connection",
+    "multiplicative-integral",
+    "root-of-unity",
+    "drinfeld-kohno"
+  ],
+  "leanRef": "qou:QOU.Mass.BridgeAMultiplicativeIntegral.exists_tendsto_massClass_all",
+  "text": "mass-identity-kz-every-coupling.md",
+  "provenance": "authored"
+}

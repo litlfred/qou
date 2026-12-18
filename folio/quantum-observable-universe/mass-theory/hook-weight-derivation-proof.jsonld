@@ -5,18 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/rem-hook-weight-derivation-sketch",
+  "@id": "papers/quantum-observable-universe/blocks/prf-hook-weight-derivation-sketch",
   "@type": [
-    "folio-assistant-core:Remark",
+    "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "rem:hook-weight-derivation-sketch",
-  "kind": "remark",
-  "title": "Argument sketch for the hook-weight conjecture",
+  "label": "prf:hook-weight-derivation-sketch",
+  "kind": "proof",
+  "title": "Hook-weight conjecture",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-hook-weight-derivation"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-hook-weight-derivation",
   "text": "hook-weight-derivation-proof.md",
   "provenance": "authored"
 }

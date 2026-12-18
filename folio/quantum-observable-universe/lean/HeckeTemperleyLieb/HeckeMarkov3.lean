@@ -83,8 +83,13 @@ theorem char21_σ1 (hq : q ≠ 0) :
     rw [this]; exact mul_ne_zero hq (by positivity)
   rw [seminormalRep21_σ1, Matrix.trace_fin_two]
   simp only [S1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.of_apply]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^5*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3
+      + q)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q - q⁻¹ + (q ^ 3
+      + q)⁻¹) * (mul_inv_cancel₀ hq) + (q*q⁻¹*(q^6*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q^4*(q ^ 2
+      + 1)⁻¹*(q ^ 3 + q)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q - q⁻¹ + (q ^ 3
+      + q)⁻¹)) * (mul_inv_cancel₀ hq2) + (-q*q⁻¹*(q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^3*(q ^ 2 + 1)⁻¹ - q
+      + q⁻¹)) * (mul_inv_cancel₀ hq3q)
 
 /-- The `(2,1)` character of the length-2 element `σ₀σ₁`: `χ_{(2,1)}(σ₀σ₁) = tr(S0·S1) = -1`. -/
 theorem char21_σ0σ1 (hq : q ≠ 0) :
@@ -96,8 +101,12 @@ theorem char21_σ0σ1 (hq : q ≠ 0) :
   rw [map_mul, seminormalRep21_σ0, seminormalRep21_σ1, Matrix.trace_fin_two]
   simp only [S0, S1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.of_apply]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^6*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ - q^4*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3
+      + q)⁻¹ + q^3*q⁻¹*(q ^ 2 + 1)⁻¹ + q*(q ^ 3 + q)⁻¹ - 1) * (mul_inv_cancel₀ hq)
+      + (-q*q⁻¹*(q^6*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3 + q)⁻¹ + q^4*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 3
+      + q)⁻¹ - q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q*(q ^ 3 + q)⁻¹ + 1)) * (mul_inv_cancel₀ hq2)
+      + (q*q⁻¹*(q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq3q)
 
 /-- The Markov trace on a single generator: `tr_M(σ_i) = w₀ q - w₁ q⁻¹ + w₂ (q - q⁻¹)`
 (the same for `σ₀` and `σ₁` — isospectrality). -/
@@ -175,8 +184,10 @@ theorem markovWeights_one (hq : q ≠ 0) (z : ℝ) :
   simp only [markovWeight0, markovWeight1, markovWeight2]
   have h2 : (q ^ 2 + 1) ≠ 0 := by positivity
   have h4 : (q ^ 4 + q ^ 2 + 1) ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2*q^3*z*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*z^2*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - 2*q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q*z*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + 1) * (mul_inv_cancel₀ h2) + ((q ^ 2 + 1)⁻¹*(q^2 + 1)) * (mul_inv_cancel₀ h4)
 
 /-- **`tr_M(σ₀) = z`** for the canonical weights (derive-then-check): the Markov
 property one level down, `tr_M(σ₀) = z·tr_M(1)`. -/
@@ -186,8 +197,21 @@ theorem markovWeights_σ0 (hq : q ≠ 0) (z : ℝ) :
   simp only [markovWeight0, markovWeight1, markovWeight2]
   have h2 : (q ^ 2 + 1) ≠ 0 := by positivity
   have h4 : (q ^ 4 + q ^ 2 + 1) ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*z^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^5*z*q⁻¹*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*z^2*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^4*z*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*z*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^4*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^3*z^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ + q^3*z^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^3*z*q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^3*(q ^ 4
+      + q ^ 2 + 1)⁻¹ + q^2*z^2*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*z^2*q⁻¹*(q ^ 4
+      + q ^ 2 + 1)⁻¹ - 2*q^2*z*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*z*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^2*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^2*q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
+      + q*z*q⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q*z*q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q*(q ^ 2
+      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + z) * (mul_inv_cancel₀ hq) + (-q*q⁻¹*(q^4*z*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^3*z^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^3*z*q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^3*(q ^ 4
+      + q ^ 2 + 1)⁻¹ + q^2*z^2*q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*z*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - q^2*q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + q*z*q⁻¹*(q ^ 4 + q ^ 2
+      + 1)⁻¹ - z)) * (mul_inv_cancel₀ h2) + (q*z*q⁻¹*(q ^ 2 + 1)⁻¹*(q^2 + 1)) * (mul_inv_cancel₀ h4)
 
 /-- **Top-level Markov relation for `σ₁`**: `tr_M(σ₁) = z · tr_M(1)`.  This is the
 recursive Markov property `tr_M(1·σ₁) = z·tr_M(1)`, PROVED as a field identity
@@ -199,8 +223,13 @@ theorem markovWeights_markov_σ1 (hq : q ≠ 0) (z : ℝ) :
   simp only [markovWeight0, markovWeight1, markovWeight2]
   have h2 : (q ^ 2 + 1) ≠ 0 := by positivity
   have h4 : (q ^ 4 + q ^ 2 + 1) ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 4 + q ^ 2 + 1)⁻¹*(q - z)*(q^5*z*(q ^ 2 + 1)⁻¹ - 2*q^4*z^2*(q ^ 2
+      + 1)⁻¹ - q^4*z*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*z*(q ^ 2 + 1)⁻¹ - q^3*z - q^3*q⁻¹*(q ^ 2
+      + 1)⁻¹ - 2*q^2*z^2*(q ^ 2 + 1)⁻¹ + 2*q^2*z^2 - q^2*z*q⁻¹*(q ^ 2 + 1)⁻¹
+      + q^2*z*q⁻¹ - q^2 - 2*q*z*(q ^ 2 + 1)⁻¹ + 2*q*z - q*q⁻¹*(q ^ 2 + 1)⁻¹ + q*q⁻¹ - (q ^ 2
+      + 1)⁻¹)) * (mul_inv_cancel₀ hq) + (-q^2*q⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q - z)*(q*z
+      + 1)*(q - 2*z - q⁻¹)) * (mul_inv_cancel₀ h2)
 
 /-- **Top-level Markov relation for `σ₀σ₁`**: `tr_M(σ₀σ₁) = z · tr_M(σ₀)`.  This is
 the recursive Markov property `tr_M(σ₀·σ₁) = z·tr_M(σ₀)` with `x = σ₀ ∈ H_2`,
@@ -212,8 +241,15 @@ theorem markovWeights_markov_σ0σ1 (hq : q ≠ 0) (z : ℝ) :
   simp only [markovWeight0, markovWeight1, markovWeight2]
   have h2 : (q ^ 2 + 1) ≠ 0 := by positivity
   have h4 : (q ^ 4 + q ^ 2 + 1) ≠ 0 := by positivity
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(q ^ 4 + q ^ 2 + 1)⁻¹*(q - z)*(q^5*z^2*q⁻¹*(q ^ 2
+      + 1)⁻¹ - q^4*z^2*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^4*z^2*(q ^ 2 + 1)⁻¹ + 2*q^4*z*q⁻¹*(q ^ 2
+      + 1)⁻¹ - q^3*z^2*q⁻¹ - q^3*z*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^3*z*(q ^ 2
+      + 1)⁻¹ - q^2*z^2*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^2*z^2*q⁻¹^2 + q^2*z^2*(q ^ 2 + 1)⁻¹ - q^2*z^2
+      + 2*q^2*z*q⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^2*z*q⁻¹ - q*z^2*q⁻¹*(q ^ 2 + 1)⁻¹
+      + q*z^2*q⁻¹ - q*z*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q*z*q⁻¹^2 + 2*q*z*(q ^ 2 + 1)⁻¹ - 2*q*z
+      + q*q⁻¹*(q ^ 2 + 1)⁻¹ - q*q⁻¹ + z*q⁻¹ + (q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq)
+      + (q^3*q⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹*(q - z)*(q*z + 1)*(q*z - z*q⁻¹ + 1)) * (mul_inv_cancel₀ h2)
 
 end Markov3
 

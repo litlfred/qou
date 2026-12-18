@@ -27,9 +27,10 @@ N67 (uniform fatness, `QOU.Units.FatKuhnLattice`) and N65 (the transfer pole `q 
    `±1` and the other three are transverse (`root_height`). So the wall correlator obeys
    `2 (2 G_n − G_{n+1} − G_{n−1})` (`wall_reduction`), twice the `ℤ⁴` axis operator. With the
    N64 mass clause `m² = (q − 1)²/q` unchanged, the transfer pole is no longer `q⁻¹`
-   (`pole_iff_doubled_mass`): the identity `q = e^{a/ξ}` of the retired N65 survives on `A₄*`
-   only if the mass clause is restated per wall pair (`m² = 2 (q − 1)²/q`), or the layer spacing
-   `1/√2` (against nearest-neighbour length `2/√5`) is put into `a`.
+   (`pole_iff_doubled_mass`) in neighbour units. The owner ruling of 2026-12-18 takes `a` to be
+   the root-wall layer spacing `1/√2` (against nearest-neighbour length `2/√5`); in those units
+   the factor `2` is `1/a²` and the operator is the one-axis second difference
+   (`wall_layer_units`), so N65's `q = e^{a/ξ}` carries over unchanged.
 
 Commutative ring, division-free (`5` and `2` enter only as numerals); no measured value.
 -/
@@ -188,6 +189,15 @@ theorem pole_iff_doubled_mass (z zi q qi m2 : R) (hz : z * zi = 1) (hq : q * qi 
 theorem z4_pole (z zi q qi m2 : R) (hz : z * zi = 1) (hq : q * qi = 1) :
     ((2 - z - zi) + m2) * z = -(z - q) * (z - qi) + (m2 - (q + qi - 2)) * z := by
   linear_combination (-1 : R) * hz + hq
+
+/-- **Layer units (owner ruling 2026-12-18: `a` is the root-wall layer spacing).** With
+`ℓ² · 2 = 1` (`ℓ² = 1/2`, the squared layer spacing in neighbour units), the `A₄*` wall
+Laplacian in units of `a = ℓ` is exactly the one-axis second difference, so the `ℤ⁴`
+transfer pole (`z4_pole`) and N65's `q = e^{a/ξ}` carry over unchanged. -/
+theorem wall_layer_units (l2 : R) (hl : l2 * 2 = 1) (G : ℤ → R) (n : ℤ) :
+    l2 * wallLap G n = 2 * G n - G (n + 1) - G (n - 1) := by
+  rw [wall_reduction]
+  linear_combination (2 * G n - G (n + 1) - G (n - 1)) * hl
 
 end Wall
 

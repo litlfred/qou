@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:quantum-peter-weyl",
+  proofs: ["prf:quantum-peter-weyl-sketch"],
   renamedFrom: ["thm:quantum-peter-weyl", "conj:quantum-peter-weyl"],
   provedIn: { cite: "woronowicz1987", locator: "Thm. 5.7" },
   tracking: ["qou-gq26"],

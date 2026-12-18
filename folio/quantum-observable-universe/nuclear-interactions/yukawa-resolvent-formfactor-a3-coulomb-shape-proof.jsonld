@@ -17,8 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape",
     "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.complete_shape_square_hierarchy_and_3he_target_proximity",
-  "leanVerified": true,
+  "leanRef": "qou:QOU.EightfoldWay.lattice_yukawa_moments_from_taylor_jet",
   "text": "yukawa-resolvent-formfactor-a3-coulomb-shape-proof.md",
   "provenance": "authored"
 }
