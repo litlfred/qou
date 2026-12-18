@@ -113,7 +113,6 @@ theorem exists_flag_of_isotropic (E : Fin n → Fin n → K) (hn : 3 ≤ n) (α 
 nonzero zero. -/
 theorem exists_isotropic_finite [Fintype K] [DecidableEq K] (E : Fin n → Fin n → K) (hn : 3 ≤ n) :
     ∃ α : Fin n → K, α ≠ 0 ∧ ∑ i, ∑ j, E i j * α i * α j = 0 := by
-  classical
   let f : MvPolynomial (Fin n) K :=
     ∑ i, ∑ j, MvPolynomial.C (E i j) * MvPolynomial.X i * MvPolynomial.X j
   have hdeg : f.totalDegree < Fintype.card (Fin n) := by
