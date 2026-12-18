@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "75fe55f43528",
+          "ts": "d5b4c0f75c7d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-mainreds-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:19:06.130Z",
+        "reviewed_sha": "6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365",
+        "severity": "major",
+        "evidence": "Read .md:1-50, -proof.md:1-17, .ts lean.ref = QOU.EightfoldWay.yukawa_resolvent_shape_sq_strict_descent_all_k (no sibling .lean), QOU/EightfoldWay/YukawaResolventFormFactorHierarchyAndA3CoulombShape.lean:113-130,176-225,241-285,301-400,446-460,633-645. (1) Coverage: the lean.ref declaration (:359) states only the item-4 descent step. Items 1-3, the k=1..5 values, the chain 1/12 < 27/125 < 1/4 < f5^2 < ... < f1^2 and the Helmholtz ladder D^2 P6 = 80 P4, D^2 P4 = 24 P2, D P2 = 2 (.md:3-50) are not in it. Companions exist (:113, :213, :273, :330, :446, :633). (2) Item 4 descent is not proved for the defined sequence: :359 takes arbitrary B_k, B_next in R with the recurrence k(2k+1)B_{k+1} = 2(4k-1)(4k+1)B_k as hypothesis h_rec, and nothing proves that recurrence for yukawaWallisBinom = pascalBinom(4k-2)(2k-1) (:309). So 'f_(k+1)^2 < f_(k)^2 for all k >= 1' (.md:37) is conditional; the narrative (-proof.md:9) also asserts the recurrence without proof. (3) Item 2 is definitional: latticeYukawaSecondMoment is defined as 6*k*lamInvSq (:184), so a_q-independence and M2 = 6k Lambda^-2 hold by rfl (:225). The extraction of M2/M4 from the Taylor jet evalClearedLatticeYukawa2 (:176) that the .md describes is not formalised. Lambda^-2 also does not exist in a strict ordered ring without an invertibility hypothesis; Lean uses a free lamInvSq. (4) Item 3: the jets (1,0,0) and (1,1,0) for k=2,3 are definitions (radialJetK2/K3 :249-255), not derived from the k-pole resolvent; 'k=1 carries a 1/r pole' and 'k=3 is the smallest positive pole order finite and cusp-free' (.md:19) are not formalised. (5) Measured value in the module the .ts status note lists: complete_shape_square_hierarchy_and_3he_target_proximity (:446-452) takes the measured 3He window 27187 < 100000 f_req_sq < 27190 as hypotheses, and its pi bracket as well. Item 1 (:113) and the k=1..5 values (:330) do agree with the .md. Narrative is explanatory per item (opening line names the mechanism) but rests on the unproved recurrence. Compile: module lean-direct rc=0; #print axioms yukawa_resolvent_shape_sq_strict_descent_all_k = [propext, Classical.choice, Quot.sound]. MINIMAL FIX: (i) prove the central-binomial recurrence for yukawaWallisBinom (e.g. pascalBinom = Nat.choose plus Nat.choose_succ lemmas) and restate the descent on yukawaShapeSqNum/Den for all k >= 1; (ii) add a package theorem bundling items 1-4 (:113, :213, :273, :330, the pi/3He-free part of the :446 chain, :633) and point lean.ref at it; (iii) either derive M2/M4 as coefficient extractions from evalClearedLatticeYukawa2, or narrow .md item 2 to the stated cleared algebra; (iv) either derive the k-jets and the 'smallest k' claim, or narrow .md item 3 to the slopes of the stated jets; (v) take the 3He window out of the Lean (evaluation only)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T16:19:06.130Z"
+}

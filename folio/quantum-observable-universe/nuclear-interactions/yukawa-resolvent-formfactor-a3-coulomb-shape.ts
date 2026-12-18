@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:yukawa-resolvent-formfactor-a3-coulomb-shape",
   lean: {
-    ref: "qou:QOU.EightfoldWay.yukawa_resolvent_shape_sq_strict_descent_all_k",
+    ref: "qou:QOU.EightfoldWay.yukawa_resolvent_formfactor_a3_coulomb_shape_statement",
     validation: "leanok",
   },
   title:
@@ -36,6 +36,11 @@ export default theorem({
     "borromean",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "Owner card 2026-12-18 ('Prove items 2-3 as written'): `lean.ref` now points at the bundled `yukawa_resolvent_formfactor_a3_coulomb_shape_statement` (items 1-4). Item 2 is `lattice_resolvent_jet_moment_extraction`: the moments are extracted from any jet solving the cleared resolvent equation in `R[u]/(u^3)` (`IsClearedResolventJet`, existence `cleared_resolvent_jet_exists`), with `Lambda * Lambda^-1 = 1`. Item 3 is `minimal_cusp_free_pole_order_eq_three`: the k = 2, 3 profiles are the unique origin-regular solutions of the Helmholtz pole ladder `D F_(k+1) = 2k F_(k)` from `F_(1) = 1`. Item 4 descent now holds for the defined sequence (`yukawaWallisBinom_recurrence`, `yukawa_shape_sq_defined_strict_descent`). The momentum-to-position identification of the ladder (Fourier transform) is stated in the narrative, not formalised.",
+    },
     {
       kind: "status",
       date: "2026-12-17",

@@ -2,6 +2,10 @@ import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
 
 /-!
 # Discrete Graph-Laplacian Yukawa Resolvent Form-Factor Hierarchy (`f_(3) = 189√2 / 512`) and `A = 3` Coulomb Shape Algebra (SM Wall 7)
@@ -768,5 +772,437 @@ theorem three_pole_borromean_premise_satisfiable_and_refutable :
     h_wallis_shape := rfl
     h_nondegenerate := by decide
   }⟩, ⟨by decide, by decide⟩⟩
+
+/-! ## Section 4: Item 2 as a jet extraction, item 3 from the Helmholtz pole ladder, all-`k` descent of the defined sequence, and the bundled statement -/
+
+/-! ### Item 2: second-order jets in `R[u]/(u³)` and moment extraction -/
+
+/-- A second-order jet `g₀ + g₁ u + g₂ u²` in `R[u]/(u³)` (`u = Q²`). -/
+structure QuadJet (R : Type*) where
+  g0 : R
+  g1 : R
+  g2 : R
+
+/-- Truncated product in `R[u]/(u³)`. -/
+def quadJetMul {R : Type*} [CommRing R] (A B : QuadJet R) : QuadJet R :=
+  ⟨A.g0 * B.g0, A.g0 * B.g1 + A.g1 * B.g0, A.g0 * B.g2 + A.g1 * B.g1 + A.g2 * B.g0⟩
+
+/-- Truncated `k`-th power in `R[u]/(u³)`. -/
+def quadJetPow {R : Type*} [CommRing R] (A : QuadJet R) : ℕ → QuadJet R
+  | 0 => ⟨1, 0, 0⟩
+  | n + 1 => quadJetMul (quadJetPow A n) A
+
+/-- Jet of the lattice resolvent denominator factor `Λ² + Δ̂_lat(u; a_q)` for the second-order
+nearest-neighbour dispersion `Δ̂_lat(u; a_q) = u - c_lat a_q² u²`, with
+`a_q = ħ_q ℓ₀` and `ħ_q = 1 - q⁻¹`. -/
+def latticeDenomJet {R : Type*} [CommRing R] (Lam cLat ell0 qInv : R) : QuadJet R :=
+  ⟨Lam ^ 2, 1, -(cLat * ((1 - qInv) * ell0) ^ 2)⟩
+
+/-- **Cleared second-order resolvent coefficients.** The jet `G` is the second-order Taylor jet of
+the `k`-pole lattice form factor `G^{(k)}(u) = Λ^{2k} / (Λ² + Δ̂_lat(u))^k` in the cleared
+(division-free) sense: `(Λ² + Δ̂_lat)^k · G ≡ Λ^{2k}` modulo `u³`. -/
+def IsClearedResolventJet {R : Type*} [CommRing R]
+    (Lam cLat ell0 qInv : R) (k : ℕ) (G : QuadJet R) : Prop :=
+  quadJetMul (quadJetPow (latticeDenomJet Lam cLat ell0 qInv) k) G = ⟨Lam ^ (2 * k), 0, 0⟩
+
+/-- Extracted second radial moment: matching `G(u) = 1 - M₂ u / 3! + M₄ u² / 5! + O(u³)`
+(the radial expansion of `sin(Qr)/(Qr)`) gives `M₂ = -6 g₁`. -/
+def jetSecondMoment {R : Type*} [CommRing R] (G : QuadJet R) : R := -6 * G.g1
+
+/-- Extracted fourth radial moment `M₄ = 120 g₂`. -/
+def jetFourthMoment {R : Type*} [CommRing R] (G : QuadJet R) : R := 120 * G.g2
+
+/-- `2 C(k,2) + k = k²` in any commutative ring. -/
+theorem two_choose_two_add_self {R : Type*} [CommRing R] (k : ℕ) :
+    2 * (Nat.choose k 2 : R) + k = (k : R) * k := by
+  induction k with
+  | zero => simp
+  | succ n ih =>
+      rw [Nat.choose_succ_succ, Nat.choose_one_right]
+      push_cast
+      linear_combination ih
+
+/-- Closed form of the truncated power `(Λ² + u + e u²)^k` when `Λ · Λ⁻¹ = 1`:
+`Λ^{2k} · (1, k Λ⁻², C(k,2) Λ⁻⁴ + k e Λ⁻²)`. -/
+theorem quadJetPow_denom_closed {R : Type*} [CommRing R]
+    (Lam LamInv e : R) (hLam : Lam * LamInv = 1) (k : ℕ) :
+    quadJetPow (⟨Lam ^ 2, 1, e⟩ : QuadJet R) k =
+      ⟨Lam ^ (2 * k), Lam ^ (2 * k) * ((k : R) * LamInv ^ 2),
+        Lam ^ (2 * k) * ((Nat.choose k 2 : R) * LamInv ^ 4 + (k : R) * e * LamInv ^ 2)⟩ := by
+  induction k with
+  | zero => simp [quadJetPow]
+  | succ n ih =>
+      rw [quadJetPow, ih]
+      have hp : Lam ^ (2 * (n + 1)) = Lam ^ (2 * n) * Lam ^ 2 := by
+        rw [show 2 * (n + 1) = 2 * n + 2 by ring, pow_add]
+      simp only [quadJetMul, QuadJet.mk.injEq]
+      rw [hp, Nat.choose_succ_succ, Nat.choose_one_right]
+      push_cast
+      refine ⟨rfl, ?_, ?_⟩
+      · linear_combination (-(Lam ^ (2 * n)) * (Lam * LamInv + 1)) * hLam
+      · linear_combination (-(Lam ^ (2 * n)) * (e + (n : R) * LamInv ^ 2) *
+          (Lam * LamInv + 1)) * hLam
+
+/-- **Extraction of the cleared resolvent jet.** If `Λ · Λ⁻¹ = 1` and `G` is a cleared
+second-order resolvent jet, then `G = (1, -k Λ⁻², C(k+1,2) Λ⁻⁴ + k c_lat a_q² Λ⁻²)`. -/
+theorem cleared_resolvent_jet_extract {R : Type*} [CommRing R]
+    (Lam LamInv cLat ell0 qInv : R) (hLam : Lam * LamInv = 1) (k : ℕ) (G : QuadJet R)
+    (hG : IsClearedResolventJet Lam cLat ell0 qInv k G) :
+    G.g0 = 1 ∧ G.g1 = -((k : R) * LamInv ^ 2) ∧
+      G.g2 = (Nat.choose (k + 1) 2 : R) * LamInv ^ 4 +
+        (k : R) * cLat * ((1 - qInv) * ell0) ^ 2 * LamInv ^ 2 := by
+  unfold IsClearedResolventJet latticeDenomJet at hG
+  rw [quadJetPow_denom_closed Lam LamInv _ hLam k] at hG
+  simp only [quadJetMul, QuadJet.mk.injEq] at hG
+  obtain ⟨h0, h1, h2⟩ := hG
+  have hunit : Lam ^ (2 * k) * LamInv ^ (2 * k) = 1 := by
+    rw [← mul_pow, hLam, one_pow]
+  have hc := two_choose_two_add_self (R := R) k
+  have hc1 : (Nat.choose (k + 1) 2 : R) = Nat.choose k 2 + k := by
+    rw [Nat.choose_succ_succ, Nat.choose_one_right]; push_cast; ring
+  have e0 : G.g0 = 1 := by
+    linear_combination LamInv ^ (2 * k) * h0 + (1 - G.g0) * hunit
+  have e1 : G.g1 = -((k : R) * LamInv ^ 2) := by
+    linear_combination LamInv ^ (2 * k) * h1 + (-G.g1 - (k : R) * LamInv ^ 2 * G.g0) * hunit -
+      (k : R) * LamInv ^ 2 * e0
+  refine ⟨e0, e1, ?_⟩
+  rw [hc1]
+  linear_combination LamInv ^ (2 * k) * h2 +
+    (-G.g2 - (k : R) * LamInv ^ 2 * G.g1 -
+      ((Nat.choose k 2 : R) * LamInv ^ 4 +
+        (k : R) * -(cLat * ((1 - qInv) * ell0) ^ 2) * LamInv ^ 2) * G.g0) * hunit -
+    (k : R) * LamInv ^ 2 * e1 -
+    ((Nat.choose k 2 : R) * LamInv ^ 4 +
+        (k : R) * -(cLat * ((1 - qInv) * ell0) ^ 2) * LamInv ^ 2) * e0 +
+    -LamInv ^ 4 * hc
+
+/-- The cleared resolvent jet exists (non-vacuity): it is the extracted jet. -/
+theorem cleared_resolvent_jet_exists {R : Type*} [CommRing R]
+    (Lam LamInv cLat ell0 qInv : R) (hLam : Lam * LamInv = 1) (k : ℕ) :
+    IsClearedResolventJet Lam cLat ell0 qInv k
+      ⟨1, -((k : R) * LamInv ^ 2), (Nat.choose (k + 1) 2 : R) * LamInv ^ 4 +
+        (k : R) * cLat * ((1 - qInv) * ell0) ^ 2 * LamInv ^ 2⟩ := by
+  unfold IsClearedResolventJet latticeDenomJet
+  rw [quadJetPow_denom_closed Lam LamInv _ hLam k]
+  have hc := two_choose_two_add_self (R := R) k
+  have hc1 : (Nat.choose (k + 1) 2 : R) = Nat.choose k 2 + k := by
+    rw [Nat.choose_succ_succ, Nat.choose_one_right]; push_cast; ring
+  simp only [quadJetMul, QuadJet.mk.injEq]
+  rw [hc1]
+  refine ⟨by ring, by ring, ?_⟩
+  linear_combination Lam ^ (2 * k) * LamInv ^ 4 * hc
+
+/-- **Item 2 (exact lattice-spacing invariance of `M₂`, quadratic `M₄` shift, continuum
+kurtosis).** Over any `[CommRing R]` with `Λ · Λ⁻¹ = 1`, let `G` be any cleared second-order
+lattice resolvent jet with dispersion `u - c_lat a_q² u²`, `a_q = ħ_q ℓ₀`, `ħ_q = 1 - q⁻¹`, let
+`G'` be any cleared jet for any other choice `(c'_lat, ℓ₀', q'⁻¹)`, and let `G_c` be any cleared
+continuum jet (`c_lat = 0`). Then the extracted moments satisfy
+`M₂(G) = 6k Λ⁻²`, `M₂(G') = M₂(G)`, `M₄(G) - M₄(G_c) = 120 k c_lat ℓ₀² ħ_q² Λ⁻²` and
+`3k M₄(G_c) = 5(k+1) M₂(G)²`. -/
+theorem lattice_resolvent_jet_moment_extraction {R : Type*} [CommRing R]
+    (Lam LamInv cLat ell0 qInv cLat' ell0' qInv' : R) (hLam : Lam * LamInv = 1) (k : ℕ)
+    (G G' Gc : QuadJet R)
+    (hG : IsClearedResolventJet Lam cLat ell0 qInv k G)
+    (hG' : IsClearedResolventJet Lam cLat' ell0' qInv' k G')
+    (hGc : IsClearedResolventJet Lam 0 ell0 qInv k Gc) :
+    jetSecondMoment G = 6 * k * LamInv ^ 2 ∧
+      jetSecondMoment G' = jetSecondMoment G ∧
+      jetFourthMoment G - jetFourthMoment Gc =
+        120 * k * cLat * ell0 ^ 2 * (1 - qInv) ^ 2 * LamInv ^ 2 ∧
+      3 * k * jetFourthMoment Gc = 5 * ((k : R) + 1) * (jetSecondMoment G) ^ 2 := by
+  obtain ⟨-, g1, g2⟩ := cleared_resolvent_jet_extract Lam LamInv cLat ell0 qInv hLam k G hG
+  obtain ⟨-, g1', -⟩ := cleared_resolvent_jet_extract Lam LamInv cLat' ell0' qInv' hLam k G' hG'
+  obtain ⟨-, -, gc2⟩ := cleared_resolvent_jet_extract Lam LamInv 0 ell0 qInv hLam k Gc hGc
+  have hc := two_choose_two_add_self (R := R) k
+  have hc1 : (Nat.choose (k + 1) 2 : R) = Nat.choose k 2 + k := by
+    rw [Nat.choose_succ_succ, Nat.choose_one_right]; push_cast; ring
+  unfold jetSecondMoment jetFourthMoment
+  rw [g1, g1', g2, gc2, hc1]
+  refine ⟨by ring, by ring, by ring, ?_⟩
+  linear_combination (180 * (k : R) * LamInv ^ 4) * hc
+
+/-! ### Item 3: origin regularity along the Helmholtz pole ladder -/
+
+/-- A `k`-pole radial charge density is written `ρ(r) ∝ F(s) e^{-s} / s` with `s = Λ r` and `F`
+a polynomial (`Poly5`). The density is finite at the origin iff `F(0) = 0`; otherwise it carries
+a `1/r` pole. -/
+def originFinite {R : Type*} [CommRing R] (F : Poly5 R) : Prop := F.a0 = 0
+
+/-- For a finite profile (`F(0) = 0`), the exponentially damped envelope
+`ρ ∝ (a₀ + a₁ s + a₂ s²) e^{-s} + O(s³)` has second-order origin jet `(F₁, F₂, F₃)`. -/
+def envelopeJetOfProfile {R : Type*} [CommRing R] (F : Poly5 R) : RadialEnvelopeJet2 R :=
+  ⟨F.a1, F.a2, F.a3⟩
+
+/-- Pole order `1`: the Yukawa Green's function `e^{-s}/s` (`F₁ = 1`). -/
+def yukawaPoleProfileK1 (R : Type*) [CommRing R] : Poly5 R := ⟨1, 0, 0, 0, 0, 0⟩
+
+/-- Pole order `2`: `F₂ = s` (`ρ ∝ e^{-s}`). -/
+def yukawaPoleProfileK2 (R : Type*) [CommRing R] : Poly5 R := ⟨0, 1, 0, 0, 0, 0⟩
+
+/-- Pole order `3`: `F₃ = s + s²` (`ρ ∝ (1 + s) e^{-s}`). -/
+def yukawaPoleProfileK3 (R : Type*) [CommRing R] : Poly5 R := ⟨0, 1, 1, 0, 0, 0⟩
+
+/-- Pole-order indexed profile on `1 ≤ k ≤ 3`. -/
+def yukawaPoleProfile (R : Type*) [CommRing R] : ℕ → Poly5 R
+  | 1 => yukawaPoleProfileK1 R
+  | 2 => yukawaPoleProfileK2 R
+  | _ => yukawaPoleProfileK3 R
+
+/-- In a strict ordered ring, `𝓓 F = c · F_k` with `F(0) = 0` determines `F` (`k = 1, 2`):
+raising the pole order by one (`(1 - Δ/Λ²) ρ_{k+1} ∝ ρ_k`, i.e. `𝓓 F_{k+1} = 2k F_k`) has a
+unique origin-regular solution. -/
+theorem yukawa_pole_ladder_unique {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (μ : R) (F : Poly5 R) :
+    (originFinite F → helmholtzShiftedStep F = smulPoly5 (2 * μ) (yukawaPoleProfileK1 R) →
+        F = smulPoly5 μ (yukawaPoleProfileK2 R)) ∧
+      (originFinite F → helmholtzShiftedStep F = smulPoly5 (4 * μ) (yukawaPoleProfileK2 R) →
+        F = smulPoly5 μ (yukawaPoleProfileK3 R)) := by
+  have cancel : ∀ (n x : R), n ≠ 0 → n * x = 0 → x = 0 := fun n x hn h =>
+    (mul_eq_zero.mp h).resolve_left hn
+  obtain ⟨a0, a1, a2, a3, a4, a5⟩ := F
+  simp only [originFinite, helmholtzShiftedStep, smulPoly5, yukawaPoleProfileK1,
+    yukawaPoleProfileK2, yukawaPoleProfileK3, Poly5.mk.injEq]
+  refine ⟨fun h0 ⟨e0, e1, e2, e3, e4, _⟩ => ?_, fun h0 ⟨e0, e1, e2, e3, e4, _⟩ => ?_⟩
+  · have h5 : a5 = 0 := cancel 10 _ (by norm_num) (by linear_combination e4)
+    have h4 : a4 = 0 := cancel 8 _ (by norm_num) (by linear_combination e3 + 20 * h5)
+    have h3 : a3 = 0 := cancel 6 _ (by norm_num) (by linear_combination e2 + 12 * h4)
+    have h2 : a2 = 0 := cancel 4 _ (by norm_num) (by linear_combination e1 + 6 * h3)
+    have h1 : a1 = μ := by
+      have := cancel 2 (a1 - μ) (by norm_num) (by linear_combination e0 + 2 * h2)
+      linear_combination this
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [h0, h1, h2, h3, h4, h5]
+  · have h5 : a5 = 0 := cancel 10 _ (by norm_num) (by linear_combination e4)
+    have h4 : a4 = 0 := cancel 8 _ (by norm_num) (by linear_combination e3 + 20 * h5)
+    have h3 : a3 = 0 := cancel 6 _ (by norm_num) (by linear_combination e2 + 12 * h4)
+    have h2 : a2 = μ := by
+      have := cancel 4 (a2 - μ) (by norm_num) (by linear_combination e1 + 6 * h3)
+      linear_combination this
+    have h1 : a1 = μ := by
+      have := cancel 2 (a1 - μ) (by norm_num) (by linear_combination e0 + 2 * h2)
+      linear_combination this
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [h0, h1, h2, h3, h4, h5]
+
+/-- **Item 3 (minimal cusp-free origin regularity at `k = 3`).** Over any strict ordered
+commutative ring:
+1. the profiles form the Helmholtz pole ladder `𝓓 F₂ = 2 F₁`, `𝓓 F₃ = 4 F₂`, and each step is the
+   unique origin-regular solution (any `F` with `F(0) = 0` and `𝓓 F = 2μ F₁`, resp. `4μ F₂`, is
+   `μ F₂`, resp. `μ F₃`);
+2. `k = 1` carries a `1/r` pole (`F₁(0) = 1 ≠ 0`);
+3. `k = 2` is finite with envelope jet `(1, 0, 0)` and conical cusp slope `S₁ = -1 ≠ 0`;
+4. `k = 3` is finite with envelope jet `(1, 1, 0)`, `S₁ = 0`, `S₂ = -1 < 0`;
+5. for every `1 ≤ k ≤ 3`, (finite and cusp-free) holds iff `k = 3`: `k = 3` is the smallest
+   positive pole order that is finite and cusp-free at the origin. -/
+theorem minimal_cusp_free_pole_order_eq_three {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    helmholtzShiftedStep (yukawaPoleProfileK2 R) = smulPoly5 2 (yukawaPoleProfileK1 R) ∧
+      helmholtzShiftedStep (yukawaPoleProfileK3 R) = smulPoly5 4 (yukawaPoleProfileK2 R) ∧
+      (∀ (μ : R) (F : Poly5 R),
+        (originFinite F → helmholtzShiftedStep F = smulPoly5 (2 * μ) (yukawaPoleProfileK1 R) →
+          F = smulPoly5 μ (yukawaPoleProfileK2 R)) ∧
+        (originFinite F → helmholtzShiftedStep F = smulPoly5 (4 * μ) (yukawaPoleProfileK2 R) →
+          F = smulPoly5 μ (yukawaPoleProfileK3 R))) ∧
+      ¬ originFinite (yukawaPoleProfileK1 R) ∧
+      (originFinite (yukawaPoleProfileK2 R) ∧
+        envelopeJetOfProfile (yukawaPoleProfileK2 R) = radialJetK2 R ∧
+        expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfileK2 R)) = -1 ∧
+        expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfileK2 R)) ≠ 0) ∧
+      (originFinite (yukawaPoleProfileK3 R) ∧
+        envelopeJetOfProfile (yukawaPoleProfileK3 R) = radialJetK3 R ∧
+        expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfileK3 R)) = 0 ∧
+        expDampedOriginCurvature (envelopeJetOfProfile (yukawaPoleProfileK3 R)) = -1 ∧
+        expDampedOriginCurvature (envelopeJetOfProfile (yukawaPoleProfileK3 R)) < 0) ∧
+      (∀ k : ℕ, 1 ≤ k → k ≤ 3 →
+        ((originFinite (yukawaPoleProfile R k) ∧
+          expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfile R k)) = 0) ↔ k = 3)) := by
+  refine ⟨?_, ?_, fun μ F => yukawa_pole_ladder_unique μ F, ?_, ?_, ?_, ?_⟩
+  · simp only [helmholtzShiftedStep, yukawaPoleProfileK2, yukawaPoleProfileK1, smulPoly5,
+      Poly5.mk.injEq]
+    norm_num
+  · simp only [helmholtzShiftedStep, yukawaPoleProfileK3, yukawaPoleProfileK2, smulPoly5,
+      Poly5.mk.injEq]
+    norm_num
+  · simp [originFinite, yukawaPoleProfileK1]
+  · refine ⟨rfl, rfl, ?_, ?_⟩ <;>
+      simp [expDampedOriginSlope, envelopeJetOfProfile, yukawaPoleProfileK2]
+  · refine ⟨rfl, rfl, ?_, ?_, ?_⟩ <;>
+      simp [expDampedOriginSlope, expDampedOriginCurvature, envelopeJetOfProfile,
+        yukawaPoleProfileK3]
+    norm_num
+  · intro k hk1 hk3
+    interval_cases k <;>
+      simp [yukawaPoleProfile, originFinite, expDampedOriginSlope, envelopeJetOfProfile,
+        yukawaPoleProfileK1, yukawaPoleProfileK2, yukawaPoleProfileK3]
+
+/-! ### Item 4: the central-binomial recurrence and descent of the defined sequence -/
+
+/-- `pascalBinom` is the binomial coefficient. -/
+theorem pascalBinom_eq_choose : ∀ n j : ℕ, pascalBinom n j = Nat.choose n j
+  | 0, 0 => rfl
+  | 0, _ + 1 => rfl
+  | _ + 1, 0 => rfl
+  | n + 1, j + 1 => by
+      rw [pascalBinom, pascalBinom_eq_choose n j, pascalBinom_eq_choose n (j + 1),
+        Nat.choose_succ_succ]
+
+/-- `B_{m+1} = C(4m+2, 2m+1) = C(2n, n)` with `n = 2m + 1`. -/
+theorem yukawaWallisBinom_succ_eq (m : ℕ) :
+    yukawaWallisBinom (m + 1) = Nat.choose (2 * (2 * m + 1)) (2 * m + 1) := by
+  rw [yukawaWallisBinom, pascalBinom_eq_choose,
+    show 4 * (m + 1) - 2 = 2 * (2 * m + 1) by omega,
+    show 2 * (m + 1) - 1 = 2 * m + 1 by omega]
+
+/-- Pascal step for the central binomial `c_n = C(2n, n)`: `(n+1) c_{n+1} = 2(2n+1) c_n`. -/
+theorem central_choose_succ (n : ℕ) :
+    (n + 1) * Nat.choose (2 * (n + 1)) (n + 1) = 2 * (2 * n + 1) * Nat.choose (2 * n) n := by
+  have h1 : Nat.choose (2 * (n + 1)) (n + 1) =
+      Nat.choose (2 * n + 1) n + Nat.choose (2 * n + 1) (n + 1) := by
+    rw [show 2 * (n + 1) = (2 * n + 1) + 1 by ring, Nat.choose_succ_succ]
+  have hsym : Nat.choose (2 * n + 1) (n + 1) = Nat.choose (2 * n + 1) n := by
+    rw [Nat.choose_symm_of_eq_add]; ring
+  have h2 : (n + 1) * Nat.choose (2 * n + 1) (n + 1) = (2 * n + 1) * Nat.choose (2 * n) n := by
+    have := Nat.succ_mul_choose_eq (2 * n) n
+    rw [mul_comm] at this
+    linarith [this]
+  rw [h1, hsym]
+  rw [hsym] at h2
+  linarith [h2]
+
+/-- **Cleared two-step recurrence** `k(2k+1) B_{k+1} = 2(4k-1)(4k+1) B_k` for `k = m + 1`. -/
+theorem yukawaWallisBinom_recurrence (m : ℕ) :
+    (m + 1) * (2 * m + 3) * yukawaWallisBinom (m + 2) =
+      2 * (4 * m + 3) * (4 * m + 5) * yukawaWallisBinom (m + 1) := by
+  have e2 : yukawaWallisBinom (m + 2) = Nat.choose (2 * (2 * m + 3)) (2 * m + 3) := by
+    rw [yukawaWallisBinom_succ_eq]; ring_nf
+  rw [e2, yukawaWallisBinom_succ_eq]
+  have s1 := central_choose_succ (2 * m + 1)
+  have s2 := central_choose_succ (2 * m + 2)
+  rw [show 2 * m + 1 + 1 = 2 * m + 2 by ring] at s1
+  rw [show 2 * m + 2 + 1 = 2 * m + 3 by ring] at s2
+  calc (m + 1) * (2 * m + 3) * Nat.choose (2 * (2 * m + 3)) (2 * m + 3)
+      = (m + 1) * ((2 * m + 3) * Nat.choose (2 * (2 * m + 3)) (2 * m + 3)) := by ring
+    _ = (m + 1) * (2 * (2 * (2 * m + 2) + 1) * Nat.choose (2 * (2 * m + 2)) (2 * m + 2)) := by
+        rw [s2]
+    _ = (4 * m + 5) * ((2 * m + 2) * Nat.choose (2 * (2 * m + 2)) (2 * m + 2)) := by ring
+    _ = (4 * m + 5) * (2 * (2 * (2 * m + 1) + 1) * Nat.choose (2 * (2 * m + 1)) (2 * m + 1)) := by
+        rw [s1]
+    _ = 2 * (4 * m + 3) * (4 * m + 5) * Nat.choose (2 * (2 * m + 1)) (2 * m + 1) := by ring
+
+/-- **Universal strict descent of the defined shape squares.** For every `k ≥ 1`,
+`f_{(k+1)}² < f_{(k)}²`, cleared: `Num(k+1) · Den(k) < Num(k) · Den(k+1)` in `R`. -/
+theorem yukawa_shape_sq_defined_strict_descent {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (k : ℕ) (hk : 1 ≤ k) :
+    (yukawaShapeSqNum (k + 1) : R) * (yukawaShapeSqDen k : R) <
+      (yukawaShapeSqNum k : R) * (yukawaShapeSqDen (k + 1) : R) := by
+  obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
+  have hB_pos : 0 < yukawaWallisBinom (m + 1) := by
+    rw [yukawaWallisBinom_succ_eq]; exact Nat.choose_pos (by omega)
+  have hrec := yukawaWallisBinom_recurrence m
+  have hrecR : ((m : R) + 1) * (2 * ((m : R) + 1) + 1) * (yukawaWallisBinom (m + 2) : R) =
+      2 * (4 * ((m : R) + 1) - 1) * (4 * ((m : R) + 1) + 1) * (yukawaWallisBinom (m + 1) : R) := by
+    have := congrArg (fun n : ℕ => (n : R)) hrec
+    push_cast at this
+    linear_combination this
+  obtain ⟨-, -, hdesc⟩ := yukawa_resolvent_shape_sq_strict_descent_all_k (R := R) m
+    (yukawaWallisBinom (m + 1) : R) (yukawaWallisBinom (m + 2) : R)
+    (by exact_mod_cast hB_pos) hrecR
+  have hden : yukawaShapeSqDen (m + 1 + 1) = 256 * yukawaShapeSqDen (m + 1) := by
+    unfold yukawaShapeSqDen
+    rw [show 8 * (m + 1 + 1) - 2 = (8 * (m + 1) - 2) + 8 by omega, pow_add]; ring
+  have hD_pos : (0 : R) < (yukawaShapeSqDen (m + 1) : R) := by
+    unfold yukawaShapeSqDen; positivity
+  rw [hden]
+  unfold yukawaShapeSqNum
+  push_cast
+  have key : (6 * ((m : R) + 1 + 1) * (yukawaWallisBinom (m + 2) : R) ^ 2) <
+      256 * (6 * ((m : R) + 1) * (yukawaWallisBinom (m + 1) : R) ^ 2) := by
+    simpa using hdesc
+  have := mul_lt_mul_of_pos_right key hD_pos
+  rw [show m + 1 + 1 = m + 2 by ring]
+  linarith [this]
+
+/-! ### Bundled statement (items 1–4) -/
+
+/-- **Statement theorem (`yukawa_resolvent_formfactor_a3_coulomb_shape_statement`).** Bundles the
+four items of `thm:yukawa-resolvent-formfactor-a3-coulomb-shape` over a strict linearly ordered
+commutative ring `R`, with `q · q⁻¹ = 1`, `q > 1`, `0 < q⁻¹`, `Λ > 0`, `Λ · Λ⁻¹ = 1`, `ℓ₀ > 0`,
+`Δ_lat ≥ 0`:
+1. `0 < a_q`, `0 < Λ^{2k} ≤ (Λ² + Δ_lat)^k` for every `k`, and `1 - q < 0`, `1 - q² < 0`;
+2. for every cleared lattice resolvent jet `G` (any `c_lat`), any jet `G'` for other
+   `(c'_lat, ℓ₀', q'⁻¹)` and the continuum jet `G_c`: `M₂ = 6k Λ⁻²`, `M₂(G') = M₂(G)`,
+   `M₄ - M₄,cont = 120 k c_lat ℓ₀² ħ_q² Λ⁻²`, `3k M₄,cont = 5(k+1) M₂²` (and the jet exists);
+3. minimal cusp-free origin regularity at `k = 3` (`minimal_cusp_free_pole_order_eq_three`);
+4. the values `f_{(1)}²..f_{(5)}²`, descent `f_{(k+1)}² < f_{(k)}²` for every `k ≥ 1` of the
+   defined sequence, the cleared chain `1/12 < 27/125 < 1/4 < f_{(5)}² < … < f_{(1)}²`, and the
+   Helmholtz ladder `𝓓²P₆ = 80 P₄`, `𝓓²P₄ = 24 P₂`, `𝓓P₂ = 2`. -/
+theorem yukawa_resolvent_formfactor_a3_coulomb_shape_statement {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q qInv Lam LamInv ell0 DeltaLat cLat : R)
+    (hq_unit : q * qInv = 1) (hq_gt1 : 1 < q) (hq_inv_pos : 0 < qInv)
+    (hLam_pos : 0 < Lam) (hLam_unit : Lam * LamInv = 1) (hell_pos : 0 < ell0)
+    (hDelta_nn : 0 ≤ DeltaLat) :
+    -- Item 1
+    (0 < (1 - qInv) * ell0 ∧ 1 - q < 0 ∧ 1 - q ^ 2 < 0 ∧
+      ∀ k : ℕ, 1 ≤ k → 0 < Lam ^ (2 * k) ∧ Lam ^ (2 * k) ≤ (Lam ^ 2 + DeltaLat) ^ k) ∧
+    -- Item 2
+    (∀ (k : ℕ) (cLat' ell0' qInv' : R) (G G' Gc : QuadJet R),
+      IsClearedResolventJet Lam cLat ell0 qInv k G →
+      IsClearedResolventJet Lam cLat' ell0' qInv' k G' →
+      IsClearedResolventJet Lam 0 ell0 qInv k Gc →
+      jetSecondMoment G = 6 * k * LamInv ^ 2 ∧
+        jetSecondMoment G' = jetSecondMoment G ∧
+        jetFourthMoment G - jetFourthMoment Gc =
+          120 * k * cLat * ell0 ^ 2 * (1 - qInv) ^ 2 * LamInv ^ 2 ∧
+        3 * k * jetFourthMoment Gc = 5 * ((k : R) + 1) * (jetSecondMoment G) ^ 2) ∧
+    (∀ k : ℕ, ∃ G : QuadJet R, IsClearedResolventJet Lam cLat ell0 qInv k G) ∧
+    -- Item 3
+    (¬ originFinite (yukawaPoleProfileK1 R) ∧
+      expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfileK2 R)) = -1 ∧
+      expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfileK3 R)) = 0 ∧
+      expDampedOriginCurvature (envelopeJetOfProfile (yukawaPoleProfileK3 R)) = -1 ∧
+      expDampedOriginCurvature (envelopeJetOfProfile (yukawaPoleProfileK3 R)) < 0 ∧
+      (∀ k : ℕ, 1 ≤ k → k ≤ 3 →
+        ((originFinite (yukawaPoleProfile R k) ∧
+          expDampedOriginSlope (envelopeJetOfProfile (yukawaPoleProfile R k)) = 0) ↔ k = 3))) ∧
+    -- Item 4
+    (8 * yukawaShapeSqNum 1 = 3 * yukawaShapeSqDen 1 ∧
+      256 * yukawaShapeSqNum 2 = 75 * yukawaShapeSqDen 2 ∧
+      131072 * yukawaShapeSqNum 3 = 35721 * yukawaShapeSqDen 3 ∧
+      2097152 * yukawaShapeSqNum 4 = 552123 * yukawaShapeSqDen 4 ∧
+      8589934592 * yukawaShapeSqNum 5 = 2216160375 * yukawaShapeSqDen 5 ∧
+      189 * 189 * 2 * 131072 = 35721 * (512 * 512) ∧
+      (∀ k : ℕ, 1 ≤ k →
+        (yukawaShapeSqNum (k + 1) : R) * (yukawaShapeSqDen k : R) <
+          (yukawaShapeSqNum k : R) * (yukawaShapeSqDen (k + 1) : R)) ∧
+      ((1 : R) * 125 < 27 * 12 ∧ (27 : R) * 4 < 1 * 125 ∧
+        (1 : R) * 8589934592 < 2216160375 * 4 ∧
+        (2216160375 : R) * 2097152 < 552123 * 8589934592 ∧
+        (552123 : R) * 131072 < 35721 * 2097152 ∧
+        (35721 : R) * 256 < 75 * 131072 ∧
+        (75 : R) * 8 < 3 * 256) ∧
+      (∀ x : R,
+        evalPoly5 (helmholtzShiftedIter 2 (clearedPairPolyK3 R)) x =
+            evalPoly5 (smulPoly5 80 (clearedPairPolyK2 R)) x ∧
+          evalPoly5 (helmholtzShiftedIter 2 (clearedPairPolyK2 R)) x =
+            evalPoly5 (smulPoly5 24 (clearedPairPolyK1 R)) x ∧
+          evalPoly5 (helmholtzShiftedIter 1 (clearedPairPolyK1 R)) x = 2)) := by
+  obtain ⟨haq, -, -, -, hbs1, hbs2⟩ := graph_laplacian_resolvent_positivity_vs_bozejko_speicher
+    q qInv Lam ell0 DeltaLat 0 hq_unit hq_gt1 hq_inv_pos hLam_pos hell_pos hDelta_nn
+  obtain ⟨-, -, -, h3a, ⟨-, -, h3b, -⟩, ⟨-, -, h3c, h3d, h3e⟩, h3f⟩ :=
+    minimal_cusp_free_pole_order_eq_three (R := R)
+  obtain ⟨-, -, -, -, -, v1, v2, v3, v4, v5, r3, -, -⟩ :=
+    yukawa_resolvent_exact_shape_squares_k1_to_k5
+  refine ⟨⟨haq, hbs1, hbs2, fun k _ => ?_⟩, ?_, ?_, ⟨h3a, h3b, h3c, h3d, h3e, h3f⟩,
+    ⟨v1, v2, v3, v4, v5, r3, fun k hk => yukawa_shape_sq_defined_strict_descent k hk,
+      ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+        by norm_num⟩, fun x => ?_⟩⟩
+  · obtain ⟨-, h1, h2, -, -, -⟩ := graph_laplacian_resolvent_positivity_vs_bozejko_speicher
+      q qInv Lam ell0 DeltaLat k hq_unit hq_gt1 hq_inv_pos hLam_pos hell_pos hDelta_nn
+    exact ⟨h1, h2⟩
+  · intro k cLat' ell0' qInv' G G' Gc hG hG' hGc
+    exact lattice_resolvent_jet_moment_extraction Lam LamInv cLat ell0 qInv cLat' ell0' qInv'
+      hLam_unit k G G' Gc hG hG' hGc
+  · exact fun k => ⟨_, cleared_resolvent_jet_exists Lam LamInv cLat ell0 qInv hLam_unit k⟩
+  · obtain ⟨p1, p2, p3, -⟩ := pair_potential_helmholtz_stepdown_and_origin_limit (R := R) x
+    exact ⟨p1, p2, p3⟩
 
 end QOU.EightfoldWay
