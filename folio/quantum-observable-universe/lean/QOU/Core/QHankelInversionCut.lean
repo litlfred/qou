@@ -91,10 +91,10 @@ theorem _root_.QOU.Core.QHankelUnitNormCut.WinSmall.sub (hU : ∀ x : K, 0 < x �
     (hg : WinSmall g) : WinSmall (fun M n => f M n - g M n) :=
   (hf.add hU hg.neg).congr (fun M n => by ring)
 
-theorem winSmall_finset_sum (hU : ∀ x : K, 0 < x → IsUnit x) {ι : Type*} (s : Finset ι)
+theorem winSmall_finset_sum (hU : ∀ x : K, 0 < x → IsUnit x) {ι : Type*} [DecidableEq ι]
+    (s : Finset ι)
     {f : ι → ℕ → ℕ → K} (hf : ∀ i ∈ s, WinSmall (f i)) :
     WinSmall (fun M n => ∑ i ∈ s, f i M n) := by
-  classical
   induction s using Finset.induction_on with
   | empty => simpa using (winSmall_zero (K := K))
   | insert a s ha ih =>
