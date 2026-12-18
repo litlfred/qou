@@ -258,6 +258,7 @@ export default chapter({
         "electroweak-higgs-torus-link-triplet-table2-data",
         "electroweak-higgs-torus-link-triplet-table3-data",
         "higgs-vacuum-residual-idempotent",
+        "higgs-bidoublet-vacuum",
         "higgs-singlet-adjoint-channels",
         "higgs-singlet-adjoint-channels-proof",
         "higgs-frobenius-nakayama",
