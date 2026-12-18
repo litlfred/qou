@@ -240,7 +240,8 @@ theorem mres_rCheckMatOf (d : ℕ) :
   (mres_rMatOf d d).submatrix Prod.swap id
 
 theorem mres_rCheckInvOf (d : ℕ) : MRes (rCheckInvOf (sH : 𝕃) siH sH_mul_siH d) (flipMat d) := by
-  rw [rCheckInvOf, Matrix.coe_units_inv, IsUnit.unit_spec]
+  rw [rCheckInvOf, ← (LinkDiagramRing.isUnit_rCheckMatOf (sH : 𝕃) siH sH_mul_siH d).unit_spec, Ring.inverse_unit,
+    Matrix.coe_units_inv, IsUnit.unit_spec]
   exact ((mres_rCheckMatOf d).inv (isUnit_det_flipMat d)).congr'
     (Matrix.inv_eq_left_inv (flipMat_mul_flipMat d))
 

@@ -45,6 +45,40 @@ open scoped Kronecker
 open QOU.Mass.QuantumSl2
 open QOU.SchurWeyl.GenericParameter (GenericUnits)
 
+/-! ## Generic ring facts
+
+These hold in any ring, with no basis. The matrices below are instances. -/
+
+section Generic
+
+/-- **A unipotent polynomial in a nilpotent element is a unit.** If `X^{d+1} = 0` and `c₀ = 1`,
+then `Σ_{n ≤ d} cₙ Xⁿ = 1 + X·P` with `X·P` nilpotent. -/
+theorem isUnit_sum_smul_pow {S A : Type*} [CommRing S] [Ring A] [Algebra S A] (c : ℕ → S)
+    (hc : c 0 = 1) (X : A) (d : ℕ) (hX : X ^ (d + 1) = 0) :
+    IsUnit (∑ n ∈ Finset.range (d + 1), c n • X ^ n) := by
+  set P := ∑ n ∈ Finset.range d, c (n + 1) • X ^ n with hP
+  have hsplit : ∑ n ∈ Finset.range (d + 1), c n • X ^ n = 1 + X * P := by
+    rw [Finset.sum_range_succ', pow_zero, hc, one_smul, hP, Finset.mul_sum, add_comm]
+    congr 1
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [mul_smul_comm, pow_succ']
+  rw [hsplit]
+  refine IsNilpotent.isUnit_one_add ⟨d + 1, ?_⟩
+  have hcomm : Commute X P := by
+    rw [hP]
+    exact Commute.sum_right _ _ _ fun n _ => (Commute.pow_right (Commute.refl X) n).smul_right _
+  rw [hcomm.mul_pow, hX, zero_mul]
+
+/-- **Ring maps commute with `Ring.inverse` on units**, in any (noncommutative) ring. -/
+theorem map_ringInverse {A B F : Type*} [Ring A] [Ring B] [FunLike F A B] [RingHomClass F A B]
+    (f : F) {x : A} (hx : IsUnit x) : f (Ring.inverse x) = Ring.inverse (f x) := by
+  obtain ⟨u, rfl⟩ := hx
+  have h : f ↑u = ↑(Units.map (f : A →* B) u) := rfl
+  rw [Ring.inverse_unit, h, Ring.inverse_unit]
+  rfl
+
+end Generic
+
 /-! ## `Ř` is invertible over any commutative ring -/
 
 section Unit
@@ -60,31 +94,16 @@ private theorem kron_pow' {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype
 theorem rcoefOf_zero (s si : R) : rcoefOf s si 0 = 1 := by
   simp [rcoefOf, qfactOf]
 
-/-- The polynomial part `S = Σ_{n ≤ d} c_n Eⁿ ⊗ Fⁿ` is unipotent, hence invertible. -/
+/-- The polynomial part `S = Σ_{n ≤ d} c_n Eⁿ ⊗ Fⁿ = Σ c_n (E ⊗ F)ⁿ` is unipotent, hence
+invertible (`isUnit_sum_smul_pow`, with `(E ⊗ F)^{d+1} = 0`). -/
 theorem isUnit_rSumOf (s si : R) (d : ℕ) :
     IsUnit (rSumOf s si (irrepEOf (s ^ 2) (si ^ 2) d) (irrepFOf (s ^ 2) (si ^ 2) d)
       (rOrder d d)) := by
-  set X : Matrix (Fin (d + 1) × Fin (d + 1)) (Fin (d + 1) × Fin (d + 1)) R :=
-    irrepEOf (s ^ 2) (si ^ 2) d ⊗ₖ irrepFOf (s ^ 2) (si ^ 2) d with hX
-  have hterm : ∀ n, rcoefOf s si n •
-      ((irrepEOf (s ^ 2) (si ^ 2) d ^ n) ⊗ₖ (irrepFOf (s ^ 2) (si ^ 2) d ^ n))
-      = rcoefOf s si n • X ^ n := fun n => by rw [hX, kron_pow']
   unfold rSumOf rOrder
   rw [max_self]
-  simp only [hterm]
-  set P := ∑ n ∈ Finset.range d, rcoefOf s si (n + 1) • X ^ n with hP
-  have hsplit : ∑ n ∈ Finset.range (d + 1), rcoefOf s si n • X ^ n = 1 + X * P := by
-    rw [Finset.sum_range_succ', pow_zero, rcoefOf_zero, one_smul, hP, Finset.mul_sum,
-      add_comm _ (1 : Matrix (Fin (d + 1) × Fin (d + 1)) (Fin (d + 1) × Fin (d + 1)) R)]
-    congr 1
-    refine Finset.sum_congr rfl fun n _ => ?_
-    rw [mul_smul_comm, pow_succ']
-  rw [hsplit]
-  refine IsNilpotent.isUnit_one_add ⟨d + 1, ?_⟩
-  have hc : Commute X P := by
-    rw [hP]
-    exact Commute.sum_right _ _ _ fun n _ => (Commute.pow_right (Commute.refl X) n).smul_right _
-  rw [hc.mul_pow, hX, kron_pow', irrepEOf_pow_nil, zero_kronecker, zero_mul]
+  simp only [← kron_pow']
+  exact isUnit_sum_smul_pow (rcoefOf s si) (rcoefOf_zero s si) _ d
+    (by rw [kron_pow', irrepEOf_pow_nil, zero_kronecker])
 
 private theorem isUnit_of_mul_eq_one' {κ : Type*} [Fintype κ] [DecidableEq κ]
     {A B : Matrix κ κ R} (h : A * B = 1) : IsUnit A :=
@@ -112,15 +131,13 @@ theorem isUnit_rCheckMatOf (s si : R) (hsi : s * si = 1) (d : ℕ) :
   rw [rCheckMatOf, ← hu, ← submatrix_mul _ _ _ _ _ Function.bijective_id, Units.mul_inv]
   exact submatrix_one_equiv (Equiv.prodComm _ _)
 
-/-- `Ř⁻¹` on `V_{d+1} ⊗ V_{d+1}` over a commutative ring. -/
-noncomputable def rCheckInvOf (s si : R) (hsi : s * si = 1) (d : ℕ) :
-    Matrix (Fin (d + 1) × Fin (d + 1)) (Fin (d + 1) × Fin (d + 1)) R :=
-  (((isUnit_rCheckMatOf s si hsi d).unit⁻¹ :
-    (Matrix (Fin (d + 1) × Fin (d + 1)) (Fin (d + 1) × Fin (d + 1)) R)ˣ) : Matrix _ _ R)
+/-- `Ř⁻¹` on `V_{d+1} ⊗ V_{d+1}` over a commutative ring: `Ring.inverse` of the unit `Ř`. -/
+noncomputable def rCheckInvOf (s si : R) (hsi : s * si = 1) (d : ℕ) :=
+  Ring.inverse (rCheckMatOf s si hsi d d)
 
 theorem rCheckInvOf_mul (s si : R) (hsi : s * si = 1) (d : ℕ) :
-    rCheckInvOf s si hsi d * rCheckMatOf s si hsi d d = 1 := by
-  exact (isUnit_rCheckMatOf s si hsi d).val_inv_mul
+    rCheckInvOf s si hsi d * rCheckMatOf s si hsi d d = 1 :=
+  Ring.inverse_mul_cancel _ (isUnit_rCheckMatOf s si hsi d)
 
 /-- The unit `s` with inverse `si`. -/
 def sUnit (s si : R) (hsi : s * si = 1) : Rˣ := Units.mkOfMulEqOne s si hsi
@@ -197,11 +214,6 @@ theorem map_cartanThetaOf (s si : A) (hsi : s * si = 1) (m m' : ℕ) :
   simp only [Matrix.map_apply, cartanThetaOf, Matrix.diagonal_apply]
   split_ifs <;> simp [map_zpowOf]
 
-theorem map_pow_matrix {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι A) (n : ℕ) :
-    (M ^ n).map f = (M.map f) ^ n := by
-  have := map_pow f.mapMatrix M n
-  simpa only [RingHom.mapMatrix_apply] using this
-
 theorem map_rSumOf (s si : A) (d : ℕ)
     (hu : ∀ n, n ≤ rOrder d d → IsUnit (qfactOf (s ^ 2) (si ^ 2) n)) :
     (rSumOf s si (irrepEOf (s ^ 2) (si ^ 2) d) (irrepFOf (s ^ 2) (si ^ 2) d) (rOrder d d)).map f
@@ -214,11 +226,11 @@ theorem map_rSumOf (s si : A) (d : ℕ)
   have hn' : n ≤ rOrder d d := Nat.lt_succ_iff.mp (Finset.mem_range.mp hn)
   rw [map_rcoefOf f s si n (hu n hn')]
   congr 2
-  · have := congrFun (congrFun (map_pow_matrix f (irrepEOf (s ^ 2) (si ^ 2) d) n) x.1) y.1
-    rw [Matrix.map_apply] at this
+  · have := congrFun (congrFun (map_pow f.mapMatrix (irrepEOf (s ^ 2) (si ^ 2) d) n) x.1) y.1
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply] at this
     rw [this, map_irrepEOf, map_pow, map_pow]
-  · have := congrFun (congrFun (map_pow_matrix f (irrepFOf (s ^ 2) (si ^ 2) d) n) x.2) y.2
-    rw [Matrix.map_apply] at this
+  · have := congrFun (congrFun (map_pow f.mapMatrix (irrepFOf (s ^ 2) (si ^ 2) d) n) x.2) y.2
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply] at this
     rw [this, map_irrepFOf, map_pow, map_pow]
 
 theorem map_rMatOf (s si : A) (hsi : s * si = 1) (d : ℕ)
@@ -237,19 +249,9 @@ theorem map_rCheckMatOf (s si : A) (hsi : s * si = 1) (d : ℕ)
 theorem map_rCheckInvOf (s si : A) (hsi : s * si = 1) (d : ℕ)
     (hu : ∀ n, n ≤ rOrder d d → IsUnit (qfactOf (s ^ 2) (si ^ 2) n)) :
     (rCheckInvOf s si hsi d).map f = rCheckInvOf (f s) (f si) (map_mul_eq_one f hsi) d := by
-  have hmul : (rCheckInvOf s si hsi d).map f * rCheckMatOf (f s) (f si) (map_mul_eq_one f hsi) d d
-      = 1 := by
-    rw [← map_rCheckMatOf f s si hsi d hu]
-    have h := map_mul f.mapMatrix (rCheckInvOf s si hsi d) (rCheckMatOf s si hsi d d)
-    simp only [RingHom.mapMatrix_apply] at h
-    rw [← h, rCheckInvOf_mul, Matrix.map_one _ (map_zero f) (map_one f)]
-  have hR := rCheckInvOf_mul (f s) (f si) (map_mul_eq_one f hsi) d
-  set M := rCheckMatOf (f s) (f si) (map_mul_eq_one f hsi) d d
-  have hM : IsUnit M := isUnit_rCheckMatOf _ _ _ d
-  calc (rCheckInvOf s si hsi d).map f
-      = (rCheckInvOf s si hsi d).map f * (M * rCheckInvOf (f s) (f si) (map_mul_eq_one f hsi) d) := by
-        rw [Matrix.mul_eq_one_comm.mp hR, mul_one]
-    _ = rCheckInvOf (f s) (f si) (map_mul_eq_one f hsi) d := by rw [← mul_assoc, hmul, one_mul]
+  have h := map_ringInverse f.mapMatrix (isUnit_rCheckMatOf s si hsi d)
+  simp only [RingHom.mapMatrix_apply] at h
+  rw [rCheckInvOf, h, map_rCheckMatOf f s si hsi d hu, rCheckInvOf]
 
 /-- A model pushed along a ring map. -/
 def mapModel {ι : Type*} (M : Model A ι) : Model B ι where
