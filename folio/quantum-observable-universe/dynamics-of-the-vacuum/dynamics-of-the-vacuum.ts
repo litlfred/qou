@@ -51,6 +51,7 @@ export default chapter({
         "hecke-relations-from-braiding",
         "braiding-eigenvalue-extraction",
         "braiding-eigenvalue-extraction-proof",
+        "tl-relations-from-self-dual-strand",
       ],
     }),
 
