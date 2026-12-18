@@ -1,0 +1,138 @@
+/-
+Copyright (c) 2026 Quantum Observable Universe Authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Tactic
+
+/-!
+# Ring masses of knot words: the neutrino unknot and the Jones factor
+
+Thread "Derive neutrino masses" (Dec 18 2026, gap 8a). Carl's card: "Lean PR of the identities
+only" (no definition change, no new named choice). Audit:
+`docs/audits/2026-12-18-neutrino-knot-word-ring-mass.md`.
+
+**Mass.** `def:mass-identity` in the convention-D Hecke model on three strands
+(`QOU.Observations.MassReadingForced.massWord`) is
+`[2]³ q^{−2w} (y₃ q^w + y₂₁ tr ρ(β))` with `y₃ = (q⁴+1)/(q²+1)²`, `y₂₁ = q²/(q²+1)²`.
+The `(q²+1)²` cancels against `[2]³ = (q²+1)³ q⁻³`, so the mass is the Laurent polynomial
+`(q²+1) q^{−3−2w} ((q⁴+1) q^w + q² tr ρ(β))`. Here it is stated over a commutative ring with
+`qi` a two-sided inverse of `q` (`q * qi = 1`, base-ring rule §7c, no fractions), for
+non-negative writhe `w`. The matrices `sA`, `sB` are `WeightSpaceMarkov.r21a`, `r21b` with
+`q⁻¹ ↦ qi`, and `sAi`, `sBi` their inverses `σ − (q − q⁻¹)`.
+
+**Results (human statements).**
+* `mass_unknot`, `mass_unknotMirror`: the unknot, as `σ₁σ₂` (writhe 2) or `σ₁σ₂⁻¹` (writhe 0),
+  has ring mass exactly `[2] = (q²+1) q⁻¹`. So the neutrino and the antineutrino framings have
+  the same mass, and that mass is the loop value of one component.
+* `mass_trefoil`, `mass_torusFive`, `mass_torusSeven`, `mass_figureEight`: each knot word has
+  mass `[2] · (1 + (1 − q²)(1 − q⁶) W_K)` with an explicit Laurent polynomial `W_K` (Jones's
+  factorisation `V_K − 1 = (1 − t)(1 − t³) W_K`, Jones, Ann. of Math. 126 (1987), with
+  `t = q²`). The normalised mass `m/[2]` therefore equals `1` to second order at `q = 1`.
+* `jonesForm_at_one`: every such mass equals `2` at `q = 1`.
+* `conway_readout`: `W_K(1) = −a₂(K)`, the second Conway coefficient: `−1, −3, −6, +1` for
+  the trefoil, `T(2,5)`, `T(2,7)`, `4₁`. (By the jet computation in the audit, the reduced
+  energy is `−q d/dq log(m/[2]) = 24 a₂(K) log q + O((log q)²)`; the derivative is not
+  formalised here.)
+
+No measured value enters.
+-/
+
+set_option autoImplicit false
+-- One shared simp set unfolds every word; some words use only part of it.
+set_option linter.unusedSimpArgs false
+
+namespace QOU.StandardModel.NeutrinoKnotWordRingMass
+
+variable {R : Type*} [CommRing R]
+
+/-- `ρ₍₂,₁₎(σ₁)` (convention D, `= WeightSpaceMarkov.r21a` with `q⁻¹ ↦ qi`). -/
+def sA (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -qi]
+/-- `ρ₍₂,₁₎(σ₂)` (`= WeightSpaceMarkov.r21b`). -/
+def sB (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![-qi, 0; 1, q]
+/-- `ρ₍₂,₁₎(σ₁⁻¹) = ρ(σ₁) − (q − q⁻¹)`. -/
+def sAi (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![qi, 1; 0, -q]
+/-- `ρ₍₂,₁₎(σ₂⁻¹) = ρ(σ₂) − (q − q⁻¹)`. -/
+def sBi (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![-q, 0; 1, qi]
+
+theorem sAi_eq (q qi : R) : sAi q qi = sA q qi - (q - qi) • (1 : Matrix (Fin 2) (Fin 2) R) := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [sA, sAi]; ring
+
+theorem sBi_eq (q qi : R) : sBi q qi = sB q qi - (q - qi) • (1 : Matrix (Fin 2) (Fin 2) R) := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [sB, sBi]; ring
+
+theorem sA_mul_sAi (q qi : R) (hq : q * qi = 1) : sA q qi * sAi q qi = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [sA, sAi, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination hq
+
+theorem sB_mul_sBi (q qi : R) (hq : q * qi = 1) : sB q qi * sBi q qi = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [sB, sBi, Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination hq
+
+/-- Framing-corrected three-strand ring mass (`def:mass-identity`, fractions cleared) for a word
+of writhe `w ≥ 0` with image `M` on the `(2,1)` block. -/
+def massWord (q qi : R) (w : ℕ) (M : Matrix (Fin 2) (Fin 2) R) : R :=
+  (q ^ 2 + 1) * qi ^ (3 + 2 * w) * ((q ^ 4 + 1) * q ^ w + q ^ 2 * M.trace)
+
+/-- The Jones form `[2] · (1 + (1 − q²)(1 − q⁶) W)`, with `[2] = (q² + 1) q⁻¹`. -/
+def jonesForm (q qi W : R) : R :=
+  (q ^ 2 + 1) * qi * (1 + (1 - q ^ 2) * (1 - q ^ 6) * W)
+
+/-- Ring mass of σ₁σ₂, the neutrino word (unknot, writhe 2). -/
+theorem mass_unknot (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 2 (sA q qi * sB q qi) = jonesForm q qi (0) := by
+  simp [massWord, jonesForm, sA, sB, sAi, sBi, Matrix.trace_fin_two, Matrix.mul_apply,
+    Fin.sum_univ_two]
+  linear_combination (qi*(q^2 + 1)*(q^5*qi^5 + q^4*qi^4 + q^3*qi^3 - 2*q^2*qi^6 + q^2*qi^2 + q*qi + 1)) * hq
+
+/-- Ring mass of σ₁σ₂⁻¹ (unknot, writhe 0). -/
+theorem mass_unknotMirror (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 0 (sA q qi * sBi q qi) = jonesForm q qi (0) := by
+  simp [massWord, jonesForm, sA, sB, sAi, sBi, Matrix.trace_fin_two, Matrix.mul_apply,
+    Fin.sum_univ_two]
+  linear_combination (-qi*(q^2 + 1)*(qi - 1)*(qi + 1)*(q*qi + 1)) * hq
+
+/-- Ring mass of σ₁³σ₂ (trefoil T(2,3)). -/
+theorem mass_trefoil (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 4 (sA q qi * sA q qi * sA q qi * sB q qi) = jonesForm q qi (-qi^8) := by
+  simp [massWord, jonesForm, sA, sB, sAi, sBi, Matrix.trace_fin_two, Matrix.mul_apply,
+    Fin.sum_univ_two]
+  linear_combination (qi*(q^2 + 1)*(q^7*qi^9 + q^7*qi^7 + q^6*qi^8 + q^6*qi^6 + q^5*qi^5 - q^4*qi^10 + q^4*qi^4 + q^3*qi^9 + q^3*qi^3 - q^2*qi^12 - q^2*qi^10 + q^2*qi^8 + q^2*qi^2 - q*qi^9 + q*qi - qi^8 + 1)) * hq
+
+/-- Ring mass of σ₁⁵σ₂ (T(2,5)). -/
+theorem mass_torusFive (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 6 (sA q qi * sA q qi * sA q qi * sA q qi * sA q qi * sB q qi) = jonesForm q qi (-qi^14*(q^6 + q^4 + 1)) := by
+  simp [massWord, jonesForm, sA, sB, sAi, sBi, Matrix.trace_fin_two, Matrix.mul_apply,
+    Fin.sum_univ_two]
+  linear_combination (qi*(q^2 + 1)*(q^13*qi^13 + q^12*qi^12 + q^11*qi^11 + q^10*qi^10 + q^9*qi^9 + q^8*qi^8 + q^7*qi^7 - q^6*qi^14 + q^6*qi^6 + q^5*qi^5 - q^4*qi^14 + q^4*qi^4 + q^3*qi^15 + q^3*qi^3 - q^2*qi^18 - q^2*qi^16 + q^2*qi^14 + q^2*qi^2 - q*qi^15 + q*qi - qi^14 + 1)) * hq
+
+/-- Ring mass of σ₁⁷σ₂ (T(2,7)). -/
+theorem mass_torusSeven (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 8 (sA q qi * sA q qi * sA q qi * sA q qi * sA q qi * sA q qi * sA q qi * sB q qi) = jonesForm q qi (-qi^20*(q^4 + 1)*(q^8 + q^6 + 1)) := by
+  simp [massWord, jonesForm, sA, sB, sAi, sBi, Matrix.trace_fin_two, Matrix.mul_apply,
+    Fin.sum_univ_two]
+  linear_combination (qi*(q^2 + 1)*(q^19*qi^19 + q^18*qi^18 + q^17*qi^17 + q^16*qi^16 + q^15*qi^15 + q^14*qi^14 - q^13*qi^19 + q^13*qi^13 - q^12*qi^18 + q^12*qi^12 + q^11*qi^11 + q^10*qi^10 - q^9*qi^19 + q^9*qi^9 - 2*q^8*qi^18 + q^8*qi^8 + q^7*qi^19 + q^7*qi^7 + q^6*qi^6 + q^5*qi^5 - q^4*qi^20 + q^4*qi^4 + q^3*qi^21 + q^3*qi^3 - q^2*qi^24 - q^2*qi^22 + q^2*qi^20 + q^2*qi^2 - q*qi^21 + q*qi - qi^20 + 1)) * hq
+
+/-- Ring mass of σ₁σ₂⁻¹σ₁σ₂⁻¹ (figure-eight 4₁). -/
+theorem mass_figureEight (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 0 (sA q qi * sBi q qi * sA q qi * sBi q qi) = jonesForm q qi (qi^4) := by
+  simp [massWord, jonesForm, sA, sB, sAi, sBi, Matrix.trace_fin_two, Matrix.mul_apply,
+    Fin.sum_univ_two]
+  linear_combination (-qi*(q^2 + 1)*(q*qi + 1)*(q^6*qi^2 - q^4*qi^2 - qi^4 + qi^2 - 1)) * hq
+
+/-- With `W = 0` the Jones form is the loop value `[2]`: the unknot carries exactly one loop. -/
+theorem jonesForm_zero (q qi : R) : jonesForm q qi 0 = (q ^ 2 + 1) * qi := by
+  simp [jonesForm]
+
+/-- At `q = 1` every Jones form is `2 = 2^c` with `c = 1` component, whatever `W`. -/
+theorem jonesForm_at_one (W : R) : jonesForm (1 : R) 1 W = 2 := by
+  simp [jonesForm]; norm_num
+
+/-- `W_K(1) = −a₂(K)`: `−1, −3, −6, +1` for the trefoil, `T(2,5)`, `T(2,7)`, `4₁`
+(second Conway coefficients `1, 3, 6, −1`). -/
+theorem conway_readout :
+    (-(1 : ℤ) ^ 8 = -1) ∧ (-((1 : ℤ) ^ 6 + 1 ^ 4 + 1) * 1 ^ 14 = -3) ∧
+      (-((1 : ℤ) ^ 4 + 1) * (1 ^ 8 + 1 ^ 6 + 1) * 1 ^ 20 = -6) ∧ ((1 : ℤ) ^ 4 = 1) := by
+  norm_num
+
+end QOU.StandardModel.NeutrinoKnotWordRingMass

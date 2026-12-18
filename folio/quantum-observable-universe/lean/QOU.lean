@@ -2759,6 +2759,7 @@ import QOU.StandardModel.NeutralLineRibbonTwist
 import QOU.StandardModel.NeutralLineWindingCentreBlind
 import QOU.StandardModel.NeutralVLineCoev
 import QOU.StandardModel.NeutralVLineSearch
+import QOU.StandardModel.NeutrinoKnotWordRingMass
 import QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
 import QOU.StandardModel.NeutronInnerCharges
 import QOU.StandardModel.NilssonScalingBringBlochAndBorromeanStability
