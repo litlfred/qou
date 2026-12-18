@@ -47,3 +47,17 @@ surface is twice law H's, and law H's anchored σ already matches the Helm fits.
 still not derived. A surface this soft is what you get when every orbital spreads over
 many lattice shells with ratio q₀. A sharper surface would need an orbital family whose
 dilation step is larger than q₀, which is a different definition and is not proposed here.
+
+## Re-check against main, 2026-12-18
+
+- #13991 found that `mirror_displacement_mev` now defaults to the q₀² cell. This probe
+  already states the q₀² cell, so its table is unchanged.
+- #15305 proves the shape-factor ordering ball < Gaussian < q-Hankel < exponential
+  (5√3/16) over a ring. That agrees with the shape-matching note. It also proves the
+  two-error guard: a pure Coulomb displacement at an undersized radius can mimic an
+  omitted charge-symmetry-breaking term. The uniform −6 to −18 % shortfall in the mirror
+  table has the sign of the known Nolen–Schiffer anomaly (Nolen & Schiffer, Annu. Rev.
+  Nucl. Sci. 19 (1969) 471). Part of the remaining miss is expected to be strong CSB, not
+  shape, so no shape conclusion is drawn from its size.
+- #14249 (three calibration lengths, no free scale) agrees with the σ verdict. The
+  q-Hankel and q-Jacobi profiles carry no length, so σ needs an outside length.
