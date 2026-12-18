@@ -522,3 +522,11 @@ Centroids e = N − C_K·(J_q²(j) − J_q²(l) − J_q²(½)) − D_Thomas·(J_
 - The orbit-only q-sphere (stage 15 lamQ) keeps 2…126 and adds a gap at 164 (0.346).
 
 Reading: with C_K as derived (against the classical l·s), the full q-sphere spectrum fails the 7-magic chamber, so it is not scored; the producer's fixed chamber order would not even apply. Whether C_K should be read against J_q² is a derivation question, not a probe.
+
+## Stage 17: q-CG quadrupole split in arm_4 (2026-12-18)
+
+Preregistration `PREREGISTRATION_dn2m_stage17_qcg_quadrupole_split.md`; modes cg1, qcg; CG from `dn2m_qcg_rank2.py`.
+
+- The q-CG works as built: at q = 1 A_j·G₁ reproduces the rank-2 part of production's F_cl (ratio 0.92–1.09); at q₀ the split is strongly reshaped at high j (j = 13/2: F/F_cl 0.08–0.92; j = 15/2: one doublet changes sign).
+- **Every arm scores identically to ref in both modes** (arm_4 B 0.5571 %, Qα 17.930 %, WKB 1.3476 dex, ²¹⁰Po 0.5088). Reason: production computes `q_split_unit` and never reads it. The only consumer (`lvls_sph_98`) discards it (`_qs_u`), and deformation enters only through the macroscopic y20/y40 surface terms. This is the same dead variable stage 1 found ("arm_4's q_split_unit is computed but never read").
+- Reading: neither (a) nor (b) can be read, because the probe is inert in arm_4. A q-CG quadrupole split can only act where levels are actually split by Y20: the c1bP arm, whose ΔN ≤ 2 operator r²Y20 has classical CG matrix elements (`deformed_oscillator_dn2.py`).

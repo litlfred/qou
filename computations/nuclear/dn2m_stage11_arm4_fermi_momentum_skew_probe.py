@@ -400,6 +400,7 @@ def main() -> int:
 
     # Precompute dimensionless spherical centroids & trace-zero Nilsson quadrupole splittings for all 98 Kramers doublets:
     unit_doublets_98: list[tuple[mp.mpf, mp.mpf, int, int]] = []
+    s17_cache: dict = {}
     subshell_bounds_30: list[tuple[int, int, int]] = []
     subshell_centroids_30: list[tuple[int, int, mp.mpf]] = []
     cum_occ = 0
@@ -419,6 +420,27 @@ def main() -> int:
                 num_q = mp.mpf(3 * ((2 * r_idx + 1) ** 2) - 4 * (om_k ** 2))
                 den_q = mp.mpf(4 * (om_k ** 2) - 1)
                 q_split_unit = (mp.mpf(n_osc) + three / two) * rad_y20_pref * (num_q / den_q)
+                mode17 = os.environ.get("DN2M_S11_MODE", "ref")
+                if mode17 in ("cg1", "qcg"):
+                    from dn2m_qcg_rank2 import qcg_diag
+                    j2x = 2 * om_k - 1
+                    key17 = (j2x, mode17)
+                    if key17 not in s17_cache:
+                        cg1 = qcg_diag(j2x, 1)
+                        cgq = cg1 if mode17 == "cg1" else qcg_diag(j2x, q0)
+                        fcl = []
+                        for k_v in range(j2x + 1):
+                            m2 = j2x - 2 * k_v  # 2m
+                            fcl.append((mp.mpf(3 * m2 * m2) - mp.mpf(4 * om_k * om_k)) / mp.mpf(4 * om_k * om_k - 1))
+                        a_j = mp.fsum(a * b for a, b in zip(fcl, cg1)) / mp.fsum(b * b for b in cg1)
+                        s17_cache[key17] = (a_j, cgq, cg1, fcl)
+                    a_j, cgq, cg1, fcl = s17_cache[key17]
+                    g_v = half * (cgq[om_k - 1 - r_idx] + cgq[om_k + r_idx])
+                    q_split_unit = (mp.mpf(n_osc) + three / two) * rad_y20_pref * a_j * g_v
+                    if j2x in (3, 13, 15) and r_idx == 0:
+                        print("S17", mode17, "j2x", j2x, "A_j", mp.nstr(a_j, 6), "F/Fcl per |m|:",
+                              [mp.nstr(a_j * half * (cgq[om_k - 1 - r] + cgq[om_k + r]) / fcl[om_k - 1 - r], 5)
+                               for r in range(om_k)])
             unit_doublets_98.append((e0_unit, q_split_unit, om_k, sh_floor))
         cum_occ += deg
 
