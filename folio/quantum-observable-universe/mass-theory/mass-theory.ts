@@ -154,7 +154,6 @@ export default chapter({
       label: "sec:borromean-nucleon-pair-skein-flavor",
       blocks: [
         "borromean-nucleon-pair-skein-flavor-intro",
-        "neutrino-knot",
         "borromean-quark",
         "borromean-quark-table-data",
         "nucleon-borromean-topology",
