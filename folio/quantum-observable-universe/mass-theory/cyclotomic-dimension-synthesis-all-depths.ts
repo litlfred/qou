@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:cyclotomic-dimension-synthesis-all-depths",
+  proofs: ["prf:cyclotomic-dimension-synthesis-all-depths-sketch"],
   title:
     "Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even",
   uses: ["conj:cyclotomic-depth3-dimension-synthesis"],

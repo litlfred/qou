@@ -1,4 +1,4 @@
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
@@ -19,24 +19,24 @@ Ref: manuscript, mass-theory/stokes-matrix-descent.
 namespace QOU.Resurgence
 
 open scoped BigOperators
-open Matrix
 
 /-! ## (A.ii) Gauge-invariance of the Markov trace `tr_M(S)` -/
 
 section TraceInvariance
 
-variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- **Stokes-trace descent (A.ii).**  A gauge / basis change acts on the
-Stokes matrix by conjugation `S ↦ g S g⁻¹`; the bar-invariant, gauge-invariant
+Stokes operator by conjugation `S ↦ g S g⁻¹`; the bar-invariant, gauge-invariant
 observable is the trace, a conjugacy invariant:
-`tr(g S g⁻¹) = tr(S)`.  This is the matrix-level Markov trace `tr_M(S)`, and it
-is **independent of the gauge `g`** — proved from trace cyclicity.  (The
+`tr(g S g⁻¹) = tr(S)`.  This is the endomorphism-level Markov trace `tr_M(S)`,
+and it is **independent of the gauge `g`** — proved from trace cyclicity.  (The
 independence of the *archimedean summation choice*, median vs lateral, is a
 separate `ℝ`-level statement and is not part of this generic-ring scaffold.) -/
-theorem stokes_trace_conj_invariant (g : (Matrix n n R)ˣ) (S : Matrix n n R) :
-    ((g : Matrix n n R) * S * (↑g⁻¹ : Matrix n n R)).trace = S.trace := by
-  rw [Matrix.trace_mul_comm, ← mul_assoc, g.inv_mul, one_mul]
+theorem stokes_trace_conj_invariant (g : (Module.End R M)ˣ) (S : Module.End R M) :
+    LinearMap.trace R M ((g : Module.End R M) * S * (↑g⁻¹ : Module.End R M)) =
+      LinearMap.trace R M S := by
+  rw [LinearMap.trace_mul_comm, ← mul_assoc, g.inv_mul, one_mul]
 
 end TraceInvariance
 
@@ -100,18 +100,17 @@ end BlockDiagonal
 
 section BlockTrace
 
-variable {n ι R : Type*} [Fintype n] [DecidableEq n] [Fintype ι] [DecidableEq ι]
-  [CommRing R]
+variable {ι R M : Type*} [Fintype ι] [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- **`tr_M(S) = ∑_λ tr(e_λ S e_λ)`.**  Combining block-diagonalisation with
-additivity of the matrix trace: the gauge-invariant Markov trace of an
-equivariant Stokes matrix decomposes as the sum of its per-partition block
+additivity of the endomorphism trace: the gauge-invariant Markov trace of an
+equivariant Stokes endomorphism decomposes as the sum of its per-partition block
 traces.  Proved sorry-free. -/
-theorem stokes_trace_block_sum {e : ι → Matrix n n R}
-    (hf : IdempotentFamily e) {S : Matrix n n R} (hS : CommutesFamily e S) :
-    S.trace = ∑ i, (e i * S * e i).trace := by
+theorem stokes_trace_block_sum {e : ι → Module.End R M}
+    (hf : IdempotentFamily e) {S : Module.End R M} (hS : CommutesFamily e S) :
+    LinearMap.trace R M S = ∑ i, LinearMap.trace R M (e i * S * e i) := by
   conv_lhs => rw [stokes_block_diagonal hf hS]
-  exact Matrix.trace_sum Finset.univ (fun i => e i * S * e i)
+  exact map_sum (LinearMap.trace R M) (fun i => e i * S * e i) Finset.univ
 
 end BlockTrace
 

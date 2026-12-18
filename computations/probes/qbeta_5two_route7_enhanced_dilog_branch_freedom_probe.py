@@ -57,11 +57,16 @@ from __future__ import annotations
 
 import json
 import pathlib
+import sys as _sys
 
 from mpmath import (arg, binomial, fabs, im, log, mp, mpc, mpf, nstr, pi,
                     polylog, polyroots, re)
 
-mp.dps = 60
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(85)
 DPS_REPORT = 25
 
 
@@ -160,7 +165,8 @@ def main():
 
     # G2 -- reproduce Route 6's principal-branch number
     base = sum(re(rogers(z)) for z in Y)
-    r6 = mpf("2.777534425978115064062537")
+    _r6_wit = json.loads((pathlib.Path(__file__).resolve().parents[1] / "qbeta-5two-enhanced-dilog.witness.json").read_text(encoding="utf-8"))
+    r6 = mpf(str(_r6_wit["gates"][2]["sum_re_Dtilde"]))
     gates.append({"gate": "G2", "claim": "reproduce Route-6 witness G3 principal-branch value",
                   "sum_re_Dtilde_principal": nstr(base, DPS_REPORT),
                   "route6_witness_value": str(r6),
@@ -263,11 +269,11 @@ def main():
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    _atomic_write_json(dest, out)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim']}")
     print(f"\nwitness -> {dest}")

@@ -1,0 +1,120 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0920",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Bring E = m c_q² as early as the dependencies allow, with a ring-level energy–momentum relation",
+  "decides": "Should the move also give the ring-level form E² − p²c_q² = (m c_q²)² (no square root) so it can sit before the Archimedean material?",
+  "statement": "Bring E = m c_q² as early as the dependencies allow, with a ring-level energy–momentum relation.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "mass",
+    "transcendental",
+    "conjectures",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Information core early",
+      "chosen": true
+    },
+    {
+      "label": "Add ring-level form (Recommended)",
+      "chosen": true
+    },
+    {
+      "label": "Accept (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L26",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L26",
+      "quote": "And how quickly can we get to E equals MCQ squared … Do the Eagles MCQ squared move … Information core early … Add ring-level form (Recommended) … New statement + Lean, ring-first; the ℝ version becomes its realisation … Accept (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13363",
+      "url": "https://github.com/litlfred/qou/pull/13363"
+    },
+    {
+      "kind": "file",
+      "ref": "PR on branch `claude/mass-energy-early-2026-12-10`; coordinator status `/home/claude/coord/emc2-status.md`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 26"
+    }
+  ],
+  "summary": "Bring E = m c_q² as early as the dependencies allow, with a ring-level energy–momentum relation",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L26",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13363",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

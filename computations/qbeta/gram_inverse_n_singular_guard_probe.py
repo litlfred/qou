@@ -97,13 +97,24 @@ def main() -> int:
               f"{two_row}")
 
         # THE POINT: the residual check does not detect the failure.
-        Gi = np.linalg.inv(G)           # deliberately unguarded, to measure it
-        resid = float(np.linalg.norm(G @ Gi - np.eye(dim)))
-        big = float(np.max(np.abs(Gi)))
-        check(f"n{n}_residual_check_is_deceptive",
-              resid < 1e-9 and big > 1e10,
-              f"max|G^-1| = {big:.3e} (garbage) yet ||G.G^-1 - I|| = {resid:.3g} "
-              f"(looks perfect) — no consumer-side check would catch this")
+        # Since the exact port (issue #14781) gram_matrix_n holds the
+        # convention-D weights in closed form, so the vanishing weights are
+        # exact zeros and numpy itself raises. The deceptive residual this
+        # check measured came from the old float64 solve, whose "zeros" were
+        # ~1e-17; it is kept for the float64 case only.
+        try:
+            Gi = np.linalg.inv(G)       # deliberately unguarded, to measure it
+        except np.linalg.LinAlgError:
+            check(f"n{n}_exact_form_is_exactly_singular", True,
+                  "the closed-form weights give exact zeros on the 3+-row "
+                  "blocks, so numpy raises LinAlgError: no garbage inverse")
+        else:
+            resid = float(np.linalg.norm(G @ Gi - np.eye(dim)))
+            big = float(np.max(np.abs(Gi)))
+            check(f"n{n}_residual_check_is_deceptive",
+                  resid < 1e-9 and big > 1e10,
+                  f"max|G^-1| = {big:.3e} (garbage) yet ||G.G^-1 - I|| = {resid:.3g} "
+                  f"(looks perfect) — no consumer-side check would catch this")
 
         # And the guard now refuses rather than returning it.
         try:

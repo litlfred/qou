@@ -1,0 +1,45 @@
+{
+ "sigma0^2 (split: free third strand)": {
+  "letters": [
+   1,
+   1
+  ],
+  "chi_3": "q**2",
+  "chi_21": "(q**4 + 1)/q**2",
+  "chi_111": "q**(-2)",
+  "sign_chi_21_q_gt_1": "+"
+ },
+ "sigma0^2 sigma1 (positive stabilisation; conjugate to sigma0 sigma1 sigma0)": {
+  "letters": [
+   1,
+   1,
+   2
+  ],
+  "chi_3": "q**3",
+  "chi_21": "0",
+  "chi_111": "-1/q**3",
+  "sign_chi_21_q_gt_1": "0"
+ },
+ "sigma0 sigma1 sigma0 (ruled electron word)": {
+  "letters": [
+   1,
+   2,
+   1
+  ],
+  "chi_3": "q**3",
+  "chi_21": "0",
+  "chi_111": "-1/q**3",
+  "sign_chi_21_q_gt_1": "0"
+ },
+ "sigma0^2 sigma1^-1 (negative stabilisation)": {
+  "letters": [
+   1,
+   1,
+   -2
+  ],
+  "chi_3": "q",
+  "chi_21": "-(q - 1)*(q + 1)*(q**4 + 1)/q**3",
+  "chi_111": "-1/q",
+  "sign_chi_21_q_gt_1": "-"
+ }
+}

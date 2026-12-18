@@ -19,7 +19,7 @@ export default proof({
     {
       kind: "status",
       date: "2026-12-02",
-      body: "Proved item-by-item in QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean (0 sorry, standard axioms [propext, Classical.choice, Quot.sound]): Item 1 via dressedRibbonTwist_spinOrbit_ratio_eq and ribbonTwist_spinOrbit_ratio_eq_q_pow; Item 2 via intruderSubshell_eq_equatorialBelt and mayerJensen_and_equatorialBelt_closures_agree; Item 3 via twiceNilssonCentroidEnergy_scale, spinOrbit_cones_scale_invariant, and inZeroFPSevenMagicGapChamber_projection_bounds; Item 4 via protonPin_spinOrbit_couplings_placement and framing_spinOrbit_belt_scale_package.",
+      body: "Proved item-by-item in QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean (0 sorry, standard axioms [propext, Classical.choice, Quot.sound]): Item 1 via dressedRibbonTwist_spinOrbit_ratio_eq and ribbonTwist_spinOrbit_ratio_eq_q_pow; Item 2 via intruderSubshell_eq_equatorialBelt and mayerJensen_and_equatorialBelt_closures_agree; Item 3 via twiceNilssonCentroidEnergy_scale, spinOrbit_cones_scale_invariant, and inZeroFPSevenMagicGapChamber_projection_bounds; items 1-3 together via framing_spinOrbit_belt_scale_package. The evaluation at the input q_0 has no Lean (owner card 2026-12-11).",
     },
   ],
 });

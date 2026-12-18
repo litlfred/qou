@@ -264,6 +264,7 @@ theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
     linarith
   have htree_lt : ewDressedTreeComplexity q < 287 := by
     unfold ewDressedTreeComplexity ewBareCrossingComplexity
+    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
     have hm1 : q * qIntBal q 4 < (1111 / 1000) * (42 / 10) :=
       mul_lt_mul'' hq_hi hb4 hq_pos.le hb4_pos.le
     have hm2 : q * qIntBal q 4 * qIntBal q 6 < (1111 / 1000) * (42 / 10) * (66 / 10) :=
@@ -295,12 +296,12 @@ inside the `EwVevGaps` loop assembly (`[Field K] [CharZero K]`). -/
 theorem ewVev_sweedler_loop_shift_eq {K : Type*} [Field K] [CharZero K]
     (p q α_v : K) (hfp : IsElectroweakVevFixedPointP p q α_v) :
     (ewFixedPointConstP p q - (q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
-        (1 - (hbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
+        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
       -ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
-        (1 - (hbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
-  rw [hfp]
+        (1 - ewLoopContraction q * ((q ^ 2 - 1) ^ 4 + α_v)) := by
+  rw [one_div, ← Ring.inverse_eq_inv', hfp]
   exact QOU.StandardModel.EwVevGaps.loopShift_identity
-    (ewFixedPointConstP p q) (ewHabiroNormP p q) ((hbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
+    (ewFixedPointConstP p q) (ewHabiroNormP p q) (ewLoopContraction q) ((q ^ 2 - 1) ^ 4) α_v
 
 end SweedlerBridge
 
@@ -805,13 +806,15 @@ section OrderedThresholdBounds
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- **Honest minimal-SM single-step `α_s(M_Z)` bound:**
-Whenever `127 < α_EM⁻¹ < 129`, `(231 / 1000) α_EM⁻¹ < α₂⁻¹ < (232 / 1000) α_EM⁻¹`, and single-step
-1-loop unification holds (`smTriangleInv = 0`), `α₃⁻¹ > 13` (so `α_s = 1 / α₃⁻¹ < 1 / 13`), proving
-algebraically why single-step minimal-SM running without intermediate thresholds undershoots
-`α_s(M_Z) ≈ 3 / 25`. -/
+Whenever `23862 α_EM⁻¹ > 2834000` (that is `α_EM⁻¹ > 2834000 / 23862 ≈ 118.8`, a threshold derived
+from the one-loop coefficients), `(231 / 1000) α_EM⁻¹ < α₂⁻¹`, and single-step 1-loop unification
+holds (`smTriangleInv = 0`), `α₃⁻¹ > 13` (so `α_s = 1 / α₃⁻¹ < 1 / 13`), proving algebraically why
+single-step minimal-SM running without intermediate thresholds undershoots `α_s(M_Z) ≈ 3 / 25`.
+No measured value enters the statement; the measured `α_EM⁻¹(M_Z)` is compared against the
+threshold outside the proof (owner ruling 2026-12-13, bean `qou-r127`). -/
 theorem sm_oneLoop_invAlpha3_gt_thirteen_of_msbar_window
     (invA1 invA2 invA3 : F)
-    (hEM_lo : 127 < invAlphaEMOf invA1 invA2)
+    (hEM_lo : 2834000 < 23862 * invAlphaEMOf invA1 invA2)
     (hW_lo : (231 / 1000 : F) * invAlphaEMOf invA1 invA2 < invA2)
     (htri : smTriangleInv invA1 invA2 invA3 = 0) :
     13 < invA3 := by
@@ -822,21 +825,21 @@ theorem sm_oneLoop_invAlpha3_gt_thirteen_of_msbar_window
 
 /-- **Honest low-threshold Weinberg bound (`t ∈ (0, 1)`, covering `μ_UV / M_Z = (q₀² - 1)⁻⁴`):**
 Since `-4 ln(q₀² - 1) < 2π` corresponds to `0 < t < 1`, starting from `sin²θ_W⁰ = 3 / 8` with
-`α_EM⁻¹(t) > 127` keeps `sin²θ_W(t) > 33 / 100`, proving that a single 4-hop ratio `(q₀² - 1)⁻⁴`
-cannot reach `sin²θ_W ≈ 231 / 1000` without higher-power UV/Bring running (`t > 5`). -/
+`108 α_EM⁻¹(t) ≥ 10900` (that is `α_EM⁻¹(t) ≥ 10900 / 108 ≈ 100.9`, a threshold derived from the
+one-loop coefficients) keeps `sin²θ_W(t) > 33 / 100`, proving that a single 4-hop ratio
+`(q₀² - 1)⁻⁴` cannot reach `sin²θ_W ≈ 231 / 1000` without higher-power UV/Bring running (`t > 5`).
+No measured value enters the statement (owner ruling 2026-12-13, bean `qou-r127`). -/
 theorem sweedler_low_threshold_weinberg_gt_thirtyThree_hundredths_of_unit_log
     (invAUV t : F) (ht_pos : 0 < t) (ht_lt1 : t < 1)
-    (hEM_lo : 127 < invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)) :
+    (hEM_lo : 10900 ≤ 108 * invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)) :
     (33 / 100 : F) < sinSqThetaWOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) := by
   set invEM := invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)
   have hEM_pos : 0 < invEM := by linarith
   have hgqw := (georgi_quinn_weinberg_oneLoop_identity invAUV t hEM_pos.ne').2
   rw [hgqw]
-  have hdiv : (109 / 24 : F) * t / invEM < (109 / 24 : F) / 127 := by
+  -- `(109/24) t / α⁻¹ < 9/200 = 3/8 - 33/100`, since `(9/200) α⁻¹ ≥ (9/200)(10900/108) = 109/24`
+  have hdiv : (109 / 24 : F) * t / invEM < 9 / 200 := by
     rw [div_lt_iff₀ hEM_pos]
-    have h1 : (109 / 24 : F) * t < 109 / 24 := by linarith
-    have h2 : (109 / 24 : F) / 127 * 127 < (109 / 24 : F) / 127 * invEM :=
-      mul_lt_mul_of_pos_left hEM_lo (by norm_num)
     linarith
   linarith
 

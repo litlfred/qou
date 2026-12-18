@@ -57,6 +57,13 @@ a menu.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 import time
@@ -248,7 +255,7 @@ def main() -> int:
                        "elapsed_s": round(time.monotonic() - t0, 3)},
     }
     out = HERE / "qbeta-isospin-class-singleton.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

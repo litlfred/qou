@@ -98,8 +98,10 @@ theorem trXMinus_zDGen_eq_zero (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     trXMinus q (zDGen q) = 0 := by
   rw [trXMinus_factor q (zDGen q) hq]
   unfold zDGen
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^4*q⁻¹^4*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)*(q^2*(q ^ 2
+      + 1)⁻¹ - 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq)
+      + (q^8*q⁻¹^8*(q^2*(q ^ 2 + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hq2)
 
 /-- Hence `y_{(1³)}(q) = tr_{z_D}(x₋) / c_{(1³)}(q) = 0`. -/
 theorem markovWeightSign_zD_eq_zero (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
@@ -115,8 +117,8 @@ theorem trXPlus_zDGen_eq (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     trXPlus q (zDGen q) = (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1) / (q ^ 2 + 1) := by
   rw [trXPlus_factor q (zDGen q) hq]
   unfold zDGen
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^8*(q ^ 2 + 1)⁻¹ - 1) * (mul_inv_cancel₀ hq2)
 
 /-- **Convention-D Markov weight `y_{(3)}(q) = tr_{z_D}(x₊) / c_{(3)}(q) = (q⁴ + 1)/(q² + 1)²`.**
 Notice that `q³` inside `c_{(3)}(q) = q³ [3]_q!` cancels against `tr_{z_D}(x₊)`, leaving a
@@ -135,7 +137,9 @@ theorem markovWeightTriv_zD_eq (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
   rw [hfac, div_div, div_eq_iff (mul_ne_zero hq2 (mul_ne_zero hq2 hq4))]
   unfold markovWeightTriv
   have hsq : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq2
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q^4 + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹
+      + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hsq))
 
 /-- **`y_{(3)}(q)` is strictly bar-invariant.** -/
 theorem markovWeightTriv_bar (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
@@ -143,8 +147,8 @@ theorem markovWeightTriv_bar (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
   unfold markovWeightTriv
   have e : (q⁻¹) ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by field_simp; ring
   rw [e]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q ^ 2 + 1)⁻¹^2*(q*q⁻¹ + 1)*(q^2*q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **`y_{(2,1)}(q) = [2]_q⁻²` and is strictly bar-invariant.** -/
 theorem markovWeightRefl_eq_inv_qd2_sq (q : K) (hq : q ≠ 0) :
@@ -152,7 +156,8 @@ theorem markovWeightRefl_eq_inv_qd2_sq (q : K) (hq : q ≠ 0) :
   unfold markovWeightRefl
   have e : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   rw [e]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 theorem markovWeightRefl_bar (q : K) (hq : q ≠ 0) :
     markovWeightRefl q⁻¹ = markovWeightRefl q := by
@@ -164,8 +169,8 @@ theorem markovWeightRefl_bar (q : K) (hq : q ≠ 0) :
 theorem markovWeight_partition_of_unity (q : K) (hq2 : q ^ 2 + 1 ≠ 0) :
     markovWeightTriv q + 2 * markovWeightRefl q = 1 := by
   unfold markovWeightTriv markovWeightRefl
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1) * (mul_inv_cancel₀ hq2)
 
 /-- **Asymmetric colour-Schur × flavour-Markov pairing on `(1³)_c ⊗ (3)_f`:**
 pairing the colour-singlet Frobenius/Schur element `c_{(1³)}(q) = [3]_q!/q³` with the Convention-D
@@ -191,7 +196,9 @@ theorem colourSchur_flavourMarkov_dichotomy (q : K) (hq : q ≠ 0) :
     ring
   · rw [fbor_mirror_ratio q hq, schurTriv_eq q hq]
     unfold fBor
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q^3*(qFactThreeBalanced q)*(trMBorromean q)*(q^2*q⁻¹^2 + q*q⁻¹
+        + 1)) * (mul_inv_cancel₀ hq)
   · rw [tensorSchurSingletSym_eq_sq q hq]
 
 end GenericField

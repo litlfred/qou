@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Logic.Function.Basic
+import HeckeTemperleyLieb.MarkovTraceSymmetries
 
 /-!
 # `conj:cpt-d6-d7-d8-closure` — CPT closure compound conjecture
@@ -124,5 +125,70 @@ theorem cptClosure_of_components {B R : Type*} (tr : B → R) (C P T : B → B)
   intro b
   show tr (C (P (T b))) = tr b
   rw [hC (P (T b)), hP (T b), hT b]
+
+/-! ## The conjecture on the corpus objects (owner card 2026-12-14)
+
+`CPTClosure` is a class over a caller's `B`, trace and composite. On the corpus objects the
+claim reads: `B` is the signed braid words `List (Fin N × Bool)`, the trace is a normalised
+Markov trace `t` of their evaluation `evalWord (stdα a) stdβ s` in an algebra carrying a Hecke
+family `sᵢ² = a·sᵢ + 1` (`a = q − q⁻¹`, held fixed), and the composite is
+`MarkovTraceSymmetries.cpt` (`C` has no action on Hecke generators, so `C·P·T` on a word is
+the mirror of its reversal).
+
+`CPTClosureStatement` is that typed `Prop`. It is **refuted** for `a ≠ 0`
+(`cptClosureStatement_refuted`, from `cpt_not_trace_preserving`, witness `σ₀`) and **holds**
+at `a = 0` (`cptClosureStatement_at_zero`, from `markov_reverse`), so it is not vacuous in
+either direction. The parameter-moving form (`q ↦ q⁻¹`, `z ↦ z − a`) is
+`MarkovTraceSymmetries.qcpt_law`, which is proved; it is not this statement. The block's kind
+and prose are unchanged.
+
+-- Ref: [leitner2026] conj:cpt-d6-d7-d8-closure -/
+
+section OnCorpus
+
+open QOU.IwahoriHecke.MarkovTraceSymmetries QOU.IwahoriHecke.JonesNormalForm
+
+variable {R : Type*} [CommRing R] {N : ℕ} {A : Type*} [Ring A] [Algebra R A]
+
+/-- **`conj:cpt-d6-d7-d8-closure` on the corpus objects**: `C·P·T` on signed braid words
+preserves the Markov trace `t`, with the Hecke parameter `a` held fixed. -/
+def CPTClosureStatement (a : R) (s : ℕ → A) (t : A →ₗ[R] R) : Prop :=
+  CPTClosure R (List (Fin N × Bool)) (fun w => t (evalWord (stdα a) stdβ s w))
+    _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.cpt
+
+/-- **Refuted for `a ≠ 0`**: the trace of `σ₀` moves from `z` to `z − a`. -/
+theorem cptClosureStatement_refuted {a z : R} {s : ℕ → A} (t : A →ₗ[R] R)
+    (ht1 : t 1 = 1) (hN : 0 < N)
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), t (x * s k) = z * t x)
+    (ha : a ≠ 0) : ¬ CPTClosureStatement (N := N) a s t := by
+  intro h
+  exact cpt_not_trace_preserving z t ht1 hN hmark ha (fun w => h.cpt_trace_preserved w)
+
+/-- **Holds at `a = 0`** for every normalised cyclic Markov trace on a Hecke family with
+`sᵢ² = 1`: the mirror then fixes each evaluated letter, and reversal preserves the trace. -/
+theorem cptClosureStatement_at_zero {s : ℕ → A} (hs : HeckeFamily N (0 : R) 1 s) (z : R)
+    (t : A →ₗ[R] R) (ht1 : t 1 = 1) (hcyc : ∀ x y : A, t (x * y) = t (y * x))
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), t (x * s k) = z * t x) :
+    CPTClosureStatement (N := N) (0 : R) s t := by
+  refine ⟨fun w => ?_⟩
+  show t (evalWord (stdα 0) stdβ s
+      (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.cpt w)) = t (evalWord (stdα 0) stdβ s w)
+  have hmir : ∀ v : List (Fin N × Bool),
+      evalWord (stdα (0 : R)) stdβ s (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror v) =
+        evalWord (stdα (0 : R)) stdβ s v := by
+    intro v
+    induction v with
+    | nil => rfl
+    | cons p v ih =>
+      simp only [_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror, List.map_cons,
+        evalWord_cons] at ih ⊢
+      rw [ih]
+      congr 1
+      cases p with
+      | mk i e => cases e <;> simp [letter, stdα, stdβ]
+  rw [_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.cpt, hmir]
+  exact markov_reverse hs z t ht1 hcyc hmark _ _ w
+
+end OnCorpus
 
 end QOU.ParticleInteractions

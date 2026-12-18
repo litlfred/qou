@@ -1,9 +1,16 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-24T17:54:11.622889+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-11T19:32:25.847673+00:00",
+  "commitSha": "9973433133a7b8d9c5d9fdc9b70456901d8563a5",
   "assertions": [
+    {
+      "name": "both lone-pair characters vanish identically on the (2,1) block",
+      "computed": true,
+      "expected": true,
+      "passed": true,
+      "source": "tr ρ_(2,1)(σ₀σ₀σ₁) = tr ρ_(2,1)(σ₀σ₁σ₀) = 0 in Q(q)"
+    },
     {
       "name": "the (2,1) block is the unique chirality cell (c_λ=0, D_q²=0) for H₃",
       "computed": true,
@@ -13,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 465,
   "computation": "h2s-chirality-residue-s3-holonomy",
   "scriptFile": "h2s_chirality_residue_s3_holonomy.py",
-  "scriptHash": "9f46d60429eb",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "5c214df38381",
+  "scriptCommitSha": "9973433133a7b8d9c5d9fdc9b70456901d8563a5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +33,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -64,8 +72,9 @@
       }
     },
     "chiral_channel_block": "(2,1)",
-    "p_lone_char_on_21": 1.1102230246251565e-16,
-    "s_lone_char_on_21": 1.1102230246251565e-16,
+    "p_lone_char_on_21": "0",
+    "s_lone_char_on_21": "0",
+    "chars_on_21_method": "exact in Q(q): symbolic seminormal (2,1) block",
     "finding": "The H₂S chiral residue is pinned to the framework's chirality marker: the chiral channel is EXACTLY the (2,1) Wedderburn block with signed content c_λ=0 (the q-Dirac kernel D_q²=[c_λ]_q²=0; sym (3) c=+3, alt (1,1,1) c=−3) — the block the chiral p-orbital occupies. Per residue-as-braid-holonomy, the residue is the holonomy ρ(β) of the braid loop around the singular fibre ζ_ℓ = the q-deformed Chern–Simons holonomy of a Wilson loop in S³. So the +2.1° is the S³ holonomy phase of the chiral p-lone on the (2,1) cell. The exact value is the monodromy phase around ζ_ℓ — the remaining compute; the channel (c_λ=0 (2,1), S³ holonomy) is now exactly identified."
   },
   "q0Anchor": "proton",

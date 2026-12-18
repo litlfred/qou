@@ -1,0 +1,110 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0218",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The mass reading of the lepton closure ∪ axis operator (PR #9847) is derived before anything is scored",
+  "decides": "How should we fix which reading of the axis operator is the mass?",
+  "statement": "The mass reading of the lepton closure ∪ axis operator (PR #9847) is derived before anything is scored.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "q0",
+    "rh"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Derive the reading first",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L187",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L187",
+      "quote": "Derive the reading first"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9847",
+      "url": "https://github.com/litlfred/qou/pull/9847"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #9847; `docs/audits/2026-11-27-tau-lepton-word.md`"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 187"
+    }
+  ],
+  "summary": "The mass reading of the lepton closure ∪ axis operator (PR #9847) is derived before anything is scored",
+  "createdAt": "2026-11-28",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L187",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9847",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

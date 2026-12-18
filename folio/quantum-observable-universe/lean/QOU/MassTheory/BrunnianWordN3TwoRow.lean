@@ -24,7 +24,7 @@ two-row cap (`QOU.MassTheory.TwoRowCapDerived`): `(3)` and `(2,1)`. The `(2,1)` 
 `QOU.MassTheory.GermRootVectorGauge.heckeGen1 / heckeGen2`. So `brunnianW3` below is the genuine,
 concrete `ρ_{(2,1)}(w₃)`.
 
-## What is PROVED here (sorry-free, generic `Field`)
+## What is PROVED here (sorry-free, generic `CommRing`)
 
 * `heckeGen2_mul_inv` / `heckeGen2Inv_mul` — the missing second generator inverse (the first is in
   `GermRootVectorGaugeFixing`).
@@ -55,8 +55,9 @@ body (still open, `qou-v7ro`; the `BrunnianDeficitRecursion` instance stays unfa
 - Ref: [leitner2026] `docs/audits/2026-09-03-milnor-brick3-reroast.md` — the sharpened residual gap and
   the reduced-Burau + esymm route this brick instantiates at `n = 3`.
 
-**Base ring (§7c).** Generic `Field` (needed only for `q⁻¹`); no `ℝ`, no ordering, no `Real.*`, no
-archimedean evaluation.
+**Base ring (§7c).** Generic `CommRing`, with `q⁻¹ = Ring.inverse q` and `q` (and, for the
+deficit, `q² + 1`) a unit; the field forms (`q ≠ 0`) are corollaries at the end. No `ℝ`, no
+ordering, no `Real.*`, no archimedean evaluation.
 -/
 
 namespace QOU.MassTheory.BrunnianWordN3
@@ -64,87 +65,100 @@ namespace QOU.MassTheory.BrunnianWordN3
 open QOU.MassTheory.GermRootVectorGauge
 open Matrix
 
-variable {K : Type*} [Field K]
+section Ring
+
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- The inverse of `ρ(σ₂)` in the 2-dim reduced-Burau rep (`det heckeGen2 = -1`). The `σ₁` inverse
     is `QOU.MassTheory.GermRootVectorGauge.heckeGen1Inv`; this supplies the missing `σ₂` one. -/
-def heckeGen2Inv (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q, 0; -q, q⁻¹]
+noncomputable def heckeGen2Inv (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q, 0; -q, ri q]
 
-@[simp] theorem heckeGen2_mul_inv (q : K) (hq : q ≠ 0) :
+@[simp] theorem heckeGen2_mul_inv (q : K) (hq : IsUnit q) :
     heckeGen2 q * heckeGen2Inv q = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [heckeGen2, heckeGen2Inv, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
-    field_simp
+    first | ring1 | linear_combination e
 
-@[simp] theorem heckeGen2Inv_mul (q : K) (hq : q ≠ 0) :
+@[simp] theorem heckeGen2Inv_mul (q : K) (hq : IsUnit q) :
     heckeGen2Inv q * heckeGen2 q = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [heckeGen2, heckeGen2Inv, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
-    field_simp <;> ring
+    first | ring1 | linear_combination e
 
 /-- The pure-braid band `A₀₁ = σ₁²`. -/
-def band01 (q : K) : Matrix (Fin 2) (Fin 2) K := heckeGen1 q * heckeGen1 q
+noncomputable def band01 (q : K) : Matrix (Fin 2) (Fin 2) K := heckeGen1 q * heckeGen1 q
 
 /-- The pure-braid band `A₁₂ = σ₂²`. -/
-def band12 (q : K) : Matrix (Fin 2) (Fin 2) K := heckeGen2 q * heckeGen2 q
+noncomputable def band12 (q : K) : Matrix (Fin 2) (Fin 2) K := heckeGen2 q * heckeGen2 q
 
 /-- `A₀₁⁻¹ = σ₁⁻²`. -/
-def band01Inv (q : K) : Matrix (Fin 2) (Fin 2) K := heckeGen1Inv q * heckeGen1Inv q
+noncomputable def band01Inv (q : K) : Matrix (Fin 2) (Fin 2) K := heckeGen1Inv q * heckeGen1Inv q
 
 /-- `A₁₂⁻¹ = σ₂⁻²`. -/
-def band12Inv (q : K) : Matrix (Fin 2) (Fin 2) K := heckeGen2Inv q * heckeGen2Inv q
+noncomputable def band12Inv (q : K) : Matrix (Fin 2) (Fin 2) K := heckeGen2Inv q * heckeGen2Inv q
 
 /-- **The concrete A=3 Brunnian word** `ρ_{(2,1)}(w₃)`, `w₃ = [A₀₁, A₁₂] = A₀₁ A₁₂ A₀₁⁻¹ A₁₂⁻¹`, in
     the 2-dim reduced-Burau / `(2,1)` two-row representation of `B₃`. -/
-def brunnianW3 (q : K) : Matrix (Fin 2) (Fin 2) K :=
+noncomputable def brunnianW3 (q : K) : Matrix (Fin 2) (Fin 2) K :=
   band01 q * band12 q * band01Inv q * band12Inv q
 
-/-- The concrete `2×2` matrix of `ρ_{(2,1)}(w₃)`, entrywise. -/
-theorem brunnianW3_eq (q : K) (hq : q ≠ 0) :
+/-- The concrete `2×2` matrix of `ρ_{(2,1)}(w₃)`, entrywise (`q` a unit, `q⁻ⁿ = (Ring.inverse q)ⁿ`). -/
+theorem brunnianW3_eq (q : K) (hq : IsUnit q) :
     brunnianW3 q =
-      !![(-q^10 + 3*q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) / q^4,
-           (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) / q^6;
-         (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) / q^4,
-           (q^6 - q^4 + 2*q^2 - 1) / q^6] := by
+      !![(-q^10 + 3*q^8 - 3*q^6 + 3*q^4 - 2*q^2 + 1) * ri q ^ 4,
+           (-q^8 + 2*q^6 - 2*q^4 + 2*q^2 - 1) * ri q ^ 6;
+         (q^8 - 2*q^6 + 2*q^4 - 2*q^2 + 1) * ri q ^ 4,
+           (q^6 - q^4 + 2*q^2 - 1) * ri q ^ 6] := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold brunnianW3 band01 band12 band01Inv band12Inv
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [heckeGen1, heckeGen2, heckeGen1Inv, heckeGen2Inv, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    simp [heckeGen1, heckeGen2, heckeGen1Inv, heckeGen2Inv, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination ((ri q)*(q^9*(ri q)^2 + q^8*(ri q) - 3*q^7*(ri q)^2 + q^7 - 3*q^6*(ri q) + 3*q^5*(ri q)^2 - 2*q^2*(ri q)^3 + q*(ri q)^4 + (ri q)^3)) * e
+  · linear_combination ((ri q)^3*(q^7*(ri q)^2 + q^6*(ri q) - 2*q^5*(ri q)^2 + q^5 - 2*q^4*(ri q) + 2*q^3*(ri q)^2 - (ri q)^3)) * e
+  · linear_combination (-(ri q)^2*(q^3 - (ri q))*(q^4*(ri q) + q^3 - 2*q^2*(ri q) + q*(ri q)^2 + (ri q))) * e
+  · linear_combination (-(ri q)^4*(q^5*(ri q) + q^4 - q^3*(ri q) + (ri q)^2)) * e
 
 /-- **The `(2,1)` word is `SL₂`.** `det ρ_{(2,1)}(w₃) = 1` — a commutator of `det = ±1` bands. -/
-theorem brunnianW3_det (q : K) (hq : q ≠ 0) : (brunnianW3 q).det = 1 := by
+theorem brunnianW3_det (q : K) (hq : IsUnit q) : (brunnianW3 q).det = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   rw [brunnianW3_eq q hq, Matrix.det_fin_two_of]
-  field_simp
-  ring
+  linear_combination ((q*(ri q) + 1)*(q^4*(ri q)^4 - q^3*(ri q)^3 + q^2*(ri q)^2 - q*(ri q) + 1)*(q^4*(ri q)^4 + q^3*(ri q)^3 + q^2*(ri q)^2 + q*(ri q) + 1)) * e
 
 /-- **The exact `(2,1)` two-row character** `χ^{(2,1)}(w₃) = tr ρ_{(2,1)}(w₃)`. -/
-theorem brunnianW3_trace (q : K) (hq : q ≠ 0) :
+theorem brunnianW3_trace (q : K) (hq : IsUnit q) :
     (brunnianW3 q).trace
-      = -(q^4 - q^2 + 1) * (q^8 - 2*q^6 - 2*q^2 + 1) / q^6 := by
+      = -(q^4 - q^2 + 1) * (q^8 - 2*q^6 - 2*q^2 + 1) * ri q ^ 6 := by
+  have e := Ring.mul_inverse_cancel q hq
   rw [brunnianW3_eq q hq, Matrix.trace_fin_two_of]
-  field_simp
-  ring
+  linear_combination ((ri q)^4*(q*(ri q) + 1)*(q^5 - q^4 - q^3 + q^2 - 1)*(q^5 + q^4 - q^3 - q^2 + 1)) * e
 
 /-- `[2] = q + q⁻¹`, the `sl₂` quantum dimension of the spin-½ block `V_{(2,1)}`. -/
-def qBracket2 (q : K) : K := q + q⁻¹
+noncomputable def qBracket2 (q : K) : K := q + ri q
 
 /-- `[4] = q³ + q + q⁻¹ + q⁻³`, the `sl₂` quantum dimension of the spin-3/2 block `V_{(3)}`. -/
-def qBracket4 (q : K) : K := q^3 + q + q⁻¹ + q⁻¹^3
+noncomputable def qBracket4 (q : K) : K := q^3 + q + ri q + ri q^3
 
 /-- **Schur–Weyl reconstruction of the surviving quantum trace on `V^{⊗3}`** (cited, not proved):
     `qtr(ρ(w₃)) = qdim(V_{(3)})·χ^{(3)}(w₃) + qdim(V_{(2,1)})·χ^{(2,1)}(w₃) = [4]·1 + [2]·tr(w₃)`.
     Only the two `≤2`-row partitions `(3), (2,1)` contribute (the two-row cap); `χ^{(3)}(w₃) = 1`
     because `w₃` is a commutator in the 1-dim symmetric channel. -/
-def survivingQTrace (q : K) : K := qBracket4 q * 1 + qBracket2 q * (brunnianW3 q).trace
+noncomputable def survivingQTrace (q : K) : K :=
+  qBracket4 q * 1 + qBracket2 q * (brunnianW3 q).trace
 
-/-- The convention-D deficit at `A = 3`, `D₃ = 1 − qtr(ρ(w₃))/[2]³`, built from the concrete word. -/
-def deficitA3 (q : K) : K := 1 - survivingQTrace q / (qBracket2 q)^3
+/-- The convention-D deficit at `A = 3`, `D₃ = 1 − qtr(ρ(w₃))/[2]³`, built from the concrete word
+    (the division is by the ring inverse). -/
+noncomputable def deficitA3 (q : K) : K := 1 - survivingQTrace q * ri (qBracket2 q ^ 3)
 
 /-- `h = q − q⁻¹`, the recursion variable. -/
-def hval (q : K) : K := QStep.stepTwo q q⁻¹
+noncomputable def hval (q : K) : K := QStep.stepTwo q (ri q)
+
 /-- **THE BASE-CASE PAYOFF.** The concrete `(2,1)` Brunnian-word trace, fed through the Schur–Weyl
     two-row reconstruction and the deficit definition, reproduces **exactly** the certified closed
     form `D_A = (−1)^{A−3} h^{2(A−1)} (h²+2)^{A−3} (h²+3)/(h²+4)` at `A = 3`:
@@ -154,22 +168,43 @@ def hval (q : K) : K := QStep.stepTwo q q⁻¹
     This verifies the sharpened brick-3 route (reduced Burau + two-row cap) at the base case: the
     concrete `ρ(w₃)` — not an abstract or assumed trace — closes to the certified recursion.
 
-    The hypothesis `q² + 1 ≠ 0` is the non-degeneracy `[2] = q + q⁻¹ ≠ 0` required to normalise the
-    Markov trace by `[2]³` (it holds at the substrate anchor `q₀ ≈ 1.11` and, more generally, off the
-    roots `q² = −1`); it is algebraic, not archimedean — no ordering or `Real.*` is used. -/
-theorem deficitA3_eq_closed_form (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    deficitA3 q = (hval q) ^ 4 * ((hval q) ^ 2 + 3) / ((hval q) ^ 2 + 4) := by
-  have hbr2 : q + q⁻¹ ≠ 0 := by
-    have e : q + q⁻¹ = (q ^ 2 + 1) * q⁻¹ := by field_simp
-    rw [e]; exact mul_ne_zero h2 (inv_ne_zero hq)
-  have hden : (q - q⁻¹) ^ 2 + 4 ≠ 0 := by
-    have e : (q - q⁻¹) ^ 2 + 4 = (q + q⁻¹) ^ 2 := by field_simp; ring
-    rw [e]; exact pow_ne_zero 2 hbr2
-  -- `field_simp` clears `(q+q⁻¹)^n` denominators via `h2` (their normal form `(q²+1)ⁿ/qⁿ` keeps
-  -- the `q²+1` factor) but NOT the sum form `(q-q⁻¹)²+4` (it expands that to `q⁴+2q²+1` and will
-  -- not factor it back). Rewrite the RHS denominator into the power form first so it clears too.
-  have hrw : (q - q⁻¹) ^ 2 + 4 = (q + q⁻¹) ^ 2 := by field_simp; ring
+    The hypothesis that `q² + 1` is a unit is the non-degeneracy `[2] = q + q⁻¹` a unit, required to
+    normalise the Markov trace by `[2]³` (over a field: `q² + 1 ≠ 0`, i.e. off the roots `q² = −1`);
+    it is algebraic, not archimedean — no ordering or `Real.*` is used. -/
+theorem deficitA3_eq_closed_form (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    deficitA3 q = (hval q) ^ 4 * ((hval q) ^ 2 + 3) * ri ((hval q) ^ 2 + 4) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hb : IsUnit (q + ri q) := by
+    rw [show q + ri q = (q ^ 2 + 1) * ri q by linear_combination (-q) * e]
+    exact h2.mul hq.ringInverse
+  have eb := Ring.mul_inverse_cancel _ hb
+  have hrw : QStep.stepTwo q (ri q) ^ 2 + 4 = (q + ri q) ^ 2 := by
+    simp only [QStep.stepTwo]; linear_combination (-4) * e
   unfold deficitA3 survivingQTrace qBracket4 qBracket2 hval
-  rw [brunnianW3_trace q hq, hrw]
-  field_simp
-  ring
+  rw [brunnianW3_trace q hq, hrw, ← Ring.inverse_pow, ← Ring.inverse_pow]
+  simp only [QStep.stepTwo]
+  linear_combination ((ri (q + ri q))^3*(q + (ri q))*(q^11*(ri q)^5 + q^10*(ri q)^4 - 3*q^9*(ri q)^5 + q^9*(ri q)^3 - 3*q^8*(ri q)^4 + q^8*(ri q)^2 + 3*q^7*(ri q)^5 - 3*q^7*(ri q)^3 + q^7*(ri q) + 3*q^6*(ri q)^4 - 3*q^6*(ri q)^2 + q^6 - 4*q^5*(ri q)^5 + 3*q^5*(ri q)^3 - 3*q^5*(ri q) - 4*q^4*(ri q)^4 + 3*q^4*(ri q)^2 + 3*q^4 + 3*q^3*(ri q)^5 - 4*q^3*(ri q)^3 - 12*q^3*(ri q) + 3*q^2*(ri q)^4 + 16*q^2*(ri q)^2 - 3*q*(ri q)^5 - 12*q*(ri q)^3 - 2*q*(ri q) + 3*(ri q)^4 + 1)) * e + ((ri (q + ri q))^2*q^6 - 6*(ri (q + ri q))^2*q^5*(ri q) + 15*(ri (q + ri q))^2*q^4*(ri q)^2 + 3*(ri (q + ri q))^2*q^4 - 20*(ri (q + ri q))^2*q^3*(ri q)^3 - 12*(ri (q + ri q))^2*q^3*(ri q) + 15*(ri (q + ri q))^2*q^2*(ri q)^4 + 18*(ri (q + ri q))^2*q^2*(ri q)^2 - (ri (q + ri q))^2*q^2 - 6*(ri (q + ri q))^2*q*(ri q)^5 - 12*(ri (q + ri q))^2*q*(ri q)^3 - 2*(ri (q + ri q))^2*q*(ri q) + (ri (q + ri q))^2*(ri q)^6 + 3*(ri (q + ri q))^2*(ri q)^4 - (ri (q + ri q))^2*(ri q)^2 - (ri (q + ri q))*q - (ri (q + ri q))*(ri q) - 1) * eb
+
+end Ring
+
+/-! ## Field forms (`q ≠ 0`, `q⁻¹`) -/
+
+section Field
+
+variable {K : Type*} [Field K]
+
+/-- `brunnianW3_trace` over a field. -/
+theorem brunnianW3_trace_div (q : K) (hq : q ≠ 0) :
+    (brunnianW3 q).trace
+      = -(q^4 - q^2 + 1) * (q^8 - 2*q^6 - 2*q^2 + 1) / q^6 := by
+  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv, inv_pow] using brunnianW3_trace q hq.isUnit
+
+/-- `deficitA3_eq_closed_form` over a field: `D₃ = h⁴ (h²+3)/(h²+4)` for `q ≠ 0`, `q² + 1 ≠ 0`. -/
+theorem deficitA3_eq_closed_form_div (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+    deficitA3 q = (hval q) ^ 4 * ((hval q) ^ 2 + 3) / ((hval q) ^ 2 + 4) := by
+  rw [div_eq_mul_inv, ← Ring.inverse_eq_inv]
+  exact deficitA3_eq_closed_form q hq.isUnit h2.isUnit
+
+end Field
+
+end QOU.MassTheory.BrunnianWordN3

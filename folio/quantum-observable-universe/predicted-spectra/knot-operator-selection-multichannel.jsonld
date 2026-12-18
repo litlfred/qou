@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Multi-channel interpretation of knot operator selection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-knot-operator-selection"
+    "papers/quantum-observable-universe/blocks/prop-knot-operator-selection",
+    "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-knot-operator-selection",
   "text": "knot-operator-selection-multichannel.md",

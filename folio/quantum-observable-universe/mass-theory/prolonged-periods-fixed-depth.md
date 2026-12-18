@@ -1,6 +1,6 @@
 The prolonged Seiberg--Witten periods $a_D^{(n)} = \varphi(M^n v_0)$ are orbits of
 the jet-prolongation operator $M$
-([Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation)) acting on the
+([Abelianisation of the MI integral on exceptional divisors](#conj:mi-sw-abelianisation)) acting on the
 Gauss--Manin period space $V$ of the SW family over :refterm[Bring's surface]{#brings-surface}. Since $V$
 is **finite-rank** — it is the de Rham cohomology of the family, $\dim V \leq 2g
 = 8$ for the genus-$4$ Bring curve — the operator $M$ satisfies its

@@ -74,6 +74,7 @@ EXPLORATORY — audit + witness only; no production wiring, no fit, no AME inver
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 import time
@@ -112,8 +113,11 @@ BA_EMPIRICAL = {  # empirical B/A (MeV/nucleon) for the saturation-shape compari
 }
 A_OF = {"2H": 2, "3H": 3, "3He": 3, "4He": 4, "6Li": 6, "12C": 12, "16O": 16, "56Fe": 56}
 # E_C(³He) isospin-correction, consumed from #3990 coulomb-mirror witness (both geometries)
-E_C_3HE_SPHERE = mp.mpf("0.8487393706040641")   # 3/5 uniform charged sphere
-E_C_3HE_PAIR = mp.mpf("0.7072828088367201")     # 1/2 discrete pp pair
+_COULOMB_MIRROR_W = json.loads(
+    (_HERE / "deltalambda-coulomb-mirror-split.witness.json").read_text(encoding="utf-8")
+)
+E_C_3HE_SPHERE = mp.mpf(str(_COULOMB_MIRROR_W["data"]["E_C_3He_uniform_sphere_MeV"]))
+E_C_3HE_PAIR = mp.mpf(str(_COULOMB_MIRROR_W["data"]["E_C_3He_pairwise_MeV"]))
 
 
 def det_closed(A: int, m):

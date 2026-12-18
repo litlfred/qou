@@ -2,7 +2,7 @@ import QOU.Core.KashaevSaddleFloor
 import QOU.Core.KashaevWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
-
+import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand.Vol41MemSharpLevelCut
 /-!
 # `KashaevConstant`, step 1 of 37: `tendsto_saddleAngle`
 

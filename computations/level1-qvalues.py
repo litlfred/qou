@@ -21,6 +21,13 @@ Run from repo root:
 Output:
     computations/level1-qvalues.witness.json
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -277,7 +284,7 @@ for nuc in nuclei:
     results.append(result)
     if _CK_PATH:
         _ck[nuc["name"]] = result
-        Path(_CK_PATH).write_text(json.dumps({"key": _CK_KEY, "nuclei": _ck}, indent=2))
+        atomic_write_json(Path(_CK_PATH), {"key": _CK_KEY, "nuclei": _ck}, indent=2, ensure_ascii=True)
     print()
 
 # ── Assemble witness ─────────────────────────────────────────────

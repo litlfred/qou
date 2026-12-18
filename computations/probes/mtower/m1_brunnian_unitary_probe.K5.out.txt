@@ -1,0 +1,15 @@
+k=1: rho_u = <beta_u> = 0.995838511614   orthogonality <beta_u beta_u^-1> = 1.0
+k=2: rho_u = <beta_u> = 0.927342781708   orthogonality <beta_u beta_u^-1> = 1.0
+k=3: rho_u = <beta_u> = 0.653299030977   orthogonality <beta_u beta_u^-1> = 1.0
+k=4: rho_u = <beta_u> = 0.282741743461   orthogonality <beta_u beta_u^-1> = 1.0
+k=5: rho_u = <beta_u> = 0.100138102116   orthogonality <beta_u beta_u^-1> = 1.0
+3H k=1: w=1 (real beta): 0.095497938  w_disp: 0.00019069652  w_born: 0.00076154678  polar letter beta_u: 0.0047884473
+3H k=2: w=1 (real beta): 0.24383019  w_disp: 0.01895977  w_born: 0.091612408  polar letter beta_u: 0.041705244
+3H k=3: w=1 (real beta): 0.42863096  w_disp: 0.2037597  w_born: 0.27641305  polar letter beta_u: 0.17000549
+3H k=4: w=1 (real beta): 0.62029825  w_disp: 0.39542698  w_born: 0.46808033  polar letter beta_u: 0.35653668
+3H k=5: w=1 (real beta): 0.75936001  w_disp: 0.53448875  w_born: 0.6071421  polar letter beta_u: 0.46193457
+3He k=1: w=1 (real beta): 0.095755765  w_disp: 0.00018865872  w_born: 0.00075346108  polar letter beta_u: 0.0047482816
+3He k=2: w=1 (real beta): 0.22578099  w_disp: 0.017456527  w_born: 0.083240906  polar letter beta_u: 0.040797835
+3He k=3: w=1 (real beta): 0.36971938  w_disp: 0.16139452  w_born: 0.22717924  polar letter beta_u: 0.15628095
+3He k=4: w=1 (real beta): 0.54627939  w_disp: 0.33795453  w_born: 0.40373925  polar letter beta_u: 0.32956712
+3He k=5: w=1 (real beta): 0.68809268  w_disp: 0.47976781  w_born: 0.54555253  polar letter beta_u: 0.44910093

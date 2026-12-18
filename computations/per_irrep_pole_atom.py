@@ -48,6 +48,13 @@ Audit doc: docs/audits/2026-05-08-per-irrep-pole-18-21-research-note.md
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import argparse
 import json
@@ -235,8 +242,7 @@ def _write_chi_cache(
     # writer escapes the χ/λ/β in its own description to χλβ on
     # every regeneration, so a cache rebuild shows up as a spurious text diff
     # against the WitnessBuilder-written files beside it.
-    cache_path.write_text(json.dumps(cache_payload, indent=2,
-                                     ensure_ascii=False))
+    atomic_write_json(cache_path, cache_payload, indent=2, ensure_ascii=False)
 
 
 def load_or_build_chi_atom(

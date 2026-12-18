@@ -1,30 +1,48 @@
 {
   "engine": "python+sympy (exact in q)",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T10:15:44.062586+00:00",
-  "commitSha": "a1042b4fc8f757233fac1d887c7bc1535c87b01d",
-  "assertions": [],
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:02:51.850069+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "assertions": [
+    {
+      "name": "bar_action_on_Vhat_is_affine_in_C_and_weight_minus2_in_D",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact identities bar(Vhat_C) = 2 - Vhat_C and bar(Vhat_D) = Vhat_D / q^2 in Q(sqrt(q))"
+    },
+    {
+      "name": "d_frame_bar_oddness_offset_equals_q_dependent_bar_midpoint",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Unique solution c of bar(Vhat_D - c - h) + (Vhat_D - c - h) = 0 is (q^4 + 1)/(2 q^2), non-constant in q"
+    }
+  ],
   "allPassed": true,
-  "durationMs": 0,
+  "durationMs": 14,
   "computation": "qbeta-d-frame-bar-action-on-traced-volume",
   "scriptFile": "qbeta_d_frame_bar_action_on_traced_volume.py",
-  "scriptHash": "6757219e6270",
-  "scriptCommitSha": "a1042b4fc8f757233fac1d887c7bc1535c87b01d",
+  "scriptHash": "f1066893a59f",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -100,5 +118,5 @@
     ]
   },
   "q0Anchor": "proton",
-  "q0Value": "1.10997858275138"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

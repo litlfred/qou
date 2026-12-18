@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T07:36:58.653179+00:00",
-  "commitSha": "5e04a8b474df1354a6cb6b1f1e87310f6ca996ee",
+  "computedAt": "2026-12-16T21:47:11.631547+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "2-loop Lambert-W RGE implicit residual",
@@ -70,15 +70,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 5,
   "computation": "ckm-full-3gen-jarlskog",
   "scriptFile": "ckm_full_3gen_jarlskog_probe.py",
   "scriptHash": "b11eb35509b3",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "ad3e4736f6528454e2a03166c35b5ce56f0127e2",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {

@@ -1,5 +1,5 @@
 import QOU.Transcendental.Zeta.HasseConvergence
-
+import QOU.Transcendental.Zeta.HasseConvergence.HasseZetaIdentity
 /-!
 # The Hasse series converges at the explicit rate `C/(N+1)`, for every `s`
 

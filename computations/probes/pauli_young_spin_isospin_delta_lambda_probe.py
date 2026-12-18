@@ -36,6 +36,32 @@ It either reproduces the AME light-nuclei bindings (and the deuteron 0.572
 pn-weight) parameter-free, or it fails cleanly -- closing off another
 Delta_lambda direction.
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import json
 import sys
 from fractions import Fraction
@@ -234,7 +260,7 @@ def load_chi(atom):
 
 
 with open(COMP / "ame-2020-binding-energies.witness.json") as _f:
-    AME = {k: mp.mpf(v) for k, v in json.load(_f)["data"].items()}
+    AME = {k: mp.mpf(str(v)) for k, v in json.load(_f)["data"].items() if isinstance(v, (str, int))}
 
 ATOMS = [
     # (label, chi-witness key, A, Z, N, AME key)
@@ -380,7 +406,7 @@ def main():
         "reference_convention_C": "0.572",
     })
     w.add_data("verdict_deuteron", verdict)
-    w.save()
+    _save_silent_witness(w)
     return 0
 
 

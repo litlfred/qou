@@ -1,0 +1,182 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:17:32.302917+00:00",
+  "commitSha": "0fbf84d9a539e3abb2673c3d740b73bc04094e93",
+  "assertions": [
+    {
+      "name": "gn17_conjugation_trace_invariance_and_gram_radicals",
+      "computed": "1.076785561579205615245845365187495611080455367922662162757545754387888153635019919382e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-88",
+      "source": "ColourWeightObstructionsThreeGenAndSu3Fibre.h3_nonmonotone_conjugate_same_trace & singular_gram_dual_affine_kernel_nonunique"
+    },
+    {
+      "name": "gn17_bilinear_gram_indefinite_vs_star_gram_5d_quotient_spd",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ColourWeightObstructionsThreeGenAndSu3Fibre.singular_gram_dual_affine_kernel_nonunique"
+    },
+    {
+      "name": "opd7_proved_three_generation_discrete_counts_and_untruncated_g4_mass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ColourWeightObstructionsThreeGenAndSu3Fibre.t6_three_generation_discrete_invariants"
+    },
+    {
+      "name": "p1x8_uq_sl3_fusions_dual_cauchy_and_ocneanu_wronskian_identities",
+      "computed": "8.988818601009020788139230874608659014236844810484831967367338471411935891214079327014e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "ColourWeightObstructionsThreeGenAndSu3Fibre.uq_sl3_fusion_and_ocneanu_n2_vs_n3_nonproportional"
+    },
+    {
+      "name": "p1x8_route_dimensions_and_strict_n2_vs_n3_nonproportionality",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ColourWeightObstructionsThreeGenAndSu3Fibre.colour_fibre_route_dimension_classification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 30,
+  "computation": "eightfold-colourweight-threegen-su3fibre",
+  "scriptFile": "eightfold_colourweight_threegen_su3fibre_probe.py",
+  "scriptHash": "329e059b4cbd",
+  "scriptCommitSha": "0fbf84d9a539e3abb2673c3d740b73bc04094e93",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_colourweight_threegen_su3fibre_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_colourweight_threegen_su3fibre_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Wave-9 Eightfold Way Stage-T2 reductions (ColourWeightObstructionsThreeGenAndSu3Fibre.lean) evaluated at our local ambient patch benchmark q_0 (while q(x) > 1 varies locally across patches): (1) qou-17gn trace conjugation-invariance killing Option-3 non-monotone conjugacy colour separation and Convention-D H_3(q_0) bilinear Gram indefiniteness (4, 1, 1) vs star Gram 5x5 quotient positivity (5, 0, 1) (selected = 'none'); (2) qou-7opd T6 three-generation Seifert-genus and Bring Sigma_4 discrete 3-fold invariants vs higher T(2, 2g) Markov rungs (selected = 'none'); (3) qou-8p1x octonionic G_2/SU(3), Burau B_3 vs B_4 rank, U_q(sl_3) fusion, and T3f N=2 vs N=3 Ocneanu non-proportionality determinant [3]_{q_0}[4]_{q_0} > 0 (selected = 'none').",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-colourweight-threegen-su3fibre.md",
+  "data": {
+    "gn17_conjugation_invariance_and_gram_dual_obstructions": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "non_monotone_s02_vs_s1_operator_l1_difference": "4.845542776444004973723665100639576181797697213934614470418187168300936409681404139905",
+      "non_monotone_s02_vs_s1_markov_trace_difference": "0.0",
+      "single_generator_cubic_2plane_closure_residual": "0.0",
+      "bilinear_gram_leading_minors_1_to_6": [
+        "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+        "0.5665604712939745494285491348409579352330643316450533061170363825334585028713370347071",
+        "-0.1054604963951535647409148787722715229195290804265740482705558117737175067583164081604",
+        "-0.1622300906303838245260179643307612865298220516931035282960819865918972746666631043071",
+        "8.192933620711347072522736474252683997351290842889820803590022044255670734179499386602e-97"
+      ],
+      "star_gram_leading_minors_1_to_6": [
+        "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+        "0.5665604712939745494285491348409579352330643316450533061170363825334585028713370347071",
+        "0.3209907676328505594589241930759897542157407974693993518905584393350258714548720411522",
+        "0.1622300906303838245260179643307612865298220516931035282960819865918972746666631043071",
+        "7.022514532038297490733774120788014854872535008191274974505733180790574915010999474230e-97"
+      ],
+      "bilinear_gram_radical_max_residual": "3.277173448284538829009094589701073598940516337155928321436008817702268293671799754641e-96",
+      "star_gram_radical_max_residual": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "affine_kernel_dual_rhs_residual": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "affine_kernel_euclidean_norm_w0_vs_w0_plus_vker": {
+        "norm_sq_w0": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "norm_sq_w0_plus_vker": "11.37020943471932775563316027652202956303941867250426812434028496050390048944413133229"
+      },
+      "scope_conclusion": "Confirms tau(sigma_0 sigma_1 sigma_0^{-1}) = tau(sigma_1) to 0 residual while sigma_0 sigma_1 sigma_0^{-1} != sigma_1 as operators (killing Option-3 non-monotone conjugacy colour separation), and certifies that on H_3(q_0) the Convention-D bilinear Gram form is both rank-deficient and indefinite (minors 4 and 5 strictly negative: -0.10546..., -0.16223...), whereas the involutive star Gram form S_{ij} = tr_M(T_{w_i} T_{w_j^{-1}}) has all 5 leading principal minors strictly positive on the 5D two-row quotient (minors 1..5 > 0, minor 6 = 0 along the 1D antisymmetriser radical)."
+    },
+    "opd7_t6_three_generation_invariants_and_truncation_boundary": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "torus_knots_seifert_genus_1_to_3": [
+        3,
+        5,
+        7
+      ],
+      "torus_links_seifert_genus_1_to_3": [
+        4,
+        6,
+        8
+      ],
+      "torus_links_linking_number_1_to_3": [
+        2,
+        4,
+        6
+      ],
+      "bring_curve_complete_intersection_1_2_3_in_P4": {
+        "canonical_degree": 6,
+        "genus": 4,
+        "euler_characteristic_chi": -6,
+        "chi_over_minus_2": 3,
+        "s5_to_s4_standard_rep_4_minus_1": 3
+      },
+      "three_strand_pure_braid_linking_rank_C3_2": 3,
+      "k3_self_dual_two_cycle_rank_b2_plus": 3,
+      "stabilized_T_2_2g_markov_masses_at_q0_g1_to_g4": {
+        "g1_T2_2": "3.005138306398279069885172049682439507662413122025638096538011939329230317301534429771",
+        "g2_T2_4": "2.291045321275170751779782260421138473068219820082219167920048034686298651565162917999",
+        "g3_T2_6": "1.780353297237271675670479693247784414243239455080924621627480492662357259237868363396",
+        "g4_T2_8": "1.402691477933113645297094618595382561501134425550091933463798633312436615529571749211"
+      },
+      "scope_conclusion": "Certifies exact discrete 3-fold counts across Seifert-genus <= 3 torus knots {T(2,3), T(2,5), T(2,7)} and links {T(2,4), T(2,6), T(2,8)}, 3-strand pure-braid linking rank C(3,2) = 3, Bring Sigma_4 invariants (g = 4, chi = -6 = -2*3, 4 = 3 + 1), and K3 b_2^+ = 3, while demonstrating that the g = 4 rung T(2, 8) has a strictly positive well-defined H_3(q_0) Markov mass (1.394827...), so physical truncation at N_gen = 3 remains honestly isolated in ThreeGenerationTruncationPremise."
+    },
+    "p1x8_su3_colour_fibre_routes_and_ocneanu_n2_vs_n3_lockin": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "octonion_g2_over_s6_stabilizer_dim": 8,
+      "reduced_burau_ranks": {
+        "B3_three_strands": 2,
+        "B4_four_strands": 3
+      },
+      "uq_sl3_quantum_dimensions_at_q0": {
+        "dim_q_3": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "dim_q_6": "6.220441275326898244960433252993901451232448302223150673793231822439805805460206219414",
+        "dim_q_8": "8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+        "fusion_3x3_cleared_residual": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+        "fusion_3x3bar_residual": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95"
+      },
+      "ocneanu_h3_dual_cauchy_and_lockin_at_q0": {
+        "N2_weights_s3_s21_s111": [
+          "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+          "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "0"
+        ],
+        "N3_weights_s3_s21_s111": [
+          "10.66904824566501894610343696556994755599958382281325731531034435698609530575338825310",
+          "8.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+          "1"
+        ],
+        "dual_cauchy_N2_residual": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+        "dual_cauchy_N3_residual": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+        "two_row_nonproportionality_determinant": "12.50866587009051554637631594583811577986947207947874535470915163561924674137570094757",
+        "exact_q3_times_q4_determinant_residual": "0.0"
+      },
+      "scope_conclusion": "Classifies the audited 3D colour SU(3)_c routes: G_2 / S^6 supplies dim su(3) = 14 - 6 = 8 (conditional on an octonionic fibre bridge), reduced Burau on B_3 has rank 2 != 3 (reaching rank 3 only on B_4), simplicity blocks su(3) -> su(2)^k, and on H_3(q_0) the N = 2 and N = 3 Ocneanu Schur-Weyl weights satisfy exact dual Cauchy sums [2]_{q_0}^3 and [3]_{q_0}^3 with strictly non-zero two-row Wronskian [3]_{q_0}[4]_{q_0} = 12.50866587... > 0, proving N = 3 cannot be obtained by rescaling the N = 2 mass trace and isolating ColourSu3FibreRealisationPremise."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

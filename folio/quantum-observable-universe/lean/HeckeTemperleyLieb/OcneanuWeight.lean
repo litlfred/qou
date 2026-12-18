@@ -147,8 +147,8 @@ theorem ocneanuNumFactor_eq_zero_of_content_neg_two {R : Type*} [Field R] (q : R
         + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1)) = 0 := by
   have hpow : q ^ (2 * (j + 2)) = q ^ (2 * j + 1) * q ^ 3 := by ring
   rw [hpow]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*q^(2*j + 1)*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **At the convention-D Markov parameter `z = q³/(q²+1)`, every partition with three or more rows
 has weight zero.**
@@ -335,26 +335,22 @@ theorem finrank_span_eval_le {R ι : Type*} [Field R] [Fintype ι]
     (p : ι → R[X]) (d : ℕ) (hd : ∀ i, (p i).natDegree ≤ d) :
     Module.finrank R
         (Submodule.span R (Set.range fun z : R => fun i => (p i).eval z)) ≤ d + 1 := by
-  classical
   have hle : Submodule.span R (Set.range fun z : R => fun i => (p i).eval z)
       ≤ Submodule.span R (Set.range fun k : Fin (d + 1) => fun i => (p i).coeff (k : ℕ)) := by
     rw [Submodule.span_le]
     rintro _ ⟨z, rfl⟩
     exact eval_mem_span_coeff p d hd z
-  haveI : Fintype ↑(Set.range fun k : Fin (d + 1) => fun i => (p i).coeff (k : ℕ)) :=
-    (Set.finite_range _).fintype
-  haveI : Module.Finite R
-      ↥(Submodule.span R (Set.range fun k : Fin (d + 1) => fun i => (p i).coeff (k : ℕ))) :=
-    Module.Finite.span_of_finite R (Set.finite_range _)
-  refine (Submodule.finrank_mono hle).trans ?_
-  refine (finrank_span_le_card _).trans ?_
-  rw [Set.toFinset_range]
-  exact Finset.card_image_le.trans (by simp)
+  let φ : (Fin (d + 1) → R) →ₗ[R] (ι → R) :=
+    Fintype.linearCombination R (fun k : Fin (d + 1) => fun i => (p i).coeff (k : ℕ))
+  have hrange : Submodule.span R (Set.range fun k : Fin (d + 1) => fun i => (p i).coeff (k : ℕ)) =
+      LinearMap.range φ := (Fintype.range_linearCombination R _).symm
+  haveI : Module.Finite R ↥(LinearMap.range φ) := inferInstance
+  refine (Submodule.finrank_mono (hle.trans_eq hrange)).trans ?_
+  exact (LinearMap.finrank_range_le φ).trans_eq (by simp [Module.finrank_pi])
 
 /-- Off-diagonal cells are strictly fewer than all cells, because `(0,0)` is diagonal. -/
 theorem ocneanuOffDiag_card_lt {mu : YoungDiagram} (h : 0 < mu.rowLen 0) :
     (mu.cells.filter (fun c => ¬ (c.1 = c.2))).card < mu.card := by
-  classical
   refine Finset.card_lt_card ?_
   refine (Finset.ssubset_iff_of_subset (Finset.filter_subset _ _)).mpr ?_
   exact ⟨(0, 0), mem_cells_diag_zero mu h, by simp⟩
@@ -456,8 +452,9 @@ theorem legFactor_eval_legRoot {R : Type*} [Field R] (q : R) (i : ℕ)
   have hq : q ≠ 0 := left_ne_zero_of_mul hden
   have hq2 : q ^ (2 * i) - 1 ≠ 0 := right_ne_zero_of_mul hden
   simp only [legFactor, legRoot, eval_sub, eval_mul, eval_C, eval_X]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^(2*i)*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq)
+      + (-q*q^(2*i)*q⁻¹*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq2)
 
 open Polynomial in
 /-- Numerator of the hook `(n−k, 1^k)`: one diagonal cell (constant), `n−k−1` arm cells, `k`

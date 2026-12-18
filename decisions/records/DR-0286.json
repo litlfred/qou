@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0286",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Fix the 𝔖_q zero point first (unknot action 0 in `hydrogen-partition-function` vs tr_M(1) = 1), then decide Conf(U)",
+  "decides": "Fix the 𝔖_q zero point first (unknot action 0 in `hydrogen-partition-function` vs tr_M(1) = 1), then decide Conf(U)",
+  "statement": "Fix the 𝔖_q zero point first (unknot action 0 in `hydrogen-partition-function` vs tr_M(1) = 1), then decide Conf(U).",
+  "topics": [
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L151",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L151",
+      "quote": "⟨𝔖_q⟩ ... How do we treat it? … Fix 𝔖_q zero first"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10495",
+      "url": "https://github.com/litlfred/qou/pull/10495"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-30-qns-nu-q-derivation-options.md` §6; PR #10495"
+    }
+  ],
+  "decidedAt": "2026-11-30",
+  "raisedAt": "2026-11-30",
+  "history": [
+    {
+      "at": "2026-11-30",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 151"
+    }
+  ],
+  "summary": "Fix the 𝔖_q zero point first (unknot action 0 in `hydrogen-partition-function` vs tr_M(1) = 1), then decide Conf(U)",
+  "createdAt": "2026-11-30",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L151",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10495",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "ru",
+ "official": false,
+ "note": "Refresh 2026-12-17 (N46 Option-4 intrinsic modular-clock / [process x clock] CSCO tomographic completeness & SL_3(Z[q,q^-1]) independence witness upgrade in intro-named-choices.md:5, DR-1101, 1 segment). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 5,
+   "segment": "S01",
+   "locale": "ru",
+   "backTranslation": "Tomographic completeness of the modular clock and polynomial fiber growth (<a0>fiber growth</a0>): every rigid duality pairing $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ on $\\tau(V) \\cong R^n$ canonically defines the intrinsic modular gauge character $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ over the ring $R$ itself (one tick of the intrinsic modular clock, requiring no external torus, no field or eigenvalue-splitting assumption, no deformation parameter $q$, no classical limit $q \\to 1$, and no asymptotic limit $k \\to \\infty$ \\cite{woronowicz1987}), and :refterm[N46]{#named-choice-n46} requires that the joint two-strand observer algebra $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ on $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ contain a complete set of commuting observables resolving $\\tau(V \\otimes V)$ with no unresolved internal multiplicity — equivalently, that each simple sector $\\tau(V_k)$ have multiplicity-one weights under the <a1>maximal torus</a1> $T$, or that the ranks of the simple objects $\\mathrm{rank}_R\\,\\tau(V_k)$ grow at most polynomially in $k$ (finite Gelfand–Kirillov dimension of the coend $\\mathrm{GKdim}\\,\\tau(A) = 3$). By the Cayley–Hamilton theorem on $R^n$, all two-strand clock powers $(U_* \\otimes U_*)^m$ lie in the symmetric square $\\mathrm{Sym}^2(R[U_*])$ on $\\binom{n+1}{2} = \\tfrac12 n(n+1)$ generators, so any commuting observable subalgebra in $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ has $R$-rank at most $1 + \\tfrac12 n(n+1)$ versus $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, whence $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ (<a2>rank two</a2>, replacing <a3>fiber-rank naturality</a3>) and $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ on every $m$-strand fiber (also equivalent to the bound $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ at at least one level $k \\ge 2$ or to Kesten's coamenability bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). Independence from the five axioms without division over $\\mathbb Z[q, q^{-1}]$ is witnessed by the unimodular companion form $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ with rows $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, for which $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ and all five axioms of a <a4>quantum observable universe</a4> hold at $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}) while two-strand completeness fails ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ self-dual weights, leaving at least $3$ tomographically dark states, with the neutral vector $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$ fixed). This hypothesis remains a conjecture.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_c3211a7b4b504053ad28b23bd64a4ac1"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Intrinsic modular gauge character U_* := E^{-T}E in Aut^otimes(tau)(R) (zero external torus, field, q, q -> 1, or k -> infty hypothesis), two-strand observer algebra TL_2(delta) R[U_* otimes U_*] Cayley-Hamilton Sym^2(R[U_*]) rank bound 2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) <= 0 iff n = 2, maximal-torus weight multiplicity-freeness sum_k (k+1) rank_R Mult_k(m) = 2^m, GKdim tau(A) = 3 and Kesten co-amenability equivalences, and the division-free SL_3(Z[q,q^-1]) companion form independence witness (rows (0,1,0), (0,0,1), (1,0,q+q^-1), Tr(E^-1 E^T) = -(q+q^-1), d_k = F_{2k+2}, rank tau(V_2) = 8 > 5 self-dual weights, >= 3 dark states, fixed vector U_*(1,1,1)^T = (1,1,1)^T) all survive the blind round trip intact with all 5 link tags, :refterm[N46], and citations preserved.",
+   "uncertainties": []
+  }
+ ]
+}

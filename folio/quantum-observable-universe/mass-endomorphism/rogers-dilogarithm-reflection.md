@@ -20,6 +20,6 @@ term and $L$ does not, so reflection for $L$ is $\pi^2/6$ with nothing added. Ro
 the one used in Abel's five-term relation and in the sum rule for the
 $5_2$ saddle values \cite{rogers1907,lewin1981}.
 
-The formalisation proves the reflection from the corpus's own series $\mathrm{Li}_2$ and its
+The reflection follows from the series definition of $\mathrm{Li}_2$ used here and its
 Euler reflection, on the open interval only. Extending $L$ to the complex plane is a separate
 construction and is not used here.

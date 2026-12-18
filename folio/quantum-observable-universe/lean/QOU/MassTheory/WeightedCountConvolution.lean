@@ -22,33 +22,33 @@ polynomials, so `C(w₁ ⊔ w₂) = C(w₁) · C(w₂)` — hence `log C` is add
 construction. Non-factorisation over *bonds* is therefore decided by the word's topology
 alone (the ordering hypothesis of `FormalityBridgeF1`), never by the `k`-structure.
 
-The statement is proved at the level it has: for polynomials `P, Q` over a field and
-`x ≠ 0`, `weighted (P * Q) (n₁ + n₂) x = weighted P n₁ x * weighted Q n₂ x`. Identifying
+The statement is proved at the level it has: for polynomials `P, Q` over a commutative ring and
+`x : Kˣ`, `weighted (P * Q) (n₁ + n₂) x = weighted P n₁ x * weighted Q n₂ x`. Identifying
 `P_w` with the count polynomial of a specific word is the probe's job
 (`route_c_step2_pivotal_vs_count_probe.py`, checks 18–26), not this file's.
 
-Base ring: a generic `Field K`; no `ℝ`.
+Base ring: a generic `[CommRing K]`; no `ℝ`.
 -/
 
 namespace QOU.Mass.WeightedCountConvolution
 
 open Polynomial
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `Σ_k a_k x^{n−2k}`, written as `x^n · P(x⁻²)` for `P = Σ a_k Y^k`. -/
-noncomputable def weighted (P : K[X]) (n : ℕ) (x : K) : K := x ^ n * P.eval (x⁻¹ ^ 2)
+/-- `Σ_k a_k x^{n−2k}`, written as `x^n · P(x⁻²)` for `P = Σ a_k Y^k` and `x : Kˣ`. -/
+def weighted (P : K[X]) (n : ℕ) (x : Kˣ) : K := (x : K) ^ n * P.eval ((↑x⁻¹ : K) ^ 2)
 
 /-- Disjoint juxtaposition multiplies the weighted counts: convolution of the `N_k` is
 polynomial multiplication, and the weight `x^{n}` is additive in `n`. -/
-theorem weighted_mul (P Q : K[X]) (n₁ n₂ : ℕ) (x : K) :
+theorem weighted_mul (P Q : K[X]) (n₁ n₂ : ℕ) (x : Kˣ) :
     weighted (P * Q) (n₁ + n₂) x = weighted P n₁ x * weighted Q n₂ x := by
   unfold weighted
   rw [eval_mul, pow_add]
   ring
 
 /-- Consequently the weighted count of a juxtaposition of `m` copies is the `m`-th power. -/
-theorem weighted_pow (P : K[X]) (n : ℕ) (x : K) (m : ℕ) :
+theorem weighted_pow (P : K[X]) (n : ℕ) (x : Kˣ) (m : ℕ) :
     weighted (P ^ m) (m * n) x = (weighted P n x) ^ m := by
   induction m with
   | zero => simp [weighted]

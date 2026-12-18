@@ -70,6 +70,21 @@ first run of this version; 2026-12-11):
       backtracking) in mpmath at 30 dps until |grad| < 1e-12 or 4000 steps.
       PASS iff no start ends below E* − 1e-20 and at least one start reaches E*
       (|E − E*| < 1e-10). Distinct end energies are recorded with counts.
+  (C) GLOBAL-MINIMUM CERTIFICATE (proof; added 2026-12-11, bean qou-0wma). A
+      certificate at p₀ is μ ≥ 0 and v with Σ v_i p₀_i = 0 and, for all i ≠ j,
+      w_i w_j / |p₀_i − p₀_j|³ = μ v_i v_j. For every collision-free p of unit
+      vectors (in any dimension) the identity
+        Σ_{i≠j} w_i w_j/d_ij − Σ_{i≠j} w_i w_j/e_ij
+          = Σ_{i≠j} w_i w_j (d−e)²(d+2e)/(2 d e³) + μ |Σ v_i p_i|²
+      (d = |p_i − p_j|, e = |p₀_i − p₀_j|) shows p₀ is the global minimum, unique
+      up to isometry (Lean: weighted-repulsion-global-minimum.lean,
+      QOU.Molecular.pairEnergy_global_min, pairEnergy_eq_imp_dist_eq). The v are
+      closed forms: CH₄ (1,1,1,1); NH₃ (lone, bonds) = (−3c, 1, 1, 1); H₂O
+      (bonds, lones) = (cos b, cos b, cos a, cos a); C₂H₄ (C=C, C–H, C–H) =
+      (2 cos(ψ/2), 1, 1). For NH₃, H₂O and C₂H₄ the proportionality is the
+      stationarity equation itself (squared, it is the cubic above). PASS iff all
+      v_i > 0, |Σ v_i p₀_i|_∞ < 1e-90 and every ratio w_i w_j/(e³ v_i v_j) equals
+      μ to relative 1e-90. With (C), part (B) is a redundant exploratory check.
 """
 from __future__ import annotations
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
@@ -162,6 +177,39 @@ def h2o_X(q):
 def h2o_Y(q):
     """Y = cos²(b), b the lone-pair half-angle: the H₂O cubic with Q → 1/Q."""
     return cardano_real_root(*_h2o_cubic(1 / q ** 4))
+
+
+def hydride_angle_deg(q, n_bond, n_lone):
+    """Bond–bond angle (degrees) of AX_nE_m at lone/bond weight ratio q².
+
+    The closed forms above, for callers that weight bond 1 and lone q² (an
+    overall factor q times the table's bond q, lone q³: same stationary
+    point). AX₄E₀: arccos(−1/3); AX₃E₁: the NH₃ cubic; AX₂E₂: the H₂O
+    cubic. Other domain counts are not covered and raise.
+    """
+    if (n_bond, n_lone) == (4, 0):
+        return _deg(mp.acos(mpf(-1) / 3))
+    if (n_bond, n_lone) == (3, 1):
+        c, _ = nh3_c(q)
+        if not -1 < c < 0:
+            raise ValueError("closed-form NH3 root left (-1, 0)")
+        return _deg(mp.acos((3 * c ** 2 - 1) / 2))
+    if (n_bond, n_lone) == (2, 2):
+        X, _ = h2o_X(q)
+        if not 0 < X < 1:
+            raise ValueError("closed-form H2O root left (0, 1)")
+        return _deg(mp.acos(2 * X - 1))
+    raise ValueError(f"no closed form for AX{n_bond}E{n_lone}")
+
+
+def trigonal_angle_deg(rho):
+    """Planar AX₃ with weights (w₀, w, w), rho = w₀/w > 0: the angle between
+    the two equal domains (degrees). s = sin(angle/4) is the real root of
+    4ρ s³ + 2s² − 1 (the C₂H₄ cubic with q → ρ); ρ = 1 gives s = 1/2, 120°."""
+    s, _ = c2h4_s(rho)
+    if not 0 < s < 1:
+        raise ValueError("closed-form trigonal root left (0, 1)")
+    return _deg(4 * mp.asin(s))
 
 
 # analytic gradient conditions (used only to ASSERT the closed forms)
@@ -359,6 +407,32 @@ def local_check(P, w):
     }
 
 
+# ── global-minimum certificate (proof; bean qou-0wma) ───────────────────────
+def certificate_weights(aux):
+    """Closed-form v with Σ v_i p₀_i = 0, in the point order of _configs."""
+    c, a, b, psi = aux["nh3_c"], aux["h2o_a"], aux["h2o_b"], aux["c2h4_psi"]
+    return {
+        "CH4": [mpf(1)] * 4,
+        "NH3": [-3 * c, mpf(1), mpf(1), mpf(1)],
+        "H2O": [mp.cos(b), mp.cos(b), mp.cos(a), mp.cos(a)],
+        "C2H4": [2 * mp.cos(psi / 2), mpf(1), mpf(1)],
+    }
+
+
+def global_certificate(P, w, v):
+    """Check the rank-one certificate w_i w_j/|p_i − p_j|³ = μ v_i v_j, Σ v_i p_i = 0."""
+    n = len(P)
+    balance = max(abs(sum(v[i] * P[i][k] for i in range(n))) for k in range(3))
+    ratios = [w[i] * w[j] / (_norm(P[i] - P[j]) ** 3 * v[i] * v[j])
+              for i in range(n) for j in range(i + 1, n)]
+    mu = ratios[0]
+    spread = max(abs(r - mu) for r in ratios) / mu
+    tol = mpf("1e-90")
+    ok = all(x > 0 for x in v) and mu > 0 and balance < tol and spread < tol
+    return {"passed": bool(ok), "v": v, "mu": mu,
+            "balance_max_abs": balance, "ratio_relative_spread": spread}
+
+
 # ── exploratory coarse search (mpmath, 30 dps) ──────────────────────────────
 def _halton(n, base):
     f, r = mpf(1), mpf(0)
@@ -484,6 +558,16 @@ def main() -> None:
             print(f"  {mol:>5}: grad {mp.nstr(r['riemannian_grad_max_abs'], 3)}  zero modes {r['n_zero_modes']}  "
                   f"min λ≠0 {mp.nstr(r['min_nonzero_eigenvalue'], 10)}  rot-kernel {mp.nstr(r['rotation_kernel_residual'], 3)}  "
                   f"FD {mp.nstr(r['hessian_vs_geodesic_second_difference'], 3)}  -> {'PASS' if r['passed'] else 'FAIL'}")
+    print("\nGlobal-minimum certificate (C): proof, WORK_DPS")
+    certs = {}
+    with mp.workdps(WORK_DPS):
+        vs = certificate_weights(aux)
+        for mol, (P, wt) in configs.items():
+            r = global_certificate(P, wt, vs[mol])
+            certs[mol] = r
+            print(f"  {mol:>5}: v {[mp.nstr(x, 12) for x in r['v']]}  mu {mp.nstr(r['mu'], 20)}  "
+                  f"balance {mp.nstr(r['balance_max_abs'], 3)}  spread {mp.nstr(r['ratio_relative_spread'], 3)}  "
+                  f"-> {'PASS' if r['passed'] else 'FAIL'}")
     print("\nGlobal-minimum check (B): EXPLORATORY coarse search, 30 dps")
     search = {}
     for mol, (P, wt) in configs.items():
@@ -502,7 +586,7 @@ def main() -> None:
             "float64, no random optimiser. The symmetric points are checked as local "
             "minima of the full unreduced problem by an 80-dps Hessian (positive "
             "definite modulo rotations) and, exploratorily, by a deterministic coarse "
-            "search. No angle fitted."
+            "search. Global minimality is proved by a rank-one Gram certificate (part C). No angle fitted."
         )
         w.set_content_block("prop:symmetric-block-domain-weight")
         w.add_parameter("q", _s(q))
@@ -538,11 +622,24 @@ def main() -> None:
                     "hessian_vs_geodesic_second_difference": mp.nstr(r["hessian_vs_geodesic_second_difference"], 5)}
                 for m, r in local.items()},
             "B_coarse_search_EXPLORATORY": search,
-            "statement": ("Each symmetric stationary point is a critical point of the full "
-                          "unreduced energy on (S^2)^N with Hessian positive definite modulo the "
-                          "3 rotations (80-dps, part A): a strict local minimum up to rotation. "
-                          "Global minimality is supported, not proved, by the exploratory "
-                          "deterministic coarse search (part B)."),
+            "C_global_certificate_PROOF": {
+                m: {"passed": r["passed"], "v": [_s(x) for x in r["v"]], "mu": _s(r["mu"]),
+                    "balance_max_abs": mp.nstr(r["balance_max_abs"], 5),
+                    "ratio_relative_spread": mp.nstr(r["ratio_relative_spread"], 5)}
+                for m, r in certs.items()},
+            "C_method": ("Rank-one Gram certificate: mu >= 0, v with sum v_i p_i = 0 and "
+                         "w_i w_j / |p_i - p_j|^3 = mu v_i v_j (i != j). The identity "
+                         "2E(p) - 2E(p0) = sum_{i!=j} w_i w_j (d-e)^2 (d+2e)/(2 d e^3) + mu |sum v_i p_i|^2 "
+                         "proves p0 is the global minimum over all collision-free unit-vector "
+                         "configurations, unique up to isometry. Lean: "
+                         "folio/quantum-observable-universe/molecular-construction/weighted-repulsion-global-minimum.lean "
+                         "(QOU.Molecular.pairEnergy_global_min, QOU.Molecular.pairEnergy_eq_imp_dist_eq)."),
+            "statement": ("Each symmetric stationary point is the GLOBAL minimum of the full "
+                          "energy on (S^2)^N (indeed on any sphere), unique up to isometry: PROVED "
+                          "by the rank-one Gram certificate (part C, Lean theorem + 100-dps check of "
+                          "the closed-form certificate). Part A (80-dps Hessian, strict local minimum "
+                          "mod rotations) and part B (exploratory coarse search) are consistent "
+                          "cross-checks."),
         })
         w.add_assertion(
             "all second-row angles (sp/sp²/sp³, single+double bonds) within 1°",
@@ -569,6 +666,12 @@ def main() -> None:
             "(A) every symmetric point is a strict local minimum mod rotations of the full problem (80-dps Hessian)",
             computed=all(r["passed"] for r in local.values()), expected=True,
             source="analytic Riemannian Hessian on (S^2)^N, mp.eigsy",
+        )
+        w.add_assertion(
+            "(C) every symmetric point carries a rank-one global-minimum certificate (proof of global minimality)",
+            computed=all(r["passed"] for r in certs.values()), expected=True,
+            source="global_certificate: v_i > 0, |sum v_i p_i| < 1e-90, w_i w_j/(e^3 v_i v_j) = mu to 1e-90; "
+                   "Lean QOU.Molecular.pairEnergy_global_min",
         )
         w.add_assertion(
             "(B, EXPLORATORY) coarse search finds no configuration below the symmetric point",

@@ -17,6 +17,7 @@ sits INSIDE the 0s one at every q > 1, not only at q₀. No numerical value is u
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
+import QOU.Core.LatticeOrbitalMoment
 
 namespace QOU.Nuclear.LatticeOrbitalMoment
 
@@ -37,13 +38,6 @@ theorem second_moment {w x f : ℤ → ℝ} {a b : ℝ} (h : LatticeOrbital w x 
   refine hs.congr_fun ?_
   intro k
   linear_combination (w k * f k) * h.recur k
-
-/-- With the q-Bessel coefficients `a = 1 + p^m` (`m = 2ν`), a larger `ν` gives a strictly
-smaller mean square radius when `0 < p < 1`. -/
-theorem msr_strictAnti {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) {m m' : ℕ} (hm : m < m') :
-    1 + p ^ m' < 1 + p ^ m := by
-  have := pow_lt_pow_right_of_lt_one₀ hp0 hp1 hm
-  linarith
 
 /-- **0p inside 0s.** On one shared lattice with no index shift, the rms radius ratio of the
 0p orbital (`ν = 3/2`) to the 0s orbital (`ν = 1/2`) is `√((1+p³)/(1+p)) < 1`. -/

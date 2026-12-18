@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.37",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "Soc. 84:4 (1978) 612-627, [McKay] John McKay, rapid introduction to theory, http://math.ucr.edu/home/baez/ADE.htmlG. Meng, Euclidean Jotdan algebras, hidden actions, and J-Kepler problems, J. Math. Phys. 52 (2011) 112104; arXiv:0911.2977v3 [math-ph].",
+  "URL": "http://math.ucr.edu/home/baez/ADE.htmlG",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  }
+}

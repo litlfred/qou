@@ -177,6 +177,25 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aa82421b4a86",
+          "ts": "63ea35c2282f",
+          "lean": "ee98f2d05faf",
+          "lean_statement": "8061cfc1159c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:56.168Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: conclusion is the single field of class MISWAbelianisation (BringsSurfaceRoot.lean ~206) with no instance; Cartan hypothesis absent; .ts validation: stub.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -977,6 +996,27 @@
         "reviewed_at": "2026-08-15T12:13:50.418Z",
         "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
         "evidence": "full-text read; no nonspeakable construction found"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "aa82421b4a86",
+          "ts": "63ea35c2282f",
+          "lean": "ee98f2d05faf",
+          "lean_statement": "8061cfc1159c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:59.468Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "vacuous: conclusion is the single field of class MISWAbelianisation (BringsSurfaceRoot.lean ~206) with no instance; Cartan hypothesis absent; .ts validation: stub.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
       }
     ]
   }

@@ -3,7 +3,7 @@
 
 WHY THIS RUNS BEFORE ANY ATTEMPT TO DERIVE IT
 ---------------------------------------------
-`conj:flavor-split-habiro-derivation` states the position plainly:
+`ident:flavor-split-habiro-derivation` states the position plainly:
 
     X_baseline(q) = (q-1)^2 (1 - q^-4)/3  ~  0.00137571
 

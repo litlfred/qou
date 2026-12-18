@@ -1,0 +1,6 @@
+2d=8 total=7
+   by fermion number: {0: 1, 2: 6}  B-violating(3B!=0): 0  L-violating,B-conserving: 0
+2d=10 total=2
+   by fermion number: {2: 2}  B-violating(3B!=0): 0  L-violating,B-conserving: 2
+2d=12 total=45
+   by fermion number: {0: 1, 2: 6, 4: 38}  B-violating(3B!=0): 8  L-violating,B-conserving: 0
