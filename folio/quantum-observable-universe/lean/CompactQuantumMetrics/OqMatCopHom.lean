@@ -8,8 +8,8 @@ Next step (bean `qou-7l5v`): `Δ(qdet3) = qdet3 ⊗ qdet3`.
 -/
 
 namespace QOU.AlgebraicSubstrate.OqMat
-section FieldPart
-variable {R : Type*} [Field R] {q : Rˣ}
+section CopHom3
+variable {R : Type*} [CommRing R] {q : Rˣ}
 
 /-- The coproduct on `O_q(M₃)`. -/
 noncomputable def Delta3 : OqMat R q 3 →ₐ[R] TensorProduct R (OqMat R q 3) (OqMat R q 3) :=
@@ -18,6 +18,6 @@ noncomputable def Delta3 : OqMat R q 3 →ₐ[R] TensorProduct R (OqMat R q 3) (
 theorem Delta3_x (i j : Fin 3) : Delta3 (R := R) (q := q) (x R q 3 i j) = ∑ k, x R q 3 i k ⊗ₜ[R] x R q 3 k j := by
   simp [Delta3, lift_x, cop]
 
-end FieldPart
+end CopHom3
 end QOU.AlgebraicSubstrate.OqMat
 #print axioms QOU.AlgebraicSubstrate.OqMat.Delta3_x

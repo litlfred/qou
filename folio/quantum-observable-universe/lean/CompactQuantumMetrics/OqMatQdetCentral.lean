@@ -1,13 +1,13 @@
 import CompactQuantumMetrics.OqMatCoprod
 import CompactQuantumMetrics.OqMatQdet
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FinCases
 
 namespace QOU.AlgebraicSubstrate.OqMat
-section FieldPart
-variable {R : Type*} [Field R] {q : Rˣ} {n : ℕ}
+section QdetCentral3
+variable {R : Type*} [CommRing R] {q : Rˣ} {n : ℕ}
 
 theorem x_row_revT {i j l : Fin n} (h : j < l) (r : OqMat R q n) :
     x R q n i l * (x R q n i j * r) = ((q⁻¹ : Rˣ) : R) • (x R q n i j * (x R q n i l * r)) := by
@@ -29,9 +29,9 @@ macro "qdet_tac" : tactic => `(tactic| (
     x_row_revT, x_col_revT, x_anti_revT, x_diag_revT, mul_sub, mul_add, mul_smul_comm, mul_assoc,
     smul_sub, smul_add, smul_smul]
   all_goals (
-    have hq0 : (q:R) ≠ 0 := q.ne_zero
-    match_scalars <;> (try simp only [Units.val_inv_eq_inv_val]) <;>
-      first | ring1 | (field_simp; ring1) | field_simp)))
+    have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+    match_scalars <;> first | ring1 | linear_combination (-1 : R) * hq |
+      linear_combination ((q : R) - ((q⁻¹ : Rˣ) : R)) * hq | grind)))
 
 set_option maxHeartbeats 0
 
@@ -90,6 +90,6 @@ theorem qdet3_central (a : OqMat R q 3) :
   | add a b ha hb =>
       rw [map_add, mul_add, add_mul, ha, hb]
 
-end FieldPart
+end QdetCentral3
 end QOU.AlgebraicSubstrate.OqMat
 #print axioms QOU.AlgebraicSubstrate.OqMat.qdet3_central
