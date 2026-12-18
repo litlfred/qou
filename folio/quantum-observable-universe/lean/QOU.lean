@@ -1986,6 +1986,7 @@ import QOU.MassTheory.PnInterfaceBarStructure
 import QOU.MassTheory.PnOffsetBarOddClass
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.MappingTorusLetterPowers
+import QOU.MassTheory.HadronTetrahedronVacuum
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.QBetaProxyHReduction

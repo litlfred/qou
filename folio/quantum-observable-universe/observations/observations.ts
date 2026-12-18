@@ -195,6 +195,8 @@ export default chapter({
         "muon-lepton-relation-pre-archimedean-proof",
         "proton-borromean-assembly-pre-archimedean",
         "proton-borromean-assembly-pre-archimedean-proof",
+        "proton-identity-second-mass-functional",
+        "proton-identity-second-mass-functional-proof",
         "muon-cone-bloch-mass",
         "muon-cone-bloch-mass-proof",
         "lepton-mass-rule-loop-form",
