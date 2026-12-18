@@ -51,4 +51,8 @@ Which coupling "Hopf link ⊕ e⁻" (nucleon-from-photons) denotes. Which unit a
 `QOU.Nuclear.NPBoundElectronMarkovRatios`: V^{⊗4} splits into weight spaces W_m (dims 1,4,6,4,1) preserved by every σ_k;
 scaled generators q·σ_k, q·σ_k⁻¹ are matrices over ℤ[q] (checked against the 16×16 action by `check16.py`). Step lemmas
 for every prefix product, weight-space traces, and `clasp_ratio`, `loop_ratio` (pure `ring`, CommRing, no native_decide).
-The 2- vs 3-strand electron (stabilisation) equality remains probe-only (6 strands).
+## 6. Six strands (Carl 17:08Z "do the 6 strand")
+`QOU.Nuclear.NPElectronStabilisation`: for any `MarkovTraceFamily` (the corpus Markov axioms) and any X ∈ H_m,
+`tr_{m+1}(ι(X·g)·σ_last·ι(g)) = z·tr_m(X·g²)`: the 3-strand electron σ₀σ₁σ₀ in the last slots is z times the Hopf electron,
+for every coupling, so all coupling ratios agree (`ratio_independent`). Probe `stab.py`: K-trace on V^{⊗6} vs V^{⊗5} has
+ratio q² for F0, clasp, loop, inverse clasp and random words, i.e. z_D = q³/(q²+1) after ÷[2].
