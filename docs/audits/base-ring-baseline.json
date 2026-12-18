@@ -65,8 +65,7 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/BorromeanCanonicalTraceDerivation.lean": {
-   "field-class": 2,
-   "field-tactic": 13
+   "field-tactic": 4
   },
   "BraidKnotOctonion/BorromeanChiPerRep.lean": {
    "field-class": 4,
@@ -134,10 +133,6 @@
   },
   "BraidKnotOctonion/ColourCubicBranchLocus.lean": {
    "field-tactic": 3
-  },
-  "BraidKnotOctonion/ColourCubicDiscriminant.lean": {
-   "field-class": 5,
-   "field-tactic": 4
   },
   "BraidKnotOctonion/ColourCubicDiscriminantValues.lean": {
    "field-class": 1
