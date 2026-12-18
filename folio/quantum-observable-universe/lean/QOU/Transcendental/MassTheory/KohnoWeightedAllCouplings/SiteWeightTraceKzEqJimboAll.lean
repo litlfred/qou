@@ -16,11 +16,9 @@ namespace QOU.Mass.KohnoWeighted
 
 open QOU.Mass.KohnoAssembly QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix
 open QOU.SchurWeyl _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
-open Complex Set Matrix
+open Complex Set
 
 section AllCouplings
-
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
 variable {m : ℕ}
 
@@ -28,8 +26,9 @@ variable {m : ℕ}
 coupling.** -/
 theorem siteWeight_trace_kz_eq_jimbo_all (c κ : ℂ) (w : Fin 2 → ℂ)
     (x : Hecke ℂ (qC κ) (qC κ)⁻¹ m) :
-    (QOU.IwahoriHecke.QuantumTrace.siteWeight w * kzHeckeC m c κ x).trace =
-      (QOU.IwahoriHecke.QuantumTrace.siteWeight w * jimboRep (qC κ) (qC_ne_zero κ) m x).trace := by
+    LinearMap.trace ℂ _ (toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight w) * kzEnd m c κ x) =
+      LinearMap.trace ℂ _
+        (toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight w) * jimboEnd (qC κ) (qC_ne_zero κ) m x) := by
   rw [siteWeight_eq_diag_cnt (N := m + 1)]
   exact weighted_trace_kz_eq_jimbo_all c κ (fun k => w 0 ^ (m + 1 - k) * w 1 ^ k) x
 

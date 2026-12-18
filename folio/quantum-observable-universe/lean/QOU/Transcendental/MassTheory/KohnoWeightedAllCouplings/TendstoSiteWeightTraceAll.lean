@@ -25,8 +25,6 @@ open QOU.IwahoriHecke.JonesNormalisation QOU.Torsion.MassTraceMarkovClass
 
 section MassClassAll
 
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
-
 variable {m : ℕ} (c κ : ℂ)
 
 /-- **Bridge A at every coupling, site-weighted form.** `tendsto_siteWeight_trace` without the
@@ -38,7 +36,11 @@ theorem tendsto_siteWeight_trace_all (w : Fin 2 → ℂ) (ℓ : List (Fin m × B
     Tendsto (fun N => (QOU.IwahoriHecke.QuantumTrace.siteWeight w * scaledMultInt c κ N ℓ).trace)
       atTop (𝓝 ((QOU.IwahoriHecke.QuantumTrace.siteWeight w *
         jimboRep (qC κ) (qC_ne_zero κ) m (heckeWord κ ℓ)).trace)) := by
-  rw [← QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo_all c κ w]
+  have h := QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo_all c κ w (heckeWord κ ℓ)
+  simp only [QOU.Mass.KohnoWeighted.kzEnd, QOU.Mass.KohnoWeighted.jimboEnd, AlgHom.comp_apply,
+    AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
+  rw [QOU.Mass.KohnoWeighted.trace_toEnd_mul, QOU.Mass.KohnoWeighted.trace_toEnd_mul] at h
+  rw [← h]
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 
 end MassClassAll

@@ -24,8 +24,6 @@ open QOU.IwahoriHecke.JonesNormalisation QOU.Torsion.MassTraceMarkovClass
 
 section MassClassAll
 
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
-
 variable {m : ℕ} (c κ : ℂ)
 
 /-- Every braid on `m + 1` strands is covered, at every coupling: its class mass is such a limit

@@ -31,12 +31,12 @@ theorem massClass_kz_all (c κ : ℂ)
       = ((strandFactor (qC κ) (qC κ)⁻¹ wi (mul_inv_cancel₀ (qC_ne_zero κ)) hw ^ (m + 1) : ℂˣ) : ℂ)
         * ((writheFactor (qC κ) (qC κ)⁻¹ (mul_inv_cancel₀ (qC_ne_zero κ))
             ^ braidWritheZ β : ℂˣ) : ℂ)
-        * (wi ^ (m + 1) * (QOU.IwahoriHecke.QuantumTrace.siteWeight w *
-            kzHeckeC m c κ ((JimboActionKernel.skeinCoxAEquiv (qC κ)
+        * (wi ^ (m + 1) * LinearMap.trace ℂ _ (toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight w) *
+            kzEnd m c κ ((JimboActionKernel.skeinCoxAEquiv (qC κ)
               (qC_ne_zero κ) m).symm
               ((heckeRep (coxA m) (mul_inv_cancel₀ (qC_ne_zero κ))
                 coxA_symm β : (BalancedHecke (coxA m) (qC κ))ˣ) :
-                BalancedHecke (coxA m) (qC κ)))).trace) := by
+                BalancedHecke (coxA m) (qC κ))))) := by
   rw [massClass_classOf, jonesFn, braidTrace_eq_kz_all c κ w wi β]
 
 end QOU.Mass.KohnoWeightedClass

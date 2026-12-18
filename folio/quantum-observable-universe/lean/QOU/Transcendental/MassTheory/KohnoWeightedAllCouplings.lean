@@ -47,27 +47,27 @@ namespace QOU.Mass.KohnoWeighted
 
 open QOU.Mass.KohnoAssembly QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix
 open QOU.SchurWeyl _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
-open Complex Set Matrix
+open Complex Set
 
 section AllCouplings
-
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
 variable {m : ℕ}
 
 /-- **Words in the generators, every coupling.** For every complex coupling `κ` (roots of unity
 included), every word `σ_{j₁} ⋯ σ_{j_r}` in `H_{m+1}(q)` and every `D` acting by a scalar `f(k)`
-on the weight-`k` space, `Tr(D · KZ(σ_{j₁} ⋯ σ_{j_r})) = Tr(D · Jimbo(σ_{j₁} ⋯ σ_{j_r}))`.
-Both sides are continuous in `κ` and agree on the dense set of couplings with `q` not a root of
+on the weight-`k` space, `Tr(D · KZ(σ_{j₁} ⋯ σ_{j_r})) = Tr(D · Jimbo(σ_{j₁} ⋯ σ_{j_r}))`, traces of operators on
+`V^{⊗(m+1)}`. Both sides are continuous in `κ` and agree on the dense set of couplings with `q` not a root of
 unity. -/
 theorem weighted_trace_word_kz_eq_jimbo (c : ℂ) (f : ℕ → ℂ) (ℓ : List (Fin m)) (κ : ℂ) :
-    (Matrix.diagonal (fun a => f (cnt a)) *
-        kzHeckeC m c κ (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod).trace =
-      (Matrix.diagonal (fun a => f (cnt a)) *
-        jimboRep (qC κ) (qC_ne_zero κ) m (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod).trace := by
-  have key : (fun κ : ℂ => (Matrix.diagonal (fun a => f (cnt a)) *
+    LinearMap.trace ℂ _ (wdiag f * kzEnd m c κ (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod) =
+      LinearMap.trace ℂ _ (wdiag f *
+        jimboEnd (qC κ) (qC_ne_zero κ) m (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod) := by
+  -- both sides read through the coordinate bridge, to use continuity of the entries in `κ`
+  simp only [kzEnd, jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
+  rw [← AlgEquiv.apply_symm_apply toEnd (wdiag f), trace_toEnd_mul, trace_toEnd_mul]
+  have key : (fun κ : ℂ => (toEnd.symm (wdiag (N := m + 1) f) *
         kzHeckeC m c κ (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod).trace) =
-      (fun κ : ℂ => (Matrix.diagonal (fun a => f (cnt a)) *
+      (fun κ : ℂ => (toEnd.symm (wdiag (N := m + 1) f) *
         jimboRep (qC κ) (qC_ne_zero κ) m (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod).trace) := by
     refine Continuous.ext_on (countable_rootOfUnity_couplings.dense_compl ℂ) ?_ ?_ ?_
     · simp only [map_list_prod, List.map_map]
@@ -77,7 +77,10 @@ theorem weighted_trace_word_kz_eq_jimbo (c : ℂ) (f : ℕ → ℂ) (ℓ : List 
       exact (continuous_const.matrix_mul
         (continuous_list_prod ℓ fun j _ => continuous_jimboRepC_σ j)).matrix_trace
     · intro κ hκ
-      exact weighted_trace_kz_eq_jimbo c κ (by simpa using hκ) f _
+      have h := weighted_trace_kz_eq_jimbo c κ (by simpa using hκ) f
+        (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod
+      simp only [kzEnd, jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
+      rwa [← AlgEquiv.apply_symm_apply toEnd (wdiag f), trace_toEnd_mul, trace_toEnd_mul] at h
   exact congrFun key κ
 
 end AllCouplings
