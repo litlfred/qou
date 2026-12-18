@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T17:00:00Z
-updated_at: 2026-11-28T21:10:00Z
+updated_at: 2026-12-18T18:00:00Z
 parent: qou-4fqg
 ---
 
@@ -547,3 +547,7 @@ Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" amon
 
 ## Merge Resolution (2026-11-28)
 - Closed on `origin/main` via PR #10077 (`3101af674955f2d805aad2fd1761ef0b8a030326`).
+
+## Successor 2026-12-18
+
+This bean is completed for the carrier (`ReebSpectrum`, `HasReebSpectralCoords`, the necessary-condition theorems), but the identification itself, an instance of `HasReebSpectralCoords` built from the framework's Reeb derivation $\xi_q$, is still open. It is tracked by the successor bean `qou-rsid` (filed 2026-12-18, fix14 thread f6); `cor:spectral-half-line` now cites `qou-rsid` for the open hypothesis.
