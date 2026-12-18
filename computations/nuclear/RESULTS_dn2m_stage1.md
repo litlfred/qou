@@ -341,3 +341,30 @@ The first run was cut off before ²³⁸U, at 23:33Z on Dec 11. ²³⁸U was rer
 - Without the Coulomb parabola, the protons (0.018–0.030) bracket it.
 
 **Open question this raises.** Can one species-blind D, together with the chamber built from both species' magic numbers, absorb a Coulomb-driven proton l² term? Or should the proton oscillator carry its own D? The second would be a model change, and needs the owner's tap.
+
+## Stages 7 and 7′: the Coulomb l² correction at first order
+
+**Preregistrations:** `PREREGISTRATION_dn2m_stage7_coulomb_l2_first_order.md` and `PREREGISTRATION_dn2m_stage7prime_coulomb_depth_first_order.md`. **Probe:** `dn2m_stage7_coulomb_l2_first_order_probe.py`. **Result:** `dn2m-stage7-coulomb-l2-first-order.result.json`. Carl's tap: card cmsg_01CLiYvjTLE97k3bqmy2GDQM8fvwcyxri4sfhUQMtRhpak.
+
+**Stage 7, the parabola alone: C1 fails, with the wrong sign.**
+- In a pure oscillator ⟨r²⟩_{n_r l} = b²(N + 3/2), the same for every l, so the parabola gives no l² term.
+- In the finite well, the near-threshold low-l levels are the extended ones. The parabola lowers them most, which *reduces* the l splitting: ΔD_C = −0.0071 (Sn), −0.0004 (Yb), −0.0029 (U).
+
+**Stage 7′, the full P0 − P1 perturbation: right sign, and mostly the proton depth.**
+
+| | ¹²⁰Sn | ¹⁷⁰Yb | ²³⁸U |
+|---|---|---|---|
+| depth term (V_C(0)/ħω)·S_N[⟨f⟩] | +0.0233 | +0.0132 | +0.0223 |
+| Coulomb term | −0.0063 | −0.0003 | −0.0028 |
+| first order, total | 0.0170 | 0.0129 | 0.0196 |
+| measured excess D_P0 − D_P1 | 0.0131 | 0.0095 | 0.0124 |
+| miss | +30 % | +35 % | +58 % |
+
+²⁰⁸Pb is undefined: its P1 3p level is unbound.
+
+- **C1′ fails at the ±30 % line.** Sn is borderline at 29.6 %; Yb and U fail. First order overshoots by 1.3–1.6×, so the second-order term, from the wavefunctions changing, is not small.
+- **Mechanism, corrected.** The proton excess comes from the corpus depth rule `V_p = E_F,p + B/A + V_C(0)`. To keep the proton Fermi level at −B/A despite the Coulomb potential, the proton nuclear well is deeper by V_C(0) = (3/2)(Z−1)αħc/R_C, which is 12–18 MeV here. A deeper well is more square, so it splits l more. The Coulomb parabola itself works slightly the other way. This is the corpus analogue of the optical model's Coulomb correction to the proton depth.
+- **Correction to stage 6⁗.** Stage 6⁗ called P0 − P1 "the Coulomb shape". That difference also contains the depth term, and the depth term is what drives the excess.
+- **The closed-form part.** The prefactor V_C(0)/ħω = (3/2)(Z−1)αħc/(R_C·ħω(A)) is a ring expression in Z and A at fixed q₀. The slope S_N[⟨f⟩] is a property of the well, not of the oscillator: in a pure oscillator well its analogue vanishes.
+
+Nothing is wired.
