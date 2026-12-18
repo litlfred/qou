@@ -46,6 +46,10 @@ if TYPE_CHECKING:
 
 DEFAULTS_FILE = "reference-dataset-defaults.json"
 REF_PREFIX = "qou.library."
+#: References into the shared library of the platform layer folio-assistant-sci, the
+#: one library every folio ingests benchmark targets through (owner, 2026-12-11).
+SHARED_PREFIX = "folio-assistant-sci.library."
+SHARED_REGISTRY = "benchmark-sources.json"
 
 _CACHE: dict[tuple[Path, str], Mapping[str, Mapping[str, Any]]] = {}
 
@@ -63,6 +67,9 @@ __all__ = [
     "mpf",
     "parse_ref",
     "ref_value",
+    "shared_library_dir",
+    "shared_record",
+    "benchmark",
 ]
 
 
@@ -225,6 +232,81 @@ def mpf(slug: str, field: str = "value", entry: str = "codata",
     return mp.mpf(exact(slug, field, entry, root))
 
 
+def shared_library_dir(root: Union[str, Path, None] = None) -> Path:
+    """The ``library/`` directory of the shared platform layer folio-assistant-sci.
+
+    Benchmark targets (NIST ASD levels and lines, WebBook and CCCBDB vibrational
+    fundamentals, ...) are ingested ONCE there, for every folio, and never typed
+    into a script here. Found from ``FOLIO_ASSISTANT_SCI_LIBRARY``, else
+    ``$FOLIO_ASSISTANT_ROOT/folio-assistant-sci/library``, else a
+    ``folio-assistant-sci/library`` mounted beside or inside this repository
+    (``scripts/setup-folio-assistant.sh`` mounts it from ``index.lock.json``).
+
+    Raises
+    ------
+    LibraryNotFound
+        If no mounted copy holds ``benchmark-sources.json``.
+    """
+    cands: list[Path] = []
+    if root is not None:
+        r = Path(root)
+        cands += [r, r / "library"]
+    else:
+        env = os.environ.get("FOLIO_ASSISTANT_SCI_LIBRARY")
+        if env:
+            cands.append(Path(env))
+        fa = os.environ.get("FOLIO_ASSISTANT_ROOT")
+        if fa:
+            cands.append(Path(fa).expanduser() / "folio-assistant-sci" / "library")
+        for start in (Path(__file__).resolve().parent, Path.cwd().resolve()):
+            for d in (start, *start.parents):
+                cands += [d / "folio-assistant-sci" / "library",
+                          d / "folio-assistant" / "folio-assistant-sci" / "library"]
+    for c in cands:
+        if (c / SHARED_REGISTRY).is_file():
+            return c
+    raise LibraryNotFound(
+        "the shared library folio-assistant-sci/library (with benchmark-sources.json) is not mounted; "
+        "run scripts/setup-folio-assistant.sh, or set FOLIO_ASSISTANT_SCI_LIBRARY"
+    )
+
+
+def shared_record(entry: str, slug: str, root: Union[str, Path, None] = None) -> Mapping[str, Any]:
+    """One record of a shared-library entry, e.g. ``("nist-asd-2024", "c-i-2s2-2p2-1d2-level")``."""
+    lib = shared_library_dir(root)
+    key = (lib, entry)
+    if key not in _CACHE:
+        path = lib / entry / "values.json"
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except OSError:
+            raise LibraryNotFound(f"no shared dataset {entry!r} ({path})") from None
+        _CACHE[key] = MappingProxyType({k: MappingProxyType(dict(v)) for k, v in raw.items()})
+    try:
+        return _CACHE[key][slug]
+    except KeyError:
+        raise LibraryNotFound(f"no slug {slug!r} in shared dataset {entry!r}") from None
+
+
+def _shared_exact(entry: str, slug: str, field: str, root: Union[str, Path, None]) -> str:
+    v = shared_record(entry, slug, root).get(field)
+    if not isinstance(v, str):
+        raise LibraryNotFound(f"{SHARED_PREFIX}{entry}.{slug} has no exact {field!r} (got {v!r})")
+    return v
+
+
+def benchmark(entry: str, slug: str, root: Union[str, Path, None] = None) -> str:
+    """The exact value string of a benchmark TARGET in the shared library.
+
+    Refuses a record not marked ``use: comparison-target``: a measured value is
+    compared with a prediction and never enters a derivation or a proof.
+    """
+    rec = shared_record(entry, slug, root)
+    if rec.get("use") != "comparison-target":
+        raise LibraryNotFound(f"{entry}.{slug} is not marked use: comparison-target")
+    return _shared_exact(entry, slug, "value", root)
+
+
 def parse_ref(ref: str) -> tuple[str, str, Optional[str]]:
     """Split ``qou.library.<entry>.<slug>[.<field>]`` into ``(entry, slug, field)``.
 
@@ -242,6 +324,13 @@ def parse_ref(ref: str) -> tuple[str, str, Optional[str]]:
 
 
 def ref_value(ref: str, root: Union[str, Path, None] = None) -> str:
-    """The exact string a ``data-ref:`` tag or a ``{{ qou.library.… }}`` placeholder names."""
+    """The exact string a ``data-ref:`` tag or a ``{{ qou.library.… }}`` placeholder names.
+
+    A ``folio-assistant-sci.library.<entry>.<slug>[.<field>]`` reference is read from the
+    shared library (:func:`shared_library_dir`); ``root`` then names that library.
+    """
+    if ref.startswith(SHARED_PREFIX):
+        entry, slug, field = parse_ref(REF_PREFIX + ref[len(SHARED_PREFIX):])
+        return _shared_exact(entry, slug, field or "value", root)
     entry, slug, field = parse_ref(ref)
     return exact(slug, field or "value", entry, root)
