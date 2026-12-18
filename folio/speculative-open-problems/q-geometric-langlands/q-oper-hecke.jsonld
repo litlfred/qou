@@ -17,6 +17,9 @@
     "papers/speculative-open-problems/blocks/def-q-oper",
     "papers/speculative-open-problems/blocks/conj-q-geometric-langlands"
   ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-q-oper-hecke-sketch"
+  ],
   "cites": [
     "references/frenkel2007"
   ],

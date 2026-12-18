@@ -296,12 +296,12 @@ inside the `EwVevGaps` loop assembly (`[Field K] [CharZero K]`). -/
 theorem ewVev_sweedler_loop_shift_eq {K : Type*} [Field K] [CharZero K]
     (p q α_v : K) (hfp : IsElectroweakVevFixedPointP p q α_v) :
     (ewFixedPointConstP p q - (q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
-        (1 - (hbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
+        (1 - ewLoopContraction q * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
       -ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
-        (1 - (hbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
+        (1 - ewLoopContraction q * ((q ^ 2 - 1) ^ 4 + α_v)) := by
   rw [one_div, ← Ring.inverse_eq_inv', hfp]
   exact QOU.StandardModel.EwVevGaps.loopShift_identity
-    (ewFixedPointConstP p q) (ewHabiroNormP p q) ((hbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
+    (ewFixedPointConstP p q) (ewHabiroNormP p q) (ewLoopContraction q) ((q ^ 2 - 1) ^ 4) α_v
 
 end SweedlerBridge
 

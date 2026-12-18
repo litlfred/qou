@@ -106,9 +106,8 @@ theorem habiroNormP_tiling_derived (p q : K) :
 zero-mode `2/(3p)` is `3 (q + q⁻¹) / 16`, free of `p`. -/
 theorem habiroNormP_div_bringZeroModeP (p q : K) (hp : p ≠ 0) :
     habiroNormP p q / bringZeroModeP p = 3 * (q + q⁻¹) / 16 := by
-  unfold habiroNormP bringZeroModeP
-  field_simp
-  ring
+  simp only [habiroNormP, bringZeroModeP, div_eq_mul_inv, mul_inv, inv_inv]
+  linear_combination (3 * (q + q⁻¹) / 16) * mul_inv_cancel₀ hp
 
 /-- **Single-period theorem, electroweak sector**: the ratio of `habiroNormP p q` to the
 zero-mode `1/p` is `(q + q⁻¹) / 8 = (q + q⁻¹) / (2 - χ(Σ₄))`, free of `p`. -/
@@ -117,7 +116,8 @@ theorem habiroNormP_div_ewBringZeroModeP (p q : K) (hp : p ≠ 0) :
     habiroNormP p q / ewBringZeroModeP p = (q + q⁻¹) / ((2 - bringTilingEuler : ℤ) : K) := by
   have h1 : habiroNormP p q / ewBringZeroModeP p = (q + q⁻¹) / 8 := by
     unfold habiroNormP ewBringZeroModeP
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (8⁻¹*(q + q⁻¹)) * (mul_inv_cancel₀ hp)
   refine ⟨h1, ?_⟩
   rw [h1, bringTiling_b1]
   push_cast
@@ -127,9 +127,8 @@ theorem habiroNormP_div_ewBringZeroModeP (p q : K) (hp : p ≠ 0) :
 `habiroNormP p q / ((2G)/(12p)) = 3 (q + q⁻¹) / (4G)`. -/
 theorem habiroNormP_div_general_zeroMode (p q G : K) (hp : p ≠ 0) (hG : G ≠ 0) :
     habiroNormP p q / ((2 * G) / (12 * p)) = 3 * (q + q⁻¹) / (4 * G) := by
-  unfold habiroNormP
-  field_simp
-  ring
+  simp only [habiroNormP, div_eq_mul_inv, mul_inv, inv_inv]
+  linear_combination (3 * (q + q⁻¹) / 4 * G⁻¹) * mul_inv_cancel₀ hp
 
 end TilingAndSinglePeriodSymbol
 
@@ -156,9 +155,8 @@ def deltaHabiroSq (q : K) : K := (q + q⁻¹) - 2
 asymmetric parameter `hbarQ q = 1 - q⁻¹`: `hHecke q = (q + 1) * hbarQ q`. -/
 theorem hHecke_eq_q_add_one_mul_hbarQ (q : K) (hq : q ≠ 0) :
     hHecke q = (q + 1) * hbarQ q := by
-  unfold hHecke hbarQ
-  field_simp
-  ring
+  simp only [hHecke, hbarQ, QStep.stepTwo, QStep.stepBwd]
+  linear_combination mul_inv_cancel₀ hq
 
 /-- Exact squared conversion: `(hHecke q)² = (q + 1)² * (hbarQ q)²`.
 At `q = 1`, `(q + 1)² = 4`, so `(hHecke q)²` is approximately `4.46 × (hbarQ q)²` at `q₀ ≈ 1.11`. -/
@@ -171,24 +169,22 @@ theorem hHecke_sq_eq_q_add_one_sq_mul_hbarQ_sq (q : K) (hq : q ≠ 0) :
 and `(hbarQ q)²`: `deltaHabiroSq q = q * (hbarQ q)²`. -/
 theorem deltaHabiroSq_eq_q_mul_hbarQ_sq (q : K) (hq : q ≠ 0) :
     deltaHabiroSq q = q * (hbarQ q) ^ 2 := by
-  unfold deltaHabiroSq hbarQ
-  field_simp
-  ring
+  simp only [deltaHabiroSq, hbarQ, QStep.stepBwd]
+  linear_combination (2 - q⁻¹) * mul_inv_cancel₀ hq
 
 /-- Factorization of `deltaHabiroSq q` as the negative cyclotomic norm `-(1 - q)(1 - q⁻¹)`. -/
 theorem deltaHabiroSq_eq_neg_one_sub_mul_one_sub_inv (q : K) (hq : q ≠ 0) :
     deltaHabiroSq q = -((1 - q) * (1 - q⁻¹)) := by
   unfold deltaHabiroSq
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
 
 /-- Exact relation between `(hHecke q)²` and `deltaHabiroSq q`:
 `(hHecke q)² = deltaHabiroSq q * ((q + q⁻¹) + 2)` (`h² = [2]_q² - 4 = ([2]_q - 2)([2]_q + 2)`). -/
 theorem hHecke_sq_eq_deltaHabiroSq_mul (q : K) (hq : q ≠ 0) :
     (hHecke q) ^ 2 = deltaHabiroSq q * ((q + q⁻¹) + 2) := by
-  unfold hHecke deltaHabiroSq
-  field_simp
-  ring
+  simp only [hHecke, deltaHabiroSq, QStep.stepTwo]
+  linear_combination (-4) * mul_inv_cancel₀ hq
 
 /-- **Kazhdan–Lusztig Bar-Involution Skew-Symmetry of the Hecke Skein Parameter `hHecke`**:
 Under the bar involution `q ↦ q⁻¹`, `hHecke q⁻¹ = -hHecke q`. -/
@@ -279,7 +275,8 @@ theorem habiro_skein_parameter_hierarchy_of_one_lt (q : R) (hq1 : 1 < q) :
   have hqsub : 0 < q - 1 := sub_pos.mpr hq1
   have hhbar_pos : 0 < hbarQ q := by
     unfold hbarQ QStep.stepBwd
-    have : 1 - q⁻¹ = (q - 1) / q := by field_simp
+    have : 1 - q⁻¹ = (q - 1) / q := by
+      rw [div_eq_mul_inv]; linear_combination -mul_inv_cancel₀ hqne
     rw [this]
     exact div_pos hqsub hq0
   have hhbar_sq_pos : 0 < (hbarQ q) ^ 2 := sq_pos_of_pos hhbar_pos

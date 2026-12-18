@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:hook-weight-derivation",
+  proofs: ["prf:hook-weight-derivation-sketch"],
   title:
     "Hook weight $\\beta_4 = -\\tfrac{1}{2} w_{[2,2]}(4)$ from baryon Wedderburn-Artin decomposition",
   lean: { ref: "qou:QOU.EightfoldWay.beta4_hook",

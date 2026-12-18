@@ -1,5 +1,5 @@
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -28,44 +28,52 @@ projector for `β` is the full **Lagrange** spectral projector `Π_{μ≠λ}(β�
 rank-1 building blocks — so reducing the symmetrizer to a scalar combination of
 `{id, β}` (degree ≤ 1) is provably insufficient.
 
-All four facts close by `field_simp` + `linear_combination` against the Hecke
-quadratic (sympy-cross-checked). Self-contained over any `Field` with `q² + 1 ≠ 0`.
+All four facts close by one `linear_combination` against the Hecke quadratic and
+`(q² + 1)·(q² + 1)⁻¹ = 1`. Self-contained over any commutative ring in which
+`q² + 1` is a unit, with `x / (q² + 1)` read as `x * Ring.inverse (q² + 1)`; over a
+field this is the old hypothesis `q² + 1 ≠ 0` and the old quotient (§7c).
 -/
 
 namespace QOU.Hecke.SpectralProjector
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The Hecke quadratic in cleared polynomial form: `q·σ² = (q² − 1)·σ + q`
 (equivalent to `(σ − q)(σ + q⁻¹) = 0` for `q ≠ 0`). -/
 def HeckeQuadratic (q σ : R) : Prop := q * σ ^ 2 = (q ^ 2 - 1) * σ + q
 
 /-- **Symmetric projector is idempotent.** `e₊ = (qσ+1)/(q²+1)`, `e₊² = e₊`. -/
-theorem eplus_idem (q σ : R) (hq : q ^ 2 + 1 ≠ 0) (h : HeckeQuadratic q σ) :
-    ((q * σ + 1) / (q ^ 2 + 1)) ^ 2 = (q * σ + 1) / (q ^ 2 + 1) := by
+theorem eplus_idem (q σ : R) (hq : IsUnit (q ^ 2 + 1)) (h : HeckeQuadratic q σ) :
+    ((q * σ + 1) * Ring.inverse (q ^ 2 + 1)) ^ 2
+      = (q * σ + 1) * Ring.inverse (q ^ 2 + 1) := by
+  have hw := Ring.mul_inverse_cancel _ hq
   rw [HeckeQuadratic] at h
-  field_simp
-  linear_combination q * h
+  linear_combination (q * Ring.inverse (q ^ 2 + 1) ^ 2) * h
+    + ((q * σ + 1) * Ring.inverse (q ^ 2 + 1)) * hw
 
 /-- **Antisymmetric projector is idempotent.** `e₋ = (q²−qσ)/(q²+1)`, `e₋² = e₋`. -/
-theorem eminus_idem (q σ : R) (hq : q ^ 2 + 1 ≠ 0) (h : HeckeQuadratic q σ) :
-    ((q ^ 2 - q * σ) / (q ^ 2 + 1)) ^ 2 = (q ^ 2 - q * σ) / (q ^ 2 + 1) := by
+theorem eminus_idem (q σ : R) (hq : IsUnit (q ^ 2 + 1)) (h : HeckeQuadratic q σ) :
+    ((q ^ 2 - q * σ) * Ring.inverse (q ^ 2 + 1)) ^ 2
+      = (q ^ 2 - q * σ) * Ring.inverse (q ^ 2 + 1) := by
+  have hw := Ring.mul_inverse_cancel _ hq
   rw [HeckeQuadratic] at h
-  field_simp
-  linear_combination q * h
+  linear_combination (q * Ring.inverse (q ^ 2 + 1) ^ 2) * h
+    + ((q ^ 2 - q * σ) * Ring.inverse (q ^ 2 + 1)) * hw
 
 /-- **Orthogonality.** `e₊ · e₋ = 0` — the symmetric and antisymmetric blocks meet
-only at `0`. -/
-theorem eplus_eminus_orthogonal (q σ : R) (hq : q ^ 2 + 1 ≠ 0) (h : HeckeQuadratic q σ) :
-    ((q * σ + 1) / (q ^ 2 + 1)) * ((q ^ 2 - q * σ) / (q ^ 2 + 1)) = 0 := by
+only at `0`. No unit hypothesis is needed: the product is the Hecke quadratic
+times `−q·(q² + 1)⁻²`. -/
+theorem eplus_eminus_orthogonal (q σ : R) (h : HeckeQuadratic q σ) :
+    ((q * σ + 1) * Ring.inverse (q ^ 2 + 1))
+      * ((q ^ 2 - q * σ) * Ring.inverse (q ^ 2 + 1)) = 0 := by
   rw [HeckeQuadratic] at h
-  field_simp
-  linear_combination -q * h
+  linear_combination (-q * Ring.inverse (q ^ 2 + 1) ^ 2) * h
 
 /-- **Completeness.** `e₊ + e₋ = 1` — the two spectral blocks resolve the identity. -/
-theorem eplus_add_eminus (q σ : R) (hq : q ^ 2 + 1 ≠ 0) :
-    (q * σ + 1) / (q ^ 2 + 1) + (q ^ 2 - q * σ) / (q ^ 2 + 1) = 1 := by
-  field_simp
-  ring
+theorem eplus_add_eminus (q σ : R) (hq : IsUnit (q ^ 2 + 1)) :
+    (q * σ + 1) * Ring.inverse (q ^ 2 + 1)
+      + (q ^ 2 - q * σ) * Ring.inverse (q ^ 2 + 1) = 1 := by
+  have hw := Ring.mul_inverse_cancel _ hq
+  linear_combination hw
 
 end QOU.Hecke.SpectralProjector
