@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:50:25.077551+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T01:00:02.163086+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "the_3x3_Markov_solve_is_unique",
@@ -97,26 +97,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2777,
+  "durationMs": 2110,
   "computation": "qbeta-cds1-terminus-status",
   "scriptFile": "qbeta_cds1_terminus_status_probe.py",
-  "scriptHash": "65d07a912b56",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "7b9a778ce153",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

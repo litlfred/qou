@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gerasimov1966",
+  "type": "article-journal",
+  "title": "A sum rule for magnetic moments and the damping of the nucleon magnetic moment in nuclei",
+  "author": [
+    {
+      "family": "Gerasimov",
+      "given": "S. B."
+    }
+  ],
+  "container-title": "Soviet Journal of Nuclear Physics",
+  "volume": "2",
+  "page": "430-433",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  }
+}

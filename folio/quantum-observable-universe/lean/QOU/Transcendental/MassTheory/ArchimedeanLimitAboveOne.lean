@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints
+import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints.ArchimedeanLimitShiftedOnePiSqDivSix
 
 /-!
 # No uniform Faddeev limit above `x = 1` (bean `qou-adgd`, issue #7942)

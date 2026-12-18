@@ -37,6 +37,7 @@
 
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Tactic.Ring
+import BraidKnotOctonion.YLambdaRecipeNormaliser
 
 namespace QOU.BraidsAndKnots
 
@@ -85,7 +86,12 @@ opaque wenzlNormalizationOfShape {R : Type*} [CommRing R] (n : ℕ) (Q X : R) : 
     `((1 − X)/(1 − Q))^n`, with `1 − Q` carried as the unit `u`. -/
 def telescopeRHS (n : ℕ) (X : R) (u : Rˣ) : R := ((1 - X) * (↑u⁻¹ : R)) ^ n
 
-/-- **Wenzl telescope data (named hypothesis class).**
+/-- **Superseded 2026-12-15 — this class has no instance.** `wenzlNormalizationOfShape` is the
+    constant `0`, so the field below claims `0 = ((1 − X)/(1 − Q))^n`, which fails at `n = 0`
+    over any nontrivial ring. Nothing proved from it says anything. The block now points at
+    `macdonald_hook_telescope_lattice`, which proves the telescope on the Wenzl lattice.
+
+    **Wenzl telescope data (named hypothesis class).**
 
     Two former `axiom`s, now the fields of one class so the assumption
     is visible in every consumer's signature (`[WenzlTelescopeData R]`)
@@ -122,7 +128,9 @@ open WenzlTelescopeData
 
 variable [WenzlTelescopeData R]
 
-/-- **Macdonald hook-content telescope**:
+/-- **Superseded 2026-12-15** (vacuous: its class has no instance; see above).
+
+    **Macdonald hook-content telescope**:
 
       Z_n  =  ((1 - X) / (1 - Q))^n.
 
@@ -202,5 +210,26 @@ theorem y_lambda_closed_form_via_telescope
     with maximum absolute deviation `≈ 2.5 · 10⁻⁵¹`. -/
 theorem macdonald_hook_telescope_witness_scope :
     1 + 1 + 2 + 3 + 5 + 7 + 11 = 30 := by decide
+
+/-! ## The telescope on the Wenzl lattice (proved)
+
+At `X = Q^r` with `r` a positive integer level, the telescope is a theorem of this repository:
+`∑_{|ν| = n} f^ν · s_{ν,r}(Q) = [r]_Q^n`, where `[r]_Q = (1 − Q^r)/(1 − Q) = (1 − X)/(1 − Q)`.
+It is `QOU.SchurWeyl.sum_dim_schurPrincipal`, proved from the Wenzl-weight normalisation
+`∑ f^ν W_ν = 1`. The block's two-variable form (generic `X`) is not formalised: it would follow
+by polynomial interpolation in `X` from infinitely many lattice points, and stays cited to
+Wenzl and Macdonald. -/
+
+/-- **Macdonald hook-content telescope on the Wenzl lattice.** For `Q ≠ 0, 1` not a root of
+    unity and an integer level `r` with `[r]_Q ≠ 0`,
+    `∑_{|ν| = n} f^ν · s_{ν,r}(Q) = [r]_Q ^ n`. -/
+theorem macdonald_hook_telescope_lattice {F : Type*} [Field F] (Q : F) (hQ0 : Q ≠ 0)
+    (hgen : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) {r : ℕ} (hbr : QOU.SchurWeyl.levelBracket r Q ≠ 0)
+    (hQ1 : Q ≠ 1) (n : ℕ) :
+    (∑ ν : {ν : YoungDiagram // ν.cells.card = n},
+        (QOU.Mathlib.numStandardYoungTableaux ν.1 : F)
+          * QOU.QBeta.WenzlWeight.schurPrincipal r Q ν.1)
+      = QOU.SchurWeyl.levelBracket r Q ^ n :=
+  QOU.SchurWeyl.sum_dim_schurPrincipal Q hQ0 hgen hbr hQ1 n
 
 end QOU.BraidsAndKnots

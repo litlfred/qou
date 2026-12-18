@@ -1,4 +1,4 @@
-**Proposition.** *Let $R$ be a commutative ring, $q \in R^\times$, and let $V = R^2$ be the fibre on a quark strand, with weight basis $v_+, v_-$ and $K = \mathrm{diag}(q, q^{-1})$, $E v_- = v_+$, $F v_+ = v_-$, $E v_+ = F v_- = 0$.*
+*Let $R$ be a commutative ring, $q \in R^\times$, and let $V = R^2$ be the fibre on a quark strand, with weight basis $v_+, v_-$ and $K = \mathrm{diag}(q, q^{-1})$, $E v_- = v_+$, $F v_+ = v_-$, $E v_+ = F v_- = 0$.*
 
 1. *A submodule of $V$ that is stable under $E$ and contains $v_-$ contains $v_+$, and symmetrically for $F$. If $1 \neq 0$, the down line $R v_-$ alone is not stable under $E$.*
 2. *The weights $q$ and $q^{-1}$ are exchanged by inversion.*

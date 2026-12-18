@@ -3,9 +3,9 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:buchberger-criterion",
   title: "Theorem 3.1.3 (Buchberger)",
-  lean: { ref: "leitner2005:Leitner2005.DistPresentation.compositionDiamond_of_unit_lc", validation: "leanok" },
+  lean: { ref: "leitner2005:GroebnerShirshov.buchberger_criterion_unital", validation: "leanok" },
   authorNotes: [
-    { kind: "note", date: "2026-12-04", body: "Lean (related statement): `Leitner2005.DistPresentation.compositionDiamond_of_unit_lc` (sorry-free) proves, for the free algebra $k\\langle G\\rangle$ over a commutative ring and a rewriting system with unit leading coefficients, that all compositions (S-polynomials) reduce to zero if and only if the normal-form monomials are a $k$-basis of the quotient (Composition-Diamond lemma, Bokut-Chen-Li 2011 Thm. 4.4). This is Buchberger's criterion with 'Gröbner basis' read as 'normal forms are a basis of $A/I$'; the equivalence with the representation condition of the Gröbner-basis definition, and a general $A$ with an admissible system, are not formalised." },
+    { kind: "note", date: "2026-12-16", body: "Lean (`qou-2scr`): `GroebnerShirshov.buchberger_criterion_unital` and `GroebnerShirshov.buchberger_criterion_of_lt_compat` (`Leitner2005/RingTheory/GroebnerShirshov/BuchbergerCriterion.lean`, aliased as `Leitner2005.Thesis.thm_3_1_3_buchberger`) prove Theorem 3.1.3 over any commutative ring $k$ for any $k$-algebra $A$ free on an admissible monomial basis $(b, <)$ and any unital set $\\mathcal{G}$ (`IsUnital b G`): $\\mathcal{G}$ is a Gröbner–Shirshov basis of $(\\mathcal{G})$ (`IsGroebnerBasis b G`, Def. 5.1) if and only if every constructible S-polynomial (`SPolyConstructible`) has zero remainder under the division algorithm (`HasZeroDivisionRemainder b G`). Sorry-free; `#print axioms` shows no `sorryAx`." },
   ],
   tags: ["groebner-shirshov", "buchberger", "s-polynomial"],
   uses: ["def:admissible-system", "thm:division"],

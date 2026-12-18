@@ -16,11 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal",
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-jet-relations",
+    "papers/quantum-observable-universe/blocks/rem-vertex-algebra-jet-relations-catalogue",
+    "papers/quantum-observable-universe/blocks/conj-vertex-algebra-jet-presentation",
     "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
     "papers/quantum-observable-universe/blocks/prop-x5-bring-weight-identification",
     "papers/quantum-observable-universe/blocks/thm-hyperelliptic-z5-classification"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-vertex-algebra-jet-relations",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-vertex-algebra-jet-relations-catalogue",
   "cites": [
     "references/kassel1995",
     "references/jones1987"

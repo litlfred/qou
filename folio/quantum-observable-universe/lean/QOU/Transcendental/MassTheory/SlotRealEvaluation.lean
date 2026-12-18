@@ -40,24 +40,6 @@ open Finset Filter QOU.Core.QPochhammerHornSplit QOU.Core.CutLimit
 /-- `E(x) = Σ_n e_n xⁿ`. -/
 noncomputable def slotE (p x : ℝ) : ℝ := ∑' n, slotCoeff p n * x ^ n
 
-/-- For every `y ≥ 0` there is a level `N` with `y · r_{N+1} < 1`. -/
-theorem exists_ratio_lt_one {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (y : ℝ) (hy : 0 ≤ y) :
-    ∃ N : ℕ, y * slotRatio p (N + 1) < 1 := by
-  have hpp : 0 < 1 - p ^ 2 := by nlinarith
-  obtain ⟨n0, hn0⟩ := exists_pow_lt_of_lt_one (div_pos hpp (by linarith : (0 : ℝ) < y + 1)) hp1
-  refine ⟨n0, ?_⟩
-  have h1 := slotRatio_le hp0 hp1 (n0 + 1)
-  have h2 : p ^ (2 * (n0 + 1) + 1) ≤ p ^ n0 :=
-    pow_le_pow_of_le_one hp0 hp1.le (by omega)
-  have h3 : slotRatio p (n0 + 1) < 1 / (y + 1) := by
-    calc slotRatio p (n0 + 1) ≤ p ^ (2 * (n0 + 1) + 1) / (1 - p ^ 2) := h1
-      _ ≤ p ^ n0 / (1 - p ^ 2) := div_le_div_of_nonneg_right h2 hpp.le
-      _ < (1 - p ^ 2) / (y + 1) / (1 - p ^ 2) := div_lt_div_of_pos_right hn0 hpp
-      _ = 1 / (y + 1) := by field_simp
-  have hr0 := slotRatio_nonneg hp0 hp1 (n0 + 1)
-  calc y * slotRatio p (n0 + 1) ≤ y * (1 / (y + 1)) := mul_le_mul_of_nonneg_left h3.le hy
-    _ < 1 := by rw [mul_one_div, div_lt_one (by linarith)]; linarith
-
 /-- **Convergence.** For `0 ≤ p < 1` the slot series `Σ e_n xⁿ` converges absolutely for every
 real `x`. -/
 theorem summable_slot {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (x : ℝ) :

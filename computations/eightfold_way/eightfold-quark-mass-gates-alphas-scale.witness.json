@@ -1,0 +1,169 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:59:15.425209+00:00",
+  "commitSha": "dc734ec0425f0d133f9e12ec4054b44aa5137745",
+  "assertions": [
+    {
+      "name": "ha6c_rank1_shift_cal3_circularity_octet_bijection_and_m6_identities",
+      "computed": "7.49068216750751732344935906217388251186403734207069330613945e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "QuarkMassExtractionGatesAndStrongCouplingScaleReframing.four_simultaneous_intra_nucleon_eem_exclusions"
+    },
+    {
+      "name": "ha6c_pn_equal_charge_gaps_and_m6_opposite_sign_orientations",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QuarkMassExtractionGatesAndStrongCouplingScaleReframing.m6_np_sign_bit_and_pivotal_ratio"
+    },
+    {
+      "name": "qneo_ordered_content_36_injective_and_additive_hyperfine_obstruction",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QuarkMassExtractionGatesAndStrongCouplingScaleReframing.ordered_content_injective_and_hyperfine_gate"
+    },
+    {
+      "name": "iaz_rg_confinement_invariance_and_wedderburn_level2_level3_unity",
+      "computed": "4.49440930050451039406961543730432950711842240524241598368367e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "QuarkMassExtractionGatesAndStrongCouplingScaleReframing.three_strand_wedderburn_unity_and_free_exponent_antifit"
+    },
+    {
+      "name": "iaz_asymptotic_freedom_nf0_to_6_and_strict_running_separation",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QuarkMassExtractionGatesAndStrongCouplingScaleReframing.static_trace_ratio_cannot_equal_running_alpha_s"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 7,
+  "computation": "eightfold-quark-mass-gates-alphas-scale",
+  "scriptFile": "eightfold_quark_mass_gates_alphas_scale_probe.py",
+  "scriptHash": "062d16a85ae1",
+  "scriptCommitSha": "dc734ec0425f0d133f9e12ec4054b44aa5137745",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_quark_mass_gates_alphas_scale_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_quark_mass_gates_alphas_scale_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Wave-13A Eightfold Way Stage-T2 reductions (QuarkMassExtractionGatesAndStrongCouplingScaleReframing.lean) evaluated at our local ambient patch benchmark q_0 (while q(x) > 1 varies locally across patches): (1) qou-ha6c rank-1 shift underdetermination & CAL-3 circularity of (m_u, m_d), four simultaneous exclusions on E_EM (odd-mu_123, Borromean lk_ij = 0, 3 det = -1 quadratic-charge octet bijection, bar-odd sinh projection), M6 1-bit pivotal ratio q_0^{mp 2} (comparison-only non-adoption), and zero-instance IntraNucleonSelfChannel4BPremise (selected = 'none'); (2) qou-qneo 36-pair ordered-meson-content injectivity separating strange vs charm and c-cbar vs s-sbar, spin-blind additive constituent failure on J/psi - eta_c hyperfine splitting, and zero-instance ContentToHyperbolicBraid4CPremise / HeavyQuarkLeptonPairingConventionPremise (selected = 'none'); (3) qou-5iaz algebraic inconsistency of equating a scale-free single-point trace ratio to running alpha_s(mu) across mu_1 != mu_2 with 3 b_0 = 33 - 2 n_f > 0, RG invariance of Lambda_QCD, cleared 3-strand Wedderburn partitions of unity at levels 2 and 3, and zero-instance Su3ConfinementScaleExtractionPremise (selected = 'none').",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-quark-mass-gates-alphas-scale.md",
+  "data": {
+    "ha6c_light_quark_4B_gate_and_m6_orientation": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "codata_np_mass_diff_MeV_reference": "1.29333251",
+      "coulomb_strong_ratio_tanh_ln_q0": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+      "quadratic_charge_octet_bijection": {
+        "cleared_S9_p_minus_n": 3,
+        "cleared_I9_p_minus_n": 3,
+        "cleared_S9_Xi0_minus_SigmaMinus": 3,
+        "cleared_I9_Xi0_minus_SigmaMinus": -6,
+        "three_times_octet_det": -1
+      },
+      "m6_pivotal_strand_mass_comparison_only_not_adopted": {
+        "corpus_o_true_wd_minus_wu": "-0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "swapped_o_false_wd_minus_wu": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "pivotal_ratio_q0_pow_plus_2": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+        "pivotal_ratio_q0_pow_minus_2": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540300"
+      },
+      "IntraNucleonSelfChannel4BPremise": "zero instances (selected = 'none')"
+    },
+    "qneo_strange_charm_4C_ordered_content_and_hyperfine_gate": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "distinct_flavour_grades_6": 6,
+      "distinct_ordered_meson_contents_6x6": 36,
+      "ccbar_ordered_content": [
+        [
+          -2,
+          -1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "ssbar_ordered_content": [
+        [
+          -2,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "unordered_sum_ccbar_and_ssbar": [
+        0,
+        0
+      ],
+      "additive_constituent_hyperfine_split": "0.0",
+      "h3_jucys_murphy_cleared_hyperfine_factor_at_q0": "0.1757773555873931245111696658252092231716931632362343678140700278987202299352689687269",
+      "ContentToHyperbolicBraid4CPremise": "zero instances (selected = 'none')",
+      "HeavyQuarkLeptonPairingConventionPremise": "zero instances (selected = 'none')"
+    },
+    "iaz_strong_coupling_scale_reframing_and_wedderburn_tower": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "codata_inv_alpha_em_reference": "137.035999177",
+      "abelian_plancherel_q0_qint9_qint10": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+      "su3_cleared_3b0_by_nf": {
+        "nf_0": 33,
+        "nf_1": 31,
+        "nf_2": 29,
+        "nf_3": 27,
+        "nf_4": 25,
+        "nf_5": 23,
+        "nf_6": 21
+      },
+      "wedderburn_h3_weights_at_q0": {
+        "level2_y3": "0.5054042265039308031875587032404722756603511977498093626520563142046495939809624130633",
+        "level2_y21": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+        "level2_y111": "0.0",
+        "level3_y3": "0.3783706913423303939672685062148334540981902215090201726391426904121452356958800608303",
+        "level3_y21": "0.2930824872868464227355676970233251821607721455575505831536239473926115196581912447201",
+        "level3_y111": "0.03546433408397676056159609973851618158026548737587866105360941480263172498773744972947"
+      },
+      "excluded_antifit_single_bracket_diagnostics": {
+        "qi0_over_qint7_unwired_diagnostic": "0.1181479177679655935696039774330769235836988765898182131695868247760574882782913992887",
+        "free_exponent_q0_pow_p_qint9_ladder": {
+          "p_minus_1": "9.336682481256571302456405268399497240939933758881923741037318677976119645462186996970",
+          "p_zero": "10.36351758814481461547600523561812333604877363511273756949721832282550002549818579397",
+          "p_plus_1": "11.50328256480798955240964906382167515847583805309184314969659894312434454634506473820"
+        }
+      },
+      "Su3ConfinementScaleExtractionPremise": "zero instances (selected = 'none')"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

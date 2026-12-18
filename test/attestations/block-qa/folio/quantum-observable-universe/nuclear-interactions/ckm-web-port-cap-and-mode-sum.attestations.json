@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9f58b947fc54",
+          "ts": "e13b439a024d",
+          "lean": "74fd6ef7e581"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:59.173Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "All three items formalised sorry-free in lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean at matching generality: handshake identity :158 and both 3A port-cap bounds :278 (ordered comm ring, more general than the stated strict ordered field), q-identities/elliptic square :362-:437, S3/S4 invariance :501-:536, finite mode-sum identity :577, PowerSeries Q identities :645, M1 closed form :725; q0 evaluation is correctly outside the proposition."
+      },
+      {
+        "field_hash": {
+          "md": "784b8f9de3c5",
+          "ts": "3e46cf3f9885",
+          "lean": "74fd6ef7e581"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:00.373Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) changed only the 'Evaluation at the input q_0' paragraph (ckm-web-port-cap-and-mode-sum.md:27): dropped ', with no Lean' (moved to a .ts author note). The paragraph still says the q_0 values are an evaluation of the closed form in item 3 and not part of the proposition, so the scope is stated in mathematical words; items 1-3 are unchanged and still match ckm_discharges_three_strand_port_cap (lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean:278) and the narrative proof (ckm-web-port-cap-and-mode-sum-proof.md:11, which also keeps the evaluation outside the proof). Lean file unchanged vs main."
+      }
+    ]
+  }
+}

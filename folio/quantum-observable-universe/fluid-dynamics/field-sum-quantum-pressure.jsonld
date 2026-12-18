@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
     "papers/quantum-observable-universe/blocks/prop-kron-reduction",
     "papers/quantum-observable-universe/blocks/prop-kron-groebner-elimination",
-    "papers/quantum-observable-universe/blocks/def-quantum-pressure"
+    "papers/quantum-observable-universe/blocks/def-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-aether-shunt-forced"
   ],
   "cites": [
     "references/doyle-snell1984",

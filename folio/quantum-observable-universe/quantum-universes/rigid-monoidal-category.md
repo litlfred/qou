@@ -9,7 +9,7 @@ A **:refterm[monoidal category]{#monoidal-category}** $(\mathbf{C}, \otimes, \ma
   & X \otimes (Y \otimes Z)
 \end{tikzcd}
 \\[-0.5em]
-\text{\small (associativity)}
+\text{(associativity)}
 \end{gathered}
 \qquad
 \begin{gathered}
@@ -21,7 +21,7 @@ A **:refterm[monoidal category]{#monoidal-category}** $(\mathbf{C}, \otimes, \ma
     \ar[l, "\rho_X"', "\sim"]
 \end{tikzcd}
 \\[-0.5em]
-\text{\small (unitality)}
+\text{(unitality)}
 \end{gathered}
 \end{equation}
 ```

@@ -115,8 +115,10 @@ def main() -> int:
     in_narrow = bool(1 < q <= mp.mpf(10) / 9) and bool(x <= mp.mpf(1) / 18)
     print(f"  pin in 1 < q <= 23/20, h^2 <= 1/10: {in_wide};  in 1 < q <= 10/9, h^2 <= 1/18: {in_narrow}")
 
-    r5 = mp.findroot(lambda t: 1 + 2 * chi_closed(5, t), mp.mpf("0.09"))
-    r8 = mp.findroot(lambda t: 1 + 2 * chi_closed(8, t), mp.mpf("0.058"))
+    from exact_algebraic import real_root_in
+    r5 = real_root_in([-2, -10, -10, 10, 10, -1], 0, "1/5").approx()
+    r8 = real_root_in([2, 16, 40, 16, -60, -48, 24, 16, -1], 0, "1/10").approx()
+    assert abs(1 + 2 * chi_closed(5, r5)) < TOL and abs(1 + 2 * chi_closed(8, r8)) < TOL
     print(f"  informational: 1 + 2 chi_5 = 0 at x = {mp.nstr(r5, 10)};  1 + 2 chi_8 = 0 at x = {mp.nstr(r8, 10)}"
           f"  (1/18 = {mp.nstr(mp.mpf(1) / 18, 6)}, 1/12 = {mp.nstr(mp.mpf(1) / 12, 6)})")
 

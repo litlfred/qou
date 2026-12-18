@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.34",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[L18] F. Lizzi, Noncommutattive geometry and particle physics, Proc.of Sci. Corfu Summer Institute 2017; arXiv:1805.00411 [hep-th].",
+  "issued": {
+    "date-parts": [
+      [
+        1805
+      ]
+    ]
+  }
+}

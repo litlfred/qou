@@ -33,15 +33,14 @@ form and the second-order q-difference equation `(☆)` follow unconditionally f
 theorems. The class axiomatises the *recurrence* (a hypothesis on `a_D`); the closed form is
 **derived**, not carried — §3b-cond non-degenerate.
 
-Ground ring: a generic field (the q-Bessel layer is **fibre-level / q-formal**, AGENTS.md
+Ground ring: a generic `[CommRing K]` (the q-Bessel layer is **fibre-level / q-formal**, AGENTS.md
 "Im(q) at fibre vs observable" — no archimedean evaluation here), matching the imported file. -/
 
 namespace QOU.Mass.BindingQBesselKernel
 
 open _root_.QBesselContiguityRecurrence
-open _root_.QBesselContiguityRecurrence
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The binding prolongation follows the q-Bessel contiguity — `conj` (bean `z2bn`).**
 The binding generating-function coefficients `aD n = a_D^(n)` satisfy the Hahn–Exton q-Bessel
@@ -59,9 +58,9 @@ super-exponential sequence, derived from the q-Bessel contiguity via `qbessel_co
 The product of `q^k`-dependent ratios is what produces the factorial `(1/2)_n` growth (PR #2795). -/
 theorem binding_qbessel_closed_form (aD : ℕ → K) (q a : K)
     [B : BindingFollowsQBessel aD q a]
-    (hD : ∀ k, (1 - q ^ (k + 1)) * (1 - a * q ^ k) ≠ 0) (n : ℕ) :
+    (hD : ∀ k, IsUnit ((1 - q ^ (k + 1)) * (1 - a * q ^ k))) (n : ℕ) :
     aD n = aD 0 * ∏ j ∈ Finset.range n, qbesselRatio q a j :=
-  qbessel_coeff_closed_form q a aD (fun k => (hD k).isUnit) B.contiguity n
+  qbessel_coeff_closed_form q a aD hD B.contiguity n
 
 /-- **Layer 2 — second-order q-difference equation `(☆)` (conditional).** The same binding
 coefficients satisfy the function-level q-Bessel q-difference equation's coefficient form,

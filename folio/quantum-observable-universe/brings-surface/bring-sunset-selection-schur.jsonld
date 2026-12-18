@@ -12,7 +12,7 @@
   ],
   "label": "rem:bring-sunset-selection-schur",
   "kind": "remark",
-  "title": "Why the sunset selection rule holds",
+  "title": "Proof of the sunset selection rule",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-spectral-sunset-selection",
     "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity"

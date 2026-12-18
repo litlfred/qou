@@ -93,13 +93,13 @@ def main() -> int:
     wb.add_data("gluing_polynomial", str(g))
     wb.add_data("discriminant_factors", [(str(f), int(k)) for f, k in factors])
 
-    # ---- numeric roots of each factor (in m), 40 dps ----
+    # ---- exact roots of each factor over Q[m] via CRootOf cuts ----
+    from exact_algebraic import all_roots_mp
     disc_pts = []
     for fac, _ in factors:
         poly = sp.Poly(fac, m)
-        coeffs = [mp.mpf(str(c)) if sp.im(c) == 0 else mp.mpc(str(sp.re(c)), str(sp.im(c)))
-                  for c in poly.all_coeffs()]
-        for r in mp.polyroots(coeffs, maxsteps=200, extraprec=120):
+        coeffs = [sp.Rational(c) for c in poly.all_coeffs()]
+        for r in all_roots_mp(coeffs):
             disc_pts.append(mp.mpc(r))
     # dedupe
     uniq = []

@@ -1,29 +1,31 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:48:48.855378+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T03:39:18.391320+00:00",
+  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "assertions": [
     {
       "name": "q_N_7_matches_q_codata_within_1_ppb",
-      "computed": "0.782333559310000000000000000000000000000000000000000142468838",
-      "expected": "0.782333559310000000000000000000000000000000000000000142468838",
+      "computed": "0.782333559310000000000000000000000000000000000000000000000000",
+      "expected": "0.78233355931",
       "passed": true,
-      "tolerance": "0.00000000100000000000000000000000000000000000000000000000000000000000",
+      "tolerance": "1e-9",
       "source": "cal-anchored c_3..c_7 by construction give Q_codata"
     },
     {
       "name": "q_a_finite_at_q_0_no_pole",
-      "computed": true,
-      "expected": true,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
+      "tolerance": "0",
       "source": "Q_A = m_e · |q²−2q−1| · (q+1) / (2q³) — polynomial in q, finite at q₀ ≈ 1.11"
     },
     {
       "name": "cos_alpha_bhbar_finite_bounded_at_q_0",
-      "computed": true,
-      "expected": true,
+      "computed": "1",
+      "expected": "1",
       "passed": true,
+      "tolerance": "0",
       "source": "cosine is bounded by 1 in absolute value"
     }
   ],
@@ -31,21 +33,24 @@
   "durationMs": 4,
   "computation": "qbeta-sa-qa-chain-gamma",
   "scriptFile": "qbeta_sa_qa_chain_gamma.py",
-  "scriptHash": "d2dcc740c61f",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "2feed3e2576f",
+  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -54,32 +59,32 @@
     "reproduce": "python3 -u computations/qbeta/qbeta_sa_qa_chain_gamma.py"
   },
   "data": {
-    "u_substrate": "0.00851723455015614218925557360331",
-    "one_over_u_substrate": "117.409001021542550045447142069",
-    "q_a_at_q0_MeV": "0.783645827374621213074939751341",
-    "cos_factor_at_q0": "0.998999136574409781000164313151",
+    "u_substrate": "0.00851723455015614218925557360330920296919422161162716337301758",
+    "one_over_u_substrate": "117.409001021542550045447142068812970742325096523295626920953",
+    "q_a_at_q0_MeV": "0.783645827374621213074939751341396890525736441030294010156470",
+    "cos_factor_at_q0": "0.998999136574409781000164313151441030053430520925877497910864",
     "q_codata_MeV": "0.78233355931",
     "partial_products_pi_k_at_u_sub": {
-      "2": "0.999927456715617626498201895199",
-      "3": "0.99932562066973194965701979967"
+      "2": "0.999927456715617626498201895199068388200910824829000565864302",
+      "3": "0.999325620669731949657019799669803340323516286363611113005247"
     },
     "c_k_extracted": {
-      "2": "-1.0",
-      "3": "-974.1231856054314717471800337"
+      "2": "-1.00000000000000000000000000000000000000000000000000000000000",
+      "3": "-974.123185605431471747180033699578044796519124658566319837816"
     },
     "q_n_partial_MeV": {
-      "2": "0.782804713582601608047366699594",
-      "3": "0.78233355931"
+      "2": "0.782804713582601608047366699594231456515048200356438384329965",
+      "3": "0.782333559310000000000000000000000000000000000000000000000000"
     },
     "c_k_plus_1_over_c_k_ratios": [
       {
         "k": 2,
-        "c_k": "-1.0",
-        "c_{k+1}/c_k": 974.1231856054314,
-        "c_{k+1}/c_k / (1/u)": 8.296835652546745
+        "c_k": "-1.00000000000000000000000000000000000000000000000000000000000",
+        "c_{k+1}/c_k": "974.123185605431471747180033699578044796519124658566319837816",
+        "c_{k+1}/c_k / (1/u)": "8.29683565254674532562747618099652642755545904749277012639109"
       }
     ],
-    "final_q_n_err_ppb": 0.0,
+    "final_q_n_err_ppb": "0.0",
     "pole_not_in_q_a_cos": true,
     "interpretation": "Family γ canonical decomposition verified: Q_A and cos at q₀ are FINITE (no pole here), so the structural singularity at u = u_substrate from PR #1727 lives in the Π_k(∞) tower as k → ∞. The asymptotic c_{k+1}/c_k → 1/u_substrate (PR #1713) confirms simple-pole behavior at the edge of convergence. The residue A categorical-ID is the open work; Family α (Habiro-Wenzl projector traces) and Family β (Habiro-Kashaev quantum-dilog tower) are the natural next routes."
   }

@@ -36,17 +36,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from mpmath import mpf, mp, fabs, acos
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+# Precision must be raised BEFORE the module-scope constants below: at
+# import time mp.dps is still mpmath's default 15 (~binary64), and a
+# literal rounded there cannot be recovered by raising dps afterwards.
+set_compute_dps(85)
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
-
-# Precision must be raised BEFORE the module-scope constants below: at
-# import time mp.dps is still mpmath's default 15 (~binary64), and a
-# literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 50
 
 
 M_E_MEV = mpf("0.51099895069")
@@ -68,6 +68,7 @@ MU_0 = M_E_MEV / (mpf(3) * H / mpf(2))
 
 AME_MeV = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
            "3He": AME_B_HE3_MEV_VALIDATION}
+AME_SIG = {"D": 8, "T": 8, "3He": 9}
 N_STRANDS = {"D": 6, "T": 9, "3He": 9}
 
 
@@ -175,7 +176,7 @@ def reeb_phase_sum(chi_free, chi_atom, y_lambda):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     repo_root = Path(__file__).resolve().parent.parent
 
     print(f"DERIVED SCALES:")
@@ -196,11 +197,12 @@ def main() -> int:
         J = Jq2(j)
         Erot = E_rot(n)
         Btgt = AME_MeV[atom]
-        err = float((Erot - Btgt) / Btgt * 100)
+        err_mp = (Erot - Btgt) / Btgt * 100
+        err = float(err_mp)
         canonical_results[atom] = {
-            "n": n, "j": float(j), "Jq2": str(J),
-            "E_rot_MeV": str(Erot), "B_target_MeV": str(Btgt),
-            "rel_err_pct": err,
+            "n": n, "j": fmt_datum(j, 2), "Jq2": fmt(J),
+            "E_rot_MeV": fmt(Erot), "B_target_MeV": fmt_datum(Btgt, AME_SIG[atom]),
+            "rel_err_pct": fmt(err_mp),
         }
         print(f"  {atom:5s}{n:>4d}{float(j):>5.1f}{float(J):>10.4f}"
               f"{float(Erot):>10.4f}{float(Btgt):>10.4f}{err:>+7.1f}%")
@@ -216,9 +218,9 @@ def main() -> int:
         reeb_results[atom] = {
             "rot_count": r["rot_count"],
             "growth_count": r["growth_count"],
-            "Σ_rot_y_|Δθ|": str(r["rot_sum_abs"]),
-            "Σ_rot_y_Δθ_signed": str(r["rot_sum_signed"]),
-            "Σ_growth_y_(|χ_atom|-|χ_free|)": str(r["growth_y_chi_diff"]),
+            "Σ_rot_y_|Δθ|": fmt(r["rot_sum_abs"]),
+            "Σ_rot_y_Δθ_signed": fmt(r["rot_sum_signed"]),
+            "Σ_growth_y_(|χ_atom|-|χ_free|)": fmt(r["growth_y_chi_diff"]),
         }
         print(f"  {atom}: rot={r['rot_count']}, growth={r['growth_count']}")
         print(f"    Σ_rot y |Δθ|     = {float(r['rot_sum_abs']):.6f}")
@@ -271,22 +273,22 @@ def main() -> int:
             "decomposition (³H - ³He) per docs/canonical-derivation-cheat-sheet.md"
         ),
         "scriptFile": "option_e_v6_combined_canonical.py",
-        "precisionMetadata": {"compute_dps": 50, "output_dps": 30},
+        "precisionMetadata": {"compute_dps": 85, "output_dps": 60},
         "derived_scales": {
-            "mu_0_MeV": str(MU_0),
-            "hbar_q": str(HBAR_Q),
-            "q_0": str(Q_0),
-            "h": str(H),
+            "mu_0_MeV": fmt(MU_0),
+            "hbar_q": fmt(HBAR_Q),
+            "q_0": fmt_datum(Q_0, 11),
+            "h": fmt(H),
         },
         "canonical_rotational_results": canonical_results,
         "reeb_phase_results": reeb_results,
         "mirror_pair_difference": {
-            "target_MeV": str(diff_target),
+            "target_MeV": fmt_datum(diff_target, 8),
             "candidates": {
                 name: {
-                    "value_MeV": str(value),
-                    "rel_err_pct": float((value - diff_target) / diff_target * 100),
-                    "closes_2pct": abs(float((value - diff_target) / diff_target * 100)) <= 2.0,
+                    "value_MeV": fmt(value),
+                    "rel_err_pct": fmt((value - diff_target) / diff_target * 100),
+                    "closes_2pct": bool(fabs((value - diff_target) / diff_target * 100) <= 2),
                 }
                 for name, value in candidates.items()
             },
