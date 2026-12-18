@@ -1401,7 +1401,7 @@ msgstr "<a0>Внутренний пуассонов объект</a0> делае
 
 #: folio/quantum-observable-universe/quantum-universes/vacuum-monoid-proof.md:5
 msgid "The action. Placing $s$ beside the source strand of $f$ and then applying $f$ defines $s \\cdot f$. Placing nothing ($s = \\mathrm{id}_{\\mathbf{1}}$) changes nothing, and placing $t$ and then $s$ beside the same strand is placing their composite, because tensoring with $\\mathrm{id}_X$ is functorial: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$."
-msgstr "Действие. Помещение $s$ рядом с исходной нитью $f$ с последующим применением $f$ определяет $s \\cdot f$. Если ничего не помещать ($s = \\mathrm{id}_{\\mathbf{1}}$), ничего не меняется, а помещение $t$ и затем $s$ рядом с одной и той же нитью есть помещение их композиции, поскольку тензорное умножение на $\\mathrm{id}_X$ функториально: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$."
+msgstr "Действие. Помещение $s$ рядом с нитью-источником $f$ с последующим применением $f$ определяет $s \\cdot f$. Если ничего не помещать ($s = \\mathrm{id}_{\\mathbf{1}}$), ничего не меняется, а помещение $t$ и затем $s$ рядом с одной и той же нитью есть помещение их композиции, поскольку тензорное умножение на $\\mathrm{id}_X$ функториально: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md:6
 msgid "The antipode $S \\colon A \\to A$ is an anti-automorphism of the whole structure:"

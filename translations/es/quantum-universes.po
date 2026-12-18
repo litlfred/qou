@@ -981,7 +981,7 @@ msgstr "Estabilización de Markov. La clausura $\\hat\\beta$ une cada hebra supe
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:11
 msgid "Maximal sieve. All of $\\downarrow w$ contains $w$, and the one-element family $\\{w\\}$ has join $w$."
-msgstr "Criba maximal. Todo $\\downarrow w$ contiene a $w$, y la familia de un elemento $\\{w\\}$ tiene supremo $w$."
+msgstr "Criba maximal. Todo el conjunto $\\downarrow w$ contiene a $w$, y la familia de un elemento $\\{w\\}$ tiene supremo $w$."
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-su2-table1-data.md:1
 msgid "Meaning"
@@ -2557,7 +2557,7 @@ msgstr "Usando la restricción $\\alpha  d\\bar{\\alpha} + \\bar{\\alpha}  d\\al
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.md:19
 msgid "What is deliberately absent. Global finite semisimplicity, rigidity, and Hilbert-space unitarity are all omitted from a <a0>quantum universe</a0> and its $R$-models. Rigidity and chirality enter in <a1>Quantum Observable Universes</a1> on models of a :refterm[quantum observable universe]{#quantum-observable-universe}; with named choice :refterm[N46]{#named-choice-n46} the fibre has rank two, and positive-definite unitarity then follows algebraically."
-msgstr "Lo que está deliberadamente ausente. La semisimplicidad finita global, la rigidez y la unitariedad en espacio de Hilbert se omiten todas en un <a0>universo cuántico</a0> y sus $R$-modelos. La rigidez y la quiralidad intervienen en <a1>Universos observables cuánticos</a1> sobre los modelos de un :refterm[universo observable cuántico]{#quantum-observable-universe}; con la elección nombrada :refterm[N46]{#named-choice-n46}, la fibra tiene rango dos, y la unitariedad definida positiva se sigue entonces algebraicamente."
+msgstr "Lo que está deliberadamente ausente. La semisimplicidad finita global, la rigidez y la unitariedad en espacio de Hilbert se omiten todas en un <a0>universo cuántico</a0> y sus $R$-modelos. La rigidez y la quiralidad intervienen en <a1>Universos observables cuánticos</a1> sobre los modelos de un :refterm[universo observable cuántico]{#quantum-observable-universe}; con la elección nominal :refterm[N46]{#named-choice-n46}, la fibra tiene rango dos, y la unitariedad definida positiva se sigue entonces algebraicamente."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection-unique-proof.md:11
 msgid "What the identification with $\\Omega^1(A) \\otimes \\mathrm{Ad}(A)$ would need. If $\\Omega^1(A)$ is the universal first-order calculus, its universal property identifies $\\mathrm{Der}(A, M)$ with the bimodule maps $\\Omega^1(A) \\to M$ for every bimodule $M$; here $M = A \\otimes \\Omega^1(A)$. Rewriting those bimodule maps as $\\Omega^1(A) \\otimes \\mathrm{Ad}(A)$ needs further input, for instance that $\\Omega^1(A)$ is finitely generated projective so that the hom can be written as a tensor product with a dual, and an identification of the resulting coefficient object with the adjoint object. Neither is established in this chapter, which is why the statement reads the difference as an $\\mathrm{Ad}(A)$-valued $1$-form only where that identification is made. $\\square$"

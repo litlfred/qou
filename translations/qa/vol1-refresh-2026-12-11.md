@@ -134,3 +134,8 @@ Source notes from the translators (translated as written, for the author):
 - quantum-observable-universes, remark ending "The same bracket argument is step (3) of the proof of the fibre-adjoint involution": the remark has no bracket argument; the sentence looks misplaced.
 - quantum-observable-universes, "Slot totality": with $[k]_{q_0}\sim q_0^k/(q_0-1)$ and $q_0>1$ the series $\sum x^k/(k[k]_{q_0})$ has radius $q_0>1$ and converges at $x=1$; the source says radius $q_0^{-1}<1$ and divergence at $x=1$.
 - introduction, named-choices paragraph: says the active choices are "numbered N1 to N68" while the same sentence lists N1 and N68 as retired.
+
+### Resolved 2026-12-18 (owner: "resolve issues")
+- Source: the "Slot totality" remark was wrong. Its series $\sum x^k/(k[k]_{q_0})$ has radius $q_0 > 1$, not $q_0^{-1}$, so $x = 1$ is inside the disc. The stated $\Xi_{48}(1) = 5.29\dots$ and $f(1) = 0.3497\dots$ were also wrong. Checked at 50 digits: $\Xi(1) = 51.2598977376\dots$ (series = product), $f(1) = 0.8230513145\dots$. The remark and its audit line are corrected.
+- Source: the "same bracket argument" sentence now follows the lemma, whose proof is the bracket argument, instead of the remark.
+- Translations: the changed paragraphs are retranslated. 10 of the 11 minor drifts are fixed; ar "two-strand volume constraint" already read "volume" (back-translator's paraphrase). Terms unified: es "elección nominal", fr "cofin", ar جذريات for radicals.

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-12-18T18:22:12.049Z\n"
+"POT-Creation-Date: 2026-12-18T18:38:47.547Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1311,7 +1311,7 @@ msgid "dimension statement"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-comparison.md:1
-msgid "Divided-power convergence across the naive radius boundary. Evaluating <a0>the Drinfeld--Jimbo braiding-naturality simplicity and divided-power Euler theorem</a0> at the local ambient patch benchmark $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) confirms both clauses quantitatively:"
+msgid "Divided-power convergence at unit fidelity. Evaluating <a0>the Drinfeld--Jimbo braiding-naturality simplicity and divided-power Euler theorem</a0> at the local ambient patch benchmark $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) confirms both clauses quantitatively:"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.md:15
@@ -2571,7 +2571,7 @@ msgid "Let $K$ be an archimedean field. A :refterm[quantum universe]{#quantum-un
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md:1
-msgid "Let $K$ be an integral domain in which $2 \\neq 0$, and let $\\mathfrak{sl}_2(K)$, the traceless $2 \\times 2$ matrices over $K$, act on itself by the adjoint action $y \\cdot x = [y, x]$. Then the adjoint module has no non-zero invariant vector: if $[y, x] = 0$ for every $y \\in \\mathfrak{sl}_2(K)$, then $x = 0$. Equivalently, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, where $\\mathbf{1} = K$ is the trivial module."
+msgid "Let $K$ be an integral domain in which $2 \\neq 0$, and let $\\mathfrak{sl}_2(K)$, the traceless $2 \\times 2$ matrices over $K$, act on itself by the adjoint action $y \\cdot x = [y, x]$. Then the adjoint module has no non-zero invariant vector: if $[y, x] = 0$ for every $y \\in \\mathfrak{sl}_2(K)$, then $x = 0$. Equivalently, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, where $\\mathbf{1} = K$ is the trivial module. The same bracket argument is step (3) of the proof of the <a0>fibre-adjoint involution</a0>."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/two-observer-parallelogram.md:1
@@ -3352,7 +3352,7 @@ msgid "Remark (not part of the proved statement). Item 1 is what lets the pairin
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md:3
-msgid "Remark (not part of the proved statement). Over a field of characteristic $\\neq 2$ the adjoint module is the irreducible spin-1 representation $V_1$, of highest weight $2$, so the lemma reads $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. At generic $q$ the finite-dimensional type-1 modules of $U_q(\\mathfrak{sl}_2)$ are classified by the same highest weights and $V_1$ stays simple \\cite{kassel1995}, so by Schur's lemma $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ holds there too; this quantum statement is cited and used as an input, not reproved. Neither statement concerns the adjoint coaction of $\\mathcal{O}_q(G)$ on itself: by the Peter–Weyl decomposition $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, each summand $\\mathrm{End}(V_\\lambda)$ carries the invariant $\\mathrm{id}_{V_\\lambda}$, so the invariants of that coaction are the class functions and are not zero. The same bracket argument is step (3) of the proof of the <a0>fibre-adjoint involution</a0>."
+msgid "Remark (not part of the proved statement). Over a field of characteristic $\\neq 2$ the adjoint module is the irreducible spin-1 representation $V_1$, of highest weight $2$, so the lemma reads $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. At generic $q$ the finite-dimensional type-1 modules of $U_q(\\mathfrak{sl}_2)$ are classified by the same highest weights and $V_1$ stays simple \\cite{kassel1995}, so by Schur's lemma $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ holds there too; this quantum statement is cited and used as an input, not reproved. Neither statement concerns the adjoint coaction of $\\mathcal{O}_q(G)$ on itself: by the Peter–Weyl decomposition $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, each summand $\\mathrm{End}(V_\\lambda)$ carries the invariant $\\mathrm{id}_{V_\\lambda}$, so the invariants of that coaction are the class functions and are not zero."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/five-two-triangulation-classes-agree.md:17
@@ -3600,7 +3600,7 @@ msgid "Sketch. Using the spherical parametrisation of the <a0>exceptional diviso
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-comparison.md:4
-msgid "Slot totality at unit channel fidelity $x = 1$. Because $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ as $k \\to \\infty$, the unexpanded power series $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ has convergence radius $q_0^{-1} < 1$ and diverges at full fidelity $x = 1$, whereas the quadratic-decay Euler divided-power series $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} converges for all $x \\ge 0$: at $N = 48$, $\\Xi_{48}(1) = 5.2914017609\\dots$ and $f(1) = (q_0 - q_0^{-1})\\ln\\Xi_{48}(1) = 0.349724096505\\dots$, matching the $600$-factor infinite product to better than $10^{-93}$."
+msgid "Slot totality at unit channel fidelity $x = 1$. Because $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ as $k \\to \\infty$, the coefficients of the power series $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ decay like $q_0^{-k}/k$, so its convergence radius is $q_0 > 1$ and $x = 1$ lies inside its disc. The quadratic-decay Euler divided-power series $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} converges for all $x \\ge 0$: $\\Xi(1) = 51.2598977376\\dots$ and $f(1) = (q_0 - q_0^{-1})\\ln\\Xi(1) = 0.8230513145\\dots$, the series and the product agreeing to the working precision."
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring-proof.md:16

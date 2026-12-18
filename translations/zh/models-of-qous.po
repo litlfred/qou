@@ -180,7 +180,7 @@ msgstr "经典超 Kähler 几何为量子可观测宇宙提供了一个自然的
 
 #: folio/quantum-observable-universe/models-of-qous/finite-fields-intro.md:5
 msgid "Comparison with characteristic zero proceeds through reduction from $\\mathbb{Q}_p$ to $\\mathbb{F}_p$, finite-group representation theory, and Betti-number matching. The universal $R$-matrix of $U_q(\\mathfrak{sl}_2)$ at a root of unity yields the Jones polynomial $J_K(q)$ via the :refterm[Markov trace]{#markov-trace}. This recovers the knot-theoretic output of the archimedean models."
-msgstr "与特征零的比较通过从 $\\mathbb{Q}_p$ 到 $\\mathbb{F}_p$ 的约化、有限群表示论以及 Betti 数匹配来进行。$U_q(\\mathfrak{sl}_2)$ 在单位根处的万有 $R$-矩阵经由:refterm[Markov 迹]{#markov-trace}给出 Jones 多项式 $J_K(q)$。这恢复了阿基米德模型的纽结论输出。"
+msgstr "与特征零的比较通过从 $\\mathbb{Q}_p$ 到 $\\mathbb{F}_p$ 的约化、有限群表示论以及 Betti 数匹配来进行。$U_q(\\mathfrak{sl}_2)$ 在一个单位根处的万有 $R$-矩阵经由:refterm[Markov 迹]{#markov-trace}给出 Jones 多项式 $J_K(q)$。这恢复了诸阿基米德模型的纽结论输出。"
 
 #: folio/quantum-observable-universe/models-of-qous/cosmological-limits.md:1
 msgid "Conjectural interpretation. The parameter range of the :refterm[aether]{#aether} field $q$ models a cosmological trajectory for a :refterm[quantum observable universe]{#quantum-observable-universe}. The limits of $q$ represent a \"big bang\" and a \"heat death\"."
