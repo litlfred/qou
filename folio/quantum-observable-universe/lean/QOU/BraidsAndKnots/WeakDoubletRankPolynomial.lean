@@ -12,7 +12,6 @@ then `p` is a constant polynomial. -/
 theorem poly_constant_of_finite_values {R : Type*} [CommRing R] [IsDomain R]
     (p : R[X]) (S : Finset R) (T : Set R) (hT : T.Infinite)
     (h : ∀ x ∈ T, p.eval x ∈ S) : ∃ k : R, p = C k := by
-  classical
   have : ∃ k ∈ S, {x ∈ T | p.eval x = k}.Infinite := by
     by_contra hcon
     push_neg at hcon

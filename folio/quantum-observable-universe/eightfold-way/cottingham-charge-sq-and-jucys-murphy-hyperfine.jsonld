@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:cottingham-charge-sq-and-jucys-murphy-hyperfine",
+  "kind": "theorem",
+  "title": "Three-quark charge-square polarization, strictly negative Cottingham electromagnetic neutron--proton shift versus chiral strong-isospin opposition, universal braid Jucys--Murphy commutativity $[J_2, J_3] = 0$, and $H_3(R, q)$ Young-content hyperfine eigenvalues",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cottingham-charge-sq-and-jucys-murphy-hyperfine"
+  ],
+  "cites": [
+    "references/cottingham1963",
+    "references/kaplan-manohar1986",
+    "references/jucys1974",
+    "references/murphy1992",
+    "references/kazhdan-lusztig1979",
+    "references/de-rujula-georgi-glashow1975"
+  ],
+  "tags": [
+    "eightfold-way",
+    "nucleon-mass-splitting",
+    "cottingham-formula",
+    "jucys-murphy",
+    "hyperfine-splitting",
+    "young-tableaux"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine.jucys_murphy_young_content_spectrum_all_irreps",
+  "text": "cottingham-charge-sq-and-jucys-murphy-hyperfine.md",
+  "provenance": "authored"
+}

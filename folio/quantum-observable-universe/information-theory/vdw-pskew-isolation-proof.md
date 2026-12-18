@@ -1,4 +1,4 @@
-**Proof.** The bar involution exchanges $q^2$ and $q^{-2}$, so the natural way to
+The bar involution exchanges $q^2$ and $q^{-2}$, so the natural way to
 split $q^2e_+ + q^{-2}e_-$ is into the average and the difference of the two
 weights. The average multiplies $e_+ + e_- = 1$ and is fixed by the bar; the
 difference multiplies $e_+ - e_-$ and changes sign. The hyperbolic functions

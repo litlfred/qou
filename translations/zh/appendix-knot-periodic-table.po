@@ -27,10 +27,14 @@ msgstr "标定协议、弗雷歇–雅可比误差传播与主表 A.1–A.5"
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
-msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
-msgstr "核素登记表（$Z = 0\\ldots 118$）与轻原子纽结图"
+msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams"
+msgstr "核素登记册（$Z = 0\\ldots 118$）与轻原子字图"
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
 msgid "Knot-centric periodic table and interactive visualisations"
 msgstr "以纽结为中心的周期表与交互式可视化"
+
+#~ msgctxt "title"
+#~ msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
+#~ msgstr "核素登记表（$Z = 0\\ldots 118$）与轻原子纽结图"

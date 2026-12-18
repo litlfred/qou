@@ -96,8 +96,14 @@ namespace QOU.BraidKnot
     consumers (notably the empty-constraint SDP setup in
     `AppliedHelium3Uniqueness`) only depend on `rho_star_pos`
     and the alpha-gap = 0 fact; the absolute primal/dual values
-    don't enter the uniqueness conclusion. -/
-instance instR5FullWitness_helium3 : R5FullWitness LightNucleus.helium3 where
+    don't enter the uniqueness conclusion.
+
+    A `def`, not a global `instance` (2026-12-15, owner card 3a): its
+    primal and dual objectives are placeholders, so as an instance it
+    silently filled every `[R5FullWitness LightNucleus.helium3]` binder with
+    a certificate that certifies nothing about the SDP optimum. Pass it
+    explicitly where the frozen PR #608 fields are wanted. -/
+def instR5FullWitness_helium3 : R5FullWitness LightNucleus.helium3 where
   alpha_gap := 0
   alpha_gap_nonneg := le_refl 0
   primal_obj := 1
@@ -118,6 +124,10 @@ def helium3_min_block_eig : ℝ := 0.53
 theorem helium3_min_block_eig_pos : 0 < helium3_min_block_eig := by
   unfold helium3_min_block_eig
   norm_num
+
+-- The certificate below is built against the frozen PR #608 fields, so it
+-- uses them as a local instance; nothing outside this file sees it.
+attribute [local instance] instR5FullWitness_helium3
 
 /-- **Strict-complementarity certificate for ³He** — constructed
     using the empty-active-set option (since `min_block_eig > 0`

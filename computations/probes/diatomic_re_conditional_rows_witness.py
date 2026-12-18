@@ -12,6 +12,7 @@ in-sample / held-out split are the ones preregistered there. Conditional only; a
 import json, sys
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 for _p in (str(ROOT / "computations"), str(ROOT / "computations" / "substrate"), str(ROOT / "tools" / "qou-substrate" / "python")):
@@ -23,7 +24,7 @@ set_compute_dps(70)
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 q = mp.mpf(q_at())
-alpha = 1 / mp.mpf("137.035999177"); a0 = mp.mpf("0.529177210903")
+alpha = 1 / mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10)
 per = dict(H=1, C=2, N=2, O=2, F=2, Cl=3, Br=4, I=5)
 S = {"H2": ("h2","H","H"), "HCl": ("hydrogen-chloride","H","Cl"), "HBr": ("hydrogen-bromide","H","Br"), "HI": ("hydrogen-iodide","H","I"),
      "N2": ("nitrogen","N","N"), "CO": ("carbon-monoxide","C","O"), "O2": ("oxygen","O","O"), "NO": ("nitric-oxide","N","O"),

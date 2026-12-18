@@ -12,7 +12,7 @@
   ],
   "label": "prop:qbeta-convention-d-bar-parity",
   "kind": "proposition",
-  "title": "Bar-parity obstruction of the $\\mathfrak{Q}_\\beta$ cumulant ladder at $z_D = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation",
+  "title": "Bar-parity obstruction of the $\\mathfrak{Q}_\\beta$ cumulant ladder at $z = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",

@@ -72,6 +72,7 @@ numerics only.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -92,7 +93,7 @@ from qbeta_net_trace_invariance_probe import (  # noqa: E402
     BASIS, L, LEFT, N, ONE, R, basis_vec, h, length, net, q, reg_char,
 )
 
-set_compute_dps(50)
+set_compute_dps(85)
 
 Z = sp.Symbol("z")
 ZB = sp.Symbol("zbar")
@@ -196,8 +197,10 @@ def main() -> int:
     # of the substitution and not a disagreement with Step 10.
     gz = sp.lambdify((q, Z), Y[0] - Y[2], "mpmath")
     z_req = mp.findroot(lambda t: gz(q0, t) - g_want, mp.mpf("0.9985"))
+    _req_wit = json.loads((HERE / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(encoding="utf-8"))
+    _z_req_ref = mp.mpf(str(_req_wit["data"]["required"]["tr_M base"]["z_required"]))
     check("z_required_re_solves_to_0_998500302563",
-          abs(z_req - mp.mpf("0.998500302563")) < mp.mpf("1e-11"),
+          abs(z_req - _z_req_ref) < mp.mpf("1e-11"),
           f"({mp.nstr(z_req, 12)} — Step 10, and EXCLUDED by the derived cap)")
 
     # ---- STANDS: entry 15, the two bar conditions differ in kind ------------

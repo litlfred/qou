@@ -1,5 +1,6 @@
 import QOU.Core.Cech.DominantCover
 import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
+import QOU.Core.CutLimit
 
 /-!
 # Covers with a dominant member, and `KummerSurfaceData` for a point
@@ -62,12 +63,19 @@ noncomputable def kummerSurfaceData_of_forall_dominant {Cov : Cover.{0} (⊤ : O
       fun _ => rfl⟩
   degN_map _ := by simp
 
-/-- The open-cover predicate on covers of `⊤ : Opens X`: the members cover `X`. -/
+namespace SupForm
+
+/-- The open-cover predicate on covers of `⊤ : Opens X`, in supremum form: `⊤ ≤ ⨆ i, 𝒰ᵢ`.
+It sits in the sub-namespace `SupForm` because `QOU.Core.Cech.OpenCover` declares the pointwise
+`CentralExtension.Cech.IsOpenCover`, and one fully-qualified name in two modules keeps them from
+being imported together. The two predicates are equivalent by `Opens.mem_iSup`. -/
 def IsOpenCover (𝒰 : Cover.{0} (⊤ : Opens X)) : Prop := ⊤ ≤ ⨆ i, 𝒰.obj i
+
+end SupForm
 
 /-- On a one-point space, every open cover contains the whole space. -/
 theorem exists_top_of_isOpenCover [Unique X] (𝒰 : Cover.{0} (⊤ : Opens X))
-    (h𝒰 : IsOpenCover 𝒰) : ∃ o, Nonempty ((⊤ : Opens X) ⟶ 𝒰.obj o) := by
+    (h𝒰 : SupForm.IsOpenCover 𝒰) : ∃ o, Nonempty ((⊤ : Opens X) ⟶ 𝒰.obj o) := by
   have hx : (default : X) ∈ ⨆ i, 𝒰.obj i := h𝒰 (Set.mem_univ _)
   obtain ⟨o, ho⟩ := Opens.mem_iSup.1 hx
   refine ⟨o, ⟨homOfLE fun y _ => ?_⟩⟩
@@ -75,7 +83,18 @@ theorem exists_top_of_isOpenCover [Unique X] (𝒰 : Cover.{0} (⊤ : Opens X))
 
 /-- **`KummerSurfaceData` for a point**, with every field proved. -/
 noncomputable def kummerSurfaceData_point [Unique X] :
-    KummerSurfaceData X n IsOpenCover :=
+    KummerSurfaceData X n SupForm.IsOpenCover :=
   kummerSurfaceData_of_forall_dominant n fun 𝒰 h𝒰 => exists_top_of_isOpenCover 𝒰 h𝒰
+
+/-- Located-cut certificate routing `SupForm.IsOpenCover`: on a one-point space `[Unique X]`,
+the integer degree `(kummerSurfaceData_point n).deg x` of every Čech 2-class over
+`SupForm.IsOpenCover` converges as a constant rational sequence cut
+(`QOU.Core.CutLimit.ConvergesTo`) to `0`. -/
+def kummerSurfaceData_point_deg_convergesTo [Unique X] :
+    PLift (∀ x : CechH2 (contPresheaf X (Multiplicative ℤ)) (SupForm.IsOpenCover (X := X)),
+      QOU.Core.CutLimit.ConvergesTo
+        (fun _ : ℕ => (((kummerSurfaceData_point (X := X) n).deg x : ℤ) : ℚ)) 0) :=
+  ⟨fun _ => QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+    simp [kummerSurfaceData_point, kummerSurfaceData_of_forall_dominant]⟩
 
 end CentralExtension.Cech

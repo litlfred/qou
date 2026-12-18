@@ -104,7 +104,6 @@ theorem prod_pow_le_exp (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
     {K : ℝ} (hK0 : 0 ≤ K) (hT : ∀ h, K ≤ T h * (r h : ℝ))
     (n i : Fin m →₀ ℕ) {μ ν : ℚ} (hμ : μ ≤ idxWeight r n) (hν : idxWeight r i ≤ ν) :
     (∏ h, (G h) ^ (n h - i h)) ≤ Real.exp (-(K * ((μ : ℝ) - (ν : ℝ)))) := by
-  classical
   have step1 : (∏ h, (G h) ^ (n h - i h))
       ≤ ∏ h, (Real.exp (-(T h))) ^ (n h - i h) :=
     Finset.prod_le_prod (fun h _ => pow_nonneg (hG0 h) _)
@@ -215,7 +214,6 @@ theorem le_index_rational_of_taylor (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0)
         < 1 / (∏ h, (qd h : ℝ) ^ (r h))) :
     ((ν : ℚ) : WithTop ℚ)
       ≤ index r (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P) := by
-  classical
   have hdegR : ∀ h, degreeOf h (map (Int.castRingHom ℝ) P) ≤ r h :=
     fun h => le_trans (degreeOf_map_le _ _ P) (hdeg h)
   have hHR : ∀ k, |coeff k (map (Int.castRingHom ℝ) P)| ≤ H := by

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations",
+    "path": "folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "68227a98a18b",
+          "ts": "f51513dc8dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:32:46.377258Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Read .md, -proof.md, QOU/EightfoldWay/ThreeGenerationBringGenusAndAdamsCablingPrimitivity.lean. Item 1 = torusTwoStrand_one_component_iff_odd (L99) + odd_torus_bring_seifert_window_iff (L119); Item 2 = adamsLucas_laurent (L157, q*q_inv=1) with adamsLucasPoly_eval, adamsLucasPoly_natDegree_and_monic (L310, Nontrivial R), adamsLucasPoly_mul_add_sub (L174, n<=m), adamsLucasPoly_comp (L228); Item 3 = isAdamsCablingDecomposable_iff_not_prime (L357, n>=2), not_isMonicPolyDecomposable_of_prime (L395), not_anyPolyDecomposable_of_prime_domain (L414, IsDomain), V9 closed form adamsLucasPoly_three_and_nine_cabling (L257), partition in bring_seifert_adams_primitive_generations_eq_three (L443, the lean.ref); Item 4 = mul_X_add_one_torusAlexPoly_odd (L529), torusAlexPoly_eval_neg_sq (L552), torusAlexPoly_nine_satellite_cabling (L570), eisenstein_shifted_torusAlexPoly_3_5_7 (L593, explicit shifted polys over Z[U]). Hypotheses (Nontrivial / IsDomain) as stated; no hidden premise (the BringSeifertVsHolomorphic premise class is only used in the separate scope remark). Narrative proof explains each induction/degree argument. Compiled with lean-direct, rc=0; #print axioms of all cited decls = propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

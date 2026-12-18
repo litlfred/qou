@@ -1,0 +1,1 @@
+More explicitly, one can follow \cite{lu1999} to identify $L_w$ with the $\mathcal{V}_w$-orbit of $P_w$, and in the next section we will define and exploit the analogues of the dressing action \cite{semenov-tian-shansky1985} to get clearer picture of the tetraplectic leaves. In any case, we have the following:

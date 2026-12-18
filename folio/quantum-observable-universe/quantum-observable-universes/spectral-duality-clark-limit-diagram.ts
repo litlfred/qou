@@ -26,4 +26,8 @@ export default remark({
     "commutative-diagram",
     "q-laplacian",
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/spectral-duality-clark-limit-diagram-0.svg", blockIndex: 0, hash: "a23b51aa0d90" },
+  ],
+
 });

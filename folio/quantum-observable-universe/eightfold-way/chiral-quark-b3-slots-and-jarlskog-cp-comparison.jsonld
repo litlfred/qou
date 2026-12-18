@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-chiral-quark-b3-slots-and-jarlskog-cp-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chiral-quark-b3-slots-and-jarlskog-cp-comparison",
+  "kind": "remark",
+  "title": "Zero-parameter $85$-dps Cabibbo--Kobayashi--Maskawa and Jarlskog benchmarks under Bring $\\zeta_5$ plaquette holonomy and remaining vertex-amplitude premise",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp",
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp",
+  "cites": [
+    "references/cabibbo1963",
+    "references/kobayashi-maskawa1973",
+    "references/jarlskog1985",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "eightfold-way",
+    "ckm-matrix",
+    "jarlskog-invariant",
+    "cp-violation",
+    "benchmarks"
+  ],
+  "text": "chiral-quark-b3-slots-and-jarlskog-cp-comparison.md",
+  "provenance": "authored"
+}
