@@ -150,6 +150,14 @@ theorem not_isNoetherianRing_op_of_three_le [IsAlgClosed K] (E : Fin n → Fin n
   · rw [Finset.sum_comm]
     simpa [mul_comm, mul_left_comm, mul_assoc] using h2
 
+/-- **Noetherian forces `n ≤ 2`.** Over an algebraically closed field, if the cup algebra on `n`
+generators is left Noetherian then `n ≤ 2`. This is the "Noetherian ⇒ two generators" half of
+Zhang's Thm. 0.2(1), with no Hilbert-series or growth hypothesis. -/
+theorem le_two_of_isNoetherianRing [IsAlgClosed K] (E : Fin n → Fin n → K)
+    (h : IsNoetherianRing (CupAlg E)) : n ≤ 2 := by
+  by_contra hn
+  exact not_isNoetherianRing_of_three_le E (by omega) h
+
 end Field
 
 end CupAlgebra
