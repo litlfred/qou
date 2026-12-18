@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import QOU.Core.CutLimit
+import QOU.Core.InvSquareSeriesLocatedCut
 
 /-!
 # Geometrically dominated series as located cuts, with an explicit rate
@@ -38,24 +39,5 @@ theorem summable_of_abs_le_geometric (hr0 : 0 ≤ r) (hr : r < 1)
   Summable.of_norm (Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
     (fun m => by rw [Real.norm_eq_abs]; exact h m)
     ((summable_geometric_of_lt_one hr0 hr).mul_left C))
-
-/-- **From a geometric rate to the located cut.** A sequence within `C·rⁿ` of `L`,
-`0 ≤ r < 1`, converges to `L` as a located cut. -/
-theorem convergesTo_of_geometric_rate {s : ℕ → ℝ} {L : ℝ} (hr0 : 0 ≤ r) (hr : r < 1)
-    (h : ∀ n : ℕ, |s n - L| ≤ C * r ^ n) : ConvergesTo s L := by
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hε (by positivity : (0 : ℝ) < |C| + 1)) hr
-  refine ⟨N, fun n hn => ?_⟩
-  have hpow : r ^ n ≤ r ^ N := pow_le_pow_of_le_one hr0 hr.le hn
-  have hC : C * r ^ n ≤ (|C| + 1) * r ^ N := by
-    have h1 : C * r ^ n ≤ |C| * r ^ n :=
-      mul_le_mul_of_nonneg_right (le_abs_self C) (pow_nonneg hr0 _)
-    have h2 : |C| * r ^ n ≤ (|C| + 1) * r ^ N :=
-      mul_le_mul (by linarith) hpow (pow_nonneg hr0 _) (by positivity)
-    linarith
-  have hlt : (|C| + 1) * r ^ N < ε := by
-    rw [lt_div_iff₀ (by positivity)] at hN
-    linarith [mul_comm (r ^ N) (|C| + 1)]
-  exact lt_of_le_of_lt ((h n).trans hC) hlt
 
 end QOU.Transcendental.GeometricSeriesLocatedCut

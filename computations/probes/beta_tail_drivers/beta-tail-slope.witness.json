@@ -16,5 +16,7 @@
     "mean_pred_tail": "-5.5405",
     "P4_confirmed": false,
     "P5_confirmed": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only"
 }

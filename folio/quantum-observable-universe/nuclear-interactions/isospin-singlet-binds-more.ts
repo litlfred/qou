@@ -16,7 +16,7 @@ export default proposition({
   tags: [
     "isospin",
     "nn-channel",
-    "convention-d",
+    "two-row-markov-trace",
     "deuteron",
     "trace-convention",
   ],

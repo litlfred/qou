@@ -1,9 +1,6 @@
 import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+import QOU.Core.BorromeanFidelityAlgebra
+import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 
 /-!
 # Attack on N18 and N25: two scope-limited results on the colour–fidelity chart
@@ -63,81 +60,11 @@ theorem slotF_one_pos {q : ℝ} (hq : 1 < q) : 0 < slotF q 1 := by
   unfold slotF
   exact mul_pos hh (lt_of_lt_of_le hlog h0)
 
-/-! ## N25 -/
-
-/-- `σ₁` in the two-dimensional Hecke representation. -/
-noncomputable def hs1 (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![q, 1; 0, -q⁻¹]
-
-/-- `σ₂⁻¹` in the same representation. -/
-noncomputable def hs2inv (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![-q, 0; 1, q⁻¹]
-
-/-- The factor `σ₀σ₁⁻¹` of the Borromean core `(σ₀σ₁⁻¹)³`. -/
-noncomputable def borA (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := hs1 q * hs2inv q
-
-/-- The character of the two-dimensional block on the Borromean core. -/
-noncomputable def borTrace (q : ℝ) : ℝ := ((borA q) ^ 3).trace
-
-theorem borTrace_eq {q : ℝ} (hq : q ≠ 0) :
-    borTrace q = (1 - q ^ 2 - (q ^ 2)⁻¹) ^ 3 - 3 * (1 - q ^ 2 - (q ^ 2)⁻¹) := by
-  simp only [borTrace, borA, hs1, hs2inv, pow_succ, pow_zero, one_mul, Matrix.trace_fin_two,
-    Matrix.mul_fin_two]
-  simp
-  field_simp
-  ring
-
-/-- `[2]_q` and `[4]_q`. -/
-noncomputable def qi2 (q : ℝ) : ℝ := q + q⁻¹
-
-noncomputable def qi4 (q : ℝ) : ℝ := q ^ 3 + q + q⁻¹ + (q ^ 3)⁻¹
-
-/-- Numerator of the colour-1 Markov state on the Borromean core: `[4]·t₃ + [2]·t₁`, with
-`t₃ = q^0 = 1` (exponent sum of `(σ₀σ₁⁻¹)³` is `0`) and `t₁ = borTrace`. -/
-noncomputable def omegaNum (q : ℝ) : ℝ := qi4 q + qi2 q * borTrace q
-
-/-- Numerator of `ω̂(E_Z(W)†E_Z(W))`: `[4]·t₃² + [2]·t₁²/2`. -/
-noncomputable def energyNum (q : ℝ) : ℝ := qi4 q + qi2 q * borTrace q ^ 2 / 2
-
-/-- The sextic in `q²`, palindromic, whose real root `ρ ≈ 2.7515` is the zero. -/
-noncomputable def P12 (q : ℝ) : ℝ :=
-  q ^ 12 - 3 * q ^ 10 + 2 * q ^ 8 - 4 * q ^ 6 + 2 * q ^ 4 - 3 * q ^ 2 + 1
-
-theorem omegaNum_eq {q : ℝ} (hq : q ≠ 0) :
-    omegaNum q = -(P12 q) * (q ^ 2 + 1) / q ^ 7 := by
-  rw [omegaNum, borTrace_eq hq, qi4, qi2, P12]
-  field_simp
-  ring
-
-theorem energyNum_pos {q : ℝ} (hq : 0 < q) : 0 < energyNum q := by
-  unfold energyNum qi4 qi2
-  positivity
-
-/-- The Markov-state numerator of the Borromean core has a real zero at some `q > 1`. -/
-theorem exists_omegaNum_zero : ∃ q : ℝ, 1 < q ∧ omegaNum q = 0 := by
-  have hc : ContinuousOn P12 (Set.Icc 1 2) := by
-    unfold P12; fun_prop
-  have h1 : P12 1 < 0 := by norm_num [P12]
-  have h2 : 0 < P12 2 := by norm_num [P12]
-  obtain ⟨q, hq, hz⟩ := intermediate_value_Icc (by norm_num : (1 : ℝ) ≤ 2) hc
-    (show (0 : ℝ) ∈ Set.Icc (P12 1) (P12 2) from ⟨h1.le, h2.le⟩)
-  have hq1 : 1 < q := by
-    rcases hq.1.eq_or_lt with h | h
-    · rw [← h] at hz; linarith
-    · exact h
-  refine ⟨q, hq1, ?_⟩
-  rw [omegaNum_eq (by linarith), hz]
-  simp
-
-/-- At that `q` the fidelity ratio `R̂ = energyNum / omegaNum²` does not exist, while its inverse
-`x = omegaNum² / energyNum` does and equals `0`. -/
-theorem fidelity_ratio_undefined_x_defined :
-    ∃ q : ℝ, 1 < q ∧ (¬ ∃ R : ℝ, energyNum q = R * omegaNum q ^ 2) ∧
-      omegaNum q ^ 2 / energyNum q = 0 := by
-  obtain ⟨q, hq, hz⟩ := exists_omegaNum_zero
-  refine ⟨q, hq, ?_, by simp [hz]⟩
-  rintro ⟨R, hR⟩
-  have := energyNum_pos (by linarith : 0 < q)
-  rw [hz] at hR
-  simp at hR
-  linarith
+/-! ## N25
+The 2D Hecke trace algebra (`hs1`, `hs2inv`, `borA`, `borTrace`, `borTrace_eq`, `qi2`, `qi4`,
+`omegaNum`, `energyNum`, `P12`, `omegaNum_eq`, `energyNum_pos`) lives in
+`QOU.Core.BorromeanFidelityAlgebra` and its real-root realisation (`exists_omegaNum_zero`,
+`fidelity_ratio_undefined_x_defined`) in
+`QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation`, re-exported here. -/
 
 end QOU.MTower.NamedChoiceAttack

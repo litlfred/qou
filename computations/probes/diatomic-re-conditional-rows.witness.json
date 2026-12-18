@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-12T17:57:10.162355+00:00",
-  "commitSha": "2859bbce809b0d82fd113549c9bf8beb2406a132",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:45:56.164977+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "ratio_10_of_12",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "diatomic-re-conditional-rows",
   "scriptFile": "diatomic_re_conditional_rows_witness.py",
-  "scriptHash": "4246dfbdfb3f",
-  "scriptCommitSha": "2859bbce809b0d82fd113549c9bf8beb2406a132",
+  "scriptHash": "6862126e14cc",
+  "scriptCommitSha": "1151595be3de80c6813a573c743ed79975b54dcd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,12 +39,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -58,8 +61,8 @@
   "parameters": {
     "q0_proton": "1.10997858275",
     "alpha_unit_input": "0.00729735256433",
-    "a0_angstrom_input": "0.529177210903",
-    "hartree_length_angstrom_unit": "72.5163278378"
+    "a0_angstrom_input": "0.529177210544",
+    "hartree_length_angstrom_unit": "72.5163277886"
   },
   "data": {
     "ratio_rel_err": {
@@ -90,24 +93,26 @@
     "series_n_within_15": 5,
     "series_n_total": 7,
     "absolute_rel_err": {
-      "H2": "0.0657649419216",
-      "HCl": "-0.0179981290753",
-      "HBr": "0.061210062771",
-      "HI": "0.0960809008303",
-      "N2": "0.140229162821",
-      "CO": "0.109267867969",
-      "O2": "0.036514880574",
-      "NO": "0.0876304114556",
-      "F2": "-0.113544971358",
-      "Cl2": "-0.112747350279",
-      "Br2": "0.0224470956315",
-      "I2": "0.111374320899",
-      "ICl": "0.00490113978"
+      "H2": "0.0657649411986",
+      "HCl": "-0.0179981297415",
+      "HBr": "0.061210062051",
+      "HI": "0.0960809000867",
+      "N2": "0.140229162047",
+      "CO": "0.109267867217",
+      "O2": "0.0365148798709",
+      "NO": "0.0876304107178",
+      "F2": "-0.113544971959",
+      "Cl2": "-0.112747350881",
+      "Br2": "0.0224470949379",
+      "I2": "0.111374320145",
+      "ICl": "0.00490113909826"
     },
     "absolute_in_sample_within_15": 10,
     "absolute_in_sample_total": 10,
     "absolute_held_out_within_15": 3,
     "absolute_held_out_total": 3,
     "worst_ratio": "F2"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

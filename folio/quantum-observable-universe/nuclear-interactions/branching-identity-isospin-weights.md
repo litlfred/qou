@@ -13,10 +13,10 @@ $$
 
 *identically in $z$ and in $q$. Moreover, when $q \neq 0$, $q^2 - 1 \neq 0$,
 $(q^2 + 1)(q^4 + q^2 + 1) \neq 0$, and $\mathrm{tr}_M(e^-) = (q - q^{-1})z^2 + z$
-(with $e^- = \sigma_0\sigma_1\sigma_0$), at the convention-D parameter $z(q^2 + 1) = q^3$
+(with $e^- = \sigma_0\sigma_1\sigma_0$), at the two-row Markov parameter $z(q^2 + 1) = q^3$
 one has $y_{(1^3)} = 0$, so the singlet weight is $\mu_- = y_{(2,1)}$ exactly.*
 
-## Where the two sums come from
+**Where the two sums come from**
 
 Restriction along $H_2(q) \subset H_3(q)$ branches each Young diagram of $3$ into the
 diagrams of $2$ obtained by removing a box. The totally symmetric shape $(3)$
@@ -32,7 +32,7 @@ hypotheses at all --- and on the branch side it is
 $y_{(3)} + 2y_{(2,1)} + y_{(1^3)} = \mathrm{tr}_M(1) = 1$, the normalisation restated.
 Any Markov trace whatever satisfies it.
 
-## The radical is observationally inert
+**The radical is observationally inert**
 
 At $z = q^3/(q^2+1)$ the antisymmetric weight vanishes identically, so the second sum
 collapses to a single term and the isospin singlet draws its entire weight from the
@@ -48,7 +48,7 @@ obstruction is real --- a degenerate form gives the Lipschitz seminorm a kernel 
 the Connes distance is unbounded --- and the quotient that removes it costs no
 physics.
 
-## The isospin weights are the two-strand weights
+**The isospin weights are the two-strand weights**
 
 One further identification falls out of the same branching. At $z = q^3/(q^2+1)$ the
 two isospin scalars are the Wedderburn weights of $H_2(q)$ itself,

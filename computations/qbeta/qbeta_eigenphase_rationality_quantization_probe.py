@@ -155,13 +155,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder  # noqa: E402
 from qbeta_utils import substrate_ladder_quantities  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
-
-set_compute_dps()
 
 ME = mp.mpf(str(C.M_E_MEV))
 QCOD = mp.mpf(str(C.Q_BETA_MEV))
@@ -348,7 +348,7 @@ def main() -> int:
         return (QCOD / Q_N2 - 1) / u ** 3
 
     anchors = {}
-    for q, label in ((q_at(), "proton"), (q_muon_at(), "muon")):
+    for q, label in ((q_at(85), "proton"), (q_muon_at(85), "muon")):
         Q_A, h, u, areq, win = ladder(q)
         zC = mp.sqrt(q) / (1 + q)
         aC = (zC - 1) * h / 2
@@ -385,7 +385,7 @@ def main() -> int:
 
     # ---- PART 3: NO admissible base can be reached by ANY phase -------------
     print("\nPART 3 - deriving alpha cannot unblock qou-cds1\n")
-    q_p = q_at()
+    q_p = q_at(85)
     s_p = substrate_ladder_quantities(q_p, convention="C")
     u_p = s_p["u"]
     Q_A_p = ME * mp.fabs(q_p ** 2 - 2 * q_p - 1) * (q_p + 1) / (2 * q_p ** 3)
@@ -641,7 +641,7 @@ CONSEQUENCE
                                   "1.2002). Conclusion unaffected (still > 1); "
                                   "the number was wrong by 1.47x. Part 4 of "
                                   "this same probe names that failure class.",
-        "Q_codata_MeV": fmt(QCOD),
+        "Q_codata_MeV": fmt_datum(QCOD, 11),
         "required_ladder_factor_live_cell": fmt(live_factor),
         "N1_cos_rung_upper_bound": "1",
         "N2_rung_at_c2_minus_1": fmt(rung2),

@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hasse-myers1988",
+  "type": "book",
+  "title": "Geometrical Relationships of Macroscopic Nuclear Physics",
+  "author": [
+    { "family": "Hasse", "given": "R. W." },
+    { "family": "Myers", "given": "W. D." }
+  ],
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "DOI": "10.1007/978-3-642-83017-3",
+  "issued": { "date-parts": [[1988]] },
+  "note": "Surface and Coulomb shape factors B_s, B_C of deformed drops; the second-order quadrupole coefficients 2/5 and -1/5. Cited by QOU/Nuclear/BohrWheelerSpheroidShapeFactors.lean. Light ingest: citation only."
+}

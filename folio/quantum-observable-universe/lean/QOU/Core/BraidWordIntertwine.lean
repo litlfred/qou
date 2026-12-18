@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Group.Units.Defs
 
 set_option autoImplicit false
 
@@ -35,5 +35,21 @@ theorem intertwine_wordM {p X Y X' Y' : A} (hX : p * X = X' * p) (hY : p * Y = Y
       rw [← mul_assoc, hY, mul_assoc, ih, mul_assoc]
     · simp only [wordM, if_true]
       rw [← mul_assoc, hX, mul_assoc, ih, mul_assoc]
+
+/-- **Equal traces, basis-free.** Let `τ : A → B` be any cyclic functional
+(`τ (a * b) = τ (b * a)`: a matrix trace, `LinearMap.trace R M` on `Module.End R M`, a
+categorical trace). If a unit `p` intertwines `X, Y` with `X', Y'` then every braid word has
+the same `τ` for both pairs. Only associativity and cyclicity are used, so this is a
+monoid statement (T0); the `Module.End` and `Matrix` cases are instances. -/
+theorem trace_wordM_eq {B : Type*} (τ : A → B) (hτ : ∀ a b, τ (a * b) = τ (b * a))
+    {p : A} (hp : IsUnit p) {X Y X' Y' : A} (hX : p * X = X' * p) (hY : p * Y = Y' * p)
+    (w : List Bool) : τ (wordM X Y w) = τ (wordM X' Y' w) := by
+  obtain ⟨u, rfl⟩ := hp
+  have key : wordM X' Y' w = (u : A) * wordM X Y w * ↑u⁻¹ := by
+    have h := intertwine_wordM hX hY w
+    calc wordM X' Y' w = wordM X' Y' w * ↑u * ↑u⁻¹ := by
+          rw [mul_assoc, Units.mul_inv, mul_one]
+      _ = _ := by rw [← h]
+  rw [key, hτ, ← mul_assoc, Units.inv_mul, one_mul]
 
 end QOU.Core.BraidWordIntertwine

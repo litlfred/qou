@@ -63,6 +63,61 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "092b3a3a2af4",
+          "ts": "12a34d820e0d",
+          "lean": "01707f3bcda9",
+          "lean_statement": "00b06e21f101"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-hecke-markov-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:49.391Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "notes": "lean.ref q_hecke_seminormal_character_closure (new sibling): the canonical reducer towerTr (trWord on positive words), read on H_{n+1}(q) via σ_i ↦ σ_i, is a MarkovTraceFamily (reducerFamily) and equals Σ_λ s_λ(1,q²)/(q²+1)^{n+1} · tr ρ_λ(x) exactly, for every x and generic q; every Markov trace family at z_D does; three-row weights vanish. The Lean is stronger than the statement's 'to numerical precision at q = q₀' (exact identity, q₀ generic). Sorry-free, axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "9d06a055a70a",
+          "ts": "12a34d820e0d",
+          "lean": "01707f3bcda9",
+          "lean_statement": "00b06e21f101"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:04:12.257Z",
+        "reviewed_sha": "2481b5ddb8efaee24a05ba20c66d2ab52a0cadd5",
+        "evidence": "The PR replaces 'to numerical precision' by 'exactly, for every element of H_n(q) and every generic q (q ≠ 0, not a root of unity, q²+1 ≠ 0)'. Lean q_hecke_seminormal_character_closure proves exactly that: for every n and every x, towerTr at z_D equals Σ_λ y_λ tr ρ_λ(x), under q ≠ 0, NotRootOfUnity q, q²+1 ≠ 0 and q² of infinite order (implied by not a root of unity). The q₀ table is now framed as a check, as in the Lean docstring.",
+        "notes": "Re-review after the PR #13151 wording fix (2026-12-11)."
+      },
+      {
+        "field_hash": {
+          "md": "37eb4a2256ce",
+          "ts": "12a34d820e0d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:claude-opus-5-5:review at 2026-12-11T19:04:12.257Z (md hash 9d06a055a70a) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:claude-opus-5-5:review",
+          "reviewed_at": "2026-12-11T19:04:12.257Z",
+          "md": "9d06a055a70a"
+        }
       }
     ],
     "proof-statement-integrity": [

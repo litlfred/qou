@@ -58,20 +58,26 @@ structural exclusion, with the justifying invariants named: dimension and rank.
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import Mathlib.Tactic.Module
 
 namespace QOU.Eightfold
 
+/-- Two-element vector family on `Fin 2` without `Matrix` notation. -/
+def pairVec {V : Type*} (v w : V) : Fin 2 → V
+  | 0 => v
+  | 1 => w
+
 section Dimension
 
-variable {K V W : Type*} [DivisionRing K]
-  [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+variable {K V W : Type*} [CommRing K] [Nontrivial K]
+  [AddCommGroup V] [Module K V]
+  [AddCommGroup W] [Module K W]
 
-/-- **The dimension obstruction.** A linear map into a space of strictly smaller
-finite dimension is never injective.
-
-Applied below with `V = su(3)` (dimension 8) and `W = Im(𝕆)` (dimension 7). -/
+/-- **The dimension obstruction.** A linear map into a finitely generated module of strictly
+smaller `finrank` is never injective. -/
 theorem no_injective_of_finrank_lt [Module.Finite K W] (f : V →ₗ[K] W)
     (h : Module.finrank K W < Module.finrank K V) : ¬ Function.Injective f := by
   intro hf
@@ -81,53 +87,39 @@ end Dimension
 
 section Rank
 
-variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+variable {K V : Type*} [CommRing K] [Nontrivial K] [AddCommGroup V] [Module K V]
 
 /-- **The rank obstruction.** Two vectors that are multiples of a common vector
-are linearly dependent — with no side condition on the multipliers at all.
-
-This is the collapse of a rank-2 Cartan onto a single imaginary unit: if `I₃` and
-the hypercharge `Y` are both sent to multiples of `e₃`, they cannot be
-independent, whatever the multipliers are.
-
-No nonvanishing hypothesis is needed. The obvious relation `b·(a • x) − a·(b • x)`
-is nontrivial only when `a` or `b` is nonzero, but the degenerate case is not an
-exception: if both vanish the pair is `(0, 0)`, and a family containing `0` is
-never independent either. Stating it without the hypothesis is therefore both
-stronger and closer to the fact being used. -/
+are linearly dependent over any nontrivial commutative ring. -/
 theorem not_linearIndependent_of_common_line (x : V) (a b : K) :
-    ¬ LinearIndependent K ![a • x, b • x] := by
+    ¬ LinearIndependent K (pairVec (a • x) (b • x)) := by
   intro h
   have hz : b • (a • x) + (-a) • (b • x) = 0 := by module
-  obtain ⟨-, hna⟩ := LinearIndependent.pair_iff.mp h b (-a) hz
-  have ha : a = 0 := neg_eq_zero.mp hna
-  obtain ⟨h1, -⟩ := LinearIndependent.pair_iff.mp h 1 0 (by simp [ha])
+  have hrel : ∑ i : Fin 2, (pairVec b (-a) i) • (pairVec (a • x) (b • x) i) = 0 := by
+    rw [Fin.sum_univ_two]
+    exact hz
+  have hna : pairVec b (-a) 1 = 0 := (Fintype.linearIndependent_iff.mp h) (pairVec b (-a)) hrel 1
+  have ha : a = 0 := neg_eq_zero.mp (by simpa [pairVec] using hna)
+  have hrel2 : ∑ i : Fin 2, (pairVec (1 : K) 0 i) • (pairVec (a • x) (b • x) i) = 0 := by
+    simp [Fin.sum_univ_two, pairVec, ha]
+  have h1 : pairVec (1 : K) 0 0 = 0 :=
+    (Fintype.linearIndependent_iff.mp h) (pairVec (1 : K) 0) hrel2 0
+  dsimp [pairVec] at h1
   exact one_ne_zero h1
 
-/-- The rank obstruction, stated for the two Cartan generators by name: whenever
-both are carried onto the same imaginary unit `u`, they are dependent, and the
-rank-2 Cartan of `su(3)` has collapsed to a line. -/
+/-- The rank obstruction, stated for the two Cartan generators by name. -/
 theorem cartan_not_independent_on_one_unit (u : V) (cI cY : K)
     (I₃ Y : V) (hI₃ : I₃ = cI • u) (hY : Y = cY • u) :
-    ¬ LinearIndependent K ![I₃, Y] := by
+    ¬ LinearIndependent K (pairVec I₃ Y) := by
   subst hI₃; subst hY
   exact not_linearIndependent_of_common_line u cI cY
 
 end Rank
 
-/-- **The concrete dimension count.** `su(3)` has dimension 8 as a real Lie
-algebra and `Im(𝕆)` has dimension 7, so no identification of the eight Gell-Mann
-generators with the seven imaginary units is faithful.
-
-Stated over a generic division ring rather than `ℝ`, per the base-ring
-convention: nothing archimedean is used, and the count is what does the work.
-The hypothesis is not decoration — swap the two dimensions and the statement is
-false, since `K⁷ → K⁸` admits plenty of injections. -/
-theorem no_faithful_generator_identification {K : Type*} [DivisionRing K]
+/-- **The concrete dimension count.** `su(3)` has rank 8 and `Im(𝕆)` has rank 7, so no linear
+identification of the eight Gell-Mann generators with the seven imaginary units is faithful. -/
+theorem no_faithful_generator_identification {K : Type*} [CommRing K] [Nontrivial K]
     (f : (Fin 8 → K) →ₗ[K] (Fin 7 → K)) : ¬ Function.Injective f := by
-  -- The strong rank condition counts the standard bases `Fin 8` and `Fin 7`
-  -- directly, so the proof does not go through `Module.finrank` (which is
-  -- defined via `Cardinal` and reaches Zorn's lemma; bean qou-wb9b).
   intro hf
   have := le_of_fin_injective K f hf
   omega

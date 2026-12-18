@@ -94,6 +94,13 @@ EXEMPT".
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -105,7 +112,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
 ME_MEV = "0.51099895069"          # CODATA 2022, CAL-1
 HBAR_MEV_S = "6.582119569e-22"    # CODATA exact-by-definition, MeV*s
@@ -241,7 +248,7 @@ def main() -> int:
         "assertions": assertions,
         "allPassed": ok,
     }
-    out.write_text(json.dumps(w, indent=2) + "\n")
+    atomic_write_json(out, w, indent=2, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

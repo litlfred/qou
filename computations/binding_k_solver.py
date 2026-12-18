@@ -113,8 +113,10 @@ Raw float64 fields: 773 → 524.  The remaining 524 are two layers that cannot b
 made exact at this problem size, and they are left as honest float64 rather than
 rendered at 60 digits (which is the laundering the gate forbids):
 
-  * **The matrix layer** — `chi` comes from `numpy` on the seminormal
-    blocks. (`min_eig_sym` / `eigenvalues_sym` no longer do: they are
+  * **The matrix layer** — no longer float64 at the pin. (`chi` is exact:
+    the word is multiplied out over Q in Young's rational seminormal form at
+    the decimal pin, `certified_spectra.exact_word_trace`, and emitted as an
+    mpf of that rational; bean qou-vhbw.) (`min_eig_sym` / `eigenvalues_sym` no longer do: they are
     certified enclosures in ball arithmetic at the exact pin, with the proved
     radius in `min_eig_sym_radius` and the PSD verdict decided from the ball;
     bean qou-vhbw, `certified_spectra.py`.) (`det` no longer does: it is
@@ -132,6 +134,32 @@ rendered at 60 digits (which is the laundering the gate forbids):
     instead, which is NOT understood and was deliberately not shipped.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -141,41 +169,26 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q_FLOAT  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
+from qou_substrate.precision import f64_repr_strings, fmt_datum  # noqa: E402
+from mpmath import mp, mpf  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0_PROTON_EXACT = q_at(85)
+Q0 = float(Q0_PROTON_EXACT)
+
 from experimental_constants import M_E_MEV  # noqa: E402
 from hecke_characters import (  # noqa: E402
     partitions_of, build_seminormal_matrices, dim_q,
 )
 from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-from codata_constants import (
+from codata_constants import (  # noqa: E402  (AME registry)
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
 )
-
-Q0 = float(Q_FLOAT)
-
-# EXACT proton pin, for the quantities that need no matrix (2026-09-13).
-# `qou_substrate.constants.Q` is the FLOAT64 pin — 17 digits of a 50-digit
-# constant — and `dim_q` fed through it lands 2e-16 BELOW an exact integer on
-# four blocks, which `int()` then floors to zero. See MEASURED DEFECT in the
-# module docstring. The matrix layer still runs at `Q0`; see WHAT IS NOT
-# DRAINED HERE for why, and note the two are the same pin at different
-# precision, not two anchors.
-from _precision import set_compute_dps, fmt  # noqa: E402
-from mpmath import mp, mpf  # noqa: E402
-from qou_substrate.constants import Q_50_DIGIT_STR as _Q50  # noqa: E402
-from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
-
-# BEFORE the mpf below, not after: this producer never called
-# `set_compute_dps()` at all, so `mp.dps` was the mpmath default of 15 and
-# `mpf(<50-digit string>)` would have been silently truncated to 15 — the
-# `mp.dps` no-op the precision gates exist to catch, reintroduced by the very
-# line meant to fix a precision bug.
-set_compute_dps()
-
-Q0_PROTON_EXACT = mpf(_Q50)
 
 HERE = Path(__file__).parent
 
@@ -382,7 +395,19 @@ def per_block_evaluation(braid_word, n_0, q=Q0):
         M = block_rep_braid_word(lam, braid_word, q=q)
         if M.size == 0:
             continue
-        chi = float(np.trace(M))
+        # chi EXACTLY at the pin (bean qou-vhbw): the trace is a gauge
+        # invariant, so it is taken in Young's rational seminormal form over Q
+        # at the exact decimal pin (certified_spectra.exact_word_trace) and
+        # kept as mpf; the numpy trace is only a cross-check. Off the pin
+        # (q != Q0) the old float path is kept.
+        if q == Q0:
+            chi_q = _cs.exact_word_trace(lam, braid_word, _cs.pin_fraction())
+            chi = mpf(chi_q.numerator) / chi_q.denominator
+            chi_np = float(np.trace(M))
+            if abs(float(chi) - chi_np) > 1e-8 * max(1.0, abs(chi_np)):
+                raise AssertionError(f"exact chi {chi} != numpy {chi_np} for {lam}")
+        else:
+            chi = float(np.trace(M))
         # det exactly (qou-vhbw): ±q^k from the content formula, no LU.
         det_sign, det_k = exact_block_det(lam, braid_word)
         det = _det_at(det_sign, det_k, q)
@@ -521,6 +546,10 @@ def _serialise(obj):
         return [_serialise(v) for v in obj]
     if isinstance(obj, mp.mpf):
         return fmt(obj)
+    if isinstance(obj, (float, np.floating)):
+        # float64 by construction (numpy matrix layer, Clarabel LP): carried as
+        # its shortest round-trip repr, never padded to 60 digits.
+        return f64_repr_strings(float(obj))
     return obj
 
 
@@ -587,8 +616,8 @@ def dominant_lambda_and_rho_rules(K_eval: dict, n_0: int, observed_rho: int):
 def operator_selection_lp_for_K(per_lambda: list) -> dict:
     K = len(per_lambda)
     # EXPLICIT float64 downcast at the LP boundary (2026-09-13), and it loses
-    # nothing real: `y_times_chi_abs = |y·χ|` already has a float64 factor in
-    # `χ`, which comes out of the numpy matrix layer.
+    # nothing that decides the LP: `χ` is now exact at the pin (qou-vhbw),
+    # but the solver is float64, so `t` is cast here on purpose.
     #
     # It is explicit because it must not be accidental. `y` became `mpf` in
     # this same change, so `np.array([...])` silently produced an OBJECT array
@@ -818,8 +847,8 @@ def main():
             "first-class infra' rule."
         )
         .set_content_block("conj:rho-prefactor-structural")
-        .add_parameter("q_0", Q0)
-        .add_parameter("m_e_MeV", M_E_MEV)
+        .add_parameter("q_0", fmt(Q0_PROTON_EXACT, strip_zeros=True))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
         .add_parameter("n_atoms", len(REGISTRY))
     )
 
@@ -891,8 +920,18 @@ def main():
             "discharge the rounding question categorically.",
         ],
     }
+    registry_out = [
+        {
+            **r,
+            "B_AME_MeV": fmt_datum(
+                AME_B_HE3_MEV_VALIDATION if r["name"] == "he3" else r["B_AME_MeV"],
+                8,
+            ),
+        }
+        for r in REGISTRY
+    ]
     (
-        w.add_data("registry", REGISTRY)
+        w.add_data("registry", registry_out)
          .add_data("per_atom_results", _serialise(per_atom))
          .add_data("cross_particle_consistency", _serialise(consistency))
          .add_data("summary", _serialise(summary))
@@ -909,7 +948,7 @@ def main():
             "inversion (avoids ill-conditioned blocks)."
         )
     )
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"  Witness: {out.name}")
     print(f"  Verdict: {summary['verdict']}")
     if valid_rules:

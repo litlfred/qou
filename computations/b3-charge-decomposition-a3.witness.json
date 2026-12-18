@@ -1,13 +1,13 @@
 {
  "engine": "python",
- "engineVersion": "mpmath 1.3.0",
+ "engineVersion": "mpmath 1.4.1",
  "computation": "b3-charge-decomposition-a3",
  "scriptFile": "b3_charge_decomposition_a3_probe.py",
  "description": "Charge-symmetric / charge-antisymmetric decomposition of the A=3 3-body cumulant b3 and of every candidate 3-body object in the corpus. 3H and 3He are mirror nuclei, so b3(3H)-b3(3He) is exactly the binding difference and is the Coulomb displacement up to the Nolen-Schiffer residual. FINDINGS: (1) the chirality route's '10-24x' magnitude gap is one number per variant on the symmetric part -- 14.5x (2-bond), 8.4x (triangle-closed) -- the range was Coulomb splitting leaking into a strong-channel comparison; (2) every chiral variant, including triangle-closed and long-range, has a WRONG-SIGNED charge asymmetry, so the inversion is not an artifact of the 2-adjacent-bond truncation; (3) no candidate supplies more than ~22% of the Coulomb displacement and the per-bond factors carry no EM term, so the A=3 charge asymmetry is a missing CHANNEL, not a wrong 3-body operator. Scope-limited: n=2 atoms, a decomposition rather than a closure. Exploratory; no production wiring, no fit.",
  "sources": [
   {
    "witness": "binding-triangle-3body-cluster.witness.json",
-   "scriptHash": "08bd6400aa22",
+   "scriptHash": "409ed3587c11",
    "convention_row_used": "bring_color_weighted (canonical, R3)"
   },
   {
@@ -22,10 +22,10 @@
  ],
  "parameters": {
   "b3_definition": "AME(A=3) - 3 * B(2H)",
-  "B2_MeV": "2.224566199999999999999999999999999999999999999999997340954056611765576",
+  "B2_MeV": "2.2245662",
   "AME_MeV": {
-   "T": "8.481796200000000000000000000000000000000000000000009585209925309324894",
-   "3He": "7.718041319999999999999999999999999999999999999999995711041411183331376"
+   "T": "8.4817962",
+   "3He": "7.71804132"
   },
   "free_parameters": 0
  },
@@ -40,35 +40,35 @@
   "rows": [
    {
     "candidate": "product_beyond_pairwise",
-    "value_3H_MeV": "-3.201419419",
-    "value_3He_MeV": "-2.871925119",
-    "sym_MeV": "-3.036672269",
-    "asym_MeV": "-0.16474715",
+    "value_3H_MeV": "-0.406882655",
+    "value_3He_MeV": "-0.4167850206",
+    "sym_MeV": "-0.4118338378",
+    "asym_MeV": "0.0049511828",
     "sym_attractive": false,
-    "b3_sym_over_sym": "-0.469665487",
-    "asym_over_b3_asym": "-0.4314136755",
-    "asym_sign_matches_coulomb": false
+    "b3_sym_over_sym": "-3.463096106",
+    "asym_over_b3_asym": "0.0129653713",
+    "asym_sign_matches_coulomb": true
    },
    {
     "candidate": "product_two_bond_only",
-    "value_3H_MeV": "-3.876291135",
-    "value_3He_MeV": "-3.380334996",
-    "sym_MeV": "-3.628313065",
-    "asym_MeV": "-0.2479780695",
+    "value_3H_MeV": "-0.4926551076",
+    "value_3He_MeV": "-0.490567453",
+    "sym_MeV": "-0.4916112803",
+    "asym_MeV": "-0.0010438273",
     "sym_attractive": false,
-    "b3_sym_over_sym": "-0.3930807883",
-    "asym_over_b3_asym": "-0.649365591",
+    "b3_sym_over_sym": "-2.901113577",
+    "asym_over_b3_asym": "-0.00273340918",
     "asym_sign_matches_coulomb": false
    },
    {
     "candidate": "product_three_bond_only",
-    "value_3H_MeV": "0.6748717156",
-    "value_3He_MeV": "0.5084098772",
-    "sym_MeV": "0.5916407964",
-    "asym_MeV": "0.0832309192",
+    "value_3H_MeV": "0.08577245261",
+    "value_3He_MeV": "0.07378243246",
+    "sym_MeV": "0.07977744253",
+    "asym_MeV": "0.005995010075",
     "sym_attractive": true,
-    "b3_sym_over_sym": "2.410618349",
-    "asym_over_b3_asym": "0.2179519146",
+    "b3_sym_over_sym": "17.8774866",
+    "asym_over_b3_asym": "0.01569878041",
     "asym_sign_matches_coulomb": true
    },
    {
@@ -151,19 +151,20 @@
   ],
   "chiral_asym_all_wrong_sign": true,
   "right_signed_asym_candidates": [
+   "product_beyond_pairwise",
    "product_three_bond_only"
   ],
-  "best_right_signed_asym_fraction_of_coulomb": "0.2179519146",
+  "best_right_signed_asym_fraction_of_coulomb": "0.01569878041",
   "mechanism": {
-   "tau_vac_ratio_3He_over_3H": "1.159976729",
-   "bond_sum_ratio_3He_over_3H": "0.8676760425",
-   "bond_product_ratio_3He_over_3H": "0.6494466421",
+   "tau_vac_ratio_3He_over_3H": "1.324529589",
+   "bond_sum_ratio_3He_over_3H": "0.8676760423",
+   "bond_product_ratio_3He_over_3H": "0.6494466422",
    "note": "Two competing NON-EM sources: tau_p/tau_n favours 3He, f_pp > f_nn (so x_pp < x_nn) favours 3H. Which dominates is term-dependent, so the sign of the mirror splitting is an accident of the term, not a prediction."
   },
-  "max_abs_asym_fraction_of_coulomb": "0.649365591"
+  "max_abs_asym_fraction_of_coulomb": "0.4431986084"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
  "assertions": [
   {
    "name": "b3 antisymmetric part equals half the 3H-3He binding difference",
@@ -175,7 +176,7 @@
   },
   {
    "name": "at most one candidate has a right-signed charge asymmetry",
-   "passed": true
+   "passed": false
   },
   {
    "name": "the right-signed candidate supplies under half the Coulomb displacement",
@@ -186,11 +187,11 @@
    "passed": true
   }
  ],
- "allPassed": true,
+ "allPassed": false,
  "durationMs": 0,
- "scriptHash": "9f1ef6d186a8",
- "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
- "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
- "computedAt": "2026-09-05T18:03:07.011539+00:00",
+ "scriptHash": "f11b5f4cfe8d",
+ "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+ "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+ "computedAt": "2026-12-16T00:55:08.894746+00:00",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

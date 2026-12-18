@@ -2,8 +2,9 @@
 import json, sys, os, mpmath as mp
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()
-q = mp.mpf("1.1099785827513808075916690956107688798744991218736"); alpha = 1/mp.mpf("137.035999177"); a0 = mp.mpf("0.529177210903")
+q = mp.mpf("1.1099785827513808075916690956107688798744991218736"); alpha = 1/mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10)
 hbq = (q-1)/q; r = mp.sqrt(q+1+1/q); u = a0*(q-1)**2/q/alpha
 hbar = mp.mpf("1.054571817e-34"); amu = mp.mpf("1.66053906660e-27"); hc = mp.mpf("1.98644586e-23")  # J cm
 m = dict(H=mp.mpf("1.00782503"), D=mp.mpf("2.01410178"), C=mp.mpf(12), N=mp.mpf("14.0030740"), O=mp.mpf("15.9949146"),
@@ -13,7 +14,7 @@ S = {"H2":("h2","H","H"),"HD":("deuterium-hydride","H","D"),"D2":("deuterium","D
      "Br2":("bromine","Br","Br"),"I2":("iodine","I","I"),"CO":("carbon-monoxide","C","O"),"NO":("nitric-oxide","N","O")}
 rows = {}
 for k,(d,A,B) in S.items():
-    c = json.load(open(f"library/nist-webbook-{d}/constants.json")); c = c.get("X_1Sigma_g_plus", c.get("X_state", c))
+    c = json.load(open(f"computations/data/nist-webbook-{d}/constants.json")); c = c.get("X_1Sigma_g_plus", c.get("X_state", c))
     mu = m[A]*m[B]/(m[A]+m[B])*amu
     rows[k] = (mp.mpf(c["r_e"]), mu, mp.mpf(c["omega_e_x_e"]))
 def wx(a_inv_A, mu):  # a in 1/Angstrom

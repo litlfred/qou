@@ -10,4 +10,7 @@ export default proof({
     "rem:markov-z-reconciliation",
   ],
   cites: ["wenzl1988"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal status of the cited input: \"This closed form is cited from \\cite{wenzl1988}; its Lean statement is pending.\"" },
+  ],
 });

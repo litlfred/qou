@@ -194,9 +194,11 @@ def main() -> int:
     print("CHECK 4 — matrices vs hecke_characters.build_seminormal_matrices_mp")
     try:
         from mpmath import mp as _mp
-        _mp.dps = 50
+        from qou_substrate.constants import q_at
+        from qou_substrate.precision import set_compute_dps
+        set_compute_dps(85)
         from hecke_characters import build_seminormal_matrices_mp
-        qv = _mp.mpf("1.1099785827513808")           # proton pin, per AGENTS.md
+        qv = q_at(85)                                 # proton pin, per AGENTS.md
         port_ok, worst = True, _mp.mpf(0)
         for n in (2, 3, 4):
             for lam in partitions_of(n):
@@ -208,7 +210,7 @@ def main() -> int:
                     tr_ref = sum(R[i, i] for i in range(dim))
                     tr_mine = _mp.mpf(str(sp.nsimplify(
                         sp.trace(S).subs(q, sp.Rational(str(qv))))
-                        .evalf(50)))
+                        .evalf(85)))
                     worst = max(worst, abs(tr_ref - tr_mine))
                     if abs(tr_ref - tr_mine) > _mp.mpf("1e-40"):
                         port_ok = False

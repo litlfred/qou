@@ -18,7 +18,7 @@ false, so the paper must not call it a conjecture, and the real hypothesis lives
 | `DecayFunctionalIsWeightTrace` (C1) | inhabited for the functional it names: a definition |
 | `NucleonElementsAreGammaGammaBase` (C2) | inhabited for the elements it names: a choice |
 | `TritiumMirrorCoulombClosure` (replaced) | was inhabited for `dE := E(³He) − E(³H)`; the hypothesis is now `StrongChargeSymmetryK3` (`χpp = χnn`) |
-| `ElectroweakVevFixedPointClassP` | the fixed point is **unique** when `H < 3ℏ_q²·T` (derived) |
+| `ElectroweakVevFixedPointClassP` | the fixed point is **unique** when `H < 3h²·T` (derived) |
 | `WeakAxialAndCabibboCayleyClass` | classical limit `g_A⁽⁰⁾(1) = 5/4` (derived) |
 
 No measured value enters any statement below.
@@ -166,15 +166,15 @@ read as `Ring.inverse α_v`; this section follows them. -/
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 open QOU.StandardModel in
-/-- **The electroweak fixed point is unique** when `ℏ_q² H > 0` and `H < 3ℏ_q²·T_EW`: two positive
+/-- **The electroweak fixed point is unique** when `h² H > 0` and `H < 3h²·T_EW`: two positive
 fixed points of the Bring–Schwinger equation coincide. So `ElectroweakVevFixedPointClassP`
-names one number, not a choice among roots. (At `q = 1`, `ℏ_q = 0` and the cubic drops to a
+names one number, not a choice among roots. (At `q = 1`, `h = 0` and the cubic drops to a
 quadratic, which can have two positive roots; the condition fails there.) Over an ordered
 commutative ring the two fixed points are taken to be units, as `1 / α_v` asks; over an ordered
 field that is automatic from `0 < α_v`. -/
 theorem ew_fixed_point_unique (p q α β : K)
-    (ha : 0 < (hbarQ q) ^ 2 * ewHabiroNormP p q)
-    (hdisc : ewHabiroNormP p q ^ 2 < 3 * ((hbarQ q) ^ 2 * ewHabiroNormP p q) * ewFixedPointConstP p q)
+    (ha : 0 < ewLoopContraction q * ewHabiroNormP p q)
+    (hdisc : ewHabiroNormP p q ^ 2 < 3 * (ewLoopContraction q * ewHabiroNormP p q) * ewFixedPointConstP p q)
     (hαu : IsUnit α) (hβu : IsUnit β)
     [hα : ElectroweakVevFixedPointClassP p q α] [hβ : ElectroweakVevFixedPointClassP p q β] :
     α = β := by

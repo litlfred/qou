@@ -19,12 +19,12 @@ bin commit `e9772f65b`). The numeric comparison they made — bounded tail vs th
 `computations/deltalambda/a3_precision_order_decomposition_probe.py`, which asserts all three. The
 `|aₖ| ≤ 2` coefficient bound used there is an assumption of the probe, not a result.
 -/
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.Ring.Abs
 
 namespace QOU.MassTheory.A3PrecisionOrderSeparation
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Bounded coefficient ⇒ bounded higher-order contribution.** A higher-order cluster term
 `a · c · h²` with a coefficient bounded by `|a| ≤ B` contributes at most `B · c · h²` in magnitude

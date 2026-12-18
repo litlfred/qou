@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T08:08:06.488984+00:00",
-  "commitSha": "349705d66fe944ece93473d1817b66a1777a9e66",
+  "computedAt": "2026-12-16T21:47:09.696132+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "stage_t2_symbolic_heavy_quark_and_georgi_jarlskog_identities_exact",
@@ -46,15 +46,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 26,
   "computation": "heavy-quark-unification-rg",
   "scriptFile": "heavy_quark_unification_rg_probe.py",
   "scriptHash": "13bcbe9c80b0",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "471e3815215a84a521019bbafa8383185b32ac1f",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {

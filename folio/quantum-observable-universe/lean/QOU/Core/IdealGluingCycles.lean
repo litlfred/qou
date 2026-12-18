@@ -54,6 +54,18 @@ def cycleSum (ang : Fin n × Fin 3 → M) (φ : Flag n) (N : ℕ) : M :=
 def cycleHol (p : Fin n × Fin 4 → H) (φ : Flag n) (N : ℕ) : H :=
   ((List.range N).map fun m => (p (exitFace (G.next^[m] φ)))⁻¹).prod
 
+/-- One more step multiplies the holonomy by the inverse pairing of the face crossed. -/
+theorem cycleHol_succ (p : Fin n × Fin 4 → H) (φ : Flag n) (N : ℕ) :
+    cycleHol G p φ (N + 1) = cycleHol G p φ N * (p (exitFace (G.next^[N] φ)))⁻¹ := by
+  simp [cycleHol, List.range_succ]
+
+theorem cycleHol_zero (p : Fin n × Fin 4 → H) (φ : Flag n) : cycleHol G p φ 0 = 1 := by
+  simp [cycleHol]
+
+theorem cycleSum_succ (ang : Fin n × Fin 3 → M) (φ : Flag n) (N : ℕ) :
+    cycleSum G ang φ (N + 1) = cycleSum G ang φ N + ang (edgeKey (G.next^[N] φ)) := by
+  simp [cycleSum, List.range_succ]
+
 /-- **The edge condition at a flag**, with cycle length `N` and target angle `θ`. -/
 def CycleCond (ang : Fin n × Fin 3 → M) (θ : M) (p : Fin n × Fin 4 → H) (φ : Flag n)
     (N : ℕ) : Prop :=

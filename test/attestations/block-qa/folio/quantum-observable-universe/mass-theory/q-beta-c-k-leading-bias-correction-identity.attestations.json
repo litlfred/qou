@@ -70,6 +70,22 @@
         },
         "reviewed_tree": "21782905082711ac0b35d0316e139ce3c6e54214",
         "evidence": "1-to-1 statement and proof equivalence verified: q-beta-c-k-leading-bias-correction-identity.md states the exact [CommRing R] identity hat_c_k - hat_c_{k+1}*u_0 = c_k^{alg} - c_{k+2}^{alg}*u_0^2 under hat_c_j = c_j^{alg} + c_{j+1}^{alg}*u_0 (and exact recovery when c_{k+2}^{alg}=0), matching QOU.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg (q-beta-c-k-leading-bias-correction-identity.lean:60-65, lean-direct exit 0, 0 sorry) and q-beta-c-k-leading-bias-correction-identity-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "1fbda92c2930",
+          "ts": "f1d30ca71f46",
+          "lean": "581587eab850"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:38:51.365212Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: 'substrate anchor' -> 'aether anchor' in a parenthetical (1dcbf0c1248). Sibling .lean compiles (EXIT 0); bias_correction_recovers_alg (propext, Quot.sound) is exactly hat c_k - hat c_{k+1} u = c_k - c_{k+2} u^2 over any CommRing for the stated bias model biasedExtraction; the exact-when-c_{k+2}=0 clause is bias_correction_recovers_alg_exact_when_truncated. Proof .md (prf:...-proof) explains why subtracting hat c_{k+1} u removes the leading bias and shows the cancellation. No measured values in the statement or proof (u_0 reading is a parenthetical). Side note, not an agreement issue: uses[] lists conj:q-beta-c-k-recursion-from-habiro-q-difference though the identity does not depend on it."
       }
     ],
     "milnor-amalgamated-flow": [

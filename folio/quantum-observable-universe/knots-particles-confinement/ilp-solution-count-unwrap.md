@@ -1,4 +1,4 @@
-*The number of distinct ILP solutions at a given :refterm[confinement level]{#confinement-level} dictates the **unwrap depth** required to uniquely specify an atom-knot's normal form.*
+*The number of distinct ILP solutions at a given :refterm[confinement level]{#confinement-level} dictates the **unwrap depth** required to uniquely specify an atom-word's normal form.*
 
 *Let $K$ be an atom at :refterm[aether parameter]{#aether-parameter} $q$ with normal form currently expressed at level $\ell$. Let $N_\ell(K, q)$ be the number of integer solutions $x \in \mathbb{Z}_{\geq 0}^M$ to the Frobenius positivity ILP $\mathrm{G}(q)\, x \geq 0$ within the :refterm[confinement filtration]{#confinement-level} $J^\ell(q)$.*
 
@@ -21,7 +21,7 @@ $$
 *Non-magic atoms typically exhibit $N_\ell = 1$ at the coarsest useful level. A single inter-nucleon configuration suffices. Magic atoms exhibit $N_\ell \geq 2$ at the nucleon level. Shell closure permits multiple equivalent assemblies of the closed shell. Each corresponds to a distinct normal form at the quark level. Double-magic atoms exhibit $N_\ell \geq 3$ because both :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} closures contribute degeneracy.*
 
 **Formal statement.**
-*Let $K$ be an atom-knot. Then:*
+*Let $K$ be an atom-word. Then:*
 
 $$
   \boxed{\; \text{NF-depth}(K, q) = \text{coarsest level } \ell \text{ with } N_\ell(K, q) = 1 \;}
