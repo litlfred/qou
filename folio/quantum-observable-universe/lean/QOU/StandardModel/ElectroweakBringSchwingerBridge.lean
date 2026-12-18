@@ -18,8 +18,13 @@ Algebraic core of the electroweak Bring–Schwinger bridge (`epic qou-dk7p`):
    symbolic-period (`p : K`) zero-mode `ewBringZeroModeP p = p⁻¹ = (3/2) · bringZeroModeValueP p`
    (`Ring.inverse`, for units `2`, `3`, `5`).
 3. **Section 3 (`[CommRing K]`, unit hypotheses):** `π`-free tree complexities `ewBareCrossingComplexity`,
-   `ewDressedTreeComplexity`, `hbarQ`, and symbolic-period fixed-point cubic equivalence
-   `ewFixedPoint_iff_cubicP`.
+   `ewDressedTreeComplexity`, `hbarQ`, the loop contraction `ewLoopContraction q = h² =
+   (q − q⁻¹)²`, and symbolic-period fixed-point cubic equivalence `ewFixedPoint_iff_cubicP`.
+
+The loop parameter of the fixed point is `c = h²`, the corpus Hecke-skein bar contraction
+(`hecke_skein_bar_contraction`, the same contraction as the EM relation), by owner ruling
+2026-12-18: the law is bar-invariant, which excludes the former `c = ℏ_q²` (`ℏ_q = 1 − q⁻¹`);
+the change is numerically inert (0.15 ppb on `N_v`).
 
 The `ℝ` (`p = Real.pi`) specialization lives in
 `QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal`.
@@ -203,6 +208,24 @@ noncomputable def ewDressedTreeComplexity {K : Type*} [CommRing K] (q : K) : K :
 /-- Asymmetric Habiro deformation parameter `ℏ_q = 1 - q⁻¹` over `[CommRing K]`. -/
 noncomputable def hbarQ {K : Type*} [CommRing K] (q : K) : K := QStep.stepBwd (Ring.inverse q)
 
+/-- Electroweak loop contraction `c = h² = (q - q⁻¹)²` over `[CommRing K]`: the bar-Hermitian
+2-vertex Hecke-skein contraction (`hecke_skein_bar_contraction`), the same contraction as the
+EM relation. Owner ruling 2026-12-18 replaces the former `ℏ_q² = (1 - q⁻¹)²`. -/
+noncomputable def ewLoopContraction {K : Type*} [CommRing K] (q : K) : K :=
+  (q - Ring.inverse q) ^ 2
+
+/-- The loop contraction is a square, hence nonnegative over an ordered ring. -/
+theorem ewLoopContraction_nonneg {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (q : K) : 0 ≤ ewLoopContraction q :=
+  sq_nonneg _
+
+/-- The loop contraction is bar-invariant: `c(q⁻¹) = c(q)` for a unit `q`. -/
+theorem ewLoopContraction_bar {K : Type*} [CommRing K] (q : Kˣ) :
+    ewLoopContraction ((q⁻¹ : Kˣ) : K) = ewLoopContraction (q : K) := by
+  unfold ewLoopContraction
+  rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  ring
+
 section SymbolicPeriodFixedPoint
 
 variable {K : Type*} [CommRing K]
@@ -248,13 +271,15 @@ noncomputable def ewFixedPointConstP (p q : K) : K :=
 noncomputable def ewHabiroNormP (p q : K) : K :=
   qIntBal q 2 * Ring.inverse (8 * p)
 
-/-- Symbolic electroweak self-consistency relation `1 / α_v = T_EW - α_v · H · (1 - ℏ_q² · α_v)`. -/
+/-- Symbolic electroweak self-consistency relation `1 / α_v = T_EW - α_v · H · (1 - h² · α_v)`
+with `h² = ewLoopContraction q`. -/
 def IsElectroweakVevFixedPointP (p q α_v : K) : Prop :=
-  Ring.inverse α_v = ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - (hbarQ q) ^ 2 * α_v)
+  Ring.inverse α_v =
+    ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - ewLoopContraction q * α_v)
 
-/-- Symbolic characteristic electroweak cubic `ℏ_q² H α_v³ - H α_v² + T_EW α_v - 1`. -/
+/-- Symbolic characteristic electroweak cubic `h² H α_v³ - H α_v² + T_EW α_v - 1`. -/
 noncomputable def ewFixedPointCubicP (p q α_v : K) : K :=
-  (hbarQ q) ^ 2 * ewHabiroNormP p q * α_v ^ 3 - ewHabiroNormP p q * α_v ^ 2
+  ewLoopContraction q * ewHabiroNormP p q * α_v ^ 3 - ewHabiroNormP p q * α_v ^ 2
     + ewFixedPointConstP p q * α_v - 1
 
 /-- Equivalence between the symbolic self-consistency equation and vanishing of
@@ -267,7 +292,7 @@ theorem ewFixedPoint_iff_cubicP (p q α_v : K) (hα : IsUnit α_v) :
   · intro h; linear_combination -α_v * h + e
   · intro h
     linear_combination -Ring.inverse α_v * h +
-      (ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - (hbarQ q) ^ 2 * α_v)) * e
+      (ewFixedPointConstP p q - α_v * ewHabiroNormP p q * (1 - ewLoopContraction q * α_v)) * e
 
 /-- Symbolic ordered-ring conjecture carrier (`§3b-cond`, NO instance). -/
 class ElectroweakVevFixedPointClassP [LinearOrder K] [IsStrictOrderedRing K]

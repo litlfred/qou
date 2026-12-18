@@ -2774,6 +2774,8 @@ import QOU.StandardModel.TypeBMuonEquipartitionDischarge
 import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
+import QOU.StandardModel.VevFreeLawStructure
+import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
 import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
@@ -4010,6 +4012,7 @@ import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
 import QOU.Transcendental.StandardModel.AnomalousMomentIntegral
 import QOU.Transcendental.StandardModel.ComptonHelicityAngular
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
+import QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal
 import QOU.Transcendental.StandardModel.ElectroweakGmPeriodZeroModeScaleReal
 import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
 import QOU.Transcendental.StandardModel.ElectroweakVevGapsReal

@@ -1,0 +1,182 @@
+# Electroweak-vev fixed point: second attack (2026-12-18)
+
+Subject: the conditional row `ident:electroweak-vev-fixed-point`
+([block](../../folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md)),
+
+$$
+\frac{1}{\alpha_v} = q\,\frac{[2]_q}{2}[4]_q[6]_q[8]_q + \frac{1}{\pi} + \sigma\,\alpha_v H\,(1 - c\,\alpha_v),
+\qquad H = \frac{[2]_q}{8\pi},\quad \sigma_{\mathrm{vev}} = -1,\quad v = m_p/\alpha_v .
+$$
+
+Two rounds of parallel agents (A, B, C, D, E1, E2, E4, plus a literature agent and an ingest
+agent) each attacked one slot. Nothing closed outright. Every slot now rests on at most one
+named premise, and several routes converge on the same premise. No measured value enters any
+derivation; every comparison was preregistered before it ran.
+
+## Owner ruling applied in this PR
+
+**c = h², the corpus skein contraction** (`hecke_skein_bar_contraction`, the same contraction
+as the EM relation), by owner ruling 2026-12-18 (decision card
+`cmsg_01CLiYvjTLE97k3bqmy2GDQMGLsLejG3ScD2TnZv1EWLvZ`, 14:35Z): the law is bar-invariant, so
+ℏ_q² = (1 − q⁻¹)² is excluded. The change is numerically inert: N_v moves by +0.15 ppb, and the
+v_weak residual goes from −29.37 ppb to −29.22 ppb (−0.114 σ either way).
+
+Where it lands:
+
+- Lean: `ewLoopContraction q = (q − q⁻¹)²` with `ewLoopContraction_nonneg` and
+  `ewLoopContraction_bar` in
+  [`ElectroweakBringSchwingerBridge.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean);
+  every vev definition (`IsElectroweakVevFixedPointP`, `ewFixedPointCubicP`, their ℝ forms,
+  `EwVevHypotheses.c_loop`, the ℚ witnesses, `ewClearedFixedPointCubicUnit`) now uses it.
+- ℚ cut: `ewNvProtonCut` in
+  [`ElectroweakConditionalDischarge.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakConditionalDischarge.lean)
+  is re-certified as `[2624181688584, 2624181688587]/10¹⁰` (same width 3·10⁻¹⁰) with the
+  enclosure `cH = h²H ∈ [1748489689/(5·10¹¹), 3496979379/10¹²]` (the box the EM certificate
+  already used for h²H). Endpoints were computed exactly (Fraction arithmetic) at the proton pin.
+- Producers re-run: `computations/master_atlas_jacobian_80dps.py`,
+  `computations/probes/electroweak_bring_schwinger_bridge_probe.py`,
+  `computations/probes/accuracy_conditional_discharge_probe.py`,
+  `computations/probes/scorecard_vewd_mk_mpi_audit_probe.py`; then
+  `scripts/generate-accuracy-scorecard.py --write` (ACCURACY.md, accuracy-headlines witness).
+- The preregistered exploratory probes `ew_vev_gaps_probe.py` and
+  `ew_vev_fixed_point_slot_sensitivity_probe.py` still evaluate the former form
+  (`c = hbar_q^2`, labelled "as published" there); they record past results and were not re-run.
+
+## Results by slot
+
+| slot | before | now | named premise | Lean |
+|---|---|---|---|---|
+| self-consistency κ | "m_p/v is not a gauge coupling" (no-go) | the cubic is the planar Dyson / resolvent equation; α_v is a dressed propagator; contraction, uniqueness and loop expansion **proved** | P_res → P_rate: the law is a signed free compound Poisson law with rate [2]·μ₁, μ₁ = 1/(π b₁) | [`VevResolventContraction`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/VevResolventContraction.lean), [`VevFreeLawStructure`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/VevFreeLawStructure.lean) |
+| loop sign σ | a fit of one sign (4.4σ / 8.9σ) | three independent routes give the same premise: Frobenius–Schur (B), negated cumulants (E2), w₂-twisted q-2DYM (E1) | `EwLoopContentIsDoublet`: the loop runs over the weak doublet V, closed by ε | drafts B, E1 (not built) |
+| c = ℏ² vs h² | inert choice | h² **forced** under P_bar (bar-invariant law) or under a uniform jump law (EM already uses h²); ℏ² excluded by both; **applied in this PR** | P_bar | `ewLoopContraction_bar` |
+| dressing e = 1 | isolated by data, not derived | ([2]/2)^(n−2) on S_{0,n} from q-2DYM with classical bulk and quantum boundary (the only one of 2232 amplitudes that gives both trees) | `BulkClassicalBoundaryQuantum` | drafts A, E1 |
+| factor q | not derived | framing, writhe and Casimir **refuted**; one abelian unit twist (= one ordered Haar weight) | `OneAbelianUnitTwist` = `TreeOrderedSingletWeight` | drafts D, E1 |
+| zero mode 1/π | value proved, rule fitted | standard 2DYM gives no 1/π; U(1)^n gives n/(2e²A) | `AbelianZeroModeCoupling` (e² = 1/8) | draft E1 |
+| archimedean step | — | π enters once (1/Area = 1/(12p)); the cubic is linear in p; certificate with rational π bounds | none beyond a rational π enclosure | draft E4 |
+| G_F | — | √2 G_F m_p² = α_v² is kinematic given v = m_p/α_v (linear-in-mass resolvent) | P_lin | `VevFreeLawStructure.fermi_kinematics` |
+
+The drafts of agents A, B, D, E1 and E4 (`OneIntegerSectorRule`, `LoopSignGrading`,
+`ChiralMarkovTorus`, `QDeformed2DYMTree`, `VevArchimedeanStep`) were not built and are not in
+this PR; E1's draft has one `sorry`.
+
+### What the two compiled modules state
+
+Both are ring-first (strictly ordered commutative ring, or commutative ring / domain): the
+agents' field-valued drafts were restated with inverses as named elements (`F x · D x = 1`,
+`a·ainv = 1`) and `x ≤ 2/T` as `x·T ≤ 2`.
+
+`VevResolventContraction` (generic T, H, c ≥ 0):
+the map F(α) = 1/(T − αH(1 − cα)) sends [0, 2/T] into [1/T, 2/T] (given 4H ≤ T², 2c ≤ T), is
+Lipschitz with constant 4H/T² (stated cleared, T²|Fx − Fy| ≤ 4H|x − y|), so its n-th iterate is
+within (4H/T²)ⁿ of the fixed point
+(iteration is the loop expansion), and the fixed point is unique when 4H < T². The fixed point is
+equivalent to the R-transform form T = 1/a + R(a), R(w) = Hw − cHw² (free cumulants κ₂ = H,
+κ₃ = −cH); for c = 0 the root is the semicircle resolvent 2/(T + √(T² − 4H)). Loop counting:
+a connected 1PI two-point graph has V = 2L with cubic vertices and V = L with quartic ones.
+
+`VevFreeLawStructure`: (E1) rescaling obstruction: κ₂(X)·r² = c²s³, so with c ≠ 0 no rescaled
+element over ℚ(q) carries the law (0, H, −cH), H ∉ ℚ(q); (E2) the EM form is the same resolvent
+equation with all free cumulants negated; (E3) the Wick-rotated EW equation reproduces the real
+EM form only at c = 0; (E4) the Hecke relation σ² = hσ + 1 with τ(1) = 1, τ(σ) = 0 gives free
+cumulants (κ₂, κ₃) = (1, h); (E5) M_W = gv/2 and G_F = √2g²/(8M_W²) give √2 G_F m² = (m/v)²
+(with s² = 2 standing for √2 and inverses of g, v, 2 as named elements).
+
+## Refutations
+
+- Loop sign from (−1)^F, from bar parity, or from a Euclidean rotation: refuted (B, E2).
+- Factor q from framing, writhe or a Casimir weight: refuted (D; Hikami's framing prefactors
+  lie in q^{(3/2)ℤ}; no SU(2)_q twist ratio equals q^{±1}).
+- Standard 2DYM as the source of 1/π: refuted (Witten 1992 gives π only in even powers).
+- ℏ_q² as the loop contraction: excluded by bar invariance (applied above).
+
+## Tensions
+
+- Per-carrier dressings consistent with the corpus mass-ratio exponents sum to 0 mod 3, so e = 1
+  must be a sector-level object (E4).
+- With N12: a CP-self-conjugate Higgs in A₊ gives the wrong loop sign; the A₊ part of σ⁸ is a
+  scalar (B and the N12 thread).
+
+## Third sector and predictions
+
+The corpus has exactly two relations of the shape tree + zero mode + loop (EM and the vev);
+no third sector exists to test against (E4). The post-hoc rules of A (RA), B (RB) and D (RD)
+therefore survive untested. Predictions recorded in advance (σ in the convention
+1/α = T + σαH(1 − cα)):
+
+| hypothetical sector | RA: e, z, σ | RB: σ | RD: dressing |
+|---|---|---|---|
+| colour, T(2,9) | −1, 1/(3π), −1 | +1 | [3]/3 |
+| colour, T(3,5) | −1, 1/(3π), −1 | −1 | [3]/3 |
+| colour, T(2,9) + T(3,5) | 0, 2/(3π), +1 (this is the EM relation) | +1 | [3]/3 |
+| Higgs quartic, T(2,8) | −1, 1/(3π), −1 | −1 | [2]/2 (e = +1) |
+| θ_W, slots W and B | 0, 2/(3π), +1 | −1 | [2]/2 |
+| gravity | −2, 0, +1 | −1 | none |
+
+A colour sector on T(2,9) and θ_W separate RA from RB; the Higgs quartic separates RA from RD.
+None becomes a test until the corpus fixes a carrier set, a scale-fixed observable, that the
+observable obeys tree + zero mode + loop with the same H and c, and the tree functional.
+
+## Lean and doc hygiene in this PR
+
+- `ElectroweakConditionalDischarge`: the docstrings no longer call the loop sign discharged. It
+  is the premise `sector_group` of `EwVevReducedHypotheses`, built into the statements of
+  `MinimalElectroweakVevBridgeClass` and `BringZeroModeScaleIdentification` and closed by `rfl`.
+  The π-valued reductions (which reach π through `ewHabiroNorm` and `perCarrierZeroMode`)
+  moved behind the boundary, one archimedean step per module:
+  [`ElectroweakConditionalDischargeReal/MinimalBridge.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/ElectroweakConditionalDischargeReal/MinimalBridge.lean)
+  (`MinimalElectroweakVevBridgeClass`) and
+  [`ElectroweakConditionalDischargeReal.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/ElectroweakConditionalDischargeReal.lean)
+  (`BringZeroModeScaleIdentification`), names unchanged. The CommRing Haar-dressing theorem and
+  the π-free `ElectroweakDressingFactor` lemmas stay in the base module (§6, §7), which no longer
+  imports any `QOU/Transcendental/` module, so its "zero transcendental tokens" is now true.
+- `Archimedean step: T1` → `T3` on the seven electroweak Real modules: there π is the
+  Gauss–Bonnet area of Σ₄ (a geometric step), not a Bohr–Mollerup continuation. With a rational
+  π enclosure it would be T2.
+- `docs/audits/2026-11-20-ew-vev-gaps.md` and the `ElectroweakVevGaps` docstrings said the sign
+  rule is s = −sgn b₀. With b₀ = −(11/3)C_A + … (negative for SU(2)_L) and `signRule b = sgn b`,
+  the Lean computes s = +sgn b₀; the prose now says so.
+
+Still open from the hygiene list: E4's gap G1 (the ℚ cut certificate quantifies over a box for
+T, H, cH; nothing in Lean proves T(q₀, π) lies in that box) and the ℝ use of
+`ElectroweakVevGaps` (`treeK`, `su2_coupling_not_selfConsistent`, no π) could be restated over an
+ordered field.
+
+## Literature
+
+Prior art (literature-first rule): the finite-QED eigenvalue programme (Johnson–Baker–Willey
+1964, Adler 1972, Gell-Mann–Low 1954; the caution of Acharya–Narayana Swamy, hep-th/9910008);
+gap-equation and condensate determinations of v (Nambu–Jona-Lasinio, Miransky–Tanabashi–Yamawaki
+1989, Bardeen–Hill–Lindner 1990, the Hill–Simmons review hep-ph/0203079, Quigg–Shrock 0901.3958);
+technicolor (Weinberg 1976/79, Susskind 1979); mass sum rules (López Castro–Pestieau); q-deformed
+2DYM (Aganagic–Ooguri–Saulina–Vafa hep-th/0411280; Witten 1991/1992); screening rules across
+U(1) and SU(2) (Martín–Ruiz Ruiz hep-th/0007131, Nink–Reuter 1208.0031); torus-link invariants
+(Rosso–Jones 1993, open restatement Stevan 1003.2861; Hikami 2004).
+
+Added to `references.bib` (arXiv-verified authors and title; unverified fields named in each
+entry's note, all `[unreviewed]`): `acharya-narayanaswamy-1997`, `quigg-shrock-2009`,
+`lopezcastro-pestieau-2007`, `lopezcastro-pestieau-2013`, `martin-ruizruiz-2001`,
+`witten1992-2d-revisited`, `aganagic-ooguri-saulina-vafa-2005`, `hill-simmons-2003`,
+`nink-reuter-2013`, `stevan2010`.
+
+**To verify before adding** (54 entries, full BibTeX with per-field notes in
+[`2026-12-18-ew-vev-ingest/references-to-add.bib`](2026-12-18-ew-vev-ingest/references-to-add.bib)):
+adler1972, johnson-baker-willey1964, gellmann-low1954, nambu-jonalasinio1961,
+miransky-tanabashi-yamawaki1989, bardeen-hill-lindner1990, weinberg1976, weinberg1979,
+susskind1979, finkelstein2012-slq2-sm, finkelstein2009-slq2-substructure, beck2002,
+gross-wilczek1973, politzer1973, nielsen1981-af-spin, hughes1980, hughes1981,
+martin-sanchezruiz-1999, witten1991-2d-qgt, arxiv-hep-th-0509167, thooft1974, schwinger1962,
+pagels-stokar1979, miransky-yamawaki1997, holdom1981, yamawaki-bando-matumoto1986,
+appelquist-karabali-wijewardhana1986, meissner-nicolai2007, hur-ko2011,
+holthausen-kubo-lim-lindner2013, agrawal-barr-donoghue-seckel1998, graham-kaplan-rajendran2015,
+shaposhnikov-wetterich2010, froggatt-nielsen1996, veltman1981, ferrara-girardello-palumbo1979,
+gross-taylor1993, gross-taylor1993b, cordes-moore-ramgoolam1995, migdal1975, rusakov1990,
+mckean-singer1967, faltings1984, wyler1969, robertson1971, dirac1937, eddington1946,
+bleher-lyubich1991, derrida-deseze-itzykson1983, nink-reuter-2013b, bilson-thompson2025,
+gavrilik-kachurik-tertychnyj2004, buniy-kephart2003, buniy-kephart2005.
+
+Open: Biane's Jucys–Murphy/semicircle paper (Adv. Math. 138, 1998) was not ingested.
+Correction: hep-th/9910008 is by Acharya and Narayana Swamy, not Baker–Johnson (the agents'
+literature list misattributed it).
+
+Fair-use triage summaries of eleven papers (no full text; not `library/` extractions) are in
+[`2026-12-18-ew-vev-ingest/`](2026-12-18-ew-vev-ingest/README.md).
