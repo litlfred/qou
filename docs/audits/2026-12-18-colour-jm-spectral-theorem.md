@@ -66,5 +66,21 @@ Lean: `CableJMHecke.lean`, `CableJMPrimitive.lean`, `CableJMBlocks.lean`, `Cable
   ring hypothesis that `q^{2d} − 1` is a unit for `d ≠ 0`. The matrix-unit hypothesis of
   `block_cable_cut` is gone.
 
-Still open: building the swap-closed set and its paths from a shape `λ` (standard Young tableaux),
-which is combinatorics only.
+## Update: the block of a shape
+
+Lean: `CableContentShapes.lean` (pure combinatorics), `CableJMShapeCut.lean` (stage 2, standard
+axioms).
+
+- `IsCont.sw_adm`, `cnt_sw`: an admissible swap keeps a content vector and its contents.
+- `IsCont.alt_up` / `alt_dn`: for `a ≥ 0` the entries `a, a + 1` of a content vector alternate
+  starting with `a` (mirror for `a ≤ 0`), stated by counts. Only the "between" rule is used.
+- `tail_free_up` / `tail_free_dn`: if `w` ends in `c` and `u` has the same contents, nothing at
+  distance `≤ 1` from `c` follows the last `c` of `u`. Comparing the alternation counts of `u` and
+  `w` gives a contradiction otherwise.
+- `reach_of_cnt` (Okounkov–Vershik connectivity, their §6): content vectors with the same
+  contents are joined by admissible swaps. Bubble the last `c` of `u` to the end, then induct.
+- `shapeBlock m u₀` (standard tableaux of the shape of `u₀`), `shapeBlock_closed`,
+  `shapeBlock_path`, `shape_paths`, and `jm_shape_cable_cut`: the cable cut through the block of
+  every shape, with no units hypothesis and no data beyond an enumeration of the block.
+
+Nothing is left open in this chain for `p + 2` strands of the Hecke window.

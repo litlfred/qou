@@ -1911,6 +1911,7 @@ import QOU.MassTheory.LinearChainBondCount
 import QOU.MassTheory.LinkingWeightWedderburn
 import QOU.MassTheory.LogPoleAtInfinityPolynomialForm
 import QOU.MassTheory.MTower.CableBlockCut
+import QOU.MassTheory.MTower.CableContentShapes
 import QOU.MassTheory.MTower.CableContentVectors
 import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.CableH4Cert22
@@ -1925,6 +1926,7 @@ import QOU.MassTheory.MTower.CableJMBranching
 import QOU.MassTheory.MTower.CableJMCut
 import QOU.MassTheory.MTower.CableJMHecke
 import QOU.MassTheory.MTower.CableJMPrimitive
+import QOU.MassTheory.MTower.CableJMShapeCut
 import QOU.MassTheory.MTower.CableJMSpectrum
 import QOU.MassTheory.MTower.CableJMSpectrumStep
 import QOU.MassTheory.MTower.CableOctetCut
