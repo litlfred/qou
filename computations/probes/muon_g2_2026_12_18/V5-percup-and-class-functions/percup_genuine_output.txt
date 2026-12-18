@@ -1,0 +1,12 @@
+braid ok: True
+inverse ok: True
+e=s0s1s0  kappa(l)= 2*q**2  kappa(lV)= 2*q**2 - 1  ratio-1 q->1: -1/2
+    diff/1-coef: -1/q**3  q->1: -1
+e=s1s0s1  kappa(l)= 2*q**2  kappa(lV)= 2*q**2 - 1  ratio-1 q->1: -1/2
+    diff/1-coef: -1/q**3  q->1: -1
+mu=s0^4s1^-1  kappa(l)= (q**8 + q**6 - q**4 + q**2 - 1)/q**4  kappa(lV)= -(q**12 - 2*q**10 - 2*q**8 + 2*q**6 - 2*q**4 + 2*q**2 - 1)/q**6  ratio-1 q->1: 1
+    diff/1-coef: -(q**6 - q**2 + 1)*(q**6 - q**4 - 1)/q**9  q->1: 1
+mu conj by s1: s1 s0^4 s1^-2  kappa(l)= (3*q**6 - 3*q**4 + 3*q**2 - 2)/q**4  kappa(lV)= -(2*q**10 - 7*q**8 + 8*q**6 - 7*q**4 + 4*q**2 - 2)/q**6  ratio-1 q->1: 1
+    diff/1-coef: -(2*q**10 - 4*q**8 + 5*q**6 - 4*q**4 + 2*q**2 - 2)/q**9  q->1: 1
+tau=s0^6s1^-1  kappa(l)= (q**12 + q**10 - q**8 + q**6 - q**4 + q**2 - 1)/q**6  kappa(lV)= -(q**16 - 2*q**14 - 2*q**12 + 2*q**10 - 2*q**8 + 2*q**6 - 2*q**4 + 2*q**2 - 1)/q**8  ratio-1 q->1: 1
+    diff/1-coef: -(q**16 - q**14 - q**12 + q**10 - q**8 + q**6 - q**4 + q**2 - 1)/q**13  q->1: 1

@@ -2731,6 +2731,7 @@ import QOU.StandardModel.KoideQVersion
 import QOU.StandardModel.KoideSingletDoubletEquipartition
 import QOU.StandardModel.KummerRootChoiceTorsor
 import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
+import QOU.StandardModel.ElectronVertexClassFunctionNoGo
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.StandardModel.LeptonGFactorClass
 import QOU.StandardModel.LeptonGFactorTree
