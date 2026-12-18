@@ -1,0 +1,28 @@
+import QOU.Transcendental.Zeta.WeilPositivity.WeilPositivityOfRH
+import QOU.Transcendental.Zeta.WeilPositivity
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+import Mathlib.Analysis.MellinTransform
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Complex.CauchyIntegral
+import QOU.Core.RiemannXiAlgebra
+
+/-!
+# `WeilPositivity`, step 3 of 3: `rh_iff_weilPositivity`
+
+Split from `QOU.Transcendental.Zeta.WeilPositivity` so that each module carries one archimedean step
+(owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).
+The file's overview is in `WeilPositivity.lean`, which holds step 1.
+
+Archimedean step: T3 rh_iff_weilPositivity
+-/
+
+namespace QOU.Transcendental.Zeta.Weil
+open Complex ComplexConjugate
+open scoped ComplexOrder
+
+/-- **Weil's criterion:** under the cited converse, RH is equivalent to Weil positivity. -/
+theorem rh_iff_weilPositivity [WeilCriterion] : RiemannHypothesis ↔ WeilPositivity :=
+  ⟨weilPositivity_of_RH, WeilCriterion.rh_of_positivity⟩
+
+end QOU.Transcendental.Zeta.Weil

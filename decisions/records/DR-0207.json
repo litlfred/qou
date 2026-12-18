@@ -1,0 +1,95 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0207",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The introduction headlines the proton pin",
+  "decides": "Which formula should the intro headline for fixing q0?",
+  "statement": "The introduction headlines the proton pin.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Proton pin (as done)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L176",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L176",
+      "quote": "Proton pin (as done)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-substrate-parameter.md`; branch `claude/intro-editorial-render-qa-2026-11-28`"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 176"
+    }
+  ],
+  "summary": "The introduction headlines the proton pin",
+  "createdAt": "2026-11-28",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L176",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,6 +1,6 @@
 **Archimedean specialisation.** This survey justifies the central move: the :refterm[aether parameter]{#aether-parameter} $q \in \mathbf{No}$ may be taken in the infinitesimal neighbourhood of $1$, without disturbing any algebraic machinery of this paper. The bulk of the formal structure is **purely algebraic**. It depends only on the ground ring being a field (typically of characteristic zero), independent of any analytic or topological property of $\mathbb{R}$ or $\mathbb{C}$.
 
-## Blocks that lift verbatim
+**Blocks that lift verbatim**
 
 The following constructions are formulated over
 $\mathbb{Z}[q, q^{-1}]$, $\mathbb{Q}(q)$, or an arbitrary
@@ -82,7 +82,7 @@ $\mathbf{No}$:
     of $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))$ is a
     cohomological condition independent of topology.
 
-## Note: Frobenius is a structural sieve, not a measure
+**Note: Frobenius is a structural sieve, not a measure**
 
 Item 8 above can be mis-read. The Frobenius pairing
 $\int_A : A \otimes A \to K$ on the QOU observable algebra is an
@@ -118,7 +118,7 @@ pairing exists on it not because one was postulated on
 $C(\mathbf{No})$, but because the sub-algebra is small enough and
 algebraic enough to admit one.
 
-## Consequence for the appendix
+**Consequence for the appendix**
 
 The core mass formula — Hoefsmit seminormal form $\to$ Markov
 trace $\to$ Jones polynomial at the aether value — runs

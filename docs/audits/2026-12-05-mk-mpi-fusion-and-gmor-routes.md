@@ -168,3 +168,15 @@ Carl asked at 15:34Z about strand cabling, averaging and cups and caps. The read
 **Cups and caps.** On the two-row representation σ = q − e, so both readings are already cup–cap evaluations.
 
 Scope (a): the row stays **Selected**.
+
+## 13. Non-trace mass candidates, explored and none adopted (2026-12-11)
+
+Carl tapped "Explore it, adopt nothing", so `def:mass-identity` is unchanged. Five parameter-free functionals of the clasp words π = β(3,3) and K = β(3,5) were preregistered in `computations/eightfold_way/PREREGISTRATION_nontrace_meson_masses.md`. That file discloses which values were seen while scouting. The fixed target is [3][4], which is 12 at q = 1.
+
+1. **Monodromy trace.** The SL₂(ℤ) image has trace 2n₁n₂ + n₁ + n₂ + 3, which is 27 for π and 41 for K. The ratio is 41/27, and the squared ratio is about 2.31 (`trace_ratio_ne`).
+2. **Dilatation.** A dilatation λ ≥ 1 lies in (τ − 1, τ], so λ_K < 12λ_π and λ_K² < 12λ_π² (`dilatation_ratio_ne`). This holds over any strict ordered ring.
+3. **Link determinant.** det(I − M) = 2 − tr M, which gives 25 and 39, a ratio of 39/25 (`determinant_ratio_ne`).
+4. **Alexander polynomial.** Both closures have Δ(1) = 1, so under any substitution t = q^m the ratio is 1 at q = 1 (probe `computations/probes/meson_nontrace_mass_candidates_probe.py`).
+5. **Burau determinant.** It is the monomial (−t)^{writhe}, whose ratio t⁻² is 1 at t = 1 (same probe).
+
+None of the five gives [3][4], so nothing is put forward for adoption. The Lean is in `NonTraceMesonMassCandidates.lean`. Scope (a): the row stays **Selected**.

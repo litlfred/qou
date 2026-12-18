@@ -44,7 +44,7 @@ open QOU.HeckeTemperleyLieb.TLCableBraiding QOU.HeckeTemperleyLieb.TLZigzag
 
 section Passing
 
-variable {K : Type*} [Field K] {δ A : K} {N : ℕ}
+variable {K : Type*} [CommRing K] {δ A : K} {N : ℕ}
 variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 include hA hδ in
@@ -67,7 +67,7 @@ theorem crossings_cupcap {i : ℕ} (h : i + 1 < N) :
   · simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
       ← mul_assoc, haa, hbb, hbab, haba, smul_sub]
     match_scalars <;> (try simp only [hδ]) <;>
-      (have hA0 := hA.ne_zero; simp only [Ring.inverse_eq_inv']; field_simp; try ring)
+      (first | linear_combination (-(A ^ 2 + Ring.inverse A ^ 2)) * e | linear_combination (-1 : K) * e)
 
 
 /-- Two consecutive strands past a block, split off at the top. -/
@@ -165,7 +165,7 @@ open QOU.HeckeTemperleyLieb.TLRectHom QOU.HeckeTemperleyLieb.TLQuotientTensor
 open QOU.HeckeTemperleyLieb.TLQuotientBraiding QOU.HeckeTemperleyLieb.TLGluedAssoc
 open QOU.HeckeTemperleyLieb.TLSlideIso QOU.HeckeTemperleyLieb.TLCupCap
 
-variable {K : Type*} [Field K] {δ A : K}
+variable {K : Type*} [CommRing K] {δ A : K}
 variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) {ι : K} (hι : ι ^ 2 = -1)
 
 theorem iota_shift (hι : ι ^ 2 = -1) (k c : ℕ) :
@@ -176,7 +176,7 @@ theorem iota_shift (hι : ι ^ 2 = -1) (k c : ℕ) :
 
 theorem capEmb_C (M c : ℕ) (r : K) :
     capEmb δ (M + c + 1) (r • C δ A (M + c + 1) 0 M c) =
-      (δ⁻¹ * r) • (C δ A (M + c + 1 + 1 + 1) 0 M c * E δ _ (M + c + 1 + 1)) := by
+      (Ring.inverse δ * r) • (C δ A (M + c + 1 + 1 + 1) 0 M c * E δ _ (M + c + 1 + 1)) := by
   rw [capEmb, map_smul, map_smul, incl_incl_eq_pl, pl_C 0 _ _ 0 c M (by omega), smul_mul_assoc,
     smul_smul, Nat.zero_add]
   congr 2
@@ -189,10 +189,10 @@ theorem recast_E {N N' : ℕ} (h : N = N') (i : ℕ) : recast δ h (E δ N i) = 
 
 include hA hδ hι in
 /-- **A cup in the first slot passes under the braiding.** -/
-theorem cup_first_el (hδ0 : δ ≠ 0) (M c : ℕ) :
+theorem cup_first_el (M c : ℕ) :
     (ι ^ ((M + 1 + 1 + 1) * (c + 1)) • C δ A (M + 1 + 1 + c + 1) 0 (M + 1 + 1) c) *
         (tens δ (P δ M (M + 1 + 1)) (1 : TLFin K δ c) *
-          (δ⁻¹ • zig δ (M + 1 + 1 + c + 1) (M + 1) (c + 2))) =
+          (Ring.inverse δ • zig δ (M + 1 + 1 + c + 1) (M + 1) (c + 2))) =
       recast δ (by omega) (tens δ (1 : TLFin K δ c) (P δ M (M + 1 + 1)) * recast δ (by omega)
         (capEmb δ (M + c + 1) (ι ^ ((M + 1) * (c + 1)) • C δ A (M + c + 1) 0 M c))) := by
   have hC : C δ A (M + 1 + 1 + c + 1) 0 (M + 1 + 1) c =
@@ -211,7 +211,7 @@ theorem cup_first_el (hδ0 : δ ≠ 0) (M c : ℕ) :
     mul_smul_comm, smul_smul]
   congr 1
   rw [← iota_shift hι (M + 1) c]
-  field_simp
+  linear_combination (-(ι ^ ((M + 1 + 1 + 1) * (c + 1)) * (-1 : K) ^ (c + 1))) * inverse_mul_inverse_mul_self δ
 
 theorem iota_shift' (hι : ι ^ 2 = -1) (k c : ℕ) :
     ι ^ ((c + 1) * (k + 1 + 1)) * (-1 : K) ^ (c + 1) = ι ^ ((c + 1) * k) := by
@@ -219,9 +219,9 @@ theorem iota_shift' (hι : ι ^ 2 = -1) (k c : ℕ) :
 
 include hA hδ hι in
 /-- **A cap in the first slot passes under the braiding.** -/
-theorem cap_first_el (hδ0 : δ ≠ 0) (M c : ℕ) :
+theorem cap_first_el (M c : ℕ) :
     recast δ (by omega) (capEmb δ (M + c + 1) (ι ^ ((M + 1) * (c + 1)) • C δ A (M + c + 1) 0 M c)) *
-        ((δ⁻¹ • zag δ (M + 1 + 1 + c + 1) (M + 1) (c + 2)) *
+        ((Ring.inverse δ • zag δ (M + 1 + 1 + c + 1) (M + 1) (c + 2)) *
           tens δ (P δ M (M + 1 + 1)) (1 : TLFin K δ c)) =
       recast δ (by omega) (tens δ (1 : TLFin K δ c) (P δ M (M + 1 + 1))) *
         (ι ^ ((M + 1 + 1 + 1) * (c + 1)) • C δ A (M + 1 + 1 + c + 1) 0 (M + 1 + 1) c) := by
@@ -243,15 +243,15 @@ theorem cap_first_el (hδ0 : δ ≠ 0) (M c : ℕ) :
     mul_smul_comm, mul_smul_comm, smul_smul, smul_smul]
   congr 1
   rw [← iota_shift hι (M + 1) c]
-  field_simp
+  linear_combination (ι ^ ((M + 1 + 1 + 1) * (c + 1)) * (-1 : K) ^ (c + 1)) * inverse_mul_inverse_mul_self δ
 
 include hA hδ hι in
 /-- **A cup in the second slot passes under the braiding.** -/
-theorem cup_second_el (hδ0 : δ ≠ 0) (a M : ℕ) :
+theorem cup_second_el (a M : ℕ) :
     (ι ^ ((a + 1) * (M + 1 + 1 + 1)) • C δ A (a + (M + 1 + 1) + 1) 0 a (M + 1 + 1)) *
         tens δ (1 : TLFin K δ a) (P δ M (M + 1 + 1)) =
       recast δ (by omega) (tens δ (P δ M (M + 1 + 1)) (1 : TLFin K δ a) *
-          (δ⁻¹ • zig δ (M + 1 + 1 + a + 1) (M + 1) (a + 2))) *
+          (Ring.inverse δ • zig δ (M + 1 + 1 + a + 1) (M + 1) (a + 2))) *
         recast δ (by omega)
           (capEmb δ (a + M + 1) (ι ^ ((a + 1) * (M + 1)) • C δ A (a + M + 1) 0 a M)) := by
   have hC : C δ A (a + (M + 1 + 1) + 1) 0 a (M + 1 + 1) =
@@ -270,15 +270,15 @@ theorem cup_second_el (hδ0 : δ ≠ 0) (a M : ℕ) :
   rw [zig_mul_gen (by omega), smul_mul_assoc, smul_mul_assoc, smul_smul, smul_smul]
   congr 1
   rw [← iota_shift' hι (M + 1) a]
-  field_simp
+  linear_combination (-(ι ^ ((a + 1) * (M + 1 + 1 + 1)) * (-1 : K) ^ (a + 1))) * inverse_mul_inverse_mul_self δ
 
 include hA hδ hι in
 /-- **A cap in the second slot passes under the braiding.** -/
-theorem cap_second_el (hδ0 : δ ≠ 0) (a M : ℕ) :
+theorem cap_second_el (a M : ℕ) :
     recast δ (by omega)
         (capEmb δ (a + M + 1) (ι ^ ((a + 1) * (M + 1)) • C δ A (a + M + 1) 0 a M)) *
         tens δ (1 : TLFin K δ a) (P δ M (M + 1 + 1)) =
-      recast δ (by omega) ((δ⁻¹ • zag δ (M + 1 + 1 + a + 1) (M + 1) (a + 2)) *
+      recast δ (by omega) ((Ring.inverse δ • zag δ (M + 1 + 1 + a + 1) (M + 1) (a + 2)) *
           tens δ (P δ M (M + 1 + 1)) (1 : TLFin K δ a)) *
         (ι ^ ((a + 1) * (M + 1 + 1 + 1)) • C δ A (a + (M + 1 + 1) + 1) 0 a (M + 1 + 1)) := by
   have hC : C δ A (a + (M + 1 + 1) + 1) 0 a (M + 1 + 1) =
@@ -295,7 +295,7 @@ theorem cap_second_el (hδ0 : δ ≠ 0) (a M : ℕ) :
       (j := M + 1 + a + 1) (by omega)).eq, smul_smul]
   congr 1
   rw [← iota_shift' hι (M + 1) a]
-  field_simp
+  linear_combination (ι ^ ((a + 1) * (M + 1 + 1 + 1)) * (-1 : K) ^ (a + 1)) * inverse_mul_inverse_mul_self δ
 
 end Elements
 
@@ -309,7 +309,7 @@ open QOU.HeckeTemperleyLieb.TLSlideIso QOU.HeckeTemperleyLieb.TLCupCap
 open QOU.HeckeTemperleyLieb.TLGlued QOU.HeckeTemperleyLieb.TLGluedTensor
 open QOU.HeckeTemperleyLieb.TLNegligible QOU.HeckeTemperleyLieb.TLQuotientModular
 
-variable {K : Type*} [Field K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
+variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
 
 variable (T) in
 /-- The scaled cable crossing `ι^{(n+1)(m+1)} · σ_{n,m}` on the quotient. -/
@@ -355,7 +355,7 @@ theorem nat1_cup (M c : ℕ) :
   rw [tensLvl_cup T hε rfl, tensLvl_base T _ (PQ_mem_up (hε := hε) M _), PQ, tensQ_one_coe, brQ,
     brQ, capQ_coe, recastQ_coe]
   simp only [← RingCon.coe_mul, recastQ_coe]
-  exact congrArg _ (cup_first_el hA hδ hι (left_ne_zero_of_mul_eq_one hε) M c)
+  exact congrArg _ (cup_first_el hA hδ hι M c)
 
 theorem brQ_eq (A ι : K) (n m : ℕ) : brQ T A ι n m = ι ^ ((n + 1) * (m + 1)) • crossQ A T n m := by
   rw [brQ, coe_smul']; rfl
@@ -377,7 +377,7 @@ theorem nat1_cap (M c : ℕ) :
   rw [tensLvl_cap T hε rfl, tensLvl_base T _ (PQ_mem_down (hε := hε) M _), PQ, tensQ_one_coe, brQ,
     brQ, capQ_coe, recastQ_coe, recastQ_coe]
   simp only [← RingCon.coe_mul]
-  exact congrArg _ (cap_first_el hA hδ hι (left_ne_zero_of_mul_eq_one hε) M c)
+  exact congrArg _ (cap_first_el hA hδ hι M c)
 
 include hA hδ hι in
 theorem nat2_cup (a M : ℕ) :
@@ -396,7 +396,7 @@ theorem nat2_cup (a M : ℕ) :
   rw [tensLvl_cup T hε rfl, tensLvl_base T _ (PQ_mem_up (hε := hε) M _), PQ, tensQ_one_coe, brQ,
     brQ, capQ_coe, recastQ_coe, recastQ_coe]
   simp only [← RingCon.coe_mul]
-  exact congrArg _ (cup_second_el hA hδ hι (left_ne_zero_of_mul_eq_one hε) a M)
+  exact congrArg _ (cup_second_el hA hδ hι a M)
 
 include hA hδ hι in
 theorem nat2_cap (a M : ℕ) :
@@ -415,7 +415,7 @@ theorem nat2_cap (a M : ℕ) :
   rw [tensLvl_cap T hε rfl, tensLvl_base T _ (PQ_mem_down (hε := hε) M _), PQ, tensQ_one_coe, brQ,
     brQ, capQ_coe, recastQ_coe, recastQ_coe]
   simp only [← RingCon.coe_mul]
-  exact congrArg _ (cap_second_el hA hδ hι (left_ne_zero_of_mul_eq_one hε) a M)
+  exact congrArg _ (cap_second_el hA hδ hι a M)
 
 include hA hδ in
 theorem nat1_base (N c : ℕ) (φ : Q T N) :
@@ -604,16 +604,15 @@ theorem mem_top2 {N a b : ℕ} (ha : a = N) (hb : b = N) (φ : Q T N) : φ ∈ H
   subst ha hb; exact mem_top _ φ
 
 variable (hε) in
-/-- The inverse braiding `ι^{-(a+1)(b+1)} σ_{a,b}⁻¹ : [b] ⊗ [a] ⟶ [a] ⊗ [b]`. -/
+/-- The inverse braiding `ι^{-(a+1)(b+1)} σ_{a,b}⁻¹ : [b] ⊗ [a] ⟶ [a] ⊗ [b]`; since `ι² = -1`,
+`ι⁻¹ = -ι`. -/
 noncomputable def βGi (A ι : K) (X Y : GObj T hε) : tensObj Y X ⟶ tensObj X Y :=
   gl T hε (X.a + Y.a + 1) (a := Y.a + X.a + 1) (b := X.a + Y.a + 1) (by omega) (by omega) le_rfl
-    rfl ((ι ^ ((X.a + 1) * (Y.a + 1)))⁻¹ • crossInvQ A T X.a Y.a)
+    rfl ((-ι) ^ ((X.a + 1) * (Y.a + 1)) • crossInvQ A T X.a Y.a)
     (mem_top2 (by omega) rfl _)
 
-theorem iota_ne_zero (hι : ι ^ 2 = -1) : ι ≠ 0 := by
-  rintro rfl
-  have : (0 : K) = -1 := by simp at hι
-  exact one_ne_zero (neg_eq_zero.mp this.symm)
+theorem iota_pow_mul_neg_pow (hι : ι ^ 2 = -1) (k : ℕ) : ι ^ k * (-ι) ^ k = 1 := by
+  rw [← mul_pow, mul_neg, ← sq, hι, neg_neg, one_pow]
 
 include hA hδ hι in
 theorem βG_βGi (X Y : GObj T hε) : βG hε A ι X Y ≫ βGi hε A ι X Y = 𝟙 (tensObj X Y) := by
@@ -622,16 +621,16 @@ theorem βG_βGi (X Y : GObj T hε) : βG hε A ι X Y ≫ βGi hε A ι X Y = �
   unfold βG βGi
   rw [gl_comp]
   refine (gl_congr _ _ _ _ _ _ (mem_top _ 1) ?_).trans (gl_id _)
-  rw [brQ_eq, smul_mul_smul_comm, inv_mul_crossQ hA hδ, inv_mul_cancel₀ (pow_ne_zero _
-    (iota_ne_zero hι)), one_smul]
+  rw [brQ_eq, smul_mul_smul_comm, inv_mul_crossQ hA hδ, mul_comm,
+    iota_pow_mul_neg_pow hι, one_smul]
 
 include hA hδ hι in
 theorem βGi_βG (X Y : GObj T hε) : βGi hε A ι X Y ≫ βG hε A ι X Y = 𝟙 (tensObj Y X) := by
   unfold βG βGi
   rw [gl_comp, gl_level (Y.a + X.a + 1) (by omega)]
   refine (gl_congr _ _ _ _ _ _ (mem_top _ 1) ?_).trans (gl_id _)
-  rw [brQ_eq, smul_mul_smul_comm, crossQ_mul_inv hA hδ, mul_inv_cancel₀ (pow_ne_zero _
-    (iota_ne_zero hι)), one_smul, recastQ_one]
+  rw [brQ_eq, smul_mul_smul_comm, crossQ_mul_inv hA hδ,
+    iota_pow_mul_neg_pow hι, one_smul, recastQ_one]
 
 include hA hδ hι in
 theorem βGi_nat {X X' Y Y' : GObj T hε} (f : X ⟶ X') (g : Y ⟶ Y') :

@@ -4,4 +4,4 @@ This section defines the two structures separately, because the paper uses them 
 
 Two examples stay in view: the polynomial ring $\mathbb{C}[z]$ and the coordinate ring $\mathcal{O}(\mathrm{SU}(2))$. Objects have tensor products and a unit over a base ring, making the category $R$-linear. In the rigid case every object $V$ has a dual $V^{\vee}$, and the zig-zag (snake) equations make $V^{\vee}$ a :refterm[right dual]{#right-dual}. A braiding exchanges tensor factors. The symmetric case $c_{Y,X} \circ c_{X,Y} = \mathrm{id}$ marks the :refterm[classical limit]{#classical-limit-functor}.
 
-The next section mounts the Frobenius--Hopf object, the fibre functor, and the differential calculus on this scaffold.
+The next section mounts the :refterm[Frobenius--Hopf]{#frobenius-hopf-aether} object, the fibre functor, and the differential calculus on this scaffold.

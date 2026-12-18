@@ -285,7 +285,6 @@ being reflexive. -/
 theorem sameCycle_swap_mul_of_not_sameCycle {σ : Perm α} {a b : α}
     (hnc : ¬ σ.SameCycle a b) :
     (swap a b * σ).SameCycle a b := by
-  classical
   -- `a` returns to itself under some positive power; take the least such `m`.
   have hex : ∃ m, 0 < m ∧ (σ ^ m) a = a := by
     refine ⟨orderOf σ, orderOf_pos σ, ?_⟩
@@ -333,7 +332,6 @@ This is the arc-separation fact any counting proof of (S) needs. -/
 theorem not_sameCycle_swap_mul_of_sameCycle {σ : Perm α} {a b : α} (h : a ≠ b)
     (hc : σ.SameCycle a b) :
     ¬ (swap a b * σ).SameCycle a b := by
-  classical
   have hex : ∃ k, 0 < k ∧ ((σ ^ k) a = a ∨ (σ ^ k) a = b) := by
     refine ⟨orderOf σ, orderOf_pos σ, Or.inl ?_⟩
     rw [pow_orderOf_eq_one]; rfl
@@ -568,7 +566,6 @@ exactly one. **Proved.**
 theorem orbitDefect_swap_mul_of_sameCycle {σ : Perm α} {a b : α} (h : a ≠ b)
     (hc : σ.SameCycle a b) :
     orbitDefect (swap a b * σ) + 1 = orbitDefect σ := by
-  classical
   have hex : ∃ k, 0 < k ∧ (σ ^ k) a = b := by
     obtain ⟨i, _, hi⟩ := hc.exists_pow_eq'
     refine ⟨i, ?_, hi⟩

@@ -12,6 +12,17 @@
   ],
   "label": "sec:incompleteness-horizon-intro",
   "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-crossing-application-chains",
+    "papers/quantum-observable-universe/blocks/rem-no-goedel-closed-chains"
+  ],
+  "cites": [
+    "references/goedel1930",
+    "references/goedel1931",
+    "references/turing1936",
+    "references/lawvere1969",
+    "references/lawvere1973"
+  ],
   "text": "incompleteness-horizon-intro.md",
   "provenance": "authored"
 }

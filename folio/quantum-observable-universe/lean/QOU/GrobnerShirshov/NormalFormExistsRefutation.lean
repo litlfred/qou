@@ -1,20 +1,32 @@
 import UGB.GrobnerShirshov.NormalForms
 
 /-!
-# `normal_form_exists` is false as stated
+# The old `normal_form_exists` axiom was false: the unit-leading-coefficient hypothesis is needed
 
-`UGB.GrobnerShirshov.normal_form_exists` (`Basic.lean` §6) asserts:
+`UGB.GrobnerShirshov.normal_form_exists` (`Basic.lean` §6) was once an **axiom**
+asserting:
 
 > given a Gröbner–Shirshov basis and any element `f`, there exists a normal form
 > reachable from `f`.
 
-**This is false.** This file refutes it at a concrete instance: `G = SU2Gen`,
+That form is false. This file refutes it at a concrete instance: `G = SU2Gen`,
 `k = ℤ`, the deg-lex order, and the one-rule system whose single relation is
-`2·K`.
+`2·K`. `normal_form_exists_false` states the refuted signature explicitly (a
+Gröbner–Shirshov hypothesis, no condition on leading coefficients); it does not
+mention the current declaration.
 
-## Why it fails
+**Current state.** `normal_form_exists` is now a **theorem**, proved from
+`reduction_well_founded`, with the hypothesis `hlc : ∀ r ∈ sys.rules,
+IsUnit (r.lc ord)` and without the unused Gröbner–Shirshov argument;
+`normal_form_exists_of_unit_lc` (`CompositionLemma.lean`) is the same statement.
+`reduce` takes `hlc` and is defined from that theorem, so it and its consumers
+no longer rest on an axiom (beans qou-ch3j, qou-lzoo). This file records why the
+hypothesis cannot be dropped: `sys_not_unit_lc` shows the counterexample violates
+exactly `hlc`.
 
-Two conditions that the framework treats as interchangeable are not:
+## Why the old form fails
+
+Two conditions that the framework treated as interchangeable are not:
 
 * `isNormalForm` is a condition on **monomials** — no rule's leading monomial
   occurs as an infix of a monomial carrying a non-zero coefficient;
@@ -26,26 +38,13 @@ When `lc(r)` is not invertible these come apart, and an element can be *stuck*:
 not in normal form, yet with no reduction available. Here `lc = 2` is not a unit
 in `ℤ`, and `f = K` has coefficient `1`, so a step would need `c · 2 = 1`.
 
-Nothing rules this system out. `IsGrobnerShirshovBasis` places no condition on
-leading coefficients, and this system satisfies it for a reason already in the
-tree: `isGrobnerShirshovBasis_of_single_letter_rule` — a one-rule system whose
-leading monomial is a single letter is a GS basis, because the length forces
-every composition to have empty contexts.
-
-## What this costs
-
-`reduce` is defined as `(normal_form_exists …).choose`, so it and everything
-through it — `composition_lemma`, `retraction_property`, `buchberger`,
-`pbw_corollary`, `main_theorem_statement` — currently rest on a false axiom, from
-which anything follows. The repair is `normal_form_exists_of_unit_lc`
-(`CompositionLemma.lean`): the same statement with `IsUnit (r.lc ord)` on every
-rule, **proved** from `reduction_well_founded`, and with the unused `hgs`
-dropped. Threading that hypothesis through `reduce` and its consumers is the
-migration this refutation motivates; it is not done here.
-
-Note the axiom's `hgs` argument is a red herring: this counterexample *is* a
-Gröbner–Shirshov basis. Strengthening the confluence hypothesis cannot rescue
-the statement, because the failure is about coefficients, not about overlaps.
+Being a Gröbner–Shirshov basis does not rule this system out.
+`IsGrobnerShirshovBasis` places no condition on leading coefficients, and this
+system satisfies it by `isGrobnerShirshovBasis_of_single_letter_rule`: a one-rule
+system whose leading monomial is a single letter is a GS basis, because the
+length forces every composition to have empty contexts. So no confluence
+hypothesis could have rescued the old statement; the failure is about
+coefficients, not about overlaps.
 -/
 
 namespace QOU.GrobnerShirshov.NormalFormExistsRefutation
@@ -131,11 +130,13 @@ theorem f_no_normal_form : ¬ ∃ nf, ReducesToNF degLexOrder sys f nf := by
   · exact f_not_normal hnorm
   · exact f_no_step a hstep
 
-/-- **The refutation.** The `normal_form_exists` axiom, instantiated at
+/-- **The refutation.** The old axiom form of `normal_form_exists` (Gröbner–Shirshov
+hypothesis, no unit-leading-coefficient hypothesis), instantiated at
 `G = SU2Gen`, `k = ℤ`, is false.
 
-The axiom is universe-polymorphic and quantifies over all `G`, `k`, `ord` and
-`sys`, so refuting this instance refutes it. -/
+That form quantified over all `G`, `k`, `ord` and `sys`, so refuting this instance
+refutes it. The current theorem `normal_form_exists` carries `hlc` and is not
+affected. -/
 theorem normal_form_exists_false :
     ¬ (∀ (ord : AdmissibleOrder SU2Gen) (sys : RewritingSystem SU2Gen ℤ),
         IsGrobnerShirshovBasis SU2Gen ℤ ord sys →

@@ -38,6 +38,26 @@ msgstr "Predicciones de masa: metodología y validación"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
+msgid "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry"
+msgstr "Hipótesis condicionales: escalera de pliegues de Pauli y geometría de Coulomb FCC"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles"
+msgstr "Hipótesis condicionales: puntos fijos electrodébiles y puntos de silla de BBN de nueve hebras"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations"
+msgstr "Hipótesis condicionales: presupuestos de puertos, funcionales $\\beta$ débiles y relaciones leptónicas"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts"
+msgstr "Hipótesis condicionales: desdoblamiento de isoespín del nucleón, enlaces del deuterón y desplazamientos radiativos"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
 msgid "Mass predictions vs Feynman amplitudes"
 msgstr "Predicciones de masa frente a amplitudes de Feynman"
 
@@ -83,8 +103,13 @@ msgstr "Estabilidad nuclear"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Strangelet Stability and Deconfinement"
-msgstr "Estabilidad de los strangelets y desconfinamiento"
+msgid "Strangelet crossing energy and Hopf-diquark deconfinement"
+msgstr "Energía de cruce de strangelets y desconfinamiento de diquarks de Hopf"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Colour-flavour-locked equation of state and neutron-star signatures"
+msgstr "Ecuación de estado con bloqueo color-sabor y firmas en estrellas de neutrones"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
@@ -113,15 +138,27 @@ msgstr "Complejidad e interpretación"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
-msgstr "Probabilidad no conmutativa, el q-TCL y el límite macroscópico arquimediano"
+msgid "Markov-trace GNS subfactor and centred Hecke variance"
+msgstr "Subfactor GNS de la traza de Markov y varianza centrada de Hecke"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Transcendence Falsifiability Signatures"
-msgstr "Firmas de falsabilidad de la trascendencia"
+msgid "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures"
+msgstr "Atenuación gaussiana macroscópica, decaimiento de la torre de branas y firmas de trascendencia"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
 msgid "Interactive Simulations"
 msgstr "Simulaciones interactivas"
+
+#~ msgctxt "title"
+#~ msgid "Strangelet Stability and Deconfinement"
+#~ msgstr "Estabilidad de los strangelets y desconfinamiento"
+
+#~ msgctxt "title"
+#~ msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
+#~ msgstr "Probabilidad no conmutativa, el q-TCL y el límite macroscópico arquimediano"
+
+#~ msgctxt "title"
+#~ msgid "Transcendence Falsifiability Signatures"
+#~ msgstr "Firmas de falsabilidad de la trascendencia"

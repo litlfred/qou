@@ -1,0 +1,20 @@
+{
+ "0": {
+  "Phi(T_ab-T_ba) at q=1": "0",
+  "Phi(T_ab-T_ba) series in t=q-1": "4*t**2 - 4*t**3 + O(t**4)",
+  "Phi(s_a) at q=1 (swap strands 2,3: across nucleons)": "1/3",
+  "Phi(s_b) at q=1 (swap strands 3,4: inside nucleon B)": "0",
+  "d/dq Phi(T_ab-T_ba) at q=1": "0",
+  "Phi(T_b-T_a) at q=1": "-1/3",
+  "r_T - 1 to order (q-1)^3": "-8*t**3/3"
+ },
+ "1": {
+  "Phi(T_ab-T_ba) at q=1": "0",
+  "Phi(T_ab-T_ba) series in t=q-1": "-4*t**2/3 + 4*t**3/3 + O(t**4)",
+  "Phi(s_a) at q=1 (swap strands 2,3: across nucleons)": "5/9",
+  "Phi(s_b) at q=1 (swap strands 3,4: inside nucleon B)": "0",
+  "d/dq Phi(T_ab-T_ba) at q=1": "0",
+  "Phi(T_b-T_a) at q=1": "-5/9",
+  "r_T - 1 to order (q-1)^3": "-40*t**3/9"
+ }
+}

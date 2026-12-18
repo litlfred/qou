@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T07:58:22.878429+00:00",
-  "commitSha": "2fad630739c6882ba174a44e1027ac1825aa1d91",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T11:59:27.224440+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "durationMs": 0,
   "computation": "yardstick-free-phase-binding",
   "scriptFile": "yardstick_free_phase_binding_probe.py",
-  "scriptHash": "3ad2fe76d3a2",
-  "scriptCommitSha": "726eecfe685f46afdfb16e38c02c38616459e667",
+  "scriptHash": "312fddb13574",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -42,31 +41,31 @@
     "rows": [
       {
         "atom": "T",
-        "B_AME_MeV": "8.481798",
-        "B_joint_model_MeV": "3.7193957",
-        "gap_MeV": "4.7624023",
+        "B_AME_MeV": "8.4817962",
+        "B_joint_model_MeV": "0.28202087",
+        "gap_MeV": "8.1997753",
         "sum_abs_dtheta_rad": "8.2233",
-        "ratio_MeV_per_rad": "0.57913518"
+        "ratio_MeV_per_rad": "0.99713927"
       },
       {
         "atom": "3He",
-        "B_AME_MeV": "7.718043",
-        "B_joint_model_MeV": "3.7376987",
-        "gap_MeV": "3.9803443",
+        "B_AME_MeV": "7.7180413",
+        "B_joint_model_MeV": "0.36305967",
+        "gap_MeV": "7.3549816",
         "sum_abs_dtheta_rad": "8.4937",
-        "ratio_MeV_per_rad": "0.46862314"
+        "ratio_MeV_per_rad": "0.86593377"
       },
       {
         "atom": "4He",
-        "B_AME_MeV": "28.295674",
-        "B_joint_model_MeV": "4.6874996",
-        "gap_MeV": "23.608174",
+        "B_AME_MeV": "28.295662",
+        "B_joint_model_MeV": "0.258975",
+        "gap_MeV": "28.036687",
         "sum_abs_dtheta_rad": "17.2334",
-        "ratio_MeV_per_rad": "1.3699081"
+        "ratio_MeV_per_rad": "1.6268808"
       }
     ],
-    "mean_ratio_MeV_per_rad": "0.80588881",
-    "full_spread_pct": "111.837",
+    "mean_ratio_MeV_per_rad": "1.1633179",
+    "full_spread_pct": "65.4118",
     "verdict": "NOISY (>40%) -- total gap mixes in 3-body; pairwise object was cleaner"
   },
   "q0Anchor": "proton",

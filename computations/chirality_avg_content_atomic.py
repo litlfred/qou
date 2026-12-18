@@ -113,7 +113,7 @@ def writhe(word):
         D  n = 6  w = +2      T  n = 9  w = +3      ³He n = 9  w = +3
 
     (⁴He would sit at n = 12; it is deferred here for performance.) n = 3(Z+N) is
-    the braid index of the atom (`atom-knot.md`) — the lowest level of the
+    the braid index of the atom (`atom-word.md`) — the lowest level of the
     substrate tower. Under the owner ruling (states are Gröbner–Shirshov normal
     forms; the observable is the trace at the lowest level) these canonical words
     ARE the states, so comparing w, ⟨c⟩_β or a_K across the rows compares distinct

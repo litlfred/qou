@@ -99,7 +99,28 @@ theorem val_smul (g : G) (q : Tag × Lift G E) : s.val (q.1, g • q.2) = g * s.
 /-- The component relation of the base hypermap. -/
 abbrev comp : Setoid E := compRel s.σ s.τ
 
-open Classical in
+private instance decSameCycleLocal {α : Type*} [Fintype α] [DecidableEq α] (σ : Equiv.Perm α) :
+    DecidableRel (Equiv.Perm.SameCycle.setoid σ).r := fun x y =>
+  decidable_of_iff (∃ n ∈ Finset.range (Fintype.card (Equiv.Perm α) + 1), (σ ^ n) x = y)
+    ⟨fun ⟨n, _, hn⟩ => ⟨(n : ℤ), by simpa using hn⟩,
+     fun (h : σ.SameCycle x y) => by
+       let K : ℕ := Fintype.card (Equiv.Perm α)
+       have hK : 0 < K := Fintype.card_pos
+       have hpow : σ ^ K = 1 := pow_card_eq_one
+       obtain ⟨k, rfl⟩ := h
+       refine ⟨(k % (K : ℤ)).toNat, Finset.mem_range.mpr ?_, ?_⟩
+       · have := Int.emod_lt_of_pos k (Nat.cast_pos.mpr hK)
+         have := Int.emod_nonneg k (Nat.cast_ne_zero.mpr hK.ne')
+         omega
+       · have hk : k = (K : ℤ) * (k / (K : ℤ)) + (k % (K : ℤ)).toNat := by
+           have := Int.emod_nonneg k (Nat.cast_ne_zero.mpr hK.ne')
+           have hdiv := (Int.mul_ediv_add_emod k (K : ℤ)).symm
+           omega
+         conv_rhs => rw [hk, zpow_add, zpow_mul, zpow_natCast, hpow, one_zpow, one_mul, zpow_natCast]⟩
+
+private instance decSameCyclePredLocal {α : Type*} [Fintype α] [DecidableEq α] (σ : Equiv.Perm α)
+    (x y : α) : Decidable (σ.SameCycle x y) :=
+  decSameCycleLocal σ x y
 /-- An entry lies on the `j`-cycle through `e`. -/
 noncomputable def hit (j : Tag) (e : E) (q : Tag × Lift G E) : Bool :=
   decide (q.1 = j ∧ (s.base j).SameCycle q.2.2 e)

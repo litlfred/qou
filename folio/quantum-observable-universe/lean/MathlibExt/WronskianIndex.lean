@@ -101,7 +101,6 @@ theorem sum_index_le_index_mvGenWronskian_add [DecidableEq σ] {m : ℕ}
     (hC : ∀ k, ((D k).map (fun j => (1 : ℚ) / (d j : ℚ))).sum ≤ C) :
     ∑ i, index d α (f i)
       ≤ index d α (mvGenWronskian D f) + (((m : ℚ) * C : ℚ) : WithTop ℚ) := by
-  classical
   obtain ⟨p₀, -, hp₀⟩ := Finset.exists_mem_eq_inf (Finset.univ : Finset (Equiv.Perm (Fin m)))
     Finset.univ_nonempty (fun p => ∑ i : Fin m, index d α (mvWronskianMatrix D f (p i) i))
   have hdet : ∑ i : Fin m, index d α (mvWronskianMatrix D f (p₀ i) i)
@@ -160,7 +159,6 @@ theorem sum_index_le_index_det_pderivList_add [DecidableEq σ] {r : ℕ}
     ∑ _i : Fin r, index d α P
       ≤ index d α (Matrix.of fun i j => pderivList (D i j) P).det
         + (((r : ℚ) * C : ℚ) : WithTop ℚ) := by
-  classical
   set M : Matrix (Fin r) (Fin r) (MvPolynomial σ R) :=
     Matrix.of fun i j => pderivList (D i j) P with hM
   obtain ⟨p₀, -, hp₀⟩ := Finset.exists_mem_eq_inf (Finset.univ : Finset (Equiv.Perm (Fin r)))
@@ -269,7 +267,6 @@ theorem sum_max_le_index_det [DecidableEq σ] {r : ℕ} (d : σ → ℕ) (α : �
       ((D i j).map (fun k => (1 : ℚ) / (d k : ℚ))).sum ≤ t + (j : ℚ) / rr) :
     ((∑ j : Fin r, max 0 (θ - t - (j : ℚ) / rr) : ℚ) : WithTop ℚ)
       ≤ index d α (Matrix.of fun i j => pderivList (D i j) P).det := by
-  classical
   set M : Matrix (Fin r) (Fin r) (MvPolynomial σ R) :=
     Matrix.of fun i j => pderivList (D i j) P with hM
   obtain ⟨p₀, -, hp₀⟩ := Finset.exists_mem_eq_inf (Finset.univ : Finset (Equiv.Perm (Fin r)))

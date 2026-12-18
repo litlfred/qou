@@ -34,7 +34,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from mpmath import mpf, mp, fabs, acos
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+# Precision must be raised BEFORE the module-scope constants below: at
+# import time mp.dps is still mpmath's default 15 (~binary64), and a
+# literal rounded there cannot be recovered by raising dps afterwards.
+set_compute_dps(85)
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
@@ -45,10 +50,6 @@ from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME regist
 # Cheat-sheet derived μ₀ = m_e / (3(q-q⁻¹)/2)
 # Compute symbolically from q_0
 
-# Precision must be raised BEFORE the module-scope constants below: at
-# import time mp.dps is still mpmath's default 15 (~binary64), and a
-# literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 50
 M_E_MEV = mpf("0.51099895069")
 # ARCHIVAL: the v9-era substrate literal, 243,000 ppb (0.024 %) from
 # both live pins. NOT migrated on purpose — these files ARE the record
@@ -70,6 +71,7 @@ AME_MeV = {
     "T":     AME_B_TRITIUM_MEV_VALIDATION,
     "3He":   AME_B_HE3_MEV_VALIDATION,
 }
+AME_SIG = {"D": 8, "T": 8, "3He": 9}
 
 
 def dim_sn(lam):
@@ -162,9 +164,9 @@ def compute_binding_candidates(atom_label, free_atom_chi, y_lambda):
             rot_summary.append({
                 "partition": str(part),
                 "dim": int(d),
-                "r_free": str(r_f),
-                "r_atom": str(r_a),
-                "delta_theta": str(delta),
+                "r_free": fmt(r_f),
+                "r_atom": fmt(r_a),
+                "delta_theta": fmt(delta),
             })
         else:
             growth_count += 1
@@ -190,11 +192,11 @@ def compute_binding_candidates(atom_label, free_atom_chi, y_lambda):
         "atom": atom_label,
         "rot_count": rot_count,
         "growth_count": growth_count,
-        "B_target_MeV": str(B_target),
+        "B_target_MeV": fmt_datum(B_target, AME_SIG[atom_label]),
         "candidates": {
             name: {
-                "B_pred_MeV": str(value),
-                "rel_err_pct": str(100 * fabs(value - B_target) / B_target),
+                "B_pred_MeV": fmt(value),
+                "rel_err_pct": fmt(100 * fabs(value - B_target) / B_target),
                 "closes_2pct": bool(fabs(value - B_target) <= mpf("0.02") * B_target),
                 "closes_10pct": bool(fabs(value - B_target) <= mpf("0.10") * B_target),
             }
@@ -206,7 +208,7 @@ def compute_binding_candidates(atom_label, free_atom_chi, y_lambda):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     repo_root = Path(__file__).resolve().parent.parent
 
     atom_n = {"D": 6, "T": 9, "3He": 9}
@@ -232,8 +234,8 @@ def main() -> int:
             "variants. Uses atom-chi-rust caches for free+atom χ_λ DIFFERENCE."
         ),
         "scriptFile": "option_e_canonical_reeb_v5.py",
-        "precisionMetadata": {"compute_dps": 50, "output_dps": 30},
-        "scale": {"mu_0_MeV": str(MU_0), "h_q": str(H_Q), "q_0": str(Q_0)},
+        "precisionMetadata": {"compute_dps": 85, "output_dps": 60},
+        "scale": {"mu_0_MeV": fmt(MU_0), "h_q": fmt(H_Q), "q_0": fmt_datum(Q_0, 11)},
         "results": results,
     }
 
@@ -256,19 +258,19 @@ def main() -> int:
                    "F2_mu0_y_lambda_signed_delta_theta_rot",
                    "F3_mu0_dim_abs_delta_theta_rot",
                    "F4_mu0_y_lambda_abs_delta_theta_all_clamped"]:
-        errs = [float(mpf(results[a]["candidates"][fname]["rel_err_pct"]))
+        errs = [mpf(results[a]["candidates"][fname]["rel_err_pct"])
                 for a in ["D", "T", "3He"]]
         formula_max_errs[fname] = max(errs)
 
     best_formula = min(formula_max_errs, key=formula_max_errs.get)
     print(f"\nBest formula (smallest max err across D/T/³He): {best_formula}")
-    print(f"  Max rel err: {formula_max_errs[best_formula]:.2f}%")
+    print(f"  Max rel err: {float(formula_max_errs[best_formula]):.2f}%")
 
     witness["best_formula"] = {
         "name": best_formula,
-        "max_rel_err_pct": formula_max_errs[best_formula],
-        "closes_uniformly_10pct": formula_max_errs[best_formula] <= 10.0,
-        "closes_uniformly_2pct": formula_max_errs[best_formula] <= 2.0,
+        "max_rel_err_pct": fmt(formula_max_errs[best_formula]),
+        "closes_uniformly_10pct": bool(formula_max_errs[best_formula] <= 10),
+        "closes_uniformly_2pct": bool(formula_max_errs[best_formula] <= 2),
     }
 
     out_path = (

@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gonzalez-meneses-manchon2013",
+  "type": "article",
+  "title": "Closures of positive braids and the Morton-Franks-Williams inequality",
+  "author": [
+    {
+      "family": "González-Meneses",
+      "given": "Juan"
+    },
+    {
+      "family": "Manchón",
+      "given": "Pedro M. G."
+    }
+  ],
+  "container-title": "arXiv",
+  "number": "arXiv:1308.1250",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1308.1250",
+  "note": "ACCESS: owner-supplied PDF read for this ingest 2026-12-13, not placed in library/ or redistributed (light ingest, owner 2026-12-04). Uploaded copy is arXiv:1308.1250v1 (6 Aug 2013); licence not checked. UNVERIFIED: journal venue, volume, pages, DOI. Depth: full statements read, proofs skimmed. Results: Thm 2 (Kálmán) simple braids form an orthonormal basis for the Hecke-algebra inner product; Thm 3 / Cor. 5-7 characterise closed positive braids for which MFW is strict via simple resolution trees; Thm 9 the positive 3-strand words whose closures have braid index 3. Offers the equality case of the MFW trace-degree bound in the Hecke tower. Nothing wired."
+}

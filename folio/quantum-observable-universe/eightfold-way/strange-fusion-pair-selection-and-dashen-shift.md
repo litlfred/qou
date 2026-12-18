@@ -30,7 +30,7 @@ $$
 
    *Whenever $m_{\pi,0}^2 < m_{K,0}^2$ and $0 < \Delta$ in $R$, an equal chiral-limit electromagnetic shift $\Delta_K = \Delta_\pi = \Delta$ \cite{dashen1969} yields $\mathcal{S}_{\mathrm{EM}}(m_{K,0}^2, m_{\pi,0}^2, \Delta, \Delta) = -(m_{K,0}^2 - m_{\pi,0}^2)\Delta < 0$, whereas $0 < \mathcal{S}_{\mathrm{EM}}(m_{K,0}^2, m_{\pi,0}^2, \Delta_K, \Delta_\pi)$ holds if and only if $m_{K,0}^2 \Delta_\pi < m_{\pi,0}^2 \Delta_K$.*
 
-5. *(Division-free order-$2$ jet equivalence of substrate radiative factors.) For every $h \in R$, the cleared cubic logarithmic jet $4 + 4h - 2h^2 + h^3$ (representing $4\bigl(1 + \ln(1 + h)\bigr)$ through order $h^3$) agrees through order $h^2$ with both the cleared square-root factor $\sqrt{1 + 2h}$ and the $[1/1]$ Padé factor $1 + h/(1 + h/2)$, separating only at quartic order in the cleared residuals:*
+5. *(Division-free order-$2$ jet equivalence of aether radiative factors.) For every $h \in R$, the cleared cubic logarithmic jet $4 + 4h - 2h^2 + h^3$ (representing $4\bigl(1 + \ln(1 + h)\bigr)$ through order $h^3$) agrees through order $h^2$ with both the cleared square-root factor $\sqrt{1 + 2h}$ and the $[1/1]$ Padé factor $1 + h/(1 + h/2)$, separating only at quartic order in the cleared residuals:*
 
    $$
      4(2 + 2h - h^2 + h^3)^2 - 16(1 + 2h) \;=\; h^4(20 - 8h + 4h^2),

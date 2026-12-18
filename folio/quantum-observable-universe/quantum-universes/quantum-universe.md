@@ -20,9 +20,9 @@ satisfying the following three axioms:
 
 Contracting $\delta_X$ against the Haar evaluation pairing $\mathrm{ev}_A = \int_A \circ\, \mu \colon A \otimes A \to \mathbf{1}$ defines the dual **convolution action**
 $$
-  \triangleright_X \;:=\; \lambda_X \circ (\mathrm{ev}_A \otimes \mathrm{id}_X) \circ \alpha_{A,A,X}^{-1} \circ (\mathrm{id}_A \otimes \delta_X) \colon A \otimes X \longrightarrow X,
+  \mathrm{act}_X \;:=\; \lambda_X \circ (\mathrm{ev}_A \otimes \mathrm{id}_X) \circ \alpha_{A,A,X}^{-1} \circ (\mathrm{id}_A \otimes \delta_X) \colon A \otimes X \longrightarrow X,
 $$
-which inherits naturality in $X$: $f \circ \triangleright_X = \triangleright_Y \circ (\mathrm{id}_A \otimes f)$ for every $f \colon X \to Y$.
+which inherits naturality in $X$: $f \circ \mathrm{act}_X = \mathrm{act}_Y \circ (\mathrm{id}_A \otimes f)$ for every $f \colon X \to Y$.
 3. **(Symmetric Frobenius truncations)** On each finite-rank Peter--Weyl subcoalgebra truncation $A_{\le J}$ carrying the coevaluation and [snake identities](#def:snake-identity) of a [Frobenius--Hopf aether](#def:frobenius-hopf-aether), the left and right categorical traces on $\mathrm{End}_{\mathbf{C}}(A_{\le J})$ coincide in $\mathrm{End}_{\mathbf{C}}(\mathbf{1})$. No global coevaluation $\mathbf{1} \to A \otimes A$ or identification $\Delta = \Delta_{\mathrm{Frob}}$ is imposed on full $A$, avoiding Pareigis's finite-projectivity collapse (\cite{pareigis1971}) so that infinite coordinate Hopf algebras such as $\mathcal{O}(\mathrm{SU}(2))$ and their braided deformations inhabit the axioms directly. (At the classical symmetric point on $\mathcal{O}(G)$ and on Cartan weight-centralizer endomorphism algebras the untwisted $\nu = \mathrm{id}$ trace equality holds directly; when a braided Haar state carries a modular Nakayama automorphism $\nu$, one has $\mathrm{tr}_L(f) = \mathrm{tr}_R(\nu \circ f)$ on $A_{\le J}$, while representation traces remain untwisted through $\theta$.)
 
 **Models over a commutative ring.** Given a commutative counting ring $R$, a **model of a quantum universe** over $R$ is a triple $(\mathbf{C}, A, \tau)$ equipping a quantum universe $(\mathbf{C}, A)$ with a strong monoidal **transcription functor** (\cite{lawvere1963}, \cite{lack2004})

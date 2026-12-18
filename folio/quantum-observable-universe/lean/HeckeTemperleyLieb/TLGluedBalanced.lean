@@ -44,7 +44,7 @@ open QOU.HeckeTemperleyLieb.TLNegligible QOU.HeckeTemperleyLieb.TLQuotientModula
 
 section Balanced
 
-variable {K : Type*} [Field K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
+variable {K : Type*} [CommRing K] {δ ε : K} {T : MarkovTower δ ε} {hε : δ * ε = 1}
 
 variable (T) in
 /-- The scaled twist `ι^{(n+1)²} θ_n` on the quotient. -/
@@ -128,9 +128,9 @@ theorem θG_nat {X Y : GObj T hε} (f : X ⟶ Y) : θG hε A ι X ≫ f = f ≫ 
 /-! ### Inverse, unit and balancing on the glued category -/
 
 variable (hε) in
-/-- The inverse twist `ι^{-(a+1)²} θ_a⁻¹`. -/
+/-- The inverse twist `ι^{-(a+1)²} θ_a⁻¹`, with `ι⁻¹ = -ι`. -/
 noncomputable def θGi (A ι : K) (X : GObj T hε) : X ⟶ X :=
-  gl T hε X.a le_rfl rfl le_rfl rfl ((ι ^ ((X.a + 1) * (X.a + 1)))⁻¹ • twistInvQ A T X.a)
+  gl T hε X.a le_rfl rfl le_rfl rfl ((-ι) ^ ((X.a + 1) * (X.a + 1)) • twistInvQ A T X.a)
     (mem_top X.a _)
 
 include hA hδ hι in
@@ -138,16 +138,16 @@ theorem θG_θGi (X : GObj T hε) : θG hε A ι X ≫ θGi hε A ι X = 𝟙 X 
   unfold θG θGi
   rw [gl_comp]
   refine (gl_congr _ _ _ _ _ _ (mem_top _ 1) ?_).trans (gl_id _)
-  rw [zθ, smul_mul_smul_comm, inv_mul_twistQ hA hδ, inv_mul_cancel₀ (pow_ne_zero _
-    (iota_ne_zero hι)), one_smul]
+  rw [zθ, smul_mul_smul_comm, inv_mul_twistQ hA hδ, mul_comm,
+    iota_pow_mul_neg_pow hι, one_smul]
 
 include hA hδ hι in
 theorem θGi_θG (X : GObj T hε) : θGi hε A ι X ≫ θG hε A ι X = 𝟙 X := by
   unfold θG θGi
   rw [gl_comp]
   refine (gl_congr _ _ _ _ _ _ (mem_top _ 1) ?_).trans (gl_id _)
-  rw [zθ, smul_mul_smul_comm, twistQ_mul_inv hA hδ, mul_inv_cancel₀ (pow_ne_zero _
-    (iota_ne_zero hι)), one_smul]
+  rw [zθ, smul_mul_smul_comm, twistQ_mul_inv hA hδ,
+    iota_pow_mul_neg_pow hι, one_smul]
 
 include hA hδ hι in
 theorem θGi_nat {X Y : GObj T hε} (f : X ⟶ Y) : θGi hε A ι X ≫ f = f ≫ θGi hε A ι Y := by
@@ -167,10 +167,9 @@ theorem twist_vacTL : twist δ A 1 * TLGluedMonoidal.vacTL δ = TLGluedMonoidal.
   rw [twist, TLGluedMonoidal.vacTL, hX, hg]
   simp only [mul_smul_comm, smul_mul_assoc, mul_assoc, h1, smul_smul]
   congr 1
-  have hA0 := hA.ne_zero
-  rw [Ring.inverse_eq_inv']
-  field_simp
-  ring
+  linear_combination (Ring.inverse δ * (A * Ring.inverse A + 1) *
+    (A ^ 2 * Ring.inverse A ^ 2 - A * Ring.inverse A + 1) *
+    (A ^ 2 * Ring.inverse A ^ 2 + A * Ring.inverse A + 1)) * Ring.inverse_mul_cancel A hA
 
 include hA hδ hι in
 theorem θG_unit : TLGluedMonoidal.vacIdem (T := T) (hε := hε) ≫ θG hε A ι (GObj.mk 1) =

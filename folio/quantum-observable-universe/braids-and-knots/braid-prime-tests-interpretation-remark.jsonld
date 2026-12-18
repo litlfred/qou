@@ -17,11 +17,15 @@
     "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests",
+  "cites": [
+    "references/bailliewagstaff1980"
+  ],
   "tags": [
     "primality",
     "frobenius-test",
     "two-bridge-link"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.BraidPrimeRingFirst.stern_brocot_not_conj",
   "text": "braid-prime-tests-interpretation-remark.md",
   "provenance": "authored"
 }

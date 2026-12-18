@@ -20,17 +20,17 @@
   for the concrete `h`-scalars; this file states the general **exclusion** those
   specialise to — the missing (b)-grade invariant.
 
-  Base ring (§7c): generic `[Field R] [NeZero (2 : R)]` — purely algebraic; the
-  only requirement is `2 ≠ 0` (the substrate is not characteristic 2), which is
-  strictly weaker than `CharZero` (admits finite fields of characteristic
-  `p > 2`). No q₀, no archimedean construct.
+  Base ring (§7c): generic `[CommRing R] [NoZeroDivisors R] [NeZero (2 : R)]` — purely algebraic;
+  the only requirement is `2 ≠ 0` in a domain / zero-divisor-free commutative ring (the substrate
+  is not characteristic 2), which is strictly weaker than `Field` or `CharZero` (admits `ℤ` and
+  domains of odd positive characteristic `p > 2`). No q₀, no archimedean construct.
 -/
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 
 namespace QOU.MassTheory
 
-variable {R : Type*} [Field R] [NeZero (2 : R)]
+variable {R : Type*} [CommRing R] [NoZeroDivisors R] [NeZero (2 : R)]
 
 /-- A function that is simultaneously bar-EVEN (`f(−h) = f h`) and bar-ODD
 (`f(−h) = −f h`) is identically zero. The two parity conditions force

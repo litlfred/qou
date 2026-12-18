@@ -12,13 +12,12 @@
   ],
   "label": "prop:photon-filtration-depth-bounds",
   "kind": "proposition",
-  "title": "Bounds on the photon stopping depth $L(n)$",
+  "title": "Lower bound on the photon stopping depth $L(n)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-photon"
   ],
   "cites": [
-    "references/iwahori1964",
-    "references/kassel2008"
+    "references/iwahori1964"
   ],
   "tags": [
     "photon",
@@ -27,7 +26,8 @@
     "sliding-photon",
     "gamma-gamma"
   ],
-  "leanRef": "qou:QOU.PhotonStoppingDepth.depth_lower_bound",
+  "leanRef": "qou:QOU.PhotonStoppingDepth.photon_depth_lower_bound",
   "text": "photon-filtration-depth-bounds.md",
+  "leanSource": "photon-filtration-depth-bounds.lean",
   "provenance": "authored"
 }

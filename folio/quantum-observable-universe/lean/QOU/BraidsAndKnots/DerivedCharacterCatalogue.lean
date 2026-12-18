@@ -317,9 +317,9 @@ def hopfOneOneDiquark : KnotPartitionAtomCell where
   tier := Tier.derived
   derivationRef := "Sign Hecke rep σ_i ↦ −q⁻¹ on σ_1² ⇒ q⁻²; PR #1952"
 
-def hopfOneOneDiquarkChi {R : Type*} [Field R] (q : R) : R := 1 / q^2
+noncomputable def hopfOneOneDiquarkChi {R : Type*} [CommRing R] (q : R) : R := Ring.inverse q ^ 2
 
-instance {R : Type*} [Field R] : IsRMatrixDerived R hopfOneOneDiquark where
+noncomputable instance {R : Type*} [CommRing R] : IsRMatrixDerived R hopfOneOneDiquark where
   storedChi := hopfOneOneDiquarkChi
   rmatrixChi := hopfOneOneDiquarkChi
   agrees := fun _ _ => rfl
@@ -359,9 +359,10 @@ def trefoilOneOneElectron : KnotPartitionAtomCell where
   tier := Tier.derived
   derivationRef := "Sign Hecke rep σ_i ↦ −q⁻¹ on σ_1³ ⇒ −q⁻³; PR #1952"
 
-def trefoilOneOneElectronChi {R : Type*} [Field R] (q : R) : R := -1 / q^3
+noncomputable def trefoilOneOneElectronChi {R : Type*} [CommRing R] (q : R) : R :=
+  -Ring.inverse q ^ 3
 
-instance {R : Type*} [Field R] : IsRMatrixDerived R trefoilOneOneElectron where
+noncomputable instance {R : Type*} [CommRing R] : IsRMatrixDerived R trefoilOneOneElectron where
   storedChi := trefoilOneOneElectronChi
   rmatrixChi := trefoilOneOneElectronChi
   agrees := fun _ _ => rfl
@@ -401,9 +402,10 @@ def cinquefoilOneOneMuon : KnotPartitionAtomCell where
   tier := Tier.derived
   derivationRef := "Sign Hecke rep σ_i ↦ −q⁻¹ on σ_1⁵ ⇒ −q⁻⁵; PR #1952"
 
-def cinquefoilOneOneMuonChi {R : Type*} [Field R] (q : R) : R := -1 / q^5
+noncomputable def cinquefoilOneOneMuonChi {R : Type*} [CommRing R] (q : R) : R :=
+  -Ring.inverse q ^ 5
 
-instance {R : Type*} [Field R] : IsRMatrixDerived R cinquefoilOneOneMuon where
+noncomputable instance {R : Type*} [CommRing R] : IsRMatrixDerived R cinquefoilOneOneMuon where
   storedChi := cinquefoilOneOneMuonChi
   rmatrixChi := cinquefoilOneOneMuonChi
   agrees := fun _ _ => rfl
@@ -470,17 +472,17 @@ def figureEightTwoOneHiggs : KnotPartitionAtomCell where
   tier := Tier.derived
   derivationRef := "R-matrix on V⊗³ + Schur-Weyl: tr(β_4₁) − 4·χ⁽³⁾, see PR #1952"
 
-def figureEightTwoOneHiggsChi {R : Type*} [Field R] (q : R) : R :=
-  q^4 - 2*q^2 + 1 - 2/q^2 + 1/q^4
+noncomputable def figureEightTwoOneHiggsChi {R : Type*} [CommRing R] (q : R) : R :=
+  q^4 - 2*q^2 + 1 - 2 * Ring.inverse q ^ 2 + Ring.inverse q ^ 4
 
-instance {R : Type*} [Field R] : IsRMatrixDerived R figureEightTwoOneHiggs where
+noncomputable instance {R : Type*} [CommRing R] : IsRMatrixDerived R figureEightTwoOneHiggs where
   storedChi := figureEightTwoOneHiggsChi
   rmatrixChi := figureEightTwoOneHiggsChi
   agrees := fun _ _ => rfl
 
 /-! ## Kind-2 Laurent reframe — division-free `unit` forms over `ℤ[q, q⁻¹]`
 
-The five dividing characters above (`/q^k`) carry `[Field R]` because the
+The dividing characters above (`/q^k`) use `Ring.inverse`, since the
 class field `IsRMatrixDerived.storedChi : R → R` cannot express `q⁻¹` without
 inversion.  Mirroring `BorromeanChiPerRep`'s `…_qform_unit` template, we
 provide their **division-free companions** over a commutative ring with `q` a

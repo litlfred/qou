@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0955",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "m_K²/m_π² = [3]_q[4]_q is recorded as a formal selection; the row stays Selected and bean qou-mk34 stays open",
+  "decides": "m_K²/m_π² = [3]_q[4]_q is recorded as a formal selection; the row stays Selected and bean qou-mk34 stays open",
+  "statement": "m_K²/m_π² = [3]_q[4]_q is recorded as a formal selection; the row stays Selected and bean qou-mk34 stays open.",
+  "topics": [
+    "beans",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Record as formal selection",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L991",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L991",
+      "quote": "Record as formal selection … try to derive … look at new results on main"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMEzFqyTKpKoqMuSrBkqeSMP"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13431",
+      "url": "https://github.com/litlfred/qou/pull/13431"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mk34"
+    },
+    {
+      "kind": "file",
+      "ref": "kaon-pion thread; #13431"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 991"
+    }
+  ],
+  "summary": "m_K²/m_π² = [3]_q[4]_q is recorded as a formal selection; the row stays Selected and bean qou-mk34 stays open",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L991",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13431",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

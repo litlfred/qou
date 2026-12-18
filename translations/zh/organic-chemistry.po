@@ -27,5 +27,14 @@ msgstr "分子霍普夫链与环"
 
 #: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
-msgid "Carbon chains, benzene, and organic chain taxonomy"
-msgstr "碳链、苯与有机链分类"
+msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
+msgstr "直链 $\\mathrm{C}_6$、苯与成环势垒"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Organic chain taxonomy and the four-strand confinement toolbox"
+msgstr "有机链分类学与四股禁闭工具箱"
+
+#~ msgctxt "title"
+#~ msgid "Carbon chains, benzene, and organic chain taxonomy"
+#~ msgstr "碳链、苯与有机链分类"

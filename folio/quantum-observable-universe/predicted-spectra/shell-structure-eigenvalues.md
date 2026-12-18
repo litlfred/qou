@@ -1,7 +1,7 @@
 **Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark).**
 The **eigenvalues** of the photon-electron transfer matrix $T_{\gamma e}(q)$ determine the orbital shell structure of an atom. Shell $n$ corresponds to the $n$-th power $T_{\gamma e}^n$. The shell energies satisfy a **Chebyshev recurrence** in $q$.
 
-## The characteristic polynomial
+**The characteristic polynomial**
 
 The photon-electron transfer matrix ([transfer matrix operator](#def:transfer-matrix-operator)) is $T_{\gamma e} = T_{pp}$:
 
@@ -55,7 +55,7 @@ $$
   \lambda_- \approx -0.900918 .
 $$
 
-## Shell $n$ from the $n$-th power
+**Shell $n$ from the $n$-th power**
 
 Shell $n$ of an atom is the $n$-th power of the transfer matrix at the electron-nucleus junction. Each power corresponds to one **R-I move** (Reidemeister I). This adds one curl to the diagram of the electron's closure, increasing the writhe by $1$ without altering the link type. (In the two-strand torus-knot model the closure is the trefoil; for the three-strand [electron](#def:electron-knot) $\sigma_0\sigma_1\sigma_0$ it is the Hopf link.)
 
@@ -100,7 +100,7 @@ $$
   (T^n)_{21} = i^{-(n-1)}\, U_{n-1}\!\left(\tfrac{i(q - q^{-1})}{2}\right)
 $$
 
-## The traced volume at shell $n$
+**The traced volume at shell $n$**
 
 The Markov-traced volume at shell $n$ is:
 
@@ -113,7 +113,7 @@ $$
        {\lambda_+ - \lambda_-}
 $$
 
-where $z = q^{3}/(q^{2}+1)$ is the Markov parameter.
+where $z = q^{3}/(q^{2}+1)$ is the Markov parameter. This is the first-row readout of $T^n$. Because $T$ is symmetric and its second row is $(1, 0)$, it equals the [second-row Markov readout](#prop:skein-polynomial-transfer-matrix) of $T^{n+1}$: $z\,(T^n)_{11} + (T^n)_{21} = z\,(T^{n+1})_{21} + (T^{n+1})_{22}$. So $\hat{V}(n, q)$ is the traced volume of a chain of $n+1$ crossings of type $\mathfrak{p}\mathfrak{p}$.
 
 Define:
 
@@ -130,6 +130,8 @@ $$
        {\lambda_+ - \lambda_-}
 $$
 
+In terms of the number of crossings $m = n + 1$, the same closed form reads $\bigl(\alpha\,\lambda_+^{m-1} - \beta\,\lambda_-^{m-1}\bigr)/(\lambda_+ - \lambda_-)$.
+
 Since $|\lambda_+| > 1 > |\lambda_-|$, the dominant term for large $n$ becomes:
 
 $$
@@ -140,7 +142,7 @@ $$
 
 The sub-dominant term $\beta \cdot \lambda_-^n = \beta \cdot (-1)^n / \lambda_+^n$ provides an **alternating correction** that decays exponentially.
 
-## The Chebyshev recurrence
+**The Chebyshev recurrence**
 
 The traced volumes satisfy the three-term recurrence:
 
@@ -154,4 +156,4 @@ $$
   }
 $$
 
-The initial conditions are $\hat{V}(0, q) = z$ (no crossings, $T^0 = \mathbb{I}$) and $\hat{V}(1, q) = z(q - q^{-1}) + 1$ (one crossing).
+The initial conditions are $\hat{V}(0, q) = z$ (from $T^0 = \mathbb{I}$; the traced volume of one crossing) and $\hat{V}(1, q) = z(q - q^{-1}) + 1$ (from $T^1$; the traced volume of two crossings).

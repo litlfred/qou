@@ -24,7 +24,6 @@
   ],
   "cites": [
     "references/pusz-woronowicz1978",
-    "references/behrens-buhring1982",
     "references/feshbach1958"
   ],
   "tags": [
@@ -35,7 +34,7 @@
     "proton-stability",
     "neutron-lifetime"
   ],
-  "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime",
+  "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_full",
   "text": "weak-kms-passivity-and-neutron-lifetime.md",
   "leanSource": "weak-kms-passivity-and-neutron-lifetime.lean",
   "provenance": "authored"

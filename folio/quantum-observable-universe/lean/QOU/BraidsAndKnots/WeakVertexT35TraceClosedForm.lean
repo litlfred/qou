@@ -79,6 +79,185 @@ namespace QOU.Braiding.WeakVertexT35
 
 open Matrix
 
+/-! ## §0  The ring forms
+
+Every identity of §1–§3 holds over a commutative ring `R` once `q` and `q² + 1` are units, with
+`q⁻¹` read as `Ring.inverse q` and `x / y` as `x * Ring.inverse y`. The `R`-suffixed definitions
+and theorems below carry that statement; the field-valued API of §1–§3 (kept unchanged, since
+`TorusLinkElectroweakSchurRatio`, `AlphaEmT35Linchpin`, `WeakVertexTwoTerm` and others import it)
+is derived from them through the bridges `stdGen0_eq_R`, `zD_eq_R`, … . -/
+
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+/-- `σ₀` on the `(2,1)` block over a commutative ring. -/
+noncomputable def stdGen0R (q : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![q, 1; 0, -Ring.inverse q]
+
+/-- `σ₁` on the `(2,1)` block over a commutative ring. -/
+noncomputable def stdGen1R (q : R) : Matrix (Fin 2) (Fin 2) R :=
+  !![-Ring.inverse q, 0; 1, q]
+
+/-- Convention-D Markov parameter `z = q³ (q² + 1)⁻¹` over a commutative ring. -/
+noncomputable def zDR (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
+
+/-- Hecke parameter `h = q − q⁻¹` over a commutative ring. -/
+noncomputable def hqR (q : R) : R := QStep.stepTwo q (Ring.inverse q)
+
+/-- Wedderburn weight of the trivial block `(3)` over a commutative ring. -/
+noncomputable def yTrivR (q : R) : R := (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)
+
+/-- Wedderburn weight of the `(2,1)` block over a commutative ring. -/
+noncomputable def yStdR (q : R) : R := q ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2)
+
+/-- The Wedderburn functional over a commutative ring. -/
+noncomputable def ocneanuDR (q : R) (a : R) (M : Matrix (Fin 2) (Fin 2) R) : R :=
+  yTrivR q * a + yStdR q * M.trace
+
+/-- The weak-vertex form factor `W(q) = q²(q¹² + q⁸ − 1)(q² + 1)⁻²` over a commutative ring. -/
+noncomputable def weakVertexTraceR (q : R) : R :=
+  q ^ 2 * (q ^ 12 + q ^ 8 - 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)
+
+theorem stdGen0R_hecke (q : R) (hq : IsUnit q) :
+    stdGen0R q * stdGen0R q = (q - Ring.inverse q) • stdGen0R q + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [stdGen0R, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
+
+theorem stdGen1R_hecke (q : R) (hq : IsUnit q) :
+    stdGen1R q * stdGen1R q = (q - Ring.inverse q) • stdGen1R q + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [stdGen1R, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
+
+theorem stdGenR_braid (q : R) (hq : IsUnit q) :
+    stdGen0R q * stdGen1R q * stdGen0R q = stdGen1R q * stdGen0R q * stdGen1R q := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [stdGen0R, stdGen1R, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-q - Ring.inverse q) * e
+  · linear_combination (-1) * e
+  · linear_combination (1) * e
+  · linear_combination (q + Ring.inverse q) * e
+
+theorem stdGenR_M (q : R) (hq : IsUnit q) :
+    stdGen0R q * stdGen1R q = !![0, q; -Ring.inverse q, -1] := by
+  have e := Ring.mul_inverse_cancel q hq
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [stdGen0R, stdGen1R, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-1) * e
+  · linear_combination (1) * e
+
+theorem stdGenR_M_cubed_eq_one (q : R) (hq : IsUnit q) :
+    (stdGen0R q * stdGen1R q) ^ 3 = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [stdGenR_M q hq, pow_succ, sq]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * e
+  · linear_combination (-q) * e
+  · linear_combination (-Ring.inverse q) * e
+  · linear_combination (2) * e
+
+theorem stdGenR_M_pow_five (q : R) (hq : IsUnit q) :
+    (stdGen0R q * stdGen1R q) ^ 5 = (stdGen0R q * stdGen1R q) ^ 2 := by
+  rw [show 5 = 3 + 2 from rfl, pow_add, stdGenR_M_cubed_eq_one q hq, one_mul]
+
+theorem chi21R_T35 (q : R) (hq : IsUnit q) :
+    ((stdGen0R q * stdGen1R q) ^ 5).trace = -1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [stdGenR_M_pow_five q hq, stdGenR_M q hq, sq, Matrix.trace_fin_two]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-2) * e
+
+theorem ocneanuDR_basis_one (q : R) (h2 : IsUnit (q ^ 2 + 1)) :
+    ocneanuDR q 1 1 = 1 := by
+  have e := Ring.mul_inverse_cancel _ (h2.pow 2)
+  simp only [ocneanuDR, yTrivR, yStdR, Matrix.trace_one, Fintype.card_fin]
+  push_cast
+  linear_combination e
+
+theorem ocneanuDR_basis_sigma0 (q : R) (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ocneanuDR q q (stdGen0R q) = zDR q := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have es := Ring.mul_inverse_cancel _ h2
+  simp only [ocneanuDR, yTrivR, yStdR, zDR, stdGen0R, Matrix.trace_fin_two_of, ← Ring.inverse_pow]
+  · linear_combination (-q*Ring.inverse (q ^ 2 + 1)*(q^4*Ring.inverse (q ^ 2 + 1)
+      + q^2*Ring.inverse (q ^ 2 + 1) - q^2 + Ring.inverse (q ^ 2 + 1))) * e
+      + (q^4*Ring.inverse q*Ring.inverse (q ^ 2 + 1)) * es
+
+theorem ocneanuDR_basis_sigma1 (q : R) (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ocneanuDR q q (stdGen1R q) = zDR q := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have es := Ring.mul_inverse_cancel _ h2
+  simp only [ocneanuDR, yTrivR, yStdR, zDR, stdGen1R, Matrix.trace_fin_two_of, ← Ring.inverse_pow]
+  · linear_combination (-q*Ring.inverse (q ^ 2 + 1)*(q^4*Ring.inverse (q ^ 2 + 1)
+      + q^2*Ring.inverse (q ^ 2 + 1) - q^2 + Ring.inverse (q ^ 2 + 1))) * e
+      + (q^4*Ring.inverse q*Ring.inverse (q ^ 2 + 1)) * es
+
+theorem ocneanuDR_basis_sigma01 (q : R) (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ocneanuDR q (q ^ 2) (stdGen0R q * stdGen1R q) = zDR q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have es := Ring.mul_inverse_cancel _ h2
+  simp only [ocneanuDR, yTrivR, yStdR, zDR, stdGenR_M q hq0, Matrix.trace_fin_two_of,
+    ← Ring.inverse_pow]
+  · ring
+
+theorem ocneanuDR_basis_sigma10 (q : R) (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ocneanuDR q (q ^ 2) (stdGen1R q * stdGen0R q) = zDR q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have es := Ring.mul_inverse_cancel _ h2
+  simp only [ocneanuDR, yTrivR, yStdR, zDR, Matrix.trace_fin_two, stdGen0R, stdGen1R,
+    Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, ← Ring.inverse_pow]
+  · linear_combination (-2*q^2*Ring.inverse (q ^ 2 + 1)^2) * e
+
+theorem ocneanuDR_basis_sigma010 (q : R) (hq0 : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ocneanuDR q (q ^ 3) (stdGen0R q * stdGen1R q * stdGen0R q) = hqR q * zDR q ^ 2 + zDR q := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have es := Ring.mul_inverse_cancel _ h2
+  simp only [ocneanuDR, yTrivR, yStdR, zDR, hqR, QStep.stepTwo, Matrix.trace_fin_two, stdGen0R,
+    stdGen1R, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+    ← Ring.inverse_pow]
+  · linear_combination (-q^2*Ring.inverse (q ^ 2 + 1)*(q^4*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) + q^2*Ring.inverse q*Ring.inverse (q ^ 2 + 1) - q^2*Ring.inverse q
+      + 2*q*Ring.inverse (q ^ 2 + 1) - q - Ring.inverse q*Ring.inverse (q ^ 2 + 1))) * e
+      + (q^5*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)) * es
+
+theorem weakVertexTraceR_eq (q : R) (hq0 : IsUnit q) :
+    ocneanuDR q (q ^ 10) ((stdGen0R q * stdGen1R q) ^ 5) = weakVertexTraceR q := by
+  simp only [ocneanuDR, yTrivR, yStdR, weakVertexTraceR, chi21R_T35 q hq0]
+  ring
+
+theorem weakVertexTraceR_eq_wedderburn (q : R) :
+    weakVertexTraceR q = yTrivR q * q ^ 10 - yStdR q := by
+  simp only [weakVertexTraceR, yTrivR, yStdR]
+  ring
+
+theorem weakVertexTraceR_numerator_eq_jones (q : R) (hq0 : IsUnit q) :
+    q ^ 2 * (q ^ 12 + q ^ 8 - 1) =
+      q ^ 22 * (Ring.inverse q ^ 8 + Ring.inverse q ^ 12 - Ring.inverse q ^ 20) := by
+  have e := Ring.mul_inverse_cancel q hq0
+  · linear_combination (q^2*(q*Ring.inverse q + 1)*(q^2*Ring.inverse q^2
+      + 1)*(q^16*Ring.inverse q^16 - q^16*Ring.inverse q^8 - q^16*Ring.inverse q^4
+      + q^12*Ring.inverse q^12 - q^12*Ring.inverse q^4 - q^12 + q^8*Ring.inverse q^8 - q^8
+      + q^4*Ring.inverse q^4 + 1)) * e
+
+end RingForms
+
 variable {K : Type*} [Field K]
 
 /-! ## §1  The seminormal `(2,1)` block over a field -/
@@ -91,29 +270,26 @@ noncomputable def stdGen0 (q : K) : Matrix (Fin 2) (Fin 2) K :=
 noncomputable def stdGen1 (q : K) : Matrix (Fin 2) (Fin 2) K :=
   !![-q⁻¹, 0; 1, q]
 
+theorem stdGen0_eq_R (q : K) : stdGen0 q = stdGen0R q := by
+  simp only [stdGen0, stdGen0R, Ring.inverse_eq_inv']
+
+theorem stdGen1_eq_R (q : K) : stdGen1 q = stdGen1R q := by
+  simp only [stdGen1, stdGen1R, Ring.inverse_eq_inv']
+
 /-- Hecke quadratic relation for `σ₀`: `σ₀² = (q − q⁻¹) σ₀ + 1`. -/
 theorem stdGen0_hecke (q : K) (hq : q ≠ 0) :
     stdGen0 q * stdGen0 q = (q - q⁻¹) • stdGen0 q + 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [stdGen0, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+  simpa [stdGen0_eq_R, Ring.inverse_eq_inv'] using stdGen0R_hecke q hq.isUnit
 
 /-- Hecke quadratic relation for `σ₁`. -/
 theorem stdGen1_hecke (q : K) (hq : q ≠ 0) :
     stdGen1 q * stdGen1 q = (q - q⁻¹) • stdGen1 q + 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [stdGen1, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+  simpa [stdGen1_eq_R, Ring.inverse_eq_inv'] using stdGen1R_hecke q hq.isUnit
 
 /-- Braid relation `σ₀σ₁σ₀ = σ₁σ₀σ₁` on the `(2,1)` block. -/
 theorem stdGen_braid (q : K) (hq : q ≠ 0) :
     stdGen0 q * stdGen1 q * stdGen0 q = stdGen1 q * stdGen0 q * stdGen1 q := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [stdGen0, stdGen1, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+  simpa [stdGen0_eq_R, stdGen1_eq_R] using stdGenR_braid q hq.isUnit
 
 /-- `σ₀σ₁` on the `(2,1)` block is `⎡ 0  q ⎤ ⎣ −q⁻¹  −1 ⎦`. -/
 theorem stdGen_M (q : K) (hq : q ≠ 0) :
@@ -143,10 +319,7 @@ theorem stdGen_M_pow_five (q : K) (hq : q ≠ 0) :
 /-- The `(2,1)` character of the `T(3,5)` braid: `χ₍₂₁₎((σ₀σ₁)⁵) = −1`, independent of `q`. -/
 theorem chi21_T35 (q : K) (hq : q ≠ 0) :
     ((stdGen0 q * stdGen1 q) ^ 5).trace = -1 := by
-  rw [stdGen_M_pow_five q hq, stdGen_M q hq, sq, Matrix.trace_fin_two]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
-  field_simp
-  ring
+  simpa [stdGen0_eq_R, stdGen1_eq_R] using chi21R_T35 q hq.isUnit
 
 /-! ## §2  The convention-D Markov trace as a Wedderburn functional -/
 
@@ -166,51 +339,47 @@ applied to an element given by its trivial-block value `a` and its `(2,1)`-block
 noncomputable def ocneanuD (q : K) (a : K) (M : Matrix (Fin 2) (Fin 2) K) : K :=
   yTriv q * a + yStd q * M.trace
 
+theorem zD_eq_R (q : K) : zD q = zDR q := by
+  simp only [zD, zDR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+theorem hq_eq_R (q : K) : hq q = hqR q := by
+  simp only [hq, hqR, Ring.inverse_eq_inv']
+
+theorem ocneanuD_eq_R (q a : K) (M : Matrix (Fin 2) (Fin 2) K) : ocneanuD q a M = ocneanuDR q a M := by
+  simp only [ocneanuD, ocneanuDR, yTriv, yTrivR, yStd, yStdR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
 /-- The weights sum to `1` with the sign block absent: `y₍₃₎ + 2 y₍₂₁₎ = 1`, i.e. `tr_M(1) = 1`. -/
 theorem ocneanuD_basis_one (q : K) (h2 : q ^ 2 + 1 ≠ 0) :
     ocneanuD q 1 1 = 1 := by
-  simp only [ocneanuD, yTriv, yStd, Matrix.trace_one, Fintype.card_fin]
-  field_simp
-  ring
+  rw [ocneanuD_eq_R]; exact ocneanuDR_basis_one q h2.isUnit
 
 /-- `tr_M(σ₀) = z`. -/
 theorem ocneanuD_basis_sigma0 (q : K) (hq0 : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ocneanuD q q (stdGen0 q) = zD q := by
-  simp only [ocneanuD, yTriv, yStd, zD, stdGen0, Matrix.trace_fin_two_of]
-  field_simp
-  ring
+  rw [ocneanuD_eq_R, stdGen0_eq_R, zD_eq_R]; exact ocneanuDR_basis_sigma0 q hq0.isUnit h2.isUnit
 
 /-- `tr_M(σ₁) = z`. -/
 theorem ocneanuD_basis_sigma1 (q : K) (hq0 : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ocneanuD q q (stdGen1 q) = zD q := by
-  simp only [ocneanuD, yTriv, yStd, zD, stdGen1, Matrix.trace_fin_two_of]
-  field_simp
-  ring
+  rw [ocneanuD_eq_R, stdGen1_eq_R, zD_eq_R]; exact ocneanuDR_basis_sigma1 q hq0.isUnit h2.isUnit
 
 /-- `tr_M(σ₀σ₁) = z²`. -/
 theorem ocneanuD_basis_sigma01 (q : K) (hq0 : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ocneanuD q (q ^ 2) (stdGen0 q * stdGen1 q) = zD q ^ 2 := by
-  simp only [ocneanuD, yTriv, yStd, zD, stdGen_M q hq0, Matrix.trace_fin_two_of]
-  field_simp
-  ring
+  rw [ocneanuD_eq_R, stdGen0_eq_R, stdGen1_eq_R, zD_eq_R]
+  exact ocneanuDR_basis_sigma01 q hq0.isUnit h2.isUnit
 
 /-- `tr_M(σ₁σ₀) = z²`. -/
 theorem ocneanuD_basis_sigma10 (q : K) (hq0 : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ocneanuD q (q ^ 2) (stdGen1 q * stdGen0 q) = zD q ^ 2 := by
-  simp only [ocneanuD, yTriv, yStd, zD, Matrix.trace_fin_two, stdGen0, stdGen1,
-    Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
-  field_simp
-  ring
+  rw [ocneanuD_eq_R, stdGen0_eq_R, stdGen1_eq_R, zD_eq_R]
+  exact ocneanuDR_basis_sigma10 q hq0.isUnit h2.isUnit
 
 /-- `tr_M(σ₀σ₁σ₀) = h z² + z`. -/
 theorem ocneanuD_basis_sigma010 (q : K) (hq0 : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     ocneanuD q (q ^ 3) (stdGen0 q * stdGen1 q * stdGen0 q) = hq q * zD q ^ 2 + zD q := by
-  simp only [ocneanuD, yTriv, yStd, zD, hq, Matrix.trace_fin_two, stdGen0, stdGen1,
-    Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
-  field_simp
-  ring
+  rw [ocneanuD_eq_R, stdGen0_eq_R, stdGen1_eq_R, zD_eq_R, hq_eq_R]
+  exact ocneanuDR_basis_sigma010 q hq0.isUnit h2.isUnit
 
 /-! ## §3  The closed form -/
 
@@ -218,25 +387,28 @@ theorem ocneanuD_basis_sigma010 (q : K) (hq0 : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
 noncomputable def weakVertexTrace (q : K) : K :=
   q ^ 2 * (q ^ 12 + q ^ 8 - 1) / (q ^ 2 + 1) ^ 2
 
+theorem weakVertexTrace_eq_R (q : K) : weakVertexTrace q = weakVertexTraceR q := by
+  simp only [weakVertexTrace, weakVertexTraceR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
 /-- **Main result.** The convention-D Markov trace of the `T(3,5)` braid `(σ₀σ₁)⁵ ∈ H₃(q)` —
 trivial-block value `q¹⁰`, `(2,1)`-block matrix `(σ₀σ₁)⁵` — is `q²(q¹² + q⁸ − 1)/(q² + 1)²`. -/
-theorem weakVertexTrace_eq (q : K) (hq0 : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem weakVertexTrace_eq (q : K) (hq0 : q ≠ 0) (_h2 : q ^ 2 + 1 ≠ 0) :
     ocneanuD q (q ^ 10) ((stdGen0 q * stdGen1 q) ^ 5) = weakVertexTrace q := by
-  simp only [ocneanuD, yTriv, yStd, weakVertexTrace, chi21_T35 q hq0]
-  field_simp
-  ring
+  rw [ocneanuD_eq_R, stdGen0_eq_R, stdGen1_eq_R, weakVertexTrace_eq_R]
+  exact weakVertexTraceR_eq q hq0.isUnit
 
 /-- The Wedderburn form of the answer: `W(q) = y₍₃₎ q¹⁰ − y₍₂₁₎`. -/
-theorem weakVertexTrace_eq_wedderburn (q : K) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem weakVertexTrace_eq_wedderburn (q : K) (_h2 : q ^ 2 + 1 ≠ 0) :
     weakVertexTrace q = yTriv q * q ^ 10 - yStd q := by
-  simp only [weakVertexTrace, yTriv, yStd]
-  field_simp
+  have := weakVertexTraceR_eq_wedderburn q
+  simpa [weakVertexTrace_eq_R, yTriv, yTrivR, yStd, yStdR, Ring.inverse_eq_inv', div_eq_mul_inv]
+    using this
 
 /-- **Jones cross-check.** `T(3,5) = 10₁₂₄` has `V(t) = t⁴ + t⁶ − t¹⁰`; the numerator of `W` is
 `q²² · V(q⁻²)`. -/
 theorem weakVertexTrace_numerator_eq_jones (q : K) (hq0 : q ≠ 0) :
     q ^ 2 * (q ^ 12 + q ^ 8 - 1) = q ^ 22 * ((q⁻¹) ^ 8 + (q⁻¹) ^ 12 - (q⁻¹) ^ 20) := by
-  field_simp
+  simpa [Ring.inverse_eq_inv'] using weakVertexTraceR_numerator_eq_jones q hq0.isUnit
 
 /-- `W(1) = 1/4`: at the classical point the `T(3,5)` trace collapses to the `SU(2)` weight
 `y₍₃₎(1) − y₍₂₁₎(1) = 1/2 − 1/4`. -/

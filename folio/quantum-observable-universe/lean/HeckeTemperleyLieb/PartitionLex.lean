@@ -106,7 +106,6 @@ This is the bridge that keeps the corpus's existing dominance results usable: ev
 costs nothing already proved.  The converse is false — see `dom_fails_lex_holds`. -/
 theorem lexGt_of_partitionDom_of_ne {μ ν : YoungDiagram}
     (hd : partitionDom μ ν) (hne : μ ≠ ν) : μ >ₗ ν := by
-  classical
   have hex : ∃ r, μ.rowLen r ≠ ν.rowLen r := by
     by_contra hcon
     push_neg at hcon

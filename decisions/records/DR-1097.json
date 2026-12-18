@@ -1,0 +1,71 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1097",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Decision log: 955 back-filled records, viewer, skill",
+  "decides": "Should PR #13523 land: Decision log: 955 back-filled records, viewer, skill?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13523",
+      "url": "https://github.com/litlfred/qou/pull/13523"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-0943",
+      "what": "the PR enacts it"
+    }
+  ],
+  "raisedAt": "2026-12-11T16:16:46Z",
+  "history": [
+    {
+      "at": "2026-12-11T16:16:46Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "Decision log: 955 back-filled records, viewer, skill",
+  "createdAt": "2026-12-11T16:16:46Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13523",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13523",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
