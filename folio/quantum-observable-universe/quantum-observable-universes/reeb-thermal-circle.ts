@@ -17,5 +17,7 @@ export default definition({
         "steps of the one weight grading; they differ in the unit u. Downstream pointer edits " +
         "wait for the owner to read these two definitions.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «(`QOU.Core.ReebStepReadings.thermalStep_not_periodic`).»" },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \" ([next definition](#def:reeb-charge-circle))\" (forward link; def:reeb-charge-circle, next in reading order, links back.)" },
   ],
 });

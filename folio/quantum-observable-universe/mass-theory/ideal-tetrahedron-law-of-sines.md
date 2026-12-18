@@ -1,4 +1,4 @@
-## The three dihedral angles of a shape
+**The three dihedral angles of a shape**
 
 An ideal tetrahedron with shape parameter $z$ in the upper half plane has three dihedral angles, one for each pair of opposite edges, given by the arguments of the three edge parameters:
 
@@ -18,7 +18,7 @@ $$
 
 The name is apt: the modulus of the shape is a ratio of sines of the opposite angles, exactly as a side of a Euclidean triangle is.
 
-## Why this particular lemma is the one worth isolating
+**Why this particular lemma is the one worth isolating**
 
 Kummer's identity relates the Bloch–Wigner dilogarithm to a sum of Lobachevsky values. Proved on the unit circle $\lVert z \rVert = 1$, extending it to general $z$ appears to need a genuine two-variable argument, matching
 
@@ -47,7 +47,7 @@ $$
 
 which is the theorem after multiplying both sines by $2$ and taking logarithms.
 
-## The proof is elementary
+**The proof is elementary**
 
 No analysis is involved. The identity $\sin(\arg x) = \mathrm{Im}\, x / \lVert x \rVert$ for $x \neq 0$ applies directly, since $z$ and $1 - z$ are nonzero on the upper half plane. Applying it to the two edge parameters,
 
@@ -59,13 +59,13 @@ $$
 
 and the ratio is $\lVert z \rVert$ on the nose. Both sines are positive on the upper half plane, which is what makes the division safe rather than merely formal.
 
-## A numerical illustration, and a normalization that must be stated
+**A numerical illustration, and a normalization that must be stated**
 
 For the $5_2$ knot the shape satisfies a cubic, and $\lVert z \rVert = 1.5247025799\ldots$ agrees with $\sin\theta_2/\sin\theta_3$ to full precision.
 
 That number requires care, because "the $5_2$ shape" is ambiguous. Two cubics for $5_2$ appear in this corpus — $x^3 - x^2 + 1$ and the saddle cubic $y^3 - 2y^2 + 3y - 1$ — related by the Landen map. They generate the *same* field, of discriminant $-23$, but they are not the same polynomial and their roots have different moduli: the upper-half-plane root of the first has modulus $\approx 1.1510$, of the second $\approx 1.5247$. The value quoted above is the saddle-cubic root. A modulus is a property of a chosen root, not of the field, so the normalization has to travel with the number.
 
-## Scope
+**Scope**
 
 This is one lemma about one ideal tetrahedron. It is not new mathematics: the ideal-tetrahedron angle structure is Thurston's, and the dilogarithm identities are classical, with the shape-field setting due to Neumann and Zagier. What is supplied here is a complete proof and, more usefully, the observation that the general Kummer identity needs only this one-variable reduction rather than a two-variable argument.
 

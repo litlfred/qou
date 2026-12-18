@@ -1,0 +1,240 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T16:16:10.339885+00:00",
+  "commitSha": "2460d7bc841cd1eac64b1df2c4b6a214444b8de3",
+  "assertions": [
+    {
+      "name": "jqd_creutz_area_isolation_and_q_pressure_identities",
+      "computed": "5.442448762329680555318674943610711512526214631348238105241943215112695559133524592528e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "WilsonAreaLawMultiLevelRatioAndTauGrading.wilsonRectAreaExpectation_eq_pow_area & creutz_ratio_cleared_isolates_uPlaq"
+    },
+    {
+      "name": "jqd_plaquette_ratios_strictly_confining_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WilsonAreaLawMultiLevelRatioAndTauGrading.hecke_loop_plaquette_strict_unit_interval"
+    },
+    {
+      "name": "gpb5_borromean_markov_ratio_and_telescoping_identities",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "WilsonAreaLawMultiLevelRatioAndTauGrading.borromean_quark_markov_ratio_exact & three_level_character_ratio_telescopes"
+    },
+    {
+      "name": "gpb5_sub_unity_quark_ratio_and_markov_wedderburn_dichotomy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WilsonAreaLawMultiLevelRatioAndTauGrading.three_level_sub_unity_drives_product_down & wedderburn_vs_markov_pn_dichotomy"
+    },
+    {
+      "name": "dsmi_linking_gradings_c0_exclusion_and_k5_k7_shared_t26_mass",
+      "computed": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-83",
+      "source": "WilsonAreaLawMultiLevelRatioAndTauGrading.lepton_linking_gradings_and_c0_exclusion & tau_k5_and_k7_share_t26_markov_mass"
+    },
+    {
+      "name": "dsmi_generation_gradings_and_charge_not_writhe",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "WilsonAreaLawMultiLevelRatioAndTauGrading.charge_not_linear_in_writhe & lepton_gauge_couplings_generation_blind"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 10,
+  "computation": "wilson-arealaw-multilevel-tau",
+  "scriptFile": "wilson_arealaw_multilevel_tau_probe.py",
+  "scriptHash": "175318c939e9",
+  "scriptCommitSha": "2460d7bc841cd1eac64b1df2c4b6a214444b8de3",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/wilson_arealaw_multilevel_tau_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/wilson_arealaw_multilevel_tau_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Wave-7 Eightfold Way and Multi-Level Binding Stage-T2 reductions (WilsonAreaLawMultiLevelRatioAndTauGrading.lean) evaluated at our local ambient patch benchmark q_0 (while q(x) > 1 varies locally across patches): (1) qou-1jqd rectangular R_t x R_x plaquette-tiling Wilson-loop area law, Creutz-ratio isolation of u_plaq, and local q-pressure plaquette ratios (selected = 'none'); (2) qou-gpb5 3-level character-ratio telescoping, exact H_3(q_0) Borromean quark Markov ratio 1 - (q_0 - q_0^{-1})^4 [3]_{q_0} / [2]_{q_0}^2, and Markov-vs-Wedderburn trace functional dichotomy; (3) qou-dsmi 3-strand lk(beta) = g in {1, 2, 3} generation grading, Whitehead C0 exclusion, K5/K7 shared T(2, 6) Markov mass, and generation-blind gauge couplings (selected = 'none').",
+  "auditOnly": "docs/audits/2026-12-16-wilson-arealaw-multilevel-ratio-and-tau-grading.md",
+  "data": {
+    "jqd_wilson_plaquette_area_law_and_string_tension": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_patch_benchmark_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "local_q_pressure_at_q0": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "q_pressure_identity_residual": "9.509655095468527852035319121900436782639891156925684861309847015653903530744061788020e-97",
+      "hecke_loop_plaquette_pressure_identity_residual": "7.315119304206559886181014709154182140492223966865911431776805396656848869803124452323e-97",
+      "creutz_ratio_area_isolation_max_residual": "2.823636051423732116065871677733514306229998451210241812665846883109543663744006038597e-96",
+      "screened_perimeter_law_creutz_zero_residual": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "dimensionless_plaquette_candidates_at_q0": {
+        "U1_hecke_strand_to_loop_2_over_2q": {
+          "u_plaq": "0.9945810912098311119916784633297392636963814606570279526970551101552156305793908665780",
+          "sigma_hat_per_plaquette": "0.005433644334228566621130605982590174262422395158330419662267774102960013725588424465426"
+        },
+        "U2_linear_pressure_1_minus_P_press": {
+          "u_plaq": "0.9891031332928777002475080219081371841107592515158670832360675740953779717692838600924",
+          "sigma_hat_per_plaquette": "0.01095667241922051319081397958151681675338994742902662350076497377144306124793107862722"
+        },
+        "U3_su3_fundamental_casimir_resolvent_4_3": {
+          "u_plaq": "0.9856789176248288778621200233956459729890307791385625020434788688774587424770258771759",
+          "sigma_hat_per_plaquette": "0.01442461876628971889163378055439703462478816400460666216905552166844639390028515286123",
+          "adjoint_resolvent_u_plaq_comparison": "0.9683442454908324540873690462668240437257396491407421554719001306551591649942377767597"
+        }
+      },
+      "sample_rectangular_area_expectations_U1": {
+        "W_3x4_area_12": "0.9368765721848714160900193979414029034307809111065811245603867687707977279706115286647",
+        "W_5x5_area_25": "0.8729813309085164171637560315760843195962667132645301912126077584005114646818209953305"
+      },
+      "scope_conclusion": "Establishes a discrete rectangular R_t x R_x plaquette-tiling Wilson-loop functional W(R_t, R_x) = u_plaq^(R_t * R_x) with exact Creutz-ratio isolation chi(R_t, R_x) = -ln u_plaq > 0 (vanishing identically on screened perimeter laws) driven by local q(x)-pressure P_press(q) = (q - 1)(1 - q^{-1}), while keeping PhysicalStringTensionScalePremise uninstantiated (selected = 'none', zero fitting against physical sqrt(sigma))."
+    },
+    "gpb5_three_level_character_ratio_and_functional_dichotomy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "borromean_writhe": 0,
+      "borromean_chi21_at_q0": "1.994185812979964086728199368018716700089139582511814834682828948496676514242747112740",
+      "borromean_quark_markov_ratio_R_quark": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+      "borromean_quark_departure_1_minus_R_quark": "0.001437836163212734048786864853349797905974119940588920793977554945260875094278109736701",
+      "borromean_polynomial_and_skein_identity_residual": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "h3_markov_weights_at_q0": {
+        "y_3": "0.5054042265039308031875587032404722756603511977498093626520563142046495939809624130633",
+        "y_21": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+        "y_111": "0",
+        "dim_weighted_sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "h3_wedderburn_jet_weights_at_q0": {
+        "w_3": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+        "w_21": "0.6606737736611729470365178940017612557319431773038689998795067003560572367359296713035",
+        "w_111": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+        "unweighted_sum": "0.9874402297736877291178752186755445034994480712545790469414649909129560796283981473325",
+        "skein_h2_deficit_identity_residual": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96"
+      },
+      "pn_interface_functional_comparison": {
+        "wedderburn_extremal_sum_exact_zero": "0.0",
+        "markov_extremal_sum_nonzero": "0.5081578877486455938804067573810617760964296439135524820334386578747031988256626366648",
+        "markov_pn_crossing_trace_z_minus_h_div_2": "0.5081578877486455938804067573810617760964296439135524820334386578747031988256626366648"
+      },
+      "common_functional_a2_deuteron_benchmark": {
+        "R_quark_squared_two_borromean_cores": "0.9971263950464067742184122098702069975024832458596419915305155857389411250124150202082",
+        "R_nucleon_single_pn_letter": "0.5081578877486455938804067573810617760964296439135524820334386578747031988256626366648",
+        "R_nuclear_jet_unknot_quotient": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "R_total_product": "0.5066976427252036155226607032284798601616751485411940305112324270520385511243642572023",
+        "telescoping_residual": "0.0",
+        "unit_cumulant_1_minus_h2_minus_h4_reference": "0.9543835588031897126476440897156517878404075406308737623505713649813553160155453900414"
+      },
+      "scope_conclusion": "Proves exact cleared telescoping of (tr_jet/tr_nuc)*(tr_nuc/tr_quark)*(tr_quark/tr_free) under any single trace functional, evaluates the exact H_3(q_0) Borromean quark-level Markov ratio R_quark = 1 - (q_0 - q_0^{-1})^4 [3]_{q_0} / [2]_{q_0}^2 = 0.9985621638... (< 1, moving -ln R upward by +0.144% per nucleon core), and proves why mixing Markov weights y_lambda (y_{(1,1,1)} = 0) with Wedderburn jet weights w_lambda (w_{(1,1,1)} > 0) breaks telescoping while A >= 3 nuclear quotient braids remain ordering-dependent."
+    },
+    "dsmi_tau_lk3_grading_k5_k7_markov_class_and_gauge_blindness": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "word_grading_table": {
+        "electron": {
+          "length": 3,
+          "perm": "c",
+          "components": 2,
+          "writhe": 3,
+          "twice_linking_number": 2,
+          "linking_number": 1,
+          "self_crossing_writhe_s": 1,
+          "writhe_split_residual": 0,
+          "tr_std_21_at_q0": "0.0",
+          "ring_mass_m_q0": "3.005138306398279069885172049682439507662413122025638096538011939329230317301534429771"
+        },
+        "muon": {
+          "length": 5,
+          "perm": "b",
+          "components": 2,
+          "writhe": 3,
+          "twice_linking_number": 4,
+          "linking_number": 2,
+          "self_crossing_writhe_s": -1,
+          "writhe_split_residual": 0,
+          "tr_std_21_at_q0": "-0.6641291822586175185606072134309009901839526962046970763988864397403904815882529851327",
+          "ring_mass_m_q0": "2.291045321275170751779782260421138473068219820082219167920048034686298651565162917999"
+        },
+        "tau_K5": {
+          "length": 7,
+          "perm": "b",
+          "components": 2,
+          "writhe": 5,
+          "twice_linking_number": 6,
+          "linking_number": 3,
+          "self_crossing_writhe_s": -1,
+          "writhe_split_residual": 0,
+          "tr_std_21_at_q0": "-0.9300271024432512790416384366834492299979083806299985779346869443817568936091727117337",
+          "ring_mass_m_q0": "1.780353297237271675670479693247784414243239455080924621627480492662357259237868363396"
+        },
+        "tau_K7": {
+          "length": 7,
+          "perm": "c",
+          "components": 2,
+          "writhe": 7,
+          "twice_linking_number": 6,
+          "linking_number": 3,
+          "self_crossing_writhe_s": 1,
+          "writhe_split_residual": 0,
+          "tr_std_21_at_q0": "-0.4272578306063121984945250356845796300873502161802610971591514538947010462974611643370",
+          "ring_mass_m_q0": "1.780353297237271675670479693247784414243239455080924621627480492662357259237868363396"
+        },
+        "legacy_C0": {
+          "length": 5,
+          "perm": "c",
+          "components": 2,
+          "writhe": 1,
+          "twice_linking_number": 0,
+          "linking_number": 0,
+          "self_crossing_writhe_s": 1,
+          "writhe_split_residual": 0,
+          "tr_std_21_at_q0": "0.2368713516523053200660821777463213600966024800244359792397349858456894352907918207956",
+          "ring_mass_m_q0": "4.089098073838385099738558685245464639848539041253769125001074685855000111760139585141"
+        }
+      },
+      "t26_markov_mass_formula_at_q0": "1.780353297237271675670479693247784414243239455080924621627480492662357259237868363396",
+      "k5_vs_k7_markov_mass_difference": "0.0",
+      "universal_strand_fibre_gauge_couplings": {
+        "applies_identically_to": [
+          "electron",
+          "muon",
+          "tau_K5",
+          "tau_K7"
+        ],
+        "cleared_couplings": {
+          "six_Q_gamma": "-6",
+          "six_g_Z_left_at_tree_3_8": "-0.7500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "six_g_Z_right_at_tree_3_8": "2.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "g_W_doublet_raising": "1"
+        }
+      },
+      "scope_conclusion": "Certifies lk(e) = 1, lk(mu) = 2, lk(K5) = lk(K7) = 3, and lk(C0) = 0 != 3 with exact w = 2*lk + s splitting (excluding Whitehead C0 and charge ~ writhe), proves K5 (w = 5, s = -1) and K7 (w = 7, s = +1) share the exact T(2, 6) Markov mass (q^2 + 1)(q^4 + 1)(q^8 - q^2 + 1) / q^{18} and identical strand-fibre (gamma, Z_L, Z_R, W^+-) gauge couplings, and isolates TauWordK5VsK7SelectionPremise with selected = 'none' for any non-Markov word-level reading."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

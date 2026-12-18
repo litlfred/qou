@@ -31,21 +31,17 @@ export default chapter({
         // Quark defs + properties re-homed to particle-interactions (Ch9)
         // per the cross-chapter triage — the nucleons there depend on them,
         // so the quark definitions are logically prior. This section is now
-        // the lepton sector.
-        "electron-knot",
+        // the lepton sector. neutrino-knot, borromean-quark and its table moved
+        // to mass-theory sec:borromean-nucleon-pair-skein-flavor (2026-12-14,
+        // reading order, #14479): the nucleon skein links them first.
         "electron-knot-example",
         "electron-braid-closure-figure",
-        "positron-knot",
-        "neutrino-knot",
-        "antineutrino-knot",
         "linking-relations-table",
         "linking-relations-table-table1-data",
         "linking-relations-table-table2-data",
         "linking-relations-table-table3-data",
         "linking-relations-table-table4-data",
         "linking-relations-table-table5-data",
-        "borromean-quark",
-        "borromean-quark-table-data",
       ],
     }),
     section({
@@ -106,7 +102,6 @@ export default chapter({
       label: "sec:stable-nucleus-torus-knots",
       blocks: [
         "intro-stable-nucleus-torus-knots",
-        "stable-nucleus",
         "stable-nucleus-valley",
         "torus-hopf-stability",
         "torus-hopf-stability-proof",
@@ -116,10 +111,6 @@ export default chapter({
         "weak-vertex-left-projector",
         "weak-vertex-left-projector-proof",
         "weak-vertex-left-projector-scope",
-        "torus-knot-genus-four-unique",
-        "torus-knot-genus-four-unique-proof",
-        "force-carrier-bring-uniqueness",
-        "force-carrier-bring-uniqueness-proof",
       ],
     }),
     section({
@@ -128,8 +119,6 @@ export default chapter({
       blocks: [
         "intro-em-completeness-gauge-coupling",
         "force-carrier-spectral-interpretation",
-        "gauge-coupling-uniqueness",
-        "gauge-coupling-uniqueness-proof",
         "em-coupling-projection",
         "em-coupling-projection-proof",
         "em-completeness-interpretation",
@@ -137,8 +126,6 @@ export default chapter({
         "em-coupling-projection-interpretation",
         "em-coupling-chern-simons",
         "cs-gram-determinant-ratio",
-        "gram-determinant-plancherel-ratio",
-        "gram-kappa-spectral-interpretation",
         "chern-simons-as-knot-invariant",
       ],
     }),
@@ -242,7 +229,6 @@ export default chapter({
       label: "sec:nuclear-stability-decay",
       blocks: [
         "nuclear-stability-decay-intro",
-        "beta-decay-skein",
         "beta-decay-skein-properties",
         "lepton-number-categorical",
         "lepton-number-categorical-properties",
@@ -327,6 +313,9 @@ export default chapter({
         "rydberg-content-ladder",
         "rydberg-qdim-ladder-not-rydberg",
         "rydberg-scale-balance",
+        "p-shell-term-ratio",
+        "p-shell-term-ratio-proof",
+        "p-shell-term-ratio-comparison",
         "quantum-dilogarithm-volume",
         "quantum-dilogarithm-binding-energy",
         "quantum-dilogarithm-volume-derivation",

@@ -4,4 +4,4 @@ The :refterm[Frobenius pairing]{#frobenius-pairing} $\langle a, b\rangle_F = \ma
 
 Finding a supply for a demand profile $c$ means solving $Gx = c$. Since $G$ is symmetric with kernel spanned by $v$, its image is the set of vectors orthogonal to $v$. The equation therefore has a solution exactly when $c$ is orthogonal to $v$, and the solution is unique up to adding a multiple of $v$. Equivalently, the pairing descends to a non-degenerate pairing on $H_3(q)/\mathrm{rad} \cong \mathrm{TL}_3$, where the :refterm[Frobenius dual]{#frobenius-dual-h3} exists and is unique. A :refterm[demand profile]{#demand-profile} with a nonzero component along $v$ has no supply. The names supply and demand record the sign convention: positive coefficients are read as morphisms $\mathbf{1} \to A$ through coevaluation, negative ones as morphisms $A \to \mathbf{1}$ through evaluation.
 
-The formal check is `QOU.Archimedean.KnotOperatorSelection.knot_operator_selection_iii`, which proves the four items for every real $q$. $\square$
+The four items hold for every real $q$. $\square$

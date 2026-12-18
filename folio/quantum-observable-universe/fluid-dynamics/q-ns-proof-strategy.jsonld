@@ -15,7 +15,8 @@
   "title": "Proof strategy: three mechanisms for $q$-deformed regularity",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-q-ns-nonlinear-uniqueness",
-    "papers/quantum-observable-universe/blocks/conj-quantum-peter-weyl"
+    "papers/quantum-observable-universe/blocks/prop-quantum-peter-weyl",
+    "papers/quantum-observable-universe/blocks/conj-quantum-peter-weyl-casimir"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness",
   "tags": [

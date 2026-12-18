@@ -4,7 +4,7 @@ import QOU.Core.SobolevHkRegularity
 # QOU.FluidDynamics.quantum_peter_weyl
 
 **Canonical declaration** for content block
-[`conj:quantum-peter-weyl`](../../../quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.md): *QOU.FluidDynamics.quantum_peter_weyl*.
+[`prop:quantum-peter-weyl`](../../../quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.md): *QOU.FluidDynamics.quantum_peter_weyl*.
 
 This module states the manuscript claim over a context class so the `lean.ref` URI resolves to a real, compiling declaration in the `qou` Lake package (§3b-conditional). See the declaration docstring below for what the term discharges versus what is carried as a context-class axiom.
 -/
@@ -39,5 +39,14 @@ available.
 theorem quantum_peter_weyl [ctx : QuantumPeterWeylContext] :
     ∀ n : ℕ, ctx.dim_V n = n + 1 :=
   ctx.impl_quantum_peter_weyl ctx.peter_weyl_active
+
+/-! ### Typed statement
+
+The class above takes `dim_V : ℕ → ℕ` as a free field and `peter_weyl_holds`
+as a caller-chosen `Prop`, so it is inhabited by `dim_V n = n + 1`, `True`,
+and `quantum_peter_weyl` asserts nothing about `SU_q(2)`. The claim stated
+over the corpus `O_q(SU(2))` is
+`QOU.AlgebraicSubstrate.OqSU2.QuantumPeterWeylStatement`
+(`CompactQuantumMetrics/OqSU2PeterWeylFiltration.lean`), with its witnesses. -/
 
 end QOU.FluidDynamics

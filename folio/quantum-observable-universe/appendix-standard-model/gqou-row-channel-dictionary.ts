@@ -12,4 +12,13 @@ export default remark({
     "prop:kron-reduction",
   ],
   tags: ["appendix", "standard-model", "transfer-matrix", "interpretation"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/ntable_n50_n20_n64_probe.py",
+    witness:
+      "computations/standard_model/ntable-n50-n20-n64.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
 });

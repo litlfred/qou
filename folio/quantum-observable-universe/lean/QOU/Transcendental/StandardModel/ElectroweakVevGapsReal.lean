@@ -12,7 +12,7 @@ value. Names and namespace are unchanged (transcendental-boundary strangler, bea
 The earlier steps of this file are a chain of modules under `ElectroweakVevGapsReal/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T1 ewVevReduced_imp_hypotheses
+Archimedean step: T3 ewVevReduced_imp_hypotheses (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
 
 namespace QOU.StandardModel.EwVevGaps
@@ -36,9 +36,9 @@ class EwVevReducedHypotheses (q Nv treeTerm zeroMode s c αloop b0 : ℝ) (k : �
   zero_mode : zeroMode = perCarrierZeroMode 3 4
   /-- Sector assignment: the loop dressing the vev sector is the SM `SU(2)_L` loop. -/
   sector_group : b0 = oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)
-  /-- Sign rule `s = −sgn b₀`. -/
+  /-- Sign rule `s = sgn b₀` (`signRule`; `b₀ < 0` anti-screening gives `s = −1`). -/
   sign_rule : s = signRule b0
-  c_loop : c = (hbarQ q) ^ 2
+  c_loop : c = ewLoopContraction q
   self_consistency : αloop * Nv = 1
 
 /-- **The reduced hypotheses imply `EwVevHypotheses`.** -/

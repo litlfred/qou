@@ -57,7 +57,6 @@ namespace QOU.Machinery.CoxeterParabolic
 
 open CoxeterSystem List Complex CategoryTheory
 open QOU.Machinery.HeckeGeneral
-open scoped Classical
 
 universe uB uW
 

@@ -35,6 +35,7 @@ export default remark({
     "molecular-geometry",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward announcement of the next proposition, which states it and links back (reading order): \"Each of the four bent or tetrahedral geometries is the unique global minimum of its weighted repulsion, not only a symmetric critical point ([The symmetric domain geometries are global minima](#prop:weighted-repulsion-global-minimum)).\"" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`computations/hybridization_sp_gap_braid.py`)" },
   ],
 });

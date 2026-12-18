@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
   title:
-    "Physical-bridge assignments for two-body isovector pion magnetic exchange, Sweedler heavy-doublet decoupling, and pion-Compton Category-6 scale maps",
+    "Physical-bridge assignments for two-body isovector pion magnetic exchange, Sweedler heavy-doublet decoupling, and pion-Compton Category-6 scale maps (conditional)",
   uses: [
     "thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales",
     "def:aether-parameter",

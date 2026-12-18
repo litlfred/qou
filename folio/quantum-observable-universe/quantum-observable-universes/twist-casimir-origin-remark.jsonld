@@ -12,7 +12,7 @@
   ],
   "label": "rem:twist-casimir-origin",
   "kind": "remark",
-  "title": "Where the twist exponent and the spin–spin jet come from",
+  "title": "Origin of the twist exponent and the spin–spin jet",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter"

@@ -1,0 +1,791 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift-proof",
+    "path": "folio/quantum-observable-universe/mass-theory/pieri-photon-shift-proof"
+  },
+  "criteria": {
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-27",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:43:02.109Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "verdict: clean"
+      },
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      },
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      },
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:32.110Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "proof.md:3 γ = 1 + Σ_{i=1}^{n−1} φ_i σ_i ∈ H_n, but proof.md:19-22 'each generator term couples one further strand and lands at level n + 1' — σ_i (i ≤ n−1) adds no strand; λ-block is a two-sided ideal so supp = {λ}; proof.md:24-29 redefines 'λ − □ := (λ_1, λ_2 + 1)' (a box addition); two-row only vs general λ",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
+      },
+      {
+        "field_hash": {
+          "md": "37f59d182aaf",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:13:24.295Z",
+        "reviewed_sha": "5f209b510c5b50294fd755d263c17c75d49be3ed",
+        "severity": "minor",
+        "evidence": "Containment holds, but Step 1 says every generator term lands at level n+1; only sigma_n couples a new strand. For i<n, sigma_i beta_m stays at level n with support {lambda}, which is still inside the claimed union, so the conclusion survives with a corrected step."
+      },
+      {
+        "field_hash": {
+          "md": "4eb97033ec91",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-17T00:44:09.100Z",
+        "reviewed_sha": "0eba507a077106abc6597936dd5f1cfb3cff653b",
+        "severity": "minor",
+        "evidence": "After #8138 the level-n terms are handled correctly (sigma_i, i<=n-1, commute with e_lambda). Residual gap: Steps 2-3 use SU_q(2) Schur-Weyl on V_box^{(x)n}, which only sees two-row shapes, and define lambda-box as (lambda_1, lambda_2+1). The statement does not restrict lambda to two rows; for lambda with 3+ rows the branching rule adds a box to any row, so the set is larger. Either restrict the statement to two-row lambda or argue by the H_n -> H_{n+1} branching rule."
+      },
+      {
+        "field_hash": {
+          "md": "4eb97033ec91",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-17T18:11:33.031Z",
+        "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
+        "severity": "major",
+        "evidence": "Re-graded 2026-11-17 (was warn). Steps 2-3 use SU_q(2) Schur-Weyl, which only sees two-row shapes, and define lambda-box as (lambda_1, lambda_2+1). The statement covers every lambda; for 3+ rows the branching rule adds a box to any row. The proof does not establish the statement as written. Fix: restrict to two-row lambda, or argue via H_n -> H_{n+1} branching."
+      },
+      {
+        "field_hash": {
+          "md": "4eb97033ec91",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-17",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-18T04:05:50.324Z",
+        "reviewed_sha": "eb91bc14719e82c5b1b1de645aa5cf69c972bc9f",
+        "evidence": "Statement narrowed to two-row shapes, where the SU_q(2) Schur-Weyl step of the proof applies; steps 1-4 follow."
+      },
+      {
+        "field_hash": {
+          "md": "b9a5719d249f",
+          "ts": "97969dc49e22"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:16:09.049Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "minor",
+        "evidence": "Full review 2026-11-21. The proof now uses the ruled four-term photon 1 + phi0 s_a + phi1 s_b + phi01 s_a s_b^{-1} (no ruling conflict) and handles the vertex term via s_b^{-1} = s_b - h. Case b <= n-1 is correct: all terms lie in H_n(q) and commute with the central idempotent e_lambda. Case b = n is correct in substance but compressed: the old Steps 2-4 (Clebsch-Gordan / Pieri) are replaced by one sentence that terms with s_n act on the module induced from V_lambda with isotypic components lambda +/- box; the needed fact (left support of y*e_lambda for y in H_{n+1} lies in {mu covering lambda}, truncated to two rows by Schur-Weyl on V^{otimes n+1}) is asserted, not argued. Gap: the statement places the photon on 'three consecutive strands of the tower' but the proof covers only b <= n; a placement with a >= n (terms at level n+2) is not treated, so the statement should restrict b <= n. No empirical premises."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. Earlier warn/minor (case b = n) is resolved."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "cae8746a83d6",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-reviewer-swarm-26",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-28T22:42:53.527Z",
+        "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
+        "notes": "Reviewed and passes without major issues."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "6dcec2528b0d",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "6dcec2528b0d",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed. \"At level $n + 1$ the corpus writes $\\lambda + \\square := ...$\" -> \"At level $n + 1$ we write ...\". The support convention, the two-row SU_q(2) justification and the Pieri argument are unchanged.",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:50.630Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "severity": "minor",
+        "evidence": "Two contrast constructions, both substantive: 'a *containment* of supports, not equality' (a real scope limitation, matching the displayed $\\subseteq$) and 'it tracks how $\\gamma$ moves the Wedderburn support without itself contributing to the archimedean volume' (the actual relation to lem:degree-one-braid-trivial-volume)."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "minor",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:50.730Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "Four numbered proof steps plus Scope and Relation notes; every paragraph advances the argument, none is a setup-then-reframe."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:50.815Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "One spaced em-dash pair, a true parenthetical apposition: 'The quantum Clebsch-Gordan rule for SU_q(2) at generic q -- the one-box case of the Pieri rule -- decomposes'. Not load-bearing, and density is one pair in a ~700-word proof."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:50.870Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "No rhetorical triple. 'Combining Steps 1-3' is a reference to the actual step count."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:50.920Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "Ends on a technical comparison with the volume-vanishing lemma, not a flourish."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:50.967Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "'we do not compute them here' is a factual scope statement about the 6j-symbols, not narrated emphasis. 'Support convention.' and 'Scope.' are structural headers."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:51.102Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "'which is the claimed containment' before the QED box is standard proof bookkeeping; the two sections after it add scope and cross-reference rather than restating."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:51.179Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "Institutional register throughout."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:51.236Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "evidence": "'exactly one crossing', 'multiplicity one', 'a fortiori' all have definite technical referents; no unqualified maximum-strength claims."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "833d44184533",
+          "ts": "d8736bdae3bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:v04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T21:58:51.318Z",
+        "reviewed_sha": "5fe3747acc72f96cb32aaa60c3a94b24ff6bfa10",
+        "severity": "minor",
+        "evidence": "Dense but speakable; the longest nominal chain ('matrix elements of the basis change between the seminormal basis and the inclusion basis') is a parenthetical gloss of 6j-symbols and is standard usage."
+      },
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "minor",
+        "evidence": "Full read at b7fc183094e: case b <= n-1 via centrality of e_lambda; case b = n via e_mu e_lambda = 0 unless mu ⊃ lambda (branching at generic q) and Schur-Weyl killing the three-row block on V^{⊗(n+1)}. Correct for the stated cases. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8294d2b9a8f4",
+          "ts": "97969dc49e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-23T11:19:22.438Z",
+        "reviewed_sha": "5711c86a1cbcf12581ade51054871dee77743e75",
+        "evidence": "Narrative proof (two-row photon, cases b<=n-1 and b=n) matches Lean: case 1 = commute_photon_of_commute, case 2 containment mu ⊃ lam = pieri_one_box_shift (re-export of SeminormalRep.pieri_support, sorry-free, lean-direct exit 0 2026-11-23). Three-row vanishing on V^{⊗(n+1)} is the narrative Schur-Weyl step, not in Lean."
+      }
+    ]
+  }
+}

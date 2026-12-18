@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-14T17:42:10.273390+00:00",
-  "commitSha": "497de5fac89c32344c43e048e1907bca3f132af1",
+  "computedAt": "2026-12-15T13:39:37.339040+00:00",
+  "commitSha": "d96b9ed84a1a4db56fad96f035cfcb1f16296085",
   "assertions": [
     {
       "name": "normalized_markov_trace_identity_is_one",
-      "computed": "2.67276e-51",
+      "computed": "1.33638e-51",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-30",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 35,
+  "durationMs": 28,
   "computation": "casimir-xi-2-dig-deeper",
   "scriptFile": "casimir_xi_2_dig_deeper.py",
-  "scriptHash": "2cc900907c75",
-  "scriptCommitSha": "b3343c2e1480aea5902103aa743ec8f80b3c5635",
+  "scriptHash": "225371b0ca0f",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -44,8 +45,8 @@
   "description": "Resolves the ξ_2 flip-flop on conj:casimir-epsilon-vacuum. Shows the ξ_k=0 calibration is circular and that ξ_2 is gated on the N_⊙ construction: normalized Markov trace of identity ≡ 1 ∀q (tautological ξ_k=0), unnormalized weight sum diverges with n.",
   "contentBlock": "conj:casimir-epsilon-vacuum",
   "parameters": {
-    "substrate_q": "1.10997858275138080759166909561076887987449912187357763605672",
-    "h2_substrate": "0.0437062085325219894020193356773883097682139607135052757850332"
+    "substrate_q": "1.10997858275138080759166909561076887987449912187357873607281",
+    "h2_substrate": "0.0437062085325219894020193356773883097682139607135061090359508"
   },
   "data": {
     "finding_A_calibration_is_circular": {
@@ -60,7 +61,7 @@
           "sum_y_dim_n4": "1.0"
         },
         {
-          "q": "1.1099785955573347",
+          "q": "1.1099785827513808",
           "sum_y_dim_n4": "1.0"
         },
         {
@@ -76,7 +77,7 @@
           "sum_y_dim_n4": "1.0"
         }
       ],
-      "max_dev_from_1": "2.67276e-51",
+      "max_dev_from_1": "1.33638e-51",
       "verdict": "≡ 1 for ALL q (Wenzl normalization). ξ_k=0 under this reading is TAUTOLOGICAL — no Casimir-specific content."
     },
     "finding_B2_unnormalized_weight_diverges_in_n": {
@@ -87,7 +88,7 @@
           "sum_y_dim": "1.0",
           "sum_y_unnorm": "1.0",
           "sum_y_unnorm_classical": "1.0",
-          "h2coef_unnorm_rel": "0.0"
+          "h2coef_unnorm_rel": "-1.5288244e-50"
         },
         {
           "n": 3,

@@ -6,7 +6,7 @@ export default proof({
   title: "Proof of the Bratteli walk proposition",
   uses: ["prop:tl-bratteli-walk"],
   cites: ["mathlib2020"],
-  lean: { ref: "qou:QOU.Core.QStepIdentities.tl_bratteli_walk" },
+  lean: { ref: "qou:QOU.Core.QStepIdentities.BratteliProcess.tl_bratteli_walk_statement" },
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): tl_bratteli_walk" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (Mathlib `MeasureTheory.ae_mem_limsup_atTop_iff`) | Lean statement pending. | (`p_down_ge`)" },

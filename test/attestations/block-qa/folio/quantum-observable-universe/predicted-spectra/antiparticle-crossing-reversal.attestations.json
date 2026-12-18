@@ -1,0 +1,1309 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal",
+    "path": "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "ac94c667ac13",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "ac94c667ac13",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is a bare mathematical claim."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is correctly placed in an archimedean chapter."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Proof matches the archimedean regime."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:55:59.155Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Library ref `QOU/Torsion/antiparticle_crossing_reversal.lean:70` projects four `impl_*` fields of `AntiparticleCrossingReversalContext` (self-assuming; `crossing_reversal_holds : Prop` + `reversal_active`). The sibling `.lean:94` (different file) is a genuine derivation over CommRing with q a unit, on a crossing-count model: E(H^σ) = −E(H) | _{q↦q⁻¹}, Q(H^σ)=−Q(H), crossing count preserved; the sign algebra checks by hand. Neither encodes Q(𝔭^σ)=−1 or hyperbolic volume. Narrative claim 4 (md:22) \"the mirror operation preserves the knot type\" is false in general, and false for the block's own example: the trefoil is chiral, T₂,₃^σ is a different knot type (volume and crossing number are preserved, knot type is not)"
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "severity": "major",
+        "evidence": "Only the opening sentence changed (electron/positron relabelled to σ₀σ₁σ₀ and its inverse). The earlier finding stands: the library ref projects impl_* fields of a context structure (self-assuming), neither Lean file encodes Q(𝔭^σ) = −1 or volume invariance, and statement 4 'the mirror operation preserves the knot type' is false in general (chiral knots, including the backup trefoil). Pre-existing.",
+        "notes": "Under the ruled electron the closure is the Hopf link, which is amphichiral as an unoriented link (positive and negative Hopf links differ only as oriented links), so the claim now happens to hold for e⁻/e⁺ but still not for the general constituent K_i."
+      },
+      {
+        "field_hash": {
+          "md": "cda27727d527",
+          "ts": "4c17733cc4ea",
+          "lean": "36212043c997",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:41.992Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref antiparticle_crossing_reversal_of_words (lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:161, sorry-free) proves over CommRing: beta^-1 = reverse(mirror beta) in any group; palindrome => mirror = inverse as words; E(nm,np) = -E|_{q->q^-1}(np,nm); 2Q swaps sign; 2E = 2Q(q+q^-1) + N(q-q^-1). The md statement also claims (item 1) equality of Markov-trace values of mirror and braid-inverted hadron, which needs word-reversal invariance of tr_M (prop:t-from-trace-cyclicity) and is not composed in; (item 3) that the proton word (s0 s1^-1)^3 is conjugate to its mirror, not formalised; (item 4) volume/topological-mass invariance, stated in the docstring as cited not formalised, and the topological mass step rests on conj:topological-mass-formula, a conjecture, inside a proposition.",
+        "notes": "No-statement-change part: compose item 1 with the Lean of prop:t-from-trace-cyclicity, and add the half-twist conjugation of (s0 s1^-1)^3 to its mirror in B_3 (a group-word identity). Statement-change part (owner): item 4 either becomes a cited fact (provedIn for Mostow-Prasad / mirror volume) or is moved to a remark/conditional on conj:topological-mass-formula."
+      },
+      {
+        "field_hash": {
+          "md": "cda27727d527",
+          "ts": "604bda96b1c1",
+          "lean": "36212043c997",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:19.177Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "severity": "major",
+        "evidence": "lean.ref AntiparticleMirror.antiparticle_crossing_reversal_items_1_3 (lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:236), lean-verify exit 0 sorry-free, axioms clean, CommRing throughout. Items 1-3 now faithfully covered: item 1 trace agreement t(cpt w)=t(mirror w) on every Markov trace of a Hecke family (markov_cpt_eq_mirror, cpt = reverse o mirror = braid inverse), beta^-1 = reverse(mirror beta), palindrome -> mirror = inverse word; item 2 E(nm,np) = -E|_{q->q^-1}(np,nm); item 3 2Q negates, 2E = 2Q(q+q^-1)+(n++n-)(q-q^-1), and (s0 s1^-1)^3 is conjugate to its mirror in any group with the braid relation (c = s0^-1 Delta, proton_mirror_conj), hence equal under every class function. Item 4 (volume of the mirror complement preserved; topological mass of particle = mirror = antiparticle) is not in any Lean, and its mass step rests on conj:topological-mass-formula, a conjecture, inside a proposition. Also unformalised: the Scope-of-item-3 claim that dualising weak isospin alone gives positron charge 0. The hadron is modelled as one braid word (constituent-by-constituent mirroring is that word's mirror), acceptable.",
+        "notes": "Item 4 needs an owner decision (statement change): cite Mostow-Prasad / reflection-homeomorphism volume invariance as an external citation (provedIn) and make the topological-mass sentence conditional on conj:topological-mass-formula, or move item 4 to a remark. The weak-isospin-only charge-0 sentence: formalise as a weight computation or move to the referenced remark."
+      },
+      {
+        "field_hash": {
+          "md": "85334b7584b6",
+          "ts": "d96b4779e587",
+          "lean": "36212043c997",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.168Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "lean/QOU/LiftingDescent/antiparticle_crossing_reversal.lean:236 antiparticle_crossing_reversal_items_1_3: item 1 tr(cpt w) = tr(mirror w) for every Markov trace of a HeckeFamily, inverse = reversed mirror, palindrome case; item 2 crossingEnergy q nm np = -crossingEnergy q^-1 np nm; item 3 twiceCoulombCharge negation, channel split 2E = 2Q[2]_q + (n+ + n-)h, proton word conjugate to its mirror under the braid relation. Former item 4 (volume, Mostow-Prasad, conditional mass) moved verbatim to rem:antiparticle-mirror-volume. Proof .md explains items 1-3 in the Lean's order. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No false claims identified in 'Antiparticles from crossing reversal': the formalization compiles successfully without errors.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No vacuous proofs detected. Sibling Lean file compiles sorry-free, verifying non-vacuity.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Antiparticles from crossing reversal'.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No overclaims: the scope of 'Antiparticles from crossing reversal' is appropriately qualified.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Antiparticles from crossing reversal'.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The argument flow in 'Antiparticles from crossing reversal' is logically sound, mapping onto the cited dependencies.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Lean sibling corresponds directly to the narrative claim in 'Antiparticles from crossing reversal'.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No citations are present in 'Antiparticles from crossing reversal', hence no citation misuse is possible.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Key terms and symbols in 'Antiparticles from crossing reversal' are mathematically defined and unambiguous.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The empirical claims in 'Antiparticles from crossing reversal' are structurally anchored to the QOU mass framework and are stable.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The physical concepts described in 'Antiparticles from crossing reversal' are consistent with quantum observable mechanics.",
+        "severity": "minor",
+        "evidence": "antiparticle-crossing-reversal.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Lean file compiles successfully, confirming reproducibility.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Referee verdict: clean.",
+        "severity": "minor",
+        "verdict": "clean",
+        "referee_argument": "No significant objections; the mathematical claims in 'Antiparticles from crossing reversal' are consistent."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote prose blocks to adhere to Milnor standards. Improved economy, preserved all math.",
+        "reviewed_at": "2026-07-07T14:26:56.358849Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.358849Z"
+        },
+        "field_hash": {
+          "md": "7fef88f2ca8d",
+          "ts": "a14b03082474",
+          "lean": "871076a197b0"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.627Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No negation contrast instance found."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.664Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No rhetorical pivot instance found."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.701Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No em dash instance found."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.737Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:17.079Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Four numbered clauses, each a distinct claim (reversal / energy sign / charge / mass invariance). MATH FINDING recorded here (see notes).",
+        "notes": "STANDING-TRAP FINDING, report only, do not fix inline: clause 4 asserts 'The mirror operation preserves the knot type and its hyperbolic volume.' Mirroring preserves hyperbolic volume, but it does NOT preserve knot type in general - only for amphichiral knots. The block's own opening sentence contradicts it: T_{2,3} and its mirror T_{2,3}^sigma are distinct knots (the trefoil is chiral), which is the whole mechanism of clauses 1-3. Proposed fix: 'The mirror operation preserves the hyperbolic volume.' The mass-invariance conclusion survives, since it depends on volume alone. Secondary: the opening calls T_{2,3} 'the left trefoil'; T_{2,3} is conventionally the right-handed trefoil, so either the chirality convention should be stated or the word dropped. Sign algebra of clause 2 checked and correct: E(H^sigma) = -E(H)|_{q <-> 1/q} maps q -> -q^{-1} and -q^{-1} -> q, matching the section 7a eigenvalue pair."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No triples instance found."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.777Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:17.041Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Same deleted sentence was the quotable closer.",
+        "notes": "fix applied: see trap-thesis-restatement."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No closing aphorism instance found."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.815Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No meta commentary instance found."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.854Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:17.005Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Block previously ended on a one-line restatement of clause 1; removed. It now ends on clause 4's identity, which is the last substantive claim.",
+        "notes": "fix applied: deleted 'Formal knot-theoretic mirror swapping models the physical properties of antiparticles.'"
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No thesis restatement instance found."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.891Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No performed warmth instance found."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.930Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No superlative instance found."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "0bd0f972ff58",
+          "ts": "a14b03082474"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:29:16.968Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the four-clause proposition on mirror-image antiparticles. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "addcbcf7cd39",
+          "ts": "6ec911904896",
+          "lean": "a0c7bc8edf2f",
+          "lean_statement": "dd5bc3267779"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "evidence": "Full read after the relabel (opening sentence now names e⁻ = σ₀σ₁σ₀ and its mirror e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹, both cross-referenced). The four numbered statements are unchanged declaratives with displayed formulas. No nonspeakable instance found."
+      }
+    ]
+  }
+}

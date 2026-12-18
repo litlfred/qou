@@ -23,8 +23,13 @@ msgstr "Projecteurs d'assemblage issus de la symétrie"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
-msgid "Electron shells and bonding capacity"
-msgstr "Couches électroniques et capacité de liaison"
+msgid "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling"
+msgstr "Couches électroniques, capacité d'auto-carré $2n^2$ et remplissage des couches $\\Phi_1$"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Quotient-atom Hecke normal forms and Bruhat palindromicity"
+msgstr "Formes normales de Hecke des atomes quotients et palindromicité de Bruhat"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
@@ -48,8 +53,13 @@ msgstr "Méthane : liaison tétraédrique issue de l'optimisation des tresses"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
-msgid "Water: $C_{2v}$ from the assembly projector"
-msgstr "Eau : $C_{2v}$ à partir du projecteur d'assemblage"
+msgid "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions"
+msgstr "L'eau : géométrie coudée $C_{2v}$ et directions tétraédriques des liaisons hydrogène"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Domain-weighted VSEPR angles, Kutzelnigg rehybridization, and Pauling ice entropy"
+msgstr "Angles VSEPR pondérés par domaines, réhybridation de Kutzelnigg et entropie de la glace de Pauling"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
@@ -60,3 +70,11 @@ msgstr "Benzène : délocalisation par entrelacs enfilés"
 msgctxt "title"
 msgid "Iterated confinement layers and toric chemical stoichiometry"
 msgstr "Strates de confinement itérées et stœchiométrie chimique torique"
+
+#~ msgctxt "title"
+#~ msgid "Electron shells and bonding capacity"
+#~ msgstr "Couches électroniques et capacité de liaison"
+
+#~ msgctxt "title"
+#~ msgid "Water: $C_{2v}$ from the assembly projector"
+#~ msgstr "Eau : $C_{2v}$ à partir du projecteur d'assemblage"

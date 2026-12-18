@@ -1,6 +1,6 @@
 The **:refterm[Hecke mass element]{#hecke-mass-element}** $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$ is defined categorically: it is the fibre functor image of the :refterm[mass integrand]{#mass-identity} $(\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$. The open problem consists of computing $\Phi_{\mathrm{mass}}(\beta)$ explicitly—expressing its NF decomposition in the basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+, L_-, e^-\}$ for specific braid words.
 
-## Scope: convenience target, not load-bearing
+**Scope: convenience target, not load-bearing**
 
 The scope of this conjecture is as follows:
 
@@ -23,7 +23,7 @@ If this conjecture fails (no closed-form $\Phi_{\mathrm{mass}}$ exists in finite
 
 The scope of a failure is therefore exactly this: the tower formula remains correct as an infinite series, and the closed form is a convenience.
 
-## Statement
+**Statement**
 
 **Conjecture (explicit mass endomorphism).** *The Hecke mass element $\Phi_{\mathrm{mass}}(\beta)$ admits a closed-form NF decomposition in $H_n(R, q)$ expressible in terms of the braid word $\beta$, the aether parameter $q$, and the quantum dilogarithm $\Phi_q$. Specifically, the transient component satisfies:*
 
@@ -38,7 +38,7 @@ $$
 
 *where the spectral coordinates $z_i$ of the blow-up centres are determined by the braid word and the Briggs--Klein chart.*
 
-## Tower convergence
+**Tower convergence**
 
 The electron mass $\mathrm{Li}_2(q^{-2})/\hbar_q^2$ decomposes as a sum over brane levels $n = 1, 2, \ldots$, with level $n$ contributing $q^{-2n}/n^2$ to $\mathrm{Li}_2$:
 
@@ -51,7 +51,7 @@ The electron mass $\mathrm{Li}_2(q^{-2})/\hbar_q^2$ decomposes as a sum over bra
 
 The tower converges in $\sim 20$ terms. This rate is consistent with $t_P = 1/\hbar_q \approx 10$ Reeb operations per Planck time. The first brane level alone provides $74\%$ of the electron mass; the remaining $26\%$ comes from higher jet prolongations.
 
-## Established results
+**Established results**
 
 **Markov trace $\neq$ Vol (the gap).** The Jones--Markov trace $\mathrm{tr}_M(\rho(\beta))$ is the Jones polynomial $J(K; q)$—a Laurent polynomial in $q^{1/2}$. The hyperbolic volume $\mathrm{Vol}(K)$ is a transcendental number. They are different knot invariants: $J(\text{trefoil}; q) = -q^{-4} + q^{-3} + q^{-1}$ while $\mathrm{Vol}(\text{trefoil}) = 0$.
 
@@ -69,7 +69,7 @@ where $J_N$ is the $N$-colored Jones polynomial. This limit involves evaluating 
 
 The Habiro ring partially closes this gap. The colored Jones polynomials for all $N$ coexist as a single element of $\widehat{\mathbb{Z}[q]}$. The algebraic quantum volume $\mathrm{Vol}_q(\beta) = \prod \hat{V}_i$ embeds into $\widehat{\mathbb{Z}[q^{1/2}]}$. Its evaluations at roots of unity collectively encode the hyperbolic volume via the Volume Conjecture. The mass at $q_0$ is a different specialisation of the same Habiro element. One evaluates directly at the aether parameter, rather than passing through roots of unity.
 
-## Encoding requirements for $\Phi_{\mathrm{mass}}$
+**Encoding requirements for $\Phi_{\mathrm{mass}}$**
 
 The brane tower $\{A_n\}$ provides the categorical version of $N \to \infty$. Each brane level $n$ contributes a transient trace $\Phi_q(z_n)$, and the full mass sums over all levels. A mass endomorphism $\Phi_{\mathrm{mass}}$ must encode this sum as a single element of $H_n(R, q)$.
 
@@ -106,7 +106,7 @@ The conjecture regarding a "closed-form expression in $H_n(R, q)$" asks a questi
 
 The brane tower contribution remains not computable in closed form for $|\hat{V}|\approx 1$ under the original conjecture. The descended Markov trace plus Frobenius co-Casimir alone empirically reproduces the binding within $\sim 30\%$ for low isotopes.
 
-## Descended vs transient mass (computed)
+**Descended vs transient mass (computed)**
 
 The Hecke mass element splits as $\Phi_{\mathrm{mass}} = \Phi^{\mathrm{desc}} + \Phi^{\mathrm{trans}}$. At $q_0$, the transient (tower) component dominates overwhelmingly:
 
@@ -117,7 +117,7 @@ The Hecke mass element splits as $\Phi_{\mathrm{mass}} = \Phi^{\mathrm{desc}} + 
 
 The single-level (descended) Markov trace contributes less than $0.5\%$ of the total mass. The mass is almost entirely a brane tower effect—the accumulated quantum dilogarithm across exceptional divisors.
 
-## Computational verification (single-level)
+**Computational verification (single-level)**
 
 One tested three single-level approaches for the proton ($uud$) and neutron ($udd$) Borromean braids:
 
@@ -129,9 +129,9 @@ One tested three single-level approaches for the proton ($uud$) and neutron ($ud
 
 None of these single-level computations reproduce the neutron-to-proton mass ratio. The quantum dilogarithm $\Phi_q = \sum \log \lvert\hat{V}_i\rvert$ is the candidate for binding-energy differences between nuclei (Q-values at Level 0); it does not give single-nucleon absolute masses, and the binding magnitude remains open.
 
-The framework does not predict the proton mass in MeV. The pair Skein formula $m_p = \mathcal{S}_{uu} + 2\mathcal{S}_{ud}$ reaches the CODATA value only with the dressed quark mass $\mu_\mathfrak{u} \approx 311$ MeV as an input fitted to CODATA $m_p$, so the MeV value is a fit. The structural content (pair formula, splitting isolation) is categorically derived. The predictive content lies in dimensionless ratios, with $m_e$ (CAL-1) setting the MeV scale.
+The framework does not predict the proton mass in MeV. The pair Skein formula $m_p = \mathcal{S}_{uu} + 2\mathcal{S}_{ud}$ reaches the CODATA value only with the dressed quark mass $\mu_\mathfrak{u} \approx 311$ MeV as an input fitted to CODATA $m_p$, so the MeV value is a fit. The structural content (pair formula, splitting isolation) is categorically derived. The predictive content lies in dimensionless ratios, with $m_e$ ($\mathrm{Cal}_e$) setting the MeV scale.
 
-## Candidate structures
+**Candidate structures**
 
 **(a) Figure-eight $4_1$ as Higgs coupling.** The figure-eight knot $4_1 = (\sigma_0\sigma_1^{-1})^2$ is the gluon unit squared. Its NF is $h^2\,\mathbf{1} + h^3\sigma_0 - h\sigma_1 - h^2 L_+ + L_-$ with zero electron content. As a mass operator, the pairing $\mathrm{tr}_M(e^- \cdot 4_1) = hz^2 + z = \mathrm{tr}_M(e^-)$ does not produce the correct mass ratios. The figure-eight encodes the mass mechanism (amphichiral, hyperbolic, $\mathrm{Vol} = 2.0299$) but leaves the Markov trace of $e^- = \sigma_0\sigma_1\sigma_0$ unchanged in $H_3(R, q)$.
 

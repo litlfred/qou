@@ -1,4 +1,4 @@
-**Proof.** The three parts reduce to polynomial and ordered-ring identities on the cleared numerators of [the Miyazawa exchange and pion-scale theorem](#thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales).
+The three parts reduce to polynomial and ordered-ring identities on the cleared numerators of [the Miyazawa exchange and pion-scale theorem](#thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales).
 
 *Part 1.* Because $(-1)^{2k} = \bigl((-1)^2\bigr)^k = 1^k = 1$, every even-pion state has $G((2k)\pi) = +1$, matching $G(J_\mu^{\mathrm{EM,IV}}) = +1$ and differing from $G(A_\mu^{\mathrm{IV}}) = -1$ (whereas $G(3\pi) = (-1)^3 = -1$). Adding $M_p(S, G + \delta G) = S + 3G + 3\delta G$ and $M_n(S, G + \delta G) = S - 3G - 3\delta G$ cancels the $\pm 3(G + \delta G)$ terms to give $2S = M_p(S, G) + M_n(S, G)$. At $S = 1$, expanding the cross-multiplied difference gives
 $$

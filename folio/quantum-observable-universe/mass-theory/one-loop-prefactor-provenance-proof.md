@@ -1,4 +1,4 @@
-**Scope.** Items 1, 2 and 4 are elementary. Item 3 is conditional on the two saddle-point formulas stated in it, the step from the expansion of the state sum to its Laplace asymptotics, which is not proved here.
+**Scope.** Items 1, 2 and 4 are elementary. Item 3 is conditional on the two saddle-point formulas stated in it, the step from the expansion of the state sum to its Laplace asymptotics, which is pending.
 
 The idea is that the exponent and the constant respond differently to a change of convention. A convention multiplies $c_\sigma$ by a constant, and constants cancel in a logarithmic slope. So the exponent can be compared across conventions, while the constant cannot. The constant is then recovered from a different source, the saddle point, where it turns out to be independent of the Hessian.
 

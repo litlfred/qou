@@ -28,9 +28,9 @@ def get_total_depth(lam):
     return sum(syt_depth(T) for T in syts)
 
 def main():
-    set_compute_dps()
-    q = q0_mp(50)
-    m_e = float(M_E_MEV)  # registry (was the truncated literal 0.510998950)
+    set_compute_dps(85)
+    q = q0_mp(85)
+    m_e = M_E_MEV  # registry electron mass (MeV)
     
     traces = {}
     

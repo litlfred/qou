@@ -127,7 +127,6 @@ theorem clm_exists {B : ℝ → E →L[ℝ] E} (hB : ContinuousOn B (Icc 0 1)) (
       P s → P s' := by
     intro s s' hs hss' hs' hl ⟨W, hW0, hW⟩
     obtain ⟨φ, hφs, hφ⟩ := clm_local_exists hB hC hs hss' hs' hl (W s)
-    classical
     refine ⟨fun t => if t ≤ s then W t else φ t, by simp [hs, hW0], fun t ht => ?_⟩
     rw [← Icc_union_Icc_eq_Icc hs hss']
     apply HasDerivWithinAt.union

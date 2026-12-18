@@ -48,7 +48,7 @@
     "reproduce": "python3 -u computations/bar_symmetry_three_candidates.py"
   },
   "description": "Bar-symmetry (q ↔ q⁻¹) test for three candidate linking_weight forms in VolDensity(𝓑₃). Family A and via-Jones are bar-symmetric; Bring color-tube and the combined Bring + compact-q-dilog h⁴ are bar-asymmetric (Φ_q-side mass-anchor convention, per the cheat sheet §4). The +108 ppm m_p match of the Bring + compact-q-dilog h⁴ candidate relies on the q^{10} asymmetry — symmetrising loses the numerical match. This is an additional axis of categorical distinctness between the three candidates.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 80,
     "q_0": "1.1099785827513808075916690956107688798744991218736"

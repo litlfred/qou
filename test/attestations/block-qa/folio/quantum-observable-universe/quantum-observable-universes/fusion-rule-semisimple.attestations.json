@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "59cf97037708",
+          "ts": "42badedfbfe3",
+          "lean": "edcf5971815f",
+          "lean_statement": "b8912c5b13c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt8qcuD3HpQczBA7LaS",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:22:30.978Z",
+        "reviewed_sha": "ef78245e6958b3abee8690bc7cbe7c90884d99ba",
+        "evidence": "Read fusion-rule-semisimple.md and its proof against fusion_of_monoidal_fibre (HeckeTemperleyLieb/TLRectFibreFusion.lean:162). Hypotheses match: domain (IsDomain K); delta and Chebyshev values [2],[3],[4] units (hg: qint delta (k+1), k<4; c*delta=1); faithful transcription (hF injective into the rank-two fibre); commutes with the coend coaction (hcomod, IsComod OqSU2); cup-cap factors through the unit (hfac), with End(1) faithful on scalars (hunit), both covered in the proof's step 2. Conclusion End(V⊗V) ≃ₐ R×R matches; e ↦ (delta,0) is fusionSplit_cupCap (BridgeAFusionSemisimple.lean:241), which fusion_of_fibre is built from. The Podleś step was moved out to conj:fusion-from-simple-fundamental-object, so the narrative claims no more than the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "eb300fd05db6",
+          "ts": "42badedfbfe3",
+          "lean": "edcf5971815f",
+          "lean_statement": "b8912c5b13c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt8qcuD3HpQczBA7LaS",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T22:08:54.096Z",
+        "reviewed_sha": "67cbb2738b231ba401ef599140f9051a70232507",
+        "evidence": "Re-read after the notation-only change (V -> V0 in C, V = tau(V0) for the fibre; owner card 2026-12-14). The objects and hypotheses are unchanged and still match fusion_of_monoidal_fibre (TLRectFibreFusion.lean:162): IsDomain, hg ([2],[3],[4] units), c*delta=1, injective F into the rank-two fibre, hcomod, hfac/hunit (cup-cap factors through the unit), conclusion End(X⊗X) ≃ₐ K×K; e ↦ (delta,0) is fusionSplit_cupCap."
+      },
+      {
+        "field_hash": {
+          "md": "916f4f419f3d",
+          "ts": "03662015be4f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14454",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:01:48.711Z",
+        "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
+        "evidence": "Hypothesis wording 'coend Hopf algebra H of the quantum gauge group' becomes 'coend Hopf algebra H of the transcription tau'. Same object: def:quantum-gauge-group defines H as the coend of tau, so the hypothesis is unchanged. The trailing pointer to the fusion conjecture is removed. Proof: same rename and the sentence 'Both steps are proved in Lean' removed; steps unchanged.",
+        "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      }
+    ]
+  }
+}

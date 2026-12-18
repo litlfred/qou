@@ -23,6 +23,7 @@ wiring, no c_3 claim. Per the flip-flop guard + docs/audits/
 2026-06-10-qbeta-ck-state-of-play-synthesis.md §3-bis.
 """
 from __future__ import annotations
+import json
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -32,12 +33,14 @@ import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+set_compute_dps(85)
 
 from q_parameter import Q_MP as Q0_STR  # noqa: E402
 q0 = mp.mpf(str(Q0_STR))
 
-A1_TARGET_P = mp.sqrt(2) * mp.mpf("1.46324616887618")   # 2.0693 (proton anchor)
+_STGB_WIT = json.loads((HERE / "qbeta-hoefsmit-stage-b-per-block-ck-probe.witness.json").read_text(encoding="utf-8"))
+_PHI2_P = mp.mpf(str(_STGB_WIT["data"]["heat_trace_r_lambda_gate_check"]["phi2_proton"]))
+A1_TARGET_P = mp.sqrt(2) * _PHI2_P                       # 2.0693 (proton anchor)
 A1_TARGET_MU = mp.sqrt(2) * mp.mpf("1.42849728553818")  # 2.0202 (muon anchor)
 
 
