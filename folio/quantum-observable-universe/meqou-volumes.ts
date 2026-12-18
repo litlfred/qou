@@ -96,6 +96,7 @@ export const meqouVolumes: MeqouVolume[] = [
     number: "II",
     title: "Elements",
     chapters: [
+      "particles-defined",
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",

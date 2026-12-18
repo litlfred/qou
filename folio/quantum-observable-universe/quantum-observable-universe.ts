@@ -115,9 +115,10 @@ export default paper({
     // ── Volume II: Elements. Particle definitions, the Standard Model and the
     // eightfold way, nuclei, atoms and molecules, then the emergence chapters.
     chapterRef({
-      dir: "knots-particles-confinement",
+      dir: "particles-defined",
       partTitle: "Elements",
-    }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
+    }), // The Particles, Defined: every particle definition with a plain-words paragraph (owner tap 2026-12-18)
+    chapterRef({ dir: "knots-particles-confinement" }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }), // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
     chapterRef({ dir: "mass-theory" }), // Mass Analysis: geometric face, archimedean face, elementary particle, gauge, and nuclear mass pipeline
     chapterRef({ dir: "nuclear-interactions" }), // Nuclear Interactions and Binding: Gröbner–Shirshov reduction, LP/SDP operator selection, beta decay, atomic braid mass, Q-values

@@ -181,7 +181,6 @@ export default chapter({
         "torus-knot-generators",
         "torus-knot-generators-table-data",
         "torus-knot-generators-proof",
-        "photon",
         "photon-cartan-split",
         "photon-cartan-split-proof",
         "photon-augmentation-jet",

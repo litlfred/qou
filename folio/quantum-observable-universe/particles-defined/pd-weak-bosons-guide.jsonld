@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pd-weak-bosons-guide",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pd-weak-bosons-guide",
+  "kind": "prose",
+  "title": "The W and Z bosons in plain words",
+  "text": "pd-weak-bosons-guide.md",
+  "provenance": "authored"
+}
