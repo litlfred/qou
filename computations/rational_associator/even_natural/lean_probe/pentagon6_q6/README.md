@@ -14,3 +14,14 @@ sort collection, `normS`/`mulS`, proved sound).
 - `run.py`: compiles Lits, then the checks one at a time, then Assemble (then compile Bridge). Peak ≤ 10 GB, 10–75 s each.
 
 Build: `source scripts/lean-direct-env.sh; export LEAN_PATH=$LEAN_PATH:<here>/out`; run from this dir.
+
+## Result (Dec 18 2026): `Q6.pentagon_seven` compiles
+
+`Pentagon (1 + phiDeg2 + phiDeg4 + phiDeg6) (t 7 0) (t 7 1) (t 7 3) (t 7 4) (t 7 5)`; `#print axioms`:
+`propext, Classical.choice, Quot.sound` only (no sorry, no native_decide). Peak memory per check 13.5 GB.
+
+Reproduce: `gen.lean` → `run.py` (C348, C366, C368 fail as below) → `gen2.lean` → `python3 patch_assemble.py` → `run2.py`.
+- C348 (679 high-degree rows × 713 terms) runs out of memory: each truncated pair still costs kernel
+  work, so the budget must count pairs, not only raw terms. `gen2.lean` splits it into 8 pieces.
+- The triple product's coefficients reach 2.4·10¹⁹ > 2⁶⁴, so its 64-bit packing was corrupt and the kernel
+  correctly refused C366. `gen2.lean` re-packs it with `decN2` (128-bit coefficient digit).
