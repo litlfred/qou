@@ -22,14 +22,14 @@ open LaurentPolynomial
 noncomputable def qfact3 : ℤ[T;T⁻¹] := T 3 + (2 : ℤ) • T 1 + (2 : ℤ) • T (-1) + T (-3)
 
 /-- The coefficient of `q^m` (a Laurent polynomial is a finitely supported function `ℤ → ℤ`). -/
-def coeff (p : ℤ[T;T⁻¹]) (m : ℤ) : ℤ := (show ℤ →₀ ℤ from p) m
+def coeff (p : ℤ[T;T⁻¹]) (m : ℤ) : ℤ := p.coeff m
 
 theorem coeff_add (p r : ℤ[T;T⁻¹]) (m : ℤ) : coeff (p + r) m = coeff p m + coeff r m := rfl
 
 theorem coeff_smul (c : ℤ) (p : ℤ[T;T⁻¹]) (m : ℤ) : coeff (c • p) m = c * coeff p m := rfl
 
 theorem coeff_T (a m : ℤ) : coeff (T a) m = if a = m then 1 else 0 := by
-  simp only [coeff, T, Finsupp.single_apply]
+  simp only [coeff, T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
 
 /-- Shifting by q^k. -/
 theorem shift_qfact3 (k : ℤ) :

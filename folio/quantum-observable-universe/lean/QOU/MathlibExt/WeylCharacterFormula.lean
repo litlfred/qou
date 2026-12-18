@@ -4,6 +4,7 @@ Copyright (c) 2026. Released under CC BY 4.0.
 import QOU.MathlibExt.WeylAlternant
 import QOU.MathlibExt.AlternantDvd
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 
 /-!
@@ -60,13 +61,17 @@ lemma toLau_alt (α : Fin n → ℕ) :
   rw [map_mul, map_intCast, toLau_prod, Int.cast_smul_eq_zsmul, zsmul_eq_mul]
 
 /-- The coefficient of `x^δ` in `a_δ` is `1` for strictly decreasing `δ`. -/
-lemma alt_apply_self {δ : Fin n → ℤ} (hδ : StrictAnti δ) : Alternant.alt R δ δ = 1 := by
-  rw [Alternant.alt, Finsupp.finset_sum_apply, Finset.sum_eq_single 1]
-  · simp [Alternant.mono]
+lemma alt_apply_self {δ : Fin n → ℤ} (hδ : StrictAnti δ) : (Alternant.alt R δ).coeff δ = 1 := by
+  rw [Alternant.alt, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply, Finset.sum_eq_single 1]
+  · simp only [Alternant.mono, AddMonoidAlgebra.coeff_smul, AddMonoidAlgebra.coeff_single,
+      Finsupp.smul_apply]
+    rw [show δ ∘ ⇑(Equiv.symm (1 : Equiv.Perm (Fin n))) = δ from rfl, Finsupp.single_eq_same]
+    simp
   · intro σ _ hσ
     have hne : δ ∘ σ.symm ≠ δ := fun h =>
-      hσ (Alternant.eq_of_comp_eq hδ hδ σ 1 (by simpa using h)).2
-    rw [Finsupp.smul_apply, Alternant.mono, AddMonoidAlgebra.single_apply, if_neg hne,
+      hσ (Alternant.eq_of_comp_eq hδ hδ σ 1 h).2
+    rw [AddMonoidAlgebra.coeff_smul, Finsupp.smul_apply, Alternant.mono,
+      AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg hne,
       smul_zero]
   · simp
 
@@ -117,12 +122,12 @@ theorem alt_delta_eq_unit_mul [IsDomain R] [CharZero R] :
   have hV0 : vdm n R ≠ 0 := by
     refine Finset.prod_ne_zero_iff.2 fun i _ => Finset.prod_ne_zero_iff.2 fun j hj => ?_
     exact (AlternantDvd.prime_X_sub_X (ne_of_gt (Finset.mem_Ioi.1 hj))).ne_zero
-  have hL : toLau (R := R) (AlternantDvd.alt (deltaN n)) (deltaZ n) = 1 := by
+  have hL : (toLau (R := R) (AlternantDvd.alt (deltaN n))).coeff (deltaZ n) = 1 := by
     rw [toLau_alt]
     exact alt_apply_self strictAnti_deltaZ
   have halt0 : AlternantDvd.alt (R := R) (deltaN n) ≠ 0 := by
     intro h
-    rw [h, map_zero] at hL
+    rw [h, map_zero, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at hL
     exact zero_ne_one hL
   have hq0 : q ≠ 0 := by
     rintro rfl
@@ -133,10 +138,10 @@ theorem alt_delta_eq_unit_mul [IsDomain R] [CharZero R] :
     (vdm_isHomogeneous (R := R)).totalDegree hV0] at hdeg
   have hq1 : q.totalDegree = 0 := by omega
   rw [totalDegree_eq_zero_iff_eq_C] at hq1
-  refine ⟨coeff 0 q, ?_, by rw [hq, ← hq1]⟩
+  refine ⟨q.coeff 0, ?_, by rw [hq, ← hq1]⟩
   rw [hq, map_mul, hq1, ← algebraMap_eq, AlgHom.commutes] at hL
   rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply,
-    AddMonoidAlgebra.mul_single_zero_apply] at hL
+    AddMonoidAlgebra.coeff_mul_single_zero] at hL
   exact IsUnit.of_mul_eq_one _ (by rw [mul_comm]; exact hL)
 
 /-- **Weyl character formula for `U(n)`.** For every exponent vector `α`, the alternant
@@ -168,7 +173,6 @@ lemma conj_alt (δ : Fin n → ℤ) : conj (Alternant.alt R δ) = Alternant.altC
   rw [map_smul]
   congr 1
   simp [conj, Alternant.mono]
-  rfl
 
 /-- **Orthonormality of Schur characters, with no hypothesis.** For strictly decreasing
 `l = λ + δ`, `m = μ + δ`, the Schur polynomials `s_λ`, `s_μ` given by the character formula

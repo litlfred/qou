@@ -1,6 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Tactic.Ring
@@ -11,6 +11,7 @@ import HeckeTemperleyLieb.QPartitionCombinatorics
 import MathlibExt.PermutationEnumeration
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Field.Basic
+
 
 set_option maxHeartbeats 1000000
 
@@ -693,7 +694,8 @@ nontrivial ring, and pinning it removes the hypothesis rather than carrying
 one. -/
 theorem H3.heckeAlgebra_nondegenerate (q : ℚ) :
     (H3.heckeAlgebra q).sigma ⟨0, by norm_num⟩ ≠ (H3.heckeAlgebra q).one := by
-  simp [H3.heckeAlgebra, H3.sigmaFamily, H3.sigma1, H3.one]
+  show H3.sigmaFamily ℚ ⟨0, by norm_num⟩ ≠ H3.one ℚ
+  simp [H3.sigmaFamily, H3.sigma1, H3.one]
 
 /-! ### H_3 Wedderburn block decomposition (3 blocks)
 
@@ -1421,7 +1423,8 @@ theorem HasGeneratorAction.reps_differ :
   intro h
   have := congrFun (congrFun (congrFun h ⟨0, by norm_num⟩) (fun _ => 1))
     ⟨0, by norm_num⟩
-  norm_num [HasGeneratorAction.indexRep, HasGeneratorAction.signRep] at this
+  change (2 : ℝ) * 1 = (-(2 : ℝ)⁻¹) * 1 at this
+  norm_num at this
 
 /-! ### Concrete `MarkovTraceRecursion` instances (item #2)
 
@@ -2359,7 +2362,7 @@ theorem H3.blockSym3_blockAlt3_orthogonal (q : ℝ) (hq : q ≠ 0) :
     `H3.blockSym3_blockAlt3_orthogonal`), each verified
     component-by-component by `linear_combination` certificates
     against the Poincaré normalizers.  Only `q ≠ 0` is required. -/
-noncomputable instance H3WedderburnIdempotency_canonical (q : ℝ)
+noncomputable def H3WedderburnIdempotency_canonical (q : ℝ)
     (hq : q ≠ 0) :
     H3WedderburnIdempotency q where
   sym3_idempotent := H3.blockSym3_sq q hq
