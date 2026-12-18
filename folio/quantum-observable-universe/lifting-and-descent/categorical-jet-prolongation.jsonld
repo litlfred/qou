@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Jet object splitting and the failure of Hopf inheritance",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/def-categorical-jet",
     "papers/quantum-observable-universe/blocks/lem-jet-prolongation-categorical-jet",
     "papers/quantum-observable-universe/blocks/prop-jet-prolongation"

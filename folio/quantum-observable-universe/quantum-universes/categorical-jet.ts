@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.CategoricalJet",
     validation: "axioms_only",
   },
-  uses: ["def:quantum-universe-model", "def:categorical-connection"],
+  uses: ["def:categorical-connection"],
   tags: ["jet"],  authorNotes: [
     {
       kind: "refined-framing",

@@ -8,7 +8,7 @@ export default proposition({
   title: "Jet object splitting and the failure of Hopf inheritance",
   proofs: ["prf:categorical-jet-prolongation"],
   tags: ["jet-bundle", "frobenius-hopf", "category-theory"],
-  uses: ["def:quantum-universe-model", "def:categorical-jet", "lem:jet-prolongation-categorical-jet", "prop:jet-prolongation"],
+  uses: ["def:categorical-jet", "lem:jet-prolongation-categorical-jet", "prop:jet-prolongation"],
   authorNotes: [
     {
       kind: "refined-framing",

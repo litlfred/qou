@@ -15,7 +15,6 @@
   "title": "The Grothendieck group of a quantum universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
-    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/rem-simple-objects-V",
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
