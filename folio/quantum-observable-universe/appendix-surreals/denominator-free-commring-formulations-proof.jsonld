@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge",
     "papers/quantum-observable-universe/blocks/thm-all-orders-saddle-and-knot-cut-separation"
   ],
+  "leanVerified": true,
   "text": "denominator-free-commring-formulations-proof.md",
   "provenance": "authored"
 }

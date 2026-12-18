@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
@@ -31,7 +32,6 @@ msgid "The Perron–Frobenius theorem. A nonnegative irreducible matrix has a si
 msgstr "مبرهنة بيرون–فروبينيوس. لكل مصفوفة غير سالبة وغير قابلة للاختزال قيمةٌ ذاتية موجبة بسيطة ذات أكبر معيار مع متجه ذاتي موجب \\cite{horn-johnson-2013}. وعليها يقوم البديل العددي الاحتياطي لنواة الحرارة (<a0>البديل الحاسوبي الاحتياطي</a0>)، والعائق الغاوسي عند $q_0$ (<a1>العائق الغاوسي</a1>)، وتحليل التقلبات لسلسلة ماركوف (<a2>تقلبات ماركوف</a2>)."
 
 #. Title of prose block "prose:classical-results-background"
-#: folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts:14
 #: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts:5
 msgctxt "title"
 msgid "Background theorems cited, not restated"

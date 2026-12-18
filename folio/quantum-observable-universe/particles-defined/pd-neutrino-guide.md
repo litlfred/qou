@@ -1,0 +1,1 @@
+Neutrinos are neutral leptons that interact only through the weak force, so they pass through ordinary matter almost untouched. Here the neutrino is the simplest closed braid, the unknot, given framing $+1$; the antineutrino is its mirror, with framing $-1$. The unknot is its own mirror, so the two differ only by framing, not by knot type.

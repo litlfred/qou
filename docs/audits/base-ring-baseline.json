@@ -65,8 +65,7 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/BorromeanCanonicalTraceDerivation.lean": {
-   "field-class": 2,
-   "field-tactic": 13
+   "field-tactic": 4
   },
   "BraidKnotOctonion/BorromeanChiPerRep.lean": {
    "field-class": 4,
@@ -135,10 +134,6 @@
   "BraidKnotOctonion/ColourCubicBranchLocus.lean": {
    "field-tactic": 3
   },
-  "BraidKnotOctonion/ColourCubicDiscriminant.lean": {
-   "field-class": 5,
-   "field-tactic": 4
-  },
   "BraidKnotOctonion/ColourCubicDiscriminantValues.lean": {
    "field-class": 1
   },
@@ -151,12 +146,10 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/ColourStructureConstantCommutator.lean": {
-   "field-class": 4,
-   "field-tactic": 9
+   "field-class": 3
   },
   "BraidKnotOctonion/ColourTwistMarkov.lean": {
-   "field-class": 1,
-   "field-tactic": 15
+   "field-class": 1
   },
   "BraidKnotOctonion/ConditionalClasses.lean": {
    "field-tactic": 1
@@ -357,8 +350,7 @@
    "field-tactic": 2
   },
   "BraidKnotOctonion/JimboGl3Singlet.lean": {
-   "field-class": 1,
-   "field-tactic": 12
+   "field-class": 1
   },
   "BraidKnotOctonion/JimboKernelGeneric.lean": {
    "field-class": 2
@@ -706,8 +698,7 @@
    "field-tactic": 2
   },
   "BraidKnotOctonion/SchurWeylTrace.lean": {
-   "field-class": 2,
-   "field-tactic": 14
+   "field-class": 2
   },
   "BraidKnotOctonion/SecondMomentKernelVanishes.lean": {
    "field-tactic": 1
@@ -901,9 +892,6 @@
   "CompactQuantumMetrics/SDPEmptyConstraints.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/A3BranchingModulusReflection.lean": {
-   "field-class": 7
-  },
   "HeckeTemperleyLieb/AddableBoxHookOneRow.lean": {
    "field-class": 1
   },
@@ -925,8 +913,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/ChannelRangeGrowthClass.lean": {
-   "field-class": 7,
-   "field-tactic": 2
+   "field-class": 6
   },
   "HeckeTemperleyLieb/CoCasimirSurvivingBlocks.lean": {
    "field-class": 1,
@@ -936,17 +923,13 @@
    "field-class": 2
   },
   "HeckeTemperleyLieb/CrossingConvexity.lean": {
-   "field-class": 3,
-   "field-tactic": 4
+   "field-class": 2
   },
   "HeckeTemperleyLieb/DiagonalSeparation.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/ExplicitCentralIdempotentHecke.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/FullRank.lean": {
-   "field-class": 8
   },
   "HeckeTemperleyLieb/FullRankFromWedderburn.lean": {
    "field-class": 4
@@ -1083,11 +1066,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/HeckeLinearReduction.lean": {
-   "field-class": 2,
-   "field-tactic": 7
-  },
-  "HeckeTemperleyLieb/HeckeMarkov3.lean": {
-   "field-tactic": 6
+   "field-class": 1
   },
   "HeckeTemperleyLieb/HeckeQuadraticClassicalShadow.lean": {
    "field-class": 1
@@ -1116,10 +1095,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/HookContentMarkovParam.lean": {
-   "field-tactic": 7
-  },
-  "HeckeTemperleyLieb/InstanceH2.lean": {
-   "field-class": 1
+   "field-tactic": 4
   },
   "HeckeTemperleyLieb/InstanceOnH3A.lean": {
    "field-class": 1
@@ -1135,8 +1111,7 @@
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/KZLevelFromHeckeNormalisation.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "HeckeTemperleyLieb/KnotFactor.lean": {
    "field-class": 2,
@@ -1155,13 +1130,8 @@
   "HeckeTemperleyLieb/MarkovAxiomsPrimitive.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/MarkovCrossingReversal.lean": {
-   "field-class": 1,
-   "field-tactic": 4
-  },
   "HeckeTemperleyLieb/MarkovNormalisation.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "HeckeTemperleyLieb/MarkovOrientationForced.lean": {
    "field-class": 1,
@@ -1199,10 +1169,6 @@
   },
   "HeckeTemperleyLieb/MaschkeSnSemisimple.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/Mathlib/HeckeAlgebra.lean": {
-   "field-class": 24,
-   "field-tactic": 8
   },
   "HeckeTemperleyLieb/MatrixSchurCommutant.lean": {
    "field-class": 1
@@ -1243,19 +1209,14 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "HeckeTemperleyLieb/OcneanuWeightPositiveWindow.lean": {
-   "field-tactic": 3
-  },
   "HeckeTemperleyLieb/OcneanuWeightTwoRowNonzero.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightTwoRowPositive.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightWenzl.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightWindowInvolution.lean": {
    "field-class": 1,
@@ -1266,7 +1227,7 @@
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/Orbit3Braid.lean": {
-   "field-tactic": 8
+   "field-tactic": 5
   },
   "HeckeTemperleyLieb/Orbit6Braid.lean": {
    "field-tactic": 3
@@ -1289,7 +1250,7 @@
    "field-tactic": 8
   },
   "HeckeTemperleyLieb/QHookDimensionBalanced.lean": {
-   "field-class": 9
+   "field-class": 1
   },
   "HeckeTemperleyLieb/QHookDimensionDiagram.lean": {
    "field-class": 1
@@ -1312,16 +1273,13 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QJucysMurphyEigen.lean": {
-   "field-class": 19
+   "field-class": 1
   },
   "HeckeTemperleyLieb/QPartitionCombinatorics.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/QPlancherel.lean": {
-   "field-class": 7
-  },
-  "HeckeTemperleyLieb/QPlancherelSubNormalization.lean": {
-   "field-tactic": 5
+   "field-class": 3
   },
   "HeckeTemperleyLieb/QSchurWeyl.lean": {
    "field-class": 2
@@ -1332,9 +1290,6 @@
   "HeckeTemperleyLieb/QuaternionFromHecke.lean": {
    "field-class": 3,
    "field-tactic": 2
-  },
-  "HeckeTemperleyLieb/R2TwistTower.lean": {
-   "field-tactic": 6
   },
   "HeckeTemperleyLieb/SchurInvariantFormProportional.lean": {
    "field-class": 1
@@ -1352,17 +1307,16 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalCharacterConnector.lean": {
-   "field-class": 5
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalCornerTrace.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalDiagonalPoleOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalInequivalence.lean": {
-   "field-class": 13
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalParam.lean": {
    "field-class": 1
@@ -1377,8 +1331,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalWeight.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtAbsolutelyIrreducible.lean": {
    "field-class": 1
@@ -1408,7 +1361,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtIrreducible.lean": {
-   "field-class": 9
+   "field-class": 5
   },
   "HeckeTemperleyLieb/SpechtRegularMultiplicity.lean": {
    "field-class": 1
@@ -1427,10 +1380,6 @@
   },
   "HeckeTemperleyLieb/SpechtWedderburnCriterion.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/SpectralProjector.lean": {
-   "field-class": 1,
-   "field-tactic": 4
   },
   "HeckeTemperleyLieb/SymmetrySignAmGm.lean": {
    "field-class": 23,
@@ -1453,10 +1402,6 @@
   },
   "HeckeTemperleyLieb/TauSymmetrizing.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/TemperleyLiebSpinHalf.lean": {
-   "field-class": 1,
-   "field-tactic": 4
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
    "field-class": 8,
@@ -1488,8 +1433,7 @@
    "field-class": 3
   },
   "HeckeTemperleyLieb/TypeA.lean": {
-   "field-class": 4,
-   "field-tactic": 1
+   "field-class": 1
   },
   "HeckeTemperleyLieb/WedderburnSn.lean": {
    "field-class": 4
@@ -1517,9 +1461,6 @@
    "field-class": 2
   },
   "MathlibExt/AntiInvolutionPalindrome.lean": {
-   "field-class": 1
-  },
-  "MathlibExt/BBorWeightTrace.lean": {
    "field-class": 1
   },
   "MathlibExt/BalancedQuantumTwist.lean": {
@@ -1599,8 +1540,7 @@
    "field-class": 2
   },
   "MathlibExt/H4VertexEnergy.lean": {
-   "field-class": 2,
-   "field-tactic": 4
+   "field-class": 1
   },
   "MathlibExt/HomogeneousCoordinates.lean": {
    "field-class": 2
@@ -2805,8 +2745,7 @@
    "field-tactic": 3
   },
   "QOU/MassTheory/RossoJonesH4.lean": {
-   "field-class": 3,
-   "field-tactic": 8
+   "field-class": 1
   },
   "QOU/MassTheory/RossoJonesLinks.lean": {
    "field-class": 1
@@ -2927,8 +2866,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/rj_canonical_inner_product.lean": {
-   "field-class": 1,
-   "field-tactic": 17
+   "field-class": 1
   },
   "QOU/MassTheory/shell_structure_eigenvalues.lean": {
    "field-tactic": 1

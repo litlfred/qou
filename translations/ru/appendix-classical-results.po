@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
@@ -31,7 +32,6 @@ msgid "The Perron–Frobenius theorem. A nonnegative irreducible matrix has a si
 msgstr "Теорема Перрона–Фробениуса. Неотрицательная неприводимая матрица имеет простое положительное собственное значение наибольшего модуля с положительным собственным вектором \\cite{horn-johnson-2013}. На ней основаны численный резервный метод для теплового ядра (<a0>вычислительный резервный метод</a0>), гауссово препятствие в точке $q_0$ (<a1>гауссово препятствие</a1>) и анализ флуктуаций цепи Маркова (<a2>флуктуации Маркова</a2>)."
 
 #. Title of prose block "prose:classical-results-background"
-#: folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts:14
 #: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts:5
 msgctxt "title"
 msgid "Background theorems cited, not restated"

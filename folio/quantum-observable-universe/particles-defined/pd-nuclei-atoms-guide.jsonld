@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-pd-nuclei-atoms-guide",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pd-nuclei-atoms-guide",
+  "kind": "prose",
+  "title": "Nuclei and atoms in plain words",
+  "text": "pd-nuclei-atoms-guide.md",
+  "provenance": "authored"
+}

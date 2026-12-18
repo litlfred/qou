@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-weak-kms-passivity-and-neutron-lifetime"
   ],
   "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_proof_steps",
+  "leanVerified": true,
   "text": "weak-kms-passivity-and-neutron-lifetime-proof.md",
   "leanSource": "weak-kms-passivity-and-neutron-lifetime-proof.lean",
   "provenance": "authored"

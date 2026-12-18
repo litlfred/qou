@@ -177,29 +177,10 @@ theorem hasRes_rcoefOf (n : ℕ) : HasRes (rcoefOf (sH : 𝕃) siH n) ((0 : K) ^
 
 /-! ### The R-matrix reduces to the flip -/
 
-/-- The residue of `E` on `V_{m+1}`: `E v_j = (m − j + 1) v_{j−1}`. -/
-def irrepE₀ (m : ℕ) : Matrix (Fin (m + 1)) (Fin (m + 1)) K :=
-  fun i j => if (i : ℕ) + 1 = j then ((m - j + 1 : ℕ) : K) else 0
+section Flip
 
-/-- The residue of `F` on `V_{m+1}`: `F v_j = (j + 1) v_{j+1}`. -/
-def irrepF₀ (m : ℕ) : Matrix (Fin (m + 1)) (Fin (m + 1)) K :=
-  fun i j => if (i : ℕ) = j + 1 then ((j + 1 : ℕ) : K) else 0
-
-theorem mres_irrepEOf (m : ℕ) : MRes (irrepEOf ((sH : 𝕃) ^ 2) (siH ^ 2) m) (irrepE₀ m) :=
-  fun i j => by unfold irrepEOf irrepE₀; exact hasRes_ite _ (hasRes_qintOf_sH _) hasRes_zero
-
-theorem mres_irrepFOf (m : ℕ) : MRes (irrepFOf ((sH : 𝕃) ^ 2) (siH ^ 2) m) (irrepF₀ m) :=
-  fun i j => by unfold irrepFOf irrepF₀; exact hasRes_ite _ (hasRes_qintOf_sH _) hasRes_zero
-
-theorem mres_rSumOf (m m' : ℕ) :
-    MRes (rSumOf (sH : 𝕃) siH (irrepEOf ((sH : 𝕃) ^ 2) (siH ^ 2) m)
-      (irrepFOf ((sH : 𝕃) ^ 2) (siH ^ 2) m') (rOrder m m')) 1 := by
-  have h := mres_sum (K := K) (Finset.range (rOrder m m' + 1)) fun n _ =>
-    MRes.smul (hasRes_rcoefOf n) (((mres_irrepEOf m).pow n).kronecker ((mres_irrepFOf m').pow n))
-  unfold rSumOf
-  convert h using 1
-  rw [Finset.sum_range_succ']
-  simp
+open QOU.Mass.QuantumSl2.Alg
+open scoped TensorProduct
 
 theorem hasRes_sUnit : HasRes ((sUnit (sH : 𝕃) siH sH_mul_siH : 𝕃ˣ) : 𝕃) ((1 : Kˣ) : K) :=
   hasRes_sH.congr Units.val_one.symm
@@ -207,42 +188,156 @@ theorem hasRes_sUnit : HasRes ((sUnit (sH : 𝕃) siH sH_mul_siH : 𝕃ˣ) : �
 theorem hasRes_zpowOf (n : ℤ) : HasRes (zpowOf (sH : 𝕃) siH sH_mul_siH n) 1 :=
   (hasRes_sUnit.units_zpow n).congr (by rw [one_zpow, Units.val_one])
 
-theorem mres_cartanThetaOf (m m' : ℕ) : MRes (cartanThetaOf (sH : 𝕃) siH sH_mul_siH m m') 1 := by
-  rw [← Matrix.diagonal_one]
-  exact mres_diagonal fun x => hasRes_zpowOf _
+variable (d : ℕ)
 
-theorem mres_rMatOf (m m' : ℕ) : MRes (rMatOf (sH : 𝕃) siH sH_mul_siH m m') 1 :=
-  ((mres_cartanThetaOf m m').mul (mres_rSumOf m m')).congr' (mul_one 1)
-
-/-- The flip `v ⊗ w ↦ w ⊗ v`, the residue of the braiding `Ř`. -/
-def flipMat (d : ℕ) : Matrix (Fin (d + 1) × Fin (d + 1)) (Fin (d + 1) × Fin (d + 1)) K :=
-  (1 : Matrix (Fin (d + 1) × Fin (d + 1)) (Fin (d + 1) × Fin (d + 1)) K).submatrix Prod.swap id
+set_option synthInstance.maxHeartbeats 200000
+set_option maxHeartbeats 1000000
 
 omit [Algebra ℚ K] in
-theorem flipMat_apply (d : ℕ) (x y : Fin (d + 1) × Fin (d + 1)) :
-    flipMat (K := K) d x y = if x.swap = y then 1 else 0 := by
-  simp [flipMat, Matrix.one_apply]
+/-- A vector of `V` with coefficients in `K⟦ℏ⟧` is sent by an operator with coefficients in
+`K⟦ℏ⟧` to such a vector. -/
+theorem inPS_apply {f : Module.End 𝕃 (V 𝕃 d)} (hf : ∀ i j, ∃ r : K, HasRes (f (vb d j) i) r)
+    {w : V 𝕃 d} (hw : ∀ k, ∃ r : K, HasRes (w k) r) (i : Fin (d + 1)) :
+    ∃ r : K, HasRes (f w i) r := by
+  choose rf hrf using hf
+  choose rw hrw using hw
+  have e : w = ∑ k, w k • vb d k := by
+    funext c
+    simp [Finset.sum_apply, Pi.single_apply]
+  rw [e, map_sum, Finset.sum_apply]
+  exact ⟨_, hasRes_sum _ fun k _ => by
+    rw [LinearMap.map_smul, Pi.smul_apply, smul_eq_mul]; exact (hrw k).mul (hrf i k)⟩
 
 omit [Algebra ℚ K] in
-theorem flipMat_mul_flipMat (d : ℕ) : flipMat (K := K) d * flipMat d = 1 := by
-  ext x z
-  simp only [Matrix.mul_apply, flipMat_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true, Prod.swap_swap, Matrix.one_apply]
+theorem inPS_pow {f : Module.End 𝕃 (V 𝕃 d)} (hf : ∀ i j, ∃ r : K, HasRes (f (vb d j) i) r) :
+    ∀ (n : ℕ) (i j : Fin (d + 1)), ∃ r : K, HasRes ((f ^ n) (vb d j) i) r := by
+  intro n
+  induction n with
+  | zero =>
+    intro i j
+    rw [pow_zero, Module.End.one_apply, vb_apply]
+    exact ⟨_, hasRes_ite _ hasRes_one hasRes_zero⟩
+  | succ n ih =>
+    intro i j
+    rw [pow_succ', Module.End.mul_apply]
+    exact inPS_apply d hf (fun k => ih k j) i
+
+theorem inPS_irrepE : ∀ i j : Fin (d + 1), ∃ r : K,
+    HasRes (Alg.irrepE ((sH : 𝕃) ^ 2) (siH ^ 2) d (vb d j) i) r := by
+  intro i j
+  rw [Alg.irrepE_vb]
+  split_ifs
+  · exact ⟨0, hasRes_zero⟩
+  · rw [Pi.smul_apply, smul_eq_mul, vb_apply]
+    exact ⟨_, (hasRes_qintOf_sH _).mul (hasRes_ite _ hasRes_one hasRes_zero)⟩
+
+theorem inPS_irrepF : ∀ i j : Fin (d + 1), ∃ r : K,
+    HasRes (Alg.irrepF ((sH : 𝕃) ^ 2) (siH ^ 2) d (vb d j) i) r := by
+  intro i j
+  rw [Alg.irrepF_vb]
+  split_ifs
+  · rw [Pi.smul_apply, smul_eq_mul, vb_apply]
+    exact ⟨_, (hasRes_qintOf_sH _).mul (hasRes_ite _ hasRes_one hasRes_zero)⟩
+  · exact ⟨0, hasRes_zero⟩
 
 omit [Algebra ℚ K] in
-theorem isUnit_det_flipMat (d : ℕ) : IsUnit (flipMat (K := K) d).det := by
-  have := congrArg Matrix.det (flipMat_mul_flipMat (K := K) d)
-  rw [Matrix.det_mul, Matrix.det_one] at this
-  exact isUnit_of_mul_eq_one _ _ this
+theorem ent_emb_tmul (a b : Module.End 𝕃 (V 𝕃 d)) (i j : Fin (d + 1) × Fin (d + 1)) :
+    ent (emb d d (a ⊗ₜ b)) i j = a (vb d j.1) i.1 * b (vb d j.2) i.2 := by
+  unfold ent
+  rw [tbasis_apply, emb_tmul_apply, tbasis_repr_tmul]
 
-theorem mres_rCheckMatOf (d : ℕ) :
-    MRes (rCheckMatOf (sH : 𝕃) siH sH_mul_siH d d) (flipMat d) :=
-  (mres_rMatOf d d).submatrix Prod.swap id
+/-- **At `ℏ = 0`, `S = Σ c_n Eⁿ ⊗ Fⁿ` is the identity.** -/
+theorem hasRes_ent_rSum (i j : Fin (d + 1) × Fin (d + 1)) :
+    HasRes (ent (emb d d (Alg.rSum (R := 𝕃) (A := Module.End 𝕃 (V 𝕃 d)) (B := Module.End 𝕃 (V 𝕃 d))
+      (sH : 𝕃) siH (Alg.irrepE ((sH : 𝕃) ^ 2) (siH ^ 2) d) (Alg.irrepF ((sH : 𝕃) ^ 2) (siH ^ 2) d) d)) i j) (if i = j then 1 else 0) := by
+  have e : ent (emb d d (Alg.rSum (R := 𝕃) (A := Module.End 𝕃 (V 𝕃 d)) (B := Module.End 𝕃 (V 𝕃 d))
+      (sH : 𝕃) siH (Alg.irrepE ((sH : 𝕃) ^ 2) (siH ^ 2) d) (Alg.irrepF ((sH : 𝕃) ^ 2) (siH ^ 2) d) d)) i j
+      = ∑ n ∈ Finset.range (d + 1), rcoefOf (sH : 𝕃) siH n *
+          ((Alg.irrepE ((sH : 𝕃) ^ 2) (siH ^ 2) d ^ n) (vb d j.1) i.1
+            * (Alg.irrepF ((sH : 𝕃) ^ 2) (siH ^ 2) d ^ n) (vb d j.2) i.2) := by
+    unfold Alg.rSum
+    simp only [map_sum, map_smul]
+    unfold ent
+    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply, map_sum,
+      LinearEquiv.map_smul, Finsupp.coe_finset_sum, Finsupp.smul_apply, smul_eq_mul]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [← ent, ent_emb_tmul]
+  rw [e, Finset.sum_range_succ']
+  have hE := inPS_pow d (inPS_irrepE (K := K) d)
+  have hF := inPS_pow d (inPS_irrepF (K := K) d)
+  choose rE hrE using hE
+  choose rF hrF using hF
+  have h0 : HasRes ((Alg.irrepE ((sH : 𝕃) ^ 2) (siH ^ 2) d ^ 0) (vb d j.1) i.1
+      * (Alg.irrepF ((sH : 𝕃) ^ 2) (siH ^ 2) d ^ 0) (vb d j.2) i.2)
+      ((if i.1 = j.1 then 1 else 0) * (if i.2 = j.2 then 1 else 0)) := by
+    simp only [pow_zero, Module.End.one_apply, vb_apply]
+    exact (hasRes_ite _ hasRes_one hasRes_zero).mul (hasRes_ite _ hasRes_one hasRes_zero)
+  refine ((hasRes_sum _ fun n _ => (hasRes_rcoefOf (n + 1)).mul
+    ((hrE (n + 1) i.1 j.1).mul (hrF (n + 1) i.2 j.2))).add
+    ((hasRes_rcoefOf 0).mul h0)).congr ?_
+  obtain ⟨i1, i2⟩ := i
+  obtain ⟨j1, j2⟩ := j
+  simp only [pow_succ, mul_zero, zero_mul, Finset.sum_const_zero, pow_zero, one_mul, zero_add,
+    Prod.mk.injEq]
+  split_ifs <;> simp_all
 
-theorem mres_rCheckInvOf (d : ℕ) : MRes (rCheckInvOf (sH : 𝕃) siH sH_mul_siH d) (flipMat d) := by
-  rw [rCheckInvOf, Matrix.coe_units_inv, IsUnit.unit_spec]
-  exact ((mres_rCheckMatOf d).inv (isUnit_det_flipMat d)).congr'
-    (Matrix.inv_eq_left_inv (flipMat_mul_flipMat d))
+/-- **At `ℏ = 0`, `Ř` is the flip.** -/
+theorem hasRes_ent_rCheck (i j : Fin (d + 1) × Fin (d + 1)) :
+    HasRes (ent (rCheck (sH : 𝕃) siH sH_mul_siH d) i j) (if i.swap = j then 1 else 0) := by
+  have hfl : ∀ k : Fin (d + 1) × Fin (d + 1), ∀ l,
+      ent (flip (R := 𝕃) d d : Module.End 𝕃 (V 𝕃 d ⊗[𝕃] V 𝕃 d)) l k
+        = if l = k.swap then 1 else 0 := fun k l =>
+    ent_of_apply d (j := k) (k := k.swap) (by rw [one_smul]; rfl) l
+  have hth : ∀ k l : Fin (d + 1) × Fin (d + 1),
+      ent (Alg.cartanTheta (sH : 𝕃) siH sH_mul_siH d d) l k
+        = if l = k then zpowOf (sH : 𝕃) siH sH_mul_siH (wt d k.1 * wt d k.2) else 0 := fun k l =>
+    ent_of_apply d (j := k) (k := k) (Alg.cartanTheta_tb (sH : 𝕃) siH sH_mul_siH d d k.1 k.2) l
+  rw [rCheck, rMat_eq sH_mul_siH d, ent_mul]
+  simp only [ent_mul, hfl, hth]
+  refine (hasRes_sum _ fun k _ => (hasRes_ite _ hasRes_one hasRes_zero).mul
+    (hasRes_sum _ fun l _ => (hasRes_ite _ (hasRes_zpowOf _) hasRes_zero).mul
+      (hasRes_ent_rSum d l j))).congr ?_
+  simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+    if_true]
+  refine if_congr ⟨fun h => by rw [h, Prod.swap_swap], fun h => by rw [← h, Prod.swap_swap]⟩
+    rfl rfl
+
+/-- The residue of the cup coefficient `a_p`. -/
+theorem hasRes_cupA (p : ℕ) :
+    HasRes (cupA sH_mul_siH d p)
+      ((-1) ^ p * (∏ k ∈ Finset.range p, ((k + 1 : ℕ) : K))
+        * ∏ k ∈ Finset.range (d - p), ((k + 1 : ℕ) : K)) := by
+  unfold cupA
+  refine ((((hasRes_one.neg).pow p).mul (hasRes_zpowOf _)).mul (hasRes_qfactOf p)).mul
+    (hasRes_qfactOf (d - p)) |>.congr ?_
+  ring
+
+theorem isUnit_cupA_res (p : ℕ) :
+    IsUnit ((-1 : K) ^ p * (∏ k ∈ Finset.range p, ((k + 1 : ℕ) : K))
+      * ∏ k ∈ Finset.range (d - p), ((k + 1 : ℕ) : K)) :=
+  ((isUnit_one.neg.pow p).mul (isUnit_prod_succ p)).mul (isUnit_prod_succ (d - p))
+
+/-- **At `ℏ = 0`, `Ř⁻¹` is the flip**, read through crossing symmetry
+`Ř⁻¹_{(y₁,y₂),(x₁,x₂)} = b_{x₁} a_{m−y₂} Ř_{(m−x₁,y₁),(x₂,m−y₂)}`. -/
+theorem hasRes_ent_rCheckInv (i j : Fin (d + 1) × Fin (d + 1)) :
+    HasRes (ent (Ring.inverse (rCheck (sH : 𝕃) siH sH_mul_siH d)) i j)
+      (if i.swap = j then 1 else 0) := by
+  obtain ⟨y1, y2⟩ := i
+  obtain ⟨x1, x2⟩ := j
+  have hu := QOU.Mass.QuantumSl2.LinkDiagramRing.isUnit_hu sH_mul_siH (genericUnits_sH (K := K))
+  have hfact := QOU.Mass.QuantumSl2.LinkDiagramRing.isUnit_qfactOf sH_mul_siH
+    (genericUnits_sH (K := K)) (2 * d)
+  rw [ent_rCheckInv sH_mul_siH d hu hfact]
+  refine (((hasRes_cupA d (d - x1)).inverse (isUnit_cupA_res d _)).mul
+    (hasRes_cupA d y2.rev)).mul (hasRes_ent_rCheck d _ _) |>.congr ?_
+  simp only [Prod.swap_prod_mk, Prod.mk.injEq, Fin.rev_inj]
+  by_cases h : y1 = x2 ∧ x1 = y2
+  · obtain ⟨rfl, rfl⟩ := h
+    rw [if_pos ⟨rfl, rfl⟩, if_pos ⟨rfl, rfl⟩, mul_one, val_rev_eq]
+    exact Ring.inverse_mul_cancel _ (isUnit_cupA_res d _)
+  · rw [if_neg h, if_neg (fun h' => h ⟨h'.2, h'.1.symm⟩), mul_zero]
+
+end Flip
 
 /-! ### The state sum at `ℏ = 0` -/
 
@@ -267,14 +362,12 @@ theorem hasRes_value_rModelOf (d : ℕ) {E : Type*} [Fintype E] [DecidableEq E] 
       (value (idModel K (0 : Fin (d + 1))) D) := by
   refine hasRes_value _ _ (fun b uin uout oin oout => ?_) (fun r => ?_) rfl D
   · cases b
-    · simp only [rModelOf, idModel, Bool.false_eq_true, ↓reduceIte]
-      refine (mres_rCheckInvOf d _ _).congr ?_
-      rw [flipMat_apply]
+    · simp only [rModelOf, rCheckInvOf, idModel, Bool.false_eq_true, ↓reduceIte]
+      refine (hasRes_ent_rCheckInv d _ _).congr ?_
       simp only [Prod.swap_prod_mk, Prod.mk.injEq]
       exact if_congr and_comm rfl rfl
     · simp only [rModelOf, idModel, ↓reduceIte]
-      refine (mres_rCheckMatOf d _ _).congr ?_
-      rw [flipMat_apply]
+      refine (hasRes_ent_rCheck d _ _).congr ?_
       simp only [Prod.swap_prod_mk, Prod.mk.injEq]
   · simp only [rModelOf, idModel, qWtUOf]
     exact (hasRes_sUnit.units_zpow _).congr (by rw [one_zpow])
