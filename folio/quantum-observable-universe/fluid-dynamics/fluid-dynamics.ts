@@ -62,7 +62,7 @@ export default chapter({
     }),
 
     section({
-      title: "Turbulence and acoustics",
+      title: "Turbulence and the $q$-cascade",
       label: "sec:turbulence-acoustics",
       blocks: [
         "turbulence-acoustics-intro",
@@ -100,7 +100,7 @@ export default chapter({
     }),
 
     section({
-      title: "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
+      title: "Regularity breakdown and critical-exponent universality",
       label: "sec:ns-approaches",
       blocks: [
         "ns-approaches-intro",

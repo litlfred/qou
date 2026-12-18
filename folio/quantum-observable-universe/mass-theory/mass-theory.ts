@@ -104,7 +104,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Chirality Vanishing, Hoefsmit Seminormal Form, and Light-Isotope Branching",
+      title: "Bar-involution tables for the $H_3(q)$ mass functionals",
       label: "sec:mass-formula-derivation-commutative-chirality-vanishes",
       blocks: [
         "mass-formula-derivation-commutative-chirality-vanishes-intro",
@@ -187,7 +187,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Closed-Form Wenzl Weights and the Temperley–Lieb Trace Radical",
+      title: "Even-braid eigenvalues on $V_{(2,1)}$",
       label: "sec:wenzl-weights-temperley-lieb-radical",
       blocks: [
         "wenzl-weights-temperley-lieb-radical-intro",
@@ -196,7 +196,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Markov–Gram Star Positivity and the Connes Kernel Obstruction",
+      title: "Interface knots and block multiplicativity",
       label: "sec:markov-gram-positivity-connes-obstruction",
       blocks: [
         "markov-gram-positivity-connes-obstruction-intro",
@@ -296,7 +296,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Per-Partition Brane-Tower Convergence",
+      title: "Brane-tower ideals and light-nuclide tables",
       label: "sec:hoefsmit-convergence-construction-per-partition-k",
       blocks: [
         "hoefsmit-convergence-construction-per-partition-k-intro",
@@ -341,7 +341,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Minimum-Frobenius-Norm Collapse and the Bring Resolvent",
+      title: "Interface averaging and the Bring resolvent",
       label: "sec:frobenius-norm-collapse-magic-shell-resolvent",
       blocks: [
         "frobenius-norm-collapse-magic-shell-resolvent-intro",
@@ -386,7 +386,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Linear-Chain Bond Multiplicity and Palindromic Content Closure",
+      title: "Linear-chain bond count and binding closure",
       label: "sec:linear-chain-bond-count-palindromic-closure",
       blocks: [
         "linear-chain-bond-count-palindromic-closure-intro",
@@ -531,7 +531,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      title: "The $q$-dimension decoration of torus knots",
       label: "sec:spectral-sequence-chirality-confinement",
       blocks: [
         "intro-spectral-sequence-chirality-confinement",
@@ -749,7 +749,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Reeb-Complement Volume, Crossing-Graded Expansion, and Cocentre Descent",
+      title: "Crossing-graded expansion and cocentre descent",
       label: "sec:reeb-complement-cocentre-descent",
       blocks: [
         "reeb-complement-cocentre-descent-intro",
@@ -1092,7 +1092,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Joint-Tower SDP and Closed-Form Wenzl Weights",
+      title: "Joint-tower confinement and nucleon addition",
       label: "sec:alpha-k-procedure-atom-word-mass",
       blocks: [
         "alpha-k-procedure-atom-word-mass-intro",
