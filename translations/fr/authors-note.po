@@ -1,12 +1,12 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#. verbatim quotation q:cantor-1867, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:5
 msgid "— Georg Cantor, doctoral thesis (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 msgstr "— Georg Cantor, thèse de doctorat (1867) : In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
@@ -32,7 +32,6 @@ msgstr "Les résultats coûteux sont mis en cache dans le dépôt. Les témoins 
 msgid "In mathematics the art of proposing a question must be held of higher value than solving it."
 msgstr "En mathématiques, l'art de poser une question doit être tenu en plus haute estime que celui de la résoudre."
 
-#. verbatim quotation q:pascal-1657, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:7
 msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
 msgstr "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
@@ -66,19 +65,19 @@ msgid "This monograph is a work in progress. Many of its results are proved, som
 msgstr "Cette monographie est un travail en cours. Nombre de ses résultats sont démontrés, certains sont conditionnels à des conjectures énoncées, et plusieurs de ses comparaisons avec l'expérience sont loin d'être abouties. Elle est diffusée afin que d'autres puissent la vérifier, la corriger et s'en servir comme point de départ. Les contributions substantielles sont les bienvenues. La politique de contribution figure dans <a0>Contributions et qualité d'auteur</a0>."
 
 #. Title of chapter block "chap:authors-note"
-#: folio/quantum-observable-universe/authors-note/authors-note.ts:4
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:16
 msgctxt "title"
 msgid "Author's Note"
 msgstr "Note de l'auteur"
+
+#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
+msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
+msgstr "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne."
 
 #: folio/quantum-observable-universe/authors-note/authors-note.ts:20
 msgctxt "title"
 msgid "Status, machine verification, compute stack, and contributions"
 msgstr "Statut, vérification par machine, pile de calcul et contributions"
-
-#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
-msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
-msgstr "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne."
 
 #~ msgid "$-0.37$ ppb ($2.4\\sigma$)"
 #~ msgstr "$-0.37$ ppb ($2.4\\sigma$)"

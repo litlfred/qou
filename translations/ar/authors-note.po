@@ -1,12 +1,12 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#. verbatim quotation q:cantor-1867, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:5
 msgid "— Georg Cantor, doctoral thesis (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 msgstr "— غيورغ كانتور، أطروحة الدكتوراه (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
@@ -32,7 +32,6 @@ msgstr "تُخزَّن النتائج المكلفة حسابيًا مؤقتًا
 msgid "In mathematics the art of proposing a question must be held of higher value than solving it."
 msgstr "في الرياضيات، ينبغي أن يُعَدّ فنُّ طرح السؤال أعلى قيمةً من حلّه."
 
-#. verbatim quotation q:pascal-1657, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:7
 msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
 msgstr "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — بليز باسكال، Lettres provinciales (XVI، 1657)"
@@ -66,19 +65,19 @@ msgid "This monograph is a work in progress. Many of its results are proved, som
 msgstr "هذه الدراسة عمل قيد الإنجاز. كثير من نتائجها مبرهَن، وبعضها مشروط بحدسيات مصرَّح بها، وعدد من مقارناتها مع التجربة بعيد عن الحسم. وهي تُنشَر كي يتمكن الآخرون من فحصها وتصويبها والبناء عليها. والمساهمات ذات المعنى مرحَّب بها. وسياسة المساهمة مبيَّنة في <a0>المساهمات والتأليف</a0>."
 
 #. Title of chapter block "chap:authors-note"
-#: folio/quantum-observable-universe/authors-note/authors-note.ts:4
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:16
 msgctxt "title"
 msgid "Author's Note"
 msgstr "ملاحظة المؤلف"
+
+#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
+msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
+msgstr "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول."
 
 #: folio/quantum-observable-universe/authors-note/authors-note.ts:20
 msgctxt "title"
 msgid "Status, machine verification, compute stack, and contributions"
 msgstr "حالة العمل، والتحقق الآلي، ومكدس الحوسبة، والمساهمات"
-
-#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
-msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
-msgstr "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول."
 
 #~ msgid "$-0.37$ ppb ($2.4\\sigma$)"
 #~ msgstr "$-0.37$ ppb ($2.4\\sigma$)"
