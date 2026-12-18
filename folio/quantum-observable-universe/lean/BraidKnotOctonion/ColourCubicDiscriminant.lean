@@ -24,12 +24,12 @@ deleted, because the miss is the reusable part.
 `w = t − 1/2`, the scaling `t = (5/4)u` to the trinomial normal form
 `u³ − u + 2/5`, and the composite chain constant. `palindromic_reduction`,
 `colourSextic_eq_cube_mul_reduced` and `normSq_eq_one_of_abs_le_two` below are
-restatements of the existing results over a generic `[Field R] [CharZero R]`
-rather than `ℂ`; they are kept only because the new theorems are stated in that
+restatements of the existing results over a generic commutative ring (with
+`2`, `5` and `z` units) rather than `ℂ`; they are kept only because the new theorems are stated in that
 generality and would otherwise not compose.
 
 Nothing here is numerical: every statement is an identity over a
-characteristic-zero field, or an exact consequence of `|w| ≤ 2` over `ℝ`/`ℂ`.
+commutative ring in which `2` and `5` are units, or an exact consequence of `|w| ≤ 2` over `ℝ`/`ℂ`.
 
 The chain, each step an identity proved below:
 
@@ -65,9 +65,9 @@ noncomputable def colourSextic {R : Type*} [CommRing R] (z : R) : R :=
 noncomputable def reducedCubic {R : Type*} [CommRing R] (w : R) : R :=
   16 * w ^ 3 + 24 * w ^ 2 - 13 * w + 2
 
-/-- The trinomial normal form of the reduction. -/
-noncomputable def saddleTrinomial {R : Type*} [Field R] [CharZero R] (u : R) : R :=
-  u ^ 3 - u + 2 / 5
+/-- The trinomial normal form of the reduction, `u³ − u + 2/5` (with `1/5 = Ring.inverse 5`). -/
+noncomputable def saddleTrinomial {R : Type*} [CommRing R] (u : R) : R :=
+  u ^ 3 - u + 2 * Ring.inverse 5
 
 /-- **Step 1 — the palindromic reduction.** Writing the sextic in terms of the
 symmetric combinations of `z` and `1/z` collapses it to `reducedCubic`. This is
@@ -76,51 +76,90 @@ theorem palindromic_reduction {R : Type*} [CommRing R] (w : R) :
     16 * (w ^ 3 - 3 * w) + 24 * (w ^ 2 - 2) + 35 * w + 50 = reducedCubic w := by
   unfold reducedCubic; ring
 
-/-- **The reduction is exact on the sextic itself.** For `z ≠ 0`, the sextic
+/-- **The reduction is exact on the sextic itself.** For a unit `z`, the sextic
 equals `z³` times the reduced cubic evaluated at `w = z + z⁻¹`. This is the
 statement that the roots of the sextic are exactly the `z` whose `z + 1/z`
 solves the cubic — the content of the palindromic reduction, not merely a
 formal rearrangement. -/
-theorem colourSextic_eq_cube_mul_reduced {R : Type*} [Field R] [CharZero R]
-    (z : R) (hz : z ≠ 0) :
-    colourSextic z = z ^ 3 * reducedCubic (z + z⁻¹) := by
+theorem colourSextic_eq_cube_mul_reduced {R : Type*} [CommRing R]
+    (z : R) (hz : IsUnit z) :
+    colourSextic z = z ^ 3 * reducedCubic (z + Ring.inverse z) := by
+  have e := Ring.mul_inverse_cancel z hz
   unfold colourSextic reducedCubic
-  field_simp
-  ring
+  · linear_combination (-48*z^4 - 48*z^3*Ring.inverse z - 48*z^3 - 16*z^2*Ring.inverse z^2
+      - 24*z^2*Ring.inverse z - 35*z^2 - 16*z*Ring.inverse z - 24*z - 16) * e
 
 /-- **Step 2 — depressing the cubic** by `w = t − 1/2` clears the quadratic term
 and, after scaling by 2, gives integer coefficients `32t³ − 50t + 25`. -/
-theorem depressed_cubic {R : Type*} [Field R] [CharZero R] (t : R) :
-    2 * reducedCubic (t - 1 / 2) = 32 * t ^ 3 - 50 * t + 25 := by
+theorem depressed_cubic {R : Type*} [CommRing R] (h2 : IsUnit (2 : R)) (t : R) :
+    2 * reducedCubic (t - Ring.inverse 2) = 32 * t ^ 3 - 50 * t + 25 := by
+  have e := Ring.mul_inverse_cancel (2 : R) h2
   unfold reducedCubic
-  have h2 : (2 : R) ≠ 0 := two_ne_zero
-  field_simp
-  ring
+  · linear_combination (-48*t^2 + 48*t*Ring.inverse 2 - 24*t - 16*Ring.inverse 2^2
+      + 16*Ring.inverse 2 + 21) * e
 
 /-- **Step 3 — the trinomial normal form.** Scaling `t = (5/4)u` sends the
 depressed cubic to `u³ − u + 2/5`: a trinomial whose linear coefficient is
 exactly `−1`, with `2/5` the only remaining datum. -/
-theorem trinomial_normal_form {R : Type*} [Field R] [CharZero R] (u : R) :
-    (2 / 125) * (32 * ((5 / 4) * u) ^ 3 - 50 * ((5 / 4) * u) + 25) = saddleTrinomial u := by
+theorem trinomial_normal_form {R : Type*} [CommRing R] (h2 : IsUnit (2 : R))
+    (h5 : IsUnit (5 : R)) (u : R) :
+    (2 * Ring.inverse 125) *
+        (32 * ((5 * Ring.inverse 4) * u) ^ 3 - 50 * ((5 * Ring.inverse 4) * u) + 25)
+      = saddleTrinomial u := by
+  have e2 := Ring.mul_inverse_cancel (2 : R) h2
+  have e5 := Ring.mul_inverse_cancel (5 : R) h5
+  have i4 : Ring.inverse (4 : R) = Ring.inverse 2 ^ 2 := by
+    rw [Ring.inverse_pow]; norm_num
+  have i125 : Ring.inverse (125 : R) = Ring.inverse 5 ^ 3 := by
+    rw [Ring.inverse_pow]; norm_num
   unfold saddleTrinomial
-  have h125 : (125 : R) ≠ 0 := by norm_num
-  have h4 : (4 : R) ≠ 0 := by norm_num
-  have h5 : (5 : R) ≠ 0 := by norm_num
-  field_simp
-  ring
+  rw [i4, i125]
+  · linear_combination ((2*Ring.inverse 2 + 1)*(16*u^3*Ring.inverse 2^4 + 4*u^3*Ring.inverse 2^2
+      + u^3 + 2000*u*Ring.inverse 2^4*Ring.inverse 5^3 - 16*u*Ring.inverse 2^4
+      + 500*u*Ring.inverse 2^2*Ring.inverse 5^3 - 4*u*Ring.inverse 2^2 - u
+      - 800*Ring.inverse 2^4*Ring.inverse 5^3
+      + 32*Ring.inverse 2^4*Ring.inverse 5 - 200*Ring.inverse 2^2*Ring.inverse 5^3
+      + 8*Ring.inverse 2^2*Ring.inverse 5 - 50*Ring.inverse 5^3 + 2*Ring.inverse 5)) * e2
+      + (64*Ring.inverse 2^6*(25*u^3*Ring.inverse 5^2 + 5*u^3*Ring.inverse 5
+      + u^3 - 25*u*Ring.inverse 5^2 - 5*u*Ring.inverse 5 - u + 10*Ring.inverse 5^2
+      + 2*Ring.inverse 5)) * e5
 
-/-- **The full chain in one statement.** For `z ≠ 0`, the sextic vanishes iff the
+/-- **The full chain in one statement.** For a unit `z`, the sextic vanishes iff the
 trinomial vanishes at the corresponding `u`. Stated as the identity that carries
 it, so the composite is checked rather than asserted. -/
-theorem colourSextic_eq_trinomial_chain {R : Type*} [Field R] [CharZero R] (z u : R)
-    (hz : z ≠ 0) (hu : z + z⁻¹ = (5 / 4) * u - 1 / 2) :
-    colourSextic z = z ^ 3 * ((125 / 4) * saddleTrinomial u) := by
+theorem colourSextic_eq_trinomial_chain {R : Type*} [CommRing R] (h2 : IsUnit (2 : R))
+    (h5 : IsUnit (5 : R)) (z u : R) (hz : IsUnit z)
+    (hu : z + Ring.inverse z = (5 * Ring.inverse 4) * u - Ring.inverse 2) :
+    colourSextic z = z ^ 3 * ((125 * Ring.inverse 4) * saddleTrinomial u) := by
   rw [colourSextic_eq_cube_mul_reduced z hz, hu]
+  have e2 := Ring.mul_inverse_cancel (2 : R) h2
+  have e5 := Ring.mul_inverse_cancel (5 : R) h5
+  have i4 : Ring.inverse (4 : R) = Ring.inverse 2 ^ 2 := by
+    rw [Ring.inverse_pow]; norm_num
   unfold reducedCubic saddleTrinomial
-  have h125 : (125 : R) ≠ 0 := by norm_num
-  have h4 : (4 : R) ≠ 0 := by norm_num
-  field_simp
-  ring
+  rw [i4]
+  · linear_combination (z^3*(320000*u^3*Ring.inverse 2^11*Ring.inverse 5
+      - 64000*u^3*Ring.inverse 2^11
+      + 160000*u^3*Ring.inverse 2^10*Ring.inverse 5 - 32000*u^3*Ring.inverse 2^10
+      + 80000*u^3*Ring.inverse 2^9*Ring.inverse 5 - 16000*u^3*Ring.inverse 2^9
+      + 40000*u^3*Ring.inverse 2^8*Ring.inverse 5 - 8000*u^3*Ring.inverse 2^8
+      + 1000*u^3*Ring.inverse 2^5 + 500*u^3*Ring.inverse 2^4 + 250*u^3*Ring.inverse 2^3
+      + 125*u^3*Ring.inverse 2^2 - 192000*u^2*Ring.inverse 2^10*Ring.inverse 5
+      + 38400*u^2*Ring.inverse 2^10 - 600*u^2*Ring.inverse 2^4
+      + 38400*u*Ring.inverse 2^9*Ring.inverse 5 - 7680*u*Ring.inverse 2^9
+      - 19200*u*Ring.inverse 2^8*Ring.inverse 5 + 3840*u*Ring.inverse 2^8
+      + 120*u*Ring.inverse 2^3 - 60*u*Ring.inverse 2^2 - 2560*Ring.inverse 2^8*Ring.inverse 5
+      + 512*Ring.inverse 2^8 + 2560*Ring.inverse 2^7*Ring.inverse 5 - 512*Ring.inverse 2^7
+      + 3360*Ring.inverse 2^6*Ring.inverse 5 - 672*Ring.inverse 2^6
+      + 2000*Ring.inverse 2^5*Ring.inverse 5 - 400*Ring.inverse 2^5
+      + 1000*Ring.inverse 2^4*Ring.inverse 5 - 200*Ring.inverse 2^4
+      + 500*Ring.inverse 2^3*Ring.inverse 5 - 100*Ring.inverse 2^3
+      + 250*Ring.inverse 2^2*Ring.inverse 5 - 58*Ring.inverse 2^2 - 17*Ring.inverse 2 - 2)) * e2
+      + (-64*z^3*Ring.inverse 2^6*(2000*u^3*Ring.inverse 2^6 - 125*u^3*Ring.inverse 2^2
+      - 1200*u^2*Ring.inverse 2^5 + 600*u^2*Ring.inverse 2^4
+      + 240*u*Ring.inverse 2^4 - 240*u*Ring.inverse 2^3
+      + 60*u*Ring.inverse 2^2 - 16*Ring.inverse 2^3 + 24*Ring.inverse 2^2 + 13*Ring.inverse 2
+      + 2)) * e5
 
 /-- **Why a conjugate pair sits exactly on the unit circle.**
 

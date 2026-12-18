@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pre-archimedean-five-two-bloch-class",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pre-archimedean-five-two-bloch-class",
+  "kind": "proposition",
+  "title": "The $5_2$ shape gives a class in the Bloch group, and its gluing rows put it there",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bloch-group-quotient-construction",
+    "papers/quantum-observable-universe/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "cites": [
+    "references/suslin1991",
+    "references/neumann-zagier1985",
+    "references/zagier-dilogarithm",
+    "references/thurston1978"
+  ],
+  "tags": [
+    "bloch-group",
+    "five-two-knot",
+    "pre-archimedean",
+    "dilogarithm",
+    "gluing-equations"
+  ],
+  "leanRef": "qou:QOU.Archimedean.FiveTwoShapeBloch.five_two_bloch_class_statement",
+  "text": "pre-archimedean-five-two-bloch-class.md",
+  "provenance": "authored"
+}

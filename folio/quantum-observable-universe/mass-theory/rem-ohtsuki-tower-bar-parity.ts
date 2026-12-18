@@ -1,11 +1,11 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:im-q-physical-role",
+  interprets: "rem:im-q-physical-role",
   label: "rem:ohtsuki-tower-bar-parity",
   title:
     "Bar-parity of the Ohtsuki tower at the imaginary aether: even rungs are $\\mathrm{Re}\\,\\mathfrak{V}$ (mass), odd rungs are $\\mathrm{Im}\\,\\mathfrak{V}$ (the bar-odd $S$)",
-  uses: ["conj:im-q-physical-role", "rem:c3-s-imq-decay-projection"],
+  uses: ["rem:im-q-physical-role", "rem:c3-s-imq-decay-projection"],
   cites: ["andersen-mistegard2020"],
   tags: [
     "im-q",

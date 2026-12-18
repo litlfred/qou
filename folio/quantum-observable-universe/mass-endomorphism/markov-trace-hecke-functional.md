@@ -12,7 +12,7 @@
 
 *Let $q, s \in R$ with $s^2 = q$ and $s h = q - 1$. Then $\sigma_i \mapsto s\,\sigma_i$ is an algebra map from $H_n(q)$, presented with $\sigma_i^2 = (q-1)\sigma_i + q$, into $H_\infty$. Composing gives a linear trace on $H_n(q)$ with $\mathrm{tr}_M(\sigma_i) = s z$. When $R$ is a field and $q \neq 0$, for every splitting of $H_n(q)$ into matrix blocks this trace equals $x \mapsto \tau(x\,\kappa)$ for a central element $\kappa$, where $\tau$ is the canonical symmetrizing trace.*
 
-## Remark on scope
+**Remark on scope**
 
 Rule (5) shows that a bond made of one crossing contributes the same factor $a + b z$ whichever two clusters it joins. On the finite algebras, the inclusion $H_m(q) \to H_n(q)$ ($\sigma_i \mapsto \sigma_i$) and the shift $H_p(q) \to H_n(q)$ ($\sigma_i \mapsto \sigma_{i+k}$) commute with the rescaling into the tower. So the trace on $H_n(q)$ restricts to the trace on $H_m(q)$, and for $m + 1 + p \leq n$,
 $$
@@ -20,11 +20,11 @@ $$
 $$
 The factor $s$ comes from the rescaling $\sigma_m \mapsto s\,\sigma_m$.
 
-## Remark on normalisation
+**Remark on normalisation**
 
 The parameter $q$ of $H_n(q)$ here is the one of the relation $\sigma_i^2 = (q-1)\sigma_i + q$, with eigenvalues $q$ and $-1$. The generator $\sigma_i$ of $H_n(q)$ maps to $s$ times the tower generator $\sigma_i$, and the tower generators satisfy $(\sigma_i - Q)(\sigma_i + Q^{-1}) = 0$ with $Q = s$, since $h = s - s^{-1}$ when $s$ is a unit. So the tower is the Hecke algebra in the normalisation with eigenvalues $Q$ and $-Q^{-1}$, $h = Q - Q^{-1}$ and $Q^2 = q$.
 
-## Remark on bond words
+**Remark on bond words**
 
 The same argument covers any bond word placed on its own block of generators. If $x \in H_m$, $B \in H_k$ and $y$ is arbitrary, then $B^{\uparrow m}$ uses $\sigma_m, \ldots, \sigma_{m+k-1}$ and shares one strand with each cluster, and
 $$
@@ -40,7 +40,7 @@ $$
 
 and the same holds with the bond placed after $y^{\uparrow (m+1)}$. The bond ratio $\mathrm{tr}_M\bigl(x\,B^{\uparrow m}\,y^{\uparrow (m+1)}\bigr) / \mathrm{tr}_M\bigl(x\,y^{\uparrow (m+1)}\bigr) = \mathrm{tr}_M\bigl(B\,y^{\uparrow 1}\bigr)/\mathrm{tr}_M(y)$, where defined, is therefore a function of the second cluster alone.
 
-## Remark on bonds that enter both clusters
+**Remark on bonds that enter both clusters**
 
 Let $x, A \in H_m$ and let $Y, C$ be arbitrary. A bond $A\,C^{\uparrow (m+1)}$ that uses generators of both clusters but not $\sigma_m$ gives
 $$
@@ -48,7 +48,7 @@ $$
 $$
 With one interface letter $a + b\,\sigma_m$ between two such pieces, the factor $a + bz$ appears in front. In both cases the bond ratio of a pair $(x, y)$ is a product $f(x)\,g(y)$, so the four ratios satisfy $\mu_{pp}\,\mu_{nn} = \mu_{pn}\,\mu_{np}$. When all four are positive, $\mu_{pn} < 1$ and $\mu_{np} < 1$ together with $\mu_{pp} > 1$ and $\mu_{nn} > 1$ is impossible.
 
-## Remark on the bond chain
+**Remark on the bond chain**
 
 For a chain of clusters $N_0, N_1, \ldots, N_k$ in which a bond $V^3$ is placed after each cluster and overlaps the next one,
 $$
@@ -56,18 +56,18 @@ $$
 $$
 The difference between the trace of the chain without bonds and the trace with bonds is therefore a polynomial in the single-cluster quantities $\mathrm{tr}_M(N_j)$ and $\mathrm{tr}_M(V^3 N_j^{\uparrow 1})$.
 
-## Remark on the knot factor and trace differences
+**Remark on the knot factor and trace differences**
 
 For any trace $t(x) = \tau(x\kappa)$ and any two elements $a, c$, linearity gives $t(a) - t(c) = \tau\bigl((a - c)\,\kappa\bigr)$, so a difference of traces is the pairing of a difference of elements with one knot factor. On a split element $x \cdot y^{\uparrow m}$ the pairing with the knot factor of $H_n$ equals the product of the pairings with the knot factors of the two smaller algebras. The functional $x \mapsto t(x\,b)$ is paired by $b\kappa$, and it is a trace exactly when $b\kappa$ is central.
 
-## Remark on two interface letters
+**Remark on two interface letters**
 
 With two interface letters $u = \alpha + \beta\sigma_m$ and $v = \gamma + \delta\sigma_m$, the trace of a bond between two clusters is a sum of products of single-cluster traces plus $\beta\delta$ times one term in which two $2$-cables cross, $\mathrm{tr}_M\bigl(P\,Q^{\uparrow}\,\sigma_{n+1}\sigma_n\sigma_{n+2}\sigma_{n+1}\bigr)$. That cable term does not split into a product. When one side of the bond carries no inner interface letter, the cable term is absent and the cross-ratio identity holds again.
 
-## Remark on two bonds into one cluster
+**Remark on two bonds into one cluster**
 
 Let $a$ be any bond and $N$ any cluster. The trace of $a^{\uparrow 1}\,(\sigma_0\,a^{\uparrow 1}\,\sigma_0^{-1})\,N^{\uparrow 2}$ is unchanged when $\sigma_0$ is replaced by $\sigma_0^{-1}$ in the transport, and when the two bonds are exchanged.
 
-## Remark on strand reflection
+**Remark on strand reflection**
 
 Let $w$ be a positive word in $\sigma_0, \ldots, \sigma_{n-1}$, and let $w^{P}$ be the word obtained by replacing each $\sigma_a$ with $\sigma_{n-1-a}$. Then $\mathrm{tr}_M(w^{P}) = \mathrm{tr}_M(w)$. The half-twist $\Delta_n$ satisfies $\Delta_n \sigma_a = \sigma_{n-1-a} \Delta_n$ for $a < n$ by the braid and far-commutation relations, and it is invertible, so $w^{P} = \Delta_n w \Delta_n^{-1}$, and cyclicity gives the equality. The Markov property is stated only at the top generator, but the trace still does not distinguish the two ends of the strand line.

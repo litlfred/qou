@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T08:31:38.610238+00:00",
-  "commitSha": "2fad630739c6882ba174a44e1027ac1825aa1d91",
+  "computedAt": "2026-12-15T23:58:35.872070+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [
     {
       "name": "sl6_demazure_reaches_near_1pct",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "qbeta-residue-followup-sl6-demazure",
   "scriptFile": "qbeta_residue_followup_sl6_demazure.py",
-  "scriptHash": "ce7fd9a98cea",
-  "scriptCommitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "scriptHash": "2db96e5f1648",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -44,10 +45,10 @@
   "description": "Direction 1 (sl_6 control) of the residue-A follow-up. Extends the PR #1787 real-D_i Demazure probe to sl_6: 720 permutations × 5 fundamental weights ω_1..ω_5 = 3600 candidates, Kashiwara-crystal subset model, principal q-specialisation at proton q_0. Target A/ℏ_q^15 ≈ 2.07173. Best: D_s1(ω_1)_sl6 → NEAR-FUZZY (ratio 1.01846). Expected low yield (control). TIERED; cross-anchor; ℏ_q=(q-1)/q; diagnostic-only.",
   "data": {
     "residue_target_A": "0.000000000000001804",
-    "prefactor_target_proton": "2.071732777361373830252735915478817822594805357138621776464328795917553",
+    "prefactor_target_proton": "2.071732777361373830252735915283086301256415228663655030861543960165563",
     "prefactor_target_muon": "2.071729495648478303329109973875040848087836497510453632917939608426456",
-    "h_q_proton": "0.09908171604425850783917711751828199974846488824121838490576573249117677",
-    "q_proton": "1.10997858275138080759166909561",
+    "h_q_proton": "0.09908171604425850783917711751890606398525837338944581930888181427717694",
+    "q_proton": "1.109978582751380807591669095610768879874499121873578736072814240181799",
     "q_muon": "1.109978595642739046681795129380001752700065561029011556974045769999095",
     "rank": "6",
     "permutation_count": "720",
@@ -117,5 +118,5 @@
     "near_1pct_count": "0"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181799"
 }

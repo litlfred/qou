@@ -17,5 +17,6 @@ export default remark({
       date: "2026-11-20",
       body: "Item 4 previously recorded a mismatch: (G-4) assigned the trace $[2]_q$ to $e_H$. Resolved by owner ruling 2026-11-20, which corrected (G-4) to $\\mathrm{tr}_F(e_H) = 1$ (Lean `VacuumPairing.tr_proj_eq_one`). See the matching note on `conj:g-action-on-aether`.",
     },
+    { kind: "note", date: "2026-12-14", body: "A text search of the corpus finds no custodial group; none is formalised (moved from prose)." },
   ],
 });

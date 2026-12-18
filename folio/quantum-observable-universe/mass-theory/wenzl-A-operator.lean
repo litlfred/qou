@@ -13,7 +13,7 @@ interface generator `I = σ_{n₁} ∈ H_n(q)`, its `(μ, ν)`-block is
 where `c^λ_{μν}` is the Littlewood–Richardson coefficient
 (`prop:lr-coefficient-hecke`).  The operator-valued Sub-lemma 2.1
 (`prop:crystal-r-matrix-sub-lemma`) reads its `q → 0` pole order, and
-the combiner convergence (`prop:operator-valued-combiner-convergence`)
+the combiner convergence (`conj:operator-valued-combiner-convergence`)
 accumulates its per-peel contributions.
 
 The canonical numerical realisation is the bilinear-system extract

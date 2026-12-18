@@ -7,7 +7,7 @@ seminormal forms at $k = 3, \dots, 10$, blocked at $k \geq 12$ by
 combinatorial growth) with a homological / algebraic-geometry
 statement about a global section.
 
-## Notation
+**Notation**
 
 Let $\mathbf{C}$ be the rigid :refterm[braided monoidal category]{#braided-monoidal-category} of the QOU
 aether (Frobenius–Hopf object $A$, fibre functor $\tau$). For

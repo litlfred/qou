@@ -57,7 +57,10 @@ import mpmath as mp  # noqa: E402
 
 # Canonical registries (NOT hard-coded literals; per Copilot review on
 # PR #1726).
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from experimental_constants import M_E_MEV as M_E_MEV_F  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -69,15 +72,14 @@ from codata_constants import (  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from substrate.knot_volumes import VOL_BORROMEAN_MPF, VOL_8_11_MPF  # noqa: E402
 
-set_compute_dps()
-
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 B_AME = {
-    "D":   AME_B_DEUTERON_MEV_VALIDATION,
-    "T":   AME_B_TRITIUM_MEV_VALIDATION,
-    "3He": AME_B_HE3_MEV_VALIDATION,
-    "4He": AME_B_HE4_MEV_VALIDATION,
+    "D":   mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)),
+    "T":   mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+    "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+    "4He": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
 }
-M_E_MEV = mp.mpf(str(M_E_MEV_F))
+M_E_MEV = mp.mpf(fmt_datum(M_E_MEV_F, 11))
 Q_0 = mp.mpf(Q_50_DIGIT_STR)
 HBAR_Q = 1 - 1 / Q_0
 MU_0 = M_E_MEV / (3 * (Q_0 - 1 / Q_0) / 2)
@@ -168,8 +170,8 @@ def channel_sum(by_partition: list, y_map: dict, combine_fn,
             )
         y = y_map[key]
         dim = row["dim"]
-        r_free = mp.mpf(repr(row.get("r_free", 0)))
-        r_atom = mp.mpf(repr(row.get("r_atom", 0)))
+        r_free = mp.mpf(str(row.get("r_free", 0)))
+        r_atom = mp.mpf(str(row.get("r_atom", 0)))
         d_rot = abs(theta_rotation(r_atom) - theta_rotation(r_free))
         d_growth = abs(theta_growth(r_atom) - theta_growth(r_free))
         s += y * dim * combine_fn(d_rot, d_growth)
@@ -210,11 +212,11 @@ for combo_name, combo_fn in combos.items():
         B_exp = B_AME.get(atom_key, mp.mpf(0))
         rel_err = abs(B_pred - B_exp) / abs(B_exp) if B_exp != 0 else mp.mpf("inf")
         atom_results[atom_key] = {
-            "sigma": str(sigma),
-            "Vol_K_bind": str(Vol),
-            "B_pred_MeV": str(B_pred),
-            "B_AME_MeV": str(B_exp),
-            "rel_err": str(rel_err),
+            "sigma": fmt(sigma),
+            "Vol_K_bind": fmt(Vol),
+            "B_pred_MeV": fmt(B_pred),
+            "B_AME_MeV": fmt_datum(B_exp, AME_SIG[atom_key]),
+            "rel_err": fmt(rel_err),
             "closes_within_10pct": bool(rel_err < mp.mpf("0.10")),
         }
     results[combo_name] = atom_results
@@ -227,10 +229,10 @@ wb = (WitnessBuilder("binding-a3plus-arccosh-growth-split", engine="mpmath")
           "y_λ from chi-*-at-q0-50dps witnesses, θ from arccos/arccosh of r."
       ))
 wb.add_data("substrate_constants", {
-    "q_0": str(Q_0), "hbar_q": str(HBAR_Q),
-    "m_e_MeV": str(M_E_MEV), "mu_0_MeV": str(MU_0),
+    "q_0": Q_50_DIGIT_STR, "hbar_q": fmt(HBAR_Q),
+    "m_e_MeV": fmt_datum(M_E_MEV, 11), "mu_0_MeV": fmt(MU_0),
 })
-wb.add_data("Vol_per_atom", {k: str(v) for k, v in VOL_K.items()})
+wb.add_data("Vol_per_atom", {k: fmt(v) for k, v in VOL_K.items()})
 wb.add_data("combination_variants", results)
 # Headline assertion: cosh-growth assembly does NOT close T or ³He at
 # A=3 — the earlier ⁴He +2.7 % claim was INVALIDATED by Copilot review
@@ -243,9 +245,9 @@ if "3He" in results["V1_rot_plus_growth"]:
     he3_v1_rel_err = mp.mpf(results["V1_rot_plus_growth"]["3He"]["rel_err"])
     wb.add_assertion(
         "he3_v1_rotation_plus_growth_does_not_close",
-        computed=he3_v1_rel_err * 100,
-        expected=120.6,
-        tolerance=10.0,
+        computed=fmt(he3_v1_rel_err * 100),
+        expected=fmt_datum("120.6", 4),
+        tolerance=fmt_datum("10.0", 3),
         source=(
             "³He sum-of-rotation-plus-growth under μ₀·Vol(Borromean)·"
             "Σ y·dim·(|Δθ_rot|+|Δθ_growth|) lands at +121 % "

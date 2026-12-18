@@ -210,7 +210,15 @@ def solve_theta_from_mu_ratio(r_mu_e: mp.mpf) -> mp.mpf:
         lmu = 1 + rt2 * mp.cos(th + four_pi_3)
         return lmu - target * le
 
-    return mp.findroot(f, mp.mpf("2") / mp.mpf("9"))
+    # Exact harmonic-addition closed form: A cos(th) + B sin(th) = C on th in (0, pi/12),
+    # with A = (target - 1)/sqrt(2), B = (target + 1)*sqrt(3/2), C = target - 1.
+    a_coef = (target - 1) / rt2
+    b_coef = (target + 1) * mp.sqrt(mp.mpf(3) / 2)
+    c_rhs = target - 1
+    r_amp = mp.sqrt(a_coef ** 2 + b_coef ** 2)
+    th_exact = mp.asin(c_rhs / r_amp) - mp.atan2(a_coef, b_coef)
+    assert abs(f(th_exact)) < mp.mpf("1e-70")
+    return th_exact
 
 
 def cubic_sym_eigenvalues_3x3(m: list[list[mp.mpf]]) -> list[mp.mpf]:

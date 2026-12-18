@@ -65,6 +65,13 @@ raw χ dump from a prior run) instead of the ~14-min recompute.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -131,9 +138,7 @@ def _he4_chi(q_str):
     chi, _ = bd.chi_by_branch(2, 2, q_str, dps=50, verbose=True)
     elapsed = time.time() - t0
     print(f"computed {len(chi)} partitions in {elapsed:.1f}s", flush=True)
-    RAW_DUMP.write_text(json.dumps(
-        {",".join(map(str, k)): mp.nstr(v, 50) for k, v in chi.items()},
-        indent=0))
+    atomic_write_json(RAW_DUMP, {",".join(map(str, k)): mp.nstr(v, 50) for k, v in chi.items()}, indent=0, ensure_ascii=True)
     return chi, elapsed
 
 
@@ -262,7 +267,7 @@ def main() -> int:
     payload.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         payload, script_path=__file__, engine=None, q0_anchor=None)
-    WITNESS.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    atomic_write_json(WITNESS, payload, indent=2, ensure_ascii=False)
     print(f"WROTE {WITNESS.name} — 77/77, partial=False", flush=True)
     return 0
 

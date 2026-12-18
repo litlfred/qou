@@ -30,7 +30,7 @@
   Ref: [pr1786] https://github.com/litlfred/qou/pull/1786
        [pr1875] https://github.com/litlfred/qou/pull/1875
        [pr1889] https://github.com/litlfred/qou/pull/1889
-       [jones1985] https://doi.org/10.2307/1971403  (Hopf Jones)
+       [jones1985] https://doi.org/10.1090/S0273-0979-1985-15304-2  (Hopf Jones)
        [habiro2004] https://doi.org/10.4310/MRL.2004.v11.n4.a4
        docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md
        docs/audits/2026-06-05-qbeta-formalize-first-gates-consolidation.md
@@ -48,12 +48,12 @@ universe u
 
 /-- **Jones polynomial of the (positive) Hopf link**, in the variable
     `s = t^{1/2}`: `V_Hopf(t) = −t^{1/2} − t^{5/2}`. -/
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 def hopfJones (s : ℝ) : ℝ := -s - s ^ 5
 
 /-- **The Hopf-Jones classical value** `J_Hopf(1)`, i.e. `V_Hopf` at
     `t = 1` (`s = 1`). -/
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 def hopfJonesAtQOne : ℝ := hopfJones 1
 
 /-- **q = 1 classical-limit shadow gate class (§3b-cond, PARAMETRIC).**

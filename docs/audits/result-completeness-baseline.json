@@ -1,26 +1,15 @@
 {
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
-  "structural": 10,
-  "agreement": 7
+  "structural": 3,
+  "agreement": 3
  },
  "baseline": {
-  "agreement|leitner2005-formal-groups|prop:integration": "unreviewed",
   "agreement|quantum-observable-universe|prop:frobenius-pairing-exists": "disagree",
   "agreement|quantum-observable-universe|prop:frobenius-relation": "disagree",
-  "agreement|quantum-observable-universe|prop:q-casimir-exists": "disagree",
-  "agreement|quantum-observable-universe|prop:quantum-weyl-colour-swap": "unreviewed",
-  "agreement|quantum-observable-universe|thm:pontryagin-dual-coxeter-character": "stale",
   "agreement|unital-groebner-bases|thm:buchberger": "unreviewed",
-  "structural|leitner2005-formal-groups|prop:change-of-basis": "no-narrative-proof,no-lean,cites-but-no-provedIn",
-  "structural|leitner2005-formal-groups|prop:change-of-coordinates": "no-lean,cites-but-no-provedIn",
-  "structural|leitner2005-formal-groups|prop:morphism-to-skew-poisson": "no-lean,cites-but-no-provedIn",
-  "structural|leitner2005-formal-groups|prop:skew-poisson-from-group": "no-lean,cites-but-no-provedIn",
-  "structural|leitner2005-formal-groups|prop:spl1-to-fg1": "no-lean,cites-but-no-provedIn",
-  "structural|leitner2005-formal-groups|prop:weak-deformation-family": "no-lean,cites-but-no-provedIn",
   "structural|leitner2005-formal-groups|thm:main-equivalence": "no-narrative-proof,no-lean,cites-but-no-provedIn",
   "structural|speculative-open-problems|cor:spectral-half-line": "no-narrative-proof",
-  "structural|speculative-open-problems|prop:cyclotomic-l-value-decomposition": "no-narrative-proof,cites-but-no-provedIn",
-  "structural|unital-groebner-bases|prop:s-polynomial-decomposition": "no-lean"
+  "structural|speculative-open-problems|prop:cyclotomic-l-value-decomposition": "no-narrative-proof,cites-but-no-provedIn"
  }
 }

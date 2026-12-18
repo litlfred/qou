@@ -312,7 +312,7 @@ def main() -> int:
     rows = []
     for name, Z, N, B_ame in ATOMS:
         A = Z + N
-        tr_a_tr, tr_f_tr, _chi, wall = tr_m_atom_zn(Z, N, dps=50)
+        tr_a_tr, tr_f_tr, _chi, wall = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         kinds = canonical_interface_kinds(Z, N)
         prod_f0 = mp.mpf(1)
         for k in kinds:

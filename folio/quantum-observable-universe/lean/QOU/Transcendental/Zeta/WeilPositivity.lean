@@ -1,9 +1,4 @@
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
-import QOU.Core.RiemannXiAlgebra
+import QOU.Transcendental.Zeta.WeilPositivity.ZeroMultEqZero
 
 /-!
 # Weil positivity and the Riemann hypothesis
@@ -44,30 +39,20 @@ decays faster than any power on vertical lines and the sum converges absolutely 
 unique); that is not used.
 
 This sits beside `QOU.Transcendental.Zeta.MertensForm.LittlewoodMertens`: both are cited
-equivalences turning RH into a positivity or growth statement. Archimedean step: T2 (the
+equivalences turning RH into a positivity or growth statement. 
 Mellin transform and the zeros of `ξ` live at the real place).
 
-Archimedean step: T1 differentiable_riemannXi
-
 The other archimedean statements of this file are one per module in the `WeilPositivity/` chain; import `QOU.Transcendental.Zeta.WeilPositivity.RhIffWeilPositivity` for all of them.
+
+The earlier steps of this file are a chain of modules under `WeilPositivity/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 riemannZeta_nat_ne_zero
 -/
 
 namespace QOU.Transcendental.Zeta.Weil
 open Complex ComplexConjugate
 open scoped ComplexOrder
-
-theorem differentiable_riemannXi : Differentiable ℂ riemannXi := by
-  unfold riemannXi
-  exact (((differentiable_id.mul (differentiable_id.sub_const 1)).mul
-    differentiable_completedZeta₀).add_const 1).div_const 2
-
-/-- The multiplicity of `ρ` as a zero of `ξ` (`0` when `ξ(ρ) ≠ 0`). -/
-noncomputable def zeroMult (ρ : ℂ) : ℕ := analyticOrderNatAt riemannXi ρ
-
-theorem zeroMult_eq_zero {ρ : ℂ} (h : riemannXi ρ ≠ 0) : zeroMult ρ = 0 := by
-  have ha : AnalyticAt ℂ riemannXi ρ := differentiable_riemannXi.analyticAt ρ
-  rw [zeroMult, analyticOrderNatAt, (ha.analyticOrderAt_eq_zero).mpr h]
-  rfl
 
 /-- The term of Weil's functional at the zero `ρ`: `mult(ρ) ĝ(ρ) conj(ĝ(1 - conj ρ))`. -/
 noncomputable def weilTerm (g : ℝ → ℂ) (ρ : ℂ) : ℂ :=
@@ -98,28 +83,8 @@ theorem riemannZeta_nat_ne_zero {k : ℕ} (hk : 1 < k) : riemannZeta k ≠ 0 := 
     simpa using this
   linarith
 
-/-- **Zeros of `ξ` are nontrivial zeros of `ζ`; under RH they lie on `Re s = 1/2`.** -/
-theorem re_half_of_xi_eq_zero (hRH : RiemannHypothesis) {ρ : ℂ} (h : riemannXi ρ = 0) :
-    ρ.re = 1 / 2 := by
-  have h0 : ρ ≠ 0 := by rintro rfl; rw [riemannXi_zero] at h; norm_num at h
-  have h1 : ρ ≠ 1 := by rintro rfl; rw [riemannXi_one] at h; norm_num at h
-  have hΛ : completedRiemannZeta ρ = 0 := by
-    rw [riemannXi_eq h0 h1] at h
-    have h2 : ρ - 1 ≠ 0 := sub_ne_zero.mpr h1
-    simpa [h0, h2] using h
-  apply hRH ρ
-  · rw [riemannZeta_def_of_ne_zero h0, hΛ, zero_div]
-  · rintro ⟨n, rfl⟩
-    -- `Λ(-2(n+1)) = Λ(2n+3) = Γℝ(2n+3) ζ(2n+3) ≠ 0`
-    have hk : (1 - (-2 * ((n : ℂ) + 1))) = ((2 * n + 3 : ℕ) : ℂ) := by push_cast; ring
-    have hζ := riemannZeta_nat_ne_zero (k := 2 * n + 3) (by omega)
-    have hne : ((2 * n + 3 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast (show 2 * n + 3 ≠ 0 by omega)
-    have hΓ : Gammaℝ ((2 * n + 3 : ℕ) : ℂ) ≠ 0 :=
-      Gammaℝ_ne_zero_of_re_pos (by simp; positivity)
-    rw [← completedRiemannZeta_one_sub, hk] at hΛ
-    rw [riemannZeta_def_of_ne_zero hne, hΛ, zero_div] at hζ
-    exact hζ rfl
-  · exact h1
+/- `re_half_of_xi_eq_zero` lives in `QOU.Core.RiemannXiAlgebra` (same namespace,
+re-exported via `ZeroMultEqZero` -> `DifferentiableRiemannXi`). -/
 
 /-- **Weil's criterion, converse half (cited, not formalised).** Positivity of Weil's
 functional implies the Riemann hypothesis.

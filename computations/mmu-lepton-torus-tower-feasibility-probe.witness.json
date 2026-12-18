@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-21T14:56:43.156389+00:00",
-  "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T01:00:08.844187+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "q0_does_not_cancel_in_lepton_ratio",
@@ -14,24 +14,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 15,
   "computation": "mmu-lepton-torus-tower-feasibility-probe",
   "scriptFile": "mmu_lepton_torus_tower_feasibility_probe.py",
-  "scriptHash": "c0b53dcdc894",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "d7a511d85a00",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/mmu_lepton_torus_tower_feasibility_probe.py"
+    ],
+    "reproduce": "python3 -u computations/mmu_lepton_torus_tower_feasibility_probe.py"
   },
   "description": "EXPLORATORY feasibility probe (PR #1753): bare-categorical m_μ residual, q_0 non-cancellation in m_μ/m_e, sensitivity lever, and one torus-tower candidate level. NO CODATA fit; audit-only.",
   "parameters": {
@@ -39,7 +48,7 @@
     "m_e_CODATA_MeV": "0.51099895069",
     "m_mu_CODATA_MeV": "105.6583755",
     "m_mu_over_m_e_CODATA": "206.7682830",
-    "dps": 60,
+    "dps": 85,
     "label": "EXPLORATORY (audit-only; no production wiring)"
   },
   "data": {

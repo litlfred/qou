@@ -1,0 +1,37 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:jet-tower",
+ "need": {
+  "audience": "a reader of graded-observational-completeness",
+  "purpose": "see a projective tower R_{N+1} → R_N as nested approximations",
+  "point": "Each level of the jet tower keeps one more Taylor coefficient, and the truncation map π_N drops it; the levels agree below their top order.",
+  "placement": "information-theory/graded-observational-completeness",
+  "medium": [
+   "web",
+   "print"
+  ],
+  "kind": "math"
+ },
+ "spec": {
+  "parameters": {
+   "ring": "R_N = ℚ[t]/(t^{N+1})",
+   "example": "exp_q(t) = Σ tⁿ/[n]_q!, [n]_q = 1 + q + ⋯ + q^{n−1} (prop:q-exponential-taylor), q = 3/2, N = 0..4"
+  },
+  "mustShow": [
+   "M1 Stacked levels N = 0..4, each the graph of the N-jet.",
+   "M2 Vertical truncation arrows π_N.",
+   "M3 Exact rational coefficients printed per level."
+  ],
+  "invariants": [
+   "I1 coefficients 1, 1, 2/5, 8/95, 64/6175",
+   "I2 π_N(j^{N+1}) = j^N",
+   "I3 D_q j^N = j^{N−1}"
+  ],
+  "sources": [
+   "prop:q-exponential-taylor",
+   "thm:graded-observational-completeness-and-inner-outer-ca"
+  ]
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt rationals in the page, sympy/mpmath mirror).",
+ "decision": "Owner card 2026-12-15: 'q-exponential e_q, q = 3/2'."
+}

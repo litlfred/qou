@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:15:31.234334+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T07:30:48.074686+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "durationMs": 0,
   "computation": "meson-gen3-eta-phi",
   "scriptFile": "meson_gen3_eta_phi.py",
-  "scriptHash": "a2810aaf3e6f",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "968d283b2f4d",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -41,16 +40,16 @@
     "n_q": 2
   },
   "constants": {
-    "q_0": "1.109978582751380807591669095610768879874499121873577636056718792510176",
+    "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
     "m_pi_MeV": "139.57039",
     "seifert_ratio_T27_T23": "15/7"
   },
   "kaon_crosscheck": {
-    "pred": "3.536093921682372283258628487134157209679021436127227903463169950512101",
+    "pred": "3.536093921682372283258628487134157209679021436127264482328042775377698",
     "pdg": "3.537118438946828191853587283090632619139346103424945649288505964624732",
     "ppm": 289.6474297199268
   },
-  "gen3_prediction_ratio": "7.320105388937152642051127985218955092671811067098010819486784346261721",
+  "gen3_prediction_ratio": "7.320105388937152642051127985218955092671811067098092290307224723009864",
   "comparisons": {
     "K±": {
       "pdg_ratio": 3.537118438946828,
@@ -85,7 +84,7 @@
     "meson": "φ",
     "residual": 0.0021667959589038517
   },
-  "timestamp": "2026-08-23T09:15:31+00:00",
+  "timestamp": "2026-12-16T07:30:48+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

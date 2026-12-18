@@ -1,4 +1,4 @@
-**Conjecture.** *The categorical mass decomposes over discrete GB-filtration depths $k$:*
+*The categorical mass decomposes over discrete GB-filtration depths $k$:*
 
 $$
   \mathfrak{m}_{q,\mathcal{K}}(\mathcal{T})

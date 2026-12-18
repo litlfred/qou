@@ -63,12 +63,12 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 from hecke_characters import standard_young_tableaux  # noqa: E402
 from hoefsmit_symbolic import chi_lambda_symbolic, Q as Q_SYM  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
-
-set_compute_dps()
 
 
 # ── Numeric Hoefsmit builder (mirrors _hoefsmit_build but at concrete q) ──
@@ -354,6 +354,7 @@ def evaluate_at_q0(expr) -> mp.mpf:
 
 
 def main() -> int:
+    set_compute_dps(85)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--symbolic", action="store_true",
@@ -552,39 +553,39 @@ def main() -> int:
             "n_crossings": len(crossings),
             "n_partitions": len(parts),
             "compute_status": "deuteron",
-            "M_codata_MeV": str(M_D_MEV),
-            "m_e_MeV": str(M_E_MEV),
-            "m_p_MeV": str(M_P_MEV),
-            "m_n_MeV": str(m_n_derived_3input),
+            "M_codata_MeV": fmt_datum(M_D_MEV, 10),
+            "m_e_MeV": fmt_datum(M_E_MEV, 11),
+            "m_p_MeV": fmt_datum(M_P_MEV, 11),
+            "m_n_MeV": fmt_datum(m_n_derived_3input, 11),
         },
         "data": {
-            "abs_tr_M_at_q0_50dps": str(abs_tr_M),
-            "rho_K_LO": str(rho_K_LO),
-            "rho_K_codata": str(rho_K_codata),
-            "delta_rho_residual": str(delta_rho),
-            "M_LO_pred_MeV": str(M_pred_LO),
-            "M_LO_err_pct": str(err_pct_LO),
-            "binding_gap_MeV": str(M_pred_LO - M_D_MEV),
+            "abs_tr_M_at_q0_50dps": fmt(abs_tr_M),
+            "rho_K_LO": fmt(rho_K_LO),
+            "rho_K_codata": fmt(rho_K_codata),
+            "delta_rho_residual": fmt(delta_rho),
+            "M_LO_pred_MeV": fmt(M_pred_LO),
+            "M_LO_err_pct": fmt(err_pct_LO),
+            "binding_gap_MeV": fmt(M_pred_LO - M_D_MEV),
             "schur_weyl_check": {
-                "sum_y_chi": str(sw_sum),
-                "tr_M": str(tr_M),
-                "abs_residual": str(sw_err),
+                "sum_y_chi": fmt(sw_sum),
+                "tr_M": fmt(tr_M),
+                "abs_residual": fmt(sw_err),
                 "match_at_1e_40": bool(sw_match),
             },
             "per_lambda": rows,
             "occam_pick": {
                 "partition": list(occam_lam),
-                "Delta_lambda": str(occam_delta),
-                "abs_Delta": str(abs(occam_delta)),
-                "y_chi": str(occam_y_chi),
-                "M_pred_MeV": str(M_pred),
-                "closure_err_MeV": str(closure_err_MeV),
-                "closure_err_ppm": str(closure_err_ppm),
+                "Delta_lambda": fmt(occam_delta),
+                "abs_Delta": fmt(abs(occam_delta)),
+                "y_chi": fmt(occam_y_chi),
+                "M_pred_MeV": fmt(M_pred),
+                "closure_err_MeV": fmt(closure_err_MeV),
+                "closure_err_ppm": fmt(closure_err_ppm),
             },
             "balanced_321_heuristic": {
                 "partition": [3, 2, 1],
-                "Delta_lambda": (str(dom_row[2]) if dom_row is not None else None),
-                "abs_Delta": (str(abs(dom_row[2])) if dom_row is not None else None),
+                "Delta_lambda": (fmt(dom_row[2]) if dom_row is not None else None),
+                "abs_Delta": (fmt(abs(dom_row[2])) if dom_row is not None else None),
             },
         },
         "audit_reference": "AUDIT-DEEP-2026-05.md §7 P3 / P3'",
@@ -622,7 +623,8 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    from qou_substrate.witness import atomic_write_json  # noqa: E402
+    atomic_write_json(out, witness, indent=2)
     print(f"\n  Wrote {out.name} ({out.stat().st_size} bytes).")
     print("=" * 96)
     return 0 if sw_match else 2

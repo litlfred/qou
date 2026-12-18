@@ -3,11 +3,11 @@
   "description": "Independent verification of the S_3 -> B_3 lift of the Bring colour monodromy (PR #6449, bring_monodromy_braid_lift_probe) by a different route: generic-direction projection, different base point, per-loop conjugacy with explicit conjugators, the full-twist consistency check (six-lift product == large-circle braid == Delta^{2k}), and generation of B_3 via surjection onto SL(2,Z) plus Delta^2 in the image. Statement B's premise is unchanged; no mu-bar computed.",
   "computation": {
     "script": "computations/probes/bring_monodromy_full_twist_probe.py",
-    "arithmetic": "mpmath mpc at 50 dps for root transport; exact integers for words, permutations, SL(2,Z) matrices; sympy over Q(t) for Burau characteristic polynomials. No float64; no float().",
-    "runtime_seconds": "155.147"
+    "arithmetic": "mpmath mpc at 70 dps for root transport; exact integers for words, permutations, SL(2,Z) matrices; sympy over Q(t) for Burau characteristic polynomials. No float64; no float().",
+    "runtime_seconds": "97.087"
   },
   "parameters": {
-    "dps": 50,
+    "dps": 70,
     "n_circle": 4000,
     "n_segment": 1500,
     "n_big_circle": 8000,
@@ -495,13 +495,13 @@
     ],
     "scope": "(a)-free positive result: exact group-theoretic conclusion conditional on the numerically read words, which are guarded (one adjacent swap per step, positive u-gap, step < separation/2) and now jointly constrained by the full-twist identity"
   },
-  "scriptHash": "69c0a0782f9c",
-  "scriptCommitSha": "unknown",
-  "commitSha": "45936ee2281533ce63d38a27625f3c2153603914",
+  "scriptFile": "bring_monodromy_full_twist_probe.py",
+  "scriptHash": "3992c4d6017b",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
   "engine": "python",
-  "computedAt": "2026-09-03T08:57:52.888428+00:00",
+  "computedAt": "2026-12-15T17:54:22.453108+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "bring_monodromy_full_twist_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

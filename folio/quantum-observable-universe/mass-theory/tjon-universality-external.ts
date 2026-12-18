@@ -7,7 +7,7 @@ export default remark({
   interprets: "prop:delta-lambda-dt-index-unification",
   lean: {
     ref: "qou:QOU.MassTheory.TjonSimplexForm.universal_ratio_forces_mu4",
-    validation: "not_checked",
+    validation: "leanok",
   },
   tags: [
     "delta-lambda",

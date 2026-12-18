@@ -1,6 +1,6 @@
 **Archimedean specialisation.** The operators below are not part of the [Écalle–Borel resummation](#def:ecalle-borel-resummation) object; they are its surrounding resurgence vocabulary \cite{ecalle1981}, together with a disambiguation of the three unrelated "Borel"s in this paper.
 
-## Alien derivatives and the bridge equation
+**Alien derivatives and the bridge equation**
 
 For a singularity location $\omega$ of $\mathcal{B}\tilde f$, Écalle's
 **alien derivative** $\Delta_\omega$ is a derivation on resurgent
@@ -17,7 +17,7 @@ scalar $A_\omega$ the **Stokes constant** at $\omega$; the collection
 $\{A_\omega\}$ determines the Stokes automorphism and hence the
 lateral–median relations of the resummation.
 
-## Disambiguation: three unrelated "Borel"s
+**Disambiguation: three unrelated "Borel"s**
 
 The transform is due to Émile Borel and belongs to
 resurgence theory. It is distinct from two other "Borel"s in this

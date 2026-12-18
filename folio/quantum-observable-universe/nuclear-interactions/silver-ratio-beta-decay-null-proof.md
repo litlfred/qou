@@ -6,9 +6,9 @@ $$
   \frac{h(h-2)}{2} = \frac{(q^2-1)(q^2-2q-1)}{2q^2}.
 $$
 
-With $\mathfrak{E}_\times = h/2$ we have $2\,\mathfrak{E}_\times(\mathfrak{E}_\times - 1) = 2\cdot\tfrac h2\cdot\tfrac{h-2}{2} = \tfrac{h(h-2)}{2}$, which is the third form.
+With $\mathfrak{E}_\times = h/2$, $2\,\mathfrak{E}_\times(\mathfrak{E}_\times - 1) = 2\cdot\tfrac h2\cdot\tfrac{h-2}{2} = \tfrac{h(h-2)}{2}$, which is the third form.
 
-**The roots.** A product vanishes exactly when a factor does, so $\Delta(\mathrm{net}) = 0$ if and only if $h = 0$ or $h = 2$, equivalently $\mathfrak{E}_\times \in \{0, 1\}$. These are the solutions of $x^2 = x$, which is the remark that they are the fixed points of squaring. On the aether range $q > 0$ we translate back. The equation $h = 0$ is $q^2 = 1$, whose positive root is $q = 1$. The equation $h = 2$ is $q^2 - 2q - 1 = 0$, with roots $q = 1 \pm \sqrt2$. Of these, $1 - \sqrt2 < 0$ lies outside the range, leaving the silver mean $q = 1 + \sqrt2$.
+**The roots.** A product vanishes exactly when a factor does, so $\Delta(\mathrm{net}) = 0$ if and only if $h = 0$ or $h = 2$, equivalently $\mathfrak{E}_\times \in \{0, 1\}$. These are the solutions of $x^2 = x$, which is the remark that they are the fixed points of squaring. On the aether range $q > 0$ these translate back to $q$. The equation $h = 0$ is $q^2 = 1$, whose positive root is $q = 1$. The equation $h = 2$ is $q^2 - 2q - 1 = 0$, with roots $q = 1 \pm \sqrt2$. Of these, $1 - \sqrt2 < 0$ lies outside the range, leaving the silver mean $q = 1 + \sqrt2$.
 
 **Item 1: the Hecke relation at the silver mean.** At $h = 2$ the relation $\sigma^2 = h\sigma + 1$ reads $\sigma^2 = 2\sigma + 1$. The eigenvalues of $\sigma$ in any representation are roots of $x^2 - 2x - 1$, namely $1 \pm \sqrt2$. In general they are $q$ and $-q^{-1}$, and at $q = 1 + \sqrt2$ one has $-q^{-1} = -(\sqrt2 - 1) = 1 - \sqrt2$, so the eigenvalues are the silver mean and its conjugate. For general $q$ the second eigenvalue $-q^{-1}$ is unrelated to the conjugate $2 - q$ of $q$ about $1$; the equation $-q^{-1} = 2 - q$ is again $q^2 - 2q - 1 = 0$, so the two coincide exactly at the silver mean.
 
