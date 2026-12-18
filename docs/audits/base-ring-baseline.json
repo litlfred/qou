@@ -2462,8 +2462,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/BlochRigidity/Algebra.lean": {
-   "field-class": 1,
-   "field-tactic": 20
+   "field-class": 1
   },
   "QOU/MassTheory/BlochRigidity/ComplexAlgebra.lean": {
    "field-tactic": 3
@@ -2505,8 +2504,7 @@
    "field-tactic": 8
   },
   "QOU/MassTheory/BrunnianWordN3TwoRow.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "QOU/MassTheory/C1FormalSolutionGrowth.lean": {
    "field-class": 1,
@@ -2637,8 +2635,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/GermRootVectorGaugeFixing.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "QOU/MassTheory/GradedBindingFunctionalPairTerm.lean": {
    "field-class": 1,
@@ -2837,7 +2834,7 @@
   },
   "QOU/MassTheory/RossoJonesH4.lean": {
    "field-class": 3,
-   "field-tactic": 31
+   "field-tactic": 8
   },
   "QOU/MassTheory/RossoJonesLinks.lean": {
    "field-class": 1
