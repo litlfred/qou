@@ -118,7 +118,7 @@ export default chapter({
           ],
         }),
         section({
-          title: "Algebraic primality and Convention-D bar parity",
+          title: "Algebraic primality and two-row Markov bar parity",
           label: "sec:algebraic-primality-qbeta-parity",
           blocks: [
             "algebraic-primality-qbeta-parity-intro",
@@ -247,6 +247,9 @@ export default chapter({
         "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof",
         "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
         "framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture",
+        "yukawa-resolvent-formfactor-a3-coulomb-shape",
+        "yukawa-resolvent-formfactor-a3-coulomb-shape-proof",
+        "yukawa-resolvent-formfactor-a3-coulomb-shape-comparison",
         "nilsson-deformed-shell-and-oddodd-pairing",
         "nilsson-deformed-shell-and-oddodd-pairing-proof",
         "nilsson-deformed-shell-and-oddodd-pairing-comparison",
@@ -544,6 +547,9 @@ export default chapter({
         "shared-cluster-octupole-alpha-and-spin-projected-beta-proof",
         "shared-cluster-octupole-alpha-and-gm-qbeta-conjecture",
         "shared-cluster-octupole-alpha-and-spin-projected-beta-comparison",
+        "fcc-simplicial-dihedral-closure-and-geometric-ratios",
+        "fcc-simplicial-dihedral-closure-and-geometric-ratios-proof",
+        "fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison",
       ],
     }),
 

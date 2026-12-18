@@ -26,7 +26,7 @@ $$
   F_{\mathrm{Bor}} = \lvert\mathrm{tr}_M(\beta_{\mathrm{Bor}})\rvert\,\frac{[3]_q!}{q^3}.
 $$
 
-The hyperbolic-volume dependence enters through the CAL-2 calibration factor $\mathfrak{m}_\mu = m_e\,\mathrm{Vol}(4_1)/\hbar_q^2$, dressed by $F_{\mathrm{Bor}}$. With the muon represented by the closure of $\sigma_0^4\sigma_1^{-1}$, the torus link $T(2,4)$, and $4_1$ assigned to the neutral word, no result in this paper derives that calibration relation from first principles.
+The hyperbolic-volume dependence enters through the $\mathrm{Cal}_q$ calibration factor $\mathfrak{m}_\mu = m_e\,\mathrm{Vol}(4_1)/\hbar_q^2$, dressed by $F_{\mathrm{Bor}}$. With the muon represented by the closure of $\sigma_0^4\sigma_1^{-1}$, the torus link $T(2,4)$, and $4_1$ assigned to the neutral word, no result in this paper derives that calibration relation from first principles.
 
 The Skein corrections isolate the crossing asymmetry between the $\mathfrak{u}$ and $\mathfrak{d}$ components. The pair Skein formula dictates $\mathfrak{m}_{\mathfrak{p}} = \mathcal{S}_{\mathfrak{u}\mathfrak{u}}(q) + 2\mathcal{S}_{\mathfrak{u}\mathfrak{d}}(q)$.
 

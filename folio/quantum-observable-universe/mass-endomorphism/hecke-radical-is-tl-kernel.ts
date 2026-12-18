@@ -5,7 +5,7 @@ export default theorem({
   title:
     "The trace radical of the Hecke algebra is the Temperley--Lieb kernel, up to the " +
     "involution $\\sigma_i \\mapsto -\\sigma_i^{-1}$",
-  tags: ["temperley-lieb", "radical", "convention-d", "trace-convention", "hecke"],
+  tags: ["temperley-lieb", "radical", "two-row-markov-trace", "trace-convention", "hecke"],
   lean: {
     ref: "qou:QOU.MassTheory.Backing.HeckeRadicalIsTlKernel.hecke_radical_is_tl_kernel",
     validation: "not_checked",

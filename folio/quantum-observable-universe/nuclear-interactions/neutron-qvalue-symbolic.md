@@ -72,7 +72,7 @@ $$
 
 with $P(q) = q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1$. The $\Delta$ value $0.4491$ MeV above is kept as an unscored comparison. Read as $\mathfrak{Q}_\beta$, the scored value gives $\mathfrak{m}_n - \mathfrak{m}_p = \mathfrak{Q}_\beta + m_e \approx 0.8364$ MeV ($-35.3\%$).
 
-The decay functional is the [sector mass](#def:sector-labelled-mass) of the neutron sector minus that of the proton sector (named choice N33). For it, conjecture C1, that the decay functional is the $T^3$ weight-space trace, is a theorem. Equivalently, the weak vertex enters the convention-D trace over the nucleon charge sector $W_{\mathfrak{p}} \oplus W_{\mathfrak{n}}$ as the isospin commutator $[E, F] = (K - K^{-1})/(q - q^{-1})$. The scored value stays conditional on C2 (both nucleon elements are $V^3$) and C3 (the scale). Then
+The decay functional is the [sector mass](#def:sector-labelled-mass) of the neutron sector minus that of the proton sector (named choice N33). For it, conjecture C1, that the decay functional is the $T^3$ weight-space trace, is a theorem. Equivalently, the weak vertex enters the pivotal quantum trace over the nucleon charge sector $W_{\mathfrak{p}} \oplus W_{\mathfrak{n}}$ as the isospin commutator $[E, F] = (K - K^{-1})/(q - q^{-1})$. The scored value stays conditional on C2 (both nucleon elements are $V^3$) and C3 (the scale). Then
 
 $$
   \varepsilon_{\mathrm{flavour}}(V^3)
@@ -83,7 +83,7 @@ where $\chi(V^3)$ is the trace of $V^3$ on $W_{\mathfrak{p}}$, equal to its trac
 
 **The pivot does not commute with the weak vertex (comparison)**
 
-The pivot of the convention-D trace is $K = \mathrm{diag}(q, q^{-1})$ on each strand, and the $\beta^-$ vertex is the lowering operator $F$. They do not commute:
+The pivot of the pivotal quantum trace is $K = \mathrm{diag}(q, q^{-1})$ on each strand, and the $\beta^-$ vertex is the lowering operator $F$. They do not commute:
 
 $$
   K F K^{-1} = q^{-2} F,

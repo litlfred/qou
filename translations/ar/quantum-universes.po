@@ -23,11 +23,6 @@ msgstr "مقدمة والفئات الأحادية الصلبة"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "The aether parameter"
-msgstr "وسيط الأثير"
-
-#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
-msgctxt "title"
 msgid "Closed diagrams, traces and observers"
 msgstr "المخططات المغلقة والآثار والراصدون"
 
@@ -60,6 +55,10 @@ msgstr "Задачи: بنى الكون الكمومي على $\\mathrm{SU}(2)$"
 msgctxt "title"
 msgid "Notes et remarques: the axioms and Tannaka--Krein duality"
 msgstr "Notes et remarques: الموضوعات وثنوية تاناكا–كراين"
+
+#~ msgctxt "title"
+#~ msgid "The aether parameter"
+#~ msgstr "وسيط الأثير"
 
 #~ msgctxt "title"
 #~ msgid "Introduction"

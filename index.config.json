@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "a87a1270cfaed28d8466247c6f3393dec27769f0",
+          "ref": "6cdde994b3ae67283c3fb6e4c2357429d2f90d1b",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -102,8 +102,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-16",
-              "ref": "a87a1270cfaed28d8466247c6f3393dec27769f0",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and owner directive 2026-12-16T16:33:15Z (\"make needed fixes to skills/processes inKG to avoid encountering same issues in future\"). Brings folio-assistant-sci#321 (a87a1270cfae: Gherkin-linked CI guard enforcing links: refuse and zero real/ambiguous short tutorial handles across docs/source/ + req:math-sci-discipline#fictional-tutorial-handles-and-refuse-broken-links) and cat-harness#1516 (2d875da6f866: req:agent-workflow shallow-refspec-and-scratch-hygiene & fictional-example-identifiers + skill updates)."
+              "ref": "6cdde994b3ae67283c3fb6e4c2357429d2f90d1b",
+              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and 2026-12-16 owner directives on schema-compliant .ts + proof-block tutorial, user proof-sketch prompting, interactive Knowledge-Graph BPMN process/skill links, and bold content-block titles alongside kind labels. Brings folio-assistant-sci#323 (6cdde994b3ae: schema-compliant TS + proof-block tutorial, KG BPMN task-panel links, and bold LaTeX block titles) and folio-assistant-core#994 (13cad35b2b5e: bold HTML content-block titles alongside kind labels)."
             }
           }
         }
@@ -114,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "d9b653aacc518c2d819a80db48dc13301ce38c4d",
+          "ref": "13cad35b2b5e8c8d630e148ed2c01f017cb13e2e",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -135,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "d9b653aacc518c2d819a80db48dc13301ce38c4d",
-              "evidence": "litlfred 2026-12-14T23:51:22Z tapped \"Merge both and re-pin\" on the card \"Merge the two phone-layout PRs and re-pin qou?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgVh6C6KTfYypPkZgstQZfSF) in the project thread \"Polish the site and paper presentation\". Brings cat-harness-tools #2669 (railed standalone pages link narrow-viewport.css, so the one-page paper no longer pans sideways on a phone) and folio-assistant-core #982 (Contents card rows and chapter buttons are 44px tap targets on touch screens)."
+              "on": "2026-12-16",
+              "ref": "13cad35b2b5e8c8d630e148ed2c01f017cb13e2e",
+              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and 2026-12-16 owner directive on bold content-block titles alongside kind labels. Brings folio-assistant-core#994 (13cad35b2b5e: bold HTML content-block titles alongside kind labels) and folio-assistant-sci#323 (6cdde994b3ae: bold LaTeX block titles + schema-compliant .ts proof-block tutorial and KG BPMN overlay)."
             }
           }
         }

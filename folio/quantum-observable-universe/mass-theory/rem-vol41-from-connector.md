@@ -1,4 +1,4 @@
-The CAL-2 relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$
+The $\mathrm{Cal}_q$ relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$
 ([calibration inputs](#rem:calibration-inputs)) contains the hyperbolic
 volume of the figure-eight knot complement. This remark explains where
 that volume comes from, and separates the parts that are proved from the

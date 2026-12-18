@@ -15,8 +15,8 @@ import { chapter, section } from "../../schema/builders";
  *                                Heisenberg, Wigner, Leibniz, Noether).
  *   0.3  Chapter overview      — chapter-by-chapter walkthrough.
  *   0.4  A worked miniature    — the Solomon link T(2,4) from braid word to
- *                                Hecke algebra, Convention-D Markov trace, and
- *                                local-patch value at q_0 (promoted 2026-12-16).
+ *                                Hecke algebra, two-row Markov trace, local
+ *                                patch q_0, and empirical comparison.
  *   0.5  For physicists        — the accuracy dashboard (moved from the
  *                                authors' note, owner 2026-12-03), the aether parameter, state space and knots,
  *                                from structure to numbers, mathematics and
@@ -67,7 +67,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "A worked miniature: the Solomon link from braid word to number",
+      title: "A worked miniature: the Solomon link from braid word to measurement",
       label: "sec:introduction-worked-miniature",
       blocks: [
         "intro-worked-miniature",

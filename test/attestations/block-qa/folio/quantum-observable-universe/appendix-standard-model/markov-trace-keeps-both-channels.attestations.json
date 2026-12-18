@@ -42,6 +42,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "03d8881f4bab",
+          "ts": "0b456bf42274",
+          "lean": "eb3c2c403e48"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15325",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T02:17:07.272Z",
+        "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
+        "notes": "Re-review after jargon purge (#15325): replaced internal shorthand 'Convention D' / 'z_D' / 'tr_{z_D}' in .ts title and .md:12,15-16,23,25-26 with 'the two-row Markov parameter z = q^3/(q^2 + 1)' and 'tr_z'. Matches QOU/EightfoldWay/MarkovTraceKeepsBothChannels.lean (trSign_add_trSym, trace_sign_eq_zero_iff, trace_sym_eq_zero_iff, zD_trace_sign, zD_trace_sym, zD_keeps_both with zD q = q^3 * Ring.inverse (q^2 + 1)). Statement, hypotheses, and proof steps are identical."
       }
     ]
   }

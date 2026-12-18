@@ -28,6 +28,11 @@ msgstr "El volumen a partir de la rigidez"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
+msgid "The aether parameter"
+msgstr "El parámetro del éter"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
 msgid "Spin labels"
 msgstr "Etiquetas de espín"
 

@@ -46,9 +46,7 @@ datum of `ker Θ = ξ^⊥` is the single scalar `ξ·curl ξ`, which vanishes fo
 straight pair whatever the core shape.  The mathematics below is unchanged.
 
 (3) uses `Real.log` and the asymptotic fact `τ² log τ → 0`; it is proved,
-sorry-free, as `kappa_squared_tends_to_zero` (this paragraph previously said it
-was a `sorry`, which had been stale since the 2026-08-10 repair recorded in that
-theorem's docstring).  The closed-form identity (2) is fully verified.
+sorry-free, as `kappa_squared_tends_to_zero`.  The closed-form identity (2) is fully verified.
 
 LaTeX label: `rem:townsend-biot-savart-strain`
 -/

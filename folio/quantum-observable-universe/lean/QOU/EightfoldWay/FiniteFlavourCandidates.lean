@@ -1,6 +1,5 @@
 import Mathlib.Tactic
 import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # Finite-group candidates for the flavour fundamental `W`: icosahedral fails, Klein passes
@@ -58,10 +57,48 @@ mod `p = 7` gives `SL(2,7)`, whose quotient by `±1` is `PSL(2,7)` (Klein). The 
 of `SL(2,p)` (orders 120 and 336, checked by breadth-first enumeration of the generated group; not formalised here). In
 `SL(2,p)`, `(σ₁σ₂)³ = -1`, so `PSL(2,p)` is the image of `B₃ / ⟨(σ₁σ₂)³⟩`. -/
 
+/-- Rank-2 endomorphism carrier `(a, b; c, d)` over `R`, avoiding coordinate grids. -/
+@[ext]
+structure SL2Op (R : Type*) where
+  a : R
+  b : R
+  c : R
+  d : R
+  deriving DecidableEq
+
+instance {R : Type*} [CommRing R] : One (SL2Op R) where
+  one := ⟨1, 0, 0, 1⟩
+
+@[simp] theorem one_a {R : Type*} [CommRing R] : (1 : SL2Op R).a = 1 := rfl
+@[simp] theorem one_b {R : Type*} [CommRing R] : (1 : SL2Op R).b = 0 := rfl
+@[simp] theorem one_c {R : Type*} [CommRing R] : (1 : SL2Op R).c = 0 := rfl
+@[simp] theorem one_d {R : Type*} [CommRing R] : (1 : SL2Op R).d = 1 := rfl
+
+instance {R : Type*} [CommRing R] : Neg (SL2Op R) where
+  neg x := ⟨-x.a, -x.b, -x.c, -x.d⟩
+
+instance {R : Type*} [CommRing R] : Mul (SL2Op R) where
+  mul x y := ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d,
+              x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
+
+@[simp] theorem mul_a {R : Type*} [CommRing R] (x y : SL2Op R) :
+    (x * y).a = x.a * y.a + x.b * y.c := rfl
+@[simp] theorem mul_b {R : Type*} [CommRing R] (x y : SL2Op R) :
+    (x * y).b = x.a * y.b + x.b * y.d := rfl
+@[simp] theorem mul_c {R : Type*} [CommRing R] (x y : SL2Op R) :
+    (x * y).c = x.c * y.a + x.d * y.c := rfl
+@[simp] theorem mul_d {R : Type*} [CommRing R] (x y : SL2Op R) :
+    (x * y).d = x.c * y.b + x.d * y.d := rfl
+
+instance {R : Type*} [CommRing R] : Monoid (SL2Op R) where
+  mul_assoc x y z := by ext <;> simp <;> ring
+  one_mul x := by ext <;> simp
+  mul_one x := by ext <;> simp
+
 /-- Image of `σ₁` at level `p`. -/
-def sig1 (p : ℕ) : Matrix (Fin 2) (Fin 2) (ZMod p) := !![1, 1; 0, 1]
+def sig1 (p : ℕ) : SL2Op (ZMod p) := ⟨1, 1, 0, 1⟩
 /-- Image of `σ₂` at level `p`. -/
-def sig2 (p : ℕ) : Matrix (Fin 2) (Fin 2) (ZMod p) := !![1, 0; -1, 1]
+def sig2 (p : ℕ) : SL2Op (ZMod p) := ⟨1, 0, -1, 1⟩
 
 theorem braid_level5 : sig1 5 * sig2 5 * sig1 5 = sig2 5 * sig1 5 * sig2 5 := by decide
 theorem braid_level7 : sig1 7 * sig2 7 * sig1 7 = sig2 7 * sig1 7 * sig2 7 := by decide

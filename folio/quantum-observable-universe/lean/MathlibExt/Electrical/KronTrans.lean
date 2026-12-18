@@ -30,25 +30,59 @@ namespace Network
 
 variable (N : Network V K)
 
+private theorem exists_closed_component (x : V) :
+    ∃ T : Finset V, x ∈ T ∧ (∀ z ∈ T, Relation.ReflTransGen N.Adj x z) ∧
+      ∀ z ∈ T, ∀ w, N.Adj z w → w ∈ T := by
+  suffices ∀ (n : ℕ) (S : Finset V), Fintype.card V - #S ≤ n → x ∈ S →
+      (∀ z ∈ S, Relation.ReflTransGen N.Adj x z) →
+      ∃ T : Finset V, x ∈ T ∧ (∀ z ∈ T, Relation.ReflTransGen N.Adj x z) ∧
+        ∀ z ∈ T, ∀ w, N.Adj z w → w ∈ T by
+    exact this (Fintype.card V) {x} (Nat.sub_le _ _) (mem_singleton_self x)
+      (fun z hz => by rw [mem_singleton.mp hz])
+  intro n
+  induction n with
+  | zero =>
+    intro S h0 hx hreach
+    have hcard : #S = Fintype.card V :=
+      le_antisymm (card_le_univ S) (Nat.sub_eq_zero_iff_le.mp (Nat.le_zero.mp h0))
+    have huniv : S = univ := eq_univ_of_card S hcard
+    exact ⟨S, hx, hreach, fun _ _ w _ => huniv ▸ mem_univ w⟩
+  | succ n ih =>
+    intro S hn hx hreach
+    let S' : Finset V := S ∪ univ.filter (fun w => ∃ z ∈ S, 0 < N.c z w)
+    by_cases hsub : S' ⊆ S
+    · refine ⟨S, hx, hreach, fun z hz w hzw => hsub (mem_union_right _ ?_)⟩
+      exact mem_filter.mpr ⟨mem_univ w, z, hz, hzw⟩
+    · have hlt : #S < #S' := card_lt_card ⟨subset_union_left, hsub⟩
+      have hle : #S ≤ Fintype.card V := card_le_univ S
+      refine ih S' (by omega) (mem_union_left _ hx) ?_
+      intro w hw
+      rcases mem_union.mp hw with hwS | hwF
+      · exact hreach w hwS
+      · obtain ⟨_, z, hz, hzw⟩ := mem_filter.mp hwF
+        exact (hreach z hz).tail hzw
+
 /-- **Liouville implies connected.** The indicator of the set reachable from `x` is harmonic. -/
 theorem connected_of_liouville (hL : N.Liouville) : N.Connected := by
   intro x y
-  classical
-  set C : V → K := fun z => if Relation.ReflTransGen N.Adj x z then 1 else 0
+  obtain ⟨T, hxT, hreach, hclosed⟩ := N.exists_closed_component x
+  set C : V → K := fun z => if z ∈ T then 1 else 0
   have hC : N.lap C = 0 := by
     funext z
     refine sum_eq_zero fun w _ => ?_
     rcases (N.nonneg z w).lt_or_eq with hpos | hzero
-    · by_cases hz : Relation.ReflTransGen N.Adj x z
-      · have hw : Relation.ReflTransGen N.Adj x w := hz.tail hpos
+    · by_cases hz : z ∈ T
+      · have hw : w ∈ T := hclosed z hz w hpos
         simp [C, hz, hw]
-      · have hw : ¬ Relation.ReflTransGen N.Adj x w := fun hw =>
-          hz (hw.tail (show N.Adj w z by unfold Adj; rwa [N.symm]))
+      · have hw : w ∉ T := fun hw =>
+          hz (hclosed w hw z (show N.Adj w z by unfold Adj; rwa [N.symm]))
         simp [C, hz, hw]
     · rw [← hzero, zero_mul]
   have := hL C hC x y
-  by_contra h
-  simp [C, h, Relation.ReflTransGen.refl] at this
+  have hyT : y ∈ T := by
+    by_contra hy
+    simp [C, hxT, hy] at this
+  exact hreach y hyT
 
 variable (hL : N.Liouville) {S : Finset V} (hS : S.Nonempty) (hN : N.Connected)
 

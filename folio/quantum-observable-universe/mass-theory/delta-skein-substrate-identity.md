@@ -37,12 +37,12 @@ $$
   \frac{m_n - m_p}{m_e \cdot \mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2}.
 $$
 
-At the aether parameter $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) and CAL-1 $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}\ldots\;\mathrm{MeV}$, one evaluates this:
+At the aether parameter $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) and $\mathrm{Cal}_e$ $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}\ldots\;\mathrm{MeV}$, one evaluates this:
 
 | Quantity | 50-dps value | Source |
 |----------|-------------|--------|
 | $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ at $q_0$ | $746.4179\ldots$ | aether compute |
-| $(\mathfrak{Q}_\beta + m_e)/m_e$ at $q_0$ | $2.53388\ldots$ | CAL-2 proxy $\mathfrak{Q}_\beta$ + CAL-1 |
+| $(\mathfrak{Q}_\beta + m_e)/m_e$ at $q_0$ | $2.53388\ldots$ | $\mathrm{Cal}_q$ proxy $\mathfrak{Q}_\beta$ + $\mathrm{Cal}_e$ |
 | $\widetilde{\Delta S}_{\mathrm{derived}}$ | $0.0033943\ldots$ | ratio |
 | $\widetilde{\Delta S}_{\mathrm{empirical}}$ | $0.0033908\ldots$ | per-baryon common-term difference implied by CODATA \cite{codata2022} $m_p$, $m_n$ |
 | relative agreement | $1\,015$ ppm | — |
@@ -62,12 +62,12 @@ The derivation consumes three aether quantities:
 
 | Input | Provenance | Calibration |
 |-------|-----------|-------------|
-| $m_e$ | input | **CAL-1** |
-| $q_0$ | input (via $m_\mu/m_e$) | **CAL-2** |
+| $m_e$ | input | **$\mathrm{Cal}_e$** |
+| $q_0$ | input (via $m_\mu/m_e$) | **$\mathrm{Cal}_q$** |
 | $\mathrm{Vol}(\mathcal{B}_3)$ | Thurston topological invariant | — |
 
-The identity predicts $\Delta S(n - p)$ from CAL-1, CAL-2, and a topological invariant. CAL-2 is overdetermined: its modulus is pinned here through the mass proxy $m_\mu/m_e$, so the empirical $Q$-value proxy $\mathfrak{Q}_\beta$ is not a further input but a consistency cross-check on the same calibration. CAL-3 ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) does not enter at all.
+The identity predicts $\Delta S(n - p)$ from $\mathrm{Cal}_e$, $\mathrm{Cal}_q$, and a topological invariant. $\mathrm{Cal}_q$ is overdetermined: its modulus is pinned here through the mass proxy $m_\mu/m_e$, so the empirical $Q$-value proxy $\mathfrak{Q}_\beta$ is not a further input but a consistency cross-check on the same calibration. $\mathrm{Cal}_\pi$ ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) does not enter at all.
 
 **Scope**
 
-The Borromean mass ansatz is consistent with CODATA to $\sim 1\,000$ ppm using only CAL-1, CAL-2, and a fixed topological invariant. The common Borromean term $\mathfrak{m}_{\mathcal{B}_3}$ requires further derivation to determine $m_p$ and $m_n$ individually.
+The Borromean mass ansatz is consistent with CODATA to $\sim 1\,000$ ppm using only $\mathrm{Cal}_e$, $\mathrm{Cal}_q$, and a fixed topological invariant. The common Borromean term $\mathfrak{m}_{\mathcal{B}_3}$ requires further derivation to determine $m_p$ and $m_n$ individually.

@@ -252,7 +252,7 @@ export const PARTICLES = Object.freeze([
   "label": "def:photon",
   "symbol": "γ",
   "kind": "gauge-boson",
-  "leanRef": "qou:QOU.Photon.photon",
+  "leanRef": "qou:QOU.StandardModel.PhotonClass.photonClass",
   "leanData": [
    "qou:QOU.Photon.photon"
   ],
@@ -377,6 +377,33 @@ export const PARTICLES = Object.freeze([
   "comparison": [
    "qou.library.pdg-2024.h-mass"
   ]
+ },
+ {
+  "id": "higgs-field",
+  "label": "def:higgs-field",
+  "symbol": "Φ",
+  "kind": "scalar-boson",
+  "leanRef": "qou:QOU.StandardModel.Particles.higgsFieldWord",
+  "leanData": [
+   "qou:QOU.StandardModel.Particles.higgsFieldWord"
+  ],
+  "word": {
+   "strands": 3,
+   "letters": [
+    1,
+    -2,
+    1,
+    -2
+   ]
+  },
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": null,
+  "antiparticle": null,
+  "content": [],
+  "nuclide": null,
+  "comparison": []
  },
  {
   "id": "pion-plus",

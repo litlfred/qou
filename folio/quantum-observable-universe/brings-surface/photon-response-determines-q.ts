@@ -2,11 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:photon-response-determines-q",
-  title: "The one-photon Markov-trace response determines $q$ up to $[4]_q$ under convention D",
+  title: "The one-photon two-row Markov-trace response determines $q$ up to $[4]_q$",
   lean: { ref: "qou:QOU.PhotonResponseDeterminesQ.photon_response_determines_q" },
   uses: ["def:photon", "prop:q-integers-over-vacuum-ring"],
   cites: ["kassel2008"],
-  tags: ["photon", "markov-trace", "convention-d", "spectral-rigidity", "isospectral", "vacuum-ring", "ring-first"],
+  tags: ["photon", "markov-trace", "two-row-markov-trace", "spectral-rigidity", "isospectral", "vacuum-ring", "ring-first"],
   authorNotes: [
     {
       kind: "note",

@@ -264,21 +264,20 @@ theorem two_shift_expansion {A : Type*} [Ring A] (X a Y b Z c : A)
 /-- **The `dd` letter is the inverse crossing.** Straight from the Hecke
 relation `σ² = (q − q⁻¹)σ + 1` of AGENTS.md §7a: multiplying by `σ⁻¹` gives
 `σ − σ⁻¹ = q − q⁻¹`, so the shift `d = −h` *is* `σ⁻¹`. -/
-theorem skein_letter_inv {R : Type*} [Field R] (q σ : R)
-    (hrel : σ ^ 2 = (q - q⁻¹) * σ + 1) :
-    σ - (q - q⁻¹) = σ⁻¹ := by
-  have hmul : σ * (σ - (q - q⁻¹)) = 1 := by linear_combination hrel
-  exact (inv_eq_of_mul_eq_one_right hmul).symm
+theorem skein_letter_inv {R : Type*} [CommRing R] (q σ : Rˣ)
+    (hrel : (σ : R) ^ 2 = ((q : R) - (↑q⁻¹ : R)) * (σ : R) + 1) :
+    (σ : R) - ((q : R) - (↑q⁻¹ : R)) = (↑σ⁻¹ : R) := by
+  apply Units.eq_inv_of_mul_eq_one_left
+  linear_combination hrel
 
 /-- **The `ud` letter is the average of the two crossings.** The shift `−h/2`
 sits exactly halfway, so the mixed-orientation entry of the typing table is
 `(σ + σ⁻¹)/2` and not a separate convention. -/
-theorem ud_letter_is_average {R : Type*} [Field R] (q σ : R) (h2 : (2 : R) ≠ 0)
-    (hrel : σ ^ 2 = (q - q⁻¹) * σ + 1) :
-    σ - (q - q⁻¹) / 2 = (σ + σ⁻¹) / 2 := by
+theorem ud_letter_is_average {R : Type*} [CommRing R] [Invertible (2 : R)] (q σ : Rˣ)
+    (hrel : (σ : R) ^ 2 = ((q : R) - (↑q⁻¹ : R)) * (σ : R) + 1) :
+    (σ : R) - ((q : R) - (↑q⁻¹ : R)) * ⅟(2 : R) = ((σ : R) + (↑σ⁻¹ : R)) * ⅟(2 : R) := by
   have h := skein_letter_inv q σ hrel
   rw [← h]
-  field_simp
-  ring
+  linear_combination (-(σ : R)) * mul_invOf_self (2 : R)
 
 end QOU.QBeta.NucleonFlavour
