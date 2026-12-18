@@ -680,6 +680,8 @@ export default chapter({
         "rem-mtower-nucleon-colour-symbolic-data",
         "mass-tower-colour-fidelity",
         "mtower-assumed-principles",
+        "mixed-cable-recoupling-defect",
+        "mixed-cable-recoupling-defect-proof",
         "mass-tower-su-q2-valued",
         "mass-states-classification",
       ],

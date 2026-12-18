@@ -822,6 +822,8 @@ export default chapter({
         "braiding-naturality-simplicity-and-euler-divided-powers",
         "braiding-naturality-simplicity-and-euler-divided-powers-proof",
         "braiding-naturality-simplicity-and-euler-divided-powers-comparison",
+        "fundamental-object-simple-observable-quotient",
+        "fundamental-object-simple-observable-quotient-proof",
       ],
     }),
   ],
