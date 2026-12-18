@@ -19,6 +19,8 @@ export default chapter({
       renamedFrom: ["sec:substrate-consistency"],
       blocks: [
         "observations-intro",
+        "observations-chapter-thread",
+        "aether-consistency-intro",
         "einstein-ether-substrate",
         "substrate-consistency-window",
         "substrate-consistency-window-interpretation",
