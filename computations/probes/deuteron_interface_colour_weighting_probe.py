@@ -78,6 +78,7 @@ Run:  python3 -u computations/probes/deuteron_interface_colour_weighting_probe.p
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -92,7 +93,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from canonical_braid_crossings import d_for_ctype  # noqa: E402
@@ -212,9 +213,17 @@ def main() -> int:
         expected="0.00090327", tolerance="1e-7",
         source="|d_w - d_blind| / (mu_required - mu_blind)",
     )
+    _fbond = json.loads(
+        (COMPUTATIONS / "bond-extensivity-equal-weight.witness.json").read_text(
+            encoding="utf-8"
+        )
+    )["data"]["f_bond"]
+    _ref_pp = mp.mpf(str(_fbond["pp"]))
+    _ref_pn = mp.mpf(str(_fbond["pn"]))
+    _ref_nn = mp.mpf(str(_fbond["nn"]))
     w.add_assertion(
         "qou-19jc's 'derived' row is the COLOUR-BLIND interface",
-        computed=mp.nstr(abs(mu_blind - mp.mpf("0.5081578877486456")), 30),
+        computed=mp.nstr(abs(mu_blind - _ref_pn), 30),
         expected="0", tolerance="1e-15",
         source="that bean's (sigma+sigma^-1)/2 row, reproduced from mu = z_D - h/2",
     )
@@ -222,11 +231,11 @@ def main() -> int:
         "the whole qou-19jc table follows from mu = a*z_D + b",
         computed=mp.nstr(
             max(abs((a * z_D + b) - ref) for (a, b, ref) in (
-                (mp.mpf(1), mp.mpf(0), mp.mpf("0.6126880371464653")),
-                (mp.mpf(1), -h, mp.mpf("0.4036277383508259")),
+                (mp.mpf(1), mp.mpf(0), _ref_pp),
+                (mp.mpf(1), -h, _ref_nn),
                 (h, mp.mpf(1), mp.mpf("1.128088744114354")),
                 (mp.mpf(0), mp.mpf(1), mp.mpf("1.0")),
-                (mp.mpf(1), -h / 2, mp.mpf("0.5081578877486456")),
+                (mp.mpf(1), -h / 2, _ref_pn),
             )), 30),
         expected="0", tolerance="1e-15",
         source="five rows of that bean's table, recomputed from the #6319 identity",

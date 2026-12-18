@@ -256,7 +256,7 @@
       "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
       "location": {
         "item": "Proposition 2.2.5",
-        "anchor": "prop:cohomologous",
+        "anchor": "conj:cohomologous",
         "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
       },
       "nature": "gap",

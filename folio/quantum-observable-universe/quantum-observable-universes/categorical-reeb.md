@@ -6,7 +6,7 @@ $$
   \pi_V = \varTheta_A \wedge \iota_\xi, \qquad \pi_H = \mathrm{id} - \pi_V,
 $$
 
-so that every form splits as $\alpha = \pi_H\alpha + \varTheta_A \wedge \iota_\xi\alpha$. Where $\iota_\xi$ is a graded derivation with $\iota_\xi^2 = 0$ and $\varTheta_A \wedge \varTheta_A = 0$, as in the classical contact model, the normalisation makes $\pi_V$ idempotent with image $\varTheta_A \wedge \Omega^{k-1}_H(A)$, and $\pi_H$ lands in $\Omega^k_H(A)$. Throughout the paper $\pi_V$ and $\pi_H$ denote these contact projections. They differ from the weight projections: $\pi_V$ does not commute with $d$ in general.
+so that every form splits as $\alpha = \pi_H\alpha + \varTheta_A \wedge \iota_\xi\alpha$. Where $\iota_\xi$ is a graded derivation with $\iota_\xi^2 = 0$ and $\varTheta_A \wedge \varTheta_A = 0$, as in the classical contact model, the normalisation makes $\pi_V$ idempotent with image $\varTheta_A \wedge \Omega^{k-1}_H(A)$, and $\pi_H$ lands in $\Omega^k_H(A)$. Throughout the paper $\pi_V$ and $\pi_H$ denote these contact projections. They differ from the [weight projections](#def:weight-decomposition): $\pi_V$ does not commute with $d$ in general.
 
 ```tex
 \begin{equation}\label{eq:reeb-decomposition-diagram}

@@ -213,7 +213,7 @@ theorem congrModPow_one_of_padicNorm_le {p : ℕ} [hp : Fact p.Prime] {a b : ℚ
   refine ⟨y.num, y.den, not_dvd_den_of_padicNorm_le_one hyle, ?_⟩
   rw [pow_one, mul_div_assoc, show ((y.den : ℤ) : ℚ) = (y.den : ℚ) by norm_cast, Rat.num_div_den,
     hy]
-  field_simp
+  exact (mul_div_cancel₀ (a - b) hp0).symm
 
 open VonStaudt in
 /-- The regularised values are `p`-adically close along `k, k + t(p − 1)` (`p ≥ 5`, `p ∤ k, k'`). -/
@@ -243,7 +243,11 @@ theorem padicNorm_zetaReg_sub_le {p : ℕ} [hp : Fact p.Prime] (hp5 : 5 ≤ p) (
   have hsplit : zetaReg p k - zetaReg p k' =
       ((k : ℚ) * bernoulli k' - (k' : ℚ) * bernoulli k) / ((k : ℚ) * k') +
         ((p : ℚ) ^ (k - 1) * bernoulli k / k + -((p : ℚ) ^ (k' - 1) * bernoulli k' / k')) := by
-    unfold zetaReg; field_simp; ring
+    unfold zetaReg; simp only [div_eq_mul_inv, mul_inv]
+    have ek := mul_inv_cancel₀ hk0
+    have ek' := mul_inv_cancel₀ hk'0
+    linear_combination (-(bernoulli k' * (k' : ℚ)⁻¹)) * ek
+      + (bernoulli k * (k : ℚ)⁻¹) * ek'
   rw [hsplit]
   refine padicNorm.nonarchimedean.trans (max_le ?_ (padicNorm.nonarchimedean.trans (max_le ?_ ?_)))
   · rw [padicNorm.div, padicNorm.mul, hnk, hnk', mul_one, div_one]; exact hcross

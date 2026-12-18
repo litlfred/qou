@@ -14,7 +14,7 @@ export default conjecture({
     witness: "computations/probes/colour-cubic-branch-monodromy.witness.json",
     status: "verified",
   },
-  uses: ["conj:lifted-crossing-locality"],
+  uses: ["conj:lifted-crossing-locality", "prop:kz-flat-every-n"],
   cites: ["kohno1987", "drinfeld1985", "drinfeld1990", "jones1987"],
   tags: [
     "tier:keystone",

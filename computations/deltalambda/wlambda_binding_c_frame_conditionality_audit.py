@@ -102,6 +102,9 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+import block_qa_store  # noqa: E402  (story C4: QA records left the in-tree sidecar)
 C_FRAME = r"2\.06934|2\.0202002"
 
 
@@ -159,11 +162,12 @@ def main():
     })
 
     # 2/3. content layer: the block needing scope has it
-    scoped = ROOT / ("folio/quantum-observable-universe/mass-theory/"
-                     "q-beta-categorical-precision-ladder-context.qa.json")
+    scoped = block_qa_store.read_block(
+        "folio/quantum-observable-universe/mass-theory/"
+        "q-beta-categorical-precision-ladder-context", ROOT)
     nmark = 0
-    if scoped.exists():
-        txt = scoped.read_text().lower()
+    if scoped is not None:
+        txt = json.dumps(scoped, indent=2, ensure_ascii=False).lower()
         for tok in ("convention d", "convention-d", "c-scoped", "c-conditional",
                     "cds1", "z_d"):
             nmark += txt.count(tok)

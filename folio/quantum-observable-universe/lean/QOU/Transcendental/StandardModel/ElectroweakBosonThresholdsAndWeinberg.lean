@@ -308,7 +308,7 @@ noncomputable def trivialModel :
     mul_nonneg (sq_nonneg _) ha2_nonneg
   have ha1_gt2 : 2 < ewFixedPointConst q := by
     unfold ewFixedPointConst ewDressedTreeComplexity ewBareCrossingComplexity
-    rw [ewBringZeroMode_eq_one_div_pi, hq2_val]
+    rw [ewBringZeroMode_eq_one_div_pi, hq2_val, Ring.inverse_eq_inv']
     have h4 : 2 < qIntBal q 4 := hqbal_gt_two 4 (by omega)
     have h6 : 2 < qIntBal q 6 := hqbal_gt_two 6 (by omega)
     have h8 : 2 < qIntBal q 8 := hqbal_gt_two 8 (by omega)

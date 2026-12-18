@@ -26,11 +26,15 @@ import numpy as np
 from scipy.sparse.linalg import LinearOperator, eigsh
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _precision import set_compute_dps
 from witness_base import WitnessBuilder
 from lean_uniqueness_refs import lean_uniqueness_ref
 from mass_at_3A_proper import atom_braid_word_3A
-from q_parameter import Q as q0
+from q_parameter import q_at
 from probe_4_li6_rectangular_python import build_seminormal_fast, apply_T_w, apply_T_w_T
+
+set_compute_dps(85)
+q0 = q_at(85)
 
 
 def hook_dim(p):

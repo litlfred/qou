@@ -83,7 +83,7 @@ noncomputable def addTo {k : ℕ} (ν : YLevel k) (s : {s : ℕ × ℕ // IsAdda
     YLevel (k + 1) :=
   ⟨addCellOrSelf ν.1 s.1, by rw [addCellOrSelf_of s.2, QOU.Mathlib.card_addCell, ν.2]⟩
 
-open Classical in
+
 /-- **The Young graph.** The edge multiplicity from `ν` to `λ` is the number of addable cells of
 `ν` whose addition gives `λ` (the branching multiplicity of `H_{k+1} ↓ H_k`). -/
 noncomputable def youngGraph : GradedGraph.{0} where
@@ -102,7 +102,6 @@ noncomputable def ocneanuW (q z : R) : ∀ k, youngGraph.V k → R :=
 theorem ocneanu_coherent {q : R} (hq0 : q ≠ 0)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : R)) ^ k ≠ 1) (z : R) :
     Coherent youngGraph (ocneanuW q z) := by
-  classical
   intro k ν
   have hb := sum_addable_ocneanuWeight hq0 hgen z ν.1
   change ocneanuWeight q z ν.1 = _

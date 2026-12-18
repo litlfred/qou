@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "One spin-isospin element for the magnetic and axial channels",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-constituent-magnetic-moment"
+    "papers/quantum-observable-universe/blocks/def-constituent-magnetic-moment",
+    "papers/quantum-observable-universe/blocks/prop-nucleon-q-tensor-element"
   ],
   "tags": [
     "magnetic-moment",

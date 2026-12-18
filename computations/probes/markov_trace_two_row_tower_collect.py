@@ -5,6 +5,13 @@ Usage: markov_trace_two_row_tower_collect.py OUT.witness.json CHAIN.json ...
 Each row is cross-checked against the v9 certificate's tr_markov_d where v9
 computed one (A <= 8); the witness records the agreement.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -44,6 +51,6 @@ w = {
     "cross_check_v9": checks,
     "rows": rows,
 }
-json.dump(w, open(out, "w"), indent=1)
+atomic_write_json(out, w, indent=1, ensure_ascii=True)
 print(len(rows), "rows,", len(checks), "cross-checked against v9; max diff",
       max((mp.mpf(c["abs_diff"]) for c in checks), default=0))

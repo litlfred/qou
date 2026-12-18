@@ -54,7 +54,7 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 _UPSTREAM_RECORDS: list = []
 from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 # ── Canonical q_0 at 50 dps ──────────────────────────────────────
 Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
@@ -209,6 +209,7 @@ def a_K_dual_decomposition(atom: str) -> tuple[mp.mpf, mp.mpf, dict]:
         "self_conjugate_contribution": mp.nstr(sc_contrib, 20),
         "chirality_contribution_signed": mp.nstr(chi_contrib_signed, 20),
         "chirality_contribution_abs": mp.nstr(chi_contrib_abs, 20),
+        "weight_family": "markov_y_lambda_convention_D",
         "per_partition": breakdown,
     }
 

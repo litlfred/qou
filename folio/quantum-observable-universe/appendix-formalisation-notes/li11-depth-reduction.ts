@@ -9,4 +9,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.Li11DepthReduction.Li11Data.dehnSuslin₂_li11_reduction",
   },
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): formal status of the cited analytic identity: \"The analytic identity is cited, not formalised.\" The closing back-reference to conj:depth-2-identification-bloch-suslin replaces the forward link that block had to this one." },
+  ],
 });

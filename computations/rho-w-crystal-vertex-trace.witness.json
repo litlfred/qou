@@ -1,6 +1,6 @@
 {
   "computation": "rho-w-crystal-vertex-trace",
-  "description": "Genuine Kashiwara crystal-vertex trace \u03c1_w := \u27e8v_T|\u03c1_\u03bb(\u03b2_D)|v_T\u27e9 over crystal vertices w = T \u2208 SYT(\u03bb) = B(\u03bb), via the Hoefsmit/Young seminormal representation built from first principles (content-determined, parameter-free). The crystal-summed \u0394_\u03bb^{\u03c1_w} = \u03a3_w n^w_\u03bb \u03c1_w with regular multiplicity n^w_\u03bb = 1 equals the trace = \u03c7^\u03bb(\u03b2_D) (FORCED identity, cross-checked against chi-deuteron-h6-at-q0-50dps.witness.json). Reports the honest parameter-free deuteron \u0394_\u03bb residual. NO C_knot, NO scale menu, NO back-solve. See docs/audits/2026-05-31-rho-w-crystal-vertex-trace-design.md.",
+  "description": "Genuine Kashiwara crystal-vertex trace ρ_w := ⟨v_T|ρ_λ(β_D)|v_T⟩ over crystal vertices w = T ∈ SYT(λ) = B(λ), via the Hoefsmit/Young seminormal representation built from first principles (content-determined, parameter-free). The crystal-summed Δ_λ^{ρ_w} = Σ_w n^w_λ ρ_w with regular multiplicity n^w_λ = 1 equals the trace = χ^λ(β_D) (FORCED identity, cross-checked against chi-deuteron-h6-at-q0-50dps.witness.json). Reports the honest parameter-free deuteron Δ_λ residual. NO C_knot, NO scale menu, NO back-solve. See docs/audits/2026-05-31-rho-w-crystal-vertex-trace-design.md.",
   "atom": "deuteron",
   "Z": 1,
   "N": 1,
@@ -13,23 +13,24 @@
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "read from the chi cache this script cross-checks against (chi-deuteron-h6-at-q0-50dps.witness.json), so both sides of Sum_w rho_w = chi^lambda are evaluated at one anchor by construction",
   "m_e_MeV": "0.51099895069",
-  "dps": 70,
+  "dps": 85,
   "parameter_free": true,
   "free_parameters": [],
   "multiplicity_convention": "n^w_lambda = 1 (regular; diagonal counts each crystal vertex once)",
   "forced_identity": "Delta_lambda^{rho_w} = sum_w rho_w = tr rho_lambda(beta) = chi^lambda(beta)",
-  "crosscheck_max_abs_err_vs_chi_cache": "1.35671768802899470500126409772952192030195135717579757577920e-49",
-  "sum_signed_y_delta_sgn_f": "-0.717445421638373002107157942483209074290265147127090471825104",
-  "B_pred_MeV": "0.366613857634553224715582867547019209906211746663821699175325",
-  "B_D_AME_MeV": "2.22456600000000000000000000000000000000000000000000000000000",
-  "rel_err": "-0.835197581175585159210568323193369308932074055494949711909952",
-  "captured_fraction": "0.164802418824414840789431676806630691067925944505050288090048",
-  "delta_lambda_residual_predicted_m_e": "-0.717445421638373002107157942483209074290265147127090471825104",
-  "delta_lambda_residual_target_m_e": "-4.35336706072718295820029328600733452124498334163105715632991",
-  "unaccounted_residual_m_e": "3.63592163908880995609313534352412544695471819450396668450481",
-  "c_knot_backsolve_NOT_applied": "6.06787210487139930636097626840339429540668782813218785762902",
+  "crosscheck_max_abs_err_vs_chi_cache": "1.27600359995467971538010369425907298790573032458923978817281e-79",
+  "sum_signed_y_delta_sgn_f": "0.531580408745869108170815663342480338438426782061337433745521",
+  "B_pred_MeV": "0.271637031076500413147372909249423751043992158807736743861978",
+  "B_D_AME_MeV": "2.2245662",
+  "rel_err": "-0.877892134171372192408851258618680913589358608969363670156465",
+  "captured_fraction": "0.122107865828627807591148741381319086410641391030636329843535",
+  "delta_lambda_residual_predicted_m_e": "0.531580408745869108170815663342480338438426782061337433745521",
+  "delta_lambda_residual_target_m_e": "-4.35336745211741914154418671962928918631983580678456050314517",
+  "unaccounted_residual_m_e": "4.88494786086328824971500238297176952475826258884589793689069",
+  "c_knot_backsolve_NOT_applied": "8.18948061383243932444327627620258143001149789891563753901527",
   "closure_status": "does_not_close",
-  "verdict": "\u03c1_w is genuinely parameter-free; precisely because it is, the crystal-summed trace collapses to \u03c7^\u03bb and carries NO degree of freedom beyond the character the six prior ans\u00e4tze already exhausted. The deuteron target \u22124.353 m_e is unreachable without the forbidden back-solve C_knot. Negative result: Option-E crystal weights do NOT close the \u0394_\u03bb gate.",
+  "verdict": "ρ_w is genuinely parameter-free; precisely because it is, the crystal-summed trace collapses to χ^λ and carries NO degree of freedom beyond the character the six prior ansätze already exhausted. The deuteron target −4.353 m_e is unreachable without the forbidden back-solve C_knot. Negative result: Option-E crystal weights do NOT close the Δ_λ gate.",
+  "weight_family": "markov_y_lambda_convention_D",
   "by_partition": [
     {
       "partition": [
@@ -37,11 +38,11 @@
       ],
       "n_crystal_vertices": 1,
       "delta_lambda_rho_w": "1.55987019956415159270616662243717165995249182001736432823120",
-      "chi_lambda_cached": "1.55987019956415159270616662243717165995249182001750000000000",
-      "crosscheck_abs_err": "1.35671768802899470500126409772952192030195135717579757577920e-49",
+      "chi_lambda_cached": "1.55987019956415159270616662243717165995249182001736432823120",
+      "crosscheck_abs_err": "1.27600359995467971538010369425907298790573032458923978817281e-79",
       "sgn_w0": 1,
-      "y_lambda": "0.115324224902066166110369069890190531513760477331510000000000",
-      "signed_contribution": "0.179890821712567051197853247097834399202216545043189869838475"
+      "y_lambda": "0.115324224902066166110369069890190531513760477331516775988521",
+      "signed_contribution": "0.179890821712567051197853247097834399202216545043200439501041"
     },
     {
       "partition": [
@@ -49,12 +50,12 @@
         1
       ],
       "n_crystal_vertices": 5,
-      "delta_lambda_rho_w": "3.21631734223588117593389554252467310489470023646952519097669",
-      "chi_lambda_cached": "3.21631734223588117593389554252467310489470023646960000000000",
-      "crosscheck_abs_err": "7.48090233069650429952791531784168250191442939158683127455258e-50",
+      "delta_lambda_rho_w": "-0.682285012760570446412399508476200233350969050584627512220201",
+      "chi_lambda_cached": "-0.682285012760570446412399508476200233350969050584627512220201",
+      "crosscheck_abs_err": "5.14049819681759752910543567609253881015877399567454528272481e-80",
       "sgn_w0": -1,
-      "y_lambda": "0.0789529624759266789877196313922109985250813198538350000000000",
-      "signed_contribution": "-1.26968891216110876390477984729736329645546366913653277564083"
+      "y_lambda": "0.0789529624759266789877196313922109985250813198538362583216537",
+      "signed_contribution": "0.269342115051862369000767089879355249097713562128770616213968"
     },
     {
       "partition": [
@@ -62,12 +63,12 @@
         2
       ],
       "n_crystal_vertices": 9,
-      "delta_lambda_rho_w": "1.67439526203425534316948357735572383761819542334696552271483",
-      "chi_lambda_cached": "1.67439526203425534316948357735572383761819542334700000000000",
-      "crosscheck_abs_err": "3.44772851666716616993943235681667763334475682194006387298146e-50",
+      "delta_lambda_rho_w": "0.329080347539613237757041537522217805322746281654893046225972",
+      "chi_lambda_cached": "0.329080347539613237757041537522217805322746281654893046225972",
+      "crosscheck_abs_err": "6.95164220549572287256707222199023942522159199955266028717585e-80",
       "sgn_w0": 1,
-      "y_lambda": "0.0460324346920204269365201537865815444993168134807710000000000",
-      "signed_contribution": "0.693688414933982600253256689553300056166440437407230307511315"
+      "y_lambda": "0.0460324346920204269365201537865815444993168134807711627754234",
+      "signed_contribution": "0.136335326458901682180230144685517274730856501121845152966161"
     },
     {
       "partition": [
@@ -76,9 +77,9 @@
         1
       ],
       "n_crystal_vertices": 10,
-      "delta_lambda_rho_w": "-0.469805886377694738373088528564156662901499196516238690973005",
-      "chi_lambda_cached": "-0.469805886377694738373088528564156662901499196516240000000000",
-      "crosscheck_abs_err": "1.30902699476808845423363863001866613084508353062516788813302e-51",
+      "delta_lambda_rho_w": "-1.20480513408904022414351350854749422802367319904951226112068",
+      "chi_lambda_cached": "-1.20480513408904022414351350854749422802367319904951226112068",
+      "crosscheck_abs_err": "9.03688319983666714898586800137870511349458873036049457434694e-80",
       "sgn_w0": -1,
       "y_lambda": "0.0",
       "signed_contribution": "0.0"
@@ -89,12 +90,12 @@
         3
       ],
       "n_crystal_vertices": 5,
-      "delta_lambda_rho_w": "4.24940202291765676672599113116341288270661335425523685890131",
-      "chi_lambda_cached": "4.24940202291765676672599113116341288270661335425520000000000",
-      "crosscheck_abs_err": "3.68589013124701146391898611255962252838793259558224916579205e-50",
+      "delta_lambda_rho_w": "0.713945151751385746422521259707908020503549070401029543871229",
+      "chi_lambda_cached": "0.713945151751385746422521259707908020503549070401029543871229",
+      "crosscheck_abs_err": "4.66575585076430166395536776057006414056345139314277694547956e-80",
       "sgn_w0": -1,
-      "y_lambda": "0.0151238100980233193044702778139041150733963204144720000000000",
-      "signed_contribution": "-0.321335746123813889653488031836980233203458460440977873534061"
+      "y_lambda": "0.0151238100980233193044702778139041150733963204144722934848800",
+      "signed_contribution": "-0.0539878544774619942080348183202265845923598262324787749356489"
     },
     {
       "partition": [
@@ -103,9 +104,9 @@
         1
       ],
       "n_crystal_vertices": 16,
-      "delta_lambda_rho_w": "-1.97227244615154968904823487800489650545495448631751321404799",
-      "chi_lambda_cached": "-1.97227244615154968904823487800489650545495448631760000000000",
-      "crosscheck_abs_err": "8.67859520088376724092791414262618709844320868479659745462774e-50",
+      "delta_lambda_rho_w": "0.385028611526913938381956652164690950294201101376745183582739",
+      "chi_lambda_cached": "0.385028611526913938381956652164690950294201101376745183582739",
+      "crosscheck_abs_err": "1.58827889423036032269177369312468963126411551978994287332837e-80",
       "sgn_w0": 1,
       "y_lambda": "0.0",
       "signed_contribution": "0.0"
@@ -118,9 +119,9 @@
         1
       ],
       "n_crystal_vertices": 10,
-      "delta_lambda_rho_w": "-0.490125652323030736668322351285703942453755826857356165973649",
-      "chi_lambda_cached": "-0.490125652323030736668322351285703942453755826857360000000000",
-      "crosscheck_abs_err": "3.83402635143391840139617949905062466237246752919646011337914e-51",
+      "delta_lambda_rho_w": "1.00437228553233840966122450447561045637613424327119565617849",
+      "chi_lambda_cached": "1.00437228553233840966122450447561045637613424327119565617849",
+      "crosscheck_abs_err": "7.92258014816229596776307059542940913314031397158030182020846e-80",
       "sgn_w0": 1,
       "y_lambda": "0.0",
       "signed_contribution": "0.0"
@@ -132,9 +133,9 @@
         2
       ],
       "n_crystal_vertices": 5,
-      "delta_lambda_rho_w": "-3.49729440651295305217505302036934348550475474946489548767678",
-      "chi_lambda_cached": "-3.49729440651295305217505302036934348550475474946490000000000",
-      "crosscheck_abs_err": "4.51232322013990064753915638930859161508263410413948225967953e-51",
+      "delta_lambda_rho_w": "-1.18043195360215146053026586174339366883654178077721025379532",
+      "chi_lambda_cached": "-1.18043195360215146053026586174339366883654178077721025379532",
+      "crosscheck_abs_err": "6.73081761504865791263554038822724370312810193093286194325827e-81",
       "sgn_w0": 1,
       "y_lambda": "0.0",
       "signed_contribution": "0.0"
@@ -147,9 +148,9 @@
         1
       ],
       "n_crystal_vertices": 9,
-      "delta_lambda_rho_w": "-0.819654948504483761860233020127346377409857410720284063650326",
-      "chi_lambda_cached": "-0.819654948504483761860233020127346377409857410720350000000000",
-      "crosscheck_abs_err": "6.59363496737856330089068157105031173886081885042163304387132e-50",
+      "delta_lambda_rho_w": "-0.0366981718455234504230486317458484895368740605182065146559255",
+      "chi_lambda_cached": "-0.0366981718455234504230486317458484895368740605182065146559255",
+      "crosscheck_abs_err": "7.68988752186271629154947406226568166252535171218576048700113e-81",
       "sgn_w0": -1,
       "y_lambda": "0.0",
       "signed_contribution": "0.0"
@@ -163,9 +164,9 @@
         1
       ],
       "n_crystal_vertices": 5,
-      "delta_lambda_rho_w": "2.15525533744872064149258960596958308116871167077545965024836",
-      "chi_lambda_cached": "2.15525533744872064149258960596958308116871167077550000000000",
-      "crosscheck_abs_err": "4.03497516384416215633494459073566036725145636785730677299728e-50",
+      "delta_lambda_rho_w": "-0.338262640682700967463372660475148283058477576684900228304688",
+      "chi_lambda_cached": "-0.338262640682700967463372660475148283058477576684900228304688",
+      "crosscheck_abs_err": "1.02000582892936704928888024621587292558487933279679622326805e-80",
       "sgn_w0": 1,
       "y_lambda": "0.0",
       "signed_contribution": "0.0"
@@ -181,13 +182,20 @@
       ],
       "n_crystal_vertices": 1,
       "delta_lambda_rho_w": "-0.676876683432937978862501683751289860087214720521307463346867",
-      "chi_lambda_cached": "-0.676876683432937978862501683751289860087214720521290000000000",
-      "crosscheck_abs_err": "1.74633468667634087857384497816221284591025455993146157982309e-50",
+      "chi_lambda_cached": "-0.676876683432937978862501683751289860087214720521307463346867",
+      "crosscheck_abs_err": "7.89106100959728454319369102390222029762440378735695457030975e-81",
       "sgn_w0": -1,
       "y_lambda": "0.0",
       "signed_contribution": "0.0"
     }
   ],
-  "compute_time_sec": 0.54,
-  "design_note": "docs/audits/2026-05-31-rho-w-crystal-vertex-trace-design.md"
+  "compute_time_sec": "0.34",
+  "design_note": "docs/audits/2026-05-31-rho-w-crystal-vertex-trace-design.md",
+  "scriptFile": "rho_w_crystal_vertex_trace.py",
+  "scriptHash": "6e12801daae6",
+  "scriptCommitSha": "a1d79b174ec286e9b880174f9921963c123ad724",
+  "commitSha": "a1d79b174ec286e9b880174f9921963c123ad724",
+  "engine": "python",
+  "computedAt": "2026-12-16T00:07:46.559819+00:00",
+  "durationMs": 0
 }

@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import Mathlib.Data.Real.Basic
+import QOU.Core.RingInverse
 /-
 # The E₀ tower factor under the dissipative sign: two readings
 
@@ -38,25 +38,78 @@ B `−0.97217 %` (`computations/probes/heat_gap_sweep/probe.py`; not used in any
 **Algebraic part, moved out of `QOU.Transcendental.Nuclear.TowerDissipativeReadings`** (per-theorem strangler,
 `skills/local/qou-lean-rules.md` §7e). Every declaration keeps its old name and namespace.
 -/
+noncomputable section
+
 namespace QOU.Nuclear.TowerDissipativeReadings
 
-/-- The ruled E₀ tower factor, all levels with a plus sign. -/
-noncomputable def ruled (x : ℝ) : ℝ := 1 / (1 - x)
+open QOU.Core.RingInverse
+
+section Ring
+
+variable {R : Type*} [CommRing R]
+
+/-- The ruled E₀ tower factor, all levels with a plus sign: `1/(1 − x)`. -/
+def ruled (x : R) : R := Ring.inverse (1 - x)
 
 /-- Reading A: order-zero term plus the resolvent tower `x/(1+x)`. -/
-noncomputable def readingA (x : ℝ) : ℝ := 1 + x / (1 + x)
+def readingA (x : R) : R := 1 + x * Ring.inverse (1 + x)
 
-/-- Reading B: the tower alternates from the first level. -/
-noncomputable def readingB (x : ℝ) : ℝ := 1 / (1 + x)
+/-- Reading B: the tower alternates from the first level: `1/(1 + x)`. -/
+def readingB (x : R) : R := Ring.inverse (1 + x)
 
-theorem one_lt_readingA (x : ℝ) (hx : 0 < x) : 1 < readingA x := by
+/-- `A = (1+2x)/(1+x)`. -/
+theorem readingA_eq (x : R) (hu : IsUnit (1 + x)) :
+    readingA x = (1 + 2 * x) * Ring.inverse (1 + x) := by
   unfold readingA
-  have : 0 < x / (1 + x) := by positivity
+  have e := Ring.mul_inverse_cancel _ hu
+  · linear_combination (-1) * e
+
+/-- `1/(1−x) − A = 2x²/(1−x²)`: reading A agrees with the ruled factor to first order. -/
+theorem ruled_sub_readingA (x : R) (h1 : IsUnit (1 - x)) (h2 : IsUnit (1 + x))
+    (h3 : IsUnit (1 - x ^ 2)) :
+    ruled x - readingA x = 2 * x ^ 2 * Ring.inverse (1 - x ^ 2) := by
+  unfold ruled readingA
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  · linear_combination (-x^3*Ring.inverse (1 - x)*Ring.inverse (1
+      + x)*Ring.inverse (1 - x ^ 2) - x^2*Ring.inverse (1 - x)*Ring.inverse (1
+      + x)*Ring.inverse (1 - x ^ 2) + 2*x^2*Ring.inverse (1 - x ^ 2)
+      + x*Ring.inverse (1 - x)*Ring.inverse (1 + x)*Ring.inverse (1 - x ^ 2) + x*Ring.inverse (1
+      + x) + Ring.inverse (1 - x)*Ring.inverse (1
+      + x)*Ring.inverse (1 - x ^ 2) - Ring.inverse (1 - x) + 1) * e1
+      + (-Ring.inverse (1 - x)*(x - 1)*(x^3*Ring.inverse (1 + x)*Ring.inverse (1 - x ^ 2)
+      + 2*x^2*Ring.inverse (1 - x ^ 2) - x*Ring.inverse (1 + x)*Ring.inverse (1 - x ^ 2)
+      + x*Ring.inverse (1 + x) - Ring.inverse (1 - x) + 1)) * e2
+      + (-Ring.inverse (1 - x)*Ring.inverse (1 + x)*(x - 1)*(x + 1)*(x*Ring.inverse (1
+      + x) - Ring.inverse (1 - x) + 1)) * e3
+
+/-- `(A − 1) + (B − 1) = 0`: the two readings are mirror images about `1`. -/
+theorem readingA_add_readingB (x : R) (hu : IsUnit (1 + x)) :
+    (readingA x - 1) + (readingB x - 1) = 0 := by
+  unfold readingA readingB
+  have e := Ring.mul_inverse_cancel _ hu
+  · linear_combination (1) * e
+
+end Ring
+
+section Ordered
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem one_lt_readingA (x : K) (hx : 0 < x) (hu : IsUnit (1 + x)) : 1 < readingA x := by
+  unfold readingA
+  have : 0 < x * Ring.inverse (1 + x) := mul_pos hx (inverse_pos_of_pos (by linarith) hu)
   linarith
 
-theorem readingB_lt_one (x : ℝ) (hx : 0 < x) : readingB x < 1 := by
+theorem readingB_lt_one (x : K) (hx : 0 < x) (hu : IsUnit (1 + x)) : readingB x < 1 := by
   unfold readingB
-  rw [div_lt_one (by linarith)]
-  linarith
+  have e := Ring.mul_inverse_cancel _ hu
+  have hi := inverse_pos_of_pos (show (0 : K) < 1 + x by linarith) hu
+  nlinarith
+
+end Ordered
 
 end QOU.Nuclear.TowerDissipativeReadings
+
+end

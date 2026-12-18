@@ -1,0 +1,115 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0587",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Production Coulomb uses the cell c = q₀² (was the selected c = 1)",
+  "decides": "Production Coulomb uses the cell c = q₀² (was the selected c = 1)",
+  "statement": "Production Coulomb uses the cell c = q₀² (was the selected c = 1).",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "q0",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep c = 1 in production",
+      "chosen": false
+    },
+    {
+      "label": "Wire only for A ≤ 4",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L124",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L124",
+      "quote": "Wire c = q₀² (PR, no merge)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11341",
+      "url": "https://github.com/litlfred/qou/pull/11341"
+    },
+    {
+      "kind": "file",
+      "ref": "PR (this change); `docs/audits/2026-12-04-coulomb-alpha-one-radius-and-quasispin-preformation.md` (PR #11341)"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 124"
+    }
+  ],
+  "summary": "Production Coulomb uses the cell c = q₀² (was the selected c = 1)",
+  "createdAt": "2026-12-04",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L124",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11341",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

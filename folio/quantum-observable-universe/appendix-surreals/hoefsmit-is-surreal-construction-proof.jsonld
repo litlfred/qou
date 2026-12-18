@@ -18,6 +18,11 @@
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
     "papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid"
   ],
+  "cites": [
+    "references/gonshor1986",
+    "references/conway1976",
+    "references/hoefsmit1974"
+  ],
   "text": "hoefsmit-is-surreal-construction-proof.md",
   "provenance": "authored"
 }

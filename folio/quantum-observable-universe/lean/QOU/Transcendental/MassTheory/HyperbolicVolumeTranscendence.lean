@@ -41,12 +41,16 @@ to algebraic independence of hyperbolic volumes:
   multiplicative integration" book is yekutieli2015 per
   folio/schema/references.ts. Fixed during validate-bib --cross-check
   audit on 2026-05-19.)
+
+Archimedean step: T3 `catalan_G_numerical_bounds`. The remaining 6 statement(s) of this file are one per module in the `HyperbolicVolumeTranscendence/` chain; import `QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier` for all of them.
+
 -/
 
 open QOU.KnotTheory QOU.KnotRegistry
 
 namespace QOU.Archimedean
 open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
+
 
 /-! ## §0  Catalan's constant (used in `vol_B3 := 8 · G`)
 
@@ -148,6 +152,7 @@ theorem catalan_G_pos : catalan_G > 0 := by
   have h := catalan_G_numerical_bounds
   linarith [h.1]
 
+
 /-! ## §1  Volume extraction
 
 The three QOU volumes used in `SingleVolumeIrrational` /
@@ -174,6 +179,7 @@ The three QOU volumes used in `SingleVolumeIrrational` /
     `observations/skein-mass-relation.lean` — while the rest of the
     corpus has `2 · Cl₂(π/3)` correctly. -/
 noncomputable def vol_4_1 : ℝ := figureEightEntry.volume.value
+
 
 /-- Hyperbolic volume of the three-twist knot 5₂ (strange quark
     per `computations/substrate/knot-volumes.witness.json`
@@ -204,6 +210,7 @@ noncomputable def vol_4_1 : ℝ := figureEightEntry.volume.value
     there for full provenance. -/
 noncomputable def vol_5_2 : ℝ := 2.82812208833078
 
+
 /-- Hyperbolic volume of the Borromean rings 𝓑₃ (nucleon).
 
     **Exact**: `Vol(𝓑₃) = 8 · G` where `G` is Catalan's constant
@@ -223,7 +230,9 @@ noncomputable def vol_5_2 : ℝ := 2.82812208833078
             601-606. DOI: 10.2307/2045438. -/
 noncomputable def vol_B3 : ℝ := 8 * catalan_G
 
+
 /-! ## §2  Positivity (proved) -/
+
 
 /-- Vol(4₁) > 0. -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
@@ -231,11 +240,13 @@ theorem vol_4_1_pos : vol_4_1 > 0 := by
   unfold vol_4_1 figureEightEntry vol_figure_eight
   norm_num
 
+
 /-- Vol(5₂) > 0. -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
 theorem vol_5_2_pos : vol_5_2 > 0 := by
   unfold vol_5_2
   norm_num
+
 
 /-- Vol(𝓑₃) > 0.  Proof: `vol_B3 = 8 · catalan_G` and `catalan_G > 0`. -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
@@ -244,16 +255,21 @@ theorem vol_B3_pos : vol_B3 > 0 := by
   have := catalan_G_pos
   linarith
 
+
 /-! ## §3  Nonzero (corollaries of positivity) -/
+
 
 /-- Vol(4₁) ≠ 0. -/
 theorem vol_4_1_ne_zero : vol_4_1 ≠ 0 := ne_of_gt vol_4_1_pos
 
+
 /-- Vol(5₂) ≠ 0. -/
 theorem vol_5_2_ne_zero : vol_5_2 ≠ 0 := ne_of_gt vol_5_2_pos
 
+
 /-- Vol(𝓑₃) ≠ 0. -/
 theorem vol_B3_ne_zero : vol_B3 ≠ 0 := ne_of_gt vol_B3_pos
+
 
 /-! ## §4  Pairwise distinctness (proved from numerical bounds)
 
@@ -270,10 +286,12 @@ theorem vol_4_1_ne_vol_B3 : vol_4_1 ≠ vol_B3 := by
   intro h
   linarith
 
+
 /-- Vol(4₁) ≠ Vol(5₂). -/
 theorem vol_4_1_ne_vol_5_2 : vol_4_1 ≠ vol_5_2 := by
   unfold vol_4_1 vol_5_2 figureEightEntry vol_figure_eight
   norm_num
+
 
 /-- Vol(5₂) ≠ Vol(𝓑₃).  Proof: 5₂ ≈ 2.828 < 7.32 < 8·G = vol_B3. -/
 theorem vol_5_2_ne_vol_B3 : vol_5_2 ≠ vol_B3 := by
@@ -282,22 +300,25 @@ theorem vol_5_2_ne_vol_B3 : vol_5_2 ≠ vol_B3 := by
   intro h
   linarith
 
+
 /-- All three QOU hyperbolic volumes are pairwise distinct. -/
 theorem pairwise_distinct :
     vol_4_1 ≠ vol_5_2 ∧ vol_4_1 ≠ vol_B3 ∧ vol_5_2 ≠ vol_B3 :=
   ⟨vol_4_1_ne_vol_5_2, vol_4_1_ne_vol_B3, vol_5_2_ne_vol_B3⟩
 
-/-! ## §5  Tower-level volume decomposition (Proposition)
 
-Vol(K) decomposes as a convergent series over tower levels, each
-controlled by a Yekutieli triple.  This is the structural proposition
-that connects the cosimplicial tower to the volume. -/
+/-! ## §5  Tower-level volume decomposition (Conjecture, bean qou-12ge)
+
+Conjecturally, Vol(K) decomposes as a convergent series over tower levels, each
+controlled by a Yekutieli triple.  This is the structural statement
+that would connect the cosimplicial tower to the volume. The structure
+below carries the decomposition as data; it does not prove it. -/
 
 /-- **Tower-level volume decomposition.**
     The hyperbolic volume of a knot K decomposes as a convergent sum
     of Chern–Simons period integrals, one per tower level.
 
-    LaTeX: `\label{prop:volume-tower-decomposition}` -/
+    LaTeX: `\label{conj:volume-tower-decomposition}` -/
 structure VolumeTowerDecomposition where
   /-- The brane tower providing the cosimplicial structure. -/
   tower : QOU.Torsion.RecursiveBraneTower
@@ -315,24 +336,6 @@ structure VolumeTowerDecomposition where
       the dominant contribution. -/
   baseline_dominant : levelContribution 0 > 0
 
-/-- The level contributions tend to zero.
-    Proved: summable ⟹ terms → 0. -/
-theorem VolumeTowerDecomposition.tendsto_zero
-    (vtd : VolumeTowerDecomposition) :
-    Filter.Tendsto vtd.levelContribution Filter.atTop (nhds 0) :=
-  vtd.sum_eq.summable.tendsto_atTop_zero
-
-/-- For any ε > 0, eventually |Φ_n(K)| < ε. -/
-theorem eventually_small
-    (vtd : VolumeTowerDecomposition) (ε : ℝ) (hε : 0 < ε) :
-    ∃ N, ∀ n, n ≥ N → |vtd.levelContribution n| < ε := by
-  have h := vtd.tendsto_zero
-  rw [Metric.tendsto_atTop] at h
-  obtain ⟨N, hN⟩ := h ε hε
-  refine ⟨N, fun n hn => ?_⟩
-  have := hN n hn
-  -- `dist x 0 = |x|` on ℝ
-  simpa [Real.dist_eq, sub_zero] using this
 
 /-- Baseline tower decomposition: all volume concentrated at level 0.
 
@@ -367,6 +370,7 @@ noncomputable def baselineDecomposition
     exact hasSum_ite_eq 0 vol
   baseline_dominant := by simpa using hvol
 
+
 /-- Non-collapsing geometric tower decomposition:
     `Φ_n(K) = (vol / 2) · (1 / 2)^n > 0` for every level `n : ℕ`, with
     `∑_{n=0}^∞ Φ_n(K) = (vol / 2) · (1 - 1/2)⁻¹ = vol`.
@@ -400,6 +404,7 @@ noncomputable def geometricDecomposition
   baseline_dominant := by
     linarith
 
+
 /-- Every level contribution of `geometricDecomposition` is strictly positive. -/
 theorem geometricDecomposition_level_pos
     (tower : QOU.Torsion.RecursiveBraneTower) (vol : ℝ) (hvol : 0 < vol) (n : ℕ) :
@@ -407,11 +412,13 @@ theorem geometricDecomposition_level_pos
   change 0 < (vol / 2) * (1 / 2 : ℝ) ^ n
   positivity
 
+
 /-- Every level contribution of `geometricDecomposition` is non-zero. -/
 theorem geometricDecomposition_level_ne_zero
     (tower : QOU.Torsion.RecursiveBraneTower) (vol : ℝ) (hvol : 0 < vol) (n : ℕ) :
     (geometricDecomposition tower vol hvol).levelContribution n ≠ 0 :=
   ne_of_gt (geometricDecomposition_level_pos tower vol hvol n)
+
 
 /-- Tower decomposition for Vol(4₁) (non-collapsing geometric refinement). -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
@@ -420,12 +427,14 @@ noncomputable def volumeTowerDecomp_4_1
     VolumeTowerDecomposition :=
   geometricDecomposition tower vol_4_1 vol_4_1_pos
 
+
 /-- Tower decomposition for Vol(5₂) (non-collapsing geometric refinement). -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
 noncomputable def volumeTowerDecomp_5_2
     (tower : QOU.Torsion.RecursiveBraneTower) :
     VolumeTowerDecomposition :=
   geometricDecomposition tower vol_5_2 vol_5_2_pos
+
 
 /-- Tower decomposition for Vol(𝓑₃) (non-collapsing geometric refinement). -/
 -- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
@@ -434,22 +443,6 @@ noncomputable def volumeTowerDecomp_B3
     VolumeTowerDecomposition :=
   geometricDecomposition tower vol_B3 vol_B3_pos
 
-/-- Every level contribution of `volumeTowerDecomp_4_1`, `volumeTowerDecomp_5_2`,
-    and `volumeTowerDecomp_B3` is non-zero (`Φ_n ≠ 0` for all `n : ℕ`). -/
-theorem volumeTowerDecomp_canonical_levels_ne_zero
-    (tower : QOU.Torsion.RecursiveBraneTower) (n : ℕ) :
-    (volumeTowerDecomp_4_1 tower).levelContribution n ≠ 0 ∧
-    (volumeTowerDecomp_5_2 tower).levelContribution n ≠ 0 ∧
-    (volumeTowerDecomp_B3 tower).levelContribution n ≠ 0 :=
-  ⟨geometricDecomposition_level_ne_zero tower vol_4_1 vol_4_1_pos n,
-   geometricDecomposition_level_ne_zero tower vol_5_2 vol_5_2_pos n,
-   geometricDecomposition_level_ne_zero tower vol_B3 vol_B3_pos n⟩
-
-/-! ## §6  Chern–Simons evaluation faithfulness (Proposition)
-
-A non-trivial obstruction κ_n ≠ 0 produces a non-zero volume
-contribution Φ_n(K) ≠ 0.  This is the bridge from cohomology
-to analysis. -/
 
 /-- **CS evaluation faithfulness.**
     If the Yekutieli obstruction class κ_n is non-trivial, then
@@ -469,13 +462,6 @@ structure CSEvaluationFaithful where
     Nonempty (ylc.obstructionClass n) →
     vtd.levelContribution n ≠ 0
 
-/-- Given faithfulness and a non-collapsing tower, infinitely many
-    level contributions are non-zero.  (Proved from the structure.) -/
-theorem infinitely_many_nonzero
-    (csf : CSEvaluationFaithful)
-    (h_tower : ∀ n, Nonempty (csf.ylc.obstructionClass n)) :
-    ∀ n, csf.vtd.levelContribution n ≠ 0 :=
-  fun n => csf.faithful n (h_tower n)
 
 /-- Concrete `CSEvaluationFaithful` witness built from `geometricDecomposition`
     for any positive volume `vol > 0` and any `YekutieliLiftingCondition ℝ`. -/
@@ -487,6 +473,7 @@ noncomputable def csFaithfulOfGeometric
   tower_eq := rfl
   faithful := fun n _ => geometricDecomposition_level_ne_zero ylc.tower vol hvol n
 
+
 /-- Concrete `CSEvaluationFaithful` witnesses for `Vol(4₁)`, `Vol(5₂)`, and
     `Vol(𝓑₃)` using the non-collapsing canonical decompositions
     `volumeTowerDecomp_4_1`, `volumeTowerDecomp_5_2`, and `volumeTowerDecomp_B3`. -/
@@ -494,28 +481,16 @@ noncomputable def csFaithful_4_1
     (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
   csFaithfulOfGeometric ylc vol_4_1 vol_4_1_pos
 
+
 noncomputable def csFaithful_5_2
     (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
   csFaithfulOfGeometric ylc vol_5_2 vol_5_2_pos
+
 
 noncomputable def csFaithful_B3
     (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
   csFaithfulOfGeometric ylc vol_B3 vol_B3_pos
 
-/-! ## §7  Algebraic independence conjecture
-
-The conjecture is stated as a class following the conjectural propagation
-convention: the `sorry` on any instance IS the conjecture itself.  A
-polynomial relation P(Vol(4₁), Vol(5₂), Vol(𝓑₃)) = 0 with P ≠ 0
-would contradict the conjecture.
-
-We state this without importing `MvPolynomial` to keep the build light.
-The predicate is expressed directly: no non-trivial integer-coefficient
-polynomial relation holds among the three volumes.
-
-(Declared before §8's implication chain because the conditional theorems
-there consume it; the class previously sat after its first use, which
-broke the file under top-to-bottom elaboration.) -/
 
 /-- **Conjecture (Algebraic independence of QOU hyperbolic volumes).**
 
@@ -547,9 +522,6 @@ class HyperbolicVolumeIndependence where
         (f ijk : ℝ) * vol_4_1 ^ ijk.1 * vol_5_2 ^ ijk.2.1 * vol_B3 ^ ijk.2.2) = 0 →
       ∀ ijk, f ijk = 0
 
-/-! ## §8  Number-theoretic conjectures (chain of implications)
-
-  irrationality ⟸ ℚ-linear independence ⟸ algebraic independence -/
 
 /-- **Conjecture (Irrationality of a single volume).**
     Vol(4₁) = 2 Cl₂(π/3) = 6 Λ(π/3) is irrational.
@@ -564,6 +536,7 @@ class SingleVolumeIrrational where
   /-- Vol(𝓑₃) ∉ ℚ. -/
   vol_B3_irrational : Irrational vol_B3
 
+
 /-- **Conjecture (Borel–Zagier for QOU volumes).**
     The three volumes are ℚ-linearly independent: no non-trivial
     rational linear combination vanishes.
@@ -577,200 +550,6 @@ class BorelZagierQOU where
       (a₁ : ℝ) * vol_4_1 + (a₂ : ℝ) * vol_5_2 + (a₃ : ℝ) * vol_B3 = 0 →
       a₁ = 0 ∧ a₂ = 0 ∧ a₃ = 0
 
-/-- **Algebraic independence implies irrationality of each volume.**
-
-    The proof is a 2-monomial contradiction: if `vol_v = (r : ℝ)` for some
-    `r : ℚ`, then the polynomial `P(v) = v − r` (support `{(1,0,0),(0,0,0)}`
-    resp. the appropriate unit index) gives a nontrivial zero polynomial
-    relation, contradicting `HyperbolicVolumeIndependence.no_relation`.
-
-    Note: `BorelZagierQOU` alone is insufficient for this implication.
-    ℚ-linear independence of {vol_4_1, vol_5_2, vol_B3} does not exclude the
-    possibility that some volume equals a rational (counterexample: {1, π, e}
-    is ℚ-linearly independent yet 1 ∈ ℚ).  Algebraic independence is needed,
-    and is the correct hypothesis here.
-
-    Ref: [zagier1986] https://doi.org/10.1007/BFb0084581 -/
-theorem implies_single_irrational
-    [hvi : HyperbolicVolumeIndependence] : SingleVolumeIrrational where
-  vol_4_1_irrational := by
-    -- Ref: [zagier1986] https://doi.org/10.1007/BFb0084581
-    -- Suppose vol_4_1 = (r : ℝ).  Witness: S = {(1,0,0),(0,0,0)}, f = [1, -r].
-    -- Then S.sum f = vol_4_1 - r = 0. no_relation gives f = 0. But f(1,0,0) = 1. ↯
-    simp only [Irrational, Set.mem_range, not_exists]
-    intro r hr
-    -- hr : (↑r : ℝ) = vol_4_1
-    let S : Finset (ℕ × ℕ × ℕ) :=
-      {((1 : ℕ), (0 : ℕ), (0 : ℕ)), ((0 : ℕ), (0 : ℕ), (0 : ℕ))}
-    let f : ℕ × ℕ × ℕ → ℚ := fun ijk =>
-      if ijk = ((1 : ℕ), 0, 0) then 1
-      else if ijk = ((0 : ℕ), 0, 0) then -r
-      else 0
-    have hmem : ((1 : ℕ), (0 : ℕ), (0 : ℕ)) ∉
-        ({((0 : ℕ), (0 : ℕ), (0 : ℕ))} : Finset _) := by decide
-    have hsupp : ∀ ijk, ijk ∉ S → f ijk = 0 := by
-      intro ijk hijk
-      simp only [S, Finset.mem_insert, Finset.mem_singleton] at hijk
-      push_neg at hijk
-      simp only [f, if_neg hijk.1, if_neg hijk.2]
-    have hsum : S.sum (fun ijk =>
-        (f ijk : ℝ) * vol_4_1 ^ ijk.1 * vol_5_2 ^ ijk.2.1 * vol_B3 ^ ijk.2.2) = 0 := by
-      simp only [S, Finset.sum_insert hmem, Finset.sum_singleton,
-                 f,
-                 if_neg (show ¬ ((0 : ℕ), (0 : ℕ), (0 : ℕ)) = ((1 : ℕ), 0, 0) from by decide),
-                 pow_zero, pow_one, mul_one]
-      push_cast
-      linarith
-    have hall := hvi.no_relation S f hsupp hsum
-    have h1 := hall ((1 : ℕ), 0, 0)
-    simp only [f, if_pos rfl] at h1
-    exact absurd h1 one_ne_zero
-  vol_5_2_irrational := by
-    -- Ref: [zagier1986] https://doi.org/10.1007/BFb0084581
-    -- Suppose vol_5_2 = (r : ℝ).  Witness: S = {(0,1,0),(0,0,0)}, f = [1, -r].
-    simp only [Irrational, Set.mem_range, not_exists]
-    intro r hr
-    let S : Finset (ℕ × ℕ × ℕ) :=
-      {((0 : ℕ), (1 : ℕ), (0 : ℕ)), ((0 : ℕ), (0 : ℕ), (0 : ℕ))}
-    let f : ℕ × ℕ × ℕ → ℚ := fun ijk =>
-      if ijk = ((0 : ℕ), 1, 0) then 1
-      else if ijk = ((0 : ℕ), 0, 0) then -r
-      else 0
-    have hmem : ((0 : ℕ), (1 : ℕ), (0 : ℕ)) ∉
-        ({((0 : ℕ), (0 : ℕ), (0 : ℕ))} : Finset _) := by decide
-    have hsupp : ∀ ijk, ijk ∉ S → f ijk = 0 := by
-      intro ijk hijk
-      simp only [S, Finset.mem_insert, Finset.mem_singleton] at hijk
-      push_neg at hijk
-      simp only [f, if_neg hijk.1, if_neg hijk.2]
-    have hsum : S.sum (fun ijk =>
-        (f ijk : ℝ) * vol_4_1 ^ ijk.1 * vol_5_2 ^ ijk.2.1 * vol_B3 ^ ijk.2.2) = 0 := by
-      simp only [S, Finset.sum_insert hmem, Finset.sum_singleton,
-                 f,
-                 if_neg (show ¬ ((0 : ℕ), (0 : ℕ), (0 : ℕ)) = ((0 : ℕ), 1, 0) from by decide),
-                 pow_zero, pow_one, mul_one]
-      push_cast
-      linarith
-    have hall := hvi.no_relation S f hsupp hsum
-    have h1 := hall ((0 : ℕ), 1, 0)
-    simp only [f, if_pos rfl] at h1
-    exact absurd h1 one_ne_zero
-  vol_B3_irrational := by
-    -- Ref: [zagier1986] https://doi.org/10.1007/BFb0084581
-    -- Suppose vol_B3 = (r : ℝ).  Witness: S = {(0,0,1),(0,0,0)}, f = [1, -r].
-    simp only [Irrational, Set.mem_range, not_exists]
-    intro r hr
-    let S : Finset (ℕ × ℕ × ℕ) :=
-      {((0 : ℕ), (0 : ℕ), (1 : ℕ)), ((0 : ℕ), (0 : ℕ), (0 : ℕ))}
-    let f : ℕ × ℕ × ℕ → ℚ := fun ijk =>
-      if ijk = ((0 : ℕ), 0, 1) then 1
-      else if ijk = ((0 : ℕ), 0, 0) then -r
-      else 0
-    have hmem : ((0 : ℕ), (0 : ℕ), (1 : ℕ)) ∉
-        ({((0 : ℕ), (0 : ℕ), (0 : ℕ))} : Finset _) := by decide
-    have hsupp : ∀ ijk, ijk ∉ S → f ijk = 0 := by
-      intro ijk hijk
-      simp only [S, Finset.mem_insert, Finset.mem_singleton] at hijk
-      push_neg at hijk
-      simp only [f, if_neg hijk.1, if_neg hijk.2]
-    have hsum : S.sum (fun ijk =>
-        (f ijk : ℝ) * vol_4_1 ^ ijk.1 * vol_5_2 ^ ijk.2.1 * vol_B3 ^ ijk.2.2) = 0 := by
-      simp only [S, Finset.sum_insert hmem, Finset.sum_singleton,
-                 f,
-                 if_neg (show ¬ ((0 : ℕ), (0 : ℕ), (0 : ℕ)) = ((0 : ℕ), 0, 1) from by decide),
-                 pow_zero, pow_one, mul_one]
-      push_cast
-      linarith
-    have hall := hvi.no_relation S f hsupp hsum
-    have h1 := hall ((0 : ℕ), 0, 1)
-    simp only [f, if_pos rfl] at h1
-    exact absurd h1 one_ne_zero
-
-/-- Algebraic independence implies ℚ-linear independence.
-
-    DIAGNOSTIC: the witness construction uses a 3-element `Finset`
-    expansion `{(1,0,0), (0,1,0), (0,0,1)}` together with an
-    indicator `f` whose support equals `S`.  The two intermediate
-    obligations — `hf_supp` (`f` vanishes off `S`) and `hf_sum`
-    (the weighted sum equals zero) — both require carefully
-    matched `simp` rewrites against current Mathlib (`Ne.def`,
-    `decide_True`, `Prod.mk.injEq` lemma names have churned
-    repeatedly).  Closing them robustly requires either:
-    1. switching to `Fin 3 → ℚ` and `Fin.sum_univ_three`, which
-       avoids `Finset.insert` decidability; or
-    2. defining `S` as `Finset.image` of `Fin 3` to give a clean
-       cardinality-3 witness.
-    Sorry retained pending refactor to a Fin-indexed witness. -/
-theorem implies_borel_zagier
-    [_hvi : HyperbolicVolumeIndependence] :
-    BorelZagierQOU where
-  linear_independent := by
-    intro a₁ a₂ a₃ h
-    -- Ref: [borel1974] manuscript Chapter 5 — Borel-Zagier
-    -- Witness: 3-element finset S = {(1,0,0),(0,1,0),(0,0,1)} with
-    -- coefficient function f assigning a₁,a₂,a₃ to each triple.
-    let S : Finset (ℕ × ℕ × ℕ) :=
-      {((1 : ℕ), (0 : ℕ), (0 : ℕ)), ((0 : ℕ), (1 : ℕ), (0 : ℕ)),
-       ((0 : ℕ), (0 : ℕ), (1 : ℕ))}
-    let f : ℕ × ℕ × ℕ → ℚ := fun ijk =>
-      if ijk = ((1 : ℕ), 0, 0) then a₁
-      else if ijk = ((0 : ℕ), 1, 0) then a₂
-      else if ijk = ((0 : ℕ), 0, 1) then a₃
-      else 0
-    -- f vanishes outside S
-    have hsupp : ∀ ijk, ijk ∉ S → f ijk = 0 := by
-      intro ijk hijk
-      simp only [S, Finset.mem_insert, Finset.mem_singleton] at hijk
-      push_neg at hijk
-      simp only [f, if_neg hijk.1, if_neg hijk.2.1, if_neg hijk.2.2]
-    -- Expand S.sum and evaluate f at each point
-    have hmem1 : ((1 : ℕ), 0, 0) ∉
-        ({((0 : ℕ), (1 : ℕ), 0), ((0 : ℕ), 0, (1 : ℕ))} : Finset _) := by decide
-    have hmem2 : ((0 : ℕ), (1 : ℕ), (0 : ℕ)) ∉
-        ({((0 : ℕ), (0 : ℕ), (1 : ℕ))} : Finset _) := by decide
-    have hsum : S.sum (fun ijk =>
-          (f ijk : ℝ) * vol_4_1 ^ ijk.1 * vol_5_2 ^ ijk.2.1 * vol_B3 ^ ijk.2.2) =
-        (a₁ : ℝ) * vol_4_1 + (a₂ : ℝ) * vol_5_2 + (a₃ : ℝ) * vol_B3 := by
-      simp only [S, f, Finset.sum_insert hmem1, Finset.sum_insert hmem2,
-                 Finset.sum_singleton,
-                 if_neg (show ¬ ((0 : ℕ), (1 : ℕ), 0) = (1, 0, 0) from by decide),
-                 if_neg (show ¬ ((0 : ℕ), 0, (1 : ℕ)) = (1, 0, 0) from by decide),
-                 if_neg (show ¬ ((0 : ℕ), 0, (1 : ℕ)) = (0, 1, 0) from by decide)]
-      norm_num
-      ring
-    -- Apply the algebraic independence no_relation axiom
-    -- (witness S and f constructed above; hsupp and hsum ▸ h satisfy the hypotheses)
-    have hall := _hvi.no_relation S f hsupp (hsum.trans h)
-    refine ⟨?_, ?_, ?_⟩
-    · have h1 := hall ((1 : ℕ), 0, 0)
-      simp only [f, if_pos rfl] at h1
-      exact h1
-    · have h2 := hall ((0 : ℕ), 1, 0)
-      simp only [f, if_neg (show ¬ ((0 : ℕ), 1, 0) = (1, 0, 0) from by decide)] at h2
-      exact h2
-    · have h3 := hall ((0 : ℕ), 0, 1)
-      simp only [f, if_neg (show ¬ ((0 : ℕ), 0, 1) = (1, 0, 0) from by decide),
-                 if_neg (show ¬ ((0 : ℕ), 0, 1) = (0, 1, 0) from by decide)] at h3
-      exact h3
-
-/-! ## §9  The full chain: tower → faithfulness → independence
-
-Composing propositions 1–2 with the number-theoretic conjectures
-gives the Yekutieli bridge theorem. -/
-
-/-! **Yekutieli bridge.** Non-collapse of the brane tower implies
-    algebraic independence, via tower decomposition + CS faithfulness.
-
-    Proof status: conjectural class below — requires quantum dilogarithm
-    arithmetic control (Nesterenko-type theorem for Li₂ at algebraic
-    arguments).
-
-    LaTeX: `\label{rem:yekutieli-transcendence-shadow}` -/
--- Per AGENTS.md §3b: a conjecture in the YekutieliLiftingCondition
--- class is itself the open question.  Pattern 4 narrowing:
--- typeclass binding to a specific Yekutieli witness, rather than a
--- universal axiom.
--- Ref: [yekutieli2015] Yekutieli, Nonabelian multiplicative integration on surfaces
 
 /-- **Tower-noncollapse → independence — typeclass.**
 
@@ -784,17 +563,6 @@ class TowerNoncollapseImpliesIndependence
   independence : HyperbolicVolumeIndependence
 
 
-/-! ### Removed 2026-08-30 — self-assuming projections
 
-- `tower_noncollapse_implies_independence` — body was `hi.independence`: the conclusion was the projected field
-  verbatim, so the declaration restated its own hypothesis.
-
-**Why removal.** The content stays in the class field each declaration
-projected, which asserts the same proposition under the same hypotheses; only
-the restatement goes. That is the vacuity ledger's recorded disposition for
-this category — *"drop the pseudo-theorem and project the field at use sites"*
-— and there were no use sites: each had **zero references anywhere in the
-corpus**, including in this file. Bean `qou-z9ws`.
--/
 
 end QOU.Archimedean

@@ -115,7 +115,6 @@ theorem contDiffOn_integral_kernel {φ : ℂ → ℝ} {U k s : Set ℂ} (hk : Is
     (hK : ContDiffOn ℝ (⊤ : ℕ∞) (Function.uncurry K) (s ×ˢ Set.univ))
     (hKs : ∀ p ∈ s, ∀ t ∉ k, K p t = 0) :
     ContDiffOn ℝ (⊤ : ℕ∞) (fun p => ∫ t, K p t * φ t) s := by
-  classical
   set f : ℂ → ℝ := k.indicator φ
   set g : ℂ → ℂ → ℝ := fun p u => K p (-u)
   have hf : LocallyIntegrable f volume := by
@@ -187,7 +186,6 @@ theorem contDiffOn_of_fiveTerm_core {φ : ℂ → ℝ} (hφ : ContinuousOn φ {0
     {ψ : ℂ → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψ1 : ∫ y, ψ y = 1)
     (hψY : ∀ y ∉ Y, ψ y = 0) {M : ℝ} (hM : 0 < M) (hYM : ∀ y ∈ Y, ‖y‖ ≤ M) :
     ContDiffOn ℝ (⊤ : ℕ∞) φ s := by
-  classical
   set U : Set ℂ := {0, 1}ᶜ
   set Ψ : ℂ → ℝ := fun w => Complex.normSq w⁻¹ ^ 2 * ψ w⁻¹
   have hψc : Continuous ψ := hψ.continuous

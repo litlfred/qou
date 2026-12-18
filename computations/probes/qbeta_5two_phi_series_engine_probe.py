@@ -212,10 +212,18 @@ def main() -> int:
     print(f" A4.2 — 5₂ φ_σ1 engine: τ-channel saddle expansion to order {OMAX}")
     print("=" * 78)
 
-    # ---- G1: the saddle ----
-    # V₀'(y) = −3 ln(1+e^y) + 2y = 0 ⇔ (1−x)³ = x², x = −e^y (geometric root)
-    xi = mp.findroot(lambda x: x**3 - 2 * x**2 + 3 * x - 1,
-                     mp.mpc("0.78492", "1.30714"))
+    # ---- G1: the saddle (exact Cardano closed form for x^3 - 2x^2 + 3x - 1 = 0) ----
+    # V₀'(y) = −3 ln(1+e^y) + 2y = 0 ⇔ (1−x)³ = x², x = −e^y (geometric Im > 0 root)
+    _wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(_wdps + 20):
+        _third = mp.mpf(1) / 3
+        _s69 = mp.sqrt(mp.mpf(69)) / 18
+        _u_plus = (-mp.mpf(11) / 54 + _s69) ** _third
+        _u_minus = -((mp.mpf(11) / 54 + _s69) ** _third)
+        _omega = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        _xi_raw = mp.mpf(2) * _third + _omega * _u_plus + mp.conj(_omega) * _u_minus
+        assert abs(_xi_raw ** 3 - 2 * _xi_raw ** 2 + 3 * _xi_raw - 1) < mp.mpf("1e-70")
+    xi = +mp.mpc(mp.re(_xi_raw), mp.im(_xi_raw))
     x_star = xi
     resid = (1 - x_star) ** 3 - x_star ** 2
     g1 = abs(resid) < mp.mpf("1e-50")

@@ -1,4 +1,4 @@
-**Conjecture.** For any :refterm[quantum observable universe]{#quantum-observable-universe} there exists a :refterm[categorical Reeb derivation]{#categorical-reeb-derivation} $(\xi, \varTheta_A)$ on $A$ satisfying the vertical-generator constraint $\mathrm{wt}_{\neq 0} \circ d = \iota_\xi d\varTheta_A$ and the normalization constraint $\varTheta_A(\xi) = \mathrm{id}_{\mathbf{1}}$. Uniqueness of the pair is a separate conjecture.
+For any :refterm[quantum observable universe]{#quantum-observable-universe} there exists a :refterm[categorical Reeb derivation]{#categorical-reeb-derivation} $(\xi, \varTheta_A)$ on $A$ satisfying the vertical-generator constraint $\mathrm{wt}_{\neq 0} \circ d = \iota_\xi d\varTheta_A$ and the normalization constraint $\varTheta_A(\xi) = \mathrm{id}_{\mathbf{1}}$. Uniqueness of the pair is a separate conjecture.
 
 ```tex
 \begin{equation}\label{eq:reeb-exists-diagram}

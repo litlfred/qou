@@ -42,32 +42,46 @@ prop:symmetric-block-domain-weight; molecular_angle_derive_related.py.
 """
 from __future__ import annotations
 
+import os as _os_h3a
 import sys
 from pathlib import Path
 
-import numpy as np
-
 _HERE = Path(__file__).resolve().parent
-_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
-                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), _HERE.parents[1])
-for _p in (str(_HERE),
-           str(_QOU_ROOT / "tools" / "pyhecke" / "python"),
-           str(_QOU_ROOT / "tools" / "qou-substrate" / "python")):
+_QOU_ROOT = next(
+    (_a for _a in Path(__file__).resolve().parents
+     if (_a / "tools" / "qou-substrate" / "python").is_dir()),
+    _HERE.parents[1],
+)
+for _p in (
+    str(_HERE),
+    str(_QOU_ROOT / "tools" / "pyhecke" / "python"),
+    str(_QOU_ROOT / "tools" / "qou-substrate" / "python"),
+):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-import _path_bridge  # noqa: F401
-from witness_base import WitnessBuilder
-from q_parameter import Q as q0
-from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
+import _path_bridge  # noqa: F401, E402
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+
+# Cited producer: build the H_3A seminormal blocks at full mpf precision,
+# not from the float64 npz cache (bean qou-ugh9; coordinator pick 2026-12-11).
+# Must be set before mass_at_3A_proper is imported (it reads the flag once).
+_os_h3a.environ.setdefault("QOU_H3A_MPF", "1")
+from mass_at_3A_proper import _cached_seminormal  # noqa: E402
+
+DPS = 85
 
 
-def is_palindrome(w):
+def is_palindrome(w: tuple[int, ...]) -> bool:
     return list(w) == list(w)[::-1]
 
 
 def main() -> None:
-    w = WitnessBuilder("hybridization-sp-gap-braid", engine="python")
-    q = float(q0)
+    set_compute_dps(DPS)
+    w = WitnessBuilder("hybridization-sp-gap-braid", engine="mpmath")
+    q = q_at(DPS)
 
     print("=" * 74)
     print("Shell-braid derivation of the sp³↔pure-p flip (n=2→3)")
@@ -81,13 +95,21 @@ def main() -> None:
           f"SELF-DUAL ⇒ ℓ=0 (s), symmetric-block character")
     print(f"      p-electron chiral    {p_word}: palindrome={p_pal} ⇒ "
           f"NOT self-dual ⇒ ℓ≥1 (p), standard-block character")
-    # the self-dual s on the symmetric (self-dual) block is real = q^3
-    sig, dim, _ = _cached_seminormal((3,), Q0_PROTON)
-    Ms = np.eye(dim)
+
+    # Exact over Q(q) (bean qou-k7r3): the (3) block at a sympy Symbol,
+    # evaluated at the 85-dps substrate q₀.
+    import sympy as sp
+
+    q_sym = sp.Symbol("q", positive=True)
+    sig, dim, _ = _cached_seminormal((3,), q_sym)
+    Ms = sp.eye(dim)
     for g in s_word:
-        Ms = Ms @ sig[g]
-    s_sym = float(np.real(np.trace(Ms)))
-    print(f"      s on the SYMMETRIC (self-dual) block: q³ = {s_sym:.4f} "
+        Ms = Ms * sp.Matrix(sig[g])
+    s_sym_exact = sp.simplify(Ms.trace())
+    if sp.simplify(s_sym_exact - q_sym ** 3) != 0:
+        raise RuntimeError(f"s on (3) is not q^3: {s_sym_exact}")
+    s_sym_mp = q ** 3
+    print(f"      s on the SYMMETRIC (self-dual) block: {s_sym_exact} = {float(s_sym_mp):.4f} "
           f"(real ⇒ the q² block the C₂ᵥ projector selects)")
 
     # (B) penetration gap ∝ inner-shell count = size ⇒ discrete flip
@@ -106,8 +128,8 @@ def main() -> None:
               f"{('YES → sp³' if s_active else 'no → pure-p'):>20}{base:>13}")
     print("      ⇒ DISCRETE flip at n=2→3 (inner-shell count 1→2).")
 
-    # (C) group-16 confirmation: discrete, saturating
-    grp16 = {"O(n2)": 104.5, "S(n3)": 92.1, "Se(n4)": 91.0, "Te(n5)": 90.0}
+    # (C) group-16 confirmation: discrete, saturating (quoted experimental angles)
+    grp16 = {"O(n2)": "104.5", "S(n3)": "92.1", "Se(n4)": "91.0", "Te(n5)": "90.0"}
     print("\n  (C) group-16 hydrides confirm discreteness (saturates, not "
           "smooth):")
     print("      " + "  ".join(f"{k} {v}°" for k, v in grp16.items())
@@ -126,10 +148,11 @@ def main() -> None:
         "Δ-vs-bonding numbers (atomic Φ₁ penetration model) remain open."
     )
     w.set_content_block("prop:symmetric-block-domain-weight")
-    w.add_parameter("q", q)
+    w.add_parameter("q", fmt(q))
     w.add_data("s_word_palindrome_self_dual", bool(s_pal))
     w.add_data("p_word_palindrome", bool(p_pal))
-    w.add_data("s_on_symmetric_block_q3", s_sym)
+    w.add_data("s_on_symmetric_block_q3", fmt(s_sym_mp))
+    w.add_data("s_on_symmetric_block_exact", str(s_sym_exact))
     w.add_data("penetration_flip_by_shell", rows)
     w.add_data("group16_trend", grp16)
     w.add_assertion(

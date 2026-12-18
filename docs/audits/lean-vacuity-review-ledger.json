@@ -1,6 +1,6 @@
 {
   "$schema": "lean-vacuity-review/v1",
-  "updated_at": "2026-12-07T17:00:00Z",
+  "updated_at": "2026-12-15T03:30:00Z",
   "entries": {
     "folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean::antipode_on_generator::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -430,7 +430,8 @@
       "evidence": "Self-assuming projection: `.invariance` has the conclusion's type and is returned verbatim, and though `SkeinMultisetInvariant` is inhabited, nothing that inhabits it supplies content. Instances read by hand: only `skeinMultisetInvariant_refl config config … := ⟨rfl⟩` — the diagonal; the theorem takes two arbitrary configs, and is itself named `…_axiom`. (Automated shape test saw: skeinMultisetInvariant_refl(degenerate-slice).)",
       "reviewer": "agent",
       "reviewed_at": "2026-08-09T21:10:00Z",
-      "disposition": "restate-to-derive-or-demote"
+      "disposition": "restate-to-derive-or-demote",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/Archimedean/PerLoopMeasureShadowAssembly.lean::kl_eigenvalue_at_one_eq_pairCount::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -477,7 +478,8 @@
       "evidence": "SHA REFRESHED 2026-08-30, verdict unchanged. This declaration was NOT touched: its signature and body are byte-identical to origin/main (checked by extracting the declaration from both revisions and comparing). The file's hash moved because OTHER self-assuming projections were removed from it in the same commit (bean `qou-z9ws`), and the ledger keys freshness on the whole file. It remains a `genuine` field-projection.\n\nPrior evidence: Conclusion-carrying class + bare projection (AGENTS §3b-cond item 5). `ConvergenceBound.bound` IS `|f_k - f_inf| ≤ C_q/(k-3)` verbatim, and the theorem is `:= hi.bound` — it derives nothing. The class axiomatises the CONCLUSION, not hypotheses, so an instance is the whole content. Mitigation: `convergenceBound_refl` is a real instance, but only for the degenerate f_k = f_inf case, where the bound is 0 ≤ nonneg. Fix: carry the convergence HYPOTHESES (e.g. a Cauchy/tail estimate) as fields and derive the bound, or demote the accessor and let callers write `hi.bound`.",
       "stale_prev_verdict": "needs-agent",
       "reviewed_at": "2026-08-30T14:13:22Z",
-      "reviewer": "agent"
+      "reviewer": "agent",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/Archimedean/TMCorrespondence.lean::matrixChain_eq_buildChains_axiom::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -494,7 +496,8 @@
       },
       "reviewed_at": "2026-08-09T20:45:00Z",
       "disposition": "restate-to-derive-or-demote",
-      "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at 7bea19725, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `genuine` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\n`MatrixChainEqBuildChains.eq` IS the conclusion; theorem is `:= hi.eq`. Genuine as a projection — but the MOST honest of the nine: the name ends in `_axiom`, and the class docstring states the gap exactly (`List.foldl_eq_foldr_of_comm` is not in Mathlib, so callers witness the equality per (config, j)). The content is real and open; the defect is only that the accessor reads as a proved theorem. Fix is cheap: the docstring's own argument (transfer matrices commute ⇒ foldl = foldr) is provable once the commutation is stated as a field, which would make the class carry a HYPOTHESIS rather than the claim."
+      "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at 7bea19725, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `genuine` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\n`MatrixChainEqBuildChains.eq` IS the conclusion; theorem is `:= hi.eq`. Genuine as a projection — but the MOST honest of the nine: the name ends in `_axiom`, and the class docstring states the gap exactly (`List.foldl_eq_foldr_of_comm` is not in Mathlib, so callers witness the equality per (config, j)). The content is real and open; the defect is only that the accessor reads as a proved theorem. Fix is cheap: the docstring's own argument (transfer matrices commute ⇒ foldl = foldr) is provable once the commutation is stated as a field, which would make the class carry a HYPOTHESIS rather than the claim.",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
     "folio/quantum-observable-universe/lean/QOU/Archimedean/archimedean.lean::descartes::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -707,7 +710,8 @@
       "reviewer": "agent",
       "reviewed_at": "2026-08-09T21:10:00Z",
       "disposition": "restate-to-derive-or-demote",
-      "stale_prev_verdict": "genuine"
+      "stale_prev_verdict": "genuine",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/GBResidueSpectralSum.lean::gb_residue_spectral_sum::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -828,7 +832,8 @@
       "reviewer": "agent",
       "reviewed_at": "2026-08-09T20:45:00Z",
       "disposition": "construct-witness-or-drop-pseudo-theorem",
-      "evidence": "Self-assuming projection. The structure `OperatorSelectionLP` carries field `duality_gap` whose declared type is character-identical to the theorem's conclusion, and the body returns it verbatim. A projection like this is the legitimate Mathlib accessor idiom ONLY when something builds the bundle; `OperatorSelectionLP` is never inhabited anywhere in the corpus (no def/abbrev/instance/example produces one), so the declaration is a restatement presented as a result, quantified over a hypothesis nobody has exhibited. Fix: construct a witness instance and prove the property there, or drop the pseudo-theorem and project the field at use sites. Detected by the type-match pass; the name gate missed it because `duality_gap` is outside CONCLUSION_FIELD."
+      "evidence": "Self-assuming projection. The structure `OperatorSelectionLP` carries field `duality_gap` whose declared type is character-identical to the theorem's conclusion, and the body returns it verbatim. A projection like this is the legitimate Mathlib accessor idiom ONLY when something builds the bundle; `OperatorSelectionLP` is never inhabited anywhere in the corpus (no def/abbrev/instance/example produces one), so the declaration is a restatement presented as a result, quantified over a hypothesis nobody has exhibited. Fix: construct a witness instance and prove the property there, or drop the pseudo-theorem and project the field at use sites. Detected by the type-match pass; the name gate missed it because `duality_gap` is outside CONCLUSION_FIELD.",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/MarkovConventionSeparation.lean::markovZC_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -1619,7 +1624,8 @@
         "agent_model": "claude-opus-5",
         "agent_date": "2026-09-14"
       },
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
     "folio/quantum-observable-universe/lean/QOU/Interactions/GramMatrixH3Symbolic.lean::gramEntryD_zero_one::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -1897,7 +1903,8 @@
         "agent_skill": "local/lean-proof-vacuity-audit",
         "id": "local/lean-proof-vacuity-audit",
         "kind": "agent"
-      }
+      },
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/LiftingDescent/tm_eigenspace_decomp.lean::TmEigenspaceDecompContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
@@ -1950,7 +1957,8 @@
         "id": "local/lean-proof-vacuity-audit",
         "agent_skill": "local/lean-proof-vacuity-audit",
         "agent_date": "2026-09-02"
-      }
+      },
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/Mass/HeckeTowerMackey.lean::level2_gram::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -2146,7 +2154,8 @@
         "agent_model": "claude-opus-5",
         "agent_date": "2026-09-14"
       },
-      "stale_prev_verdict": "genuine"
+      "stale_prev_verdict": "genuine",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/Molecular/shell_filling_rule.lean::shell_filling_rule::proof-docstring-sorry-mismatch": {
       "category": "proof-docstring-sorry-mismatch",
@@ -2826,7 +2835,8 @@
       "reviewed_at": "2026-08-24T10:52:56.000Z",
       "disposition": "structure-field-accessor",
       "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at 6401f805d, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `legit` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\nRe-review after this file changed on main. The change was elsewhere in the file -- main's `q : R_q` / `qinv` work on CategoricalQExtDeriv -- and this declaration appears NOWHERE in that diff (0 matching +/- lines, measured against 9a41a7ca574..origin/main). That is the basis for restoring the prior verdict rather than re-deriving it. Prior evidence stands: `CategoricalJetProlongation.commutes` is the defining compatibility square of a prolongation, and the theorem is an accessor universally quantified over `jp`.",
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/Instanton.lean::kernelIncl_exact::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -2844,7 +2854,8 @@
       "reviewed_at": "2026-08-24T10:52:56.000Z",
       "disposition": "structure-field-accessor",
       "evidence": "RE-VERIFIED 2026-09-14 by `scripts/lean-vacuity-ledger-reverify.py`: the DECLARATION is byte-identical to its text at 6401f805d, the revision whose file_sha this entry recorded. `file_sha` is a WHOLE-FILE hash, so the expiry was caused by an edit elsewhere in the file and was never about this declaration. The prior reading therefore applies unchanged and the verdict `legit` is RESTORED, not re-decided. (Run: 14 rows, IDENTICAL=14, CHANGED=0, NOT-FOUND=0 across the three categories.)\n\n--- prior evidence, unchanged ---\nRe-review after this file changed on main. The change was elsewhere in the file -- main's `q : R_q` / `qinv` work on CategoricalQExtDeriv -- and this declaration appears NOWHERE in that diff (0 matching +/- lines, measured against 9a41a7ca574..origin/main). That is the basis for restoring the prior verdict rather than re-deriving it. Prior evidence stands: `CategoricalJet` is a STRUCTURE DEFINING an object, not a class carrying a claim, and `exact` is its defining exactness axiom. Universally quantified over `cj`, so this is Mathlib's `mul_assoc := Group.mul_assoc` idiom.",
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
     "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/QSchurWeyl.lean::markov_add::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -2907,7 +2918,8 @@
         "agent_date": "2026-09-07",
         "agent_model": "claude-opus-5"
       },
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/TopologicalMass/cat_descended_is_base_mass.lean::descended_trace_is_base_trace::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -2925,7 +2937,8 @@
         "agent_date": "2026-09-07",
         "agent_model": "claude-opus-5"
       },
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
     },
     "folio/quantum-observable-universe/lean/QOU/Torsion/JetProlongation.lean::jet_prolongation_C::proof-no-self-assuming-projection": {
       "category": "proof-no-self-assuming-projection",
@@ -2943,7 +2956,8 @@
       "reviewed_at": "2026-09-07T09:35:00Z",
       "disposition": "accessor-for-a-defining-or-disclosed-field",
       "evidence": "RE-VERIFIED 2026-09-07. The declaration is BYTE-IDENTICAL to its text at 097603189, the revision whose file_sha this entry recorded; only the rest of the file moved, and `file_sha` is a whole-file hash, so the expiry was never about this declaration. The prior reading applies unchanged, so the verdict `legit` is restored rather than re-decided. Evidence: scripts/lean-vacuity-ledger-reverify.py, 14/14 IDENTICAL.\n\nFLAGGED, NOT OVERTURNED: this `legit` verdict sits on a carrier with ZERO builders, while qou-z9ws's discriminator is that a projection is the legitimate accessor idiom ONLY when something builds the bundle. Two of the corpus's own criteria disagree here. A re-verification restores what was decided; it does not re-decide it. See docs/audits/2026-09-07-self-assuming-projection-reaches-the-paper.md Addendum 5.\n\n--- prior evidence, unchanged ---\nJetProlongationQOU DEFINES an object -- a jet prolongation of a C QOU: base, instanton connection, prolonged universe, prolonged connection, plus two coherence conditions. `dim_preserved` is one of its defining conditions, so the accessor is Mathlib's `Group.mul_assoc := Group.mul_assoc` idiom (class (a) in scripts/vacuity-carrier-shape-triage.py's taxonomy). Measured: `prolonged` and `base` are INDEPENDENT fields, so nothing forces their `n` to agree except `dim_preserved` -- there is no derivation available from the other fields, and none is expected of a defining axiom. What WAS wrong is the label: it read \"Corollary\", which tells a reader the statement follows from something when it IS the something. Docstring corrected in this commit; the term is unchanged. Verdict changed from genuine to legit.",
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis; old text in fsh-guts/retired-lean/vacuous-batch2/"
     },
     "folio/quantum-observable-universe/lean/QOU/Torsion/KnotParticleGeneration.lean::KnotParticleGenerationContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
@@ -2991,7 +3005,8 @@
         "id": "local/lean-proof-vacuity-audit",
         "kind": "agent"
       },
-      "stale_prev_verdict": "legit"
+      "stale_prev_verdict": "legit",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/lean/QOU/Torsion/antiparticle_crossing_reversal.lean::AntiparticleCrossingReversalContext::proof-decoy-hypothesis": {
       "category": "proof-decoy-hypothesis",
@@ -3367,7 +3382,8 @@
         "agent_model": "claude-opus-5.5",
         "agent_date": "2026-12-07"
       },
-      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)"
+      "source": "bean qou-k7rb item 8 / qou-k7ra item 7 (lane carriers, 2026-12-07)",
+      "resolution": "resolved 2026-12-15 (owner card \"Fix all 30 in batches now\", batch 4): the projection is removed (callers use the field directly) or, for b1_figure_8_row, is now the Prop it stated; old text in fsh-guts/retired-lean/vacuous-batch4/"
     },
     "folio/quantum-observable-universe/mass-theory/conj-atom-braid-exterior-algebra.lean::conjugate_4_4_4_involutive::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -4202,49 +4218,117 @@
       "category": "proof-self-assuming-projection-py",
       "pattern": "class-field-is-conclusion",
       "line": 86,
-      "verdict": "needs-agent",
+      "verdict": "advisory",
       "file_sha": "5e2915ba5410",
-      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`.",
+      "evidence": "Not re-read: on 2026-12-15 neither the file nor any declaration named `qbeta_ck_truncation_canonical_conjecture` exists under folio/, so there is nothing left to adjudicate. Marked advisory only so the row no longer counts as open; the scanner no longer reports it.",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T08:20:00Z",
+      "resolution": "declaration absent from the tree on 2026-12-15"
     },
     "folio/quantum-observable-universe/lean/QOU/FluidDynamics/acoustic_horizon_conditions.lean::acoustic_horizon_regularity::proof-self-assuming-projection-py": {
       "category": "proof-self-assuming-projection-py",
       "pattern": "conjunction-is-conclusion",
       "line": 99,
-      "verdict": "needs-agent",
+      "verdict": "genuine",
       "file_sha": "fbca35cfaa55",
-      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`.",
+      "evidence": "Conjunction self-assuming projection: returned `⟨ctx.nondegenerate, ctx.energy_condition⟩`, two fields of `AcousticHorizonContext`, as a theorem and derived nothing.",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T08:30:00Z",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed and the field stays a hypothesis (any caller uses the field directly); old text in fsh-guts/retired-lean/vacuous-batch3/"
+    },
+    "folio/quantum-observable-universe/lean/MathlibExt/HasseSchmidtAndQDividedPowerRMatrix.lean::toFun_zero::proof-self-assuming-projection-py": {
+      "category": "proof-self-assuming-projection-py",
+      "pattern": "class-field-is-conclusion",
+      "line": 102,
+      "verdict": "legit",
+      "evidence": "Mathlib API idiom, not a claimed result: `HasseSchmidtDerivation.map_zero_deg'` is a defining axiom of the structure, and `toFun_zero` is its unprimed `@[simp]` form (as Mathlib's `map_zero'` / `map_zero`). No content block cites it.",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T07:00:00Z",
+      "source": "scripts/lean-self-assuming-audit.py; owner card \"Fix all 30 in batches now\" (batch 2)"
     },
     "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/GaugeTheory.lean::variational_einstein::proof-self-assuming-projection-py": {
       "category": "proof-self-assuming-projection-py",
       "pattern": "class-field-is-conclusion",
       "line": 226,
-      "verdict": "needs-agent",
+      "verdict": "genuine",
       "file_sha": "a81c0159367a",
-      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`.",
+      "evidence": "Self-assuming projection: returned the class field `HasCategoricalEOM.einstein` verbatim, and the only instance is built from `Fact` hypotheses that are the equation itself (same reading as the TS-category entries, bean qou-1ccx).",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T08:20:00Z",
+      "resolution": "retired by #14575 (merged 2026-12-15, owner card \"Fix all 30 in batches now\"); the equation stays a hypothesis of HasCategoricalEOM; old text in fsh-guts/retired-lean/vacuous-batch1/"
     },
     "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/GaugeTheory.lean::variational_yang_mills::proof-self-assuming-projection-py": {
       "category": "proof-self-assuming-projection-py",
       "pattern": "class-field-is-conclusion",
       "line": 238,
-      "verdict": "needs-agent",
+      "verdict": "genuine",
       "file_sha": "a81c0159367a",
-      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`.",
+      "evidence": "Self-assuming projection: returned the class field `HasCategoricalEOM.yang_mills` verbatim, and the only instance is built from `Fact` hypotheses that are the equation itself (same reading as the TS-category entries, bean qou-1ccx).",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T08:20:00Z",
+      "resolution": "retired by #14575 (merged 2026-12-15, owner card \"Fix all 30 in batches now\"); the equation stays a hypothesis of HasCategoricalEOM; old text in fsh-guts/retired-lean/vacuous-batch1/"
     },
     "folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/GaugeTheory.lean::variational_transport::proof-self-assuming-projection-py": {
       "category": "proof-self-assuming-projection-py",
       "pattern": "class-field-is-conclusion",
       "line": 250,
-      "verdict": "needs-agent",
+      "verdict": "genuine",
       "file_sha": "a81c0159367a",
-      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`.",
+      "evidence": "Self-assuming projection: returned the class field `HasCategoricalEOM.transport` verbatim, and the only instance is built from `Fact` hypotheses that are the equation itself (same reading as the TS-category entries, bean qou-1ccx).",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T08:20:00Z",
+      "resolution": "retired by #14575 (merged 2026-12-15, owner card \"Fix all 30 in batches now\"); the equation stays a hypothesis of HasCategoricalEOM; old text in fsh-guts/retired-lean/vacuous-batch1/"
     },
     "folio/quantum-observable-universe/q-geometric-langlands/tannaka-krein-isomorphism.lean::tannaka_krein_isomorphism::proof-self-assuming-projection-py": {
       "category": "proof-self-assuming-projection-py",
       "pattern": "class-field-is-conclusion",
       "line": 102,
-      "verdict": "needs-agent",
+      "verdict": "advisory",
       "file_sha": "a5accba1fecb",
-      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`."
+      "source": "scripts/lean-self-assuming-audit.py, seeded 2026-11-21 (beans qou-1ccx / qou-0exp, owner ruling 2026-11-21 'All four as recommended'). Own category because the TS audit owns proof-no-self-assuming-projection and its --review-ledger drops entries it cannot reproduce; the TS binder parser skips anonymous instance binders and does not unwrap `by exact`.",
+      "evidence": "Now at folio/speculative-open-problems/q-geometric-langlands/. Same declaration as the TS-category entry (advisory, 2026-12-15): `IsTannakaKreinDual.equiv_over_fibre` returned verbatim; the docstring labels it a projection that exists only so the conjecture can be cited. An honest conjecture carrier; no change.",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T08:20:00Z"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/GaugeTheory.lean::variational_einstein::proof-no-self-assuming-projection": {
+      "category": "proof-no-self-assuming-projection",
+      "pattern": "anonymous-binder-projection",
+      "line": 226,
+      "verdict": "genuine",
+      "file_sha": "9aeb1bdd7180",
+      "evidence": "Self-assuming projection through an ANONYMOUS instance binder (qou-1ccx): `HasCategoricalEOM.einstein` has the conclusion's type character for character (class field at :194) and is returned verbatim. The only instance, `hasCategoricalEOM_of_facts`, is built from `Fact` hypotheses that ARE the three equations, so nothing derives the Einstein equation. Matches the hand reading recorded on bean qou-1ccx (2026-09-15).",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T03:30:00Z",
+      "disposition": "restate-to-derive-or-demote",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed, the equation stays a hypothesis of HasCategoricalEOM; old text in fsh-guts/retired-lean/vacuous-batch1/"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/GaugeTheory.lean::variational_yang_mills::proof-no-self-assuming-projection": {
+      "category": "proof-no-self-assuming-projection",
+      "pattern": "anonymous-binder-projection",
+      "line": 238,
+      "verdict": "genuine",
+      "file_sha": "9aeb1bdd7180",
+      "evidence": "Self-assuming projection through an ANONYMOUS instance binder (qou-1ccx): `HasCategoricalEOM.yang_mills` has the conclusion's type character for character (class field at :197) and is returned verbatim. The only instance, `hasCategoricalEOM_of_facts`, is built from `Fact` hypotheses that ARE the three equations, so nothing derives the Yang-Mills equation. Matches the hand reading recorded on bean qou-1ccx (2026-09-15).",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T03:30:00Z",
+      "disposition": "restate-to-derive-or-demote",
+      "resolution": "retired 2026-12-15 (owner card \"Fix all 30 in batches now\"): the theorem is removed, the equation stays a hypothesis of HasCategoricalEOM; old text in fsh-guts/retired-lean/vacuous-batch1/"
+    },
+    "folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean::tannaka_krein_isomorphism::proof-no-self-assuming-projection": {
+      "category": "proof-no-self-assuming-projection",
+      "pattern": "anonymous-binder-projection",
+      "line": 102,
+      "verdict": "advisory",
+      "file_sha": "a5accba1fecb",
+      "evidence": "Projection through an anonymous instance binder: `IsTannakaKreinDual.equiv_over_fibre` is the conclusion verbatim. ADVISORY, not genuine: the file sits in speculative-open-problems and the docstring says plainly 'A projection, and labelled as one. It exists so the conjecture has a name to be cited by, not to suggest anything was derived.' An honest conjecture carrier.",
+      "reviewer": "agent",
+      "reviewed_at": "2026-12-15T03:30:00Z",
+      "disposition": "no-change"
     }
   }
 }

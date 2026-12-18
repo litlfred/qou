@@ -257,7 +257,7 @@ class CriticalExponent (enstrophy : ℝ → ℝ) (α : ℝ) : Prop where
     `smooth = False`. Witnesses in
     `docs/audits/2026-08-30-qns-carriers-are-refutable.lean`. -/
 -- Ref: [leitner2026] def:blowup-yekutieli
--- Ref: [yekutieli2010] https://doi.org/10.1007/s00029-010-0029-8
+-- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 class BlowupYekutieli (obstruction : ℕ → ℕ) (smooth : Prop) : Prop where
   /-- **Smoothness-as-lifting.** `v` is smooth iff every brane-tower
       obstruction class vanishes. The blow-up characterisation — some finite

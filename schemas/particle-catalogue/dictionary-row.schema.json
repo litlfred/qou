@@ -1,0 +1,27 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/litlfred/qou/schemas/particle-catalogue/dictionary-row.schema.json",
+ "title": "qou dictionary row without a catalogue block",
+ "description": "A knot-particle dictionary row whose particle has no block with a lean.ref yet (e.g. the Higgs field).",
+ "type": "object",
+ "required": [
+  "id",
+  "word",
+  "dictionary"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "id": {
+   "$ref": "particle.schema.json#/$defs/id"
+  },
+  "word": {
+   "$ref": "particle.schema.json#/$defs/wordOrNull"
+  },
+  "dictionary": {
+   "$ref": "particle.schema.json#/$defs/dictionary"
+  }
+ }
+}

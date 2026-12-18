@@ -51,6 +51,14 @@ from __future__ import annotations
 # working from the cluster subdirectory. The bridge module
 # also puts every other cluster subdir on sys.path so cross-
 # cluster bare-name imports resolve. Idempotent.
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -111,7 +119,7 @@ def main() -> int:
     builder.set_content_block("prop:em-coupling-bring-zero-mode")
 
     # ── target ────────────────────────────────────────────────────
-    CODATA_alpha_inv = mpf("137.035999084")
+    CODATA_alpha_inv = _ALPHA_EM_INV
     alpha_codata = 1 / CODATA_alpha_inv
     TARGET = alpha_codata / (4 * pi)
     builder.add_data("target_value", mp.nstr(TARGET, 30))
@@ -228,8 +236,29 @@ def main() -> int:
     # The assertion's `source` prose is kept alongside the value.
     builder.add_data('pslq_executed_at_maxcoeff_50', {'value': int(relation is not None), 'source': 'PSLQ search on {α/(4π), Cl_3(Bring-symmetric), S_3(Bring-symmetric), ζ(3)} basis at maxcoeff ≤ 50.'})
 
-    builder.save()
+    _save_silent_witness(builder)
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ is a section of $\Omega^1(A_n)$ paired with its Frobenius dual. The
 expected mechanism is that this pairing multiplies the operator norm by
 at most $\hbar_q^{-1}$ per level while the Markov normalisation absorbs
 one factor of $\hbar_q^{-1}$, so that the net norm stays at the level-$0$
-value; this cancellation is not derived here, which is why it is a
+value; this cancellation is pending, which is why it is a
 hypothesis.
 
 A sharper closed form,
@@ -58,7 +58,7 @@ $L(\beta)\,\|\rho(\beta)\|_{\mathrm{op}}$ together with a factor
 $\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}})$ that the argument above does
 not produce; it is a conjecture, and the numbers below evaluate it.
 
-## canonical scale
+**canonical scale**
 
 This section evaluates the conjectural closed form $2\,L(\beta)\,\|\rho(\beta)\|_{\mathrm{op}}^{2}\,\mathfrak{m}^{(0)}(\varrho_{\mathrm{free}})$, not the proved bound.
 
@@ -85,7 +85,7 @@ units, i.e. **sub-ppm binding precision** when calibrated by
 $E_0 \approx m_e \cdot 8G \approx 3.744$ MeV.
 
 
-## Corollary for the binding energy
+**Corollary for the binding energy**
 
 Combining with the jet-tower tail bound
 ([jet-tower convergence](#prop:jet-tower-convergence)), the
@@ -106,7 +106,7 @@ shows $N = 3$ is sufficient for sub-ppm precision on binding
 energies; the bound is saturated within a factor of 2 on the
 deuteron, tritium, and ${}^3\mathrm{He}$.
 
-## Remaining open items
+**Remaining open items**
 
 Under its norm hypothesis, this proposition supplies the uniform
 bound needed in the **archimedean / rank-1 SDP**

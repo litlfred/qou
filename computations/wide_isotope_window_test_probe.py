@@ -125,6 +125,7 @@ from pathlib import Path as _Path
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import json  # noqa: E402
 from math import comb  # noqa: E402  # float64-ok: exact int, never float
@@ -136,10 +137,8 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 mp.mp.dps = 50
 
-NARROW = [("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3),
-          ("7Li", 3, 4)]
-EXTRA = [("8Be", 4, 4), ("9Be", 4, 5), ("10B", 5, 5), ("11B", 5, 6),
-         ("12C", 6, 6), ("14N", 7, 7), ("16O", 8, 8)]
+NARROW = [(_lab, *_nuclide(_lab).zn) for _lab in ("3H", "3He", "4He", "6Li", "7Li")]
+EXTRA = [(_lab, *_nuclide(_lab).zn) for _lab in ("8Be", "9Be", "10B", "11B", "12C", "14N", "16O")]
 
 SHAPES = (
     ("C(A,4)", lambda A: mp.mpf(comb(A, 4))),

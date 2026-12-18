@@ -76,13 +76,15 @@ VOL_4_1 = 2 * V_TET  # figure-eight = 2 ideal tetrahedra ≈ 2.0299
 VOL_B3 = 2 * V_OCT  # Borromean = 2 ideal octahedra ≈ 7.3277
 VOL_WHITEHEAD = V_OCT  # Whitehead link = ONE ideal octahedron ≈ 3.6639
 
-# No closed form -- SnapPy census values, 30 significant digits, verified by
-# `tests/test_hyperbolic_volume_table.py` (skipped when snappy is absent).
-VOL_5_2 = mp.mpf("2.82812208833078316276389880928")
-VOL_6_1 = mp.mpf("3.16396322888314398399101471597")
-VOL_6_2 = mp.mpf("4.40083251612304610144120386564")
-VOL_6_3 = mp.mpf("5.69302109128130076511248327748")
-VOL_7_4 = mp.mpf("5.13794120187341776984134833947")
+from knot_volumes import vol_at
+
+# No closed form -- SnapPy census values routed from canonical `knot_volumes.vol_at`
+# (`bean qou-ckbv`), verified by `tests/test_hyperbolic_volume_table.py`.
+VOL_5_2 = vol_at("5_2", mp.mp.dps)
+VOL_6_1 = vol_at("6_1", mp.mp.dps)
+VOL_6_2 = vol_at("6_2", mp.mp.dps)
+VOL_6_3 = vol_at("6_3", mp.mp.dps)
+VOL_7_4 = vol_at("7_4", mp.mp.dps)
 VOL_8_1 = mp.mpf("3.42720524627401621986353959005")  # the KNOT 8_1, not Whitehead
 
 # UNVERIFIED: not in the SnapPy knot/link census under a name this script
@@ -116,7 +118,7 @@ def main() -> int:
         "Vol(K_p) = m_p/m_e · ℏ_q² ≈ 18.03, eliminating the λ_scale "
         "fudge factor from the Borromean baryon mass formula."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
 
     print(f"Target Vol(K_p) = m_p/m_e · ℏ_q² = {mp.nstr(VOL_K_P_TARGET, 15)}")
@@ -229,9 +231,30 @@ def main() -> int:
         "level work needed."
     ))
 
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"\nWitness emitted: {out.name}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

@@ -217,7 +217,6 @@ theorem cluster_residue (h2 : (2 : K) ≠ 0) {M : Fin n → Fin n → A} (hM : �
       (2 : K)⁻¹ • ∑ p ∈ S, ∑ q ∈ S, (if p = q then (0 : A) else M p q) +
       ε • ∑ p ∈ S, ∑ q ∈ Finset.univ \ S,
         (w p * (c + ε * w p - z q)⁻¹) • M p q := by
-  classical
   -- restrict the outer sum to the cluster
   have hout : arnoldForm M (clusterConfig S c ε w z) (clusterDir S w) =
       ∑ p ∈ S, w p • arnoldCoeff M (clusterConfig S c ε w z) p := by

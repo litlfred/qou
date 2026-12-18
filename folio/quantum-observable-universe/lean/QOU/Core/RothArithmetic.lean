@@ -25,7 +25,6 @@ namespace MvPolynomial
 exponentially in the total degree. -/
 theorem card_idxBoxF_le_two_pow {m : ℕ} (r : Fin m → ℕ) :
     Fintype.card {n // n ∈ idxBoxF r} ≤ 2 ^ (∑ h, r h) := by
-  classical
   rw [Fintype.card_coe, card_idxBoxF, card_idxBox]
   exact prod_succ_le_two_pow_sum r
 

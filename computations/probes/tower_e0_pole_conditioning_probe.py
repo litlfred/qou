@@ -97,8 +97,10 @@ for _p in (_HERE.parent, _HERE.parent / "substrate"):
         sys.path.insert(0, str(_p))
 
 from _precision import set_compute_dps  # noqa: E402
+from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 import canonical_tower as CT  # noqa: E402
 from mass_at_3A_proper import (  # noqa: E402
@@ -110,7 +112,7 @@ from mass_at_3A_proper import (  # noqa: E402
 #: What the committed witness recorded, 2026-06-14.
 JUNE_E0_FULL = mp.mpf("243.5284427694042")
 JUNE_E0_ADJACENT = mp.mpf("249.4029733")
-M_P_MEV = mp.mpf("938.272")
+M_P_MEV = M_P_MEV_VALIDATION
 CAP_FRAC = mp.mpf("0.98")
 
 
@@ -298,7 +300,7 @@ def main() -> int:
     w.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         w, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(w, indent=2, default=str) + "\n")
+    atomic_write_json(out, w, indent=2)
     print("\nwitness ->", out)
     return 0 if all_passed else 1
 

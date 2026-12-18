@@ -22,7 +22,7 @@ $$
 the unique non-trivial Markov trace on $H_3(q)$ whose radical contains the
 three-strand antisymmetriser.*
 
-## Three normalisations, three unknowns
+**Three normalisations, three unknowns**
 
 A Markov trace on $H_3(q)$ is determined by its values on three conjugacy classes, and
 the Wedderburn expansion turns those values into a linear system in the weights. With
@@ -53,7 +53,7 @@ The scale factor on the left is a sum of even powers and is strictly positive, s
 cancels: the antisymmetriser dies at exactly the two roots of the right-hand side, and
 nowhere else.
 
-## The trivial branch is not a competitor
+**The trivial branch is not a competitor**
 
 At $z = q$ the whole trace collapses. Substituting the root back into the linear system
 gives $y_{(2,1)} = 0$ alongside $y_{(1^3)} = 0$, hence $y_{(3)} = 1$: the trace is the
@@ -74,7 +74,7 @@ $$
 the $n = 3$ instance of the two-row closed form
 $y_{(n-k,k)} = [n-2k+1]_q/[2]_q^{\,n}$.
 
-## What the characterisation replaces
+**What the characterisation replaces**
 
 The selection criterion for the Markov trace is not non-degeneracy. The trace at $z = q^{3}/(q^{2}+1)$
 violates non-degeneracy by construction --- the pairing has a radical, and the radical

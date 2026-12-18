@@ -11,7 +11,7 @@
 > content alone, and must not be cited as an ab-initio prediction.
 
 Applying the activation gate to the light $\alpha$-conjugate (and
-$\alpha + \text{light-remainder}$) :refterm[isotopes]{#isotope-knot}, with cluster decompositions
+$\alpha + \text{light-remainder}$) :refterm[isotopes]{#isotope-word}, with cluster decompositions
 $^6\mathrm{Li} = \alpha + d$, $^7\mathrm{Li} = \alpha + t$,
 $^8\mathrm{Be} = 2\alpha$, $^9\mathrm{Be} = 2\alpha + n$, $^{12}\mathrm{C} = 3\alpha$,
 $^{16}\mathrm{O} = 4\alpha$, the model reads
@@ -49,7 +49,7 @@ closure):
 | $\bar\mu$ sign-rep obstruction (coupling through $\lvert\bar\mu\rvert$ only) | proved |
 | Milnor-indeterminacy gate (Hopf spectator $\Rightarrow$ inactive; $\alpha$-only activation) | proved (+ literature `milnor1954`) |
 | W-plane annihilation on $\mathrm{Vol}=0$ bond channels | proved |
-| CAL-3 bond-channel class selection | conditional (on an open binding-volume ledger hypothesis) |
+| $\mathrm{Cal}_\pi$ bond-channel class selection | conditional (on an open binding-volume ledger hypothesis) |
 | $\alpha\cdot\alpha$ activation applied to specific isotopes ($^8\mathrm{Be}\approx 0$, $k\ge 3$) | conditional on the Brunnian arrangement model |
 | $b = 0.78\ \mathrm{MeV/nucleon}$ | **empirical** (calibrated on 3 one-bond composites) |
 | $\binom{k}{2}$ saturation counting | **data-selected** |
