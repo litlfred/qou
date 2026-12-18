@@ -1,9 +1,9 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Algebra.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -114,34 +114,34 @@ theorem disc_gluing (E : CentralIdempotents Z ι) (c : ι → R) (A₁ A₂ : �
 
 /-- A Wilson functional for the loop in channel `ρ`: it pairs with the dual channel `σ = ρ̄`
 with value `d` (the dimension of `ρ`) and kills every other channel. -/
-def IsWilsonFunctional (E : CentralIdempotents Z ι) (ω : Z →ₗ[R] R) (σ : ι) (d : R) : Prop :=
-  ∀ i, ω (E.e i) = if i = σ then d else 0
+def IsWilsonFunctional (E : CentralIdempotents Z ι) (ω : Z →+ R) (σ : ι) (d : R) : Prop :=
+  (∀ (r : R) (z : Z), ω (r • z) = r * ω z) ∧ ∀ i, ω (E.e i) = if i = σ then d else 0
 
 /-- **Wilson-loop area law.** `⟨W⟩(A) = d * (c σ)^A`, with no perimeter factor. -/
-theorem wilson_area_law (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →ₗ[R] R) (σ : ι) (d : R)
+theorem wilson_area_law (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →+ R) (σ : ι) (d : R)
     (hω : IsWilsonFunctional E ω σ d) (A : ℕ) :
     ω (plaquetteWeight E c ^ A) = d * c σ ^ A := by
   rw [plaquetteWeight_pow, map_sum, Finset.sum_eq_single σ]
-  · rw [map_smul, hω, if_pos rfl, smul_eq_mul, mul_comm]
+  · rw [hω.1, hω.2, if_pos rfl, mul_comm]
   · intro b _ hb
-    rw [map_smul, hω, if_neg hb, smul_zero]
+    rw [hω.1, hω.2, if_neg hb, mul_zero]
   · intro h
     exact absurd (Finset.mem_univ σ) h
 
 /-- The derived area law agrees with the `qou-1jqd` rectangular tiling, whose sewing rule
 (`crossOverlap = 0`) is therefore a consequence of orthogonality rather than an assumption. -/
 theorem wilson_agrees_with_plaquette_tiling (E : CentralIdempotents Z ι) (c : ι → R)
-    (ω : Z →ₗ[R] R) (σ : ι) (d : R) (hω : IsWilsonFunctional E ω σ d) (Rt Rx : ℕ) :
+    (ω : Z →+ R) (σ : ι) (d : R) (hω : IsWilsonFunctional E ω σ d) (Rt Rx : ℕ) :
     ω (plaquetteWeight E c ^ (Rt * Rx)) = d * wilsonRectAreaExpectation (c σ) Rt Rx := by
   rw [wilson_area_law E c ω σ d hω, wilsonRectAreaExpectation_eq_pow_area, rectArea]
 
 /-- Rectangular Wilson loop `W(Rt, Rx)`. -/
-def wilsonRect (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →ₗ[R] R) (Rt Rx : ℕ) : R :=
+def wilsonRect (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →+ R) (Rt Rx : ℕ) : R :=
   ω (plaquetteWeight E c ^ (Rt * Rx))
 
 /-- **Creutz ratio.** `W(n+1,n+1) W(n,n) = c σ · W(n+1,n) W(n,n+1)`: the cleared Creutz ratio is
 exactly the dual-channel weight. -/
-theorem wilson_creutz_ratio (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →ₗ[R] R) (σ : ι)
+theorem wilson_creutz_ratio (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →+ R) (σ : ι)
     (d : R) (hω : IsWilsonFunctional E ω σ d) (n : ℕ) :
     wilsonRect E c ω (n + 1) (n + 1) * wilsonRect E c ω n n =
       c σ * (wilsonRect E c ω (n + 1) n * wilsonRect E c ω n (n + 1)) := by
@@ -154,14 +154,14 @@ theorem wilson_creutz_ratio (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z
         rw [pow_add, pow_add, pow_one]; ring
 
 /-- The trivial channel (the singlet, twist `1`) has no area law: `⟨W⟩(A) = d`. -/
-theorem singlet_no_area_law (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →ₗ[R] R) (σ : ι)
+theorem singlet_no_area_law (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →+ R) (σ : ι)
     (d : R) (hω : IsWilsonFunctional E ω σ d) (hc : c σ = 1) (A : ℕ) :
     ω (plaquetteWeight E c ^ A) = d := by
   rw [wilson_area_law E c ω σ d hω, hc, one_pow, mul_one]
 
 /-- Vacuity trap made explicit: if the paired dimension vanishes (radical channel, e.g. a colour
 singlet under convention D at a root of unity), the Wilson loop is identically `0`. -/
-theorem wilson_vacuous_of_dim_zero (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →ₗ[R] R)
+theorem wilson_vacuous_of_dim_zero (E : CentralIdempotents Z ι) (c : ι → R) (ω : Z →+ R)
     (σ : ι) (hω : IsWilsonFunctional E ω σ 0) (A : ℕ) :
     ω (plaquetteWeight E c ^ A) = 0 := by
   rw [wilson_area_law E c ω σ 0 hω, zero_mul]
@@ -178,7 +178,7 @@ variable {R Z ι : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 /-- **Strict area decay.** With twist weight `c λ = s ^ k λ`, `0 < s < 1`, `0 < d` and
 `k σ ≠ 0`, the Wilson loop strictly decreases with every added plaquette and stays positive. -/
 theorem wilson_strict_area_decay (E : CentralIdempotents Z ι) (k : ι → ℕ) (s : R)
-    (hs0 : 0 < s) (hs1 : s < 1) (ω : Z →ₗ[R] R) (σ : ι) (d : R) (hd : 0 < d)
+    (hs0 : 0 < s) (hs1 : s < 1) (ω : Z →+ R) (σ : ι) (d : R) (hd : 0 < d)
     (hω : IsWilsonFunctional E ω σ d) (hk : k σ ≠ 0) (A : ℕ) :
     0 < ω (plaquetteWeight E (fun i => s ^ k i) ^ (A + 1)) ∧
       ω (plaquetteWeight E (fun i => s ^ k i) ^ (A + 1)) <
@@ -258,13 +258,14 @@ def fourierIdempotents (R ι : Type*) [CommRing R] [Fintype ι] [DecidableEq ι]
       · simp [hx]
   complete := by
     funext x
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Finset.sum_apply]
 
 /-- Evaluation at the dual channel is a Wilson functional (with `d = 1` after rescaling). -/
 theorem eval_isWilsonFunctional {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
     (σ : ι) :
-    IsWilsonFunctional (fourierIdempotents R ι) (LinearMap.proj (R := R) (φ := fun _ : ι => R) σ) σ (1 : R) := by
-  intro i
+    IsWilsonFunctional (fourierIdempotents R ι) (Pi.evalAddMonoidHom (fun _ : ι => R) σ) σ
+      (1 : R) := by
+  refine ⟨fun r z => rfl, fun i => ?_⟩
   show (Pi.single i (1 : R) : ι → R) σ = if i = σ then 1 else 0
   by_cases h : i = σ
   · subst h; simp
