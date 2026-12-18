@@ -1,0 +1,12 @@
+{
+ "status": "unknown",
+ "searched": [
+  {
+   "where": "https://arxiv.org/abs/1502.06698",
+   "result": "no licence statement found; copyrighted by default, so fair use only",
+   "on": "2026-12-18"
+  }
+ ],
+ "note": "Licence not established: recorded by reference under fair use (owner 2026-12-04). No PDF committed. The PDF could not be downloaded into the agent container: the session proxy refused the host (HTTP 403 on CONNECT, 2026-12-18). The paper was read through the agent's web-fetch service, so no sha256, no outline and no referenced.json (which needs the bytes) are recorded. Re-run cat-harness-tools/scripts/referenced-source.py on a machine that can fetch the PDF to complete the record.",
+ "written_by": "alpha-em prior-art intake (decision card tapped 2026-12-18 14:33Z, 'Add all and ingest top five')"
+}

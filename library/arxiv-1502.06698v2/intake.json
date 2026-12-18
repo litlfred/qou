@@ -1,0 +1,40 @@
+{
+  "id": "arxiv-1502.06698v2",
+  "title": "On the modular structure of the genus-one Type II superstring low energy expansion",
+  "reference": "dhoker-green-vanhove2015",
+  "source": {
+    "type": "pdf",
+    "url": "https://arxiv.org/abs/1502.06698",
+    "fetchedAt": null,
+    "readVia": "agent web-fetch service, 2026-12-18 (bytes not stored)"
+  },
+  "format": "pdf",
+  "pipeline": {
+    "stage": "structured",
+    "extractedAt": null,
+    "structuredAt": "2026-12-18",
+    "generatedAt": null,
+    "errors": [
+      "PDF bytes not obtainable in the agent container (proxy 403); referenced.json and outline not written"
+    ]
+  },
+  "classification": {
+    "type": "paper",
+    "domain": "math",
+    "normativeLevel": null
+  },
+  "outline_read_from_contents_page": [
+    "1 Introduction",
+    "2 Structure of the low energy expansion",
+    "3 The modular functions C_{a,b,c}",
+    "4 The generating function for C_{a,b,c}",
+    "5 Modular functions in weight-4 interactions",
+    "6 Modular functions in weight-5 interactions",
+    "7 Low order coefficients in the genus-one expansion",
+    "8 Discussion and Comments",
+    "A-C Appendices"
+  ],
+  "chapters": [],
+  "blockCount": 0,
+  "targetPaper": "folio/quantum-observable-universe/"
+}

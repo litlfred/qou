@@ -1,0 +1,36 @@
+{
+  "id": "zagier1990-bwr-polylog",
+  "title": "The Bloch-Wigner-Ramakrishnan polylogarithm function",
+  "reference": "zagier1990",
+  "source": {
+    "type": "pdf",
+    "url": "https://doi.org/10.1007/BF01453591",
+    "fetchedAt": null,
+    "readVia": "agent web-fetch service, 2026-12-18 (bytes not stored)"
+  },
+  "format": "pdf",
+  "pipeline": {
+    "stage": "structured",
+    "extractedAt": null,
+    "structuredAt": "2026-12-18",
+    "generatedAt": null,
+    "errors": [
+      "PDF bytes not obtainable in the agent container (proxy 403); referenced.json and outline not written"
+    ]
+  },
+  "classification": {
+    "type": "paper",
+    "domain": "math",
+    "normativeLevel": null
+  },
+  "outline_read_from_contents_page": [
+    "Introduction",
+    "1 Definition of the function D_m(x)",
+    "2 The functions D_{a,b}(x) and Kronecker double series",
+    "3 D_m and the Green's function of the unit disc",
+    "4 D_m and special values of Dedekind zeta functions"
+  ],
+  "chapters": [],
+  "blockCount": 0,
+  "targetPaper": "folio/quantum-observable-universe/"
+}

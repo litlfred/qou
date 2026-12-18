@@ -1,0 +1,38 @@
+{
+  "id": "arxiv-1310.7477v2",
+  "title": "Non-commutative integration, zeta functions and the Haar state for SU_q(2)",
+  "reference": "matassa2015",
+  "source": {
+    "type": "pdf",
+    "url": "https://arxiv.org/abs/1310.7477",
+    "fetchedAt": null,
+    "readVia": "agent web-fetch service, 2026-12-18 (bytes not stored)"
+  },
+  "format": "pdf",
+  "pipeline": {
+    "stage": "structured",
+    "extractedAt": null,
+    "structuredAt": "2026-12-18",
+    "generatedAt": null,
+    "errors": [
+      "PDF bytes not obtainable in the agent container (proxy 403); referenced.json and outline not written"
+    ]
+  },
+  "classification": {
+    "type": "paper",
+    "domain": "math",
+    "normativeLevel": null
+  },
+  "outline_read_from_contents_page": [
+    "1 Introduction",
+    "2 Non-commutative integration",
+    "3 Background on SU_q(2)",
+    "4 The Dirac operator D_q",
+    "5 The zeta function",
+    "6 The Haar state",
+    "7 An additional requirement"
+  ],
+  "chapters": [],
+  "blockCount": 0,
+  "targetPaper": "folio/quantum-observable-universe/"
+}

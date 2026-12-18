@@ -1,0 +1,38 @@
+{
+  "id": "arxiv-1306.6519v5",
+  "title": "Construction of KMS States in Perturbative QFT and Renormalized Hamiltonian Dynamics",
+  "reference": "fredenhagen-lindner2014",
+  "source": {
+    "type": "pdf",
+    "url": "https://arxiv.org/abs/1306.6519",
+    "fetchedAt": null,
+    "readVia": "agent web-fetch service, 2026-12-18 (bytes not stored)"
+  },
+  "format": "pdf",
+  "pipeline": {
+    "stage": "structured",
+    "extractedAt": null,
+    "structuredAt": "2026-12-18",
+    "generatedAt": null,
+    "errors": [
+      "PDF bytes not obtainable in the agent container (proxy 403); referenced.json and outline not written"
+    ]
+  },
+  "classification": {
+    "type": "paper",
+    "domain": "math",
+    "normativeLevel": null
+  },
+  "outline_read_from_contents_page": [
+    "1 Introduction",
+    "2 Perturbed dynamics",
+    "3 Time averaged Hamiltonian description of the dynamics",
+    "4 KMS states for the interacting dynamics",
+    "5 Cluster properties of the massive scalar field",
+    "6 Conclusion",
+    "A Proof of the KMS condition"
+  ],
+  "chapters": [],
+  "blockCount": 0,
+  "targetPaper": "folio/quantum-observable-universe/"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kallen-sabry1955",
+  "type": "article-journal",
+  "title": "Fourth order vacuum polarization",
+  "author": [
+    {
+      "family": "Källén",
+      "given": "G."
+    },
+    {
+      "family": "Sabry",
+      "given": "A."
+    }
+  ],
+  "container-title": "Det Kongelige Danske Videnskabernes Selskab, Matematisk-fysiske Meddelelser",
+  "volume": "29",
+  "issue": "17",
+  "issued": {
+    "date-parts": [
+      [
+        1955
+      ]
+    ]
+  },
+  "URL": "https://gymarkiv.sdu.dk/MFM/kdvs/mfm%2020-29/MFM%2029-17.pdf",
+  "note": "Fields verified 2026-12-18 against the printed title page of the scan hosted by SDU (open). No DOI. Fair-use ingest: library/kallen-sabry1955-mfm-29-17 (no text held)."
+}
