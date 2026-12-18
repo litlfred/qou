@@ -29,8 +29,10 @@ On a state label `(T₃, Y, γ)`:
 * `weyl`  : `(t, y, g) ↦ (−t, y, g)`, the Weyl reflection of the weak `SU(2)`.
 
 `cBit_eq_n37_comp_weyl`: `C = N37 ∘ w`. `weyl_is_inner`: `w` is conjugation by
-`!![0, −1; 1, 0]`, which has determinant `1`, so it is an inner automorphism of `SL₂` and only
-re-chooses the positive Weyl chamber (which member of a doublet is called `T₃ = +½`).
+`!![0, −1; 1, 0]`, which has determinant `1`: an `SU(2)_L` gauge element. It moves the vev to the
+other slot together with the charge formula (`2Q = −2T₃ + Y`) and the `H`/`H̃` assignment, so it
+changes no physical quantity. (At a frozen formula `2Q = 2T₃ + Y` it would be the `u ↔ d`
+relabelling, which is not a convention.)
 `charge_n37`: N37 negates `2Q = 2T₃ + Y`, so it is the electric-charge sign convention.
 
 Reading: the value of `C` carries nothing beyond two conventions, N37 and the Cartan orientation.
