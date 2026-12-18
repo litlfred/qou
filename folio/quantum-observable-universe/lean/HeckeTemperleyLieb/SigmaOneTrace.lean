@@ -90,4 +90,27 @@ theorem trace_genMat_one (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hn : 2 ≤ 
     sigmaOneCharacter, nsmul_eq_mul, nsmul_eq_mul]
   ring
 
+/-- **`χ_μ(σ₁) = c_μ · h` with `c_μ ∈ ℚ(q²)`**, for every shape with at least two cells:
+`c_μ = (|R_row| q² − |R_col|)/(q² − 1)`. -/
+theorem trace_genMat_one_eq_coeff_mul (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
+    (hn : 2 ≤ μ.cells.card) :
+    Matrix.trace (SeminormalRep.genMat (μ := μ) q 1 le_rfl hn) =
+      (((rowClass μ).card : K) * q ^ 2 - ((colClass μ).card : K)) / (q ^ 2 - 1) * (q - q⁻¹) := by
+  rw [trace_genMat_one q hq hq2 hn, sigmaOneCharacter]
+  have h1 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
+  field_simp
+  ring
+
+/-- **Self-conjugate shapes**: `χ_μ(σ₁) = |R_row| · h` with `2·|R_row| = #SYT(μ)`, so the
+coefficient is the integer `#SYT(μ)/2` (the tabulated `1, 3, 8, 10` are
+`QOU.BraidKnot.ClambdaColumn.clambda_21` … `clambda_4111`). -/
+theorem trace_genMat_one_selfConj (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (h2 : (2 : K) ≠ 0)
+    (hsc : μ.transpose = μ) (hn : 2 ≤ μ.cells.card) :
+    Matrix.trace (SeminormalRep.genMat (μ := μ) q 1 le_rfl hn) =
+        ((rowClass μ).card : K) * (q - q⁻¹) ∧
+      2 * (rowClass μ).card = Fintype.card (StandardYoungTableau μ) := by
+  refine ⟨?_, two_mul_card_rowClass_eq_card hsc hn⟩
+  rw [trace_genMat_one q hq hq2 hn]
+  exact sigmaOneCharacter_eq_card_mul hsc hn q (q - q⁻¹) hq h2
+
 end QOU.SchurWeyl.SigmaOneTrace

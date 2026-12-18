@@ -70,6 +70,8 @@ export default chapter({
         "wedderburn-trace-identity-proof",
         "symbolic-character-table",
         "symbolic-character-table-proof",
+        "symbolic-character-table-pairs",
+        "symbolic-character-table-pairs-proof",
         "staircase-partition",
         "staircase-corner-hook",
         "staircase-corner-hook-proof",
