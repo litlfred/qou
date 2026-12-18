@@ -12,4 +12,4 @@ $$
 $$
 The generator $\alpha$ is the $3$-cycle lift; together with $\beta$ it obeys the dihedral relations $\alpha\beta\alpha=\beta$ and $\beta\alpha\beta^{-1}=\alpha^{-1}$.
 
-The composite $s_1s_2$ satisfies $(s_1s_2)^3=-I$, so its eigenvalues are $e^{\pm i\pi/3}$ — the three-fold phase acquired when quarks exchange colour charges along the trefoil path.
+The composite $s_1s_2$ satisfies $(s_1s_2)^3=-I$, so its eigenvalues are $e^{\pm i\pi/3}$ — the three-fold phase acquired when strands exchange colour along the trefoil path.

@@ -1,6 +1,7 @@
 import { proof } from "../../schema/builders";
 
 export default proof({
+  sketch: false,
   label: "prf:jucys-murphy-four-row-wigner-cusp",
   of: "prop:jucys-murphy-four-row-wigner-cusp",
   title:
@@ -12,6 +13,7 @@ export default proof({
     ref: "qou:QOU.Nuclear.JucysMurphyFourRowWigner.jucys_murphy_four_row_wigner_cusp_package",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Reviewed as a full proof (bean qou-skf0, 2026-12-18): the QA sketch-candidate flag was checked; any deferred step is written out here, or the flagged wording is commentary outside the proof." },
     {
       kind: "status",
       date: "2026-12-08",

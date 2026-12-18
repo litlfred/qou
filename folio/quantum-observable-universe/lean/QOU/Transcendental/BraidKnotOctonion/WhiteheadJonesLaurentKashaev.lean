@@ -16,8 +16,7 @@ and the volume limit use the exponential.
 namespace QOU.Knot.FigureEightVolume
 
 open Polynomial Finset
-open QOU.Mass.QuantumSl2
-open QOU.Mass.QuantumSl2.MarkovTrace
+open QOU.Mass.QuantumSl2 (qint)
 open QOU.IwahoriHecke.BraidGroup (BraidGroupN)
 open QOU.Torsion.MassTraceMarkovClass (artinTower)
 open QOU.MathlibExt.MarkovMoves

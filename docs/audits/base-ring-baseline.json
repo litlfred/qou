@@ -557,100 +557,10 @@
   "BraidKnotOctonion/QuantumGLWeights.lean": {
    "field-class": 1
   },
-  "BraidKnotOctonion/QuantumSl2Belt.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2BeltBraid.lean": {
-   "field-class": 2
-  },
-  "BraidKnotOctonion/QuantumSl2BeltTensor.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
-  "BraidKnotOctonion/QuantumSl2BraidAction.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2Clasp.lean": {
-   "field-class": 1,
-   "field-tactic": 4
-  },
-  "BraidKnotOctonion/QuantumSl2ClaspDeltaF.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2ClaspFlip.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/QuantumSl2ClaspModuleMap.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/QuantumSl2CrossingSymmetry.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2CupCap.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
-  "BraidKnotOctonion/QuantumSl2Decomposition.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2Flype.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "BraidKnotOctonion/QuantumSl2Fundamental.lean": {
    "field-class": 1
   },
-  "BraidKnotOctonion/QuantumSl2HalfTurn.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/QuantumSl2Hexagon.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2HighestWeight.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/QuantumSl2Irrep.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2Loop.lean": {
-   "field-class": 1,
-   "field-tactic": 2
-  },
-  "BraidKnotOctonion/QuantumSl2LoopLemma.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2Markov.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2MarkovTrace.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2MirrorClasp.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/QuantumSl2MirrorConj.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
-  "BraidKnotOctonion/QuantumSl2PlanarMoves.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "BraidKnotOctonion/QuantumSl2RMatrix.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2TwistClaspTrace.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/QuantumSl2YangBaxter.lean": {
-   "field-class": 1,
-   "field-tactic": 4
-  },
-  "BraidKnotOctonion/QuantumSl2ZhengFormula.lean": {
    "field-class": 1
   },
   "BraidKnotOctonion/RamifiedShiftCalculus.lean": {
@@ -2706,16 +2616,6 @@
   },
   "QOU/MassTheory/QWeberInterpolation.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/QuantumSl2LinkDiagram.lean": {
-   "field-class": 1
-  },
-  "QOU/MassTheory/QuantumSl2LinkDiagramInvariant.lean": {
-   "field-class": 1
-  },
-  "QOU/MassTheory/QuantumSl2Trefoil.lean": {
-   "field-class": 1,
-   "field-tactic": 3
   },
   "QOU/MassTheory/QuantumTraceTower.lean": {
    "field-class": 1

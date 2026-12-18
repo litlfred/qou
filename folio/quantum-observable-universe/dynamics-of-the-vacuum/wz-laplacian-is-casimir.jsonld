@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-wz-laplacian-is-casimir",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:wz-laplacian-is-casimir",
+  "kind": "remark",
+  "title": "Why the $q$-Laplacian of the quantum plane is the Casimir",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-covariant-q-laplacian",
+    "papers/quantum-observable-universe/blocks/prop-wz-eps-laplacian-vanishes",
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-from-dilatation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-covariant-q-laplacian",
+  "cites": [
+    "references/wess-zumino1991"
+  ],
+  "tags": [
+    "quantum-plane",
+    "laplacian",
+    "casimir",
+    "heuristic"
+  ],
+  "text": "wz-laplacian-is-casimir.md",
+  "provenance": "authored"
+}

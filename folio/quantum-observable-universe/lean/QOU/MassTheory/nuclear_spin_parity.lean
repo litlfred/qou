@@ -60,13 +60,13 @@ theorem nuclear_spin_parity [n : NucleusLike] :
     (`q`-)Clebsch–Gordan rule `V_{1/2} ⊗ V_J ≅ V_{J+1/2} ⊕ V_{J−1/2}`
     (the second summand only for `J ≥ 1/2`). Spins are doubled so that
     everything stays in `ℕ`. -/
--- Ref: [leitner2026] predicted-spectra/nuclear-spin-parity-proof.md
+-- Ref: [leitner2026] knots-particles-confinement/nuclear-spin-parity-proof.md
 def twoSpinSet : ℕ → Finset ℕ
   | 0 => {0}
   | n + 1 => (twoSpinSet n).image (· + 1) ∪ ((twoSpinSet n).filter (1 ≤ ·)).image (· - 1)
 
 /-- Every `2J` occurring in `V_{1/2}^{⊗A}` has the parity of `A`. -/
--- Ref: [leitner2026] predicted-spectra/nuclear-spin-parity-proof.md
+-- Ref: [leitner2026] knots-particles-confinement/nuclear-spin-parity-proof.md
 theorem twoSpinSet_parity (A : ℕ) : ∀ j ∈ twoSpinSet A, j % 2 = A % 2 := by
   induction A with
   | zero => simp [twoSpinSet]
@@ -78,7 +78,7 @@ theorem twoSpinSet_parity (A : ℕ) : ∀ j ∈ twoSpinSet A, j % 2 = A % 2 := b
     · have := ih k hk; omega
 
 /-- The top spin `J = A/2` occurs. -/
--- Ref: [leitner2026] predicted-spectra/nuclear-spin-parity-proof.md
+-- Ref: [leitner2026] knots-particles-confinement/nuclear-spin-parity-proof.md
 theorem top_mem_twoSpinSet (A : ℕ) : A ∈ twoSpinSet A := by
   induction A with
   | zero => simp [twoSpinSet]
@@ -87,7 +87,7 @@ theorem top_mem_twoSpinSet (A : ℕ) : A ∈ twoSpinSet A := by
     exact Or.inl ⟨n, ih, rfl⟩
 
 /-- The bottom spin (`0` for even `A`, `1/2` for odd `A`) occurs. -/
--- Ref: [leitner2026] predicted-spectra/nuclear-spin-parity-proof.md
+-- Ref: [leitner2026] knots-particles-confinement/nuclear-spin-parity-proof.md
 theorem bottom_mem_twoSpinSet (A : ℕ) : A % 2 ∈ twoSpinSet A := by
   induction A with
   | zero => simp [twoSpinSet]
@@ -98,7 +98,7 @@ theorem bottom_mem_twoSpinSet (A : ℕ) : A % 2 ∈ twoSpinSet A := by
     · exact Or.inr ⟨n % 2, ⟨ih, by omega⟩, by omega⟩
 
 /-- Doubled weights: a sum of `A` terms `±1` is congruent to `A` mod 2. -/
--- Ref: [leitner2026] predicted-spectra/nuclear-spin-parity-proof.md
+-- Ref: [leitner2026] knots-particles-confinement/nuclear-spin-parity-proof.md
 theorem weight_sum_parity (A : ℕ) (s : Fin A → ℤ) (hs : ∀ i, s i = 1 ∨ s i = -1) :
     (∑ i, s i) ≡ (A : ℤ) [ZMOD 2] := by
   induction A with
@@ -117,7 +117,7 @@ theorem weight_sum_parity (A : ℕ) (s : Fin A → ℤ) (hs : ∀ i, s i = 1 ∨
     `A` is even (doubled: `2J ≡ A mod 2`), the extreme values occur, and the
     doubled weights have the parity of `A`. Replaces `nuclear_spin_parity`,
     whose conclusion was the field `NucleusLike.claim_spin_parity`. -/
--- Ref: [leitner2026] predicted-spectra/nuclear-spin-parity-proof.md
+-- Ref: [leitner2026] knots-particles-confinement/nuclear-spin-parity-proof.md
 theorem nuclear_spin_parity_of_clebsch_gordan (A : ℕ) :
     (∀ j ∈ twoSpinSet A, (j % 2 = 0 ↔ A % 2 = 0)) ∧
     A ∈ twoSpinSet A ∧ A % 2 ∈ twoSpinSet A ∧
