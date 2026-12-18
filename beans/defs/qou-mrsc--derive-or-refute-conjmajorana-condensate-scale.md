@@ -1,0 +1,23 @@
+---
+# qou-mrsc
+$schema: bean/1.0.0
+title: 'Derive or refute conj:majorana-condensate-scale (Majorana mass M_R of the full-twist condensate Δ² = σ₁²)'
+status: todo
+type: task
+priority: normal
+tags:
+    - conjecture
+    - result-completeness
+    - sm-26
+    - neutrino
+    - seesaw
+created_at: 2026-12-18T19:30:00Z
+updated_at: 2026-12-18T19:30:00Z
+parent: qou-8lxd
+---
+
+Tracking bean for conj:majorana-condensate-scale (folio/quantum-observable-universe/appendix-standard-model/majorana-condensate-scale.ts), added on PR #15465 after owner card 2026-12-18 18:36Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMMbYNrmfBmhmaJjH5jACVkx, verbatim option "Hecke H2, keep Majorana"; consequence "Keep clause 1; identify the condensate as the full-twist pairing and state the M_R scale as a named premise."). Premise: the Majorana mass carried by the full-twist condensate is M_R = M_Z (q² − 1)^{−k} with an exponent k fixed by ring data. Lean class `QOU.StandardModel.MajoranaCondensateScale.MajoranaCondensateScalePremise` (zero instances). Proved around it: `full_twist_eigen_plus/minus`, `full_twist_pow_eigen_plus/minus` (Δ^{2m} acts by q^{±2m} on H₂), `twist_eigen_majorana_no_hierarchy` (the twist eigenvalue alone gives m_ν = q^{∓2} m_D, no seesaw hierarchy), `seesaw_scale_exponent_free` (every k solves the premise plus the cleared seesaw: no ring identity selects k). k = 14 is a fit (owner ruling 2026-12-15). Dossier /mnt/project-files/sm-conditionals-s2-2026-12-18/C-pmns.md §8; audit docs/audits/2026-12-18-sm-conditional-pmns.md §8.
+
+## Done when
+
+A structure beyond H₂ and the seesaw relation (e.g. the strand count of a ruled condensate word in B_n, whose full twist acts on S^λ by q^{2·content(λ)}, or the two-stage Weinberg threshold of ident:two-stage-weinberg-chiral-threshold-rg) fixes k before any comparison with oscillation data, proved with narrative and Lean (no sorry); or a sharp no-go for that structure; or the owner retires the premise to fsh-guts.
