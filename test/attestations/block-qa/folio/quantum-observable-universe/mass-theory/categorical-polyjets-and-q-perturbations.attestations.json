@@ -42,6 +42,26 @@
         "reviewed_at": "2026-12-07T20:15:38.413Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "categorical_polyjets_and_q_perturbations proves all three parts; the eps^1 q-Bessel coefficient is stated with factorials cleared (4 k! (nu+k)! [X^k] = -(-1)^k (k(k-1)+(nu+k)(nu+k-1))), equivalent to the narrative's quotient form; sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "12cc4601e942",
+          "ts": "5fc71a942554"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T20:15:38.413Z (md hash 9b072047ab7a) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T20:15:38.413Z",
+          "md": "9b072047ab7a"
+        }
       }
     ]
   }

@@ -39,6 +39,26 @@
         "reviewed_at": "2026-12-14T21:13:49.924Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 changed only the last sentence of the attribution paragraph at .md:37: 'are not formalised here' became 'lie outside the results of this section'; old wording kept as a .ts authorNote. The scope limit (uniqueness of the finite word, stabilisation of q-deformed limits for irrationals are not established) is still stated in words, and .md:37 still lists exactly what is established, matching stern_brocot_lawvere_cuts (lean/QOU/Observations/SternBrocotLawvereCuts.lean). Statement, proof and Lean unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "5178664ced5d",
+          "ts": "c43f73bdf201"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:agreement-rereview-14399 at 2026-12-14T21:13:49.924Z (md hash e7025f55b43b) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:agreement-rereview-14399",
+          "reviewed_at": "2026-12-14T21:13:49.924Z",
+          "md": "e7025f55b43b"
+        }
       }
     ]
   }
