@@ -72,10 +72,13 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import fabs, log, mp, mpf  # noqa: E402
 
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
 from _li_2_q_util import flavor_split_leading  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
 from closed_form_tau_M import hecke_h, markov_z  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (
@@ -85,8 +88,6 @@ from codata_constants import (
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 
-set_compute_dps()
-
 # AME2020 total nuclear binding, MeV — same literals as
 # interface_4body_assembly_probe.py / su4_connected_1111_magnitude_probe.py.
 AME = {
@@ -95,7 +96,7 @@ AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
-ATOMS = {"D": (1, 1), "3H": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ATOMS = {_lab: _nuclide(_lab).zn for _lab in ("D", "3H", "3He", "4He")}
 
 
 def z_of(q, convention):
@@ -269,6 +270,7 @@ def measure(convention, pn_typing):
 
 
 def main() -> int:
+    set_compute_dps(85)
     q = Q_MP
     print(f"q0 = {mp.nstr(q, 20)}   (proton pin)")
     print(f"z_C = {mp.nstr(z_of(q, 'C'), 12)}    z_D = {mp.nstr(z_of(q, 'D'), 12)}"
@@ -361,8 +363,14 @@ def main() -> int:
     isospin_understated = fabs(canon["isospin_split_ratio"]) < mpf("0.75")
 
     # -- witness -------------------------------------------------------
-    def _ser(d):
-        return {k: str(v) for k, v in d.items()}
+    # Deuteron is the 8-sig-fig AME2020 unit datum (`b2 = B(D)`, `B_model(D) = B_AME(D)`
+    # by definition in metric B); record input/unit-anchor fields with fmt_datum(_, 8)
+    # and computed mpf quantities with fmt() at 85->60 dps (bean qou-rj7d).
+    def _ser(d, datum_keys=()):
+        return {
+            k: (fmt_datum(v, 8) if k in datum_keys else fmt(v))
+            for k, v in d.items()
+        }
 
     witness = {
         "engine": "mpmath",
@@ -380,28 +388,28 @@ def main() -> int:
             "no free parameter."),
         "tier": "structural (zero-fit canonical bond factors + AME2020 cumulant inversion)",
         "data": {
-            "q0": str(q),
-            "z_C": str(z_of(q, "C")), "z_D": str(z_of(q, "D")),
-            "ame_cumulants_MeV": _ser(ame_cum),
+            "q0": fmt(q),
+            "z_C": fmt(z_of(q, "C")), "z_D": fmt(z_of(q, "D")),
+            "ame_cumulants_MeV": _ser(ame_cum, datum_keys=("b2",)),
             "runs": [{
                 "convention": r["convention"], "pn_typing": r["pn_typing"],
-                "z": str(r["z"]), "h": str(r["h"]), "delta": str(r["delta"]),
-                "f_pn": str(r["f_pn"]),
-                "b4c_abs": str(r["b4c_abs"]), "sum_g": str(r["sum_g"]),
-                "ceiling_over_D": str(r["ceiling_over_D"]),
-                "delivered": str(r["delivered"]), "needed": str(r["needed"]),
-                "delivered_over_needed": str(r["delivered_over_needed"]),
-                "model_binding_MeV": _ser(r["model_binding_MeV"]),
-                "cumulants_model_MeV": _ser(r["cumulants_model"]),
-                "b3_ratio_to_ame": str(r["b3_ratio"]),
-                "b4_ratio_to_ame": str(r["b4_ratio"]),
+                "z": fmt(r["z"]), "h": fmt(r["h"]), "delta": fmt(r["delta"]),
+                "f_pn": fmt(r["f_pn"]),
+                "b4c_abs": fmt(r["b4c_abs"]), "sum_g": fmt(r["sum_g"]),
+                "ceiling_over_D": fmt(r["ceiling_over_D"]),
+                "delivered": fmt(r["delivered"]), "needed": fmt(r["needed"]),
+                "delivered_over_needed": fmt(r["delivered_over_needed"]),
+                "model_binding_MeV": _ser(r["model_binding_MeV"], datum_keys=("D",)),
+                "cumulants_model_MeV": _ser(r["cumulants_model"], datum_keys=("b2",)),
+                "b3_ratio_to_ame": fmt(r["b3_ratio"]),
+                "b4_ratio_to_ame": fmt(r["b4_ratio"]),
                 "b3_sign_agrees": r["b3_sign_agrees"],
                 "b4_sign_agrees": r["b4_sign_agrees"],
-                "required_a3_over_a2": str(r["required_a3_over_a2"]),
-                "required_a4_over_a2": str(r["required_a4_over_a2"]),
-                "isospin_split_model_MeV": str(r["isospin_split_model"]),
-                "isospin_split_ame_MeV": str(r["isospin_split_ame"]),
-                "isospin_split_ratio": str(r["isospin_split_ratio"]),
+                "required_a3_over_a2": fmt(r["required_a3_over_a2"]),
+                "required_a4_over_a2": fmt(r["required_a4_over_a2"]),
+                "isospin_split_model_MeV": fmt(r["isospin_split_model"]),
+                "isospin_split_ame_MeV": fmt(r["isospin_split_ame"]),
+                "isospin_split_ratio": fmt(r["isospin_split_ratio"]),
             } for r in runs],
             "verdict": "LOCATION=body-order-weights",
             "verdict_note": (
@@ -458,7 +466,8 @@ def main() -> int:
                                             engine="python")
     witness["scriptFile"] = os.path.basename(__file__)
     out = _HERE / "he4-body-order-shortfall-location.witness.json"
-    out.write_text(json.dumps(witness, indent=2, default=str), encoding="utf-8")
+    from qou_substrate.witness import atomic_write_json  # noqa: E402
+    atomic_write_json(out, witness, indent=2)
     print(f"\n  Witness: {out.name}   allPassed={witness['allPassed']}")
     return 0
 

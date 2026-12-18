@@ -63,7 +63,6 @@ theorem ne_zero_of_im_ne {z : ℂ} (h : z.im ≠ 0) : z ≠ 0 := by
 
 /-- The wrap number of a product. -/
 noncomputable def wrap (θ : ℂ → ℝ) (P : ℝ) (x y : ℂ) : ℤ := by
-  classical
   exact if P < θ x + θ y then 1 else if θ x + θ y ≤ -P then -1 else 0
 
 theorem mul_eq_sub_wrap (hθ : ArgLike θ P) {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :

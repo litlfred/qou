@@ -42,7 +42,8 @@ class PerNucleonChannelDecompositionContext where
 
 The Garside matrix element for a nucleus of mass number $A$
 factors as a product of **per-nucleon contributions**, each
-decomposed into four channels by the $T_{2,3}$ eigenstructure
+decomposed into four channels by the eigenstructure of the half twist
+$\Delta_3 = \sigma_0\sigma_1\sigma_0$ (closure: the Hopf link)
 of $H_3(q)$.
 
     The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/

@@ -96,3 +96,36 @@ def test_repository_library_when_present():
         pytest.skip("this checkout has no library/reference-dataset-defaults.json yet (PR #11248)")
     from qou_substrate.codata import codata
     assert s == codata("proton-electron mass ratio").value_str
+
+
+# ── shared library (folio-assistant-sci), owner 2026-12-11 ───────────────────
+
+@pytest.fixture()
+def shared(tmp_path):
+    root = tmp_path / "folio-assistant-sci" / "library"
+    (root / "nist-asd-2024").mkdir(parents=True)
+    (root / "benchmark-sources.json").write_text("{}")
+    (root / "nist-asd-2024" / "values.json").write_text(json.dumps({
+        "c-i-2s2-2p2-1d2-level": {"value": "10192.657", "uncertainty": "0.003", "unit": "cm-1",
+                                  "exact": False, "use": "comparison-target"},
+        "not-a-target": {"value": "1", "uncertainty": None, "exact": False},
+    }))
+    library._CACHE.clear()
+    yield root
+    library._CACHE.clear()
+
+
+def test_shared_benchmark_value_is_exact_string(shared):
+    assert library.benchmark("nist-asd-2024", "c-i-2s2-2p2-1d2-level", shared) == "10192.657"
+    assert library.ref_value("folio-assistant-sci.library.nist-asd-2024.c-i-2s2-2p2-1d2-level.uncertainty",
+                             shared) == "0.003"
+
+
+def test_shared_benchmark_refuses_non_target(shared):
+    with pytest.raises(library.LibraryNotFound):
+        library.benchmark("nist-asd-2024", "not-a-target", shared)
+
+
+def test_shared_library_from_env(shared, monkeypatch):
+    monkeypatch.setenv("FOLIO_ASSISTANT_SCI_LIBRARY", str(shared))
+    assert library.shared_library_dir() == shared

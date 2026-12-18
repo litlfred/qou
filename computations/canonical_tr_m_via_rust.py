@@ -60,7 +60,15 @@ Workplan ref: `docs/audits/2026-05-17-1ppb-workplan-v4.md`
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import shutil
 import subprocess
@@ -127,15 +135,7 @@ CTYPE_TO_SIGN = {ct: sign_for_ctype(ct) for ct in CTYPES}
 #     extension script).  Unblocks ⁵Li (n=15) for the canonical-χ
 #     binary; ⁶Li (n=18) still requires the y_λ table extension to
 #     n=18 (next follow-up).
-ATOMS = [
-    (1, 0, "p"),
-    (0, 1, "n"),
-    (1, 1, "D"),
-    (1, 2, "T"),
-    (2, 1, "3He"),
-    (2, 2, "4He"),
-    (3, 2, "5Li"),
-]
+ATOMS = [(*_nuclide(_lab).zn, _lab) for _lab in ("p", "n", "D", "T", "3He", "4He", "5Li")]
 
 
 def find_binary() -> Path | None:
@@ -190,7 +190,7 @@ def compute_tr_m(Z: int, N: int, label: str,
     # to fall back to f64 for fast prototyping.
     result = subprocess.run(
         [str(bin_path), "--dps", "50"],
-        input=json.dumps(spec),
+        input=json.dumps(spec, default=_mpf_strict_json_default),
         capture_output=True, text=True, timeout=timeout_sec,
     )
     if result.returncode != 0:
@@ -304,13 +304,12 @@ def main() -> int:
         "rows": rows,
     }
     out_path = (
-        WitnessBuilder.wrap_legacy(
+        _save_silent_witness(WitnessBuilder.wrap_legacy(
             "canonical-tr-m-via-rust", out,
             script_path=__file__, engine="rust+mpmath",
         )
         .set_audit_only(
-            "docs/audits/2026-05-17-knot-fusion-step1-audit.md")
-        .save()
+            "docs/audits/2026-05-17-knot-fusion-step1-audit.md"))
     )
     print(f"\n→ wrote {out_path}")
     return 0
@@ -329,6 +328,27 @@ def _selftest() -> int:
     assert n_d == 6 and len(w_d) == 23, (n_d, len(w_d))
     print("self-test: ok (REPO_ROOT=HERE.parent, Cargo.toml present, canonical_word_for p/D)")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

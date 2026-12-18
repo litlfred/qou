@@ -23,7 +23,7 @@
     "commutative-diagram",
     "main-result"
   ],
-  "leanRef": "qou:QOU.diagram_commutes",
+  "leanRef": "qou:QOU.main_commutative_diagram_square",
   "text": "main-commutative-diagram.md",
   "leanSource": "main-commutative-diagram.lean",
   "provenance": "authored"

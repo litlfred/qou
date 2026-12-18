@@ -1,4 +1,4 @@
-[No metastability under free tunnelling](#prop:collision-no-metastability) says that a [collision gap](#def:collision-transition) between [confined particles](#def:confined-particle) needs unconfined states to cost height. The reading-3 selection supplies a candidate without a choice. It is the integer program "least crossings subject to $\chi_\lambda \ge 0$ on every live block". Its linear relaxation over mixtures of words has a dual,
+[No metastability under free tunnelling](#prop:collision-no-metastability) says that a [collision gap](#def:collision-transition) between [confined particles](#def:confined-particle) needs unconfined states to cost height. The reading-3 selection supplies a candidate without a choice. It is the integer program "least crossings subject to $\chi_\lambda \ge 0$ on every live block". The [live blocks are exactly the audible ones](#prop:live-blocks-audible), so the program sees a word only through its class modulo the kernel of the trace form. Its linear relaxation over mixtures of words has a dual,
 
 $$
 g(\mu) \;=\; \min_{s}\Bigl(c(s) - \textstyle\sum_\lambda \mu_\lambda\,\chi_\lambda(s)\Bigr), \qquad \mu \ge 0,

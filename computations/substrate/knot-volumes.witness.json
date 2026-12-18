@@ -1,8 +1,8 @@
 {
   "engine": "snappea",
   "engineVersion": "snappy 3.3.2",
-  "computedAt": "2026-12-11T00:57:21.553317+00:00",
-  "commitSha": "fb1c08e1741412d6d25ec1526c6a11cfd2de72c6",
+  "computedAt": "2026-12-16T04:02:02.955745+00:00",
+  "commitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
   "assertions": [
     {
       "name": "Vol(0_1) — unknot (neutrino)",
@@ -24,7 +24,7 @@
     },
     {
       "name": "Vol(4_1) — figure-eight (Higgs field / mass mechanism)",
-      "computed": 2.029883212819307,
+      "computed": 2.0298832128193074,
       "expected": 2.02988321281931,
       "passed": true,
       "tolerance": "1e-10",
@@ -42,7 +42,7 @@
     },
     {
       "name": "Vol(5_2) — three-twist (strange quark)",
-      "computed": 2.828122088330783,
+      "computed": 2.8281220883307836,
       "expected": 2.82812208832975,
       "passed": true,
       "tolerance": "1e-10",
@@ -60,7 +60,7 @@
     },
     {
       "name": "Vol(L2a1) — Hopf link (strong force)",
-      "computed": -3.556201149539995e-08,
+      "computed": -1.4129658888110647e-07,
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-06",
@@ -69,7 +69,7 @@
     },
     {
       "name": "Vol(L6a4) — Borromean rings (nucleon)",
-      "computed": 7.327724753417752,
+      "computed": 7.327724753417753,
       "expected": 7.327724753417752,
       "passed": true,
       "tolerance": "1e-10",
@@ -78,7 +78,7 @@
     },
     {
       "name": "m_μ/m_e (CODATA 2022)",
-      "computed": 206.7682827,
+      "computed": 206.76828269999996,
       "expected": 206.7682827,
       "passed": true,
       "tolerance": "1e-07",
@@ -108,24 +108,24 @@
   "durationMs": 0,
   "computation": "knot-volumes",
   "scriptFile": "knot-volumes.py",
-  "scriptHash": "4d63fe54a3f5",
-  "scriptCommitSha": "fb1c08e1741412d6d25ec1526c6a11cfd2de72c6",
+  "scriptHash": "6fcaf2428b5a",
+  "scriptCommitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

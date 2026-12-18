@@ -58,11 +58,10 @@ rescales the *coefficient* and **cannot** move the leading `h`-order.  (Same
 structural fact as `BorromeanMagnitudeLift.lift_is_coefficient_ratio`, applied to
 the block-weight axis rather than the level axis.) -/
 theorem reweight_is_coefficient_ratio {κ_y κ_W : ℝ → ℝ} {h : ℝ}
-    (hh : h ≠ 0) (hκy : κ_y h ≠ 0) :
+    (hh : h ≠ 0) (_hκy : κ_y h ≠ 0) :
     weightedDeficit κ_W h / weightedDeficit κ_y h = κ_W h / κ_y h := by
   unfold weightedDeficit
-  have h4 : h ^ 4 ≠ 0 := pow_ne_zero 4 hh
-  field_simp
+  exact mul_div_mul_left (κ_W h) (κ_y h) (pow_ne_zero 4 hh)
 
 /-- The physical A=3 cluster magnitude at a block weight is
 `c₃ = E₀ · h⁴ · κ` (the weight's `h⁴`-coefficient at the physical `h`). -/

@@ -3,6 +3,13 @@ exchangeability is TESTED, not assumed).  See `_exact_trace_engine.py`.
 
     EXACT_PROCS=2 python3 computations/_exact_trace_runs/a5.py pnpnn OUTDIR
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 import time
@@ -36,8 +43,8 @@ for r in range(2, A + 1):
         Ls[S] = gmpy2.log(tf / E.trM(n, E.word(ORDER, set(S))))
         print(f"  L{S} = {float(Ls[S]):.15f}  ({time.time() - ts:.0f}s,"
               f" {len(Ls)}/{2 ** A - A - 1})", flush=True)
-        json.dump({"order": ORDER, "bits": E.BITS, "partial": True,
-                   "L": {str(k): str(v) for k, v in Ls.items()}}, open(OUT, "w"))
+        atomic_write_json(OUT, {"order": ORDER, "bits": E.BITS, "partial": True,
+                   "L": {str(k): str(v) for k, v in Ls.items()}}, indent=2, ensure_ascii=True)
 
 cum = {}
 for r in range(2, A + 1):
@@ -58,8 +65,7 @@ for r in range(2, A + 1):
 full = Ls[tuple(range(A))]
 resid = abs(sum(tot.values()) - full)
 print(f"  reconstruction resid {float(resid):.3e}", flush=True)
-json.dump({"order": ORDER, "bits": E.BITS, "partial": False,
+atomic_write_json(OUT, {"order": ORDER, "bits": E.BITS, "partial": False,
            "L": {str(k): str(v) for k, v in Ls.items()},
-           "c": {str(r): str(tot[r]) for r in tot}, "resid": str(resid)},
-          open(OUT, "w"), indent=1)
+           "c": {str(r): str(tot[r]) for r in tot}, "resid": str(resid)}, indent=1, ensure_ascii=True)
 print(f"\ntotal {time.time() - t0:.0f}s", flush=True)

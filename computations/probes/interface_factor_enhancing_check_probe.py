@@ -38,14 +38,18 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 REPO = Path(__file__).resolve().parents[2]
 COMP = REPO / "computations"
 sys.path.insert(0, str(COMP))
+if str(REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 import closed_form_tau_M as C  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-Q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
+Q0 = q_at(85)
 
 
 def main():
@@ -124,7 +128,10 @@ def main():
         computed=mp.nstr(max_factor, 20), expected="0.5", tolerance="0.5",
         source="Lean markovParam_le_half / productModel_3body_nonpos",
     )
-    _wpath = _wb.save()
+    _payload = _wb.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(Q0)
+    _wpath = atomic_write_json(COMP / "interface-factor-enhancing-check.witness.json", _payload)
     print(f"\nwitness -> {_wpath}")
     return 0
 

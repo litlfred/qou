@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:riemann-hurwitz",
+  "kind": "lemma",
+  "title": "Riemann--Hurwitz formula for a holomorphic map of compact Riemann surfaces",
+  "cites": [
+    "references/forster1981"
+  ],
+  "tags": [
+    "riemann-hurwitz",
+    "ramification",
+    "branched-covering",
+    "classical"
+  ],
+  "text": "riemann-hurwitz.md",
+  "provenance": "authored"
+}

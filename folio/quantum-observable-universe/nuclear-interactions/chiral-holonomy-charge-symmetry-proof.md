@@ -1,4 +1,4 @@
-*Item 1.* Write $Q = P_{-\mu}$. From $J^2 = 1$ and $J P_\mu J = Q$ we get $P_\mu = J Q J$. Then, by cyclicity of the trace,
+*Item 1.* Write $Q = P_{-\mu}$. From $J^2 = 1$ and $J P_\mu J = Q$ it follows that $P_\mu = J Q J$. Then, by cyclicity of the trace,
 $$
 \mathrm{tr}(P_\mu w) = \mathrm{tr}(Q\, J w J) = \mathrm{tr}(Q\, D w D^{-1}) = \mathrm{tr}(D^{-1} Q D\, w) = \mathrm{tr}(Q w),
 $$

@@ -91,13 +91,17 @@ def _D(delta, q, qi, h, cache):
     return v
 
 
-def chi_all_lambda_window(word, n: int, *, dps: int = 50, q=None):
+def chi_all_lambda_window(word, n: int, *, dps: int = 50, q=None,
+                          max_rows: int | None = None):
     """`{lambda |- n: chi^lambda(word)}` for an arbitrary word, `d_lambda`-free.
 
     State: `(shape, init_tail, cur_tail)` where the tails are the contents of the
     live levels — `init_tail` as the chain entered them, `cur_tail` as the word
     has rearranged them. A level retires when no remaining letter touches it, and
     retiring requires `init == cur` there; that requirement is the trace.
+
+    `max_rows` (default `None` = every λ ⊢ n) restricts the sweep to shapes
+    with at most that many rows; see `chi_monotone_transfer._addable`.
     """
     if mp.mp.dps < dps:
         mp.mp.dps = dps
@@ -136,7 +140,7 @@ def chi_all_lambda_window(word, n: int, *, dps: int = 50, q=None):
             frontier += 1
             new = defaultdict(lambda: _zero)
             for (shape, it, ct), a in amp.items():
-                for (r, c) in _addable(shape):
+                for (r, c) in _addable(shape, max_rows):
                     s2 = _add(shape, (r, c))
                     cc = c - r
                     new[(s2, it + (cc,), ct + (cc,))] += a
@@ -203,7 +207,7 @@ def chi_all_lambda_window(word, n: int, *, dps: int = 50, q=None):
         frontier += 1
         new = defaultdict(lambda: _zero)
         for (shape, it, ct), a in amp.items():
-            for (r, c) in _addable(shape):
+            for (r, c) in _addable(shape, max_rows):
                 new[(_add(shape, (r, c)), it, ct)] += a
         amp = dict(new)
 

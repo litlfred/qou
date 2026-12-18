@@ -3,22 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:categorical-connection-unique",
   title: "Uniqueness of categorical connections (up to gauge)",
-  lean: { ref: "qou:QOU.CategoricalConnection.unique_up_to_derivation",
+  lean: { ref: "qou:QOU.CategoricalConnection.affine_over_derivations",
     validation: "not_checked",
   },
-  uses: ["prop:categorical-connection-exists", "conj:categorical-connection-exists-braided"],
+  uses: ["prop:categorical-connection-exists"],
   proofs: ["prf:categorical-connection-unique"],
   tags: ["uniqueness", "connection", "gauge"],
   authorNotes: [
-    {
-      kind: "note",
-      date: "2026-12-11",
-      body: "Non-emptiness of the space of connections is now stated with its hypothesis: proved for a commutative algebra (prop:categorical-connection-exists), conditional on conj:categorical-connection-exists-braided otherwise (bean qou-wsqv). The affine structure and unique_up_to_derivation do not depend on existence.",
-    },
-    {
-      kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration CategoricalConnection.unique_up_to_gauge proves that two connections with the same Leibniz right-hand side are equal, using that the multiplication is epi; that the difference of two connections lies in $\\Omega^1(A) \\otimes \\mathrm{Ad}(A)$ and the affine structure are not formalised.",
-    },
+    { kind: "note", date: "2026-12-11", body: "The Lean declaration `CategoricalConnection.affine_over_derivations` proves the affine structure for a possibly noncommutative $A$ and a bimodule $M$ (here $A \\otimes \\Omega^1(A)$), with the Leibniz rule of the definition written as `IsLeibnizMap`: the difference of two connections is a Leibniz map, adding a Leibniz map to a connection gives a connection, and the translating derivation is unique. Nonemptiness is prop:categorical-connection-exists. The identification of the derivations with $\\Omega^1(A) \\otimes \\mathrm{Ad}(A)$ is stated only where it is made, and is not formalised. The older `unique_up_to_derivation` (commutative $A$, Mathlib `Derivation`) and `unique_up_to_gauge` stay in the file." },
   ],
 });

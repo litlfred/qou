@@ -59,7 +59,6 @@ theorem tprod_eq_zero_mul_succ {M : Type*} [CommMonoid M] [TopologicalSpace M]
     [T2Space M] [ContinuousMul M]
     {f : ℕ → M} (hf : Multipliable fun k => f (k + 1)) :
     ∏' k, f k = f 0 * ∏' k, f (k + 1) := by
-  classical
   have hshift : (fun k : ℕ => f ((succEquivCompl k : ℕ))) = fun k => f (k + 1) := rfl
   have hg : Multipliable fun x : ({0}ᶜ : Set ℕ) => f x := by
     rw [← succEquivCompl.multipliable_iff]

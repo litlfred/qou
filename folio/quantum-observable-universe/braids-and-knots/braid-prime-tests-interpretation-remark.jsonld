@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "Braid prime tests add no primality criterion",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests",
-    "papers/quantum-observable-universe/blocks/prop-braid-prime-matrix-specialisation-and-b3-nonconjugacy"
+    "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests",
   "cites": [
@@ -26,6 +25,7 @@
     "frobenius-test",
     "two-bridge-link"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.BraidPrimeRingFirst.stern_brocot_not_conj",
   "text": "braid-prime-tests-interpretation-remark.md",
   "provenance": "authored"
 }

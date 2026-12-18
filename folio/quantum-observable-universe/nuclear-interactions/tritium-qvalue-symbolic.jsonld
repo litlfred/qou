@@ -14,7 +14,9 @@
   "kind": "proposition",
   "title": "Symbolic Q-value for tritium beta decay",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization",
+    "papers/quantum-observable-universe/blocks/def-spectator-normalization",
+    "papers/quantum-observable-universe/blocks/rem-positron-correction"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-tritium-qvalue-symbolic"
