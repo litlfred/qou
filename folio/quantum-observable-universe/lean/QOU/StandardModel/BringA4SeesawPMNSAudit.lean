@@ -180,4 +180,76 @@ theorem majorana_bilinear_framing {R : Type*} [CommRing R] (h2 : IsLeftRegular (
 /-- The ruled neutrino word `σ₁ ∈ B₂` has framing `1` and is not CP-self-conjugate over `ℤ`. -/
 theorem neutrino_framing_one_not_self_conjugate : (-(1 : ℤ)) ≠ 1 := by decide
 
+
+/-! ## §6. A framing-changing `ΔLk = 2` operator in the two-strand Hecke algebra
+
+The ruled neutrino is the closure of `σ₁ ∈ B₂` (framing `+1`), its CP image `σ₁⁻¹`
+(framing `-1`). In the braid group algebra `ℤ[B₂] ≅ ℤ[g, g⁻¹]` the writhe is a grading and
+framing is conserved exactly. The corpus computes masses in the Hecke quotient
+`H₂ = R[g]/(g² - h g - 1)`, `h = q - q⁻¹`, modelled here on `R × R` (`a + b g ↦ (a, b)`). There:
+
+* `hecke2_inverse_unique`: the inverse of `g` is `g - h`, so `ν̄ = ν - h·1`: the antineutrino is
+  the neutrino minus `h` times the empty word (framing `0`).
+* `no_framing_projector`: no `R`-linear map kills framing `0` and `+1` and fixes framing `-1`;
+  framing is not a grading of `H₂`.
+* `full_twist_maps_nu_to_nubar`: the full twist `Δ² = g²` (framing `+2`, central) carries `ν̄` to `ν`.
+* `majorana_pairing_trace`: with the Markov trace `τ(a + b g) = a + b z`, `z (q² + 1) = q³`,
+  the `ΔLk = 2` pairing satisfies `(q² + 1) τ(g · g) = q⁴ + 1`, which is nonzero
+  (`majorana_pairing_trace_pos`). The Dirac pairing is `τ(g⁻¹ g) = τ(1) = 1`.
+* `classical_limit_self_conjugate`: at `h = 0`, `g⁻¹ = g`.
+-/
+
+/-- Multiplication in `H₂ = R[g]/(g² - h g - 1)` on coordinates `(a, b) = a + b g`. -/
+def hecke2Mul {R : Type*} [CommRing R] (h : R) (x y : R × R) : R × R :=
+  (x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1 + h * x.2 * y.2)
+
+/-- `g⁻¹ = g - h` is the unique left inverse of `g = (0, 1)` in `H₂`. -/
+theorem hecke2_inverse_unique {R : Type*} [CommRing R] (h : R) (x : R × R) :
+    hecke2Mul h x (0, 1) = (1, 0) ↔ x = (-h, 1) := by
+  constructor
+  · intro hx
+    simp only [hecke2Mul, Prod.mk.injEq] at hx
+    obtain ⟨h1, h2⟩ := hx
+    have hb : x.2 = 1 := by linear_combination h1
+    have ha : x.1 = -h := by rw [hb] at h2; linear_combination h2
+    exact Prod.ext ha hb
+  · rintro rfl
+    simp only [hecke2Mul, Prod.mk.injEq]
+    constructor <;> ring
+
+/-- Framing is not a grading of `H₂`: no `R`-linear map kills `1` (framing `0`) and `g`
+(framing `+1`) while fixing `g⁻¹ = (-h, 1)` (framing `-1`). -/
+theorem no_framing_projector {R : Type*} [CommRing R] [Nontrivial R] (h : R)
+    (P : (R × R) →ₗ[R] (R × R)) (h0 : P (1, 0) = 0) (h1 : P (0, 1) = 0) :
+    P (-h, 1) ≠ (-h, 1) := by
+  have hdecomp : ((-h, 1) : R × R) = (-h) • ((1, 0) : R × R) + ((0, 1) : R × R) := by
+    ext <;> simp
+  intro hP
+  rw [hdecomp, map_add, map_smul, h0, h1, smul_zero, add_zero] at hP
+  have := congrArg Prod.snd hP
+  simp at this
+
+/-- The full twist `Δ² = g²` (framing `+2`) carries `ν̄ = g⁻¹` to `ν = g`. -/
+theorem full_twist_maps_nu_to_nubar {R : Type*} [CommRing R] (h : R) :
+    hecke2Mul h (hecke2Mul h (0, 1) (0, 1)) (-h, 1) = (0, 1) := by
+  simp only [hecke2Mul, Prod.mk.injEq]
+  constructor <;> ring
+
+/-- Markov trace of the `ΔLk = 2` (Majorana-type) pairing `τ(g · g)`, cleared by `q² + 1`. -/
+theorem majorana_pairing_trace {R : Type*} [CommRing R] (q qi z : R) (hq : q * qi = 1)
+    (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    let gg := hecke2Mul (q - qi) (0, 1) (0, 1)
+    (q ^ 2 + 1) * (gg.1 + gg.2 * z) = q ^ 4 + 1 := by
+  simp only [hecke2Mul]
+  linear_combination (q - qi) * hz - q ^ 2 * hq
+
+/-- The `ΔLk = 2` pairing is nonzero for every `q` in an ordered ring. -/
+theorem majorana_pairing_trace_pos {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (q : R) : 0 < q ^ 4 + 1 := by
+  positivity
+
+/-- At `h = 0` (`q = 1`) the neutrino is its own inverse word: `g⁻¹ = g`. -/
+theorem classical_limit_self_conjugate {R : Type*} [CommRing R] :
+    ((-(0 : R), (1 : R)) : R × R) = (0, 1) := by simp
+
 end QOU.StandardModel.BringA4SeesawPMNSAudit

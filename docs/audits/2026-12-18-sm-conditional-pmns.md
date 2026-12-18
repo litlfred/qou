@@ -157,6 +157,31 @@ That makes 7 choices, each with ≥ 2 options. The block's sentence "`selected =
 
 **Lean file:** `folio/quantum-observable-universe/lean/QOU/StandardModel/BringA4SeesawPMNSAudit.lean`. Compiled with lean-direct (v4.24.0, restored Mathlib). `#print axioms` on all 10 theorems gives a subset of {propext, Classical.choice, Quot.sound}. It imports only `Mathlib.Tactic` and has no ℝ (the Archimedean lemma is over a generic ordered field, per §7c row "Ordering").
 
+## 7. Step 5: is there a framing-changing ΔLk = 2 operator? (owner card 2026-12-18, "Try derivation or no-go first")
+
+**Outcome: there is no no-go. A ΔLk = 2 operator exists and is canonical. It does not, by itself, give a Majorana mass scale or force Majorana over Dirac.** Lean: `BringA4SeesawPMNSAudit.lean` §6. All six theorems use axioms ⊆ {propext, Classical.choice, Quot.sound}. The setting is ring-first, over `CommRing R` with `q·qi = 1`. No measured value is used.
+
+The answer depends on which algebra carries the neutrino word ν = σ₁ ∈ B₂.
+
+1. **Braid group algebra ℤ[B₂] ≅ ℤ[g, g⁻¹].** The writhe B₂ → ℤ is a group homomorphism, so framing is an exact ℤ-grading. Every ΔLk = 2 operator is multiplication by g^{±2} times a degree-0 element. The canonical one is the full twist Δ² = σ₁², which is central and is the ribbon twist squared. It exists. But a framing-graded observable never pairs ν with ν (only ν̄ν), so this layer reads as **Dirac** (framing number conserved). Standard (Kassel–Turaev, *Braid Groups*, §1.1).
+2. **Hecke quotient H₂ = R[g]/(g² − hg − 1), h = q − q⁻¹.** This is the algebra in which the corpus's masses and Markov traces are computed (def:mass-identity, `NeutrinoUnknotSweedlerLift`).
+   - `hecke2_inverse_unique`: σ₁⁻¹ = σ₁ − h·1. So **ν̄ = ν − h·(empty word)**: the antineutrino is the neutrino minus h times the framing-0, CP-self-conjugate word.
+   - `no_framing_projector`: no R-linear map kills framings 0 and +1 while fixing framing −1. Framing is **not** a grading of H₂, so the Hecke relation itself violates framing number.
+   - `full_twist_maps_nu_to_nubar`: Δ² · ν̄ = ν.
+   - `majorana_pairing_trace` and `majorana_pairing_trace_pos`: with the corpus Markov trace (τ(1) = 1, τ(g) = z, z(q² + 1) = q³), the ΔLk = 2 pairing satisfies **(q² + 1)·τ(σ₁σ₁) = q⁴ + 1 ≠ 0**. The Dirac pairing is τ(σ₁⁻¹σ₁) = 1. The ratio, τ(νν)/τ(ν̄ν) = (q⁴ + 1)/(q² + 1), is a pure framing (twist) factor and is never zero.
+   - `classical_limit_self_conjugate`: at h = 0 (q = 1), ν̄ = ν.
+3. **Reading.** At the Hecke layer there is no selection rule against a ΔLk = 2 (Majorana-type) pairing. The skein relation itself mixes framing ±1 with framing 0, and the twist that relates ν and ν̄ is central and canonical. So clause 1's Majorana premise is **not refuted**. The B−L condensate of clause 1 can be identified with the full twist Δ² as an operator. What stays open:
+   - which layer is physical (braid group algebra, framing conserved, Dirac; or the Hecke quotient, Majorana allowed);
+   - any scale for M_R. The pairing ratio is O(1) in q, so it does not produce the seesaw hierarchy. The seesaw scale stays the fitted k = 14 (ruling 2026-12-15).
+   - Tier: items 1–2 are standard Hecke-algebra facts. Identifying ν̄ − ν = −h·1 as the Dirac/Majorana splitting is framework.
+4. **Suggested next steps** (not done; each needs Carl):
+   - (i) Name the "physical layer" choice: the Hecke quotient, which permits Majorana, or the free braid algebra, which is Dirac.
+   - (ii) If Hecke, record clause 1's condensate as "the Δ² framing-change pairing", with the scale still a named premise.
+   - (iii) Check that the def:mass-identity writhe normalisation q^{−2w} is exactly the removal of this twist. It would make ν and ν̄ equal in mass (both 1/[2] in `stabilized_unknot_dirac_vs_majorana`), which is consistent with Majorana.
+
+### Decision for Carl after step 5
+- Which algebra carries lepton number for the neutrino: ℤ[B₂] (framing conserved; Dirac; clause 1's Majorana M_R retired) or the Hecke quotient H₂ (framing not a grading; Majorana pairing (q⁴ + 1)/(q² + 1) ≠ 0 permitted; clause 1 kept with the scale as a named premise)?
+
 ## Decisions only Carl can make
 
 1. **Relabel clause 2's "A₄" to S₄?** TBM needs S₄ (Lam 2008; probe A1). Or restate the clause as TM₂ (what A₄ actually forces), or switch the pattern to A₅ GR1, which lives in the corpus's own **10**. Choosing among TBM, GR1 and TM₂ *by data* would be fitting. Choosing by a structural principle (A7/A8) is not.
