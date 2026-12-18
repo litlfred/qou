@@ -20,9 +20,10 @@ ranks `rank τ(V_k)` (`cupHilbert_eq_fibreRanks`), so finite Gelfand–Kirillov 
 vacuum ring is equivalent to `n = 2` (`gkFinite_iff_eq_two`), hence to N46.
 
 At `n = 2` the hypothesis has an instance: the quantum plane has the PBW basis `vᵇ uᵃ`, so its
-degree-`k` piece is free of rank `k + 1` (`QOU.BraidsAndKnots.QuantumPlanePBW.cupHilbert`).
+degree-`k` piece is free of rank `k + 1` (`QOU.BraidsAndKnots.QuantumPlaneCupHilbert.cupHilbert`,
+with the basis in `MathlibExt.QuantumPlanePBW`).
 Zhang's direction, that the cup algebra is not Noetherian for `n ≥ 3`, is proved in
-`QOU.BraidsAndKnots.CupAlgebraNotNoetherian` (left and right, over any algebraically closed
+`MathlibExt.CupAlgebraNotNoetherian` (left and right, over any algebraically closed
 field, and ring-first whenever the cup form has an isotropic flag). That `n = 2` algebras are
 Noetherian is cited, not formalised.
 
