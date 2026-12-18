@@ -22,6 +22,7 @@ export default chapter({
       blocks: [
         "particle-interactions-intro",
         "nuclear-groebner-reduction",
+        "crossing-energy-categorical-origin",
         "nuclear-groebner-reduction-proof",
         "nuclear-groebner-reduction-scope",
         "groebner-shirshov-energy",
@@ -387,6 +388,7 @@ export default chapter({
         "q-holonomy-locality-derivation",
         "cpt-orbit-closure-density",
         "cpt-d6-d7-d8-closure",
+        "c-from-color-flavor-swap",
         "cpt-d6-d7-d8-closure-proof",
         "p-from-braid-mirror",
         "p-from-braid-mirror-proof",
@@ -542,6 +544,7 @@ export default chapter({
         "bring-z5-descent",
         "x5-bring-prym-jacobian",
         "u1-phase-tube",
+        "branch-phase-mass-tower-witness",
         "weight-identification-consequences",
         "e-minus-one",
         "geom-universality",

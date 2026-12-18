@@ -14,7 +14,7 @@ the substrate-pure formula
 
 per `closed_form_tau_M.py::closed_form_ratio` and the categorical
 content of `conj:inter-nucleon-channel-color-tube`
-(`brings-surface/inter-nucleon-channel-color-tube.md`).
+(`knots-particles-confinement/inter-nucleon-channel-color-tube.md`).
 
 Honest framing: this is the Bring-weighted re-run requested in the
 audit `docs/audits/2026-05-31-binding-magic-A-wireup.md` § "What

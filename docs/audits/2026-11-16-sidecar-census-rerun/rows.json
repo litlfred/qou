@@ -94,7 +94,7 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-volume.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.md",
   "chapter": "braids-and-knots",
   "kind": "proposition",
   "label": "prop:self-dual-higgs-real-volume",
@@ -3956,11 +3956,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.md",
   "chapter": "climax-volume-mass",
   "kind": "proposition",
   "label": "prop:skein-crossing-asymmetry",
-  "lean": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -4119,7 +4119,7 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational-proof.md",
   "chapter": "climax-volume-mass",
   "kind": "proof",
   "label": "prf:coulomb-strong-ratio-q-rational",
@@ -4137,11 +4137,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.md",
   "chapter": "climax-volume-mass",
   "kind": "proposition",
   "label": "prop:coulomb-strong-ratio-q-rational",
-  "lean": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "warn"
@@ -4156,11 +4156,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.md",
   "chapter": "climax-volume-mass",
   "kind": "proposition",
   "label": "prop:confinement-local-constancy",
-  "lean": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9135,11 +9135,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.md",
+  "block": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.md",
   "chapter": "mass-endomorphism",
   "kind": "proposition",
   "label": "prop:homological-shell-condensation",
-  "lean": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"

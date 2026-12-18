@@ -2612,6 +2612,7 @@ import QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T1ObservableQuotient
 import QOU.PreTranscription.T2BraidedPreFibre
+import QOU.PreTranscription.T2FundamentalCalculusClassicalLimit
 import QOU.PreTranscription.T2ChebyshevKineticErrorOrder
 import QOU.PreTranscription.T2SlotLevelShiftDual
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
@@ -3291,7 +3292,7 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSConj
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSNormSqEqMulIm
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSOfRealRe
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSSubMul
-import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.InClass.subMul
+import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.InClassSubMul
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.MixedIdentityS
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.OmegaSCompOfEventuallyEq
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.OmegaSEqZero
