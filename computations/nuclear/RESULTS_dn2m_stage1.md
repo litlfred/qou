@@ -382,3 +382,18 @@ Amendment A1 (preregistration, before any scoring run): main merged #15352 and t
 Binding improves; Q_α rises 17.9 → 20.1 %, the same error scale (owner rule 2026-12-04). It improves below A = 150 and in 150–209, and loses at A ≥ 210. On Carl's "wire in compute if lean" (2026-12-18), c1bP-Thomas is wired as rows `binding_deformed_level_pairing` and `q_alpha_deformed_level_pairing`, labelled Selected because they keep production's selected pairing constants (1/√A strength, LN window and step counts), stated as conditional on `conj:deformed-level-pairing-shell` (Lean class `QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShell`, compiled, no sorry, axioms propext/Classical.choice/Quot.sound). Production is unchanged. The well arm (12 per-bin D sets) follows in part 2.
 
 Lean (`DeformedLevelPairingShell.lean`), in words: cutting an operator to |ΔN| ≤ k keeps it symmetric and leaves anything already in the band alone, and band widths add under products, so the cut removes only the |ΔN| = 4 tail; the ladder-referenced pairing correction vanishes on the ladder; the grid minimum is attained and never positive because the sphere is on the grid at zero liquid-drop cost; so the arm's binding is at least its spherical value (`binding_ge_spherical`), which is main's βstar_min floor restated for the deformed levels.
+
+## Stage 8, part 2: the well-derived D per species (2026-12-18), VOID by (iv), would refute by (i)
+
+| arm | binding 2548 med | Q_α 1051 med | A<150 | A≥150 | 150–209 | deformed / on boundary |
+|---|---|---|---|---|---|---|
+| arm_4 (main) | 0.5571 % | 17.93 % | 31.58 % | 15.53 % | 23.01 % | — |
+| c1bP-11/500 | 0.5275 % | 20.07 % | 27.60 % | 19.13 % | 21.99 % | 938 / 10 |
+| c1bP-Thomas | 0.5275 % | 20.10 % | 29.30 % | 19.22 % | 22.11 % | 939 / 10 |
+| c1bP-well | 0.5333 % | 22.01 % | 32.42 % | 21.36 % | 20.92 % | 1025 / 34 |
+
+Convergence certificate per set (keV): 11/500 0.88, Thomas 0.95; well neutrons 1.9, 0.19, 9.8, 0.20, 1.9, 12.8; well protons 45, 491, 89, 340, 815, 1504.
+
+- **(iv) fires, so the run is void.** Every proton set and four neutron sets are above 1 keV. The proton D_F values (0.032 to 0.039) lie outside the magic-number chamber (0.02014, 0.02556), where stage 1 had already found that the r²Y40 tail does not converge at N_max = 26. The well's proton l² strength cannot be scored with this oscillator.
+- **Not certified, for information only:** (i) would fire (Q_α 22.01 % > 17.93 %), while (ii) and (iii) would not (binding 0.533 % < 0.557 %; 34 of 1025 on the boundary). Only 150–209 improves (20.9 %).
+- Nothing changes in production or in the wired c1bP-Thomas row.
