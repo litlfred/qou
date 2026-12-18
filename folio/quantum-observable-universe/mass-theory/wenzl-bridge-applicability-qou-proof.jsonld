@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou"
   ],
+  "proofSketch": true,
   "text": "wenzl-bridge-applicability-qou-proof.md",
   "provenance": "authored"
 }

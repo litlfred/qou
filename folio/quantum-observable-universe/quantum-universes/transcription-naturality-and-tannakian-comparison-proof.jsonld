@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-transcription-naturality-tannakian-comparison"
   ],
+  "leanVerified": true,
   "text": "transcription-naturality-and-tannakian-comparison-proof.md",
   "provenance": "authored"
 }

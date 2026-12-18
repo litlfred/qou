@@ -19,6 +19,7 @@
   "cites": [
     "references/fothleitner2003"
   ],
+  "proofSketch": true,
   "text": "fl-action-multiplicative-proof.md",
   "provenance": "authored"
 }
