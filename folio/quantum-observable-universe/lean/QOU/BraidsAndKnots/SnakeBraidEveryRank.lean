@@ -11,7 +11,8 @@ On three strands the cup–cap `e = η ∘ ε` acts on the first two or the last
 `e₁ ((i,j,k),(i',j',k')) = E i j * F i' j' * [k = k']` and
 `e₂ ((i,j,k),(i',j',k')) = [i = i'] * E j k * F j' k'`.
 
-* `e121`: the snake identities give `e₁ e₂ e₁ = e₁`, at **every** rank `n`.
+* `e121`, `e212`: the snake identities give `e₁ e₂ e₁ = e₁` and `e₂ e₁ e₂ = e₂`, at **every** rank `n`;
+  `e11`, `e22`: `e_i² = δ e_i` with `δ = Σ F_{pr} E_{pr}` the loop value.
 * `braid_of_tl`: in any ring, if `e₁² = δ e₁`, `e₂² = δ e₂`, `e₁e₂e₁ = e₁` and `e₂e₁e₂ = e₂`, then
   `σ = a + b e` satisfies
   `σ₁σ₂σ₁ - σ₂σ₁σ₂ = b (a² + a b δ + b²) (e₁ - e₂)`,
@@ -140,6 +141,47 @@ theorem e212 (E F : Fin n → Fin n → R)
   by_cases h : z1 = i
   · subst h; simp
   · simp [h, Ne.symm h]
+
+/-- The loop value `δ = ε ∘ η = Σ F_{pr} E_{pr}`. -/
+def loop (E F : Fin n → Fin n → R) : R := ∑ p, ∑ r, F p r * E p r
+
+/-- **`e₁² = δ e₁`**: closing the cup against the cap gives the loop value. -/
+theorem e11 (E F : Fin n → Fin n → R) :
+    comp (e1 E F) (e1 E F) = fun x z => loop E F * e1 E F x z := by
+  funext x z
+  obtain ⟨i, j, k⟩ := x
+  obtain ⟨z1, z2, z3⟩ := z
+  simp only [comp, e1, loop, Fintype.sum_prod_type]
+  have step : ∀ p r : Fin n, (∑ s : Fin n,
+      E i j * F p r * (if k = s then (1 : R) else 0) * (E p r * F z1 z2 * (if s = z3 then 1 else 0)))
+      = F p r * E p r * (E i j * F z1 z2 * (if k = z3 then 1 else 0)) := by
+    intro p r
+    rw [Finset.sum_eq_single k]
+    · by_cases h : k = z3
+      · subst h; simp; ring
+      · simp [h]
+    · intro b _ hb; simp [Ne.symm hb]
+    · simp
+  simp_rw [step, ← Finset.sum_mul]
+
+/-- **`e₂² = δ e₂`**. -/
+theorem e22 (E F : Fin n → Fin n → R) :
+    comp (e2 E F) (e2 E F) = fun x z => loop E F * e2 E F x z := by
+  funext x z
+  obtain ⟨i, j, k⟩ := x
+  obtain ⟨z1, z2, z3⟩ := z
+  simp only [comp, e2, loop, Fintype.sum_prod_type]
+  have step : ∀ p : Fin n, (∑ r : Fin n, ∑ s : Fin n,
+      (if i = p then (1 : R) else 0) * E j k * F r s * ((if p = z1 then 1 else 0) * E r s * F z2 z3))
+      = if i = p then (∑ r, ∑ s, F r s * E r s) * ((if p = z1 then 1 else 0) * E j k * F z2 z3)
+        else 0 := by
+    intro p
+    by_cases h : i = p
+    · simp only [h, if_true]
+      rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun r _ => ?_)
+      rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun s _ => by ring)
+    · simp [h]
+  simp_rw [step, Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
 /-- **Braid relation from Temperley–Lieb**, in any algebra over a commutative ring. -/
 theorem braid_of_tl {A : Type*} [Ring A] [Algebra R A] (e₁ e₂ : A) (a b δ : R)
