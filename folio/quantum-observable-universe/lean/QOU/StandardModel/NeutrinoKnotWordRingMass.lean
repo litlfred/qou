@@ -135,4 +135,75 @@ theorem conway_readout :
       (-((1 : ℤ) ^ 4 + 1) * (1 ^ 8 + 1 ^ 6 + 1) * 1 ^ 20 = -6) ∧ ((1 : ℤ) ^ 4 = 1) := by
   norm_num
 
+/-! ## Reduced reading: mass relative to the vacuum loop
+
+Carl's tap (Dec 18 2026, decision `cmsg_01CLiYvjTLE97k3bqmy2GDQMCHGJ3phDn9uq83bg9m6U4f`):
+the braid-class mass is divided by `[2]^c`, `c` the number of components (PR #15648).
+Here `ui` is an inverse of `1 + q²` (`(q ^ 2 + 1) * ui = 1`), so `[2]⁻¹ = q · ui`.
+For links (`c = 2`) the reduced mass is not a Laurent polynomial; it needs `ui`.
+Energy reading (computed in the audit, not formalised): `Ũ = U + c·tanh(log q)`,
+e.g. Hopf `3 − 3h + O(h³)` instead of `3 − 5h + O(h³)`, unknot `Ũ ≡ 0`.
+-/
+
+/-- The reduced mass: `massWord` divided by `[2]^c`. -/
+def reducedMass (q qi ui : R) (c w : ℕ) (M : Matrix (Fin 2) (Fin 2) R) : R :=
+  massWord q qi w M * (q * ui) ^ c
+
+theorem reduce_two (P q qi ui : R) (j : ℕ) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    (q ^ 2 + 1) * P * qi ^ (j + 2) * (q * ui) ^ 2 = P * qi ^ j * ui := by
+  linear_combination (P * qi ^ (j + 2) * q ^ 2 * ui) * hu + (P * ui * qi ^ j * (q * qi + 1)) * hq
+
+/-- **The neutrino has reduced mass `1`**: the unknot `σ₁σ₂` is the vacuum loop itself. -/
+theorem reducedMass_unknot (q qi ui : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    reducedMass q qi ui 1 2 (sA q qi * sB q qi) = 1 := by
+  unfold reducedMass
+  rw [mass_unknot q qi hq, jonesForm_zero]
+  linear_combination (q * qi) * hu + hq
+
+/-- The mirror framing `σ₁σ₂⁻¹` (antineutrino) also has reduced mass `1`. -/
+theorem reducedMass_unknotMirror (q qi ui : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    reducedMass q qi ui 1 0 (sA q qi * sBi q qi) = 1 := by
+  unfold reducedMass
+  rw [mass_unknotMirror q qi hq, jonesForm_zero]
+  linear_combination (q * qi) * hu + hq
+
+/-- Ring mass of σ₁²σ₂ (Hopf link, the electron), unreduced. -/
+theorem mass_hopf (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 3 (sA q qi * sA q qi * sB q qi) = (q ^ 2 + 1) * (q^4 + 1) * qi ^ 6 := by
+  simp [massWord, sA, sB, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  linear_combination (qi^6*(q^2 + 1)*(q^6*qi^2 + q^5*qi + q^4 - q^3*qi^3 + q^2*qi^4 + q^2*qi^2 + q*qi + 1)) * hq
+
+/-- Reduced mass of σ₁²σ₂ (Hopf link, the electron): `(q^4 + 1) q^(-4) (1 + q²)⁻¹`. -/
+theorem reducedMass_hopf (q qi ui : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    reducedMass q qi ui 2 3 (sA q qi * sA q qi * sB q qi) = (q^4 + 1) * qi ^ 4 * ui := by
+  unfold reducedMass
+  rw [mass_hopf q qi hq]
+  exact reduce_two _ q qi ui 4 hq hu
+
+/-- Ring mass of σ₁⁴σ₂ (T(2,4), the muon), unreduced. -/
+theorem mass_torusFour (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 5 (sA q qi * sA q qi * sA q qi * sA q qi * sB q qi) = (q ^ 2 + 1) * (q^8 + q^4 - q^2 + 1) * qi ^ 12 := by
+  simp [massWord, sA, sB, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  linear_combination (qi^12*(q^2 + 1)*(q^8 - q^5*qi + q^4 - q^3*qi + q^2*qi^4 + q^2*qi^2 - q^2 + q*qi + 1)) * hq
+
+/-- Reduced mass of σ₁⁴σ₂ (T(2,4), the muon): `(q^8 + q^4 - q^2 + 1) q^(-10) (1 + q²)⁻¹`. -/
+theorem reducedMass_torusFour (q qi ui : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    reducedMass q qi ui 2 5 (sA q qi * sA q qi * sA q qi * sA q qi * sB q qi) = (q^8 + q^4 - q^2 + 1) * qi ^ 10 * ui := by
+  unfold reducedMass
+  rw [mass_torusFour q qi hq]
+  exact reduce_two _ q qi ui 10 hq hu
+
+/-- Ring mass of σ₁⁶σ₂ (T(2,6), the tau), unreduced. -/
+theorem mass_torusSix (q qi : R) (hq : q * qi = 1) :
+    massWord q qi 7 (sA q qi * sA q qi * sA q qi * sA q qi * sA q qi * sA q qi * sB q qi) = (q ^ 2 + 1) * ((q^4 + 1)*(q^8 - q^2 + 1)) * qi ^ 18 := by
+  simp [massWord, sA, sB, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  linear_combination (-qi^17*(q^2 + 1)*(q^11 + 2*q^7 - q^4*qi + q^3*qi^2 - q^2*qi^5 - q^2*qi^3 + q^2*qi - q*qi^2 - qi)) * hq
+
+/-- Reduced mass of σ₁⁶σ₂ (T(2,6), the tau): `((q^4 + 1)*(q^8 - q^2 + 1)) q^(-16) (1 + q²)⁻¹`. -/
+theorem reducedMass_torusSix (q qi ui : R) (hq : q * qi = 1) (hu : (q ^ 2 + 1) * ui = 1) :
+    reducedMass q qi ui 2 7 (sA q qi * sA q qi * sA q qi * sA q qi * sA q qi * sA q qi * sB q qi) = ((q^4 + 1)*(q^8 - q^2 + 1)) * qi ^ 16 * ui := by
+  unfold reducedMass
+  rw [mass_torusSix q qi hq]
+  exact reduce_two _ q qi ui 16 hq hu
+
 end QOU.StandardModel.NeutrinoKnotWordRingMass
