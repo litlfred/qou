@@ -105,6 +105,14 @@ cumulants (κ₂, κ₃) = (1, h); (E5) M_W = gv/2 and G_F = √2g²/(8M_W²) gi
   - *Remaining tension (N12).* The same weight gives H/W = D⁴, while the folio uses D¹.
   - *Mixing reading (R3c), refuted.* D² is not Weinberg mixing: D⁴ − 1 = h²(q⁴+6q²+1)/(16q²) is not a square in ℚ(q), and the same obstruction holds for the whole m_Z/m_W. So the categorical θ_W conjecture (cos θ in ℚ(q)) and the mass map cannot both hold at ρ = 1.
 
+- **Literature check of the sewing result (owner uploads, qou-private f553fab9; `docs/audits/2026-12-18-ew-vev-ingest/uploads-f553fab9/`).**
+  - *Structure confirmed.* The sewing amplitudes are a pure Euler weight with one pairing (Witten CMP 141 (1991) (2.63), (2.66), (2.68); Oeckl hep-th/0608218 (27), (32)–(34)). The cylinder-normalised form is excluded.
+  - *Value not confirmed.* Standard 2D YM has dim^{+χ}, with Z(S_{0,3}) = 1/dim (Witten (2.66); Blau–Thompson (2.96); Buffenoir–Roche (96)–(99)). Boundary normalisation cannot flip the sign (Witten (2.80) changes only μ).
+  - *What can flip it.* The Euler counterterm e^{Δv·χ}, a known free parameter of the theory (Witten (2.9), (3.13); Buffenoir–Roche t_α). With e^{Δv} = D⁻² it yields D^{−χ}. So the content of the raw Euler weight is the named premise `DoubletSectorEulerCounterterm`.
+  - *Unsewn carriers.* `CarrierStateNotSewn` is consistent (carriers as labelled boundary regions, Oeckl §5.2 (36); Witten (2.74)–(2.80)) but not derived.
+  - *Zero mode.* No 1/π or g/Area term arises in 2D YM (Witten (3.11), (4.114); Blau–Thompson (2.93)).
+  - *Factor q.* Twists are q^{2j(j+1)} and framing goes as θ^{writhe} (Reshetikhin–Turaev; Stevan; Hahn), so no natural single q appears and `OneAbelianUnitTwist` stays a premise.
+
 ## Third sector and predictions
 
 The corpus has exactly two relations of the shape tree + zero mode + loop (EM and the vev);
