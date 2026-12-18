@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "PreviewGraph": "https://litlfred.github.io/cat-harness/v0/ns/PreviewGraph"
+  },
+  "@id": "./index.jsonld",
+  "@graph": [
+    {
+      "@id": "./claude-dictionary-open-braids-2026-12-14/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-dictionary-open-braids-2026-12-14/_build-record.json"
+      },
+      "slug": "claude-dictionary-open-braids-2026-12-14",
+      "branch": "",
+      "commit": "1962b07385430b53ec501a20d720283f35659941",
+      "builtAt": "2026-12-16T18:40:49Z"
+    }
+  ]
+}
