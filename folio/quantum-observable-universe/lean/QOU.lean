@@ -1312,6 +1312,7 @@ import QOU.Core.RelativeReebDatum
 import QOU.Core.RiemannXiAlgebra
 import QOU.Core.RileyIdealTriangulations
 import QOU.Core.RileyKnotGroups
+import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
 import QOU.Core.RileyPoincareWords
 import QOU.Core.RingInverse
@@ -2026,6 +2027,7 @@ import QOU.MassTheory.PnInterfaceBarStructure
 import QOU.MassTheory.PnOffsetBarOddClass
 import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.ProtonBlochRelation
+import QOU.MassTheory.MappingTorusLetterPowers
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.ProtonTwelveYukawaTraceless
