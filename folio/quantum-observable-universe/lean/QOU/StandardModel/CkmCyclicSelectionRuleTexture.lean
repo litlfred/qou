@@ -66,6 +66,10 @@ Results.
    as restated on the owner card of 2026-12-18 19:31Z): the down→up coupling map is holomorphic,
    CP-odd and non-zero. `cpOddCouplingMap_iff_hodgeDualSpurionBridge` (equivalent to the Hodge-dual
    bridge), `cp_odd_coupling_map_gives_phase_shape`, `cpOddHolomorphicCouplingMap_consistent_int`.
+11. Why CP-odd (standard): `reflection_sq`, `cp_parity_iff_conj`,
+   `sigma_invariant_holomorphic_is_scalar`: a map invariant under the full group of holomorphic and
+   antiholomorphic automorphisms is CP-even, so a non-zero CP-odd coupling map must carry the
+   orientation character; symmetry of Bring's curve alone cannot supply it.
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no proof holes, no axioms beyond Lean's core three.
 
@@ -788,5 +792,78 @@ theorem cpOddHolomorphicCouplingMap_consistent_int :
     yd_pos := by norm_num
     up_hops := by constructor <;> ext <;> simp [CkmGauss.mul, PlaneEndo.multJ]
     down_hops := by constructor <;> ext <;> simp }
+
+/-! ## §11. Why CP-odd? The orientation character
+
+`Aut^±(Bring) = S₅ × ⟨σ⟩` (holomorphic and antiholomorphic automorphisms; `σ` complex conjugation,
+central because Bring's equations are real and `S₅`-symmetric). On the `S₅`-equivariant
+holomorphic maps `p + r J` of the multiplicity plane, `σ` acts by conjugation `X ↦ σ X σ`. A map
+invariant under all of `Aut^±(Bring)` is CP-even, hence a scalar, hence gives no CP violation. A
+CP-odd map is exactly one that changes sign under `σ`: it carries the orientation character
+`Aut^±(Bring) → {±1}`. So a Bring reason for the premise must make the down→up map an
+orientation-odd (pseudo-scalar) datum; `Aut^±(Bring)`-invariance alone forbids it. -/
+
+namespace PlaneEndo
+
+variable {R : Type*} [CommRing R]
+
+theorem comp_assoc (X Y Z : PlaneEndo R) : comp (comp X Y) Z = comp X (comp Y Z) := by
+  ext <;> simp [comp] <;> ring
+
+theorem comp_neg (X Y : PlaneEndo R) : comp X (neg Y) = neg (comp X Y) := by
+  ext <;> simp [comp, neg] <;> ring
+
+theorem one_comp (X : PlaneEndo R) : comp (scalar 1) X = X := by
+  ext <;> simp [comp, scalar]
+
+end PlaneEndo
+
+open PlaneEndo in
+/-- The real structure is an involution (standard). -/
+theorem reflection_sq {R : Type*} [CommRing R] (a b : R) (hab : a * a + b * b = 1) :
+    comp (reflection a b) (reflection a b) = scalar 1 := by
+  ext <;> simp [comp, reflection, scalar] <;>
+    first | linear_combination hab | ring
+
+open PlaneEndo in
+/-- **CP parity = parity under conjugation by `σ` (standard).** For the involution `σ`,
+`X σ = -σ X` iff `σ X σ = -X`, and `X σ = σ X` iff `σ X σ = X`. -/
+theorem cp_parity_iff_conj {R : Type*} [CommRing R] (a b : R) (hab : a * a + b * b = 1)
+    (X : PlaneEndo R) :
+    (comp X (reflection a b) = neg (comp (reflection a b) X) ↔
+      comp (reflection a b) (comp X (reflection a b)) = neg X) ∧
+    (comp X (reflection a b) = comp (reflection a b) X ↔
+      comp (reflection a b) (comp X (reflection a b)) = X) := by
+  have hσ : comp (reflection a b) (reflection a b) = scalar 1 := reflection_sq a b hab
+  have hss : ∀ Y : PlaneEndo R, comp (reflection a b) (comp (reflection a b) Y) = Y := fun Y => by
+    rw [← comp_assoc, hσ, one_comp]
+  refine ⟨⟨fun h => ?_, fun h => ?_⟩, ⟨fun h => ?_, fun h => ?_⟩⟩
+  · rw [h, comp_neg, hss]
+  · have := congrArg (comp (reflection a b)) h
+    rw [hss, comp_neg] at this
+    exact this
+  · rw [h, hss]
+  · have := congrArg (comp (reflection a b)) h
+    rw [hss] at this
+    exact this
+
+open PlaneEndo in
+/-- **`Aut^±`-invariance forbids the CP-odd map (standard, with R9).** A holomorphic map of the
+multiplicity plane invariant under conjugation by the real structure is a scalar, and if it is also
+CP-odd it is zero. So a non-zero CP-odd coupling map is never `σ`-invariant: it carries the
+orientation character. -/
+theorem sigma_invariant_holomorphic_is_scalar {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (hab : a * a + b * b = 1) (X : PlaneEndo R)
+    (hJ : comp X hodgeJ = comp hodgeJ X)
+    (hinv : comp (reflection a b) (comp X (reflection a b)) = X) :
+    X = scalar X.e11 ∧
+      (comp X (reflection a b) = neg (comp (reflection a b) X) → X = scalar 0) := by
+  have heven : comp X (reflection a b) = comp (reflection a b) X :=
+    ((cp_parity_iff_conj a b hab X).2).2 hinv
+  have hsc : X = scalar X.e11 := (holomorphic_definite_cp_parity a b hab X hJ).1 heven
+  refine ⟨hsc, fun hodd => ?_⟩
+  have hmj : X = multJ X.e21 := (holomorphic_definite_cp_parity a b hab X hJ).2 hodd
+  have h11 : X.e11 = 0 := by rw [hmj]; rfl
+  rw [hsc, h11]
 
 end QOU.StandardModel.CkmCyclicSelectionRuleTexture

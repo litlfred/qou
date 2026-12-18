@@ -4348,6 +4348,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "yao-liu-ding2021-a5-double-cover" },
   { id: "ding-king-liu2019-a5-modular" },
   { id: "ludl-grimus2015-quark-texture-zeros" },
+  { id: "chen-fallbacher-mahanthappa-ratz-trautner2014" },
   // 2026-12-18: free courses cited as further reading in Volume II (owner, thread "Reorganise the paper into Mechanics, Elements, Empirical").
   { id: "tong-sm-lectures" },
   { id: "quevedo-schachner2024" },
