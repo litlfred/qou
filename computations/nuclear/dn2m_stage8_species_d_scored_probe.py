@@ -1249,6 +1249,7 @@ def main() -> int:
     arms = tuple(a_ for a_ in ("d11_500", "thomas", "well") if a_ in d_sets or (a_ == "well" and any(k_.startswith("well_") for k_ in d_sets)))
     per_arm = {arm: minimise(arm) for arm in arms}
 
+
     def binding_c1(zi: int, ni: int, mode: str) -> mp.mpf:
         b_base = bmap[(zi, ni)]
         if (zi, ni) not in s_set:
@@ -1264,6 +1265,48 @@ def main() -> int:
         dpair_new = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
         b_core = b_base - sh_d - db_def_v + pauli_old - pauli_new - dpair_old + dpair_new
         return b_core - pn["shell_star"] - pn["E_LD"]
+
+    if os.environ.get("DN2M_S9_DIAG") and "thomas" in per_arm:
+        # Stage 9 diagnostic (PREREGISTRATION_dn2m_stage9_heavy_qalpha_diagnostic.md): per-term decomposition.
+        def parts_c1(zi: int, ni: int) -> dict[str, mp.mpf]:
+            sh_d, _dbz, pauli_old, dpair_old, _ec, th2_old = parts_arm4[(zi, ni)]
+            pn = per_arm["thomas"][(zi, ni)]
+            am = mp.mpf(zi + ni)
+            b2s = grid[pn["best_i"]][0]
+            th2s = (b2s / (c_theta2_ms * (am ** (-one / three)))) ** 2
+            pauli_new = pauli_4n_core_and_seniority_blocking_mev(zi, ni, th2s)
+            dnp_v = gm_signed_nordheim_shift(zi, ni, am, th2s) if ((zi % 2 == 1) and (ni % 2 == 1)) else zero
+            pu = (three * w_tet) / mp.sqrt(am)
+            dpair_new = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
+            return {
+                "shell_old": sh_d, "shell_new": -pn["shell_star"] - pn["E_LD"], "shell_new_only": -pn["shell_star"],
+                "eld_new": -pn["E_LD"], "pauli": -(pauli_new - pauli_old), "pair": dpair_new - dpair_old,
+                "th2_old": th2_old, "th2_new": th2s, "gi": pn["best_i"],
+            }
+        rows_d = []
+        for zi, ni, ai, lbl, qe in emitters_1051:
+            if ai < 210 or (zi, ni) not in s_set or (zi - 2, ni - 2) not in s_set:
+                continue
+            pp, dd = parts_c1(zi, ni), parts_c1(zi - 2, ni - 2)
+            q4 = bmap[(zi - 2, ni - 2)] + bmap[(2, 2)] - bmap[(zi, ni)] + delta_be_qalpha_tfsd_mev(zi)
+            qc = binding_c1(zi - 2, ni - 2, "thomas") + bmap[(2, 2)] - binding_c1(zi, ni, "thomas") + delta_be_qalpha_tfsd_mev(zi)
+            # Q = B_d - B_p + ...: a term t contributes (t_d - t_p) to Q; arm difference uses (new - old).
+            con = {
+                "shell_spherical_and_def": (dd["shell_new_only"] - dd["shell_old"]) - (pp["shell_new_only"] - pp["shell_old"]),
+                "E_LD": dd["eld_new"] - pp["eld_new"],
+                "pauli": dd["pauli"] - pp["pauli"],
+                "pair": dd["pair"] - pp["pair"],
+            }
+            rows_d.append({
+                "Z": zi, "N": ni, "A": ai, "nuclide": lbl, "Q_AME": float(qe), "err_arm4": float(q4 - qe), "err_c1": float(qc - qe),
+                "dQ": float(qc - q4), **{k_: float(v_) for k_, v_ in con.items()},
+                "grid_parent": [float(x_) for x_ in grid[pp["gi"]]], "grid_daughter": [float(x_) for x_ in grid[dd["gi"]]],
+                "th2_old_parent": float(pp["th2_old"]), "th2_old_daughter": float(dd["th2_old"]),
+                "shape_change": pp["gi"] != dd["gi"],
+            })
+        (s8_dir / "stage9-diag.json").write_text(json.dumps(rows_d))
+        print("stage9 diag rows", len(rows_d))
+        return 0
 
     def score(mode: str) -> tuple[dict[str, Any], dict[str, mp.mpf]]:
         bfun = (lambda z, n: bmap[(z, n)]) if mode == "arm4" else (lambda z, n: binding_c1(z, n, mode))

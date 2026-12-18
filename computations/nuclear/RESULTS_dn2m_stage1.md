@@ -397,3 +397,20 @@ Convergence certificate per set (keV): 11/500 0.88, Thomas 0.95; well neutrons 1
 - **(iv) fires, so the run is void.** Every proton set and four neutron sets are above 1 keV. The proton D_F values (0.032 to 0.039) lie outside the magic-number chamber (0.02014, 0.02556), where stage 1 had already found that the r²Y40 tail does not converge at N_max = 26. The well's proton l² strength cannot be scored with this oscillator.
 - **Not certified, for information only:** (i) would fire (Q_α 22.01 % > 17.93 %), while (ii) and (iii) would not (binding 0.533 % < 0.557 %; 34 of 1025 on the boundary). Only 150–209 improves (20.9 %).
 - Nothing changes in production or in the wired c1bP-Thomas row.
+
+## Stage 9: where c1bP loses Q_α above A = 210 (diagnostic, preregistered)
+
+337 emitters with parent A ≥ 210 and both nuclides in S_full. The terms sum exactly to ΔQ = Q(c1bP) − Q(arm_4) (residual 0). Medians in MeV, signed errors as Q_pred − Q_AME.
+
+| band | n | ΔQ | arm_4 err | c1bP err | shell | E_LD | Pauli | pairing |
+|---|---|---|---|---|---|---|---|---|
+| all | 337 | −0.72 | −0.01 | −0.98 | −0.82 | 0.00 | +0.01 | 0.00 |
+| 210–229 | 173 | −1.04 | +0.09 | −1.25 | −1.32 | 0.00 | +0.01 | 0.00 |
+| 230–249 | 111 | −0.73 | +0.22 | −0.54 | −0.68 | −0.05 | +0.02 | 0.00 |
+| 250+ | 53 | +0.40 | −1.56 | −1.37 | +0.22 | −0.10 | −0.02 | 0.00 |
+
+By neutron number: N 126–127 ΔQ −0.88; N 128–133 −1.30 (shell −1.40); N 134–139 −1.32 (shell −1.87, E_LD +0.50); N ≥ 140 −0.19.
+
+- **Mechanism M1, shell.** The loss comes from the shell term alone. c1bP's shell energy falls off faster than arm_4's as the daughter approaches N = 126, Z = 82, so the daughter gains too much shell binding and Q comes out about 1.3 MeV low for N = 128–139. M2 (boundary), M3 (Pauli and pairing) and M4 (stiffness) are all at or below 0.1 MeV in the median, except E_LD +0.5 in N 134–139, where shapes change.
+- 105 of the 337 parents are spherical in c1bP but deformed in arm_4 (θ₂² > 0). Above A = 250, c1bP beats arm_4 (16.1 % against 20.5 %).
+- **Reading.** arm_4 damps its spherical table with the selected k_skew = 4 second harmonic, while c1bP's Strutinsky correction on the oscillator has no such damping. The oscillator's N = 126 gap with l² at D_Thomas is too strong for the nuclides just past it. The oscillator is known to be poorest near ²⁰⁸Pb, where Nilsson–Strutinsky calculations use a folded-Yukawa or Woods–Saxon well (Möller et al. FRDM2012, in the library from PR 13633).
