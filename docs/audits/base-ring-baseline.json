@@ -1830,10 +1830,6 @@
   "QOU/BraidsAndKnots/ChiralityWritheRibbon.lean": {
    "field-tactic": 2
   },
-  "QOU/BraidsAndKnots/CrossingCovariantQED.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
   "QOU/BraidsAndKnots/CrossingReversalParity.lean": {
    "field-tactic": 1
   },
