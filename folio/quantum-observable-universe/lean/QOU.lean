@@ -1073,6 +1073,7 @@ import QOU.Core.FlavourVolumeForcesDimThree
 import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FloorRemainderFromDerivedShapeFields
 import QOU.Core.FourOneEpsJet
+import QOU.Core.FourOneOneOverNModel
 import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.FreeEnergyReadingIsSignedAlgebra
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
