@@ -1,5 +1,5 @@
-import sys, json
-sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
+import sys, json, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 import mpmath as mp
 q0 = mp.mpf("1.1099785827513808"); bottle = mp.mpf("878.4")
@@ -23,7 +23,11 @@ def tau_fixed(arm, b):
     l0 = g(arm, q0)*(1+dRCw[arm]); l1 = g(arm, b)*(1+dRCw[arm])
     return tauR1[arm]*V2(q0)*(1+3*l0**2)/(V2(b)*(1+3*l1**2))
 Vpdg = mp.mpf("0.97373")
-bV = mp.findroot(lambda b: mp.sqrt(V2(b)) - Vpdg, mp.mpf("1.11"))
+# b at which the model's V_ud equals the PDG value (comparison only). Closed form:
+# with x = b - 1/b, [2]_b^2 = x^2 + 4 and V2 = (x^2 + 4)/(5x^2 + 4), so
+# V2 = v^2 gives x^2 = 4(1 - v^2)/(5v^2 - 1) and b = (x + sqrt(x^2 + 4))/2 (b > 1).
+_x = mp.sqrt(4*(1 - Vpdg**2)/(5*Vpdg**2 - 1))
+bV = (_x + mp.sqrt(_x**2 + 4))/2
 out = {"bV": mp.nstr(bV, 8), "P1": {}, "H1": {}, "H2": {}, "H3": {}}
 out["sanity_dRC_q0_vs_witness"] = {a: mp.nstr(dRC(a, q0)-dRCw[a], 3) for a in dRCw}
 for arm in tauR1:
