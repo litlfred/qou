@@ -646,7 +646,7 @@ def sympPair {ι : Type*} [Fintype ι] {S : Type*} [CommRing S]
 theorem mul_transpose_sub_apply_eq_sympPair {m ι S : Type*} [Fintype ι] [CommRing S]
     (A B : Matrix m ι S) (i k : m) :
     (A * Bᵀ - (A * Bᵀ)ᵀ) i k = sympPair (A i) (B i) (A k) (B k) := by
-  simp only [Matrix.sub_apply, transpose_apply, mul_apply, sympPair, ← Finset.sum_sub_distrib]
+  simp only [sub_apply (A := _), transpose_apply, mul_apply, sympPair, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun j _ => by ring
 
 /-- **Algebraic Neumann–Zagier Matrix Criterion:**
@@ -661,10 +661,10 @@ theorem all_sympPair_eq_zero_iff_isSymm {m ι S : Type*} [Fintype ι] [CommRing 
     ext i k
     have hik := mul_transpose_sub_apply_eq_sympPair A B i k
     rw [h i k] at hik
-    simp only [Matrix.sub_apply] at hik
+    simp only [sub_apply (A := _)] at hik
     exact (sub_eq_zero.mp hik).symm
   · intro h i k
-    rw [← mul_transpose_sub_apply_eq_sympPair, h, sub_self, Matrix.zero_apply]
+    rw [← mul_transpose_sub_apply_eq_sympPair, h, sub_self, zero_apply (m := _)]
 
 /-- Concrete `n`-tetrahedron Weyl monomial `M_q(a, b)` acting on `n`-lattice functions
 `ψ : (ι → ℤ) → R` by `(M_q(a, b) ψ)(k) = q^{∑_j a_j k_j} · ψ(k - b)`. -/

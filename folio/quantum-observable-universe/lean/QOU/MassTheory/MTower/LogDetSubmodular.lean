@@ -79,7 +79,7 @@ theorem det_add_vecMulVec_self {Z : Matrix n n ‚Ñù} (hZ : IsUnit Z.det) (g : n ‚
   rw [vecMulVec_eq Unit, det_add_replicateCol_mul_replicateRow hZ]
   congr 1
   rw [Matrix.det_unique]
-  simp only [Matrix.add_apply, one_apply_eq, mul_apply, replicateRow_apply, replicateCol_apply,
+  simp only [add_apply (A := _), one_apply_eq, mul_apply, replicateRow_apply, replicateCol_apply,
     dotProduct, mulVec, Finset.mul_sum, Finset.sum_mul]
   congr 1
   rw [Finset.sum_comm]

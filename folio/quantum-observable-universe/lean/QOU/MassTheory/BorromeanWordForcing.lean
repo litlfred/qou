@@ -393,7 +393,7 @@ theorem burauGen_relators :
     subst hi
     simp only [map_mul, map_inv, FreeGroup.lift_apply_of, mul_inv_eq_one]
     apply Subtype.ext
-    simp only [burauGen, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mk]
+    simp only [burauGen, Matrix.SpecialLinearGroup.coe_mul]
     ext k l
     fin_cases k <;> fin_cases l <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
 
@@ -410,8 +410,7 @@ theorem burauNeg_borromean :
       Matrix (Fin 2) (Fin 2) ℤ) = !![13, 8; 8, 5] := by
   rw [eval_six]
   simp only [eval_a, eval_b', map_mul, map_inv, burauNeg_σ]
-  simp only [burauGen, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
-    Matrix.SpecialLinearGroup.coe_mk]
+  simp only [burauGen, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv]
   ext k l
   fin_cases k <;> fin_cases l <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two] <;> rfl

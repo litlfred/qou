@@ -141,7 +141,7 @@ noncomputable def irrep (q : 𝕜) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k : 
   KE := by
     ext r c
     rw [irrepKp, irrepKm, mul_diagonal, diagonal_mul]
-    simp only [irrepE, Matrix.smul_apply, smul_eq_mul]
+    simp only [irrepE, smul_apply (m := _), smul_eq_mul]
     split_ifs with h
     · have hk : k - r = (k - c) + 1 := by have := c.isLt; omega
       have hc : (c : ℕ) = r + 1 := h
@@ -156,7 +156,7 @@ noncomputable def irrep (q : 𝕜) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k : 
   KF := by
     ext r c
     rw [irrepKp, irrepKm, mul_diagonal, diagonal_mul]
-    simp only [irrepF, Matrix.smul_apply, smul_eq_mul]
+    simp only [irrepF, smul_apply (m := _), smul_eq_mul]
     split_ifs with h
     · have hk : k - c = (k - r) + 1 := by have := r.isLt; omega
       have hr : (r : ℕ) = c + 1 := h
@@ -170,7 +170,7 @@ noncomputable def irrep (q : 𝕜) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) (k : 
     · simp
   EF := by
     ext r c
-    rw [Matrix.sub_apply, EF_apply, FE_apply, Matrix.smul_apply, Matrix.sub_apply, irrepKp, irrepKm, diagonal_apply,
+    rw [sub_apply (A := _), EF_apply, FE_apply, smul_apply (m := _), sub_apply (A := _), irrepKp, irrepKm, diagonal_apply,
       diagonal_apply, smul_eq_mul]
     split_ifs with h
     · subst h
@@ -293,13 +293,13 @@ def dsum (ρ : Rep q ι) (σ : Rep q κ) : Rep q (ι ⊕ κ) where
     rw [fromBlocks_multiply, fromBlocks_multiply]
     ext (i | i) (j | j)
     · have e := congrFun (congrFun ρ.EF i) j
-      simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at e
-      simp [Matrix.sub_apply, Matrix.smul_apply, e]
+      simp only [sub_apply (A := _), smul_apply (m := _), smul_eq_mul] at e
+      simp [sub_apply (A := _), smul_apply (m := _), e]
     · simp
     · simp
     · have e := congrFun (congrFun σ.EF i) j
-      simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at e
-      simp [Matrix.sub_apply, Matrix.smul_apply, e]
+      simp only [sub_apply (A := _), smul_apply (m := _), smul_eq_mul] at e
+      simp [sub_apply (A := _), smul_apply (m := _), e]
 
 end Rep
 

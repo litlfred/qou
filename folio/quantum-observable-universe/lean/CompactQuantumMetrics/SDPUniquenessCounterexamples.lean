@@ -54,7 +54,7 @@ open Matrix QOU.MathlibExt.SDP QOU.MathlibExt.SDPRealUniqueness
 
 /-- The identity matrix is positive-definite over `ℝ`. -/
 theorem posdef_one (n : ℕ) : (1 : Matrix (Fin n) (Fin n) ℝ).PosDef := by
-  refine Matrix.PosDef.of_dotProduct_mulVec_pos (by simp [Matrix.IsHermitian]) ?_
+  refine .of_dotProduct_mulVec_pos (by simp [Matrix.IsHermitian]) ?_
   · intro x hx
     have ⟨i, hi⟩ : ∃ i, x i ≠ 0 := by
       by_contra h; push_neg at h; exact hx (funext h)
@@ -65,7 +65,7 @@ theorem posdef_one (n : ℕ) : (1 : Matrix (Fin n) (Fin n) ℝ).PosDef := by
 /-- A real diagonal matrix with non-negative entries is PSD. -/
 theorem psd_diag {n : ℕ} (w : Fin n → ℝ) (hw : ∀ i, 0 ≤ w i) :
     (Matrix.diagonal w).PosSemidef := by
-  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+  refine .of_dotProduct_mulVec_nonneg
     (Matrix.isHermitian_diagonal_iff.mpr (fun i => star_trivial _)) ?_
   · intro x
     simp only [dotProduct, Matrix.mulVec_diagonal, Pi.star_apply, star_trivial]
@@ -75,7 +75,7 @@ theorem psd_diag {n : ℕ} (w : Fin n → ℝ) (hw : ∀ i, 0 ≤ w i) :
 
 /-- The zero matrix is PSD over `ℝ`. -/
 theorem psd_zero (n : ℕ) : (0 : Matrix (Fin n) (Fin n) ℝ).PosSemidef := by
-  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (by simp [Matrix.IsHermitian]) ?_
+  refine .of_dotProduct_mulVec_nonneg (by simp [Matrix.IsHermitian]) ?_
   · intro x; simp [dotProduct]
 
 /-! ## Counterexample 1 — `n = 1`, no constraints, zero cost -/

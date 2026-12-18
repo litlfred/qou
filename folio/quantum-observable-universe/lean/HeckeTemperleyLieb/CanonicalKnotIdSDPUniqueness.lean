@@ -66,7 +66,7 @@ theorem heckeAsMatrix_posSemidef {n : ℕ} (x : HeckeElement n) :
     (heckeAsMatrix x).PosSemidef := by
   -- Direct manual proof: Hermitian, and `0 ≤ star v ⬝ᵥ M.mulVec v` for every `v`.
   -- For real matrices `star = id`.
-  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_
+  refine .of_dotProduct_mulVec_nonneg ?_ ?_
   · -- IsHermitian: M.conjTranspose = M, i.e. Mᵀ = M for real.
     ext i j
     show (heckeAsMatrix x).conjTranspose i j = (heckeAsMatrix x) i j

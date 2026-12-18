@@ -359,7 +359,7 @@ theorem det_WR (m : ℕ) : (WR R m).det = 2 := by
 theorem WR_J_WR_transpose (m : ℕ) : WR R m * J * (WR R m).transpose = 2 • J := by
   have hD := DR_eq_two (R := R) m
   unfold DR at hD
-  refine Matrix.ext fun i j => ?_
+  ext i j : 1
   fin_cases i <;> fin_cases j <;>
     simp [WR, J, Matrix.mul_apply, Fin.sum_univ_two] <;>
     first | ring1 | linear_combination hD | linear_combination -hD
@@ -438,7 +438,7 @@ theorem W_succ (m : ℕ) : W (m + 1) = (T m).map φ * W m := by
   have h : G0 (m + 1 + 1) - (2 - q ^ (m + 1)) * G0 (m + 1) + G0 m = 0 := G0_rec m
   have h' : G1 (m + 1 + 1) - (2 - q ^ (m + 1)) * G1 (m + 1) + G1 m = 0 := G1_rec m
   have h2 : ((2 : Polynomial ℤ) : S) = 2 := map_ofNat φ 2
-  refine Matrix.ext fun i j => ?_
+  ext i j : 1
   fin_cases i <;> fin_cases j <;>
     simp [W, WR, T, Matrix.mul_apply, Fin.sum_univ_two, h2] <;>
     first | rfl | linear_combination h | linear_combination h'
@@ -471,13 +471,13 @@ theorem W_J_W_transpose_SL (m l : ℕ) :
     rw [W_add, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc (W l),
       W_J_W_transpose, Matrix.mul_smul, Matrix.map_mul]
     congr 2
-    refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [J]
+    ext i j : 1; fin_cases i <;> fin_cases j <;> simp [J]
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
     refine ⟨J * (Q m d).transpose, by
       rw [Matrix.det_mul, Matrix.det_transpose, det_Q, J, Matrix.det_fin_two_of]; ring, ?_⟩
     rw [W_add, Matrix.transpose_mul, ← Matrix.mul_assoc, W_J_W_transpose, Matrix.smul_mul,
       Matrix.map_mul, Matrix.transpose_map]
     congr 2
-    refine Matrix.ext fun i j => ?_; fin_cases i <;> fin_cases j <;> simp [J]
+    ext i j : 1; fin_cases i <;> fin_cases j <;> simp [J]
 
 end QCalculus.GGMFigureEight

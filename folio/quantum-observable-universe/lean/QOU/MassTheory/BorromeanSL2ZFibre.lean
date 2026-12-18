@@ -186,13 +186,13 @@ def toWord (u : List Bool) : Word := u.map fun x => if x then a else b'
 theorem eval_cons (c : Crossing) (w : Word) : eval (c :: w) = evalLetter c * eval w := by
   simp [eval]
 
+open Matrix in
 /-- `SpecialLinearGroup.coe_inv` stated on an anonymous-constructor element, so that `simp` can
 use it after unfolding a definition into `⟨A, h⟩` (Lean v4.35 port). -/
 private theorem coe_inv_mk' {n : Type*} [DecidableEq n] [Fintype n] {R : Type*} [CommRing R]
     (A : Matrix n n R) (h : A.det = 1) :
-    (((⟨A, h⟩ : Matrix.SpecialLinearGroup n R)⁻¹ : Matrix.SpecialLinearGroup n R) :
-      Matrix n n R) = A.adjugate :=
-  Matrix.SpecialLinearGroup.coe_inv _
+    ↑(((⟨A, h⟩ : SpecialLinearGroup n R)⁻¹ : SpecialLinearGroup n R)) = A.adjugate :=
+  SpecialLinearGroup.coe_inv _
 
 /-- `burauNeg` sends a positive word to its `R/L` product. -/
 theorem burauNeg_toWord (u : List Bool) :
@@ -378,7 +378,7 @@ theorem burauNeg_toWord_eq_posProd (u : List Bool) :
       congr 1
       simp only [evalLetter, Bool.false_eq_true, if_false, one_ne_zero, map_inv, burauNeg_σ]
       ext i j; fin_cases i <;> fin_cases j <;>
-        simp [burauGen, SL2Z.L, Matrix.SpecialLinearGroup.coe_inv,
+        simp [burauGen, SL2Z.L, coe_inv_mk',
           Matrix.adjugate_fin_two]
     · simp only [toWord, List.map_cons, if_true] at ih ⊢
       rw [eval_cons, map_mul, ih, SL2Z.posProd_cons_true]
@@ -391,12 +391,13 @@ theorem positiveRepresentatives : PositiveRepresentatives := fun M hM => by
   obtain ⟨u, hu⟩ := SL2Z.exists_conj_posProd M hM
   exact ⟨u, by rw [burauNeg_toWord_eq_posProd]; exact hu⟩
 
-theorem trace_isConj {M N : Matrix.SpecialLinearGroup (Fin 2) ℤ} (h : IsConj M N) :
+open Matrix in
+theorem trace_isConj {M N : SpecialLinearGroup (Fin 2) ℤ} (h : IsConj M N) :
     (M : Matrix (Fin 2) (Fin 2) ℤ).trace = (N : Matrix (Fin 2) (Fin 2) ℤ).trace := by
   obtain ⟨c, rfl⟩ := isConj_iff.mp h
-  rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
-    Matrix.trace_mul_cycle, ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel,
-    Matrix.SpecialLinearGroup.coe_one, one_mul]
+  rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul,
+    trace_mul_cycle, ← SpecialLinearGroup.coe_mul, inv_mul_cancel,
+    SpecialLinearGroup.coe_one, one_mul]
 
 /-- Conditional on the kernel fact: braids with conjugate `SL(2, ℤ)` images are
 conjugate up to a power of `Δ⁴`. -/

@@ -165,7 +165,7 @@ def irrepOf (hqi : q * qi = 1) (m : ℕ) : RepOf q qi (Fin (m + 1)) where
         = (q * qi) ^ (m - (j : ℕ)) * (q * qi) ^ (j : ℕ) by ring, hqi, one_pow, one_pow, one_mul]
   KE := by
     ext ⟨i, hi⟩ ⟨j, hj⟩
-    simp only [irrepKpOf, irrepKmOf, diagonal_mul, mul_diagonal, irrepEOf, Matrix.smul_apply,
+    simp only [irrepKpOf, irrepKmOf, diagonal_mul, mul_diagonal, irrepEOf, smul_apply (m := _),
       smul_eq_mul]
     by_cases h : i + 1 = j
     · subst h
@@ -178,7 +178,7 @@ def irrepOf (hqi : q * qi = 1) (m : ℕ) : RepOf q qi (Fin (m + 1)) where
     · simp [h]
   KF := by
     ext ⟨i, hi⟩ ⟨j, hj⟩
-    simp only [irrepKpOf, irrepKmOf, diagonal_mul, mul_diagonal, irrepFOf, Matrix.smul_apply,
+    simp only [irrepKpOf, irrepKmOf, diagonal_mul, mul_diagonal, irrepFOf, smul_apply (m := _),
       smul_eq_mul]
     by_cases h : i = j + 1
     · subst h
@@ -286,7 +286,7 @@ def irrep (hq : q ≠ 0) (m : ℕ) : Rep q (Fin (m + 1)) where
   Km_Kp := (irrepOf (mul_inv_cancel₀ hq) m).Km_Kp
   KE := by
     ext ⟨i, hi⟩ ⟨j, hj⟩
-    simp only [irrepKp, irrepKm, diagonal_mul, mul_diagonal, irrepE, Matrix.smul_apply, smul_eq_mul]
+    simp only [irrepKp, irrepKm, diagonal_mul, mul_diagonal, irrepE, smul_apply (m := _), smul_eq_mul]
     by_cases h : i + 1 = j
     · subst h
       simp only [if_true]
@@ -298,7 +298,7 @@ def irrep (hq : q ≠ 0) (m : ℕ) : Rep q (Fin (m + 1)) where
     · simp [h]
   KF := by
     ext ⟨i, hi⟩ ⟨j, hj⟩
-    simp only [irrepKp, irrepKm, diagonal_mul, mul_diagonal, irrepF, Matrix.smul_apply, smul_eq_mul]
+    simp only [irrepKp, irrepKm, diagonal_mul, mul_diagonal, irrepF, smul_apply (m := _), smul_eq_mul]
     by_cases h : i = j + 1
     · subst h
       simp only [if_true]

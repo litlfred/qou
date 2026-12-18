@@ -233,7 +233,7 @@ theorem blend_posSemidef {n : Type*} [Fintype n] [DecidableEq n]
       = (1 - ε) • (A + δ • (1 : Matrix n n ℝ)) + ε • (B - m • (1 : Matrix n n ℝ))
         + (ε * (m + δ) - δ) • (1 : Matrix n n ℝ) := by
     ext i j
-    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
+    simp only [add_apply (A := _), smul_apply (m := _), sub_apply (A := _), smul_eq_mul]
     ring
   rw [e]
   exact ((hA.smul (sub_nonneg.mpr hε1)).add (hB.smul hε0)).add

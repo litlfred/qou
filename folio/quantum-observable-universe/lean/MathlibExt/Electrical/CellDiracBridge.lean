@@ -65,8 +65,7 @@ def ofMatrix {X Y : Mat R} (M : Matrix X Y R) : X ⟶ Y := M
 def toMatrix {X Y : Mat R} (f : X ⟶ Y) : Matrix X Y R := f
 
 /-- Composition of matrices between `obj` objects is the matrix product. -/
-theorem ofMatrix_comp_obj {A B C : Type} [Fintype A] [Fintype B] [Fintype C]
-    (M : Matrix A B R) (N : Matrix B C R) :
+theorem ofMatrix_comp_obj {A B C : Type} [Fintype A] [Fintype B] [Fintype C] (M N) :
     ofMatrix (X := obj R A) (Y := obj R B) M ≫ ofMatrix (X := obj R B) (Y := obj R C) N =
       ofMatrix (X := obj R A) (Y := obj R C) (M * N) := by
   ext i k

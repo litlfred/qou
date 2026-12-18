@@ -96,7 +96,7 @@ def corner : Matrix (Fin 2) (Fin 2) ℚ →ₗ[ℚ] ℚ :=
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl }
 
-theorem corner_apply (y : Matrix (Fin 2) (Fin 2) ℚ) : corner y = y 1 1 := rfl
+theorem corner_apply (y) : corner y = y 1 1 := rfl
 
 theorem ιQ_apply (x : ℚ) : ιQ x = x • (1 : Matrix (Fin 2) (Fin 2) ℚ) := by
   simp [ιQ, Algebra.algebraMap_eq_smul_one]

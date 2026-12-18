@@ -60,7 +60,7 @@ theorem hwVec_E (q : 𝕜) (hq : q ≠ 0) (m m' j : ℕ) (hjm : j ≤ m) (hjm' :
     (hint : ∀ p < j, qint q (m - p) ≠ 0) :
     (irrepE q m ⊗ₖ irrepKp q m' + 1 ⊗ₖ irrepE q m') *ᵥ hwVec q m m' j = 0 := by
   funext ⟨⟨p, hp⟩, ⟨r, hr⟩⟩
-  simp only [mulVec, dotProduct, Fintype.sum_prod_type, Matrix.add_apply, kroneckerMap_apply,
+  simp only [mulVec, dotProduct, Fintype.sum_prod_type, add_apply (A := _), kroneckerMap_apply,
     add_mul, Finset.sum_add_distrib, irrepE, irrepKp, diagonal_apply, one_apply, ite_mul,
     zero_mul, mul_ite, mul_zero, Finset.sum_ite_eq,
     Finset.mem_univ, if_true, Pi.zero_apply]
@@ -93,7 +93,7 @@ theorem dE_apply (q : 𝕜) (hq : q ≠ 0) (m m' : ℕ) (u : Fin (m + 1) × Fin 
       = (if h : p + 1 < m + 1 then qint q (m - p) * q ^ (wt m' r) * u (⟨p + 1, h⟩, ⟨r, hr⟩)
           else 0)
         + (if h : r + 1 < m' + 1 then qint q (m' - r) * u (⟨p, hp⟩, ⟨r + 1, h⟩) else 0) := by
-  simp only [mulVec, dotProduct, Fintype.sum_prod_type, Matrix.add_apply, kroneckerMap_apply,
+  simp only [mulVec, dotProduct, Fintype.sum_prod_type, add_apply (A := _), kroneckerMap_apply,
     add_mul, Finset.sum_add_distrib, irrepE, irrepKp, diagonal_apply, one_apply, ite_mul,
     zero_mul, mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ,
     if_true]
@@ -173,7 +173,7 @@ theorem rSum_apply_grade (m m' M : ℕ) (x y : Fin (m + 1) × Fin (m' + 1))
   unfold Rep.rSum
   rw [Matrix.sum_apply]
   refine Finset.sum_eq_zero fun n _ => ?_
-  rw [Matrix.smul_apply, kroneckerMap_apply]
+  rw [smul_apply (m := _), kroneckerMap_apply]
   by_cases h1 : (x.1 : ℕ) + n = y.1
   · rw [show (irrep (pow_ne_zero 2 hs) m').F = irrepF (s ^ 2) m' from rfl,
       irrepF_pow_apply (s ^ 2) m' n x.2 y.2 (by omega), mul_zero, smul_zero]
@@ -186,7 +186,7 @@ theorem rSum_apply_top (m m' M j : ℕ) (hj : j < m + 1) (y : Fin (m + 1) × Fin
       (⟨j, hj⟩, ⟨0, by omega⟩) y = if y = (⟨j, hj⟩, ⟨0, by omega⟩) then 1 else 0 := by
   unfold Rep.rSum
   rw [Matrix.sum_apply, Finset.sum_eq_single 0]
-  · simp only [Matrix.smul_apply, kroneckerMap_apply, pow_zero, one_apply, smul_eq_mul]
+  · simp only [smul_apply (m := _), kroneckerMap_apply, pow_zero, one_apply, smul_eq_mul]
     have hc : rcoef s 0 = 1 := by simp [rcoef, qfact]
     rw [hc, one_mul]
     by_cases hy : y = (⟨j, hj⟩, ⟨0, by omega⟩)
@@ -198,7 +198,7 @@ theorem rSum_apply_top (m m' M j : ℕ) (hj : j < m + 1) (y : Fin (m + 1) × Fin
         rw [if_neg h2, mul_zero]
       · rw [if_neg h1, zero_mul]
   · intro n _ hn
-    rw [Matrix.smul_apply, kroneckerMap_apply,
+    rw [smul_apply (m := _), kroneckerMap_apply,
       show (irrep (pow_ne_zero 2 hs) m').F = irrepF (s ^ 2) m' from rfl,
       irrepF_pow_apply (s ^ 2) m' n _ y.2 (by simp; omega), mul_zero, smul_zero]
   · simp
@@ -377,7 +377,7 @@ theorem rCheckMat_deltaF (m m' : ℕ) (hint : ∀ k < rOrder m m', qint (s ^ 2) 
     submatrix_mul _ _ _ Prod.swap _ Prod.swap_bijective]
   congr 1
   ext x y
-  simp only [submatrix_apply, Prod.swap, Matrix.add_apply, kroneckerMap_apply, one_apply]
+  simp only [submatrix_apply, Prod.swap, add_apply (A := _), kroneckerMap_apply, one_apply]
   ring
 
 include hq2 in
