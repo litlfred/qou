@@ -4101,7 +4101,7 @@
    "type": 10,
    "literal": 1
   },
-  "mass-theory/em-coupling-projection.lean": {
+  "predicted-spectra/em-coupling-projection.lean": {
    "type": 24
   },
   "predicted-spectra/gauge-conformal-invariance.lean": {

@@ -8318,7 +8318,7 @@
   "QOUBlocks:PredictedSpectra.AlphaEmCategoricalTraceRatio": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.AlphaEmCategoricalTraceRatio",
-   "source": "folio/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.lean",
+   "source": "folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
