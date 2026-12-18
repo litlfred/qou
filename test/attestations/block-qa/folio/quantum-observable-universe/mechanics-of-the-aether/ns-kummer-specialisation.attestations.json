@@ -341,7 +341,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No false claims identified in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$': mathematical reasoning is consistent.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -406,7 +406,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$'.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -471,7 +471,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$'.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -504,7 +504,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The argument flow in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$' is logically sound, mapping onto the cited dependencies.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -536,9 +536,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The referenced Lean file folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.lean is missing, leading to complete divergence.",
+        "notes": "The referenced Lean file folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.lean is missing, leading to complete divergence.",
         "severity": "minor",
-        "evidence": "The referenced Lean file folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.lean is missing, leading to complete divergence."
+        "evidence": "The referenced Lean file folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.lean is missing, leading to complete divergence."
       },
       {
         "result": "pass",
@@ -570,7 +570,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No citations are present in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$', hence no citation misuse is possible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -603,7 +603,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "Key terms and symbols in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$' are mathematically defined and unambiguous.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -636,7 +636,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The algebraic and logical relations in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$' are independent of empirical tuning parameters.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -669,7 +669,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The physical concepts described in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$' are consistent with quantum observable mechanics.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -702,7 +702,7 @@
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The derivation steps and formal definitions in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$' are reproducible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts:1",
         "severity": "minor"
       },
       {
@@ -734,11 +734,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.245846Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.lean is missing.",
+        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.lean is missing.",
         "verdict": "open-objection",
-        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.lean is missing, preventing formal verification of the claims in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$'.",
+        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.lean is missing, preventing formal verification of the claims in 'Kummer specialisation: the NS obstruction survives $q = 1$ for $\\\\gcd(\\\\chi(A), n) \\\\neq n$'.",
         "severity": "critical",
-        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.lean is missing."
+        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.lean is missing."
       },
       {
         "result": "pass",
