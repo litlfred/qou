@@ -17,7 +17,7 @@ msgstr ":refterm[Максимальный тор]{#maximal-torus} / :refterm[К�
 
 #: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:10
 msgid "(After transcription.) If $A_\\tau$ is paired with a ribbon Hopf algebra $U$ (for example a coordinate bialgebra paired with its dual ribbon enveloping algebra), then $\\tau_\\theta(a) = \\langle a, v \\rangle$, where $v$ is the central ribbon element by which $\\theta$ acts and $u v^{-1}$ is the pivotal element, with $u$ the Drinfeld element \\cite{kassel1995}."
-msgstr ""
+msgstr "(После транскрипции.) Если $A_\\tau$ спарена с ленточной алгеброй Хопфа $U$ (например, координатная биалгебра, спаренная со своей двойственной ленточной обёртывающей алгеброй), то $\\tau_\\theta(a) = \\langle a, v \\rangle$, где $v$ — центральный ленточный элемент, посредством которого действует $\\theta$, а $u v^{-1}$ — пивотальный элемент, где $u$ — элемент Дринфельда \\cite{kassel1995}."
 
 #: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:7
 msgid "(Balancing and duality.) The balancing axiom $\\theta_{X \\otimes Y} = c_{Y,X} c_{X,Y} (\\theta_X \\otimes \\theta_Y)$ holds exactly when"
@@ -65,7 +65,7 @@ msgstr "(Наблюдаемое факторизованное и запрет �
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-su2.md:19
 msgid "(On the non-symmetric chiral deformation of $\\mathcal{O}(\\mathrm{SU}(2))$ constructed in the next chapter, Woronowicz's Peter--Weyl orthogonality replaces $2j + 1$ by the categorical dimension $\\operatorname{dim}_{\\mathbf{C}}(V_j)$ and weights each row index $m$ by the modular Nakayama factor of the Haar state.) The isomorphism $A \\xrightarrow{\\sim} A^{\\vee}$ sends $\\overline{D^j_{mn}}$ to the dual coordinate functional of $D^j_{mn}$ scaled by $1/(2j+1)$."
-msgstr ""
+msgstr "(Для несимметричной киральной деформации $\\mathcal{O}(\\mathrm{SU}(2))$, построенной в следующей главе, ортогональность Петера--Вейля по Вороновичу заменяет $2j + 1$ категорной размерностью $\\operatorname{dim}_{\\mathbf{C}}(V_j)$ и взвешивает каждый строчный индекс $m$ модулярным множителем Накаямы состояния Хаара.) Изоморфизм $A \\xrightarrow{\\sim} A^{\\vee}$ переводит $\\overline{D^j_{mn}}$ в двойственный координатный функционал к $D^j_{mn}$, умноженный на $1/(2j+1)$."
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site.md:4
 msgid "(Prefix lattices.) For each trace $w$, $\\downarrow w$ is a finite distributive lattice. It is isomorphic to the lattice of order ideals of the dependence poset of $w$ (the letter occurrences of $w$, each below every later occurrence of a dependent letter). Its meet is $\\wedge$ and its join $u_1 \\vee u_2$ is the least common extension of $u_1$ and $u_2$ inside $w$."
@@ -85,7 +85,7 @@ msgstr "(Симметричные фробениусовы усечения) Н�
 
 #: folio/quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.md:4
 msgid "(Tannakian end and coend comparison) The derived convolution action $\\mathrm{act}_X \\colon A \\otimes X \\to X$ induces an $R$-linear comparison map"
-msgstr ""
+msgstr "(Сравнение таннакиевых конца и коконца) Производное действие свёрткой $\\mathrm{act}_X \\colon A \\otimes X \\to X$ индуцирует $R$-линейное отображение сравнения"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe.md:6
 msgid "(Temporal braiding) The ordering $\\prec_\\beta$ induced by the braiding $\\beta_{V,W} \\colon V \\otimes W \\xrightarrow{\\sim} W \\otimes V$ on braid words is well-founded."
@@ -205,7 +205,7 @@ msgstr "шестиугольник, изоморфный слабому поря
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-jet.md:1
 msgid "A jet object packages an element of $A$ together with its infinitesimal variation. Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with connection $\\nabla$ (<a1>categorical connection</a1>), and assume $A$ is commutative, so that $I = \\ker(\\mu \\colon A \\otimes A \\to A)$ is an ideal of $A \\otimes A$. The :defterm[jet object]{#categorical-jet} is the first-jet module"
-msgstr ""
+msgstr "Объект джетов упаковывает элемент $A$ вместе с его инфинитезимальной вариацией. Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0>, категория $\\mathbf{C}$ которой предаддитивна с биаддитивным $\\otimes$, пусть $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ — коммутативное кольцо, и пусть задана связность $\\nabla$ (<a1>категорная связность</a1>); предположим, что $A$ коммутативна, так что $I = \\ker(\\mu \\colon A \\otimes A \\to A)$ является идеалом в $A \\otimes A$. :defterm[Объект джетов]{#categorical-jet} — это модуль первых джетов"
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:30
 msgid "a join of $p - 1$ pieces. On each piece $u_i \\wedge u_p$, $x_a$ restricts to $x_i$ and then to $x_i|_{u_i \\wedge u_p}$, which equals $x_p|_{u_i \\wedge u_p}$ by compatibility. The two sections $x_a|_{a \\wedge b}$ and $x_p|_{a \\wedge b}$ therefore have the same restrictions to a cover of $a \\wedge b$ by $p - 1$ pieces. By the uniqueness half of the induction hypothesis, applied at $a \\wedge b$, they are equal. Binary gluing now gives a unique $y \\in F(w)$ restricting to $x_a$ and $x_p$. It restricts to every $x_i$, through $x_a$. Any other amalgamation $z$ restricts on $a$ to an amalgamation of the first $p - 1$ sections, so $z|_a = x_a$ by uniqueness at $a$. Binary uniqueness then gives $z = y$."
@@ -225,7 +225,7 @@ msgstr "Положительно определённый кинжал прид�
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe.md:28
 msgid "A quantum universe carries no counting ring and no transcription functor. Its models $(\\mathbf{C}, A, \\tau)$ over a commutative ring are defined separately, in <a0>the next definition</a0>, so that results which use only $(\\mathbf{C}, A)$ cite this block and results which need $\\tau$ cite that one."
-msgstr ""
+msgstr "Квантовая вселенная не несёт ни кольца счёта, ни функтора транскрипции. Её модели $(\\mathbf{C}, A, \\tau)$ над коммутативным кольцом определяются отдельно, в <a0>следующем определении</a0>, так что результаты, использующие только $(\\mathbf{C}, A)$, ссылаются на этот блок, а результаты, которым нужен $\\tau$, — на тот."
 
 #: folio/quantum-observable-universe/quantum-universes/self-dual-loop-sign.md:10
 msgid "A symplectic snake, $\\nu = -1$, gives $d = A^2 + A^{-2}$; the isotopy-invariant convention $\\nu = 1$ gives Kauffman's loop $-A^2 - A^{-2}$ \\cite{kauffman-lins1994}. The sign is part of the chosen duality data, not forced by $V$."
@@ -261,7 +261,7 @@ msgstr "элемент <a0>вакуумного моноида</a0>: откры�
 
 #: folio/quantum-observable-universe/quantum-universes/qu-structures-intro.md:7
 msgid "An internal Poisson structure links the differential calculus to deformation theory. The :refterm[internal Poisson object]{#poisson-object} defines a Poisson bivector as a morphism $\\pi \\colon \\mathbf{1} \\to \\Lambda^2(\\Omega^1(A)^{\\vee})$ subject to the Schouten--Nijenhuis Jacobi condition $[\\pi, \\pi]_{\\mathrm{SN}} = 0$ and a biderivation Leibniz rule. The bracket is $\\{f, g\\} = \\langle \\pi, df \\wedge dg \\rangle$. This bivector $\\pi$ is the image of the :refterm[Hochschild]{#hochschild-homology}--Kostant--Rosenberg map (which identifies Hochschild classes of a smooth algebra with polyvector fields) applied to the first-order Hopf deformation. It matches the internal Poisson bracket against the skew-Poisson structure of formal-group integration."
-msgstr ""
+msgstr "Внутренняя пуассонова структура связывает дифференциальное исчисление с теорией деформаций. :refterm[Внутренний пуассонов объект]{#poisson-object} определяет пуассонов бивектор как морфизм $\\pi \\colon \\mathbf{1} \\to \\Lambda^2(\\Omega^1(A)^{\\vee})$, подчинённый условию Якоби Схоутена--Нейенхейса $[\\pi, \\pi]_{\\mathrm{SN}} = 0$ и правилу Лейбница для бидифференцирования. Скобка есть $\\{f, g\\} = \\langle \\pi, df \\wedge dg \\rangle$. Этот бивектор $\\pi$ является образом отображения :refterm[Хохшильда]{#hochschild-homology}--Костанта--Розенберга (которое отождествляет классы Хохшильда гладкой алгебры с поливекторными полями), применённого к хопфовой деформации первого порядка. Он сопоставляет внутреннюю скобку Пуассона с кососимметричной пуассоновой структурой интегрирования формальных групп."
 
 #: folio/quantum-observable-universe/quantum-universes/full-twist-twists.md:8
 msgid "and for every morphism $f \\colon (A \\otimes B) \\otimes C \\to D$,"
@@ -273,7 +273,7 @@ msgstr "и его зеркальный образ равны $\\mathrm{id}_A$. �
 
 #: folio/quantum-observable-universe/quantum-universes/chern-character.md:17
 msgid "and the <a0>categorical dimension</a0> $\\operatorname{dim}_{\\mathbf{C}}(X) = \\mathrm{tr}(\\mathrm{id}_X)$ on $K_0(\\mathbf{C})$ factors as the composite"
-msgstr ""
+msgstr "и <a0>категорная размерность</a0> $\\operatorname{dim}_{\\mathbf{C}}(X) = \\mathrm{tr}(\\mathrm{id}_X)$ на $K_0(\\mathbf{C})$ разлагается в композицию"
 
 #: folio/quantum-observable-universe/quantum-universes/positive-definite-dagger.md:9
 msgid "and the form $h(f, g) = \\int_A \\mu(S(f) \\otimes g)$, so that $f^{\\dagger} \\circ f = h(f, f)$. Assume that $h$ is positive definite: $h(f, f) > 0$ for every non-zero $f \\colon \\mathbf{1} \\to A$. Write $L_x$ for left multiplication by $x \\in A$. Then:"
@@ -293,7 +293,7 @@ msgstr "Независимы ли три аксиомы :refterm[квантов�
 
 #: folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md:8
 msgid "At a root of unity, the deformed coordinate algebra ceases to be cosemisimple: its comodules include non-split extensions, so there is no normalised Haar integral, and the projection onto the trivial summand is undefined."
-msgstr ""
+msgstr "В корне из единицы деформированная координатная алгебра перестаёт быть кополупростой: её комодули включают нерасщепимые расширения, поэтому нормированного интеграла Хаара не существует, и проекция на тривиальное слагаемое не определена."
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-exists-proof.md:5
 msgid "Axiom 1. The ordering induced by any braiding on braid words compares word length in $\\mathbb{N}$ first and is therefore well-founded; the flip is a braiding, so the axiom holds."
@@ -333,7 +333,7 @@ msgstr "Сплетённый случай. Сплетение $c_{X, \\mathbf{1}
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:14
 msgid "Braiding and the quadratic skein relation. The two crossings are $\\sigma$ and $\\sigma^{-1}$. For a quadratic crossing with invertible symmetric eigenvalue $\\lambda$ and antisymmetric eigenvalue $-\\lambda^{-1}$, the skein relation is $\\sigma-\\sigma^{-1}=h\\cdot\\mathrm{id}$, with $h=\\lambda-\\lambda^{-1}$."
-msgstr ""
+msgstr "Сплетение и квадратичное скейн-соотношение. Два пересечения суть $\\sigma$ и $\\sigma^{-1}$. Для квадратичного пересечения с обратимым симметричным собственным значением $\\lambda$ и антисимметричным собственным значением $-\\lambda^{-1}$ скейн-соотношение имеет вид $\\sigma-\\sigma^{-1}=h\\cdot\\mathrm{id}$, где $h=\\lambda-\\lambda^{-1}$."
 
 #: folio/quantum-observable-universe/quantum-universes/simple-objects-V.md:5
 msgid "Categorical dimension $2$: $\\tau(V)$ is a rank-$2$ free module."
@@ -345,7 +345,7 @@ msgstr "Категорная интерпретация. Связность $\\v
 
 #: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:12
 msgid "Caveats. Before transcription there is no $R$-module coend. The coend $\\int^{X} X^{*} \\otimes X$ then lives in $\\mathrm{Ind}(\\mathbf{C})$ as a braided Hopf algebra (Majid's braided group, \\cite{majid1995} Ch. 10; \\cite{lyubashenko1995}). There the double braiding is part of the structure rather than a form on $A_\\tau$, and items 1–4 are statements about the transcribed shadow. When $X$ is identified with $X^{*}$ through a self-duality with snake sign $\\nu$, the coevaluation written through that identification picks up the factor $\\nu$. With the symplectic choice $\\nu = -1$, this sign enters the pairing used to write matrix coefficients of $X$ and hence every formula for $\\tau_\\theta$ on them, as in the loop value $-\\nu(A^2 + A^{-2})$ of the <a0>self-dual loop sign</a0>."
-msgstr ""
+msgstr "Оговорки. До транскрипции $R$-модульного коконца нет. Коконец $\\int^{X} X^{*} \\otimes X$ тогда живёт в $\\mathrm{Ind}(\\mathbf{C})$ как сплетённая алгебра Хопфа (сплетённая группа Маджида, \\cite{majid1995} гл. 10; \\cite{lyubashenko1995}). Там двойное сплетение является частью структуры, а не формой на $A_\\tau$, и пункты 1–4 являются утверждениями о транскрибированной тени. Когда $X$ отождествляется с $X^{*}$ посредством самодвойственности со знаком змейки $\\nu$, кооценка, записанная через это отождествление, приобретает множитель $\\nu$. При симплектическом выборе $\\nu = -1$ этот знак входит в спаривание, используемое для записи матричных коэффициентов $X$, и, следовательно, в каждую формулу для $\\tau_\\theta$ на них, как в значении петли $-\\nu(A^2 + A^{-2})$ из <a0>знака самодвойственной петли</a0>."
 
 #: folio/quantum-observable-universe/quantum-universes/unit-simplicity.md:1
 msgid "Choosing a specific volume form $\\epsilon$ fixes a fundamental unit of volume. The volume form is canonical up to a scalar because the unit object $\\mathbf{1}$ is simple."
@@ -529,11 +529,11 @@ msgstr "для $a = A$, $b = -A^{-1}$,"
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-hypotheses.md:3
 msgid "For $B = M_n(R)$ with $n \\geq 2$ and $R \\neq 0$, the forms $x \\mapsto \\mathrm{tr}(a x)$ with $a$ invertible and non-scalar are non-degenerate, non-symmetric, and not proportional to $\\mathrm{tr}$: symmetry fails because $\\mathrm{tr}(a\\,xy) \\neq \\mathrm{tr}(a\\,yx)$ for suitable $x, y$ when $a$ is not central, and $\\mathrm{tr}(a x) = c\\,\\mathrm{tr}(x)$ for all $x$ would force $a = c \\cdot 1$. Here $B$ is central, so it is symmetry that is missing."
-msgstr ""
+msgstr "Для $B = M_n(R)$ при $n \\geq 2$ и $R \\neq 0$ формы $x \\mapsto \\mathrm{tr}(a x)$ с обратимым нескалярным $a$ невырождены, несимметричны и не пропорциональны $\\mathrm{tr}$: симметричность нарушается, поскольку $\\mathrm{tr}(a\\,xy) \\neq \\mathrm{tr}(a\\,yx)$ для подходящих $x, y$, когда $a$ не централен, а равенство $\\mathrm{tr}(a x) = c\\,\\mathrm{tr}(x)$ для всех $x$ вынуждало бы $a = c \\cdot 1$. Здесь $B$ центральна, так что отсутствует именно симметричность."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-hypotheses.md:5
 msgid "For $B = R \\times R$ with $R \\neq 0$ and $2 \\in R^{\\times}$, the symmetric forms $(x, y) \\mapsto x + y$ and $(x, y) \\mapsto x + 2y$ are non-degenerate (their comparison element $(1, 2)$ is a unit) and not proportional, by a direct check on $(1, 0)$ and $(0, 1)$. Here $B$ is commutative, so symmetry holds, and it is centrality that fails: $Z(B) = B \\neq R \\cdot 1_B$."
-msgstr ""
+msgstr "Для $B = R \\times R$ при $R \\neq 0$ и $2 \\in R^{\\times}$ симметричные формы $(x, y) \\mapsto x + y$ и $(x, y) \\mapsto x + 2y$ невырождены (их элемент сравнения $(1, 2)$ обратим) и не пропорциональны, что проверяется непосредственно на $(1, 0)$ и $(0, 1)$. Здесь $B$ коммутативна, так что симметричность выполняется, а нарушается именно центральность: $Z(B) = B \\neq R \\cdot 1_B$."
 
 #: folio/quantum-observable-universe/quantum-universes/fundamental-object-su2.md:1
 msgid "For $G = \\mathrm{SU}(2)$, the :refterm[fundamental object]{#fundamental-object} in $\\mathrm{Rep}(\\mathrm{SU}(2))$ is the defining two-dimensional representation $V = \\mathbb{C}^2$ with :refterm[standard basis]{#su2-basis} $e_+, e_-$. The volume form $\\epsilon \\colon V \\otimes V \\to \\mathbb{C}$ is the determinant pairing"
@@ -569,7 +569,7 @@ msgstr "Для утверждения (1) определение $\\mathbf{C}_\\
 
 #: folio/quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison-proof.md:3
 msgid "For statement (2), naturality of the frame coaction $\\delta \\colon \\mathrm{Id}_{\\mathbf{C}} \\Rightarrow A \\otimes \\mathrm{Id}_{\\mathbf{C}}$ gives $(\\mathrm{id}_A \\otimes f) \\circ \\delta_X = \\delta_Y \\circ f$ for every morphism $f \\colon X \\to Y$ in $\\mathbf{C}$. Tensoring on the left with $\\mathrm{id}_A$, applying naturality of $\\alpha_{A,A,-}^{-1}$, exchanging $(\\mathrm{ev}_A \\otimes \\mathrm{id})$ past $f$, and applying naturality of the left unitor $\\lambda$ yields $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$. Applying $\\tau$ and using naturality of the monoidal coherence map $\\mu_{A,-} \\colon \\tau(A) \\otimes_R \\tau(-) \\to \\tau(A \\otimes -)$ gives"
-msgstr ""
+msgstr "Для утверждения (2) естественность кодействия системы отсчёта $\\delta \\colon \\mathrm{Id}_{\\mathbf{C}} \\Rightarrow A \\otimes \\mathrm{Id}_{\\mathbf{C}}$ даёт $(\\mathrm{id}_A \\otimes f) \\circ \\delta_X = \\delta_Y \\circ f$ для каждого морфизма $f \\colon X \\to Y$ в $\\mathbf{C}$. Тензорное умножение слева на $\\mathrm{id}_A$, применение естественности $\\alpha_{A,A,-}^{-1}$, перестановка $(\\mathrm{ev}_A \\otimes \\mathrm{id})$ мимо $f$ и применение естественности левого унитора $\\lambda$ дают $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$. Применение $\\tau$ и использование естественности моноидального отображения когерентности $\\mu_{A,-} \\colon \\tau(A) \\otimes_R \\tau(-) \\to \\tau(A \\otimes -)$ дают"
 
 #: folio/quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison-proof.md:23
 msgid "For statement (3), let $\\varepsilon_\\tau \\colon R \\xrightarrow{\\sim} \\tau(\\mathbf{1})$ and $\\eta_\\tau \\colon \\tau(\\mathbf{1}) \\xrightarrow{\\sim} R$ be the mutually inverse unit coherence morphisms of the strong monoidal functor $\\tau$. Monoidality of $g \\in \\mathrm{Aut}^{\\otimes}(\\tau)$ gives $g_{\\mathbf{1}} \\circ \\varepsilon_\\tau = \\varepsilon_\\tau$. Composing on the right with $\\eta_\\tau$ and using $\\varepsilon_\\tau \\circ \\eta_\\tau = \\mathrm{id}_{\\tau(\\mathbf{1})}$ forces $g_{\\mathbf{1}} = \\mathrm{id}_{\\tau(\\mathbf{1})}$ (and hence $g_{\\mathbf{1}}^{-1} = \\mathrm{id}_{\\tau(\\mathbf{1})}$), so conjugation by $g_{\\mathbf{1}}$ fixes every endomorphism of $\\tau(\\mathbf{1})$. On $R^2$, direct expansion over any commutative ring $R$ gives the polynomial identity"
@@ -585,11 +585,11 @@ msgstr "Для категории векторных пространств эт
 
 #: folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md:7
 msgid "For the deformed coordinate Hopf algebras constructed in the next chapter, away from roots of unity of the deformation parameter, $A$ is cosemisimple and the Haar functional exists \\cite{klimyk-schmudgen1997}."
-msgstr ""
+msgstr "Для деформированных координатных алгебр Хопфа, построенных в следующей главе, вне корней из единицы параметра деформации $A$ кополупроста и функционал Хаара существует \\cite{klimyk-schmudgen1997}."
 
 #: folio/quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.md:7
 msgid "For the doubled spin labels $a=2j_1$, $b=2j_2$ and the Casimir exponent $m(m+2)/2$, the integer identities $(a+b)(a+b+2)-a(a+2)-b(b+2)=2ab$ and $(a-b)(a-b+2)-a(a+2)-b(b+2)=-2b(a+2)$ give the top and bottom Clebsch--Gordan defects. Their reading as the eigenvalues of an infinitesimal braiding is a statement about exponentials and is not asserted here."
-msgstr ""
+msgstr "Для удвоенных спиновых меток $a=2j_1$, $b=2j_2$ и показателя Казимира $m(m+2)/2$ целочисленные тождества $(a+b)(a+b+2)-a(a+2)-b(b+2)=2ab$ и $(a-b)(a-b+2)-a(a+2)-b(b+2)=-2b(a+2)$ дают верхний и нижний дефекты Клебша--Гордана. Их прочтение как собственных значений инфинитезимального сплетения есть утверждение об экспонентах и здесь не утверждается."
 
 #: folio/quantum-observable-universe/quantum-universes/involutive-structure-example.md:1
 msgid "For the Hopf algebra $A$ in a :refterm[quantum universe]{#quantum-universe}, the antipode $S$ provides an :refterm[involutive structure]{#involutive-structure} via $f^{\\dagger} = \\int_A \\circ \\mu(S(f) \\otimes -)$."
@@ -637,7 +637,7 @@ msgstr "Калибровочная реконструкция. Моноидал�
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-model.md:1
 msgid "Given a commutative counting ring $R$, a :defterm[model of a quantum universe]{#quantum-universe-model} over $R$ is a triple $(\\mathbf{C}, A, \\tau)$ equipping a <a0>quantum universe</a0> $(\\mathbf{C}, A)$ with a strong monoidal transcription functor (\\cite{lawvere1963}, \\cite{lack2004})"
-msgstr ""
+msgstr "Для данного коммутативного кольца счёта $R$ :defterm[моделью квантовой вселенной]{#quantum-universe-model} над $R$ называется тройка $(\\mathbf{C}, A, \\tau)$, снабжающая <a0>квантовую вселенную</a0> $(\\mathbf{C}, A)$ сильным моноидальным функтором транскрипции (\\cite{lawvere1963}, \\cite{lack2004})"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-su2-table1-data.md:8
 msgid "Haar integration on $G$"
@@ -669,7 +669,7 @@ msgstr "Если $A$ конечномерна, то ненулевой инте�
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique.md:8
 msgid "If moreover $\\tau$ is faithful on morphisms $A \\to \\mathbf{1}$ (as it is on the observable quotient $\\mathbf{C}_\\tau$), then $\\int_A^{(2)} = c \\int_A^{(1)}$ with $c \\in \\mathrm{Aut}_{\\mathbf{C}}(\\mathbf{1}) \\cong R^{\\times}$, and the induced <a0>Frobenius pairings</a0> $\\langle \\cdot, \\cdot \\rangle_i = \\int_A^{(i)} \\circ \\mu$ differ by the same scalar."
-msgstr ""
+msgstr "Если, кроме того, $\\tau$ строг на морфизмах $A \\to \\mathbf{1}$ (как это имеет место на наблюдаемом факторе $\\mathbf{C}_\\tau$), то $\\int_A^{(2)} = c \\int_A^{(1)}$ с $c \\in \\mathrm{Aut}_{\\mathbf{C}}(\\mathbf{1}) \\cong R^{\\times}$, и индуцированные <a0>спаривания Фробениуса</a0> $\\langle \\cdot, \\cdot \\rangle_i = \\int_A^{(i)} \\circ \\mu$ отличаются на тот же скаляр."
 
 #: folio/quantum-observable-universe/quantum-universes/poisson-object.md:9
 msgid "in $\\mathbf{C}$ (a bivector). It contracts a pair of differentials to a scalar, defining the bracket $\\{f, g\\} := \\langle \\pi, df \\wedge dg \\rangle$ for $f, g \\colon \\mathbf{1} \\to A$."
@@ -677,7 +677,7 @@ msgstr "в $\\mathbf{C}$ (бивектор). Он сворачивает пар�
 
 #: folio/quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.md:1
 msgid "In a braided monoidal category with a twist $\\theta$, the balancing law ties $\\theta$ to the braiding $\\beta$. The order-by-order consequences of $\\theta$ on the aether object are therefore statements about $\\beta$ (the twist itself is extra data, a torsor of choices, and is not determined by $\\beta$):"
-msgstr ""
+msgstr "В сплетённой моноидальной категории с закручиванием $\\theta$ закон балансировки связывает $\\theta$ со сплетением $\\beta$. Поэтому следствия $\\theta$ на объекте эфира порядок за порядком являются утверждениями о $\\beta$ (само закручивание — дополнительные данные, торсор выборов, и оно не определяется $\\beta$):"
 
 #: folio/quantum-observable-universe/quantum-universes/markov-curl-twist.md:1
 msgid "In a ribbon category with the pivotal structure induced by its twist, the curl $\\kappa^{+}_V$ of the <a0>Markov II identity</a0> is the twist $\\theta_V$, and $\\kappa^{-}_V = \\theta_V^{-1}$ \\cite{turaev1994, kassel1995}. In a braided rigid category, pivotal structures correspond to balancings through the Drinfeld isomorphism; ribbon is the further condition that the balancing is compatible with duals \\cite{egno2015}. When $\\theta_V$ is a scalar multiple of $\\mathrm{id}_V$ the second Markov move multiplies the closure by that scalar, and the writhe normalisation of the Jones–Markov trace in the braids-and-knots chapter removes it."
@@ -709,7 +709,7 @@ msgstr "В категорной постановке определён толь
 
 #: folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou-remark.md:17
 msgid "In this basis the rank homomorphism $K_0 \\to \\mathbb{Z}$ sends each $[V_\\lambda]$ to $1$, counting simple constituents with multiplicity, and the categorical dimension acts by $\\sum_{\\lambda \\in \\Lambda} n_\\lambda [V_\\lambda] \\mapsto \\sum_{\\lambda \\in \\Lambda} n_\\lambda \\operatorname{dim}_{\\mathbf{C}}(V_\\lambda)$."
-msgstr ""
+msgstr "В этом базисе гомоморфизм ранга $K_0 \\to \\mathbb{Z}$ переводит каждый $[V_\\lambda]$ в $1$, подсчитывая простые составляющие с кратностью, а категорная размерность действует по правилу $\\sum_{\\lambda \\in \\Lambda} n_\\lambda [V_\\lambda] \\mapsto \\sum_{\\lambda \\in \\Lambda} n_\\lambda \\operatorname{dim}_{\\mathbf{C}}(V_\\lambda)$."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-trace-properties.md:3
 msgid "Independence of the dual. If $W$ is any other right dual of $X$, with $\\mathrm{coev}'_X \\colon \\mathbf{1} \\to X \\otimes W$ satisfying the snake identities, and $\\varphi \\colon X^{*} \\xrightarrow{\\sim} W$ is the unique isomorphism of right duals carrying $\\mathrm{coev}_X$ to $\\mathrm{coev}'_X$, then closing the loop through $W$ gives the same trace:"
@@ -797,11 +797,11 @@ msgstr "Тождество Якоби. Якобиатор обращается �
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:96
 msgid "Jones--Wenzl recursion. The projector $P_{k+1}$ is $P_k\\otimes 1$ minus $\\tfrac{[k]}{[k+1]}$ times $(P_k\\otimes 1)\\,e_k\\,(P_k\\otimes 1)$, where $e_k$ is the cup--cap on the last two strands, and $P_k\\circ P_k=P_k$."
-msgstr ""
+msgstr "Рекурсия Джонса--Венцля. Проектор $P_{k+1}$ равен $P_k\\otimes 1$ минус $\\tfrac{[k]}{[k+1]}$, умноженное на $(P_k\\otimes 1)\\,e_k\\,(P_k\\otimes 1)$, где $e_k$ — чашка--крышка на последних двух нитях, и $P_k\\circ P_k=P_k$."
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:37
 msgid "Kink. A positive kink on a closed strand is the twist $\\theta=\\lambda^{N}$ for $\\sigma$ normalised with eigenvalues $\\lambda,-\\lambda^{-1}$ on $V^{\\otimes 2}=\\mathrm{Sym}^2\\oplus\\mathrm{Alt}^2$, and the loop value is $[N]$. So the Markov stabilisation factor is $z_N=\\theta/[N]=\\lambda^{N}/[N]$ and $z_N-h=\\lambda^{-N}/[N]$. Both kink identities are conditional on the decomposition $V^{\\otimes 2}=\\mathrm{Sym}^2\\oplus\\mathrm{Alt}^2$."
-msgstr ""
+msgstr "Завиток. Положительный завиток на замкнутой нити есть закручивание $\\theta=\\lambda^{N}$ для $\\sigma$, нормированного с собственными значениями $\\lambda,-\\lambda^{-1}$ на $V^{\\otimes 2}=\\mathrm{Sym}^2\\oplus\\mathrm{Alt}^2$, а значение петли есть $[N]$. Поэтому множитель стабилизации Маркова равен $z_N=\\theta/[N]=\\lambda^{N}/[N]$ и $z_N-h=\\lambda^{-N}/[N]$. Оба тождества для завитка условны: они зависят от разложения $V^{\\otimes 2}=\\mathrm{Sym}^2\\oplus\\mathrm{Alt}^2$."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-relation-su2.md:13
 msgid "Left side. $(\\mathrm{id} \\otimes \\Delta_\\mu)(f \\otimes h)(x, y, z) = f(x)\\, h(y)\\, \\delta_{y = z}$. Applying $\\mu \\otimes \\mathrm{id}$ multiplies the first two tensor factors ($x = y$), giving $(f \\cdot h)(x)\\, \\delta_{x = z}$."
@@ -829,39 +829,39 @@ msgstr "Пусть $(\\mathbf{C}, A, \\tau)$ — модель <a0>квантов
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> of dimension $n$ with volume form $\\mathrm{vol} \\in \\Omega^n(A)$, and fix $0 \\leq k \\leq n$. Assume:"
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0> размерности $n$ с формой объёма $\\mathrm{vol} \\in \\Omega^n(A)$, и зафиксируем $0 \\leq k \\leq n$. Предположим:"
 
 #: folio/quantum-observable-universe/quantum-universes/chern-character.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with <a1>Grothendieck group</a1> $K_0(\\mathbf{C})$ and degree-zero <a2>Hochschild homology</a2> $HH_0(\\mathbf{C})$, the direct sum of the endomorphism modules of the objects modulo the commutator relations $fg = gf$ \\cite{loday-1998}."
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0>, категория $\\mathbf{C}$ которой предаддитивна с биаддитивным $\\otimes$, и пусть $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ — коммутативное кольцо; рассмотрим <a1>группу Гротендика</a1> $K_0(\\mathbf{C})$ и <a2>гомологии Хохшильда</a2> нулевой степени $HH_0(\\mathbf{C})$ — прямую сумму модулей эндоморфизмов объектов по модулю коммутаторных соотношений $fg = gf$ \\cite{loday-1998}."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with differential forms $\\Omega^k(A)$ (<a1>higher forms</a1>)."
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0>, категория $\\mathbf{C}$ которой предаддитивна с биаддитивным $\\otimes$, и пусть $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ — коммутативное кольцо; рассмотрим дифференциальные формы $\\Omega^k(A)$ (<a1>высшие формы</a1>)."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with higher differential forms $\\Omega^k(A)$ (<a1>higher forms</a1>). The :defterm[categorical Hodge star]{#categorical-hodge-star} is the involution $\\star \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$ defined by"
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0>, категория $\\mathbf{C}$ которой предаддитивна с биаддитивным $\\otimes$, и пусть $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ — коммутативное кольцо, с высшими дифференциальными формами $\\Omega^k(A)$ (<a1>высшие формы</a1>). :defterm[Категорная звезда Ходжа]{#categorical-hodge-star} — это инволюция $\\star \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$, определённая равенством"
 
 #: folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring."
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0>, категория $\\mathbf{C}$ которой предаддитивна с биаддитивным $\\otimes$, и пусть $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ — коммутативное кольцо."
 
 #: folio/quantum-observable-universe/quantum-universes/poisson-object.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> with <a1>Frobenius pairing</a1> $\\int_A \\circ \\mu \\colon A \\otimes A \\to \\mathbf{1}$ and <a2>higher forms</a2> $\\Omega^k(A)$. The quantum universe is equipped with an internal Poisson structure as follows."
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0> со <a1>спариванием Фробениуса</a1> $\\int_A \\circ \\mu \\colon A \\otimes A \\to \\mathbf{1}$ и <a2>высшими формами</a2> $\\Omega^k(A)$. Квантовая вселенная снабжается внутренней пуассоновой структурой следующим образом."
 
 #: folio/quantum-observable-universe/quantum-universes/higher-forms.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> with differential calculus $\\Omega^1(A)$. The :defterm[higher differential forms]{#higher-forms} are the graded $A$-bimodule:"
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0> с дифференциальным исчислением $\\Omega^1(A)$. :defterm[Высшие дифференциальные формы]{#higher-forms} — это градуированный $A$-бимодуль:"
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing.md:3
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> with multiplication $\\mu \\colon A \\otimes A \\to A$ and Frobenius form $\\int_A \\colon A \\to \\mathbf{1}$. The :defterm[Frobenius pairing]{#frobenius-pairing} is the composite:"
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0> с умножением $\\mu \\colon A \\otimes A \\to A$ и формой Фробениуса $\\int_A \\colon A \\to \\mathbf{1}$. :defterm[Спаривание Фробениуса]{#frobenius-pairing} — это композиция:"
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md:3
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> with multiplication $\\mu$ and Frobenius form $\\int_A$. The non-degenerate <a1>Frobenius pairing</a1> $\\langle \\cdot, \\cdot \\rangle = \\int_A \\circ \\mu$ exists as a morphism in $\\mathbf{C}$. It is non-degenerate in the sense that fits a category with no duality functor: there is a coevaluation $\\tilde\\eta \\colon \\mathbf{1} \\to A \\otimes A$ such that $\\langle \\cdot, \\cdot \\rangle$ and $\\tilde\\eta$ satisfy the two <a2>snake identities</a2>, so $A$ is self-dual with $\\langle \\cdot, \\cdot \\rangle$ as evaluation. Read in $R$-modules, where $A$ is an $R$-algebra with Frobenius form $\\varepsilon$ and a copairing satisfying both snake identities, the adjoint $A \\to \\mathrm{Hom}_R(A, R)$, $a \\mapsto \\varepsilon(a \\, \\cdot)$, is bijective. Uniqueness up to scalar is the subject of the next section."
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0> с умножением $\\mu$ и формой Фробениуса $\\int_A$. Невырожденное <a1>спаривание Фробениуса</a1> $\\langle \\cdot, \\cdot \\rangle = \\int_A \\circ \\mu$ существует как морфизм в $\\mathbf{C}$. Оно невырождено в том смысле, который подходит для категории без функтора двойственности: существует кооценка $\\tilde\\eta \\colon \\mathbf{1} \\to A \\otimes A$, такая что $\\langle \\cdot, \\cdot \\rangle$ и $\\tilde\\eta$ удовлетворяют двум <a2>тождествам змейки</a2>, так что $A$ самодвойственна с $\\langle \\cdot, \\cdot \\rangle$ в роли оценки. В прочтении в $R$-модулях, где $A$ — $R$-алгебра с формой Фробениуса $\\varepsilon$ и коспариванием, удовлетворяющим обоим тождествам змейки, сопряжённое отображение $A \\to \\mathrm{Hom}_R(A, R)$, $a \\mapsto \\varepsilon(a \\, \\cdot)$, биективно. Единственность с точностью до скаляра — предмет следующего раздела."
 
 #: folio/quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> with unit $\\eta_A \\colon \\mathbf{1} \\to A$, and suppose that"
@@ -869,11 +869,11 @@ msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенн�
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-relation.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0>. Let $\\gamma = \\sum_i \\gamma'_i \\otimes \\gamma''_i$ be the copairing of the <a1>Frobenius pairing</a1>, and let $\\Delta_\\mu = (\\mu \\otimes \\mathrm{id}) \\circ (\\mathrm{id} \\otimes \\gamma)$ be the comultiplication it defines; it is the comultiplication dual to $\\mu$ under the pairing \\cite{kock2004}. This compatibility makes $A$ a Frobenius algebra. The Frobenius relation holds:"
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — <a0>квантовая вселенная</a0>. Пусть $\\gamma = \\sum_i \\gamma'_i \\otimes \\gamma''_i$ — коспаривание <a1>спаривания Фробениуса</a1>, и пусть $\\Delta_\\mu = (\\mu \\otimes \\mathrm{id}) \\circ (\\mathrm{id} \\otimes \\gamma)$ — определяемое им коумножение; это коумножение, двойственное к $\\mu$ относительно спаривания \\cite{kock2004}. Эта согласованность делает $A$ алгеброй Фробениуса. Выполняется соотношение Фробениуса:"
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection-exists-braided.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a quantum universe whose category $\\mathbf{C}$ is abelian, with $\\otimes$ additive and exact in each variable. Put $\\Omega^1_{u}(A) = \\ker\\bigl(\\mu \\colon A \\otimes A \\to A\\bigr)$ and let $d \\colon A \\to \\Omega^1_{u}(A)$ be the morphism $1 \\otimes \\mathrm{id}_A - \\mathrm{id}_A \\otimes 1$ (composed with the unitors, and corestricted to the kernel, through which it factors by unitality). Then $\\Omega^1_u(A)$ is an $A$-bimodule object, $d$ satisfies the Leibniz triangle of <a0>categorical connections</a0>, and $(\\Omega^1_u(A), d)$ is universal: every morphism $\\delta \\colon A \\to M$ into an $A$-bimodule object that satisfies the Leibniz triangle factors uniquely as $\\delta = \\varphi \\circ d$ with $\\varphi$ a bimodule morphism. In particular every such quantum universe admits a categorical connection, $\\nabla_0 = d$, that is not the zero morphism when $\\Omega^1_u(A) \\neq 0$."
-msgstr ""
+msgstr "Пусть $(\\mathbf{C}, A)$ — квантовая вселенная, категория $\\mathbf{C}$ которой абелева, причём $\\otimes$ аддитивно и точно по каждой переменной. Положим $\\Omega^1_{u}(A) = \\ker\\bigl(\\mu \\colon A \\otimes A \\to A\\bigr)$ и пусть $d \\colon A \\to \\Omega^1_{u}(A)$ — морфизм $1 \\otimes \\mathrm{id}_A - \\mathrm{id}_A \\otimes 1$ (скомпонованный с униторами и коограниченный на ядро, через которое он пропускается в силу унитальности). Тогда $\\Omega^1_u(A)$ является объектом-$A$-бимодулем, $d$ удовлетворяет треугольнику Лейбница из <a0>категорных связностей</a0>, и $(\\Omega^1_u(A), d)$ универсально: каждый морфизм $\\delta \\colon A \\to M$ в объект-$A$-бимодуль, удовлетворяющий треугольнику Лейбница, однозначно разлагается как $\\delta = \\varphi \\circ d$, где $\\varphi$ — морфизм бимодулей. В частности, каждая такая квантовая вселенная допускает категорную связность $\\nabla_0 = d$, которая не является нулевым морфизмом, когда $\\Omega^1_u(A) \\neq 0$."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md:1
 msgid "Let $\\mathbf{C}$ be a :refterm[braided monoidal category]{#braided-monoidal-category}, with braiding $\\beta$. A :defterm[Frobenius--Hopf aether]{#frobenius-hopf-aether} is a sextuple $(A, \\mu, \\eta, \\Delta, \\varepsilon, S)$ in $\\mathbf{C}$ equipped with a Frobenius form $\\lambda \\colon A \\to \\mathbf{1}$ satisfying the following axioms:"
@@ -909,7 +909,7 @@ msgstr "Пусть $\\mathbf{C}$ — $R$-линейная жёсткая :refter
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-unique.md:1
 msgid "Let $\\Omega^k(A)$ and $\\Omega^{n-k}(A)$ be the $R$-modules of $k$- and $(n-k)$-forms, and assume the wedge pairing $\\Omega^k(A) \\otimes \\Omega^{n-k}(A) \\to \\Omega^n(A) \\xrightarrow{\\int_A} \\mathbf{1}$ is non-degenerate in its second argument: an $(n-k)$-form $\\gamma$ with $\\alpha \\wedge \\gamma = 0$ for every $\\alpha \\in \\Omega^k(A)$ is zero. (This holds under the duality hypotheses of <a0>the existence proposition</a0>.) Then, given a fixed Frobenius form $\\int_A$ and volume form $\\mathrm{vol}$, the <a1>categorical Hodge star</a1> $\\star$ is uniquely determined. The defining :refterm[Frobenius pairing]{#frobenius-pairing} pins it down: any other $R$-linear map $\\star' \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$ satisfying $\\alpha \\wedge \\star' \\beta = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol}$ for all $\\alpha, \\beta$ coincides with $\\star$."
-msgstr ""
+msgstr "Пусть $\\Omega^k(A)$ и $\\Omega^{n-k}(A)$ — $R$-модули $k$- и $(n-k)$-форм, и предположим, что внешнее спаривание $\\Omega^k(A) \\otimes \\Omega^{n-k}(A) \\to \\Omega^n(A) \\xrightarrow{\\int_A} \\mathbf{1}$ невырождено по второму аргументу: $(n-k)$-форма $\\gamma$, для которой $\\alpha \\wedge \\gamma = 0$ при каждом $\\alpha \\in \\Omega^k(A)$, равна нулю. (Это выполняется при гипотезах двойственности из <a0>предложения о существовании</a0>.) Тогда при фиксированных форме Фробениуса $\\int_A$ и форме объёма $\\mathrm{vol}$ <a1>категорная звезда Ходжа</a1> $\\star$ определена однозначно. Определяющее :refterm[спаривание Фробениуса]{#frobenius-pairing} фиксирует её: любое другое $R$-линейное отображение $\\star' \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$, удовлетворяющее $\\alpha \\wedge \\star' \\beta = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol}$ для всех $\\alpha, \\beta$, совпадает с $\\star$."
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site.md:1
 msgid "Let $\\Sigma$ be a finite alphabet and $I \\subseteq \\Sigma \\times \\Sigma$ a symmetric, irreflexive independence relation. The trace monoid $M = M(\\Sigma, I)$ is the free monoid on $\\Sigma$ modulo the relations $ab = ba$ for $(a, b) \\in I$; its elements are traces. Write $u \\leq w$, and call $u$ a prefix of $w$, when $uv = w$ for some $v \\in M$, and write $\\downarrow w = \\{u : u \\leq w\\}$."
@@ -945,7 +945,7 @@ msgstr "Пусть $S$ — коммутативное кольцо, и пуст�
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.md:13
 msgid "Likewise, for coordinate Hopf algebras every representation $V$ is natively a comodule (\\cite{bartlett-rudolph-spekkens2007}, \\cite{giacomini-castro-ruiz-brukner2019}, \\cite{vanrietvelde-hohn-giroud-castro-ruiz2020}): on a basis $\\{e_j\\}$ of $\\tau(V)$, the perspective-neutral frame coaction $\\delta_V(e_j) = \\sum_i t_{ij} \\otimes e_i$ records polynomial matrix coefficients $t_{ij} \\in \\tau(A)$ as a finite algebraic sum requiring neither Haar summation nor denominators. Its Frobenius dual is recovered without extra data as the convolution action $\\mathrm{act}_X = \\lambda_X \\circ (\\mathrm{ev}_A \\otimes \\mathrm{id}_X) \\circ \\alpha_{A,A,X}^{-1} \\circ (\\mathrm{id}_A \\otimes \\delta_X) \\colon A \\otimes X \\to X$."
-msgstr ""
+msgstr "Аналогично, для координатных алгебр Хопфа каждое представление $V$ изначально является комодулем (\\cite{bartlett-rudolph-spekkens2007}, \\cite{giacomini-castro-ruiz-brukner2019}, \\cite{vanrietvelde-hohn-giroud-castro-ruiz2020}): в базисе $\\{e_j\\}$ модуля $\\tau(V)$ перспективно-нейтральное кодействие системы отсчёта $\\delta_V(e_j) = \\sum_i t_{ij} \\otimes e_i$ фиксирует полиномиальные матричные коэффициенты $t_{ij} \\in \\tau(A)$ в виде конечной алгебраической суммы, не требующей ни суммирования по Хаару, ни знаменателей. Двойственное к нему по Фробениусу восстанавливается без дополнительных данных как действие свёрткой $\\mathrm{act}_X = \\lambda_X \\circ (\\mathrm{ev}_A \\otimes \\mathrm{id}_X) \\circ \\alpha_{A,A,X}^{-1} \\circ (\\mathrm{id}_A \\otimes \\delta_X) \\colon A \\otimes X \\to X$."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-trace-properties.md:8
 msgid "Linearity over the vacuum monoid. For $s \\in \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, $\\operatorname{tr}(s \\cdot f) = s \\circ \\operatorname{tr}(f)$."
@@ -957,7 +957,7 @@ msgstr "Линейность. Замкнутая диаграмма $s$, пом�
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:15
 msgid "Local character. Let $S$ cover $w$ through $u_1, \\dots, u_p$, and let $R$ be a sieve whose pullback to each $u_i$ covers $u_i$, through finitely many $u_{i1}, \\dots, u_{iq_i} \\in R$ with join $u_i$. All the $u_{ij}$ together are finitely many members of $R$, and their join is $\\bigvee_i u_i = w$. So $R$ covers $w$; the families are collected by induction on the cover, with no choice of witnesses."
-msgstr ""
+msgstr "Локальность. Пусть $S$ покрывает $w$ через $u_1, \\dots, u_p$, и пусть $R$ — решето, обратный образ которого на каждом $u_i$ покрывает $u_i$ через конечное число $u_{i1}, \\dots, u_{iq_i} \\in R$ с супремумом $u_i$. Все $u_{ij}$ вместе составляют конечное число элементов $R$, и их супремум равен $\\bigvee_i u_i = w$. Следовательно, $R$ покрывает $w$; семейства собираются индукцией по покрытию, без выбора свидетелей."
 
 #: folio/quantum-observable-universe/quantum-universes/markov-moves-trace-identities.md:3
 msgid "Markov I. The <a0>braid closure</a0> is a class function: $\\widehat{g\\beta g^{-1}} = \\widehat{\\beta}$."
@@ -977,11 +977,11 @@ msgstr "Марков II. Это следует из двух свойств ча
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:85
 msgid "Markov stabilisation. The closure $\\hat\\beta$ joins each top strand to the bottom strand around the right. Stabilisation adds a strand and one crossing: $\\widehat{(\\beta\\otimes 1)\\sigma_n}$ has the same closure as $\\hat\\beta$ up to a kink, so $\\mathrm{tr}_M(\\beta\\sigma_n)=z\\,\\mathrm{tr}_M(\\beta)$. The kink is the twist $\\theta$ and the free strand is the loop value $[N]$, so $z_N=\\theta/[N]$ (see above)."
-msgstr ""
+msgstr "Стабилизация Маркова. Замыкание $\\hat\\beta$ соединяет каждую верхнюю нить с нижней, обходя справа. Стабилизация добавляет нить и одно пересечение: $\\widehat{(\\beta\\otimes 1)\\sigma_n}$ имеет то же замыкание, что и $\\hat\\beta$, с точностью до завитка, поэтому $\\mathrm{tr}_M(\\beta\\sigma_n)=z\\,\\mathrm{tr}_M(\\beta)$. Завиток есть закручивание $\\theta$, а свободная нить есть значение петли $[N]$, так что $z_N=\\theta/[N]$ (см. выше)."
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:11
 msgid "Maximal sieve. All of $\\downarrow w$ contains $w$, and the one-element family $\\{w\\}$ has join $w$."
-msgstr ""
+msgstr "Максимальное решето. Всё $\\downarrow w$ содержит $w$, и одноэлементное семейство $\\{w\\}$ имеет супремум $w$."
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-su2-table1-data.md:1
 msgid "Meaning"
@@ -1017,15 +1017,15 @@ msgstr "Естественность $\\delta$ на морфизме $f \\colon 
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:39
 msgid "Naturality of the braiding."
-msgstr ""
+msgstr "Естественность сплетения."
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:23
 msgid "Necessity. The empty family covers $1$, and the empty family has exactly one matching family. Unique gluing for it says $F(1)$ has exactly one element. For two prefixes $u_1, u_2$ of a common $w$, the family $\\{u_1, u_2\\}$ covers $u_1 \\vee u_2$, and gluing for it is the stated bijection."
-msgstr ""
+msgstr "Необходимость. Пустое семейство покрывает $1$, и у пустого семейства ровно одно согласованное семейство. Однозначная склейка для него означает, что $F(1)$ имеет ровно один элемент. Для двух префиксов $u_1, u_2$ общего $w$ семейство $\\{u_1, u_2\\}$ покрывает $u_1 \\vee u_2$, и склейка для него есть указанная биекция."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-hypotheses.md:1
 msgid "Neither hypothesis of <a0>the uniqueness proposition</a0> can be dropped. The two hypotheses enter its proof at separate points: symmetry makes the comparison element $a$ commute with every $x$, and centrality turns a commuting element into a scalar. Each example below breaks exactly one of these steps."
-msgstr ""
+msgstr "Ни одну из гипотез <a0>предложения о единственности</a0> нельзя отбросить. Две гипотезы входят в его доказательство в разных местах: симметричность заставляет элемент сравнения $a$ коммутировать с каждым $x$, а центральность превращает коммутирующий элемент в скаляр. Каждый пример ниже нарушает ровно один из этих шагов."
 
 #: folio/quantum-observable-universe/quantum-universes/markov-moves-trace-identities-proof.md:11
 msgid "No crossing. This is multiplicativity, $\\operatorname{tr}(\\beta \\otimes \\mathrm{id}_V) = \\operatorname{tr}(\\beta)\\operatorname{tr}(\\mathrm{id}_V)$."
@@ -1041,7 +1041,7 @@ msgstr "Невырожденность: обозначим через $\\mathrm{
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists-proof.md:5
 msgid "Non-degeneracy. A :refterm[quantum universe]{#quantum-universe} is not assumed rigid: $\\mathbf{C}$ carries no duality functor, so there is no ambient dual $A^\\vee$ and no ambient snake identities to invoke. The role of the dual is filled by axiom 2 on $A$ alone. The Frobenius–Hopf structure carries a coevaluation $\\tilde\\eta \\colon \\mathbf{1} \\to A \\otimes A$ together with the two <a0>snake identities</a0> for the evaluation $\\mathrm{ev} = \\int_A \\circ \\mu$. These identities exhibit $A$ as its own dual, with $\\mathrm{ev}$ and $\\tilde\\eta$ as evaluation and coevaluation. They are not consequences of a rigid structure on $\\mathbf{C}$; asserting them is exactly what axiom 2 does."
-msgstr ""
+msgstr "Невырожденность. :refterm[Квантовая вселенная]{#quantum-universe} не предполагается жёсткой: $\\mathbf{C}$ не несёт функтора двойственности, поэтому нет ни объемлющего двойственного $A^\\vee$, ни объемлющих тождеств змейки, на которые можно было бы сослаться. Роль двойственного выполняет аксиома 2, относящаяся только к $A$. Структура Фробениуса–Хопфа несёт кооценку $\\tilde\\eta \\colon \\mathbf{1} \\to A \\otimes A$ вместе с двумя <a0>тождествами змейки</a0> для оценки $\\mathrm{ev} = \\int_A \\circ \\mu$. Эти тождества представляют $A$ как собственный двойственный объект, с $\\mathrm{ev}$ и $\\tilde\\eta$ в роли оценки и кооценки. Они не являются следствиями жёсткой структуры на $\\mathbf{C}$; их утверждение — это в точности то, что делает аксиома 2."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-su2.md:12
 msgid "Non-degeneracy. Haar measure has full support: for any $f \\in A$, setting $\\phi = \\bar{f} \\in A$ gives $\\langle \\phi, f \\rangle_A = \\int_{\\mathrm{SU}(2)} |f(x)|^2\\,d\\mu_{\\mathrm{Haar}}(x)$, so $\\langle \\phi, f \\rangle_A = 0$ for all $\\phi \\in A$ forces $f = 0$. The Peter--Weyl theorem provides an orthogonal basis of matrix coefficients $\\{D^j_{mn}\\}$ satisfying"
@@ -1097,15 +1097,15 @@ msgstr "Операция"
 
 #: folio/quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.md:3
 msgid "Order 0. $\\theta_{\\mathbf{1}} = \\mathrm{id}$: the singlet carries no twist."
-msgstr ""
+msgstr "Порядок 0. $\\theta_{\\mathbf{1}} = \\mathrm{id}$: синглет не несёт закручивания."
 
 #: folio/quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.md:4
 msgid "Order 1. The failure of $\\theta$ to be multiplicative is exactly the monodromy, $M_{X,Y} = \\theta_{X\\otimes Y}\\circ(\\theta_X^{-1}\\otimes\\theta_Y^{-1})$, and $M_{X,Y}$ commutes with $f\\otimes g$ for all morphisms $f,g$. On a singlet channel $f\\colon X\\otimes Y\\to\\mathbf{1}$ the monodromy acts as $\\theta_X^{-1}\\otimes\\theta_Y^{-1}$, which is the categorical form of the meson-singlet twist."
-msgstr ""
+msgstr "Порядок 1. Нарушение мультипликативности $\\theta$ есть в точности монодромия, $M_{X,Y} = \\theta_{X\\otimes Y}\\circ(\\theta_X^{-1}\\otimes\\theta_Y^{-1})$, и $M_{X,Y}$ коммутирует с $f\\otimes g$ для всех морфизмов $f,g$. На синглетном канале $f\\colon X\\otimes Y\\to\\mathbf{1}$ монодромия действует как $\\theta_X^{-1}\\otimes\\theta_Y^{-1}$, что является категорной формой закручивания мезонного синглета."
 
 #: folio/quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.md:5
 msgid "Order 2. The two pure-braid generators $(M_{X,Y}\\otimes\\mathrm{id}_Z)$ and $M_{X\\otimes Y,Z}$ commute, and the full twist on three strands commutes with $(M_{X,Y}\\otimes\\mathrm{id}_Z)$. This is flatness of the monodromy, stated without a ring."
-msgstr ""
+msgstr "Порядок 2. Две образующие группы крашеных кос $(M_{X,Y}\\otimes\\mathrm{id}_Z)$ и $M_{X\\otimes Y,Z}$ коммутируют, и полное закручивание на трёх нитях коммутирует с $(M_{X,Y}\\otimes\\mathrm{id}_Z)$. Это плоскостность монодромии, сформулированная без кольца."
 
 #: folio/quantum-observable-universe/quantum-universes/tannaka-krein-overview.md:8
 msgid "Origin of the deformation parameter. In algebraic quantum field theory over four-dimensional spacetime, Doplicher--Roberts reconstruction \\cite{doplicher-roberts1990} starts from a symmetric monoidal category of localized superselection sectors ($c^2 = \\mathrm{id}$) and recovers a classical compact gauge group $G$ uniquely. Here the deformation parameter enters categorically by relaxing symmetry to a genuine braiding: when $\\beta_{V,V}$ is non-symmetric ($c^2 \\neq \\mathrm{id}$), the parameter is determined by its eigenvalue ratio on $S^2 V$ versus $\\Lambda^2 V$, and Woronowicz--Jimbo quantum-group duality \\cite{jimbo1986,woronowicz1988} replaces the classical group algebra with the quantum deformation of $\\mathrm{SU}(2)$ at that value. This fixes what the parameter is, not what it equals — the braiding is assumed data, so its eigenvalue is determined by the assumption rather than by anything upstream of it. <a0>Quantum Observable Universes</a0> extracts the parameter from the braiding; its numerical value in the physical comparison layer is fixed by the weak-sector lepton-to-electron mass ratio in <a1>Physical Observations</a1>, not by a categorical consequence alone."
@@ -1205,7 +1205,7 @@ msgstr "Жёсткость и структуры скалярного произ
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:3
 msgid "Rigidity. The only axiom of duality is the snake (zigzag) equation: bending a string up, over and down gives the identity."
-msgstr ""
+msgstr "Жёсткость. Единственная аксиома двойственности — уравнение змейки (зигзага): изгиб нити вверх, через верх и вниз даёт тождество."
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe.md:5
 msgid "satisfying the following three axioms:"
@@ -1225,7 +1225,7 @@ msgstr "Скаляры. Для $r \\in R$ имеем $S(r \\cdot 1) = r\\,S(1) =
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:66
 msgid "Schur--Weyl as Hom-duals. Rigidity bends $\\mathrm{End}(V^{\\otimes n})$ to $\\mathrm{Hom}(\\mathbf 1,V^{\\otimes 2n})$, which is spanned by cup and cap diagrams. For a rank-two generator these generate the Temperley--Lieb algebra $\\mathrm{TL}_n([2])$, and the Jones--Wenzl projectors $P_k$ cut out the simple objects. The Pieri step $\\tau(P_{k+1})=\\tau(P_k)-\\tau(P_k')$ and the rank recurrence $r_{k+2}+r_k=n\\,r_{k+1}$ are conditional on the Wenzl partial-trace identity."
-msgstr ""
+msgstr "Шур--Вейль как Hom-двойственность. Жёсткость изгибает $\\mathrm{End}(V^{\\otimes n})$ в $\\mathrm{Hom}(\\mathbf 1,V^{\\otimes 2n})$, которое натянуто на диаграммы чашек и крышек. Для образующей ранга два они порождают алгебру Темперли--Либа $\\mathrm{TL}_n([2])$, а проекторы Джонса--Венцля $P_k$ выделяют простые объекты. Шаг Пиери $\\tau(P_{k+1})=\\tau(P_k)-\\tau(P_k')$ и рекуррентность рангов $r_{k+2}+r_k=n\\,r_{k+1}$ условны: они зависят от тождества частичного следа Венцля."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md:36
 msgid "Self-duality: The pair $(\\mathrm{ev}, \\mathrm{coev})$ exhibits $A$ as its own dual."
@@ -1273,15 +1273,15 @@ msgstr "так что определяющее тождество определ
 
 #: folio/quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.md:8
 msgid "So the frame sees a closed diagram only through the unit of $A$: closed diagrams are frame-coinvariant. Both hypotheses hold for the canonical coaction of the coend $A = \\int^{Y} Y^{*} \\otimes Y$, written on the side its convention fixes. Its components are built from the universal dinatural family $\\iota_X$ of the coend and the coevaluations, so they are natural in $X$ for all morphisms. Its component at $\\mathbf{1}$ is $\\iota_{\\mathbf{1}}$, which is the unit of the coend \\cite{lyubashenko1995, majid1995}."
-msgstr ""
+msgstr "Таким образом, система отсчёта видит замкнутую диаграмму лишь через единицу $A$: замкнутые диаграммы коинвариантны относительно системы отсчёта. Обе гипотезы выполняются для канонического кодействия коконца $A = \\int^{Y} Y^{*} \\otimes Y$, записанного с той стороны, которую фиксирует его соглашение. Его компоненты построены из универсального динатурального семейства $\\iota_X$ коконца и кооценок, поэтому они естественны по $X$ для всех морфизмов. Его компонента в $\\mathbf{1}$ есть $\\iota_{\\mathbf{1}}$, то есть единица коконца \\cite{lyubashenko1995, majid1995}."
 
 #: folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md:10
 msgid "So the Haar integral, and the convolution action $\\mathrm{act}_X$ built from it, are available away from roots of unity after transcription and fail at roots of unity. Statements that use $\\int_A$ carry this hypothesis. The <a0>closed-diagram coinvariance</a0> does not use it."
-msgstr ""
+msgstr "Таким образом, интеграл Хаара и построенное из него действие свёрткой $\\mathrm{act}_X$ доступны вне корней из единицы после транскрипции и не существуют в корнях из единицы. Утверждения, использующие $\\int_A$, несут эту гипотезу. <a0>Коинвариантность замкнутых диаграмм</a0> её не использует."
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:14
 msgid "so the pullback covers $v$. This is the only place distributivity enters the topology. Without it the meets of a cover need not cover; the remark below gives an example."
-msgstr ""
+msgstr "так что обратный образ покрывает $v$. Это единственное место, где дистрибутивность входит в топологию. Без неё инфимумы покрытия не обязаны покрывать; в замечании ниже приводится пример."
 
 #: folio/quantum-observable-universe/quantum-universes/scheme-notation.md:11
 msgid "Special unitary group"
@@ -1297,15 +1297,15 @@ msgstr "Устойчивость относительно обратных об�
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:1
 msgid "Strings run from bottom to top and the tensor product runs from left to right. A cap is the evaluation $\\mathrm{ev}\\colon V\\otimes V^{*}\\to \\mathbf 1$ and a cup is the coevaluation $\\mathrm{coev}\\colon \\mathbf 1\\to V^{*}\\otimes V$."
-msgstr ""
+msgstr "Нити идут снизу вверх, а тензорное произведение — слева направо. Крышка есть оценка $\\mathrm{ev}\\colon V\\otimes V^{*}\\to \\mathbf 1$, а чашка — кооценка $\\mathrm{coev}\\colon \\mathbf 1\\to V^{*}\\otimes V$."
 
 #: folio/quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant-proof.md:5
 msgid "Substituting the unit coaction gives $(\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}) \\circ \\lambda_{\\mathbf{1}}^{-1} \\circ f$. Naturality of the left unitor turns $\\lambda_{\\mathbf{1}}^{-1} \\circ f$ into $(\\mathrm{id}_{\\mathbf{1}} \\otimes f) \\circ \\lambda_X^{-1}$, and the interchange law combines $\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}$ with $\\mathrm{id}_{\\mathbf{1}} \\otimes f$ into $\\eta_A \\otimes f$. Nothing about the Hopf structure of $A$, its Haar integral or a ground ring is used; only the two hypotheses and monoidal coherence enter. The argument rewrites only with the naturality square, the hypothesis on $\\delta_{\\mathbf{1}}$ and the naturality of the inverse left unitor, so it holds in any monoidal category. $\\blacksquare$"
-msgstr ""
+msgstr "Подстановка единичного кодействия даёт $(\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}) \\circ \\lambda_{\\mathbf{1}}^{-1} \\circ f$. Естественность левого унитора превращает $\\lambda_{\\mathbf{1}}^{-1} \\circ f$ в $(\\mathrm{id}_{\\mathbf{1}} \\otimes f) \\circ \\lambda_X^{-1}$, а закон перестановки объединяет $\\eta_A \\otimes \\mathrm{id}_{\\mathbf{1}}$ с $\\mathrm{id}_{\\mathbf{1}} \\otimes f$ в $\\eta_A \\otimes f$. Ничего о структуре Хопфа на $A$, её интеграле Хаара или основном кольце не используется; участвуют лишь две гипотезы и моноидальная когерентность. Рассуждение переписывает только с помощью квадрата естественности, гипотезы о $\\delta_{\\mathbf{1}}$ и естественности обратного левого унитора, поэтому оно выполняется в любой моноидальной категории. $\\blacksquare$"
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:25
 msgid "Sufficiency, by induction on the number $p$ of pieces. Assume $F(1)$ is a point and binary gluing holds. The claim is that for every $p$, every trace $w$ and every compatible family on $u_1, \\dots, u_p$ with $\\bigvee u_i = w$ there is exactly one amalgamation in $F(w)$."
-msgstr ""
+msgstr "Достаточность, индукцией по числу $p$ кусков. Предположим, что $F(1)$ — точка и выполняется бинарная склейка. Утверждается, что для каждого $p$, каждого следа $w$ и каждого совместимого семейства на $u_1, \\dots, u_p$ с $\\bigvee u_i = w$ существует ровно одна амальгама в $F(w)$."
 
 #: folio/quantum-observable-universe/quantum-universes/vacuum-ring.md:1
 msgid "Suppose that the <a0>monoidal category</a0> $\\mathbf{C}$ is preadditive and that $\\otimes$ is additive in each variable. Then the :refterm[vacuum ring]{#vacuum-ring} $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ is a commutative ring, and the action $s \\cdot f$ of the <a1>vacuum monoid</a1> is additive in $s$ and in $f$. Together with the <a2>vacuum monoid</a2> statements, every hom-group $\\mathrm{Hom}_{\\mathbf{C}}(X, Y)$ is a module over $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ and composition is bilinear over it."
@@ -1321,7 +1321,7 @@ msgstr "Симметричность обеих форм даёт для все�
 
 #: folio/quantum-observable-universe/quantum-universes/tannaka-krein-overview.md:4
 msgid "Tannakian end and coend comparison. The derived convolution action $\\mathrm{act}_X \\colon A \\otimes X \\to X$ maps $\\tau(A)$ $R$-linearly into the algebra $\\mathrm{End}(\\tau)$ of natural endomorphisms of $\\tau$, while contracting the frame coaction $\\tau(\\delta_X) \\colon \\tau(X) \\to \\tau(A) \\otimes_R \\tau(X)$ against linear functionals in $\\tau(X)^{\\vee}$ descends across the Tannakian coend $\\int^{X} \\tau(X)^{\\vee} \\otimes_R \\tau(X) \\to \\tau(A)$ (\\cite{ulbrich1990}; <a0>transcription naturality</a0>). At the classical symmetric point over a field, $\\tau$ induces a monoidal equivalence with $\\mathrm{Rep}(G)$."
-msgstr ""
+msgstr "Сравнение таннакиевых конца и коконца. Производное действие свёрткой $\\mathrm{act}_X \\colon A \\otimes X \\to X$ $R$-линейно отображает $\\tau(A)$ в алгебру $\\mathrm{End}(\\tau)$ естественных эндоморфизмов $\\tau$, тогда как свёртка кодействия системы отсчёта $\\tau(\\delta_X) \\colon \\tau(X) \\to \\tau(A) \\otimes_R \\tau(X)$ с линейными функционалами из $\\tau(X)^{\\vee}$ спускается через таннакиев коконец $\\int^{X} \\tau(X)^{\\vee} \\otimes_R \\tau(X) \\to \\tau(A)$ (\\cite{ulbrich1990}; <a0>естественность транскрипции</a0>). В классической симметричной точке над полем $\\tau$ индуцирует моноидальную эквивалентность с $\\mathrm{Rep}(G)$."
 
 #: folio/quantum-observable-universe/quantum-universes/tau-notation.md:3
 msgid "Tannakian reconstruction. The letter $\\tau$ recalls the Tannaka--Krein theorem reconstructing the gauge group $G = \\mathrm{Aut}^{\\otimes}(\\tau)$."
@@ -1369,7 +1369,7 @@ msgstr ":refterm[Спаривание Фробениуса]{#frobenius-pairing} 
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-intro.md:5
 msgid "The :refterm[fundamental object]{#fundamental-object} and higher-form complex follow. On $\\mathcal{O}(\\mathrm{SU}(2))$, the left-invariant calculus is $\\Omega^1(A) = \\mathrm{span}\\{\\omega_1, \\omega_2, \\omega_3\\}$. The de Rham complex $\\Omega^k(A) = \\bigwedge_A^k \\Omega^1(A)$ follows, with $d^2 = 0$. The rank-$2$ generator $V$ plays a central role under the fibre functor and :refterm[Tannaka--Krein reconstruction]{#tannaka-dual}, which recovers the symmetry group from the fibre functor. The simplicity of the unit object $\\mathbf{1}$ forces the uniqueness of the volume form."
-msgstr ""
+msgstr "Далее следуют :refterm[фундаментальный объект]{#fundamental-object} и комплекс высших форм. На $\\mathcal{O}(\\mathrm{SU}(2))$ левоинвариантное исчисление есть $\\Omega^1(A) = \\mathrm{span}\\{\\omega_1, \\omega_2, \\omega_3\\}$. Отсюда получается комплекс де Рама $\\Omega^k(A) = \\bigwedge_A^k \\Omega^1(A)$ с $d^2 = 0$. Образующая ранга $2$ $V$ играет центральную роль при слоевом функторе и :refterm[реконструкции Таннаки--Крейна]{#tannaka-dual}, которая восстанавливает группу симметрий по слоевому функтору. Простота единичного объекта $\\mathbf{1}$ вынуждает единственность формы объёма."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection-su2.md:1
 msgid "The <a0>categorical connection</a0> is instantiated here on <a1>SU(2)</a1>."
@@ -1401,7 +1401,7 @@ msgstr "<a0>Внутренний пуассонов объект</a0> делае
 
 #: folio/quantum-observable-universe/quantum-universes/vacuum-monoid-proof.md:5
 msgid "The action. Placing $s$ beside the source strand of $f$ and then applying $f$ defines $s \\cdot f$. Placing nothing ($s = \\mathrm{id}_{\\mathbf{1}}$) changes nothing, and placing $t$ and then $s$ beside the same strand is placing their composite, because tensoring with $\\mathrm{id}_X$ is functorial: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$."
-msgstr ""
+msgstr "Действие. Помещение $s$ рядом с исходной нитью $f$ с последующим применением $f$ определяет $s \\cdot f$. Если ничего не помещать ($s = \\mathrm{id}_{\\mathbf{1}}$), ничего не меняется, а помещение $t$ и затем $s$ рядом с одной и той же нитью есть помещение их композиции, поскольку тензорное умножение на $\\mathrm{id}_X$ функториально: $(s \\circ t) \\otimes \\mathrm{id}_X = (s \\otimes \\mathrm{id}_X) \\circ (t \\otimes \\mathrm{id}_X)$."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md:6
 msgid "The antipode $S \\colon A \\to A$ is an anti-automorphism of the whole structure:"
@@ -1409,11 +1409,11 @@ msgstr "Антипод $S \\colon A \\to A$ является антиавтом�
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md:20
 msgid "The antipode is not required to be an involution. The classical antipode of a group algebra $k[G]$, $g \\mapsto g^{-1}$, squares to the identity, as does the antipode of every commutative or cocommutative Hopf algebra; the antipode of the Taft algebra $H_4$ does not."
-msgstr ""
+msgstr "От антипода не требуется быть инволюцией. Классический антипод групповой алгебры $k[G]$, $g \\mapsto g^{-1}$, в квадрате даёт тождественное отображение, как и антипод любой коммутативной или кокоммутативной алгебры Хопфа; антипод алгебры Тафта $H_4$ этим свойством не обладает."
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:68
 msgid "The antipode. The antipode $S$ of the Hopf structure satisfies $m\\circ(S\\otimes 1)\\circ\\Delta=\\eta\\circ\\varepsilon$."
-msgstr ""
+msgstr "Антипод. Антипод $S$ хопфовой структуры удовлетворяет $m\\circ(S\\otimes 1)\\circ\\Delta=\\eta\\circ\\varepsilon$."
 
 #: folio/quantum-observable-universe/quantum-universes/full-twist-twists-proof.md:1
 msgid "The argument has a braid part and a twist part."
@@ -1485,7 +1485,7 @@ msgstr "Дифференциал де Рама строится так, чтоб
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-unique-proof.md:1
 msgid "The defining identity $\\alpha \\wedge \\star \\beta = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol}$ must hold for every $\\alpha \\in \\Omega^k(A)$, so it fixes how $\\star\\beta$ pairs with all $k$-forms, and non-degeneracy says that this pairing determines an $(n-k)$-form. Concretely, let $\\star_1$ and $\\star_2$ both satisfy the identity and fix $\\beta$. For every $\\alpha$, linearity of the wedge pairing in its second argument gives $\\alpha \\wedge (\\star_1 \\beta - \\star_2 \\beta) = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol} - \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol} = 0$. By the non-degeneracy hypothesis, $\\star_1 \\beta - \\star_2 \\beta = 0$. As $\\beta$ was arbitrary, $\\star_1 = \\star_2$. $\\square$"
-msgstr ""
+msgstr "Определяющее тождество $\\alpha \\wedge \\star \\beta = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol}$ должно выполняться для каждого $\\alpha \\in \\Omega^k(A)$, поэтому оно фиксирует, как $\\star\\beta$ спаривается со всеми $k$-формами, а невырожденность означает, что это спаривание определяет $(n-k)$-форму. Конкретно, пусть $\\star_1$ и $\\star_2$ оба удовлетворяют тождеству, и зафиксируем $\\beta$. Для каждого $\\alpha$ линейность внешнего спаривания по второму аргументу даёт $\\alpha \\wedge (\\star_1 \\beta - \\star_2 \\beta) = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol} - \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol} = 0$. По гипотезе невырожденности $\\star_1 \\beta - \\star_2 \\beta = 0$. Поскольку $\\beta$ было произвольным, $\\star_1 = \\star_2$. $\\square$"
 
 #: folio/quantum-observable-universe/quantum-universes/universal-temperley-lieb-vacuum-ring.md:11
 msgid "The diagonal entries close two separate loops; each off-diagonal entry contracts a zigzag, which contributes $\\nu$, and closes one loop. The determinant does not depend on $\\nu$. When $d(d^2 - 1)$ is a unit the determinant is a unit, so the two states are linearly independent: a combination $x u_s + y u_t$ that pairs to zero with both costates has $x = y = 0$. For general $n$ the Gram matrix of the planar $2n$-strand states is the meander matrix, whose determinant is a product of Chebyshev values of $d$ \\cite{difrancesco-golinelli-guitter1997}."
@@ -1513,7 +1513,7 @@ msgstr "Множитель $\\tfrac{1}{2}$ подтверждает нормир
 
 #: folio/quantum-observable-universe/quantum-universes/chern-character.md:11
 msgid "The factorisation of the categorical dimension. Whenever $\\mathbf{C}$ is a <a0>rigid monoidal category</a0> with $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$, the categorical trace $\\mathrm{tr} \\colon \\mathrm{End}_{\\mathbf{C}}(X) \\to \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$ is cyclic, $\\mathrm{tr}(fg) = \\mathrm{tr}(gf)$, on all composable morphisms $f \\colon X \\to Y$ and $g \\colon Y \\to X$. Cyclicity annihilates all categorical commutators, so $\\mathrm{tr}$ descends to an $R$-linear evaluation functional"
-msgstr ""
+msgstr "Факторизация категорной размерности. Всякий раз, когда $\\mathbf{C}$ — <a0>жёсткая моноидальная категория</a0> с $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$, категорный след $\\mathrm{tr} \\colon \\mathrm{End}_{\\mathbf{C}}(X) \\to \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$ цикличен, $\\mathrm{tr}(fg) = \\mathrm{tr}(gf)$, на всех компонуемых морфизмах $f \\colon X \\to Y$ и $g \\colon Y \\to X$. Цикличность аннулирует все категорные коммутаторы, поэтому $\\mathrm{tr}$ спускается до $R$-линейного функционала вычисления"
 
 #: folio/quantum-observable-universe/quantum-universes/simple-objects-V.md:3
 msgid "The faithful, exact functor $\\tau$ reflects simplicity: $X$ is simple if and only if $\\tau(X)$ is a simple module. The :refterm[fundamental object]{#fundamental-object} $V$ is distinguished by two properties:"
@@ -1521,7 +1521,7 @@ msgstr "Точный строгий функтор $\\tau$ отражает пр
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:57
 msgid "The fibre functor. $\\tau$ is strong monoidal, so the square below commutes for the structure maps $\\mu$, but $\\tau$ is not braided: $\\tau(c)$ and the swap of $\\tau X\\otimes\\tau Y$ need not agree."
-msgstr ""
+msgstr "Слоевой функтор. $\\tau$ сильно моноидален, поэтому квадрат ниже коммутирует для структурных отображений $\\mu$, но $\\tau$ не является сплетённым: $\\tau(c)$ и перестановка множителей $\\tau X\\otimes\\tau Y$ не обязаны совпадать."
 
 #: folio/quantum-observable-universe/quantum-universes/tau-notation.md:1
 msgid "The forgetful functor is denoted $\\tau$ to avoid conflict with differential-form notation ($\\omega_i$, $\\omega_V$). The choice of $\\tau$ carries physical and mathematical resonances:"
@@ -1533,7 +1533,7 @@ msgstr "кодействие репера $\\delta \\colon \\mathrm{Id}_{\\mathb
 
 #: folio/quantum-observable-universe/quantum-universes/frame-vs-framing.md:3
 msgid "The frame is the coaction $\\delta_X \\colon X \\to A \\otimes X$ that a quantum universe carries: one fixed object $A$ coacting on every object $X$, naturally in $X$. Here $A$ is the aether object, modelled on the coend $\\int^{Y} Y^{*} \\otimes Y$. The frame records how a system is seen from the aether, and <a0>closed diagrams are coinvariant under it</a0>."
-msgstr ""
+msgstr "Репер — это кодействие $\\delta_X \\colon X \\to A \\otimes X$, которое несёт квантовая вселенная: один фиксированный объект $A$, кодействующий на каждый объект $X$ естественно по $X$. Здесь $A$ — объект эфира, моделируемый на коконце $\\int^{Y} Y^{*} \\otimes Y$. Репер фиксирует, как система видна из эфира, и <a0>замкнутые диаграммы коинвариантны относительно него</a0>."
 
 #: folio/quantum-observable-universe/quantum-universes/frame-vs-framing.md:4
 msgid "The framing is the ribbon twist $\\theta$, a natural automorphism of the identity functor. On a simple strand it is a scalar in the vacuum ring. On the channels $j$ of $V^{\\otimes n}$ it is Casimir-valued, as the <a0>full twist</a0> shows."
@@ -1549,15 +1549,15 @@ msgstr "Форма Фробениуса $\\int_A$ и умножение $\\mu$ �
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.md:1
 msgid "The Frobenius form makes the multiplication a non-degenerate pairing, which exhibits $A$ as its own dual. It sends a pair $(a, b)$ to the scalar $\\int_A(\\mu(a, b))$."
-msgstr ""
+msgstr "Форма Фробениуса превращает умножение в невырожденное спаривание, которое представляет $A$ как собственный двойственный объект. Она переводит пару $(a, b)$ в скаляр $\\int_A(\\mu(a, b))$."
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:48
 msgid "The Frobenius law for the Frobenius--Hopf object $A$: $\\Delta\\circ m=(m\\otimes 1)\\circ(1\\otimes\\Delta)$."
-msgstr ""
+msgstr "Закон Фробениуса для объекта Фробениуса--Хопфа $A$: $\\Delta\\circ m=(m\\otimes 1)\\circ(1\\otimes\\Delta)$."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique.md:1
 msgid "The Frobenius pairing is canonical up to overall scale. Let $(\\mathbf{C}, A, \\tau)$ be a <a0>model of a quantum universe</a0> such that the $R$-algebra $B := \\tau(A)$ is finitely generated projective as an $R$-module and central: the structure map $R \\to Z(B)$, $r \\mapsto r \\cdot 1_B$, is an isomorphism, so $Z(B) = R \\cdot 1_B$. Call a Frobenius form $\\int_A \\colon A \\to \\mathbf{1}$ non-degenerate when, for $\\lambda := \\tau(\\int_A) \\colon B \\to R$, the map $B \\to B^{*}$, $a \\mapsto \\lambda(a\\,\\cdot\\,)$, is an isomorphism, and symmetric when $\\lambda(xy) = \\lambda(yx)$. Any two non-degenerate symmetric Frobenius forms $\\int_A^{(1)}, \\int_A^{(2)}$ differ, after $\\tau$, by an invertible scalar:"
-msgstr ""
+msgstr "Спаривание Фробениуса канонично с точностью до общего масштаба. Пусть $(\\mathbf{C}, A, \\tau)$ — <a0>модель квантовой вселенной</a0>, такая что $R$-алгебра $B := \\tau(A)$ конечно порождена и проективна как $R$-модуль и центральна: структурное отображение $R \\to Z(B)$, $r \\mapsto r \\cdot 1_B$, является изоморфизмом, так что $Z(B) = R \\cdot 1_B$. Назовём форму Фробениуса $\\int_A \\colon A \\to \\mathbf{1}$ невырожденной, если для $\\lambda := \\tau(\\int_A) \\colon B \\to R$ отображение $B \\to B^{*}$, $a \\mapsto \\lambda(a\\,\\cdot\\,)$, является изоморфизмом, и симметричной, если $\\lambda(xy) = \\lambda(yx)$. Любые две невырожденные симметричные формы Фробениуса $\\int_A^{(1)}, \\int_A^{(2)}$ после применения $\\tau$ отличаются на обратимый скаляр:"
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing.md:15
 msgid "The Frobenius pairing is non-degenerate when it induces an isomorphism $A \\xrightarrow{ \\sim } A^{\\vee}$. Equivalently, the snake identities hold: there exists a coevaluation $\\tilde{\\eta} \\colon \\mathbf{1} \\to A \\otimes A$ such that the composites"
@@ -1593,11 +1593,11 @@ msgstr "Отождествление высших форм."
 
 #: folio/quantum-observable-universe/quantum-universes/qu-structures-intro.md:5
 msgid "The Hodge half runs in parallel. The :refterm[categorical Hodge star]{#categorical-hodge-star} $\\star \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$ is defined by $\\alpha \\wedge \\star \\beta = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol}$. It uses the Frobenius form (the functional behind the :refterm[Frobenius pairing]{#frobenius-pairing}), the antipode-conjugate, and a normalised volume form. The operator is well-defined and satisfies $\\star^2 = \\mathrm{id}$. On the three-dimensional left-invariant calculus of $\\mathrm{SU}(2)$, it sends a $1$-form to a $2$-form by $\\star\\omega_i = \\tfrac12 \\epsilon_{ijk} \\omega_j \\wedge \\omega_k$, recovering the classical correspondence."
-msgstr ""
+msgstr "Ходжева половина развивается параллельно. :refterm[Категорная звезда Ходжа]{#categorical-hodge-star} $\\star \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$ определяется соотношением $\\alpha \\wedge \\star \\beta = \\int_A(\\alpha^* \\cdot \\beta) \\mathrm{vol}$. Она использует форму Фробениуса (функционал, лежащий в основе :refterm[спаривания Фробениуса]{#frobenius-pairing}), антиподно-сопряжённое и нормированную форму объёма. Оператор корректно определён и удовлетворяет $\\star^2 = \\mathrm{id}$. На трёхмерном левоинвариантном исчислении $\\mathrm{SU}(2)$ он переводит $1$-форму в $2$-форму по правилу $\\star\\omega_i = \\tfrac12 \\epsilon_{ijk} \\omega_j \\wedge \\omega_k$, воспроизводя классическое соответствие."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists-proof.md:1
 msgid "The Hodge star is obtained by turning a pairing of $k$-forms with $k$-forms into a map from $k$-forms to $(n-k)$-forms. That conversion is possible exactly when $(n-k)$-forms are dual to $k$-forms through the wedge product, which is hypothesis 2, with top forms identified with the unit through $\\mathrm{vol}$ by hypothesis 1. Neither hypothesis follows from the axioms of a <a0>quantum universe</a0> or from the non-degeneracy of the <a1>Frobenius pairing</a1>, which concerns $A$ rather than $\\Omega^\\bullet(A)$; this is why the statement assumes them."
-msgstr ""
+msgstr "Звезда Ходжа получается превращением спаривания $k$-форм с $k$-формами в отображение из $k$-форм в $(n-k)$-формы. Такое превращение возможно в точности тогда, когда $(n-k)$-формы двойственны $k$-формам относительно внешнего произведения, что составляет гипотезу 2, причём старшие формы отождествляются с единицей через $\\mathrm{vol}$ по гипотезе 1. Ни одна из гипотез не следует из аксиом <a0>квантовой вселенной</a0> или из невырожденности <a1>спаривания Фробениуса</a1>, которая касается $A$, а не $\\Omega^\\bullet(A)$; именно поэтому утверждение их предполагает."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.md:1
 msgid "The idea is that a non-degenerate form identifies the algebra with its dual, so any second form is the first one twisted by a unique element $a$ of the algebra. Symmetry of both forms forces $a$ to commute with everything, and centrality of the algebra then makes $a$ a scalar."
@@ -1613,7 +1613,7 @@ msgstr "Образ $\\pi := \\mathrm{HKR}(\\phi_1)$ является глоба�
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:32
 msgid "The induction uses the hypothesis twice: at the join $a$ of the old pieces, and at their overlap $a \\wedge u_p$ with the new one. This is why binary gluing is needed for all pairs of prefixes, not only for single letters. The overlap $a \\wedge u_p$ is in general not a letter. The equivalence holds for presheaves of types on any distributive lattice with a least element: the induction runs over finite index sets and adds one piece at a time, using the same distributive identity $a \\wedge \\bigvee_i u_i = \\bigvee_i (a \\wedge u_i)$. Applied to $\\downarrow w$, with Part 2 supplying the lattice, it gives Part 4. The unique initial state is the case $p = 0$. $\\blacksquare$"
-msgstr ""
+msgstr "Индукция использует гипотезу дважды: в объединении $a$ старых кусков и в их пересечении $a \\wedge u_p$ с новым. Именно поэтому бинарная склейка нужна для всех пар префиксов, а не только для отдельных букв. Пересечение $a \\wedge u_p$ в общем случае не является буквой. Эквивалентность выполняется для предпучков типов на любой дистрибутивной решётке с наименьшим элементом: индукция идёт по конечным множествам индексов и добавляет по одному куску за раз, используя то же дистрибутивное тождество $a \\wedge \\bigvee_i u_i = \\bigvee_i (a \\wedge u_i)$. Применённая к $\\downarrow w$, при том что решётку доставляет Часть 2, она даёт Часть 4. Единственное начальное состояние — это случай $p = 0$. $\\blacksquare$"
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection-su2.md:11
 msgid "the inverse is $g^{-1} = g^\\dagger = \\bigl(\\begin{smallmatrix} \\bar{\\alpha} & \\bar{\\beta} \\\\ -\\beta & \\alpha \\end{smallmatrix}\\bigr)$. The Maurer--Cartan form evaluates to:"
@@ -1625,15 +1625,15 @@ msgstr "Инволютивность, изображённая в определ
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.md:11
 msgid "the last step by symmetry of $\\lambda_1$. Thus $\\lambda_1\\bigl((a x - x a) y\\bigr) = 0$ for every $y$, and non-degeneracy gives $a x = x a$. So $a \\in Z(B) = R \\cdot 1_B$, say $a = c \\cdot 1_B$. The same argument with the two forms exchanged shows that $a'$ is central, $a' = d \\cdot 1_B$. Then $(cd - 1)\\cdot 1_B = a a' - 1 = 0$; the structure map $R \\to Z(B)$ is an isomorphism by hypothesis, in particular injective, so $cd = 1$ and $c \\in R^{\\times}$."
-msgstr ""
+msgstr "последний шаг — в силу симметричности $\\lambda_1$. Таким образом, $\\lambda_1\\bigl((a x - x a) y\\bigr) = 0$ для каждого $y$, и невырожденность даёт $a x = x a$. Значит, $a \\in Z(B) = R \\cdot 1_B$, скажем $a = c \\cdot 1_B$. То же рассуждение с переставленными формами показывает, что $a'$ централен, $a' = d \\cdot 1_B$. Тогда $(cd - 1)\\cdot 1_B = a a' - 1 = 0$; структурное отображение $R \\to Z(B)$ по гипотезе является изоморфизмом, в частности инъективно, поэтому $cd = 1$ и $c \\in R^{\\times}$."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection-unique-proof.md:1
 msgid "The Leibniz rule is additive in $\\nabla$, so the difference of two connections is again a derivation, and adding a derivation to a connection gives a connection. This is all the affine structure needs."
-msgstr ""
+msgstr "Правило Лейбница аддитивно по $\\nabla$, поэтому разность двух связностей снова является дифференцированием, а прибавление дифференцирования к связности даёт связность. Это всё, что нужно для аффинной структуры."
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:35
 msgid "The loop value. With $e=\\text{cup}\\circ\\text{cap}$ and $\\sigma=\\lambda\\cdot\\mathrm{id}-e$, the quadratic skein relation is equivalent to the loop relation $e^{2}=\\delta\\,e$, where $\\delta=\\lambda+\\lambda^{-1}$ is the value of a closed loop, the categorical dimension of $V$."
-msgstr ""
+msgstr "Значение петли. При $e=\\text{cup}\\circ\\text{cap}$ и $\\sigma=\\lambda\\cdot\\mathrm{id}-e$ квадратичное скейн-соотношение эквивалентно соотношению петли $e^{2}=\\delta\\,e$, где $\\delta=\\lambda+\\lambda^{-1}$ — значение замкнутой петли, категорная размерность $V$."
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-exists-proof.md:11
 msgid "The model. Take $\\tau$ to be the identity, factoring through $\\mathcal{D}_R = R\\text{-}\\mathbf{Mod}$ with $F$ the identity, which is faithful, $R$-linear and strong monoidal. Unit simplicity holds because $\\mathrm{End}_R(R) = R$. The transcribed multiplication $R \\otimes_R R \\to R$ is an isomorphism, so its kernel exists and is $0$; the universal first-order calculus is $\\Omega^1 = 0$."
@@ -1641,7 +1641,7 @@ msgstr "Модель. Возьмём в качестве $\\tau$ тождест�
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists-proof.md:7
 msgid "The module reading. Let $A$ be an $R$-algebra with Frobenius form $\\varepsilon$ and copairing $\\gamma = \\sum_i \\gamma'_i \\otimes \\gamma''_i$ satisfying the snake identities $\\sum_i \\varepsilon(a \\gamma'_i)\\, \\gamma''_i = a$ and $\\sum_i \\varepsilon(\\gamma'_i b)\\, \\gamma''_i = b$. The first identity says that $a$ can be read back from the functional $\\varepsilon(a \\, \\cdot)$, so $a \\mapsto \\varepsilon(a \\, \\cdot)$ is injective. For surjectivity, a functional $\\varphi$ is hit by $a = \\sum_i \\varphi(\\gamma''_i)\\, \\gamma'_i$: then $\\varepsilon(a b) = \\sum_i \\varphi(\\gamma''_i)\\, \\varepsilon(\\gamma'_i b) = \\varphi\\bigl(\\sum_i \\varepsilon(\\gamma'_i b)\\, \\gamma''_i\\bigr)$ by linearity of $\\varphi$, and the second identity says the argument is $b$. So the adjoint is bijective."
-msgstr ""
+msgstr "Модульное прочтение. Пусть $A$ — $R$-алгебра с формой Фробениуса $\\varepsilon$ и коспариванием $\\gamma = \\sum_i \\gamma'_i \\otimes \\gamma''_i$, удовлетворяющим тождествам змейки $\\sum_i \\varepsilon(a \\gamma'_i)\\, \\gamma''_i = a$ и $\\sum_i \\varepsilon(\\gamma'_i b)\\, \\gamma''_i = b$. Первое тождество говорит, что $a$ можно восстановить по функционалу $\\varepsilon(a \\, \\cdot)$, поэтому $a \\mapsto \\varepsilon(a \\, \\cdot)$ инъективно. Для сюръективности: функционал $\\varphi$ является образом элемента $a = \\sum_i \\varphi(\\gamma''_i)\\, \\gamma'_i$: тогда $\\varepsilon(a b) = \\sum_i \\varphi(\\gamma''_i)\\, \\varepsilon(\\gamma'_i b) = \\varphi\\bigl(\\sum_i \\varepsilon(\\gamma'_i b)\\, \\gamma''_i\\bigr)$ по линейности $\\varphi$, а второе тождество говорит, что аргумент равен $b$. Итак, сопряжённое отображение биективно."
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-intro.md:1
 msgid "The monoidal scaffold acquires its universe structure through the compact group $\\mathrm{SU}(2)$, whose coordinate Hopf algebra $\\mathcal{O}(\\mathrm{SU}(2))$ coacts on every representation via polynomial matrix coefficients and carries a Frobenius integral alongside a left-invariant differential calculus. Separating the coordinate-free aether from its scalar readout, a :refterm[quantum universe]{#quantum-universe} is a ring-free pair $(\\mathbf{C}, A)$ comprising a balanced :refterm[braided monoidal category]{#braided-monoidal-category} $\\mathbf{C}$ and a Hopf--Haar aether object $A$ coacting naturally on every object via $\\delta_X \\colon X \\to A \\otimes X$. Equipping $(\\mathbf{C}, A)$ over a commutative counting ring $R$ with a faithful strong monoidal transcription functor $\\tau \\colon \\mathbf{C} \\to \\mathcal{D}_R \\to R\\text{-}\\mathrm{Mod}$ yields a model $(\\mathbf{C}, A, \\tau)$ of the quantum universe, writing the :refterm[aether]{#aether} down as $R$-modules and $R$-linear maps. The definition is non-empty, as $\\mathcal{O}(\\mathrm{SU}(2))$ provides a canonical instance. Duals for arbitrary objects are not required at this level; they arrive with the observable models of <a0>Quantum Observable Universes</a0>."
@@ -1649,11 +1649,11 @@ msgstr "Моноидальный каркас приобретает струк�
 
 #: folio/quantum-observable-universe/quantum-universes/outro-quantum-universes.md:3
 msgid "The next chapter imposes rigidity, non-degenerate Haar integration, observability, measurability, and the two-strand volume constraint to define a :refterm[Quantum Observable Universe]{#quantum-observable-universe}, derives categorical $\\mathrm{SU}(2)$ emergence and the quadratic extension of the vacuum ring carrying the chiral braiding parameter, and constructs the Reeb derivation controlling one-parameter flow. The following chapters trace the algebraic and geometric consequences of that structure."
-msgstr ""
+msgstr "Следующая глава налагает жёсткость, невырожденное интегрирование по Хаару, наблюдаемость, измеримость и двухнитевое ограничение объёма, чтобы определить :refterm[квантовую наблюдаемую вселенную]{#quantum-observable-universe}, выводит категорное возникновение $\\mathrm{SU}(2)$ и квадратичное расширение вакуумного кольца, несущее киральный параметр сплетения, и строит дифференцирование Риба, управляющее однопараметрическим потоком. Последующие главы прослеживают алгебраические и геометрические следствия этой структуры."
 
 #: folio/quantum-observable-universe/quantum-universes/rigid-monoidal-intro.md:7
 msgid "The next section mounts the :refterm[Frobenius--Hopf]{#frobenius-hopf-aether} object, the fibre functor, and the differential calculus on this scaffold."
-msgstr ""
+msgstr "Следующий раздел устанавливает на этом каркасе объект :refterm[Фробениуса--Хопфа]{#frobenius-hopf-aether}, слоевой функтор и дифференциальное исчисление."
 
 #: folio/quantum-observable-universe/quantum-universes/closed-diagram-observer-independence-proof.md:1
 msgid "The only part of a monoidal natural transformation that sees the unit object is its unit axiom, $\\eta_{\\mathbf{1}} \\circ \\varepsilon_F = \\varepsilon_G$: the transformation must carry $F$'s identification of the unit to $G$'s. Everything follows from this together with naturality."
@@ -1665,11 +1665,11 @@ msgstr "Пара образует :defterm[точное спаривание]{#e
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists-proof.md:1
 msgid "The pairing is the composite $\\int_A \\circ \\mu \\colon A \\otimes A \\to \\mathbf{1}$, and its non-degeneracy means that it is the evaluation of a self-duality of $A$: a coevaluation satisfies the snake identities with it. Existence and non-degeneracy have different sources: the first is composition of morphisms, the second is an axiom on $A$."
-msgstr ""
+msgstr "Спаривание есть композиция $\\int_A \\circ \\mu \\colon A \\otimes A \\to \\mathbf{1}$, и его невырожденность означает, что оно является оценкой некоторой самодвойственности $A$: некоторая кооценка удовлетворяет вместе с ним тождествам змейки. Существование и невырожденность имеют разные источники: первое — композиция морфизмов, второе — аксиома на $A$."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists-proof.md:9
 msgid "The pairing is therefore non-degenerate because the Frobenius–Hopf data includes the snake identities, and the self-duality of $A$ is a statement about $A$, not an instance of a duality that every object has. Rigidity of all objects is imposed one level up, on a :refterm[quantum observable universe]{#quantum-observable-universe} (<a0>Quantum Observable Universes</a0>). $\\square$"
-msgstr ""
+msgstr "Следовательно, спаривание невырождено, поскольку данные Фробениуса–Хопфа включают тождества змейки, а самодвойственность $A$ — это утверждение об $A$, а не частный случай двойственности, которой обладает каждый объект. Жёсткость всех объектов налагается уровнем выше, на :refterm[квантовую наблюдаемую вселенную]{#quantum-observable-universe} (<a0>Квантовые наблюдаемые вселенные</a0>). $\\square$"
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-exists-proof.md:3
 msgid "The pairing to be represented. The right-hand side of the <a0>defining identity</a0> is the morphism $g \\colon \\Omega^k(A) \\otimes \\Omega^k(A) \\to \\mathbf{1}$, $\\alpha \\otimes \\beta \\mapsto \\int_A(\\alpha^* \\cdot \\beta)$, built from the antipode, the product and the Frobenius form, all of which are morphisms of $\\mathbf{C}$; the identity asks for $\\star$ with $\\varepsilon \\circ (\\mathrm{id} \\otimes \\star) = g$."
@@ -1677,7 +1677,7 @@ msgstr "Представляемое спаривание. Правая част
 
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.md:112
 msgid "The Pieri step is conditional, as stated above; the rank recurrence holds for every rank."
-msgstr ""
+msgstr "Шаг Пиери условен, как сказано выше; рекуррентность рангов выполняется для каждого ранга."
 
 #: folio/quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant-proof.md:1
 msgid "The point is that a closure is itself a morphism of $\\mathbf{C}$. The frame coaction must commute with it, which moves the coaction from $X$ onto the unit object, where the second hypothesis fixes it."
@@ -1697,7 +1697,7 @@ msgstr "считывание $\\hat F \\colon \\mathrm{End}_{\\mathbf{C}}(\\math
 
 #: folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou-remark.md:19
 msgid "The ring structure. Because $\\otimes$ distributes over $\\oplus$ in an $R$-linear :refterm[monoidal category]{#monoidal-category}, the tensor product descends to $K_0(\\mathbf{C})$ via $[X]\\cdot[Y] = [X \\otimes Y]$; when $\\mathbf{C}$ is braided this multiplication is commutative with unit $[\\mathbf{1}]$, forming the fusion ring of $\\mathbf{C}$. In a rigid braided category, $\\operatorname{dim}_{\\mathbf{C}}(X \\otimes Y) = \\operatorname{dim}_{\\mathbf{C}}(X)\\operatorname{dim}_{\\mathbf{C}}(Y)$ \\cite{kassel1995}, so $\\operatorname{dim}_{\\mathbf{C}} \\colon K_0(\\mathbf{C}) \\to R$ is a ring homomorphism."
-msgstr ""
+msgstr "Кольцевая структура. Поскольку $\\otimes$ дистрибутивно относительно $\\oplus$ в $R$-линейной :refterm[моноидальной категории]{#monoidal-category}, тензорное произведение спускается на $K_0(\\mathbf{C})$ посредством $[X]\\cdot[Y] = [X \\otimes Y]$; когда $\\mathbf{C}$ сплетена, это умножение коммутативно с единицей $[\\mathbf{1}]$, образуя кольцо слияния $\\mathbf{C}$. В жёсткой сплетённой категории $\\operatorname{dim}_{\\mathbf{C}}(X \\otimes Y) = \\operatorname{dim}_{\\mathbf{C}}(X)\\operatorname{dim}_{\\mathbf{C}}(Y)$ \\cite{kassel1995}, так что $\\operatorname{dim}_{\\mathbf{C}} \\colon K_0(\\mathbf{C}) \\to R$ является гомоморфизмом колец."
 
 #: folio/quantum-observable-universe/quantum-universes/vacuum-monoid.md:10
 msgid "The rule $(s, f) \\mapsto s \\cdot f$ is an action of $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$ on every hom-set: $\\mathrm{id}_{\\mathbf{1}} \\cdot f = f$ and $s \\cdot (t \\cdot f) = (s \\circ t) \\cdot f$."
@@ -1757,11 +1757,11 @@ msgstr "Три аксиомы <a0>квантовой вселенной</a0> с�
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection-exists-proof.md:12
 msgid "The three items are the standard universal property of Kähler differentials."
-msgstr ""
+msgstr "Эти три пункта составляют стандартное универсальное свойство дифференциалов Кэлера."
 
 #: folio/quantum-observable-universe/quantum-universes/frame-vs-framing.md:6
 msgid "The two meet in exactly one way. By the <a0>ribbon-functional proposition</a0>, the framing is the frame read against one functional, $\\theta_X = (\\mathrm{id}_X \\otimes \\tau_\\theta) \\circ \\delta_X$, where $\\tau_\\theta$ is a central (cocentral) functional, the ribbon element. The twist on channel $j$ is the value of the central ribbon element there: in a ribbon enveloping algebra it is determined by the quadratic Casimir of $j$ in the normalisation of the chosen ribbon element \\cite{kassel1995, turaev1994}. It does not come from the Cartan $U(1)$ weight $m$: a weight functional is not cocentral, so it does not define a natural endomorphism of the identity."
-msgstr ""
+msgstr "Эти двое встречаются ровно одним способом. Согласно <a0>предложению о ленточном функционале</a0>, оснащение есть репер, считанный относительно одного функционала, $\\theta_X = (\\mathrm{id}_X \\otimes \\tau_\\theta) \\circ \\delta_X$, где $\\tau_\\theta$ — центральный (коцентральный) функционал, ленточный элемент. Закручивание на канале $j$ есть значение там центрального ленточного элемента: в ленточной обёртывающей алгебре оно определяется квадратичным оператором Казимира для $j$ в нормировке выбранного ленточного элемента \\cite{kassel1995, turaev1994}. Оно не происходит из картановского веса $U(1)$ $m$: весовой функционал не коцентрален, поэтому он не определяет естественный эндоморфизм тождественного функтора."
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.md:5
 msgid "The uniqueness proof for the pairing on $A$."
@@ -1813,11 +1813,11 @@ msgstr "Тогда:"
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.md:13
 msgid "Therefore $\\lambda_2(x) = \\lambda_1(c x) = c\\,\\lambda_1(x)$ for every $x$, that is, $\\tau\\bigl(\\int_A^{(2)}\\bigr) = c\\,\\tau\\bigl(\\int_A^{(1)}\\bigr)$. This is the first claim. For the second, $c\\,\\tau\\bigl(\\int_A^{(1)}\\bigr) = \\tau\\bigl(c \\int_A^{(1)}\\bigr)$, using that $\\tau$ is $R$-linear and $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$, and faithfulness of $\\tau$ on morphisms $A \\to \\mathbf{1}$ gives $\\int_A^{(2)} = c \\int_A^{(1)}$, with $c \\in \\mathrm{Aut}_{\\mathbf{C}}(\\mathbf{1})$. Composing with $\\mu$ gives $\\langle\\cdot,\\cdot\\rangle_2 = c\\,\\langle\\cdot,\\cdot\\rangle_1$. The two hypotheses enter at separate points: symmetry is what makes $a$ commute with every $x$, and centrality is what turns a commuting element into a scalar. $\\square$"
-msgstr ""
+msgstr "Следовательно, $\\lambda_2(x) = \\lambda_1(c x) = c\\,\\lambda_1(x)$ для каждого $x$, то есть $\\tau\\bigl(\\int_A^{(2)}\\bigr) = c\\,\\tau\\bigl(\\int_A^{(1)}\\bigr)$. Это первое утверждение. Для второго: $c\\,\\tau\\bigl(\\int_A^{(1)}\\bigr) = \\tau\\bigl(c \\int_A^{(1)}\\bigr)$, поскольку $\\tau$ является $R$-линейным и $\\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$, и строгость $\\tau$ на морфизмах $A \\to \\mathbf{1}$ даёт $\\int_A^{(2)} = c \\int_A^{(1)}$, где $c \\in \\mathrm{Aut}_{\\mathbf{C}}(\\mathbf{1})$. Композиция с $\\mu$ даёт $\\langle\\cdot,\\cdot\\rangle_2 = c\\,\\langle\\cdot,\\cdot\\rangle_1$. Две гипотезы входят в разных местах: симметричность — это то, что заставляет $a$ коммутировать с каждым $x$, а центральность — то, что превращает коммутирующий элемент в скаляр. $\\square$"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes-intro.md:13
 msgid "This chapter introduces the quantum universe (QU) and its transcribed module models. A quantum universe is a ring-free pair $(\\mathbf{C}, A)$ consisting of a balanced :refterm[braided monoidal category]{#braided-monoidal-category} $\\mathbf{C}$ and a <a0>Frobenius--Hopf aether</a0> object $A$ equipped with a natural frame coaction $\\delta_X \\colon X \\to A \\otimes X$. Equipping $(\\mathbf{C}, A)$ with a faithful strong monoidal transcription functor $\\tau$ over a commutative counting ring $R$ yields a model $(\\mathbf{C}, A, \\tau)$ in which unit simplicity and universal first-order differentials reside on the transcribed image. Duals for general objects are not part of this definition. They are imposed in <a1>Quantum Observable Universes</a1>, on models of a quantum observable universe, where they carry antiparticles; the constructions later in this chapter that do use duals — the :refterm[involutive structure]{#involutive-structure}, the :refterm[categorical Hodge star]{#categorical-hodge-star}, the internal :refterm[Poisson object]{#poisson-object} — say so in their own hypotheses. The chapter opens with categorical preliminaries (<a2>§ Rigid monoidal categories</a2>), states the core axioms (<a3>§ The Quantum Universe</a3>), and derives their first consequences — the Frobenius relation, involutive structure, :refterm[Tannaka--Krein reconstruction]{#tannaka-dual} (recovering the symmetry group from the transcription functor), and <a4>transcription naturality</a4> (<a5>§ Consequences</a5>)."
-msgstr ""
+msgstr "В этой главе вводятся квантовая вселенная (QU) и её транскрибированные модульные модели. Квантовая вселенная — это бескольцевая пара $(\\mathbf{C}, A)$, состоящая из сбалансированной :refterm[сплетённой моноидальной категории]{#braided-monoidal-category} $\\mathbf{C}$ и объекта <a0>эфира Фробениуса--Хопфа</a0> $A$, снабжённого естественным кодействием репера $\\delta_X \\colon X \\to A \\otimes X$. Снабжение $(\\mathbf{C}, A)$ строгим (т. е. инъективным на морфизмах) сильно моноидальным функтором транскрипции $\\tau$ над коммутативным кольцом счёта $R$ даёт модель $(\\mathbf{C}, A, \\tau)$, в которой простота единицы и универсальные дифференциалы первого порядка располагаются на транскрибированном образе. Двойственные для общих объектов не входят в это определение. Они налагаются в главе <a1>Квантовые наблюдаемые вселенные</a1> на модели квантовой наблюдаемой вселенной, где они несут античастицы; конструкции далее в этой главе, которые действительно используют двойственные, — :refterm[инволютивная структура]{#involutive-structure}, :refterm[категорная звезда Ходжа]{#categorical-hodge-star}, внутренний :refterm[пуассонов объект]{#poisson-object} — оговаривают это в собственных гипотезах. Глава открывается категорными предварительными сведениями (<a2>§ Жёсткие моноидальные категории</a2>), формулирует основные аксиомы (<a3>§ Квантовая вселенная</a3>) и выводит их первые следствия — соотношение Фробениуса, инволютивную структуру, :refterm[реконструкцию Таннаки--Крейна]{#tannaka-dual} (восстанавливающую группу симметрий по функтору транскрипции) и <a4>естественность транскрипции</a4> (<a5>§ Следствия</a5>)."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection.md:30
 msgid "This composition is denoted $F_\\nabla = \\nabla^2$."
@@ -1825,11 +1825,11 @@ msgstr "Эта композиция обозначается $F_\\nabla = \\nabl
 
 #: folio/quantum-observable-universe/quantum-universes/chern-character.md:31
 msgid "This factorisation separates two distinct pieces of data: $\\mathrm{ch}$ records the integral multiplicity vector $(n_\\lambda) \\in \\mathbb{Z}^{\\Lambda}$ of constituents, whereas $\\mathrm{ev}$ supplies the trace weights $\\operatorname{dim}_{\\mathbf{C}}(V_\\lambda) \\in R$ assigned by the rigid duality and balancing structure. For $\\mathbf{Rep}(\\mathrm{SU}(2))$, $[V_j] \\mapsto [\\mathrm{id}_{V_j}]$ records the spin-$j$ multiplicity while $\\mathrm{ev}[\\mathrm{id}_{V_j}] = 2j + 1$ recovers the representation dimension."
-msgstr ""
+msgstr "Эта факторизация разделяет два различных набора данных: $\\mathrm{ch}$ фиксирует целочисленный вектор кратностей $(n_\\lambda) \\in \\mathbb{Z}^{\\Lambda}$ составляющих, тогда как $\\mathrm{ev}$ доставляет веса следа $\\operatorname{dim}_{\\mathbf{C}}(V_\\lambda) \\in R$, назначаемые жёсткой двойственностью и балансирующей структурой. Для $\\mathbf{Rep}(\\mathrm{SU}(2))$ сопоставление $[V_j] \\mapsto [\\mathrm{id}_{V_j}]$ фиксирует кратность спина $j$, тогда как $\\mathrm{ev}[\\mathrm{id}_{V_j}] = 2j + 1$ воспроизводит размерность представления."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-hopf-two-coproducts.md:10
 msgid "This holds over any commutative ring and needs no finite dimension, only the pair $(\\Lambda, \\lambda)$. A finite-dimensional Hopf algebra over a field has such a pair \\cite{larson-sweedler1969}, for example a finite-dimensional restricted enveloping algebra at a root of unity. An infinite-dimensional enveloping algebra with no nonzero integral does not, so the formula does not apply there."
-msgstr ""
+msgstr "Это верно над любым коммутативным кольцом и не требует конечной размерности, а только пары $(\\Lambda, \\lambda)$. Конечномерная алгебра Хопфа над полем обладает такой парой \\cite{larson-sweedler1969}, например конечномерная ограниченная обёртывающая алгебра в корне из единицы. Бесконечномерная обёртывающая алгебра без ненулевого интеграла такой пары не имеет, поэтому формула к ней неприменима."
 
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-su2.md:36
 msgid "This is $\\mathrm{id}_A$, confirming non-degeneracy."
@@ -1861,7 +1861,7 @@ msgstr "Сосуществуют три обозначения для «сопр
 
 #: folio/quantum-observable-universe/quantum-universes/qu-consequences-intro.md:5
 msgid "Three observations place these results in context. The symbols $\\dagger$, $\\ast$, and the physicist's adjoint denote distinct structures. :refterm[Tannaka--Krein duality]{#tannaka-dual} lets the fibre functor $\\tau$ reconstruct the group itself. Finally, the QU axioms are independent over arbitrary rings."
-msgstr ""
+msgstr "Три наблюдения помещают эти результаты в контекст. Символы $\\dagger$, $\\ast$ и физическое сопряжение обозначают различные структуры. :refterm[Двойственность Таннаки--Крейна]{#tannaka-dual} позволяет слоевому функтору $\\tau$ реконструировать саму группу. Наконец, аксиомы QU независимы над произвольными кольцами."
 
 #: folio/quantum-observable-universe/quantum-universes/positive-dagger-su2.md:13
 msgid "Thus $f^\\dagger f$ has real non-negative eigenvalues. By Schur's lemma, $f = \\lambda \\mathrm{id}$, forcing $f^\\dagger f = |\\lambda|^2 \\mathrm{id}$."
@@ -1889,7 +1889,7 @@ msgstr "Блочное описание, ранг, квантовая разме
 #: folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-hypotheses.ts:5
 msgctxt "title"
 msgid "Both hypotheses of Frobenius-pairing uniqueness are needed"
-msgstr ""
+msgstr "Обе гипотезы единственности спаривания Фробениуса необходимы"
 
 #. Title of definition block "def:braid-closure"
 #: folio/quantum-observable-universe/quantum-universes/braid-closure.ts:5
@@ -1961,7 +1961,7 @@ msgstr "Замкнутые диаграммы считываются одина�
 #: folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.ts:5
 msgctxt "title"
 msgid "Existence of a Haar integral"
-msgstr ""
+msgstr "Существование интеграла Хаара"
 
 #. Title of note block "prop:categorical-connection-exists"
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection-exists.ts:5
@@ -2093,7 +2093,7 @@ msgstr "Движения Маркова являются тождествами 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-model.ts:6
 msgctxt "title"
 msgid "Model of a Quantum Universe"
-msgstr ""
+msgstr "Модель квантовой вселенной"
 
 #. Title of remark block "rem:dagger-notation"
 #: folio/quantum-observable-universe/quantum-universes/dagger-notation.ts:6
@@ -2345,7 +2345,7 @@ msgstr "Антипод как инволютивная структура"
 #: folio/quantum-observable-universe/quantum-universes/qu-axioms-as-diagrams.ts:6
 msgctxt "title"
 msgid "The axioms as string diagrams and commutative diagrams"
-msgstr ""
+msgstr "Аксиомы в виде струнных и коммутативных диаграмм"
 
 #. Title of status block "def:chern-character"
 #: folio/quantum-observable-universe/quantum-universes/chern-character.ts:5
@@ -2429,7 +2429,7 @@ msgstr "Двойственная по Таннаке как эмерджентн
 #: folio/quantum-observable-universe/quantum-universes/ribbon-twist-jets-from-braiding.ts:5
 msgctxt "title"
 msgid "The twist jets from the braiding"
-msgstr ""
+msgstr "Джеты закручивания из сплетения"
 
 #. Title of note block "ex:universal-temperley-lieb-vacuum-ring"
 #: folio/quantum-observable-universe/quantum-universes/universal-temperley-lieb-vacuum-ring.ts:5
@@ -2485,7 +2485,7 @@ msgstr "След / интегрирование. В алгебрах фон Не
 
 #: folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou-remark.md:3
 msgid "Trace and categorical dimension. Whenever $\\mathbf{C}$ is a <a0>rigid monoidal category</a0> whose unit endomorphisms identify with $R$, every object $X$ is dualizable and carries its <a1>categorical dimension</a1> $\\operatorname{dim}_{\\mathbf{C}}(X) = \\mathrm{tr}(\\mathrm{id}_X) \\in \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$. Because the categorical trace of a direct sum is the sum of the traces on its summands, $\\operatorname{dim}_{\\mathbf{C}}(X \\oplus Y) = \\operatorname{dim}_{\\mathbf{C}}(X) + \\operatorname{dim}_{\\mathbf{C}}(Y)$, the assignment $X \\mapsto \\operatorname{dim}_{\\mathbf{C}}(X)$ descends unconditionally to a group homomorphism"
-msgstr ""
+msgstr "След и категорная размерность. Всякий раз, когда $\\mathbf{C}$ — <a0>жёсткая моноидальная категория</a0>, эндоморфизмы единицы которой отождествляются с $R$, каждый объект $X$ дуализуем и несёт свою <a1>категорную размерность</a1> $\\operatorname{dim}_{\\mathbf{C}}(X) = \\mathrm{tr}(\\mathrm{id}_X) \\in \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1}) \\cong R$. Поскольку категорный след прямой суммы равен сумме следов на её слагаемых, $\\operatorname{dim}_{\\mathbf{C}}(X \\oplus Y) = \\operatorname{dim}_{\\mathbf{C}}(X) + \\operatorname{dim}_{\\mathbf{C}}(Y)$, сопоставление $X \\mapsto \\operatorname{dim}_{\\mathbf{C}}(X)$ безусловно спускается до гомоморфизма групп"
 
 #: folio/quantum-observable-universe/quantum-universes/pivotal-structures-torsor-proof.md:11
 msgid "Trace. In the trace for $\\gamma \\cdot a$ the pivotal structure enters only as the factor $a_X \\circ \\gamma_X$ on the left strand, so the loop computes $\\operatorname{tr}_a(f \\circ \\gamma_X)$, and naturality of $\\gamma$ gives $f \\circ \\gamma_X = \\gamma_X \\circ f$."
@@ -2517,7 +2517,7 @@ msgstr "В поле зрения остаются два примера: кол�
 
 #: folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md:7
 msgid "Two facts about these lattices are used below. First, for $v \\leq w$, the set $\\downarrow v$ is a down-closed subset of $\\downarrow w$. A join in $\\downarrow w$ of prefixes of $v$ is the union of ideals inside the ideal of $v$, so it is again a prefix of $v$. Joins computed in $\\downarrow v$ therefore agree with those computed in $\\downarrow w$, and meets are greatest common prefixes in both. So \"$\\bigvee u_i = w$\" means the same thing in every $\\downarrow w'$ that contains the $u_i$ and $w$. Second, all the arguments below take place inside a single $\\downarrow w$. The core argument works in an arbitrary distributive lattice with a least element and applies to each $\\downarrow w$."
-msgstr ""
+msgstr "Ниже используются два факта об этих решётках. Во-первых, при $v \\leq w$ множество $\\downarrow v$ является замкнутым вниз подмножеством $\\downarrow w$. Объединение в $\\downarrow w$ префиксов $v$ есть объединение идеалов внутри идеала $v$, поэтому оно снова является префиксом $v$. Следовательно, объединения, вычисленные в $\\downarrow v$, совпадают с вычисленными в $\\downarrow w$, а пересечения в обоих случаях суть наибольшие общие префиксы. Поэтому «$\\bigvee u_i = w$» означает одно и то же в каждом $\\downarrow w'$, содержащем $u_i$ и $w$. Во-вторых, все рассуждения ниже происходят внутри одного $\\downarrow w$. Основное рассуждение работает в произвольной дистрибутивной решётке с наименьшим элементом и применяется к каждому $\\downarrow w$."
 
 #: folio/quantum-observable-universe/quantum-universes/fundamental-object-explication.md:1
 msgid "Two pieces of notation are fixed by the next two definitions: the :refterm[fundamental object]{#fundamental-object} $V$ — the self-dual simple object of categorical dimension $2$ that tensor-generates $\\mathbf{C}$ — and the :refterm[Tannaka dual]{#tannaka-dual} $G = \\mathrm{Aut}^{\\otimes}(\\tau)$, the gauge group emergent from the fibre functor $\\tau$."
@@ -2557,7 +2557,7 @@ msgstr "Используя ограничение $\\alpha  d\\bar{\\alpha} + \\
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.md:19
 msgid "What is deliberately absent. Global finite semisimplicity, rigidity, and Hilbert-space unitarity are all omitted from a <a0>quantum universe</a0> and its $R$-models. Rigidity and chirality enter in <a1>Quantum Observable Universes</a1> on models of a :refterm[quantum observable universe]{#quantum-observable-universe}; with named choice :refterm[N46]{#named-choice-n46} the fibre has rank two, and positive-definite unitarity then follows algebraically."
-msgstr ""
+msgstr "Что сознательно отсутствует. Глобальная конечная полупростота, жёсткость и унитарность гильбертова пространства — всё это опущено в <a0>квантовой вселенной</a0> и её $R$-моделях. Жёсткость и киральность входят в главе <a1>Квантовые наблюдаемые вселенные</a1> на моделях :refterm[квантовой наблюдаемой вселенной]{#quantum-observable-universe}; при именованном выборе :refterm[N46]{#named-choice-n46} слой имеет ранг два, и тогда положительно определённая унитарность следует алгебраически."
 
 #: folio/quantum-observable-universe/quantum-universes/categorical-connection-unique-proof.md:11
 msgid "What the identification with $\\Omega^1(A) \\otimes \\mathrm{Ad}(A)$ would need. If $\\Omega^1(A)$ is the universal first-order calculus, its universal property identifies $\\mathrm{Der}(A, M)$ with the bimodule maps $\\Omega^1(A) \\to M$ for every bimodule $M$; here $M = A \\otimes \\Omega^1(A)$. Rewriting those bimodule maps as $\\Omega^1(A) \\otimes \\mathrm{Ad}(A)$ needs further input, for instance that $\\Omega^1(A)$ is finitely generated projective so that the hom can be written as a tensor product with a dual, and an identification of the resulting coefficient object with the adjoint object. Neither is established in this chapter, which is why the statement reads the difference as an $\\mathrm{Ad}(A)$-valued $1$-form only where that identification is made. $\\square$"
@@ -2577,7 +2577,7 @@ msgstr "где $\\int_A \\colon A \\to \\mathbf{1}$ — форма Фробен�
 
 #: folio/quantum-observable-universe/quantum-universes/trace-monoid-braid-words.md:15
 msgid "where $\\mathcal{P}$ is the full subcategory of prime traces. This equivalence is cited and used as an input, not reproved."
-msgstr ""
+msgstr "где $\\mathcal{P}$ — полная подкатегория простых трасс. Эта эквивалентность цитируется и используется как входные данные, а не доказывается заново."
 
 #: folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md:3
 msgid "where $\\mathrm{coev}_X \\colon R \\to \\tau(X)^{*} \\otimes \\tau(X)$. Write $\\delta_X(x) = x_{(0)} \\otimes x_{(1)}$, and take the braiding to act on comodules by $c_{X,Y}(x \\otimes y) = y_{(0)} \\otimes x_{(0)}\\, r(x_{(1)}, y_{(1)})$. The following are proved in \\cite{majid1995}, Ch. 9; see also \\cite{lyubashenko1995}."
@@ -2589,7 +2589,7 @@ msgstr "где $j^1 = r$ — вычисление джета."
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universe.md:25
 msgid "which inherits naturality in $X$: $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$ for every $f \\colon X \\to Y$."
-msgstr ""
+msgstr "которое наследует естественность по $X$: $f \\circ \\mathrm{act}_X = \\mathrm{act}_Y \\circ (\\mathrm{id}_A \\otimes f)$ для каждого $f \\colon X \\to Y$."
 
 #: folio/quantum-observable-universe/quantum-universes/fundamental-object-su2.md:9
 msgid "which is $\\mathrm{SU}(2)$-equivariant because $\\epsilon(g u \\otimes g v) = (\\det g)\\,\\epsilon(u \\otimes v) = \\epsilon(u \\otimes v)$ for every $g \\in \\mathrm{SU}(2)$; on $\\mathrm{U}(2)$ the factor $\\det g \\in \\mathrm{U}(1)$ obstructs equivariance. The adjoint coform $\\eta \\colon \\mathbb{C} \\to V \\otimes V$ sends $1 \\mapsto e_- \\otimes e_+ - e_+ \\otimes e_-$, and evaluating on $e_+$ and $e_-$ gives $(\\epsilon \\otimes \\mathrm{id}_V)(\\mathrm{id}_V \\otimes \\eta)(e_\\pm) = e_\\pm$ and $(\\mathrm{id}_V \\otimes \\epsilon)(\\eta \\otimes \\mathrm{id}_V)(e_\\pm) = e_\\pm$, verifying both snake identities directly in $\\mathbb{C}^2$."
