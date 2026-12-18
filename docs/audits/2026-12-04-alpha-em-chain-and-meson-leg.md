@@ -133,9 +133,9 @@ with no match. [Das et al., Phys. Rev. Lett. 18 (1967) 759.]
 **8b. The scale α/π.** Provenance: α/π is only the premise `meson_ratio_sq_closure` of `MesonKaonPionGMOREmBridgeClass`, which has zero instances. In `computations/meson_em_residual_alpha_em.py` the factor `(α/π)·m_π²` was picked from a list of `(α/π)·Λ²` candidates by comparing each with the measured residual. So the 1/π scale was selected, not derived. The 2026-08-22 red-team audit does not list it among the knobs.
 
 - **Derived:** the Habiro norm on a genus-g surface, `(q + q⁻¹)/(p·2g)`, is `habiroNormP` at g = 4 (`quotientHabiroNorm_four`). On the torus it is `(q + q⁻¹)/(2p)` (`quotientHabiroNorm_one`). At q = 1 that equals exactly `1/p` (`quotientHabiroNorm_one_at_one`), which is `2·μ₁(T²)` on the Betti route (`inv_p_eq_two_torus_measure`). At general q it is `([2]_q/2)·(1/p)` (`quotientHabiroNorm_one_factor`).
-- **Reading (named hypothesis, no instance):** `MesonEmScaleReading p q s classical`. The scale is the torus Habiro norm at q = 1 (classical reading, `s = 1/p`, the shipped `1/π`; `mesonEmScale_classical`) or at the substrate q (`s = ([2]_q/2)/p`; `mesonEmScale_q`). Which one is meant is open. No comparison with data is made, and production keeps `α/π`.
+- **Reading (named hypothesis, no instance):** `MesonEmScaleReading p q s atUnit`. The scale is the torus Habiro norm at q = 1 (`atUnit = true`, `s = 1/p`, the shipped `1/π`; `mesonEmScale_atUnit`) or at the substrate q (`s = ([2]_q/2)/p`; `mesonEmScale_q`). Which one is meant is open. No comparison with data is made, and production keeps `α/π`.
 
-So one surface, `Bring/⟨transposition⟩`, would account for both the meson index 3 and the 1/π scale, given the two named hypotheses. Everything is over a field of characteristic zero with the period symbol `p`. No `ℝ`, no measured value.
+So one surface, `Bring/⟨transposition⟩`, would account for both the meson index 3 and the 1/π scale, given the two named hypotheses. Everything is over a commutative ring with `p`, `2` and `q` units (base-ring rule §7c). No `ℝ`, no measured value.
 
 | premise | before | after |
 |---|---|---|

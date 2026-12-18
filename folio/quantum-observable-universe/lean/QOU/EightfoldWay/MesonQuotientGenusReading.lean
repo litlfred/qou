@@ -5,7 +5,6 @@ Released under Apache 2.0 license.
 import QOU.BringsSurface.BringSymmetryQuotientGenus
 import QOU.EightfoldWay.TorusGenusIndexReading
 import QOU.MassTheory.PerLoopMeasureBettiRoute
-import QOU.MassTheory.BringSchwingerNormalizationDerivation
 
 /-!
 # The meson sector as a Bring quotient: genus 1 and the `1/p` scale (readings, no instances)
@@ -34,20 +33,20 @@ The meson is a quark–antiquark pair. Read charge conjugation `q ↔ q̄` as an
    transposition (`mesonIndex_three_iff_transposition`). Which class the swap lies in is the
    open choice, carried by `MesonSwapIsTransposition`.
 2. **Scale.** The Betti route sets the per-loop measure `μ₁ = 1/(p · b₁)` with `b₁ = 2g`
-   (`PerLoopMeasureBettiRoute`). The Habiro norm `(q + q⁻¹)/(p · b₁)` is `habiroNormP` at
-   `g = 4` (`quotientHabiroNorm_four`). On the genus-1 quotient (`b₁ = 2`) it is
-   `(q + q⁻¹)/(2p)` (`quotientHabiroNorm_one`), which at `q = 1` is exactly `1/p`
+   (`PerLoopMeasureBettiRoute`). The Habiro norm `(q + q⁻¹)/(p · b₁)` is `[2]_q/(8p)`, the
+   formula of `habiroNormP`, at `g = 4` (`quotientHabiroNorm_four`). On the genus-1 quotient
+   (`b₁ = 2`) it is `(q + q⁻¹)/(2p)` (`quotientHabiroNorm_one`), which at `q = 1` is exactly `1/p`
    (`quotientHabiroNorm_one_at_one`); equivalently `1/p = 2 · μ₁(T²)`
    (`inv_p_eq_two_torus_measure`). In the `ℝ` realisation `p = π`, so the meson EM scale `α/π`
    is `α` times the torus Habiro norm at `q = 1`. At general `q` the torus norm is
    `([2]_q / 2) · (1/p)` (`quotientHabiroNorm_one_factor`): the `q`-reading and the shipped
    `1/π` differ by the factor `[2]_q / 2`. Which of the two is meant is open and is carried by
-   `MesonEmScaleReading`; this file does not compare either with data.
+   `MesonEmScaleReading` (flag `atUnit`); this file does not compare either with data.
 
 The two choices are independent hypotheses. Production is unchanged.
 
-Everything is over a field of characteristic zero with the period symbol `p` (no `ℝ`, no `π`,
-no measured value).
+Everything is over a commutative ring with the period symbol `p` and `2` units and `q` a unit
+(base-ring rule §7c; no `ℝ`, no `π`, no measured value).
 
 -- Ref: [chevalley-weil1934] C. Chevalley and A. Weil (1934).
 -- Ref: [braden-disney-hogg-2022] H. W. Braden and L. Disney-Hogg, *Bring's Curve: Old and New*.
@@ -59,7 +58,6 @@ namespace QOU.EightfoldWay.MesonQuotientGenusReading
 
 open QOU.Brings.SymmetryQuotientGenus (fixedSum)
 open QOU.EightfoldWay.TorusGenusIndexReading (genusIndex)
-open QOU.Archimedean.BringSchwingerNormalizationDerivation (habiroNormP)
 open QOU.Archimedean (firstBettiP)
 
 /-! ## 1. Genus of the three candidate quotients -/
@@ -125,58 +123,73 @@ theorem meson_genus_one_index_three (k : Fin 7 → ℤ) [h : MesonSwapIsTranspos
     fixedSum k = 2 * 1 ∧ genusIndex 1 = 3 := by
   rw [h.swap_class]; exact ⟨transposition_quotient_genus_one, rfl⟩
 
-/-! ## 2. The Habiro norm on a genus-`g` quotient -/
+/-! ## 2. The Habiro norm on a genus-`g` quotient
 
-variable {K : Type*} [Field K] [CharZero K]
+Over any commutative ring (base-ring rule §7c): `q` is a unit, `1/x` is `Ring.inverse x`, and
+the comparisons carry the unit hypotheses they divide by (`p`, `2`). -/
 
-/-- The Habiro norm on a surface of genus `g`: `(q + q⁻¹) / (p · b₁)`, `b₁ = 2g`. -/
-noncomputable def quotientHabiroNorm (p q g : K) : K := (q + q⁻¹) / (p * firstBettiP g)
+variable {R : Type*} [CommRing R]
 
-omit [CharZero K] in
-/-- At `g = 4` it is the Bring Habiro norm `habiroNormP`. -/
-theorem quotientHabiroNorm_four (p q : K) : quotientHabiroNorm p q 4 = habiroNormP p q := by
-  unfold quotientHabiroNorm habiroNormP firstBettiP
-  congr 1; ring
+/-- `[2]_q = q + q⁻¹` for a unit `q`. -/
+def twoQ (q : Rˣ) : R := (q : R) + ((q⁻¹ : Rˣ) : R)
 
-omit [CharZero K] in
-/-- On the torus (`g = 1`, `b₁ = 2`): `(q + q⁻¹)/(2p)`. -/
-theorem quotientHabiroNorm_one (p q : K) : quotientHabiroNorm p q 1 = (q + q⁻¹) / (2 * p) := by
+/-- The Habiro norm on a surface of genus `g`: `[2]_q / (p · b₁)`, `b₁ = 2g`. -/
+noncomputable def quotientHabiroNorm (p : R) (q : Rˣ) (g : R) : R :=
+  twoQ q * Ring.inverse (p * firstBettiP g)
+
+/-- At `g = 4` it is `[2]_q / (8p)`, the formula of the Bring Habiro norm `habiroNormP`. -/
+theorem quotientHabiroNorm_four (p : R) (q : Rˣ) :
+    quotientHabiroNorm p q 4 = twoQ q * Ring.inverse (8 * p) := by
   unfold quotientHabiroNorm firstBettiP
-  congr 1; ring
+  congr 2; ring
+
+/-- On the torus (`g = 1`, `b₁ = 2`): `[2]_q / (2p)`. -/
+theorem quotientHabiroNorm_one (p : R) (q : Rˣ) :
+    quotientHabiroNorm p q 1 = twoQ q * Ring.inverse (2 * p) := by
+  unfold quotientHabiroNorm firstBettiP
+  congr 2; ring
+
+/-- `1/(2p) = (1/2)·(1/p)` for units `2`, `p`. -/
+theorem inverse_two_mul (p : R) (hp : IsUnit p) (h2 : IsUnit (2 : R)) :
+    Ring.inverse (2 * p) = Ring.inverse 2 * Ring.inverse p := by
+  obtain ⟨u, hu⟩ := h2
+  obtain ⟨v, rfl⟩ := hp
+  rw [← hu, ← Units.val_mul, Ring.inverse_unit, Ring.inverse_unit, Ring.inverse_unit,
+    mul_inv_rev, Units.val_mul, mul_comm]
 
 /-- At `q = 1` the torus Habiro norm is exactly `1/p`. -/
-theorem quotientHabiroNorm_one_at_one (p : K) (hp : p ≠ 0) :
-    quotientHabiroNorm p 1 1 = 1 / p := by
-  rw [quotientHabiroNorm_one]
-  field_simp
-  ring
+theorem quotientHabiroNorm_one_at_one (p : R) (hp : IsUnit p) (h2 : IsUnit (2 : R)) :
+    quotientHabiroNorm p 1 1 = Ring.inverse p := by
+  rw [quotientHabiroNorm_one, inverse_two_mul p hp h2, ← mul_assoc]
+  have h : twoQ (1 : Rˣ) = (2 : R) := by unfold twoQ; simp; norm_num
+  rw [h, Ring.mul_inverse_cancel _ h2, one_mul]
 
-/-- At general `q` the torus norm is `([2]_q / 2) · (1/p)`, with `[2]_q = q + q⁻¹`. -/
-theorem quotientHabiroNorm_one_factor (p q : K) (hp : p ≠ 0) :
-    quotientHabiroNorm p q 1 = (q + q⁻¹) / 2 * (1 / p) := by
-  rw [quotientHabiroNorm_one]
-  field_simp
+/-- At general `q` the torus norm is `([2]_q / 2) · (1/p)`. -/
+theorem quotientHabiroNorm_one_factor (p : R) (q : Rˣ) (hp : IsUnit p) (h2 : IsUnit (2 : R)) :
+    quotientHabiroNorm p q 1 = twoQ q * Ring.inverse 2 * Ring.inverse p := by
+  rw [quotientHabiroNorm_one, inverse_two_mul p hp h2, mul_assoc]
 
 /-- The Betti-route measure on the torus is `1/(2p)`, so `1/p = 2 · μ₁(T²)`. -/
-theorem inv_p_eq_two_torus_measure (p : K) (hp : p ≠ 0) :
-    1 / p = 2 * (1 / (p * firstBettiP (1 : K))) := by
+theorem inv_p_eq_two_torus_measure (p : R) (hp : IsUnit p) (h2 : IsUnit (2 : R)) :
+    Ring.inverse p = 2 * Ring.inverse (p * firstBettiP (1 : R)) := by
   unfold firstBettiP
-  field_simp
+  rw [mul_one, mul_comm p 2, inverse_two_mul p hp h2, ← mul_assoc,
+    Ring.mul_inverse_cancel _ h2, one_mul]
 
 /-- **Named hypothesis (no instance).** The meson EM scale `s` is the torus Habiro norm at
-`q = 1` (classical reading, `s = 1/p`) or at the substrate `q` (`q`-reading). `classical`
-selects which; both are open. -/
-class MesonEmScaleReading (p q s : K) (classical : Bool) : Prop where
-  scale_eq : s = quotientHabiroNorm p (if classical then 1 else q) 1
+`q = 1` (`atUnit = true`, so `s = 1/p`) or at the substrate `q` (`atUnit = false`). Which is
+meant is open. -/
+class MesonEmScaleReading (p : R) (q : Rˣ) (s : R) (atUnit : Bool) : Prop where
+  scale_eq : s = quotientHabiroNorm p (if atUnit then 1 else q) 1
 
-/-- Under the classical reading the scale is exactly `1/p` (the shipped `1/π`). -/
-theorem mesonEmScale_classical (p q s : K) (hp : p ≠ 0)
-    [h : MesonEmScaleReading p q s true] : s = 1 / p := by
-  rw [h.scale_eq]; simpa using quotientHabiroNorm_one_at_one p hp
+/-- Under the `q = 1` reading the scale is exactly `1/p` (the shipped `1/π`). -/
+theorem mesonEmScale_atUnit (p : R) (q : Rˣ) (s : R) (hp : IsUnit p) (h2 : IsUnit (2 : R))
+    [h : MesonEmScaleReading p q s true] : s = Ring.inverse p := by
+  rw [h.scale_eq]; exact quotientHabiroNorm_one_at_one p hp h2
 
 /-- Under the `q`-reading the scale is `([2]_q / 2) · (1/p)`. -/
-theorem mesonEmScale_q (p q s : K) (hp : p ≠ 0)
-    [h : MesonEmScaleReading p q s false] : s = (q + q⁻¹) / 2 * (1 / p) := by
-  rw [h.scale_eq]; simpa using quotientHabiroNorm_one_factor p q hp
+theorem mesonEmScale_q (p : R) (q : Rˣ) (s : R) (hp : IsUnit p) (h2 : IsUnit (2 : R))
+    [h : MesonEmScaleReading p q s false] : s = twoQ q * Ring.inverse 2 * Ring.inverse p := by
+  rw [h.scale_eq]; exact quotientHabiroNorm_one_factor p q hp h2
 
 end QOU.EightfoldWay.MesonQuotientGenusReading
