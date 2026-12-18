@@ -1,31 +1,38 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-21T14:56:37.763414+00:00",
-  "commitSha": "c6866be7687c39f1bb4071c9625f06d4393220cf",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T07:30:59.783925+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "durationMs": 0,
   "computation": "sigma-shell-characterization",
   "scriptFile": "sigma_shell_characterization.py",
-  "scriptHash": "6c3c952cc7b3",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "ddc6e47ef4a4",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/sigma_shell_characterization.py"
+    ],
+    "reproduce": "python3 -u computations/sigma_shell_characterization.py"
   },
   "description": "σ_shell characterization attempting 3 approaches to identify the shell partition: (1) (A-1, 1), (3) maximal-weight argmax, and enumeration. Target y_shell ~ 10⁻³ to 10⁻¹ for physical binding.",
-  "timestamp": "2026-08-21T14:56:37.202667+00:00",
+  "timestamp": "2026-12-16T07:30:59.758171+00:00",
   "parameters": {
     "q_0": "1.1099785827513808",
     "mpmath_dps": 50

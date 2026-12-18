@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:bring-a4-seesaw-pmns-weinberg-lock",
+export default identification({
+  label: "ident:bring-a4-seesaw-pmns-weinberg-lock",
   title:
     "Weinberg-locked $\\Lambda^0 K^5$ Type-I seesaw scale identification and Georgi--Jarlskog charged-lepton $U_e^\\dagger U_{\\mathrm{TBM}}$ PMNS mixing assignment",
   lean: {
@@ -10,7 +10,7 @@ export default conjecture({
   uses: [
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
     "prop:even-strand-generation",
-    "conj:electroweak-vev-fixed-point",
+    "ident:electroweak-vev-fixed-point",
   ],
   cites: ["minkowski1977", "harrison2002", "esteban-nufit2024", "pdg2024"],
   computation: {

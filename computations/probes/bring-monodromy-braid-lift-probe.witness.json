@@ -3,10 +3,10 @@
   "description": "Braid lifts of the six local monodromies of the Bring colour cubic, from S_3 to B_3. Closes the braid-level half of F5 in colour_sign_line_pure_braid_probe: the monodromy image's pure part is nontrivial, so the image is not confined to the S_3 quotient. Does NOT compute mu-bar of the resulting closures.",
   "computation": {
     "script": "computations/probes/bring_monodromy_braid_lift_probe.py",
-    "arithmetic": "mpmath mpc at 50 dps for the root tracking; exact integers for the braid words and permutations. No float64; no float() anywhere."
+    "arithmetic": "mpmath mpc at 70 dps for the root tracking; exact integers for the braid words and permutations. No float64; no float() anywhere."
   },
   "parameters": {
-    "dps": 50,
+    "dps": 70,
     "n_circle": 4000,
     "n_segment": 1500,
     "base_point": "2 + 0.5i",
@@ -239,13 +239,13 @@
       "statement B and the Brunnian isotype exclusion"
     ]
   },
-  "scriptHash": "d0cfcd3305cf",
-  "scriptCommitSha": "unknown",
-  "commitSha": "aa849ceb9b4ef6029882977395b3b50ab67e1ca8",
+  "scriptFile": "bring_monodromy_braid_lift_probe.py",
+  "scriptHash": "fe72ecac3636",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
   "engine": "python",
-  "computedAt": "2026-09-03T04:38:27.168139+00:00",
+  "computedAt": "2026-12-15T17:57:05.943055+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "bring_monodromy_braid_lift_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -12,7 +12,7 @@
   ],
   "label": "rem:descent-cocycle-deviation-computation",
   "kind": "remark",
-  "title": "When the cocycle deviation recursion holds",
+  "title": "Conditions for the cocycle deviation recursion",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-descent-cocycle-deviation",
     "papers/quantum-observable-universe/blocks/prop-descent-condition"

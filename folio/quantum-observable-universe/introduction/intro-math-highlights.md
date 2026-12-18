@@ -1,10 +1,10 @@
 The two tables below list mathematical results that stand on their own, apart from any comparison with experiment. Each row says what the standard treatment needs and what changes here. The first table holds known theorems with a new proof: shorter, finite, or valid over any commutative ring, so with no division, no square roots and no limits beyond the one named. The second holds results that are new. Every row is proved in full and links to its statement in the monograph.
 
-### Known theorems, new proofs
+**Known theorems, new proofs**
 
 | Result | Standard treatment | What changes here |
 |---|---|---|
-| [Volume conjecture for $4_1$ and the Borromean rings](#thm:volume-conjecture-figure-eight-borromean) | Known for these two links, by analytic asymptotics of the coloured Jones polynomial | All the algebra stays in the Habiro ring; analysis is confined to one elementary Riemann-sum limit |
+| [Volume conjecture for $4_1$ and the Borromean rings](#thm:volume-conjecture-figure-eight-borromean) | Known for these two links, by analytic asymptotics of the coloured Jones polynomial | All the algebra stays in the :refterm[Habiro ring]{#habiro-ring}; analysis is confined to one elementary Riemann-sum limit |
 | [Torsion denominators of the $4_1$ saddle cumulants](#thm:garoufalidis-zagier-torsion-denominators) | The powers of $3$ and $24$ are read off the asymptotic expansion | They are traced to the saddle normalisation, by an elementary structural proof |
 | [Jacobi triple product](#thm:mtower-jacobi-triple-product-rothe) | Proved with infinite products or formal power series over a field | Built from finite two-sided Rothe identities, over any commutative ring |
 | [Kron reduction and Schur complements](#prop:kron-groebner-elimination) | Gaussian elimination: divides by pivots, so needs a field | The same reduction as division-free Buchberger elimination, over any commutative ring |
@@ -12,9 +12,9 @@ The two tables below list mathematical results that stand on their own, apart fr
 | [Bring's curve has genus $4$ ($\chi = -6$)](#lem:bring-map-euler-characteristic) and its [cone orders](#prop:bring-orbifold-signatures) | Riemann–Hurwitz with analytic period matrices | A finite count of darts under the symmetry group $S_5$ |
 | [Gell-Mann–Okubo](#rem:meson-mass-splitting), [Ademollo–Gatto](#prop:cabibbo-flavor-breaking-and-exchange-moment) and [Wigner $\mathrm{SU}(4)$](#prop:jucys-murphy-four-row-wigner-cusp) relations | First-order perturbation theory over the reals | Exact polynomial identities over any commutative ring |
 | [Wenzl–Ocneanu two-row Markov trace](#lem:feynman-markov-identification), with [$H_3$ weights](#prop:h3-markov-wenzl-weights) and [Hoefsmit projectors](#thm:hoefsmit-ew-cell-content) | Formulas involve square roots of $q$-numbers | Everything stays rational, with no square-root extensions |
-| [Star-positivity from Wedderburn weights](#prop:markov-gram-star-positive) and [bar-involution folding](#thm:bar-involution-cosymmetry-folding) | Positivity from continuum path measures or $C^*$-algebra theory | Positivity from the algebraic Hecke involution $T_w^* = T_{w^{-1}}$ and non-negative weights |
+| [Star-positivity from Wedderburn weights](#prop:markov-gram-star-positive) and [bar-involution folding](#thm:bar-involution-cosymmetry-folding) | Positivity from continuum path measures or $C^*$-algebra theory | Positivity from the involution of the :refterm[Hecke algebra]{#hecke-algebra} $T_w^* = T_{w^{-1}}$ and non-negative weights |
 
-### New results and counterexamples
+**New results and counterexamples**
 
 | Result | Before | What is new here |
 |---|---|---|

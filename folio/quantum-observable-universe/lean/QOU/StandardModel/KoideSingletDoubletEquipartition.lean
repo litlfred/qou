@@ -208,6 +208,50 @@ theorem singlet_doublet_equipartition_iff_koide_ring
       linear_combination hk
     rw [hid, hz, mul_zero, add_zero]
 
+/-! ### The statistics and power-mean forms (bean `qou-xs4g`)
+
+With `x = v` the vector of square roots of the three masses and `S = v₀ + v₁ + v₂`, the mean
+is `S/3` and the mean mass is `‖v‖²/3`. Everything is scaled by 9 so that no fraction appears:
+`nineVar v = 9 · (population variance of v)`, `S² = 9 · mean²`, `S² = 9 · M_{1/2}(m)` and
+`‖v‖² = 3 · M_1(m)`. -/
+
+/-- Nine times the population variance of the three entries: `3‖v‖² − S²`. -/
+def nineVar3 (v : Fin 3 → R) : R :=
+  3 * normSq3 v - (v 0 + v 1 + v 2) ^ 2
+
+/-- `nineVar3` is a variance: three times it is the sum of the squared deviations of `3 vᵢ`
+from `S`. -/
+theorem three_mul_nineVar3 (v : Fin 3 → R) :
+    3 * nineVar3 v = ∑ i, (3 * v i - (v 0 + v 1 + v 2)) ^ 2 := by
+  simp [nineVar3, normSq3, Fin.sum_univ_three]
+  ring
+
+/-- **Statistics form of Koide's relation.** The relation `3‖v‖² = 2S²` holds exactly when the
+population variance equals the squared mean, i.e. when the coefficient of variation is 1:
+`9 Var = 9 mean²`. -/
+theorem koide_iff_variance_eq_mean_sq (v : Fin 3 → R) :
+    3 * normSq3 v = 2 * (v 0 + v 1 + v 2) ^ 2 ↔ nineVar3 v = (v 0 + v 1 + v 2) ^ 2 := by
+  unfold nineVar3
+  constructor <;> intro h <;> linear_combination h
+
+/-- **`Q = (1 + CV²)/3`, cleared.** With `Q = ‖v‖²/S²` and `CV² = Var/mean² = nineVar3/S²`, this
+is `3‖v‖² = S² + nineVar3 v`. -/
+theorem three_normSq3_eq_sq_add_nineVar3 (v : Fin 3 → R) :
+    3 * normSq3 v = (v 0 + v 1 + v 2) ^ 2 + nineVar3 v := by
+  unfold nineVar3; ring
+
+/-- **Power-mean form of Koide's relation.** For masses `m` with square roots `v` (`vᵢ² = mᵢ`),
+`9 M_{1/2}(m) = S²` and `3 M_1(m) = m₀ + m₁ + m₂`. The relation `M_{1/2}(m) = M_1(m)/2`, cleared of
+its denominators (`18 M_{1/2} = 9 M_1`), is `2 S² = 3 (m₀ + m₁ + m₂)`, which is Koide's relation on
+the roots. -/
+theorem koide_iff_power_mean (m v : Fin 3 → R) (hv : ∀ i, v i ^ 2 = m i) :
+    3 * normSq3 v = 2 * (v 0 + v 1 + v 2) ^ 2 ↔
+      2 * (v 0 + v 1 + v 2) ^ 2 = 3 * (m 0 + m 1 + m 2) := by
+  have hn : normSq3 v = m 0 + m 1 + m 2 := by
+    simp only [normSq3, ← hv]
+  rw [hn]
+  exact ⟨fun h => h.symm, fun h => h.symm⟩
+
 /-- Division-free embedding of `3 v` into Bring's 3-generation subspace inside $V_{\mathrm{std}} \subset R^5$,
 decomposed into scaled singlet `threeSingletBring5 v` along $(1, 1, 1, -3, 0)$ and zero-sum doublet
 `threeDoubletBring5 v`. -/

@@ -1,27 +1,29 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-10-05T14:21:53.592301+00:00",
-  "commitSha": "21ddc42fa77458b1226f3fcd08020dcdccc58bd4",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T06:43:55.774707+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "habiro-frobenius-norm-probe",
   "scriptFile": "habiro_frobenius_norm_probe.py",
-  "scriptHash": "1493a8beb6c6",
-  "scriptCommitSha": "aec13cd14c411eb4147f57997ef58513b1559694",
+  "scriptHash": "b6597b09b951",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

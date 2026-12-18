@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T07:27:00.083550+00:00",
-  "commitSha": "5e04a8b474df1354a6cb6b1f1e87310f6ca996ee",
+  "computedAt": "2026-12-16T21:44:27.458946+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "w5m4_stage_t2_polarizability_clearing_glr_spin2_and_breit_darwin_exact",
@@ -46,15 +46,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 34,
   "computation": "cottingham-inelastic-polarizability",
   "scriptFile": "cottingham_inelastic_polarizability_probe.py",
   "scriptHash": "c482407ec8a4",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "438997c4c352cf4631c15af1994d28d9ecefca4c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {

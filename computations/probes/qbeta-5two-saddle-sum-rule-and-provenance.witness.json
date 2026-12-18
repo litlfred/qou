@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-04T19:39:04.413471+00:00",
-  "commitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
+  "computedAt": "2026-12-16T02:34:43.734999+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "sum_rule_exact",
-      "computed": "2.89781730522454795760291817308409336981840998340452422066644e-70",
+      "computed": "1.28688939736700722953473804336792224215209489530865570679660e-85",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-35",
@@ -14,7 +14,7 @@
     },
     {
       "name": "relation_V3_from_V1",
-      "computed": "2.17336297891841096820218862981307002736380748755339316549983e-70",
+      "computed": "1.28688939736700722953473804336792224215209489530865570679660e-85",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-35",
@@ -22,7 +22,7 @@
     },
     {
       "name": "extraction_is_centering",
-      "computed": "2.17336297891841096820218862981307002736380748755339316549983e-70",
+      "computed": "6.43444698683503614767369021683961121076047447654327853398301e-86",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-35",
@@ -49,23 +49,24 @@
   "durationMs": 0,
   "computation": "qbeta-5two-saddle-sum-rule-and-provenance",
   "scriptFile": "qbeta_5two_saddle_sum_rule_and_provenance_probe.py",
-  "scriptHash": "33f77214b2da",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "scriptHash": "07f37f251ea4",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -79,9 +80,9 @@
     "identities": {
       "sum_Re_V": "-14.8044066016340379282517364998",
       "minus_3_pi2_over_2": "-14.8044066016340379282517364998",
-      "sum_residual": "2.89782e-70",
-      "relation_residual": "2.17336e-70",
-      "centering_residual": "2.17336e-70"
+      "sum_residual": "1.28689e-85",
+      "relation_residual": "1.28689e-85",
+      "centering_residual": "6.43445e-86"
     },
     "provenance": {
       "extraction_sigma1": "1.3791943096610752232",
@@ -109,7 +110,7 @@
         "y^3-3y^2+4y-1": "0.476813",
         "y^3-2y^2+4y-1": "0.242075"
       },
-      "five_two_residual": "2.89782e-70"
+      "five_two_residual": "1.28689e-85"
     },
     "proof_status": {
       "status": "NUMERICALLY VERIFIED to 80 dps, NOT PROVED",
@@ -120,6 +121,6 @@
       "why_not_closed": "one equation, two unknowns (A = 0.9717306815, B = 0.3514640301, no evident closed form for either separately)",
       "identified_route": "Kubert/distribution relation Li2(z^n) = n sum_k Li2(zeta_n^k z) applied to Li2(y^2) = Li2((1-y)^3), which supplies a second relation at the cost of omega*(1-y) arguments"
     },
-    "verdict": "SUM RULE: sum_j Re V_j = -3 pi^2/2 exactly (residual 2.9e-70 at 50 dps), equivalently V3 = -2 Re V1 - 3 pi^2/2. The corpus's pi^2/2 'extraction' shift is therefore the unique CENTERING that makes the three saddle values sum to zero, not an unexplained fudge. It is SPECIFIC to the 5_2 cubic, not branch bookkeeping: five control cubics of the same shape -- four sharing 5_2's prod(y)=1 constraint -- miss the target by 0.162 to 2.83, so the identity is an arithmetic property of the 5_2 saddle cubic (Bloch-group / dilogarithm-ladder shaped), NOT a formal artifact. It is verified to 80 digits but NOT PROVED. PROVENANCE: both long-unexplained literals ARE that convention to ~4 digits (rel 7.85e-5 and 0.000105), so the earlier 'matches neither convention' verdict was wrong -- the formula was right and the evaluation was sloppy. The pair violates the exact relation by 7.3e-5, so the two were computed independently. Li_2 truncation and root imprecision are both REFUTED as the error source (scope-(a), direct test); the residual ~1e-4 stays OPEN but is now bounded to a 4-digit evaluation error in a correct formula. V3 no longer needs to be carried as an independent literal: (REL) gives it from V1."
+    "verdict": "SUM RULE: sum_j Re V_j = -3 pi^2/2 exactly (residual 1.29e-85 at 50 dps), equivalently V3 = -2 Re V1 - 3 pi^2/2. The corpus's pi^2/2 'extraction' shift is therefore the unique CENTERING that makes the three saddle values sum to zero, not an unexplained fudge. It is SPECIFIC to the 5_2 cubic, not branch bookkeeping: five control cubics of the same shape -- four sharing 5_2's prod(y)=1 constraint -- miss the target by 0.162 to 2.83, so the identity is an arithmetic property of the 5_2 saddle cubic (Bloch-group / dilogarithm-ladder shaped), NOT a formal artifact. It is verified to 80 digits but NOT PROVED. PROVENANCE: both long-unexplained literals ARE that convention to ~4 digits (rel 7.85e-5 and 0.000105), so the earlier 'matches neither convention' verdict was wrong -- the formula was right and the evaluation was sloppy. The pair violates the exact relation by 7.3e-5, so the two were computed independently. Li_2 truncation and root imprecision are both REFUTED as the error source (scope-(a), direct test); the residual ~1e-4 stays OPEN but is now bounded to a 4-digit evaluation error in a correct formula. V3 no longer needs to be carried as an independent literal: (REL) gives it from V1."
   }
 }

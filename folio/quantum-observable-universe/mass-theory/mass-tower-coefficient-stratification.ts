@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:mass-tower-coefficient-stratification",
+  proofs: ["prf:mass-tower-coefficient-stratification-sketch"],
   renamedFrom: ["prop:mass-tower-coefficient-stratification"],
   authorNotes: [
     { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-g1do." },

@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Quantum Networks and Entanglement"
+msgstr "Квантовые сети и запутанность"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electrical networks and Kron reduction"
+msgstr "Электрические цепи и редукция Крона"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination"
+msgstr "Законы цепей $\\mathrm{SU}_q(2)$, индуктивность гиратора и исключение Грёбнера"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Network collisions, rebound forces, and current rerouting"
+msgstr "Столкновения в сетях, силы отскока и перенаправление токов"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata"
+msgstr "Электрослабая проекция Картана, континуальный предел Максвелла и конструктивные страты базового кольца"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Huygens $q$-geodesics and tetrahedral belt folding"
+msgstr "$q$-геодезические Гюйгенса и складывание тетраэдрального пояса"
+
+#: folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts
+msgctxt "title"
+msgid "Notes et remarques: Kron reductions and Huygens $q$-geodesics"
+msgstr "Notes et remarques: редукции Крона и $q$-геодезические Гюйгенса"

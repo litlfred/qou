@@ -26,7 +26,7 @@
     "temperley-lieb",
     "spatially-one-dimensional",
     "spin-chain",
-    "convention-d",
+    "two-row-markov-trace",
     "bethe-string"
   ],
   "text": "tl-is-the-xxz-chain.md",

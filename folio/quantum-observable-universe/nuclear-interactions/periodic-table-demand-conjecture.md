@@ -10,7 +10,7 @@ $$
 
 *where $\mathcal{A}(Z, N)$ is the derived atom ([derived atom](#def:derived-atom)) and $|\mathrm{dem}|$ is the demand magnitude ([demand stability](#prop:demand-stability)).*
 
-## Formal statement
+**Formal statement**
 
 Let $\mathcal{V} \subset \mathbb{Z}_{\geq 0}^2$ be the set of pairs $(Z, N)$ such that $\mathcal{A}(Z, N)$ minimizes demand at fixed $A$:
 
@@ -29,7 +29,7 @@ $$
 
 **Conjecture.** *$\mathcal{V}$ coincides with the experimentally observed valley of stability for all $A \leq 238$.*
 
-## Subsidiary conjectures
+**Subsidiary conjectures**
 
 **(i) Magic numbers from demand closure.**
 *The nuclear magic numbers $\{2, 8, 20, 28, 50, 82, 126\}$ are the values of $Z$ (or $N$) at which the nucleus $\mathcal{N}(Z, N)$ achieves demand closure $\mathrm{dem}(\mathcal{N}) = \varnothing$ for at least one value of the complementary quantum number.*
@@ -40,7 +40,7 @@ $$
 **(iii) Drip lines from Layer-2 binomial dissociation.**
 *Microscopic braid reduction ([Unique nuclear normal form via Gröbner reduction in $H_n(q)$](#prop:nuclear-groebner-reduction)) terminates with a finite normal form for every braid word. The proton and neutron drip lines arise instead in the macroscopic toric layer ([Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck](#prop:nuclear-chamber-groebner-basis)): crossing the drip wall flips the binomial orientation $x_{(Z, N \pm 1)} \to x_{(Z, N)} x_{p/n}$, so the normal form ceases to be a connected degree-$1$ nuclide monomial ([LP-confined element of $H_3(q)$](#def:lp-confined)) and reduces to a disconnected product $x_{\mathrm{core}} x_{p/n}^k$ (or exceeds the finite hole capacity $u_s + w_s = C_s$ of the active Mayer--Jensen shells).*
 
-## Inductive verification
+**Inductive verification**
 
 This conjecture is verified computationally by inductive Gröbner--Shirshov reduction ([derived atom](#def:derived-atom)). For each $A$:
 
@@ -50,7 +50,7 @@ This conjecture is verified computationally by inductive Gröbner--Shirshov redu
 
 The inductive reduction ensures polynomial scaling. Each new nucleon multiplies a bounded-size normal form element by a typed crossing and reduces. For $A \leq 12$, this is computationally tractable. For $A > 12$, the transfer matrix identities $C_{pp}^2 = h_{\mathrm{A}} C_{pp} + \mathbf{1}$ and $C_{nn}^2 = h_{\mathrm{A}} C_{nn} + \mathbf{1}$ compress the calculation.
 
-## Predicted vs observed for $A \leq 4$
+**Predicted vs observed for $A \leq 4$**
 
 | $A$ | Predicted $(Z_*, N_*)$ | Observed | $|\mathrm{dem}_*|$ |
 |:---:|:---|:---|---:|

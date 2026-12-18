@@ -495,7 +495,7 @@ def dubois_yamaguchi_wirtinger_cross_check() -> dict:
 
 
 if __name__ == "__main__":
-    mp.mp.dps = int(sys.argv[1]) if len(sys.argv) > 1 else max(mp.mp.dps, 80)
+    set_compute_dps(int(sys.argv[1]) if len(sys.argv) > 1 else max(mp.mp.dps, 85))
 
     print(f"1-loop adjoint torsion from NZ data — mpmath dps={mp.mp.dps}\n")
 
@@ -545,7 +545,14 @@ if __name__ == "__main__":
     digB = int(-mp.log10(relB)) if relB > 0 else 999
     # unified relation  exp(2 c0) = 2^{c-1}/|det J|  =>  c0 = (1/2) log(2^{c-1}/|det|)
     c0B_pred = mp.log(mp.power(2, ncB - 1) / tauB) / 2
-    c0B_measured = mp.mpf("-1.3828105122579213")         # W1 Jones-side, NMAX=56 (borromean-jones-1loop-torsion.witness.json)
+    _c0B_upstream_str = str(
+        json.loads(
+            (HERE / "probes" / "borromean-jones-1loop-torsion.witness.json").read_text(
+                encoding="utf-8"
+            )
+        )["data"]["fit_vol_fixed"]["c0"]
+    )
+    c0B_measured = mp.mpf(_c0B_upstream_str)  # W1 Jones-side, NMAX=56 (borromean-jones-1loop-torsion.witness.json)
     csigB = mp.power(2, (ncB - 1) / mp.mpf(2)) * tauB ** (mp.mpf(-1) / 2)
     print(f"\n  CROSS-CHECK  L6a4 (Borromean, c={ncB}) — corpus |det|=64 (W1/#4238):")
     print(f"    |tau| = {mp.nstr(tauB, 18)}  (target 2^6=64; ~{digB} digits)")
@@ -602,7 +609,7 @@ if __name__ == "__main__":
             "corpus_source": "computations/probes/borromean_nz_adjoint_torsion.py (W1, PR #4238, 2026-07-25) already has |det|=64; reproduced here independently",
             "c_sigma_derived": fmt(csigB),
             "c0_predicted_unified_law": fmt(c0B_pred),
-            "c0_measured_W1_jones": "-1.3828105122579213",
+            "c0_measured_W1_jones": _c0B_upstream_str,
             "note": "Legacy unflattened |det J|=64 = 2^3 * 8 vs invariant |tau_DG(L6a4)|=8; universal b-independent law gives c_sigma = 2^{-1/2} * 8^{-1/2} = 1/4 => c0 = -1/2 ln 16 = -1.3863 vs W1 Jones-side -1.3828."},
         "dubois_yamaguchi_2012_wirtinger_cross_check": dy_report,
         "corrects_prior_inference": "qou-k00d/PR#4571 recorded tau=2sqrt(2); unflattened 1-loop gave |det J|=4sqrt(2)=2^{5/2}; Dubois-Yamaguchi 2012 Thm 5 eq. (15) + Porti cusp-shape change-of-curve pins triangulation-invariant |T_mu(4_1)|=sqrt(3)/2 and |T_mu(L5a1)|=sqrt(2), deriving c_sigma(L5a1)=2^{-3/4} with zero per-cusp factor.",
@@ -613,11 +620,11 @@ if __name__ == "__main__":
     }
     out = Path(__file__).resolve().parent / "whitehead-c-sigma-torsion.witness.json"
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     wit.setdefault("engine", "mpmath")
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine="mpmath", q0_anchor=False)
-    out.write_text(json.dumps(wit, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    atomic_write_json(out, wit)
     print(f"\n  Witness: {out}")
     sys.exit(0 if (ok and dy_all_passed) else 1)

@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
   "engineVersion": "numpy 2.5.0",
-  "computedAt": "2026-11-24T13:49:59.823759+00:00",
-  "commitSha": "acb646cc6fe482bb452007b31eba2d1d358cefe0",
+  "computedAt": "2026-12-16T01:01:32.270493+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "A1_chain_attachment_is_exactly_rank_one",
@@ -54,15 +54,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 10,
   "computation": "three_body_term_has_the_wrong_sign_probe",
   "scriptFile": "three_body_term_has_the_wrong_sign_probe.py",
-  "scriptHash": "9b46e7611d5a",
-  "scriptCommitSha": "884e4ab20d628ae6f6261536cbbfb7bd043e5083",
+  "scriptHash": "2c909fab7f9f",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -72,8 +72,9 @@
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "56872bc54313b172"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

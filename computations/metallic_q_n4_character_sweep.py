@@ -37,6 +37,13 @@ at specific real q values.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from datetime import datetime, timezone
@@ -58,7 +65,11 @@ def delta_n(n: int) -> mp.mpf:
 PHI = delta_n(1)
 DELTA_SILVER = delta_n(2)
 DELTA_BRONZE = delta_n(3)
-Q0 = mp.mpf("1.1099785955541805")
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin (bean qou-1c4y). It was the
+# 17-digit CODATA-2018 muon literal 1.1099785955541805.
+from q_parameter import q_at  # noqa: E402
+Q0 = q_at(mp.mp.dps)
 
 
 def q_int(k: int, q: mp.mpf) -> mp.mpf:
@@ -381,13 +392,15 @@ def main() -> None:
     # Provenance stamp (bean qou-4un2): this producer writes its
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    # scriptFile a downstream pass had added. q0 is the sweep's lower
+    # endpoint and is recorded as q_0_substrate, so the anchor is stamped from
+    # the payload (it was declared q0-independent, which the re-pin refuted).
     import os as _os  # noqa: E402 -- provenance stamp
     from qou_substrate.witness import WitnessBuilder as _WB
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nWitness: {out}", file=sys.stderr)
 
     # Print summary

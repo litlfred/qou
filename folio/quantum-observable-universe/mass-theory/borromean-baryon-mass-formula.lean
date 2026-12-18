@@ -108,7 +108,7 @@ theorem mass_formula_shape
       + skeinContribution k := by
   rfl
 
-/-- **External axiom (§3b-cond, `conj:borromean-baryon-mass-formula`):
+/-- **External axiom (§3b-cond, `ident:borromean-baryon-mass-formula`):
     Borromean baryon mass formula matches CODATA.**
 
     Packages the conjecture that `baryonMassOverMe q k` evaluated at

@@ -18,13 +18,8 @@ msgstr "El sistema de raíces $A_2$ a partir del trenzado de tres hebras"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "$q$-Deformation and the hyperbolic weight lattice"
-msgstr "$q$-deformación y el retículo de pesos hiperbólico"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "Flavor representations and charge assignments"
-msgstr "Representaciones de sabor y asignaciones de carga"
+msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
+msgstr "Retículo de pesos $q$-deformado y asignaciones de cargas de sabor"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
@@ -33,20 +28,40 @@ msgstr "El octete mesónico mediante descomposición tensorial"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Baryon multiplets and the Borromean decuplet"
-msgstr "Multipletes bariónicos y el decuplete borromeo"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr "Álgebra de color a partir de la estabilización octoniónica"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "The knot–particle–force dictionary"
-msgstr "El diccionario nudo–partícula–fuerza"
+msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
+msgstr "Dualidad cuántica de Schur–Weyl, el decuplete borromeo y el octete bariónico"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Open problems in flavor and gauge structure"
-msgstr "Problemas abiertos en la estructura de sabor y de gauge"
+msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
+msgstr "Momentos magnéticos constituyentes, acoplamiento axial y mezcla anular del nonete"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
+msgstr "Diccionario sabor–fuerza, cierre de polarizabilidad y problemas estructurales abiertos"
+
+#~ msgctxt "title"
+#~ msgid "$q$-Deformation and the hyperbolic weight lattice"
+#~ msgstr "$q$-deformación y el retículo de pesos hiperbólico"
+
+#~ msgctxt "title"
+#~ msgid "Flavor representations and charge assignments"
+#~ msgstr "Representaciones de sabor y asignaciones de carga"
+
+#~ msgctxt "title"
+#~ msgid "Baryon multiplets and the Borromean decuplet"
+#~ msgstr "Multipletes bariónicos y el decuplete borromeo"
+
+#~ msgctxt "title"
+#~ msgid "The knot–particle–force dictionary"
+#~ msgstr "El diccionario nudo–partícula–fuerza"
+
+#~ msgctxt "title"
+#~ msgid "Open problems in flavor and gauge structure"
+#~ msgstr "Problemas abiertos en la estructura de sabor y de gauge"

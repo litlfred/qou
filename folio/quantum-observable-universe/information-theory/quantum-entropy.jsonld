@@ -12,28 +12,21 @@
   ],
   "label": "def:quantum-entropy",
   "kind": "definition",
-  "title": "Quantum entropy as a non-abelian surface integral",
+  "title": "Quantum entropy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-operational-entropy",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/def-yekutieli-triple"
-  ],
-  "cites": [
-    "references/yekutieli2015"
+    "papers/quantum-observable-universe/blocks/def-quantum-temperature",
+    "papers/quantum-observable-universe/blocks/def-quantum-pressure"
   ],
   "tags": [
     "entropy",
     "statistical-mechanics",
-    "non-abelian-stokes",
-    "surface-integral",
-    "operational-entropy",
-    "yekutieli"
+    "free-energy"
   ],
   "defines": [
     "quantum-entropy"
   ],
-  "leanRef": "qou:QOU.Information.quantumEntropy",
+  "leanRef": "qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp",
   "text": "quantum-entropy.md",
-  "leanSource": "quantum-entropy.lean",
   "provenance": "authored"
 }

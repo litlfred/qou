@@ -28,7 +28,7 @@ $$
    = -\frac{(q^4 + 1)(q^2 - 1)}{4 q^3}.
 $$
 
-## Proved identities
+**Proved identities**
 
 | proved statement |
 |---|
@@ -41,7 +41,7 @@ $$
 | **the 11-crossing matrix-product trace difference** |
 
 
-## Laurent decomposition and the ε^k growth
+**Laurent decomposition and the ε^k growth**
 
 Unlike V_(3) where the inverse-Laurent has only one term ($q^{-1}/4$,
 giving bounded oscillation), V_(2,1) has two inverse terms ($q^{-1}/4$
@@ -49,7 +49,7 @@ and $q^{-3}/4$), and the $q^{-3}/4$ term has $\binom{k+2}{2}$ growth
 $\sim k^2/2$. This matches the observed asymptotic $\sim k(k+3)/2$
 for the V_(2,1) coefficients.
 
-## The matrix-product trace identity
+**The matrix-product trace identity**
 
 The full matrix-product trace identity is proved:
 

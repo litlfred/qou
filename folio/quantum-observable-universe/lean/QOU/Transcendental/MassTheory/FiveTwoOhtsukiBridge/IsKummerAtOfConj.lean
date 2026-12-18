@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.IsKummerAtOhtsukiArgs.ofForall
+import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.IsKummerAtOhtsukiArgsOfForall
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp

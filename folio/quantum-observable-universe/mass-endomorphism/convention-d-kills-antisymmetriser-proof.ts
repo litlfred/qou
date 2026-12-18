@@ -10,5 +10,5 @@ export default proof({
     validation: "not_checked",
   },
   uses: ["prop:convention-d-kills-antisymmetriser"],
-  tags: ["temperley-lieb", "convention-d", "wedderburn-weights"],
+  tags: ["temperley-lieb", "two-row-markov-trace", "wedderburn-weights"],
 });

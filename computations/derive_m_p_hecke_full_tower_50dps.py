@@ -130,8 +130,8 @@ from datetime import datetime, timezone
 
 import mpmath as mp
 
-from _precision import set_compute_dps, fmt  # noqa: E402
-set_compute_dps()
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
@@ -321,12 +321,12 @@ def derive_full_tower(
         "Z": Z,
         "N": N,
         "knot_type": knot_type,
-        "T1_descended_50dps": str(t1),
-        "T2_single_Li2q_50dps":    str(t2),
-        "T3_pair_Li2q_50dps":      str(t3),
-        "T4_Frobenius_50dps": str(t4),
-        "T5_chirality_BW_50dps_cat_units": str(t5_cat),
-        "T6_Habiro_residue_50dps_cat_units": str(t6_cat),
+        "T1_descended_50dps": fmt(t1),
+        "T2_single_Li2q_50dps":    fmt(t2),
+        "T3_pair_Li2q_50dps":      fmt(t3),
+        "T4_Frobenius_50dps": fmt(t4),
+        "T5_chirality_BW_50dps_cat_units": fmt(t5_cat),
+        "T6_Habiro_residue_50dps_cat_units": fmt(t6_cat),
         "tower_convention": (
             "Paper canon: m(β) = |Π V̂_i| − Σ Li_2^q(−|V̂_i|) "
             "− Σ_{i<j} z² Li_2^q(−|V̂_i V̂_j|) + T4 + T5 + T6 + …. "
@@ -335,8 +335,8 @@ def derive_full_tower(
             "residue bridge.  T7+ pending (σ-shell α_5 for A=1 atoms "
             "is research-scope)."
         ),
-        "m_hecke_50dps":      str(m_hecke),
-        "wedderburn_vols_full_50dps": [str(v) for v in vols],
+        "m_hecke_50dps":      fmt(m_hecke),
+        "wedderburn_vols_full_50dps": [fmt(v) for v in vols],
     }
     # Owner-gated: only record the channel for non-default ("std") runs so
     # the production witness (channel="full") stays byte-identical.
@@ -384,7 +384,7 @@ def main() -> int:
         e = derive_full_tower("electron", per_gen_w, Z=0, N=0, knot_type="none", q0=q0, qi=qi, z=z, channel=channel)
     except KeyError:
         print("  NOTE: electron not in per-gen witness — skipping (CAL-1 anchor)")
-        e = {"m_hecke_50dps": str(M_E_MEV)}  # fall back to CAL-1 anchor
+        e = {"m_hecke_50dps": fmt_datum(M_E_MEV, 11)}  # fall back to CAL-1 anchor
 
     m_p_hecke = mp.mpf(p["m_hecke_50dps"])
     m_n_hecke = mp.mpf(n["m_hecke_50dps"])
@@ -443,33 +443,33 @@ def main() -> int:
     builder._upstream_hashes.append(per_gen_hash)
     builder.add_assertion(
         "m_p_within_1_percent",
-        computed=str(rel_diff_p),
+        computed=fmt(rel_diff_p),
         expected="0",
-        tolerance=0.01,
+        tolerance="0.01",
     )
     builder.add_assertion(
         "m_p_within_2_percent",
-        computed=str(rel_diff_p),
+        computed=fmt(rel_diff_p),
         expected="0",
-        tolerance=0.02,
+        tolerance="0.02",
     )
     builder.add_parameter("q_0_50dps", str(per_gen_w["parameters"]["q_0_50dps"]))
-    builder.add_parameter("M_E_MEV_CAL1", str(M_E_MEV))
+    builder.add_parameter("M_E_MEV_CAL1", fmt_datum(M_E_MEV, 11))
     builder.add_data("particles", {"proton": p, "neutron": n, "electron": e})
     builder.add_data("ratios", {
-        "m_p_over_m_e_50dps": str(ratio_pe),
-        "m_n_over_m_e_50dps": str(ratio_ne),
+        "m_p_over_m_e_50dps": fmt(ratio_pe),
+        "m_n_over_m_e_50dps": fmt(ratio_ne),
     })
     builder.add_data("predictions_MeV", {
-        "m_p_pred_50dps": str(m_p_pred_MeV),
-        "m_n_pred_50dps": str(m_n_pred_MeV),
+        "m_p_pred_50dps": fmt(m_p_pred_MeV),
+        "m_n_pred_50dps": fmt(m_n_pred_MeV),
     })
     builder.add_data("comparisons", {
-        "m_p_codata_MeV":  str(M_P_MEV_CODATA),
-        "rel_diff_p":      str(rel_diff_p),
-        "rel_diff_p_ppm":  str(rel_diff_p * mp.mpf("1e6")),
+        "m_p_codata_MeV":  fmt_datum(M_P_MEV_CODATA, 11),
+        "rel_diff_p":      fmt(rel_diff_p),
+        "rel_diff_p_ppm":  fmt(rel_diff_p * mp.mpf("1e6")),
     })
-    builder.set_content_block("conj:mass-endomorphism-tower")
+    builder.set_content_block("ident:mass-endomorphism-tower")
     builder.add_data("lean_uniqueness_ref", lean_uniqueness_ref("proton"))
     builder.save()
     print(f"\n  Wrote {OUT_PATH.name}")

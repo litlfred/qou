@@ -21,7 +21,7 @@ series in $\hbar$, of the kind whose
 in this chapter. Each $a > 0$ in the support labels an **instanton sector**,
 weighted by $e^{-a/\hbar}$.
 
-## Why the lexicographic order
+**Why the lexicographic order**
 
 The order puts the instanton weight first. For $a > 0$ and any integers $n, m$,
 the exponent $(a, n)$ comes after $(0, m)$: an instanton monomial is smaller
@@ -40,7 +40,7 @@ That is the bookkeeping that the alien calculus of
 [the surrounding resurgence vocabulary](#rem:ecalle-borel-resurgence-vocabulary)
 needs.
 
-## Scope
+**Scope**
 
 Everything here is algebra: the definition is a ring, and no sum is evaluated.
 Turning a transseries into a function of $\hbar$ is the resummation step, which

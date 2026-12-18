@@ -1,0 +1,1665 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/flavor-split-substrate",
+    "path": "folio/quantum-observable-universe/mass-theory/flavor-split-substrate"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f",
+          "lean": "7a0106522da0"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f",
+          "lean": "7a0106522da0"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Applied Milnor exposition standard (H1-H8) and brevity rules. Shortened sentences, removed editorializing ('surprisingly', 'remarkably'), replaced 'this book' with 'this paper', and maintained Math, markdown, and cross-block consistency.",
+        "reviewed_at": "2026-07-07T14:26:56.550468Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.550468Z"
+        },
+        "field_hash": {
+          "md": "3cea151c9e62",
+          "ts": "8c5035c46a9f"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. Three-line statement with every symbol defined in the same sentence; interpretation and comparison now live in their own remarks."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Drifted Lean file found via module path components. Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T01:05:41.000Z",
+        "reviewed_sha": "150027a6d84e5f98eba54dcf37e09e7dbbba2bc0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-narrative-lean-equiv. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9e573cea21c2",
+          "ts": "3d5aefe05887",
+          "lean": "81f19ccd534b",
+          "lean_statement": "4da4c807f57c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:05:00.000Z",
+        "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
+        "severity": "major",
+        "evidence": "QA of #8917 at d18147eb9d (Lean target QOU.HadronicMass.flavor_split_substrate restated). The .md states (m_n - m_p)/M_N ~ (q-1)^2(1-q^-4)/3 with \"requires no calibration\" and a CODATA match at q0. The Lean target now proves only that the two closed forms agree, delta_m_over_M_N_substrate q = delta_m_over_mu_avg_factored q / 3 for q != 0. That identity is true and sorry-free, but it is not the proposition: the identification of either formula with (m_n - m_p)/M_N (the pair-Skein ansatz of Step 2 of the proof block) is not in the Lean, and the md does not say the Lean covers only the identity. Introduced by this PR (the previous target also carried the CODATA bound). Fix belongs to the author: restate the proposition as the identity plus the ansatz as hypothesis, and move the CODATA comparison into a remark."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. lean-direct (-DautoImplicit=false -s 65536) on QOU/HadronicMass.lean exit 0; #print axioms flavor_split_substrate: propext, Classical.choice, Quot.sound (no sorryAx). Resolves the earlier major fail. The .md states, for every nonzero q, (q-1)^2(1-q^-4)/3 = hbar_q^2 h_q [2]_q / 3 with hbar_q = 1-q^-1, h_q = q-q^-1, [2]_q = q+q^-1. The Lean flavor_split_substrate {K} [Field K] (q : K) (hq : q != 0) states delta_m_over_M_N_substrate q = delta_m_over_mu_avg_factored q / 3, i.e. (q-1)^2(q^4-1)/(3q^4) = hbarQ^2 * h_q * [2]_q / 3. Same identity, same hypothesis; no approximation and no measured value on either side."
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-statement-integrity. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9e573cea21c2",
+          "ts": "3d5aefe05887",
+          "lean": "81f19ccd534b",
+          "lean_statement": "4da4c807f57c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:05:00.000Z",
+        "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
+        "severity": "major",
+        "evidence": "QA of #8917 at d18147eb9d (Lean target QOU.HadronicMass.flavor_split_substrate restated). Same gap as proof-narrative-lean-equiv: the Lean derives the formula identity, not the md claim about the mass splitting."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. lean-direct (-DautoImplicit=false -s 65536) on QOU/HadronicMass.lean exit 0; #print axioms flavor_split_substrate: propext, Classical.choice, Quot.sound (no sorryAx). Resolves the earlier major warn: the md statement is now the identity alone, which is exactly what the Lean derives (via delta_m_over_M_N_eq_factored_over_3, field_simp + ring)."
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-no-self-assuming-projection. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9e573cea21c2",
+          "ts": "3d5aefe05887",
+          "lean": "81f19ccd534b",
+          "lean_statement": "4da4c807f57c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:05:00.000Z",
+        "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
+        "evidence": "QA of #8917 at d18147eb9d (Lean target QOU.HadronicMass.flavor_split_substrate restated). flavor_split_substrate is a re-export of delta_m_over_M_N_eq_factored_over_3, proved by unfold + field_simp + ring. No class field projected."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. flavor_split_substrate re-exports delta_m_over_M_N_eq_factored_over_3, which is proved by unfold + rw [delta_m_factored_eq_closed] + ring; no class field is projected."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-no-trivial-true. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9e573cea21c2",
+          "ts": "3d5aefe05887",
+          "lean": "81f19ccd534b",
+          "lean_statement": "4da4c807f57c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:05:00.000Z",
+        "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
+        "evidence": "QA of #8917 at d18147eb9d (Lean target QOU.HadronicMass.flavor_split_substrate restated). Statement is a nontrivial rational-function identity in q, not True or X = X. #print axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. Conclusion is a nontrivial rational-function identity in q over a field, not True or X = X."
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-no-false-premise. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9e573cea21c2",
+          "ts": "3d5aefe05887",
+          "lean": "81f19ccd534b",
+          "lean_statement": "4da4c807f57c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:05:00.000Z",
+        "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
+        "evidence": "QA of #8917 at d18147eb9d (Lean target QOU.HadronicMass.flavor_split_substrate restated). Single hypothesis q != 0, satisfiable."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. Single hypothesis q != 0, satisfiable in every field."
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-no-decide-masking. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. No decide or native_decide in the identity chain (field_simp, ring, rw)."
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-no-unused-hypotheses. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9e573cea21c2",
+          "ts": "3d5aefe05887",
+          "lean": "81f19ccd534b",
+          "lean_statement": "4da4c807f57c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:05:00.000Z",
+        "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
+        "evidence": "QA of #8917 at d18147eb9d (Lean target QOU.HadronicMass.flavor_split_substrate restated). hq : q != 0 is used to clear q^-1 in field_simp."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. hq : q != 0 is passed to delta_m_factored_eq_closed, where field_simp uses it to clear q^-1."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-rater-strategy-clarity. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-rater-goal-plausibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. The goal is a true Laurent-polynomial identity; the witness two_algebraic_forms_agree_exactly also checks it at 3.5e-74."
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies proof-rater-novelty. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies voice-statement-no-interpretation. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). The statement is the identity alone; the pair-Skein reading and the factor table moved to rem:flavor-split-aether-interpretation, the CODATA comparison to rem:flavor-split-aether-codata-comparison."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). The statement is the identity alone; the pair-Skein reading and the factor table moved to rem:flavor-split-aether-interpretation, the CODATA comparison to rem:flavor-split-aether-codata-comparison."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies fit-section-chapter. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). Stays in the mass-theory pair-Skein section next to its proof and remarks."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). Stays in the mass-theory pair-Skein section next to its proof and remarks."
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies wall-side-statement. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9e573cea21c2",
+          "ts": "3d5aefe05887",
+          "lean": "81f19ccd534b",
+          "lean_statement": "4da4c807f57c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:05:00.000Z",
+        "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
+        "severity": "minor",
+        "evidence": "QA of #8917 at d18147eb9d (Lean target QOU.HadronicMass.flavor_split_substrate restated). The identity is purely algebraic but is stated over R; a generic field would suffice (AGENTS.md 7c). Minor."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). Pure algebraic identity in q with q nonzero; no evaluation at q0 and no measured value."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). Resolved (QA minor on #8917): the Lean identity and its defs are now stated over any field K, not R; pure algebra with q nonzero, no evaluation at q0 and no measured value."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies wall-side-proof. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). Lean proof is field_simp + ring on the identity; no archimedean step. The Lean defs are typed over R, a pre-existing choice not changed here."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). Lean proof is field_simp + ring on the identity; no archimedean step. The defs are now generic over a field K."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-false-claim. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-vacuous. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-circular. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-overclaim. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-hidden-dof. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-non-sequitur. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-lean-narrative-divergence. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "9e573cea21c2",
+          "ts": "3d5aefe05887",
+          "lean": "81f19ccd534b",
+          "lean_statement": "4da4c807f57c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:05:00.000Z",
+        "reviewed_sha": "d18147eb9d88b8d429d0df0eea55939d2c633173",
+        "severity": "major",
+        "evidence": "QA of #8917 at d18147eb9d (Lean target QOU.HadronicMass.flavor_split_substrate restated). Lean proves the algebraic identity only; the md statement is the physical approximation. See proof-narrative-lean-equiv."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38",
+          "lean": "b23e8f7495de",
+          "lean_statement": "81660ebfccd4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:20:00.000Z",
+        "reviewed_sha": "8e1db9fdd0de1228744ce32b1cc2750ca8b166a6",
+        "evidence": "QA re-refresh of #8917 at 8e1db9fdd0d. lean-direct (-DautoImplicit=false -s 65536) on QOU/HadronicMass.lean exit 0; #print axioms flavor_split_substrate: propext, Classical.choice, Quot.sound (no sorryAx). No divergence: both sides state the algebraic identity only. The md says \"every nonzero q\" without naming the base ring; the Lean is over any field, which is the more general reading."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-citation-misuse. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-definitional-ambiguity. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-empirical-fragility. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-physical-implausibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-reproducibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-referee-verdict. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). One displayed identity with every symbol defined in the same sentence."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). One displayed identity with every symbol defined in the same sentence."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies milnor-brevity. No issues found.",
+        "reviewed_at": "2026-07-07T23:33:58Z",
+        "reviewed_sha": "4b5879c70deeca229569629d60ae880b03a6dfbc",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). Three lines."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). Three lines."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:13.305Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "'requires no calibration to the u-d mass difference' is the proposition's claim itself",
+        "evidence": "substantive: zero-free-parameter content\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:13.374Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no rhetorical pivot construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:13.462Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no em dash construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:13.610Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no triples construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:13.685Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no closing aphorism construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:13.785Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no meta commentary construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:13.824Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no thesis restatement construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:14.014Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no performed warmth construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:14.051Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no superlative construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "19dd0ba3526e",
+          "ts": "8c5035c46a9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:27:14.090Z",
+        "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
+        "severity": "full proposition read; no nonspeakable construction present",
+        "evidence": "\r"
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). No instance."
+      }
+    ],
+    "uses-editorial-completeness": [
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:39:56.000Z",
+        "reviewed_sha": "cf267924b4994ad8beb7baeadb60522bf4f09c97",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). uses[] lists lem:pair-skein-mass-formula, which the proof's Step 1 applies; hbar_q, h_q, [2]_q are defined inline."
+      },
+      {
+        "field_hash": {
+          "md": "90e2ca66938d",
+          "ts": "b8ea99f9de38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v2"
+        },
+        "reviewed_at": "2026-11-21T18:52:15.000Z",
+        "reviewed_sha": "39db2a145a03afe57a55fb96d88f66c5b844daf2",
+        "evidence": "Full read of the restated proposition (owner choice 'Split it', #8917). uses[] lists lem:pair-skein-mass-formula, which the proof's Step 1 applies; hbar_q, h_q, [2]_q are defined inline."
+      }
+    ]
+  }
+}
