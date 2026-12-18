@@ -49,7 +49,7 @@ Where it lands:
 | self-consistency κ | "m_p/v is not a gauge coupling" (no-go) | the cubic is the planar Dyson / resolvent equation; α_v is a dressed propagator; contraction, uniqueness and loop expansion **proved** | P_res → P_rate: the law is a signed free compound Poisson law with rate [2]·μ₁, μ₁ = 1/(π b₁) | [`VevResolventContraction`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/VevResolventContraction.lean), [`VevFreeLawStructure`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/VevFreeLawStructure.lean) |
 | loop sign σ | a fit of one sign (4.4σ / 8.9σ) | three independent routes give the same premise: Frobenius–Schur (B), negated cumulants (E2), w₂-twisted q-2DYM (E1) | `EwLoopContentIsDoublet`: the loop runs over the weak doublet V, closed by ε | drafts B, E1 (not built) |
 | c = ℏ² vs h² | inert choice | h² **forced** under P_bar (bar-invariant law) or under a uniform jump law (EM already uses h²); ℏ² excluded by both; **applied in this PR** | P_bar | `ewLoopContraction_bar` |
-| dressing e = 1 | isolated by data, not derived | ([2]/2)^(n−2) on S_{0,n} from q-2DYM with classical bulk and quantum boundary (the only one of 2232 amplitudes that gives both trees) | `BulkClassicalBoundaryQuantum` | drafts A, E1 |
+| dressing e = 1 | isolated by data, not derived | ([2]/2)^(n−2) on S_{0,n} from q-2DYM with classical bulk and quantum boundary (the only one of 2232 amplitudes that gives both trees) | `CarrierStateNotSewn` (replaces `BulkClassicalBoundaryQuantum`, which breaks sewing; R3a) | drafts A, E1, R3a |
 | factor q | not derived | framing, writhe and Casimir **refuted**; one abelian unit twist (= one ordered Haar weight) | `OneAbelianUnitTwist` = `TreeOrderedSingletWeight` | drafts D, E1 |
 | zero mode 1/π | value proved, rule fitted | standard 2DYM gives no 1/π; U(1)^n gives n/(2e²A) | `AbelianZeroModeCoupling` (e² = 1/8) | draft E1 |
 | archimedean step | — | π enters once (1/Area = 1/(12p)); the cubic is linear in p; certificate with rational π bounds | none beyond a rational π enclosure | draft E4 |
@@ -97,6 +97,13 @@ cumulants (κ₂, κ₃) = (1, h); (E5) M_W = gv/2 and G_F = √2g²/(8M_W²) gi
   scalar (B and the N12 thread).
 
 - **W/Z dressing exponent (from the sin²θ_W(M_Z) thread, `/mnt/project-files/sin2-thetaw-2026-12-18/round3-report.md`).** Applied consistently, `BulkClassicalBoundaryQuantum` (cylinder-normalised, genus-blind) gives the W/Z dressing exponent e = 0, not the data-selected e = 2 used for m_Z/m_W. Every rule found that gives e = 2 counts fibre-surface crossings (2Δg = Δcrossings = Δb₁ = −Δχ) and needs four premises this attack does not make (`CarrierMassOnFibreSurface`, `RawEulerWeight`, `StepFromHeckeTrace`, `MassLinear`). The two countings (carriers here, fibre surfaces there) are incompatible: gluing fibre surfaces into the vev's S_{0,3} gives D¹³, not D¹. This is an open tension between two Conditional rows. Choosing between them by their miss is not allowed, so neither row changes here.
+
+- **Resolution of the W/Z clash (R3, `/mnt/project-files/ew-vev-attack-2026-12-18/R3/`).**
+  - *Sewing (R3a).* In the doublet sector of a 2D TQFT with amplitudes λ^χ μ^n, the sewing axioms plus "cylinder = identity" and Z(S_{0,3}) = D leave only (λ, μ) = (±D⁻¹, ±1), a raw Euler weight D^{−χ}. `BulkClassicalBoundaryQuantum` as first stated (cylinder-normalised at every genus) breaks the sewing axiom, so its W/Z exponent 0 is withdrawn.
+  - *Both counts hold.* Under λ = D⁻¹, carriers entering the vev as boundary states [c]·e, not sewn, give the vev tree D^{n−2}·Π[c] (e_EM = 0, e_EW = 1). Fibre surfaces F_k give D^{2k−2}, so Z/W = D² follows and `RawEulerWeight` becomes a consequence. The D¹³ arises only if the F_k are sewn into S_{0,3}, and nothing forces that.
+  - *New premise.* `CarrierStateNotSewn` replaces `BulkClassicalBoundaryQuantum`.
+  - *Remaining tension (N12).* The same weight gives H/W = D⁴, while the folio uses D¹.
+  - *Mixing reading (R3c), refuted.* D² is not Weinberg mixing: D⁴ − 1 = h²(q⁴+6q²+1)/(16q²) is not a square in ℚ(q), and the same obstruction holds for the whole m_Z/m_W. So the categorical θ_W conjecture (cos θ in ℚ(q)) and the mass map cannot both hold at ρ = 1.
 
 ## Third sector and predictions
 
