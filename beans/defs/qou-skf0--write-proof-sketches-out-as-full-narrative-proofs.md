@@ -1,0 +1,104 @@
+---
+# qou-skf0
+$schema: bean/1.0.0
+title: 'Write proof sketches out as full narrative proofs (45 Proof (sketch) blocks + 25 candidates)'
+status: todo
+type: epic
+priority: normal
+tags:
+    - narrative-proof
+    - proof-sketch
+created_at: 2026-12-18T18:55:00Z
+updated_at: 2026-12-18T18:55:00Z
+parent: qou-uisz
+---
+
+Owner, 2026-12-18 (thread "Add proof sketch and Lean-verified labels"): *"dispatch agent to work sketches -> full proofs. put in appropriate milestone"*. Milestone qou-lpep (Exposition & paper), epic qou-uisz (Fill missing narrative proofs).
+
+Since qou PR #15556 (with folio-assistant-sci #324, cat-harness-tools #2693) a proof block with `sketch: true` renders "Proof (sketch)" and QA warns (`proof-sketch`). Goal: each one becomes a full human narrative proof, then `sketch: true` is removed.
+
+## Rules
+- A full proof is a complete argument from definitions and proved results, readable without the Lean; no empirical values, no fitting, no measured inputs in a proof.
+- Proofs of conjectures (`of: conj:...`, 34 here): a full proof PROVES the conjecture, so promote it to a provable kind (qou-lean-rules §3b "Up": review dependents in the same PR). If it cannot be proved, keep `sketch: true` and say in a status authorNote which step is missing. Never present a conditional argument as a proof.
+- Lean: where the result has Lean, the narrative must match it (lean-semantic-equivalent ruling). Prefer writing Lean first when feasible.
+- Math changes need Carl's tap before a PR opens ("ask before any math PR"): batch by chapter, one card per batch.
+- Run `scripts/gen-block-jsonld.sh` and `scripts/proof-of-reciprocity-audit.py --check` before each PR.
+
+## Provable results (11): write the proof out
+- [ ] `prf:fl-action-multiplicative` (of `prop:fl-action-multiplicative`) — `folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative-proof.ts`
+- [ ] `prf:fl-embeddings-respect` (of `lem:fl-embeddings-respect`) — `folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-embeddings-respect-proof.ts`
+- [ ] `prf:fl-leaves-in-cells` (of `prop:fl-leaves-in-cells`) — `folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-in-cells-proof.ts`
+- [ ] `prf:skewed-cohomologous` (of `lem:skewed-cohomologous`) — `folio/leitner2005-formal-groups/deformation-theory/skewed-cohomologous-proof.ts`
+- [ ] `prf:mi-sw-abelianisation` — `folio/quantum-observable-universe/brings-surface/mi-sw-abelianisation-proof.ts`
+- [ ] `prf:quantum-peter-weyl-sketch` (of `prop:quantum-peter-weyl`) — `folio/quantum-observable-universe/fluid-dynamics/quantum-peter-weyl-proof.ts`
+- [ ] `prf:topological-decomposition-mass` — `folio/quantum-observable-universe/mass-endomorphism/topological-mass-conjecture-proof.ts`
+- [ ] `prf:topological-mass` — `folio/quantum-observable-universe/mass-endomorphism/topological-mass-proof.ts`
+- [ ] `prf:flavor-mass-splitting-bound` — `folio/quantum-observable-universe/mass-theory/flavor-mass-splitting-bound-proof.ts`
+- [ ] `prf:frobenius-self-duality-forces-lp-dual-extraction` — `folio/quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction-proof.ts`
+- [ ] `prf:u1-equivariant-reduction` — `folio/quantum-observable-universe/quantum-observable-universes/u1-equivariant-reduction-proof.ts`
+
+## Conjectures (34): prove and promote, or name the missing step
+- [ ] `prf:q-spectral-sobolev-sketch` (of `conj:q-spectral-sobolev`) — `folio/quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev-proof.ts`
+- [ ] `prf:topological-mass-dilogarithm-sketch` (of `conj:topological-mass-dilogarithm`) — `folio/quantum-observable-universe/mass-endomorphism/topological-mass-dilogarithm-proof.ts`
+- [ ] `prf:alpha-k-derivation-procedure-sketch` (of `conj:alpha-k-derivation-procedure`) — `folio/quantum-observable-universe/mass-theory/alpha-k-derivation-procedure-proof.ts`
+- [ ] `prf:archimedean-functor-uniqueness-sketch` (of `conj:archimedean-functor-uniqueness`) — `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-proof.ts`
+- [ ] `prf:atom-word-mass-derivation-sketch` (of `conj:atom-word-mass-derivation`) — `folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.ts`
+- [ ] `prf:bond-order-eq-jet-degree-sketch` (of `conj:bond-order-eq-jet-degree`) — `folio/quantum-observable-universe/mass-theory/bond-order-eq-jet-degree-proof.ts`
+- [ ] `prf:calibration-cohomology-alignment-sketch` (of `conj:calibration-cohomology-alignment`) — `folio/quantum-observable-universe/mass-theory/calibration-cohomology-alignment-proof.ts`
+- [ ] `prf:chirality-residue-mass-term-sketch` (of `conj:chirality-residue-mass-term`) — `folio/quantum-observable-universe/mass-theory/chirality-residue-mass-term-proof.ts`
+- [ ] `prf:curvature-rank-gb-stratification-sketch` (of `conj:curvature-rank-gb-stratification`) — `folio/quantum-observable-universe/mass-theory/curvature-rank-gb-stratification-proof.ts`
+- [ ] `prf:cyclotomic-depth3-dimension-synthesis-sketch` (of `conj:cyclotomic-depth3-dimension-synthesis`) — `folio/quantum-observable-universe/mass-theory/cyclotomic-depth3-dimension-synthesis-proof.ts`
+- [ ] `prf:cyclotomic-dimension-synthesis-all-depths-sketch` (of `conj:cyclotomic-dimension-synthesis-all-depths`) — `folio/quantum-observable-universe/mass-theory/cyclotomic-dimension-synthesis-all-depths-proof.ts`
+- [ ] `prf:graded-hecke-energy-truncation-bound-sketch` (of `conj:graded-hecke-energy-truncation-bound`) — `folio/quantum-observable-universe/mass-theory/graded-hecke-energy-truncation-bound-proof.ts`
+- [ ] `prf:hecke-mass-trace-sketch` (of `conj:hecke-mass-trace`) — `folio/quantum-observable-universe/mass-theory/hecke-mass-trace-proof.ts`
+- [ ] `prf:hook-weight-derivation-sketch` (of `conj:hook-weight-derivation`) — `folio/quantum-observable-universe/mass-theory/hook-weight-derivation-proof.ts`
+- [ ] `prf:mass-tower-coefficient-stratification-sketch` (of `conj:mass-tower-coefficient-stratification`) — `folio/quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification-proof.ts`
+- [ ] `prf:symbolic-character-table-sketch` (of `conj:symbolic-character-table`) — `folio/quantum-observable-universe/mass-theory/symbolic-character-table-proof.ts`
+- [ ] `prf:three-calibration-inputs-sketch` (of `conj:three-calibration-inputs`) — `folio/quantum-observable-universe/mass-theory/three-calibration-inputs-proof.ts`
+- [ ] `prf:transfer-matrix-level-independence-sketch` (of `conj:transfer-matrix-level-independence`) — `folio/quantum-observable-universe/mass-theory/transfer-matrix-level-independence-proof.ts`
+- [ ] `prf:unified-curvature-rank-mass-formula-sketch` (of `conj:unified-curvature-rank-mass-formula`) — `folio/quantum-observable-universe/mass-theory/unified-curvature-rank-mass-formula-proof.ts`
+- [ ] `prf:wenzl-bridge-applicability-qou-sketch` (of `conj:wenzl-bridge-applicability-qou`) — `folio/quantum-observable-universe/mass-theory/wenzl-bridge-applicability-qou-proof.ts`
+- [ ] `prf:wigner-coefficient-derivation-sketch` (of `conj:wigner-coefficient-derivation`) — `folio/quantum-observable-universe/mass-theory/wigner-coefficient-derivation-proof.ts`
+- [ ] `prf:bar-involution-invariance-sketch` (of `conj:bar-involution-invariance`) — `folio/quantum-observable-universe/nuclear-interactions/bar-involution-invariance-proof.ts`
+- [ ] `prf:gravity-spectral-prefactor-sketch` (of `conj:gravity-spectral-prefactor`) — `folio/quantum-observable-universe/observations/gravity-spectral-prefactor-proof.ts`
+- [ ] `prf:baryon-product-from-alt-sketch` (of `conj:baryon-product-from-alt`) — `folio/quantum-observable-universe/predicted-spectra/baryon-product-from-alt-proof.ts`
+- [ ] `prf:em-coupling-bring-zero-mode-sketch` (of `conj:em-coupling-bring-zero-mode`) — `folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode-proof.ts`
+- [ ] `prf:photon-ir-zero-mode-bring-sketch` (of `conj:photon-ir-zero-mode-bring`) — `folio/quantum-observable-universe/predicted-spectra/photon-ir-zero-mode-bring-proof.ts`
+- [ ] `prf:observability-q-independent-sketch` (of `conj:observability-q-independent`) — `folio/quantum-observable-universe/quantum-observable-universes/observability-q-independent-proof.ts`
+- [ ] `prf:q-dilogarithm-unique-sketch` (of `conj:q-dilogarithm-unique`) — `folio/quantum-observable-universe/quantum-observable-universes/q-dilogarithm-unique-proof.ts`
+- [ ] `prf:qou-obstruction-reduction-sketch` (of `conj:qou-obstruction-reduction`) — `folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction-proof.ts`
+- [ ] `prf:q-gl-classical-limit-sketch` (of `conj:q-gl-classical-limit`) — `folio/speculative-open-problems/q-geometric-langlands/q-gl-classical-limit-proof.ts`
+- [ ] `prf:q-gl-fiber-functor-sketch` (of `conj:q-gl-fiber-functor`) — `folio/speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor-proof.ts`
+- [ ] `prf:q-gl-obstruction-calc-sketch` (of `conj:q-gl-obstruction-calc`) — `folio/speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.ts`
+- [ ] `prf:q-hecke-eigenvalue-sketch` (of `conj:q-hecke-eigenvalue`) — `folio/speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.ts`
+- [ ] `prf:q-oper-hecke-sketch` (of `conj:q-oper-hecke`) — `folio/speculative-open-problems/q-geometric-langlands/q-oper-hecke-proof.ts`
+
+## Candidates (QA `proof-sketch-candidate`): review, then set `sketch: true` or `sketch: false`
+- `folio/quantum-observable-universe/braids-and-knots/q-casimir-exists-proof.ts`: defers: "is standard"
+- `folio/quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap-is-lusztig-proof.ts`: defers: "is standard"
+- `folio/quantum-observable-universe/braids-and-knots/murphy-basis-proof.ts`: defers: "is standard"
+- `folio/quantum-observable-universe/braids-and-knots/meson-qcg-fusion-identity-proof.ts`: short (152 chars)
+- `folio/quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular-proof.ts`: short (139 chars)
+- `folio/quantum-observable-universe/knots-particles-confinement/confinement-level-unique-proof.ts`: defers: "standard argument"
+- `folio/quantum-observable-universe/appendix-surreals/grothendieck-period-proton-pin-bridge-proof.ts`: defers: "analogous"
+- `folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-stokes-unimodular-proof.ts`: defers: "omitted here"
+- `folio/quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swap-proof.ts`: says "heuristic"
+- `folio/quantum-observable-universe/mass-theory/mtower-q-base-proof.ts`: short (45 chars)
+- `folio/quantum-observable-universe/mass-theory/confinement-categorical-proof.ts`: defers: "analogous"
+- `folio/quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe-proof.ts`: defers: "analogously"
+- `folio/quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance-proof.ts`: defers: "analogous"
+- `folio/quantum-observable-universe/mass-theory/ideal-tetrahedron-law-of-sines-proof.ts`: defers: "is similar"
+- `folio/quantum-observable-universe/mass-theory/flavor-split-substrate-proof.ts`: short (109 chars)
+- `folio/quantum-observable-universe/mass-theory/sl2-period-conserved-quantity-proof.ts`: defers: "straightforward"
+- `folio/quantum-observable-universe/mass-endomorphism/topological-mass-holonomy-proof.ts`: says "heuristic"
+- `folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent-cross-checks-proof.ts`: defers: "is standard"
+- `folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound-proof.ts`: says "heuristic"
+- `folio/quantum-observable-universe/nuclear-interactions/jucys-murphy-four-row-wigner-cusp-proof.ts`: defers: "analogous"
+- `folio/quantum-observable-universe/nuclear-interactions/wigner-spin-isospin-singlet-proof.ts`: defers: "is standard"
+- `folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-groebner-basis-proof.ts`: defers: "is standard"
+- `folio/leitner2005-formal-groups/commutative-approximation/fg1-to-spl1-proof.ts`: defers: "analogous"
+- `folio/leitner2005-formal-groups/commutative-approximation/weak-deformation-family-proof.ts`: defers: "analogous"
+- `folio/leitner2005-formal-groups/commutative-approximation/integration-proof.ts`: says "sketched"; defers: "analogous"
+- `folio/leitner2005-formal-groups/commutative-approximation/commutator-lemma-proof.ts`: defers: "analogous"
+- `.../mass-theory/plancherel-term-7-formulation-proof.ts`: title says "Proof sketch" but the argument reads complete (conditional); left for review
+- `.../mass-theory/qbeta-c4-from-c3-c8-product-identity-proof.ts`: title says "Proof sketch" but the argument reads complete (conditional); left for review
