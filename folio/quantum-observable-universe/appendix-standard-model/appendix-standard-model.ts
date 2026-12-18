@@ -113,6 +113,8 @@ export default chapter({
         "complex-skew-cayley-full-ckm-jarlskog",
         "complex-skew-cayley-full-ckm-jarlskog-proof",
         "common-scale-skew-cayley-ckm-texture",
+        "ckm-hodge-dual-coupling",
+        "ckm-three-plus-one-lines",
         "complex-skew-cayley-full-ckm-jarlskog-comparison",
       ],
     }),

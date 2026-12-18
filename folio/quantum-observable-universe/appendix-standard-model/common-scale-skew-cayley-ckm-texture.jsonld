@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
-    "papers/quantum-observable-universe/blocks/prose-sm-params-ckm"
+    "papers/quantum-observable-universe/blocks/prose-sm-params-ckm",
+    "papers/quantum-observable-universe/blocks/conj-ckm-hodge-dual-coupling",
+    "papers/quantum-observable-universe/blocks/conj-ckm-three-plus-one-lines"
   ],
   "cites": [
     "references/kobayashi-maskawa1973",
