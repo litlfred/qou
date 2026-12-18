@@ -544,6 +544,9 @@
   "lean/BraidKnotOctonion/SnWedderburnPartitionBridge.lean": {
    "type": 10
   },
+  "lean/BraidKnotOctonion/StateSumMarkovTrace.lean": {
+   "type": 13
+  },
   "lean/BraidKnotOctonion/TLCarrierBridge.lean": {
    "type": 1
   },
