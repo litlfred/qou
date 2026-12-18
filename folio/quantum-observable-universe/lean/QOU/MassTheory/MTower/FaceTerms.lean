@@ -1,4 +1,6 @@
 import QOU.MassTheory.MTower.LogDetSubmodular
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # F15e: faces, not edges — 2-cell terms on the nucleon simplex (algebraic core)

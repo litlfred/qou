@@ -178,7 +178,7 @@ theorem circ_swap_of_skew {f : α → α → k} (hf : IsSkew f) (a b c : α) :
   simp only [circ, hf a c, hf c b, hf b a]; ring
 
 theorem diag_zero [IsDomain k] [CharZero k] {f : α → α → k} (hf : IsSkew f) (a : α) :
-    f a a = 0 := (self_eq_neg k k).mp (hf a a)
+    f a a = 0 := self_eq_neg.mp (hf a a)
 
 theorem colsum_zero {f : α → α → k} (hf : InLam2Std f) (x : α) : ∑ y, f y x = 0 := by
   rw [show (∑ y, f y x) = ∑ y, -f x y from Finset.sum_congr rfl (fun y _ => hf.1 y x),
@@ -414,7 +414,7 @@ theorem skew_total_zero [IsDomain k] [CharZero k] {f : α → α → k} (hf : Is
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [← Finset.sum_neg_distrib]
     exact Finset.sum_congr rfl (fun j _ => hf j i)
-  exact (self_eq_neg k k).mp h1
+  exact self_eq_neg.mp h1
 
 /-- Existence in `Λ²(k^α) = grad(V_std) ⊕ Λ²V_std`. -/
 theorem decomposition_exists [IsDomain k] [CharZero k] (hunit : ∀ c : k, c ≠ 0 → IsUnit c)

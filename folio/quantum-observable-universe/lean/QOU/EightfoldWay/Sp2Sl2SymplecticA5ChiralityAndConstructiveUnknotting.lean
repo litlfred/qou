@@ -10,6 +10,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Basic
 
 set_option autoImplicit false
 
@@ -576,7 +577,7 @@ theorem s0_pair_prefix_one_step_descent (rest : List BraidLetter3) :
   refine ⟨.s0Pos :: .s0Pos :: rest, .s0Pos :: .s0Neg :: rest,
     FreeBraidEquiv.refl _, ?_, ?_⟩
   · exact ⟨[.s0Pos], rest, .s0Pos, rfl, rfl⟩
-  · simpa using FreeBraidEquiv.cancel [] rest .s0Pos
+  · exact FreeBraidEquiv.cancel [] rest .s0Pos
 
 theorem torusLinkBraid_succ (g : Nat) :
     torusLinkBraid (g + 1) = .s0Pos :: .s0Pos :: torusLinkBraid g := by

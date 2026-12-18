@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 
 /-!
 # Bring's `A₅` cannot act on the model cone by triad-respecting maps
@@ -105,7 +108,7 @@ theorem A5_to_unitQuaternion_trivial (h2 : (2 : R) ≠ 0)
     exact invA_ne_invB (hinj (Subtype.ext (hA'.trans hB'.symm)))
   -- By simplicity the kernel is everything.
   have hker : f.ker = ⊤ := by
-    rcases (IsSimpleGroup.eq_bot_or_eq_top_of_normal f.ker inferInstance) with h | h
+    rcases ((alternatingGroup.isSimpleGroup (α := Fin 5) (by simp)).eq_bot_or_eq_top_of_normal f.ker) with h | h
     · exact absurd ((MonoidHom.ker_eq_bot_iff f).mp h) hnotinj
     · exact h
   intro x

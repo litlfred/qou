@@ -12,6 +12,9 @@ import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+
+open scoped commutatorElement
 
 /-!
 # Why degree five: four independent forcings of the number 5
@@ -104,8 +107,8 @@ theorem commutator_kleinFour_le_bot : ⁅kleinFour, kleinFour⁆ ≤ ⊥ := by
   exact key g h hg hh
 
 /-- **`S₄` is solvable**: `S₄ ⊳ A₄ ⊳ V₄ ⊳ 1`. -/
-theorem perm_fin_four_isSolvable : IsSolvable (Perm (Fin 4)) := by
-  rw [isSolvable_def]
+theorem perm_fin_four_isSolvable : Group.IsSolvable (Perm (Fin 4)) := by
+  rw [Group.isSolvable_def]
   refine ⟨3, le_bot_iff.mp ?_⟩
   have h1 : derivedSeries (Perm (Fin 4)) 1 ≤ alternatingGroup (Fin 4) := by
     rw [derivedSeries_succ, derivedSeries_zero, Subgroup.commutator_le]
@@ -117,14 +120,14 @@ theorem perm_fin_four_isSolvable : IsSolvable (Perm (Fin 4)) := by
   exact (Subgroup.commutator_mono h2 h2).trans commutator_kleinFour_le_bot
 
 /-- `Sₙ` is solvable for `n ≤ 4` (it embeds in `S₄`). -/
-theorem perm_fin_isSolvable_of_le_four (n : ℕ) (hn : n ≤ 4) : IsSolvable (Perm (Fin n)) := by
+theorem perm_fin_isSolvable_of_le_four (n : ℕ) (hn : n ≤ 4) : Group.IsSolvable (Perm (Fin n)) := by
   haveI := perm_fin_four_isSolvable
   exact solvable_of_solvable_injective
     (Perm.viaEmbeddingHom_injective (Fin.castLEEmb hn))
 
 /-- **Five is the least non-solvable symmetric degree.** -/
 theorem least_nonsolvable_symmetric_degree :
-    (∀ n ≤ 4, IsSolvable (Perm (Fin n))) ∧ ∀ n, 5 ≤ n → ¬IsSolvable (Perm (Fin n)) :=
+    (∀ n ≤ 4, Group.IsSolvable (Perm (Fin n))) ∧ ∀ n, 5 ≤ n → ¬Group.IsSolvable (Perm (Fin n)) :=
   ⟨perm_fin_isSolvable_of_le_four, fun n hn =>
     Perm.not_solvable (Fin n) (by rw [Cardinal.mk_fin]; exact_mod_cast hn)⟩
 
@@ -132,8 +135,8 @@ theorem least_nonsolvable_symmetric_degree :
 `⊥` or `⊤` (simplicity); `⊥` would embed a group of order 60 in one of order at most 24. -/
 theorem alternating_five_hom_trivial (n : ℕ) (hn : n ≤ 4)
     (f : alternatingGroup (Fin 5) →* Perm (Fin n)) : f = 1 := by
-  rcases (alternatingGroup.isSimpleGroup_five).eq_bot_or_eq_top_of_normal f.ker
-      f.normal_ker with h | h
+  rcases (alternatingGroup.isSimpleGroup (α := Fin 5) (by simp)).eq_bot_or_eq_top_of_normal
+      f.ker with h | h
   · exfalso
     have hinj : Function.Injective f := (MonoidHom.ker_eq_bot_iff f).mp h
     have hc := Fintype.card_le_of_injective f hinj
@@ -555,7 +558,7 @@ theorem ico_generates :
   · exfalso
     have hi : K.index = 2 := by rw [hKcard, h] at hidx; omega
     haveI := Subgroup.normal_of_index_eq_two hi
-    rcases (alternatingGroup.isSimpleGroup_five).eq_bot_or_eq_top_of_normal K this with hb | ht'
+    rcases (alternatingGroup.isSimpleGroup (α := Fin 5) (by simp)).eq_bot_or_eq_top_of_normal K with hb | ht'
     · have : Nat.card K = 1 := by rw [hb]; exact Subgroup.card_bot
       omega
     · have : K.index = 1 := by rw [ht']; exact Subgroup.index_top
