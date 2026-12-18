@@ -61,8 +61,8 @@ Then PR [#1293](https://github.com/litlfred/qou/pull/1293) (05-26) relabelled 12
 R0 (on main). The ring-level `ProtonBlochRelation`; the 12 is a weight-0 rational next to a weight-2 regulator.
 
 R1 (new here). **Arithmetic index.** The figure-eight complement covers the Bianchi orbifold O₃ = H³/PSL(2, ℤ[ω])
-with degree 12 (Riley 1975). Check of Humbert's formula, 40 digits: Vol(O₃) = 3^{3/2}ζ_{ℚ(√−3)}(2)/(4π²) =
-0.16915693440160893750…, and Vol(4₁)/Vol(O₃) = 12.000…, v₃/Vol(O₃) = 6, Vol(M_V)/Vol(O₃) = 24,
+with degree 12 (Riley 1975). Exact check of Humbert's formula: Vol(O₃) = 3^{3/2}ζ_{ℚ(√−3)}(2)/(4π²) =
+√3·L(2, χ₋₃)/8, and since v₃ = (3√3/4)·L(2, χ₋₃), Vol(4₁)/Vol(O₃) = 12, v₃/Vol(O₃) = 6, Vol(M_V)/Vol(O₃) = 24,
 Vol(M_{V³})/Vol(O₃) = 72. With u = Vol(O₃) the law and the muon relation read
 
   m_μ/m_e = 12·u/ħ_q²,  m_p/m_e = 12·(2F_Bor·u/ħ_q² − 1),
@@ -108,7 +108,7 @@ indistinguishable and the 12 stays a fitted input.
 ## 6. Check script
 
 `computations/probes/proton_twelve_arithmetic_index/check_humbert.py` recomputes Vol(O₃) by Humbert's formula and the
-ratios above with mpmath at 40 digits. It checks a classical identity; it does not test the mass law and uses no
+ratios above exactly (symbolic in L(2, χ₋₃), with ζ(2) = π²/6 and L(2, χ₋₃) = (2/√3)·Cl₂(2π/3)). It checks a classical identity; it does not test the mass law and uses no
 measured value.
 
 ## 7. The three readings against def:mass-identity and qou-kpja (owner tap 14:43:51Z, "Compare all three readings first")
