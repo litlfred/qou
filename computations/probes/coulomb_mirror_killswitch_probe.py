@@ -109,7 +109,7 @@ def run():
         # Strong-core charge-symmetric split is 0 by the gg result (L_pp=L_pn=L_nn);
         # the higher-Z member loses ΔE_C of binding to extra Coulomb repulsion.
         dB_strong_cs = 0.0
-        dE_coulomb = float(mirror_displacement_mev(Zhi, Zlo, A))  # > 0
+        dE_coulomb = float(mirror_displacement_mev(Zhi, Zlo, A, cell="q0sq"))  # > 0
         dB_pred = dB_strong_cs + dE_coulomb          # B(lo) − B(hi) predicted
         dB_ame = None
         blo, bhi = bame(Zlo, A), bame(Zhi, A)

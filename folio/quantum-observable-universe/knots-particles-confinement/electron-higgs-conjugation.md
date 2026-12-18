@@ -1,4 +1,4 @@
-*Let $e = \sigma_0\sigma_1\sigma_0$ be the [electron](#def:electron-knot) word, $V = \sigma_0\sigma_1^{-1}$ the photon vertex, $4_1 = V^2$ and $H = \sigma_0^8$ the [Higgs boson](#def:higgs-boson) word, all in $H_3(q)$ with $h = q - q^{-1}$. Then:*
+*Let $e = \sigma_0\sigma_1\sigma_0$ be the electron word, $V = \sigma_0\sigma_1^{-1}$ the photon vertex, $4_1 = V^2$ and $H = \sigma_0^8$ the [Higgs boson](#def:higgs-boson) word, all in $H_3(q)$ with $h = q - q^{-1}$. Then:*
 
 1. *$e\,V\,e^{-1} = V^{-1}$, so $e\,4_1\,e^{-1} = 4_1^{-1}$ and $e\,V^3\,e^{-1} = V^{-3}$;*
 2. *$e\,\sigma_0^8\,e^{-1} = \sigma_1^8$;*
@@ -18,8 +18,8 @@
 
 *Item 4.* A direct matrix computation shows that both matrices satisfy $X^2 = (q - q^{-1})X + 1$ and that they satisfy the braid relation, so they define a representation of $H_3(q)$ with $h = q - q^{-1}$. In it $e$ is the product of the three matrices; its square is the identity matrix and its diagonal entries cancel. The reason is structural: $\Delta^2$ is central and acts on the irreducible $V_\lambda$ by $q^{2c(\lambda)}$, where $c(\lambda)$ is the sum of the contents of $\lambda$, and $c(2,1) = 0$; since $e$ is not scalar there, its eigenvalues are $1$ and $-1$.
 
-All four items are checked together in Lean as `QOU.ParticleSPolyRelations.electron_higgs_conjugation`: items 1–3 in $H_3$ over any commutative ring and any $h$, item 4 in the matrix representation over any commutative ring in which $q$ and $q^2 + 1$ are units. $\square$
+All four items are verified together by direct computation: items 1–3 in $H_3$ over any commutative ring and any $h$, item 4 in the matrix representation over any commutative ring in which $q$ and $q^2 + 1$ are units. $\square$
 
 Item 1 says that the electron acts on the figure-eight word by the mirror map. The knot $4_1$ is amphichiral, so its closure does not distinguish $4_1$ from $4_1^{-1}$; the braid algebra does, and the electron exchanges them. Item 2 says that the electron moves the boson word from the strand pair $(1,2)$ to the strand pair $(2,3)$. Both are automorphisms; neither is a coupling constant.
 
-Over a field the representation of item 4 is the irreducible block $(2,1)$ of $H_3(q)$. Among the vertex, its powers, the lepton words and the trefoil word, the electron is the only word whose $(2,1)$ character vanishes; this comes from the character computation of the particle-word table and is not formalised here. With the Markov weight of the alternating block equal to zero, as in convention D, the Markov trace of $e$ is carried by the trivial block alone, $\mathrm{tr}(e) = y_{(3)}\,q^3$. Whether this single-channel value is the electron's weight in the mass chart is not decided by the axioms.
+Over a field the representation of item 4 is the irreducible block $(2,1)$ of $H_3(q)$. Among the vertex, its powers, the lepton words and the trefoil word, the electron is the only word whose $(2,1)$ character vanishes; this comes from the character computation of the particle-word table and is not part of items 1–4. With the Markov weight of the alternating block equal to zero ($z = q^3/(q^2+1)$), the Markov trace of $e$ is carried by the trivial block alone, $\mathrm{tr}(e) = y_{(3)}\,q^3$. Whether this single-channel value is the electron's weight in the mass chart is not decided by the axioms.

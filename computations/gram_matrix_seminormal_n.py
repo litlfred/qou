@@ -116,36 +116,44 @@ def _exact_cond(M_sym: sp.Matrix, q_sym: sp.Symbol, q_val, dps: int = 60):
         return s_max / s_min
 
 
-def _eval_matrix(M_sym: sp.Matrix, q_sym: sp.Symbol, q_val: float,
-                 imag_tol: float = 1e-12) -> np.ndarray:
-    """Substitute q_sym -> q_val in M_sym, return numpy.ndarray (real).
+def _eval_matrix(M_sym: sp.Matrix, q_sym: sp.Symbol, q_val,
+                 dps: int = 60) -> np.ndarray:
+    """Substitute q_sym -> q_val in M_sym; return a dtype=object array of mpf.
 
-    Asserts the imaginary part of every entry is below `imag_tol` —
-    Hoefsmit's seminormal construction is real over real q for partitions
-    of finite n, so any non-negligible imaginary residue is a SymPy
-    sqrt-branch artefact (or a genuine bug) that must surface loudly.
+    Exact-arithmetic port (issue #14781): this returned float64, so every
+    rho_lam(sigma_k) left here rounded to binary64. It now goes through
+    `_eval_matrix_mp` at `dps` digits and keeps the mpf entries in an object
+    array, so numpy `@` and `np.trace` still work without a float round.
+
+    Hoefsmit's seminormal construction is real over real q for partitions of
+    finite n; `_eval_matrix_mp` keeps the real part, and the imaginary part is
+    checked here so that a SymPy sqrt-branch artefact (or a genuine bug)
+    surfaces loudly instead of being dropped.
     """
     rows, cols = M_sym.shape
-    out = np.zeros((rows, cols), dtype=np.float64)
-    for i in range(rows):
-        for j in range(cols):
-            v = M_sym[i, j].evalf(subs={q_sym: q_val})
-            re_v = float(sp.re(v))
-            im_v = float(sp.im(v))
-            if abs(im_v) > imag_tol:
-                raise ValueError(
-                    f"_eval_matrix: entry ({i},{j}) has non-negligible "
-                    f"imaginary part {im_v:.3e} > {imag_tol:.0e} "
-                    f"(SymPy sqrt-branch artefact or bug). Full value: {v}"
-                )
-            out[i, j] = re_v
+    q_exact = sp.nsimplify(str(q_val))
+    with mp.workdps(dps):
+        tol = mp.mpf(10) ** (-(dps - 10))
+        for i in range(rows):
+            for j in range(cols):
+                im_v = sp.im(sp.N(M_sym[i, j].subs(q_sym, q_exact), dps))
+                if abs(mp.mpf(str(im_v))) > tol:
+                    raise ValueError(
+                        f"_eval_matrix: entry ({i},{j}) has non-negligible "
+                        f"imaginary part {im_v} (SymPy sqrt-branch artefact "
+                        f"or bug).")
+        M = _eval_matrix_mp(M_sym, q_sym, q_val, dps)
+        out = np.empty((rows, cols), dtype=object)
+        for i in range(rows):
+            for j in range(cols):
+                out[i, j] = M[i, j]
     return out
 
 
 def gram_matrix_seminormal_block(
     n: int,
     lam: Union[list, tuple],
-    q_val: float,
+    q_val,
 ) -> dict:
     """Per-block Hoefsmit-seminormal representation data for λ ⊢ n at q.
 
@@ -155,9 +163,9 @@ def gram_matrix_seminormal_block(
         Total strand count. Must equal sum(lam).
     lam : tuple[int, ...]
         Partition of n (descending; e.g. (3, 2, 1) for one 16-dim block of H_6).
-    q_val : float
-        Numerical q at which to evaluate. Use the substrate q_0 for the
-        archimedean evaluation.
+    q_val : mpf or decimal string
+        q at which to evaluate. Use the substrate q_0 (`q_parameter.q_at`)
+        for the archimedean evaluation.
 
     Returns
     -------
@@ -168,7 +176,7 @@ def gram_matrix_seminormal_block(
       - "sigma_k_at_q": list of np.ndarray, length n-1
                        (each ρ_λ(σ_k), shape dim_lambda × dim_lambda)
       - "w0_at_q": np.ndarray (ρ_λ(w_0) for longest word w_0 ∈ S_n)
-      - "chi_lambda_w0": float (= trace of w0_at_q)
+      - "chi_lambda_w0": mpf (= trace of w0_at_q)
       - "sigma_k_dets": list of str — det(ρ_λ(σ_k)) per generator, serialized
                         at full precision (invertibility check + telemetry)
       - "sigma_k_conds": list of str — cond₂(ρ_λ(σ_k)) per generator, likewise
@@ -183,7 +191,8 @@ def gram_matrix_seminormal_block(
 
     Notes
     -----
-    The matrices are evaluated numerically at q_val (float64). For
+    The matrices are evaluated at q_val in mpmath (60 digits) and held in
+    dtype=object arrays of mpf. For
     exact / symbolic access, call `hoefsmit_symbolic.build_seminormal_matrices_symbolic`
     directly and substitute q later.
 
@@ -215,9 +224,9 @@ def gram_matrix_seminormal_block(
             "n": n,
             "dim_lambda": 0,
             "sigma_k_at_q": [],
-            "w0_at_q": np.zeros((0, 0)),
-            "chi_lambda_w0": 0.0,
-            "gram_self": np.zeros((0, 0)),
+            "w0_at_q": np.zeros((0, 0), dtype=object),
+            "chi_lambda_w0": mp.mpf(0),
+            "gram_self": np.zeros((0, 0), dtype=object),
         }
 
     # Per-σ_k evaluation
@@ -229,10 +238,7 @@ def gram_matrix_seminormal_block(
         w0_sym = sp.Matrix([[sp.Integer(1)]])
         for k in word_w0:
             w0_sym = w0_sym * matrices_sym[k - 1]
-        w0_at_q = np.array(
-            [[float(sp.re(w0_sym[0, 0].evalf(subs={q_sym: q_val})))]],
-            dtype=np.float64,
-        )
+        w0_at_q = _eval_matrix(w0_sym, q_sym, q_val)
     else:
         w0_sym = sp.eye(dim)
         for k in word_w0:
@@ -240,7 +246,7 @@ def gram_matrix_seminormal_block(
             w0_sym = w0_sym.applyfunc(sp.cancel)
         w0_at_q = _eval_matrix(w0_sym, q_sym, q_val)
 
-    chi_w0 = float(np.trace(w0_at_q))
+    chi_w0 = mp.fsum(w0_at_q[i, i] for i in range(dim))
 
     # Per-block telemetry: det and condition number of each generator
     # action ρ_λ(σ_k). The σ_k matrices are invertible (representations
@@ -286,11 +292,13 @@ if __name__ == "__main__":
     import json
     import time
 
-    Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-    q_0 = float(mp.mpf(json.load(Q_PIN.open())["derived_50_digit"]["q"]))
+    # The proton pin (owner ruling 2026-11-28) through q_parameter; the
+    # muon pin is QOU_Q0_ANCHOR=muon.
+    from q_parameter import q_str
+    q_0 = q_str(60)
 
     print("=" * 78)
-    print(f"gram_matrix_seminormal_block API demo at q_0 = {q_0:.10f}")
+    print(f"gram_matrix_seminormal_block API demo at q_0 = {q_0[:14]}")
     print("=" * 78)
     print()
 
@@ -308,7 +316,7 @@ if __name__ == "__main__":
             # progress PRINT, not the computation, so nothing about the result
             # was ever wrong; the producer simply could not finish.
             print(f"  λ = {str(lam):<24}  dim_λ = {block['dim_lambda']:>3}  "
-                  f"χ_λ(w_0) = {block['chi_lambda_w0']:+.10e}  "
+                  f"χ_λ(w_0) = {mp.nstr(block['chi_lambda_w0'], 11)}  "
                   f"({dt:.2f}s)")
         print(f"  H_{n} total: {time.time() - t0:.1f}s")
         print()

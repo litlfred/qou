@@ -1,5 +1,5 @@
 /-
-  Crossing parity of composite nuclear knots: n_K(A(Z,N)) ≡ Z (mod 2).
+  Crossing parity of composite nuclear words: n_K(A(Z,N)) ≡ Z (mod 2).
 
   The composite crossing number n_K = A² + 7A + 5Z from the crossing
   budget (8A nucleon internal + A(A-1) inter-nucleon + 3Z electron +

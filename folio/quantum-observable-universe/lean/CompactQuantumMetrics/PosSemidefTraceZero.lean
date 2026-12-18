@@ -82,7 +82,6 @@ theorem Matrix.PosSemidef.trace_mul_eq_zero_iff_mul_eq_zero
     {A B : Matrix (Fin n) (Fin n) ℝ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) :
     (A * B).trace = 0 ↔ A * B = 0 := by
-  classical
   refine ⟨?_, fun h => by rw [h]; exact Matrix.trace_zero (Fin n) ℝ⟩
   intro h_trace
   -- LIGHTWEIGHT spectral-theorem proof (no continuous-functional-calculus,

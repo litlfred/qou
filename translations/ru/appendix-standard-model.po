@@ -8,8 +8,8 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "Standard Model Parameter and Categorical Gauge Ledger"
-msgstr "Реестр параметров Стандартной модели и категорных калибровочных величин"
+msgid "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger"
+msgstr "Сопряжение со Стандартной моделью, калибровочные аномалии и реестр 26 параметров"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
@@ -23,15 +23,47 @@ msgstr "Реализация Гекке и инвариант гиперзаря
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "Archimedean truncation and colour--orbital gates"
-msgstr "Архимедово усечение и цветово--орбитальные шлюзы"
+msgid "Archimedean truncation, Fermi sign channel, and five-strand Bring count"
+msgstr "Архимедово усечение, знаковый канал Ферми и пятинитевой подсчёт на поверхности Бринга"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
-msgid "The 26 parameters of the Standard Model"
-msgstr "26 параметров Стандартной модели"
+msgid "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing"
+msgstr "Гиперзарядовая склейка Витта, эллиптические факторы Бринга и фокусировка тяжёлых кварков Пендлтона--Росса"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates"
+msgstr "Согласование киральности и гиперзаряда, PMNS-смешивание качелей типа I на поверхности Бринга с симметрией $A_4$ и орбитальные затворы $A_5$"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing"
+msgstr "26 параметров Стандартной модели: массы фермионов и косокэлиево CKM-смешивание"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running"
+msgstr "Электрослабые калибровочные константы связи, лево--правые киральные пороги и однопетлевой бег"
+
+#: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
+msgctxt "title"
+msgid "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock"
+msgstr "Косокэлиева факторизация сильного CP-нарушения, нейтрино оператора Вайнберга и планшерелевская фиксация массы Хиггса"
 
 #: folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts
 msgctxt "title"
 msgid "Results surface, gating objects, and open problems"
 msgstr "Поверхность результатов, шлюзовые объекты и открытые проблемы"
+
+#~ msgctxt "title"
+#~ msgid "Standard Model Parameter and Categorical Gauge Ledger"
+#~ msgstr "Реестр параметров Стандартной модели и категорных калибровочных величин"
+
+#~ msgctxt "title"
+#~ msgid "Archimedean truncation and colour--orbital gates"
+#~ msgstr "Архимедово усечение и цветово--орбитальные шлюзы"
+
+#~ msgctxt "title"
+#~ msgid "The 26 parameters of the Standard Model"
+#~ msgstr "26 параметров Стандартной модели"

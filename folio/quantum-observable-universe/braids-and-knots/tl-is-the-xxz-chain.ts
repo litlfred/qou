@@ -16,7 +16,7 @@ export default remark({
     "temperley-lieb",
     "spatially-one-dimensional",
     "spin-chain",
-    "convention-d",
+    "two-row-markov-trace",
     "bethe-string",
   ],
   authorNotes: [

@@ -46,9 +46,12 @@ set_compute_dps()
 def q0_value():
     """Canonical q_0 if qou_substrate is importable, else the pinned literal."""
     try:
-        from qou_substrate.constants import q_at  # noqa
-        return mp.mpf(str(q_at("proton")))
-    except Exception:
+        from qou_substrate.constants import q_at  # noqa: PLC0415
+        return mp.mpf(str(q_at()))  # q_at() is the proton pin; it takes dps, not an anchor name
+    except ImportError:
+        # Only a missing package falls back. A broad `except Exception` here hid a
+        # TypeError (q_at("proton")) and silently pinned every run to this stale
+        # literal, which matches no documented anchor (q0 drift audit: STALE).
         return mp.mpf("1.1099785900594")
 
 

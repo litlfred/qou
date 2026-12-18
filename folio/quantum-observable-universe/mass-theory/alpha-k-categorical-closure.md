@@ -3,4 +3,4 @@
 1. *(Geometric)* $1/(1-x) = \sum_{k\geq 0} x^k$.
 2. *(Symmetric q-dilogarithm)* $1 - \mathrm{Li}_2^q(-x)$.
 
-*The geometric closure overshoots the calibrated energy scale. The q-dilogarithm closure is the rigorously bounded analog derived from the :refterm[brane]{#brane} tower. Both forms evaluate to identical significant figures at the aether level, leaving the exact CAL-3 direction open.*
+*The geometric closure overshoots the calibrated energy scale. The q-dilogarithm closure is the rigorously bounded analog derived from the :refterm[brane]{#brane} tower. Both forms evaluate to identical significant figures at the aether level, leaving the exact $\mathrm{Cal}_\pi$ direction open.*

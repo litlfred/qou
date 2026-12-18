@@ -31,7 +31,7 @@
     "wedderburn",
     "non-negative-integer"
   ],
-  "leanRef": "qou:QOU.BraidKnot.LRCoefficientHecke",
+  "leanRef": "qou:QOU.MassTheory.HeckeBranchingLR.hecke_littlewood_richardson_branching",
   "text": "lr-coefficient-hecke.md",
   "leanSource": "lr-coefficient-hecke.lean",
   "provenance": "authored"

@@ -1,0 +1,176 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T14:59:11.621683+00:00",
+  "commitSha": "b0d694ef4268007a4e134d5ea77ed35735170cff",
+  "assertions": [
+    {
+      "name": "nt02_h3_coxeter_artin_cubic_and_two_photon_borromean_product",
+      "computed": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "NeutralLeptonAndElectroweakPremiseBridges.h3_vertex_cubic & n2_photon_neutral_selection_coxeter"
+    },
+    {
+      "name": "nt02_two_photon_k4_and_k5_golden_obstruction_excluded_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NeutralLeptonAndElectroweakPremiseBridges.n3_two_photon_bound_state_through_k5"
+    },
+    {
+      "name": "nt03_neutrino_len_le_2_uniqueness_and_framed_vs_sweedler_identities",
+      "computed": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NeutralLeptonAndElectroweakPremiseBridges.n8_framed_unknot_markov_asymmetry_and_jones_collapse & n8_sweedler_vs_habiro_and_weinberg_seesaw_commRing"
+    },
+    {
+      "name": "nt03_b2_neutrino_pair_and_strict_lepton_ladder_orientation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NeutralLeptonAndElectroweakPremiseBridges.n8_neutrino_unique_two_strand_single_component_len_le_two & n5_lepton_ladder_positive_vs_mirror_trace_asymmetry"
+    },
+    {
+      "name": "nt05_ew_loop_closed_form_power_mean_and_layer_gap_identities",
+      "computed": "8.602580301746914426148873297965318197218855385034311843769523146468454270888474355932e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NeutralLeptonAndElectroweakPremiseBridges.n12_ew_loop_polynomial_closed_form & n15_power_mean_multiplicative_vs_grothendieck_linear & n13_vs_n15_pre_post_transcription_layer_gap"
+    },
+    {
+      "name": "nt05_two_component_torus_uniqueness_and_strict_mean_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NeutralLeptonAndElectroweakPremiseBridges.n12_two_component_torus_links_genus_le_three_unique & n15_power_mean_multiplicative_vs_grothendieck_linear"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 8,
+  "computation": "ntable-neutral-lepton-ew",
+  "scriptFile": "ntable_neutral_lepton_ew_probe.py",
+  "scriptHash": "c21ea5ba6d3a",
+  "scriptCommitSha": "b0d694ef4268007a4e134d5ea77ed35735170cff",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_neutral_lepton_ew_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_neutral_lepton_ew_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Wave-5 N-table B/C/E Stage-T2 premise bridges (NeutralLeptonAndElectroweakPremiseBridges.lean) evaluated at our local ambient patch benchmark q_0 (while q(x) > 1 varies locally): (1) qou-nt02 (N1-N3) grid-free 6D Coxeter H_3(q) algebra discharging LinearIndependent ![1, V, V^2] and V^3 = 1 + h^2 V - h^2 V^2 without Matrix/Module, proving 4-constraint N2 exchange neutralisation onto {q h, -q^{-1} h}, and excluding two-photon V^k factorisations at k = 1, 2, 4, and k = 5 (golden-ratio obstruction h^4 + h^2 = 1); (2) qou-nt03 (N5, N8) exhaustive 2-strand length <= 2 neutrino single-component writhe uniqueness, Stage-T2 ring hoist of framed Markov vs Jones writhe-normalised unknot stabilization and Sweedler (q^2 - 1)^k vs Habiro (1 - q^{-1})^k lifts, plus positive-vs-mirror T(2, 2g) lepton trace asymmetry; (3) qou-nt05 (N12, N13, N15) universal two-component torus-link classification of genus <= 3 onto T(2,4), T(2,6), T(2,8) (excluding 1-component T(3,5) of genus 4), closed-form [2]_q (2 P_m(h)) = q^{2m+1} + q^{-(2m+1)}, power-mean multiplicativity vs Grothendieck additivity selecting [2]_q / 2, and the exact -0.5419% N13 vs N15 layer separation.",
+  "auditOnly": "docs/audits/2026-12-16-ntable-b-c-e-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "output_dps": 85,
+    "local_patch_benchmark_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "nt02_h3_coxeter_neutral_selection_and_k5_exclusion": {
+      "selected": "none",
+      "skein_h_at_local_benchmark_q0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "t_eq_h_sq_at_local_benchmark_q0": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "photon_weight_pos_q_mul_h": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "photon_weight_neg_minus_qinv_mul_h": "-0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459700",
+      "h3_coxeter_identities_max_residual": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "v4_constant_term_minus_t": "-0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "v5_constant_term_t_add_t_sq": "0.04561644119681028735235591028434821215959245936912623764942863501864468398445460995858",
+      "v5_golden_ratio_obstruction_gap_1_minus_t_minus_t2": "0.9543835588031897126476440897156517878404075406308737623505713649813553160155453900414",
+      "scope_conclusion": "Discharges both LinearIndependent ![1, V, V^2] and V^3 = 1 + h^2 V - h^2 V^2 inside a concrete 6-field Coxeter algebra H3Coxeter R (0 Matrix, 0 Module), proves 4-constraint N2 exchange neutralisation onto {q h, -q^{-1} h}, and extends TwoPhotonExponent through k = 5 by proving (1 + x V)(1 + y V) = V^5 forces h^4 + h^2 = 1, refuted across 1 <= q <= 4/3 (gap 0.95437 at local patch benchmark q_0)."
+    },
+    "nt03_lepton_ladder_orientation_and_neutrino_framed_unknot": {
+      "selected": "none",
+      "b2_len_le_2_single_component_nonzero_writhe_words": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "tau2_neutrino_sigma0_pos": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "tau2_antineutrino_sigma0_neg": "0.4036277383508259361649836508162243041665508962820402043425906306452152493665376854814",
+      "tau2_framed_difference_q_minus_qinv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "jones_writhe_normalised_common_value_1_over_d": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+      "sweedler_step_q2_minus_1": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "habiro_step_1_minus_qinv": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "sweedler_12_dimless_factor": "0.00000002438001621248993103727237534666819572985552282240019308766661687254325763938833597799",
+      "habiro_12_dimless_factor": "0.0000000000008952044591783409765641904092925132274399282731991568861860488997401399573062035884903",
+      "sweedler_over_habiro_12_ratio_q_mul_q_add_1_pow_12": "27234.02007499717927715171519754550729167832635327678853308720055041178721567522916622",
+      "t2_2g_positive_vs_mirror_traces_at_local_benchmark_q0": {
+        "g_1_tau_pos": "1.128088744114353785593151654999246049283482818755208765636198359511145775263856757075",
+        "g_1_tau_mirror": "0.9156174644181682038088676806781422604847311419582973433997524373441445051050811452886",
+        "g_1_pos_minus_mirror": "0.2124712796961855817842839743211037887987516767969114222364459221670012701587756117867",
+        "g_2_tau_pos": "1.305481970122160355762826208455169850822028832716243790884170491368040481671646751210",
+        "g_2_tau_mirror": "0.8712530966722158997955877088613432906422055087934007738731105342164750434196215658406",
+        "g_2_pos_minus_mirror": "0.4342288734499444559672384995938265601798233239228430170110599571515654382520251853692",
+        "g_3_tau_pos": "1.539932863351573707708745242840773489484870087882906113968506890603821742736611615522",
+        "g_3_tau_mirror": "0.8649678984540250040322391340578843055140514719936944185126548470871774771876325157973",
+        "g_3_pos_minus_mirror": "0.6749649648975487036765061087828891839708186158892116954558520435166442655489790997243"
+      },
+      "scope_conclusion": "Proves [sigma_0] and [sigma_0^{-1}] are the unique reduced single-component non-zero-writhe 2-strand closures of length <= 2, hoists framed Markov separation (tau(sigma_0) - tau(sigma_0^{-1}) = q - q^{-1} vs identical Jones 1/[2]_q) and Sweedler (q^2 - 1)^k = (1 - q^{-1})^k (q(q+1))^k ordering out of [Field]/R into [CommRing R], and proves strict positive-vs-mirror trace asymmetry across the T(2, 2g) lepton ladder."
+    },
+    "nt05_electroweak_torus_carriers_and_n13_n15_layer_call": {
+      "selected": "none",
+      "two_component_torus_links_genus_1_to_3": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "force_table_T35_components_and_genus": [
+        1,
+        4
+      ],
+      "ew_loop_polynomial_2Pm_at_local_benchmark_q0": {
+        "twoP_1_at_q0": "1.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "twoP_2_at_q0": "1.133028858261854266156394581639124831696020380796138455721330228729225244722330414686",
+        "twoP_3_at_q0": "1.271871903543744445584589795259532963302901179080462076759831508961773975201913716632",
+        "twoP_4_at_q0": "1.466303647468573213189997810466031126514502593932524286462993253732921024911821726607"
+      },
+      "doublet_power_means_at_local_benchmark_q0": {
+        "selected": "none",
+        "M0_geometric_mean": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "M1_grothendieck_linear_arithmetic_mean_d_div_2": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954",
+        "M2_quadratic_rms_mean": "1.010867500845813617504573543160958839047926707611162497691295761184602371115658237276"
+      },
+      "n13_vs_n15_pre_over_post_relative_shift_2_div_d_minus_1": "-0.005418908790168888008321536670260736303618539342972047302944889844784369420609133422027",
+      "n15_vs_n13_post_over_pre_relative_shift_d_div_2_minus_1": "0.005448433353561149876245989045931407944620374242066458381966212952311014115358069953776",
+      "scope_conclusion": "Proves universally for 2 <= p <= r that T(2,4), T(2,6), T(2,8) are the unique 2-component torus links of Seifert genus 1 <= g <= 3 (while T(3,5) has 1 component and genus 4), proves [2]_q (2 P_m(h)) = q^{2m+1} + q^{-(2m+1)}, proves all p-th power sums are multiplicative on V tensor V while Grothendieck direct-sum linearity uniquely selects M_1 = [2]_q / 2, and quantifies the exact -0.541891% (-((q_0 - 1)^2)/(q_0^2 + 1)) pre- vs post-transcription N13/N15 normalisation shift at local patch benchmark q_0."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

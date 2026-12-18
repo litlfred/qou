@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4723750b2b35",
+          "ts": "3fb17305cf25",
+          "lean": "674102803bd9",
+          "lean_statement": "c5c84c859f9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-muon-cone",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T12:58:30.855Z",
+        "reviewed_sha": "482563ab8d0322d438b5d63fea43acaf91296b12",
+        "evidence": "Statement matches QOU/MassTheory/MuonConeBlochMass.lean item by item. (1) Counting = coeff_coneSeries (coeff n of geomSeries^2 is n+1 over any CommRing R). (2) (1-p)^2 C = 1 = one_sub_X_sq_mul_coneSeries. (3) Hypotheses match coneBlochMass_relation: K commutative ring, ring map phi : R[[p]] -> K, phi(p) = q^{-1} read as Ring.inverse q (hp), consistent with hbarQ q = 1 - Ring.inverse q; E, zeta (zeta^2 - zeta + 1 = 0), iota : PreBloch F ->+ E, m_e in K exactly as in prop:muon-lepton-relation-pre-archimedean; mu_cone = algebraMap(phi(C) m_e) * iota(fig8Class zeta); conclusion is the full MuonBlochRelation class (hbar unit via hbarQ_isUnit_of_map, phi6, relation). (4) Existence = coneBlochMass_model: Localization.Away X of Z[[X]], q = invSelf X, algebraMap X = Ring.inverse q, Nontrivial. The prose states the remaining hypothesis (muon mass = mu_cone, conj:muon-lepton-relation) explicitly and claims nothing beyond the Lean.",
+        "notes": "Independent review at HEAD 482563a"
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T12:58:30.855Z"
+}

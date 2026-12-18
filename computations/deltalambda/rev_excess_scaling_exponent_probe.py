@@ -60,6 +60,13 @@ integers for n/H (identities (II)/(III), Lean as of #7282).  mpmath throughout; 
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -489,9 +496,7 @@ _out = {
     ),
 }
 _path = os.path.join(_HERE, "rev-excess-scaling-exponent.witness.json")
-with open(_path, "w", encoding="utf-8") as fh:
-    json.dump(_out, fh, indent=2)
-    fh.write("\n")
+atomic_write_json(_path, _out, indent=2, ensure_ascii=True)
 print()
 print(f"witness -> {_path}")
 

@@ -1,4 +1,5 @@
 import QOU.Core.BracketCut
+import QOU.Transcendental.Realisation.DividedPowerRatRealisation
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
@@ -36,12 +37,8 @@ open QOU.Core.LawvereCut QOU.Core.BracketCut
 open Filter Topology
 open scoped Nat
 
-/-- Over the reals the divided power is `x^j / j!`.  This is the archimedean reading of the
-divided power `dpK`; it lives here, behind the cut, because it inverts `j!`. -/
-lemma dpK_eq_div (j : ℕ) (x : ℝ) : (dpK ℝ).dpow j x = x ^ j / (j.factorial : ℝ) := by
-  have hf : (j.factorial : ℝ) ≠ 0 := by exact_mod_cast j.factorial_ne_zero
-  rw [eq_div_iff hf, mul_comm]
-  exact dpK_fact j x
+/- `dpK_eq_div` lives in `QOU.Transcendental.Realisation.DividedPowerRatRealisation`
+(same namespace, re-exported here). -/
 
 /-- **T2: the archimedean value lies in the divided-power cut.** If `Σ c_j x^j / j!` sums to `v`
 in `ℝ`, then `v` is contained in the located cut `dpCut` of its partial sums. -/

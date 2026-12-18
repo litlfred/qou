@@ -12,7 +12,7 @@ $$
 - *every odd-degree monomial $X^{2n+1}$ is **bar-anti-symmetric**;*
 - *the bar-symmetric subring contains $R[X^2]$, and equals it when $2$ is not a zero divisor in $R$. Over $\mathbb{F}_2$ the inclusion is strict, since $X = -X$ there.*
 
-## Categorical role
+**Categorical role**
 
 This is the canonical non-trivial bar-involution in QOU. It provides a concrete categorical setting where the polynomial indeterminate $X$ plays the role of the bar-anti-symmetric Hecke skein
 
@@ -22,18 +22,18 @@ with the correct bar-action $h \mapsto -h$ matching the general definition ([Bar
 
 The work is in $R[X]$ rather than directly with the Hecke skein for three reasons. First, algebraic decidability: the substitution identities for polynomial composition give the four ring-involution axioms directly. Second, no analysis is needed: unlike $\mathbb{C}$ with conjugation, the bar map is defined by formal substitution. Third, concrete bar-symmetric subring identification: when $2$ is not a zero divisor in $R$, the bar-symmetric subring is exactly $R[X^2]$, providing a concrete model of "$P_{\mathrm{avg}}$ kills odd powers".
 
-## Proved identities
+**Proved identities**
 
 The identities established for the polynomial bar are collected in [Table](#tbl:polynomial-bar-involution-table-data). All proofs use only the substitution identities for polynomial composition.
 
-## Connection to the three-layer synthesis
+**Connection to the three-layer synthesis**
 
 In the bar-symmetric three-layer synthesis, the universal kernel is bar-anti-symmetric. The polynomial indeterminate $X$ is the canonical such kernel. The series, phase, and gain layers are all even-power polynomials in $X$, hence in $R[X^2]$. Each layer functor is concretely realised as a bar-Hecke functor on $R[X]$ sending bar-anti-symmetric inputs to bar-symmetric outputs. The data of the synthesis become explicit elements of $R[X^2]$.
 
-## Proofs
+**Proofs**
 
 The core bar-involution proofs use only the four ring-involution axioms plus the substitution identities for polynomial composition.
 
-### Core bar-involution axioms
+**Core bar-involution axioms**
 
 $\overline X = -X$.

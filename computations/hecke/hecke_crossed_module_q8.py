@@ -188,6 +188,14 @@ def main() -> int:
         w.add_parameter("per_cell_algebraic_curvature", "-3/2")
         w.add_parameter("phi0_maps_minus12_to_3_over_16", "True")
 
+    w.add_assertion(
+        "q8_crossed_module_h2_trace_equals_minus12",
+        computed=mp.re(tr_h2),
+        expected=mp.mpf(-12),
+        tolerance=mp.mpf("1e-30"),
+        source="Exact Z[i] quaternion representation curvature trace tr(sum_{k<l} s_k s_l c_k c_l) = -12 on Borromean braid",
+    )
+
     out = w.save()
     print(f"\nWitness: {out.name}")
     return 0

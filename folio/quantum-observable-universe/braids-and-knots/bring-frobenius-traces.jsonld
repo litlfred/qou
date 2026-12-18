@@ -14,8 +14,8 @@
   "kind": "proposition",
   "title": "Frobenius traces of Cremona $50\\mathrm{a}1$ and strict Hasse inequality for $7 \\le p \\le 41$",
   "uses": [
-    "papers/speculative-open-problems/blocks/def-local-q-zeta-function",
-    "papers/speculative-open-problems/blocks/thm-hasse-weil-bound"
+    "papers/quantum-observable-universe/blocks/def-local-q-zeta-function",
+    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound"
   ],
   "tags": [
     "frobenius",
@@ -23,7 +23,8 @@
     "elliptic-curve",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.bring_hasse_table",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.bring_frobenius_traces",
   "text": "bring-frobenius-traces.md",
+  "leanSource": "bring-frobenius-traces.lean",
   "provenance": "authored"
 }

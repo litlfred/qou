@@ -95,7 +95,7 @@ Markov non-degeneracy
 Each element displays:
 
 - **Symbol** and atomic number
-- **Nuclear knot**: $Z\mathcal{B}_3 \oplus N\mathcal{B}_3$
+- **Nuclear word**: $Z\mathcal{B}_3 \oplus N\mathcal{B}_3$
   with $k_\alpha$ sub-links highlighted
 - **:refterm[Electron knot]{#electron-knot}**: the level word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$
   of the outermost occupied shell, whose writhe $n + 2$ gives the shell $n$

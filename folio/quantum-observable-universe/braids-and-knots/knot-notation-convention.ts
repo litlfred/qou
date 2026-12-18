@@ -5,6 +5,7 @@ export default prose({
   title: "Knot and link notation",
   tags: ["notation", "convention", "knot", "link"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward link to a later chapter, replaced by the plain meaning given in the same clause; original wording: \"the mirror is the parity part of the [antiparticle](#def:antiparticle), which also dualises the strand weights\"." },
     {
       kind: "caveat",
       date: "2026-11-21",

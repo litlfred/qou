@@ -32,7 +32,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-07",
-      body: "`QOU.MassEndomorphism.PhiQConvergence.quantumDilog_multipliable` is proved sorry-free (via `summable_q_inv_geometric`, `quantumDilog_factors_nonzero`, `Real.multipliable_one_add_of_summable`). It is the convergence half of conj:brane-tower-z-habiro. It does not feed the production mass table: conj:mass-endomorphism-tower uses the bounded −Li₂^q form at z = |V̂_i| < 1.",
+      body: "`QOU.MassEndomorphism.PhiQConvergence.quantumDilog_multipliable` is proved sorry-free (via `summable_q_inv_geometric`, `quantumDilog_factors_nonzero`, `Real.multipliable_one_add_of_summable`). It is the convergence half of conj:brane-tower-z-habiro. It does not feed the production mass table: ident:mass-endomorphism-tower uses the bounded −Li₂^q form at z = |V̂_i| < 1.",
       see: "docs/audits/2026-06-18-zhabiro-physical-z-pin-and-wiring-verdict.md",
     },
   ],

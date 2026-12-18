@@ -1,6 +1,6 @@
 This remark records how the ordering $\mu_- < \mu_+$ of [the isospin interface scalars](#prop:isospin-singlet-binds-more) is read against the measured two-nucleon channels, and the values of the two scalars at $q_0$.
 
-### What it selects
+**What it selects**
 
 The interface scalars $\mu_\pm$ are elements of $\mathbb{Q}(q)$, and that is the model
 statement. Binding is their comparison reading $B = -\alpha\log\varphi(\mu)$, with

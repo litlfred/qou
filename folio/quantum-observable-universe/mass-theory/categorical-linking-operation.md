@@ -20,7 +20,7 @@ $$
 
 *This evaluates the categorical trace-cut of a 2-component link: closing one component via the trace leaves the other as a free endomorphism.*
 
-### Formal properties
+**Formal properties**
 
 1. **Linearity (proved):** $\mathrm{Lk}_R^{(k)}$ is $R$-bilinear.
 2. **Reduction at $k = 0$ (proved):** $\mathrm{Lk}_R^{(0)}(a, b) = \tau_R(b) \cdot a^*$, recovering the rank-1 dual endomorphism.
@@ -30,6 +30,6 @@ $$
 
 Properties 1, 2 and the pre-trace half of 3 hold in every rigid monoidal category. The post-trace half of 3 and properties 4-5 require specific ribbon trace structures.
 
-### Significance for electroweak symmetry breaking
+**Significance for electroweak symmetry breaking**
 
 The Higgs mechanism lifts a gauge boson from $\mathrm{Hom}_R(\mathbf{1}, A)$ (unbroken 1-component knot) to $\mathrm{End}_R(A)$ (broken 2-component link). The linking operation $\mathrm{Lk}_R^{(1)}$ realizes this lift categorically. The post-EWSB boson mass is the resulting Markov trace evaluated on the broken endomorphism.

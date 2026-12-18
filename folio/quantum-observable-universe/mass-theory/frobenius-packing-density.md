@@ -1,12 +1,12 @@
 > **Superseded.** The scalar :refterm[aether]{#aether} density $\rho_q = 1/\hbar_q^2$ used below is the structurally-wrong leading-order ansatz; the operator-valued form supersedes it ([`mass-endomorphism-tower`](mass-endomorphism-tower.md)).
 
-## Frobenius packing density
+**Frobenius packing density**
 
 The framework distinguishes two scale-dependent densities. The dimensionless aether drag $\rho_q \approx 102$ governs the particle-mass scale. The physical Frobenius packing density $\rho_F \in \{m_e, 2m_e\}$ governs the nuclear-binding scale.
 
 The Plancherel weights partition the Markov trace across the simple Wedderburn blocks of the Hecke algebra. The atomic link populates a specific subset of these blocks: the symmetric particle channel, the standard propagator channel, and the alternating antiparticle channel.
 
-## The two-density rule
+**The two-density rule**
 
 The topological entanglement of the link dictates block activation. The Frobenius density evaluates to:
 

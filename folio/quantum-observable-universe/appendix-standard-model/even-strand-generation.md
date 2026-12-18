@@ -1,4 +1,4 @@
-**Proposition.** Label a state of several strands of $5 = C \oplus V$ by the subset
+Label a state of several strands of $5 = C \oplus V$ by the subset
 $S \subseteq \{0,\dots,4\}$ of strands it carries, read as the wedge $e_S \in \Lambda^{|S|} K^5$.
 Let $y$ be a diagonal charge with $\sum_i y_i = 0$ and $y_S = \sum_{i \in S} y_i$. Then
 

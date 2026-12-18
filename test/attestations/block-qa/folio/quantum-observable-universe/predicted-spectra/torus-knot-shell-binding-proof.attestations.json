@@ -1,0 +1,443 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/predicted-spectra/torus-knot-shell-binding-proof",
+    "path": "folio/quantum-observable-universe/predicted-spectra/torus-knot-shell-binding-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). Pass."
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). Pass."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:39.877Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:39.917Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:39.956Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:39.995Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:40.038Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:40.081Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:40.121Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:40.159Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:40.197Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:40.236Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~4.3kB, five steps plus an inductive summary). DeltaE ratio 14.8 re-verified. Step (iv) carries an explicit, well-scoped open-problem statement - a model of the honest-negative discipline. Step (iii)'s prose names exactly two degree-2 knots (T_{2,9}, T_{3,4}), contradicting its own Table 2, which marks three; reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). No instance."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "37ea4bb1082f",
+          "ts": "c23203e86c69"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:04.328Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "(S↔P column of prop:torus-knot-shell-binding row) Ref resolves to the library `QOU/Archimedean/torus_knot_shell_binding.lean:104` (the sibling `.lean` has no declaration of that name). It is `Φ⁰ = id` (rfl) ∧ the defining recurrence of `torusCD` (rfl) ∧ `magicNumber k` = a hard-coded table (decide): claimed values taken as definitions, while the docstring says it \"derives the magic numbers\" (its own HONESTY NOTE contradicts this). Sibling and library disagree on the recurrence: sibling `chebyshev_crossing` has c_{n+1} = c(q−q⁻¹) + c + d (:69), library has c_{n+1} = s·c + d; sibling also carries unconditional `axiom IsNormalForm` / `division_terminates_unique` forward declarations. Statement/proof: magic-number recovery is honestly labelled \"proposed / key open problem\" (md:9-15, prf:25), but the statement still asserts the gap \"scales as \\ | λ₊/λ₋\\ | = q^{2n_s}\" next to 1.409/0.095 = 14.8; at q₀ ≈ 1.10998, q₀^{2n_s} is 1.52 (n_s=2) or 2.30 (n_s=4), so the block's own example does not exhibit the stated scaling, and no derivation is given. Proof (ii) \"the new nucleon's generators act on strands disjoint from the closed shell's\" conflicts with the construction, where the new nucleon crosses every earlier nucleon j<k. Experimental magic numbers inside the proposition (md:9-12)"
+      },
+      {
+        "field_hash": {
+          "md": "a654cb8d7eca",
+          "ts": "4bbb0fa16570"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:11:17.226Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "Full review 2026-11-21. Earlier non-sequitur stands (the Hecke-gap step does not follow from the stated premises). NEW ruling conflict: step 4 and the Hecke-gap argument are built on T_{2,n_s} as the shell carrier, i.e. the withdrawn Regime-I T(2,n_s) rule (owner ruling 2026-11-21). The proof cannot pass while its premise is a withdrawn rule."
+      },
+      {
+        "field_hash": {
+          "md": "6295d9a61762",
+          "ts": "6f6e7d122f06"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:54:52.000Z",
+        "reviewed_sha": "5129eb80c629ee10c53ae6c160e9dee2f501657a",
+        "severity": "major",
+        "evidence": "The proof now opens with the withdrawal and says 'Steps (i) and (v) use the rule directly, so this argument does not establish the proposition', which removes the ruling conflict and discloses the gap. The steps themselves are unchanged, so the Hecke-gap step still does not follow from its premises. Pre-existing."
+      },
+      {
+        "field_hash": {
+          "md": "6fdc4412c63b",
+          "ts": "aa112981d42d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:26:53.000Z",
+        "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
+        "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). Pre-existing, identical to main's finding: steps (i) and (v) rest on the withdrawn rule; the block discloses that it does not establish the proposition.",
+        "severity": "major"
+      }
+    ]
+  }
+}

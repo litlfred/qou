@@ -10,6 +10,13 @@ Run from the repository root:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 from pathlib import Path
 
@@ -111,6 +118,6 @@ out["C_average_implied"] = dict(
 out["r_C_average_series"] = str(sp.series(r_m2["C_average"].subs(q, 1 + sp.Symbol("e")), sp.Symbol("e"), 0, 4))
 
 if __name__ == "__main__":
-    s = json.dumps(out, indent=1, ensure_ascii=False)
+    s = json.dumps(out, indent=1, ensure_ascii=False, default=_mpf_strict_json_default)
     print(s)
     Path(__file__).with_suffix(".out.json").write_text(s + "\n")
