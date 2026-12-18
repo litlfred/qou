@@ -30,13 +30,15 @@ $$
 
    *Whenever $m_{\pi,0}^2 < m_{K,0}^2$ and $0 < \Delta$ in $R$, an equal chiral-limit electromagnetic shift $\Delta_K = \Delta_\pi = \Delta$ \cite{dashen1969} yields $\mathcal{S}_{\mathrm{EM}}(m_{K,0}^2, m_{\pi,0}^2, \Delta, \Delta) = -(m_{K,0}^2 - m_{\pi,0}^2)\Delta < 0$, whereas $0 < \mathcal{S}_{\mathrm{EM}}(m_{K,0}^2, m_{\pi,0}^2, \Delta_K, \Delta_\pi)$ holds if and only if $m_{K,0}^2 \Delta_\pi < m_{\pi,0}^2 \Delta_K$.*
 
-5. *(Division-free order-$2$ jet equivalence of aether radiative factors.) For every $h \in R$, the cleared cubic logarithmic jet $4 + 4h - 2h^2 + h^3$ (representing $4\bigl(1 + \ln(1 + h)\bigr)$ through order $h^3$) agrees through order $h^2$ with both the cleared square-root factor $\sqrt{1 + 2h}$ and the $[1/1]$ Padé factor $1 + h/(1 + h/2)$, separating only at quartic order in the cleared residuals:*
+5. *(Division-free order-$2$ jet equivalence of aether radiative factors.) For every $h \in R$, the two cleared cubics $2 + 2h - h^2 + h^3$ and $4 + 4h - 2h^2 + h^3$ satisfy*
 
    $$
      4(2 + 2h - h^2 + h^3)^2 - 16(1 + 2h) \;=\; h^4(20 - 8h + 4h^2),
      \qquad
      (2 + h)(4 + 4h - 2h^2 + h^3) - 4(2 + 3h) \;=\; h^4.
    $$
+
+   *The first identity concerns the square-root cubic $2 + 2h - h^2 + h^3$, which is twice the jet of $\sqrt{1 + 2h}$ through order $h^3$; the second concerns the Padé cubic $4 + 4h - 2h^2 + h^3$, which is four times the jet of the $[1/1]$ Padé factor $1 + h/(1 + h/2) = (2 + 3h)/(2 + h)$ through order $h^3$. Each cleared residual begins at order $h^4$. Since $4\bigl(1 + \ln(1 + h)\bigr) = 4 + 4h - 2h^2 + \tfrac{4}{3}h^3 + O(h^4)$, the logarithmic, square-root and Padé radiative factors $1 + \ln(1 + h)$, $\sqrt{1 + 2h}$ and $1 + h/(1 + h/2)$ share the jet $1 + h - h^2/2$ through order $h^2$ and separate at order $h^3$, with cubic coefficients $\tfrac{1}{3}$, $\tfrac{1}{2}$ and $\tfrac{1}{4}$.*
 
 **Proof.** Items 1, 4, and 5 are polynomial identities and strict inequalities over $R$, while items 2 and 3 are linear arithmetic equivalences over $\mathbb{N}$.
 
@@ -48,4 +50,4 @@ For item 3, for $h \ge 2$ the ordered-pair equality $(3, h) = (h - 1, h)$ reduce
 
 For item 4, expanding $(m_{K,0}^2 + \Delta_K)m_{\pi,0}^2 - m_{K,0}^2(m_{\pi,0}^2 + \Delta_\pi) = m_{\pi,0}^2 \Delta_K - m_{K,0}^2 \Delta_\pi$ and adding and subtracting $m_{\pi,0}^2 \Delta_\pi$ yields $m_{\pi,0}^2(\Delta_K - \Delta_\pi) - (m_{K,0}^2 - m_{\pi,0}^2)\Delta_\pi$. Setting $\Delta_K = \Delta_\pi = \Delta$ annihilates the first term; when $m_{\pi,0}^2 < m_{K,0}^2$ and $0 < \Delta$, both $m_{K,0}^2 - m_{\pi,0}^2$ and $\Delta$ are strictly positive in the strictly ordered ring $R$, so their negated product is strictly negative \cite{dashen1969}. The equivalence $0 < m_{\pi,0}^2 \Delta_K - m_{K,0}^2 \Delta_\pi \iff m_{K,0}^2 \Delta_\pi < m_{\pi,0}^2 \Delta_K$ is immediate from order-preserving addition of $m_{K,0}^2 \Delta_\pi$.
 
-For item 5, expanding $4(2 + 2h - h^2 + h^3)^2 = 16 + 32h + 20h^4 - 8h^5 + 4h^6$ cancels $16(1 + 2h) = 16 + 32h$ through $h^3$, and expanding $(2 + h)(4 + 4h - 2h^2 + h^3) = 8 + 12h + h^4$ cancels $4(2 + 3h) = 8 + 12h$ through $h^3$. $\square$
+For item 5, expanding the square gives $4(2 + 2h - h^2 + h^3)^2 = 16 + 32h + 20h^4 - 8h^5 + 4h^6$, whose terms through $h^3$ are exactly $16(1 + 2h) = 16 + 32h$; and $(2 + h)(4 + 4h - 2h^2 + h^3) = 8 + 12h + h^4$, whose terms through $h^3$ are exactly $4(2 + 3h) = 8 + 12h$. These two ring identities are the whole formal content of the item. They say why each cubic is the jet named in the statement. The first gives $(1 + h - h^2/2 + h^3/2)^2 = 1 + 2h + O(h^4)$, so $1 + h - h^2/2 + h^3/2$ is the square-root jet through $h^3$. The second gives $(2 + h)\cdot\tfrac{1}{4}(4 + 4h - 2h^2 + h^3) = 2 + 3h + O(h^4)$, so $1 + h - h^2/2 + h^3/4$ is the Padé jet through $h^3$. Expanding $\ln(1 + h) = h - h^2/2 + h^3/3 - \cdots$ gives the logarithmic jet, and comparing the three cubic coefficients $\tfrac{1}{3}, \tfrac{1}{2}, \tfrac{1}{4}$ shows that the factors agree through $h^2$ and no further. $\square$

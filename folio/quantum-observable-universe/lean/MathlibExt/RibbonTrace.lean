@@ -88,6 +88,26 @@ theorem trR_zero (X : C) : trR (0 : X ⟶ X) = 0 := by
 
 end Preadditive
 
-end RibbonTrace
+omit [BraidedCategory C] [RightRigidCategory C] [RibbonCategory C] in
+/-- Two right duals of one object are related by a morphism carrying cup to cup and cap to cap:
+the mate of `𝟙 X`. -/
+theorem exists_pairing_transport {X Y Z : C} [ExactPairing X Y] [ExactPairing X Z] :
+    ∃ m : Z ⟶ Y, η_ X Z ≫ X ◁ m = η_ X Y ∧ m ▷ X ≫ ε_ X Y = ε_ X Z := by
+  refine ⟨@rightAdjointMate C _ _ X X ⟨Y⟩ ⟨Z⟩ (𝟙 X), ?_, ?_⟩
+  · have h := @coevaluation_comp_rightAdjointMate C _ _ X X ⟨Y⟩ ⟨Z⟩ (𝟙 X)
+    simpa using h
+  · have h := @rightAdjointMate_comp_evaluation C _ _ X X ⟨Y⟩ ⟨Z⟩ (𝟙 X)
+    simpa using h
 
+/-- **The ribbon trace does not depend on the choice of dual**: any exact pairing `X ⊣ Y` computes
+it.  The mate of `𝟙 X` from the chosen dual `Xᘁ` to `Y` carries the cup and cap of one pairing to
+those of the other. -/
+theorem trR_eq_pairing {X : C} (Y : C) [ExactPairing X Y] (f : X ⟶ X) :
+    trR f = η_ X Y ≫ ((f ≫ twist X) ▷ Y) ≫ (β_ X Y).hom ≫ ε_ X Y := by
+  obtain ⟨m, hη, hε⟩ := exists_pairing_transport (X := X) (Y := Y) (Z := Xᘁ)
+  rw [trR, ← hε, ← hη]
+  simp only [Category.assoc]
+  rw [← BraidedCategory.braiding_naturality_right_assoc, ← whisker_exchange_assoc]
+
+end RibbonTrace
 end MathlibExt

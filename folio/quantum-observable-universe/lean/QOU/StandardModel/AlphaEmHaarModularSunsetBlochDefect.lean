@@ -50,10 +50,11 @@ linear-space imports, `0` fitted parameters beyond `(Cal_e, Cal_q, Cal_pi)`):
      `EmTwoLoopMeasureConnected.LoopMeasure R` with one-loop doublet pivotal trace `θ = q + qi = [2]_q`
      gives `connected = μ₁² * Δ` and connected two-loop contribution `(q + qi) * μ₁² * Δ`
      (`haar_kms_sunset_cumulant_bridge`).
-   - Isolates the remaining open modelling identification between the `1/α` two-loop connected
-     period and the `(1 - σ_q)` KMS-subtracted flat-torus sunset in a zero-instance premise class
-     `HaarModularSunsetIdentificationPremise` (`selected = "none"`), with constructive `ℤ` witness
-     at `(a, b) = (11, 10)`.
+   - Isolates the remaining open modelling identification between the `1/α` two-loop loop measure
+     and the `(1 - σ_q)` KMS-subtracted flat-torus sunset in a zero-instance premise class
+     `HaarModularSunsetIdentificationPremise slot μ₁ Δ` whose field is the equation
+     `slot = haarKmsSunsetLoopMeasure μ₁ Δ` (`selected = "none"`), satisfiable and refutable over
+     `ℤ` at `(a, b) = (11, 10)`.
 
 Substrate deformation note: `q(x) > 1` is a locally varying substrate deformation field across
 cosmic and gravitational patches; `q_0` is solely our local solar/galactic ambient patch benchmark.
@@ -308,37 +309,41 @@ def clearedFirstWindingSunsetNum {R : Type*} [CommRing R] (a b : R) : R :=
   a ^ 2 - b ^ 2
 
 /-- Zero-instance premise class (`0` global instances, `selected = "none"`) isolating the open
-modelling identification between the `1/α` two-loop connected period `κ₂ / μ₁²` and the
-`(1 - σ_q)` Haar modular KMS-subtracted flat-torus sunset `ζ(3) - Li₃(q⁻²)`. -/
-class HaarModularSunsetIdentificationPremise
-    (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
-  /-- Benchmark numerator `a` and denominator `b` representing `q = a / b > 1` on a local patch. -/
-  patchNum : R
-  patchDen : R
-  /-- Strict patch deformation `0 < b < a` (`1 < q`). -/
-  strict_patch_deformation : 0 < patchDen ∧ patchDen < patchNum
-  /-- Strictly positive cleared two-sided Haar KMS first-winding mode `a² - b² > 0` and strict
-  separation `b² < a * b` between two-sided `(b/a)²` and one-sided `b/a`. -/
-  two_sided_haar_mode_positive :
-    0 < clearedFirstWindingSunsetNum patchNum patchDen ∧ patchDen ^ 2 < patchNum * patchDen
-  /-- Open modelling identification: whether the physical `1/α` two-loop connected cumulant
-  equals `[2]_q μ₁² (1 - σ_q)-sunset`. -/
-  identifies_two_loop_slot_with_kms_sunset : Bool
+modelling identification: the physical `1/α` two-loop loop measure `slot` is the Haar modular
+KMS-sunset measure `haarKmsSunsetLoopMeasure μ₁ Δ`, where `μ₁` is the per-loop measure and `Δ`
+stands for the `(1 - σ_q)` KMS-subtracted flat-torus sunset `ζ(3) - Li₃(q⁻²)`. The field is an
+equation of loop measures, so the class is satisfied only by slots that really have this form. -/
+class HaarModularSunsetIdentificationPremise {R : Type*} [CommRing R]
+    (slot : LoopMeasure R) (μ₁ Δ : R) : Prop where
+  /-- Open modelling identification: the two-loop slot is the KMS-subtracted sunset measure. -/
+  identifies_two_loop_slot_with_kms_sunset : slot = haarKmsSunsetLoopMeasure μ₁ Δ
 
-/-- Constructive `ℤ` satisfiability of `HaarModularSunsetIdentificationPremise` at `(a, b) = (11, 10)`
-(`q = 11/10 > 1`, `clearedFirstWindingSunsetNum 11 10 = 21 > 0`) paired with the classical `q = 1`
-vanishing `clearedFirstWindingSunsetNum 10 10 = 0`. -/
+/-- **Under the premise, the connected two-loop cumulant is `μ₁² Δ`** and the slot's two-loop
+weight splits as `[2]_q μ₁² + [2]_q μ₁² Δ`. -/
+theorem connected_of_haarModularSunsetPremise {R : Type*} [CommRing R]
+    (slot : LoopMeasure R) (q qi μ₁ Δ : R)
+    [h : HaarModularSunsetIdentificationPremise slot μ₁ Δ] :
+    connected slot = μ₁ ^ 2 * Δ ∧
+      qTwoBalanced q qi * slot.μ₂ =
+        qTwoBalanced q qi * μ₁ ^ 2 + (qTwoBalanced q qi * μ₁ ^ 2) * Δ := by
+  rw [h.identifies_two_loop_slot_with_kms_sunset]
+  exact ⟨(haar_kms_sunset_cumulant_bridge q qi μ₁ Δ).1,
+    (haar_kms_sunset_cumulant_bridge q qi μ₁ Δ).2.1⟩
+
+/-- **The premise is satisfiable and refutable over `ℤ`.** With `μ₁ = 1` and the cleared first
+winding mode `Δ = clearedFirstWindingSunsetNum 11 10 = 21` (`q = 11/10`), the sunset measure
+`⟨1, 22⟩` satisfies it, while the one-factor Form B measure `⟨1, 1⟩` (`μ₂ = μ₁`) does not. -/
 theorem haar_modular_sunset_premise_satisfiable_at_11_10 :
-    Nonempty (@HaarModularSunsetIdentificationPremise ℤ _ _ _) ∧
+    Nonempty (HaarModularSunsetIdentificationPremise
+        (haarKmsSunsetLoopMeasure (1 : ℤ) (clearedFirstWindingSunsetNum 11 10)) 1
+        (clearedFirstWindingSunsetNum 11 10)) ∧
+      ¬ Nonempty (HaarModularSunsetIdentificationPremise (⟨1, 1⟩ : LoopMeasure ℤ) 1
+        (clearedFirstWindingSunsetNum 11 10)) ∧
       clearedFirstWindingSunsetNum (11 : ℤ) 10 = 21 ∧
       clearedFirstWindingSunsetNum (10 : ℤ) 10 = 0 := by
-  refine ⟨⟨{
-    patchNum := 11
-    patchDen := 10
-    strict_patch_deformation := ⟨by norm_num, by norm_num⟩
-    two_sided_haar_mode_positive := ⟨by
-      dsimp [clearedFirstWindingSunsetNum]; norm_num, by norm_num⟩
-    identifies_two_loop_slot_with_kms_sunset := true
-  }⟩, rfl, rfl⟩
+  refine ⟨⟨⟨rfl⟩⟩, ?_, rfl, rfl⟩
+  rintro ⟨⟨h⟩⟩
+  have h2 := congrArg LoopMeasure.μ₂ h
+  simp [haarKmsSunsetLoopMeasure, clearedFirstWindingSunsetNum] at h2
 
 end QOU.StandardModel.AlphaEmHaarModularSunsetBlochDefect

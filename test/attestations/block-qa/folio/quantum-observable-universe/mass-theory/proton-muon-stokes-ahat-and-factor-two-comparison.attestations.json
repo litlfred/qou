@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two-comparison",
+    "path": "folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two-comparison"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "502c859d8c83",
+          "ts": "79d01a43839a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:38:12.800372Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Remark: holds the moved comparison (CODATA 2022, AME2020, q0, carrier and counterterm tables) verbatim from the old prop section; states the offset 12 is fitted and that none of its numbers enters the proof; computation probe moved here; listed in mass-theory.ts:50."
+      }
+    ]
+  }
+}
