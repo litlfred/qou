@@ -1,4 +1,3 @@
-**Sketch.**
 Using the spherical parametrisation of the
 [exceptional divisor](#def:exceptional-divisor), the
 $\mathrm{U}(1)$ action is $\psi \mapsto \psi + \alpha$, leaving $\phi$
