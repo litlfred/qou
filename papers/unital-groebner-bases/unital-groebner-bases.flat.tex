@@ -304,8 +304,8 @@
 \InputIfFileExists{print-mode.tex}{}{}
 
 \title{Unital Gröbner Bases over Arbitrary Commutative Ground Rings}
-\author{Frederick Leitner}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
+\author{Frederick Leitner, Robert Pawloski}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -324,11 +324,11 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Unital Gröbner Bases over Arbitrary Commutative Ground Rings}\\[0.8em]
 \ifshowaffiliations
-  {\large Frederick Leitner\thanks{University of Arizona}}\\[0.4em]
+  {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{University of Arizona}\endgroup, Robert Pawloski\setcounter{footnote}{0}}\\[0.4em]
 \else
-  {\large Frederick Leitner}\\[0.4em]
+  {\large Frederick Leitner, Robert Pawloski}\\[0.4em]
 \fi
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
 \end{center}
 
 \vspace{0.8em}
@@ -771,7 +771,7 @@ $\lambda_{k_1} +\allowbreak{} \lambda_{k_2} c_{k_2}/c_{k_1}$; the argument that 
 not depend on this coefficient. \textbf{Settled 2026-11-29 (delegated by the author):} The coefficient is corrected to $\lambda_{k_1} +\allowbreak{} \lambda_{k_2} c_{k_2}/c_{k_1}$.
 \end{proof}
 
-\phantomsection\label{rem:erratum-ugb-lemma6-lean}\begin{proof}[{Proof of Theorem 2}]
+\phantomsection\label{rem:erratum-ugb-lemma6-lean}\begin{proof}[{Proof (Lean verified): Proof of Theorem 2}]
   \label{prf:ugb-main}
   \blockannot[drafted]{prf:ugb-main}{}{unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.md}
   \uses{thm:ugb-main, def:division-algorithm, def:remainder-module, lem:generator-choice}
@@ -835,7 +835,7 @@ S_{i,j} := \frac{1}{a_i} f_i - \frac{1}{a_j} f_j \qquad a_i := \LC(f_i), a_j := 
 \]
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 7}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 7}]
   \label{prf:s-polynomial-decomposition}
   \blockannot[drafted]{prf:s-polynomial-decomposition}{}{unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md}
   \uses{prop:s-polynomial-decomposition}
@@ -882,7 +882,7 @@ The source states Theorem 8 as an equivalence; the converse direction is
 \hyperref[conj:buchberger-converse]{Conjecture}.
 \end{theorem}
 
-\begin{proof}[{Proof of Theorem 8}]
+\begin{proof}[{Proof (Lean verified): Proof of Theorem 8}]
   \label{prf:buchberger}
   \blockannot[compiled]{prf:buchberger}{UGB.UnitalGroebner.Buchberger.remainder_eq_zero_of_isGroebnerBasis}{unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md}
   \uses{thm:buchberger, def:groebner-basis, def:division-algorithm, def:s-polynomial}
@@ -967,7 +967,7 @@ characteristic $p$ for which $\mathfrak{U}\mathfrak{g} \not\cong\allowbreak{} S\
 the hypothesis of [leitner2005] Corollary 3.2.2.
 \end{corollary}
 
-\begin{proof}[{Proof of Corollary 9}]
+\begin{proof}[{Proof (Lean verified): Proof of Corollary 9}]
   \label{prf:pbw}
   \blockannot[drafted]{prf:pbw}{}{unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary-proof.md}
   \uses{cor:pbw, thm:ugb-main}

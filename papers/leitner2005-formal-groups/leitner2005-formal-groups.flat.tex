@@ -303,7 +303,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Leitner}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,11 +322,11 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}\\[0.8em]
 \ifshowaffiliations
-  {\large Frederick Leitner\thanks{University of Arizona}}\\[0.4em]
+  {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{University of Arizona}\endgroup\setcounter{footnote}{0}}\\[0.4em]
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
 \end{center}
 
 \vspace{0.8em}
@@ -612,7 +612,7 @@ where $\epsilon_\alpha$ is the multi-index with zeros everywhere except a $1$ in
 \textbf{Proposition 2.2.3.} Let $k$ be a $\mathbb{Q}$-algebra. Let $\mathfrak{g}$ be a finite-dimensional Lie algebra over $k$. Let $\pi_<$ be as in (2.2.2) for the choice of an ordered basis $\mathfrak{g} =\allowbreak{} k\langle x_1 <\allowbreak{} \dots <\allowbreak{} x_n\rangle$. Then $\pi_<$ is a bi-derivation on $S\mathfrak{g}$.
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 2.2.3}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 2.2.3}]
   \label{prf:skewed-biderivation}
   \blockannot[drafted]{prf:skewed-biderivation}{}{leitner2005-formal-groups/deformation-theory/skewed-biderivation-proof.md}
   \uses{prop:skewed-biderivation}
@@ -645,7 +645,7 @@ A similar argument shows that $\pi_<$ is a derivation in the right slot. $\squar
 \textbf{Lemma 2.2.4.} Let $k$ be a $\mathbb{Q}$-algebra. Let $\mathfrak{g}$ be a finite-dimensional Lie algebra over $k$. Then $\pi_<$ as in (2.2.2) and the KKS-Poisson bracket are co-homologous.
 \end{lemma}
 
-\begin{proof}[{Proof of Lemma 2.2.4}]
+\begin{proof}[{Proof (sketch; Lean verified): Proof of Lemma 2.2.4}]
   \label{prf:skewed-cohomologous}
   \blockannot[drafted]{prf:skewed-cohomologous}{}{leitner2005-formal-groups/deformation-theory/skewed-cohomologous-proof.md}
   \uses{lem:skewed-cohomologous}
@@ -807,7 +807,7 @@ The converse (a Gröbner–Shirshov basis forces the Jacobi identity) and the ca
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 3.2.1}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 3.2.1}]
   \label{prf:jacobi-gs}
   \blockannot[drafted]{prf:jacobi-gs}{}{leitner2005-formal-groups/groebner-shirshov-bases/jacobi-gs-proof.md}
   \uses{prop:jacobi-gs, thm:buchberger-criterion}
@@ -843,7 +843,7 @@ which is the Jacobi identity. $\square$
 The case of an infinite basis is stated in the source but is not proved here.
 \end{corollary}
 
-\begin{proof}[{Proof of Corollary 3.2.2}]
+\begin{proof}[{Proof (Lean verified): Proof of Corollary 3.2.2}]
   \label{prf:pbw}
   \blockannot[drafted]{prf:pbw}{}{leitner2005-formal-groups/groebner-shirshov-bases/pbw-proof.md}
   \uses{prop:jacobi-gs, thm:division}
@@ -879,7 +879,7 @@ x^I\star_\lambda x^J \equiv x^I\cdot x^J + \lambda\,\pi_<(x^I, x^J) \pmod{\lambd
 where $\pi_<$ is as in (2.2.2) (\hyperref[skewed-bracket-formula]{display}).
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 3.2.3}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 3.2.3}]
   \label{prf:ug-first-order}
   \blockannot[drafted]{prf:ug-first-order}{}{leitner2005-formal-groups/groebner-shirshov-bases/ug-first-order-proof.md}
   \uses{prop:ug-first-order, prop:skewed-biderivation}
@@ -1216,7 +1216,7 @@ $I =\allowbreak{} \bigl(\eta^p -\allowbreak{} R_<\allowbreak{}(\eta),\ \eta\zeta
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 5.2.2}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 5.2.2}]
   \label{prf:dist-presentation}
   \blockannot[drafted]{prf:dist-presentation}{}{leitner2005-formal-groups/deformations-and-ga/dist-presentation-proof.md}
   \uses{prop:dist-presentation, prop:field-normal-forms, prop:field-gs-criterion}
@@ -1358,7 +1358,7 @@ Then $C_x$ is isomorphic as a $k$-module to $\mathrm{Dist}(G)$.
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 6.2.2}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.2.2}]
   \label{prf:commutative-model}
   \blockannot[drafted]{prf:commutative-model}{}{leitner2005-formal-groups/commutative-approximation/commutative-model-proof.md}
   \uses{prop:commutative-model, thm:buchberger-criterion}
@@ -1454,7 +1454,7 @@ fg - gf - \tilde\pi_<(f, g)\equiv 0 \pmod I. \tag{6.2.6.1}
 \]
 \end{lemma}
 
-\begin{proof}[{Proof of Lemma 6.2.6}]
+\begin{proof}[{Proof (Lean verified): Proof of Lemma 6.2.6}]
   \label{prf:commutator-lemma}
   \blockannot[drafted]{prf:commutator-lemma}{}{leitner2005-formal-groups/commutative-approximation/commutator-lemma-proof.md}
   \uses{lem:commutator-lemma}
@@ -1536,7 +1536,7 @@ We cannot in general show that $B_\lambda$ has a basis given by the $\{\delta^I_
 \textbf{Lemma 6.2.11.} Suppose that $G = \prod_i H_i$ is a product of one-dimensional formal groups over $k$. Choose a coordinate $x_i$ for $H_i$ so that we have a coordinate system $x = \{x_1,\dots,x_n\}$ for $G$. Then, in $\mathrm{Dist}(G)$ we have $\delta_I\cdot\delta_J =\allowbreak{} \delta_{I+J}$ whenever $I$ and $J$ are multi-indices of the form $I =\allowbreak{} (I_1, I_2,\dots,I_{i_0}, 0,\dots,0)$ and $J =\allowbreak{} (0,\dots,0, J_{i_0+1},\dots,J_n)$.
 \end{lemma}
 
-\begin{proof}[{Proof of Lemma 6.2.11}]
+\begin{proof}[{Proof (Lean verified): Proof of Lemma 6.2.11}]
   \label{prf:product-lemma}
   \blockannot[drafted]{prf:product-lemma}{}{leitner2005-formal-groups/commutative-approximation/product-lemma-proof.md}
   \uses{lem:product-lemma}
@@ -1568,7 +1568,7 @@ We are now ready for the converse.
 \textbf{Proposition 6.2.13.} Let $(H_i, x_i, \star_1)_{1\le i\le n}$ be an object of SPL1. Denote by $H = \prod_i H_i$, and by $I$ the ideal generated by $F_\eta := \eta^p - \iota_<(R_\eta)$ and $G_{\eta,\zeta} :=\allowbreak{} \eta\zeta -\allowbreak{} \zeta\eta -\allowbreak{} \star_1(\eta,\zeta)$ for $\eta > \zeta\in X$. Then $D := TX/I$ is isomorphic as a $k$-module to $\mathrm{Dist}(H)$ and weakly integrates the first order deformation given by $\star_1$. Moreover, we may realize $D$ as the distribution bialgebra of a not necessarily commutative formal group.
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 6.2.13}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.2.13}]
   \label{prf:integration}
   \blockannot[drafted]{prf:integration}{}{leitner2005-formal-groups/commutative-approximation/integration-proof.md}
   \uses{prop:integration, lem:commutator-lemma, rem:bialgebra-on-cx}

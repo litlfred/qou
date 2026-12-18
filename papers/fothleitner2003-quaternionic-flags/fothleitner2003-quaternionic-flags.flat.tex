@@ -302,8 +302,8 @@
 \InputIfFileExists{print-mode.tex}{}{}
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
-\author{Philip Foth}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
+\author{Philip Foth, Frederick Leitner}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -321,8 +321,8 @@
 \begin{center}
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
-{\large Philip Foth}\\[0.4em]
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
+{\large Philip Foth, Frederick Leitner}\\[0.4em]
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
 \end{center}
 
 \vspace{0.8em}
@@ -533,7 +533,7 @@ If $\xi$ is a non-degenerate vector field on $M$, then $\xi$ induces a surjectio
 Applied at each point of a quatrisson manifold $(M,\xi)$, this says that the rank of $\xi$ at $x$ is $0$, $4$ or at least $6$, and that it is $4$ exactly where $\xi_x$ is nonzero and decomposable. \hyperref[prop:fl-rank-examples]{Proposition} shows that the ranks $4$, $6$ and $7$ all occur, so nothing finer, such as divisibility by $4$ or parity, holds in general.
 \end{proposition}
 
-\begin{proof}[{Proof of the corrected Lemma 3.6}]
+\begin{proof}[{Proof (Lean verified): Proof of the corrected Lemma 3.6}]
   \label{prf:fl-rank-corrected}
   \blockannot[drafted]{prf:fl-rank-corrected}{}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected-proof.md}
   \uses{prop:fl-rank-corrected, rank-of-quatrisson}
@@ -565,7 +565,7 @@ So for $\xi\ne0$ the rank is at least $4$, equals $4$ exactly when $\xi$ is deco
 So the rank of a 4-vector is neither always divisible by $4$ nor always even. Each of the three, as a constant 4-vector field on $\mathbb{R}^8$, is quatrisson, since its coefficients are constant; the \hyperref[prop:fl-rank-corrected]{corrected Lemma 3.6} says which ranks are possible at all, and these examples show that no finer condition holds.
 \end{proposition}
 
-\begin{proof}[{Proof that ranks 4, 6 and 7 occur}]
+\begin{proof}[{Proof (Lean verified): Proof that ranks 4, 6 and 7 occur}]
   \label{prf:fl-rank-examples}
   \blockannot[drafted]{prf:fl-rank-examples}{}{fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-examples-proof.md}
   \uses{prop:fl-rank-examples, prop:fl-rank-corrected, rank-of-quatrisson}
@@ -798,7 +798,7 @@ The paper gives no proof; it refers to \cite{luweinstein1990} and \cite{korogods
 \emph{is multiplicative with respect to the four-vector field $\kappa\oplus\aleph$ on $\mathrm{Sp}(n)\times(\Sigma\backslash\mathrm{Sp}(n))$.}
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 5.4}]
+\begin{proof}[{Proof (sketch): Proof of Proposition 5.4}]
   \label{prf:fl-action-multiplicative}
   \blockannot[drafted]{prf:fl-action-multiplicative}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative-proof.md}
   \uses{prop:fl-action-multiplicative}
@@ -825,7 +825,7 @@ with $a$ in the $r$-th row.
 \textbf{Lemma 5.5.} \emph{The embeddings $f_{r,r+1}\colon\mathrm{Sp}(2)\hookrightarrow\mathrm{Sp}(n)$ respect the multiplicative 4-vector fields $\kappa$.}
 \end{lemma}
 
-\begin{proof}[{Proof of Lemma 5.5}]
+\begin{proof}[{Proof (sketch): Proof of Lemma 5.5}]
   \label{prf:fl-embeddings-respect}
   \blockannot[drafted]{prf:fl-embeddings-respect}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-embeddings-respect-proof.md}
   \uses{lem:fl-embeddings-respect}
@@ -848,7 +848,7 @@ F_w\colon L_{\tau_1}\times\dots\times L_{\tau_m}\to L_w,\qquad (l_1,\dots,l_m)\m
 \emph{Moreover, for $\sigma\in\Sigma$, the tetraplectic leaf through $\sigma P_w$ equals $\sigma L_w$.}
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 5.6}]
+\begin{proof}[{Proof (sketch): Proof of Proposition 5.6}]
   \label{prf:fl-leaves-in-cells}
   \blockannot[drafted]{prf:fl-leaves-in-cells}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-in-cells-proof.md}
   \uses{prop:fl-leaves-in-cells}
