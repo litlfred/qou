@@ -73,6 +73,11 @@
    "pr": "#11794",
    "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
   },
+  "BraidKnotOctonion/OcneanuMarkovStabilisation.lean": {
+   "field-class": 1,
+   "pr": "branch claude/ocneanu-markov-pm (qou-nhd1)",
+   "reason": "Hand-reviewed 2026-12-15: one file-level binder [Field K]. The file instantiates the existence theorem ocneanuMarkovTraceEveryZ, which is field-level (Wenzl seminormal form, generic q); the stabilisation identity itself is ring-level and already proved over a commutative ring in the block sibling (markov_locality_single_crossing)."
+  },
   "BraidKnotOctonion/PLBall.lean": {
    "field-class": 4,
    "field-tactic": 1,
@@ -144,6 +149,16 @@
    "field-tactic": 3,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (84 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/Sl3AltBlockUnits.lean": {
+   "field-class": 1,
+   "pr": "branch claude/sl3-faithful-1797280418 (owner card 2026-12-14)",
+   "reason": "Owner card 2026-12-14 (\"Admit thin file, open PR, merge\"): sl3 faithfulness ker rho_3 = <Alt4>. Thin coordinate file over AnyChar.heckeWedderburnF and seminormalRep, both defined only over a field (the seminormal coefficients divide by quantum integers; the split H_n(q) = prod End(S_lambda) fails over Z[q,q^-1] and at roots of unity). The ring-level half is in HeckeTemperleyLieb/Sl3AltFirstColumn.lean."
+  },
+  "BraidKnotOctonion/Sl3JimboFaithful.lean": {
+   "field-class": 1,
+   "pr": "branch claude/sl3-faithful-1797280418 (owner card 2026-12-14)",
+   "reason": "Owner card 2026-12-14 (\"Admit thin file, open PR, merge\"): sl3 faithfulness ker rho_3 = <Alt4>. Over a linearly ordered field: it consumes JimboGL.jimbo_eq_zero_iff_wenzl (positivity of the weighted trace) and SeminormalRep.eq_wenzlWtrace_of_markov, both field-bound; the general-ring statement is open and needs the Murphy basis (bean qou-phir)."
   },
   "BraidKnotOctonion/TLKernelThreshold.lean": {
    "field-class": 1,
@@ -534,6 +549,16 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "MathlibExt/Sl2Classification.lean": {
+   "field-class": 1,
+   "pr": "branch claude/sl2-spin-labels (spin labels, q = 1)",
+   "reason": "Hand-reviewed 2026-12-15 (qou-kd9k, owner tap 'A: both, build U_q layer'): one section binder [Field K] [CharZero K]. The classification of simple finite-dimensional sl2-modules is a statement about vector spaces: simplicity, finite dimension and the eigenvalue argument (the powers of e are eigenvectors of ad h with distinct eigenvalues 2k, so e is nilpotent) need a field. The identities it uses (e^r f^r = r! P_r(h) on highest-weight vectors, [h, e^k] = 2k e^k) are proved over a commutative ring in the same file."
+  },
+  "MathlibExt/SpinLabelsClassification.lean": {
+   "field-class": 1,
+   "pr": "branch claude/sl2-spin-labels",
+   "reason": "Hand-reviewed 2026-12-15 (qou-kd9k, owner tap 'A: both, build U_q layer'): the binder of the combined spin_labels statement, which only restates the two field-level classifications (Sl2Classification, UqSl2Classification)."
+  },
   "MathlibExt/Tetrahedron/KunibaOkadoTriad.lean": {
    "field-class": 2,
    "field-tactic": 3,
@@ -544,6 +569,11 @@
    "field-class": 1,
    "pr": "#11519",
    "reason": "Corollary for finite-dimensional vector spaces, which needs a field by definition; the ring statement is shift_surjective_of_isArtinian in the same file, of which this is the one-line field instance."
+  },
+  "MathlibExt/UqSl2Classification.lean": {
+   "field-class": 1,
+   "pr": "branch claude/sl2-spin-labels (spin labels, generic q)",
+   "reason": "Hand-reviewed 2026-12-15 (qou-kd9k, owner tap 'A: both, build U_q layer'): one section binder [Field 𝕜], q not a root of unity. The classification of simple finite-dimensional U_q(sl2)-modules (Kassel Ch. VI) needs a field: nonvanishing of q-q^{-1}, of the quantum integers [n] and of [n]! is cancelled, and simplicity and dimension are vector-space notions. Every commutation identity (k e^j = q^{2j} e^j k, (q-q^{-1}) e f^{l+1} x = [l+1] f^l A_l x, e^r f^r = [r]! P_r) is proved over a commutative ring in the same file."
   },
   "MathlibExt/ZetaTwoCusps.lean": {
    "field-class": 2,
@@ -833,11 +863,6 @@
    "pr": "#11896 (base-ring sweep batch 4)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (35 errors; first: failed to synthesize HDiv K K ?m.29). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/Core/HopfTraceFormula.lean": {
-   "field-class": 2,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (50 errors; first: failed to synthesize DivisionRing K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean": {
    "field-class": 1,
    "pr": "#11549",
@@ -881,11 +906,6 @@
    "field-tactic": 2,
    "pr": "#11549",
    "reason": "Tarski sign certificates in the Bernstein basis over a strictly ordered field: the change of basis divides by binomial weights inside sign conditions. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
-  },
-  "QOU/Core/TarskiSignKashaevGen2.lean": {
-   "field-class": 173,
-   "pr": "#11549",
-   "reason": "Generated Tarski sign certificates (computations/knots/tarski_sign_certificates.py): ordered-field inequalities on dyadic windows, proved with TarskiSign's Bernstein/Taylor lemmas, which are themselves over a strictly ordered field (baseline). Same grade as TarskiSignBernstein. A 2^k-scaled ring restatement is bean qou-tsd2."
   },
   "QOU/Core/TarskiSignUnbounded.lean": {
    "field-class": 2,

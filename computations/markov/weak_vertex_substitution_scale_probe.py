@@ -62,15 +62,15 @@ Output: computations/weak-vertex-substitution-scale.witness.json
 """
 from __future__ import annotations
 
-import json
 import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 for _p in ("computations", "computations/markov", "computations/hecke",
-           "computations/substrate"):
+           "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(REPO / _p))
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -209,7 +209,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy+mpmath")
     witness["scriptFile"] = str(pathlib.Path(__file__).resolve().relative_to(REPO / "computations"))
     out = REPO / "computations" / "weak-vertex-substitution-scale.witness.json"
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}")
     print(f"  factor = {n(factor, 12)}  t_scale = {n(t_scale, 8)}")

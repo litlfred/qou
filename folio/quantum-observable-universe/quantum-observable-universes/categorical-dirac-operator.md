@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and let $\mathbf{C}$ be an $R$-linear braided monoidal category with a Frobenius–Hopf object $A$, multiplication $\mu$, and :refterm[categorical connection]{#categorical-connection} $\nabla \colon A \to A \otimes \Omega^1(A)$. Let $\iota \colon \Omega^1(A) \to A$ be an interior product, let $q \in R$ be a unit, and let $N \in \mathrm{End}_{\mathbf{C}}(A)$ be an endomorphism representative of $\nabla$. The pair
+Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$), let $\mathbf{C}$ be an $R$-linear braided monoidal category with a Frobenius–Hopf object $A$, multiplication $\mu$, and :refterm[categorical connection]{#categorical-connection} $\nabla \colon A \to A \otimes \Omega^1(A)$. Let $\iota \colon \Omega^1(A) \to A$ be an interior product and let $N \in \mathrm{End}_{\mathbf{C}}(A)$ be an endomorphism representative of $\nabla$. The pair
 $$
   x_+ = \nabla \colon A \to A \otimes \Omega^1(A), \qquad x_- = \mu \circ (1_A \otimes \iota) \colon A \otimes \Omega^1(A) \to A
 $$

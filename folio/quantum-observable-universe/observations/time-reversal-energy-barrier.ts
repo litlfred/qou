@@ -10,7 +10,7 @@ export default remark({
   interprets: "prop:antiparticle-crossing-reversal",
   uses: [
     "rem:pair-creation-energy",
-    "conj:p-from-braid-mirror",
+    "prop:p-from-braid-mirror",
     "prop:t-from-trace-cyclicity",
     "def:antineutrino-knot",
     "def:categorical-proton",

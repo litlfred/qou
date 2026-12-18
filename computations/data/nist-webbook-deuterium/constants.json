@@ -1,0 +1,23 @@
+{
+ "source": "NIST Chemistry WebBook, SRD 69: Deuterium (D2, isotopologue D2), Constants of diatomic molecules, ground state X 1Sigma (Huber and Herzberg compilation)",
+ "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782390&Mask=1000",
+ "accessed": "2026-12-12 (page printed by the owner)",
+ "terms": "Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved. Added on the owner's explicit permission, 2026-12-12 ('can add NIST data to litlfred/qou'); the supplied PDF sits beside this file.",
+ "units": {
+  "omega_e": "cm-1",
+  "omega_e_x_e": "cm-1",
+  "B_e": "cm-1",
+  "alpha_e": "cm-1",
+  "D_e_centrifugal": "cm-1",
+  "r_e": "angstrom"
+ },
+ "X_state": {
+  "omega_e": 3115.5,
+  "omega_e_x_e": 61.82,
+  "B_e": 30.4436,
+  "alpha_e": 1.0786,
+  "D_e_centrifugal": 0.01141,
+  "r_e": 0.74152
+ },
+ "note": "Transcribed by hand from a pdftotext layout of the supplied PDF, whose columns are interleaved; re-check against the PDF before relying on a digit. Gamma_e and omega_e y_e omitted."
+}

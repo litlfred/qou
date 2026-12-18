@@ -7,11 +7,11 @@ export default conjecture({
     "$E_\\infty$-page identifications with the six mass-formula terms",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.e_infinity_identifications",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "conj:jet-prefix-gb-filtration",
-    "prop:chirality-from-frobenius-self-pairing",
+    "conj:chirality-from-frobenius-self-pairing",
     "prop:gb-spectral-sequence",
   ],
   tags: [

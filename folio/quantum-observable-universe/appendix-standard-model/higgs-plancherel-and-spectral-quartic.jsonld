@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
-    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-higgs-plancherel-and-spectral-quartic"

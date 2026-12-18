@@ -134,13 +134,19 @@ mp.mp.dps = 50
 MEASURED_BOND = {"pp": mp.mpf("0.489899384255"),
                  "pn": mp.mpf("0.676821592386"),
                  "nn": mp.mpf("0.907262265533")}
-# Measured all-pairs traces at A = 3 (band generator, no extrapolation).
+# Measured all-pairs traces at A = 3 (band generator, no extrapolation);
+# 2H and 3He chain totals loaded from binding_lp_with_inter_nucleon_bonds_probe.witness.json.
+_BONDS_LP_WITNESS = json.loads(
+    (HERE / "binding_lp_with_inter_nucleon_bonds_probe.witness.json").read_text(encoding="utf-8")
+)
+_L_2H_LP = mp.mpf(str(_BONDS_LP_WITNESS["data"]["L_totals"]["deuteron"]))
+_L_3HE_CHAIN_LP = mp.mpf(str(_BONDS_LP_WITNESS["data"]["L_totals"]["he3"]))
 MEASURED_L = {
-    "2H": {"chain": mp.mpf("0.676821586741"),
-           "allpairs": mp.mpf("0.676821586741"), "Z": 1, "A": 2},
+    "2H": {"chain": _L_2H_LP,
+           "allpairs": _L_2H_LP, "Z": 1, "A": 2},
     "3H": {"chain": mp.mpf("1.584083857920"),
            "allpairs": mp.mpf("2.017810478620"), "Z": 1, "A": 3},
-    "3He": {"chain": mp.mpf("1.353643184773"),
+    "3He": {"chain": _L_3HE_CHAIN_LP,
             "allpairs": mp.mpf("1.676935518146"), "Z": 2, "A": 3}}
 SATURATION = {"far p-p": mp.mpf("0.659916"), "far p-n (ppn)": mp.mpf("0.650555"),
               "far p-n (pnn)": mp.mpf("0.640829"), "far n-n": mp.mpf("0.625186")}

@@ -1,6 +1,7 @@
 import MathlibExt.Polylogarithm
 import BraidKnotOctonion.Cl3Zeta5OrbitSum
 import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.BigOperators.Intervals
 
 /-!
 # QOU.BraidKnot.BringTrilogDepth3Witness — conjectural class (§3b), content-bearing
@@ -135,5 +136,34 @@ end BringTrilogDepth3Witness
 -- exists in $G^{(3)}(\mathcal{H}_q) \setminus G^{(2)}$ and archimedean-realises
 -- to these components.  Per AGENTS.md §3b-cond we provide NO global instance.
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/bring-trilog-depth-3-witness.ts
+
+/-! ### The orbit-sum relation as a typed predicate
+
+The class carries `ζ(3)` and the Clausen values as free fields, so an
+instance picks its own numbers. `Cl3OrbitSumIs cl3 zeta3 N c` is the
+relation itself, over a commutative ring with the period symbols as arguments (the
+transcendental boundary convention of `MathlibExt.Polylogarithm`, ring-first). The
+statement on the analytic objects, `clausenCos3` and `ζ(3)`, is
+`BringTrilogDepth3Statement` in
+`QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence`. The predicate
+holds at `N = 1, c = 0` for every input and fails at `N = 1, c = 1`
+whenever `zeta3 ≠ 0`. -/
+
+/-- `Σ_{k=1}^{N-1} cl3 N k = c · zeta3`, where `cl3 N k` stands for `Cl₃(2πk/N)`. -/
+def Cl3OrbitSumIs {K : Type*} [CommRing K] (cl3 : ℕ → ℕ → K) (zeta3 : K) (N : ℕ) (c : K) :
+    Prop :=
+  ∑ k ∈ Finset.Ico 1 N, cl3 N k = c * zeta3
+
+/-- Non-vacuity, holding side: the empty orbit. -/
+theorem cl3OrbitSumIs_one_zero {K : Type*} [CommRing K] (cl3 : ℕ → ℕ → K) (zeta3 : K) :
+    Cl3OrbitSumIs cl3 zeta3 1 0 := by
+  simp [Cl3OrbitSumIs]
+
+/-- Non-vacuity, failing side: with `zeta3 ≠ 0` the empty orbit is not `1 · zeta3`. -/
+theorem not_cl3OrbitSumIs_one_one {K : Type*} [CommRing K] (cl3 : ℕ → ℕ → K) {zeta3 : K}
+    (hz : zeta3 ≠ 0) : ¬ Cl3OrbitSumIs cl3 zeta3 1 1 := by
+  intro h
+  simp only [Cl3OrbitSumIs, Finset.Ico_self, Finset.sum_empty, one_mul] at h
+  exact hz h.symm
 
 end QOU.BraidKnot

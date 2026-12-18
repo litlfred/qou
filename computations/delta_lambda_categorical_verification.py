@@ -48,7 +48,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
-from _precision import set_compute_dps, str_at_true_precision  # noqa: E402 — dps must rise before module constants
+from _precision import fmt, set_compute_dps, str_at_true_precision  # noqa: E402 — dps must rise before module constants
 import ast
 import json
 import sys
@@ -67,15 +67,17 @@ from witness_base import WitnessBuilder, record_upstream
 # attached at construction. Owned by this module — see
 # `record_upstream` in qou_substrate.witness for why it is not global.
 _UPSTREAM_RECORDS: list = []
-from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, M_E_MEV
-from q_parameter import Q as Q0
 
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, M_E_MEV  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+Q0 = q_at(85)
 B_D_AME_MEV = AME_B_DEUTERON_MEV_VALIDATION  # AME 2020 deuteron binding energy
 
 
@@ -258,23 +260,25 @@ def main() -> int:
     )
 
     # 1. Load empirical χ^λ data
+    set_compute_dps(85)
     tr_M, partitions = load_chi_deuteron()
-    builder.add_parameter("q0", str(Q0))
+    builder.add_parameter("q0", fmt(Q0))
     builder.add_parameter("n_partitions", str(len(partitions)))
-    builder.add_parameter("tr_M_at_q0_empirical", str(tr_M))
-    builder.add_parameter("m_e_MeV", str(M_E_MEV))
-    builder.add_parameter("B_D_AME_MeV", str(B_D_AME_MEV))
+    builder.add_parameter("tr_M_at_q0_empirical", str_at_true_precision(tr_M))
+    builder.add_parameter("m_e_MeV", str_at_true_precision(M_E_MEV))
+    builder.add_parameter("B_D_AME_MeV", str_at_true_precision(B_D_AME_MEV))
 
     # 2. Compute base residues at k = 0, 1, 2, 3
     base_res = {k: base_residue_sum_at_k(k) for k in (0, 1, 2, 3)}
     builder.add_data("base_residues_by_k", {
-        str(k): {"re": float(v.real), "im": float(v.imag),
-                 "abs": float(abs(v))}
+        str(k): {"re": repr(float(v.real)), "im": repr(float(v.imag)),
+                 "abs": repr(float(abs(v)))}
         for k, v in base_res.items()
     })
 
     # 3. For each k(λ) mapping, evaluate B(D)
     results = {}
+    err_rel_by_map: dict[str, mp.mpf] = {}
     for map_name, k_fn in K_MAPS.items():
         # Δ_λ := τ_q(base_res[k(λ)]) — interpret as the absolute value
         # (the categorical Δ_λ has magnitude; sign tracking is a separate
@@ -283,46 +287,46 @@ def main() -> int:
         per_lambda = []
         for p in partitions:
             k_lambda = k_fn(p["lam"])
-            delta_l = mp.mpf(abs(base_res[k_lambda]))
+            delta_l = mp.mpf(repr(float(abs(base_res[k_lambda]))))
             term = p["y"] * p["chi"] * delta_l
             B_D_pred += term
             per_lambda.append({
                 "partition": p["partition"],
                 "k_lambda": k_lambda,
-                # str_at_true_precision, not str: delta_l is mp.mpf(<float>) —
-                # 53 bits promoted — and str() renders it at the live mp.dps,
-                # emitting 50 digits of binary64 tail that read as measured.
-                # A no-op on the values that DID carry more than 53 bits, since
-                # the short form is then exact.
+                # str_at_true_precision, not str: delta_l is mp.mpf(<float repr>) —
+                # ~17 digits promoted — and str_at_true_precision renders inputs
+                # without padding fake binary64 tails.
                 "y_lambda": str_at_true_precision(p["y"]),
                 "chi_lambda": str_at_true_precision(p["chi"]),
                 "delta_lambda": str_at_true_precision(delta_l),
-                "contribution": str_at_true_precision(term),
+                "contribution": fmt(term),
             })
         B_D_pred *= M_E_MEV
         err_abs = abs(B_D_pred - B_D_AME_MEV)
         err_rel = err_abs / B_D_AME_MEV
+        err_rel_by_map[map_name] = err_rel
         results[map_name] = {
-            "B_D_predicted_MeV": str(B_D_pred),
-            "B_D_AME_MeV": str(B_D_AME_MEV),
-            "error_abs_MeV": str(err_abs),
-            "error_relative": float(err_rel),
-            "error_ppm": float(err_rel * 1e6),
+            "B_D_predicted_MeV": fmt(B_D_pred),
+            "B_D_AME_MeV": str_at_true_precision(B_D_AME_MEV),
+            "error_abs_MeV": fmt(err_abs),
+            "error_relative": fmt(err_rel),
+            "error_ppm": fmt(err_rel * mp.mpf(10) ** 6),
+            "weight_family": "markov_y_lambda_convention_D",
             "per_lambda": per_lambda,
         }
     builder.add_data("verification_per_mapping", results)
 
     # 4. Identify best-fit mapping
-    best_map = min(results.keys(), key=lambda m: results[m]["error_relative"])
+    best_map = min(results.keys(), key=lambda m: err_rel_by_map[m])
     builder.add_data("best_fit_mapping", best_map)
     builder.add_data("best_fit_error_ppm",
                      results[best_map]["error_ppm"])
 
     # 5. Verdict
-    best_err = results[best_map]["error_relative"]
-    if best_err < 1e-6:
+    best_err = err_rel_by_map[best_map]
+    if best_err < mp.mpf("1e-6"):
         verdict = "PASS (≤ 1 ppm)"
-    elif best_err < 1e-2:
+    elif best_err < mp.mpf("1e-2"):
         verdict = "QUALITATIVE (1 ppm – 1%, refinement needed)"
     else:
         verdict = "MISS (> 1%, R1 or R2 fires)"
@@ -332,9 +336,9 @@ def main() -> int:
     tr_M_check = sum(p["y"] * p["chi"] for p in partitions)
     builder.add_assertion(
         "tr_M_reconstruction_from_chi",
-        computed=tr_M_check,
-        expected=tr_M,
-        tolerance=1e-10,
+        computed=fmt(tr_M_check),
+        expected=str_at_true_precision(tr_M),
+        tolerance="1e-10",
         unit="trace value",
         source="chi-deuteron-h6-at-q0-50dps.witness.json",
     )
@@ -348,9 +352,9 @@ def main() -> int:
     # makes allPassed: false consistent with the negative diagnostic.
     builder.add_assertion(
         "best_mapping_B_D_pred_within_1_percent",
-        computed=mp.mpf(results[best_map]["B_D_predicted_MeV"]),
-        expected=B_D_AME_MEV,
-        tolerance=float(B_D_AME_MEV) * 0.01,  # ≤ 1% relative
+        computed=results[best_map]["B_D_predicted_MeV"],
+        expected=str_at_true_precision(B_D_AME_MEV),
+        tolerance=str_at_true_precision(B_D_AME_MEV * mp.mpf("0.01")),  # ≤ 1% relative
         unit="MeV",
         source=(
             f"closure form Δ_λ = |base_residue[k({best_map}(λ))]| "
@@ -391,11 +395,12 @@ def main() -> int:
     print(f"  {'mapping':<22}  {'B_D pred (MeV)':>18}  {'error (rel)':>14}  {'error (ppm)':>16}")
     for map_name, r in results.items():
         marker = "  ←" if map_name == best_map else ""
+        er = float(err_rel_by_map[map_name])
         print(f"  {map_name:<22}  {r['B_D_predicted_MeV'][:18]:>18}  "
-              f"{r['error_relative']:>14.6f}  {r['error_ppm']:>16.3f}{marker}")
+              f"{er:>14.6f}  {er * 1e6:>16.3f}{marker}")
     print()
     print(f"  Verdict: {verdict}")
-    print(f"  Best-fit mapping: {best_map} (relative err = {best_err})")
+    print(f"  Best-fit mapping: {best_map} (relative err = {float(best_err):.6f})")
     print()
     print("  See witness JSON for per-λ contributions under each mapping.")
 

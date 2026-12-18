@@ -61,14 +61,16 @@ for _p in (COMP / "substrate", COMP):
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+
+WORK_DPS = 95
+MAX_INDEX = 400
+set_compute_dps(WORK_DPS)
+
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-
-WORK_DPS = 95
-MAX_INDEX = 400
 
 
 def _med(xs: list[mp.mpf]) -> mp.mpf:
@@ -508,10 +510,10 @@ def main() -> int:
         "q0": fmt(q0),
         "h0": fmt(h0),
         "hbar_q0": fmt(hbar_q0),
-        "m_e_MeV": fmt(m_e),
+        "m_e_MeV": fmt_datum(m_e, 11),
         "m_p_pred_MeV": fmt(m_p_pred),
         "m_n_pred_MeV": fmt(m_n_pred),
-        "m_pi_pm_MeV": fmt(m_pi),
+        "m_pi_pm_MeV": fmt_datum(m_pi, 8),
         "coester_floor_minus_half_h0": fmt(coester_floor),
         "f4_q0_A5": fmt(f4_q0),
         "f16_q0_A17": fmt(f16_q0),

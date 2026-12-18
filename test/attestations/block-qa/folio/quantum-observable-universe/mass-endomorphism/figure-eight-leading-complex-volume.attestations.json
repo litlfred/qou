@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/figure-eight-leading-complex-volume",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/figure-eight-leading-complex-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "92ab668872f5",
+          "ts": "d8f8cd5c2d9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:56.450Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Knot.FigureEightComplexVolume (FigureEightComplexVolume.lean:109-280, sorry-free): items 1-5 (V41(0) = 2*Cl_2(pi/3), V41(-u)=V41(u) and zero cubic coefficient nzPoly41_no_u3, imV41 = kappa*(Re^2 u - Im^2 u) with imV41_pos_iff / neg_iff / zero_on_diagonal, signflip_forces_diagonal_cross, and imV41_le_cuspModulus_reSq / imV41_leading_unreachable_of_lt)."
+      },
+      {
+        "field_hash": {
+          "md": "952be8205fe2",
+          "ts": "2d40e9a27ed7",
+          "lean": "6a6aef271b40",
+          "lean_statement": "15c9db4bb538"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:36.354Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Change (line 42): this branch removed 'and is not formalised' from the sentence on identifying tau from the A-polynomial (moved to .ts); this re-review restores the scope in mathematical words: 'is computational and is not part of the proposition'. Items 1-5 and the proof (lines 1-30) are unchanged; they involve only kappa = sqrt3/4 and Vol(4_1), matching QOU.Knot.FigureEightComplexVolume.imV41 (lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume.lean). Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "b6a9f46c74d5",
+          "ts": "2d40e9a27ed7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14493",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T00:07:29.867Z",
+        "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
+        "evidence": "Only change: the link on 'the quartic coefficient' is removed, words kept; the sentence still says items 3 and 4 concern the leading form only. Statement items unchanged.",
+        "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
+      }
+    ]
+  }
+}

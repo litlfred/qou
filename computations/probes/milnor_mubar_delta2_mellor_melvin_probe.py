@@ -59,6 +59,7 @@ for _p in ("computations", "computations/substrate", "tools/qou-substrate/python
         sys.path.insert(0, str(ROOT / _p))
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -72,15 +73,7 @@ mp.dps = 80
 Vec3 = tuple[int, int, int]
 Tri3 = tuple[Vec3, Vec3, Vec3]
 
-ISOTOPES: list[tuple[int, int, str]] = [
-    (1, 1, "2H"),
-    (1, 2, "3H"),
-    (2, 1, "3He"),
-    (2, 2, "4He"),
-    (3, 3, "6Li"),
-    (4, 4, "8Be"),
-    (5, 5, "10B"),
-]
+ISOTOPES: list[tuple[int, int, str]] = [(*_nuclide(_lab).zn, _lab) for _lab in ("2H", "3H", "3He", "4He", "6Li", "8Be", "10B")]
 
 
 def gcd_int(a: int, b: int) -> int:

@@ -1,0 +1,10 @@
+ideal pivots 55
+rows 118458 built in 2.6s
+rank 2002 of 2002 consistent free 0 in 46.0s
+h(u_11 * minor_11) = 1/21
+h(u_22 * minor_22) = 4/21
+h(u_33 * minor_33) = 16/21
+
+real	1m6.369s
+user	1m3.072s
+sys	0m3.107s

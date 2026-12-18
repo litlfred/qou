@@ -177,6 +177,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4e1113ad5a6a",
+          "ts": "281f3fa247c5",
+          "lean": "27731b8de226",
+          "lean_statement": "917562690eea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:36.050Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Steps 1-2 match new sibling level-sufficiency.lean: markovTrace_unfold_eq (iterated Hecke inclusion preserves every Markov trace family) and markovTrace_unfold_eq_of_unique (uses markovTrace_unique), generic CommRing, sorry-free. Statement lean.ref still names the self-assuming LevelSufficiency def and needs repointing."
       }
     ],
     "proof-rater-strategy-clarity": [

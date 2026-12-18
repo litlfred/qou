@@ -1,4 +1,4 @@
-**Proof.** The key observation is that the variance $V = 1 + hz - z^2$ measures how far the Markov trace is from being multiplicative, and that it vanishes exactly when the trace is a one-dimensional character.
+The key observation is that the variance $V = 1 + hz - z^2$ measures how far the Markov trace is from being multiplicative, and that it vanishes exactly when the trace is a one-dimensional character.
 
 *Item 1.* By the Hecke quadratic, $\sigma_i\sigma_i = h\sigma_i + 1$, so $\mathrm{tr}(\sigma_i\sigma_i) = h\,\mathrm{tr}(\sigma_i) + \mathrm{tr}(1) = hz + 1$. Since $\mathrm{tr}(\sigma_i) = z$, subtracting $\mathrm{tr}(\sigma_i)^2 = z^2$ gives $1 + hz - z^2$.
 

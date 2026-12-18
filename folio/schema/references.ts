@@ -449,6 +449,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Schrijver 1986 ────────────────────────────────────────────
   { id: "schrijver1986theory" },
 
+  // ── Goldman–Tucker 1956 ───────────────────────────────────────
+  { id: "goldman-tucker1956" },
+
   // ── Murota 2003 ───────────────────────────────────────────────
   { id: "murota2003" },
 
@@ -598,7 +601,8 @@ const ORDER: Array<FileSlot | Reference> = [
   //
   // Both are identified by the citing comment itself, not by inference:
   // FinitelyGeneratedConeClosed.lean names "Convex Analysis, Cor. 17.1.2",
-  // and HeckeTwBasis.lean carries the Björner–Brenti DOI inline. No DOI is
+  // and HeckeTwBasis.lean (Recycle Bin since 2026-12-15) carried the
+  // Björner–Brenti DOI inline. No DOI is
   // asserted for Rockafellar — the Princeton reissue has one, but it was not
   // verifiable from this sandbox (arxiv.org and general egress are blocked),
   // and a guessed DOI is worse than none.
@@ -654,6 +658,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "atiyah1978" },
 
   { id: "jimbo1986" },
+  { id: "crampe-poulain-dandecy2020" },
+  { id: "ariki-terasoma-yamada1993" },
 
   { id: "gellmann1962" },
 
@@ -718,6 +724,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "soibelman1991" },
   { id: "takhtajan1994" },
   { id: "vaisman1994" },
+  // Decomposability of Nambu-Poisson tensors: the corrected Lemma 3.6 of fothleitner2003.
+  { id: "gautheron1996" },
+  { id: "alekseevsky-guha1996" },
 
   // Morita: the left–right symmetric SU(2)_L × SU(2)_R × U(1) quaternionic
   // reformulation of Weinberg–Salam theory.
@@ -984,6 +993,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wigner 1960: Unreasonable effectiveness ───────────────────
   { id: "wigner1960" },
+  { id: "wigner1939" },
 
   // ── Margolus & Levitin 1998: Quantum speed limit ─────────────
   { id: "margolus1998" },
@@ -1096,6 +1106,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+
+  // ── Cromwell 1989 ─────────────────────────────────────────────
+  { id: "cromwell1989" },
 
   // ── Murphy 1992 ───────────────────────────────────────────────
   { id: "murphy1992" },
@@ -1560,6 +1573,13 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Brundan–Kleshchev 2009 (cyclotomic Hecke ↔ KLR isomorphism) ─
   { id: "brundankleshchev2009" },
 
+  // ── Ariki 2007 survey; Grojnowski 1999 (simple Hecke modules ↔ crystal B(Λ₀)) ─
+  { id: "ariki2007finite" },
+  { id: "grojnowski1999" },
+
+  // ── Freedman–Larsen–Wang 2002 (density of the Jones representation) ─
+  { id: "freedman-larsen-wang2002" },
+
   // ── Khovanov–Lauda 2009 (KLR / categorification of quantum groups) ─
   { id: "khovanovlauda2009" },
 
@@ -1775,6 +1795,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kerman1961" },
   { id: "strutinsky1967" },
   { id: "bohr-wheeler1939" },
+  { id: "hasse-myers1988" },
+  { id: "jackson1999" },
+  { id: "matheron1975" },
+  { id: "schneider2014" },
+  { id: "mackenzie-moore-nicholas1962" },
   { id: "nilsson1955" },
   { id: "zauner-verstraete2016" },
   { id: "viro2001" },
@@ -2452,12 +2477,21 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bettin-drappeau2019" },
   { id: "gresnigt-marciano-zappala2021" },
   { id: "lentner-mombelli2023" },
+  { id: "lentner2014-frobenius-lusztig" },
+  { id: "andruskiewitsch-angiono-vay2020-divided-power" },
+  { id: "poulain-dandecy2023-habilitation" },
+  { id: "beliakova-blanchet-gainutdinov2021-modified-trace" },
   { id: "zhao2024markov" },
   { id: "jing-liu2025" },
   { id: "tolmachov-zhylinskyi2025" },
   { id: "hikami-kirillov2003" },
   { id: "murakami2000yokota" },
   { id: "etingof-nikshych-ostrik2002" },
+  { id: "kim2005-motivic-siegel" },
+  { id: "serot-walecka1997-qhd" },
+  { id: "morrison-peters-snyder2010-d2n" },
+  { id: "etingof-kazhdan1996-quantization-i" },
+  { id: "hitchin1997-special-lagrangian" },
 
   // ── Johansson 2001 (discrete OPE ensembles / Plancherel edge + Bessel bounds) ──
   { id: "johansson2001" },
@@ -2784,6 +2818,12 @@ const ORDER: Array<FileSlot | Reference> = [
   // first surname, so a split surname aims the key at the wrong author
   // (Bruguières -> 'res2008', Künzer -> 'nzer2003', both caught here).
   { id: "graham-lehrer2004" },
+  { id: "dotsenko-khoroshkin2010" },
+  { id: "dotsenko-khoroshkin2011-resolutions" },
+  { id: "dotsenko-khoroshkin2013-quillen" },
+  { id: "guiraud-malbos2009-finite-derivation-type" },
+  { id: "ara-et-al2025-polygraphs" },
+  { id: "elias-khovanov2010-soergel-diagrammatics" },
   { id: "owr-2018-52" },
   { id: "dazagarcia-elduque-sayin2024" },
   { id: "buffenoir-roche1999" },
@@ -3106,6 +3146,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chamseddine-connes-2008-why-sm" },
   { id: "chamseddine-connes-marcolli-2007" },
   { id: "furey2018" },
+  { id: "furey-hughes2022" },
   { id: "li-zhou-zhou-2019" },
   { id: "zhao-tang-wan-2021" },
   { id: "zhao-wu-ababekri-2023" },
@@ -3249,6 +3290,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "schmudgen-schuler1995" },
   { id: "brzezinski-majid1993" },
   { id: "majid2005" },
+  { id: "mesland-rennie2024" },
   { id: "obuachalla2016" },
   { id: "landi-zampini2011" },
   { id: "chakraborty-pal2003" },
@@ -3426,6 +3468,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garoufalidis2018" },
   { id: "huygens1673" },
   { id: "huygens1690" },
+  { id: "landau1976mechanics" },
+  { id: "firestone1933" },
+  { id: "landauer1970" },
+  { id: "buttiker1986" },
+  { id: "datta1995" },
+  { id: "beenakker1997" },
+  { id: "giannozzi2009" },
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
@@ -3507,6 +3556,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cottingham1963" },
   { id: "foot1994" },
   { id: "franks1987" },
+  // 2026-12-13: MFW equality case and Morton-inequality application (upload light ingest).
+  { id: "gonzalez-meneses-manchon2013" },
+  { id: "brittenham-jensen2006" },
   { id: "geck2000" },
   { id: "harrison2002" },
   { id: "joyal1993" },
@@ -3531,6 +3583,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "riley1972" },
   { id: "rodejohann2011" },
   { id: "schwinger1948" },
+  { id: "pascalutsa2004" },
+  { id: "drellhearn1966" },
+  { id: "gerasimov1966" },
+  { id: "eides2001" },
   { id: "turaev1994" },
   { id: "zagier2001strange" },
   { id: "zickert2009" },
@@ -3685,6 +3741,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "augustine-confessions" },
   // Electrical networks (chapter quantum-networks-and-entanglement, F7, 2026-11-30)
   { id: "weyl1923" },
+  { id: "henning-lu-melia-murayama2017a" },
+  { id: "henning-lu-melia-murayama2017b" },
+  { id: "hochster1972" },
+  { id: "hochster-roberts1974" },
+  { id: "anderson1992-bicomplex" },
+  { id: "giachetta-mangiarotti-sardanashvily2000" },
+  { id: "barnich-brandt-henneaux2000" },
   { id: "kennelly1899" },
   { id: "curtis-ingerman-morrow1998" },
   { id: "dorfler-bullo2013" },
@@ -4199,6 +4262,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "diekert-rozenberg1995" },
   { id: "elrifai-morton1994" },
   { id: "diekert1990" },
+  // 2026-12-13: trace-monoid gluing, string diagrams, measures (upload light ingest).
+  { id: "diekert-metivier1997" },
+  { id: "earnshaw-sobocinski2023" },
+  { id: "abbes2022" },
   { id: "birkhoff1937" },
   { id: "nielsen-plotkin-winskel1981" },
   { id: "johnstone2002" },
@@ -4208,6 +4275,58 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bailliewagstaff1980" },
   // 2026-12-11: Euler number of the tangent bundle = Euler characteristic (Cor. 11.12), cited by lem:unit-tangent-euler-number.
   { id: "milnor-stasheff1974" },
+  // 2026-12-12: five entries on disk that ORDER did not list (main failed to load references.ts).
+  { id: "biedenharn1953" },
+  { id: "born1978" },
+  { id: "difrancesco-golinelli-guitter1997" },
+  { id: "elliott1953" },
+  { id: "kauffman-lins1994" },
+  { id: "maria2019" },
+  { id: "traldi2005" },
+  { id: "makowsky2023" },
+  { id: "besshosato2021" },
+  { id: "willand2013" },
+  { id: "sartoni-stella1995" },
+  { id: "martayan2016" },
+  { id: "trachenko2020" },
+  { id: "ponce2016" },
+  { id: "savrasov1996" },
+  { id: "giustino2017" },
+  { id: "lusztig2025-canonical-bases-total-positivity" },
+  { id: "lusztig2025-history-canonical-basis" },
+  { id: "bruillard2017-fermionic-modular-16-fold" },
+  { id: "beliakova-blanchet-contreras2014-spin-modular" },
+  { id: "le2000-integrality-splitting" },
+  { id: "habiro2006-integral-form-sl2" },
+  { id: "goertz2025-surface-skein-tqft" },
+  { id: "freedman-nayak-walker-wang2008-picture-tqft" },
+  { id: "abramsky2009-temperley-lieb" },
+  { id: "gannon-negron2021-quantum-sl2-log-voa" },
+  { id: "alqady2026-drinfeld-center-tl" },
+  { id: "phung-ho-hai2003-homological-determinant" },
+  { id: "gurevich-saponov2012-braided-algebras" },
+  { id: "banica-vergnioux2008-growth-estimates" },
+  { id: "kyed2008-l2-betti-coamenable" },
+  { id: "lindemann1882" },
+  { id: "lieb-narnhofer1975" },
+  { id: "lawler-limic2010" },
+  { id: "spitzer1976" },
+  { id: "dlmf-ch10" },
+  { id: "petrache-serfaty2017" },
+  { id: "coldwell-horsfall-maradudin1960" },
+  { id: "brio-wu1988" },
+  { id: "luck-schick1999" },
+  { id: "menasco1984" },
+  { id: "dariano-perinotti2014" },
+  { id: "raynal2017" },
+  { id: "hattori-takesue1991" },
+  { id: "boykett2003" },
+  { id: "takahashi-satsuma1990" },
+  { id: "hatayama-kuniba-okado-takagi-yamada2000" },
+  { id: "bialynicki-birula1994" },
+  { id: "dimolfetta-brachet-debbasch2014" },
+  { id: "hamburger1921" },
+  { id: "morishita2012" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

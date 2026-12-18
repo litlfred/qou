@@ -15,8 +15,8 @@ machine-checked combinatorial statement rather than an asserted count.
 The binding LAW `B = ε · C(A,2)` itself is NOT derived from the 13 categorical drivers; it
 is carried here as a `structure BondExtensiveBinding` hypothesis (a conditional class in the
 §3b-cond sense — its field `extensive` is the open input, not a proved conclusion). The
-lemmas below that consume it (`binding_eq_bond_energy`, `binding_nonneg`) are fully verified
-GIVEN that hypothesis; they do not assert the law holds.
+lemma below that consumes it (`binding_nonneg`) is fully verified
+GIVEN that hypothesis; it does not assert the law holds.
 
 **Status 2026-11-21: the law `B = ε·C(A,2)` is EXCLUDED, not merely open.**
 `QOU.Mass.CoordinationSaturation.complete_graph_no_saturation` proves it gives
@@ -80,10 +80,9 @@ structure BondExtensiveBinding (A : ℕ) where
   /-- OPEN hypothesis: binding is extensive in the bond count `C(A,2)` -/
   extensive : binding = epsilon * (A.choose 2 : ℝ)
 
-/-- Given the conditional class, the binding energy equals the per-bond energy times the
-bond count. (Just `h.extensive`, exposed as a named consumer.) -/
-theorem binding_eq_bond_energy (h : BondExtensiveBinding A) :
-    h.binding = h.epsilon * (A.choose 2 : ℝ) := h.extensive
+-- `binding_eq_bond_energy` restated the hypothesis `BondExtensiveBinding.extensive` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `BondExtensiveBinding.extensive`.
 
 /-- Given the conditional class, the binding energy is non-negative. -/
 theorem binding_nonneg (h : BondExtensiveBinding A) : 0 ≤ h.binding := by

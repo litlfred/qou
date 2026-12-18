@@ -55,15 +55,12 @@ _COMP = _HERE.parent
 _p = str(_COMP)
 if _p not in sys.path:
     sys.path.insert(0, _p)
-from _li_2_q_util import load_q_50dps  # noqa: E402
-from substrate._precision import set_compute_dps  # noqa: E402
+from substrate.q_parameter import q_at  # noqa: E402
+from substrate._precision import set_compute_dps, fmt  # noqa: E402
 from substrate.experimental_constants import M_E_MEV  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 
-# Canonical compute-precision floor (compute_dps=70) — matches the
-# WitnessBuilder precisionMetadata and preserves the 50-digit q from
-# load_q_50dps() (Gemini + Copilot #3426 review).
-set_compute_dps()
+set_compute_dps(85)
 
 COMP = str(_COMP)
 
@@ -106,7 +103,8 @@ def neg_log_det_I_plus_G(w_pn: int, z):
 
 def main() -> int:
     t0 = time.monotonic()
-    q, qi, z = load_q_50dps()
+    q = q_at(85)
+    z = q ** 3 / (q ** 2 + 1)
     # E₀ = m_e / (q(q−1)) — the same substrate energy unit used across the
     # value-leg probes.  m_e from the single-source CODATA anchor (Copilot #3426).
     m_e = mp.mpf(str(M_E_MEV))
@@ -148,9 +146,9 @@ def main() -> int:
     S_pn1 = exchange_matrix(+1, mp.mpf(1))          # sign matrix (magnitude 1)
     try:
         eigs, _ = mp.eig(S_pn1)                      # (eigenvalues, eigenvectors)
-        mu = sorted(float(mp.re(e)) for e in eigs)
+        mu = sorted((mp.re(e) for e in eigs), key=lambda v: v)
         mu_min = mu[0]
-        g_ceiling = 1.0 / abs(mu_min) if mu_min < 0 else None
+        g_ceiling = (mp.mpf(1) / abs(mu_min)) if mu_min < 0 else None
     except Exception:  # pragma: no cover - eig fallback
         mu = None
         mu_min = None
@@ -159,9 +157,9 @@ def main() -> int:
     result = {
         "shell": "⁴He [1⁴] complete graph, 6 pairs (1 pp, 1 nn, 4 pn)",
         "constants": {
-            "q0": mp.nstr(q, 12),
-            "z_bond_factor": mp.nstr(z, 10),
-            "E0_MeV": mp.nstr(E0, 8),
+            "q0": fmt(q),
+            "z_bond_factor": fmt(z),
+            "E0_MeV": fmt(E0),
             "b4_target_MeV": "9.243",
         },
         "derived_signs": {
@@ -172,15 +170,15 @@ def main() -> int:
                      "which decouples pn and is physically excluded for the pn-dominated shell)",
         "enumeration": rows,
         "pn0_block_diagonal_check": {
-            "det_closed_form_(1-z^2)^2": mp.nstr(block_diag_det, 8),
+            "det_closed_form_(1-z^2)^2": fmt(block_diag_det),
             "note": "pn=0 ⇒ G block-diagonal (pp block ⊕ nn block); pn pairs contribute nothing.",
         },
         "mixed_sign_physicality_ceiling": {
-            "sign_matrix_eigs_pn+1": (None if mu is None else [f"{m:.5f}" for m in mu]),
-            "mu_min": (None if mu_min is None else f"{mu_min:.6f}"),
-            "g_ceiling_for_det_gt_0": (None if g_ceiling is None else f"{g_ceiling:.6f}"),
-            "z_bond_factor": mp.nstr(z, 8),
-            "z_exceeds_ceiling": (None if g_ceiling is None else bool(float(z) > g_ceiling)),
+            "sign_matrix_eigs_pn+1": (None if mu is None else [mp.nstr(m, 6) for m in mu]),
+            "mu_min": (None if mu_min is None else fmt(mu_min)),
+            "g_ceiling_for_det_gt_0": (None if g_ceiling is None else fmt(g_ceiling)),
+            "z_bond_factor": fmt(z),
+            "z_exceeds_ceiling": (None if g_ceiling is None else bool(z > g_ceiling)),
             "note": ("STRUCTURAL BOUND (not a fit): for pn=±1 the sign pattern's most-negative "
                      "eigenvalue forces det(I+g·S) ≤ 0 once per-pair magnitude g ≥ 1/|μ_min|. "
                      "The naive bond factor z EXCEEDS this ceiling ⇒ pn=±1 unphysical at z. The "
@@ -242,8 +240,8 @@ def main() -> int:
         print(f"  w_pn={r['w_pn']:+d}  det(I+G)={r['det_I_plus_G']:>12}  {r['status']}")
     print("  " + "-" * 66)
     if g_ceiling is not None:
-        print(f"  sign-pattern μ_min={mu_min:+.4f} ⇒ physical magnitude ceiling g<{g_ceiling:.4f}"
-              f"  (z={float(z):.4f} EXCEEDS it ⇒ pn=±1 unphysical at z)")
+        print(f"  sign-pattern μ_min={mp.nstr(mu_min, 5)} ⇒ physical magnitude ceiling g<{mp.nstr(g_ceiling, 5)}"
+              f"  (z={mp.nstr(z, 5)} EXCEEDS it ⇒ pn=±1 unphysical at z)")
     print("  VERDICT: pp/nn derived; pn sign OPEN. Mixed sign needs magnitude < ceiling < z —")
     print("           the framing must supply BOTH (needs [1⁴] diagram / #3407 Lk_R^{(k)}).")
     print("           No sign/magnitude solved-for to hit 9.243 (fit refused).")

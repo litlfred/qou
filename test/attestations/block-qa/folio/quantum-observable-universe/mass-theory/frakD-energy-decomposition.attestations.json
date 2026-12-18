@@ -1,0 +1,321 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition",
+    "path": "folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "697b99f9add4",
+          "ts": "bebae6295e30",
+          "lean": "1d1c34eda9c4"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "697b99f9add4",
+          "ts": "bebae6295e30",
+          "lean": "1d1c34eda9c4"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed. \"(the landed data weakly favour a bar-even unit)\" -> \"(the available data weakly favour a bar-even unit)\"; the section \"## Already tabulated\" and \"The mass-binding dashboard's **Entanglement** table computes this split ... its `retained E` column ... its `emitted E` column\" -> \"## The split across the light nuclei\" and \"The split has been computed for every light nucleus: the retained energy is ... and the emitted energy is ...\". The 0.96 -> 1.00 ratio trend and the open parity assignment for the physical E_unit are unchanged.",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.711Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "This keeps E_unit inside the three calibrations (the width frakD is the CAL-2 datum), RATHER THAN a fourth calibration - substantive and exactly the three-calibration discipline: the alternative named is a real and forbidden one, and the sentence says which calibration absorbs the unit."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.464Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.500Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.533Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.566Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.747Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "The proposition formalizes the DECOMPOSITION ITSELF, which holds regardless; the parity assignment of the physical E_unit is the open input - this is the load-bearing-disambiguation false positive and is exactly the defined-residual-is-not-a-derived-decomposition discipline stated correctly. Keep verbatim."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.603Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.640Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.783Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "severity": "minor",
+        "evidence": "The split has been computed for EVERY LIGHT NUCLEUS - a maximal quantifier over an unstated range, with only two points then exhibited (deuteron and 6Li). Compounded by the deuteron being called THE LEAST SATURATED, MOST DECAY-LIKE light binding in the same sentence.",
+        "notes": "STRUCTURAL (the fix is to state the range and the witness, not to trim a word). Proposed: The split has been computed for the light nuclei 2H through 6Li, with the emitted/retained ratio rising from 0.96 to 1.00 - and cite the witness. RIGOR: (1) VERIFIED CORRECT - E = (E + sigma E)/2 + (E - sigma E)/2 is the standard char != 2 eigendecomposition of an order-2 involution, the bar-even/bar-odd assignment is right, and the vanishing criterion is immediate. (2) CAL LABELLING IS CORRECT: the width frakD is named as the CAL-2 datum, matching the decay-width ruling (CAL-2 = frakD_beta); this block does NOT commit the recurring Q_beta-as-CAL-3 error. (3) QUESTIONABLE PHYSICS: the deuteron is described as most decay-like ... matching its beta-threshold character. The deuteron is stable - it has no beta decay channel - so beta-threshold character needs support or removal. (4) UNVERIFIABLE HERE: B(2H) = 5g E_unit and the 0.96 -> 1.00 emitted/retained ratios carry no witness reference; g is not defined in the block."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "0c236b316c1f",
+          "ts": "bebae6295e30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:13:59.677Z",
+        "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
+        "evidence": "Full read of prop:frakD-energy-decomposition (bar-involution split, the frakD reinterpretation section, the open-parity caveat, the light-nuclei split). No construction of this category present."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4a7cf9c46519",
+          "ts": "bebae6295e30",
+          "lean": "8eebc0fa0f9d",
+          "lean_statement": "eb524d2d8db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:35.034Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "frakD-energy-decomposition.lean:89 `even_add_odd`, :72, :80, :98 cover md:1-12",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "7d3f68361946",
+          "ts": "bebae6295e30",
+          "lean": "8eebc0fa0f9d",
+          "lean_statement": "eb524d2d8db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:15:56.816Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean declaration name removed from a parenthetical. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: frakD-energy-decomposition.lean:89 `even_add_odd`, :72, :80, :98 cover md:1-12"
+      },
+      {
+        "field_hash": {
+          "md": "ac79cee9c571",
+          "ts": "792b0f93f794",
+          "lean": "9f8104da7a27",
+          "lean_statement": "d8012d74c17a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b1-indep-review-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:50:01.737Z",
+        "reviewed_sha": "fc0acd09a620bd43ef2368feb7d2196e1879cfb3",
+        "evidence": "bar_parity_decomposition (CommRing with Invertible 2, involutive ring endo sigma): even+odd=E, sigma(even)=even, sigma(odd)=-odd, odd=0 <-> sigma E=E; compiled, standard axioms only",
+        "notes": "Lean generalises field char!=2 to 2 invertible; narrative proof explains the eigenspace argument"
+      },
+      {
+        "field_hash": {
+          "md": "34ca832f3226",
+          "ts": "792b0f93f794",
+          "lean": "9f8104da7a27",
+          "lean_statement": "d8012d74c17a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:07.943Z",
+        "reviewed_sha": "14b428b4b00ed8003b14a3ac69a14d9eb53ca85e",
+        "evidence": "Statement unchanged; the inline proof moved to the prf block, whose four steps are even_add_odd, evenPart_barEven, oddPart_barOdd, oddPart_eq_zero_iff_barEven, bundled as bar_parity_decomposition over a commutative ring with 2 invertible. The prf block notes that uniqueness is a short computation with no separate lemma and that the E_unit reading is not part of what is proved; both accurate.",
+        "notes": "Re-review for PR #13037 (one proof per block), 2026-12-11."
+      },
+      {
+        "field_hash": {
+          "md": "02ab56be4012",
+          "ts": "f9b5e8fa5ff7",
+          "lean": "9f8104da7a27",
+          "lean_statement": "d8012d74c17a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14401",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:40.900Z",
+        "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
+        "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: 'proposition formalizes the decomposition itself' became 'proposition states the decomposition itself' (frakD-energy-decomposition.md:30), original in a .ts authorNote; the caveat that the parity of the physical E_unit is an open input is unchanged. Statement (bar involution, E = even + odd, even part sigma-fixed, odd part sigma-negated, odd part vanishes iff E is retained) matches bar_parity_decomposition (frakD-energy-decomposition.lean:124), stated over a CommRing with Invertible 2, which covers the field of characteristic not 2 of the statement."
+      }
+    ]
+  }
+}

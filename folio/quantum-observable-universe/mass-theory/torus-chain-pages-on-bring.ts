@@ -8,7 +8,7 @@ import { remark } from "../../schema/builders";
  * cone-link Reeb triad raises.
  */
 export default remark({
-  interprets: "prop:canonical-closure-torus-chain",
+  interprets: "conj:canonical-closure-torus-chain",
   label: "rem:torus-chain-pages-on-bring",
   title:
     "The pages of the torus-knot components embed on Bring's surface, and their complements carry the Bring frame",
@@ -18,7 +18,7 @@ export default remark({
     validation: "not_checked",
   },
   uses: [
-    "prop:canonical-closure-torus-chain",
+    "conj:canonical-closure-torus-chain",
     "prop:cohomological-embedding",
     "def:brings-surface",
   ],

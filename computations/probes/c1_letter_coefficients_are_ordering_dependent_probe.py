@@ -26,7 +26,7 @@ WHERE (a, b) COMES FROM — measured, not fitted
 ----------------------------------------------
 PR #6919 established that the word-level `f1/f0` is exactly additive across the
 two nucleons: they occupy disjoint strand sets, so `tr_M` factorises
-(`braids-and-knots/markov-axioms-primitive.md`). Measured here, that additivity
+(`quantum-observable-universes/markov-axioms-primitive.md`). Measured here, that additivity
 holds under BOTH orderings -- it comes from INTER-nucleon disjointness and is
 untouched by the INTRA ordering. So each ordering has its own per-nucleon pair
 

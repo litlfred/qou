@@ -43,6 +43,13 @@ were live defects rather than refinements.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import os
 import subprocess
@@ -139,7 +146,7 @@ def _lp_batch_worker(a_values: list[int]) -> int:
                 out[str(a_val)] = lp.to_dict()
             except Exception as e:
                 out[str(a_val)] = {"_lp_error": str(e)[:120]}
-    sys.stdout.write(json.dumps(out) + "\n")
+    sys.stdout.write(json.dumps(out, default=_mpf_strict_json_default) + "\n")
     return 0
 
 
@@ -200,7 +207,7 @@ def _precompute_atom_nfs_fast(
     }
     proc = subprocess.run(
         [gg_cli, "--atom-nf-batch"],
-        input=json.dumps(req),
+        input=json.dumps(req, default=_mpf_strict_json_default),
         capture_output=True,
         text=True,
         check=True,
@@ -317,7 +324,7 @@ def main() -> int:
             print(f"  Z={Z:3d}  rows={len(rows):5d}  {time.time()-t0:6.1f}s", flush=True)
 
     analysis = _analyse(rows)
-    print(json.dumps(analysis, indent=1)[:1400])
+    print(json.dumps(analysis, indent=1, default=_mpf_strict_json_default)[:1400])
 
     w = WitnessBuilder("all-nuclides-sdp-admissibility-mp", engine="mpmath")
     w.set_description(

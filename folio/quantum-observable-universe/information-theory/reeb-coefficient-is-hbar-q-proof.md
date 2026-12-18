@@ -1,4 +1,4 @@
-**Proof.** The two quantities are written differently but have the same
+The two quantities are written differently but have the same
 definition once the fraction is cleared, so the proof is one line of algebra.
 The content of the proposition is the identification, not the computation.
 

@@ -9,7 +9,7 @@ This conjecture asserts that **spectral gaps and singularities as
 $q \to 1$ are read directly off the leading exponent $\ordw(\cdot)$**
 of the eigenvalues, without analytic limits.
 
-## Conjecture
+**Conjecture**
 
 Let $O_q : V \to V$ be a linear operator on a finite-dimensional
 $\mathbf{No}$-vector space, whose matrix entries are rational
@@ -57,7 +57,7 @@ be the eigenvalues ordered by $\mathbf{No}$-magnitude. Define the
    (involves $\omega$ or logarithms), the singularity is
    transcendental.
 
-## Application to QOU
+**Application to QOU**
 
 Specialise to two main-paper operators:
 
@@ -84,7 +84,7 @@ Specialise to two main-paper operators:
 - Surreal-lifted: $\ordw(E_q - \frac{1}{4}E_{\mathrm{classical}}) \geq 0$,
   with the leading surreal constant fixed.
 
-## Contrast with classical spectral theory
+**Contrast with classical spectral theory**
 
 Classical spectral analysis of $q$-deformed operators requires:
 - $\varepsilon$--$\delta$ bounds on eigenvalues as $q \to 1$;
@@ -104,7 +104,7 @@ corresponds to a practical *proof* technique (replacing current
 spectral-gap proofs in the paper with surreal evaluations)
 depends on computability of the normal forms.
 
-## Proof strategy
+**Proof strategy**
 
 **Algebraic case (provable now, modulo conjecture
 Hahn-aether)**:
@@ -153,7 +153,7 @@ current surreal infrastructure. Transcendental case
 requires Berarducci–Mantova. The overall conjecture is
 a *dictionary*, more testable than deep-research-open.
 
-## Open problem
+**Open problem**
 
 The conjecture is open. Its importance depends on whether the
 QOU paper's spectral-gap and singularity-formation claims can be
