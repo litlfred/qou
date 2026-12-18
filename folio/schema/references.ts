@@ -3041,6 +3041,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "macdonald1971" },
 
   { id: "lusztig1989" },
+  { id: "lusztig1989-affine-hecke-graded" },
 
   { id: "feigin-hashizume2009" },
 
