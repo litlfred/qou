@@ -419,9 +419,11 @@ theorem bringA4SeesawPMNS_consequences {R : Type*} [CommRing R]
 
 /-- **Constructive Non-Vacuity Witness over `ℤ` for `BringA4SeesawPMNSClass`:**
 Instantiates `MR = 100`, `(mD1, mD2, mD3) = (0, 10, 20)` -> `(mNu1, mNu2, mNu3) = (0, 1, 4)`
-and orthogonal Bring phase `(t1, t2) = (0, 1)`? Wait: choose `(t1, t2) = (0, 2)` or scaled `(t1 = 0, t2 = 1)` —
-for non-vanishing Jarlskog `1 - t2² ≠ 0`, instantiate `(t1, t2) = (0, 2)` (`1 - 4 = -3 ≠ 0`,
-`D_e = 5`, `ue3SqNum = 16`, `ue2SqNum = 25`, `twoDeSq = 50`, `threeDeSq = 75`, `jarlCleared = -300 ≠ 0`)! -/
+and skew-Cayley generator `(t1, t2) = (0, 2)`. The value `t2 = 2` is used because `t2 = 1` makes the
+cleared Jarlskog numerator vanish (it carries the factor `1 - t2²`). The cleared quantities are
+`D_e = 5`, `ue3SqNum = 16`, `ue2SqNum = 25`, `twoDeSq = 50`, `threeDeSq = 75`, `jarlCleared = -300 ≠ 0`.
+These are consistency values only; they are not a derivation of `(t1, t2)`, which the class leaves free
+(`docs/audits/2026-12-13-flavour-texture-derivation-results.md`, test T2). -/
 theorem bringA4SeesawPMNS_consistent :
     ∃ (MR mD1 mD2 mD3 mNu1 mNu2 mNu3
        t1 t2 ue3SqNum ue2SqNum twoDeSq threeDeSq jarlCleared : ℤ),

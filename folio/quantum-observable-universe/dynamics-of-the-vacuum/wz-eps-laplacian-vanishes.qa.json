@@ -1,0 +1,112 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "28b38432a9a7",
+          "ts": "2e1db30e8ee4",
+          "lean": "fae6779ea6be",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:58:48.987Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "dv_du proves ∂_v∂_u = q∂_u∂_v (dv q (du q x) = q • du q (dv q x)) and epsLaplacian_eq_zero proves du∘dv − qi•(dv∘du) = 0 under q*qi = 1, exactly the two displayed claims; the narrative follows the Lean's left induction (1, u·, v·, +, scalars) and its u/v-step algebra checks by hand. Caveat: the sentences 'only candidate for a second-order Laplacian' and 'this is why Δ_q is the Casimir' are unformalised commentary (true by U_q(sl2) rep theory, not proved in Lean)."
+      },
+      {
+        "field_hash": {
+          "md": "67892b2bb1ff",
+          "ts": "2e1db30e8ee4",
+          "lean": "d3ff9f6aa67a",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:00:38.865Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "Sentences 1-2 match dv_du and epsLaplacian_eq_zero and the narrative induction checks by hand, but sentence 3 asserts unlabelled claims beyond the Lean: that eps_q is the U_q-invariant form and that the WZ Laplacian d^T eps_q d equals this contraction (Lean only defines epsLaplacian as the contraction; invariance is nowhere proved, eps_q is never defined). Mark sentences 3-4 as remark/framing or move them out of the statement."
+      },
+      {
+        "field_hash": {
+          "md": "4914452975f7",
+          "ts": "2e1db30e8ee4",
+          "lean": "d3ff9f6aa67a",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:01:43.077Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "Both claims (∂_v∂_u = q∂_u∂_v and ∂_u∂_v − q⁻¹∂_v∂_u = 0) are exactly dv_du and epsLaplacian_eq_zero (du∘dv − qi•dv∘du = 0 under q*qi=1); the narrative follows the Lean's left induction (1, u·f, v·f steps; sums and scalars) and its u- and v-step expansions check out by hand term by term."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "28b38432a9a7",
+          "ts": "2e1db30e8ee4",
+          "lean": "fae6779ea6be",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:58:52.881Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "du, dv are built non-trivially as components of an algebra map P → End(P×P×P) (derivRep via liftP, with opU_opV checking uv = q vu), the commutation rules du_u_mul etc. are proved from it, and dv_du is a genuine induction with linear_combination; no sorry, no extra hypothesis, epsLaplacian_eq_zero only adds q*qi = 1."
+      },
+      {
+        "field_hash": {
+          "md": "67892b2bb1ff",
+          "ts": "2e1db30e8ee4",
+          "lean": "d3ff9f6aa67a",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:00:42.669Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "du, dv are constructed (not axiomatised) via an algebra map P -> End(P^3) checked on the one relation uv = q vu; dv_du is a genuine left-induction proof and epsLaplacian_eq_zero uses q*qi = 1, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "4914452975f7",
+          "ts": "2e1db30e8ee4",
+          "lean": "d3ff9f6aa67a",
+          "lean_statement": "8b55c5b048df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:01:47.347Z",
+        "reviewed_sha": "e50b56076196a569251764a347c141d08614368c",
+        "evidence": "du/dv are built concretely from an algebra map P → End(P³) checked on the one relation uv = q vu (opU_opV), not assumed; dv_du is a real induction over the quantum plane using the derived commutation rules, with no sorry or added axioms, and epsLaplacian_eq_zero follows non-vacuously from it."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T21:01:47.347Z"
+}
