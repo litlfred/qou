@@ -2273,7 +2273,7 @@
     "QOU.FluidDynamics.NSObstruction": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.lean",
       "lean_sha": "d6815155d278",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2489,7 +2489,7 @@
     "QOU.GaugeFieldFluidDynamics.BoundaryObservability": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.lean",
       "lean_sha": "1183bb15c62d",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"

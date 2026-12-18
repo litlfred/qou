@@ -677,32 +677,32 @@
       "lean_sha": "b64c5eecab4d",
       "checked_at": "2026-06-13T03:15:38.247Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.lean": {
       "errors": [],
       "lean_sha": "ba1763074c94",
       "checked_at": "2026-06-13T03:15:38.247Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/ns-obstruction-computation.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-computation.lean": {
       "errors": [],
       "lean_sha": "13dca2fd9f0d",
       "checked_at": "2026-06-13T03:15:38.247Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/ns-obstruction-tower.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.lean": {
       "errors": [],
       "lean_sha": "9f2ceb24a8b8",
       "checked_at": "2026-06-13T03:15:38.247Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/ns-obstruction.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.lean": {
       "errors": [],
       "lean_sha": "69cb16fe8455",
       "checked_at": "2026-06-13T03:15:38.248Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/ns-regular-qou.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.lean": {
       "errors": [],
       "lean_sha": "9f4dc238dec5",
       "checked_at": "2026-06-13T03:15:38.248Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/ns-singularity-descartes.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/ns-singularity-descartes.lean": {
       "errors": [],
       "lean_sha": "1e5a043d67fe",
       "checked_at": "2026-06-13T03:15:38.249Z"
@@ -717,12 +717,12 @@
       "lean_sha": "2457f142651a",
       "checked_at": "2026-06-13T03:15:38.250Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.lean": {
       "errors": [],
       "lean_sha": "e62083acd377",
       "checked_at": "2026-06-13T03:15:38.250Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.lean": {
       "errors": [],
       "lean_sha": "e362f561fde5",
       "checked_at": "2026-06-13T03:15:38.250Z"
@@ -747,7 +747,7 @@
       "lean_sha": "dda87b5c101e",
       "checked_at": "2026-06-13T03:15:38.256Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/q-bkm-criterion.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/q-bkm-criterion.lean": {
       "errors": [],
       "lean_sha": "e6d444bc9d4e",
       "checked_at": "2026-06-13T03:15:38.257Z"
@@ -757,7 +757,7 @@
       "lean_sha": "a2a33df3f718",
       "checked_at": "2026-06-13T03:15:38.258Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/q-ns-wellposedness.lean": {
       "errors": [],
       "lean_sha": "adcbe7576496",
       "checked_at": "2026-06-13T03:15:38.258Z"
@@ -767,7 +767,7 @@
       "lean_sha": "b73d16ab4163",
       "checked_at": "2026-06-13T03:15:38.258Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/quantum-peter-weyl.lean": {
       "errors": [],
       "lean_sha": "6244fe6798a1",
       "checked_at": "2026-06-13T03:15:38.258Z"
