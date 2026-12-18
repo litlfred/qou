@@ -66,6 +66,27 @@ theorem exists_lt_two_pow_iff_polyBounded (h : FibreRanks n d) (hd : ∀ k, 0 �
     (∃ k, d k < 2 ^ k) ↔ PolyBounded d := by
   rw [exists_lt_two_pow_iff_eq_two h hd, polyBounded_iff_eq_two h hd]
 
+/-- The two-strand form: `rank τ(V₂) ≤ 3` holds exactly at `n = 2`. Since
+`rank τ(V₂) = n² - 1`, this says the two-strand fibre `τ(V ⊗ V)` has at most
+four states. -/
+theorem rank_two_le_three_iff_eq_two (h : FibreRanks n d) (hd : ∀ k, 0 ≤ d k) :
+    d 2 ≤ 3 ↔ n = 2 := by
+  rw [← exists_lt_two_pow_iff_eq_two h hd]
+  constructor
+  · intro h2
+    exact ⟨2, by norm_num; omega⟩
+  · intro hw
+    have hn := eq_two_of_exists_lt_two_pow h hd hw
+    subst hn
+    rw [eq_succ_of_two h 2]
+    norm_num
+
+/-- N46 in its two-strand form: `rank τ(V₂) ≤ 3` is equivalent to polynomial
+growth of the fibre. -/
+theorem rank_two_le_three_iff_polyBounded (h : FibreRanks n d) (hd : ∀ k, 0 ≤ d k) :
+    d 2 ≤ 3 ↔ PolyBounded d := by
+  rw [rank_two_le_three_iff_eq_two h hd, polyBounded_iff_eq_two h hd]
+
 end SingleLevel
 
 /-! ## Catalan bounds -/
