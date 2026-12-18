@@ -294,7 +294,7 @@ theorem wedderburn_weights_H3 (q : ℝ) (hq : q - q⁻¹ ≠ 0) :
 The `atom_braid_word_3A(Z, N)` Python function in
 `mass_at_3A_proper.py` constructs the canonical 3A-strand braid word
 for an atom with Z protons and N neutrons. Per
-`recursive-atom-knot-atlas.lean`, the atom knot atlas is declared
+`recursive-atom-atlas.lean`, the atom word atlas is declared
 as a list of `AtlasEntry` records with empirical word lengths
 (48, 40, 104, ...) but no Lean theorem certifies the word
 construction itself.
@@ -304,19 +304,19 @@ gives a valid braid in B_{3A}) and matches the empirical word for
 each atom in the atlas.
 -/
 
--- Ref: [leitner2026] def:atom-knot-mass-derivation
--- Ref: [leitner2026] §recursive-atom-knot-atlas
+-- Ref: [leitner2026] def:atom-word-mass-derivation
+-- Ref: [leitner2026] §recursive-atom-atlas
 /-- Well-definedness predicate for the canonical atom braid word at
     `H_{3A}` (A = Z + N).  A braid in `B_{3A}` is encoded as a finite
     list of `(generator_idx, sign)` pairs; well-definedness asks that
     every generator index is a valid `B_{3A}` generator
     (`1 ≤ idx ≤ 3A − 1`).  Content-bearing predicate (not `True`). -/
 def atomBraidWordWellDefined (Z N : ℕ) (word : List (ℕ × Bool)) : Prop :=
-  -- Ref: [leitner2026] def:atom-knot-mass-derivation §"T_w construction"
+  -- Ref: [leitner2026] def:atom-word-mass-derivation §"T_w construction"
   ∀ p ∈ word, 1 ≤ p.1 ∧ p.1 ≤ 3 * (Z + N) - 1
 
--- Ref: [leitner2026] def:atom-knot-mass-derivation
--- Ref: [leitner2026] §recursive-atom-knot-atlas
+-- Ref: [leitner2026] def:atom-word-mass-derivation
+-- Ref: [leitner2026] §recursive-atom-atlas
 /-- **Atom braid word well-definedness (named, pattern C).**
 
 For every atom `(Z, N)` with `A = Z + N ≥ 1`, the canonical
@@ -324,7 +324,7 @@ construction `atom_braid_word_3A(Z, N)` produces a well-defined braid
 word in `B_{3A}` (every generator index valid).  Names the open
 conjecture; empirically verified for `A ∈ {1, …, 7}`. -/
 def atom_braid_word_well_defined_all : Prop :=
-  -- Ref: [leitner2026] §recursive-atom-knot-atlas — empirical verification
+  -- Ref: [leitner2026] §recursive-atom-atlas — empirical verification
   -- for A ∈ {1, 2, 3, 4, 5, 6, 7} (proton, D, T, ³He, ⁴He, ⁵Li, ⁶Li, ⁷Li)
   ∀ (Z N : ℕ), Z + N ≥ 1 →
     ∃ word : List (ℕ × Bool), atomBraidWordWellDefined Z N word

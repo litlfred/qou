@@ -65,7 +65,41 @@ variable {N : ℕ}
 /-- Letters at index distance at most `1`: an edge of the dependency graph. -/
 def adj (a b : Fin N) : Prop := a.val ≤ b.val + 1 ∧ b.val ≤ a.val + 1
 
-open Classical in
+private instance decAdjFin {N : ℕ} (a b : Fin N) : Decidable (adj a b) := by
+  unfold adj; infer_instance
+
+private def decReachesZero {s : ℕ} (f : Fin (s + 1) → Fin (s + 1)) (p : Fin (s + 1)) :
+    Decidable (∃ k : ℕ, f^[k] p = 0) :=
+  decidable_of_iff (∃ k ∈ Finset.range (s + 2), f^[k] p = 0)
+    ⟨fun ⟨k, _, hk⟩ => ⟨k, hk⟩,
+     fun hex => by
+       let k₀ := Nat.find hex
+       have hk₀ : f^[k₀] p = 0 := Nat.find_spec hex
+       have hmin : ∀ j < k₀, f^[j] p ≠ 0 := fun j hj => Nat.find_min hex hj
+       have hinj : Set.InjOn (fun j : ℕ => f^[j] p) (Finset.range (k₀ + 1) : Set ℕ) := by
+         intro a ha b hb hab
+         simp only [Finset.coe_range, Set.mem_Iio] at ha hb
+         dsimp only at hab
+         by_contra hne
+         rcases Nat.lt_or_gt_of_ne hne with hlt | hlt
+         · have hstep : f^[(k₀ - b) + a] p = 0 := by
+             rw [Function.iterate_add_apply, hab, ← Function.iterate_add_apply,
+               show (k₀ - b) + b = k₀ by omega, hk₀]
+           exact hmin ((k₀ - b) + a) (by omega) hstep
+         · have hstep : f^[(k₀ - a) + b] p = 0 := by
+             rw [Function.iterate_add_apply, hab.symm, ← Function.iterate_add_apply,
+               show (k₀ - a) + a = k₀ by omega, hk₀]
+           exact hmin ((k₀ - a) + b) (by omega) hstep
+       have hcard := Finset.card_le_card_of_injOn (fun j : ℕ => f^[j] p)
+         (s := Finset.range (k₀ + 1)) (t := Finset.univ) (fun _ _ => Finset.mem_univ _) hinj
+       simp only [Finset.card_range, Finset.card_univ, Fintype.card_fin] at hcard
+       exact ⟨k₀, Finset.mem_range.mpr (by omega), hk₀⟩⟩
+
+private instance decTreePred {N s : ℕ} (v : Fin (s + 1) → Fin N) (f : Fin (s + 1) → Fin (s + 1)) :
+    Decidable (f 0 = 0 ∧ (∀ p, ∃ k : ℕ, f^[k] p = 0) ∧ ∀ p, p ≠ 0 → adj (v (f p)) (v p)) := by
+  letI : ∀ p, Decidable (∃ k : ℕ, f^[k] p = 0) := decReachesZero f
+  infer_instance
+
 /-- The spanning trees of the dependency graph of a word `v`, each written as its parent function
 rooted at position `0`: `f 0 = 0`, every position reaches `0` by iterating `f`, and every
 non-root position is adjacent to its parent. -/
@@ -74,7 +108,6 @@ noncomputable def trees {s : ℕ} (v : Fin (s + 1) → Fin N) : Finset (Fin (s +
 
 theorem mem_trees {s : ℕ} (v : Fin (s + 1) → Fin N) (f : Fin (s + 1) → Fin (s + 1)) :
     f ∈ trees v ↔ f 0 = 0 ∧ (∀ p, ∃ k : ℕ, f^[k] p = 0) ∧ ∀ p, p ≠ 0 → adj (v (f p)) (v p) := by
-  classical
   unfold trees
   simp
 

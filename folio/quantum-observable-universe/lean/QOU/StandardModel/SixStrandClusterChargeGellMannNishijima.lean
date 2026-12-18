@@ -1,14 +1,10 @@
 import Mathlib.Algebra.Module.End
 import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FinCases
+import Mathlib.Tactic
 
 /-!
 # 6-Strand `(3 + 3)` Cluster Cartan Braiding, Gell-Mann–Nishijima Charge, and Derived Quark Charges
@@ -424,15 +420,14 @@ def BaryonState.hypercharge : BaryonState → ℤ
 
 section GellMannNishijima
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Invertible (2 : K)] [Invertible (3 : K)]
 
-/-- Modular Cartan defect `Δν(q, m) = (q^m - q^(-m)) / 2` (`m : ℤ`). -/
+/-- Modular Cartan defect `Δν(q, m) = (q^m - q^(-m)) · 2⁻¹` (`m : ℤ`). -/
 def deltaNu (q : Kˣ) (m : ℤ) : K :=
-  (((q ^ m : Kˣ) : K) - (((q ^ (-m) : Kˣ) : K))) / 2
+  (((q ^ m : Kˣ) : K) - (((q ^ (-m) : Kˣ) : K))) * ⅟(2 : K)
 
-omit [CharZero K] in
-/-- **Modular Defect Vanishes Identically at `q = 1` (`qou-az9l` `m_p = m_n` at `q = 1`):**
-At `q = 1`, `Δν(1, m) = 0`, `(Δν(1, m))² = 0`, and `Δν(1, m₁) * Δν(1, m₂) = 0` for all `m`. -/
+omit [IsDomain K] [Invertible (3 : K)] in
+/-- **Modular Defect Vanishes Identically at `q = 1` (`qou-az9l` `m_p = m_n` at `q = 1`):** -/
 theorem deltaNu_at_one_vanishes (m m₁ m₂ : ℤ) :
     deltaNu (1 : Kˣ) m = 0 ∧
     (deltaNu (1 : Kˣ) m) ^ 2 = 0 ∧
@@ -442,25 +437,22 @@ theorem deltaNu_at_one_vanishes (m m₁ m₂ : ℤ) :
     simp [deltaNu]
   simp [h0]
 
-/-- **Pure-`T₃` / `Δν_A ⊗ Δν_B` Refutation on Two Neutrons (`|nn⟩ ≠ 0` & `pp = nn`):**
-1. On `(n, n)`, `Δν(q, -1) * Δν(q, -1) = ((q⁻¹ - q)²) / 4`, which is **nonzero** whenever
-   `(q : K)² ≠ 1` (falsifying pure-`T₃` as electric charge!).
-2. Pure `Δν_A ⊗ Δν_B` gives identical eigenvalues on `(p, p)` and `(n, n)` (`pp = nn`
-   pure-`H_6(q)` charge blindness). -/
+omit [Invertible (3 : K)] in
+/-- **Pure-`T₃` / `Δν_A ⊗ Δν_B` Refutation on Two Neutrons (`|nn⟩ ≠ 0` & `pp = nn`):** -/
 theorem pureDeltaNu_nn_ne_zero_and_pp_eq_nn {q : Kˣ} (hq2 : (q : K) ^ 2 ≠ 1) :
     deltaNu q (BaryonState.neutron.twoT3) * deltaNu q (BaryonState.neutron.twoT3) =
-      (((((q⁻¹ : Kˣ) : K) - (q : K)) ^ 2) / 4) ∧
+      (((((q⁻¹ : Kˣ) : K) - (q : K)) ^ 2) * (⅟(2 : K)) ^ 2) ∧
     deltaNu q (BaryonState.neutron.twoT3) * deltaNu q (BaryonState.neutron.twoT3) ≠ 0 ∧
     deltaNu q (BaryonState.proton.twoT3) * deltaNu q (BaryonState.proton.twoT3) =
       deltaNu q (BaryonState.neutron.twoT3) * deltaNu q (BaryonState.neutron.twoT3) := by
   have hval_n : deltaNu q BaryonState.neutron.twoT3 =
-      ((((q⁻¹ : Kˣ) : K) - (q : K)) / 2) := by
+      ((((q⁻¹ : Kˣ) : K) - (q : K)) * ⅟(2 : K)) := by
     simp [deltaNu, BaryonState.twoT3]
   have hval_p : deltaNu q BaryonState.proton.twoT3 =
-      (((q : K) - (((q⁻¹ : Kˣ) : K))) / 2) := by
+      (((q : K) - (((q⁻¹ : Kˣ) : K))) * ⅟(2 : K)) := by
     simp [deltaNu, BaryonState.twoT3]
   have hnn : deltaNu q BaryonState.neutron.twoT3 * deltaNu q BaryonState.neutron.twoT3 =
-      (((((q⁻¹ : Kˣ) : K) - (q : K)) ^ 2) / 4) := by
+      (((((q⁻¹ : Kˣ) : K) - (q : K)) ^ 2) * (⅟(2 : K)) ^ 2) := by
     rw [hval_n]
     ring
   refine ⟨hnn, ?_, ?_⟩
@@ -472,17 +464,17 @@ theorem pureDeltaNu_nn_ne_zero_and_pp_eq_nn {q : Kˣ} (hq2 : (q : K) ^ 2 ≠ 1) 
       have hqi : (q : K) * (((q⁻¹ : Kˣ) : K)) = 1 := Units.mul_inv q
       linear_combination -(q : K) * hd + hqi
     have hsq_ne : ((((q⁻¹ : Kˣ) : K) - (q : K)) ^ 2) ≠ 0 := pow_ne_zero 2 hdiff_ne
-    have h4_ne : (4 : K) ≠ 0 := by norm_num
-    exact div_ne_zero hsq_ne h4_ne hzero
+    have hi2_ne : (⅟(2 : K)) ≠ 0 := Invertible.ne_zero (⅟(2 : K))
+    exact mul_ne_zero hsq_ne (pow_ne_zero 2 hi2_ne) hzero
   · rw [hval_p, hval_n]
     ring
 
-/-- **Gell-Mann–Nishijima Electric Charge Operator** `Q_EM(b) = T₃(b) + Y(b) / 2` over `K`. -/
+/-- **Gell-Mann–Nishijima Electric Charge Operator** `Q_EM(b) = (2 T₃(b) + Y(b)) · 2⁻¹` over `K`. -/
 def qEM (b : BaryonState) : K :=
-  (b.twoT3 : K) / 2 + (b.hypercharge : K) / 2
+  ((b.twoT3 : K) + (b.hypercharge : K)) * ⅟(2 : K)
 
-/-- **Gell-Mann–Nishijima Charge Theorem (`(+1, 0, -1, 0)`, Neutron Neutrality, `pp ≠ nn`,
-`C`-Oddness, and Two-Body `CPT`-Evenness):** -/
+omit [Invertible (3 : K)] in
+/-- **Gell-Mann–Nishijima Charge Theorem:** -/
 theorem gmn_charge_properties :
     (qEM (K := K) .proton = 1 ∧ qEM (K := K) .neutron = 0 ∧
       qEM (K := K) .antiproton = -1 ∧ qEM (K := K) .antineutron = 0) ∧
@@ -493,68 +485,63 @@ theorem gmn_charge_properties :
     (∀ b : BaryonState, qEM (K := K) b.cConj = -qEM b) ∧
     (∀ b₁ b₂ : BaryonState,
       qEM (K := K) b₁.cConj * qEM b₂.cConj = qEM b₁ * qEM b₂) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · simp only [qEM, BaryonState.twoT3, BaryonState.hypercharge]
-    norm_num
-  · simp only [qEM, BaryonState.twoT3, BaryonState.hypercharge]
-    norm_num
-  · simp only [qEM, BaryonState.twoT3, BaryonState.hypercharge]
-    norm_num
+  have hp : qEM (K := K) .proton = 1 := by
+    simp only [qEM, BaryonState.twoT3, BaryonState.hypercharge, Int.cast_one]
+    calc ((1 : K) + 1) * ⅟(2 : K) = (2 : K) * ⅟(2 : K) := by ring
+      _ = 1 := mul_invOf_self (2 : K)
+  have hn : qEM (K := K) .neutron = 0 := by
+    simp [qEM, BaryonState.twoT3, BaryonState.hypercharge]
+  have hap : qEM (K := K) .antiproton = -1 := by
+    simp only [qEM, BaryonState.twoT3, BaryonState.hypercharge, Int.cast_neg, Int.cast_one]
+    calc ((-1 : K) + -1) * ⅟(2 : K) = -((2 : K) * ⅟(2 : K)) := by ring
+      _ = -1 := by rw [mul_invOf_self]
+  have han : qEM (K := K) .antineutron = 0 := by
+    simp [qEM, BaryonState.twoT3, BaryonState.hypercharge]
+  refine ⟨⟨hp, hn, hap, han⟩, ⟨by rw [hn]; ring, by rw [hn]; ring⟩,
+    ⟨by rw [hp, mul_one], by rw [hp, hn]; simp⟩, ?_, ?_⟩
   · intro b
-    cases b <;> simp only [qEM, BaryonState.cConj, BaryonState.twoT3, BaryonState.hypercharge] <;>
-      norm_num
+    cases b <;> simp only [BaryonState.cConj, hp, hn, hap, han] <;> ring
   · intro b₁ b₂
-    cases b₁ <;> cases b₂ <;>
-      simp only [qEM, BaryonState.cConj, BaryonState.twoT3, BaryonState.hypercharge] <;>
-      norm_num
+    cases b₁ <;> cases b₂ <;> simp only [BaryonState.cConj, hp, hn, hap, han] <;> ring
 
-/-- `q`-deformed modular Gell-Mann–Nishijima operator combining the modular Cartan defect
-`Δν(q, 2 T₃) / 2` with the modular-scaled hypercharge `((q - q⁻¹) / 4) * Y`. -/
+/-- `q`-deformed modular Gell-Mann–Nishijima operator. -/
 def qModGMN (q : Kˣ) (b : BaryonState) : K :=
-  deltaNu q b.twoT3 / 2 + (((q : K) - (((q⁻¹ : Kˣ) : K))) / 4) * (b.hypercharge : K)
+  deltaNu q b.twoT3 * ⅟(2 : K) +
+    (((q : K) - (((q⁻¹ : Kˣ) : K))) * (⅟(2 : K)) ^ 2) * (b.hypercharge : K)
 
-/-- **`q`-Deformed Modular GMN Theorem:**
-1. Exact factorization `qModGMN q b = ((q - q⁻¹) / 2) * qEM b` on all 4 states,
-2. Vanishes identically at `q = 1` (`qou-az9l`),
-3. Vanishes identically on `neutron` and `antineutron` for **all** `q`,
-4. Separates `(p, p)` from `(n, n)` whenever `(q : K)² ≠ 1`,
-5. Exact joint `(q ↦ q⁻¹, b ↦ cConj b)` `CPT`-invariance (`qModGMN q⁻¹ b.cConj = qModGMN q b`). -/
+omit [Invertible (3 : K)] in
+/-- **`q`-Deformed Modular GMN Theorem:** -/
 theorem qModGMN_properties (q : Kˣ) :
     (∀ b : BaryonState,
-      qModGMN q b = (((q : K) - (((q⁻¹ : Kˣ) : K))) / 2) * qEM b) ∧
+      qModGMN q b = (((q : K) - (((q⁻¹ : Kˣ) : K))) * ⅟(2 : K)) * qEM b) ∧
     (∀ b : BaryonState, qModGMN (1 : Kˣ) b = 0) ∧
     (qModGMN q .neutron = 0 ∧ qModGMN q .antineutron = 0) ∧
     ((q : K) ^ 2 ≠ 1 →
       qModGMN q .proton * qModGMN q .proton ≠ qModGMN q .neutron * qModGMN q .neutron) ∧
     (∀ b : BaryonState, qModGMN q⁻¹ b.cConj = qModGMN q b) := by
   have hfac : ∀ b : BaryonState,
-      qModGMN q b = (((q : K) - (((q⁻¹ : Kˣ) : K))) / 2) * qEM b := by
+      qModGMN q b = (((q : K) - (((q⁻¹ : Kˣ) : K))) * ⅟(2 : K)) * qEM b := by
     intro b
     cases b <;>
       simp only [qModGMN, deltaNu, qEM, BaryonState.twoT3, BaryonState.hypercharge,
         neg_neg, zpow_one, zpow_neg_one, Int.cast_one, Int.cast_neg] <;>
       ring
+  obtain ⟨⟨hp, hn, _, han⟩, _, _, _, _⟩ := gmn_charge_properties (K := K)
   refine ⟨hfac, ?_, ?_, ?_, ?_⟩
   · intro b
     simp [qModGMN, deltaNu]
-  · rw [hfac .neutron, hfac .antineutron]
-    simp only [qEM, BaryonState.twoT3, BaryonState.hypercharge]
-    norm_num
+  · rw [hfac .neutron, hfac .antineutron, hn, han, mul_zero]
+    exact ⟨rfl, rfl⟩
   · intro hq2
-    rw [hfac .proton, hfac .neutron]
-    have hp : qEM (K := K) .proton = 1 := by
-      simp only [qEM, BaryonState.twoT3, BaryonState.hypercharge]; norm_num
-    have hn : qEM (K := K) .neutron = 0 := by
-      simp only [qEM, BaryonState.twoT3, BaryonState.hypercharge]; norm_num
-    rw [hp, hn, mul_one, mul_zero, zero_mul]
+    rw [hfac .proton, hfac .neutron, hp, hn, mul_one, mul_zero, zero_mul]
     intro h0
     have hdiff_ne : ((q : K) - (((q⁻¹ : Kˣ) : K))) ≠ 0 := by
       intro hd
       apply hq2
       have hqi : (q : K) * (((q⁻¹ : Kˣ) : K)) = 1 := Units.mul_inv q
       linear_combination (q : K) * hd + hqi
-    have h2 : (2 : K) ≠ 0 := by norm_num
-    have hhalf_ne : (((q : K) - (((q⁻¹ : Kˣ) : K))) / 2) ≠ 0 := div_ne_zero hdiff_ne h2
+    have hhalf_ne : (((q : K) - (((q⁻¹ : Kˣ) : K))) * ⅟(2 : K)) ≠ 0 :=
+      mul_ne_zero hdiff_ne (Invertible.ne_zero (⅟(2 : K)))
     exact mul_ne_zero hhalf_ne hhalf_ne h0
   · intro b
     cases b <;>
@@ -565,9 +552,9 @@ theorem qModGMN_properties (q : Kˣ) :
 
 /-! ## 3. Unique Derivation of Quark Charges `(q_u, q_d) = (2/3, -1/3)` -/
 
+omit [IsDomain K] [Invertible (3 : K)] in
 /-- Under modular Cartan isospin splitting `q_u - q_d = 1`, neutral `udd` baryon charge
-`q_u + 2 * q_d = 0` is equivalent to `N_c = 3` chiral/electric anomaly cancellation
-`3 * (q_u + q_d) + (-1) = 0` (with electron charge `-1`). -/
+`q_u + 2 * q_d = 0` is equivalent to `N_c = 3` chiral/electric anomaly cancellation. -/
 theorem udd_neutral_iff_anomaly_cancel {q_u q_d : K} (hiso : q_u - q_d = 1) :
     q_u + 2 * q_d = 0 ↔ 3 * (q_u + q_d) + (-1) = 0 := by
   have hrel : (3 * (q_u + q_d) + (-1)) = 2 * (q_u + 2 * q_d) + (q_u - q_d - 1) := by ring
@@ -576,41 +563,42 @@ theorem udd_neutral_iff_anomaly_cancel {q_u q_d : K} (hiso : q_u - q_d = 1) :
   constructor
   · intro h; rw [h, mul_zero]
   · intro h
-    have h2 : (2 : K) ≠ 0 := by norm_num
-    exact (mul_eq_zero.mp h).resolve_left h2
+    calc q_u + 2 * q_d = (⅟(2 : K) * 2) * (q_u + 2 * q_d) := by rw [invOf_mul_self, one_mul]
+      _ = ⅟(2 : K) * (2 * (q_u + 2 * q_d)) := by ring
+      _ = 0 := by rw [h, mul_zero]
 
-/-- **Unique Derived Quark Charges Theorem (`owner-rulings.md` "Needs to derive the q_i"):**
-Over any characteristic-zero field `K`, the linear system
-`(i) q_u - q_d = 1` (modular Cartan `ν_q ∘ S² = q^(4 T₃)` isospin splitting) and
-`(ii) q_u + 2 * q_d = 0` (`udd` baryon neutrality) has the **unique** solution
-`q_u = 2 / 3` and `q_d = -1 / 3`. -/
+omit [IsDomain K] [Invertible (2 : K)] in
+/-- **Unique Derived Quark Charges Theorem:** -/
 theorem derived_quark_charges_unique (q_u q_d : K) :
-    (q_u - q_d = 1 ∧ q_u + 2 * q_d = 0) ↔ (q_u = 2 / 3 ∧ q_d = -1 / 3) := by
+    (q_u - q_d = 1 ∧ q_u + 2 * q_d = 0) ↔ (q_u = 2 * ⅟(3 : K) ∧ q_d = -⅟(3 : K)) := by
   constructor
   · rintro ⟨hiso, hudd⟩
-    have h3 : (3 : K) ≠ 0 := by norm_num
     have hqu3 : 3 * q_u = 2 := by linear_combination 2 * hiso + hudd
     have hqd3 : 3 * q_d = -1 := by linear_combination hudd - hiso
     refine ⟨?_, ?_⟩
-    · calc
-        q_u = (3 * q_u) / 3 := by rw [mul_div_cancel_left₀ q_u h3]
-        _ = 2 / 3 := by rw [hqu3]
-    · calc
-        q_d = (3 * q_d) / 3 := by rw [mul_div_cancel_left₀ q_d h3]
-        _ = -1 / 3 := by rw [hqd3]
+    · calc q_u = (⅟(3 : K) * 3) * q_u := by rw [invOf_mul_self, one_mul]
+        _ = (3 * q_u) * ⅟(3 : K) := by ring
+        _ = 2 * ⅟(3 : K) := by rw [hqu3]
+    · calc q_d = (⅟(3 : K) * 3) * q_d := by rw [invOf_mul_self, one_mul]
+        _ = (3 * q_d) * ⅟(3 : K) := by ring
+        _ = -⅟(3 : K) := by rw [hqd3]; ring
   · rintro ⟨rfl, rfl⟩
-    constructor <;> norm_num
+    refine ⟨?_, ?_⟩
+    · calc 2 * ⅟(3 : K) - -⅟(3 : K) = (3 : K) * ⅟(3 : K) := by ring
+        _ = 1 := mul_invOf_self (3 : K)
+    · ring
 
-/-- Equivalent unique derivation from `(i) q_u - q_d = 1` and `(ii') 3 * (q_u + q_d) + (-1) = 0`
-(chiral/gauge anomaly cancellation for `N_c = 3` colours). -/
+omit [IsDomain K] in
+/-- Equivalent unique derivation from `(i) q_u - q_d = 1` and `(ii') 3 * (q_u + q_d) + (-1) = 0`. -/
 theorem derived_quark_charges_from_anomaly_unique (q_u q_d : K) :
-    (q_u - q_d = 1 ∧ 3 * (q_u + q_d) + (-1) = 0) ↔ (q_u = 2 / 3 ∧ q_d = -1 / 3) := by
+    (q_u - q_d = 1 ∧ 3 * (q_u + q_d) + (-1) = 0) ↔ (q_u = 2 * ⅟(3 : K) ∧ q_d = -⅟(3 : K)) := by
   constructor
   · rintro ⟨hiso, hanom⟩
     exact (derived_quark_charges_unique q_u q_d).mp
       ⟨hiso, (udd_neutral_iff_anomaly_cancel hiso).mpr hanom⟩
   · rintro ⟨rfl, rfl⟩
-    constructor <;> norm_num
+    have ⟨h1, h2⟩ := (derived_quark_charges_unique (2 * ⅟(3 : K)) (-⅟(3 : K))).mpr ⟨rfl, rfl⟩
+    exact ⟨h1, (udd_neutral_iff_anomaly_cancel h1).mp h2⟩
 
 end GellMannNishijima
 
@@ -618,13 +606,21 @@ end GellMannNishijima
 
 section ElectrostaticSignObstruction
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Invertible (3 : K)]
 
-/-- Derived up-quark charge `2 / 3`. -/
-def qUp : K := 2 / 3
+/-- Derived up-quark charge `2 · 3⁻¹`. -/
+def qUp : K := 2 * ⅟(3 : K)
 
-/-- Derived down-quark charge `-1 / 3`. -/
-def qDown : K := -1 / 3
+/-- Derived down-quark charge `-3⁻¹`. -/
+def qDown : K := -⅟(3 : K)
+
+private theorem inv3_pos : (0 : K) < ⅟(3 : K) := by
+  by_contra hle
+  push_neg at hle
+  have h1 : (3 : K) * ⅟(3 : K) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (by norm_num) hle
+  rw [mul_invOf_self] at h1
+  linarith [zero_lt_one (α := K)]
 
 /-- Composite `(Q_n² - Q_p²)`, constituent self-square, and constituent pairwise-product
 neutron-minus-proton electrostatic differences at `(q_u, q_d) = (2/3, -1/3)`. -/
@@ -636,16 +632,23 @@ theorem electrostatic_three_functionals_negative :
     let pair_p : K := qUp * qUp + 2 * qUp * qDown
     let pair_n : K := 2 * qUp * qDown + qDown * qDown
     (Q_n ^ 2 - Q_p ^ 2 = -1 ∧ Q_n ^ 2 - Q_p ^ 2 < 0) ∧
-    (self_n - self_p = -1 / 3 ∧ self_n - self_p < 0) ∧
-    (pair_p = 0 ∧ pair_n = -1 / 3 ∧ pair_n - pair_p = -1 / 3 ∧ pair_n - pair_p < 0) := by
+    (self_n - self_p = -⅟(3 : K) ∧ self_n - self_p < 0) ∧
+    (pair_p = 0 ∧ pair_n = -⅟(3 : K) ∧ pair_n - pair_p = -⅟(3 : K) ∧ pair_n - pair_p < 0) := by
+  have hi3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self (3 : K)
+  have hpos := inv3_pos (K := K)
   dsimp only [qUp, qDown]
-  refine ⟨⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩,
-    ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩⟩
+  have h1 : (2 * ⅟(3 : K) + 2 * -⅟(3 : K)) ^ 2 - (2 * (2 * ⅟(3 : K)) + -⅟(3 : K)) ^ 2 = -1 := by
+    linear_combination -((3 : K) * ⅟(3 : K) + 1) * hi3
+  have h2 : ((2 * ⅟(3 : K)) ^ 2 + 2 * (-⅟(3 : K)) ^ 2) -
+      (2 * (2 * ⅟(3 : K)) ^ 2 + (-⅟(3 : K)) ^ 2) = -⅟(3 : K) := by
+    linear_combination -(⅟(3 : K)) * hi3
+  have hp0 : 2 * ⅟(3 : K) * (2 * ⅟(3 : K)) + 2 * (2 * ⅟(3 : K)) * -⅟(3 : K) = 0 := by ring
+  have hpn : 2 * (2 * ⅟(3 : K)) * -⅟(3 : K) + -⅟(3 : K) * -⅟(3 : K) = -⅟(3 : K) := by
+    linear_combination -(⅟(3 : K)) * hi3
+  refine ⟨⟨h1, by rw [h1]; norm_num⟩, ⟨h2, by rw [h2]; linarith⟩,
+    ⟨hp0, hpn, by rw [hpn, hp0, sub_zero], by rw [hpn, hp0, sub_zero]; linarith⟩⟩
 
-/-- **Positive-Cone Electrostatic No-Go Theorem for `m_n - m_p > 0`:**
-For **every** choice of non-negative positive-kernel weights `w_comp, w_self, w_pair ≥ 0`
-not all zero (`0 < w_comp + w_self + w_pair`), each individual electrostatic channel is
-non-positive and the total pure electrostatic contribution to `m_n - m_p` is **strictly negative**. -/
+/-- **Positive-Cone Electrostatic No-Go Theorem for `m_n - m_p > 0`:** -/
 theorem electrostatic_positive_cone_nogo {w_comp w_self w_pair : K}
     (hc : 0 ≤ w_comp) (hs : 0 ≤ w_self) (hp : 0 ≤ w_pair)
     (hpos : 0 < w_comp + w_self + w_pair) :
@@ -662,9 +665,21 @@ theorem electrostatic_positive_cone_nogo {w_comp w_self w_pair : K}
       w_pair * (pair_n - pair_p) < 0 := by
   obtain ⟨⟨h1, _⟩, ⟨h2, _⟩, ⟨_, _, h3, _⟩⟩ :=
     electrostatic_three_functionals_negative (K := K)
+  have hi3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self (3 : K)
+  have hpos3 := inv3_pos (K := K)
   dsimp only
   rw [h1, h2, h3]
-  refine ⟨⟨by linarith [hc], by linarith [hs], by linarith [hp]⟩, by linarith [hc, hpos]⟩
+  refine ⟨⟨by nlinarith, by nlinarith, by nlinarith⟩, ?_⟩
+  have hmul3 : (3 : K) * (w_comp * -1 + w_self * -⅟(3 : K) + w_pair * -⅟(3 : K)) =
+      -(3 * w_comp + w_self + w_pair) := by
+    linear_combination -(w_self + w_pair) * hi3
+  have hneg3 : (3 : K) * (w_comp * -1 + w_self * -⅟(3 : K) + w_pair * -⅟(3 : K)) < 0 := by
+    rw [hmul3]; linarith
+  by_contra hge
+  push_neg at hge
+  have : 0 ≤ (3 : K) * (w_comp * -1 + w_self * -⅟(3 : K) + w_pair * -⅟(3 : K)) :=
+    mul_nonneg (by norm_num) hge
+  linarith
 
 end ElectrostaticSignObstruction
 
@@ -701,22 +716,23 @@ theorem normalOrderedCoulomb_light_nuclei_values :
 
 /-- **`³He`–`³H` Mirror Coulomb Splitting:**
 Over any strict ordered ring `R`, for any positive Coulomb coupling `0 < α_C`, the normal-ordered
-`A = 3` Coulomb energy difference between `³He` (`Z = 2`, `Q = ![1, 1, 0]`) and `³H` (`Z = 1`,
-`Q = ![1, 0, 0]`) equals `2 * α_C > 0`, breaking `A = 3` isospin mirror degeneracy. -/
+`A = 3` Coulomb energy difference between `³He` (`Z = 2`) and `³H` (`Z = 1`) equals `2 * α_C > 0`,
+breaking `A = 3` isospin mirror degeneracy. -/
 theorem helion_triton_coulomb_split_pos {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {α_C : R} (hα : 0 < α_C) :
-    let Q_He3 : Fin 3 → R := ![1, 1, 0]
-    let Q_H3 : Fin 3 → R := ![1, 0, 0]
+    let Q_He3 : Fin 3 → R := fun i => if i = 0 ∨ i = 1 then 1 else 0
+    let Q_H3 : Fin 3 → R := fun i => if i = 0 then 1 else 0
     let E_He3 : R := α_C * ((∑ i, Q_He3 i) ^ 2 - ∑ i, (Q_He3 i) ^ 2)
     let E_H3 : R := α_C * ((∑ i, Q_H3 i) ^ 2 - ∑ i, (Q_H3 i) ^ 2)
     E_He3 - E_H3 = 2 * α_C ∧ 0 < E_He3 - E_H3 := by
   dsimp only
   have hdiff :
-      α_C * ((∑ i : Fin 3, (![1, 1, 0] : Fin 3 → R) i) ^ 2 -
-          ∑ i : Fin 3, ((![1, 1, 0] : Fin 3 → R) i) ^ 2) -
-        α_C * ((∑ i : Fin 3, (![1, 0, 0] : Fin 3 → R) i) ^ 2 -
-          ∑ i : Fin 3, ((![1, 0, 0] : Fin 3 → R) i) ^ 2) = 2 * α_C := by
-    simp [Fin.sum_univ_three]
+      α_C * ((∑ i : Fin 3, (if i = 0 ∨ i = 1 then (1 : R) else 0)) ^ 2 -
+          ∑ i : Fin 3, ((if i = 0 ∨ i = 1 then (1 : R) else 0)) ^ 2) -
+        α_C * ((∑ i : Fin 3, (if i = 0 then (1 : R) else 0)) ^ 2 -
+          ∑ i : Fin 3, ((if i = 0 then (1 : R) else 0)) ^ 2) = 2 * α_C := by
+    rw [Fin.sum_univ_three, Fin.sum_univ_three, Fin.sum_univ_three, Fin.sum_univ_three]
+    simp
     ring
   refine ⟨hdiff, ?_⟩
   rw [hdiff]

@@ -32,11 +32,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
+set_compute_dps(85)
+
 
 def main():
+    set_compute_dps(85)
     base = Path(__file__).resolve().parent
     # y_λ at n=18 from the LIVE closed form, not the cached witness.
     #
@@ -149,6 +153,7 @@ def main():
     )
     out.set_content_block("conj:atom-braid-exterior-algebra")
 
+    out.add_data("weight_family", "markov_y_lambda_convention_D")
     out.add_data("trace_dominant_top10", [
         {"partition": list(s), "y_lambda": y, "n_rows": len(s)}
         for s, y in trace_dominant

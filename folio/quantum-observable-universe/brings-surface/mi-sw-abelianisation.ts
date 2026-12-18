@@ -98,7 +98,7 @@ export default conjecture({
     "rem:color-tube-cubic",
   ],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/mi-sw-abelianisation-0.svg", blockIndex: 0, hash: "af7757ccd6f4" },
+    { mime: "image/svg+xml", url: "rendered/mi-sw-abelianisation-0.svg", blockIndex: 0, hash: "9307999f0934" },
   ],
 
 });

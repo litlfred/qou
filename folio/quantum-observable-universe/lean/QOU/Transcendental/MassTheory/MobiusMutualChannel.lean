@@ -1045,7 +1045,7 @@ corpus's own pair-locality theorem.
 mutual energy is the same measured in isolation, inside a triple, and inside the
 full assembly; `b3_eq_zero_of_pairLocal` shows it forces the connected 3-body
 cumulant to vanish identically, and AME2020 measures `b₃ = +1.4262225` MeV
-(`QOU.MassTheory.AmeBindingNotPairwise.ame_b3_eq`), so the physical binding is
+(`computations/ame_binding_not_pairwise_check.py`), so the physical binding is
 **not** pair-local.
 
 **The instinct to check first, because it is wrong.** "The Möbius mutual energy

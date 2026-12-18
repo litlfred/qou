@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-atom-word-mass-derivation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:atom-word-mass-derivation",
+  "kind": "conjecture",
+  "title": "End-to-end derivation of atomic binding energies $B = m_e \\cdot \\nu_{\\mathrm{SDP}} \\cdot \\mathrm{tr}_M(T_w)|_{q_0}$ from the categorical action",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-alpha-k-derivation-procedure",
+    "papers/quantum-observable-universe/blocks/def-recursive-atom-atlas"
+  ],
+  "tags": [
+    "mass-derivation",
+    "two-leg",
+    "geometric-leg",
+    "algebraic-leg",
+    "stokes",
+    "frobenius-pairing",
+    "reeb-density",
+    "wedderburn",
+    "hecke-trace",
+    "gb-filtration",
+    "jet-order",
+    "volume-conjecture",
+    "principled-pipeline",
+    "algorithm"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.atom_word_mass_derivation",
+  "text": "atom-word-mass-derivation.md",
+  "leanSource": "atom-word-mass-derivation.lean",
+  "provenance": "authored"
+}

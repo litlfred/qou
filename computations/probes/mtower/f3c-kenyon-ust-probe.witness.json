@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-10T18:59:09.029166+00:00",
-  "commitSha": "a6321a8d99f6942d3503966505241fedabeb4757",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-13T16:03:02.477499+00:00",
+  "commitSha": "e1d6b2f1637b899cd62e6f85ea88fd0d018241f1",
   "assertions": [
     {
       "name": "max_identity_residual_within_tolerance",
@@ -29,11 +29,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18433,
+  "durationMs": 12212,
   "computation": "f3c-kenyon-ust-probe",
-  "scriptFile": "f3c_kenyon_ust_probe.py",
-  "scriptHash": "d9f28f23a9b1",
-  "scriptCommitSha": "2e74071560eaab4bb098b7857df4bf9751bdd955",
+  "scriptFile": "mtower_witness_emitter.py",
+  "scriptHash": "bf0b1b917b75",
+  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,19 +44,21 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
-    "mpmath": "1.4.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
-      "computations/probes/mtower/f3c_kenyon_ust_probe.py",
+      "computations/probes/mtower/mtower_witness_emitter.py",
       "f3c_kenyon_ust_probe"
     ],
-    "reproduce": "python3 -u computations/probes/mtower/f3c_kenyon_ust_probe.py f3c_kenyon_ust_probe"
+    "reproduce": "python3 -u computations/probes/mtower/mtower_witness_emitter.py f3c_kenyon_ust_probe"
   },
   "description": "F3c slot polylog as a spanning-tree log-determinant against Kenyon (math-ph/0202018, Thm 1.1): K1 Kenyon edge term = (2/pi) Ti_2(tan theta); K2 f(x) = h ln(spanning-tree count); K3 carried chart as a tree count (unknot ladder, K = 6); K4 q -> 1 per rung gives -Li_2(-x) (real part of Li_2(i sqrt c)), Kenyon's term the imaginary part. Exploratory (ran before any committed preregistration); nothing selected, nothing fitted.",
   "contentBlock": "prop:colour-ladder-massive-kenyon-chain",
   "parameters": {
+    "probe_script": "f3c_kenyon_ust_probe.py",
     "probe": "computations/probes/mtower/f3c_kenyon_ust_probe.py",
     "residual_tolerance": "1e-35",
     "probe_argv": [],

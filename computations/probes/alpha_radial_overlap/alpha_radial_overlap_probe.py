@@ -2,6 +2,7 @@
 """Radial ratio of α formation, particle 2g9/2 vs hole 3p1/2. See PREREGISTRATION.md."""
 from __future__ import annotations
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -11,6 +12,8 @@ for _p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations",
            _ROOT / "computations" / "probes" / "coulomb_alpha_one_radius"):
     sys.path.insert(0, str(_p))
 import coulomb_alpha_one_radius_probe as P  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(P.WORK_DPS)  # explicit: do not rely on the imported module having raised dps
 mp = P.mp
 
 
@@ -48,7 +51,6 @@ def main() -> int:
               "K3_touching_rho_larger": rhot > rho0}
     out["checks"] = checks
     print(json.dumps(checks, indent=1))
-    from qou_substrate.witness import q0_stamped  # noqa: E402
     (_HERE / "alpha-radial-overlap.witness.json").write_text(json.dumps(q0_stamped({"id": "alpha-radial-overlap",
         "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1) + "\n")
     return 0

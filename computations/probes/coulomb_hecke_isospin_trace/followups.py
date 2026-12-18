@@ -3,6 +3,7 @@
 See PREREGISTRATION-followups.md (committed 314a948ff before this file)."""
 from __future__ import annotations
 import json, sys
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 from pathlib import Path
 import flint
 import probe as p
@@ -67,7 +68,6 @@ def main():
     rows1, c1 = f1()
     checks = {**c1, **c2}
     print(json.dumps({k: bool(v) for k, v in checks.items()}, indent=1))
-    from qou_substrate.witness import q0_stamped  # noqa: E402
     (_HERE / "followups.witness.json").write_text(json.dumps(q0_stamped({
         "prereg": "PREREGISTRATION-followups.md", "F1": rows1,
         "F2": [{k: (mp.nstr(v, 20) if not isinstance(v, int) else v) for k, v in r.items()} for r in rows2],

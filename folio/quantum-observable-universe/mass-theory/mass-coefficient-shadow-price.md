@@ -1,4 +1,4 @@
-*Conjecture. Each coefficient of the QOU mass formula
+Each coefficient of the QOU mass formula
 is the shadow price (LP dual variable) of the corresponding
 partition's Frobenius positivity constraint in a
 partition-indexed operator-selection program.*
@@ -20,8 +20,7 @@ is a claim that the coefficients are wrong:
    point has objective $0$, the optimal value is $0$ and every such point has
    $n_{\mathrm{target}}\, y_0 \le 0$ (item 4). If the Gram matrix has a radical
    vector $v$ with $\sum_j v_j \neq 0$, pairing the dual equality with $v$ gives
-   $y_0 = 0$ at every such point, for every $n_{\mathrm{target}}$ (Lean
-   `QOU.ParticleInteractions.y_0_eq_zero_of_radical`); at $H_3$ the $q$-antisymmetriser is such a vector,
+   $y_0 = 0$ at every such point, for every $n_{\mathrm{target}}$; at $H_3$ the $q$-antisymmetriser is such a vector,
    with $\sum_j v_j = -(q-1)(q^2-q+1) \neq 0$ for $q \neq 1$, by exact computation
    in $\mathbb{Q}(q)$. Whether a zero-objective feasible point exists for every
    $n$ and $q$ is open. Any quantity recovered by dividing by $y_0^\ast$ is

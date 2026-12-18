@@ -15,7 +15,6 @@
       "_precision",
       "binding_K_direct",
       "canonical_mass",
-      "certified_cut",
       "codata_2022_source",
       "codata_constants",
       "derived_masses",
@@ -44,10 +43,8 @@
       },
       "canonical_mass": {
         "description": "absolute nucleon mass (m_p, m_n)",
-        "modules": 14,
-        "unresolved": [
-          "flint"
-        ],
+        "modules": 13,
+        "unresolved": [],
         "untraceable": []
       },
       "meson_mass_from_hecke": {
@@ -58,7 +55,7 @@
       },
       "per_observable_100x_status": {
         "description": "the L2 dashboard \u2014 all seven scored observables",
-        "modules": 17,
+        "modules": 16,
         "unresolved": [
           "flint"
         ],
@@ -111,7 +108,7 @@
       }
     },
     "counts": {
-      "modules": 20,
+      "modules": 19,
       "unresolved_imports": 1,
       "unit_or_structural_floats": 28,
       "adjudicated_legit": 0,
@@ -160,10 +157,10 @@
   },
   "scriptFile": "no_free_parameter_certificate.py",
   "scriptHash": "6f926bb1a47c",
-  "scriptCommitSha": "660134ceac4c3ad3284202e177d83106f5d88e8a",
-  "commitSha": "bb13d727e36f375a94bca71678f0e508157a9c6e",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "engine": "python",
-  "computedAt": "2026-12-13T03:55:36.129131+00:00",
+  "computedAt": "2026-12-06T14:54:49.099106+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

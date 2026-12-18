@@ -1,12 +1,12 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-13T03:55:39.247380+00:00",
-  "commitSha": "bb13d727e36f375a94bca71678f0e508157a9c6e",
+  "computedAt": "2026-12-06T14:54:50.489843+00:00",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "assertions": [
     {
       "name": "no_missing_provenance",
-      "computed": 169,
+      "computed": 160,
       "expected": 0,
       "passed": false,
       "tolerance": 0,
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "witness-provenance-audit",
   "scriptFile": "witness_provenance_audit.py",
   "scriptHash": "74ebd15f1d84",
-  "scriptCommitSha": "660134ceac4c3ad3284202e177d83106f5d88e8a",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,8 +30,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -56,14 +59,14 @@
   },
   "data": {
     "counts": {
-      "total_scanned": 4481,
-      "prov_ok": 3546,
-      "prov_audit_exempt": 104,
-      "prov_exempt_no_reader": 662,
+      "total_scanned": 4317,
+      "prov_ok": 3463,
+      "prov_audit_exempt": 102,
+      "prov_exempt_no_reader": 592,
       "prov_exempt_acknowledged": 0,
-      "prov_missing": 169,
+      "prov_missing": 160,
       "prov_parse_error": 0,
-      "completeness_ratio": "0.962285204195492077661236331176076768578442311983932158000446"
+      "completeness_ratio": "0.962937224924716238128329858698170025480657864257586286773222"
     },
     "by_verdict": {
       "PROV_OK": [
@@ -693,6 +696,10 @@
         },
         {
           "witness": "atom-electron-mass.witness.json",
+          "missing_fields": []
+        },
+        {
+          "witness": "atom-level-wedderburn-tower.witness.json",
           "missing_fields": []
         },
         {
@@ -1848,6 +1855,10 @@
           "missing_fields": []
         },
         {
+          "witness": "canonical-plus-multibrane.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "canonical-tr-m-helium4.witness.json",
           "missing_fields": []
         },
@@ -1933,14 +1944,6 @@
         },
         {
           "witness": "chebyshev-pairing-engine.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "organic-toolbox-95dps.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "row2-coulson-bent.witness.json",
           "missing_fields": []
         },
         {
@@ -2217,10 +2220,6 @@
         },
         {
           "witness": "convergence-safe-vhat-tower.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "jwst-lrd-q-throat.witness.json",
           "missing_fields": []
         },
         {
@@ -3372,18 +3371,6 @@
           "missing_fields": []
         },
         {
-          "witness": "cottingham-inelastic-polarizability.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "cottingham-type-b-np-split.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "kaon-pion-selection-and-completeness.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "electron-m_e-derivation.witness.json",
           "missing_fields": []
         },
@@ -4025,10 +4012,6 @@
         },
         {
           "witness": "he4-sdp-compositional-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "folded-walk-jet-engine.witness.json",
           "missing_fields": []
         },
         {
@@ -5236,6 +5219,10 @@
           "missing_fields": []
         },
         {
+          "witness": "multi-level-jet-sum.witness.json",
+          "missing_fields": []
+        },
+        {
           "witness": "multiterm-cost-deuteron-hopf-probe.witness.json",
           "missing_fields": []
         },
@@ -5293,62 +5280,6 @@
         },
         {
           "witness": "normalization-reconciliation-phase5l2.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "bcs-alpha-preformation.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "davies-nix-droplet-qalpha-slope.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "deuteron-triton-coupled-tensor.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "fujita-miyazawa-3n-and-bbn-qvalues.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "isobaric-qbeta-wigner-tfs.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "lipkin-nogami-shared-core-qbeta-qalpha.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "nilsson-oddodd-qbeta-and-translead-qalpha.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "otsuka-monopole-tensor-pf.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "shared-alpha-octupole-and-gm-spin-qbeta.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "simplicial-regime-topological-splice.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "surface-symmetry-skin-and-alpha-quartet.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "triton-axial-mec-and-zerofit-h2o-lvap.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "unified-2548-nuclide-topological-atlas-weld.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "unified-bstarstar-joint.witness.json",
           "missing_fields": []
         },
         {
@@ -5936,10 +5867,6 @@
           "missing_fields": []
         },
         {
-          "witness": "alpha-cluster-dumbbell-be8-and-halo-probe.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "alpha-em-4pi-derived-form-probe.witness.json",
           "missing_fields": []
         },
@@ -6001,10 +5928,6 @@
         },
         {
           "witness": "alpha_seniority_preformation_probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json",
           "missing_fields": []
         },
         {
@@ -6408,10 +6331,6 @@
           "missing_fields": []
         },
         {
-          "witness": "borromean-diquark-quadrupole-split-probe.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "borromean-jones-1loop-torsion.witness.json",
           "missing_fields": []
         },
@@ -6524,10 +6443,6 @@
           "missing_fields": []
         },
         {
-          "witness": "bring54-s5-isotypic.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "bring_lifting_obstruction_routes_z2_vs_z_probe.witness.json",
           "missing_fields": []
         },
@@ -6569,10 +6484,6 @@
         },
         {
           "witness": "c5_sign_is_robust_convergence_claim_is_not_probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
           "missing_fields": []
         },
         {
@@ -6696,10 +6607,6 @@
           "missing_fields": []
         },
         {
-          "witness": "chi-a4-certified.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "chi_structural_zero_q_sweep_probe.witness.json",
           "missing_fields": []
         },
@@ -6764,10 +6671,6 @@
           "missing_fields": []
         },
         {
-          "witness": "color-tube-extensive-channel-binding-mass.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "colour-cubic-abelian-twist-holonomy.witness.json",
           "missing_fields": []
         },
@@ -6813,10 +6716,6 @@
         },
         {
           "witness": "component-count-decides-q-adic-order.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "composite-beta-halflives-and-benchmark-qbeta-probe.witness.json",
           "missing_fields": []
         },
         {
@@ -6988,10 +6887,6 @@
           "missing_fields": []
         },
         {
-          "witness": "diatomic-re-conditional-rows.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "difference-knot-binding.witness.json",
           "missing_fields": []
         },
@@ -7048,26 +6943,6 @@
           "missing_fields": []
         },
         {
-          "witness": "edge-link-closure-count.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "edge-link-closure-mirror.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "edge-link-closure-one-density.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "edge-link-closure.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "edge-link-closure-w6.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "alpha-cluster-share.witness.json",
           "missing_fields": []
         },
@@ -7113,10 +6988,6 @@
         },
         {
           "witness": "edge-share-s8.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "eightfold-nonet-annular-and-cottingham-np-probe.witness.json",
           "missing_fields": []
         },
         {
@@ -7221,10 +7092,6 @@
         },
         {
           "witness": "w6-reading.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "fcc-gamow-teller-halflife-selection-probe.witness.json",
           "missing_fields": []
         },
         {
@@ -8140,10 +8007,6 @@
           "missing_fields": []
         },
         {
-          "witness": "inner-gamma-w-radiative-box-beta-probe.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "interface-knot-markov-z-convention-d.witness.json",
           "missing_fields": []
         },
@@ -8213,10 +8076,6 @@
         },
         {
           "witness": "jostle-barrier-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "jucys-murphy-4row-wigner-mass-table.witness.json",
           "missing_fields": []
         },
         {
@@ -8440,10 +8299,6 @@
           "missing_fields": []
         },
         {
-          "witness": "level-3a-isobaric-symmetry-parabola.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "level3-bond-charge-rule.witness.json",
           "missing_fields": []
         },
@@ -8453,10 +8308,6 @@
         },
         {
           "witness": "level_three_colour_channel_probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "li2q-habiro-miller-speedup-benchmark-probe.witness.json",
           "missing_fields": []
         },
         {
@@ -8644,10 +8495,6 @@
           "missing_fields": []
         },
         {
-          "witness": "molecular-lvap-h2s-and-bloch-b3-probe.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "molien-blast-radius-remainder-triage.witness.json",
           "missing_fields": []
         },
@@ -8661,26 +8508,6 @@
         },
         {
           "witness": "monotone-word-cycle-structure.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "f3c-eigenphase-kenyon-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "f3c-framed-colour-tower-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "f3c-h3-massive-chain-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "f3c-kenyon-ust-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "f6b-colour-tower-probe.witness.json",
           "missing_fields": []
         },
         {
@@ -8724,15 +8551,7 @@
           "missing_fields": []
         },
         {
-          "witness": "muon-n5-connector-and-frechet-probe.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "muon-pin-lepton-ladder-rederivation-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "muon-type-b-discharge-verify.witness.json",
           "missing_fields": []
         },
         {
@@ -8905,18 +8724,6 @@
         },
         {
           "witness": "o3prime-selection-is-atom-independent.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "octahedral-cells.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "one-density-octahedral-row.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "octahedral-weight-rule-rows.witness.json",
           "missing_fields": []
         },
         {
@@ -9884,10 +9691,6 @@
           "missing_fields": []
         },
         {
-          "witness": "radial-star-qalpha-and-prolate-wkb.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "reading-three-trace-floor.witness.json",
           "missing_fields": []
         },
@@ -9901,10 +9704,6 @@
         },
         {
           "witness": "reeb-length-time-bh-lcq.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "relational-quantum-pressure-gradient-probe.witness.json",
           "missing_fields": []
         },
         {
@@ -10000,10 +9799,6 @@
           "missing_fields": []
         },
         {
-          "witness": "sdp-bar-involution-cosymmetry-speedup-probe.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "sdp-o3-falsifier.witness.json",
           "missing_fields": []
         },
@@ -10052,14 +9847,6 @@
           "missing_fields": []
         },
         {
-          "witness": "shell-coulomb-attribution-gap-attribution.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "shell-coulomb-attribution-half-c-gap.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "shell-coulomb-attribution-kruppa-radius.witness.json",
           "missing_fields": []
         },
@@ -10088,10 +9875,6 @@
           "missing_fields": []
         },
         {
-          "witness": "shell-coulomb-attribution-thomas-profile.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "shell-coulomb-attribution-two-strand-range.witness.json",
           "missing_fields": []
         },
@@ -10101,22 +9884,6 @@
         },
         {
           "witness": "shell-knot-volume.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "shell-sign-test-extended.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "shell-sign-test-tensor.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "shell-sign-test.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "simplicial-hodge-binding-and-composite-qbeta.witness.json",
           "missing_fields": []
         },
         {
@@ -10172,10 +9939,6 @@
           "missing_fields": []
         },
         {
-          "witness": "spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "dirac-edge-words.witness.json",
           "missing_fields": []
         },
@@ -10201,34 +9964,6 @@
         },
         {
           "witness": "strong-unified-binding-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-cell-cap.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-fixes-isoscalar.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-ground-state-coulomb.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-ground-state-placement.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-light-pauli.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-outward-placement.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-second-neighbour.witness.json",
           "missing_fields": []
         },
         {
@@ -10349,10 +10084,6 @@
         },
         {
           "witness": "tetraplectic-nahm-quadratic-classification-probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "tf-cg-half-twist-k2-ladder-unification.witness.json",
           "missing_fields": []
         },
         {
@@ -10544,10 +10275,6 @@
           "missing_fields": []
         },
         {
-          "witness": "type-b-higgs-pole-split-probe.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "type-weighted-chain-ratio.witness.json",
           "missing_fields": []
         },
@@ -10704,19 +10431,7 @@
           "missing_fields": []
         },
         {
-          "witness": "weinberg-rg-running-and-kaon-pion-channel.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "weitzenbock-orbit-term.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "which_functional_the_substrate_extremises_probe.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "wigner-cusp-shape-test.witness.json",
           "missing_fields": []
         },
         {
@@ -13444,10 +13159,6 @@
           "missing_fields": []
         },
         {
-          "witness": "pachner-2-3-regge-cocycle.witness.json",
-          "missing_fields": []
-        },
-        {
           "witness": "spectral-coordinates-all-atoms.witness.json",
           "missing_fields": []
         },
@@ -13469,46 +13180,6 @@
         },
         {
           "witness": "staircase-ew-residual-conjecture.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "ckm-full-3gen-jarlskog.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "coupled-qou-beyond-sm-predictive.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "electroweak-unitarity-triangle.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "heavy-quark-unification-rg.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "higgs-quartic-plancherel-rg.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "miyazawa-mu-twostage-mb-and-cat6-scales.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "seesaw-pmns-weinberg-lock.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "sm-completeness-and-obstructions.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "weinberg-two-stage-chiral-threshold.witness.json",
           "missing_fields": []
         },
         {
@@ -14640,14 +14311,6 @@
           ]
         },
         {
-          "witness": "dictionary.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "ground-state-ordering-argmin-sweep.witness.json",
           "missing_fields": [
             "engine",
@@ -14797,14 +14460,6 @@
           ]
         },
         {
-          "witness": "bulk-edge-share.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "centre-frobenius-pairing-is-diagonal.witness.json",
           "missing_fields": [
             "commitSha"
@@ -14859,14 +14514,6 @@
           ]
         },
         {
-          "witness": "site-sum-all-mirror.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "count-channel-carrier-locus.witness.json",
           "missing_fields": [
             "scriptFile"
@@ -14882,22 +14529,6 @@
         },
         {
           "witness": "edge-isospin-channels.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "final-attempt.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "edge-share-unknown-mechanism.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -15150,13 +14781,6 @@
           ]
         },
         {
-          "witness": "one-density-three-radii.witness.json",
-          "missing_fields": [
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "pair-locality-shortfall.witness.json",
           "missing_fields": [
             "scriptFile"
@@ -15164,22 +14788,6 @@
         },
         {
           "witness": "pairing-scale.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "rep.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "structure.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -15267,14 +14875,6 @@
         },
         {
           "witness": "junction-singlet.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "sector-share-symmetry.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -15910,14 +15510,6 @@
         },
         {
           "witness": "rt-route-root-of-unity-level-scan.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-coupling-upward-rg-audit.witness.json",
-          "missing_fields": []
-        },
-        {
-          "witness": "strong-cp-su3-audit.witness.json",
           "missing_fields": []
         },
         {
@@ -16745,14 +16337,6 @@
           ]
         },
         {
-          "witness": "multi-level-jet-sum.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "nv1_candidate_a_doubleprime.witness.json",
           "missing_fields": [
             "commitSha"
@@ -16902,54 +16486,6 @@
           ]
         },
         {
-          "witness": "alpha-formation-amplitude.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "alpha-radial-overlap.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "proton-side.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "radius-sensitivity.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "rn-ra.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "th.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "aomega-m2-bps-cohomology.witness.json",
           "missing_fields": [
             "engine",
@@ -17013,22 +16549,6 @@
           ]
         },
         {
-          "witness": "beta-accuracy-table.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-bond-class-split.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "beta-conversion-strong-split.witness.json",
           "missing_fields": [
             "engine",
@@ -17045,102 +16565,8 @@
           ]
         },
         {
-          "witness": "beta-difference-scaling.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-difference-slope-cas.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-difference-slope.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-word-difference.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "beta-error-floor.witness.json",
           "missing_fields": [
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-log-coordinates.witness.json",
-          "missing_fields": [
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-tail-coulomb.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-tail-drivers.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-tail-extensive.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-tail-offset-origin.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-tail-pairing.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-tail-shell.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "beta-tail-slope.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
             "commitSha"
           ]
         },
@@ -17273,22 +16699,6 @@
           ]
         },
         {
-          "witness": "boost-tiering-joint.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "boost-tiering.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "bpp-a-dependence-bound.witness.json",
           "missing_fields": [
             "engine",
@@ -17313,14 +16723,6 @@
           ]
         },
         {
-          "witness": "hurwitz.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "bring_m1b_m3_vet_probe.witness.json",
           "missing_fields": [
             "engine",
@@ -17330,22 +16732,6 @@
         },
         {
           "witness": "c1-gevrey-linear-coeff.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "cable-cut-rank.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "species-cut-rank.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -17606,31 +16992,7 @@
           ]
         },
         {
-          "witness": "followups.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "isospin-mixing.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "site-sum-centring.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "site-sum-exchange.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -17710,31 +17072,7 @@
           ]
         },
         {
-          "witness": "gibbs-level-average.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "hilbert-level-weights.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "idempotent-pair.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "integrality-nogo.witness.json",
+          "witness": "final-attempt.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -17854,22 +17192,6 @@
           ]
         },
         {
-          "witness": "downstream.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "writhe-framing.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "electron-mass-origin-probe.witness.json",
           "missing_fields": [
             "engine",
@@ -17958,30 +17280,6 @@
           ]
         },
         {
-          "witness": "framing-binding.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "framing-degeneracy.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "framing-grading.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "g5-isospin-stabilizer-probe.witness.json",
           "missing_fields": [
             "engine",
@@ -17999,14 +17297,6 @@
         },
         {
           "witness": "qcg-state-derivation.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "ga_skein.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -18161,54 +17451,6 @@
           ]
         },
         {
-          "witness": "cap-probe.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "total-D.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "junction-handedness.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "nonsinglet.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "singlet-equal-block-series.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "singlet-handedness.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "chain-gap-across-A.witness.json",
           "missing_fields": [
             "engine",
@@ -18234,38 +17476,6 @@
         },
         {
           "witness": "k6-network.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "klambda-pressure-depth.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "klambda-rowcount.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "klambda-two-row-he4.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "klambda-two-row.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -18305,14 +17515,6 @@
           ]
         },
         {
-          "witness": "ladder-odd-odd-step.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "ladder-plus-edge-share.witness.json",
           "missing_fields": [
             "engine",
@@ -18322,22 +17524,6 @@
         },
         {
           "witness": "ladder-plus-one-cell-edge-share.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "ladder-scale-density.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "law-h-ladder.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -18506,22 +17692,6 @@
         },
         {
           "witness": "light-band-overbinding.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "light-band-shell.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "light-band-tf.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -18733,14 +17903,6 @@
           ]
         },
         {
-          "witness": "mixed-degree-lattice.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "closed-web.witness.json",
           "missing_fields": [
             "engine",
@@ -18859,30 +18021,6 @@
           ]
         },
         {
-          "witness": "odd-odd-nz-sign.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "one-density-one-length.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "spacing.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "one-radius-law.witness.json",
           "missing_fields": [
             "engine",
@@ -18907,38 +18045,6 @@
           ]
         },
         {
-          "witness": "avg.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "isospin-posthoc-z50.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "isospin.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "jshell.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "orbit-pair.witness.json",
           "missing_fields": [
             "engine",
@@ -18947,7 +18053,7 @@
           ]
         },
         {
-          "witness": "shape.witness.json",
+          "witness": "rep.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -18955,15 +18061,7 @@
           ]
         },
         {
-          "witness": "shellsmooth.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "tower.witness.json",
+          "witness": "structure.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -19326,30 +18424,6 @@
           ]
         },
         {
-          "witness": "qborel-derived-period.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "qborel-deuteron-wall-entire.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "qborel-open-items.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "chirality-psl2z.witness.json",
           "missing_fields": [
             "engine",
@@ -19399,14 +18473,6 @@
         },
         {
           "witness": "qcd_weight_lattice_map.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "qjacobi-hard-edge-sigma.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",
@@ -19630,22 +18696,6 @@
           ]
         },
         {
-          "witness": "su4-casimir-cusp-replacement.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "surface-sigma.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "surface-width-from-strands.witness.json",
           "missing_fields": [
             "engine",
@@ -19758,14 +18808,6 @@
           ]
         },
         {
-          "witness": "mass-ratio-vs-filling.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
           "witness": "word-dressing-chirality.witness.json",
           "missing_fields": [
             "engine",
@@ -19775,14 +18817,6 @@
         },
         {
           "witness": "word-level-epsilon.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "yd-exact.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",

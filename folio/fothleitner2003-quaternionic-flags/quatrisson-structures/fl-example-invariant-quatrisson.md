@@ -1,0 +1,1 @@
+Let $F_n$ be a quaternionic flag manifold considered as a tetraplectic manifold with an $\mathrm{Sp}(n)$-invariant $4$-form $\psi$ \cite{foth2002}. The corresponding 4-vector field $\chi$, defined by $i_\chi(\psi^m)=\psi^{m-1}$, is quatrisson and $\mathrm{Sp}(n)$-invariant. We refer to $\chi$ as the *invariant quatrisson structure* of $F_n$. $\bigcirc$

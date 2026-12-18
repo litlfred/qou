@@ -149,5 +149,5 @@
   },
   "all_predictions_held": true,
   "q0Anchor": "independent",
-  "q0AnchorReason": "exact Fraction arithmetic on lattice counts; no q0 is read"
+  "q0AnchorReason": "producer reads no q0: exact Fraction arithmetic at the test point q = 11/10"
 }

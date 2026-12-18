@@ -1,0 +1,74 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "es",
+ "official": false,
+ "note": "Refresh 2026-12-17 (N65 merged into N64 with a mass-term clause, owner card 2026-12-17, intro-named-choices.md, 3 segments; for S01 and S02 only the added or changed part was back-translated). Agent translation back-translated blind by a fresh subagent of session_01EucfRqm6G9mfzrAwgFGDgH (given only the target-language text, 0 tools used, 0 repo files read, no English msgid) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 20,
+   "segment": "S01",
+   "locale": "es",
+   "backTranslation": "With it a second clause is chosen: the mass term of the lattice field is taken equal to the volume quantum pressure jump $\\lvert Q\\rvert = (q - 1)^2/q$ of row 34 of the Standard Model. The correlation length $q = e^{a/\\xi}$ (formerly :refterm[N65]{#named-choice-n65}) is equivalent to this clause and is not derived without it.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_01EucfRqm6G9mfzrAwgFGDgH (subagent)"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_01EucfRqm6G9mfzrAwgFGDgH"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "The added sentence (mass term = quantum-pressure gap of row 34; the correlation length is equivalent to the clause, not derived without it) survives the round trip.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 61,
+   "segment": "S02",
+   "locale": "es",
+   "backTranslation": "Merged into :refterm[N64]{#named-choice-n64}, whose mass-term clause it uses:",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_01EucfRqm6G9mfzrAwgFGDgH (subagent)"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_01EucfRqm6G9mfzrAwgFGDgH"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "'Merged into N64, whose mass-term clause it uses' survives; only the changed opening of the segment was back-translated.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "line": 70,
+   "segment": "S03",
+   "locale": "es",
+   "backTranslation": "N64 (effective action): no dependents; N65 (lattice correlation length) is merged into N64, whose mass-term clause contains it, and N67 (thick cell complex) is retired because it is derived from N64.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_01EucfRqm6G9mfzrAwgFGDgH (subagent)"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_01EucfRqm6G9mfzrAwgFGDgH"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "N65 merged into N64 via the mass-term clause and N67 retired as derived given N64 both survive.",
+   "uncertainties": []
+  }
+ ]
+}

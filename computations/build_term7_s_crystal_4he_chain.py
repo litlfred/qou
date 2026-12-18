@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — bridge: reads a witness that co-moved into a cluster subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
+import json
 import sys
 from pathlib import Path
 
@@ -45,10 +46,15 @@ from derivation_chain import (  # noqa: E402
 HERE = Path(__file__).parent
 OUTPUT = _pb.witness_path("term7-s-crystal-4he.derivation.json", HERE)
 
-# Witness-pinned target value — must match the ⁴He row of
-# `term7-alpha5-crystal-derivation.witness.json` exactly so the
+# Witness-pinned target value — read live from the ⁴He row of
+# `term7-alpha5-crystal-derivation.witness.json` so the
 # derivation-chain validator's leaf cross-check passes.
-S_CRYSTAL_4HE = -0.99124115660574
+_T7_ATOMS = json.loads(
+    (HERE / "term7-alpha5-crystal-derivation.witness.json").read_text(encoding="utf-8")
+)["data"]["atoms"]
+S_CRYSTAL_4HE = round(
+    float(next(r["S_crystal_at_q_zero"] for r in _T7_ATOMS if r["A"] == 4)), 14
+)
 
 N_STRANDS_4HE = 12              # n = 3A for A = 4
 N_HEIGHT_6_PARTITIONS_4HE = 58  # |{λ ⊢ 12 : height(λ) ≤ 6}|

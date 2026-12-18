@@ -14,8 +14,7 @@ thus the bond-angle cosine is
     cos θ₀ = (uᵢ · uⱼ) / (|uᵢ| |uⱼ|) = -1/3,   θ₀ = arccos(-1/3) ≈ 109.47°.
 
 This is the symmetric reference angle `θ₀` of the bent-geometry shift
-(`bond_angle_shift`); the lone-pair perturbation displaces the H–O–H angle
-from it to `≈ 104.5°`.
+(`bond_angle_shift`).
 
 ## References
 - [leitner2026] Ch. 12, Proposition: tetrahedral H-bond directions

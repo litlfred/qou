@@ -16,7 +16,7 @@ $$
   \mathrm{tr}_M\bigl(x\,(a_n\sigma_n + b_n)\bigr) = (z\,a_n + b_n)\,\mathrm{tr}_M(x).
 $$
 
-For a word of the ordered form $\prod_{i} (a_i\sigma_i + b_i)$, with the factors in increasing order of $i$, we peel off the top factor, then the next, down to $\mathrm{tr}_M(1) = 1$, and obtain
+For a word of the ordered form $\prod_{i} (a_i\sigma_i + b_i)$, with the factors in increasing order of $i$, peeling off the top factor, then the next, down to $\mathrm{tr}_M(1) = 1$, gives
 
 $$
   \mathrm{tr}_M\Bigl(\prod_i (a_i\sigma_i + b_i)\Bigr) = \prod_i \hat V_i,

@@ -1,0 +1,165 @@
+{
+  "O1": {
+    "c": "0.82900419",
+    "E_F_MeV": "35.046873",
+    "closure": {
+      "40": {
+        "B_mac_per_A_MeV": "8.8422361",
+        "V0_over_EF": "1.2523",
+        "h10": {
+          "hits": 2,
+          "closures": [
+            2,
+            6,
+            8,
+            14,
+            16
+          ],
+          "bound_states": 20
+        }
+      },
+      "100": {
+        "B_mac_per_A_MeV": "8.3496729",
+        "V0_over_EF": "1.23824",
+        "h10": {
+          "hits": 5,
+          "closures": [
+            2,
+            8,
+            14,
+            20,
+            28,
+            40,
+            50
+          ],
+          "bound_states": 58
+        }
+      },
+      "208": {
+        "B_mac_per_A_MeV": "7.9664259",
+        "V0_over_EF": "1.22731",
+        "h10": {
+          "hits": 6,
+          "closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            100
+          ],
+          "bound_states": 112
+        }
+      }
+    },
+    "n": 2477,
+    "rms": {
+      "B_mac": {
+        "heavy": "3.07224",
+        "light": "3.8414"
+      },
+      "B_mac+foldedYukawa": {
+        "heavy": "4.3567",
+        "light": "8.24506"
+      },
+      "B_model(arm_4 own micro)": {
+        "heavy": "2.00192",
+        "light": "3.3017"
+      }
+    },
+    "isobars_208": {
+      "n": 11,
+      "hits_min": 6,
+      "hits_max": 6,
+      "per": {
+        "Z=80": 6,
+        "Z=81": 6,
+        "Z=82": 6,
+        "Z=83": 6,
+        "Z=84": 6,
+        "Z=85": 6,
+        "Z=86": 6,
+        "Z=87": 6,
+        "Z=88": 6,
+        "Z=89": 6,
+        "Z=90": 6
+      }
+    }
+  },
+  "C0": {
+    "c": "1.0",
+    "E_F_MeV": "24.085891",
+    "closure": {
+      "40": {
+        "B_mac_per_A_MeV": "8.4768158",
+        "V0_over_EF": "1.35194",
+        "h10": {
+          "hits": 2,
+          "closures": [
+            2,
+            6,
+            8,
+            14,
+            18
+          ],
+          "bound_states": 20
+        }
+      },
+      "100": {
+        "B_mac_per_A_MeV": "8.18181",
+        "V0_over_EF": "1.33969",
+        "h10": {
+          "hits": 5,
+          "closures": [
+            2,
+            8,
+            14,
+            20,
+            28,
+            40,
+            50
+          ],
+          "bound_states": 70
+        }
+      },
+      "208": {
+        "B_mac_per_A_MeV": "7.9135559",
+        "V0_over_EF": "1.32856",
+        "h10": {
+          "hits": 7,
+          "closures": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "bound_states": 138
+        }
+      }
+    },
+    "n": 2477,
+    "rms": {
+      "B_mac": {
+        "heavy": "2.79305",
+        "light": "3.6295"
+      },
+      "B_mac+foldedYukawa": {
+        "heavy": "3.37413",
+        "light": "5.462"
+      },
+      "B_model(arm_4 own micro)": {
+        "heavy": "1.99629",
+        "light": "3.20173"
+      }
+    }
+  },
+  "predictions": {
+    "R1": true,
+    "R2": true,
+    "R3": false
+  }
+}

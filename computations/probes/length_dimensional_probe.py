@@ -5,6 +5,7 @@ import json, random, itertools, math
 from fractions import Fraction
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()
 from qou_substrate import constants as C
 
@@ -51,7 +52,7 @@ vals = [(l, mp.mpf(v)) for l, v in F]
 logs = [math.log10(abs(v)) for _, v in vals]
 
 alpha = mp.mpf('7.2973525693e-3')  # unit conversion at the comparison boundary only
-a0_A, lam_C_fm = mp.mpf("0.529177210903"), mp.mpf("386.15926796")
+a0_A, lam_C_fm = (mp.mpf(_codata_value("Bohr radius")) * 10**10), mp.mpf("386.15926796")
 lpi_fm = mp.mpf("197.3269804") / mp.mpf("139.57039")
 E0_over_me = 1 / (q * (q - 1))
 lam_eps_over_lamC = mp.mpf(q * (q - 1))   # hbar c / epsilon in lambda_C

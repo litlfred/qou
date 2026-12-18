@@ -4,7 +4,7 @@ export default remark({
   interprets: "lem:genus-from-hecke-completeness",
   label: "rem:torus-evaluation-block-rank",
   title: "The torus-knot evaluation matrix is block-diagonal, so its rank is bounded below five",
-  tags: ["torus-knot", "hecke-algebra", "rank", "genus", "scope-b"],
+  tags: ["torus-knot", "hecke-algebra", "rank", "genus", "structural-obstruction"],
   uses: ["lem:genus-from-hecke-completeness"],
   computation: {
     engine: "sympy",

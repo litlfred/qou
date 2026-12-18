@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:mtower-q-base",
-  title: "The $q$-base expansion of $\\mathrm{Li}_2^q$, the radial weights and the convention-D Markov parameter",
+  title: "The $q$-base expansion of $\\mathrm{Li}_2^q$, the radial weights and the two-row Markov parameter",
   lean: { ref: "qou:QOU.Transcendental.MassTheory.Backing.MtowerQBase.mtower_q_base", validation: "validated" },
   uses: ["conj:quantum-dilogarithm"],
   tags: ["mass-tower", "markov-trace"],

@@ -33,6 +33,7 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-15", body: "Proved sub-result for the second equality of the display: a partition λ of cA, written as a weakly decreasing list, dominates the rectangle (c^A) if and only if it has at most A parts (`QOU.MassTheory.ActiveSetDominance.dominatesRect_iff_length_le`, c = 3 here). With the classical fact that K_{λμ} > 0 exactly when λ dominates μ (Macdonald I.6), this gives {λ : K_{λ,(3^A)} > 0} = {λ : ℓ(λ) ≤ A}. The first inclusion (that the atom braid factors through (H_3)^{⊗A} in the ground state) stays open, bean qou-cj05. Owner card tap 17:32:25Z 2026-12-15, verbatim option \"That, plus bin refuted blocks\" (issue #14945)." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "caveat",

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-higgs-singlet-adjoint-channels",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:higgs-singlet-adjoint-channels",
+  "kind": "proposition",
+  "title": "Singlet and adjoint channels of $V \\otimes V^{*}$: mirror parity and charge grading",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-higgs-boson",
+    "papers/quantum-observable-universe/blocks/prop-higgs-vacuum-residual-idempotent"
+  ],
+  "tags": [
+    "categorical-higgs",
+    "goldstone",
+    "cup-cap",
+    "charge-grading",
+    "mirror"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsBraidedBundles.singlet_adjoint_channels",
+  "text": "higgs-singlet-adjoint-channels.md",
+  "provenance": "authored"
+}

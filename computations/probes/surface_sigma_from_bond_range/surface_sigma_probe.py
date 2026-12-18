@@ -2,6 +2,7 @@
 """σ for law H from structure (B1–B4). See PREREGISTRATION.md. mpmath, proton pin."""
 from __future__ import annotations
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(50)
 import coulomb_energy as CE  # noqa: E402
 import mirror_nuclei_coulomb_systematics as MIR  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps(50)
 
 
@@ -51,10 +53,9 @@ def main() -> int:
               "S3_all_worse_than_lawH": all(meds[k] > meds["anchor_lawH"] for k in rel),
               "S4_B3_c3_below_1p05": mp.sqrt(cf ** 2 + 5 * cand["B3_yukawa_amp_sq"] ** 2 / mp.cbrt(3) ** 2) < mp.mpf("1.05")}
     out["checks"] = checks
-    print(json.dumps(checks, indent=1))
-    from qou_substrate.witness import q0_stamped  # noqa: E402
+    print(json.dumps(checks, indent=1, default=_mpf_strict_json_default))
     (_HERE / "surface-sigma.witness.json").write_text(json.dumps(q0_stamped({"id": "surface-sigma-from-bond-range",
-        "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1, ensure_ascii=False) + "\n")
+        "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1, ensure_ascii=False, default=_mpf_strict_json_default) + "\n")
     return 0
 
 

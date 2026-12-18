@@ -46,6 +46,13 @@ unchanged; every R^2 moves up slightly:
 
 k_implied span 3.00->8.52 becomes 3.00->8.61 (still x2.9 against A's x8).
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -324,8 +331,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = os.path.basename(__file__)
     out = os.path.join(_HERE, "wlambda-level-selection-kA.witness.json")
-    with open(out, "w") as f:
-        json.dump(witness, f, indent=2)
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print("witness ->", out)
     return 0 if all_ok else 1
 

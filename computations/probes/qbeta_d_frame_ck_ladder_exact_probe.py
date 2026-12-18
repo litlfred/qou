@@ -68,6 +68,8 @@ COMPUTE = HERE.parent
 sys.path.insert(0, str(COMPUTE))
 import _path_bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_2022_source import M_E_MEV  # noqa: E402
 
@@ -207,7 +209,7 @@ def den_pow6(fr):
 
 
 # ------------------------------------------------- all-k closed form (Witt exponents)
-def closed_form_ghost(nmax, dps=60):
+def closed_form_ghost(nmax, dps=85):
     """Ghost components g_n of R from its reciprocal zeros and poles (all-k closed form).
 
     For A(x) = A(0) prod (1 - alpha x):  x A'/A = -sum_n p_n(A) x^n,  p_n = sum alpha^n.
@@ -475,7 +477,7 @@ def main() -> int:
     w.add_parameter("n_rungs", N_RUNGS)
     w.add_parameter("variable", "x = hbar_q = 1 - 1/q")
     w.add_parameter("q0_cut_source", "probes/q0-80dps-anchor-roundtrip.witness.json")
-    w.add_parameter("m_e_MeV_CAL1", str(M_E_MEV))
+    w.add_parameter("m_e_MeV_CAL1", fmt_datum(M_E_MEV, 11))
     w.add_data("closed_form", {
         "R_numerator_coeffs_ascending": [str(c) for c in num],
         "R_denominator_coeffs_ascending": [str(c) for c in den],

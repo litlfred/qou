@@ -292,7 +292,6 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
 time. -/
 theorem refines_sampleVerts (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
     (hV : Q.vertexTimes ⊆ S) : Refines (List.ofFn Q.v) (Q.sampleVerts S) := by
-  classical
   have key : ∀ T : Finset ℝ, (∀ x ∈ T, 0 ≤ x ∧ x < 1) →
       Refines (List.ofFn Q.v) (Q.sampleVerts (Q.vertexTimes ∪ T)) := by
     intro T
@@ -332,7 +331,6 @@ the times `fract (φ s)`, `s ∈ S`, hit every vertex time, the list `Q.param (�
 theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {φ : ℝ → ℝ}
     (hφ : OrientedReparam φ) (hV : ∀ i, ∃ s ∈ S, Int.fract (φ s) = Q.vtime i) :
     Refines (List.ofFn Q.v) ((S.sort (· ≤ ·)).map fun s => Q.param (φ s)) := by
-  classical
   set f : ℝ → ℝ := fun s => Int.fract (φ s)
   set S' := S.image f
   have hS' : ∀ x ∈ S', 0 ≤ x ∧ x < 1 := by
@@ -424,7 +422,6 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
 
 lemma card_le_of_reparam (S : Finset ℝ) {φ : ℝ → ℝ}
     (hV : ∀ i, ∃ s ∈ S, Int.fract (φ s) = Q.vtime i) : 3 ≤ S.card := by
-  classical
   have hsub : Q.vertexTimes ⊆ S.image fun s => Int.fract (φ s) := by
     intro x hx
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hx

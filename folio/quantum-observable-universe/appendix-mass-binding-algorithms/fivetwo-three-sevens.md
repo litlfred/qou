@@ -3,7 +3,7 @@ constructions, they live on different layers, and identifying any two of them is
 unsupported. The corpus has already lost a claim to exactly that error, so the
 distinctions are recorded explicitly here.
 
-## The three
+**The three**
 
 **The determinant.** $\det(5_2) = |\Delta_{5_2}(-1)| = 7$, where
 $\Delta_{5_2}(t) = 2t^{2} - 3t + 2$ has discriminant $-7$ and roots
@@ -26,7 +26,7 @@ $w_k = 1 + 2\cos(2\pi k/7)$, and its seven enters as the determinant of the refl
 linear system, whose certificate coefficients have magnitudes $\{1,2,4\}$, the
 quadratic residues mod $7$.
 
-## None of them is the trace field
+**None of them is the trace field**
 
 The invariant trace field is the cubic of discriminant $-23$
 ([The $5_2$ saddle cubic has discriminant $-23$](#prop:fivetwo-trace-field)), which is a fourth
@@ -51,7 +51,7 @@ $-23$, is non-Galois with Galois group $S_3$, and has one real place and a
 complex-conjugate pair. Matching degrees and matching leading coefficients are
 not evidence of anything.
 
-## The reusable form
+**The reusable form**
 
 Before attaching a field to a knot invariant, ask **which layer** the invariant
 belongs to. Abelian data — the determinant, the Alexander polynomial, the

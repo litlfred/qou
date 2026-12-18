@@ -13,7 +13,7 @@ export default conjecture({
     "brane-tower",
   ],
   lean: {
-    ref: "qou:QOU.QuantumBloch.pentagon_uv_commutation_inter_level",
+    ref: "qou:QOU.QuantumBloch.PentagonInterLevelDescent.pentagon_uv_commutation_inter_level",
     validation: "not_checked",
   },
   uses: [

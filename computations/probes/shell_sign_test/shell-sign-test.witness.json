@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-07T15:51:21.034882+00:00",
-  "commitSha": "a844b8821d4da959dac51efaebf8df014d0d2bc5",
+  "computedAt": "2026-12-13T17:35:34.322956+00:00",
+  "commitSha": "e462b42521e5e86b4f69679aba13023357235034",
   "assertions": [
     {
       "name": "prediction_S1",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 6,
+  "durationMs": 8,
   "computation": "shell-sign-test",
   "scriptFile": "shell_sign_test_probe.py",
-  "scriptHash": "9ce677e4c9aa",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c0324807199a",
+  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -60,8 +60,13 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-13T03:47:07.714204+00:00",
-  "commitSha": "bb13d727e36f375a94bca71678f0e508157a9c6e",
+  "computedAt": "2026-12-06T14:46:41.391970+00:00",
+  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
   "assertions": [
     {
       "name": "no_q0_flip",
@@ -34,7 +34,7 @@
   "computation": "q0-anchor-consistency-audit",
   "scriptFile": "q0_anchor_consistency_audit.py",
   "scriptHash": "e7ef14f0a293",
-  "scriptCommitSha": "660134ceac4c3ad3284202e177d83106f5d88e8a",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,8 +46,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -59,17 +62,17 @@
   "description": "Flip-flop detector: enforces that each witness's q0Value matches the canonical pin for its q0Anchor (muon vs proton). Q0_FLIP is a CI-failing anchor/value disagreement. Anchor recording landed in PR #4020. Q0_INDEPENDENT records a producer that never reads q₀ at all — a positive, producer-declared statement, distinct from Q0_AMBIGUOUS (depends on q₀, pin undetermined) and from Q0_ANCHOR_MISSING (nothing recorded). Q0_ANCHOR_UNRECOGNISED is an anchor label that maps to no pin, so NO comparison was made — also CI-failing, because 'could not check' is not green, but not a flip and counted apart from one.",
   "data": {
     "counts": {
-      "Q0_OK": 2306,
+      "Q0_OK": 2165,
       "Q0_AMBIGUOUS": 20,
       "Q0_AMBIGUOUS_NO_REASON": 10,
-      "Q0_INDEPENDENT": 410,
+      "Q0_INDEPENDENT": 397,
       "Q0_INDEPENDENT_NO_REASON": 6,
       "Q0_COMPARISON": 60,
       "Q0_COMPARISON_NO_REASON": 0,
       "Q0_COMPARISON_NO_VALUES": 7,
-      "Q0_ANCHOR_MISSING": 1366,
-      "Q0_VALUE_MISSING": 192,
-      "Q0_AUDIT_EXEMPT": 104,
+      "Q0_ANCHOR_MISSING": 1367,
+      "Q0_VALUE_MISSING": 183,
+      "Q0_AUDIT_EXEMPT": 102,
       "Q0_PARSE_ERROR": 0,
       "Q0_ANCHOR_UNRECOGNISED": 0,
       "Q0_FLIP": 0
@@ -843,6 +846,10 @@
         },
         {
           "witness": "chi-lambda-multi-block-first-measurement.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "chi-sym-alt-closed-form.witness.json",
           "detail": ""
         },
         {
@@ -2270,10 +2277,6 @@
           "detail": ""
         },
         {
-          "witness": "multi-level-jet-sum.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "multiterm-cost-deuteron-psd-gate.witness.json",
           "detail": ""
         },
@@ -2755,6 +2758,10 @@
         },
         {
           "witness": "difference-knot-volume-prefactor.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "final-attempt.witness.json",
           "detail": ""
         },
         {
@@ -5752,6 +5759,10 @@
           "detail": ""
         },
         {
+          "witness": "atom-level-wedderburn-tower.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "atom-mass-derived.witness.json",
           "detail": ""
         },
@@ -6564,6 +6575,10 @@
           "detail": ""
         },
         {
+          "witness": "canonical-plus-multibrane.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "canonical-tr-m-via-chi-cache-muon.witness.json",
           "detail": ""
         },
@@ -6633,14 +6648,6 @@
         },
         {
           "witness": "charm-mass-tower.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "organic-toolbox-95dps.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "row2-coulson-bent.witness.json",
           "detail": ""
         },
         {
@@ -6788,10 +6795,6 @@
           "detail": ""
         },
         {
-          "witness": "chi-sym-alt-closed-form.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "chi-tritium-free-h9-at-q0-50dps.witness.json",
           "detail": ""
         },
@@ -6905,10 +6908,6 @@
         },
         {
           "witness": "convergence-safe-vhat-tower.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "jwst-lrd-q-throat.witness.json",
           "detail": ""
         },
         {
@@ -7648,18 +7647,6 @@
           "detail": ""
         },
         {
-          "witness": "cottingham-inelastic-polarizability.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "cottingham-type-b-np-split.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "kaon-pion-selection-and-completeness.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "electron-m_e-derivation.witness.json",
           "detail": ""
         },
@@ -8053,10 +8040,6 @@
         },
         {
           "witness": "he4-qreeb-phase-falsification.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "folded-walk-jet-engine.witness.json",
           "detail": ""
         },
         {
@@ -8680,6 +8663,10 @@
           "detail": ""
         },
         {
+          "witness": "multi-level-jet-sum.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "multiterm-cost-deuteron-hopf-probe.witness.json",
           "detail": ""
         },
@@ -8709,62 +8696,6 @@
         },
         {
           "witness": "nf-transition-lifting.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "bcs-alpha-preformation.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "davies-nix-droplet-qalpha-slope.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "deuteron-triton-coupled-tensor.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "fujita-miyazawa-3n-and-bbn-qvalues.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "isobaric-qbeta-wigner-tfs.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "lipkin-nogami-shared-core-qbeta-qalpha.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "nilsson-oddodd-qbeta-and-translead-qalpha.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "otsuka-monopole-tensor-pf.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "shared-alpha-octupole-and-gm-spin-qbeta.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "simplicial-regime-topological-splice.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "surface-symmetry-skin-and-alpha-quartet.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "triton-axial-mec-and-zerofit-h2o-lvap.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "unified-2548-nuclide-topological-atlas-weld.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "unified-bstarstar-joint.witness.json",
           "detail": ""
         },
         {
@@ -9076,10 +9007,6 @@
           "detail": ""
         },
         {
-          "witness": "alpha-cluster-dumbbell-be8-and-halo-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "alpha-em-4pi-derived-form-probe.witness.json",
           "detail": ""
         },
@@ -9124,10 +9051,6 @@
           "detail": ""
         },
         {
-          "witness": "alpha-formation-amplitude.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "alpha-multiple-excess.witness.json",
           "detail": ""
         },
@@ -9140,31 +9063,7 @@
           "detail": ""
         },
         {
-          "witness": "alpha-radial-overlap.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "proton-side.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "radius-sensitivity.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "rn-ra.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "th.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "alpha_seniority_preformation_probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json",
           "detail": ""
         },
         {
@@ -9248,10 +9147,6 @@
           "detail": ""
         },
         {
-          "witness": "beta-bond-class-split.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "beta-pair-creation-word.witness.json",
           "detail": ""
         },
@@ -9261,34 +9156,6 @@
         },
         {
           "witness": "beta-routes-two-term.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "beta-tail-coulomb.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "beta-tail-drivers.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "beta-tail-extensive.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "beta-tail-offset-origin.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "beta-tail-pairing.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "beta-tail-shell.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "beta-tail-slope.witness.json",
           "detail": ""
         },
         {
@@ -9468,10 +9335,6 @@
           "detail": ""
         },
         {
-          "witness": "borromean-diquark-quadrupole-split-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "borromean-trace-cross-validation.witness.json",
           "detail": ""
         },
@@ -9572,18 +9435,6 @@
           "detail": ""
         },
         {
-          "witness": "cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "cable-cut-rank.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "species-cut-rank.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "can_the_substrate_carry_a_fractional_twist_probe.witness.json",
           "detail": ""
         },
@@ -9676,10 +9527,6 @@
           "detail": ""
         },
         {
-          "witness": "chi-a4-certified.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "chi_structural_zero_q_sweep_probe.witness.json",
           "detail": ""
         },
@@ -9728,10 +9575,6 @@
           "detail": ""
         },
         {
-          "witness": "color-tube-extensive-channel-binding-mass.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "colour-mu-bar-monodromy-probe.witness.json",
           "detail": ""
         },
@@ -9761,10 +9604,6 @@
         },
         {
           "witness": "component-count-decides-q-adic-order.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "composite-beta-halflives-and-benchmark-qbeta-probe.witness.json",
           "detail": ""
         },
         {
@@ -9884,10 +9723,6 @@
           "detail": ""
         },
         {
-          "witness": "followups.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "coulomb-isospin-channel-probe.witness.json",
           "detail": ""
         },
@@ -9901,18 +9736,6 @@
         },
         {
           "witness": "coulomb-nodeless-shape.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "site-sum-all-mirror.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "site-sum-centring.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "site-sum-exchange.witness.json",
           "detail": ""
         },
         {
@@ -9980,10 +9803,6 @@
           "detail": ""
         },
         {
-          "witness": "diatomic-re-conditional-rows.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "diproton-response-closed-form-probe.witness.json",
           "detail": ""
         },
@@ -10028,47 +9847,11 @@
           "detail": ""
         },
         {
-          "witness": "edge-link-closure-count.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "edge-link-closure-mirror.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "edge-link-closure-one-density.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "edge-link-closure.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "edge-link-closure-w6.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "cell-principle.witness.json",
           "detail": ""
         },
         {
           "witness": "cycle-rank.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "final-attempt.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "gibbs-level-average.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "hilbert-level-weights.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "idempotent-pair.witness.json",
           "detail": ""
         },
         {
@@ -10157,18 +9940,6 @@
         },
         {
           "witness": "yd-fresh.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "downstream.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "edge-share-unknown-mechanism.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "eightfold-nonet-annular-and-cottingham-np-probe.witness.json",
           "detail": ""
         },
         {
@@ -10268,10 +10039,6 @@
           "detail": ""
         },
         {
-          "witness": "fcc-gamow-teller-halflife-selection-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "fibre-functor-dimension-not-categorical-probe.witness.json",
           "detail": ""
         },
@@ -10356,18 +10123,6 @@
           "detail": ""
         },
         {
-          "witness": "framing-binding.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "framing-degeneracy.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "framing-grading.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "frobenius-admissibility-net-row-probe.witness.json",
           "detail": ""
         },
@@ -10389,10 +10144,6 @@
         },
         {
           "witness": "qcg-state-derivation.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "ga_skein.witness.json",
           "detail": ""
         },
         {
@@ -10860,39 +10611,11 @@
           "detail": ""
         },
         {
-          "witness": "inner-gamma-w-radiative-box-beta-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "input-alignment-round2.witness.json",
           "detail": ""
         },
         {
           "witness": "input-alignment.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "cap-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "total-D.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "junction-handedness.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "nonsinglet.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "singlet-equal-block-series.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "singlet-handedness.witness.json",
           "detail": ""
         },
         {
@@ -10941,10 +10664,6 @@
         },
         {
           "witness": "jostle-barrier-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "jucys-murphy-4row-wigner-mass-table.witness.json",
           "detail": ""
         },
         {
@@ -11000,22 +10719,6 @@
           "detail": ""
         },
         {
-          "witness": "klambda-pressure-depth.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "klambda-rowcount.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "klambda-two-row-he4.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "klambda-two-row.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "knot-factor-amphicheiral-probe.witness.json",
           "detail": ""
         },
@@ -11044,23 +10747,11 @@
           "detail": ""
         },
         {
-          "witness": "ladder-odd-odd-step.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "ladder-plus-edge-share.witness.json",
           "detail": ""
         },
         {
           "witness": "ladder-plus-one-cell-edge-share.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "ladder-scale-density.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "law-h-ladder.witness.json",
           "detail": ""
         },
         {
@@ -11084,10 +10775,6 @@
           "detail": ""
         },
         {
-          "witness": "level-3a-isobaric-symmetry-parabola.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "level3-bond-charge-rule.witness.json",
           "detail": ""
         },
@@ -11097,10 +10784,6 @@
         },
         {
           "witness": "level_three_colour_channel_probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "li2q-habiro-miller-speedup-benchmark-probe.witness.json",
           "detail": ""
         },
         {
@@ -11117,14 +10800,6 @@
         },
         {
           "witness": "light-band-oes-isobar-slope-split.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "light-band-shell.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "light-band-tf.witness.json",
           "detail": ""
         },
         {
@@ -11248,15 +10923,7 @@
           "detail": ""
         },
         {
-          "witness": "mixed-degree-lattice.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "mn-dpn-xq-cross-anchor-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "molecular-lvap-h2s-and-bloch-b3-probe.witness.json",
           "detail": ""
         },
         {
@@ -11265,26 +10932,6 @@
         },
         {
           "witness": "molien-feray-meliot-bridge.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "f3c-eigenphase-kenyon-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "f3c-framed-colour-tower-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "f3c-h3-massive-chain-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "f3c-kenyon-ust-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "f6b-colour-tower-probe.witness.json",
           "detail": ""
         },
         {
@@ -11316,15 +10963,7 @@
           "detail": ""
         },
         {
-          "witness": "muon-n5-connector-and-frechet-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "muon-pin-lepton-ladder-rederivation-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "muon-type-b-discharge-verify.witness.json",
           "detail": ""
         },
         {
@@ -11480,35 +11119,11 @@
           "detail": ""
         },
         {
-          "witness": "octahedral-cells.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "one-density-octahedral-row.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "octahedral-coset-labels.witness.json",
           "detail": ""
         },
         {
           "witness": "octahedral-tv.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "octahedral-weight-rule-rows.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "odd-odd-nz-sign.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "one-density-one-length.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "one-density-three-radii.witness.json",
           "detail": ""
         },
         {
@@ -11548,14 +11163,6 @@
           "detail": ""
         },
         {
-          "witness": "avg.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "jshell.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "orbit-pair.witness.json",
           "detail": ""
         },
@@ -11565,14 +11172,6 @@
         },
         {
           "witness": "rep.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "shape.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "tower.witness.json",
           "detail": ""
         },
         {
@@ -11992,23 +11591,11 @@
           "detail": ""
         },
         {
-          "witness": "qborel-deuteron-wall-entire.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "qborel-open-items.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "qclt-qbessel-little-qjacobi-contraction-probe.witness.json",
           "detail": ""
         },
         {
           "witness": "qgol-stability-region-convention-d.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "qjacobi-hard-edge-sigma.witness.json",
           "detail": ""
         },
         {
@@ -12052,10 +11639,6 @@
           "detail": ""
         },
         {
-          "witness": "radial-star-qalpha-and-prolate-wkb.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "reading-three-trace-floor.witness.json",
           "detail": ""
         },
@@ -12069,10 +11652,6 @@
         },
         {
           "witness": "reeb-length-time-bh-lcq.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "relational-quantum-pressure-gradient-probe.witness.json",
           "detail": ""
         },
         {
@@ -12140,10 +11719,6 @@
           "detail": ""
         },
         {
-          "witness": "sdp-bar-involution-cosymmetry-speedup-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "sdp-o3-falsifier.witness.json",
           "detail": ""
         },
@@ -12153,10 +11728,6 @@
         },
         {
           "witness": "second-order-gpmt-h12-cabled-singlet-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "sector-share-symmetry.witness.json",
           "detail": ""
         },
         {
@@ -12188,14 +11759,6 @@
           "detail": ""
         },
         {
-          "witness": "shell-coulomb-attribution-gap-attribution.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "shell-coulomb-attribution-half-c-gap.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "shell-coulomb-attribution-kruppa-radius.witness.json",
           "detail": ""
         },
@@ -12224,10 +11787,6 @@
           "detail": ""
         },
         {
-          "witness": "shell-coulomb-attribution-thomas-profile.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "shell-coulomb-attribution-two-strand-range.witness.json",
           "detail": ""
         },
@@ -12237,22 +11796,6 @@
         },
         {
           "witness": "shell-knot-volume.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "shell-sign-test-extended.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "shell-sign-test-tensor.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "shell-sign-test.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "simplicial-hodge-binding-and-composite-qbeta.witness.json",
           "detail": ""
         },
         {
@@ -12300,10 +11843,6 @@
           "detail": ""
         },
         {
-          "witness": "spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "dirac-edge-words.witness.json",
           "detail": ""
         },
@@ -12340,35 +11879,7 @@
           "detail": ""
         },
         {
-          "witness": "strong-cell-cap.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "octahedral-cells.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "strong-fixes-isoscalar.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "strong-ground-state-coulomb.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "strong-ground-state-placement.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "strong-light-pauli.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "strong-outward-placement.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "strong-second-neighbour.witness.json",
           "detail": ""
         },
         {
@@ -12405,10 +11916,6 @@
         },
         {
           "witness": "substrate_consistency_window_q_from_alpha_em_probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "surface-sigma.witness.json",
           "detail": ""
         },
         {
@@ -12461,10 +11968,6 @@
         },
         {
           "witness": "tetraplectic-nahm-quadratic-classification-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "tf-cg-half-twist-k2-ladder-unification.witness.json",
           "detail": ""
         },
         {
@@ -12620,10 +12123,6 @@
           "detail": ""
         },
         {
-          "witness": "type-b-higgs-pole-split-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "u-rung-casoratian-tie-d-probe.witness.json",
           "detail": ""
         },
@@ -12760,14 +12259,6 @@
           "detail": ""
         },
         {
-          "witness": "weinberg-rg-running-and-kaon-pion-channel.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "weitzenbock-orbit-term.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "weyl-surface.witness.json",
           "detail": ""
         },
@@ -12797,10 +12288,6 @@
         },
         {
           "witness": "y-lambda-cyclotomic-factorization-probe.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "yd-exact.witness.json",
           "detail": ""
         },
         {
@@ -14248,10 +13735,6 @@
           "detail": ""
         },
         {
-          "witness": "pachner-2-3-regge-cocycle.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "spectral-decomposition-qvalue-d.witness.json",
           "detail": ""
         },
@@ -14269,46 +13752,6 @@
         },
         {
           "witness": "staircase-ew-residual-conjecture.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "ckm-full-3gen-jarlskog.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "coupled-qou-beyond-sm-predictive.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "electroweak-unitarity-triangle.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "heavy-quark-unification-rg.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "higgs-quartic-plancherel-rg.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "miyazawa-mu-twostage-mb-and-cat6-scales.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "seesaw-pmns-weinberg-lock.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "sm-completeness-and-obstructions.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "weinberg-two-stage-chiral-threshold.witness.json",
           "detail": ""
         },
         {
@@ -15314,10 +14757,6 @@
           "detail": ""
         },
         {
-          "witness": "dictionary.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "form-stabilizer-genericity-su3-routes.witness.json",
           "detail": ""
         },
@@ -15574,14 +15013,6 @@
           "detail": ""
         },
         {
-          "witness": "bring54-s5-isotypic.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "hurwitz.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "bring_lifting_obstruction_routes_z2_vs_z_probe.witness.json",
           "detail": ""
         },
@@ -15591,10 +15022,6 @@
         },
         {
           "witness": "brunnian-triple-exhaustion.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "bulk-edge-share.witness.json",
           "detail": ""
         },
         {
@@ -15723,14 +15150,6 @@
         },
         {
           "witness": "drinfeld-kohno-braid-to-chord-jet.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "integrality-nogo.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "writhe-framing.witness.json",
           "detail": ""
         },
         {
@@ -16126,23 +15545,7 @@
           "detail": ""
         },
         {
-          "witness": "spacing.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "pair-locality-shortfall.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "isospin-posthoc-z50.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "isospin.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "shellsmooth.witness.json",
           "detail": ""
         },
         {
@@ -16243,10 +15646,6 @@
         },
         {
           "witness": "qbeta-shared-factor.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "qborel-derived-period.witness.json",
           "detail": ""
         },
         {
@@ -16379,14 +15778,6 @@
         },
         {
           "witness": "edge-term.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "mass-ratio-vs-filling.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "wigner-cusp-shape-test.witness.json",
           "detail": ""
         },
         {
@@ -17076,14 +16467,6 @@
           "detail": ""
         },
         {
-          "witness": "strong-coupling-upward-rg-audit.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "strong-cp-su3-audit.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "topic2-mirror-pair-phi8-boundary-scan.witness.json",
           "detail": ""
         },
@@ -17206,10 +16589,6 @@
           "detail": "anchor=proton"
         },
         {
-          "witness": "beta-accuracy-table.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
           "witness": "beta-conversion-strong-split.witness.json",
           "detail": "anchor=proton"
         },
@@ -17218,27 +16597,7 @@
           "detail": "anchor=proton"
         },
         {
-          "witness": "beta-difference-scaling.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
-          "witness": "beta-difference-slope-cas.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
-          "witness": "beta-difference-slope.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
-          "witness": "beta-word-difference.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
           "witness": "beta-error-floor.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
-          "witness": "beta-log-coordinates.witness.json",
           "detail": "anchor=proton"
         },
         {
@@ -17247,14 +16606,6 @@
         },
         {
           "witness": "body-number-expansion-classical-floor.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
-          "witness": "boost-tiering-joint.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
-          "witness": "boost-tiering.witness.json",
           "detail": "anchor=proton"
         },
         {
@@ -17711,10 +17062,6 @@
         },
         {
           "witness": "strong-deficit-port-cap.witness.json",
-          "detail": "anchor=proton"
-        },
-        {
-          "witness": "su4-casimir-cusp-replacement.witness.json",
           "detail": "anchor=proton"
         },
         {
