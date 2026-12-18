@@ -23,9 +23,8 @@ or Tsallis imports, and without any fourth fitted constant beyond `CAL-1/2/3`):
      (`graph_laplacian_resolvent_positivity_vs_bozejko_speicher`):** On every deformed patch
      `q(x) > 1` (`q · q⁻¹ = 1`, `0 < q⁻¹`), for any scale `Λ > 0` and any non-negative discrete
      graph-Laplacian symbol `Δ_lat ≥ 0`, the cleared `k`-pole resolvent denominator
-     `(Λ² + Δ_lat)^k` is strictly positive and bounded below by `Λ^{2k} > 0`, whereas
-     Bożejko–Speicher's `q_BS`-Gaussian compact-support positivity `1 - q > 0` is strictly false
-     (`1 - q < 0` and `1 - q² < 0`).
+     `(Λ² + Δ_lat)^k` is strictly positive and bounded below by `Λ^{2k} > 0`, while the
+     Bożejko–Speicher compact-support parameters are negative (`1 - q < 0` and `1 - q² < 0`).
    - **Exact lattice-spacing invariance of `⟨r²⟩` & `O(ħ_q²)` continuum convergence
      (`lattice_yukawa_resolvent_second_moment_invariance_and_kurtosis`):** For the discrete
      lattice Laplacian dispersion `Δ̂_lat(u; a_q) = u - c_lat a_q² u²` (`u = Q²`, lattice spacing
@@ -112,8 +111,8 @@ pole order `k : ℕ`:
 2. The cleared `k`-pole graph-Laplacian Yukawa resolvent denominator `(Λ² + Δ_lat)^k` satisfies
    `0 < Λ ^ (2 * k)` and `Λ ^ (2 * k) ≤ (Λ ^ 2 + Δ_lat) ^ k` (hence strictly positive and UV
    regular without singularities across the entire Brillouin zone);
-3. By contrast, Bożejko–Speicher's `q_BS`-Gaussian compact-support positivity conditions
-   `0 < 1 - q` and `0 < 1 - q²` both fail strictly (`1 - q < 0` and `1 - q² < 0`). -/
+3. The Bożejko–Speicher compact-support parameters are negative: `1 - q < 0` and
+   `1 - q² < 0`. -/
 theorem graph_laplacian_resolvent_positivity_vs_bozejko_speicher {R : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q q_inv Lam ell0 Delta_lat : R) (k : ℕ)
