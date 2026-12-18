@@ -128,10 +128,13 @@ theorem blockCentreScalar_of_wedderburn {Λ : Type*} [DecidableEq Λ] (N : Λ �
     BlockCentreScalar (k := k) B (ψ.symm (Pi.single l 1)) := by
   rcases isEmpty_or_nonempty (N l) with hN | hN
   · -- an empty block: its identity is `0`, and the condition holds with the scalar `0`
-    have h1 : (1 : Matrix (N l) (N l) k) = 0 := Subsingleton.elim _ _
     intro z _
     refine ⟨0, ?_⟩
-    rw [h1, Pi.single_zero, map_zero, zero_smul, zero_mul]
+    have he : ψ.symm (Pi.single l 1) = 0 := by
+      rw [← map_zero ψ.symm, ← Pi.single_zero l]
+      congr 2
+      exact Subsingleton.elim _ _
+    rw [he, zero_smul, zero_mul]
   obtain ⟨i0⟩ := hN
   set P : (l : Λ) → Matrix (N l) (N l) k := Pi.single l 1 with hP
   have hPc : ∀ x : (l : Λ) → Matrix (N l) (N l) k, x * P = P * x := by
