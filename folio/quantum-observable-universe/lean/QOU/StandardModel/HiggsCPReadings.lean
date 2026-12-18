@@ -1,7 +1,5 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.Group.Conj
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # Readings of "its own antiparticle" under the CP image: `Z`, `γ` and the Higgs candidates
@@ -179,63 +177,66 @@ section TwoDim
 
 variable {R : Type*} [CommRing R]
 
+/-- A `2 × 2` array over `R`, kept as four entries (no `Matrix` type; strangler `matrix-use`). -/
+@[ext] structure M2 (R : Type*) where
+  (a b c d : R)
+
+namespace M2
+
+def mul (x y : M2 R) : M2 R :=
+  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
+def add (x y : M2 R) : M2 R := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
+def sub (x y : M2 R) : M2 R := ⟨x.a - y.a, x.b - y.b, x.c - y.c, x.d - y.d⟩
+def smul (r : R) (x : M2 R) : M2 R := ⟨r * x.a, r * x.b, r * x.c, r * x.d⟩
+def one : M2 R := ⟨1, 0, 0, 1⟩
+def det (x : M2 R) : R := x.a * x.d - x.b * x.c
+
+end M2
+
+open M2
+
 /-- The two-dimensional irreducible representation of `H₃` (eigenvalues `q`, `-qi`). -/
-def S0 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![q, 1; 0, -qi]
-def S1 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![-qi, 0; 1, q]
+def S0 (q qi : R) : M2 R := ⟨q, 1, 0, -qi⟩
+def S1 (q qi : R) : M2 R := ⟨-qi, 0, 1, q⟩
 
 theorem S0_quadratic (q qi : R) (hq : q * qi = 1) :
-    S0 q qi * S0 q qi = (q - qi) • S0 q qi + 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [S0, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    first
-    | ring1
-    | linear_combination hq
+    mul (S0 q qi) (S0 q qi) = add (smul (q - qi) (S0 q qi)) one := by
+  ext <;> simp [S0, mul, add, smul, one] <;> first | ring1 | linear_combination hq
 
 theorem S1_quadratic (q qi : R) (hq : q * qi = 1) :
-    S1 q qi * S1 q qi = (q - qi) • S1 q qi + 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [S1, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    first
-    | ring1
-    | linear_combination hq
+    mul (S1 q qi) (S1 q qi) = add (smul (q - qi) (S1 q qi)) one := by
+  ext <;> simp [S1, mul, add, smul, one] <;> first | ring1 | linear_combination hq
 
 theorem S_braid (q qi : R) (hq : q * qi = 1) :
-    S0 q qi * S1 q qi * S0 q qi = S1 q qi * S0 q qi * S1 q qi := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [S0, S1, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    first
+    mul (mul (S0 q qi) (S1 q qi)) (S0 q qi) = mul (mul (S1 q qi) (S0 q qi)) (S1 q qi) := by
+  ext <;> simp [S0, S1, mul] <;> first
     | ring1
     | linear_combination hq
     | linear_combination -hq
-    | linear_combination (-2 * (q + qi)) * hq
-    | linear_combination (2 * (q + qi)) * hq
-    | linear_combination (-(1 + q + qi)) * hq
-    | linear_combination (1 + q + qi) * hq
-    | linear_combination (1 - q - qi) * hq
-    | linear_combination (q + qi - 1) * hq
     | linear_combination (q + qi) * hq
     | linear_combination (-(q + qi)) * hq
 
 /-- The inverses `σᵢ⁻¹ = σᵢ - h` in the two-dimensional representation, written out. -/
-def T0 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![qi, 1; 0, -q]
-def T1 (q qi : R) : Matrix (Fin 2) (Fin 2) R := !![-q, 0; 1, qi]
+def T0 (q qi : R) : M2 R := ⟨qi, 1, 0, -q⟩
+def T1 (q qi : R) : M2 R := ⟨-q, 0, 1, qi⟩
 
-theorem T0_eq (q qi : R) : T0 q qi = S0 q qi - (q - qi) • (1 : Matrix (Fin 2) (Fin 2) R) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [T0, S0] <;> ring
+theorem T0_eq (q qi : R) : T0 q qi = sub (S0 q qi) (smul (q - qi) one) := by
+  ext <;> (simp [T0, S0, sub, smul, one]; try ring)
 
-theorem T1_eq (q qi : R) : T1 q qi = S1 q qi - (q - qi) • (1 : Matrix (Fin 2) (Fin 2) R) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [T1, S1] <;> ring
+theorem T1_eq (q qi : R) : T1 q qi = sub (S1 q qi) (smul (q - qi) one) := by
+  ext <;> (simp [T1, S1, sub, smul, one]; try ring)
 
 /-- On the line `φ₁ = -φ₀` with bar-fixed weights `(a, c) = (φ₀, φ₀₁)`, the determinants of
 `γ` and of its CP image in the two-dimensional irreducible representation differ by
 `2 a c (q³ - qi³)`. Since the determinant is a class function, for generic `q` the CP image is
 conjugate to `γ` (even in `H₃^×`) only if `a c = 0`. -/
 theorem photon_cp_det_diff (q qi a c : R) (hq : q * qi = 1) :
-    (1 + a • S0 q qi - a • S1 q qi + c • (S0 q qi * T1 q qi)).det
-      - (1 + a • T0 q qi - a • T1 q qi + c • (T0 q qi * S1 q qi)).det
+    det (add (sub (add one (smul a (S0 q qi))) (smul a (S1 q qi)))
+          (smul c (mul (S0 q qi) (T1 q qi))))
+      - det (add (sub (add one (smul a (T0 q qi))) (smul a (T1 q qi)))
+          (smul c (mul (T0 q qi) (S1 q qi))))
       = 2 * a * c * (q ^ 3 - qi ^ 3) := by
-  simp only [Matrix.det_fin_two, S0, S1, T0, T1]
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  simp only [det, add, sub, smul, mul, one, S0, S1, T0, T1]
   linear_combination 2 * a * c * (q - qi) * hq
 
 end TwoDim
