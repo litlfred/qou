@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Order.CompleteLatticeIntervals
 import Mathlib.Order.FixedPoints
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 
 /-!
 # The self-consistent tower star formula: a gap equation on the untruncated tower
@@ -19,14 +20,18 @@ self-consistent, the leaf pivot `Δ_{μλ}` is shifted by the traced inverse `s_
 a Stieltjes continued fraction along the whole tower. Here the tower is an arbitrary locally
 finite graph (`ch μ` a finite set of children), so nothing depends on where it is cut.
 
-* `selfEnergy`: the map, over any field.
+* `selfEnergy`: the map, over any commutative ring, the inverse written as `Ring.inverse` (over
+  `ℝ` it is `p_{μλ} / (Δ_{μλ} − s_λ)`, `selfEnergy_real_apply`).
 * `exists_least_fixedPoint`: if the conductances out of each vertex sum to at most `1` (for the
   Markov weights they sum to exactly `1`, since `y_μ = ∑_λ y_λ`) and every pivot is `≥ 2`, the
   untruncated tower has a least fixed point in `[0, 1]` (Knaster–Tarski).
 * `fixedPoint_unique`, `iterate_tendsto`: if every pivot is `≥ D > 2`, that fixed point is the
   only one in `[0, 1]`, and the truncations `T^[k] s₀` (any start in the box, in particular the
   tower cut at depth `k` with zero boundary) approach it within `((D − 1)⁻²)^k`. So the cut depth
-  is not a free parameter in the limit: this answers the hazard named in §12d.
+  is not a free parameter in the limit: this answers the hazard named in §12d. The limit
+  statement `iterate_tendsto` is the archimedean step, in
+  `QOU.Transcendental.QuantumObservableUniverses.TowerGapEquation.IterateTendsto`; this module
+  keeps the bound `iterate_dist_le` it rests on. Importers import both.
 
 Existence uses completeness of `ℝ`; the map itself is algebraic. No measured value enters; the
 pivots and conductances are hypotheses. Whether the fixed point is a dimensionless number to set
@@ -45,10 +50,16 @@ open Finset
 
 variable {V : Type*}
 
-/-- The self-consistent star map `s ↦ (μ ↦ ∑_{λ ∈ ch μ} p_{μλ} / (Δ_{μλ} − s_λ))`, over any field. -/
-def selfEnergy {K : Type*} [Field K] (ch : V → Finset V) (p Δ : V → V → K) (s : V → K) :
-    V → K :=
-  fun μ => ∑ l ∈ ch μ, p μ l / (Δ μ l - s l)
+/-- The self-consistent star map `s ↦ (μ ↦ ∑_{λ ∈ ch μ} p_{μλ} / (Δ_{μλ} − s_λ))`, over any
+commutative ring, with the inverse of the shifted pivot written as `Ring.inverse`. -/
+noncomputable def selfEnergy {K : Type*} [CommRing K] (ch : V → Finset V) (p Δ : V → V → K)
+    (s : V → K) : V → K :=
+  fun μ => ∑ l ∈ ch μ, p μ l * Ring.inverse (Δ μ l - s l)
+
+/-- Over `ℝ`, `Ring.inverse` is the ordinary inverse, so the map is the sum of quotients. -/
+theorem selfEnergy_real_apply (ch : V → Finset V) (p Δ : V → V → ℝ) (s : V → ℝ) (μ : V) :
+    selfEnergy ch p Δ s μ = ∑ l ∈ ch μ, p μ l / (Δ μ l - s l) := by
+  simp only [selfEnergy, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- Admissible data: nonnegative conductances summing to at most `1`, pivots at least `D`. -/
 structure Admissible (ch : V → Finset V) (p Δ : V → V → ℝ) (D : ℝ) : Prop where
@@ -66,6 +77,7 @@ variable {ch : V → Finset V} {p Δ : V → V → ℝ} {D : ℝ}
 theorem selfEnergy_inBox (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s : V → ℝ} (hs : InBox s) :
     InBox (selfEnergy ch p Δ s) := by
   intro μ
+  rw [selfEnergy_real_apply]
   have hterm : ∀ l ∈ ch μ, 0 ≤ p μ l / (Δ μ l - s l) ∧ p μ l / (Δ μ l - s l) ≤ p μ l := by
     intro l hl
     have h1 : 1 ≤ Δ μ l - s l := by linarith [h.pivot_ge μ l hl, (hs l).2]
@@ -78,6 +90,7 @@ theorem selfEnergy_inBox (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s : V → �
 theorem selfEnergy_mono (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s s' : V → ℝ}
     (hs' : InBox s') (hle : ∀ l, s l ≤ s' l) (μ : V) :
     selfEnergy ch p Δ s μ ≤ selfEnergy ch p Δ s' μ := by
+  rw [selfEnergy_real_apply, selfEnergy_real_apply]
   refine sum_le_sum fun l hl => ?_
   have h1 : 1 ≤ Δ μ l - s' l := by linarith [h.pivot_ge μ l hl, (hs' l).2]
   exact div_le_div_of_nonneg_left (h.p_nonneg μ l) (by linarith) (by linarith [hle l])
@@ -88,8 +101,7 @@ theorem selfEnergy_contract (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s s' : V 
     |selfEnergy ch p Δ s μ - selfEnergy ch p Δ s' μ| ≤ M / (D - 1) ^ 2 := by
   have hM0 : 0 ≤ M := (abs_nonneg _).trans (hM μ)
   have hD1 : 0 < (D - 1) ^ 2 := pow_pos (by linarith) 2
-  unfold selfEnergy
-  rw [← sum_sub_distrib]
+  rw [selfEnergy_real_apply, selfEnergy_real_apply, ← sum_sub_distrib]
   refine (abs_sum_le_sum_abs _ _).trans ?_
   have hterm : ∀ l ∈ ch μ,
       |p μ l / (Δ μ l - s l) - p μ l / (Δ μ l - s' l)| ≤ p μ l * (M / (D - 1) ^ 2) := by
@@ -100,7 +112,7 @@ theorem selfEnergy_contract (h : Admissible ch p Δ D) (hD : 2 ≤ D) {s s' : V 
     have hb0 : 0 < Δ μ l - s' l := by linarith
     have e : p μ l / (Δ μ l - s l) - p μ l / (Δ μ l - s' l) =
         p μ l * (s l - s' l) / ((Δ μ l - s l) * (Δ μ l - s' l)) := by
-      field_simp; ring
+      rw [div_sub_div _ _ ha0.ne' hb0.ne']; ring
     rw [e, abs_div, abs_mul, abs_of_nonneg (h.p_nonneg μ l),
       abs_of_pos (mul_pos ha0 hb0), mul_div_assoc]
     refine mul_le_mul_of_nonneg_left ?_ (h.p_nonneg μ l)
@@ -155,21 +167,6 @@ theorem fixedPoint_unique (h : Admissible ch p Δ D) (hD : 2 < D) {s s' : V → 
   have := abs_nonpos_iff.mp h0
   linarith
 
-/-- **Truncations converge.** Starting anywhere in the box (for instance the tower cut at depth
-`k` with zero boundary), the `k`-th iterate is within `((D − 1)⁻²)^k` of the fixed point, so the
-cut depth does not survive the limit. -/
-theorem iterate_tendsto (h : Admissible ch p Δ D) (hD : 2 < D) {s s₀ : V → ℝ}
-    (hs : InBox s) (hfix : selfEnergy ch p Δ s = s) (hs₀ : InBox s₀) (μ : V) :
-    Filter.Tendsto (fun k => (selfEnergy ch p Δ)^[k] s₀ μ) Filter.atTop (nhds (s μ)) := by
-  have hc0 : 0 ≤ ((D - 1) ^ 2)⁻¹ := by positivity
-  have hc1 : ((D - 1) ^ 2)⁻¹ < 1 := by
-    apply inv_lt_one_of_one_lt₀; nlinarith
-  have hlim := tendsto_pow_atTop_nhds_zero_of_lt_one hc0 hc1
-  rw [tendsto_iff_dist_tendsto_zero]
-  refine squeeze_zero (fun k => dist_nonneg) (fun k => ?_) hlim
-  rw [Real.dist_eq]
-  exact iterate_dist_le h hD.le hs hfix hs₀ k μ
-
 instance : Fact ((0 : ℝ) ≤ 1) := ⟨zero_le_one⟩
 
 /-- The self-energy map as a monotone self-map of the complete lattice `V → [0, 1]`. -/
@@ -212,14 +209,14 @@ theorem lowerBound_laplacian (ch : V → Finset V) (p : V → V → ℝ) (hp : �
     (hpos : ∀ μ, ∀ l ∈ ch μ, 0 < 1 + p μ l - s l) :
     ∀ (k : ℕ) (μ : V), (k : ℝ) / (k + 1) ≤ s μ
   | 0, μ => by
-    rw [← hfix]
+    rw [← hfix, selfEnergy_real_apply]
     simp only [Nat.cast_zero, zero_div]
     exact sum_nonneg fun l hl => div_nonneg (hp μ l) (hpos μ l hl).le
   | k + 1, μ => by
     have ih := lowerBound_laplacian ch p hp hsum s hfix hpos k
     have hk : (0 : ℝ) < 2 - (k : ℝ) / (k + 1) := by
       rw [sub_pos, div_lt_iff₀ (by positivity)]; linarith
-    rw [← hfix]
+    rw [← hfix, selfEnergy_real_apply]
     have hterm : ∀ l ∈ ch μ, p μ l / (2 - (k : ℝ) / (k + 1)) ≤ p μ l / (1 + p μ l - s l) := by
       intro l hl
       have hpl : p μ l ≤ 1 := by
@@ -231,9 +228,10 @@ theorem lowerBound_laplacian (ch : V → Finset V) (p : V → V → ℝ) (hp : �
       simp only [div_eq_mul_inv, ← sum_mul], hsum μ]
     rw [div_le_div_iff₀ (by positivity) hk]
     push_cast
-    field_simp
-    ring_nf
-    nlinarith
+    have hk1 : (k : ℝ) + 1 ≠ 0 := by positivity
+    have e : ((k : ℝ) + 1) * (2 - (k : ℝ) / (k + 1)) = 1 * ((k : ℝ) + 1 + 1) := by
+      rw [mul_sub, mul_div_cancel₀ _ hk1]; ring
+    exact e.le
 
 theorem one_le_laplacian (ch : V → Finset V) (p : V → V → ℝ) (hp : ∀ μ l, 0 ≤ p μ l)
     (hsum : ∀ μ, ∑ l ∈ ch μ, p μ l = 1) (s : V → ℝ)
@@ -243,7 +241,9 @@ theorem one_le_laplacian (ch : V → Finset V) (p : V → V → ℝ) (hp : ∀ �
   push_neg at h
   obtain ⟨k, hk⟩ := exists_nat_one_div_lt (sub_pos.mpr h)
   have := lowerBound_laplacian ch p hp hsum s hfix hpos k μ
-  have e : (k : ℝ) / (k + 1) = 1 - 1 / (k + 1) := by field_simp; ring
+  have hk1 : (k : ℝ) + 1 ≠ 0 := by positivity
+  have e : (k : ℝ) / (k + 1) = 1 - 1 / (k + 1) := by
+    rw [eq_sub_iff_add_eq, ← add_div, div_self hk1]
   linarith
 
 /-- **No fixed point for the Laplacian pivot.** If some vertex `μ₀` has a parent and two distinct
@@ -263,7 +263,7 @@ theorem laplacian_no_fixedPoint (ch : V → Finset V) (p : V → V → ℝ) (hp 
   have hsub : ({l₁, l₂} : Finset V) ⊆ ch μ₀ := by
     intro x hx; simp only [mem_insert, mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption
   have hs2 : 2 ≤ s μ₀ := by
-    rw [← hfix]
+    rw [← hfix, selfEnergy_real_apply]
     refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg hsub
       (fun l hl _ => div_nonneg (hp μ₀ l) (hpos μ₀ l hl).le))
     rw [sum_pair hne]
