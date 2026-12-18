@@ -6,7 +6,6 @@ export default remark({
   interprets: "def:quantum-observable-universe",
   uses: [
     "ex:cosmological-limits",
-    "rem:time-reversal-energy-barrier",
     "sec:cp-violation-evidence",
     "prop:u1-equivariant-reduction",
     "rem:symmetry-preserving-leptons",

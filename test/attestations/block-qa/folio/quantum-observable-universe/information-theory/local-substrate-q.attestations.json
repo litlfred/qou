@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/local-substrate-q",
-    "path": "folio/quantum-observable-universe/observations/local-substrate-q"
+    "id": "folio/quantum-observable-universe/information-theory/local-substrate-q",
+    "path": "folio/quantum-observable-universe/information-theory/local-substrate-q"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -248,7 +248,7 @@
         },
         "reviewed_at": "2026-12-18T16:37:57.664879Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
-        "evidence": "Lean sibling folio/quantum-observable-universe/observations/local-substrate-q.lean edited: codata_ratio_in_range (decimal literals 2.02988/206.7682827) and the measured docstring decimals removed; byte copy of the pre-edit file is in fsh-guts at fsh-guts/retired-lean/codata-ratio-in-range-2026-12-18/observations/local-substrate-q.lean with a RETIRED.md row (branch cat/cat-harness/fsh-guts, verified). No remaining reference to codata_ratio_in_range in folio/. lean.ref QOU.Experimental.local_aether_q_unique_root (0<V<r => unique root q>1 = (1-sqrt(V/r))^-1) matches the md statement and proof; no numerical value in the Lean. Compiled lean-direct exit 0; axioms propext/Classical.choice/Quot.sound. Minor: the 2026-11-29 caveat author note in the .ts is stale (superseded by the 2026-12-07 status) and the structure LocalAetherQ docstring still says 'CODATA' (names only, no values)."
+        "evidence": "Lean sibling folio/quantum-observable-universe/information-theory/local-substrate-q.lean edited: codata_ratio_in_range (decimal literals 2.02988/206.7682827) and the measured docstring decimals removed; byte copy of the pre-edit file is in fsh-guts at fsh-guts/retired-lean/codata-ratio-in-range-2026-12-18/information-theory/local-substrate-q.lean with a RETIRED.md row (branch cat/cat-harness/fsh-guts, verified). No remaining reference to codata_ratio_in_range in folio/. lean.ref QOU.Experimental.local_aether_q_unique_root (0<V<r => unique root q>1 = (1-sqrt(V/r))^-1) matches the md statement and proof; no numerical value in the Lean. Compiled lean-direct exit 0; axioms propext/Classical.choice/Quot.sound. Minor: the 2026-11-29 caveat author note in the .ts is stale (superseded by the 2026-12-07 status) and the structure LocalAetherQ docstring still says 'CODATA' (names only, no values)."
       },
       {
         "field_hash": {
@@ -264,7 +264,7 @@
         },
         "reviewed_at": "2026-12-18T17:18:34.454662Z",
         "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
-        "evidence": "local-substrate-q.ts:5 caveat matches the code: local-substrate-q.lean:39-53 LocalAetherQ has no measured field; codata_ratio_in_range and q_approx are in fsh-guts (cat/cat-harness/fsh-guts: retired-lean/codata-ratio-in-range-2026-12-18/observations/local-substrate-q.lean, retired-lean/q-1-1097-literals-2026-12-11/observations/local-substrate-q.lean). local_aether_q_unique_root (:98) compiles, axioms propext/Classical.choice/Quot.sound; statement matches (0<V<r)."
+        "evidence": "local-substrate-q.ts:5 caveat matches the code: local-substrate-q.lean:39-53 LocalAetherQ has no measured field; codata_ratio_in_range and q_approx are in fsh-guts (cat/cat-harness/fsh-guts: retired-lean/codata-ratio-in-range-2026-12-18/information-theory/local-substrate-q.lean, retired-lean/q-1-1097-literals-2026-12-11/information-theory/local-substrate-q.lean). local_aether_q_unique_root (:98) compiles, axioms propext/Classical.choice/Quot.sound; statement matches (0<V<r)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -646,7 +646,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The claim in 'Local Value of the Substrate Parameter' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/local-substrate-q.lean:1"
+        "evidence": "folio/quantum-observable-universe/information-theory/local-substrate-q.lean:1"
       }
     ],
     "da-circular": [
@@ -668,7 +668,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Local Value of the Substrate Parameter'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/local-substrate-q.ts:1"
+        "evidence": "folio/quantum-observable-universe/information-theory/local-substrate-q.ts:1"
       }
     ],
     "da-hidden-dof": [
@@ -690,7 +690,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Local Value of the Substrate Parameter'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/local-substrate-q.ts:1"
+        "evidence": "folio/quantum-observable-universe/information-theory/local-substrate-q.ts:1"
       }
     ],
     "da-non-sequitur": [
@@ -710,9 +710,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.627343Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/observations/local-substrate-q.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/information-theory/local-substrate-q.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/local-substrate-q.lean:1"
+        "evidence": "folio/quantum-observable-universe/information-theory/local-substrate-q.lean:1"
       }
     ],
     "da-definitional-ambiguity": [
@@ -734,7 +734,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'Local Value of the Substrate Parameter' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/local-substrate-q.ts:1"
+        "evidence": "folio/quantum-observable-universe/information-theory/local-substrate-q.ts:1"
       }
     ],
     "da-empirical-fragility": [
@@ -756,7 +756,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'Local Value of the Substrate Parameter' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/local-substrate-q.ts:1"
+        "evidence": "folio/quantum-observable-universe/information-theory/local-substrate-q.ts:1"
       }
     ],
     "da-physical-implausibility": [
@@ -778,7 +778,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'Local Value of the Substrate Parameter' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/local-substrate-q.ts:1"
+        "evidence": "folio/quantum-observable-universe/information-theory/local-substrate-q.ts:1"
       }
     ],
     "da-reproducibility": [
@@ -798,9 +798,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.627343Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/local-substrate-q.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/information-theory/local-substrate-q.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/local-substrate-q.lean:1 — folio/quantum-observable-universe/observations/local-substrate-q.lean:72:12: error(lean.unknownIdentifier): Unknown constant `Real.sqrt_lt_one`"
+        "evidence": "folio/quantum-observable-universe/information-theory/local-substrate-q.lean:1 — folio/quantum-observable-universe/information-theory/local-substrate-q.lean:72:12: error(lean.unknownIdentifier): Unknown constant `Real.sqrt_lt_one`"
       },
       {
         "field_hash": {

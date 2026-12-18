@@ -25,7 +25,7 @@ the factorisation claim as an assumed class field (bean qou-tm3c).
 **Ground ring**: `ℝ`. The construction uses `Real.sqrt` and the ordering
 `1 < q`, both archimedean (AGENTS.md §7c).
 
-Ref: [leitner2026] observations/three-calibration-discipline
+Ref: [leitner2026] knots-particles-confinement/three-calibration-discipline
 -/
 
 namespace QOU.Observations
