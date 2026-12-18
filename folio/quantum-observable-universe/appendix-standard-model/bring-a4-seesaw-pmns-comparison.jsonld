@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
-    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger"
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
+    "papers/quantum-observable-universe/blocks/conj-majorana-condensate-scale"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
   "cites": [
