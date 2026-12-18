@@ -1448,7 +1448,6 @@ export default chapter({
         "rem-qstar-decay-sector-q0",
         "rem-ohtsuki-tower-bar-parity",
         "adjoint-torsion-derivative-duality-prior-art",
-        "tower-pair-equality-fixed-level-comparison",
         "full-pole-structure-mass-trace-interpretation",
         "habiro-expansion-atomic-numerical",
         "residue-as-braid-holonomy",
