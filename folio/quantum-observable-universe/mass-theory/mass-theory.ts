@@ -47,6 +47,7 @@ export default chapter({
         "rem-vol41-from-connector",
         "proton-muon-stokes-ahat-and-factor-two",
         "proton-muon-stokes-ahat-and-factor-two-proof",
+        "proton-muon-subtraction-offset-twelve-instance",
         "three-calibration-inputs",
         "calibration-lengths",
         "calibration-lengths-proof",
