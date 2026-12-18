@@ -4201,7 +4201,7 @@
     },
     "QOU.MassEndomorphism.branch_trace": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.lean",
       "checked_at": "2026-11-21T22:15:54.777Z"
     },
     "QOU.MassEndomorphism.colorSpacetimeEmbed_injective": {

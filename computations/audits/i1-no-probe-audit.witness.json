@@ -2280,12 +2280,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.ts",
+        "path": "content/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
         "label": "prop:hecke-branching-trace-decomposition",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.lean",
+        "lean_path": "content/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 1,

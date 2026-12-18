@@ -8415,7 +8415,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.ts",
+        "path": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.ts",
         "ref": "qou:QOU.MassEndomorphism.branch_trace",
         "kind": "proposition",
         "pkg": "qou",
@@ -8426,7 +8426,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.lean"
+          "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,

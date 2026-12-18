@@ -4222,7 +4222,7 @@
   "QOUBlocks:MassEndomorphism.HeckeBranchingTraceDecomposition": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.HeckeBranchingTraceDecomposition",
-   "source": "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.lean",
+   "source": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

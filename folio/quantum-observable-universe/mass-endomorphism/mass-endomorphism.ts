@@ -109,6 +109,8 @@ export default chapter({
         "mass-identity-kz-every-coupling",
         "mass-identity-kz-every-coupling-proof",
         "atomic-mass-gb-nf",
+        "hecke-branching-trace-decomposition",
+        "hecke-branching-trace-decomposition-proof",
         "feynman-markov-identification",
         "feynman-markov-identification-proof",
         "feynman-categorical-trace",

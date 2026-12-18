@@ -9089,11 +9089,11 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.md",
+  "block": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.md",
   "chapter": "mass-endomorphism",
   "kind": "proposition",
   "label": "prop:hecke-branching-trace-decomposition",
-  "lean": "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.lean",
+  "lean": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9304,7 +9304,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition-proof.md",
+  "block": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition-proof.md",
   "chapter": "mass-endomorphism",
   "kind": "proof",
   "label": "prf:hecke-branching-trace-decomposition",
