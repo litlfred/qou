@@ -80,6 +80,8 @@
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "cites": [
+    "references/lam2008-horizontal-symmetry",
+    "references/king2012-tbc",
     "references/codata2022",
     "references/pdg2024",
     "references/flag2024",

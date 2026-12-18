@@ -12,7 +12,7 @@
   ],
   "label": "prf:bring-a4-seesaw-pmns-weinberg-lock",
   "kind": "proof",
-  "title": "Proof of pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free Bring-$A_4$ tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
+  "title": "Proof of pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",

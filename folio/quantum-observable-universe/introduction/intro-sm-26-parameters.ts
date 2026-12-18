@@ -78,6 +78,8 @@ export default table({
     "sec:introduction-named-choices",
   ],
   cites: [
+    "lam2008-horizontal-symmetry",
+    "king2012-tbc",
     "codata2022",
     "pdg2024",
     "flag2024",

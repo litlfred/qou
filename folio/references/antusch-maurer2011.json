@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "antusch-maurer2011",
+  "type": "article-journal",
+  "title": "Large neutrino mixing angle theta_13^MNS and quark-lepton mass ratios in unified flavour models",
+  "author": [
+    {
+      "family": "Antusch",
+      "given": "Stefan"
+    },
+    {
+      "family": "Maurer",
+      "given": "Vinzenz"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "84",
+  "page": "117301",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.84.117301",
+  "URL": "https://doi.org/10.1103/PhysRevD.84.117301",
+  "_comment": [
+    "arXiv:1107.3728. With the Georgi-Jarlskog Clebsch, theta12^e = theta_C/3 and theta13 = theta_C/(3 sqrt 2); larger Clebsch factors for large theta13."
+  ]
+}
