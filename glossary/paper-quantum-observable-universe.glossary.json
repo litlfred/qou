@@ -46,7 +46,7 @@
       "prefLabel": "aeon",
       "definition": "Let $\\mathrm{Bun}^{\\circ}(\\mathbb{P}(V))$ be the observable subcategory of the category of finite bundles over the projective line. An **aeon** is a connected component of $\\mathrm{Bun}^{\\circ}(\\mathbb{P}(V))$.",
       "notation": "aeon",
-      "scopeNote": "Defined at def:aeon (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency\"; Lean: qou:QOU.Aeon.",
+      "scopeNote": "Defined at def:aeon (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons and aeon adjacency\"; Lean: qou:QOU.Aeon.",
       "source": "folio/quantum-observable-universe/information-theory/aeon.md#def:aeon",
       "status": "authored"
     },
@@ -55,7 +55,7 @@
       "prefLabel": "aeon adjacency",
       "definition": "Let $\\mathcal{A}$ and $\\mathcal{A}'$ be aeons with boundaries $\\partial\\mathcal{A}$ and $\\partial\\mathcal{A}'$. The aeons $\\mathcal{A}$ and $\\mathcal{A}'$ are **adjacent**, and stand in **aeon adjacency**, if their boundaries share a common object: $$ \\partial\\mathcal{A} \\cap \\partial\\mathcal{A}' \\neq \\varnothing. $$",
       "notation": "aeon-adjacency",
-      "scopeNote": "Defined at def:aeon-adjacency (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency\"; Lean: qou:QOU.aeonAdjacent.",
+      "scopeNote": "Defined at def:aeon-adjacency (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons and aeon adjacency\"; Lean: qou:QOU.aeonAdjacent.",
       "source": "folio/quantum-observable-universe/information-theory/aeon-adjacency.md#def:aeon-adjacency",
       "status": "authored"
     },
@@ -64,7 +64,7 @@
       "prefLabel": "boundary",
       "definition": "The **boundary** $\\partial\\mathcal{A}$ of an aeon is the set of objects $\\mathcal{S} \\in \\mathrm{Bun}(\\mathbb{P}(V))$ that are limits of diagrams in $\\mathcal{A}$ but do not themselves lie in $\\mathrm{Bun}^{\\circ}$: $$ \\partial\\mathcal{A} = \\overline{\\mathcal{A}} \\setminus \\mathcal{A}^{\\circ} \\subset \\bigl\\{ \\mathcal{S} : \\Gamma(\\mathcal{S}, A_0) = 0 \\bigr\\}. $$",
       "notation": "aeon-boundary",
-      "scopeNote": "Defined at def:aeon-boundary (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency\"; Lean: qou:QOU.aeonBoundary.",
+      "scopeNote": "Defined at def:aeon-boundary (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons and aeon adjacency\"; Lean: qou:QOU.aeonBoundary.",
       "source": "folio/quantum-observable-universe/information-theory/aeon-boundary.md#def:aeon-boundary",
       "status": "authored"
     },
@@ -78,6 +78,15 @@
       "status": "candidate"
     },
     {
+      "id": "aether-algebra",
+      "prefLabel": "aether algebra",
+      "definition": "1. **Aether ring.** The **aether ring** of $(k, \\delta)$ is the quadratic extension of the vacuum ring $$ k_q \\;:=\\; k[x] / (x^2 - \\delta x + 1). $$ 2. **Aether parameter and chirality.** The **aether parameter** is the chosen root $q := [x] \\in k_q$ of $x^2 - \\delta x + 1 = 0$. Since $q(\\delta - q) = 1$ in $k_q$, $q$ is a unit of $k_q$ with inverse $q^{-1} = \\delta - q$, satisfying $$ q + q^{-1} = \\delta, \\qquad 1 + q^2 = q(q + q^{-1}) = q\\delta. $$ The $k$-algebra bar-involution $x \\mapsto \\delta - x$ exchanges the two roots $q \\leftrightarrow q^{-1}$ while fixing $k$ pointwise; distinguishing $q$ from $q^{-1}$ is the categorical choice of chirality. 3. **Aether algebras.** An **aether algebra** over $(k, \\delta)$ is a commutative $k_q$-algebra $R$, carrying the image of $q$ as a distinguished unit $q \\in R^{\\times}$ with $q + q^{-1} = \\delta \\cdot 1_R$ \\cite{lusztig1993, turaev1994}. Over the universal loop ring $k_{\\mathrm{univ}} = \\mathbb{Z}[\\delta]$, the universal aether ring $\\mathbb{Z}[\\delta, x]/(x^2 - \\delta x + 1) \\cong \\mathbb{Z}[q, q^{-1}]$ is the Laurent polynomial ring: equipping an arbitrary commutative ring $R$ with a unit $q \\in R^{\\times}$ is canonically equivalent to giving a ring homomorphism $\\mathbb{Z}[\\delta, x]/(x^2 - \\delta x + 1) \\to R$, $\\delta \\mapsto q + q^{-1}$, $x \\mapsto q$.",
+      "notation": "aether-algebra",
+      "scopeNote": "Defined at def:aether-parameter (definition) in \"Dynamics of the Vacuum\", section \"The aether ring and chirality\"; Lean: qou:QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/substrate-parameter.md#def:aether-parameter",
+      "status": "authored"
+    },
+    {
       "id": "aether-line-bundle",
       "prefLabel": "aether line bundle",
       "definition": "The **aether line bundle** is the trivial $\\mathbb{G}_m$-torsor",
@@ -89,10 +98,10 @@
     {
       "id": "aether-parameter",
       "prefLabel": "aether parameter",
-      "definition": "The **aether parameter** is the unit $q \\in R^{\\times}$ indexing this family. The operator $d_q$ is the unique morphism that scales the horizontal component of $d$ by $q^{-1}$ and fixes the vertical one,",
+      "definition": "1. **Aether ring.** The **aether ring** of $(k, \\delta)$ is the quadratic extension of the vacuum ring $$ k_q \\;:=\\; k[x] / (x^2 - \\delta x + 1). $$ 2. **Aether parameter and chirality.** The **aether parameter** is the chosen root $q := [x] \\in k_q$ of $x^2 - \\delta x + 1 = 0$. Since $q(\\delta - q) = 1$ in $k_q$, $q$ is a unit of $k_q$ with inverse $q^{-1} = \\delta - q$, satisfying $$ q + q^{-1} = \\delta, \\qquad 1 + q^2 = q(q + q^{-1}) = q\\delta. $$ The $k$-algebra bar-involution $x \\mapsto \\delta - x$ exchanges the two roots $q \\leftrightarrow q^{-1}$ while fixing $k$ pointwise; distinguishing $q$ from $q^{-1}$ is the categorical choice of chirality. 3. **Aether algebras.** An **aether algebra** over $(k, \\delta)$ is a commutative $k_q$-algebra $R$, carrying the image of $q$ as a distinguished unit $q \\in R^{\\times}$ with $q + q^{-1} = \\delta \\cdot 1_R$ \\cite{lusztig1993, turaev1994}. Over the universal loop ring $k_{\\mathrm{univ}} = \\mathbb{Z}[\\delta]$, the universal aether ring $\\mathbb{Z}[\\delta, x]/(x^2 - \\delta x + 1) \\cong \\mathbb{Z}[q, q^{-1}]$ is the Laurent polynomial ring: equipping an arbitrary commutative ring $R$ with a unit $q \\in R^{\\times}$ is canonically equivalent to giving a ring homomorphism $\\mathbb{Z}[\\delta, x]/(x^2 - \\delta x + 1) \\to R$, $\\delta \\mapsto q + q^{-1}$, $x \\mapsto q$.",
       "notation": "aether-parameter",
-      "scopeNote": "Defined at def:aether-parameter (definition) in \"Quantum Universes\", section \"The aether parameter\"; Lean: qou:QOU.AetherParameterRing.aether_parameter_ring.",
-      "source": "folio/quantum-observable-universe/quantum-universes/substrate-parameter.md#def:aether-parameter",
+      "scopeNote": "Defined at def:aether-parameter (definition) in \"Dynamics of the Vacuum\", section \"The aether ring and chirality\"; Lean: qou:QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/substrate-parameter.md#def:aether-parameter",
       "status": "authored"
     },
     {
@@ -105,11 +114,20 @@
       "status": "authored"
     },
     {
+      "id": "aether-ring",
+      "prefLabel": "aether ring",
+      "definition": "1. **Aether ring.** The **aether ring** of $(k, \\delta)$ is the quadratic extension of the vacuum ring $$ k_q \\;:=\\; k[x] / (x^2 - \\delta x + 1). $$ 2. **Aether parameter and chirality.** The **aether parameter** is the chosen root $q := [x] \\in k_q$ of $x^2 - \\delta x + 1 = 0$. Since $q(\\delta - q) = 1$ in $k_q$, $q$ is a unit of $k_q$ with inverse $q^{-1} = \\delta - q$, satisfying $$ q + q^{-1} = \\delta, \\qquad 1 + q^2 = q(q + q^{-1}) = q\\delta. $$ The $k$-algebra bar-involution $x \\mapsto \\delta - x$ exchanges the two roots $q \\leftrightarrow q^{-1}$ while fixing $k$ pointwise; distinguishing $q$ from $q^{-1}$ is the categorical choice of chirality. 3. **Aether algebras.** An **aether algebra** over $(k, \\delta)$ is a commutative $k_q$-algebra $R$, carrying the image of $q$ as a distinguished unit $q \\in R^{\\times}$ with $q + q^{-1} = \\delta \\cdot 1_R$ \\cite{lusztig1993, turaev1994}. Over the universal loop ring $k_{\\mathrm{univ}} = \\mathbb{Z}[\\delta]$, the universal aether ring $\\mathbb{Z}[\\delta, x]/(x^2 - \\delta x + 1) \\cong \\mathbb{Z}[q, q^{-1}]$ is the Laurent polynomial ring: equipping an arbitrary commutative ring $R$ with a unit $q \\in R^{\\times}$ is canonically equivalent to giving a ring homomorphism $\\mathbb{Z}[\\delta, x]/(x^2 - \\delta x + 1) \\to R$, $\\delta \\mapsto q + q^{-1}$, $x \\mapsto q$.",
+      "notation": "aether-ring",
+      "scopeNote": "Defined at def:aether-parameter (definition) in \"Dynamics of the Vacuum\", section \"The aether ring and chirality\"; Lean: qou:QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/substrate-parameter.md#def:aether-parameter",
+      "status": "authored"
+    },
+    {
       "id": "algebraic-primality",
       "prefLabel": "algebraically prime at $q$",
       "definition": "*Fix an aether parameter $q > 1$. For each strand count $n \\geq 1$, the confinement SDP selects a canonical state $\\psi_n(q)$. Say that $n$ is **algebraically prime at $q$** if $\\psi_n(q)$ is not contained in the closed span of any non-trivial tensor product*",
       "notation": "algebraic-primality",
-      "scopeNote": "Defined at def:algebraic-primality (definition) in \"Nuclear Interactions and Binding\", section \"Algebraic primality and Convention-D bar parity\"; Lean: qou:QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime.",
+      "scopeNote": "Defined at def:algebraic-primality (definition) in \"Nuclear Interactions and Binding\", section \"Algebraic primality and two-row Markov bar parity\"; Lean: qou:QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime.",
       "source": "folio/quantum-observable-universe/nuclear-interactions/algebraic-primality.md#def:algebraic-primality",
       "status": "authored"
     },
@@ -307,7 +325,7 @@
       "prefLabel": "big bang state",
       "definition": "Let $U \\subset M_0$ be an affine chart carrying a bundle initial condition $\\mathcal{S}_0 = \\sum_i (p_i, H_i)$. Then $\\mathcal{S}_0$ is a **big bang state** if its degree-$0$ algebra is trivial: $$ \\Gamma\\!\\bigl(U, A_0|_{\\mathcal{S}_0}\\bigr) = 0. $$",
       "notation": "big-bang-state",
-      "scopeNote": "Defined at def:big-bang-state (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency\"; Lean: qou:QOU.BigBangState.",
+      "scopeNote": "Defined at def:big-bang-state (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons and aeon adjacency\"; Lean: qou:QOU.BigBangState.",
       "source": "folio/quantum-observable-universe/information-theory/big-bang-state.md#def:big-bang-state",
       "status": "authored"
     },
@@ -334,7 +352,7 @@
       "prefLabel": "Boltzmann constant",
       "definition": "In QOU natural units the **Boltzmann constant** is $k_B := 1$.",
       "notation": "boltzmann-constant",
-      "scopeNote": "Defined at def:boltzmann-constant (definition) in \"Information-Theoretic Perspectives\", section \"Braid-partition ideal gas law, natural Boltzmann units, and atomic partition sums\"; Lean: qou:QOU.Information.thermalEnergy.",
+      "scopeNote": "Defined at def:boltzmann-constant (definition) in \"Information-Theoretic Perspectives\", section \"Braid-partition ideal gas law and atomic partition sums\"; Lean: qou:QOU.Information.thermalEnergy.",
       "source": "folio/quantum-observable-universe/information-theory/boltzmann-constant.md#def:boltzmann-constant",
       "status": "authored"
     },
@@ -363,6 +381,15 @@
       "notation": "boson",
       "scopeNote": "Defined at def:fermion-boson-decomposition (definition) in \"Quantum Observable Universes\", section \"Harmonic particle states and categorical points\"; Lean: qou:QOU.Fermion.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/fermion-boson-decomposition.md#def:fermion-boson-decomposition",
+      "status": "authored"
+    },
+    {
+      "id": "bottom-quark",
+      "prefLabel": "bottom quark",
+      "definition": "The heavier quarks are named by weight and generation, as the [strange quark](#def:strange-quark) is: the **charm quark** has weight $+1$ and generation $2$, the **bottom quark** weight $-1$ and generation $3$, and the **top quark** weight $+1$ and generation $3$.",
+      "notation": "bottom-quark",
+      "scopeNote": "Defined at def:quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/quark.md#def:quark",
       "status": "authored"
     },
     {
@@ -548,10 +575,10 @@
     {
       "id": "categorical-dirac-operator",
       "prefLabel": "categorical Dirac operator",
-      "definition": "Let $R$ be a commutative ring and let $\\mathbf{C}$ be an $R$-linear braided monoidal category with a Frobenius–Hopf object $A$, multiplication $\\mu$, and categorical connection $\\nabla \\colon A \\to A \\otimes \\Omega^1(A)$. Let $\\iota \\colon \\Omega^1(A) \\to A$ be an interior product, let $q \\in R$ be a unit, and let $N \\in \\mathrm{End}_{\\mathbf{C}}(A)$ be an endomorphism representative of $\\nabla$. The pair $$ x_+ = \\nabla \\colon A \\to A \\otimes \\Omega^1(A), \\qquad x_- = \\mu \\circ (1_A \\otimes \\iota) \\colon A \\otimes \\Omega^1(A) \\to A $$ is an odd pair, and its Laplacian on $A$ is the *Reeb term* $$ P = x_- \\circ x_+ = \\mu \\circ (1_A \\otimes \\iota) \\circ \\nabla \\in \\mathrm{End}_{\\mathbf{C}}(A), $$ the component of $\\nabla$ along $\\iota$, contracted back into the algebra. The categorical Dirac operator is the endomorphism $$ \\mathcal{D}_\\nabla = q^{-1} N + (1 - q^{-1})\\, P \\colon A \\to A . $$ Its two weights $q^{-1}$ and $1 - q^{-1}$ sum to $1$, so $\\mathcal{D}_\\nabla$ interpolates between the connection term and the Reeb term; its square $\\mathcal{D}_\\nabla^2$ is defined because both terms are endomorphisms of $A$. The definition uses only the ring $R$, the connection and the interior product: no transcription functor, gauge group or inner product.",
+      "definition": "Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \\in R^{\\times}$), let $\\mathbf{C}$ be an $R$-linear braided monoidal category with a Frobenius–Hopf object $A$, multiplication $\\mu$, and categorical connection $\\nabla \\colon A \\to A \\otimes \\Omega^1(A)$. Let $\\iota \\colon \\Omega^1(A) \\to A$ be an interior product and let $N \\in \\mathrm{End}_{\\mathbf{C}}(A)$ be an endomorphism representative of $\\nabla$. The pair $$ x_+ = \\nabla \\colon A \\to A \\otimes \\Omega^1(A), \\qquad x_- = \\mu \\circ (1_A \\otimes \\iota) \\colon A \\otimes \\Omega^1(A) \\to A $$ is an odd pair, and its Laplacian on $A$ is the *Reeb term* $$ P = x_- \\circ x_+ = \\mu \\circ (1_A \\otimes \\iota) \\circ \\nabla \\in \\mathrm{End}_{\\mathbf{C}}(A), $$ the component of $\\nabla$ along $\\iota$, contracted back into the algebra. The categorical Dirac operator is the endomorphism $$ \\mathcal{D}_\\nabla = q^{-1} N + (1 - q^{-1})\\, P \\colon A \\to A . $$ Its two weights $q^{-1}$ and $1 - q^{-1}$ sum to $1$, so $\\mathcal{D}_\\nabla$ interpolates between the connection term and the Reeb term; its square $\\mathcal{D}_\\nabla^2$ is defined because both terms are endomorphisms of $A$. The definition uses only the ring $R$, the connection and the interior product: no transcription functor, gauge group or inner product.",
       "notation": "categorical-dirac-operator",
-      "scopeNote": "Defined at def:categorical-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:QOU.CategoricalDiracOperatorWithContraction.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.md#def:categorical-dirac-operator",
+      "scopeNote": "Defined at def:categorical-dirac-operator (definition) in \"Dynamics of the Vacuum\", section \"The Dirac operator\"; Lean: qou:QOU.CategoricalDiracOperatorWithContraction.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-dirac-operator.md#def:categorical-dirac-operator",
       "status": "authored"
     },
     {
@@ -575,7 +602,7 @@
     {
       "id": "categorical-hodge-star",
       "prefLabel": "categorical Hodge star",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over $R$ with higher differential forms $\\Omega^k(A)$ ([higher forms](#def:higher-forms)). The **categorical Hodge star** is the involution $\\star \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$ defined by",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with higher differential forms $\\Omega^k(A)$ ([higher forms](#def:higher-forms)). The **categorical Hodge star** is the involution $\\star \\colon \\Omega^k(A) \\to \\Omega^{n-k}(A)$ defined by",
       "notation": "categorical-hodge-star",
       "scopeNote": "Defined at def:categorical-hodge-star (definition) in \"Quantum Universes\", section \"Structures on a Quantum Universe\"; Lean: qou:QOU.CatHodgeInvolution.",
       "source": "folio/quantum-observable-universe/quantum-universes/categorical-hodge-star.md#def:categorical-hodge-star",
@@ -593,7 +620,7 @@
     {
       "id": "categorical-jet",
       "prefLabel": "jet object",
-      "definition": "A jet object packages an element of $A$ together with its infinitesimal variation. Let $(\\mathbf{C}, A, \\tau)$ be a [quantum universe](#def:quantum-universe) over a commutative ring $R$ with connection $\\nabla$ ([categorical connection](#def:categorical-connection)), and assume $A$ is commutative, so that $I = \\ker(\\mu \\colon A \\otimes A \\to A)$ is an ideal of $A \\otimes A$. The **jet object** is the first-jet module",
+      "definition": "A jet object packages an element of $A$ together with its infinitesimal variation. Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with connection $\\nabla$ ([categorical connection](#def:categorical-connection)), and assume $A$ is commutative, so that $I = \\ker(\\mu \\colon A \\otimes A \\to A)$ is an ideal of $A \\otimes A$. The **jet object** is the first-jet module",
       "notation": "categorical-jet",
       "scopeNote": "Defined at def:categorical-jet (definition) in \"Quantum Universes\", section \"Structures on a Quantum Universe\"; Lean: qou:QOU.CategoricalJet.",
       "source": "folio/quantum-observable-universe/quantum-universes/categorical-jet.md#def:categorical-jet",
@@ -604,8 +631,8 @@
       "prefLabel": "categorical Lagrangian",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with categorical Dirac operator $\\mathcal{D}_\\nabla$ and a state $\\psi \\colon \\mathbf{1} \\to A$. The **categorical Lagrangian** is the endomorphism",
       "notation": "categorical-lagrangian",
-      "scopeNote": "Defined at def:categorical-lagrangian (definition) in \"Quantum Observable Universes\", section \"Categorical Lagrangian\"; Lean: qou:QOU.CategoricalLagrangian.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-lagrangian.md#def:categorical-lagrangian",
+      "scopeNote": "Defined at def:categorical-lagrangian (definition) in \"Dynamics of the Vacuum\", section \"The Lagrangian\"; Lean: qou:QOU.CategoricalLagrangian.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian.md#def:categorical-lagrangian",
       "status": "authored"
     },
     {
@@ -629,7 +656,7 @@
     {
       "id": "categorical-mordell-weil",
       "prefLabel": "finite-place Euler product",
-      "definition": "The **finite-place Euler product** attached to a finite set $S$ of maximal ideals $\\mathfrak{m} \\in \\mathrm{Spec}(R_q)$ of Bring's coordinate ring, with local Frobenius pair $\\alpha_{\\mathcal{E}}(\\mathfrak{m}), \\bar{\\alpha}_{\\mathcal{E}}(\\mathfrak{m})$ restricted from the [local $q$-zeta function](speculative-open-problems:def:local-q-zeta-function) and norm $N(\\mathfrak{m}) = q^{f(\\mathfrak{m})}$, is",
+      "definition": "The **finite-place Euler product** attached to a finite set $S$ of maximal ideals $\\mathfrak{m} \\in \\mathrm{Spec}(R_q)$ of Bring's coordinate ring, with local Frobenius pair $\\alpha_{\\mathcal{E}}(\\mathfrak{m}), \\bar{\\alpha}_{\\mathcal{E}}(\\mathfrak{m})$ restricted from the [local $q$-zeta function](#def:local-q-zeta-function) and norm $N(\\mathfrak{m}) = q^{f(\\mathfrak{m})}$, is",
       "notation": "categorical-mordell-weil",
       "scopeNote": "Defined at def:categorical-mordell-weil (definition) in \"Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations\", section \"Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$\"; Lean: qou:QOU.CategoricalMordellWeil.",
       "source": "folio/quantum-observable-universe/appendix-surreals/categorical-mordell-weil.md#def:categorical-mordell-weil",
@@ -637,8 +664,8 @@
     },
     {
       "id": "categorical-neutron",
-      "prefLabel": "neutron",
-      "definition": "The **neutron** is the baryon characterized by the $1 + 2$ crossing partition: one up quark and two down quarks embedded in the Borromean braid $\\mathcal{B}_3$.",
+      "prefLabel": "categorical neutron",
+      "definition": "The **neutron**, or **categorical neutron**, is the baryon characterized by the $1 + 2$ crossing partition: one up quark and two down quarks embedded in the Borromean braid $\\mathcal{B}_3$.",
       "notation": "categorical-neutron",
       "scopeNote": "Defined at def:categorical-neutron (definition) in \"Knots, Particles, and Confinement\", section \"Categorical neutron and meson\"; Lean: qou:QOU.StandardModel.Particles.neutronContent.",
       "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.md#def:categorical-neutron",
@@ -647,7 +674,7 @@
     {
       "id": "categorical-point",
       "prefLabel": "categorical point",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe. A **categorical point** of $A$ is a morphism $p \\colon \\mathbf{1} \\to A$. The augmentation ideal at $p$ is $\\mathfrak{m}_p = \\ker(p^* \\colon A \\to \\mathbf{1})$, and the germ of $A$ at $p$ is the quotient $A / \\mathfrak{m}_p^2$.",
+      "definition": "Let $(\\mathbf{C}, A)$ be a quantum universe. A **categorical point** of $A$ is a morphism $p \\colon \\mathbf{1} \\to A$. The augmentation ideal at $p$ is $\\mathfrak{m}_p = \\ker(p^* \\colon A \\to \\mathbf{1})$, and the germ of $A$ at $p$ is the quotient $A / \\mathfrak{m}_p^2$.",
       "notation": "categorical-point",
       "scopeNote": "Defined at def:categorical-point (definition) in \"Quantum Observable Universes\", section \"Harmonic particle states and categorical points\"; Lean: qou:QOU.CategoricalPoint.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-point.md#def:categorical-point",
@@ -655,8 +682,8 @@
     },
     {
       "id": "categorical-proton",
-      "prefLabel": "proton",
-      "definition": "*The **proton** is the baryon governed by the $2 + 1$ strand-weight partition: two up quarks (strand weight $T_3 = +\\tfrac12$) and one down quark (strand weight $T_3 = -\\tfrac12$) bound within the Borromean braid $\\mathcal{B}_3$.*",
+      "prefLabel": "categorical proton",
+      "definition": "*The **proton**, or **categorical proton**, is the baryon governed by the $2 + 1$ strand-weight partition: two up quarks (strand weight $T_3 = +\\tfrac12$) and one down quark (strand weight $T_3 = -\\tfrac12$) bound within the Borromean braid $\\mathcal{B}_3$.*",
       "notation": "categorical-proton",
       "scopeNote": "Defined at def:categorical-proton (definition) in \"Knots, Particles, and Confinement\", section \"Hadron Algebra and Knot Factorisation\"; Lean: qou:QOU.StandardModel.Particles.protonContent.",
       "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.md#def:categorical-proton",
@@ -665,19 +692,19 @@
     {
       "id": "categorical-q-connection",
       "prefLabel": "$q$-deformed connection",
-      "definition": "Let $\\nabla$ be a categorical connection on $A$ and $\\xi$ the Reeb derivation. The **$q$-deformed connection** is",
+      "definition": "Let $\\nabla$ be a categorical connection on $A$, and let $(\\varTheta_A, \\iota_\\xi)$ be a contact pair as in the [$q$-deformed exterior derivative](#def:categorical-q-ext-deriv); after transcription $\\xi$ is the [categorical Reeb derivation](#def:categorical-reeb). The **$q$-deformed connection** is",
       "notation": "categorical-q-connection",
-      "scopeNote": "Defined at def:categorical-q-connection (definition) in \"Quantum Observable Universes\", section \"Non-vanishing of $d_q^2$ and jet prolongation\"; Lean: qou:QOU.CategoricalQConnection.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-connection.md#def:categorical-q-connection",
+      "scopeNote": "Defined at def:categorical-q-connection (definition) in \"Dynamics of the Vacuum\", section \"Calculus on the aether\"; Lean: qou:QOU.CategoricalQConnection.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-connection.md#def:categorical-q-connection",
       "status": "authored"
     },
     {
       "id": "categorical-q-ext-deriv",
       "prefLabel": "$q$-deformed exterior derivative",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe. The **$q$-deformed exterior derivative** $d_q \\colon \\Omega^k(A) \\to \\Omega^{k+1}(A)$ is",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, with [aether parameter](#def:aether-parameter) $q$, and let $(\\varTheta_A, \\iota_\\xi)$ be a *contact pair* on the forms $\\Omega^\\bullet(A)$: a $1$-form $\\varTheta_A$ and a graded derivation $\\iota_\\xi$ of degree $-1$ with $\\iota_\\xi^2 = 0$ and $\\iota_\\xi\\varTheta_A = 1$, written $\\varTheta_A(\\xi) = 1$. The **$q$-deformed exterior derivative** $d_q \\colon \\Omega^k(A) \\to \\Omega^{k+1}(A)$ is",
       "notation": "categorical-q-ext-deriv",
-      "scopeNote": "Defined at def:categorical-q-ext-deriv (definition) in \"Quantum Observable Universes\", section \"Harmonic particle states and categorical points\"; Lean: qou:QOU.CategoricalQExtDeriv.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv.md#def:categorical-q-ext-deriv",
+      "scopeNote": "Defined at def:categorical-q-ext-deriv (definition) in \"Dynamics of the Vacuum\", section \"Calculus on the aether\"; Lean: qou:QOU.CategoricalQExtDeriv.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-ext-deriv.md#def:categorical-q-ext-deriv",
       "status": "authored"
     },
     {
@@ -789,6 +816,15 @@
       "status": "authored"
     },
     {
+      "id": "charm-quark",
+      "prefLabel": "charm quark",
+      "definition": "The heavier quarks are named by weight and generation, as the [strange quark](#def:strange-quark) is: the **charm quark** has weight $+1$ and generation $2$, the **bottom quark** weight $-1$ and generation $3$, and the **top quark** weight $+1$ and generation $3$.",
+      "notation": "charm-quark",
+      "scopeNote": "Defined at def:quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/quark.md#def:quark",
+      "status": "authored"
+    },
+    {
       "id": "chebyshev-polynomial",
       "prefLabel": "Chebyshev polynomial",
       "definition": "**Chebyshev polynomial.** The Chebyshev polynomials of the first kind are the integer polynomials with $T_0 = 1$, $T_1 = X$ and $T_{n+2} = 2X\\,T_{n+1} - T_n$, so that $T_n(\\cos\\theta) = \\cos(n\\theta)$.",
@@ -854,7 +890,7 @@
     {
       "id": "classical-limit-obstruction",
       "prefLabel": "classical limit obstruction",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over a Noetherian ring $R$ with aether parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring assumed Noetherian, with aether parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group",
       "notation": "classical-limit-obstruction",
       "scopeNote": "Defined at def:classical-limit-obstruction (definition) in \"Lifting and Descent\", section \"Kummer filtration and motivic Galois enrichment\"; Lean: qou:QOU.ClassicalLimitObstruction.",
       "source": "folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction.md#def:classical-limit-obstruction",
@@ -883,7 +919,7 @@
       "prefLabel": "cosmic microwave background",
       "definition": "Let $\\mathcal{S}_0$ be a big bang state in an affine chart $U$. Let $A_0 \\hookrightarrow A_1 \\hookrightarrow A_2 \\hookrightarrow \\cdots$ be the associated brane tower . The **cosmic microwave background** (CMB) of $\\mathcal{S}_0$ is the boundary datum",
       "notation": "cmb-boundary-datum",
-      "scopeNote": "Defined at def:cmb-boundary-datum (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency\"; Lean: qou:QOU.CMBBoundaryDatum.",
+      "scopeNote": "Defined at def:cmb-boundary-datum (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons and aeon adjacency\"; Lean: qou:QOU.CMBBoundaryDatum.",
       "source": "folio/quantum-observable-universe/information-theory/cmb-boundary-datum.md#def:cmb-boundary-datum",
       "status": "authored"
     },
@@ -892,7 +928,7 @@
       "prefLabel": "CMB functor",
       "definition": "Let $\\partial$ be the horizon functor and let $A_0 \\hookrightarrow A_1 \\hookrightarrow A_2 \\hookrightarrow \\cdots$ be the brane tower . The **CMB functor** maps each aeon $\\mathcal{A}$ to the colimit of the degree $\\geq 1$ jet quotients over its boundary. One defines this as the composition:",
       "notation": "cmb-functor",
-      "scopeNote": "Defined at def:cmb-functor (definition) in \"Information-Theoretic Perspectives\", section \"Horizon functors, graded observational completeness, and conformal cyclic boundaries\"; Lean: qou:QOU.InformationTheory.CMBFunctor.",
+      "scopeNote": "Defined at def:cmb-functor (definition) in \"Information-Theoretic Perspectives\", section \"Horizon functors and conformal cyclic boundaries\"; Lean: qou:QOU.InformationTheory.CMBFunctor.",
       "source": "folio/quantum-observable-universe/information-theory/cmb-functor.md#def:cmb-functor",
       "status": "authored"
     },
@@ -1054,7 +1090,7 @@
       "prefLabel": "computational boundary",
       "definition": "Let $\\mathcal{R}^{\\circ}(L, q)$ be the polynomial observable subcategory of the resolution tree. The **computational boundary** is the frontier $$ \\mathcal{H}_c(L, q) = \\overline{\\mathcal{R}^{\\circ}} \\setminus \\mathcal{R}^{\\circ}. $$",
       "notation": "computational-boundary",
-      "scopeNote": "Defined at def:computational-boundary (definition) in \"Information-Theoretic Perspectives\", section \"Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity\"; Lean: qou:QOU.PvsNPBoundary.computationalBoundary.",
+      "scopeNote": "Defined at def:computational-boundary (definition) in \"Information-Theoretic Perspectives\", section \"Skein trace complexity and the Hochschild obstruction hierarchy\"; Lean: qou:QOU.PvsNPBoundary.computationalBoundary.",
       "source": "folio/quantum-observable-universe/information-theory/computational-boundary.md#def:computational-boundary",
       "status": "authored"
     },
@@ -1063,7 +1099,7 @@
       "prefLabel": "computational horizon",
       "definition": "Let $L = \\hat{\\beta}$ be the braid closure of a computation $\\beta$ with $c = 3N$ crossings encoding $N$ Toffoli gates, let $\\mathcal{R}(L)$ be its Skein resolution tree, with $3^c$ leaves, and let $P_L(q)$ be the degree-$0$ observable to which the Markov trace collapses $\\mathcal{R}(L)$. A **computational horizon** for $L$ is a jet horizon $\\mathcal{H}_c \\subset \\mathcal{R}(L)$ with the following three properties.",
       "notation": "computational-horizon",
-      "scopeNote": "Defined at def:computational-horizon (definition) in \"Information-Theoretic Perspectives\", section \"Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity\"; Lean: qou:QOU.InformationTheory.ComputationalHorizon.",
+      "scopeNote": "Defined at def:computational-horizon (definition) in \"Information-Theoretic Perspectives\", section \"Skein trace complexity and the Hochschild obstruction hierarchy\"; Lean: qou:QOU.InformationTheory.ComputationalHorizon.",
       "source": "folio/quantum-observable-universe/information-theory/computational-horizon.md#def:computational-horizon",
       "status": "authored"
     },
@@ -1475,7 +1511,7 @@
     {
       "id": "estimate-status-calibration",
       "prefLabel": "Calibration estimate",
-      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
+      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Identification estimate: the value is computed from the inputs, and every hypothesis it rests on is an identification, a reading that a physical quantity is a proved or defined algebraic object. A reading is tested by the comparison and is never proved inside the model, so no conjecture is outstanding. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
       "notation": "estimate-status-calibration",
       "scopeNote": "Defined at rem:glossary-estimate-status (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
       "source": "folio/quantum-observable-universe/notation/glossary-estimate-status.md#rem:glossary-estimate-status",
@@ -1484,7 +1520,7 @@
     {
       "id": "estimate-status-conditional",
       "prefLabel": "Conditional estimate",
-      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
+      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Identification estimate: the value is computed from the inputs, and every hypothesis it rests on is an identification, a reading that a physical quantity is a proved or defined algebraic object. A reading is tested by the comparison and is never proved inside the model, so no conjecture is outstanding. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
       "notation": "estimate-status-conditional",
       "scopeNote": "Defined at rem:glossary-estimate-status (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
       "source": "folio/quantum-observable-universe/notation/glossary-estimate-status.md#rem:glossary-estimate-status",
@@ -1493,7 +1529,7 @@
     {
       "id": "estimate-status-derived",
       "prefLabel": "Derived estimate",
-      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
+      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Identification estimate: the value is computed from the inputs, and every hypothesis it rests on is an identification, a reading that a physical quantity is a proved or defined algebraic object. A reading is tested by the comparison and is never proved inside the model, so no conjecture is outstanding. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
       "notation": "estimate-status-derived",
       "scopeNote": "Defined at rem:glossary-estimate-status (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
       "source": "folio/quantum-observable-universe/notation/glossary-estimate-status.md#rem:glossary-estimate-status",
@@ -1504,6 +1540,15 @@
       "prefLabel": "Discrepant estimate",
       "definition": "- Agreement by construction: the measurement was one of the inputs. - Agreement within 1σ: $|r/u| \\le 1$. - Agreement within 3σ: $1 < |r/u| \\le 3$. - Discrepant estimate: $|r/u| > 3$. - Estimate not compared: no measurement with a stated uncertainty is available.",
       "notation": "estimate-status-discrepant",
+      "scopeNote": "Defined at rem:glossary-estimate-status (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
+      "source": "folio/quantum-observable-universe/notation/glossary-estimate-status.md#rem:glossary-estimate-status",
+      "status": "candidate"
+    },
+    {
+      "id": "estimate-status-identification",
+      "prefLabel": "Identification estimate",
+      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Identification estimate: the value is computed from the inputs, and every hypothesis it rests on is an identification, a reading that a physical quantity is a proved or defined algebraic object. A reading is tested by the comparison and is never proved inside the model, so no conjecture is outstanding. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
+      "notation": "estimate-status-identification",
       "scopeNote": "Defined at rem:glossary-estimate-status (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
       "source": "folio/quantum-observable-universe/notation/glossary-estimate-status.md#rem:glossary-estimate-status",
       "status": "candidate"
@@ -1529,7 +1574,7 @@
     {
       "id": "estimate-status-selected",
       "prefLabel": "Selected estimate",
-      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
+      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Identification estimate: the value is computed from the inputs, and every hypothesis it rests on is an identification, a reading that a physical quantity is a proved or defined algebraic object. A reading is tested by the comparison and is never proved inside the model, so no conjecture is outstanding. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
       "notation": "estimate-status-selected",
       "scopeNote": "Defined at rem:glossary-estimate-status (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
       "source": "folio/quantum-observable-universe/notation/glossary-estimate-status.md#rem:glossary-estimate-status",
@@ -1538,7 +1583,7 @@
     {
       "id": "estimate-status-unclassified",
       "prefLabel": "Unclassified estimate",
-      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
+      "definition": "- Calibration estimate: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction. - Selected estimate: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected. - Unclassified estimate: nothing in the corpus decides the status yet. The gap is shown, not filled. - Conditional estimate: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis. - Identification estimate: the value is computed from the inputs, and every hypothesis it rests on is an identification, a reading that a physical quantity is a proved or defined algebraic object. A reading is tested by the comparison and is never proved inside the model, so no conjecture is outstanding. - Derived estimate: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.",
       "notation": "estimate-status-unclassified",
       "scopeNote": "Defined at rem:glossary-estimate-status (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\".",
       "source": "folio/quantum-observable-universe/notation/glossary-estimate-status.md#rem:glossary-estimate-status",
@@ -1691,7 +1736,7 @@
     {
       "id": "frobenius-pairing",
       "prefLabel": "Frobenius pairing",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a [quantum universe](#def:quantum-universe) with multiplication $\\mu \\colon A \\otimes A \\to A$ and Frobenius form $\\int_A \\colon A \\to \\mathbf{1}$. The **Frobenius pairing** is the composite:",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with multiplication $\\mu \\colon A \\otimes A \\to A$ and Frobenius form $\\int_A \\colon A \\to \\mathbf{1}$. The **Frobenius pairing** is the composite:",
       "notation": "frobenius-pairing",
       "scopeNote": "Defined at def:frobenius-pairing (definition) in \"Quantum Universes\", section \"The Quantum Universe\"; Lean: qou:QOU.FrobeniusPairing.",
       "source": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing.md#def:frobenius-pairing",
@@ -2058,9 +2103,18 @@
       "status": "authored"
     },
     {
+      "id": "higgs-field",
+      "prefLabel": "Higgs field",
+      "definition": "The **Higgs field** is the braid word",
+      "notation": "higgs-field",
+      "scopeNote": "Defined at def:higgs-field (definition) in \"Knots, Particles, and Confinement\", section \"Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder\"; Lean: qou:QOU.StandardModel.Particles.higgsFieldWord.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/higgs-field.md#def:higgs-field",
+      "status": "authored"
+    },
+    {
       "id": "higher-forms",
       "prefLabel": "higher differential forms",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a [quantum universe](#def:quantum-universe) with differential calculus $\\Omega^1(A)$. The **higher differential forms** are the graded $A$-bimodule:",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) with differential calculus $\\Omega^1(A)$. The **higher differential forms** are the graded $A$-bimodule:",
       "notation": "higher-forms",
       "scopeNote": "Defined at def:higher-forms (definition) in \"Quantum Universes\", section \"Uniqueness and the $\\mathrm{SU}(2)$ realisation\"; Lean: qou:QOU.HigherForms.",
       "source": "folio/quantum-observable-universe/quantum-universes/higher-forms.md#def:higher-forms",
@@ -2125,7 +2179,7 @@
       "prefLabel": "horizon functor",
       "definition": "Let $\\mathrm{Bun}^{\\circ}(\\mathbb{P}(V))$ be the observable subcategory, and let $\\pi_0(\\mathrm{Bun}^{\\circ})$ be its set of connected components (the [aeons](#def:aeon)). The **horizon functor** is the map",
       "notation": "horizon-functor",
-      "scopeNote": "Defined at def:horizon-functor (definition) in \"Information-Theoretic Perspectives\", section \"Horizon functors, graded observational completeness, and conformal cyclic boundaries\"; Lean: qou:QOU.InformationTheory.HorizonFunctor.",
+      "scopeNote": "Defined at def:horizon-functor (definition) in \"Information-Theoretic Perspectives\", section \"Horizon functors and conformal cyclic boundaries\"; Lean: qou:QOU.InformationTheory.HorizonFunctor.",
       "source": "folio/quantum-observable-universe/information-theory/horizon-functor.md#def:horizon-functor",
       "status": "authored"
     },
@@ -2143,8 +2197,8 @@
       "prefLabel": "hyperbolic coordinate",
       "definition": "Let $K$ be a field, $q \\in K^\\times$ an [aether parameter](#def:aether-parameter) with $q^2 + 1$ invertible, and write $[2] = q + q^{-1}$ and $h = q - q^{-1}$. The **hyperbolic coordinate** of $q$ is",
       "notation": "hyperbolic-coordinate",
-      "scopeNote": "Defined at def:hyperbolic-coordinate-o (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:QOU.QuantumObservableUniverses.hyperbolicCoordinate.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/hyperbolic-coordinate-o.md#def:hyperbolic-coordinate-o",
+      "scopeNote": "Defined at def:hyperbolic-coordinate-o (definition) in \"Dynamics of the Vacuum\", section \"The aether ring and chirality\"; Lean: qou:QOU.QuantumObservableUniverses.hyperbolicCoordinate.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/hyperbolic-coordinate-o.md#def:hyperbolic-coordinate-o",
       "status": "authored"
     },
     {
@@ -2168,9 +2222,9 @@
     {
       "id": "information-bandwidth",
       "prefLabel": "information bandwidth",
-      "definition": "The **information bandwidth** per Planck time is the product of the [speed of light](#def:information-speed-of-light) $c_q$ and the [operational entropy](#def:operational-entropy) per fibre:",
+      "definition": "The **information bandwidth** per Planck time is the product of the [speed of light](#def:information-speed-of-light) $c_q$ and the per-fibre operational entropy rate $\\eta_q = (2q - 1)/q^3$:",
       "notation": "information-bandwidth",
-      "scopeNote": "Defined at def:information-bandwidth (definition) in \"Information-Theoretic Perspectives\", section \"Lieb--Robinson causal velocity, Legendre mass--energy equivalence, and photon threading\"; Lean: qou:QOU.Information.informationBandwidth.",
+      "scopeNote": "Defined at def:information-bandwidth (definition) in \"Information-Theoretic Perspectives\", section \"Discrete Reeb clock and Planck bandwidth\"; Lean: qou:QOU.Information.informationBandwidth.",
       "source": "folio/quantum-observable-universe/information-theory/information-bandwidth.md#def:information-bandwidth",
       "status": "authored"
     },
@@ -2188,7 +2242,7 @@
       "prefLabel": "information-theoretic time",
       "definition": "The **information-theoretic time** at aether parameter $q$ is the cumulative Reeb operation count:",
       "notation": "information-theoretic-time",
-      "scopeNote": "Defined at def:information-theoretic-time (definition) in \"Information-Theoretic Perspectives\", section \"Time and Computation\"; Lean: qou:QOU.informationTheoreticTime.",
+      "scopeNote": "Defined at def:information-theoretic-time (definition) in \"Information-Theoretic Perspectives\", section \"Discrete Reeb clock and Planck bandwidth\"; Lean: qou:QOU.informationTheoreticTime.",
       "source": "folio/quantum-observable-universe/information-theory/information-theoretic-time.md#def:information-theoretic-time",
       "status": "authored"
     },
@@ -2287,7 +2341,7 @@
       "prefLabel": "jet horizon",
       "definition": "A **jet horizon** in $U$ is a closed codimension-$1$ subset $\\mathcal{H} \\subset U$ such that every section of $A_0$ extending continuously across $\\mathcal{H}$ vanishes on $\\mathcal{H}$:",
       "notation": "jet-horizon",
-      "scopeNote": "Defined at def:jet-horizon (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency\"; Lean: qou:QOU.InformationTheory.JetHorizon.",
+      "scopeNote": "Defined at def:jet-horizon (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons and aeon adjacency\"; Lean: qou:QOU.InformationTheory.JetHorizon.",
       "source": "folio/quantum-observable-universe/information-theory/jet-horizon.md#def:jet-horizon",
       "status": "authored"
     },
@@ -2460,6 +2514,15 @@
       "notation": "local-cohomology-group",
       "scopeNote": "Defined at def:local-cohomology-group (definition) in \"Bring's Surface\", section \"The unit particle as a cohomological defect\"; Lean: qou:QOU.AlgebraicSubstrate.LocalCohomologyGroup.",
       "source": "folio/quantum-observable-universe/brings-surface/local-cohomology-group.md#def:local-cohomology-group",
+      "status": "authored"
+    },
+    {
+      "id": "local-q-zeta-function",
+      "prefLabel": "local $q$-zeta function",
+      "definition": "The local $q$-zeta function of Bring's curve $\\mathcal{B}$ is the generating function for point counts over finite extensions:",
+      "notation": "local-q-zeta-function",
+      "scopeNote": "Defined at def:local-q-zeta-function (definition) in \"Braids and Knots\", section \"Arithmetic of the braid towers\"; Lean: qou:QOU.BringsSurface.LocalQZetaFunction.",
+      "source": "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md#def:local-q-zeta-function",
       "status": "authored"
     },
     {
@@ -2762,7 +2825,7 @@
     {
       "id": "named-choice-n1",
       "prefLabel": "N1",
-      "definition": "| | N1 | Relabelled a Reading: the four-term [photon](#def:photon) $1 + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$ is the identification of which word carries the name. Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former N2). Listed here and no longer counted as a choice (owner card 2026-12-13). | — |",
+      "definition": "| | N1 | Relabelled a Reading: the four-term [photon](#def:photon) $1 + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$ is the identification of which word carries the name. Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former N2). Listed here and no longer counted as a choice. | — |",
       "notation": "named-choice-n1",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -2789,7 +2852,7 @@
     {
       "id": "named-choice-n12",
       "prefLabel": "N12",
-      "definition": "| Electroweak and antiparticles | N12 | Sub-saturating torus-link carrier and spin-involution sector assignments of the [electroweak triplet](#ident:electroweak-higgs-torus-link-triplet) ($W$, $Z$, and Higgs). Rows that use the triplet are Conditional on it. That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from N34 and N46; once a non-zero doublet vacuum in $V$ is adopted, the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former N42) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$. Carrier reading: among torus links the two-component ones of Seifert genus $g \\le 3$ are exactly $T(2, 2g+2)$, so the carrier choice reduces to each electroweak particle being a two-component link; that is the rule of N26, one strand per constituent, applied to the two weights of the doublet $V$ (rank two from N46). What remains chosen is which genus is $W$, $Z$ and Higgs, and the reading of the weak carrier $T(3,5)$ of the force-knot table, which is one-component and does not fit. The scale $1/\\dim V_1$ of the electroweak trace (former N15) is not a separate choice; see N18. Two results leave the choice standing. First, $W = \\sigma_1^4$ is forced by tree-level Weinberg mixing (the charged boson is lighter) together with the block's mass map $2P_m$, a polynomial in the loop value $d$; this holds at either chiral root wherever $d^2 \\neq 4$ (`QOU.StandardModel.WZSlotFromMixing.charged_slot_forced`, `QOU.StandardModel.WZMassFromLoop.charged_slot_forced_either_root`). Second, the two carrier premises C1 and C2 reduce to one: the carrier set is the ground state of the $q$-ILP with distinct positive genera and capacity $\\sum g \\le -\\chi(\\Sigma_4) = 6$, maximising the carrier count, whose unique optimum is $\\{1,2,3\\}$ (`QOU.StandardModel.EWEulerBudget.ilp_optimum`), the selection rule ruled on 2026-12-04. The row stays a named choice for which of the two remaining slots holds the Higgs. | N34, N46 |",
+      "definition": "| Electroweak and antiparticles | N12 | Sub-saturating torus-link carrier and spin-involution sector assignments of the [electroweak triplet](#ident:electroweak-higgs-torus-link-triplet) ($W$, $Z$, and Higgs). Rows that use the triplet are Conditional on it. That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from N34 and N46; once a non-zero doublet vacuum in $V$ is adopted, the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former N42) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$. Carrier reading: among torus links the two-component ones of Seifert genus $g \\le 3$ are exactly $T(2, 2g+2)$, so the carrier choice reduces to each electroweak particle being a two-component link; that is the rule of N26, one strand per constituent, applied to the two weights of the doublet $V$ (rank two from N46). What remains chosen is which genus is $W$, $Z$ and Higgs, and the reading of the weak carrier $T(3,5)$ of the force-knot table, which is one-component and does not fit. The scale $1/\\dim V_1$ of the electroweak trace (former N15) is not a separate choice; see N18. Three results leave the choice standing ([boson bar-Plancherel order](#thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order)). First, $W = \\sigma_1^4$ is forced by tree-level Weinberg mixing (the charged boson is lighter) together with the block's mass map $2P_m$, a polynomial in the loop value $d$; this holds at either chiral root wherever $d^2 \\neq 4$. Second, the two carrier premises C1 and C2 reduce to one: the carrier set is the ground state of the integer linear program with distinct positive genera and capacity $\\sum g \\le -\\chi(\\Sigma_4) = 6$, maximising the carrier count, whose unique optimum is $\\{1,2,3\\}$. Third, ungraded two-slot set invariants are invariant under $Z \\leftrightarrow H$ swap, whereas under the bar involution $A = A_+ \\oplus A_-$ on $T(2,8) = \\sigma_5^8$ ($A_+ \\cap A_- = \\{0\\}$ whenever $2$ is regular) the bar-odd half $A_-$ carries hypercharge $B$ (mixing with $W^3$ on $T(2,4)$ to leave the neutral vector $Z$ on $T(2,6)$) and the bar-even half $A_+$ carries the scalar Higgs $H$, matching strict two-row Plancherel and Markov trace monotonicity $P_2 < P_4 < P_6 < P_8$ ($M_2 < M_4 < M_6 < M_8$) for all $q > 1$. What remains chosen is adopting that bar-involution and Plancherel ordering reading on the two remaining slots, alongside the $T(3,5)$ force-table reading. | N34, N46 |",
       "notation": "named-choice-n12",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -2843,7 +2906,7 @@
     {
       "id": "named-choice-n18",
       "prefLabel": "N18",
-      "definition": "| Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable) | N18, N20 | Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. The same premise fixes the scale of the electroweak trace (former N15): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (N20): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$). | — |",
+      "definition": "| Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable) | N18, N20 | Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on the levels of a slot. Through a mixed-shape cable the scalar cut fails and no extensivity is chosen; on the $(2,1)$ cable of three strands the failure is exact. The two transition weights $1/[2]_q^2$ and $[3]_q/[2]_q^2$ follow from the Temperley–Lieb relations, with no channel imposed. For a piece with weights $a_0, a_1$ on the two-dimensional multiplicity space and a piece with weights $b_0, b_1$ in the recoupled basis, twice the glued trace differs from $[2]_q^2$ times the product of the two traces by $-([2]_q^2 - 2)(a_0 - a_1)(b_0 - b_1)$. So over a counting ring without zero divisors and with $[2]_q^2 \\neq 2$ the trace factorises exactly when one of the two pieces is scalar on the multiplicity space. A piece central in the cable window (a full twist, a symmetric function of the Jucys–Murphy elements) is scalar there, and extensivity through the cable is a theorem for it; two single crossings on adjacent strand pairs are not, with defect $-([2]_q^2 - 2)[2]_q^2$. No mass formula or accuracy row of the paper glues pieces through a mixed-shape cable: the production words are connected sums through one strand, so this case is outside the choice. Non-negative mass-excitation passivity above the $\\sqcup$-identity unknot vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose [colour–fidelity chart](#def:mass-tower-colour-fidelity) differs from the vacuum, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive slot-cost sign $\\lambda > 0$ (absorbs former N24). The same premise fixes the scale of the electroweak trace (former N15): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (N20): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$, together with strictly positive $[k]_q!$- and $(q^{-2}; q^{-2})_k$-cleared divided-power Euler partial sums across all real $q > 1$ and $x > 0$, independent of the Borromean Markov root; [divided-power Euler positivity](#thm:braiding-naturality-simplicity-and-euler-divided-powers)). | — |",
       "notation": "named-choice-n18",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -2870,7 +2933,7 @@
     {
       "id": "named-choice-n20",
       "prefLabel": "N20",
-      "definition": "| Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable) | N18, N20 | Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. The same premise fixes the scale of the electroweak trace (former N15): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (N20): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$). | — |",
+      "definition": "| Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable) | N18, N20 | Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on the levels of a slot. Through a mixed-shape cable the scalar cut fails and no extensivity is chosen; on the $(2,1)$ cable of three strands the failure is exact. The two transition weights $1/[2]_q^2$ and $[3]_q/[2]_q^2$ follow from the Temperley–Lieb relations, with no channel imposed. For a piece with weights $a_0, a_1$ on the two-dimensional multiplicity space and a piece with weights $b_0, b_1$ in the recoupled basis, twice the glued trace differs from $[2]_q^2$ times the product of the two traces by $-([2]_q^2 - 2)(a_0 - a_1)(b_0 - b_1)$. So over a counting ring without zero divisors and with $[2]_q^2 \\neq 2$ the trace factorises exactly when one of the two pieces is scalar on the multiplicity space. A piece central in the cable window (a full twist, a symmetric function of the Jucys–Murphy elements) is scalar there, and extensivity through the cable is a theorem for it; two single crossings on adjacent strand pairs are not, with defect $-([2]_q^2 - 2)[2]_q^2$. No mass formula or accuracy row of the paper glues pieces through a mixed-shape cable: the production words are connected sums through one strand, so this case is outside the choice. Non-negative mass-excitation passivity above the $\\sqcup$-identity unknot vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose [colour–fidelity chart](#def:mass-tower-colour-fidelity) differs from the vacuum, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive slot-cost sign $\\lambda > 0$ (absorbs former N24). The same premise fixes the scale of the electroweak trace (former N15): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (N20): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$, together with strictly positive $[k]_q!$- and $(q^{-2}; q^{-2})_k$-cleared divided-power Euler partial sums across all real $q > 1$ and $x > 0$, independent of the Borromean Markov root; [divided-power Euler positivity](#thm:braiding-naturality-simplicity-and-euler-divided-powers)). | — |",
       "notation": "named-choice-n20",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -2888,7 +2951,7 @@
     {
       "id": "named-choice-n22",
       "prefLabel": "N22",
-      "definition": "| | N22 | Derived: the stretch criterion follows from N18, N24, and former N25 ([colour–fidelity chart](#def:mass-tower-colour-fidelity)). | N18, N20, N24 |",
+      "definition": "| | N22 | Derived: the stretch criterion follows from N18 (absorbing former N24) and former N25 ([colour–fidelity chart](#def:mass-tower-colour-fidelity)). | N18, N20 |",
       "notation": "named-choice-n22",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -2906,7 +2969,7 @@
     {
       "id": "named-choice-n24",
       "prefLabel": "N24",
-      "definition": "| | N24 | The slot cost enters the mass with a plus sign. Extensivity, N18, fixes the cost of a slot only as $\\lambda$ times the logarithm of the slot product; the energy unit fixes $|\\lambda|$, and this choice is $\\lambda > 0$. This is one sign bit. With it, the tower term of the [colour–fidelity chart](#def:mass-tower-colour-fidelity) is $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$, and its sign is not a further choice: for every real $q > 0$ the weights $w_k$ are positive, $0 < x_k \\le 1$, and $f$ is increasing on $[0,1]$, so $\\mathcal M(W) \\le 0$, the vacuum is the maximum of the tower term, and a word whose chart differs from the vacuum's lies strictly below it. Because this holds at $q$ and at $q^{-1}$ alike, the bit is not the orientation of $q$. The subtraction of $f(1)$ follows from N18 because the unknot is the unit of $\\sqcup$, and no positive rescaling of the energy unit carries one sign to the other. Every other premise of the mass tower is an equation linear in the cost or a condition on the chart, the weights or the unit, so it is unchanged when the sign of the slot cost is reversed, and none of them fixes the sign. The opposite sign flips every binding. The overall sign of $f$, the sign of the vacuum subtraction and the stretch criterion are this same bit ([assumed principles](#rem:mtower-assumed-principles), items 7 and 9). The sign is tied to a binary observation, the existence of the deuteron: $n + p \\to d + \\gamma$ occurs, which is the channel $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ together with the sign of the binding, $m_d < m_n + m_p$; in the model that is the sign of the tower term on the two-nucleon word, assuming the tower term is the only binding contribution for $n$–$p$. | N18 |",
+      "definition": "| | N24 | Merged into N18: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose [colour–fidelity chart](#def:mass-tower-colour-fidelity) differs from the vacuum satisfies $\\sum_k w_k(f(x_k) - f(1)) < 0$, so non-negative mass-excitation passivity above the unknot vacuum ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) holds if and only if $\\lambda > 0$. | N18 |",
       "notation": "named-choice-n24",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -2924,7 +2987,7 @@
     {
       "id": "named-choice-n26",
       "prefLabel": "N26",
-      "definition": "| Quark, hadron and lepton words | N26 | The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the shortest pure braid with the prescribed pairwise linking whose closure is non-split. On two strands, $\\sigma_0^m$ is pure precisely when $m = 2g$ is even, closing to the two-component torus link $T(2,2g)$ of linking number $g$. At minimal linking $\\lvert g\\rvert = 1$ it gives the [meson](#def:categorical-meson) $\\sigma_0^{\\pm 2}$, while for positive linking it gives the $T(2,2g)$ ladder, whose reading as the charged leptons is N5 ([lepton word ledger](#rem:lepton-word-gauge-ledger)): the [electron](#def:electron-knot) word $\\sigma_0\\sigma_1\\sigma_0$ is conjugate in the three-strand braid group to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both relative generation connectors $\\beta_\\mu\\beta_e^{-1}$ and $\\beta_\\tau\\beta_\\mu^{-1}$ shift and conjugate to the single chiral photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of N1 (whose square is the figure-eight carrier $V^2$ and whose cube is the Borromean core $V^3$), and the permutation image of $V$ in $S_3$ has exact order three, so $V^1$ and $V^2$ exhaust the non-pure vertex steps before $V^3$ returns to the pure three-strand subgroup. On three strands with every pairwise linking number zero the rule is a theorem, not a further choice: a pure word of length at most six with all pairwise linking zero is either the identity, whose closure is the split unlink, or has Milnor invariant $\\bar\\mu(123) = \\pm 1$, so its closure is non-split; the non-identity words of length six are exactly the cubes of $\\sigma_0\\sigma_1^{-1}$, $\\sigma_0^{-1}\\sigma_1$, $\\sigma_1\\sigma_0^{-1}$ and $\\sigma_1^{-1}\\sigma_0$, the first of which is the Borromean word. Each strand of the Borromean closure is an unknot, which is derived, and the strand weight comes from $W \\boxtimes V$ in the [labelled mass](#def:labelled-mass-trace) (absorbs former N9, N10). | N1 |",
+      "definition": "| Quark, hadron and lepton words | N26 | The pure-braid constituent rule: one strand per constituent, and a hadron or lepton word is the shortest pure braid with the prescribed pairwise linking whose closure is non-split. On two strands, $\\sigma_0^m$ is pure precisely when $m = 2g$ is even, closing to the two-component torus link $T(2,2g)$ of linking number $g$. At minimal linking $\\lvert g\\rvert = 1$ it gives the [meson](#def:categorical-meson) $\\sigma_0^{\\pm 2}$, while for positive linking it gives the $T(2,2g)$ ladder, whose reading as the charged leptons is N5 ([lepton word ledger](#rem:lepton-word-gauge-ledger), [lepton genus cutoff and boson bar-Plancherel order](#thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order)): the [electron](#def:electron-knot) word $\\sigma_0\\sigma_1\\sigma_0$ is conjugate in the three-strand braid group to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both relative generation connectors $\\beta_\\mu\\beta_e^{-1}$ and $\\beta_\\tau\\beta_\\mu^{-1}$ shift and conjugate to the single chiral photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of N1 (whose square is the figure-eight carrier $V^2$ and whose cube is the Borromean core $V^3$), and the permutation image of $V$ in $S_3$ has exact order three, so $V^1$ and $V^2$ exhaust the non-pure vertex steps before $V^3$ returns to the pure three-strand subgroup. On three strands with every pairwise linking number zero the rule is a theorem, not a further choice ([Borromean pure-braid uniqueness and orientation](#thm:borromean-pure-braid-uniqueness-and-neutron-orientation)): across all $1{,}457$ freely-reduced $B_3$ words of length at most six ($373$ pure braids), no word of length $1 \\le L \\le 5$ has vanishing pairwise linking, whereas at $L = 6$ the $16$ zero-linking pure words partition into $12$ rotations of the Artin braid relator (trivial in $B_3$) and the four single-conjugacy-class chiral cubes of $\\sigma_0\\sigma_1^{-1}$, $\\sigma_0^{-1}\\sigma_1$, $\\sigma_1\\sigma_0^{-1}$ and $\\sigma_1^{-1}\\sigma_0$ (each with Milnor invariant $\\bar\\mu(123) = \\pm 1$ and division-free reduced Burau trace defect $\\operatorname{Tr} B_t(w) - 2 = -(t - 1)^4(t^2 + t + 1)t^{-3} < 0$ for $t > 1$), the first of which is the Borromean word; moreover, the palindromic Borromean core $t(q, q^{-1}) = 3 - (q - q^{-1})^4(q^2 + 1 + q^{-2}) > 0$ ($-P(q) = q^6 t(q, q^{-1}) > 0$ across $1 < q \\le \\tfrac65$) couples the N5 and N26 orientation bits while the multi-nucleon mass-direction reading remains part of the choice. Each strand of the Borromean closure is an unknot, which is derived, and the strand weight comes from $W \\boxtimes V$ in the [labelled mass](#def:labelled-mass-trace) (absorbs former N9, N10). The [electron](#def:electron-knot) is the one stated exception to purity, and this exception is part of the choice: it keeps the non-pure word $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$, the positive stabilisation of the class of $\\sigma_0^2$, with coarse strand count $n_0 = 3$ ([confined particle](#def:confined-particle)). On the two-dimensional block of $H_3(q)$ this word has character $0$ at every $q$, while $\\sigma_0^2$ with a free third strand has character $(q^4+1)/q^2 > 0$, so the electron and the [meson](#def:categorical-meson) $\\sigma_0^{2}$ are different confined particles although their closures are both the Hopf link. | N1 |",
       "notation": "named-choice-n26",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -2987,7 +3050,7 @@
     {
       "id": "named-choice-n32",
       "prefLabel": "N32",
-      "definition": "| | N32 | Antiparticles are read at $q^{-1}$: the [antiparticle](#def:antiparticle) is the CP image of its particle (dual weights and the mirror word), and its mass is read with $q \\mapsto q^{-1}$ (equivalently in the reversed-braiding category, since $\\sigma^2 = (q - q^{-1})\\sigma + 1$ holds if and only if $(\\sigma^{-1})^2 = (q^{-1} - q)\\sigma^{-1} + 1$). It is not derived at fixed real $q_0$: the CP image's mass at $q$ equals the particle's mass at $q^{-1}$, and the dual weights do not compensate the mirror; for the electron the ratio is $q^6$, so at $q$ itself the two masses differ at every real $q_0 \\neq \\pm 1$. The choice is tied to an equality rather than a process: by CPT a particle and its antiparticle have equal masses, and for the electron, where the ratio is $q^6$, this holds at real $q_0 \\neq \\pm 1$ only if the antiparticle is read at $q^{-1}$. Consistent with N66 (lattice chirality), and under root-weighted hopping $-i(qz-q^{-1}z^{-1})$ (Bessho–Sato Eq. 1 up to scale) the two share one root choice: reading that hopping at $q^{-1}$ is the particle–hole map $H(k)\\mapsto -H(-k)$, so for the fermion kinetic term the $q^{-1}$ reading of the antiparticle is not an extra choice; the mass clause is unchanged (owner approval 2026-12-13, PR 14160; the bare choice of root alone breaks no Nielsen–Ninomiya hypothesis, scope (a)). | N26, N37 |",
+      "definition": "| | N32 | Antiparticles are read at $q^{-1}$: the [antiparticle](#def:antiparticle) is the CP image of its particle (dual weights and the mirror word), and its mass is read with $q \\mapsto q^{-1}$ (equivalently in the reversed-braiding category, since $\\sigma^2 = (q - q^{-1})\\sigma + 1$ holds if and only if $(\\sigma^{-1})^2 = (q^{-1} - q)\\sigma^{-1} + 1$). It is not derived at fixed real $q_0$: the CP image's mass at $q$ equals the particle's mass at $q^{-1}$, and the dual weights do not compensate the mirror; for the electron the ratio is $q^6$, so at $q$ itself the two masses differ at every real $q_0 \\neq \\pm 1$. The choice is tied to an equality rather than a process: by CPT a particle and its antiparticle have equal masses, and for the electron, where the ratio is $q^6$, this holds at real $q_0 \\neq \\pm 1$ only if the antiparticle is read at $q^{-1}$. Consistent with N66 (lattice chirality), and under root-weighted hopping $-i(qz-q^{-1}z^{-1})$ (Bessho–Sato Eq. 1 up to scale) the two share one root choice: reading that hopping at $q^{-1}$ is the particle–hole map $H(k)\\mapsto -H(-k)$, so for the fermion kinetic term the $q^{-1}$ reading of the antiparticle is not an extra choice; the mass clause is unchanged (the bare choice of root alone breaks no Nielsen–Ninomiya hypothesis). | N26, N37 |",
       "notation": "named-choice-n32",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3005,7 +3068,7 @@
     {
       "id": "named-choice-n34",
       "prefLabel": "N34",
-      "definition": "| Colour, flavour and generations | N34 | A Reading, not a derivation: the colour fundamental $W$ has a volume form in degree three, $\\Lambda^3 W \\cong \\mathbf 1$, and is not self-dual (the $\\mathrm{SU}(3)$ datum), an axiom datum of the [flavoured universe](#def:flavoured-quantum-observable-universe). The volume form fixes the rank of $W$ at three, since $\\binom k3 = 1$ exactly when $k = 3$, and forces the multiplicative colour-singlet hadron factors of the [labelled mass](#def:labelled-mass-trace) (absorbs former N30). Together with $\\Lambda^2 V \\cong \\mathbf 1$ at [rank two](#prop:transcription-fibre-rank-two), the generating object $\\mathbf 5 = W \\oplus V$ ([Fermi pair wedge](#prop:fermi-pair-wedge)) and its count follow (absorbs former N35): for $n \\ge 2$ strands of which two are weak, the colour block has a degree-three volume form exactly when $n = 5$, which is also the least chiral strand count free of the $\\mathbb Z/16$ anomaly, and on Bring's genus-four $S_5$ surface $\\Sigma_4$ the holomorphic differential representation splits as $4 = 3 + 1$ into three indecomposable generation modes and one composite fission mode. The count $5$ is meant in the $\\oplus$ reading, where a strand is either a colour strand or an isospin strand; in the $\\boxtimes$ reading of the [labelled mass](#def:labelled-mass-trace) a strand has dimension $\\mathrm{rank}\\,W \\cdot \\mathrm{rank}\\,V$, which is even, and the count $5$ does not arise. Whether the colour strand is $W$ or $\\overline W$ is a convention, like N37. Flavour is not a second object: the triple $u, d, s$ is the two weights of $V$ and the generation-two down strand, so flavour $\\mathrm{SU}(3)$ is approximate, and one object $W$ serves both as the colour fundamental and as the light-flavour weight carrier. Inside the aether, the Levi sum $V \\oplus \\det^{-1}$ carries Kuperberg's $A_2$ webs faithfully, yet the aether braiding is Hecke on it only at $q^2 = 1$, so the $\\mathfrak{gl}_3$ braiding is part of this datum. For the simple object $W$, non-self-duality is the vanishing of one channel, $\\mathrm{Hom}(W \\otimes W, \\mathbf 1) \\cong \\mathrm{Hom}(W, W^*) = 0$. Reading hadrons as colour singlets, it is tied to a binary observation: no two-quark hadron exists, while quark–antiquark mesons do. Reading with convention D: the Markov parameter $z_N = q^{2N-1}(q^2-1)/(q^{2N}-1) = q^N/[N]_q$ is the ribbon trace of Reshetikhin and Turaev (the knot invariant attached to a representation) of a rank-$N$ fundamental (Jones 1987, Reshetikhin–Turaev 1990), and by [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) (the matching between Hecke-algebra and quantum-group representations) it gives zero weight exactly to shapes with more than $N$ rows; $z_2 = z_D$. Each channel uses the ribbon trace of its own fundamental, so the weak channel is read at $z_2$ (rank two of $V$ from N46) and the colour channel at $z_3$ (rank three of $W$ from the volume form above), and the three-row colour block is compatible with the zero weight of $D$ on three-row shapes. This adds no choice beyond the ribbon-trace premise already cited (former N13) and the two ranks; the vanishing statement is Conditional on the colour-versus-$D$ audit (scope (a)). | N46 |",
+      "definition": "| Colour, flavour and generations | N34 | A Reading, not a derivation: the colour fundamental $W$ has a volume form in degree three, $\\Lambda^3 W \\cong \\mathbf 1$, and is not self-dual (the $\\mathrm{SU}(3)$ datum), an axiom datum of the [flavoured universe](#def:flavoured-quantum-observable-universe). The volume form fixes the rank of $W$ at three, since $\\binom k3 = 1$ exactly when $k = 3$, and forces the multiplicative colour-singlet hadron factors of the [labelled mass](#def:labelled-mass-trace) (absorbs former N30). Together with $\\Lambda^2 V \\cong \\mathbf 1$ at [rank two](#prop:transcription-fibre-rank-two), the generating object $\\mathbf 5 = W \\oplus V$ ([Fermi pair wedge](#prop:fermi-pair-wedge)) and its count follow (absorbs former N35): for $n \\ge 2$ strands of which two are weak, the colour block has a degree-three volume form exactly when $n = 5$, which is also the least chiral strand count free of the $\\mathbb Z/16$ anomaly, and on Bring's genus-four $S_5$ surface $\\Sigma_4$ the holomorphic differential representation splits as $4 = 3 + 1$ into three indecomposable generation modes and one composite fission mode. The count $5$ is meant in the $\\oplus$ reading, where a strand is either a colour strand or an isospin strand; in the $\\boxtimes$ reading of the [labelled mass](#def:labelled-mass-trace) a strand has dimension $\\mathrm{rank}\\,W \\cdot \\mathrm{rank}\\,V$, which is even, and the count $5$ does not arise. Whether the colour strand is $W$ or $\\overline W$ is a convention, like N37. Flavour is not a second object: the triple $u, d, s$ is the two weights of $V$ and the generation-two down strand, so flavour $\\mathrm{SU}(3)$ is approximate, and one object $W$ serves both as the colour fundamental and as the light-flavour weight carrier. Inside the aether, the Levi sum $V \\oplus \\det^{-1}$ carries Kuperberg's $A_2$ webs faithfully, yet the aether braiding is Hecke on it only at $q^2 = 1$, so the $\\mathfrak{gl}_3$ braiding is part of this datum. For the simple object $W$, non-self-duality is the vanishing of one channel, $\\mathrm{Hom}(W \\otimes W, \\mathbf 1) \\cong \\mathrm{Hom}(W, W^*) = 0$. Reading hadrons as colour singlets, it is tied to a binary observation: no two-quark hadron exists, while quark–antiquark mesons do. Ribbon-trace reading by fundamental rank: the Markov parameter $z_N = q^{2N-1}(q^2-1)/(q^{2N}-1) = q^N/[N]_q$ is the ribbon trace of Reshetikhin and Turaev (the knot invariant attached to a representation) of a rank-$N$ fundamental (Jones 1987, Reshetikhin–Turaev 1990), and by [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) (the matching between Hecke-algebra and quantum-group representations) it gives zero weight exactly to shapes with more than $N$ rows, with $z_2 = q^3/(q^2+1)$ on two rows. Each channel uses the ribbon trace of its own fundamental, so the weak channel is read at $z_2$ (rank two of $V$ from N46) and the colour channel at $z_3$ (rank three of $W$ from the volume form above), and the three-row colour block is compatible with the vanishing of the two-row trace on three-row shapes. This adds no choice beyond the ribbon-trace premise already cited (former N13) and the two ranks; the vanishing statement remains Conditional on the colour-versus-two-row channel reconciliation. | N46 |",
       "notation": "named-choice-n34",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3068,7 +3131,7 @@
     {
       "id": "named-choice-n40",
       "prefLabel": "N40",
-      "definition": "| | N40 | Relabelled a fit: the kaon-to-pion ratio on the $(3,4)$ pair, $\\sqrt{[3]_q[4]_q}$, was selected against the measured value and sits as a **Selected** row beside the proton constant $12$ ([accuracy scorecard](https://github.com/litlfred/qou/blob/main/ACCURACY.md)). | N34 |",
+      "definition": "| | N40 | Relabelled a fit: the kaon-to-pion ratio on the $(3,4)$ pair, $\\sqrt{[3]_q[4]_q}$, was selected against the measured value and sits as a **Selected** row beside the proton constant $12$ ([accuracy dashboard](#prose:accuracy-dashboard)). | N34 |",
       "notation": "named-choice-n40",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3095,7 +3158,7 @@
     {
       "id": "named-choice-n43",
       "prefLabel": "N43",
-      "definition": "| Nuclear shell and bond | N43 | The spin-orbit radial-normalisation premise class setting the effective shell-model $l\\cdot s$ coefficient $\\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial normalisation; (c) shared radial length scale between the Reeb term and the central well; and (d) the Thomas radial reduction $D = -(q-1)/4$. The intrinsic three-dimensional $\\mathrm{SU}_q(2)$ Reeb spinor lift (clause (a)) is fixed without a free multiplier: requiring vanishing off-diagonal horizontal–vertical chiral drift at unit horizontal weight uniquely determines the vertical couplings $\\beta_+ = -2q^2$ and $\\beta_- = 2q^{-2}$, whose $q \\to 1$ doubled Levi-Civita characteristic polynomial factors as $(\\Lambda - (2n+3))(\\Lambda + (2n+1))$ with branch separation $4(n+1)$. Across mass number, no single constant half-factor fits both the light ${}^5\\mathrm{He}$ $p$-wave splitting and the heavy $N = 50, 82$ two-neutron shell gaps, so an $A$- or $l$-dependent radial overlap across (b)–(d) carries the remaining freedom. In the Dirac reduction the factor $1/2$ between the premise and $\\kappa = q - 1$ is equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ against one channel; Ginocchio, nucl-th/9710019); the corpus operator has no vector-type term and does not fix that split. Clause (b)'s raw and kinetic readings differ by $q^{-2}$, never by $2$, and a constant Reeb lift carries no $l\\cdot s$ source, so clause (c) is load-bearing. A named candidate for the weight is $1/[2]_q = q^{-2} z_D$, the writhe-blind framed curl factor on the spin doublet ($0.54\\,\\%$ below $1/2$ at $q_0$); its identification with the $l\\cdot s$ weight is refuted beyond leading order: the Conditional class has no instance over $\\mathbb R$ at $q > 1$ (Lean), because the monodromy's $l\\cdot s$ shape is $[2l+1]/(2l+1)$ and no $l$-independent weight fits it, and the monodromy, which on $V_l \\otimes V_{1/2}$ is exactly $q^{4\\,L\\cdot S}$, traceless and without a $1/[2]$ factor (clause (e), the Lorentz channel split of the well, vector-only against balanced, is the factor $2$; the corpus has no vector-channel carrier, the framing phase being excluded since a gauge phase is isospectral and a constant shift leaves $l\\cdot s$ unchanged, and a radius-dependent writhe rate remains an open Reading) ([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-13-n43-lorentz-channel.md)). Rows that use the light-end alternative are Conditional on it; $q_0$ is unchanged. | — |",
+      "definition": "| Nuclear shell and bond | N43 | The spin-orbit radial-normalisation premise class setting the effective shell-model $l\\cdot s$ coefficient $\\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial normalisation; (c) shared radial length scale between the Reeb term and the central well; and (d) the Thomas radial reduction $D = -(q-1)/4$. The intrinsic three-dimensional $\\mathrm{SU}_q(2)$ Reeb spinor lift (clause (a)) is fixed without a free multiplier: requiring vanishing off-diagonal horizontal–vertical chiral drift at unit horizontal weight uniquely determines the vertical couplings $\\beta_+ = -2q^2$ and $\\beta_- = 2q^{-2}$, whose $q \\to 1$ doubled Levi-Civita characteristic polynomial factors as $(\\Lambda - (2n+3))(\\Lambda + (2n+1))$ with branch separation $4(n+1)$. Across mass number, no single constant half-factor fits both the light ${}^5\\mathrm{He}$ $p$-wave splitting and the heavy $N = 50, 82$ two-neutron shell gaps, so an $A$- or $l$-dependent radial overlap across (b)–(d) carries the remaining freedom. In the Dirac reduction the factor $1/2$ between the premise and $\\kappa = q - 1$ is equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ against one channel; Ginocchio, nucl-th/9710019); the corpus operator has no vector-type term and does not fix that split. Clause (b)'s raw and kinetic readings differ by $q^{-2}$, never by $2$, and a constant Reeb lift carries no $l\\cdot s$ source, so clause (c) is load-bearing. A named candidate for the weight is $1/[2]_q = q^{-2} z_2$, the writhe-blind framed curl factor on the spin doublet ($0.54\\,\\%$ below $1/2$ at $q_0$); its identification with the $l\\cdot s$ weight is refuted beyond leading order: the Conditional hypothesis admits no realisation over $\\mathbb R$ at $q > 1$, because the monodromy's $l\\cdot s$ shape is $[2l+1]/(2l+1)$ and no $l$-independent weight fits it, and the monodromy, which on $V_l \\otimes V_{1/2}$ is exactly $q^{4\\,L\\cdot S}$, is traceless and without a $1/[2]$ factor (clause (e), the Lorentz channel split of the well, vector-only against balanced, is the factor $2$; the corpus has no vector-channel carrier, the framing phase being excluded since a gauge phase is isospectral and a constant shift leaves $l\\cdot s$ unchanged, and a radius-dependent writhe rate remains an open Reading). Rows that use the light-end alternative are Conditional on it; $q_0$ is unchanged. | — |",
       "notation": "named-choice-n43",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3104,7 +3167,7 @@
     {
       "id": "named-choice-n44",
       "prefLabel": "N44",
-      "definition": "| | N44 | Few-cell crossover of the bond edge-share rule between three-strand $K_4$ port saturation at $A \\le 4$ (where each vertex of a $K_4$ $\\alpha$-tetrahedron has degree three, matching the three constituent ports with unit edge share $s = 1$) and the bulk Markov share $s = z_D = q^3/(q^2+1)$, which follows from the Ocneanu–Jones ribbon trace (cited premise, former N13) applied to the edge cell ($z_D/\\tau(e) = q^2$). What N44 chooses is the few-cell interpolation rule between $K_4$ saturation and the bulk limit. | N18; the Ocneanu–Jones ribbon trace (cited premise) |",
+      "definition": "| | N44 | Few-cell crossover of the bond edge-share rule between three-strand $K_4$ port saturation at $A \\le 4$ (where each vertex of a $K_4$ $\\alpha$-tetrahedron has degree three, matching the three constituent ports with unit edge share $s = 1$) and the bulk two-row Markov share $s = z_2 = q^3/(q^2+1)$, which follows from the Ocneanu–Jones ribbon trace (cited premise, former N13) applied to the edge cell ($z_2/\\tau(e) = q^2$). Proved without retiring the choice ([simplicial dihedral closure and geometric ratios](#thm:fcc-simplicial-dihedral-closure-and-geometric-ratios)): across the five tetrahedral-plus-octahedral $D_3$ edge-occupancy classes $k = t_e + o_e \\in \\{0,1,2,3,4\\}$, the monotone half-twist shares $s_4 < s_3 < s_2 < s_1 < s_0$ decompose cluster edge energy into the bulk total plus a boundary excess vanishing on interior $k = 4$ edges, and on closed tetrahedral $D_3$ layers $L_n$ ($A_n = \\tfrac23 n(n+1)(n+2)$) the zero-parameter simplicial dihedral closure fraction $\\alpha_{\\mathrm{dih}}(L_n) = \\frac{(n-1)^2(2n+3)}{n(2n-1)(n+2)}$ vanishes at $n = 1$ ($K_4$) and converges to $1$ in bulk with two-order polynomial cancellation deriving the $c_{\\mathrm{surf}}^3 = 16/3$ Bethe–Weizsäcker $A^{-1/3}$ surface law ($1 - \\alpha_{\\mathrm{dih}}(L_n) = (16/3)^{1/3} A_n^{-1/3} + O(A_n^{-2/3})$). What N44 chooses is adopting that simplicial dihedral-incidence weighting over alternative few-cell interpolants between $K_4$ saturation and the bulk limit. | N18; the Ocneanu–Jones ribbon trace (cited premise) |",
       "notation": "named-choice-n44",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3122,7 +3185,7 @@
     {
       "id": "named-choice-n46",
       "prefLabel": "N46",
-      "definition": "| Fibre | N46 | Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension ([fibre growth](#conj:fibre-polynomial-growth)). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given N46 the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ ([rank two](#prop:transcription-fibre-rank-two)); no $q$ and no classical limit enter, replacing [fibre-rank naturality](#conj:fibre-rank-naturality) as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. The owner has ruled that this stays a conjecture (2026-12-13). | — |",
+      "definition": "| Fibre | N46 | Modular-clock tomographic completeness and polynomial growth of the fibre ([fibre growth](#conj:fibre-polynomial-growth), [modular-clock completeness](#thm:maximal-torus-kms-csco-and-sl3-modular)): every rigid duality pairing $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ on $\\tau(V) \\cong R^n$ canonically defines the intrinsic modular gauge character $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ over $R$ itself (one tick of the intrinsic modular clock, requiring no external torus, field or eigenvalue-splitting assumption, deformation parameter $q$, classical limit $q \\to 1$, or asymptotic limit $k \\to \\infty$ \\cite{woronowicz1987}), and N46 requires the joint two-strand observer algebra $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ on $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ to contain a complete set of commuting observables resolving $\\tau(V \\otimes V)$ without unresolved internal multiplicity — equivalently, every simple sector $\\tau(V_k)$ is weight multiplicity-free under the [maximal torus](#def:maximal-torus) $T$, or the simple-object ranks $\\mathrm{rank}_R\\,\\tau(V_k)$ grow at most polynomially in $k$ (finite coend Gelfand–Kirillov dimension $\\mathrm{GKdim}\\,\\tau(A) = 3$). By Cayley–Hamilton on $R^n$, all two-strand clock powers $(U_* \\otimes U_*)^m$ lie in the $\\binom{n+1}{2} = \\tfrac12 n(n+1)$-generator symmetric square $\\mathrm{Sym}^2(R[U_*])$, so any commuting observable subalgebra of $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ has $R$-rank at most $1 + \\tfrac12 n(n+1)$ against $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, giving $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ ([rank two](#prop:transcription-fibre-rank-two), replacing [fibre-rank naturality](#conj:fibre-rank-naturality)) and $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ across every $m$-strand fibre (also equivalent to $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ at one level $k \\ge 2$ or the Kesten co-amenability bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). Independence from the five axioms is witnessed division-freely over $\\mathbb Z[q, q^{-1}]$ by the unimodular companion form $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ with rows $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, which has $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ and satisfies all five [quantum observable universe](#def:quantum-observable-universe) axioms at $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}) while failing two-strand completeness ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ self-dual weights, leaving at least $3$ tomographically dark states, and fixing the neutral vector $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$). This hypothesis remains a conjecture. | — |",
       "notation": "named-choice-n46",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3131,7 +3194,7 @@
     {
       "id": "named-choice-n47",
       "prefLabel": "N47",
-      "definition": "| | N47 | The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by CAL-3. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring N49) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring N48), the Yukawa screening products $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (its radial normalisation stays the separate choice N43), and the four-cell dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges (the few-cell interpolation rule across it stays the separate choice N44). | N46 |",
+      "definition": "| | N47 | The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by $\\mathrm{Cal}_\\pi$. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring N49) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring N48), the regular $K_4$ simplex and Yukawa screening products $r_{\\mathrm{in}}/R_{\\mathrm{circ}} = a/d = \\tfrac13$, $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (its radial normalisation stays the separate choice N43), and the five-class dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges ([simplicial dihedral closure and geometric ratios](#thm:fcc-simplicial-dihedral-closure-and-geometric-ratios); the few-cell interpolation rule across it stays the separate choice N44). | N46 |",
       "notation": "named-choice-n47",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3158,7 +3221,7 @@
     {
       "id": "named-choice-n5",
       "prefLabel": "N5",
-      "definition": "| Lepton words | N5 | The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of N26, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the [electron](#def:electron-knot) $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ ([lepton word ledger](#rem:lepton-word-gauge-ledger); absorbs former N6, N7). Proved without retiring the choice: the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, and both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of N1, whose permutation image in $S_3$ has order three. What is chosen is that these words are the charged leptons and that the ladder stops at $g = 3$. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit. It would be tied to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the direction of the map from the neutron–proton trace difference to the mass difference is derived. That direction is open, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former N8): the [neutrino](#def:neutrino-knot) is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the [antineutrino](#def:antineutrino-knot) is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by N26; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958). | N1, N26 |",
+      "definition": "| Lepton words | N5 | The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of N26, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the [electron](#def:electron-knot) $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ ([lepton word ledger](#rem:lepton-word-gauge-ledger); absorbs former N6, N7). Proved without retiring the choice ([lepton genus cutoff and boson bar-Plancherel order](#thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order)): the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of N1 (whose permutation image in $S_3$ has order three), and the generation cutoff $g \\in \\{1, 2, 3\\}$ is derived: on Bring's genus-$4$ surface $\\Sigma_4$, strict sub-saturation $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restricts all two-component pure matter rungs (including the genus-$0$ non-split Hopf ground state $g = 1$, which shifts fermion genera by $-1$ relative to the $g_{\\mathrm{Seifert}} > 0$ bosonic triple $\\{1,2,3\\}$) to $g \\in \\{1, 2, 3, 4\\}$, and on three strands the single-stabilised word $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ has crossing length $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, where Chebyshev–Adams cabling indecomposability ($V_9 = V_3 \\circ V_3$ is composite at $g = 4$, while $T(2,8)$ is occupied in the bosonic sector by the scalar Higgs) uniquely selects $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, matching the order-three $S_3$ coset orbit of $V = \\sigma_0\\sigma_1^{-1}$), alongside the genus-$0$ single-component neutrino $\\sigma_0^{\\pm 1}$ ($g = 0$). What remains chosen is the particle-dictionary assignment of those words to the leptons and the positive-versus-mirror orientation bit. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit: across $1 < q \\le \\tfrac65$, the Borromean Galois weight-sector trace difference $\\Delta_{\\mathrm{np}} = (q - q^{-1})t(q, q^{-1}) > 0$ ($-P(q) = q^6 t(q, q^{-1}) > 0$) couples the N5 and N26 orientation bits ([Borromean pure-braid uniqueness and orientation](#thm:borromean-pure-braid-uniqueness-and-neutron-orientation)), and would tie that joint bit to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the multi-nucleon mass-direction map from the neutron–proton trace difference to the mass difference is derived; that mass-direction reading is open and part of the choice, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former N8): the [neutrino](#def:neutrino-knot) is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the [antineutrino](#def:antineutrino-knot) is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by N26; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958). | N1, N26 |",
       "notation": "named-choice-n5",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3167,7 +3230,7 @@
     {
       "id": "named-choice-n50",
       "prefLabel": "N50",
-      "definition": "| Production nuclear arm (selected constants) | N50 | The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the [Lipkin–Nogami shared-core conjecture](#conj:lipkin-nogami-shared-core-qbeta-qalpha). It is a rounded literature fit, not a derived value: it agrees to three decimals with the $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ oscillator deformation $\\tau = 0.021948$ that Raychev, Roussev, Lo Iudice and Terziev \\cite{raychev1998} fitted to the Nilsson modified oscillator, whose orbit–orbit coefficient is $D = \\tau$ at first order. It is also one point of an interval: at the spin–orbit coupling $C_K(q_0)$ every $D$ in about $(0.02014, 0.02556)$ lies in both the Mayer–Jensen intruder cone and the zero-false-positive magic chamber ([framing spin–orbit belt scale](#prop:framing-spin-orbit-belt-scale)), and that chamber is cut out by the seven magic numbers. Across the interval the compared medians move by under one per cent of their values (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, binding unchanged to four digits); the six-emitter α half-life spread moves from $0.906$ to $1.044$ dex. Candidate link, for later tests: the raw-normalised Thomas value $q^{-2}(q_0-1)/4$ of N43 (b) and (d) lies in that chamber; this is a window test, not an identification, and N50 stays counted. | N47 |",
+      "definition": "| | N50 | Derived from N43 clauses (b) and (d) (eliminating the rounded literature fit $\\tfrac{11}{500}$): the zero-parameter raw-normalised Thomas orbit–orbit coefficient $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ lies simultaneously inside the Mayer–Jensen intruder cone and the seven-magic-number zero-false-positive chamber across $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, within $1/3000$ of $\\tfrac{11}{500}$, [framing spin–orbit belt scale](#prop:framing-spin-orbit-belt-scale)), and replaces $\\tfrac{11}{500}$ directly in the [Lipkin–Nogami shared-core spectrum](#conj:lipkin-nogami-shared-core-qbeta-qalpha) with zero independent constant. | N43, N47 |",
       "notation": "named-choice-n50",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3176,7 +3239,7 @@
     {
       "id": "named-choice-n51",
       "prefLabel": "N51",
-      "definition": "| | N51 | Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the chamber point $(\\omega, C, D) = (400, 26, 10)$. The point $(400, 27, 10)$ lies in the same chamber ([framing spin–orbit shell](#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb)) and moves no compared median (the α half-life spread goes from $1.003$ to $0.991$ dex), so the choice between the two is a selected constant of the production arm, not a derivation, listed here and no longer counted as a choice (owner card 2026-12-13). | N50 |",
+      "definition": "| | N51 | Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the chamber point $(\\omega, C, D) = (400, 26, 10)$. The point $(400, 27, 10)$ lies in the same chamber ([framing spin–orbit shell](#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb)) and moves no compared median (the α half-life spread goes from $1.003$ to $0.991$ dex), so the choice between the two is a selected constant of the production arm, not a derivation, listed here and no longer counted as a choice. | N43, N47 |",
       "notation": "named-choice-n51",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3185,7 +3248,7 @@
     {
       "id": "named-choice-n52",
       "prefLabel": "N52",
-      "definition": "| | N52 | Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared medians move by under $0.3\\,\\%$. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice (as for N40). | N50 |",
+      "definition": "| | N52 | Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared medians move by under $0.3\\,\\%$. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice (as for N40). | N43, N47 |",
       "notation": "named-choice-n52",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3219,9 +3282,18 @@
       "status": "candidate"
     },
     {
+      "id": "named-choice-n63",
+      "prefLabel": "N63",
+      "definition": "| Vertex completeness | N63 | Power-counting cut: every Lagrangian term has mass dimension at most $D = 4$, with fermion $3/2$, scalar $1$, field strength $2$ and derivative $1$. The braid relations, the Hecke quotient and the Frobenius–Perron dimension (the largest growth eigenvalue) give no strand bound, and connected $h$-order is not monotone in mass dimension, so an $h$-order cut cannot replace it. With N34, N37, the matter choice merged into N34 and a single scalar doublet on one weak strand, the cut reproduces the 27 Standard-Model rows with no misses; the only extras are the constant and the $\\mathrm{SU}(2)$ and $\\mathrm U(1)$ $\\theta$ terms ([flat $d \\le 4$ operator exhaustion](#prop:qou-flat-d4-operator-exhaustion)). A premise, not derived. | N34, N37 |",
+      "notation": "named-choice-n63",
+      "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
+      "status": "candidate"
+    },
+    {
       "id": "named-choice-n64",
       "prefLabel": "N64",
-      "definition": "| Continuum limit | N64 | Long-wavelength effective action: with $q_0$ fixed by the calibrations there is no limit of zero lattice spacing $a$, so the four-dimensional gauge, fermion and Hodge actions of the Standard-Model rows 2, 3 and 33 are the long-wavelength effective actions of the fixed-$q_0$ lattice, valid for wavelengths long against the correlation length $\\xi$ with error of order $(a/\\xi)^2$. The cutoff in MeV is the energy-scale datum of the units survey, not a further choice. Along one lattice axis the kinetic symbol is exact: the $q$-shift is $e^{\\lambda\\theta}$ with $\\theta$ the dilation operator and $\\lambda = \\ln q$, so the symbol is $4\\sinh^2(\\lambda\\theta/2)$, whose leading term is the local action; the error order $(a/\\xi)^2$ is derived (Lean `QOU.Units.HeckeLongWavelength`: a kinetic rate nonnegative for every $q > 0$ and zero at the vacuum vanishes to second order, and the corpus heat-kernel generator meets this, with the exact coefficient a finite integer polynomial in $(q - q^{-1})^2$). What remains chosen is P-iso, that the $k^2$ term has an irreducible point group in four dimensions so that anisotropy starts at $a^2k^4$, inside the derived error (the braid group's permutation action alone leaves an anisotropic $b(\\sum k)^2$ term free; Lean shows isotropy follows from an irreducible four-dimensional point group, the hypercubic group with per-axis reflections or $S_5$ on the $A_4$ hyperplane, and the owner has chosen the hypercubic group, 2026-12-13), so that isotropy is derived given it; the one conditional input is the per-axis reflection, which reduces to the open OS/Reeb conjecture. | — |",
+      "definition": "| Continuum limit | N64 | Long-wavelength effective action: with $q_0$ set by the calibrations on the local ambient patch there is no limit of zero lattice spacing $a$, so the four-dimensional gauge, fermion and Hodge actions of the Standard-Model rows 2, 3 and 33 are the long-wavelength effective actions of the lattice at the local ambient patch value $q_0$, valid for wavelengths long against the correlation length $\\xi$ with error of order $(a/\\xi)^2$. The cutoff in MeV is the energy-scale datum of the units survey, not a further choice. Along one lattice axis the kinetic symbol is exact: the $q$-shift is $e^{\\lambda\\theta}$ with $\\theta$ the dilation operator and $\\lambda = \\ln q$, so the symbol is $4\\sinh^2(\\lambda\\theta/2)$, whose leading term is the local action; the error order $(a/\\xi)^2$ is derived (a kinetic rate nonnegative for every $q > 0$ and zero at the vacuum vanishes to second order, and the heat-kernel generator meets this, with the exact coefficient a finite integer polynomial in $(q - q^{-1})^2$). Proved on Bring's irreducible four-dimensional $S_5$ zero-sum hyperplane $W_4 = \\{\\sum_{i=1}^5 x_i = 0\\}$ without retiring the choice ([Bring $S_5$ hyperplane quadratic isotropy](#thm:bring-s5-isotropy-and-lattice-greens-pole)): over every commutative ring (with $5$ invertible for normalised ten-root projection), Schur's Lemma forces the unique isotropic quadratic form $\\sum_{i=1}^5 k_i^2$ with zero Osterwalder–Schrader per-axis reflection premise, while N32 parity $k \\mapsto -k$ kills the cubic invariant and pushes anisotropy to $O(a^2 k^4)$ (with $3.6\\times$ smaller fourth-moment directional spread than on $\\mathbb Z^4$). What remains chosen under the hypercubic $\\mathbb Z^4$ reading adopted here is the per-axis Osterwalder–Schrader / Reeb reflection (or adopting the $A_4^*$ Bring hyperplane lattice in place of $\\mathbb Z^4$). A second clause is chosen with it: the mass term of the lattice field is taken to be the bulk quantum-pressure gap $\\lvert Q\\rvert = (q - 1)^2/q$ of Standard-Model row 34. The correlation length $q = e^{a/\\xi}$ (former N65) is equivalent to this clause, not derived without it. | — |",
       "notation": "named-choice-n64",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3230,7 +3302,7 @@
     {
       "id": "named-choice-n65",
       "prefLabel": "N65",
-      "definition": "| | N65 | A Reading, not a derivation: the correlation length is read from the substrate parameter as $q_0 = e^{a/\\xi}$, so $\\xi/a = 1/\\ln q_0 \\approx 9.584$ and the leading lattice artefact is $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. The same number is the row-34 pressure: the lattice Laplacian symbol $2 - z - z^{-1}$ at $z = q$ is $-(q-1)^2/q = -\\lvert Q\\rvert$, the Laplacian at imaginary momentum $k = -i\\lambda/a$, and $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ differs from $(a/\\xi)^2$ by the factor $1 + \\lambda^2/12$. | N64 |",
+      "definition": "| | N65 | Merged into N64, whose mass-term clause it uses: on the nearest-neighbour lattice of spacing $a$ with mass-squared term the row-34 bulk quantum-pressure gap $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$, the homogeneous Helmholtz–Yukawa recurrence $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) has characteristic polynomial $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$, so its unique decaying Green's function for $q(x) > 1$ is $G_n = G_0\\,q^{-n}$ with exact asymptotic decay rate $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$, i.e. $q = e^{a/\\xi}$ identically to all orders in $q > 1$ (the factor $1 + \\lambda^2/12$ is the continuum-versus-lattice dispersion difference between $4\\sinh^2(\\lambda/2)$ and $\\lambda^2$, not an error in the lattice pole). | N64 |",
       "notation": "named-choice-n65",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3239,7 +3311,7 @@
     {
       "id": "named-choice-n66",
       "prefLabel": "N66",
-      "definition": "| | N66 | Chiral fermions on the lattice: the naive first-difference fermion term $z - z^{-1}$ vanishes exactly at the $2^d$ corners $z = \\pm 1$, whose chiralities sum to zero, so in four dimensions it carries sixteen species, eight of each chirality. One chiral species per Standard-Model fermion (rows 5 to 10) therefore needs a premise that breaks one hypothesis of the Nielsen–Ninomiya theorem (Nielsen and Ninomiya, 1981), such as a Ginsparg–Wilson operator or a domain wall; which hypothesis is broken is chosen, not derived. Consistent with N32: under root-weighted hopping $-i(qz-q^{-1}z^{-1})$ (Bessho–Sato Eq. 1 up to scale) the root fixes the sign of the net chirality and the two rows share one root choice, while the bare choice of root alone breaks no Nielsen–Ninomiya hypothesis (scope (a), PR 14160; owner approval 2026-12-13). | N5, N34 |",
+      "definition": "| | N66 | Chiral fermions on the lattice: the naive first-difference fermion term $z - z^{-1}$ vanishes exactly at the $2^d$ corners $z = \\pm 1$, whose chiralities sum to zero, so in four dimensions it carries sixteen species, eight of each chirality. One chiral species per Standard-Model fermion (rows 5 to 10) therefore needs a premise that breaks one hypothesis of the Nielsen–Ninomiya theorem (Nielsen and Ninomiya, 1981), such as a Ginsparg–Wilson operator or a domain wall; which hypothesis is broken is chosen, not derived. Consistent with N32: under root-weighted hopping $-i(qz-q^{-1}z^{-1})$ (Bessho–Sato Eq. 1 up to scale) the root fixes the sign of the net chirality and the two rows share one root choice, while the bare choice of root alone breaks no Nielsen–Ninomiya hypothesis. | N5, N34 |",
       "notation": "named-choice-n66",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
@@ -3250,6 +3322,15 @@
       "prefLabel": "N67",
       "definition": "| | N67 | Derived given the periodic lattice of N64: a cell complex with finitely many cells up to translation, refined homothetically, is uniformly fat in the sense of Cheeger, Müller and Schrader with one constant (Freudenthal 1942); for the Kuhn triangulation of $\\mathbb Z^d$ every $k$-face has fatness $\\theta^2 \\ge 1/((k!)^2 d^k)$. What remains is the refinement itself, which is N64. A product of geometric axes $q^{\\mathbb Z} \\times q^{\\mathbb Z}$ in Euclidean coordinates is not uniformly fat. | N64 |",
       "notation": "named-choice-n67",
+      "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
+      "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
+      "status": "candidate"
+    },
+    {
+      "id": "named-choice-n68",
+      "prefLabel": "N68",
+      "definition": "| | N68 | Merged into the faithfulness hypothesis of the [fusion rule with semisimplicity](#prop:fusion-rule-semisimple), that $\\tau$ is injective on $\\operatorname{End}_{\\mathbf C}(V_0 \\otimes V_0)$: the [simple fundamental object](#conj:fundamental-object-simple), $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$, follows from it. (a) The two-strand chirality of the [quantum observable universe](#def:quantum-observable-universe), $\\tau(\\beta) \\neq \\tau(\\beta^{-1})$, holds on the transcribed doublet exactly when $q - q^{-1} \\neq 0$, so the symmetric points $q = \\pm 1$ are not models. (b) Over a counting ring without zero divisors, chirality alone makes every endomorphism of $V = \\tau(V_0)$ that commutes with the braiding a scalar ([braiding naturality and simplicity](#thm:braiding-naturality-simplicity-and-euler-divided-powers)), and every endomorphism of $V_0$ transcribes to such a map, since a braiding is natural and $\\tau$ is monoidal. (c) Hence $\\tau$ sends $\\operatorname{End}_{\\mathbf C}(V_0)$ onto $R \\cdot \\mathrm{id}_V$, and the simple fundamental object holds on the observable quotient $\\mathbf C_\\tau$ of the [quantum universe](#def:quantum-universe). (d) In $\\mathbf C$ itself it holds exactly when $\\tau$ is injective on $\\operatorname{End}_{\\mathbf C}(V_0)$. (e) That is not forced: with $\\operatorname{End}_{\\mathbf C}(V_0) = R[\\varepsilon]/(\\varepsilon^2)$ and $\\tau(\\varepsilon) = 0$, every condition on the transcribed model holds at every $q$. By the snake identities of the [fundamental object](#def:fundamental-object), injectivity of $\\tau$ on $\\operatorname{End}_{\\mathbf C}(V_0 \\otimes V_0)$, which the [fusion rule with semisimplicity](#prop:fusion-rule-semisimple) assumes, gives injectivity on $\\operatorname{End}_{\\mathbf C}(V_0)$. Items (a) to (c) use rank two of $V$ (N46). The [fusion conjecture](#conj:fusion-from-simple-fundamental-object), that the two-strand centraliser is $R \\times R$, is unchanged. | [fusion rule with semisimplicity](#prop:fusion-rule-semisimple) (faithfulness on $\\operatorname{End}(V_0 \\otimes V_0)$); N46 |",
+      "notation": "named-choice-n68",
       "scopeNote": "Defined at sec:introduction-named-choices (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/intro-named-choices.md#sec:introduction-named-choices",
       "status": "candidate"
@@ -3315,6 +3396,15 @@
       "notation": "neutrino-knot",
       "scopeNote": "Defined at def:neutrino-knot (definition) in \"Mass Analysis\", section \"Borromean Nucleon Topology and the Aether Flavor-Split Polynomial\"; Lean: qou:QOU.StandardModel.Particles.neutrinoWord.",
       "source": "folio/quantum-observable-universe/mass-theory/neutrino-knot.md#def:neutrino-knot",
+      "status": "authored"
+    },
+    {
+      "id": "neutron",
+      "prefLabel": "neutron",
+      "definition": "The **neutron**, or **categorical neutron**, is the baryon characterized by the $1 + 2$ crossing partition: one up quark and two down quarks embedded in the Borromean braid $\\mathcal{B}_3$.",
+      "notation": "neutron",
+      "scopeNote": "Defined at def:categorical-neutron (definition) in \"Knots, Particles, and Confinement\", section \"Categorical neutron and meson\"; Lean: qou:QOU.StandardModel.Particles.neutronContent.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.md#def:categorical-neutron",
       "status": "authored"
     },
     {
@@ -3421,7 +3511,7 @@
       "prefLabel": "observable subcategory",
       "definition": "Let $\\mathrm{Bun}(\\mathbb{P}(V))$ be the category of finite bundles over the projective line, whose morphisms are permutation-isotopy pairs. The **observable subcategory** $\\mathrm{Bun}^{\\circ}(\\mathbb{P}(V))$ is the full subcategory on the objects whose degree-$0$ algebra is non-trivial:",
       "notation": "observable-subcategory",
-      "scopeNote": "Defined at def:observable-subcategory (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons, degree-zero initial states, observable bundle subcategories, and aeon adjacency\"; Lean: qou:QOU.Core.ObservableSubcategory.",
+      "scopeNote": "Defined at def:observable-subcategory (definition) in \"Information-Theoretic Perspectives\", section \"Jet horizons and aeon adjacency\"; Lean: qou:QOU.Core.ObservableSubcategory.",
       "source": "folio/quantum-observable-universe/information-theory/observable-subcategory.md#def:observable-subcategory",
       "status": "authored"
     },
@@ -3457,8 +3547,8 @@
       "prefLabel": "odd Dirac operator",
       "definition": "Let $R$ be a commutative ring and let $\\mathbf{D}$ be an [$R$-linear category](#def:rigid-monoidal-category). An odd pair on two objects $V_0, V_1$ of $\\mathbf{D}$ is a pair of morphisms $$ x_+ \\colon V_0 \\to V_1, \\qquad x_- \\colon V_1 \\to V_0 . $$ The morphism $x_-$ is independent data: it is not an adjoint of $x_+$, and no dagger, inner product or Hilbert space is assumed. The *Laplacians* of the pair are the two composites $$ \\Delta_0 = x_- \\circ x_+ \\in \\mathrm{End}(V_0), \\qquad \\Delta_1 = x_+ \\circ x_- \\in \\mathrm{End}(V_1). $$ Let $V_0 \\oplus V_1$ be a biproduct, with inclusions $i_0, i_1$ and projections $p_0, p_1$ satisfying $p_i \\circ i_i = \\mathrm{id}$ and $p_i \\circ i_j = 0$ for $i \\neq j$. The odd Dirac operator of the pair is the endomorphism $$ D = i_1 \\circ x_+ \\circ p_0 + i_0 \\circ x_- \\circ p_1 = \\begin{pmatrix} 0 & x_- \\\\ x_+ & 0 \\end{pmatrix} \\colon V_0 \\oplus V_1 \\to V_0 \\oplus V_1 , $$ and the *grading* of the biproduct is $\\gamma = i_0 \\circ p_0 - i_1 \\circ p_1$.",
       "notation": "odd-dirac-operator",
-      "scopeNote": "Defined at def:odd-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:MathlibExt.OddDirac.oddDirac.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.md#def:odd-dirac-operator",
+      "scopeNote": "Defined at def:odd-dirac-operator (definition) in \"Dynamics of the Vacuum\", section \"The Dirac operator\"; Lean: qou:MathlibExt.OddDirac.oddDirac.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/odd-dirac-operator.md#def:odd-dirac-operator",
       "status": "authored"
     },
     {
@@ -3466,8 +3556,8 @@
       "prefLabel": "odd pair",
       "definition": "Let $R$ be a commutative ring and let $\\mathbf{D}$ be an [$R$-linear category](#def:rigid-monoidal-category). An odd pair on two objects $V_0, V_1$ of $\\mathbf{D}$ is a pair of morphisms $$ x_+ \\colon V_0 \\to V_1, \\qquad x_- \\colon V_1 \\to V_0 . $$ The morphism $x_-$ is independent data: it is not an adjoint of $x_+$, and no dagger, inner product or Hilbert space is assumed. The *Laplacians* of the pair are the two composites $$ \\Delta_0 = x_- \\circ x_+ \\in \\mathrm{End}(V_0), \\qquad \\Delta_1 = x_+ \\circ x_- \\in \\mathrm{End}(V_1). $$ Let $V_0 \\oplus V_1$ be a biproduct, with inclusions $i_0, i_1$ and projections $p_0, p_1$ satisfying $p_i \\circ i_i = \\mathrm{id}$ and $p_i \\circ i_j = 0$ for $i \\neq j$. The odd Dirac operator of the pair is the endomorphism $$ D = i_1 \\circ x_+ \\circ p_0 + i_0 \\circ x_- \\circ p_1 = \\begin{pmatrix} 0 & x_- \\\\ x_+ & 0 \\end{pmatrix} \\colon V_0 \\oplus V_1 \\to V_0 \\oplus V_1 , $$ and the *grading* of the biproduct is $\\gamma = i_0 \\circ p_0 - i_1 \\circ p_1$.",
       "notation": "odd-pair",
-      "scopeNote": "Defined at def:odd-dirac-operator (definition) in \"Quantum Observable Universes\", section \"Categorical Dirac operator\"; Lean: qou:MathlibExt.OddDirac.oddDirac.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.md#def:odd-dirac-operator",
+      "scopeNote": "Defined at def:odd-dirac-operator (definition) in \"Dynamics of the Vacuum\", section \"The Dirac operator\"; Lean: qou:MathlibExt.OddDirac.oddDirac.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/odd-dirac-operator.md#def:odd-dirac-operator",
       "status": "authored"
     },
     {
@@ -3610,7 +3700,7 @@
       "prefLabel": "Planck time",
       "definition": "Let $q \\in k^\\times \\setminus \\{1\\}$ denote the aether parameter ([aether parameter](#def:aether-parameter)). Let $\\hbar_q = 1 - q^{-1}$ denote the quantum Planck constant ([quantum Planck constant](#def:quantum-planck-constant)). One defines the **Planck time** as",
       "notation": "planck-time",
-      "scopeNote": "Defined at def:planck-time (definition) in \"Information-Theoretic Perspectives\", section \"Time and Computation\"; Lean: qou:QOU.planckTime.",
+      "scopeNote": "Defined at def:planck-time (definition) in \"Information-Theoretic Perspectives\", section \"Discrete Reeb clock and Planck bandwidth\"; Lean: qou:QOU.planckTime.",
       "source": "folio/quantum-observable-universe/information-theory/planck-time.md#def:planck-time",
       "status": "authored"
     },
@@ -3646,7 +3736,7 @@
       "prefLabel": "polynomial observable subcategory",
       "definition": "Let $\\beta$ be a braid on $n$ strands with $c$ crossings, let $L = \\hat{\\beta}$ be its closure, let $\\mathcal{R}(L)$ be the Skein resolution tree ([Skein Turing machine](#rem:skein-turing-machine)), and fix a polynomial bound $p(c) = c^d$. For $x \\in \\mathcal{R}(L)$, let $\\Gamma_{\\mathrm{poly}}(x, A_0)$ be the set of degree-$0$ sections at $x$ that the Markov trace computes in at most $p(c)$ Planck steps. The **polynomial observable subcategory** of the resolution tree is the full sub-poset",
       "notation": "polynomial-observable-subcategory",
-      "scopeNote": "Defined at def:polynomial-observable-subcategory (definition) in \"Information-Theoretic Perspectives\", section \"Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity\"; Lean: qou:QOU.PvsNPBoundary.polynomialObservableSubcategory.",
+      "scopeNote": "Defined at def:polynomial-observable-subcategory (definition) in \"Information-Theoretic Perspectives\", section \"Skein trace complexity and the Hochschild obstruction hierarchy\"; Lean: qou:QOU.PvsNPBoundary.polynomialObservableSubcategory.",
       "source": "folio/quantum-observable-universe/information-theory/polynomial-observable-subcategory.md#def:polynomial-observable-subcategory",
       "status": "authored"
     },
@@ -3720,6 +3810,15 @@
       "notation": "projective-line-object",
       "scopeNote": "Defined at def:projective-line-object (definition) in \"Quantum Observable Universes\", section \"Differential structures: categorical Reeb\"; Lean: qou:QOU.ProjectiveLineObject.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/projective-line-object.md#def:projective-line-object",
+      "status": "authored"
+    },
+    {
+      "id": "proton",
+      "prefLabel": "proton",
+      "definition": "*The **proton**, or **categorical proton**, is the baryon governed by the $2 + 1$ strand-weight partition: two up quarks (strand weight $T_3 = +\\tfrac12$) and one down quark (strand weight $T_3 = -\\tfrac12$) bound within the Borromean braid $\\mathcal{B}_3$.*",
+      "notation": "proton",
+      "scopeNote": "Defined at def:categorical-proton (definition) in \"Knots, Particles, and Confinement\", section \"Hadron Algebra and Knot Factorisation\"; Lean: qou:QOU.StandardModel.Particles.protonContent.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.md#def:categorical-proton",
       "status": "authored"
     },
     {
@@ -3806,10 +3905,10 @@
     {
       "id": "q-exponential",
       "prefLabel": "$q$-exponential",
-      "definition": "A grouplike of the $q$-shuffle Hopf algebra $\\mathcal{H}_q$ is an element $g \\in \\mathcal{H}_q$ satisfying $\\Delta_q(g) = g \\otimes g$ and $\\epsilon(g) = 1$. The **$q$-exponential** is the unique grouplike $\\exp_q \\in G(\\mathcal{H}_q)$ satisfying the categorical flow equation",
+      "definition": "Over an [aether algebra](#def:aether-parameter) $R$, let $\\mathcal{H}_q$ be the $q$-shuffle Hopf algebra on $R[[x]]$, with $q$-shuffle coproduct $\\Delta_q$, counit $\\epsilon$ and Jackson derivative $D_q$, as in the [existence statement](#prop:q-exponential-exists). A grouplike of $\\mathcal{H}_q$ is an element $g \\in \\mathcal{H}_q$ satisfying $\\Delta_q(g) = g \\otimes g$ and $\\epsilon(g) = 1$. The **$q$-exponential** is the unique grouplike $\\exp_q \\in G(\\mathcal{H}_q)$ satisfying the categorical flow equation",
       "notation": "q-exponential",
-      "scopeNote": "Defined at def:q-exponential (definition) in \"Quantum Observable Universes\", section \"Linear $q$-transforms: heat, Laplace, Fourier\"; Lean: qou:QOU.QExponential.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/q-exponential.md#def:q-exponential",
+      "scopeNote": "Defined at def:q-exponential (definition) in \"Dynamics of the Vacuum\", section \"The $q$-exponential and the $q$-logarithm\"; Lean: qou:QOU.QExponential.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-exponential.md#def:q-exponential",
       "status": "authored"
     },
     {
@@ -3853,8 +3952,8 @@
       "prefLabel": "$q$-logarithm",
       "definition": "A primitive of $\\mathcal{H}_q$ satisfies $\\Delta_q(p) = p \\otimes 1 + 1 \\otimes p$ and $\\epsilon(p) = 0$, so it has no component in degree $0$. Let every Jackson integer $[n]_q$, $n \\geq 1$, be a unit in the ground ring $R$, and let $\\widehat{\\mathcal{H}}_q = \\prod_{d \\geq 0} (\\mathcal{H}_q)_d$ be the completion of $\\mathcal{H}_q$ in its grading, in which the [$q$-exponential](#def:q-exponential) $\\exp_q$ lives. For an element $p$ with no component in degree $0$ the series $\\mathcal{E}_q(p) = \\sum_{n \\geq 0} p^n/[n]_q!$ converges in $\\widehat{\\mathcal{H}}_q$. A **$q$-logarithm** is a primitive $\\log_q \\in \\widehat{\\mathcal{H}}_q$ with",
       "notation": "q-logarithm",
-      "scopeNote": "Defined at def:q-logarithm (definition) in \"Quantum Observable Universes\", section \"$q$-Exponential and $q$-logarithm\"; Lean: qou:QOU.QLogarithm.inverse.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/q-logarithm.md#def:q-logarithm",
+      "scopeNote": "Defined at def:q-logarithm (definition) in \"Dynamics of the Vacuum\", section \"The $q$-exponential and the $q$-logarithm\"; Lean: qou:QOU.QLogarithm.inverse.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-logarithm.md#def:q-logarithm",
       "status": "authored"
     },
     {
@@ -3916,8 +4015,8 @@
       "prefLabel": "$q$-steps",
       "definition": "Let $R$ be a commutative ring and let the aether parameter $q$ be a unit of $R$. The **$q$-steps** are the forward step, the backward step and the two-sided step",
       "notation": "q-step",
-      "scopeNote": "Defined at def:q-step (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QStep.stepTwo.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/q-step.md#def:q-step",
+      "scopeNote": "Defined at def:q-step (definition) in \"Dynamics of the Vacuum\", section \"The aether ring and chirality\"; Lean: qou:QStep.stepTwo.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-step.md#def:q-step",
       "status": "authored"
     },
     {
@@ -3997,7 +4096,7 @@
       "prefLabel": "quantum entropy",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with quantum temperature $T_q = \\hbar_q$, and let $Z_q(U) = \\gamma_N(|U|\\, z)$ be the partition function of $N$ knot states in a region $U$ of $|U|$ sites, as in the [quantum pressure](#def:quantum-pressure), with traced fugacity $z = \\sum_{s} \\mathrm{tr}_M(b_s)$. The Boltzmann elements $b_s = e^{-\\mathfrak{S}_q(s)/T}$ depend on the temperature, so $z = z(T)$ does too. With the quantum free energy $F_q = -T \\ln Z_q$, the **quantum entropy** of $U$ is $$ S_q(U) = -\\,\\frac{\\partial F_q}{\\partial T}\\bigg|_{V_q}, \\qquad \\text{at } T = T_q, $$ where $\\partial/\\partial T$ is the derivative of the real extension $T \\mapsto -T \\ln \\gamma_N\\bigl(|U|\\, z(T)\\bigr)$ at fixed site count $V_q = |U|$. For the free knot gas, $$ S_q = \\ln Z_q + N\\, T_q\\, \\frac{z'(T_q)}{z(T_q)}, \\qquad T_q S_q = E_q - F_q, \\qquad E_q = T_q^2\\, \\frac{\\partial \\ln Z_q}{\\partial T} = N\\, T_q^2\\, \\frac{z'(T_q)}{z(T_q)}. $$",
       "notation": "quantum-entropy",
-      "scopeNote": "Defined at def:quantum-entropy (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy and temperature\"; Lean: qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp.",
+      "scopeNote": "Defined at def:quantum-entropy (definition) in \"Information-Theoretic Perspectives\", section \"Thermodynamic quantum entropy and Landauer--KMS passivity\"; Lean: qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp.",
       "source": "folio/quantum-observable-universe/information-theory/quantum-entropy.md#def:quantum-entropy",
       "status": "authored"
     },
@@ -4013,7 +4112,7 @@
     {
       "id": "quantum-gauge-group",
       "prefLabel": "quantum gauge group",
-      "definition": "The reconstructed Hopf algebra $H = \\mathrm{End}^{\\otimes}(\\tau)$ gives the **quantum gauge group** $G_q = \\mathrm{SU}_q(2)$, with $q$ categorically fixed by the symmetric braiding eigenvalue.",
+      "definition": "dual to the monoidal endomorphism algebra $\\mathrm{End}^{\\otimes}(\\tau)$, defines the **quantum gauge group** $G_q = \\mathrm{SU}_q(2)$ \\cite{woronowicz1987, klimyk-schmudgen1997}. Its deformation unit $q \\in R^{\\times}$ is fixed categorically by the chiral Hecke braiding on the rank-two fundamental object; the braiding becomes symmetric only at the classical limit $\\delta = 2$, $q = 1$, where $\\mathcal{O}_1(\\mathrm{SU}(2)) = \\mathcal{O}(\\mathrm{SU}(2))$ is the commutative coordinate ring of $\\mathrm{SU}(2)$.",
       "notation": "quantum-gauge-group",
       "scopeNote": "Defined at def:quantum-gauge-group (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.QuantumGaugeGroup.",
       "source": "folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group.md#def:quantum-gauge-group",
@@ -4033,8 +4132,8 @@
       "prefLabel": "quantum Planck constant",
       "definition": "The **quantum Planck constant** is defined as $\\hbar_q = 1 - q^{-1}$. It is the backward [$q$-step](#def:q-step) $\\Delta_-$.",
       "notation": "quantum-planck-constant",
-      "scopeNote": "Defined at def:quantum-planck-constant (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.quantumPlanckConstant.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/quantum-planck-constant.md#def:quantum-planck-constant",
+      "scopeNote": "Defined at def:quantum-planck-constant (definition) in \"Dynamics of the Vacuum\", section \"The aether ring and chirality\"; Lean: qou:QOU.quantumPlanckConstant.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/quantum-planck-constant.md#def:quantum-planck-constant",
       "status": "authored"
     },
     {
@@ -4078,7 +4177,7 @@
       "prefLabel": "quantum temperature",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether parameter $q$ and Planck time $t_P(q) = q/(q-1) = 1/\\hbar_q$. The **quantum temperature** of a region $U \\subset M$ is $$ T_q(U) = \\hbar_q = \\frac{q - 1}{q}, $$ and the **inverse temperature** is $\\beta_q = 1/T_q = t_P(q)$.",
       "notation": "quantum-temperature",
-      "scopeNote": "Defined at def:quantum-temperature (definition) in \"Information-Theoretic Perspectives\", section \"Surface-integral entropy and temperature\"; Lean: qou:QOU.Information.quantumTemperature.",
+      "scopeNote": "Defined at def:quantum-temperature (definition) in \"Information-Theoretic Perspectives\", section \"Thermodynamic quantum entropy and Landauer--KMS passivity\"; Lean: qou:QOU.Information.quantumTemperature.",
       "source": "folio/quantum-observable-universe/information-theory/quantum-temperature.md#def:quantum-temperature",
       "status": "authored"
     },
@@ -4089,6 +4188,15 @@
       "notation": "quantum-universe",
       "scopeNote": "Defined at def:quantum-universe (definition) in \"Quantum Universes\", section \"The Quantum Universe\"; Lean: qou:QOU.QuantumUniverse.",
       "source": "folio/quantum-observable-universe/quantum-universes/quantum-universe.md#def:quantum-universe",
+      "status": "authored"
+    },
+    {
+      "id": "quantum-universe-model",
+      "prefLabel": "model of a quantum universe",
+      "definition": "Given a commutative counting ring $R$, a **model of a quantum universe** over $R$ is a triple $(\\mathbf{C}, A, \\tau)$ equipping a [quantum universe](#def:quantum-universe) $(\\mathbf{C}, A)$ with a strong monoidal **transcription functor** (\\cite{lawvere1963}, \\cite{lack2004}) $$ \\tau \\colon \\mathbf{C} \\xrightarrow{\\ \\tau_{\\mathcal{D}}\\ } \\mathcal{D}_R \\xrightarrow{\\ F\\ } R\\text{-}\\mathbf{Mod} $$ factoring through an $R$-linear balanced braided monoidal category $\\mathcal{D}_R$ equipped with a faithful $R$-linear strong monoidal fibre functor $F \\colon \\mathcal{D}_R \\to R\\text{-}\\mathbf{Mod}$, such that on the transcribed target $\\mathcal{D}_R$: 1. **(Unit simplicity)** Scalar multiplication identifies the counting ring with the transcribed vacuum endomorphisms: $R \\xrightarrow{\\ \\sim\\ } \\mathrm{End}_{\\mathcal{D}_R}(\\mathbf{1}_R)$, $r \\mapsto r \\cdot \\mathrm{id}_{\\mathbf{1}_R}$. 2. **(Universal first-order calculus)** The transcribed multiplication $\\tau_{\\mathcal{D}}(\\mu) \\colon \\tau_{\\mathcal{D}}(A) \\otimes \\tau_{\\mathcal{D}}(A) \\to \\tau_{\\mathcal{D}}(A)$ admits a kernel $\\Omega^1(\\tau_{\\mathcal{D}} A) = \\ker \\tau_{\\mathcal{D}}(\\mu)$ in $\\mathcal{D}_R$.",
+      "notation": "quantum-universe-model",
+      "scopeNote": "Defined at def:quantum-universe-model (definition) in \"Quantum Universes\", section \"The Quantum Universe\"; Lean: qou:QOU.Core.FunctorialModels.QUModel.",
+      "source": "folio/quantum-observable-universe/quantum-universes/quantum-universe-model.md#def:quantum-universe-model",
       "status": "authored"
     },
     {
@@ -4346,7 +4454,7 @@
     {
       "id": "row-binding-edge-share-unknown-mechanism",
       "prefLabel": "binding with unknown-mechanism bulk share",
-      "definition": "| binding with unknown-mechanism bulk share | `binding_edge_share_unknown_mechanism` | Conditional | binding with one-cell edge share (same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2) |",
+      "definition": "| binding with unknown-mechanism bulk share | `binding_edge_share_unknown_mechanism` | Selected | binding with one-cell edge share (same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2) |",
       "notation": "row-binding-edge-share-unknown-mechanism",
       "scopeNote": "Defined at prose:accuracy-dashboard (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md#prose:accuracy-dashboard",
@@ -4364,7 +4472,7 @@
     {
       "id": "row-binding-one-cell-edge-share",
       "prefLabel": "binding with one-cell edge share",
-      "definition": "| binding with one-cell edge share | `binding_one_cell_edge_share` | Conditional | 3D tetrahedral production binding (production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others) |",
+      "definition": "| binding with one-cell edge share | `binding_one_cell_edge_share` | Selected | 3D tetrahedral production binding (production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others) |",
       "notation": "row-binding-one-cell-edge-share",
       "scopeNote": "Defined at prose:accuracy-dashboard (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md#prose:accuracy-dashboard",
@@ -4391,7 +4499,7 @@
     {
       "id": "row-binding-turnback-bulk-share",
       "prefLabel": "binding with turnback bulk share",
-      "definition": "| binding with turnback bulk share | `binding_turnback_bulk_share` | Conditional | binding with one-cell edge share (same one-cell rule with the bulk 1/2 replaced by tr E = 1/[2]) |",
+      "definition": "| binding with turnback bulk share | `binding_turnback_bulk_share` | Selected | binding with one-cell edge share (same one-cell rule with the bulk 1/2 replaced by tr E = 1/[2]) |",
       "notation": "row-binding-turnback-bulk-share",
       "scopeNote": "Defined at prose:accuracy-dashboard (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md#prose:accuracy-dashboard",
@@ -4490,7 +4598,7 @@
     {
       "id": "row-m-mu-type-b",
       "prefLabel": "muon mass with Type-B boundary pole",
-      "definition": "| muon mass with Type-B boundary pole | `m_mu_type_b` | Conditional | proton-to-electron mass ratio (the Type-B pole-corrected proton calibration fixes q0^TypeB); electron mass (electron mass sets the overall MeV scale) |",
+      "definition": "| muon mass with Type-B boundary pole | `m_mu_type_b` | Selected | proton-to-electron mass ratio (the Type-B pole-corrected proton calibration fixes q0^TypeB); electron mass (electron mass sets the overall MeV scale) |",
       "notation": "row-m-mu-type-b",
       "scopeNote": "Defined at prose:accuracy-dashboard (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md#prose:accuracy-dashboard",
@@ -4607,7 +4715,7 @@
     {
       "id": "row-q-beta-tritium-15-strand",
       "prefLabel": "tritium beta-decay Q-value",
-      "definition": "| tritium beta-decay Q-value | `q_beta_tritium_15_strand` | Conditional | neutron beta-decay Q-value (tritium Q-value is the neutron Q-value minus a Coulomb term); helium-3 to tritium Coulomb split (the Coulomb term is presumed to be this row; the basis does not name it; presumed, not read off the basis) |",
+      "definition": "| tritium beta-decay Q-value | `q_beta_tritium_15_strand` | Selected | neutron beta-decay Q-value (tritium Q-value is the neutron Q-value minus a Coulomb term); helium-3 to tritium Coulomb split (the Coulomb term is presumed to be this row; the basis does not name it; presumed, not read off the basis) |",
       "notation": "row-q-beta-tritium-15-strand",
       "scopeNote": "Defined at prose:accuracy-dashboard (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md#prose:accuracy-dashboard",
@@ -4715,7 +4823,7 @@
     {
       "id": "row-v-weak",
       "prefLabel": "electroweak scale",
-      "definition": "| electroweak scale | `v_weak` | Conditional | proton-to-electron mass ratio (the paper table gives the scale as a multiple of the proton mass; the row gloss does not name it; presumed, not read off the basis) |",
+      "definition": "| electroweak scale | `v_weak` | Identification | proton-to-electron mass ratio (the paper table gives the scale as a multiple of the proton mass; the row gloss does not name it; presumed, not read off the basis) |",
       "notation": "row-v-weak",
       "scopeNote": "Defined at prose:accuracy-dashboard (prose) in \"Introduction\", section \"For physicists\".",
       "source": "folio/quantum-observable-universe/introduction/accuracy-dashboard.md#prose:accuracy-dashboard",
@@ -5005,8 +5113,8 @@
       "prefLabel": "symmetric $q$-integer",
       "definition": "The **symmetric $q$-integer** is $[n]_q = \\sum_{i=0}^{n-1} q^{i}\\, q^{-(n-1-i)}$, so that $[2]_q = q + q^{-1}$. The steps satisfy",
       "notation": "symmetric-q-integer",
-      "scopeNote": "Defined at def:q-step (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QStep.stepTwo.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/q-step.md#def:q-step",
+      "scopeNote": "Defined at def:q-step (definition) in \"Dynamics of the Vacuum\", section \"The aether ring and chirality\"; Lean: qou:QStep.stepTwo.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-step.md#def:q-step",
       "status": "authored"
     },
     {
@@ -5073,6 +5181,15 @@
       "status": "authored"
     },
     {
+      "id": "top-quark",
+      "prefLabel": "top quark",
+      "definition": "The heavier quarks are named by weight and generation, as the [strange quark](#def:strange-quark) is: the **charm quark** has weight $+1$ and generation $2$, the **bottom quark** weight $-1$ and generation $3$, and the **top quark** weight $+1$ and generation $3$.",
+      "notation": "top-quark",
+      "scopeNote": "Defined at def:quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/quark.md#def:quark",
+      "status": "authored"
+    },
+    {
       "id": "topological-space",
       "prefLabel": "Topological space",
       "definition": "**Topological space.** A topological space is a set $X$ with a collection of subsets, the open sets, that contains $X$ and is closed under finite intersections and arbitrary unions.",
@@ -5124,6 +5241,15 @@
       "notation": "triton",
       "scopeNote": "Defined at def:triton (definition) in \"Knots, Particles, and Confinement\", section \"Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder\"; Lean: qou:QOU.StandardModel.Particles.triton.",
       "source": "folio/quantum-observable-universe/knots-particles-confinement/triton.md#def:triton",
+      "status": "authored"
+    },
+    {
+      "id": "truncated-action",
+      "prefLabel": "truncated action",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category is preadditive with biadditive $\\otimes$, with $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, and let $A_{\\le 0} \\subseteq A_{\\le 1} \\subseteq \\cdots$ be its symmetric Frobenius truncations, each carrying an evaluation and coevaluation with the [snake identities](#def:snake-identity). Let $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ preserve the truncations: for each $J$ there is $\\Phi_J \\in \\mathrm{End}_{\\mathbf{C}}(A_{\\le J})$ with $\\Phi \\circ \\iota_J = \\iota_J \\circ \\Phi_J$, where $\\iota_J \\colon A_{\\le J} \\to A$ is the inclusion. The **truncated action** of $\\Phi$ at jet order $J$ is the categorical trace",
+      "notation": "truncated-action",
+      "scopeNote": "Defined at def:truncated-action (definition) in \"Dynamics of the Vacuum\", section \"The action on the jet tower\"; Lean: qou:QOU.TruncatedAction.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/truncated-action.md#def:truncated-action",
       "status": "authored"
     },
     {
@@ -5327,7 +5453,7 @@
     {
       "id": "width-length",
       "prefLabel": "width length",
-      "definition": "*Let $\\hbar$, $c$, $m_e$ (CAL-1) and $m_\\pi$ (CAL-3) carry their dimensions, and let $q > 1$ be the aether parameter fixed by CAL-2, with $h = q - q^{-1}$ and the convention-D Markov parameter $z_D = q^3/(q^2+1)$. Write $\\lambda_C = \\hbar/(m_e c)$ and $\\bar\\lambda_\\pi = \\hbar/(m_\\pi c)$, and define the **width length** $$ L_\\beta \\;=\\; \\frac{\\hbar c}{Q_\\beta}, \\qquad Q_\\beta = \\bigl|\\mathrm{tr}_M^{z_D}(\\Delta_S)\\bigr|\\,E_0, \\qquad E_0 = \\frac{m_e c^2}{q(q-1)}, $$ where $\\mathrm{tr}_M^{z}(\\Delta_S) = h^2/2 - h z$ is the [Jones–Markov trace](#thm:jones-markov-trace) of the short nucleon difference. Then:*",
+      "definition": "*Let $\\hbar$, $c$, $m_e$ ($\\mathrm{Cal}_e$) and $m_\\pi$ ($\\mathrm{Cal}_\\pi$) carry their dimensions, and let $q > 1$ be the aether parameter fixed by $\\mathrm{Cal}_q$, with $h = q - q^{-1}$ and the two-row Markov parameter $z_0 = q^3/(q^2+1)$. Write $\\lambda_C = \\hbar/(m_e c)$ and $\\bar\\lambda_\\pi = \\hbar/(m_\\pi c)$, and define the **width length** $$ L_\\beta \\;=\\; \\frac{\\hbar c}{Q_\\beta}, \\qquad Q_\\beta = \\bigl|\\mathrm{tr}_M^{z_0}(\\Delta_S)\\bigr|\\,E_0, \\qquad E_0 = \\frac{m_e c^2}{q(q-1)}, $$ where $\\mathrm{tr}_M^{z}(\\Delta_S) = h^2/2 - h z$ is the [Jones–Markov trace](#thm:jones-markov-trace) of the short nucleon difference. Then:*",
       "notation": "width-length",
       "scopeNote": "Defined at prop:calibration-lengths (proposition) in \"Mass Analysis\", section \"Hecke Mass Normal Form and the Three-Calibration Wedderburn Count\"; Lean: qou:QOU.FluidDynamics.CalibrationLengths.calibration_lengths_statement.",
       "source": "folio/quantum-observable-universe/mass-theory/calibration-lengths.md#prop:calibration-lengths",

@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -35,35 +35,39 @@ open scoped BigOperators
 def boltzmannWith {K : Type*} [Mul K] [Neg K] (expMap : K → K) (β E : K) : K :=
   expMap (-β * E)
 
-/-- Generalized energy read off from weight `y`: `E = -logMap y / β`. -/
-def energyOfWith {K : Type*} [DivisionRing K] (logMap : K → K) (β y : K) : K :=
-  -logMap y / β
+/-- Generalized energy read off from weight `y`: `E = -logMap y / β`, with `1 / β` read as
+`Ring.inverse β` (equal to `β⁻¹` over a division ring, `energyOfWith_eq_div`). -/
+noncomputable def energyOfWith {K : Type*} [Ring K] (logMap : K → K) (β y : K) : K :=
+  -logMap y * Ring.inverse β
+
+/-- Over a division ring the read-off is the quotient `-logMap y / β`. -/
+theorem energyOfWith_eq_div {K : Type*} [DivisionRing K] (logMap : K → K) (β y : K) :
+    energyOfWith logMap β y = -logMap y / β := by
+  rw [energyOfWith, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Read-off is correct**: `energyOfWith logMap β y = -logMap y / β` reproduces the
-Boltzmann weight `y` for `β ≠ 0` whenever `expMap (logMap y) = y`. -/
-theorem boltzmann_energyOf {K : Type*} [Field K]
+Boltzmann weight `y` for a unit `β` whenever `expMap (logMap y) = y`. -/
+theorem boltzmann_energyOf {K : Type*} [CommRing K]
     {expMap logMap : K → K} {β y : K}
-    (hβ : β ≠ 0) (hexp_log : expMap (logMap y) = y) :
+    (hβ : IsUnit β) (hexp_log : expMap (logMap y) = y) :
     boltzmannWith expMap β (energyOfWith logMap β y) = y := by
   unfold boltzmannWith energyOfWith
-  have hcancel : -β * (-logMap y / β) = logMap y := by
-    field_simp [hβ]
+  have hcancel : -β * (-logMap y * Ring.inverse β) = logMap y := by
+    linear_combination logMap y * Ring.mul_inverse_cancel β hβ
   rw [hcancel, hexp_log]
 
 /-- **Uniqueness**: any energy `E` whose Boltzmann weight is `y` equals `energyOfWith logMap β y`
-whenever `β ≠ 0` and `logMap (expMap x) = x`. -/
-theorem energyOf_unique {K : Type*} [Field K]
+whenever `β` is a unit and `logMap (expMap x) = x`. -/
+theorem energyOf_unique {K : Type*} [CommRing K]
     {expMap logMap : K → K} {β y E : K}
-    (hβ : β ≠ 0) (hlog_exp : ∀ x : K, logMap (expMap x) = x)
+    (hβ : IsUnit β) (hlog_exp : ∀ x : K, logMap (expMap x) = x)
     (h : boltzmannWith expMap β E = y) :
     E = energyOfWith logMap β y := by
   unfold boltzmannWith at h
   have hlog : -β * E = logMap y := by
     rw [← h, hlog_exp]
   unfold energyOfWith
-  rw [eq_div_iff hβ]
-  calc E * β = -(-β * E) := by ring
-    _ = -logMap y := by rw [hlog]
+  linear_combination (-Ring.inverse β) * hlog - E * Ring.mul_inverse_cancel β hβ
 
 /-- **Order-reversing**: over an ordered field at `0 < β`, an order-reflecting/preserving `logMap`
 makes a larger Frobenius weight correspond to a lower energy. -/
@@ -71,13 +75,13 @@ theorem energyOf_le_iff {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRi
     {logMap : K → K} {β y₁ y₂ : K}
     (hβ : 0 < β) (hmono : logMap y₂ ≤ logMap y₁ ↔ y₂ ≤ y₁) :
     energyOfWith logMap β y₁ ≤ energyOfWith logMap β y₂ ↔ y₂ ≤ y₁ := by
-  unfold energyOfWith
+  rw [energyOfWith_eq_div, energyOfWith_eq_div]
   rw [div_le_div_iff_of_pos_right hβ, neg_le_neg_iff, hmono]
 
 /-- **Partition function = Frobenius sum**: summing Boltzmann weights of read-off energies over
 blocks `s` recovers the Frobenius weighted sum `∑ d_λ y_λ`. -/
-theorem partition_sum_eq {K : Type*} [Field K] {ι : Type*}
-    (s : Finset ι) {expMap logMap : K → K} (β : K) (hβ : β ≠ 0)
+theorem partition_sum_eq {K : Type*} [CommRing K] {ι : Type*}
+    (s : Finset ι) {expMap logMap : K → K} (β : K) (hβ : IsUnit β)
     (d y : ι → K) (hy : ∀ i ∈ s, expMap (logMap (y i)) = y i) :
     ∑ i ∈ s, d i * boltzmannWith expMap β (energyOfWith logMap β (y i)) =
       ∑ i ∈ s, d i * y i := by

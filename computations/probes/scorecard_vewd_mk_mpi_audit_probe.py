@@ -199,12 +199,12 @@ def evaluate_80dps_vewd_and_mkdv(q0: mp.mpf) -> dict[str, object]:
     ew_bare = q0 * qbal_mp(4, q0) * qbal_mp(6, q0) * qbal_mp(8, q0)
     t_ew = ew_bare * d_haar_rms + ew_zero_gm
     alpha_v = mp.findroot(
-        lambda a: (hbar ** 2) * ew_hab_gm * (a ** 3) - ew_hab_gm * (a ** 2) + t_ew * a - mp.mpf(1),
+        lambda a: (h_hecke ** 2) * ew_hab_gm * (a ** 3) - ew_hab_gm * (a ** 2) + t_ew * a - mp.mpf(1),
         mp.mpf(1) / t_ew,
     )
     nv_pred = mp.mpf(1) / alpha_v
-    nv_lo = mp.mpf(2624181688191) / mp.mpf(10 ** 10)
-    nv_hi = mp.mpf(2624181688194) / mp.mpf(10 ** 10)
+    nv_lo = mp.mpf(2624181688584) / mp.mpf(10 ** 10)
+    nv_hi = mp.mpf(2624181688587) / mp.mpf(10 ** 10)
     nv_in_cut = bool(nv_lo < nv_pred < nv_hi)
 
     me_entry = codata("electron mass energy equivalent in MeV")

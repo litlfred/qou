@@ -220,6 +220,22 @@
         "reviewed_at": "2026-12-09T23:34:47.771Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "1-to-1 match verified: q-zero-complex-extension.lean proves invertibility of q and q^2 + 1 for q in C with 1 < ||q|| and explicitly instantiates the polymorphic CommRing Hecke quadratic, Lusztig bar homomorphism/involution, symmetric Frobenius pairing, and convention-D Markov trace with H_2 -> H_3 tower stabilisation at R = C (q_zero_complex_extension), matching q-zero-complex-extension-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "331f00d31832",
+          "ts": "7bcc42419ed7",
+          "lean": "a7c028f7b140"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:44.880737Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on q-zero-complex-extension.lean; q_zero_complex_extension axioms [propext, Classical.choice, Quot.sound]. For q:ℂ with 1<‖q‖ it proves q and q^2+1 units (the md's non-degeneracy condition and the z=q^3/(q^2+1) denominator), the Hecke quadratic in H2A ℂ (q-q^-1), the bar homomorphism H2(q)→H2(q^-1) sending σ to the inverse generator and involutive, symmetric Frobenius pairing tr_M(xy), and H3A trace stabilisation along iotaAlg — the instantiation the md statement and prf describe ('constructed over an arbitrary CommRing ... instantiating at R=ℂ transfers verbatim'). The prf gives the |q^2+1| >= |q|^2-1 > 0 step that Lean's complex_q_sq_add_one_ne_zero checks. Note: authorNote caveat of 2026-11-29 (Lean proves only complex_q_is_unit) is out of date; the Lean now covers the rank-2 specialisation."
       }
     ],
     "proof-rater-strategy-clarity": [

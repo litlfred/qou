@@ -155,6 +155,26 @@
         "reviewed_at": "2026-12-11T17:26:58.068Z",
         "reviewed_sha": "a6bcf15db406a966307d53340be9ac4df40af402",
         "evidence": "Lean skein_finiteness_bound_statement (skein-finiteness-bound.lean:255-259) compiled, axioms propext/Classical.choice/Quot.sound: P=prod V_i, all V_i>0 -> P>0, boxed [A-1]_q! > [2]_q^(A-1) iff A>=5 for q>1; matches .md:3-29. Fix round 3 only restricts the two-eigenvalue form c+ l+^k + c- l-^k to one-crossing-type chains (M^(i)=T^k_i) and states positivity as V_i>0; correct (mixed chains are products of different T, no such form), not in the Lean and not claimed by it. det T<0 for d in {0,-h,-h/2} rechecked. Proof (-proof.md:7) says proton-first alternating filling, consistent with Table 2. Table 2 .ts title had \\mathfrak/\\dots single-escaped (rendered 'mathfrak'); fixed by reviewer in tbl block only."
+      },
+      {
+        "field_hash": {
+          "md": "d405d1233133",
+          "ts": "2e09db8aa680"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:rc-independent-review-r4-vol3left-2026-12-11 at 2026-12-11T17:26:58.068Z (md hash 0852122f0c00) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:rc-independent-review-r4-vol3left-2026-12-11",
+          "reviewed_at": "2026-12-11T17:26:58.068Z",
+          "md": "0852122f0c00"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
