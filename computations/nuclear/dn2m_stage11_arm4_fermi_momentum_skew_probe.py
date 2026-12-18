@@ -864,6 +864,15 @@ def main() -> int:
                     u_v = (mp.cbrt(mp.mpf(m_v)) - mp.cbrt(mp.mpf(m0))) / (mp.cbrt(mp.mpf(m1)) - mp.cbrt(mp.mpf(m0)))
                     tbl[m_v] = amp * (one - six * u_v * (one - u_v))
                     continue
+                if mode_s11 == "uHO" and idx_c >= 4:
+                    # Stage 12: oscillator count M_HO = M - intruder count, intruder I = 2N+4 moved into each closure.
+                    intr = {28: 8, 50: 10, 82: 12, 126: 14, 184: 16, 258: 18}
+                    i0_v, i1_v = mp.mpf(intr[m0]), mp.mpf(intr[m1])
+                    mh = mp.mpf(m_v) - ((one - f_v) * i0_v + f_v * i1_v)
+                    mh0, mh1 = mp.mpf(m0) - i0_v, mp.mpf(m1) - i1_v
+                    u_v = (mp.cbrt(mh) - mp.cbrt(mh0)) / (mp.cbrt(mh1) - mp.cbrt(mh0))
+                    tbl[m_v] = amp * (one - six * u_v * (one - u_v))
+                    continue
                 if mode_s11 == "k0" and sk != zero:
                     sk = zero
                 if mode_s11 == "kproj" and sk != zero:

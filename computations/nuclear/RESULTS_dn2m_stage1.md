@@ -445,3 +445,14 @@ All other parts are main's arm_4. The ref arm reproduces main exactly.
 - **Reading (a) holds for binding and Q_α.** The derived u profile stays on main's error scale (Q_α 19.73 % < 1.25 × 17.93 %). It recovers about a third of what k = 4 gains over no skew (binding 0.619 → 0.603 against 0.557; Q_α 20.13 → 19.73 against 17.93). u and its polynomial stand-in agree.
 - **The α half-lives break.** The WKB median goes from 1.35 to 5.4 dex, and ²¹⁰Po from 0.5 to 16.6 dex. Just past N = 126, k = 4 sets a Q_α that the derived profile does not reproduce, and the half-life is exponentially sensitive to it. This was not among the preregistered readings, and it is reported as found.
 - Conclusion: k_skew = 4 is still a selected constant. The Fermi-momentum variable explains part of its sign and size, not the N = 126 behaviour. Nothing is adopted, and production is unchanged.
+
+## Stage 12: shell profile between oscillator closures, shifted by the spin-orbit intruders (preregistered)
+
+| arm | binding 2548 | Q_α 1051 | Q_α A≥150 | Q_α 150–209 | Q_β 1013 | WKB 6 | ²¹⁰Po WKB |
+|---|---|---|---|---|---|---|---|
+| ref (main, k = 4) | 0.5571 % | 17.93 % | 15.53 % | 23.01 % | 9.631 % | 1.35 dex | 0.51 dex |
+| u (stage 11) | 0.6027 % | 19.73 % | 18.64 % | 23.86 % | 9.646 % | 5.39 dex | 16.6 dex |
+| **uHO (intruder-shifted)** | 0.6008 % | 19.31 % | 18.58 % | 23.83 % | 9.655 % | 5.22 dex | 16.0 dex |
+
+- **Reading (b).** Binding and Q_α stay on scale, but the WKB median of 5.22 dex is above 2 × 1.35, so (a) fails. The intruder shift moves every column slightly toward ref (Q_α 19.73 → 19.31 %), but it does not supply the N = 126 behaviour: ²¹⁰Po stays at 16 dex.
+- Two derived profiles (stages 11 and 12) both reproduce binding and Q_α on main's scale and both lose the α half-lives. What k = 4 carries is concentrated at the ²¹⁰Po Q_α, which neither profile reproduces. k_skew = 4 stays a selected constant, and production is unchanged.
