@@ -24,6 +24,23 @@
         "reviewed_at": "2026-12-18T14:46:22.184Z",
         "reviewed_sha": "11d9a7dc1f237c722a71a02cdce51677c1e5544a",
         "evidence": "Lean jimbo_braiding_commutes_with_coproducts (lean/BraidKnotOctonion/JimboCoproductCommute.lean:524) compiled on main+F1+W3, axioms propext/Classical.choice/Quot.sound. Over [CommRing R] with q*qi=1 (= q a unit), all n, d. Checked the encodings against the statement: braidOp (:55) with jimboDiag = q on x=y, q-qi on x<y, 0 otherwise, plus the swap, is the stated Ř (Ř(e_x⊗e_y)=e_y⊗e_x+[x<y](q-q^-1)e_x⊗e_y); jimboGen_mulVec ties it to jimboHeckeHom (the H_{n+1} action of 'Jimbo's theorem', a proved algebra hom in GeneralNOcneanuMarkovTraceTower); coprodE = tailOp 1 kE a b is Σ_m 1..1⊗E⊗K..K with E=e_ab, K=q on a, qi on b; coprodF = tailOp kF 1 b a is Σ K^-1..K^-1⊗F⊗1..1; diagOp h is h^{⊗(n+1)}; adjacency b+1=a. The invariants corollary is jimboHeckeHom_preserves_invariants (:543). Nit (not blocking): the closing paragraph's colour relabelling x -> d-1-x to prop:colour-singlet-flavour-generator is stated in prose only (outside the italic statement; the .ts authorNote says so)."
+      },
+      {
+        "field_hash": {
+          "md": "dae0be3ee53e",
+          "ts": "5af9334ed8a6",
+          "lean": "02e1e459cb48",
+          "lean_statement": "d2d8bcb5fa07"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R11-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:45:39.500Z",
+        "reviewed_sha": "6af87541969d686fb8ace2c2076434b1a803def7",
+        "evidence": "R11 at 6af8754196 (F1 99c14cd1c9 + main a105485cf7). Lean BraidKnotOctonion/JimboCoproductCommute.lean:570 jimbo_braiding_commutes_with_coproducts recompiled on a rebuilt stale cone, 0 errors; axioms propext/Classical.choice/Quot.sound (also jimboEnd_preserves_invariants). Statement matches: commutative ring, q*qi=1 (q a unit), all n,d; braidOp (:58) is R-check(e_x(x)e_y)=e_y(x)e_x+[x<y](q-q^-1)e_x(x)e_y, R-check(e_x(x)e_x)=q e_x(x)e_x; jimboEnd (:523) is the library Hecke action read in Module.End and jimboEnd_sigma (:532) sends sigma_k to R-check_k (the 'by Jimbo's theorem these define an action' sentence is now a proved conjunct); coprodE/F (:87,:91) are 1 before, E=e_ab, K=q^{e_aa-e_bb} after / K^-1 before, F=e_ba, 1 after; conclusion: every x commutes with Delta^(n)E, Delta^(n)F and every h^{(x)(n+1)}; invariants corollary = jimboEnd_preserves_invariants. Restatement over Module.End (2cb58509ab, 6af8754196) changes no statement content. Colour relabelling x->d-1-x remains prose-only (stated as such in .ts note); it is an explanatory remark, not part of the statement."
       }
     ]
   }

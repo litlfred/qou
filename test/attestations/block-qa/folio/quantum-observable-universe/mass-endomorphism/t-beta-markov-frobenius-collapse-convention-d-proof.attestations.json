@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-18T14:46:17.088Z",
         "reviewed_sha": "11d9a7dc1f237c722a71a02cdce51677c1e5544a",
         "evidence": "Narrative is the human version of the Lean: blockwise reduction via wtrace_apply; anti-involution = Hecke.dagOp; diagonal form D_T = pairW (product of gfac: offDiag = 1 + a(d)a(-d) for d <= -2, else 1) with the intertwining diag_mul_repOf_dag (:397) proved generator by generator (pairW_mul_genMat) and extended through products; positivity pairW_pos_of_isUnit/offDiag_pos_of_isUnit (:311,:367) via (x-x^-1)^2 - (q-q^-1)^2 > 0, over an ordered commutative ring with q*qi=1 and pole units, as the text says; (I),(P), null cone = trace_repOf_dag, trace_repOf_mul_dag_nonneg, trace_repOf_mul_dag_eq_zero_iff, weighted_trace_repOf_mul_dag_eq_zero_iff; collapse = completing the square with wtrace_one in t_beta_collapse_conventionD. Explains why each step holds; not a transcription."
+      },
+      {
+        "field_hash": {
+          "md": "f718fc104ee8",
+          "ts": "30262a396f96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R11-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:45:43.509Z",
+        "reviewed_sha": "6af87541969d686fb8ace2c2076434b1a803def7",
+        "evidence": "R11 at 6af8754196. Proof block unchanged since R9's pass; re-recorded because the Lean proofs changed. It explains the mechanism (block-by-block reduction, palindromic relations give dag, the positive diagonal form D_T making Young's seminormal blocks self-adjoint, positivity via (x-x^-1)^2-(q-q^-1)^2>0, weighted squares, Ocneanu weights zero on three-row shapes, completing the square) and every Lean name it cites exists in WtraceTwistedPositivity.lean."
       }
     ]
   }
