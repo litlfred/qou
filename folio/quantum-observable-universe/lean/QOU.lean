@@ -2653,6 +2653,10 @@ import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
 import QOU.StandardModel.HiggsSplitLinkBond
+import QOU.StandardModel.HiggsCPSymmetryTypes
+import QOU.StandardModel.EWGenusBudgetCandidates
+import QOU.StandardModel.ElectroweakSectorCanonicalCriteriaN12
+import QOU.StandardModel.InvolutionBridgeN12
 import QOU.StandardModel.HopfFramingAndHirzebruchDefect
 import QOU.StandardModel.HurwitzOmegaCyclesImaginaryUnits
 import QOU.StandardModel.HyperchargeBatteryReduction

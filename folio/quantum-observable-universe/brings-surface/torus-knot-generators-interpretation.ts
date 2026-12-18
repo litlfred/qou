@@ -10,5 +10,6 @@ export default remark({
     "prop:cohomological-embedding",
     "rem:color-tube-interpretation",
     "def:recursive-brane-tower",
+    "ident:electroweak-higgs-torus-link-triplet",
   ],
 });
