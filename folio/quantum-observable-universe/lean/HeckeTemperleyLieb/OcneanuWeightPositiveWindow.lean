@@ -4,7 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Real.Archimedean
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -96,7 +96,8 @@ theorem weight_pos_iff {q : ℝ} (hq : 1 < q) (z : ℝ) (mu : YoungDiagram) :
 theorem cellFactor_pos {q z : ℝ} (hq : 1 < q) (hz0 : 0 ≤ z) (hzh : z ≤ q - q⁻¹)
     (c : ℕ × ℕ) : 0 < cellFactor q z c := by
   have hq0 : 0 < q := by linarith
-  have hqh : q * (q - q⁻¹) = q ^ 2 - 1 := by field_simp
+  have hqh : q * (q - q⁻¹) = q ^ 2 - 1 := by
+    linear_combination -(mul_inv_cancel₀ hq0.ne')
   set a := q ^ (2 * c.1) with ha
   set b := q ^ (2 * c.2) with hb
   have ha0 : 0 < a := by positivity
@@ -172,7 +173,8 @@ theorem not_both_pos_of_neg {f : ℕ → ℝ} {n : ℕ} (hf : f n < 0) :
 theorem exists_col_neg {q z : ℝ} (hq : 1 < q) (hz : q - q⁻¹ < z) :
     ∃ n, cellFactor q z (n, 0) < 0 := by
   have hq0 : 0 < q := by linarith
-  have hqh : q * (q - q⁻¹) = q ^ 2 - 1 := by field_simp
+  have hqh : q * (q - q⁻¹) = q ^ 2 - 1 := by
+    linear_combination -(mul_inv_cancel₀ hq0.ne')
   have hd : 0 < q * z - (q ^ 2 - 1) := by nlinarith
   have hq2 : 1 < q ^ 2 := by nlinarith
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (q * z / (q * z - (q ^ 2 - 1))) hq2
@@ -234,7 +236,8 @@ theorem half_h_pos {q : ℝ} (hq : 1 < q) (mu : YoungDiagram) :
 theorem conventionD_gt_h {q : ℝ} (hq : 1 < q) : q - q⁻¹ < q ^ 3 / (q ^ 2 + 1) := by
   have hq0 : 0 < q := by linarith
   rw [lt_div_iff₀ (by positivity)]
-  have : (q - q⁻¹) * (q ^ 2 + 1) = q ^ 3 - q⁻¹ := by field_simp; ring
+  have : (q - q⁻¹) * (q ^ 2 + 1) = q ^ 3 - q⁻¹ := by
+    linear_combination (-q) * (mul_inv_cancel₀ hq0.ne')
   rw [this]
   have : 0 < q⁻¹ := inv_pos.mpr hq0
   linarith
