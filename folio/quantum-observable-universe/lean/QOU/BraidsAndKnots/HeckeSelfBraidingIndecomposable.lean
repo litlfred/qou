@@ -166,4 +166,47 @@ theorem idempotent_trivial_and_sq_zero_trivial (hC : NoTensorZeroDivisors C) {X 
     · exact Or.inr (sub_eq_zero.mp h).symm
   · rcases hC _ _ (tensor_self_eq_zero_of_sq_zero hs hH hn) with h | h <;> exact h
 
+omit [MonoidalPreadditive C] in
+/-- **The Hecke square identity.** Under a Hecke self-braiding with unit parameter, every
+endomorphism `f` of `X` satisfies `f ⊗ f = (f ≫ f) ⊗ 𝟙`.
+
+Proof: with `P = f ⊗ 𝟙`, `Q = 𝟙 ⊗ f`, naturality gives `P ≫ β = β ≫ Q`, `Q ≫ β = β ≫ P`, so
+`P ≫ β² ≫ P = β² ≫ P ≫ P`. Expanding `β² = s β + 𝟙` on both sides leaves
+`s • (β ≫ Q ≫ P) = s • (β ≫ P ≫ P)`, and `Q ≫ P = f ⊗ f`, `P ≫ P = (f ≫ f) ⊗ 𝟙`.
+It contains the idempotent and nilpotent lemmas above as special cases. -/
+theorem tensor_self_eq_sq_tensor_id {X : C} {s : R} (hs : IsUnit s)
+    (hH : IsHeckeSelfBraiding X s) (f : X ⟶ X) :
+    f ⊗ₘ f = (f ≫ f) ⊗ₘ 𝟙 X := by
+  set P := f ⊗ₘ 𝟙 X with hPdef
+  set Q := 𝟙 X ⊗ₘ f with hQdef
+  set b := (β_ X X).hom with hb
+  have hP : P ≫ b = b ≫ Q := BraidedCategory.braiding_naturality _ _
+  have hQ : Q ≫ b = b ≫ P := BraidedCategory.braiding_naturality _ _
+  have hPP : P ≫ P = (f ≫ f) ⊗ₘ 𝟙 X := by
+    rw [hPdef, tensorHom_comp_tensorHom, Category.comp_id]
+  have hQP : Q ≫ P = f ⊗ₘ f := by
+    rw [hQdef, hPdef, tensorHom_comp_tensorHom, Category.id_comp, Category.comp_id]
+  have hH' : b ≫ b = s • b + 𝟙 (X ⊗ X) := hH
+  have hswap : P ≫ (b ≫ b) ≫ P = (b ≫ b) ≫ (P ≫ P) := by
+    calc P ≫ (b ≫ b) ≫ P = ((P ≫ b) ≫ b) ≫ P := by simp only [Category.assoc]
+      _ = ((b ≫ Q) ≫ b) ≫ P := by rw [hP]
+      _ = (b ≫ (Q ≫ b)) ≫ P := by simp only [Category.assoc]
+      _ = (b ≫ (b ≫ P)) ≫ P := by rw [hQ]
+      _ = (b ≫ b) ≫ (P ≫ P) := by simp only [Category.assoc]
+  have hL : P ≫ (b ≫ b) ≫ P = s • (b ≫ (f ⊗ₘ f)) + (f ≫ f) ⊗ₘ 𝟙 X := by
+    rw [hH', Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul,
+      Category.id_comp, hPP, ← Category.assoc, hP, Category.assoc, hQP]
+  have hR : (b ≫ b) ≫ (P ≫ P) = s • (b ≫ ((f ≫ f) ⊗ₘ 𝟙 X)) + (f ≫ f) ⊗ₘ 𝟙 X := by
+    rw [hH', Preadditive.add_comp, Linear.smul_comp, Category.id_comp, hPP]
+  have h2 : s • (b ≫ (f ⊗ₘ f)) = s • (b ≫ ((f ≫ f) ⊗ₘ 𝟙 X)) := by
+    have := hL.symm.trans (hswap.trans hR)
+    exact add_right_cancel this
+  have h3 : b ≫ (f ⊗ₘ f) = b ≫ ((f ≫ f) ⊗ₘ 𝟙 X) := by
+    obtain ⟨t, rfl⟩ := hs
+    have := congrArg (fun x => (↑t⁻¹ : R) • x) h2
+    simpa [smul_smul] using this
+  calc f ⊗ₘ f = (β_ X X).inv ≫ (b ≫ (f ⊗ₘ f)) := by rw [hb]; simp
+    _ = (β_ X X).inv ≫ (b ≫ ((f ≫ f) ⊗ₘ 𝟙 X)) := by rw [h3]
+    _ = (f ≫ f) ⊗ₘ 𝟙 X := by rw [hb]; simp
+
 end QOU.BraidsAndKnots.HeckeSelfBraiding
