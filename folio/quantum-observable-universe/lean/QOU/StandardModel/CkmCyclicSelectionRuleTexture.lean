@@ -44,7 +44,7 @@ Results.
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no `sorry`, no axioms beyond Lean's core three.
 
--- Ref: [grimus-joshipura-lavoura-simoes2004]
+-- Ref: [grimus-joshipura-lavoura-tanimoto2004]
 -- Ref: [branco-emmanuel-costa-simoes2010]
 -- Ref: [fritzsch-xing2000]
 -/

@@ -110,16 +110,16 @@ rephasing invariants.
 
 | Ref | Covers | In bib? | Where it belongs |
 |---|---|---|---|
-| Grimus, Joshipura, Lavoura, Simões, *Symmetry realization of texture zeros*, EPJC 38 (2004) 227, hep-ph/0405016 | Every texture zero can be enforced by an abelian symmetry; the general method behind §2(b)/R1–R3 | **no** — propose `grimus-joshipura-lavoura-simoes2004` | conj block + new Lean header; **must cite**: R1–R3 are instances |
-| Branco, Emmanuel-Costa, Simões, *Nearest-neighbour interaction from an abelian symmetry and deviations from Hermiticity*, arXiv:1001.5065 (journal to confirm) | NNI quark texture from `ℤ₄` (minimal; `ℤ₂`, `ℤ₃` fail), 2HDM | **no** — propose `branco-emmanuel-costa-simoes2010` | **must cite**: closest prior art; our `ℤ/3` fails / `ℤ/4` works matches theirs |
+| Grimus, Joshipura, Lavoura, Tanimoto, *Symmetry realization of texture zeros*, EPJC 36 (2004) 227–232, hep-ph/0405016 | Every texture zero can be enforced by an abelian symmetry; the general method behind §2(b)/R1–R3 | added: `grimus-joshipura-lavoura-tanimoto2004` | conj block + new Lean header; **must cite**: R1–R3 are instances |
+| Branco, Emmanuel-Costa, Simões, *Nearest-neighbour interaction from an abelian symmetry and deviations from Hermiticity*, PLB (2010) 62–67, doi 10.1016/j.physletb.2010.05.009, arXiv:1001.5065 | NNI quark texture from `ℤ₄` (minimal; `ℤ₂`, `ℤ₃` fail), 2HDM | added: `branco-emmanuel-costa-simoes2010` (volume not verified) | **must cite**: closest prior art; our `ℤ/3` fails / `ℤ/4` works matches theirs |
 | Emmanuel-Costa, Simões, *NNI from a minimal discrete flavour symmetry within SU(5)*, arXiv:1102.3729 | `ℤ₄` NNI in SU(5) GUT | **no** — propose `emmanuel-costa-simoes2011` | remark |
 | Braden, Disney-Hogg, *Bring's curve: old and new*, arXiv:2208.13692 | Bring `= X(Γ₀(2)∩Γ(5))`; `Jac ~ E⁴`, `(50a)⁴` over ℚ; genus-2 quotient `= X₀(50)`; period matrix | yes (`braden-disney-hogg-2022`) | cite where Bring's modularity is used; corrects "Bring is X(5)": it is a cubic cover of `X(5)` |
 | Novichkov, Penedo, Petcov, Titov, *Modular A₅ symmetry for flavour model building*, JHEP 04 (2019) 174 | level-5 (`Γ₅ ≅ A₅`) modular forms, lepton models | yes | prior art for any "level-5 Yukawa" claim |
-| Ding, King, Liu, *Neutrino mass and mixing with A₅ modular symmetry*, PRD 100 (2019) 115005, arXiv:1903.12588 | level-5 lepton models | **no** — propose `ding-king-liu2019-a5` | remark |
-| Yao, Liu, Ding, *Fermion masses and mixing from the double cover and metaplectic cover of the A₅ modular group*, arXiv:2011.03501 | `A₅'` modular, **includes quark sector / CKM** | **no** — propose `yao-liu-ding2020-a5prime` | **must cite**: level-5 modular CKM exists; it is a fitted model, not a texture derivation |
-| Lu, Liu, Ding, *Modular symmetry origin of texture zeros and quark lepton unification*, PRD 101 (2020) 115020, arXiv:1912.07573 | texture zeros from modular weights (level 3, `T'`); six quark zero patterns; **no** NNI/Fritzsch | **no** — propose `lu-liu-ding2020` | **must cite** next to any modular-texture claim |
+| Ding, King, Liu, *Neutrino mass and mixing with A₅ modular symmetry*, PRD 100 (2019) 115005, arXiv:1903.12588 | level-5 lepton models | added: `ding-king-liu2019-a5-modular` | remark |
+| Yao, Liu, Ding, *Fermion masses and mixing from the double cover and metaplectic cover of the A₅ modular group*, arXiv:2011.03501 | `A₅'` modular, **includes quark sector / CKM** | added: `yao-liu-ding2021-a5-double-cover` (PRD 103, 095013) | **must cite**: level-5 modular CKM exists; it is a fitted model, not a texture derivation |
+| Lu, Liu, Ding, *Modular symmetry origin of texture zeros and quark lepton unification*, PRD 101 (2020) 115020, arXiv:1912.07573 | texture zeros from modular weights (level 3, `T'`); six quark zero patterns; **no** NNI/Fritzsch | added: `lu-liu-ding2020-modular-texture-zeros` | **must cite** next to any modular-texture claim |
 | Feruglio, *Are neutrino masses modular forms?* (2017) | modular flavour | yes (`feruglio2017-modular-neutrinos`) | already present |
-| Ludl, Grimus, *A complete survey of texture zeros in general and symmetric quark mass matrices*, PLB 744 (2015), arXiv:1501.04942 | exhaustive texture-zero classification (framing c) | **no** — propose `ludl-grimus2015` | remark on texture landscape |
+| Ludl, Grimus, *A complete survey of texture zeros in general and symmetric quark mass matrices*, PLB (2015), arXiv:1501.04942 | exhaustive texture-zero classification (framing c) | added: `ludl-grimus2015-quark-texture-zeros` (volume/pages/DOI not verified) | remark on texture landscape |
 | Fritzsch 1977/1979; Fritzsch–Xing 1995, 2000 | nearest-neighbour textures | yes | already cited |
 | Jarlskog 1985 | invariant | yes | already |
 | Cremades, Ibáñez, Marchesano, hep-th/0302105, hep-th/0404229 | Yukawas as theta-function overlaps (intersecting/magnetised branes) | **no** | prior art for "overlap on a Riemann surface" (A7) |
@@ -204,8 +204,7 @@ The new Lean module is imported from `QOU.lean`; no content block references it 
 2. Whether to restate `conj:common-scale-skew-cayley-ckm-texture` so its premise is the
    `C₅` spurion bridge (R5) plus the phase, with the texture as a theorem (math PR, needs
    a tap).
-3. Whether to add the five "must cite" bib entries (Grimus et al. 2004; Branco et al.
-   2010; Yao–Liu–Ding 2020; Lu–Liu–Ding 2020; Ding–King–Liu 2019) and correct any corpus
+3. (Bib entries: done after the 14:32Z "Open both PRs" tap.) Whether to correct any corpus
    wording that calls Bring "X(5)" (it is `X(Γ₀(2)∩Γ(5))`, a cubic cover of `X(5)`).
 
 ## Sources

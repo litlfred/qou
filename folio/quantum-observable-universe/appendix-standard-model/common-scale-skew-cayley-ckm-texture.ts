@@ -17,6 +17,12 @@ export default conjecture({
     "wolfenstein1983",
     "fritzsch-xing1995",
     "fritzsch-xing2000",
+    "grimus-joshipura-lavoura-tanimoto2004",
+    "branco-emmanuel-costa-simoes2010",
+    "lu-liu-ding2020-modular-texture-zeros",
+    "yao-liu-ding2021-a5-double-cover",
+    "ding-king-liu2019-a5-modular",
+    "ludl-grimus2015-quark-texture-zeros",
   ],
   tags: [
     "appendix",
