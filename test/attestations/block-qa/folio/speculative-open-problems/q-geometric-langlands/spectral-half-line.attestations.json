@@ -199,6 +199,22 @@
         "reviewed_at": "2026-11-21T07:59:50.941Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only ('We have' became 'Here'). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean: given α = q^ρ and \\ | α\\ | = √q with q > 1 ⇒ Re ρ = ½. Faithful. Σ Re ρ = 4 from the ρ ↦ 1−ρ pairing ✓; the {0.3, 0.7} example is correct. md says honestly that Spec(ξ_q) ↔ Frobenius exponents is not established."
+      },
+      {
+        "field_hash": {
+          "md": "627cd0475e92",
+          "ts": "bc595dc3ca35",
+          "lean": "558cea5561cf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:45.282355Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Structural: no narrative proof (no prf:spectral-half-line, no Proof. paragraph). Lean OK: spectral-half-line.lean compiles (lean-direct exit 0), spectral_half_line and reeb_spectrum_sum_re axioms [propext, Classical.choice, Quot.sound]. lean.ref spectral_half_line takes the coordinate relation α_i = q^ρ_i and |α_i| = q^(1/2) as hypotheses and concludes Re ρ_i = 1/2; the Reeb identification is HasReebSpectralCoords (no instance, bean qou-qspc) via reeb_spectrum_on_critical_line; Σ Re ρ_i = 4 is reeb_spectrum_sum_re (functional equation only). Needs fix: add prf:spectral-half-line (|q^ρ| = q^Re ρ for real q>0; injectivity of t ↦ q^t for q>1; reflection ρ ↦ 1-ρ summed over the Weil pairing for Σ Re = 4) and state the Reeb identification as the hypothesis it is."
       }
     ],
     "proof-rater-strategy-clarity": [
