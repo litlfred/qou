@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mass-identity-kz-every-coupling",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mass-identity-kz-every-coupling",
+  "kind": "proof",
+  "title": "Proof that the braid-class mass is a limit of KZ multiplicative integrals at every coupling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mass-identity-kz-every-coupling"
+  ],
+  "text": "mass-identity-kz-every-coupling-proof.md",
+  "provenance": "authored"
+}

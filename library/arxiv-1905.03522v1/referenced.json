@@ -1,0 +1,75 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Electrical varieties as vertex integrable statistical models",
+    "version": "v1",
+    "document_number": "arXiv:1905.03522v1",
+    "date": "2019",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1905.03522v1.pdf",
+    "sha256": "4aece3f7e15468020d3f28b1b4d4ada8256721a72b42b9c90e3280bd97da9544",
+    "bytes": 9589811,
+    "mtime": "2026-12-18T17:50:26Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2. The definition of the electrical variety",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "3. Electrical varieties as vertex statistical models",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "4. Electrical varieties of standard graphs",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "5. Electrical varieties as deformation of Lusztig varieties",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "6. Discrete integrable dynamics of electrical varieties",
+      "page": 24
+    },
+    {
+      "level": 1,
+      "title": "7. Further developments",
+      "page": 28
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 29
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1905.03522v1"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld by the owner's fair-use ruling (Carl, 2026-12-04): 'this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source'. arXiv non-exclusive distribution licence (read 2026-12-18) does not permit redistribution. The KG holds identity, outline, and short excerpts of the results the folio formalises, each linked back to the source."
+  }
+}

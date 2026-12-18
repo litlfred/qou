@@ -1,0 +1,58 @@
+{
+  "jets": {
+    "q": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "-1/q": [
+      "-1",
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    "1/q": [
+      "1",
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "-q": [
+      "-1",
+      "-1",
+      "-1",
+      "-1",
+      "-1"
+    ]
+  },
+  "D": {
+    "D(q,q)": "-1/((hbar - 1)*(hbar + 1))",
+    "D(q,-1/q)": "(hbar - 1)*(hbar + 1)",
+    "D(q,1/q)": "-(hbar - 1)*(hbar + 1)",
+    "D(q,-q)": "1/((hbar - 1)*(hbar + 1))",
+    "D(-1/q,q)": "(hbar - 1)*(hbar + 1)",
+    "D(-1/q,-1/q)": "hbar**2 + 1",
+    "D(-1/q,1/q)": "-hbar**2 - 1",
+    "D(-1/q,-q)": "-(hbar - 1)*(hbar + 1)",
+    "D(1/q,q)": "-(hbar - 1)*(hbar + 1)",
+    "D(1/q,-1/q)": "-hbar**2 - 1",
+    "D(1/q,1/q)": "hbar**2 + 1",
+    "D(1/q,-q)": "(hbar - 1)*(hbar + 1)",
+    "D(-q,q)": "1/((hbar - 1)*(hbar + 1))",
+    "D(-q,-1/q)": "-(hbar - 1)*(hbar + 1)",
+    "D(-q,1/q)": "(hbar - 1)*(hbar + 1)",
+    "D(-q,-q)": "-1/((hbar - 1)*(hbar + 1))"
+  },
+  "F1_D(q,q)=T": true,
+  "F2_D(q,1/q)=1-hbar^2": true,
+  "F2_T_times_D(q,1/q)=1": true,
+  "F3_no_D_equals_+-Tsym": true,
+  "F4_Tsym=(1-h)/(1-h-h^2)": true,
+  "F4_fibonacci_coeffs": true,
+  "F5_bar_diagonals_poly_deg<=2": true,
+  "F5_infinite_only_for_(+-q,+-q)": true
+}

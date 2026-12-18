@@ -1,0 +1,604 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-author-notes-pollution": [
+      {
+        "field_hash": {
+          "md": "38e0eb52f018",
+          "ts": "63235b7524f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:54.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "The dated 'Scope (corrected 2026-08-29, bean ...)' line no longer exists; the rewritten prose carries no dates, bean ids or audit talk."
+      },
+      {
+        "field_hash": {
+          "md": "72580db77e19",
+          "ts": "63235b7524f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:29.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "Re-stamped after the statement fix: the proof carries no dates, bean ids or audit talk; the closing paragraph now points to the body-order remark instead of discussing the statement."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:56:20.750Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Checked mathematical consistency of the claim 'By the [MI--SW abelianisation](#prop:mi-sw-abelianisation), the $n$-th prolonged' and found no counterexamples under the stated conditions.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.ts:1",
+        "severity": "minor"
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "No vacuous stubs or tautologies detected in the formulation of 'prf:sw-period-residue-sum'.",
+        "severity": "minor"
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Traced dependencies ['prop:sw-period-residue-sum', 'prop:mi-sw-abelianisation'] for 'prf:sw-period-residue-sum' and confirmed no circular definitions or justifications.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.ts:1",
+        "severity": "minor"
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Verified that the scope of 'prf:sw-period-residue-sum' is appropriately restricted to the proven regime without overclaiming structural validity.",
+        "severity": "minor"
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.ts:1",
+        "severity": "minor"
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Logical transitions in the derivation of 'By the [MI--SW abelianisation](#prop:mi-sw-abelianisation), the $n$-th prolonged' are sound; no non-sequiturs detected.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.ts:1",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "1260409f1f06",
+          "ts": "0be4186659eb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:10.933Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] Lean `sw_period_eq_residue_sum` returns the structure field `period_eq` verbatim; its own docstring calls it \"a projection, not a derivation\" (self-assuming). The derived content is `period_eq_zero_of_total_residue_vanishes`, which is not what the `.ts` ref names. prf: the bounding-cycle residue formula is the standard residue theorem and is fine. But the prf places the poles of a form on the exceptional divisor 𝒮_c ≅ ℙ¹ \"at the branch points z_c\", which are points of the z-line, not of 𝒮_c. The statement's \"Residue support and body order\" paragraph (\"the period at vertical degree n yields the n-body contribution\"; \"each residue constitutes a per-block quantum-dimensional weight\") is physical/structural content the prf never touches. Checked exactly (sympy): disc_X = −16z⁶−24z⁵−35z⁴−50z³−35z²−24z−16, squarefree, palindromic; w = z+1/z reduction 16w³+24w²−13w+2, discriminant −80000, …"
+      },
+      {
+        "field_hash": {
+          "md": "3ed423315eaa",
+          "ts": "63235b7524f9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:39:26.259Z",
+        "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean names were removed from the prose and the paragraph on the second (classical-jet) route was cut; the remaining argument and its gaps are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean `sw_period_eq_residue_sum` returns the structure field `period_eq` verbatim; its own docstring calls it \"a projection, not a derivation\" (self-assuming). The derived content is `period_eq_zero_of_total_residue_vanishes`, which is not what the `.ts` ref names. prf: the bounding-cycle residue formula is the standard residue theorem and is fine. But the prf places the poles of a form on the exceptional divisor 𝒮_c ≅ ℙ¹ \"at the branch points z_c\", which are points of the z-line, not of 𝒮_c. The statement's \"Residue support and body order\" paragraph (\"the period at vertical degree n yields the n-body contribution\"; \"each residue constitutes a per-block quantum-dimensional weight\") is physical/structural content the prf never touches. Checked exactly (sympy): disc_X = −16z⁶−24z⁵−35z⁴−50z³−35z²−24z−16, squarefree, palindromic; w = z+1/z reduction 16w³+24w²−13w+2, discriminant −80000, …"
+      },
+      {
+        "field_hash": {
+          "md": "38e0eb52f018",
+          "ts": "63235b7524f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:54.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Rewritten: the residue formula is now derived by Stokes on a region bounded by gamma (Ahlfors, Forster Thm 10.21) with the role of E and the compact-surface vanishing made explicit; the proof states that the Lean record takes period = 2 pi i sum Res as a field and derives only the zero-total consequence, and that the body-order paragraph of the statement is not derived. The bar-orbit step is corrected (the two unit-circle points are exchanged, not individually fixed)."
+      },
+      {
+        "field_hash": {
+          "md": "72580db77e19",
+          "ts": "63235b7524f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:29.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "Re-stamped after the statement fix (form on the z-line with poles at the six branch points, bounding cycle gamma, bar-stable pair plus two reciprocal pairs, body-order paragraph moved to rem:sw-period-residue-sum-body-order). The Stokes derivation, the proper-subset argument and the 2+4 split now match the statement step for step."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "No Lean sibling required; narrative matches specifications.",
+        "severity": "minor"
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "All references and uses ['prop:sw-period-residue-sum', 'prop:mi-sw-abelianisation'] cited in 'prf:sw-period-residue-sum' are used in accordance with their established mathematical definitions.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.ts:1",
+        "severity": "minor"
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "All terms and algebraic structures in 'prf:sw-period-residue-sum' are uniquely defined or standard.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.ts:1",
+        "severity": "minor"
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The algebraic statements in 'prf:sw-period-residue-sum' do not rely on fragile empirical fits or numerical thresholds.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.ts:1",
+        "severity": "minor"
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Physical dimensions and units in 'prf:sw-period-residue-sum' are consistent with quantum observable universe models.",
+        "evidence": "folio/quantum-observable-universe/brings-surface/sw-period-residue-sum-proof.ts:1",
+        "severity": "minor"
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "All backing computations and proofs are fully reproducible.",
+        "severity": "minor"
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "b07500f56a57",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-28T07:55:41.531Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Referee verdict: clean.",
+        "verdict": "clean",
+        "referee_argument": "No significant objections; the mathematical claims are consistent.",
+        "severity": "minor"
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.529Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "'with no contour integration' restates the residue-sum computability; substantive",
+        "notes": "pass-with-note: substantive contrast"
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.563Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no rhetorical-pivot construction found"
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.596Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no em-dash construction found"
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.631Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no triples construction found"
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.666Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no closing-aphorism construction found"
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.699Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no meta-commentary construction found"
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.733Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no thesis-restatement construction found"
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.768Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no performed-warmth construction found"
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.803Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no superlative construction found"
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "df478adbe1d7",
+          "ts": "0be4186659eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:56.841Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "full-text read; no nonspeakable construction found"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c640fa904d8c",
+          "ts": "6aeddc5c8803"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:47:27.363Z",
+        "reviewed_sha": "4ccb14160cb91fb8492453ea1244dac13a01798d",
+        "evidence": "New sentence (sw-period-residue-sum-proof.md:9): sign change on (-2,-1.944) and 64Q = (32w+16w0+24)^2 + 768 w0(w0+1) - 1408 > 0 for w0 < -1.944. Checked by hand: C(-1.944) = 0.425 > 0, the identity expands correctly, 1408/768 = 11/6 and 1.944*0.944 = 1.835 > 11/6. Lean: cubic_sub_cubic and cubic_root_unique (QOU/Core/SWBranchLocus.lean:119,127, ordered comm ring, nlinarith with the square and (-125w0-243)(-125w0-118) > 0), and branch_points_on_unit_circle (QOU/Transcendental/BringsSurface/SWBranchPosition.lean:31, one IVT step on [-2,-243/125], then algebra in C: exactly the two conjugate zeros z1, conj z1 of Delta lie on |z|=1). Both compiled (SWBranchLocus rebuilt in a private overlay), axioms standard."
+      }
+    ]
+  }
+}

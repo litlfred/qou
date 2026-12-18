@@ -1,0 +1,145 @@
+import { chapter, section } from "../../schema/builders";
+
+/**
+ * Chapter: Dynamics of the Vacuum.
+ *
+ * Owner card taps 2026-12-18 (title "Dynamics of the vacuum"; ambient
+ * hypothesis "jet-rigid"; "go. implement"). The dynamics of a quantum
+ * universe (C, A) stated before any transcription functor tau and before
+ * any observability axiom: the aether ring and its chirality, jet orders,
+ * the Hecke relation from the braiding, the Dirac operator and the
+ * Lagrangian. Plan: Vol I work plan "Dynamics of the vacuum".
+ *
+ * Labels are unchanged by the move, so cross-references keep working.
+ * Uniqueness statements stay in the QOU chapter, where observability
+ * supplies the missing hypothesis.
+ */
+export default chapter({
+  title: "Dynamics of the Vacuum",
+  label: "chap:dynamics-of-the-vacuum",
+  sections: [
+    section({
+      title: "The aether ring and chirality",
+      label: "sec:vacuum-aether-ring",
+      blocks: [
+        "dynamics-of-the-vacuum-intro",
+        "vacuum-aether-ring-intro",
+        "substrate-parameter",
+        "aether-parameter-formal-group",
+        "q-generic-ground-ring",
+        "hyperbolic-coordinate-o",
+        "quantum-planck-constant",
+        "q-step",
+      ],
+    }),
+
+    section({
+      title: "Jet orders",
+      label: "sec:vacuum-jet-orders",
+      blocks: [
+        "vacuum-jet-orders-intro",
+        "loop-parameter-lift",
+        "loop-parameter-lift-proof",
+      ],
+    }),
+
+    section({
+      title: "Braid relations and the Hecke relation",
+      label: "sec:vacuum-braid-relations",
+      blocks: [
+        "vacuum-braid-relations-intro",
+        "hecke-relations-from-braiding",
+        "braiding-eigenvalue-extraction",
+        "braiding-eigenvalue-extraction-proof",
+      ],
+    }),
+
+    section({
+      title: "Transfer elements",
+      label: "sec:vacuum-transfer",
+      blocks: [
+        "vacuum-transfer-intro",
+        "transfer-matrix-difference-equation",
+        "transfer-element-identities",
+      ],
+    }),
+
+    section({
+      title: "Calculus on the aether",
+      label: "sec:vacuum-calculus",
+      blocks: [
+        "vacuum-calculus-intro",
+        "categorical-q-ext-deriv",
+        "categorical-q-ext-deriv-exists",
+        "categorical-q-ext-deriv-exists-proof",
+        "categorical-q-ext-deriv-unique",
+        "categorical-q-ext-deriv-unique-proof",
+        "categorical-dq-squared",
+        "categorical-dq-squared-proof",
+        "categorical-q-connection",
+        "categorical-q-connection-exists",
+        "categorical-q-connection-exists-proof",
+        "categorical-q-connection-unique",
+        "categorical-q-connection-unique-proof",
+      ],
+    }),
+
+    section({
+      title: "The $q$-exponential and the $q$-logarithm",
+      label: "sec:vacuum-q-exp-log",
+      blocks: [
+        "vacuum-q-exp-log-intro",
+        "q-exponential",
+        "q-exponential-exists",
+        "q-exponential-exists-proof",
+        "q-exponential-unique",
+        "q-exponential-unique-proof",
+        "q-logarithm",
+        "q-logarithm-exists",
+        "q-logarithm-exists-proof",
+        "q-logarithm-unique",
+        "q-logarithm-unique-proof",
+      ],
+    }),
+
+    section({
+      title: "The Dirac operator",
+      label: "sec:vacuum-dirac",
+      blocks: [
+        "categorical-dirac-operator-intro",
+        "odd-dirac-operator",
+        "odd-dirac-square-laplacian",
+        "odd-dirac-square-laplacian-proof",
+        "braiding-dirac-twist-defect",
+        "braiding-dirac-twist-defect-proof",
+        "categorical-dirac-operator",
+        "categorical-dirac-operator-exists",
+        "categorical-dirac-operator-exists-proof",
+        "dirac-square-varying-parameter",
+        "dirac-square-varying-parameter-proof",
+        "dirac-operator-origin-remark",
+      ],
+    }),
+
+    section({
+      title: "The Lagrangian",
+      label: "sec:vacuum-lagrangian",
+      blocks: [
+        "categorical-lagrangian-intro",
+        "categorical-lagrangian",
+        "categorical-lagrangian-exists",
+        "categorical-lagrangian-exists-proof",
+      ],
+    }),
+
+    section({
+      title: "The action on the jet tower",
+      label: "sec:vacuum-action",
+      blocks: [
+        "vacuum-action-intro",
+        "truncated-action",
+        "categorical-action-jet-sequence",
+      ],
+    }),
+  ],
+});

@@ -7,6 +7,7 @@ _J = lambda x: __import__("mpmath").nstr(x, 15)
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()  # sets mp.dps from the precision module
 Q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 def qn(n): return (Q**n - Q**-n)/(Q - 1/Q)
@@ -39,7 +40,7 @@ hc = mp.mpf("1.986445857e-23")  # placeholder replaced below
 out["III"] = {}
 amu_over_me = mp.mpf("1822.888486")      # unit conversion, not a model input
 Eh_cm = mp.mpf("219474.6313632")         # hartree in cm^-1, unit conversion
-a0 = mp.mpf("0.529177210903")            # angstrom
+a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10)            # angstrom
 out["III"]["units"] = "kappa in E_h/a0^2, rho in a0, via standard unit conversions"
 for n, m in C.items():
     mur = MOL[n][1]*amu_over_me                 # mass in m_e

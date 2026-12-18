@@ -1,6 +1,6 @@
 The two admissible pins of the :refterm[aether]{#aether} modulus $q_0$ — the lepton relation and the :refterm[proton]{#categorical-proton} ratio — do not meet. The discrepancy between them is small enough to be read as a prediction and large enough to be read as a gap, and the framework's own evidence does not say which. [The epistemic-status remark](#rem:epistemic-status-of-calibrations) records which pin the computed values use and why; this remark records what the discrepancy is, what has been proved about any term that would close it, and which observations would settle its reading. Throughout, $\hbar_q = 1 - q^{-1}$ is the categorical Planck constant, evaluated at $q_0$ unless another argument is written; $m_\mu/m_e$ and $m_p/m_e$ are the CODATA-2022 \cite{codata2022} mass ratios; and $\mathrm{Vol}(4_1) \approx {{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 5 }}$ is the hyperbolic volume of the figure-eight knot, a mathematical constant carrying no experimental input.
 
-## The datum
+**The datum**
 
 [The calibration discipline](#def:three-calibration-discipline) pins $q_0$ through the lepton relation
 
@@ -16,11 +16,11 @@ $$
 
 The CODATA-2022 ratio carries a relative one-standard-deviation uncertainty $\sigma_{\mathrm{exp}} \approx 2.2 \times 10^{-8}$, so $t \approx 9.5\,\sigma_{\mathrm{exp}}$ and $\sigma_{\mathrm{exp}}/t \approx 10\%$. The reverse assignment --- pinning on the lepton relation and predicting the proton ratio --- leaves $m_p/m_e$ low by $\approx 2.4 \times 10^{-7}$; since that ratio is known to $\approx 1.7 \times 10^{-11}$, the miss there is $\approx 1.4 \times 10^{4}$ of its own standard deviations. All active evaluations use the proton pin, with the muon-ratio pin held on hold pending rederivation of the $4_1$ period factor from the three-strand muon carrier $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ ([the epistemic-status remark](#rem:epistemic-status-of-calibrations)).
 
-## Independence from the trace convention
+**Independence from the trace convention**
 
 The Markov trace on $H_n(q)$ depends on a Markov parameter $z$, the trace of a single generator $\sigma_i$; the canonical choice is $z = q^3/(q^2+1)$, and an alternative convention sets $z = \sqrt{q}/(q+1)$. The residual is not an artefact of this choice, for two reasons that need no evaluation at the pin. The lepton relation contains no trace at all: $\mathrm{Vol}(4_1)$ is a hyperbolic volume and $\hbar_q$ is a rational function of $q$, so no Markov parameter reaches its arithmetic. The proton relation contains one, but the closed form it uses for $\lvert \mathrm{tr}_M(\beta_{\mathrm{Bor}}) \rvert$ — a rational function of $h = q - q^{-1}$ with integer exponents — is what the trace becomes under the canonical parameter and is not what it becomes under the alternative. The trace of any element of $H_3(q)$ is a polynomial of degree at most two in $z$ with coefficients in $\mathbb{Z}[q^{\pm 1}]$, because the Hecke relation and the Markov rule $\mathrm{tr}_M(x\,\sigma_2\,y) = z\,\mathrm{tr}_M(xy)$ for $x, y$ in the two-strand subalgebra $H_2(q)$ produce nothing else. Substituting $z = q^3/(q^2+1)$ therefore yields a rational function of $q$ with integer exponents, and its identity with the closed form holds for all $q$; substituting $z = \sqrt{q}/(q+1)$ leaves a remainder carrying half-integer powers of $q$, which no closed form in $h$ can absorb. Both pins already sit in the canonical convention, and a change of convention has nothing to act on.
 
-## Constraints on a correction
+**Constraints on a correction**
 
 Suppose the lepton relation is the leading term of a series in $\hbar_q$ whose first correction supplies the factor $1 - t$. Three constraints on that correction are established.
 
@@ -38,7 +38,7 @@ and the bar-even dressing of $\hbar_q^{6}$ is $\hbar_q^{6} q^{3} = w^{3}$. Measu
 
 **Structural origin.** What is known about where such a correction would come from is this. The lepton relation evaluates a scalar knot invariant, the volume of $4_1$. The framework's working assignment places the muon in the five-dimensional icosahedral representation, carried by the $(3,2)$ block of the five-strand Hecke algebra $H_5(q)$, and the electron in the $(3,1,1)$ block, which splits under the icosahedral group into the two three-dimensional representations; the natural correction to the scalar relation is then operator-valued — a Wedderburn-trace factor attached to the muon's block. The assignment is a working hypothesis of the generation tower; the factor has not been constructed. The most direct realisation, a shift of the projector weight of the Markov trace between the two blocks, is excluded on magnitude: the shift it produces is of order one, more than six orders of magnitude larger than $t$, and it does not reproduce the generation ratio either.
 
-## The two readings
+**The two readings**
 
 The datum admits two readings.
 
@@ -48,7 +48,7 @@ The datum admits two readings.
 
 Nothing computed inside the framework separates R1 from R2, because the object that would — the a-priori coefficient — is what has not been constructed. On outside priors R2 is the conservative reading: the CODATA ratio rests on muonium spectroscopy and the muon magnetic-moment ratio, and an error of nine and a half standard deviations there is far less likely than an unclosed term here. R1 is what the bare relation asserts when it is taken as written.
 
-## Discriminating observations
+**Discriminating observations**
 
 Three observations separate the readings, and one class of computation does not.
 
@@ -58,6 +58,6 @@ Three observations separate the readings, and one class of computation does not.
 
 What does not decide is any fit that drives the residual below the two-pin separation — a coefficient chosen against the datum, or an integer tower tuned to the CODATA value. Such a fit models the discrepancy as signal, and the entropy bound says it carries no evidence: a dozen constants of small height fit equally well.
 
-## Scoring
+**Scoring**
 
 The per-observable accuracy ledger scores $m_\mu$ as the proton-anchored prediction it is under both readings: the mass $m_\mu$ misses its target of one hundredth of its experimental uncertainty by a factor $\approx 970$. Nothing here changes that score. Under R1 the miss is the prediction; under R2 it is the size of the unclosed term. In neither reading is it compute imprecision: the separation of the pins exceeds the inversion floor of the hundred-digit recomputation of both pins by more than three orders of magnitude, and the internal agreement between independent evaluations of the same quantities is at the part-per-quadrillion level.

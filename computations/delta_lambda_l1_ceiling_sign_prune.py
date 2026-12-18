@@ -204,15 +204,22 @@ def main() -> None:
                 max(r["l1_ceiling_over_target"] for r in rows),
             ],
         },
-        "allPassed": all_below,
     }
     import sys as _sys  # noqa: E402
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    wb = WitnessBuilder.wrap_legacy(
         "delta-lambda-l1-ceiling-sign-prune", witness,
         script_path=__file__, engine="python", start_time=_T0,
-    ).save()
+    )
+    wb.add_assertion(
+        "all_isotopes_l1_ceiling_strictly_below_target",
+        computed=sum(int(r["l1_ceiling_over_target"] < 1.0) for r in rows),
+        expected=len(rows),
+        tolerance=0,
+        source="Triangle/ell1 ceiling ||c||_1 / |target| < 1 across D, T, 3He, 4He rules out sign-only re-derivation",
+    )
+    out = wb.save()
     # human-readable summary
     print(f"{'iso':>4}{'net/tgt':>9}{'‖c‖₁/tgt':>10}{'net/‖c‖₁':>10}")
     for r in rows:

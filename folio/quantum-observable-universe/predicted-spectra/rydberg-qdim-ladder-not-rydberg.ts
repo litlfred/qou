@@ -14,6 +14,7 @@ export default proposition({
   uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square"],
   tags: ["hydrogen", "rydberg", "quantum-dimension", "no-go", "q-deformation"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): $E_2/E_1 \\ne 1/4$: Lean `knLevel_two_ne_four`, `kn_ratio_ne_rydberg`." },
     {
       kind: "note",
       date: "2026-11-28",

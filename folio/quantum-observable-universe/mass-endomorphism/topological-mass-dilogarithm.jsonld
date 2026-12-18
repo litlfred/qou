@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/lem-topological-mass-transient-localisation",
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-topological-mass-dilogarithm-sketch"
+  ],
   "tags": [
     "symmetric-q-dilogarithm",
     "exceptional-divisor",

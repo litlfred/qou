@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:borromean-baryon-mass-formula",
+export default identification({
+  label: "ident:borromean-baryon-mass-formula",
   title:
     "Borromean baryon mass formula with common Borromean term $\\mathfrak{m}_{\\mathcal{B}_3}(q_0)$",
   lean: {

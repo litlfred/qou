@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "37ae8d4bab86",
+          "ts": "f981698d5ae6",
+          "lean": "401a8ba29ee1",
+          "lean_statement": "b3933f0bd2fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-proton-bloch",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:24:50.238Z",
+        "reviewed_sha": "cee39120e1521f784a5ed4de504aa33fa0cdc71c",
+        "evidence": "Proof opens with the mechanism (linear in pi with unit hbar^2 in front; the constant 12 hbar^2 is a scalar times 1 that a unital readout keeps, the hc step of toProtonIdentity). Readout follows toProtonIdentity (congrArg reg, hreg, map_sub, cancel by Ring.inverse). Nothing lost follows of_protonIdentity. Two pins uses map_letterClass and MuonBlochRelation.relation, cancels the unit algebraMap(hbar^2) as eq_two_pin; forward direction protonBlochRelation_of_muon. Consistency via muonBlochRelation_of_isUnit and protonBlochRelation_of_isUnit; q = 2 example matches protonBlochRelation_consistent (pi = 8F iota(2[zeta]) - 12). No inequality, limit or measured value.",
+        "notes": "Independent review at HEAD cee39120e152"
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T13:24:50.238Z"
+}

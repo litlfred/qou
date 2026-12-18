@@ -123,7 +123,6 @@ theorem col_mono (S : QOU.BraidKnot.StandardYoungTableau μ) (j : ℕ) :
     · have hk : (k, j) ∈ μ := μ.up_left_mem (Nat.le_succ k) (le_refl j) hcell
       exact lt_trans (ih hlt hk) (S.col_strict k j hcell)
 
-open scoped Classical in
 /-- **The one-up conversion** `QOU.BraidKnot.StandardYoungTableau μ →
 QOU.Mathlib.StandardYoungTableau μ`: shift each on-cell entry up by one (range
 `1..|μ|`), pin off-cell entries to `0`.  Inverse of `toBraidKnot`. -/

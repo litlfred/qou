@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/rem-mtower-q-base-product-form",
+    "path": "folio/quantum-observable-universe/mass-theory/rem-mtower-q-base-product-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1f77863dd5d3",
+          "ts": "563b11ffdd58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:38:12.987670Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Remark: product form -Li_2^q(-x) = h sum_m ln(1+x q^-(2m+1)) for |x|<q follows from item (1); absolute-convergence bound |x|/(h(1-|x|/q)) via item (2) and -ln(1-u)<=u/(1-u) checked by hand; states not formalised; listed in mass-theory.ts:660."
+      }
+    ]
+  }
+}

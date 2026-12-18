@@ -34,6 +34,7 @@ for p in ("computations", "tools/pyhecke/python"):
     sys.path.insert(0, str(ROOT / p))
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps(95)
@@ -135,8 +136,7 @@ print("bond letters at q0: f_like", mp.nstr(f_like(q0), 12), " f_pn", mp.nstr(f_
 print("  delta ln|f_like|", mp.nstr(delta(lambda q: mp.log(abs(f_like(q))), q0), 12),
       "  delta ln|f_pn|", mp.nstr(delta(lambda q: mp.log(abs(f_pn(q))), q0), 12))
 ME = M_E_MEV  # MeV, CAL-1
-NUCLIDES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1),
-            ("4He", 2, 2), ("6Li", 3, 3), ("7Li", 3, 4)]
+NUCLIDES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li")]
 rows = []
 print()
 print("B = -E(bonds).  prod: alpha = 8G, |c| orientation.  k=0: m_e L_f/L_e.  k=1: m_e w_f/w_e")

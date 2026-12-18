@@ -50,6 +50,13 @@ Run:  python3 -u yekutieli_volume_join.py 2>&1 | tee /tmp/yvj.log
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — bridge: reads a witness that co-moved into a cluster subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import json
@@ -565,7 +572,7 @@ def main():
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    json.dump(witness, open(outpath, "w"), indent=2)
+    atomic_write_json(outpath, witness, indent=2, ensure_ascii=True)
     print("Witness →", outpath)
     return witness
 

@@ -52,7 +52,7 @@ export default proposition({
   title:
     "Borromean baryon $\\lambda_{\\text{scale}}$ exact form $5/2 + (3/4)\\,h^2$",
   uses: [
-    // conj:borromean-baryon-mass-formula removed (qou-tm3c): the claim is the identity sum of dim_q V_lambda over lambda of 4 = 10 + 3h^2; no mass formula is used.
+    // ident:borromean-baryon-mass-formula removed (qou-tm3c): the claim is the identity sum of dim_q V_lambda over lambda of 4 = 10 + 3h^2; no mass formula is used.
     "prop:plancherel-weight-boundedness",
   ],
   cites: [
@@ -67,7 +67,7 @@ export default proposition({
     "h-squared-expansion",
     "conjecture",
     "5.6ppm",
-    "acknowledged-cal-4",
+    "fourth-calibration-input",
     "non-smooth-in-q",
   ],
   authorNotes: [

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wenzl-bridge-applicability-qou-sketch"
+  ],
   "cites": [
     "references/chlouveraki2016",
     "references/wenzl1988",

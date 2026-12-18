@@ -5,7 +5,7 @@ export default proposition({
   title: "Vacuous primality at $n = 1$",
   lean: {
     ref: "qou:QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:algebraic-primality"],
   tags: [

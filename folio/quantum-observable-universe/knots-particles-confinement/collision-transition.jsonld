@@ -27,7 +27,7 @@
     "collision-gap",
     "metastable-confined-state"
   ],
-  "leanRef": "qou:ToricConicOpt.CollisionBarrier.Allowed",
+  "leanRef": "qou:QOU.Optimization.CollisionBarrier.Allowed",
   "text": "collision-transition.md",
   "provenance": "authored"
 }

@@ -67,7 +67,23 @@ class HasPartitionFunction (Λ : Type u) (R : Type v) [CommRing R] [LT R] where
   /-- `Z(k) > 0` for all `k ≥ 0`. -/
   Z_pos : ∀ k, 0 < Z k
 
-variable [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+/-- In an ordered commutative ring, `Ring.inverse` of a nonnegative element is
+    nonnegative: a unit `Z > 0` has `Z · Z⁻¹ = 1 > 0`, a non-unit has inverse `0`. -/
+theorem ringInverse_nonneg {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    {Z : S} (hZ : 0 ≤ Z) : 0 ≤ Ring.inverse Z := by
+  by_cases hu : IsUnit Z
+  · by_contra hneg
+    push_neg at hneg
+    rcases hZ.lt_or_eq with hpos | h0
+    · have h1 : Z * Ring.inverse Z = 1 := Ring.mul_inverse_cancel Z hu
+      have : Z * Ring.inverse Z < 0 := mul_neg_of_pos_of_neg hpos hneg
+      rw [h1] at this
+      exact absurd this (not_lt.mpr zero_le_one)
+    · rw [← h0, Ring.inverse_zero] at hneg
+      exact lt_irrefl _ hneg
+  · rw [Ring.inverse_non_unit Z hu]
+
+variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 variable [QDimension Λ R] [HasPartitionFunction Λ R]
 
 /-- **q-Plancherel measure**: `P_q(lam) = d_q(lam)² / Z_q(|lam|)`.
@@ -75,15 +91,15 @@ variable [QDimension Λ R] [HasPartitionFunction Λ R]
     Stated as a function `Λ → ℕ → R` where the second argument is
     the level `k = |lam|`. The actual constraint that the input
     partition has size `k` is left to the caller. -/
-def measure (lam : Λ) (k : ℕ) : R :=
-  (QDimension.dq lam : R)^2 / HasPartitionFunction.Z (Λ := Λ) k
+noncomputable def measure (lam : Λ) (k : ℕ) : R :=
+  (QDimension.dq lam : R)^2 * Ring.inverse (HasPartitionFunction.Z (Λ := Λ) k)
 
 /-- **Positivity of the q-Plancherel measure**: every partition has
     non-negative weight (zero only when `d_q(lam) = 0`). -/
 theorem measure_nonneg (lam : Λ) (k : ℕ) :
     0 ≤ measure (R := R) (Λ := Λ) lam k := by
   unfold measure
-  exact div_nonneg (sq_nonneg _) (le_of_lt (HasPartitionFunction.Z_pos k))
+  exact mul_nonneg (sq_nonneg _) (ringInverse_nonneg (le_of_lt (HasPartitionFunction.Z_pos k)))
 
 /-- **Vanishing on null partitions**: if `d_q(lam) = 0`, then
     `measure lam k = 0`. -/
@@ -97,12 +113,23 @@ theorem measure_eq_zero_of_dq_zero (lam : Λ) (k : ℕ)
 /-- **Measure scales as `d_q²`**: the q-Plancherel measure is
     `d_q(lam)²` divided by the partition function. Specifically,
     `Z_q(k) · measure lam k = d_q(lam)²`. -/
-theorem measure_mul_partitionFunction (lam : Λ) (k : ℕ) :
+theorem measure_mul_partitionFunction_of_isUnit (lam : Λ) (k : ℕ)
+    (hZ : IsUnit (HasPartitionFunction.Z (Λ := Λ) (R := R) k)) :
     HasPartitionFunction.Z (Λ := Λ) k * measure (R := R) (Λ := Λ) lam k
       = (QDimension.dq lam : R) ^ 2 := by
   unfold measure
-  rw [mul_div_cancel₀]
-  exact ne_of_gt (HasPartitionFunction.Z_pos k)
+  rw [mul_left_comm, Ring.mul_inverse_cancel _ hZ, mul_one]
+
+omit [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [QDimension Λ R]
+  [HasPartitionFunction Λ R] in
+/-- Over an ordered **field** `Z_pos` already makes `Z k` a unit, so the identity
+    needs no extra hypothesis. -/
+theorem measure_mul_partitionFunction (R : Type v) [Field R] [LinearOrder R]
+    [IsStrictOrderedRing R] [QDimension Λ R] [HasPartitionFunction Λ R] (lam : Λ) (k : ℕ) :
+    HasPartitionFunction.Z (Λ := Λ) k * measure (R := R) (Λ := Λ) lam k
+      = (QDimension.dq lam : R) ^ 2 :=
+  measure_mul_partitionFunction_of_isUnit Λ R lam k
+    (ne_of_gt (HasPartitionFunction.Z_pos k)).isUnit
 
 /-! ## §2  Féray-Méliot q-Plancherel CLT
 
@@ -119,7 +146,7 @@ provides a uniform `C` such that
     O(1/√k) bound for q-Plancherel branching fractions. -/
 -- Ref: [feray2010] Theorem 1.1
 class HasQPlancherelCLT (Λ : Type u) (R : Type v)
-    [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     [QDimension Λ R] [HasPartitionFunction Λ R] where
   /-- The Féray-Méliot constant. -/
   Cq : R
@@ -199,27 +226,34 @@ def qPartitionFunctionOn [CommRing R'] [QDimension Λ' R'] (s : Finset Λ') : R'
 
 /-- **Constructed q-Plancherel measure**: `d_q(λ)²` normalised by the
     constructed partition function of `s`. -/
-def measureOn [Field R'] [QDimension Λ' R'] (s : Finset Λ') (lam : Λ') : R' :=
-  (QDimension.dq lam : R') ^ 2 / qPartitionFunctionOn (Λ' := Λ') (R' := R') s
+noncomputable def measureOn [CommRing R'] [QDimension Λ' R'] (s : Finset Λ') (lam : Λ') : R' :=
+  (QDimension.dq lam : R') ^ 2 * Ring.inverse (qPartitionFunctionOn (Λ' := Λ') (R' := R') s)
 
 /-- **Total mass one** — the statement §1 could not make.
 
-    Needs no ordering on `R'`, only a field and a nonvanishing normaliser. -/
-theorem sum_measureOn_eq_one [Field R'] [QDimension Λ' R'] (s : Finset Λ')
-    (hs : qPartitionFunctionOn (Λ' := Λ') (R' := R') s ≠ 0) :
+    Needs no ordering on `R'`, only a commutative ring and a normaliser that is a
+    unit. -/
+theorem sum_measureOn_eq_one_of_isUnit [CommRing R'] [QDimension Λ' R'] (s : Finset Λ')
+    (hs : IsUnit (qPartitionFunctionOn (Λ' := Λ') (R' := R') s)) :
     ∑ lam ∈ s, measureOn (Λ' := Λ') (R' := R') s lam = 1 := by
   have hsum : ∑ lam ∈ s, measureOn (Λ' := Λ') (R' := R') s lam
       = (∑ lam ∈ s, (QDimension.dq lam : R') ^ 2)
-        / qPartitionFunctionOn (Λ' := Λ') (R' := R') s := by
-    rw [Finset.sum_div]
+        * Ring.inverse (qPartitionFunctionOn (Λ' := Λ') (R' := R') s) := by
+    rw [Finset.sum_mul]
     rfl
   rw [hsum]
-  exact div_self hs
+  exact Ring.mul_inverse_cancel _ hs
+
+/-- Over a field a nonvanishing normaliser is a unit. -/
+theorem sum_measureOn_eq_one [Field R'] [QDimension Λ' R'] (s : Finset Λ')
+    (hs : qPartitionFunctionOn (Λ' := Λ') (R' := R') s ≠ 0) :
+    ∑ lam ∈ s, measureOn (Λ' := Λ') (R' := R') s lam = 1 :=
+  sum_measureOn_eq_one_of_isUnit s hs.isUnit
 
 /-- The constructed partition function is positive as soon as one block in `s`
     has nonvanishing q-dimension — i.e. `Z_pos` is *derivable* here rather than
     assumed. -/
-theorem qPartitionFunctionOn_pos [Field R'] [LinearOrder R'] [IsStrictOrderedRing R']
+theorem qPartitionFunctionOn_pos [CommRing R'] [LinearOrder R'] [IsStrictOrderedRing R']
     [QDimension Λ' R'] {s : Finset Λ'} {lam₀ : Λ'} (hmem : lam₀ ∈ s)
     (hne : (QDimension.dq lam₀ : R') ≠ 0) :
     0 < qPartitionFunctionOn (Λ' := Λ') (R' := R') s := by
@@ -227,11 +261,11 @@ theorem qPartitionFunctionOn_pos [Field R'] [LinearOrder R'] [IsStrictOrderedRin
   exact pow_two_pos_of_ne_zero hne
 
 /-- Each constructed weight is nonnegative. -/
-theorem measureOn_nonneg [Field R'] [LinearOrder R'] [IsStrictOrderedRing R']
+theorem measureOn_nonneg [CommRing R'] [LinearOrder R'] [IsStrictOrderedRing R']
     [QDimension Λ' R'] (s : Finset Λ') (lam : Λ')
     (hs : 0 ≤ qPartitionFunctionOn (Λ' := Λ') (R' := R') s) :
     0 ≤ measureOn (Λ' := Λ') (R' := R') s lam :=
-  div_nonneg (sq_nonneg _) hs
+  mul_nonneg (sq_nonneg _) (ringInverse_nonneg hs)
 
 end Constructed
 
@@ -244,12 +278,12 @@ variable {Λ' : Type u} {R' : Type v}
     have total mass one. So the gap is precisely this hypothesis: `Z_pos` pins
     the sign, `hZ` pins the value, and only the latter yields a probability
     measure. -/
-theorem sum_measure_eq_one_of_Z_eq_sum
-    [Field R'] [LinearOrder R'] [IsStrictOrderedRing R']
+theorem sum_measure_eq_one_of_Z_eq_sum_of_isUnit
+    [CommRing R'] [LinearOrder R'] [IsStrictOrderedRing R']
     [QDimension Λ' R'] [HasPartitionFunction Λ' R'] (s : Finset Λ') (k : ℕ)
     (hZ : HasPartitionFunction.Z (Λ := Λ') k
         = qPartitionFunctionOn (Λ' := Λ') (R' := R') s)
-    (hs : qPartitionFunctionOn (Λ' := Λ') (R' := R') s ≠ 0) :
+    (hs : IsUnit (qPartitionFunctionOn (Λ' := Λ') (R' := R') s)) :
     ∑ lam ∈ s, measure (R := R') (Λ := Λ') lam k = 1 := by
   have hpt : ∀ lam ∈ s, measure (R := R') (Λ := Λ') lam k
       = measureOn (Λ' := Λ') (R' := R') s lam := by
@@ -257,7 +291,17 @@ theorem sum_measure_eq_one_of_Z_eq_sum
     unfold measure measureOn
     rw [hZ]
   rw [Finset.sum_congr rfl hpt]
-  exact sum_measureOn_eq_one s hs
+  exact sum_measureOn_eq_one_of_isUnit s hs
+
+/-- The ordered-field form: a nonvanishing normaliser is a unit. -/
+theorem sum_measure_eq_one_of_Z_eq_sum
+    [Field R'] [LinearOrder R'] [IsStrictOrderedRing R']
+    [QDimension Λ' R'] [HasPartitionFunction Λ' R'] (s : Finset Λ') (k : ℕ)
+    (hZ : HasPartitionFunction.Z (Λ := Λ') k
+        = qPartitionFunctionOn (Λ' := Λ') (R' := R') s)
+    (hs : qPartitionFunctionOn (Λ' := Λ') (R' := R') s ≠ 0) :
+    ∑ lam ∈ s, measure (R := R') (Λ := Λ') lam k = 1 :=
+  sum_measure_eq_one_of_Z_eq_sum_of_isUnit s k hZ hs.isUnit
 
 /-- A one-block q-dimension: the single partition has `d_q = 1`. -/
 def unitQDimension : QDimension (Fin 1) ℚ := ⟨fun _ => 1⟩

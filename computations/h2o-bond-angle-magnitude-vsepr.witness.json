@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-13T02:58:19.524738+00:00",
-  "commitSha": "1114d591a1e6cf28672c0380e7eb644c7430510b",
+  "computedAt": "2026-12-13T06:02:49.721727+00:00",
+  "commitSha": "6cc4d481ce0e1bb9c9ace8480965ae46aa7c36a4",
   "assertions": [
     {
       "name": "model self-validates: equal weights ⇒ tetrahedral 109.47°",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 8,
   "computation": "h2o-bond-angle-magnitude-vsepr",
   "scriptFile": "h2o_bond_angle_magnitude_vsepr.py",
-  "scriptHash": "0374bbedba64",
-  "scriptCommitSha": "0688c296937a620966008cfe8971f918e3fea51f",
+  "scriptHash": "6508a852247d",
+  "scriptCommitSha": "6cc4d481ce0e1bb9c9ace8480965ae46aa7c36a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-06T14:44:54.858829+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 30,
+  "computedAt": "2026-12-16T07:31:03.227305+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 24,
   "computation": "symmetrized-binding-probe",
   "scriptFile": "symmetrized_binding_probe.py",
-  "scriptHash": "aa65934979c8",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptHash": "ff9f4afb5a60",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -55,9 +53,9 @@
         "B_linear_E0": 0.6155346535603541,
         "B_logratio_Qbeta": 0.52950024538947,
         "B_logratio_E0": 2.833162572004524,
-        "B_AME": 2.22452,
-        "B_lin_Qbeta_over_AME": 0.05171432532372123,
-        "B_log_Qbeta_over_AME": 0.23802898845120296
+        "B_AME": 2.2245662,
+        "B_lin_Qbeta_over_AME": 0.05171325131575062,
+        "B_log_Qbeta_over_AME": 0.23802404504279084
       },
       {
         "isotope": "T",
@@ -74,9 +72,9 @@
         "B_linear_E0": 0.47271456382433835,
         "B_logratio_Qbeta": 1.2392819628117229,
         "B_logratio_E0": 6.630945507146877,
-        "B_AME": 8.48181,
-        "B_lin_Qbeta_over_AME": 0.01041609933254662,
-        "B_log_Qbeta_over_AME": 0.14611055456461805
+        "B_AME": 8.4817962,
+        "B_lin_Qbeta_over_AME": 0.010416116279684631,
+        "B_log_Qbeta_over_AME": 0.14611079228851584
       },
       {
         "isotope": "3He",
@@ -93,9 +91,9 @@
         "B_linear_E0": 0.5424294668095581,
         "B_logratio_Qbeta": 0.9127649743775671,
         "B_logratio_E0": 4.883872264385958,
-        "B_AME": 7.71804,
-        "B_lin_Qbeta_over_AME": 0.013135025457267526,
-        "B_log_Qbeta_over_AME": 0.11826383050328414
+        "B_AME": 7.71804132,
+        "B_lin_Qbeta_over_AME": 0.013135023210812384,
+        "B_log_Qbeta_over_AME": 0.11826381027687567
       },
       {
         "isotope": "4He",

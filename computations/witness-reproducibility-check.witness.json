@@ -1,19 +1,28 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-07-07T13:58:23.097674+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 7,
+  "computedAt": "2026-12-16T12:01:38.530292+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "assertions": [
+    {
+      "name": "all_checked_builders_byte_reproducible",
+      "computed": "3",
+      "expected": "0",
+      "passed": false,
+      "tolerance": "0",
+      "source": "Every checked builder in BUILDER_REGISTRY must reproduce its committed *.derivation.json byte-for-byte across runs (drift + error + timeout == 0; bean qou-coyy)."
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 8,
   "computation": "witness-reproducibility-check",
   "scriptFile": "witness_reproducibility_check.py",
-  "scriptHash": "fc170fe29b90",
-  "scriptCommitSha": "bd1bdfe0583787dcbaaaa0a6d7b40a50159cdfb6",
+  "scriptHash": "314d6ef0fcf2",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -21,8 +30,17 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/witness_reproducibility_check.py"
+    ],
+    "reproduce": "python3 -u computations/witness_reproducibility_check.py"
   },
   "description": "Per-builder byte-equality reproducibility check for *.derivation.json files. Snapshot → re-run → compare. P32 from .claude/skills/local/compute-audit.md.",
   "auditOnly": "docs/audits/2026-05-12-canonical-derivation-compute-review.md",
@@ -33,11 +51,11 @@
   },
   "data": {
     "by_status": {
-      "pass": 5,
-      "drift": 4,
+      "pass": 6,
+      "drift": 3,
       "skip": 2
     },
-    "pass_ratio": 0.5555555555555556,
+    "pass_ratio": "0.6666666666666666",
     "results": [
       {
         "script": "build_atomic_braid_recipe_4he_chain.py",
@@ -47,21 +65,21 @@
         "rerun_sha256": "e6d78c9f6b13796a787aa4d3c4d1f51401efb3fc4ae8d1dfb0b57c86fc26f123",
         "snapshot_bytes": 6687,
         "rerun_bytes": 6687,
-        "rerun_seconds": 0.075,
+        "rerun_seconds": "0.240",
         "side_effects_restored": 0,
         "note": null
       },
       {
         "script": "build_atomic_braid_recipe_d_chain.py",
         "output": "atomic-braid-recipe-d.derivation.json",
-        "status": "pass",
+        "status": "drift",
         "snapshot_sha256": "5977ca44c3f053555089fe5e6d06032b17a25198f84b2dda8e590b21fb009b8e",
-        "rerun_sha256": "5977ca44c3f053555089fe5e6d06032b17a25198f84b2dda8e590b21fb009b8e",
+        "rerun_sha256": "485f874f5892bc7822b3b4242009d870e26199f5e3b7632ad219e00d1cb37a1e",
         "snapshot_bytes": 5395,
-        "rerun_bytes": 5395,
-        "rerun_seconds": 0.075,
+        "rerun_bytes": 5921,
+        "rerun_seconds": "0.228",
         "side_effects_restored": 0,
-        "note": null
+        "note": "byte-equality failed — builder is non-deterministic across runs. Likely causes: dict-iteration order (set PYTHONHASHSEED=0), embedded timestamp, float-precision drift, environment-dependent module ordering, or a hand-edit to the committed JSON that the script does not reproduce."
       },
       {
         "script": "build_atomic_braid_recipe_n_chain.py",
@@ -71,7 +89,7 @@
         "rerun_sha256": "fb0e730bba442f5b4a2005b400251f7d0a322633db05e75134016e7772fc4ccc",
         "snapshot_bytes": 5316,
         "rerun_bytes": 5316,
-        "rerun_seconds": 0.075,
+        "rerun_seconds": "0.241",
         "side_effects_restored": 0,
         "note": null
       },
@@ -83,33 +101,33 @@
         "rerun_sha256": "90e75c93e1be111c526abe58386e4ceee620a57e189278d7d5ac62ecfb66a8ef",
         "snapshot_bytes": 6187,
         "rerun_bytes": 6187,
-        "rerun_seconds": 0.075,
+        "rerun_seconds": "0.254",
         "side_effects_restored": 0,
         "note": null
       },
       {
         "script": "build_markov_trace_assembly_deuteron_chain.py",
         "output": "markov-trace-assembly-deuteron.derivation.json",
-        "status": "drift",
-        "snapshot_sha256": "e6c09265922b4c536bd98fd0b52a1f1dc991a7effe30e4ba99288feae7b6d587",
-        "rerun_sha256": "ca35536bb74acbe69c691525535e7a0d2f8766698b1d500b4e20d75214fa77a1",
-        "snapshot_bytes": 8938,
-        "rerun_bytes": 8932,
-        "rerun_seconds": 0.075,
+        "status": "pass",
+        "snapshot_sha256": "846b338994d9e351f68f82a52d53aefa2c20f4ea384f339f9d2f427959ba6507",
+        "rerun_sha256": "846b338994d9e351f68f82a52d53aefa2c20f4ea384f339f9d2f427959ba6507",
+        "snapshot_bytes": 9283,
+        "rerun_bytes": 9283,
+        "rerun_seconds": "0.417",
         "side_effects_restored": 0,
-        "note": "byte-equality failed — builder is non-deterministic across runs. Likely causes: dict-iteration order (set PYTHONHASHSEED=0), embedded timestamp, float-precision drift, environment-dependent module ordering, or a hand-edit to the committed JSON that the script does not reproduce."
+        "note": null
       },
       {
         "script": "build_markov_trace_assembly_neutron_chain.py",
         "output": "markov-trace-assembly-neutron.derivation.json",
-        "status": "drift",
-        "snapshot_sha256": "a0d4fceca0246e16b32f5f81d07e76d912978781d347b588114dc5dacf09fbfc",
-        "rerun_sha256": "1af7284594ef869860d23a280947fe7df8e403201580f02042edb3d9c23fe446",
-        "snapshot_bytes": 8080,
-        "rerun_bytes": 8080,
-        "rerun_seconds": 0.075,
+        "status": "pass",
+        "snapshot_sha256": "06711e4f3da1508d0505db5141d48b79ae9d763f1cb11bc292c7893ac3c25099",
+        "rerun_sha256": "06711e4f3da1508d0505db5141d48b79ae9d763f1cb11bc292c7893ac3c25099",
+        "snapshot_bytes": 9205,
+        "rerun_bytes": 9205,
+        "rerun_seconds": "0.355",
         "side_effects_restored": 0,
-        "note": "byte-equality failed — builder is non-deterministic across runs. Likely causes: dict-iteration order (set PYTHONHASHSEED=0), embedded timestamp, float-precision drift, environment-dependent module ordering, or a hand-edit to the committed JSON that the script does not reproduce."
+        "note": null
       },
       {
         "script": "build_neutron_mass_50dps_chain.py",
@@ -127,11 +145,11 @@
         "script": "build_proton_mass_50dps_chain.py",
         "output": "proton-mass-50dps.derivation.json",
         "status": "drift",
-        "snapshot_sha256": "db2d4edbf3133a3f6b73dd5f156539160550a79600e57cb5496f829c6787833c",
-        "rerun_sha256": "4a53ed6a8ed8102dbfc5e0a885eb4d37cc832f4884b17a019c526b2c6585d309",
-        "snapshot_bytes": 7653,
-        "rerun_bytes": 7643,
-        "rerun_seconds": 0.178,
+        "snapshot_sha256": "8dc386bbe246d4750fa54db7bb3270e95c4d91d8b3a45a619ff234ca46bd1000",
+        "rerun_sha256": "968d0a944e47634ce33cf44aea98bde9038fbb3e15b098301d916791eb19853e",
+        "snapshot_bytes": 7663,
+        "rerun_bytes": 7657,
+        "rerun_seconds": "0.558",
         "side_effects_restored": 1,
         "note": "byte-equality failed — builder is non-deterministic across runs. Likely causes: dict-iteration order (set PYTHONHASHSEED=0), embedded timestamp, float-precision drift, environment-dependent module ordering, or a hand-edit to the committed JSON that the script does not reproduce."
       },
@@ -139,11 +157,11 @@
         "script": "build_q0_anchor_chain.py",
         "output": "q0-anchor.derivation.json",
         "status": "drift",
-        "snapshot_sha256": "3bb89128aa8b14bc2a2300985cdf7aeb0f46c2af137d507a863ceabd467857ca",
-        "rerun_sha256": "d778644faf7f9a28ddfcb4a1c9ca40348fa474d93655ee9cd8a5f6e3aa9b3ce5",
-        "snapshot_bytes": 3448,
-        "rerun_bytes": 3438,
-        "rerun_seconds": 0.074,
+        "snapshot_sha256": "93352971f19a411bf6f7c3ce6de10da966c42bf57a831802c7ba6e059d58f787",
+        "rerun_sha256": "4e23d3c6c11ca09c71526bb6ccf2932227f23186c93793a49bf2e1ffab91152d",
+        "snapshot_bytes": 3439,
+        "rerun_bytes": 3429,
+        "rerun_seconds": "0.233",
         "side_effects_restored": 0,
         "note": "byte-equality failed — builder is non-deterministic across runs. Likely causes: dict-iteration order (set PYTHONHASHSEED=0), embedded timestamp, float-precision drift, environment-dependent module ordering, or a hand-edit to the committed JSON that the script does not reproduce."
       },
@@ -155,7 +173,7 @@
         "rerun_sha256": "594521a4471ccd12f3f7c6719e8865361994eac07b14d3fdc1c1c2b3ba9878ce",
         "snapshot_bytes": 8466,
         "rerun_bytes": 8466,
-        "rerun_seconds": 0.075,
+        "rerun_seconds": "0.248",
         "side_effects_restored": 0,
         "note": null
       },

@@ -1,0 +1,22 @@
+hbar_q0 = 0.099081716044258507846  1/hbar = 10.09267945615024539  2pi/hbar = 63.414175268956481368
+complex length of z=xy: (1.72510925532412 - 0.921838931481337j)
+
+== lift +: c = -1.01296353389584
+  C1 N=1/h                                           delta =   -0.0713802   ratio to target =    3.38e+5  FAIL
+  C2 N-1=1/h                                         delta =       0.1366   ratio to target =  -6.468e+5  FAIL
+  C3 Q_10                                            delta =  -0.00842901   ratio to target =   3.991e+4  FAIL
+  C3 Q_12                                            delta =    0.0076652   ratio to target =  -3.629e+4  FAIL
+  C4 N=2pi/h                                         delta =  -0.00180808   ratio to target =     8561.0  FAIL
+  C1 with MFP norm T_N/T_2 (sensitivity, not prereg) delta =    -0.113506   ratio to target =   5.374e+5  FAIL
+  |Q_N-Vol|/Vol for N=26..36: [(26, '3.09e-6'), (28, '8.28e-7'), (30, '4.36e-7'), (32, '4.98e-8'), (34, '5.47e-8'), (36, '7.18e-11')]
+  remainder eps(N) N=20,30,40,50: ['-3.61e-5', '5.26e-8', '3.68e-10', '-3.22e-12']
+
+== lift -: c = 1.01462588790429
+  C1 N=1/h                                           delta =    0.0518468   ratio to target =  -2.455e+5  FAIL
+  C2 N-1=1/h                                         delta =     0.259827   ratio to target =   -1.23e+6  FAIL
+  C3 Q_10                                            delta =   -0.0109743   ratio to target =   5.196e+4  FAIL
+  C3 Q_12                                            delta =   0.00903079   ratio to target =  -4.276e+4  FAIL
+  C4 N=2pi/h                                         delta =    0.0013133   ratio to target =    -6218.0  FAIL
+  C1 with MFP norm T_N/T_2 (sensitivity, not prereg) delta =   -0.0570476   ratio to target =   2.701e+5  FAIL
+  |Q_N-Vol|/Vol for N=26..36: [(26, '3.09e-6'), (28, '8.3e-7'), (30, '4.37e-7'), (32, '4.97e-8'), (34, '5.47e-8'), (36, '6.97e-11')]
+  remainder eps(N) N=20,30,40,50: ['-3.58e-5', '5.27e-8', '3.68e-10', '-3.22e-12']
