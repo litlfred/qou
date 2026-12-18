@@ -20,6 +20,7 @@ export default chapter({
       label: "sec:covalent-bonding",
       blocks: [
         "covalent-bonding-intro",
+        "metallic-character-knot",
         "covalent-bond-types",
         "covalent-bond-types-remark",
         "carbon-valence",

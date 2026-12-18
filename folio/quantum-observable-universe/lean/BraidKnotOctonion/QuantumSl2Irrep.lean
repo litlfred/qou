@@ -1,4 +1,5 @@
 import BraidKnotOctonion.QuantumSl2Fundamental
+import BraidKnotOctonion.QuantumSl2QArith
 import Mathlib.Tactic.Module
 import Mathlib.Algebra.Ring.GeomSum
 
@@ -51,38 +52,6 @@ section RingForm
 
 variable {R : Type*} [CommRing R]
 
-/-- The quantum integer over a commutative ring, `[k] = Σ_{i<k} q^i qi^(k-1-i)`. -/
-def qintOf (q qi : R) (k : ℕ) : R := ∑ i ∈ Finset.range k, q ^ i * qi ^ (k - 1 - i)
-
-@[simp] theorem qintOf_zero (q qi : R) : qintOf q qi 0 = 0 := by simp [qintOf]
-
-@[simp] theorem qintOf_one (q qi : R) : qintOf q qi 1 = 1 := by simp [qintOf]
-
-/-- `[k](q − qi) = q^k − qi^k`. -/
-theorem qintOf_mul_sub (q qi : R) (k : ℕ) : qintOf q qi k * (q - qi) = q ^ k - qi ^ k :=
-  geom_sum₂_mul q qi k
-
-/-- `[p+1] = q^p + qi [p]`. -/
-theorem qintOf_succ (q qi : R) (p : ℕ) : qintOf q qi (p + 1) = q ^ p + qi * qintOf q qi p := by
-  unfold qintOf
-  simp only [Nat.add_sub_cancel]
-  exact geom_sum₂_succ_eq q qi
-
-/-- `[k]` is symmetric in `q ↔ qi`. -/
-theorem qintOf_comm (q qi : R) (k : ℕ) : qintOf q qi k = qintOf qi q k :=
-  geom_sum₂_comm q qi k
-
-/-- `[p+1] = qi^p + q [p]`. -/
-theorem qintOf_succ' (q qi : R) (p : ℕ) : qintOf q qi (p + 1) = qi ^ p + q * qintOf q qi p := by
-  rw [qintOf_comm, qintOf_succ, qintOf_comm]
-
-/-- **The quantum-integer commutator identity, cleared**:
-`(q − qi)([a][p+1] − [p][a+1]) = q^a qi^p − qi^a q^p`. -/
-theorem qintOf_commutator (q qi : R) (a p : ℕ) :
-    (q - qi) * (qintOf q qi a * qintOf q qi (p + 1) - qintOf q qi p * qintOf q qi (a + 1))
-      = q ^ a * qi ^ p - qi ^ a * q ^ p := by
-  rw [qintOf_succ q qi p, qintOf_succ q qi a]
-  linear_combination q ^ p * qintOf_mul_sub q qi a - q ^ a * qintOf_mul_sub q qi p
 
 variable (q qi : R)
 

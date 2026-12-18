@@ -6275,7 +6275,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/observations/borromean-hopf-energy-crossover.ts",
+        "path": "content/quantum-observable-universe/mass-theory/borromean-hopf-energy-crossover.ts",
         "label": "prop:borromean-hopf-energy-crossover",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -6314,12 +6314,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/observations/crossing-energy-decomposition.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts",
         "label": "prop:crossing-energy-decomposition",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/observations/crossing-energy-decomposition.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -6383,12 +6383,12 @@
         "result": "wired"
       },
       {
-        "path": "content/quantum-observable-universe/observations/gravity-spectral-prefactor.ts",
+        "path": "content/quantum-observable-universe/information-theory/gravity-spectral-prefactor.ts",
         "label": "prop:gravity-spectral-prefactor",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/observations/gravity-spectral-prefactor.lean",
+        "lean_path": "content/quantum-observable-universe/information-theory/gravity-spectral-prefactor.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -6396,12 +6396,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/observations/local-substrate-q.ts",
+        "path": "content/quantum-observable-universe/information-theory/local-substrate-q.ts",
         "label": "prop:local-aether-q",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/observations/local-substrate-q.lean",
+        "lean_path": "content/quantum-observable-universe/information-theory/local-substrate-q.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -6513,7 +6513,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/observations/strangelet-crossing-energy.ts",
+        "path": "content/quantum-observable-universe/nuclear-interactions/strangelet-crossing-energy.ts",
         "label": "prop:strangelet-crossing-energy",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -6552,12 +6552,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/observations/three-calibration-discipline.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.ts",
         "label": "def:three-calibration-discipline",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/observations/three-calibration-discipline.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 0,
@@ -7435,12 +7435,12 @@
         "result": "wired"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.ts",
         "label": "prop:antiparticle-crossing-reversal",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -7461,12 +7461,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band.ts",
+        "path": "content/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.ts",
         "label": "prop:bar-self-dual-confinement-band",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -7474,12 +7474,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.ts",
+        "path": "content/quantum-observable-universe/mass-theory/bar-t-duality-substrate.ts",
         "label": "prop:bar-t-duality-aether",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/bar-t-duality-substrate.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -7638,7 +7638,7 @@
         "result": "wired"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/force-carrier-bring-uniqueness.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/force-carrier-bring-uniqueness.ts",
         "label": "prop:force-carrier-bring-uniqueness",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -7677,12 +7677,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.ts",
+        "path": "content/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.ts",
         "label": "cor:gauge-coupling-uniqueness",
         "kind": "corollary",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 1,
@@ -7705,12 +7705,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.ts",
+        "path": "content/quantum-observable-universe/mass-theory/golden-skew-dual-node.ts",
         "label": "prop:golden-skew-dual-node",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/golden-skew-dual-node.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -7783,7 +7783,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/metallic-character-knot.ts",
+        "path": "content/quantum-observable-universe/organic-chemistry/metallic-character-knot.ts",
         "label": "prop:metallic-character-knot",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -7809,7 +7809,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/noble-gas-characterization.ts",
+        "path": "content/quantum-observable-universe/information-theory/noble-gas-characterization.ts",
         "label": "prop:noble-gas-characterization",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -7822,12 +7822,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/nuclear-spin-parity.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.ts",
         "label": "prop:nuclear-spin-parity",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/nuclear-spin-parity.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -7876,12 +7876,12 @@
         "result": "wired"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.ts",
+        "path": "content/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.ts",
         "label": "prop:quantum-dilogarithm-volume",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -7915,12 +7915,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.ts",
+        "path": "content/quantum-observable-universe/mass-theory/shell-closure-normal-form.ts",
         "label": "prop:shell-closure-normal-form",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/shell-closure-normal-form.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -7954,12 +7954,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/skein-finiteness-bound.ts",
+        "path": "content/quantum-observable-universe/mass-theory/skein-finiteness-bound.ts",
         "label": "prop:skein-finiteness-bound",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/skein-finiteness-bound.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/skein-finiteness-bound.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -8032,7 +8032,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/torus-knot-genus-four-unique.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/torus-knot-genus-four-unique.ts",
         "label": "prop:torus-knot-genus-four-unique",
         "kind": "proposition",
         "sibling_lean_exists": false,

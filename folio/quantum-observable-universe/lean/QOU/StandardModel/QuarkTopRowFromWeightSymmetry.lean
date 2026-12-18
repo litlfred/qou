@@ -13,11 +13,15 @@ sign of `det M_u · det M_d` is not forced.
 
 A quark strand carries the fibre `V`, the fundamental 2-dimensional representation of
 `U_q(sl₂)` (`def:up-quark`, `def:down-quark`). In the weight basis `v₊, v₋`:
-`K = diag(q, q⁻¹)`, `E v₋ = v₊`, `F v₊ = v₋`, `E v₊ = F v₋ = 0`.
+`K = diag(q, q⁻¹)`, `E v₋ = v₊`, `F v₊ = v₋`, `E v₊ = F v₋ = 0`. By the corpus dictionary
+`K = q^{−2T₃}` (owner tap 2026-12-05, PR #11686) the down quark sits on the `K = q` line `v₊` and
+the up quark on the `K = q⁻¹` line `v₋`. The argument is symmetric under `E ↔ F`, so only the
+labels move; the names `up_mem_of_down_mem` and `down_mem_of_up_mem` refer to the lines `v₊` and
+`v₋` of the representation-theory convention.
 
-* `E_vMinus`: `E v₋ = v₊`. So a sub-representation of the fibre that contains the down line
-  contains the up line (`up_mem_of_down_mem`). A strand that carries `T₃ = −½` as a weight of
-  `V` also carries `T₃ = +½`.
+* `E_vMinus`, `F_vPlus`: `E v₋ = v₊` and `F v₊ = v₋`. So a sub-representation of the fibre that
+  contains one weight line contains the other (`up_mem_of_down_mem`, `down_mem_of_up_mem`). A
+  strand that carries `T₃ = −½` as a weight of `V` also carries `T₃ = +½`.
 * `weights_inv_closed`: the two `K`-eigenvalues `q`, `q⁻¹` are exchanged by inversion (the Weyl
   reflection).
 * `flavour_counts_equal`: hence the flavour-resolved quarks are pairs (generation word, weight
@@ -39,10 +43,10 @@ open Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-- The up weight vector `v₊`. -/
+/-- The `K = q` weight vector `v₊` (the down-quark line under `K = q^{−2T₃}`). -/
 def vPlus : Fin 2 → R := ![1, 0]
 
-/-- The down weight vector `v₋`. -/
+/-- The `K = q⁻¹` weight vector `v₋` (the up-quark line under `K = q^{−2T₃}`). -/
 def vMinus : Fin 2 → R := ![0, 1]
 
 /-- The raising operator `E` on the fibre `V`. -/
@@ -60,14 +64,14 @@ theorem K_vPlus (q : Rˣ) : opK q *ᵥ vPlus = (q : R) • (vPlus : Fin 2 → R)
 theorem K_vMinus (q : Rˣ) : opK q *ᵥ vMinus = ((q⁻¹ : Rˣ) : R) • (vMinus : Fin 2 → R) := by
   ext i; fin_cases i <;> simp [opK, vMinus, Matrix.mulVec, dotProduct]
 
-/-- **Raising the down line gives the up line.** -/
+/-- **Raising the `v₋` line gives the `v₊` line:** `E v₋ = v₊`. -/
 theorem E_vMinus : opE *ᵥ (vMinus : Fin 2 → R) = vPlus := by
   ext i; fin_cases i <;> simp [opE, vMinus, vPlus, Matrix.mulVec, dotProduct]
 
 theorem F_vPlus : opF *ᵥ (vPlus : Fin 2 → R) = vMinus := by
   ext i; fin_cases i <;> simp [opF, vMinus, vPlus, Matrix.mulVec, dotProduct]
 
-/-- **A sub-representation of the fibre containing the down line contains the up line.** -/
+/-- **A sub-representation of the fibre containing the `v₋` line contains the `v₊` line.** -/
 theorem up_mem_of_down_mem (W : Submodule R (Fin 2 → R))
     (hE : ∀ v ∈ W, opE *ᵥ v ∈ W) (hd : (vMinus : Fin 2 → R) ∈ W) :
     (vPlus : Fin 2 → R) ∈ W := by
@@ -79,7 +83,7 @@ theorem down_mem_of_up_mem (W : Submodule R (Fin 2 → R))
     (vMinus : Fin 2 → R) ∈ W := by
   rw [← F_vPlus]; exact hF _ hu
 
-/-- The down line alone is not `E`-stable: `E v₋ = v₊ ∉ R·v₋` when `1 ≠ 0`. -/
+/-- The `v₋` line alone is not `E`-stable: `E v₋ = v₊ ∉ R·v₋` when `1 ≠ 0`. -/
 theorem down_line_not_E_stable [Nontrivial R] :
     ¬ ∀ v ∈ Submodule.span R {(vMinus : Fin 2 → R)}, opE *ᵥ v ∈ Submodule.span R {vMinus} := by
   intro h

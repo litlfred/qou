@@ -565,7 +565,6 @@ theorem rep_polytabloid {μ : YoungDiagram} (σ : Equiv.Perm (Fin (Specht.nOf μ
     (t : Specht.Tableau μ) :
     Specht.Mtab.rep (k := k) μ σ (Specht.polytabloid (k := k) t)
       = Specht.polytabloid (k := k) (σ • t) := by
-  classical
   rw [Specht.polytabloid, Specht.polytabloid, map_sum]
   refine Fintype.sum_equiv (colStabConj σ t) _ _ (fun π => ?_)
   rw [map_zsmul, Specht.Mtab.rep_of]
@@ -757,7 +756,6 @@ theorem seminormalVector_data_step {k : Type} [Field k] [CharZero k] (μ : Young
         ∀ s : Fin (Specht.nOf μ),
           (Specht.Mtab.rep μ).asAlgebraHom (jucysMurphy (k := k) (Specht.nOf μ) s) v
             = (cellContent ((tableauCellEquiv μ T' s : ℕ × ℕ))) • v := by
-  classical
   obtain ⟨a, b, hab, hca', hcb', hother, hne, hsq⟩ := hstep
   obtain ⟨v, hmem, hnz, heig⟩ := h
   -- the k-cast eigen equations
