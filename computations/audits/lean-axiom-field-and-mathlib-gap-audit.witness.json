@@ -19769,7 +19769,7 @@
    "name": "QOU.ShellCondensation.BBSpectralSequence",
    "short": "BBSpectralSequence",
    "kind": "class",
-   "file": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
    "line": 40,
    "prop_fields": 2,
    "fields": 3,

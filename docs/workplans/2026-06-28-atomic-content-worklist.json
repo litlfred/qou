@@ -3117,7 +3117,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -4892,7 +4892,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/tau-M-asymptotic-rep-theory-interpretation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -5306,7 +5306,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation-interpretation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -7511,7 +7511,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry.md",
   "chapter": "climax-volume-mass"
  },
  {

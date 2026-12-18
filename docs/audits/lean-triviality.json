@@ -1687,7 +1687,7 @@
     },
     "QOU.Braiding.coulomb_strong_ratio_q_rational": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
       "checked_at": "2026-11-21T21:22:26.855Z"
     },
     "QOU.Braiding.CoulombCharge": {
@@ -1757,7 +1757,7 @@
     },
     "QOU.Braiding.skein_crossing_asymmetry": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
       "checked_at": "2026-11-21T21:16:41.402Z"
     },
     "QOU.Braiding.SkeinBindingLagrangian": {
@@ -1969,7 +1969,7 @@
     },
     "QOU.BraidKnot.ConfinementLocalConstancy": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
       "checked_at": "2026-11-21T21:20:31.069Z"
     },
     "QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality": {
@@ -5322,7 +5322,7 @@
     },
     "QOU.ShellCondensation.HomologicalConjecture": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
       "checked_at": "2026-11-21T22:16:02.274Z"
     },
     "QOU.ShellNeutrality.SaturatedShellConjecture": {
