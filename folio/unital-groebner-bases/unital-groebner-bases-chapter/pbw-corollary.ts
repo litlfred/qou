@@ -10,7 +10,7 @@ export default corollary({
     paperLocation: "§2, p. 9",
     formalStatus: "none",
   },
-  uses: ["thm:ugb-main", "thm:buchberger"],
+  uses: ["thm:ugb-main", "thm:buchberger", "conj:buchberger-converse"],
   proofs: ["prf:pbw"],
   authorNotes: [
     {

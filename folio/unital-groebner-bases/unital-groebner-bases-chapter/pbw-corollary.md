@@ -11,6 +11,8 @@ $\mathfrak{g}$.
 
 The source states the result without the finiteness hypothesis; the infinite-basis
 case is not proved here.
+The proof given here is conditional on the converse direction of Theorem 8,
+[Conjecture](#conj:buchberger-converse).
 
 *Editorial notes.* (a) The source writes "lie algebra" and "lie bracket";
 capitalised.

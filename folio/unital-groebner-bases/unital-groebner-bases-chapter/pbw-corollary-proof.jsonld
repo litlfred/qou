@@ -16,6 +16,7 @@
   "uses": [
     "papers/unital-groebner-bases/blocks/cor-pbw",
     "papers/unital-groebner-bases/blocks/thm-buchberger",
+    "papers/unital-groebner-bases/blocks/conj-buchberger-converse",
     "papers/unital-groebner-bases/blocks/thm-ugb-main"
   ],
   "cites": [
