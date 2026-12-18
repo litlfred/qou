@@ -41,6 +41,15 @@ Results.
    texture part of `ComplexSkewCayleyJarlskogClass`: `z₁₃ = 0` and zero diagonal in both
    sectors, in a common ordering. The phase `w₁₂ = i a_u` and the positivity of `a_d, c_d` are
    *not* derived here.
+6. `zmod5_no_negation_stable_triple`, `zmod5_dropped_charge_is_step`, `zmod5_unit_scaling_adj`
+   (standard, `decide`): no three `C₅` lines of `W` are stable under `D₅` or complex conjugation;
+   dropping the line of charge `d` forces the spurion step `±d` (one choice, not two); the four
+   choices form one orbit of `N_{S₅}(C₅)`.
+7. `hodge_projection_intertwines_J` (standard), `HodgeDualSpurionBridge` (`[Conditional]`, zero
+   instances) and `hodge_dual_spurion_gives_phase_shape`: if the up spurion is the Hodge dual of
+   the down spurion, then `w₁₂ = i a_u`, `w₂₃ = i c_u`, `a_d, c_d > 0`;
+   `complexSkewCayley_hodge_subcase_consistent_int` (plaquette `-96768 ≠ 0`) and
+   `real_spurions_no_cp`.
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no `sorry`, no axioms beyond Lean's core three.
 
@@ -304,5 +313,111 @@ theorem cyclicSpurionTextureBridge_consistent_int :
         fun h => absurd (by decide) h, fun _ => rfl, fun h => absurd (by decide) h⟩
       up_hops := ⟨by simp [CkmGauss.zero, CkmGauss.mk.injEq], by simp [CkmGauss.zero]⟩
       down_hops := ⟨by simp [CkmGauss.zero], by simp [CkmGauss.zero]⟩ }
+
+/-! ## §6. Three of the four `C₅` lines of `W`, and the spurion plane
+
+`H^{1,0}(Bring) ≅ W` restricted to the face rotation `C₅` has the four non-trivial characters
+`{1, 2, 3, 4} ⊂ ℤ/5`. Keeping three lines means dropping one charge `d`. -/
+
+/-- `x` is one of `a, b, c`. -/
+def InTriple {G : Type*} (x a b c : G) : Prop := x = a ∨ x = b ∨ x = c
+
+instance {G : Type*} [DecidableEq G] (x a b c : G) : Decidable (InTriple x a b c) := by
+  unfold InTriple; infer_instance
+
+/-- **No real or `D₅`-stable triple (standard, `decide`).** No three distinct non-zero charges of
+`ℤ/5` are closed under negation. Negation is induced both by the reflection generating
+`D₅ = N_{A₅}(C₅)` and by complex conjugation, so a choice of three `C₅` lines of `W` breaks
+`D₅` and is not defined over `ℝ`: no `A₅`-natural choice of three lines exists. -/
+theorem zmod5_no_negation_stable_triple :
+    ∀ a b c : ZMod 5, a ≠ b → b ≠ c → a ≠ c → a ≠ 0 → b ≠ 0 → c ≠ 0 →
+      ¬ (InTriple (-a) a b c ∧ InTriple (-b) a b c ∧ InTriple (-c) a b c) := by
+  decide
+
+/-- **The dropped charge is the spurion step (standard, `decide`).** Dropping the line of charge
+`d ≠ 0` keeps the charges `2d, 3d, 4d`; the selection graph on them is connected for the step `t`
+exactly when `t = ±d`, and it is then the path `2d — 3d — 4d` (middle `3d`). So "which three lines"
+and "which spurion plane `P_{±t}`" are one choice, not two. -/
+theorem zmod5_dropped_charge_is_step :
+    ∀ d : ZMod 5, d ≠ 0 →
+      (∀ x : ZMod 5, x ≠ 0 → x ≠ d → (x = 2 * d ∨ x = 3 * d ∨ x = 4 * d)) ∧
+      Distinct3 (2 * d) (3 * d) (4 * d) ∧
+      (∀ t : ZMod 5, t ≠ 0 → (Connected3 t (2 * d) (3 * d) (4 * d) ↔ (t = d ∨ t = -d))) ∧
+      (Adj d (2 * d) (3 * d) ∧ Adj d (3 * d) (4 * d) ∧ ¬ Adj d (2 * d) (4 * d)) := by
+  decide
+
+/-- **One orbit (standard, `decide`).** Multiplication by a unit `u` of `ℤ/5` (the action of
+`N_{S₅}(C₅) = F₂₀` on `C₅`-characters) preserves adjacency, so the four choices of dropped charge
+give the same texture up to the `S₅` symmetry of Bring's curve: no free choice is left. -/
+theorem zmod5_unit_scaling_adj :
+    ∀ u s a b : ZMod 5, u ≠ 0 → (Adj (u * s) (u * a) (u * b) ↔ Adj s a b) := by
+  decide
+
+/-! ## §7. The `i` phase from the Hodge star
+
+On `H¹(Σ; ℝ)` the Hodge star `J` (`J² = -1`) commutes with the holomorphic `S₅`-action, and the
+projection `H¹(Σ; ℝ) → H^{1,0}` intertwines `J` with multiplication by `i`. In a basis
+`(x, y) ↦ x + i y` of a `J`-stable real plane, `J (x, y) = (-y, x)`. -/
+
+/-- **Hodge projection intertwines `J` with `i` (standard).** -/
+theorem hodge_projection_intertwines_J {R : Type*} [CommRing R] (x y : R) :
+    (⟨-y, x⟩ : CkmGauss R) = CkmGauss.mul ⟨0, 1⟩ ⟨x, y⟩ := by
+  ext <;> simp [CkmGauss.mul]
+
+/-- **`[Conditional]` `HodgeDualSpurionBridge` (zero instances).** Framework premise, on top of the
+`C₅` selection rule: each sector's hops are real Clebsch coefficients times one sector spurion
+(`w_{ij} = y^u_{ij} φ_u`, `z_{ij} = y^d_{ij} φ_d`), the down spurion is real and positive
+(gauge), and the up spurion is the Hodge dual of the down spurion, `φ_u = J φ_d`, so its
+`H^{1,0}` component is `i φ_d`. -/
+class HodgeDualSpurionBridge {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (yu12 yu23 yd12 yd23 phid : R) (w12 w23 z12 z23 : CkmGauss R) : Prop where
+  phid_pos : 0 < phid
+  yd_pos : 0 < yd12 ∧ 0 < yd23
+  yu12_pos : 0 < yu12
+  up_hops : w12 = CkmGauss.mul ⟨0, 1⟩ ⟨yu12 * phid, 0⟩ ∧
+    w23 = CkmGauss.mul ⟨0, 1⟩ ⟨yu23 * phid, 0⟩
+  down_hops : z12 = ⟨yd12 * phid, 0⟩ ∧ z23 = ⟨yd23 * phid, 0⟩
+
+/-- **Bridge ⇒ the phase shape of `ComplexSkewCayleyJarlskogClass`, and more.** Under
+`HodgeDualSpurionBridge`, `w₁₂ = i a_u` with `a_u > 0` and `z₁₂ = a_d > 0`, `z₂₃ = c_d > 0`
+(the class's phase and positivity fields), and in addition `w₂₃ = i c_u` is pinned purely
+imaginary: both relative phases equal `π/2`. The class leaves `w₂₃` free; its integer witness
+uses `w₂₃ = 1`, which this bridge excludes. -/
+theorem hodge_dual_spurion_gives_phase_shape {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (yu12 yu23 yd12 yd23 phid : R) (w12 w23 z12 z23 : CkmGauss R)
+    [inst : HodgeDualSpurionBridge yu12 yu23 yd12 yd23 phid w12 w23 z12 z23] :
+    w12 = ⟨0, yu12 * phid⟩ ∧ 0 < yu12 * phid ∧
+    w23 = ⟨0, yu23 * phid⟩ ∧
+    z12 = ⟨yd12 * phid, 0⟩ ∧ 0 < yd12 * phid ∧
+    z23 = ⟨yd23 * phid, 0⟩ ∧ 0 < yd23 * phid := by
+  obtain ⟨hw12, hw23⟩ := inst.up_hops
+  obtain ⟨hz12, hz23⟩ := inst.down_hops
+  have hp := inst.phid_pos
+  refine ⟨?_, mul_pos inst.yu12_pos hp, ?_, hz12, mul_pos inst.yd_pos.1 hp, hz23,
+    mul_pos inst.yd_pos.2 hp⟩
+  · rw [hw12]; ext <;> simp [CkmGauss.mul]
+  · rw [hw23]; ext <;> simp [CkmGauss.mul]
+
+/-- The Hodge-dual sub-case of the CKM class is non-empty and CP-violating: at
+`(a_u, a_d, w₂₃, c_d) = (1, 2, (0, 1), 3)` the cleared plaquette is `-96768 ≠ 0`. -/
+theorem complexSkewCayley_hodge_subcase_consistent_int :
+    ComplexSkewCayleyJarlskogClass ℤ 1 2 ⟨0, 1⟩ 3 ∧
+    jarlskogPlaquette1122 (ckmTwoSectorNumer (⟨0, 1⟩ : CkmGauss ℤ) ⟨0, 1⟩ ⟨2, 0⟩ ⟨3, 0⟩) =
+      -96768 := by
+  refine ⟨?_, by decide⟩
+  exact
+    { au_pos := by norm_num
+      ad_pos := by norm_num
+      cd_pos := by norm_num
+      jarlskog_plaquette_nonzero := by decide }
+
+/-- Uniform real phases give no CP violation: with both spurions real (`w₁₂, w₂₃` real) the
+plaquette vanishes, so the Hodge `i` is what makes `J ≠ 0` in this route. -/
+theorem real_spurions_no_cp {R : Type*} [CommRing R] (au cu ad cd : R) :
+    jarlskogPlaquette1122 (ckmTwoSectorNumer ⟨au, 0⟩ ⟨cu, 0⟩ ⟨ad, 0⟩ ⟨cd, 0⟩) = 0 := by
+  dsimp [jarlskogPlaquette1122, ckmTwoSectorNumer, cayleySectorNumer, CkmMat3.mul,
+    CkmMat3.sum3, CkmMat3.conjTranspose, CkmGauss.mul, CkmGauss.conj, CkmGauss.add,
+    CkmGauss.ofReal, CkmGauss.scaleReal, CkmGauss.normSq]
+  ring
 
 end QOU.StandardModel.CkmCyclicSelectionRuleTexture

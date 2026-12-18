@@ -197,6 +197,53 @@ sorry; `#print axioms` checked: `propext, Classical.choice, Quot.sound`, the tri
 Not changed: the conjecture block, the class, any `.ts`/`.md` content, ACCURACY rows.
 The new Lean module is imported from `QOU.lean`; no content block references it yet.
 
+## 6b. Second round (after the 14:32Z tap): three lines, spurion plane, Hodge phase
+
+Preregistered in the coordinator's request (top re-ranked item); no probe against data, so
+nothing to score. Same Lean file, §6–§7.
+
+- **R6 proved, standard: no-go for an `A₅`-natural triple.** `zmod5_no_negation_stable_triple`:
+  no three distinct non-zero charges of `ℤ/5` are closed under `x ↦ −x`. The map `x ↦ −x` on
+  `C₅`-characters is induced by the reflection of `D₅ = N_{A₅}(C₅)` and by complex conjugation.
+  So any choice of three `C₅` lines of `W = H^{1,0}(Bring)` breaks `D₅` and is not real. A
+  symmetry-only reason to keep three of the four lines does not exist; it must come from
+  something that breaks `D₅` (e.g. the orientation / hypercharge sign the corpus already ties to
+  Bring, `prop:hypercharge-sign-is-bring-orientation`), or the generations are not `C₅` lines.
+- **R7 proved, standard: the two choices are one.** `zmod5_dropped_charge_is_step`: dropping the
+  line of charge `d` keeps `2d, 3d, 4d`; the selection graph is connected for step `t` iff
+  `t = ±d`, and it is the path `2d — 3d — 4d`. So "which three lines" and "which spurion plane"
+  are the same choice: the spurion lives in the real plane `P_{±d}` of the dropped line.
+  Reading (framework, not proved): `W = 3 generations ⊕ 1 spurion line`.
+  `zmod5_unit_scaling_adj`: multiplication by units (`N_{S₅}(C₅) = F₂₀`) preserves adjacency,
+  so the four choices of `d` give one texture up to `S₅`. No free parameter is left in the
+  texture once the `C₅`-line premise is granted.
+- **R8 conditional, framework: the `i` from the Hodge star.**
+  `hodge_projection_intertwines_J` (standard): the projection `H¹(Σ;ℝ) → H^{1,0}` turns the Hodge
+  `J` into multiplication by `i`. `HodgeDualSpurionBridge` (zero instances): hops are real
+  Clebsches times one spurion per sector (what a single-charge `C₅` spurion gives), the down
+  spurion is real positive (gauge), and the up spurion is the Hodge dual of the down spurion.
+  `hodge_dual_spurion_gives_phase_shape`: then `w₁₂ = i a_u` (`a_u > 0`), `a_d, c_d > 0`, and
+  also `w₂₃ = i c_u`. This is sharper than the conjecture, which leaves `w₂₃` free; the
+  conjecture's own integer witness (`w₂₃ = 1`) is outside the Hodge sub-case.
+  `complexSkewCayley_hodge_subcase_consistent_int`: the sub-case point `(1, 2, (0,1), 3)`
+  satisfies the class, plaquette `−96768 ≠ 0`. `real_spurions_no_cp`: with both spurions real
+  the plaquette vanishes, so in this route all CP violation comes from the Hodge `i`.
+  Exact sympy check (not a probe against data): with a uniform relative phase `φ` on both links
+  the plaquette is `sin φ` times a polynomial that is not linear in `sin φ`; the
+  `φ = π/2` maximum proved in the existing file for the `w₂₃ = 0` gauge is **not** claimed for
+  the Hodge sub-case.
+- **Structural remark (standard).** `K_u ∈ i·Sym(3)`, `K_d ∈ 𝔰𝔬(3)` is the Cartan decomposition
+  of `𝔲(3)` for `U(3)/O(3)`: `U_u` is a symmetric unitary and `U_d` real orthogonal, and every
+  unitary factors that way. So the Hodge-dual premise constrains the texture and phases, not `V`
+  in general.
+- **Still open.** Why the generations are three `C₅` lines of `H^{1,0}` and why the up spurion
+  is `⋆` of the down one. Both are named hypotheses with zero instances; neither is derived.
+  The magnitudes `a_u, a_d, c_u, c_d` are not attacked.
+
+Decision for Carl added by this round: whether "up spurion = Hodge dual of down spurion" is an
+acceptable identification to state, tied to the corpus's orientation-reversal reading of
+hypercharge.
+
 ## 7. Decisions only Carl can make
 
 1. Whether the generation basis is graded by the Bring face rotation `C₅` (needed for R5)
@@ -206,6 +253,9 @@ The new Lean module is imported from `QOU.lean`; no content block references it 
    a tap).
 3. (Bib entries: done after the 14:32Z "Open both PRs" tap.) Whether to correct any corpus
    wording that calls Bring "X(5)" (it is `X(Γ₀(2)∩Γ(5))`, a cubic cover of `X(5)`).
+4. Whether to state `HodgeDualSpurionBridge` (up spurion = Hodge dual of down) as an
+   identification, and whether to accept `W = 3 generations ⊕ 1 spurion line` (R7) as the
+   generation premise, given R6 shows no `A₅` symmetry picks the three lines.
 
 ## Sources
 
