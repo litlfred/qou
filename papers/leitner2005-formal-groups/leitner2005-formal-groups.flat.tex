@@ -303,7 +303,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Leitner}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/b7bec818f230ab5746b3824a4090770656b11e34}{\texttt{b7bec818f}})}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/b7bec818f230ab5746b3824a4090770656b11e34}{\texttt{b7bec818f}})}
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
 \end{center}
 
 \vspace{0.8em}
@@ -396,18 +396,20 @@ Clearly, given an object $(G, \{H_i\}_{i\in I})$ of FG1, we obtain an object of 
 \textbf{Erratum E1.2.} In FG1 and in FGL1 the thesis says "$G$ is a … formal group over $G$". It should read "over $k$": $G$ is the formal group being described and $k$ is the ground field; \hyperref[def:fgl1]{Definition 6.1.4} repeats the slip. Typographical in the same passage: "which will often denote" for "which we will often denote", "will we describe" for "we will describe", "the $x_i$ denotes" for "denote".
 \end{quote}
 
-\begin{theorem}[{Theorem 1.0.1}]
-  \label{thm:main-equivalence}
-  \blockannot[drafted]{thm:main-equivalence}{}{leitner2005-formal-groups/introduction/main-equivalence.md}
+\begin{conjecture}[{Conjecture 1.0.1}]
+  \label{conj:main-equivalence}
+  \blockannot[drafted]{conj:main-equivalence}{}{leitner2005-formal-groups/introduction/main-equivalence.md}
   \uses{intro-one-geometric}
-\textbf{Theorem 1.0.1.} SPL1 and FGL1 are equivalent categories.
+\textbf{Conjecture 1.0.1.} SPL1 and FGL1 are equivalent categories.
+
+The thesis states this as its main result, Theorem 1.0.1; it is recorded here as a conjecture because the proof is not complete (erratum E1.3 below).
 
 The objects are those of \hyperref[intro-one-geometric]{the three categories}; the morphisms are defined in \hyperref[def:fgl1]{Definition 6.1.4} and \hyperref[def:spl1]{Definition 6.1.5}. The functors are constructed in \hyperref[chap:commutative-approximation]{Commutative Approximation}: from FGL1 to SPL1 in \hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5} and \hyperref[rem:strong-multiplicativity-descends]{Remark 6.2.7}, and from SPL1 to FGL1 in \hyperref[prop:integration]{Proposition 6.2.13}; on morphisms in \hyperref[prop:morphism-to-skew-poisson]{Propositions 6.3.1–6.3.3}.
 
 \begin{quote}
-\textbf{Erratum E1.3 (settled).} The thesis gives no separate proof of Theorem 1.0.1. \hyperref[chap:commutative-approximation]{Commutative Approximation} constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\pi_<$ in \hyperref[prop:integration]{Proposition 6.2.13} is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\mathrm{Dist}(G)$ has the presentation of \hyperref[prop:dist-presentation]{Proposition 5.2.2}, but neither is written. \textbf{Settled 2026-11-29 (delegated by the author):} Theorem 1.0.1 is kept as the thesis states it. Its proof is marked incomplete: the two natural isomorphisms are not written, and qou does not count the theorem as proved until they are.
+\textbf{Erratum E1.3 (settled).} The thesis gives no separate proof of its Theorem 1.0.1. \hyperref[chap:commutative-approximation]{Commutative Approximation} constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\pi_<$ in \hyperref[prop:integration]{Proposition 6.2.13} is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\mathrm{Dist}(G)$ has the presentation of \hyperref[prop:dist-presentation]{Proposition 5.2.2}, but neither is written. \textbf{Settled:} the statement is kept as the thesis states it and recorded as a conjecture until the two natural isomorphisms are written.
 \end{quote}
-\end{theorem}
+\end{conjecture}
 
 \phantomsection\label{intro-coordinates}
 The second main result relates the categories SPL1 and FG1, where we are essentially describing the effect of the choice of coordinate systems and ordering on those coordinate systems for an object of FGL1. We show that the choice of two different coordinate systems for a 1-geometric $G$ yields an isomorphism in SPL1. The choice of different orderings for a fixed coordinate system is intrinsically linked to the inverse (or antipode) map $\mathrm{inv}$ which is an anti-algebra-homomorphism $\mathrm{Dist}(G) \to\allowbreak{} \mathrm{Dist}(G)$, which means $\mathrm{inv}(ab) =\allowbreak{} \mathrm{inv}(b)\,\mathrm{inv}(a)$ for $a, b \in \mathrm{Dist}(G)$ (see \hyperref[rem:change-of-ordering]{Remark 6.3.5}).
@@ -1235,7 +1237,7 @@ The only new assertion is that we have a Gröbner–Shirshov basis for the ideal
 \label{sec:commutative-approximation-intro}
 \sectionannot{sec:commutative-approximation-intro}
 \phantomsection\label{commutative-approximation-intro}
-In characteristic zero, one knows that any commutative formal group is isomorphic to $\mathbb{G}_a^n$ for some $n$. The deformation theory for $\mathrm{Dist}(G)$ in the preceding sections relates $\mathrm{Dist}(G)$ to $\mathrm{Dist}(\mathfrak{g}_a)$ via a deformation as $k$-bialgebras. However, as not every commutative formal group of dimension $\dim(G)$ is isomorphic to $\mathbb{G}_a^n$, one may consider this deformation too coarse. For this reason, we shall drop the desire to have a deformation as a $k$-bialgebra and only examine weak deformations of the algebra structure of $\mathrm{Dist}(G)$. The goal of this chapter is to describe certain not necessarily commutative formal groups $G$, namely those that are 1-geometric, in terms of a commutative formal group $H$ with additional "non-commutative" data $\pi_<$. As we will have to choose an ordered coordinate system, $G$ will correspond to an object of the category FGL1 of 1-geometric formal group laws, and $H$ will correspond to an object of SPL1 which we describe below. Given such an $H$ we will also describe conditions on such $\pi_<$ which will allow us to produce a non-commutative formal group when $\pi_< \ne 0$. Next we describe the morphisms of each category and explain how to pass between the two. We thereby obtain a proof of our main result (\hyperref[thm:main-equivalence]{Theorem 1.0.1}). Finally, we describe the effect of changing the ordering and the coordinate systems chosen which allows us to relate the category FG1 of 1-geometric formal groups with SPL1.
+In characteristic zero, one knows that any commutative formal group is isomorphic to $\mathbb{G}_a^n$ for some $n$. The deformation theory for $\mathrm{Dist}(G)$ in the preceding sections relates $\mathrm{Dist}(G)$ to $\mathrm{Dist}(\mathfrak{g}_a)$ via a deformation as $k$-bialgebras. However, as not every commutative formal group of dimension $\dim(G)$ is isomorphic to $\mathbb{G}_a^n$, one may consider this deformation too coarse. For this reason, we shall drop the desire to have a deformation as a $k$-bialgebra and only examine weak deformations of the algebra structure of $\mathrm{Dist}(G)$. The goal of this chapter is to describe certain not necessarily commutative formal groups $G$, namely those that are 1-geometric, in terms of a commutative formal group $H$ with additional "non-commutative" data $\pi_<$. As we will have to choose an ordered coordinate system, $G$ will correspond to an object of the category FGL1 of 1-geometric formal group laws, and $H$ will correspond to an object of SPL1 which we describe below. Given such an $H$ we will also describe conditions on such $\pi_<$ which will allow us to produce a non-commutative formal group when $\pi_< \ne 0$. Next we describe the morphisms of each category and explain how to pass between the two. This gives the two functors of our main result (\hyperref[conj:main-equivalence]{Conjecture 1.0.1}, Theorem 1.0.1 of the thesis); that their composites are naturally isomorphic to the identities is not written in the thesis (erratum E1.3), so the equivalence is recorded as a conjecture. Finally, we describe the effect of changing the ordering and the coordinate systems chosen which allows us to relate the category FG1 of 1-geometric formal groups with SPL1.
 
 All formal groups are assumed to be smooth, connected and finite dimensional. The ground ring $k$ is a field of positive characteristic. All algebras are associative and unital.
 
@@ -1592,7 +1594,7 @@ The fourth line follows as $\delta_{x_j^c}\delta_{x_i^a} =\allowbreak{} \delta_{
 \end{quote}
 
 \begin{quote}
-\textbf{Erratum E6.22 (settled).} For \hyperref[thm:main-equivalence]{Theorem 1.0.1} one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\mathrm{Dist}(H_i)\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. \textbf{Settled 2026-11-29 (delegated by the author):} Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.
+\textbf{Erratum E6.22 (settled).} For \hyperref[conj:main-equivalence]{Conjecture 1.0.1} (Theorem 1.0.1 of the thesis) one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\mathrm{Dist}(H_i)\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. \textbf{Settled 2026-11-29 (delegated by the author):} Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.
 \end{quote}
 \end{proof}
 
@@ -1751,7 +1753,7 @@ E1.1. \hyperref[intro-setting]{Overview}: Typographical: the thesis has "may be 
 
 E1.2. \hyperref[intro-one-geometric]{1-geometric formal groups and the data $\pi_<$}: In FG1 and in FGL1 the thesis says "$G$ is a … formal group over $G$". It should read "over $k$": $G$ is the formal group being described and $k$ is the ground field; \hyperref[def:fgl1]{Definition 6.1.4} repeats the slip. Typographical in the same passage: "which will often denote" for "which we will often denote", "will we describe" for "we will describe", "the $x_i$ denotes" for "denote".
 
-E1.3 \emph{(settled)}. \hyperref[thm:main-equivalence]{Theorem 1.0.1}: The thesis gives no separate proof of Theorem 1.0.1. \hyperref[chap:commutative-approximation]{Commutative Approximation} constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\pi_<$ in \hyperref[prop:integration]{Proposition 6.2.13} is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\mathrm{Dist}(G)$ has the presentation of \hyperref[prop:dist-presentation]{Proposition 5.2.2}, but neither is written. \textbf{Settled 2026-11-29 (delegated by the author):} Theorem 1.0.1 is kept as the thesis states it. Its proof is marked incomplete: the two natural isomorphisms are not written, and qou does not count the theorem as proved until they are.
+E1.3 \emph{(settled)}. \hyperref[conj:main-equivalence]{Theorem 1.0.1}: The thesis gives no separate proof of its Theorem 1.0.1. \hyperref[chap:commutative-approximation]{Commutative Approximation} constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\pi_<$ in \hyperref[prop:integration]{Proposition 6.2.13} is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\mathrm{Dist}(G)$ has the presentation of \hyperref[prop:dist-presentation]{Proposition 5.2.2}, but neither is written. \textbf{Settled:} the statement is kept as the thesis states it and recorded as a conjecture until the two natural isomorphisms are written.
 
 E1.4. \hyperref[intro-skewed-bracket]{The skewed version of the KKS bracket}: Typographical: the thesis writes the tensor algebra as "$TG$" in the symmetrization map; it is $T\mathfrak{g}$.
 
@@ -1893,7 +1895,7 @@ E6.20. \hyperref[prf:product-lemma]{Proof of Lemma 6.2.11}: The expansion is mis
 
 E6.21. \hyperref[prf:integration]{Proof of Proposition 6.2.13}: "(Rmk. 2)" is \hyperref[rem:bialgebra-on-cx]{Remark 6.2.10}, 6.2.10.2. "The first part … is clear by the discussion above" uses condition 6.2.4.1(a) of \hyperref[def:skew-poisson]{Definition 6.2.4} (the Gröbner–Shirshov property), which is what gives the $k$-module isomorphism; the filtered property only identifies the leading monomials. The last step, from a DVPS-bialgebra to a formal group, is \hyperref[prop:cartier-duality]{Proposition 4.2.7} (Cartier duality), not named in the proof. Typographical: "we will engender", "the we have", "follows are". The congruences are modulo $I\otimes TX + TX\otimes I$.
 
-E6.22 \emph{(settled)}. \hyperref[prf:integration]{Proof of Proposition 6.2.13}: For \hyperref[thm:main-equivalence]{Theorem 1.0.1} one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\mathrm{Dist}(H_i)\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. \textbf{Settled 2026-11-29 (delegated by the author):} Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.
+E6.22 \emph{(settled)}. \hyperref[prf:integration]{Proof of Proposition 6.2.13}: For \hyperref[conj:main-equivalence]{Theorem 1.0.1} one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\mathrm{Dist}(H_i)\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. \textbf{Settled 2026-11-29 (delegated by the author):} Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.
 
 E6.23. \hyperref[morphisms-intro]{Overview}: The thesis says "$\mathrm{Dist}(H_i)$ has a skewed-Poisson structure"; it is $\mathrm{Dist}(\prod_i H_i)$, as in the next sentence.
 

@@ -305,7 +305,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/b7bec818f230ab5746b3824a4090770656b11e34}{\texttt{b7bec818f}})}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -324,7 +324,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/b7bec818f230ab5746b3824a4090770656b11e34}{\texttt{b7bec818f}})}
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/10a84de1a6acaa684ae14d5b4aa8846cff720f6a}{\texttt{10a84de1a}})}
 \end{center}
 
 \vspace{0.8em}
@@ -971,7 +971,18 @@ Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with aether paramet
 The source further states that $\mathcal{L}_q$ is the $\mathrm{Aut}^\otimes(\tau)$-equivariantisation of the Hecke eigenvalue data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}_{\lambda, x}$, and that rigidity of the fibre functor implies this; that reconstruction is not proved here.
 \end{conjecture}
 
-\phantomsection\label{rem:q-hecke-eigenvalue-sketch}\section{The $q$-Geometric Langlands conjecture}
+\begin{proof}[{$q$-Hecke eigenvalue determination}]
+  \label{prf:q-hecke-eigenvalue-sketch}
+  \blockannot[drafted]{prf:q-hecke-eigenvalue-sketch}{}{speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.md}
+  \uses{conj:q-hecke-eigenvalue}
+By Tannaka--Krein reconstruction, the fibre functor $\tau$ on $\mathbf{Rep}(\check{G}_q)$ recovers the quantum group $\check{G}_q$ as $\mathrm{Aut}^\otimes(\tau)$. A $\check{G}_q$-local system $\mathcal{L}_q$ is equivalent to a tensor functor $\mathbf{Rep}(\check{G}_q) \to\allowbreak{} \mathrm{Vect}_X$. This functor is uniquely determined by the fibre data $\{V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ over all coweights $\lambda$ and points $x$.
+
+The Hecke eigensheaf property provides exactly this data. For each $(\lambda, x)$, the eigenvalue isomorphism $\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq\allowbreak{} \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x$ extracts the fibre $V_\lambda^{(q)}(\mathcal{L}_q)_x$ as a multiplicity space.
+
+The tensor compatibility of the Hecke isomorphisms ensures that the assignment $V_\lambda^{(q)} \mapsto\allowbreak{} V_\lambda^{(q)}(\mathcal{L}_q)_x$ is a tensor functor. It thus defines a point of $\mathrm{LocSys}_{\check{G}_q}(X)$. The rigidity of $\tau$ (fibre-functor rigidity) guarantees that any two tensor functors with isomorphic fibre data are uniquely isomorphic. $\square$
+\end{proof}
+
+\section{The $q$-Geometric Langlands conjecture}
 \label{sec:q-gl-conjecture}
 \sectionannot{sec:q-gl-conjecture}
 \phantomsection\label{sec:q-gl-conjecture-intro}
@@ -1143,7 +1154,24 @@ The source also states that lifting a $q$-flat connection through the brane towe
 The reduction is taken in $H^2(\mathcal{S}, \mathbb{G}_m)/n$, not in $H^2(\mathcal{S}, \mu_n)$: the Kummer sequence embeds $H^2(\mathcal{S}, \mathbb{G}_m)/n$ in $H^3(\mathcal{S}, \mu_n)$.
 \end{conjecture}
 
-\phantomsection\label{rem:q-gl-obstruction-calc-sketch}\begin{conjecture}[{Kummer filtration on $q$-local systems}]
+\begin{proof}[{Obstruction to $q$-flatness}]
+  \label{prf:q-gl-obstruction-calc-sketch}
+  \blockannot[drafted]{prf:q-gl-obstruction-calc-sketch}{}{speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.md}
+  \uses{conj:q-gl-obstruction-calc}
+\textbf{Item (1).}
+The $q$-flatness equation is $\nabla_q^2 = (q-1)\mathcal{F}_q$ (\hyperref[def:q-flat-connection]{q-flat connection}). Its intrinsic part $\mathcal{F}_q^{\mathrm{intr}}$ is a class in $HH^2(\mathcal{U}_q, \mathrm{Ad})$. HKR alone relates polyvector fields to Hochschild cohomology; it does not identify $HH^2(\mathcal{U}_q, \mathrm{Ad})$ with $H^2(\mathcal{S}, \mathbb{G}_m)$. That identification is hypothesis (H-HKR), under which $\Theta(\mathcal{F}_q^{\mathrm{intr}}) =\allowbreak{} \kappa_0 =\allowbreak{} e(\xi)$ (Kummer filtration). Since $\Theta$ is injective, $\mathcal{F}_q^{\mathrm{intr}} \neq\allowbreak{} 0$ whenever $\kappa_0 \neq 0$.
+
+\textbf{Item (2).}
+$q$-flatness is the vanishing of the connection-dependent part $\mathcal{F}_q^{\mathrm{conn}}$, while $\kappa_0$ determines the intrinsic part $\mathcal{F}_q^{\mathrm{intr}}$ (item 1). The two are separate, so $\kappa_0 \neq 0$ does not prevent $q$-flatness; it only makes the intrinsic curvature non-zero. The lifting requirement is the quantum lifting condition: lifting from level $n$ needs $\kappa_n = 0$, and $\kappa_n \equiv \kappa_0 \pmod n$, which gives $\kappa_0 \in n\,H^2(\mathcal{S}, \mathbb{G}_m)$.
+
+\textbf{Item (3).}
+By (H-tr), $\mathrm{tr}$ induces an isomorphism $H^2(\mathcal{S}, \mathbb{G}_m)/n \cong\allowbreak{} \mathbb{Z}/n$ sending $\kappa_0 \bmod n$ to $\chi(A) \bmod n$. So $\kappa_0 \bmod n = 0$ if and only if $n \mid \chi(A)$. Without (H-tr) the trace alone would not determine the class. The complementary subgroup structure $\kappa_n = \kappa_0 + \delta_n$ prevents cancellation.
+
+\textbf{Item (4).}
+The set $\{n : n \mid \chi(A)\}$ has exactly $d(\vert \chi(A)\vert )$ elements, where $d$ is the divisor function. This set is finite. Its complement in $\mathbb{Z}_{>0}$ has density $1$. $\square$
+\end{proof}
+
+\begin{conjecture}[{Kummer filtration on $q$-local systems}]
   \label{conj:q-gl-kummer-filtration}
   \blockannot[drafted]{conj:q-gl-kummer-filtration}{BraidKnotOctonion.q_gl_kummer_filtration}{speculative-open-problems/q-geometric-langlands/q-gl-kummer-filtration.md}
   \uses{conj:q-gl-obstruction-calc, conj:q-geometric-langlands}
@@ -1207,7 +1235,30 @@ equivalences compatible with the Hecke eigensheaf structure and the
 fibre functor are connected by a unique natural isomorphism.
 \end{conjecture}
 
-\phantomsection\label{rem:q-gl-fiber-functor-sketch}\section{$q$-Opers and the spectral side}
+\begin{proof}[{Fibre-functor mediation}]
+  \label{prf:q-gl-fiber-functor-sketch}
+  \blockannot[drafted]{prf:q-gl-fiber-functor-sketch}{}{speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor-proof.md}
+The equivalence is pinned by the Tannakian rigidity of the fibre
+functor $\tau$: once $\tau$ is fixed, reconstructing the dual group,
+transporting the Hecke datum, and closing uniqueness admit no
+freedom.  The proof realises this in three steps.
+
+Concretely, the archetype to keep in mind is a rank-one $q$-local
+system $\mathcal{L}_q$ together with the single $q$-Hecke eigensheaf
+it governs; the general statement replaces this pair by the full
+tensor categories on either side.
+
+\textbf{Step 1: Tannakian reconstruction of $\check{G}_q$.}
+By fibre-functor rigidity, the fibre functor $\tau \colon \mathbf{Rep}(G_q) \to\allowbreak{} \mathrm{Vect}$ is unique up to unique isomorphism. Tannaka--Krein reconstruction gives $G_q \cong\allowbreak{} \mathrm{Aut}^\otimes(\tau)$. Applying root-system duality and inversion $q \mapsto q^{-1}$ yields $\check{G}_q$ and its canonical fibre functor $\check{\tau}$.
+
+\textbf{Step 2: Hecke data determines $\mathbb{L}_q$.}
+Let $\mathcal{M}$ be a $q$-Hecke eigensheaf with eigenvalue $\mathcal{L}_q$. The collection of isomorphisms $\{\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq\allowbreak{} \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ defines a tensor functor $\mathbf{Rep}(\check{G}_q) \to\allowbreak{} \mathrm{Vect}_X$. This functor is a point of $\mathrm{LocSys}_{\check{G}_q}(X)$ (\hyperref[conj:q-hecke-eigenvalue]{q-Hecke eigenvalue determination}). Conversely, the Hecke correspondence sends every $q$-local system $\mathcal{L}_q$ to a $q$-$\mathcal{D}$-module $\mathbb{L}_q^{-1}(\mathcal{L}_q)$ on $\mathrm{Bun}_{G_q}$.
+
+\textbf{Step 3: Uniqueness from rigidity.}
+Suppose $\mathbb{L}_q$ and $\mathbb{L}_q'$ both satisfy properties (1)--(3) of the \hyperref[conj:q-geometric-langlands]{$q$-Geometric Langlands conjecture}. The composition $\mathbb{L}_q' \circ \mathbb{L}_q^{-1}$ is a tensor auto-equivalence of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$ that preserves the tautological $q$-local system. By the rigidity of $\tau$, this auto-equivalence is uniquely isomorphic to the identity. $\square$
+\end{proof}
+
+\section{$q$-Opers and the spectral side}
 \label{sec:q-opers}
 \sectionannot{sec:q-opers}
 \phantomsection\label{sec:q-opers-intro}
@@ -1235,7 +1286,17 @@ The eigenvalue $q$-local system is the $q$-oper connection itself. For each poin
 The transversality condition defining the $q$-oper ensures that $\mathcal{M}_{\nabla_q}$ is irreducible as a $q$-$\mathcal{D}$-module. Transversality to the Borel subgroup prevents the existence of non-trivial sub-$q$-$\mathcal{D}$-modules.
 \end{conjecture}
 
-\phantomsection\label{rem:q-oper-hecke-sketch}\section{Classical limit and physical interpretation}
+\begin{proof}[{Proof sketch: $q$-opers produce eigensheaves}]
+  \label{prf:q-oper-hecke-sketch}
+  \blockannot[drafted]{prf:q-oper-hecke-sketch}{}{speculative-open-problems/q-geometric-langlands/q-oper-hecke-proof.md}
+The $q$-oper $\nabla_q$ defines a point in $\mathrm{LocSys}_{\check{G}_q}(X)$. Under the conjectured equivalence $\mathbb{L}_q$ (\hyperref[conj:q-geometric-langlands]{$q$-GL conjecture}), its pre-image $\mathcal{M}_{\nabla_q} =\allowbreak{} \mathbb{L}_q^{-1}(\delta_{\nabla_q})$ is a $q$-$\mathcal{D}$-module on $\mathrm{Bun}_{G_q}$. Hecke compatibility (property (1) of the conjecture) immediately ensures that $\mathcal{M}_{\nabla_q}$ is an eigensheaf with eigenvalue $\nabla_q$.
+
+To prove irreducibility, suppose $\mathcal{N} \subset \mathcal{M}_{\nabla_q}$ is a non-zero sub-$q$-$\mathcal{D}$-module. The equivalence $\mathbb{L}_q$ maps $\mathcal{N}$ to a non-zero subsheaf of $\delta_{\nabla_q}$. Because skyscraper sheaves are simple, $\mathbb{L}_q(\mathcal{N}) =\allowbreak{} \delta_{\nabla_q}$. The equivalence then forces $\mathcal{N} =\allowbreak{} \mathcal{M}_{\nabla_q}$.
+
+Alternatively, irreducibility follows directly from the $q$-oper transversality condition. A proper sub-$q$-$\mathcal{D}$-module would induce a $\nabla_q$-invariant sub-bundle compatible with the Borel reduction. This contradicts the non-vanishing requirement $\mathrm{pr}_{-\alpha_i}(\nabla_q \bmod \check{\mathfrak{b}}_q) \neq\allowbreak{} 0$. $\square$
+\end{proof}
+
+\section{Classical limit and physical interpretation}
 \label{sec:q-gl-classical-limit}
 \sectionannot{sec:q-gl-classical-limit}
 \phantomsection\label{sec:q-gl-classical-limit-intro}
@@ -1280,7 +1341,23 @@ This degeneration factors into three limits:
 \end{enumerate}
 \end{conjecture}
 
-\phantomsection\label{rem:q-gl-classical-limit-sketch}\phantomsection\label{rem:q-gl-obstruction-classical-compatibility}\phantomsection\label{rem:q-gl-physical-interpretation}\phantomsection\label{rem:q-gl-automorphic-observability}\section{Spectral trace and Tannaka--Krein duality}
+\begin{proof}[{Classical recovery}]
+  \label{prf:q-gl-classical-limit-sketch}
+  \blockannot[drafted]{prf:q-gl-classical-limit-sketch}{}{speculative-open-problems/q-geometric-langlands/q-gl-classical-limit-proof.md}
+Each component of the $q$-Geometric Langlands correspondence represents a continuous deformation in $q$. The $q \to 1$ limit of each yields its classical counterpart.
+
+\textbf{$q$-Local systems.} At $q = 1$, the $q$-monodromy condition (\hyperref[def:q-local-system]{q-local system}) becomes $\mathcal{L}_1(\varrho) =\allowbreak{} \mathrm{id}$ for contractible $\varrho$. This is the classical condition that monodromy depends only on the homotopy class. Hence $\mathrm{LocSys}_{G_1}(X) =\allowbreak{} \mathrm{LocSys}_G(X)$.
+
+\textbf{$q$-$\mathcal{D}$-modules.} The $q$-flatness equation $\nabla_q^2 = (q-1)\mathcal{F}_q$ becomes $\nabla^2 = 0$ at $q=1$. The category $\mathcal{D}_q\text{-}\mathrm{mod}$ specialises to the classical category of $\mathcal{D}$-modules.
+
+\textbf{$q$-Hecke operators.} The eigenvalues $q$ and $-q^{-1}$ degenerate to $1$ and $-1$. The $q$-Hecke correspondence degenerates to the classical Hecke correspondence, and the factorisation defect $[\mathbf{T}_x, \mathbf{T}_y] =\allowbreak{} O(q-\allowbreak{}1)$ vanishes.
+
+\textbf{$q$-Opers.} The transversality condition is $q$-independent and persists at $q = 1$, where $q$-opers become classical opers.
+
+Because each ingredient converges and the equivalence $\mathbb{L}_q$ is uniquely determined by the fibre functor (\hyperref[conj:q-gl-fiber-functor]{fibre-functor mediation}), the limit $\mathbb{L}_1 =\allowbreak{} \mathbb{L}_{\mathrm{BD}}$ emerges as the unique equivalence compatible with classical Hecke operators and the identity fibre functor. $\square$
+\end{proof}
+
+\phantomsection\label{rem:q-gl-obstruction-classical-compatibility}\phantomsection\label{rem:q-gl-physical-interpretation}\phantomsection\label{rem:q-gl-automorphic-observability}\section{Spectral trace and Tannaka--Krein duality}
 \label{sec:q-gl-spectral-trace-tannaka}
 \sectionannot{sec:q-gl-spectral-trace-tannaka}
 \phantomsection\label{sec:spectral-trace-preamble}
@@ -1413,25 +1490,44 @@ For Bring's genus-four curve $\mathcal{B}$, the Jacobian is isogenous to $E^4$ f
 
 \begin{corollary}[{All fundamental Reeb modes lie on the critical line}]
   \label{cor:spectral-half-line}
-  \blockannot[compiled]{cor:spectral-half-line}{QOU.AlgebraicSubstrate.spectral_half_line}{speculative-open-problems/q-geometric-langlands/spectral-half-line.md}
-  \uses{quantum-observable-universe:thm:hasse-weil-bound, quantum-observable-universe:def:categorical-reeb-derivation}
-The spectral coordinate mapping $\alpha_i = q^{\rho_i}$ translates the Hasse--Weil bound into a restriction on the Reeb spectrum. Here $\vert \alpha_i\vert ^2 = q$ and $\vert q^{\rho_i}\vert =\allowbreak{} q^{\mathrm{Re}(\rho_i)}$. Equating exponents yields:
+  \blockannot[compiled]{cor:spectral-half-line}{QOU.AlgebraicSubstrate.spectral_half_line_package}{speculative-open-problems/q-geometric-langlands/spectral-half-line.md}
+  \uses{quantum-observable-universe:thm:hasse-weil-bound, quantum-observable-universe:def:categorical-reeb-derivation, quantum-observable-universe:def:local-q-zeta-function}
+\emph{Let $Z$ be a local $q$-zeta datum with real $q > 1$ and eight Frobenius eigenvalues $\alpha_1, \ldots, \alpha_8$, satisfying the two Weil inputs of the Hasse--Weil bound: the functional equation pairs each $\alpha_i$ with $q/\alpha_i$, and the Castelnuovo--Severi inequality gives $\vert \alpha_i\vert ^2 \le q$. Let $\rho_1, \ldots, \rho_8 \in \mathbb{C}$ be the eigenvalues of eight eigenvectors of a linear operator $\xi_q$, the intended instance being the Reeb derivation, and write $\mathrm{Spec}(\xi_q) =\allowbreak{} \{\rho_1, \ldots, \rho_8\}$. Assume the} \textbf{Reeb identification hypothesis}
 
 \[
-\mathrm{Re}(\rho_i) = \frac{1}{2} \qquad \text{for all } \rho_i \in \mathrm{Spec}(\xi_q), \quad i = 1, \ldots, 8.
+\alpha_i = q^{\rho_i} \qquad (i = 1, \ldots, 8).
 \]
 
-All eight spectral exponents lie on the line $\mathrm{Re}(\rho_i) = 1/2$. This expresses the finite-field Weil bound in logarithmic spectral coordinates; reading those exponents as eigenvalues $\mathrm{Spec}(\xi_q)$ of a Reeb derivation is an interpretive identification rather than an established theorem (see the closing paragraph). In an explicit-formula expansion, each mode has amplitude $\vert X^{\rho_i}/[\rho_i]_q\vert =\allowbreak{} X^{1/2}/\vert [\rho_i]_q\vert$, giving square-root scaling.
+\emph{Then:}
 
-The Hasse--Weil bound is the deep input here, and it is worth separating out what the \emph{shallow} half of the Weil package already forces. The functional equation alone pairs the Frobenius eigenvalues by $\alpha \mapsto q/\alpha$; in the spectral coordinate this is $\rho \mapsto 1 - \rho$, so the eight real parts form a multiset symmetric about $1/2$ without yet lying on it. Summing that symmetry over the pairing gives
+\begin{enumerate}
+  \item \emph{$\mathrm{Re}(\rho_i) = \tfrac{1}{2}$ for every $\rho_i \in \mathrm{Spec}(\xi_q)$;}
+  \item \emph{$\sum_{i=1}^{8} \mathrm{Re}(\rho_i) =\allowbreak{} 4 =\allowbreak{} g$, the genus of Bring's curve; this part uses the functional equation and not the Castelnuovo--Severi inequality.}
+\end{enumerate}
 
-\[
-\sum_{i=1}^{8} \mathrm{Re}(\rho_i) = 4 = g,
-\]
-the genus of Bring's curve, since the $8 = 2g$ eigenvalues pair off into $g$ reflected pairs each contributing $1$.
+The Reeb identification hypothesis is not established for the framework's Reeb derivation: no operator in the corpus is known to satisfy it (bean \texttt{qou-\allowbreak{}rsid}). It is consistent, because a diagonal operator built from any choice of exponents satisfies it. So the corollary expresses the finite-field Weil bound in logarithmic spectral coordinates, and it says something about $\xi_q$ only once the identification is supplied. In an explicit-formula expansion with real $X > 0$, each mode then has amplitude $\vert X^{\rho_i}/[\rho_i]_q\vert =\allowbreak{} X^{1/2}/\vert [\rho_i]_q\vert$, giving square-root scaling.
 
-This is a weaker statement than the critical line --- real parts $\{0.3, 0.7\}$ satisfy it and violate the line --- but it is weaker in a useful direction. It is a single real number, it is the trace of the Reeb derivation on the eight fundamental modes, and it does not depend on the Castelnuovo--Severi inequality. The identification of $\mathrm{Spec}(\xi_q)$ with the Frobenius exponents is not established; this supplies a necessary condition against which a candidate $\xi_q$ can be tested before any of the harder machinery is invoked.
+Item 2 is weaker than item 1. Real parts $\{0.3, 0.7\}$ satisfy the reflection symmetry behind it and violate the line. But it is weaker in a useful direction. It is a single real number, the real part of the trace of $\xi_q$ on the eight fundamental modes, and it does not depend on the Castelnuovo--Severi inequality. So it is a necessary condition against which a candidate $\xi_q$ can be tested before any of the harder machinery is invoked.
 \end{corollary}
+
+\begin{proof}[{Proof that the fundamental Reeb modes lie on the critical line}]
+  \label{prf:spectral-half-line}
+  \blockannot[drafted]{prf:spectral-half-line}{}{speculative-open-problems/q-geometric-langlands/spectral-half-line-proof.md}
+  \uses{cor:spectral-half-line, quantum-observable-universe:thm:hasse-weil-bound}
+Everything rests on one fact about real powers: for real $q > 0$ and complex $\rho$, the modulus of $q^{\rho}$ sees only the real part of the exponent,
+
+\[
+|q^{\rho}| = q^{\mathrm{Re}(\rho)}.
+\]
+
+Indeed $q^{\rho} = \exp(\rho \ln q)$ with $\ln q$ real, and $\vert \exp(w)\vert =\allowbreak{} \exp(\mathrm{Re}\,w)$, so $\vert q^{\rho}\vert =\allowbreak{} \exp(\mathrm{Re}(\rho)\ln q) =\allowbreak{} q^{\mathrm{Re}(\rho)}$. The imaginary part of $\rho$ only rotates $q^{\rho}$ around the circle. This is also why the conclusions are well posed: the identification $\alpha_i = q^{\rho_i}$ fixes $\rho_i$ only up to adding multiples of $2\pi i/\ln q$, and that ambiguity never touches $\mathrm{Re}(\rho_i)$.
+
+For item 1, the Hasse--Weil bound turns the two Weil inputs into the equality $\vert \alpha_i\vert ^2 = q$, that is $\vert \alpha_i\vert  = q^{1/2}$. The Reeb identification hypothesis replaces $\alpha_i$ by $q^{\rho_i}$, and the fact above gives $q^{\mathrm{Re}(\rho_i)} = q^{1/2}$. Because $q > 1$, the map $t \mapsto q^t$ on the reals is strictly increasing and so injective: taking logarithms gives $\mathrm{Re}(\rho_i)\ln q =\allowbreak{} \tfrac{1}{2}\ln q$, and $\ln q \ne 0$ can be cancelled. Hence $\mathrm{Re}(\rho_i) = \tfrac{1}{2}$.
+
+For item 2 only the functional equation is used. It gives a permutation $\sigma$ of the eight indices with $\alpha_{\sigma(i)} = q/\alpha_i$. Through the identification this reads $q^{\rho_{\sigma(i)}} = q/q^{\rho_i}$. Taking moduli, $q^{\mathrm{Re}(\rho_{\sigma(i)})} =\allowbreak{} q^{1 - \mathrm{Re}(\rho_i)}$, and injectivity of $t \mapsto q^t$ again gives $\mathrm{Re}(\rho_{\sigma(i)}) =\allowbreak{} 1 -\allowbreak{} \mathrm{Re}(\rho_i)$. So the pairing $\alpha \mapsto q/\alpha$ acts on the spectral coordinate as the reflection $\rho \mapsto 1 - \rho$ in the line $\mathrm{Re} = \tfrac{1}{2}$. Write $S = \sum_i \mathrm{Re}(\rho_i)$. Since $\sigma$ only reorders the indices, $S =\allowbreak{} \sum_i \mathrm{Re}(\rho_{\sigma(i)}) =\allowbreak{} \sum_i \bigl(1 -\allowbreak{} \mathrm{Re}(\rho_i)\bigr) =\allowbreak{} 8 -\allowbreak{} S$, so $S = 4$. The count $8 = 2g$ of eigenvalues is what makes this the genus. The Castelnuovo--Severi inequality never entered, which is why item 2 is a test a candidate $\xi_q$ can face without the deep half of the Weil package.
+
+The hypothesis is used exactly once in each item, to replace $\alpha_i$ by $q^{\rho_i}$; without it the argument says nothing about $\xi_q$. In the Lean formalisation it is the class \texttt{Has\allowbreak{}Reeb\allowbreak{}Spectral\allowbreak{}Coords}, which has no instance (bean \texttt{qou-\allowbreak{}rsid}), and the Weil inputs are the class \texttt{Is\allowbreak{}Weil\allowbreak{}Zeta}; the corollary is \texttt{spectral\_\allowbreak{}half\_\allowbreak{}line\_\allowbreak{}package}, assembled from \texttt{reeb\_\allowbreak{}spectrum\_\allowbreak{}on\_\allowbreak{}critical\_\allowbreak{}line} and \texttt{reeb\_\allowbreak{}spectrum\_\allowbreak{}sum\_\allowbreak{}re}.
+\end{proof}
 
 \phantomsection\label{rem:unitary-stability}\phantomsection\label{rem:geometric-rh-exposition}\section{$L$-values, mirror symmetry, and the quantum Langlands dual}
 \label{sec:q-geometric-langlands-orphan-reconnect}
@@ -1449,9 +1545,9 @@ spectral / automorphic interchange.
 
 \begin{proposition}[{Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\beta(3) = \pi^3/32$ as a corollary}]
   \label{prop:cyclotomic-l-value-decomposition}
-  \blockannot[drafted]{prop:cyclotomic-l-value-decomposition}{QOU.BraidKnot.CyclotomicLValueDecomposition.beta_3_from_jonquiere}{speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.md}
+  \blockannot[drafted]{prop:cyclotomic-l-value-decomposition}{QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum}{speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.md}
   \uses{quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality}
-The cyclotomic $\mathrm{Cl}_n$ values established as a basis for the depth-$n$ content over $\mathbb{Q}(\zeta_K)$ are $\mathbb{Q}(\zeta_K)$-linearly equivalent to Dirichlet $L$-values $L(\chi, n)$ for Dirichlet characters $\chi$ mod $K$ with $\chi(-1) = (-1)^{n+1}$, together with $\zeta(n)$ when $n$ is odd.
+For $K$ prime and $n \geq 2$, the cyclotomic Clausen values $\mathrm{Cl}_n(2\pi a/K)$, $1 \leq a \leq K - 1$, span the same $F_{K,n}$-linear space as Dirichlet $L$-values $L(\chi, n)$ for Dirichlet characters $\chi$ mod $K$ with $\chi(-1) = (-1)^{n+1}$, together with $\zeta(n)$ when $n$ is odd. Here $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)}, \varepsilon_n)$ is the field generated by the $K(K-1)$-th roots of unity and the constant $\varepsilon_n$ below, so $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)})$ for odd $n$ and $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)}, i)$ for even $n$. This field suffices: the characters mod $K$ take $(K-1)$-th roots of unity as values, so the Gauss sums lie in $\mathbb{Q}(\zeta_K, \zeta_{K-1}) =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)})$. It need not be the smallest field (at odd $n$ only even characters enter, and for $K = 5$ the coefficients lie in $\mathbb{Q}(\sqrt{5}) \subset \mathbb{Q}(\zeta_5)$), but $\mathbb{Q}(\zeta_K)$ alone does not suffice in general (the quartic character mod $5$ at even $n$; $K = 3$, $n = 2$).
 
 Here $\mathrm{Cl}_n$ is the standard Clausen function: $\mathrm{Cl}_n(\theta) =\allowbreak{} \sum_{m \geq 1} \cos(m\theta)/m^n$ for odd $n$ and $\sum_{m \geq 1} \sin(m\theta)/m^n$ for even $n$. Let $K \geq 3$ be prime, $n \geq 2$, and let $\chi$ be a non-trivial character mod $K$ with $\chi(-1) = (-1)^{n+1}$. Then
 
@@ -1460,7 +1556,7 @@ Here $\mathrm{Cl}_n$ is the standard Clausen function: $\mathrm{Cl}_n(\theta) =\
   \qquad
   \varepsilon_n = \begin{cases} 1, & n \text{ odd},\\ i, & n \text{ even},\end{cases}
 \]
-where $G(\chi) =\allowbreak{} \sum_{a = 1}^{K - 1} \chi(a) \zeta_K^a$ is the Gauss sum. This follows from $\sum_{a} \chi(a) \mathrm{Li}_n(\zeta_K^a) =\allowbreak{} G(\chi)\, L(\overline{\chi}, n)$, by taking real or imaginary parts. For $\chi$ of the opposite parity, $\chi(-1) = (-1)^n$, the sum on the right vanishes identically, so those characters do not appear. Inverting via character orthogonality, for $1 \leq a \leq K - 1$:
+where $G(\chi) =\allowbreak{} \sum_{a = 1}^{K - 1} \chi(a) \zeta_K^a$ is the Gauss sum. It comes from $\sum_{a} \chi(a) \mathrm{Li}_n(\zeta_K^a) =\allowbreak{} G(\chi)\, L(\overline{\chi}, n)$ by taking real or imaginary parts. For $\chi$ of the opposite parity, $\chi(-1) = (-1)^n$, the sum on the right vanishes identically, so those characters do not appear. Inverting via character orthogonality, for $1 \leq a \leq K - 1$:
 
 \[
   \mathrm{Cl}_n(2\pi a/K)
@@ -1468,7 +1564,7 @@ where $G(\chi) =\allowbreak{} \sum_{a = 1}^{K - 1} \chi(a) \zeta_K^a$ is the Gau
   \frac{1}{K - 1} \Bigl( \delta_{n\,\mathrm{odd}}\,(K^{1-n} - 1)\,\zeta(n) \;+\; \sum_{\chi \neq 1,\ \chi(-1) = (-1)^{n+1}} \overline{\chi}(a)\, \frac{G(\chi)}{\varepsilon_n}\, L(\overline{\chi}, n) \Bigr).
 \]
 
-Each $\mathrm{Cl}_n(2\pi a/K)$ is therefore a $\mathbb{Q}(\zeta_K)$-linear combination of these $L$-values, and vice versa. At $K = 5$, $n = 3$ the only non-trivial even character is the quadratic character $\left(\tfrac{\cdot}{5}\right)$, with $G = \sqrt{5}$, and the genuinely new depth-3 generator is
+Each $\mathrm{Cl}_n(2\pi a/K)$ is therefore an $F_{K,n}$-linear combination of these $L$-values, and vice versa. At $K = 5$, $n = 3$ the only non-trivial even character is the quadratic character $\left(\tfrac{\cdot}{5}\right)$, with $G = \sqrt{5}$, and the depth-3 combination it isolates is
 
 \[
   \mathrm{Cl}_3(2\pi/5) - \mathrm{Cl}_3(4\pi/5) \;=\; \frac{\sqrt{5}}{2}\, L\!\left(\left(\tfrac{\cdot}{5}\right), 3\right) \;\approx\; 0.955723.
@@ -1479,30 +1575,47 @@ The companion sine sums give the opposite-parity values. At $K = 4$ the sine sum
 \[
   \beta(3) \;=\; L(\chi_4, 3) \;=\; \mathrm{Im}\,\mathrm{Li}_3(i) \;=\; \frac{\pi^3}{32},
 \]
-where $\chi_4$ is the non-trivial Dirichlet character mod 4 ($\chi_4(1) = 1, \chi_4(3) = -1$) and $\beta$ is the Dirichlet beta function. This value is classical (Euler) and is not an instance of the displayed formula, since $\chi_4$ is odd and $n = 3$ is odd.
-
-\textbf{Constructive proof from Theorem A.}  By
-General Jonquière Tate-rationality
-at $(n, K) = (3, 4)$:
-
-\[
-  \mathrm{Im}\,\mathrm{Li}_3(\zeta_4) \;=\; \frac{(K - 1)(K - 2)\pi^3}{3 K^3}
-  \;=\; \frac{3 \cdot 2 \cdot \pi^3}{3 \cdot 64} \;=\; \frac{\pi^3}{32}.
-\]
-
-Since $\zeta_4 = i$:
-
-\[
-  \mathrm{Im}\,\mathrm{Li}_3(i) \;=\; \sum_{m=0}^{\infty} \frac{\sin((2m+1)\pi/2)}{(2m+1)^3}
-  \;=\; \sum_{m=0}^{\infty} \frac{(-1)^m}{(2m+1)^3}
-  \;=\; \beta(3).
-\]
-
-So $\beta(3) = \pi^3/32$, a classical result, is a \textbf{corollary of
-Theorem A}. $\square$
+where $\chi_4$ is the non-trivial Dirichlet character mod 4 ($\chi_4(1) = 1, \chi_4(3) = -1$) and $\beta$ is the Dirichlet beta function. This value is classical (Euler) and is not an instance of the displayed formula, since $K = 4$ is not prime and $\chi_4$ is odd at odd $n = 3$; it follows from General Jonquière Tate-rationality at $(n, K) = (3, 4)$.
 
 The numerical verification, the $N=5$ instance, the analytic-number-theory bridge, the Catalan-constant instance, and cross-references are recorded in the \hyperref[rem:cyclotomic-l-value-decomposition-details]{details note}.
 \end{proposition}
+
+\begin{proof}[{Gauss-sum Fourier coefficients of a character, termwise summation against $m^{-n}$, parity split, and character orthogonality}]
+  \label{prf:cyclotomic-l-value-decomposition}
+  \blockannot[drafted]{prf:cyclotomic-l-value-decomposition}{QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum}{speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition-proof.md}
+  \uses{prop:cyclotomic-l-value-decomposition, quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality}
+Write $\zeta = \zeta_K = e^{2\pi i/K}$ and let $\chi$ be a non-trivial character mod the prime $K$. The whole argument rests on one finite fact: the function $a \mapsto \chi(a)$ on $\mathbb{Z}/K$ has Fourier coefficients that are multiples of the single Gauss sum $G(\chi)$.
+
+\emph{The finite step.} For $m$ prime to $K$, the map $a \mapsto b = am$ permutes the non-zero residues, and $\chi(a) =\allowbreak{} \chi(b)\,\overline{\chi}(m)$, so
+
+\[
+  \sum_{a = 1}^{K - 1} \chi(a)\,\zeta^{am} \;=\; \overline{\chi}(m) \sum_{b = 1}^{K - 1} \chi(b)\,\zeta^{b} \;=\; \overline{\chi}(m)\,G(\chi).
+\]
+
+For $K \mid m$ every $\zeta^{am}$ is $1$ and the sum is $\sum_a \chi(a) = 0$, because $\chi$ is non-trivial; since $\overline{\chi}(m) = 0$ there too, the formula $\sum_a \chi(a)\zeta^{am} =\allowbreak{} \overline{\chi}(m)\,G(\chi)$ holds for every $m \geq 1$.
+
+\emph{Summing against $m^{-n}$.} For $n \geq 2$ the series $\mathrm{Li}_n(\zeta^a) =\allowbreak{} \sum_{m \geq 1} \zeta^{am}/m^n$ converge absolutely, so the finite sum over $a$ can be taken inside the sum over $m$:
+
+\[
+  \sum_{a = 1}^{K - 1} \chi(a)\,\mathrm{Li}_n(\zeta^a)
+  \;=\; \sum_{m \geq 1} \frac{1}{m^n} \sum_{a} \chi(a)\,\zeta^{am}
+  \;=\; G(\chi) \sum_{m \geq 1} \frac{\overline{\chi}(m)}{m^n}
+  \;=\; G(\chi)\,L(\overline{\chi}, n).
+\]
+
+\emph{The parity split.} Write $\mathrm{Li}_n(\zeta^a) =\allowbreak{} C_n(a) +\allowbreak{} i\,S_n(a)$ with $C_n(a) = \sum_m \cos(2\pi am/K)/m^n$ and $S_n(a) = \sum_m \sin(2\pi am/K)/m^n$. Replacing $a$ by $K - a$ fixes $C_n$ and changes the sign of $S_n$, while it multiplies $\chi(a)$ by $\chi(-1)$. So if $\chi$ is even, $\sum_a \chi(a) S_n(a) = 0$, and if $\chi$ is odd, $\sum_a \chi(a) C_n(a) = 0$. For odd $n$ the Clausen function is $C_n$ and the matching characters are even: the left side above is $\sum_a \chi(a)\mathrm{Cl}_n(2\pi a/K)$, which gives the displayed formula with $\varepsilon_n = 1$. For even $n$ the Clausen function is $S_n$ and the matching characters are odd: the left side is $i\sum_a \chi(a)\mathrm{Cl}_n(2\pi a/K)$, which gives the formula with $\varepsilon_n = i$. For a character of the other parity the same symmetry makes $\sum_a \chi(a)\mathrm{Cl}_n(2\pi a/K)$ vanish, which is why such characters do not appear.
+
+\emph{Inversion.} The trivial character contributes $\sum_{a = 1}^{K - 1}\mathrm{Li}_n(\zeta^a) =\allowbreak{} \sum_m m^{-n}\bigl(\sum_{a = 0}^{K - 1}\zeta^{am} -\allowbreak{} 1\bigr) =\allowbreak{} K \cdot K^{-n}\zeta(n) -\allowbreak{} \zeta(n) =\allowbreak{} (K^{1 - n} -\allowbreak{} 1)\,\zeta(n)$, a real number; its real part is the cosine sum (odd $n$) and its imaginary part, the sine sum (even $n$), is $0$. Character orthogonality, $\sum_\chi \overline{\chi}(a)\chi(b) =\allowbreak{} (K -\allowbreak{} 1)\,\delta_{ab}$ for $a, b$ prime to $K$, then recovers each value from its character sums:
+
+\[
+  \mathrm{Cl}_n(2\pi a/K) \;=\; \frac{1}{K - 1}\sum_{\chi} \overline{\chi}(a) \sum_{b} \chi(b)\,\mathrm{Cl}_n(2\pi b/K),
+\]
+and inserting the three cases (trivial $\chi$; non-trivial $\chi$ of matching parity, where the inner sum is $G(\chi)L(\overline{\chi}, n)/\varepsilon_n$; the other parity, where it is $0$) gives the inversion formula. Both directions have coefficients in $F_{K,n} =\allowbreak{} \mathbb{Q}(\zeta_{K(K-1)}, \varepsilon_n)$. The character values are $(K-1)$-th roots of unity, so $G(\chi) = \sum_a \chi(a)\zeta_K^a$ lies in $\mathbb{Q}(\zeta_K, \zeta_{K-1})$, which is $\mathbb{Q}(\zeta_{K(K-1)})$ because $K$ and $K - 1$ are coprime; $G(\chi)$ is non-zero (indeed $\vert G(\chi)\vert ^2 = K$), so $\varepsilon_n/G(\chi)$ and $G(\chi)/\varepsilon_n$ both lie in $F_{K,n}$, as do $1/(K-1)$ and $K^{1-n} - 1 \neq 0$. Hence each family is an $F_{K,n}$-linear combination of the other and the two span the same $F_{K,n}$-linear space. The smaller field $\mathbb{Q}(\zeta_K)$ does not suffice in general: for the quartic character $\chi$ mod $5$ with $\chi(2) = i$, the automorphism of $\mathbb{Q}(\zeta_{20})$ that fixes $\zeta_5$ and sends $i \mapsto -i$ sends $G(\chi)$ to $G(\overline{\chi}) \neq G(\chi)$, so $G(\chi) \notin \mathbb{Q}(\zeta_5)$; and for even $n$ the constant $\varepsilon_n = i$ is needed, since at $K = 3$, $n = 2$ the coefficient $\varepsilon_2/G(\chi) = 1/\sqrt{3}$ does not lie in $\mathbb{Q}(\zeta_6) =\allowbreak{} \mathbb{Q}(\sqrt{-3})$.
+
+\emph{The $K = 5$ instance.} The quadratic character $\left(\tfrac{\cdot}{5}\right)$ is real and even with $G = \sqrt{5}$, and since $\mathrm{Cl}_3$ is a cosine sum, $\mathrm{Cl}_3(2\pi a/5) =\allowbreak{} \mathrm{Cl}_3(2\pi(5 -\allowbreak{} a)/5)$. The character sum is therefore $2\bigl(\mathrm{Cl}_3(2\pi/5) -\allowbreak{} \mathrm{Cl}_3(4\pi/5)\bigr) =\allowbreak{} \sqrt{5}\,L\bigl(\left(\tfrac{\cdot}{5}\right), 3\bigr)$.
+
+\emph{The $\beta(3)$ corollary.} General Jonquière Tate-rationality at $(n, K) = (3, 4)$ gives $\mathrm{Im}\,\mathrm{Li}_3(\zeta_4) =\allowbreak{} (K -\allowbreak{} 1)(K -\allowbreak{} 2)\pi^3/(3K^3) =\allowbreak{} 3 \cdot 2 \cdot \pi^3/(3 \cdot 64) =\allowbreak{} \pi^3/32$. Since $\zeta_4 = i$, the sine $\sin(m\pi/2)$ is $0$ at even $m$ and $(-1)^k$ at $m = 2k + 1$, so $\mathrm{Im}\,\mathrm{Li}_3(i) =\allowbreak{} \sum_{k \geq 0} (-1)^k/(2k +\allowbreak{} 1)^3 =\allowbreak{} L(\chi_4, 3) =\allowbreak{} \beta(3)$.
+\end{proof}
 
 \phantomsection\label{rem:cyclotomic-l-value-decomposition-details}\begin{conjecture}[{3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\mathcal{N}{=}2$ gauge theories}]
   \label{conj:mirror-3d-3d-correspondence}

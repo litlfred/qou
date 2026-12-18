@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 46,
+  "total_pages": 49,
   "outputs": [
     {
       "slug": "introduction",
@@ -61,7 +61,7 @@
       "title": "q-Geometric Langlands Correspondence",
       "pages": [
         20,
-        35
+        38
       ],
       "path": "q-geometric-langlands.pdf"
     },
@@ -69,8 +69,8 @@
       "slug": "yang-mills-framing",
       "title": "Yang\u2013Mills Mass Gap Framing (Rung 3a)",
       "pages": [
-        36,
-        39
+        39,
+        42
       ],
       "path": "yang-mills-framing.pdf"
     },
@@ -78,8 +78,8 @@
       "slug": "cross-problem-unification",
       "title": "The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone)",
       "pages": [
-        40,
-        41
+        43,
+        44
       ],
       "path": "cross-problem-unification.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        42,
-        46
+        45,
+        49
       ],
       "path": "glossary.pdf"
     },
