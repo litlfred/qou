@@ -3,15 +3,15 @@
 Preregistration: PREREGISTRATION_weinberg_period_colour_consistency.md.
 t_c = (alpha_U^-1 - alpha_s^-1)/7 under premise P-col (alpha_3 meets alpha_U at the
 same M_U, b3 = -7). Inputs are copied from PR 13905 (witness data.meta.arms and its
-audit doc); nothing is chosen here. mpmath only, no floats.
+audit doc); nothing is chosen here. Exact, no floats: inputs are rationals, ln and pi stay
+symbolic (sympy); sp.N(x, 60) is used only to order and to print.
 """
 import json
 import os
-from mpmath import mp, mpf, log, pi
+import sympy as sp
+from mpmath import mp
 
-mp.dps = 60
-
-ALPHA_U_INV = {"kashaev": mpf("42.276"), "t_ew": mpf("41.765")}
+ALPHA_U_INV = {"kashaev": sp.Rational("42.276"), "t_ew": sp.Rational("41.765")}
 ALPHA_S = {
     "bare|2loop_lambertw|continuous": "0.114914537007",
     "bare|2loop_lambertw|cks2": "0.115019987613",
@@ -26,13 +26,24 @@ ALPHA_S = {
 }
 
 
+def nstr(x, k):
+    """Print only: k significant digits of the exact value x (sp.N at 60 digits)."""
+    return mp.nstr(mp.mpf(str(sp.N(x, 60)), prec=230), k)
+
+
+def le(a, b):
+    """a <= b: exact for rationals, else ordered by sp.N at 60 digits."""
+    d = b - a
+    return bool(d >= 0) if d.is_Rational else bool(sp.N(d, 60) >= 0)
+
+
 def q0():
     try:
         from qou_substrate.constants import Q_50_DIGIT_STR
-        return mpf(Q_50_DIGIT_STR), "qou_substrate.Q_50_DIGIT_STR (proton)"
+        return sp.Rational(Q_50_DIGIT_STR), "qou_substrate.Q_50_DIGIT_STR (proton)"
     except Exception:
         # proton pin, 50 digits, as recorded in the predecessor probe of this thread
-        return mpf("1.1099785827513808"), "proton pin literal (qou_substrate unavailable)"
+        return sp.Rational("1.1099785827513808"), "proton pin literal (qou_substrate unavailable)"
 
 
 def main():
@@ -40,8 +51,8 @@ def main():
     h = q - 1 / q
     s = q + 1 / q
     cands = {
-        "S_sweedler_4hop": 4 * log(1 / (q**2 - 1)) / (2 * pi),
-        "G_genus": mpf(4),
+        "S_sweedler_4hop": 4 * sp.log(1 / (q**2 - 1)) / (2 * sp.pi),
+        "G_genus": sp.Integer(4),
         "F_two_sq": 4 + h**2,
         "Q_quantum_four": s * (2 + h**2),
     }
@@ -49,20 +60,20 @@ def main():
     tcs = []
     for ua, uinv in ALPHA_U_INV.items():
         for sa, a in ALPHA_S.items():
-            tc = (uinv - 1 / mpf(a)) / 7
+            tc = (uinv - 1 / sp.Rational(a)) / 7
             tcs.append(tc)
-            rows.append({"alpha_U": ua, "alpha_s": sa, "t_c": mp.nstr(tc, 12),
-                         "gap_pct": {k: mp.nstr(100 * (v - tc) / tc, 6) for k, v in cands.items()}})
-    lo, hi = min(tcs), max(tcs)
-    verdict = {k: ("inside envelope" if lo <= v <= hi else "outside envelope (scope-a negative under P-col)")
+            rows.append({"alpha_U": ua, "alpha_s": sa, "t_c": nstr(tc, 12),
+                         "gap_pct": {k: nstr(100 * (v - tc) / tc, 6) for k, v in cands.items()}})
+    lo, hi = min(tcs), max(tcs)  # exact rationals
+    verdict = {k: ("inside envelope" if le(lo, v) and le(v, hi) else "outside envelope (scope-a negative under P-col)")
                for k, v in cands.items()}
-    implied = {ua: {k: mp.nstr(1 / (uinv - 7 * v), 8) for k, v in cands.items()}
+    implied = {ua: {k: nstr(1 / (uinv - 7 * v), 8) for k, v in cands.items()}
                for ua, uinv in ALPHA_U_INV.items()}
     out = {
         "premise": "P-col: alpha_3 meets alpha_U at the same M_U, b3 = -7; not derived",
         "q0_source": qsrc,
-        "candidates_t": {k: mp.nstr(v, 12) for k, v in cands.items()},
-        "t_c_envelope": [mp.nstr(lo, 12), mp.nstr(hi, 12)],
+        "candidates_t": {k: nstr(v, 12) for k, v in cands.items()},
+        "t_c_envelope": [nstr(lo, 12), nstr(hi, 12)],
         "verdict": verdict,
         "alpha_s_implied_by_candidate": implied,
         "rows": rows,

@@ -21,14 +21,17 @@ import mpmath as mp
 import sympy as sp
 from qou_substrate.constants import q_at
 
-mp.mp.dps = 60
-q = q_at(60)
+# Exact: q0 is the certified 60-digit pin taken as the exact rational of its binary mantissa;
+# [n]_q is then rational, ln and pi stay symbolic. sp.N(x, 60) only orders and prints.
+_q = q_at(60)
+q = sp.Integer(_q.man) * sp.Integer(2) ** _q.exp
 qi = 1 / q
 def qint(n, x): return (x**n - x**(-n)) / (x - 1/x)
-two_pi = 2 * mp.pi
+def nstr(v, k): return mp.nstr(mp.mpf(str(sp.N(v, 60)), prec=230), k)
+two_pi = 2 * sp.pi
 t = {
-    "S_sweedler_4hop": 4 * mp.log(1 / (q**2 - 1)) / two_pi,
-    "G_bring_genus": mp.mpf(4),
+    "S_sweedler_4hop": 4 * sp.log(1 / (q**2 - 1)) / two_pi,
+    "G_bring_genus": sp.Integer(4),
     "F_fibre_dressed_genus": qint(2, q) ** 2,
     "Q_quantum_genus": qint(4, q),
 }
@@ -48,12 +51,12 @@ for k, e in sym.items():
 sweedler_div = sp.limit(4 * sp.log(1 / (qs**2 - 1)) / (2 * sp.pi), x, 0, "+")
 coef["S"] = {"classical_limit": str(sweedler_div), "bar_even": False}
 out = {
-    "q0": mp.nstr(q, 40), "q0_anchor": "proton (q_at)",
-    "t": {k: mp.nstr(v, 40) for k, v in t.items()},
-    "t_minus_4_over_h2_at_q0": {k: mp.nstr((v - 4) / (q - qi) ** 2, 20) for k, v in t.items() if k != "S_sweedler_4hop"},
-    "gaps_t": {"F-G": mp.nstr(t["F_fibre_dressed_genus"] - 4, 20), "Q-F": mp.nstr(t["Q_quantum_genus"] - t["F_fibre_dressed_genus"], 20)},
+    "q0": nstr(q, 40), "q0_anchor": "proton (q_at)",
+    "t": {k: nstr(v, 40) for k, v in t.items()},
+    "t_minus_4_over_h2_at_q0": {k: nstr((v - 4) / (q - qi) ** 2, 20) for k, v in t.items() if k != "S_sweedler_4hop"},
+    "gaps_t": {"F-G": nstr(t["F_fibre_dressed_genus"] - 4, 20), "Q-F": nstr(t["Q_quantum_genus"] - t["F_fibre_dressed_genus"], 20)},
     "symbolic": coef,
-    "ordering_G_lt_F_lt_Q": bool(4 < t["F_fibre_dressed_genus"] < t["Q_quantum_genus"]),
+    "ordering_G_lt_F_lt_Q": bool(4 < t["F_fibre_dressed_genus"] and t["F_fibre_dressed_genus"] < t["Q_quantum_genus"]),  # exact rationals
     "selected": "none",
 }
 print(json.dumps(out, indent=2))

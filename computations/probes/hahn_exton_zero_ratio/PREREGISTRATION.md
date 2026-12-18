@@ -55,3 +55,9 @@ mpmath 120 dps (zeros stable to 2e-121 against a 180-dps rerun).
 
 Verdict: a scope-(a) negative. At this base, the Hahn–Exton zero ratio is the classical bag ratio
 plus a 0.5% correction. It does not reproduce the ρ radial spacing.
+
+Recomputed 2026-12-18 with certified exact arithmetic (owner, 2026-12-18: "Exact where possible,
+hold rest"): the sign of ₁φ₁ at each rational point is proved by outward-rounded rational interval
+sums with a geometric tail bound, and each zero is bisected on exact rationals to a certified
+bracket of width ≤ 1e-40 (max 5.9e-41). Every printed zero, ratio, miss and check is unchanged.
+The 180-dps rerun shift is replaced by the certified bracket width. The score is not re-run.
