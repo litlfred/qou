@@ -111,7 +111,7 @@ theorem one_sub_rescale_exp (a : K) :
 omit [Algebra ℚ K] in
 theorem isUnit_hbar : IsUnit (HahnSeries.ofPowerSeries ℤ K X) := by
   rw [HahnSeries.ofPowerSeries_X]
-  refine isUnit_of_mul_eq_one _ (HahnSeries.single (-1 : ℤ) (1 : K)) ?_
+  refine IsUnit.of_mul_eq_one (HahnSeries.single (-1 : ℤ) (1 : K)) ?_
   rw [HahnSeries.single_mul_single, add_neg_cancel, mul_one]
   rfl
 
@@ -233,7 +233,7 @@ omit [Algebra ℚ K] in
 theorem isUnit_det_flipMat (d : ℕ) : IsUnit (flipMat (K := K) d).det := by
   have := congrArg Matrix.det (flipMat_mul_flipMat (K := K) d)
   rw [Matrix.det_mul, Matrix.det_one] at this
-  exact isUnit_of_mul_eq_one _ _ this
+  exact IsUnit.of_mul_eq_one _ this
 
 theorem mres_rCheckMatOf (d : ℕ) :
     MRes (rCheckMatOf (sH : 𝕃) siH sH_mul_siH d d) (flipMat d) :=

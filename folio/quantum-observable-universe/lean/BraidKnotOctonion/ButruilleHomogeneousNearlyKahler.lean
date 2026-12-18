@@ -117,8 +117,8 @@ def U1Sp1 : Subgroup Sp2 where
       simp [a3, a4, b3, b4]
   inv_mem' := by
     rintro A ⟨a1, a2, a3, a4⟩
-    rw [← unitary.star_eq_inv]
-    simp only [Set.mem_setOf_eq, unitary.coe_star, Matrix.star_apply, a1, a2, star_zero]
+    rw [← Unitary.star_eq_inv]
+    simp only [Set.mem_setOf_eq, Unitary.coe_star, Matrix.star_apply, a1, a2, star_zero]
     exact ⟨trivial, trivial, by simp [a3], by simp [a4]⟩
 
 /-- The diagonal maximal torus `U(1) × U(1) ⊂ SU(3)`. -/

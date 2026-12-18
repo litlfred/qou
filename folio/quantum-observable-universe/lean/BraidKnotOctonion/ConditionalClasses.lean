@@ -68,7 +68,7 @@ instance singleVolumeIrrational_canonical : SingleVolumeIrrational where
       have : 1 / q < 1 := (div_lt_one hq_pos).mpr hq
       linarith
     field_simp
-    exact div_self (sub_ne_zero.mpr (ne_of_gt hq))
+    try exact div_self (sub_ne_zero.mpr (ne_of_gt hq))
 
 /-- **Canonical instance** for `PLCorrectnessHypotheses`:
     the lower-bound witness `0 ≤ 0` holds for every q. -/

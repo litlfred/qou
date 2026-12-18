@@ -52,7 +52,7 @@ class StandardModelTruncation (G : Type*) [Group G] : Prop where
 /-- `-1` is a unitary scalar: the nontrivial element of `U(1)`
 witnessing that the Standard-Model product group is nontrivial. -/
 def negOneU1 : unitary ℂ :=
-  ⟨-1, by rw [unitary.mem_iff]; constructor <;> simp⟩
+  ⟨-1, by rw [Unitary.mem_iff]; constructor <;> simp⟩
 
 theorem negOneU1_ne_one : negOneU1 ≠ 1 := by
   intro h

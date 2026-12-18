@@ -68,10 +68,10 @@ theorem invCount_mul_swap_lt (u : Perm (Fin n)) {i j : Fin n} (hij : i < j)
   have hsub : (invSet (u * Equiv.swap i j)).card ≤ ((invSet u).erase (i, j)).card := by
     refine Finset.card_le_card_of_injOn (pairMap i j) (fun p hp => ?_) ?_
     · obtain ⟨a, b⟩ := p
-      simp only [invSet, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq,
-        Perm.coe_mul, Function.comp_apply] at hp
+      rw [Finset.mem_coe, invSet, Finset.mem_filter] at hp
+      simp only [Finset.mem_univ, true_and, Perm.coe_mul, Function.comp_apply] at hp
       obtain ⟨hab, hlt⟩ := hp
-      exact pairMap_mem u hij hu hab hlt
+      exact Finset.mem_coe.2 (pairMap_mem u hij hu hab hlt)
     · intro p _ p' _ h
       have := congrArg (pairMap i j) h
       rwa [pairMap_pairMap i j hij, pairMap_pairMap i j hij] at this

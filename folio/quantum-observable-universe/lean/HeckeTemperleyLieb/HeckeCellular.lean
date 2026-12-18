@@ -55,7 +55,7 @@ variable (K : Type u) [CommRing K] (q : K) (n : ℕ)
 /-- The type-`A` matrix is symmetric. -/
 theorem strandMatrix_symm (i j : Fin n) :
     strandMatrix (n + 1) i j = strandMatrix (n + 1) j i := by
-  simp only [strandMatrix, CoxeterMatrix.Aₙ, Matrix.of_apply, Fin.ext_iff]
+  simp only [strandMatrix, CoxeterMatrix.A, Matrix.of_apply, Fin.ext_iff]
   by_cases h : (i : ℕ) = (j : ℕ)
   · simp [h]
   · rw [if_neg h, if_neg (Ne.symm h)]

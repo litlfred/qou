@@ -601,7 +601,7 @@ open QOU.Hecke.SymmetricCoxeter QOU.Machinery.CoxeterBruhat QOU.IwahoriHecke.Bru
 
 /-- Type-`A` form of `bruhatLe_mul_simple_of_isRightDescent`, hypotheses discharged. -/
 theorem bruhatLe_mul_simple_of_isRightDescent_An {N : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ N) W) {u w : W} (h : BruhatLe cs u w)
+    (cs : CoxeterSystem (CoxeterMatrix.A N) W) {u w : W} (h : BruhatLe cs u w)
     {s : Fin N} (hs : cs.IsRightDescent w s) : BruhatLe cs (u * cs.simple s) w :=
   -- `bruhatLe_mul_simple_of_isRightDescent` became UNCONDITIONAL in `9151ad46ee5`
   -- (`qou-1u90`): its `DihedralExact` and `M i j ≠ 0` hypotheses were discharged

@@ -221,7 +221,8 @@ theorem numSYT_eq_numSYTenum_rowLens (μ : YoungDiagram) :
     numSYT μ = QOU.Mathlib.SYTEnum.numSYTenum μ.rowLens := by
   have h1 : numSYT μ = QOU.Mathlib.numStandardYoungTableaux μ :=
     numSYT_eq_numStandardYoungTableaux μ
-  have h2 := QOU.Mathlib.SYTEnum.numSYTenum_eq_numStandardYoungTableaux μ.rowLens μ.rowLens_sorted
+  have h2 := QOU.Mathlib.SYTEnum.numSYTenum_eq_numStandardYoungTableaux μ.rowLens
+    (List.sortedGE_iff_pairwise.1 μ.rowLens_sorted)
   rw [YoungDiagram.ofRowLens_to_rowLens_eq_self] at h2
   rw [h1, ← h2]
 

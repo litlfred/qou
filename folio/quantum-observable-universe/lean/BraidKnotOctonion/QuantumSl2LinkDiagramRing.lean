@@ -88,7 +88,7 @@ theorem isUnit_rSumOf (s si : R) (d : ℕ) :
 
 private theorem isUnit_of_mul_eq_one' {κ : Type*} [Fintype κ] [DecidableEq κ]
     {A B : Matrix κ κ R} (h : A * B = 1) : IsUnit A :=
-  ⟨⟨A, B, h, Matrix.mul_eq_one_comm.mp h⟩, rfl⟩
+  ⟨⟨A, B, h, mul_eq_one_comm.mp h⟩, rfl⟩
 
 theorem isUnit_cartanThetaOf (s si : R) (hsi : s * si = 1) (m m' : ℕ) :
     IsUnit (cartanThetaOf s si hsi m m') := by
@@ -248,7 +248,7 @@ theorem map_rCheckInvOf (s si : A) (hsi : s * si = 1) (d : ℕ)
   have hM : IsUnit M := isUnit_rCheckMatOf _ _ _ d
   calc (rCheckInvOf s si hsi d).map f
       = (rCheckInvOf s si hsi d).map f * (M * rCheckInvOf (f s) (f si) (map_mul_eq_one f hsi) d) := by
-        rw [Matrix.mul_eq_one_comm.mp hR, mul_one]
+        rw [mul_eq_one_comm.mp hR, mul_one]
     _ = rCheckInvOf (f s) (f si) (map_mul_eq_one f hsi) d := by rw [← mul_assoc, hmul, one_mul]
 
 /-- A model pushed along a ring map. -/
@@ -367,7 +367,7 @@ theorem rModelOf_inv_eq_rModel {s : Kf} (hs : s ≠ 0) (hq2 : s ^ 2 - (s ^ 2)⁻
     have h1 := rCheckInv_mul s hs d
     have h2 := rCheckInvOf_mul s s⁻¹ (mul_inv_cancel₀ hs) d
     rw [hX] at h1
-    have h3 := Matrix.mul_eq_one_comm.mp h2
+    have h3 := mul_eq_one_comm.mp h2
     calc rCheckInv s hs d
         = rCheckInv s hs d * (rCheckMatOf s s⁻¹ (mul_inv_cancel₀ hs) d d
             * rCheckInvOf s s⁻¹ (mul_inv_cancel₀ hs) d) := by rw [h3, mul_one]
@@ -483,7 +483,7 @@ variable {R : Type*} [CommRing R]
 `θ = s^{d(d+2)}`. -/
 theorem rModelOf_invariant (s si : R) (hsi : s * si = 1) (hg : GenericUnits s) (d : ℕ) :
     (rModelOf s si hsi d).Invariant (thetaUOf s si hsi d) := by
-  have hs : IsUnit s := isUnit_of_mul_eq_one s si hsi
+  have hs : IsUnit s := IsUnit.of_mul_eq_one (a := s) si hsi
   set g := lift s hs hg
   have hgx : g xU = s := lift_xU s hs hg
   have hgs : g siU = si := by

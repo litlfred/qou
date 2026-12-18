@@ -55,7 +55,7 @@ theorem getD_paddedRowLens (r : ℕ) (μ : YoungDiagram) (i : ℕ) :
 
 theorem sorted_paddedRowLens (r : ℕ) (μ : YoungDiagram) :
     List.Pairwise (· ≥ ·) (paddedRowLens r μ) :=
-  sorted_append_replicate_zero μ.rowLens_sorted _
+  sorted_append_replicate_zero (List.sortedGE_iff_pairwise.1 μ.rowLens_sorted) _
 
 theorem betaNum_paddedRowLens {r : ℕ} {μ : YoungDiagram} (hr : μ.colLen 0 ≤ r) (i : ℕ) :
     betaNum (paddedRowLens r μ) i = betaR r μ i := by

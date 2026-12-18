@@ -119,7 +119,7 @@ noncomputable def restr (p : Perm α) (C : α → Prop) (hC : ∀ x, C (p x) ↔
     by_cases h : C x
     · have h' : C (p⁻¹ x) := by
         have := hC (p⁻¹ x); rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply] at this; exact this.1 h
-      simp only [if_pos h, if_pos h', Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
+      dsimp only; rw [if_pos h, if_pos h']; simp only [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
     · simp only [if_neg h]
 
 variable {p q : Perm α} {C : α → Prop} {hC : ∀ x, C (p x) ↔ C x}

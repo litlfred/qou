@@ -624,7 +624,7 @@ theorem const_of_rot_fixed {n : ℕ} {p : ℕ} (hcop : Nat.Coprime (n + 1) p) (h
     (b : Fin (n + 1) → Fin 2) (hb : rot^[p] b = b) : ∀ i, b i = b 0 := by
   have hp : ∀ i, b (i - p • (1 : Fin (n + 1))) = b i := fun i => by
     have := congrFun hb i; rwa [rot_iterate] at this
-  obtain ⟨m, hm⟩ := Nat.exists_mul_emod_eq_one_of_coprime hcop.symm (by omega : 1 < n + 1)
+  obtain ⟨m, -, hm⟩ := Nat.exists_mul_mod_eq_one_of_coprime hcop.symm (by omega : 1 < n + 1)
   have hpm : ∀ t : ℕ, ∀ i, b (i - (p * t) • (1 : Fin (n + 1))) = b i := by
     intro t
     induction t with
@@ -668,7 +668,7 @@ theorem rotMat_pow_apply {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) (p : ℕ)
     (rotMat f ^ p) a b
       = if a = rot^[p] b then ∏ k ∈ Finset.range p, f (rot^[k] b) else 0 := by
   induction p generalizing b with
-  | zero => simp [Matrix.one_apply]
+  | zero => by_cases h : a = b <;> simp [Matrix.one_apply, h]
   | succ p ih =>
     rw [pow_succ, mul_rotMat_apply, ih, Function.iterate_succ_apply, Finset.prod_range_succ']
     simp only [Function.iterate_succ_apply, Function.iterate_zero, id]

@@ -21,11 +21,11 @@ group of type A — **absent**"*, and AGENTS.md records *"`Equiv.Perm` has no
 length/inversions"*.  Measured against current Mathlib, that is **stale in one
 direction and accurate in the other**:
 
-* **Present.** `CoxeterMatrix.Aₙ`, the whole `CoxeterSystem` API
+* **Present.** `CoxeterMatrix.A`, the whole `CoxeterSystem` API
   (`Mathlib/GroupTheory/Coxeter/{Basic,Length,Inversion,Matrix}.lean`) including
   `length`, and — decisively for surjectivity —
   `Equiv.Perm.mclosure_swap_castSucc_succ`.
-* **Absent.** Any connection between `Equiv.Perm` and `CoxeterMatrix.Aₙ`.  A grep
+* **Absent.** Any connection between `Equiv.Perm` and `CoxeterMatrix.A`.  A grep
   for `Equiv.Perm` across `GroupTheory/Coxeter/` returns nothing.
 
 So the gap is not the Coxeter theory; it is the **bridge**.  This file builds the
@@ -38,7 +38,7 @@ surjective half of that bridge.
 * `s n i` — the `i`-th adjacent transposition of `S_{n+1}`.
 * `s_rel` — **the adjacent transpositions satisfy every type-`Aₙ` Coxeter
   relation**, all three cases (`i = j`, adjacent, distant) against the actual
-  `CoxeterMatrix.Aₙ` entries.
+  `CoxeterMatrix.A` entries.
 * `toPerm : (Aₙ n).Group →* Equiv.Perm (Fin (n+1))` — the induced map, with
   `toPerm_simple`.
 * `toPerm_surjective` — surjective, via Mathlib's
@@ -88,7 +88,7 @@ namespace QOU.Hecke.SymmetricCoxeter
 
 open CoxeterMatrix
 
-/-- Mathlib renamed `CoxeterMatrix.Aₙ` to `CoxeterMatrix.A`; keep the old spelling locally. -/
+/-- Mathlib renamed `CoxeterMatrix.A` to `CoxeterMatrix.A`; keep the old spelling locally. -/
 local notation "Aₙ" => CoxeterMatrix.A
 
 variable {α : Type*} [DecidableEq α]

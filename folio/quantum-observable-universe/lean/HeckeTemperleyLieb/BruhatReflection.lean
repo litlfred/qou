@@ -333,14 +333,14 @@ theorem reflStep_mul_simple {x y : W} (h : ReflStep cs x y) {s : B}
 /-! ## Type `A`: hypothesis-free -/
 
 theorem bruhatLe_of_reflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : ReflLe cs u w) :
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : ReflLe cs u w) :
     BruhatLe cs u w :=
   bruhatLe_of_reflLe cs h
 
 /-- **What this buys a Mathas consumer, spelled out.** Given `u ⊵ v ⊵ w` in the reflection sense on
 a type-`A` system, `u` appears as a subword of *every* reduced word for `w`. -/
 theorem subword_property_of_reflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : ReflLe cs u w)
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : ReflLe cs u w)
     {ω : List (Fin n)} (hred : cs.IsReduced ω) (hw : cs.wordProd ω = w) :
     ∃ ω' : List (Fin n), ω' <+ ω ∧ cs.wordProd ω' = u :=
   subword_property_An cs (bruhatLe_of_reflLe_An cs h) hred hw
@@ -383,13 +383,13 @@ Proof: transport to the right-handed statement through `⁻¹`, apply
 `bruhatLe_of_reflLe_An`, transport the conclusion back with
 `CoxeterBruhat.bruhatLe_inv_iff`. -/
 theorem bruhatLe_of_leftReflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : LeftReflLe cs u w) :
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : LeftReflLe cs u w) :
     BruhatLe cs u w :=
   (bruhatLe_inv_iff cs).mp (bruhatLe_of_reflLe_An cs (reflLe_inv_of_leftReflLe cs h))
 
 /-- The subword corollary in left-handed form. -/
 theorem subword_property_of_leftReflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : LeftReflLe cs u w)
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : LeftReflLe cs u w)
     {ω : List (Fin n)} (hred : cs.IsReduced ω) (hw : cs.wordProd ω = w) :
     ∃ ω' : List (Fin n), ω' <+ ω ∧ cs.wordProd ω' = u :=
   subword_property_An cs (bruhatLe_of_leftReflLe_An cs h) hred hw

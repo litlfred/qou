@@ -84,7 +84,7 @@ theorem A5_to_unitQuaternion_trivial (h2 : (2 : R) ≠ 0)
       (f x : Quaternion R) = 1 ∨ (f x : Quaternion R) = -1 := by
     intro x hx
     apply unitary_sq_eq_one h2
-    · exact unitary.star_mul_self_of_mem (f x).2
+    · exact Unitary.star_mul_self_of_mem (f x).2
     · have := congrArg (fun y => ((f y : unitary (Quaternion R)) : Quaternion R)) hx
       simpa [map_mul] using this
   -- `f` is not injective.

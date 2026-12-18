@@ -131,7 +131,7 @@ open QOU.MathlibExt.IwahoriHecke QOU.IwahoriHecke.CoxeterCarrier
 of the two disjuncts of the adjacency test. -/
 theorem coxeterFin_eq_AMat (n : ℕ) : (coxeterFin (n := n)) = AMat n := by
   funext i j
-  simp only [coxeterFin, AMat, adjFin, CoxeterMatrix.Aₙ, Matrix.of_apply]
+  simp only [coxeterFin, AMat, adjFin, CoxeterMatrix.A, Matrix.of_apply]
   split_ifs <;> first | rfl | tauto
 
 /-- **`IsTypeADiagram` at `AMat`**, transported from `isTypeADiagram_coxeterFin` along

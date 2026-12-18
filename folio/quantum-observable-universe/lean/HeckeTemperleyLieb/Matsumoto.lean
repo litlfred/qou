@@ -244,36 +244,36 @@ names the type-`A` specialisation the rest of the corpus cites, and exhibits a g
 The two entry bounds are kept because they are the facts a reader checks when asking whether the
 symmetric group is in scope. -/
 
-theorem An_le_three (n : ℕ) (i j : Fin n) : (CoxeterMatrix.Aₙ n) i j ≤ 3 := by
-  simp only [CoxeterMatrix.Aₙ, Matrix.of_apply]
+theorem An_le_three (n : ℕ) (i j : Fin n) : (CoxeterMatrix.A n) i j ≤ 3 := by
+  simp only [CoxeterMatrix.A, Matrix.of_apply]
   split_ifs <;> omega
 
-theorem An_ne_zero (n : ℕ) (i j : Fin n) (h : i ≠ j) : (CoxeterMatrix.Aₙ n) i j ≠ 0 := by
-  simp only [CoxeterMatrix.Aₙ, Matrix.of_apply, if_neg h]
+theorem An_ne_zero (n : ℕ) (i j : Fin n) (h : i ≠ j) : (CoxeterMatrix.A n) i j ≠ 0 := by
+  simp only [CoxeterMatrix.A, Matrix.of_apply, if_neg h]
   split_ifs <;> omega
 
 /-- **Matsumoto's theorem for type `A`.** -/
-theorem matsumoto_An {n : ℕ} {W : Type*} [Group W] (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W)
+theorem matsumoto_An {n : ℕ} {W : Type*} [Group W] (cs : CoxeterSystem (CoxeterMatrix.A n) W)
     {u v : List (Fin n)} (hu : cs.IsReduced u) (hv : cs.IsReduced v)
     (huv : cs.wordProd u = cs.wordProd v) :
-    BraidEquiv (fun a b => (CoxeterMatrix.Aₙ n) a b) u v :=
+    BraidEquiv (fun a b => (CoxeterMatrix.A n) a b) u v :=
   matsumoto' cs hu hv huv
 
 /-- **The `T_w` basis map for the type-`A` Hecke algebra.**
 
 This is the arc's target: `H_n(q)` for the symmetric group, with `T_w` defined on every element of
 `W` and agreeing with the word product on every reduced word. -/
-theorem exists_Tw_An {n : ℕ} {W : Type*} [Group W] (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W)
+theorem exists_Tw_An {n : ℕ} {W : Type*} [Group W] (cs : CoxeterSystem (CoxeterMatrix.A n) W)
     {R : Type*} [CommRing R] (q : R) :
     ∃ Tw : W → QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q
-        (fun a b => (CoxeterMatrix.Aₙ n) a b),
+        (fun a b => (CoxeterMatrix.A n) a b),
       ∀ l : List (Fin n), cs.IsReduced l →
-        Tw (cs.wordProd l) = heckeWord q (fun a b => (CoxeterMatrix.Aₙ n) a b) l :=
+        Tw (cs.wordProd l) = heckeWord q (fun a b => (CoxeterMatrix.A n) a b) l :=
   exists_Tw cs q
 
 /-- A witness that the type-`A` statements are inhabited: Mathlib's presented group is a Coxeter
 system of that type. So `matsumoto_An` and `exists_Tw_An` are statements about something. -/
-example (n : ℕ) : CoxeterSystem (CoxeterMatrix.Aₙ n) (CoxeterMatrix.Aₙ n).Group :=
+example (n : ℕ) : CoxeterSystem (CoxeterMatrix.A n) (CoxeterMatrix.A n).Group :=
   CoxeterMatrix.toCoxeterSystem _
 
 end QOU.IwahoriHecke.Matsumoto

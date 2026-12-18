@@ -46,7 +46,7 @@ Together with `chargeStep_pow`, the two steps generate the same cyclic group. -/
 theorem chargeStep_eq_iterate_of_coprime {Ω k : ℕ} (hΩ : 1 < Ω) (hk : Nat.Coprime k Ω)
     {ζ : Rˣ} (hζ : ζ ^ Ω = 1) :
     ∃ l : ℕ, ∀ a : A, chargeStep 𝒜 ζ a = (⇑(chargeStep 𝒜 (ζ ^ k)))^[l] a := by
-  obtain ⟨l, hl⟩ := Nat.exists_mul_emod_eq_one_of_coprime hk hΩ
+  obtain ⟨l, -, hl⟩ := Nat.exists_mul_mod_eq_one_of_coprime hk hΩ
   refine ⟨l, fun a => ?_⟩
   rw [← chargeStep_pow, ← pow_mul, pow_eq_pow_mod _ hζ, hl, pow_one]
 

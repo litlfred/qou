@@ -1,5 +1,8 @@
 import MathlibExt.TorsorDescent
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Lifting a torsor along a morphism of presheaves of groups
 
@@ -107,9 +110,9 @@ def twistedSectionMap {T : C} (x : TwistedSection e T) : TwistedSection g T wher
 
 /-- The morphism of glued torsors induced by `π`. -/
 def twistedMapOf : twistedPresheaf e ⟶ twistedPresheaf g where
-  app T x := twistedSectionMap π hπ he x
+  app T := TypeCat.ofHom fun x => twistedSectionMap π hπ he x
   naturality T T' f := by
-    funext x
+    ext x : 3
     refine TwistedSection.ext ?_; funext i V h a
     rfl
 

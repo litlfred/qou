@@ -38,7 +38,7 @@ the paper names"*.
 
 ## The content is the Coxeter matrix, and it is finite
 
-For `M = CoxeterMatrix.Aₙ n` the entries are
+For `M = CoxeterMatrix.A n` the entries are
 
     M i j = if i = j then 1 else if |i − j| = 1 then 3 else 2
 
@@ -89,15 +89,15 @@ variable {K : Type*} [CommRing K]
 unwrapped once here and never again. -/
 
 /-- The type-`Aₙ` Coxeter matrix on `Fin n`, as the bare function `HeckeAlgebra` wants. -/
-abbrev AMat (n : ℕ) : Fin n → Fin n → ℕ := fun i j => (CoxeterMatrix.Aₙ n) i j
+abbrev AMat (n : ℕ) : Fin n → Fin n → ℕ := fun i j => (CoxeterMatrix.A n) i j
 
 /-- The matrix is symmetric — this is `CoxeterMatrix`'s own field, not a fresh proof. -/
 theorem AMat_symm (n : ℕ) (i j : Fin n) : AMat n i j = AMat n j i :=
-  (CoxeterMatrix.Aₙ n).symmetric i j
+  (CoxeterMatrix.A n).symmetric i j
 
 /-- On the diagonal the entry is `1`. -/
 @[simp] theorem AMat_diag (n : ℕ) (i : Fin n) : AMat n i i = 1 := by
-  simp [AMat, CoxeterMatrix.Aₙ]
+  simp [AMat, CoxeterMatrix.A]
 
 /-- Adjacent indices braid: the entry is `3`. -/
 theorem AMat_adjacent (n : ℕ) (i j : Fin n)
@@ -106,7 +106,7 @@ theorem AMat_adjacent (n : ℕ) (i j : Fin n)
     intro hij
     rw [hij] at h
     omega
-  simp only [AMat, CoxeterMatrix.Aₙ, Matrix.of_apply, if_neg hne, if_pos (by omega : (j : ℕ) + 1 = (i : ℕ) ∨ (i : ℕ) + 1 = (j : ℕ))]
+  simp only [AMat, CoxeterMatrix.A, Matrix.of_apply, if_neg hne, if_pos (by omega : (j : ℕ) + 1 = (i : ℕ) ∨ (i : ℕ) + 1 = (j : ℕ))]
 
 /-- Distinct non-adjacent indices commute: the entry is `2`. -/
 theorem AMat_far (n : ℕ) (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) : AMat n i j = 2 := by
@@ -114,7 +114,7 @@ theorem AMat_far (n : ℕ) (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) : AMa
     intro hij
     rw [hij] at h
     omega
-  simp only [AMat, CoxeterMatrix.Aₙ, Matrix.of_apply, if_neg hne,
+  simp only [AMat, CoxeterMatrix.A, Matrix.of_apply, if_neg hne,
     if_neg (by omega : ¬((j : ℕ) + 1 = (i : ℕ) ∨ (i : ℕ) + 1 = (j : ℕ)))]
 
 /-! ## The braid clause, in both shapes

@@ -242,13 +242,13 @@ theorem bruhatLe_trans
 /-! ## Type `A`: the specialisation the rest of the corpus cites -/
 
 theorem subword_property_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : BruhatLe cs u w)
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : BruhatLe cs u w)
     {ω : List (Fin n)} (hred : cs.IsReduced ω) (hw : cs.wordProd ω = w) :
     ∃ ω' : List (Fin n), ω' <+ ω ∧ cs.wordProd ω' = u :=
   subword_property cs h hred hw
 
 theorem bruhatLe_trans_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u v w : W}
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u v w : W}
     (h₁ : BruhatLe cs u v) (h₂ : BruhatLe cs v w) : BruhatLe cs u w :=
   bruhatLe_trans cs h₁ h₂
 

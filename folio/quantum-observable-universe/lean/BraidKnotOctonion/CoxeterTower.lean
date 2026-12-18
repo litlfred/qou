@@ -14,7 +14,7 @@ Bean `qou-0fmb`, titled *"wire the IwahoriHecke algebra to the BraidedTower theo
 `QOU.IwahoriHecke.CoxeterCarrier.skeinBalancedEquiv` identifies each level of the skein
 tower `QOU.SchurWeyl.Hecke K q q⁻¹ n` with the **Coxeter-presentation** Iwahori–Hecke
 algebra `HeckeAlgebra K (q*q) (Aₙ n)` (= `Balanced.BalancedHecke (Aₙ n) q`, the algebra
-`QOU/IwahoriHecke/` is built on, over Mathlib's `CoxeterMatrix.Aₙ`). It did not supply
+`QOU/IwahoriHecke/` is built on, over Mathlib's `CoxeterMatrix.A`). It did not supply
 what a tower needs: an inclusion between the levels on the Coxeter side. This file
 supplies it and transports the braided Markov trace across.
 
@@ -116,7 +116,7 @@ end Transport
 /-- The `Aₙ` entries depend only on index values, so they are stable under `castSucc`. -/
 theorem AMat_castSucc (n : ℕ) (i j : Fin n) :
     AMat (n + 1) i.castSucc j.castSucc = AMat n i j := by
-  simp only [AMat, CoxeterMatrix.Aₙ, Matrix.of_apply, Fin.castSucc_inj, Fin.coe_castSucc]
+  simp only [AMat, CoxeterMatrix.A, Matrix.of_apply, Fin.castSucc_inj, Fin.coe_castSucc]
 
 variable (K : Type*) [CommRing K]
 

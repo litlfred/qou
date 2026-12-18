@@ -42,8 +42,7 @@ def turningPointPoly : ℂ[X] :=
 /-- There are exactly 4 turning points, counted with multiplicity -/
 theorem turning_point_count :
     turningPointPoly.roots.card = 4 := by
-  have hs : Splits (RingHom.id ℂ) turningPointPoly := IsAlgClosed.splits_codomain turningPointPoly
-  have h_map : map (RingHom.id ℂ) turningPointPoly = turningPointPoly := Polynomial.map_id
+  have hs : turningPointPoly.Splits := IsAlgClosed.splits turningPointPoly
   have h_deg : turningPointPoly.natDegree = 4 := by
     dsimp [turningPointPoly]
     have h1 : (C (5 : ℂ) * X^4).natDegree = 4 := by
@@ -54,8 +53,7 @@ theorem turning_point_count :
       rw [h1, h2]
       norm_num
     rw [natDegree_add_eq_left_of_natDegree_lt h3, h1]
-  have h_card := natDegree_eq_card_roots' hs
-  rw [h_map] at h_card
+  have h_card := hs.natDegree_eq_card_roots
   rw [← h_card, h_deg]
 
 /-- Saddle trajectory phase condition between two turning points i and j
