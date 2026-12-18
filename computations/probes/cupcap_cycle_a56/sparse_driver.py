@@ -6,9 +6,10 @@ import sys, os, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../bond_word_cupcap"))
 from flint import arb, ctx
 from two_row_sparse import TwoRowSparse
+# Hold (nonexact-compute): ctx.prec is the working precision of the flint arb ball
+# arithmetic in which TwoRowSparse traces the word (numeric trace of a 3n-strand word;
+# no exact route at A = 5, 6). Balls carry their own error radius. mpmath is not used.
 ctx.prec = 400
-import mpmath
-mpmath.mp.dps = 60
 # proton-pinned q0
 q0 = arb("1.10997858275138081")
 try:
