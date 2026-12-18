@@ -47,6 +47,12 @@ All three paired lifts go the right way. None closes the gap: they miss by facto
 
 This is already proved on main and is recorded here only to close the question. `ConnectorVol41Chain.lean` proves the connector g = μe⁻¹ equals σ₀²·V·σ₀⁻² in B₃, with V = σ₀σ₁⁻¹ (`g_conj_V`). Its image ρ(V) = RL = [[2,1],[1,1]] is the cat map, whose punctured-torus bundle is the 4₁ complement. So Vol(4₁) belongs to the ratio word μe⁻¹, not to μ (T(2,4) has volume 0). Still open: the reading is word-level, not Markov-invariant (2026-12-01 F18e), and the 1/ℏ_q² is not derived (conj:muon-lepton-relation; `ProtonTowerBound.lean` shows it is not a tower rest mass).
 
+## 5. Update after the Dec 14–15 muon work on main (2026-12-18)
+
+- #14384 (`ConeJacksonVolume.lean`, `rem:hbar-square-cone-jackson`) and #14627 (`MuonBlochRelation.lean`, `MuonConeBlochMass.lean`) restate the muon relation before the archimedean step: 1/ħ_q² is the cone sum Σ(n+1)p^n, p = q⁻¹, and Vol(4₁) enters as the Bloch class 2[ζ]. #14717 does the same for the proton, where the 12 becomes the term 12ħ_q² beside F_Bor·ι(4[ζ]). None of these changes the sign or size results above. The 6 (equivalently the 12) is still a fitted input there.
+- #14323 records a look-elsewhere count for the same target: 13 of 432 plain readings land within 1σ. That matches the warning in section 3.
+- **Muon side, same pairing (#14375).** The first correction of the readout depends on the chart only through its Schwarzian S, linearly: 6e₁ = 6f₁ − V·S (`six_mul_firstCorrection`). In that audit's convention z = 2 sinh(t/2) has S = −¼. Its Wick partner 2 sin(t/2) has S = +¼ (checked symbolically). So the Wick-paired average of the two z-charts has the first correction of an S = 0 chart. That is the log-q chart, where #14375 finds hits for Simpson or Gauss–Legendre shifts but a leading term V/t² that is 9.8 % below the carrier at q₀. The pairing applied to the muon side therefore reproduces the #14375 null and does not close the gap (scope (a), sign of S checked, no new number).
+
 ## Next
 
 1. A corpus reason for which object is paired. Candidates to derive, not to fit: the real-q continuation of the 4₁ Kashaev series (K4a, the real/unitary pairing is the same z ↦ iz); and the trefoil/4₁ Conway pair.
