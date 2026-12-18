@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness"
   ],
+  "proofSketch": true,
   "text": "archimedean-functor-uniqueness-proof.md",
   "provenance": "authored"
 }

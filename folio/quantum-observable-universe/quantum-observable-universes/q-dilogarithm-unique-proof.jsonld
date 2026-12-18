@@ -20,6 +20,7 @@
     "partial-results",
     "conjecture-support"
   ],
+  "proofSketch": true,
   "text": "q-dilogarithm-unique-proof.md",
   "provenance": "authored"
 }

@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "leanRef": "qou:QOU.StandardModel.LeptonLadderSeifertRibbonGenusCutoffN5.n5_charged_lepton_cutoff_at_g_eq_3_iff",
+  "leanVerified": true,
   "text": "lepton-seifert-cutoff-and-boson-bar-plancherel-order-proof.md",
   "provenance": "authored"
 }

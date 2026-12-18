@@ -20,6 +20,7 @@
     "papers/unital-groebner-bases/blocks/def-s-polynomial"
   ],
   "leanRef": "ugb:UGB.UnitalGroebner.Buchberger.remainder_eq_zero_of_isGroebnerBasis",
+  "leanVerified": true,
   "text": "buchberger-proof.md",
   "provenance": "authored"
 }

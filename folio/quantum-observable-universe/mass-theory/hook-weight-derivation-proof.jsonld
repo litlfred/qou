@@ -16,6 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-hook-weight-derivation"
   ],
+  "proofSketch": true,
+  "leanVerified": true,
   "text": "hook-weight-derivation-proof.md",
   "provenance": "authored"
 }

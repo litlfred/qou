@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-spectral-duality-and-cleared-clark-saddles"
   ],
   "leanRef": "qou:QOU.Core.SpectralDualityAndClarkResolvent.spectral_duality_and_cleared_clark_saddles_package",
+  "leanVerified": true,
   "text": "spectral-duality-and-cleared-clark-saddles-proof.md",
   "provenance": "authored"
 }

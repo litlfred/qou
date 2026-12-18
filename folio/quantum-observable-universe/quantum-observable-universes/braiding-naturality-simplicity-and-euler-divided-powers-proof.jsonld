@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
   "leanRef": "qou:QOU.StandardModel.n20_slot_euler_divided_power_positivity",
+  "leanVerified": true,
   "text": "braiding-naturality-simplicity-and-euler-divided-powers-proof.md",
   "provenance": "authored"
 }

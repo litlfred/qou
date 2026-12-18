@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
   ],
   "leanRef": "qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package",
+  "leanVerified": true,
   "text": "cottingham-np-split-proof.md",
   "provenance": "authored"
 }
