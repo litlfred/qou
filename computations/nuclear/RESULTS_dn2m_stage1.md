@@ -530,3 +530,22 @@ Preregistration `PREREGISTRATION_dn2m_stage17_qcg_quadrupole_split.md`; modes cg
 - The q-CG works as built: at q = 1 A_j·G₁ reproduces the rank-2 part of production's F_cl (ratio 0.92–1.09); at q₀ the split is strongly reshaped at high j (j = 13/2: F/F_cl 0.08–0.92; j = 15/2: one doublet changes sign).
 - **Every arm scores identically to ref in both modes** (arm_4 B 0.5571 %, Qα 17.930 %, WKB 1.3476 dex, ²¹⁰Po 0.5088). Reason: production computes `q_split_unit` and never reads it. The only consumer (`lvls_sph_98`) discards it (`_qs_u`), and deformation enters only through the macroscopic y20/y40 surface terms. This is the same dead variable stage 1 found ("arm_4's q_split_unit is computed but never read").
 - Reading: neither (a) nor (b) can be read, because the probe is inert in arm_4. A q-CG quadrupole split can only act where levels are actually split by Y20: the c1bP arm, whose ΔN ≤ 2 operator r²Y20 has classical CG matrix elements (`deformed_oscillator_dn2.py`).
+
+## Stage 18: C_K against J_q² (derivation + chamber scan, 2026-12-18)
+
+Requested by Carl's tap "Derive C_K against J_q²" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMEePfofQaT4J1vtc15bjZbK). No scoring; a spectrum scan, exploratory (script `dn2m_stage18_qsphere_chamber_scan.py`).
+
+**Where C_K's l-dependence comes from.** prop:framing-spin-orbit-belt-scale item 1: the ribbon-twist ratio of the two spin channels is θ_{2l+1}/θ_{2l−1} = q^{2l+1} exactly. An energy is the log of a multiplicative twist eigenvalue (the twist is the exponential of the *classical* Casimir), so the doublet splitting is C·(2l+1): classical l·s, the Casimir sitting in the exponent. C_D = (q−1)/2 and C_K = ρ·C_D are first-order coefficients of that reading.
+
+**The J_q² reading.** For j± = l ± ½: [j₊][j₊+1] − [j₋][j₋+1] = [2l+1]_q (from [a+1] − [a−1] = q^a + q^−a and [x](q^x + q^−x) = [2x]; checked numerically). So "l·s through J_q²" replaces 2l+1 by the quantum dimension [2l+1]_q. The two agree to first order in ln q, so the first-order coefficient C is unchanged. No re-derivation of C turns (2l+1) into [2l+1]_q: the difference is the l-dependence, not the strength.
+
+**Chamber scan** (zero-false-positive order of the 30 production subshells, cumulative ≤ 184):
+
+| spectrum | (C, D) chamber |
+|---|---|
+| classical (production) | C 0.062–0.074, D 0.020–0.024 (contains C_K, D_Thomas) |
+| q-orbit only, D·J_q²(l) | **empty** for every (C, D) scanned |
+| q-l·s only, C·[2l+1]_q | C 0.0445–0.057, D 0.0178–0.0205 (C_D = (q−1)/2 = 0.0550 inside; D_Thomas 0.0223 outside) |
+| full q-sphere | **empty** for every (C, D) scanned |
+
+Reading: the full q-sphere Nilsson spectrum has no magic chamber at any spin-orbit strength, so C_K cannot be re-derived to rescue it; the obstruction is the q orbit-orbit term. The q-l·s alone has a window containing the bare Dirac C_D but needs D below D_Thomas; no derived D is in that window (not searched, and not to be chosen by fit). Production keeps the classical (log-twist) reading.
