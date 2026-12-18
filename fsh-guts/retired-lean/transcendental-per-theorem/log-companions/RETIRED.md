@@ -6,3 +6,4 @@ Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-iden
 |---|---|---|---|---|---|
 | 2026-12-18 | `folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/E0WeightCandidatesReal.lean` | 57ba1c52511 | Per-theorem strangler S1: the named ℝ readings are generic QOU.Nuclear lemmas at Real.log / Real.sqrt; corollaries retired, instances kept | none recorded | kept |
 | 2026-12-18 | `folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/NucleusFlavourTermLog.lean` | 57ba1c52511 | Per-theorem strangler S1: the named ℝ readings are generic QOU.Nuclear lemmas at Real.log / Real.sqrt; corollaries retired, instances kept | none recorded | kept |
+| 2026-12-18 | `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoAngleSum.lean` | 57ba1c52511 | Per-theorem strangler S1: four projections of fiveTwoTet's structure fields (angle_sum, angleᵢ_mem.1); no consumers | none recorded | kept |
