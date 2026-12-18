@@ -151,6 +151,8 @@ export default chapter({
         "quartet-singlet-closure-proof",
         "pauli-ladder-vacuum-scalar",
         "pauli-ladder-vacuum-scalar-proof",
+        "modular-level-weight",
+        "modular-level-weight-proof",
         "coulomb-radius-law-h",
         "coulomb-radius-law-l2",
         "edge-share-unknown-mechanism",

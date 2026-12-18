@@ -51,11 +51,23 @@ groups = {"all": lambda A, d: True, "light A<=20": lambda A, d: A <= 20, "light 
           "21-40": lambda A, d: 21 <= A <= 40, "41-100": lambda A, d: 41 <= A <= 100, "101-150": lambda A, d: 101 <= A <= 150, "151-300": lambda A, d: A >= 151}
 E = {g: {a: [] for a in ("QL-L2", "CL", "CL'")} for g in groups}
 viol = []; ratio = []; counts = []
+CK = os.path.join(H, "closable-cells-counts.json")
+def _both(zn):
+    return [zn[0], zn[1], n_closable(zn[0], zn[1], 0), n_closable(zn[0], zn[1], 1)]
+if os.path.exists(CK):
+    cnt = {(a, b): (x, y) for a, b, x, y in json.load(open(CK))}
+else:
+    from multiprocessing import Pool
+    todo = sorted({(r["Z"], r["N"]) for r in c["rows"]}, key=lambda t: -(t[0] + t[1]))
+    with Pool(int(os.environ.get("NPROC", "4"))) as pool:
+        res = pool.map(_both, todo, chunksize=4)
+    json.dump(res, open(CK, "w"))
+    cnt = {(a, b): (x, y) for a, b, x, y in res}
 for r in c["rows"]:
     Z, N = r["Z"], r["N"]; A = Z + N; d = abs(N - Z); nq = min(Z // 2, N // 2)
     e, f, t, h, C, sh, Ba = (mp.mpf(r[x]) for x in ("edge_unc", "face", "tet", "hinge", "Cc", "shell", "Bame"))
     base = e * ub + f + t + h - C * qs / cL(A) + sh
-    ncx, ncy = n_closable(Z, N, 0), n_closable(Z, N, 1)
+    ncx, ncy = cnt[(Z, N)]
     counts.append([Z, N, nq, ncx, ncy])
     if ncx > nq or ncy > nq: viol.append([Z, N, nq, ncx, ncy])
     vals = {"QL-L2": base + nq * cell, "CL": base + ncx * cell, "CL'": base + ncy * cell}
