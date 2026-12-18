@@ -3,9 +3,9 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:ckm-hodge-dual-coupling",
   tracking: ["qou-jyhx"],
-  title: "Hodge-dual coupling: the up-quark coupling is the Hodge dual of the down-quark coupling on Bring's curve",
+  title: "Hodge-dual coupling: the map from the down-quark to the up-quark coupling is a CP-odd holomorphic map on Bring's curve",
   lean: {
-    ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.HodgeDualSpurionBridge",
+    ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.CpOddHolomorphicCouplingMap",
   },
   uses: [
     "thm:complex-skew-cayley-full-ckm-jarlskog",
@@ -28,6 +28,11 @@ export default conjecture({
     "hodge",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "Restated on owner card 2026-12-18 19:31Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLqTFhQ8GaBC1Yv5ig1Pujk), verbatim option \"Restate as CP-odd map\": the down-to-up coupling map is S5-equivariant, holomorphic, CP-odd and non-zero. Lean: zero-instance class `CpOddHolomorphicCouplingMap`; `cpOddCouplingMap_iff_hodgeDualSpurionBridge` proves it equivalent to the former Hodge-dual form `HodgeDualSpurionBridge` (via `holomorphic_definite_cp_parity`, `PlaneEndo.hodgeJ_sq_and_reflection_anticomm`; the CP-even alternative gives no CP, `cp_even_map_gives_no_cp`); `cp_odd_coupling_map_gives_phase_shape`; witness `cpOddHolomorphicCouplingMap_consistent_int`. Axioms: propext, Classical.choice, Quot.sound. Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-2026-12-18. Open: why the map is CP-odd. Bean qou-jyhx; PR #15461.",
+    },
     {
       kind: "status",
       date: "2026-12-18",

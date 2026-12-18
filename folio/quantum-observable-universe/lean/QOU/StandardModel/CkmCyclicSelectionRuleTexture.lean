@@ -62,6 +62,10 @@ Results.
    plane with definite parity under the real structure is a scalar or a multiple of `J`),
    `cp_even_map_gives_no_cp`; `zmod5_units_simply_transitive`, `zmod5_doubling_orbit_full`,
    `zmod5_negation_does_not_mark` (marking the coupling line breaks all of `N_{S₅}(C₅)/C₅`).
+10. `CpOddHolomorphicCouplingMap` (`[Conditional]`, zero instances; `conj:ckm-hodge-dual-coupling`
+   as restated on the owner card of 2026-12-18 19:31Z): the down→up coupling map is holomorphic,
+   CP-odd and non-zero. `cpOddCouplingMap_iff_hodgeDualSpurionBridge` (equivalent to the Hodge-dual
+   bridge), `cp_odd_coupling_map_gives_phase_shape`, `cpOddHolomorphicCouplingMap_consistent_int`.
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no proof holes, no axioms beyond Lean's core three.
 
@@ -682,5 +686,107 @@ is still free (`2d ≠ ±d`). -/
 theorem zmod5_negation_does_not_mark :
     ∀ d : ZMod 5, d ≠ 0 → (-d ≠ d ∧ 2 * d ≠ d ∧ 2 * d ≠ -d) := by
   decide
+
+/-! ## §10. `[Conditional]` CP-odd holomorphic coupling map (zero instances)
+
+Owner card 2026-12-18 19:31Z ("Restate as CP-odd map"): `conj:ckm-hodge-dual-coupling` says the
+map taking the down coupling to the up coupling is `S₅`-equivariant (an endomorphism `X` of the
+multiplicity plane of `H¹(Bring; ℝ)`), holomorphic (`X J = J X`), CP-odd (`X σ = -σ X` for the real
+structure `σ = (a, b; b, -a)`) and non-zero. On the `H^{1,0}` component a holomorphic `X = p + r J`
+acts as multiplication by `p + i r` (`hodge_projection_intertwines_J`). The sign of `r` against the
+up Clebsch is the orientation convention that makes `a_u > 0`. -/
+
+/-- **`[Conditional]` `CpOddHolomorphicCouplingMap` (zero instances).** The down hops are real
+Clebsches times a real positive coupling `φ_d`; the up hops are the image under `X` of real
+Clebsches `c^u_{ij}` times `φ_d`, where `X` is holomorphic and CP-odd, with `r · c^u_{12} > 0`
+(`X ≠ 0`, oriented). -/
+class CpOddHolomorphicCouplingMap {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R) : Prop where
+  real_structure : a * a + b * b = 1
+  holomorphic : PlaneEndo.comp X PlaneEndo.hodgeJ = PlaneEndo.comp PlaneEndo.hodgeJ X
+  cp_odd : PlaneEndo.comp X (PlaneEndo.reflection a b) =
+    PlaneEndo.neg (PlaneEndo.comp (PlaneEndo.reflection a b) X)
+  oriented_nonzero : 0 < X.e21 * cu12
+  phid_pos : 0 < phid
+  yd_pos : 0 < yd12 ∧ 0 < yd23
+  up_hops : w12 = CkmGauss.mul ⟨X.e11, X.e21⟩ ⟨cu12 * phid, 0⟩ ∧
+    w23 = CkmGauss.mul ⟨X.e11, X.e21⟩ ⟨cu23 * phid, 0⟩
+  down_hops : z12 = ⟨yd12 * phid, 0⟩ ∧ z23 = ⟨yd23 * phid, 0⟩
+
+/-- **The CP-odd map is the Hodge dual (R9 as an equivalence).** For fixed hops and down data,
+some CP-odd holomorphic coupling map exists iff some Hodge-dual bridge exists: forward,
+`holomorphic_definite_cp_parity` forces `X = r J` and the up Clebsches are `r c^u_{ij}`; backward,
+take `σ = (1, 0; 0, -1)`, `X = J`, `c^u = y^u`. -/
+theorem cpOddCouplingMap_iff_hodgeDualSpurionBridge {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (yd12 yd23 phid : R) (w12 w23 z12 z23 : CkmGauss R) :
+    (∃ (a b : R) (X : PlaneEndo R) (cu12 cu23 : R),
+        CpOddHolomorphicCouplingMap a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23) ↔
+    (∃ yu12 yu23 : R, HodgeDualSpurionBridge yu12 yu23 yd12 yd23 phid w12 w23 z12 z23) := by
+  constructor
+  · rintro ⟨a, b, X, cu12, cu23, inst⟩
+    have hX : X = PlaneEndo.multJ X.e21 :=
+      (holomorphic_definite_cp_parity a b inst.real_structure X inst.holomorphic).2 inst.cp_odd
+    have h11 : X.e11 = 0 := by rw [hX]; rfl
+    obtain ⟨hw12, hw23⟩ := inst.up_hops
+    refine ⟨X.e21 * cu12, X.e21 * cu23,
+      { phid_pos := inst.phid_pos
+        yd_pos := inst.yd_pos
+        yu12_pos := inst.oriented_nonzero
+        up_hops := ⟨?_, ?_⟩
+        down_hops := inst.down_hops }⟩
+    · rw [hw12, h11]; ext <;> simp [CkmGauss.mul]; ring
+    · rw [hw23, h11]; ext <;> simp [CkmGauss.mul]; ring
+  · rintro ⟨yu12, yu23, inst⟩
+    refine ⟨1, 0, PlaneEndo.multJ 1, yu12, yu23,
+      { real_structure := by ring
+        holomorphic := by
+          ext <;> simp [PlaneEndo.comp, PlaneEndo.multJ, PlaneEndo.hodgeJ]
+        cp_odd := by
+          ext <;> simp [PlaneEndo.comp, PlaneEndo.multJ, PlaneEndo.reflection, PlaneEndo.neg]
+        oriented_nonzero := by simpa [PlaneEndo.multJ] using inst.yu12_pos
+        phid_pos := inst.phid_pos
+        yd_pos := inst.yd_pos
+        up_hops := ?_
+        down_hops := inst.down_hops }⟩
+    obtain ⟨hw12, hw23⟩ := inst.up_hops
+    exact ⟨by rw [hw12]; rfl, by rw [hw23]; rfl⟩
+
+/-- **CP-odd map ⇒ the phase shape (via the bridge).** Under `CpOddHolomorphicCouplingMap`,
+`w₁₂ = i a_u`, `w₂₃ = i c_u` with `a_u = r c^u_{12} φ_d > 0`, and the down hops are positive reals. -/
+theorem cp_odd_coupling_map_gives_phase_shape {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R)
+    [inst : CpOddHolomorphicCouplingMap a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23] :
+    w12 = ⟨0, X.e21 * cu12 * phid⟩ ∧ 0 < X.e21 * cu12 * phid ∧
+    w23 = ⟨0, X.e21 * cu23 * phid⟩ ∧
+    z12 = ⟨yd12 * phid, 0⟩ ∧ 0 < yd12 * phid ∧
+    z23 = ⟨yd23 * phid, 0⟩ ∧ 0 < yd23 * phid := by
+  have hX : X = PlaneEndo.multJ X.e21 :=
+    (holomorphic_definite_cp_parity a b inst.real_structure X inst.holomorphic).2 inst.cp_odd
+  have h11 : X.e11 = 0 := by rw [hX]; rfl
+  obtain ⟨hw12, hw23⟩ := inst.up_hops
+  obtain ⟨hz12, hz23⟩ := inst.down_hops
+  have hp := inst.phid_pos
+  refine ⟨?_, mul_pos inst.oriented_nonzero hp, ?_, hz12, mul_pos inst.yd_pos.1 hp, hz23,
+    mul_pos inst.yd_pos.2 hp⟩
+  · rw [hw12, h11]; ext <;> simp [CkmGauss.mul]; ring
+  · rw [hw23, h11]; ext <;> simp [CkmGauss.mul]; ring
+
+/-- Consistency witness (not an instance): `σ = (1, 0; 0, -1)`, `X = J`, `c^u = (1, 1)`,
+`y^d = (2, 3)`, `φ_d = 1`, i.e. the Hodge sub-case point of
+`complexSkewCayley_hodge_subcase_consistent_int`. -/
+theorem cpOddHolomorphicCouplingMap_consistent_int :
+    CpOddHolomorphicCouplingMap (R := ℤ) 1 0 (PlaneEndo.multJ 1) 1 1 2 3 1
+      ⟨0, 1⟩ ⟨0, 1⟩ ⟨2, 0⟩ ⟨3, 0⟩ :=
+  { real_structure := by norm_num
+    holomorphic := by ext <;> simp [PlaneEndo.comp, PlaneEndo.multJ, PlaneEndo.hodgeJ]
+    cp_odd := by
+      ext <;> simp [PlaneEndo.comp, PlaneEndo.multJ, PlaneEndo.reflection, PlaneEndo.neg]
+    oriented_nonzero := by simp [PlaneEndo.multJ]
+    phid_pos := by norm_num
+    yd_pos := by norm_num
+    up_hops := by constructor <;> ext <;> simp [CkmGauss.mul, PlaneEndo.multJ]
+    down_hops := by constructor <;> ext <;> simp }
 
 end QOU.StandardModel.CkmCyclicSelectionRuleTexture

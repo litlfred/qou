@@ -12,7 +12,7 @@
   ],
   "label": "conj:ckm-hodge-dual-coupling",
   "kind": "conjecture",
-  "title": "Hodge-dual coupling: the up-quark coupling is the Hodge dual of the down-quark coupling on Bring's curve",
+  "title": "Hodge-dual coupling: the map from the down-quark to the up-quark coupling is a CP-odd holomorphic map on Bring's curve",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
     "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
@@ -33,7 +33,7 @@
     "brings-surface",
     "hodge"
   ],
-  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.HodgeDualSpurionBridge",
+  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.CpOddHolomorphicCouplingMap",
   "text": "ckm-hodge-dual-coupling.md",
   "leanSource": "ckm-hodge-dual-coupling.lean",
   "provenance": "authored"
