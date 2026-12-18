@@ -43,18 +43,15 @@ open HeckeTemperleyLieb.Sl3JimboTower HeckeTemperleyLieb.GeneralNOcneanuMarkovTr
 variable {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
 variable {Dinv : R} (hD : qDimPoly q 3 * Dinv = 1)
 
-/-- The normalised `𝔰𝔩₃` trace at level `n`, as a linear map. -/
-noncomputable def sl3Tr (n : ℕ) : Hecke R q qi n →ₗ[R] R where
-  toFun x := Dinv ^ (n + 1) * jTrace R hqi n 3 x
-  map_add' x y := by rw [jTrace_add, mul_add]
-  map_smul' r x := by
-    rw [jTrace_smul, RingHom.id_apply, smul_eq_mul]
-    ring
-
 /-- **The `𝔰𝔩₃` Markov trace family.** Normalising the Jimbo weighted trace by
 `D^{n+1}` gives a Markov trace family with parameter `q⁵ D⁻¹`. -/
 noncomputable def sl3Family : HeckeCoset.MarkovTraceFamily R q qi (q ^ 5 * Dinv) where
-  tr := sl3Tr hqi (Dinv := Dinv)
+  tr n :=
+    { toFun := fun x => Dinv ^ (n + 1) * jTrace R hqi n 3 x
+      map_add' := fun x y => by rw [jTrace_add, mul_add]
+      map_smul' := fun r x => by
+        rw [jTrace_smul, RingHom.id_apply, smul_eq_mul]
+        ring }
   tr_one n := by
     show Dinv ^ (n + 1) * jTrace R hqi n 3 1 = 1
     rw [jTrace_one, ← mul_pow, mul_comm, hD, one_pow]
