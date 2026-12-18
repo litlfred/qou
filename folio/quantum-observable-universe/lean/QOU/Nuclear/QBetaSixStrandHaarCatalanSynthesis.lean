@@ -238,9 +238,9 @@ theorem q2_smul_wpVA_wnVB (q : Rˣ) :
       (simp [qWnB1, qWnB2Inv, q2WnVB, Matrix.mul_apply, Fin.sum_univ_three]; try ring)
   refine ⟨?_, ?_⟩
   · unfold wpVA
-    rw [hsq, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, h1, h2, hmA]
+    rw [hsq, SemigroupAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, h1, h2, hmA]
   · unfold wnVB
-    rw [hsq, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, h3, h4, hmB]
+    rw [hsq, SemigroupAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, h3, h4, hmB]
 
 theorem q4_wpVA_wnVB_sq (u : R) :
     q2WpVA u * q2WpVA u = q4WpVASq u ∧ q2WnVB u * q2WnVB u = q4WnVBSq u := by
@@ -272,18 +272,18 @@ theorem borromean_two_photon_and_trace_commRing (q : Rˣ) :
     rw [← mul_pow, Units.inv_mul, one_pow]
   have hV2A_scaled : ((q : R) ^ 4) • (wpVA q * wpVA q) = q4WpVASq (q : R) := by
     have h4 : (q : R) ^ 4 = (q : R) ^ 2 * (q : R) ^ 2 := by ring
-    rw [h4, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hVA, hsqA]
+    rw [h4, SemigroupAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hVA, hsqA]
   have hV2B_scaled : ((q : R) ^ 4) • (wnVB q * wnVB q) = q4WnVBSq (q : R) := by
     have h4 : (q : R) ^ 4 = (q : R) ^ 2 * (q : R) ^ 2 := by ring
-    rw [h4, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hVB, hsqB]
+    rw [h4, SemigroupAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hVB, hsqB]
   have hV3A_scaled : ((q : R) ^ 6) • wpV3A q = q4WpVASq (q : R) * q2WpVA (q : R) := by
     unfold wpV3A
     have h6 : (q : R) ^ 6 = (q : R) ^ 4 * (q : R) ^ 2 := by ring
-    rw [h6, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hV2A_scaled, hVA]
+    rw [h6, SemigroupAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hV2A_scaled, hVA]
   have hV3B_scaled : ((q : R) ^ 6) • wnV3B q = q4WnVBSq (q : R) * q2WnVB (q : R) := by
     unfold wnV3B
     have h6 : (q : R) ^ 6 = (q : R) ^ 4 * (q : R) ^ 2 := by ring
-    rw [h6, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hV2B_scaled, hVB]
+    rw [h6, SemigroupAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hV2B_scaled, hVB]
   have hphi_p : (q : R) * ((q : R) - (((q⁻¹ : Rˣ) : R))) = (q : R) ^ 2 - 1 := by
     rw [mul_sub, hq]; ring
   have hphi_m : (q : R) ^ 2 * (-(((q⁻¹ : Rˣ) : R)) * ((q : R) - (((q⁻¹ : Rˣ) : R)))) =
@@ -313,10 +313,10 @@ theorem borromean_two_photon_and_trace_commRing (q : Rˣ) :
             congr 1
             linear_combination (q : R) ^ 2 * hphi_m
         _ = (-((q : R) ^ 2 - 1)) • (((q : R) ^ 2) • wpVA q) := by
-            rw [MulAction.mul_smul]
+            rw [SemigroupAction.mul_smul]
         _ = _ := by rw [hVA]
     have h6 : (q : R) ^ 6 = (q : R) ^ 2 * (q : R) ^ 4 := by ring
-    rw [h6, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hL, hR]
+    rw [h6, SemigroupAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hL, hR]
   have htwoB_scaled :
       ((q : R) ^ 6) • ((1 + ((q : R) * ((q : R) - (((q⁻¹ : Rˣ) : R)))) • wnVB q) *
         (1 + (-(((q⁻¹ : Rˣ) : R)) * ((q : R) - (((q⁻¹ : Rˣ) : R)))) • wnVB q)) =
@@ -338,10 +338,10 @@ theorem borromean_two_photon_and_trace_commRing (q : Rˣ) :
             congr 1
             linear_combination (q : R) ^ 2 * hphi_m
         _ = (-((q : R) ^ 2 - 1)) • (((q : R) ^ 2) • wnVB q) := by
-            rw [MulAction.mul_smul]
+            rw [SemigroupAction.mul_smul]
         _ = _ := by rw [hVB]
     have h6 : (q : R) ^ 6 = (q : R) ^ 2 * (q : R) ^ 4 := by ring
-    rw [h6, MulAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hL, hR]
+    rw [h6, SemigroupAction.mul_smul, ← Matrix.mul_smul, ← Matrix.smul_mul, hL, hR]
   have heqA_scaled : ((q : R) ^ 6) • wpV3A q =
       ((q : R) ^ 6) • ((1 + ((q : R) * ((q : R) - (((q⁻¹ : Rˣ) : R)))) • wpVA q) *
         (1 + (-(((q⁻¹ : Rˣ) : R)) * ((q : R) - (((q⁻¹ : Rˣ) : R)))) • wpVA q)) := by

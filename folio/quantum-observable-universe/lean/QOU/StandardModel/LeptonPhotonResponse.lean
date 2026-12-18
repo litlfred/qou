@@ -30,7 +30,7 @@ structure RLinearTrace (R A : Type*) [CommRing R] [Ring A] [Algebra R A] extends
 
 instance : FunLike (RLinearTrace R A) A R where
   coe f := f.toFun
-  coe_injective' f g h := by
+  coe_injective f g h := by
     cases f
     cases g
     congr

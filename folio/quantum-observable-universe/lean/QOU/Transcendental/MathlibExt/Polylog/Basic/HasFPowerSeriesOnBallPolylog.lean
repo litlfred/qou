@@ -34,14 +34,13 @@ theorem hasFPowerSeriesOnBall_polylog (s : ℕ) :
   refine (((FormalMultilinearSeries.ofScalars ℂ (coeff s)).hasFPowerSeriesOnBall
     hrad).mono (by norm_num) (radius_coeff_ge_one s)).congr ?_
   intro z hz
-  rw [mem_emetric_ball_zero_iff] at hz
   have hz' : ‖z‖ < 1 := by
-    rw [show (1 : ENNReal) = ((1 : NNReal) : ENNReal) by simp, enorm_lt_coe] at hz
-    exact_mod_cast hz
+    rw [Metric.mem_eball, edist_dist, ENNReal.ofReal_lt_one, dist_zero_right] at hz
+    exact hz
   have hsum : (FormalMultilinearSeries.ofScalars ℂ (coeff s)).sum z
       = ∑' n : ℕ, coeff s n * z ^ n := by
-    simpa [smul_eq_mul] using
-      congrFun (FormalMultilinearSeries.ofScalarsSum_eq_tsum (coeff s)) z
+    refine (congrFun (FormalMultilinearSeries.ofScalarsSum_eq_tsum (coeff s)) z).trans ?_
+    simp [smul_eq_mul]
   rw [hsum, ← polylog_eq_tsum_coeff (summable_term_of_norm_lt hz' s)]
 
 end Polylog

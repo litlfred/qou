@@ -28,16 +28,17 @@ theorem theta_iter (R y : ℝ) (hR : 0 < R) :
     intro R y hy
     have hR : 0 ≤ R := (abs_nonneg y).trans hy
     set F : ℝ → ℝ := fun ρ => max (R - Real.sqrt (ρ ^ 2 + y ^ 2)) 0 with hF
-    set e : E2 ≃ᵐ ℝ × ℝ := (EuclideanSpace.measurableEquiv (Fin 2)).trans MeasurableEquiv.finTwoArrow
+    set e : E2 ≃ᵐ ℝ × ℝ := ((MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).symm).trans MeasurableEquiv.finTwoArrow
     have he : MeasurePreserving e volume volume :=
-      (EuclideanSpace.volume_preserving_measurableEquiv (Fin 2)).trans (volume_preserving_finTwoArrow ℝ)
+      (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 2)).trans (volume_preserving_finTwoArrow ℝ)
     have hcomp : ∫ p : ℝ × ℝ, max (R - Real.sqrt (p.1 ^ 2 + y ^ 2 + p.2 ^ 2)) 0 =
         ∫ v : E2, F ‖v‖ := by
       rw [← he.integral_comp' (g := fun p : ℝ × ℝ => max (R - Real.sqrt (p.1 ^ 2 + y ^ 2 + p.2 ^ 2)) 0)]
       congr 1; ext v
       simp only [hF, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.norm_eq_abs, sq_abs]
       rw [Real.sq_sqrt (by positivity)]
-      simp [e, MeasurableEquiv.finTwoArrow, EuclideanSpace.measurableEquiv]
+      have hev : e v = (v.ofLp 0, v.ofLp 1) := rfl
+      rw [hev]
       ring_nf
     rw [hcomp, integral_fun_norm_addHaar (volume : Measure E2) F, finrank_euclideanSpace_fin]
     have hv : (volume : Measure E2).real (Metric.ball 0 1) = π := by

@@ -32,7 +32,7 @@ abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 /-- The half-open unit cube centred at `c`. -/
 def unitCube (c : Fin 3 → ℝ) : Set E3 :=
-  EuclideanSpace.measurableEquiv (Fin 3) ⁻¹' (Set.univ.pi fun i => Ico (c i - 1 / 2) (c i + 1 / 2))
+  (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm ⁻¹' (Set.univ.pi fun i => Ico (c i - 1 / 2) (c i + 1 / 2))
 
 /-- Centre of the unit cube at offset `d`. -/
 def crossCentre (d : Site) : Fin 3 → ℝ := fun i => (coord d i : ℝ)
@@ -44,7 +44,7 @@ noncomputable def crossMeasure : Measure E3 :=
 instance : IsProbabilityMeasure crossMeasure := ⟨by
   have volume_unitCube : ∀ c : Fin 3 → ℝ, volume (unitCube c) = 1 := by
     intro c
-    rw [unitCube, (EuclideanSpace.volume_preserving_measurableEquiv (Fin 3)).measure_preimage
+    rw [unitCube, (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 3)).measure_preimage
       (MeasurableSet.univ_pi fun _ => measurableSet_Ico).nullMeasurableSet, volume_pi_pi]
     simp [show (2⁻¹ + 2⁻¹ : ℝ) = 1 by norm_num]
   rw [crossMeasure, Measure.finset_sum_apply]
@@ -70,8 +70,8 @@ theorem crossMeasure_facts :
         276 * (2 * 2) ^ 4 / ‖z‖ ^ 5) := by
   have integral_cube_prod : ∀ (c : Fin 3 → ℝ) (f : Fin 3 → ℝ → ℝ), ∫ x in unitCube c, ∏ i, f i (x i) = ∏ i, ∫ t in (c i - 1 / 2)..(c i + 1 / 2), f i t := by
     intro c f
-    have hmp := EuclideanSpace.volume_preserving_measurableEquiv (Fin 3)
-    have h := hmp.setIntegral_preimage_emb (EuclideanSpace.measurableEquiv (Fin 3)).measurableEmbedding
+    have hmp := EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 3)
+    have h := hmp.setIntegral_preimage_emb ((MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm).measurableEmbedding
       (fun y : Fin 3 → ℝ => ∏ i, f i (y i)) (Set.univ.pi fun i => Ico (c i - 1 / 2) (c i + 1 / 2))
     rw [unitCube]
     refine h.trans ?_
@@ -98,12 +98,12 @@ theorem crossMeasure_facts :
       first | (rw [this]; ring) | ((conv_lhs => arg 2; ext x; rw [mul_comm]); rw [this]; ring)
   have volume_unitCube : ∀ (c : Fin 3 → ℝ), volume (unitCube c) = 1 := by
     intro c
-    rw [unitCube, (EuclideanSpace.volume_preserving_measurableEquiv (Fin 3)).measure_preimage
+    rw [unitCube, (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin 3)).measure_preimage
       (MeasurableSet.univ_pi fun _ => measurableSet_Ico).nullMeasurableSet, volume_pi_pi]
     simp [show (2⁻¹ + 2⁻¹ : ℝ) = 1 by norm_num]
   have measurableSet_unitCube : ∀ (c : Fin 3 → ℝ), MeasurableSet (unitCube c) := by
     intro c
-    exact (EuclideanSpace.measurableEquiv (Fin 3)).measurable (MeasurableSet.univ_pi fun _ => measurableSet_Ico)
+    exact ((MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm).measurable (MeasurableSet.univ_pi fun _ => measurableSet_Ico)
   have norm_sq_le_of_mem_unitCube : ∀ (c : Fin 3 → ℝ) (x : E3) (hx : x ∈ unitCube c), ‖x‖ ^ 2 ≤ (|c 0| + 1 / 2) ^ 2 + (|c 1| + 1 / 2) ^ 2 + (|c 2| + 1 / 2) ^ 2 := by
     intro c x hx
     simp only [unitCube, mem_preimage, Set.mem_univ_pi, mem_Ico] at hx

@@ -198,12 +198,12 @@ theorem deltaEquiv_of_preconnected [PreconnectedSpace X] {k : ℕ} {N : Fin k �
         simp
       exact this ▸ Relation.EqvGen.refl _
     exact Relation.EqvGen.trans _ _ _ (Relation.EqvGen.symm _ _ hLL) (hy L' hL')
-  have htrans : Transitive P := fun x y z hxy hyz L L'' hL hL'' => by
+  have htrans : IsTrans _ P := ⟨fun x y z hxy hyz L L'' hL hL'' => by
     obtain ⟨L', hL'⟩ := hreal y
-    exact Relation.EqvGen.trans _ _ _ (hxy L L' hL hL') (hyz L' L'' hL' hL'')
-  have hsymm : Symmetric P := fun x y hxy L L' hL hL' =>
-    Relation.EqvGen.symm _ _ (hxy L' L hL' hL)
-  exact PreconnectedSpace.induction₂ P hloc htrans hsymm x y L L' hL hL'
+    exact Relation.EqvGen.trans _ _ _ (hxy L L' hL hL') (hyz L' L'' hL' hL'')⟩
+  haveI hsymm : Std.Symm P := ⟨fun x y hxy L L' hL hL' =>
+    Relation.EqvGen.symm _ _ (hxy L' L hL' hL)⟩
+  exact PreconnectedSpace.induction₂ P hloc htrans x y L L' hL hL'
 
 end PolygonalLink
 
