@@ -848,6 +848,60 @@ def main() -> int:
         xi = a_diff_fm / rc
         return (three / five) * (mp.mpf(z_i * (z_i - 1)) * e2_mev_fm / rc) * y1_factor(xi)
 
+    def derived_gap_hw(m_c: int) -> mp.mpf | None:
+        below_g = [e_u for _lo_u, hi_u, e_u in subshell_centroids_30 if hi_u <= m_c]
+        above_g = [e_u for lo_u, _hi_u, e_u in subshell_centroids_30 if lo_u >= m_c]
+        if not below_g or not above_g:
+            return None
+        return min(above_g) - max(below_g)
+
+    s14_cache: dict[int, list[mp.mpf]] = {}
+
+    def gap_shell_table(a_nuc: int) -> list[mp.mpf]:
+        """Stage 14: shell table with endpoint slopes set by the derived gaps at hw(A)."""
+        if a_nuc in s14_cache:
+            return s14_cache[a_nuc]
+        mode14 = os.environ.get("DN2M_S11_MODE", "ref")
+        hw_a = hw_bm_pref * (mp.mpf(a_nuc) ** (-one / three))
+        base = list(sh_tbl_skew4)
+        intr = {28: 8, 50: 10, 82: 12, 126: 14, 184: 16, 258: 18}
+        for idx_c in range(4, len(CLOSURES) - 1):
+            m0, m1 = CLOSURES[idx_c], CLOSURES[idx_c + 1]
+            if m0 >= 215:
+                break
+            amp0 = (mp.mpf((idx_c - 1) * idx_c) / two * e_td_mev)
+            amp1 = (mp.mpf(idx_c * (idx_c + 1)) / two * e_td_mev)
+            dm = mp.mpf(m1 - m0)
+            i0_v, i1_v = mp.mpf(intr[m0]), mp.mpf(intr[m1])
+
+            def p_of(fv: mp.mpf) -> mp.mpf:
+                if mode14 == "gapF":
+                    return one - six * fv * (one - fv)
+                mh = mp.mpf(m0) + fv * dm - ((one - fv) * i0_v + fv * i1_v)
+                mh0, mh1 = mp.mpf(m0) - i0_v, mp.mpf(m1) - i1_v
+                uv = (mp.cbrt(mh) - mp.cbrt(mh0)) / (mp.cbrt(mh1) - mp.cbrt(mh0))
+                return one - six * uv * (one - uv)
+
+            def amp_of(fv: mp.mpf) -> mp.mpf:
+                return (one - fv) * amp0 + fv * amp1
+
+            # slopes (per unit f) of amp*P at the ends; g0'(0) = -1, g1'(1) = -1, g0(0)=g1(0)=g0(1)=g1(1)=0.
+            sp0 = mp.diff(lambda fv: amp_of(fv) * p_of(fv), zero)
+            sp1 = mp.diff(lambda fv: amp_of(fv) * p_of(fv), one)
+            g0v, g1v = derived_gap_hw(m0), derived_gap_hw(m1)
+            a_c = zero if g0v is None else (sp0 + half * g0v * hw_a * dm) / amp0
+            b_c = zero if g1v is None else (sp1 - half * g1v * hw_a * dm) / amp1
+            for m_v in range(m0, min(m1 + 1, 215)):
+                fv = mp.mpf(m_v - m0) / dm
+                g0 = -fv * ((one - fv) ** 2)
+                g1 = (fv ** 2) * (one - fv)
+                base[m_v] = amp_of(fv) * (p_of(fv) + a_c * g0 + b_c * g1)
+        s14_cache[a_nuc] = base
+        if a_nuc == 208:
+            print("S14 gaps_hw", {m: mp.nstr(derived_gap_hw(m), 6) for m in (28, 50, 82, 126, 184)},
+                  "hw208", mp.nstr(hw_a, 6))
+        return base
+
     def build_shell_table(k_skew: mp.mpf) -> list[mp.mpf]:
         tbl = [zero] * 215
         for idx_c in range(len(CLOSURES) - 1):
@@ -1086,8 +1140,9 @@ def main() -> int:
             pu = (three * w_tet) / mp.sqrt(am)
             dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
 
-            sh_sph = (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero
-            sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
+            tbl_use = gap_shell_table(ai) if os.environ.get("DN2M_S11_MODE", "ref") in ("gapHO", "gapF") else sh_tbl_skew4
+            sh_sph = (tbl_use[zi] + tbl_use[ni]) if (zi < 215 and ni < 215) else zero
+            sh_d = ((tbl_use[zi] + tbl_use[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
             db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)

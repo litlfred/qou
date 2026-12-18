@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-18T20:24:02.280544+00:00",
-  "commitSha": "0ef835ecc2e2b2d88a65cc163a792ea6ef5a468a",
+  "computedAt": "2026-12-18T20:29:43.108314+00:00",
+  "commitSha": "3eab13c7f98d2b71eaa26ef9b0219459e46d28c3",
   "assertions": [
     {
       "name": "stage_t2_lipkin_nogami_variance_racah_subcritical_and_shape_relaxation_exact",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "dn2m-stage11-arm4-skew-ref",
   "scriptFile": "dn2m_stage11_arm4_fermi_momentum_skew_probe.py",
-  "scriptHash": "458b2a862ef5",
-  "scriptCommitSha": "83387a6441d9b5ba8d1c450e3f8a67eba29275f0",
+  "scriptHash": "ad4f1fef118d",
+  "scriptCommitSha": "95d4d58f2d46e004c69f80511f8ce61f3f8e47c4",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -63,7 +63,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 28194
+    "duration_ms": 27824
   },
   "data": {
     "anti_fit_protocol": {

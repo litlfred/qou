@@ -470,3 +470,17 @@ All other parts are main's arm_4. The ref arm reproduces main exactly.
 
 - **Carrier: the table shape right at the doubly magic closure, on both sides.** k = 4 makes the shell energy rise faster into a closure (N = 124 is 1.17 MeV higher) and fall faster just past it (Z = 84 is 0.81 MeV lower). The derived profiles are smooth in M (or M^{1/3}) and cannot make that cusp. The floor and the deformation play no part.
 - A cusp at a closure is what a single-particle gap does: the first pair past a closure goes above the gap. The corpus derives those gaps: `n50_thomas_in_seven_magic_chamber` (Lean) gives every magic gap at (1, C_K, D_Thomas), and main's witness records `seven_magic_closure_gaps_over_hw`. A derived cusp, the gap times the pair count within one pair of the closure, is the next candidate.
+
+## Stage 14: shell cusp at the magic numbers from the derived gaps (preregistered)
+
+The derived gaps at (1, C_K, D_Thomas), in ħω: 28 → 0.357, 50 → 0.447, 82 → 0.536, 126 → 0.352, 184 → 0.106. At A = 208, ħω = 7.30 MeV, so the gaps at 82 and 126 are 3.91 and 2.57 MeV.
+
+| arm | binding 2548 | Q_α 1051 | Q_α A≥150 | Q_α 150–209 | Q_β 1013 | WKB 6 | ²¹⁰Po WKB |
+|---|---|---|---|---|---|---|---|
+| ref (main, k = 4) | 0.5571 % | 17.93 % | 15.53 % | 23.01 % | 9.631 % | 1.35 dex | 0.51 dex |
+| uHO (stage 12) | 0.6008 % | 19.31 % | 18.58 % | 23.83 % | 9.655 % | 5.22 dex | 16.0 dex |
+| **gapHO** | 0.5973 % | 20.52 % | 18.40 % | 26.12 % | 9.631 % | 3.82 dex | 3.95 dex |
+| gapF | 0.6107 % | 20.77 % | 18.68 % | 26.42 % | 9.631 % | 3.92 dex | 3.95 dex |
+
+- **Reading (b).** The WKB median of 3.82 dex is above 2 × 1.35, so (a) fails. With the derived gap cusp, ²¹⁰Po goes from 16 dex to 3.95 dex, and the WKB median from 5.2 to 3.8 dex. But Q_α in 150–209 worsens (23.8 → 26.1 %), and the 1051 median goes to 20.5 %, still under the same-scale bound (22.4 %).
+- The derived cusp supplies most of the ²¹⁰Po effect that k = 4 carries, without any selected constant, at a cost in mid-mass Q_α. k_skew = 4 stays selected, and production is unchanged.
