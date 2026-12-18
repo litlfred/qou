@@ -1,0 +1,1 @@
+Quantum electrodynamics (QED) is the quantum theory of light and electric charge. It is the simplest of the three forces and the model for the other two. This guide gives the ideas; the MIT 8.701 lectures on QED \cite{klute2020-mit-8701} give the calculations.

@@ -4207,6 +4207,16 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-09: Two-loop QCD beta function & MS-bar heavy-quark flavor-threshold decoupling (qou-w6s2).
   { id: "caswell1974" },
   { id: "chetyrkin-kniehl-steinhauser1997" },
+  // 2026-12-18: alpha_s prior art (thread 'Attack the alpha_s conditional').
+  { id: "gross-wilczek1973" },
+  { id: "politzer1973" },
+  { id: "jones1974" },
+  { id: "gardi-grunberg-karliner1998" },
+  { id: "vanritbergen-vermaseren-larin1997" },
+  { id: "czakon2005" },
+  { id: "celmaster-gonsalves1979" },
+  { id: "deur-brodsky-deteramond2015" },
+  { id: "deur-brodsky-deteramond2016" },
   // 2026-12-09: Otsuka monopole tensor shell evolution & spin-saturation sum rule (qou-w5n3).
   { id: "otsuka2005" },
   // 2026-12-09: Higgs quartic 2-loop RGE criticality, Coleman-Weinberg effective potential & spectral action (qou-w6s3).
@@ -4332,6 +4342,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  // 2026-12-18: free courses cited as further reading in Volume II (owner, thread "Reorganise the paper into Mechanics, Elements, Empirical").
+  { id: "tong-sm-lectures" },
+  { id: "quevedo-schachner2024" },
+  { id: "klute2020-mit-8701" },
+  { id: "pdg2026-quark-model" },
+  { id: "susskind2010-sm-lectures" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

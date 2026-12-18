@@ -25,7 +25,7 @@ Finally, let $m_p, M_1 \in R$ satisfy $(1 - q_i)^3 M_1 = q_i (1 + q_i)$. If $\ma
    (q + q_i)^2 y_{2,1} = 1.
    $$
 
-2. **Aether coend polynomial growth forces $n = 2$, [rank naturality](#conj:fibre-rank-naturality), and cubic Gelfand--Kirillov growth ($\mathrm{GKdim} = 3$):** Polynomial boundedness of $\mathrm{coendRank}(d, J)$ is equivalent to [polynomial growth N46](#conj:fibre-polynomial-growth) on $d_k$ and forces ([classical specialization and polynomial growth](#prop:transcription-fibre-rank-two)) \cite{bichon2003,walton-wang2016,chirvasitu-walton-wang2019}:
+2. **Aether coend polynomial growth forces $n = 2$, [rank naturality](#conj:fibre-rank-naturality), and cubic Gelfand--Kirillov growth ($\mathrm{GKdim} = 3$):** Polynomial boundedness of $\mathrm{coendRank}(d, J)$ is equivalent to [polynomial growth](#conj:fibre-polynomial-growth) on $d_k$, which the [Noetherian vacuum ring](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}) implies, and forces ([classical specialization and polynomial growth](#prop:transcription-fibre-rank-two)) \cite{bichon2003,walton-wang2016,chirvasitu-walton-wang2019}:
    $$
    n = 2, \qquad
    \binom{n}{2} = 1, \qquad
