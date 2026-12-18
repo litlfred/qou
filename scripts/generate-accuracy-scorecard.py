@@ -98,6 +98,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json", "§3.2c (one-cell edge share row, conditional)"),
     ("computations/probes/bulk_share_turnback_trace/bulk-share-turnback-trace.witness.json", "§3.2c (turnback bulk share row, conditional)"),
     ("computations/probes/projector_bond_share/projector-bond-share.witness.json", "§3.2c (projector bond share row, conditional)"),
+    ("computations/probes/two_ended_projector_share/two-ended-projector-share.witness.json", "§3.2c (two-ended projector share row, conditional)"),
     ("computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json", "§3.2c (full bond share on A<=4 row, conditional)"),
     ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
@@ -1791,6 +1792,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(pj['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(pj['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(pj_l['mean_abs_pct']), 1)}%`) | "
         f"`{_fmt_ppq(_m(pj['mean_abs_pct']) / HUNDRED)}` | {_st('binding_projector_bond_share')} |"
+    )
+
+    te_w = loaded["computations/probes/two_ended_projector_share/two-ended-projector-share.witness.json"]
+    te, te_l, te_p = te_w["Q2|all"], te_w["Q2|light A<=20"], te_w["P|all"]
+    binding_3d_band_rows.append(
+        f"| Two-ended projector share: bond share $2\\,\\mathrm{{tr}}\\,P_0 = 2/[2]_q^2$ on every edge, the projector occupancy at each of the bond's two ends ($\\tfrac12$ at $q = 1$; the end budget $3$ is the bond budget $6$ and $2u \\le 1$ proved for every $q$; preregistered), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row; production on the same set `{_fmt_fixed(_m(te_p['mean_abs_pct']), 2)}%`) | `{int(te['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(te['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(te['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $A \\le 20$ `{_fmt_fixed(_m(te_l['mean_abs_pct']), 1)}%`) | "
+        f"`{_fmt_ppq(_m(te['mean_abs_pct']) / HUNDRED)}` | {_st('binding_two_ended_projector_share')} |"
     )
 
     um_w = loaded["computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"]["arms"]

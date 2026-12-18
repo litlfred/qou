@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-18T14:47:22.827227+00:00",
-  "commitSha": "d45eb8f50e26cf8f2e12b025c84e8e921c916ca6",
+  "computedAt": "2026-12-18T14:55:51.062078+00:00",
+  "commitSha": "7709da1ed039c03ea9eba70b72a9611bc28eaf2c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "203f5285f41f",
-  "scriptCommitSha": "9eb812e30a4336387da0190f04de3d7ef5b7ca02",
+  "scriptHash": "55025faa4f5d",
+  "scriptCommitSha": "f73f45c0b2b03cba18fd4748fce4e8a6161c38c8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 60,
@@ -647,6 +647,53 @@
           "A17"
         ],
         "name": "binding with projector bond share"
+      },
+      "binding_two_ended_projector_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/TwoEndedProjectorShare.lean",
+        "basis_excerpt": "class BondEnergyCountsBothEnds",
+        "gloss": "bond share 2 tr P0 = 2/[2]^2 on every edge (the projector occupancy tr P0 at each end of the bond); conditional on BondEnergyCountsBothEnds (a bond's share is the sum of its two ends' occupancies; no instance), on BondShareIsProjectorTrace and on the production spectral measure; proved: the P1 + P2 end budget 3 at degree 12 is the bond budget 6 (W6), and 2u <= 1 for every q with equality only at q^2 = 1, so production's 1/2 is its classical limit; preregistered (commit 8b5f0581bc); shell term fixed per nucleus; corpus Coulomb at its default cell",
+        "conjectures": [
+          {
+            "label": "conj:bond-energy-counts-both-ends",
+            "md": "folio/quantum-observable-universe/observations/bond-energy-counts-both-ends.md",
+            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
+            "title": "A bond's energy counts both of its ends"
+          },
+          {
+            "label": "conj:bond-share-is-projector-trace",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-projector-trace.md",
+            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
+            "title": "A bond's share is the trace of its channel projector"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:bridge-a-factorizable-action",
+            "md": "folio/quantum-observable-universe/mass-theory/bridge-a-factorizable-action.md",
+            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
+            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding with the bond share 1/2 replaced by 2 tr P0 = 2/[2]^2 on every edge"
+          }
+        ],
+        "rests_on": [
+          "A2",
+          "A17",
+          "A18"
+        ],
+        "name": "binding with two-ended projector share"
       },
       "binding_turnback_bulk_share": {
         "status": "Selected",
@@ -2358,7 +2405,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 11,
-      "Conditional": 54,
+      "Conditional": 55,
       "Identification": 1,
       "Unclassified": 8
     },
@@ -2450,6 +2497,11 @@
           "item": "`BondShareIsProjectorTrace`: a bond's share is tr P0 = 1/[2]^2, the trace of its j = 0 channel projector",
           "where": "`QOU/Nuclear/ProjectorBondShare.lean`",
           "status": "Open (Reading). Proved under it: partition of unity tr P0 + tr P1 = 1 and the port bound 4s <= 1 for every q (PR 15460)."
+        },
+        "A18": {
+          "item": "`BondEnergyCountsBothEnds`: a bond's share is the sum of its two ends' occupancies",
+          "where": "`QOU/Nuclear/TwoEndedProjectorShare.lean`",
+          "status": "Open (Reading). Proved under it: the P1 + P2 end budget 3 is the bond budget 6 (W6); with A17 the share 2/[2]^2 <= 1/2, equality only at q^2 = 1."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
@@ -2560,6 +2612,7 @@
         "binding_light_full_bond_share",
         "binding_turnback_bulk_share",
         "binding_projector_bond_share",
+        "binding_two_ended_projector_share",
         "binding_edge_share_unknown_mechanism",
         "binding_pauli_ladder",
         "binding_pauli_ladder_edge_share",
