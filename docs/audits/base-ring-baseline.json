@@ -2075,7 +2075,7 @@
   },
   "QOU/Confinement/DecayGammaGammaFourStrand.lean": {
    "field-class": 4,
-   "field-tactic": 9
+   "field-tactic": 6
   },
   "QOU/Confinement/DeltaSIsWeakVertexSum.lean": {
    "field-class": 1,
@@ -3054,7 +3054,7 @@
   },
   "QOU/Nuclear/ECatRadicalShadowPriceEvaluation.lean": {
    "field-class": 2,
-   "field-tactic": 10
+   "field-tactic": 4
   },
   "QOU/Nuclear/Fig8CyclotomicBarInvariance.lean": {
    "field-class": 7,
@@ -3117,7 +3117,7 @@
    "field-tactic": 9
   },
   "QOU/Nuclear/K2TensorSquareGGMGauge.lean": {
-   "field-class": 8,
+   "field-class": 3,
    "field-tactic": 1
   },
   "QOU/Nuclear/LadderPhaseFromWeights.lean": {
@@ -3160,11 +3160,11 @@
   },
   "QOU/Nuclear/NucleonSplitFourStrand.lean": {
    "field-class": 1,
-   "field-tactic": 23
+   "field-tactic": 3
   },
   "QOU/Nuclear/NucleonSplitV3Diagonal.lean": {
    "field-class": 1,
-   "field-tactic": 10
+   "field-tactic": 6
   },
   "QOU/Nuclear/OddDecayWeightParity.lean": {
    "field-class": 1
@@ -3203,7 +3203,7 @@
   },
   "QOU/Nuclear/PauliLockSpinIsospinDiagnostic.lean": {
    "field-class": 15,
-   "field-tactic": 8
+   "field-tactic": 2
   },
   "QOU/Nuclear/PhibSaddleA1Formal.lean": {
    "field-class": 1,
@@ -3214,7 +3214,7 @@
   },
   "QOU/Nuclear/QBetaErrorBudget.lean": {
    "field-class": 2,
-   "field-tactic": 5
+   "field-tactic": 2
   },
   "QOU/Nuclear/QBetaZeta4ResidueRefutation.lean": {
    "field-class": 1,
@@ -3271,7 +3271,7 @@
   },
   "QOU/Nuclear/TwelveQuarkWignerPauliBinding.lean": {
    "field-class": 7,
-   "field-tactic": 17
+   "field-tactic": 15
   },
   "QOU/Nuclear/TwoRowNormalisation.lean": {
    "field-class": 1
