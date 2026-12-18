@@ -52,6 +52,21 @@
         "reviewed_at": "2026-12-12T01:21:39.707Z",
         "reviewed_sha": "cfd388e818a5502679f654aa6a133f461e4ef1b0",
         "evidence": "Statement narrowed to a finite basis of at least two elements; matches lie_normalFormBasis_sorted / cor_3_2_2_pbw (LiePBW.lean) and lie_normalForm_iff_sorted. Read-only check; not compiled by reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "de8651a0ead4",
+          "ts": "0d5911c18a94"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:57.998052Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Conditional reading is wrong for this block: the md now says 'The proof given here is conditional on the converse direction of Theorem 8, Conjecture' and prf:pbw says the corollary 'is proved conditional on it', but the block's lean.ref leitner2005:Leitner2005.Thesis.cor_3_2_2_pbw (alias of GroebnerShirshov.lie_normalFormBasis_sorted, folio/leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov/LiePBW.lean:63, sorry-free per its caveat note) proves the finite-basis statement unconditionally: Jacobi => Groebner-Shirshov basis (lie_isGrobnerShirshovBasis :35, the composition condition), then the Composition-Diamond lemma => sorted words are a k-basis of k<G>/J. That is the needed 'converse' already proved in the free-algebra setting. So the narrative proof neither explains the Lean nor reflects the block's actual status. Fix: rewrite pbw-corollary-proof.md to follow the Lean route (overlap compositions x_i x_j x_k resolve by the Jacobi identity; Composition-Diamond lemma, Leitner2005.DistPresentation.compositionDiamond_of_unit_lc / lie_pbw; sorted words <-> basis of S g), delete the 'conditional' sentence from pbw-corollary.md, and keep conj:buchberger-converse in uses only as the route the source took (or a one-line remark). Statement itself agrees with the Lean (finite basis, >=2 elements = hne)."
       }
     ],
     "voice-statement-no-interpretation": [
