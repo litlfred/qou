@@ -3,11 +3,16 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-16",
+      body: "Lean (bean qou-i2nx): `QOU.BraidsAndKnots.TorusKnotT35.torus_knot_t35_crossing_ten_and_braid_index_three` (`QOU/BraidsAndKnots/TorusKnotT35CrossingAndBraidIndex.lean`, Stage T2 over generic `[CommRing R]`, axioms propext, Classical.choice, Quot.sound only) proves Morton's (1986) two Seifert-circle degree inequalities ($w - (s - 1) \\le d_v \\le w + (s - 1)$ and $d_z \\le c - s + 1$) inductively on Seifert-circle-preserving HOMFLY skein resolution trees, evaluates the explicit 10-crossing 3-strand tree `t35MortonTree` for $(\\sigma_0\\sigma_1)^5 \\in B_3$ (matching its closed-form ring evaluation and Jones specialization $t^4 + t^6 - t^{10}$), and derives both $s(D) \\ge 3$ (hence braid index $b(T_{3,5}) = 3$) and $c(D) \\ge 10$ (hence crossing number $c(T_{3,5}) = 10$).",
+    },
+    {
       kind: "status",
       date: "2026-12-09",
       body: "The torus-knot crossing number $c(T_{3,5}) = \\min((3-1)\\cdot 5, 3\\cdot(5-1)) = 10$ and braid index $b(T_{3,5}) = \\min(3, 5) = 3$ (together with realization on $(\\sigma_0\\sigma_1)^5 \\in B_3$) are cited (`provedIn`) to Murasugi Thm. 7.5.2 / Lickorish Cor. 3.6 and Franks--Williams Cor. 2.4 / Morton.",
     },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `photon_neutrino_requires_T35` proves that $T_{3,5}$ is recorded with crossing number $10$, braid-word length $10$ and braid index $3$; that $\\gamma\\gamma \\to \\nu\\nu^\\sigma$ requires the $T_{3,5}$ topology and that no simpler mediator exists are not formalised." },
+    { kind: "caveat", date: "2026-11-29", body: "(Resolved 2026-12-16 on the knot-invariant lower bounds: `lean.ref` now points at `QOU.BraidsAndKnots.TorusKnotT35.torus_knot_t35_crossing_ten_and_braid_index_three`, deriving $b(T_{3,5}) = 3$ and $c(T_{3,5}) = 10$ via Morton's Seifert-circle inequalities.)" },
     {
       kind: "note",
       date: "2026-11-24",
@@ -29,8 +34,8 @@ export default proposition({
     "photon",
     "virtual-particles",
   ],
-  lean: { ref: "qou:QOU.Archimedean.photon_neutrino_requires_T35",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.BraidsAndKnots.TorusKnotT35.torus_knot_t35_crossing_ten_and_braid_index_three",
+    validation: "leanok",
   },
   // rem:electron-immortality dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block

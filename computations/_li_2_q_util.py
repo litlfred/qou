@@ -18,7 +18,7 @@ mass scale. (NOT the Faddeev *non-compact* Φ_b modular double; the legacy
 "Faddeev" naming there is corrected — see the terminology ruling in
 `docs/audits/2026-07-06-qbeta-faddeev-phi-b-modular-double-accuracy.md`.)
 
-Per `conj:mass-endomorphism-tower` ([mass-endomorphism-tower.md]),
+Per `ident:mass-endomorphism-tower` ([mass-endomorphism-tower.md]),
 the canonical mass-formula brane-tower contribution uses the
 **symmetric q-dilogarithm**
 
@@ -689,7 +689,7 @@ def compute_t2_t3_from_vols(
     """Compute T2 = Σ_i Li_2^q(|V̂_i|) and T3 = z²·Σ_{i<j} Li_2^q(|V̂_i·V̂_j|).
 
     Canonical Li_2^q brane-tower contributions per
-    ``conj:mass-endomorphism-tower``, applied locally to a list of
+    ``ident:mass-endomorphism-tower``, applied locally to a list of
     per-generator Wedderburn full-volume scalars.
 
     Acceleration (`qou-ca2a`): groups identical Wedderburn volume entries by exact
@@ -798,9 +798,11 @@ def linking_weight_family_a(q: mpf, q_inv: mpf | None = None) -> mpf:
     expression in production scripts (Gemini PR #942 review, 2026-05-23
     — centralize to avoid drift).
     """
-    qi = mpf(1) / q if q_inv is None else q_inv
+    # An Arb ball q stays a ball (bean qou-sdx10); any other q takes the mpf path unchanged.
+    c = type(q) if type(q).__name__ == "arb" else mpf
+    qi = c(1) / q if q_inv is None else q_inv
     h = q - qi
-    return mpf(5) / 2 + mpf(3) * h ** 2 / 4
+    return c(5) / 2 + c(3) * h ** 2 / 4
 
 
 # NOTE: the legacy alias `lambda_scale_family_a = linking_weight_family_a`

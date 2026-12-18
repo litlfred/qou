@@ -65,6 +65,7 @@ a firm non-D footing (integer index `2g`, not a quantum dimension).
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -77,20 +78,23 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 B1 = 8  # dim H¹(M_Bring) = 2g, g = 4  (Jac(Bring) ~ E⁴, J(M) = T^{b₁})
 
-# ---- D-route objects that FAILED (frozen from the merged falsifications) --------
+# ---- D-route objects that FAILED (read live from the merged falsification witnesses) ----
+_HERE = Path(__file__).resolve().parent
+_D_OBS_WIT = json.loads((_HERE / "alpha-em-2I-total-quantum-dimension-gate-test.witness.json").read_text(encoding="utf-8"))
+_D_FIB_WIT = json.loads((_HERE / "alpha-em-fibre-Dzeta-shared-wall-test.witness.json").read_text(encoding="utf-8"))
 # observable side: D(q₀) = √(Σ_{λ⊢5} d_q(λ)²) at the substrate q₀ ≈ 1.11  (#3871)
-D_OBS_Q0 = mp.mpf("11.356887025943677419")
+D_OBS_Q0 = mp.mpf(str(_D_OBS_WIT["data"]["gate_result"]["D_q0_n5"]))
 # fibre side: D(ζ) at ζ=e^{iπ/5} over the two flat connections, E8-mark & SU2_3
 # MTC admissible sets  (#3883). Range {1.663 … 3.804}.
 D_FIBRE = {
-    "m1_E8":  mp.mpf("3.8042260651806142885"),
-    "m1_MTC": mp.mpf("2.6899940478558293078"),
-    "m2_E8":  mp.mpf("2.3511410091698925167"),
-    "m2_MTC": mp.mpf("1.6625077511098137144"),
+    "m1_E8":  mp.mpf(str(_D_FIB_WIT["data"]["D_by_flat"][0]["D_E8"])),
+    "m1_MTC": mp.mpf(str(_D_FIB_WIT["data"]["D_by_flat"][0]["D_MTC"])),
+    "m2_E8":  mp.mpf(str(_D_FIB_WIT["data"]["D_by_flat"][1]["D_E8"])),
+    "m2_MTC": mp.mpf(str(_D_FIB_WIT["data"]["D_by_flat"][1]["D_MTC"])),
 }
 TARGET_PI_B1 = mp.pi * B1  # 8π = 25.1327…  (the other D-route target that missed)
 

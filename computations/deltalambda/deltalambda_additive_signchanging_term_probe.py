@@ -25,6 +25,13 @@ No q and no weight is solved from the AME anchors except where explicitly labell
 "FIT" (candidate F), which is computed ONLY to exhibit the identifiability that
 makes such a match non-evidential.  Nothing here is wired to production.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import hashlib
 import subprocess
@@ -311,5 +318,5 @@ witness.setdefault("scriptFile", _os.path.basename(__file__))
 # silent Q0_ANCHOR_MISSING (bean qou-1c4y). Resolving is the default.
 _WB.stamp_staleness_metadata(
     witness, script_path=__file__, engine=None)
-out.write_text(json.dumps(witness, indent=2) + "\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 print(f"\nwitness -> {out.name}")

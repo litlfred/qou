@@ -70,6 +70,7 @@ export const meqouVolumes: MeqouVolume[] = [
     title: "Quantum Universes and their Models",
     chapters: [
       "quantum-universes",
+      "dynamics-of-the-vacuum",
       "quantum-observable-universes",
       "models-of-qous",
       "lifting-and-descent",

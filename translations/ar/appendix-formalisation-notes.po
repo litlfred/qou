@@ -11,21 +11,6 @@ msgstr ""
 msgid "(2) Pentagon identity for $\\mathrm{Cl}_2$"
 msgstr "(2) متطابقة المخمّس لـ $\\mathrm{Cl}_2$"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
-msgstr "مخطط DAG رباعي المستويات لرسم المعرفة، والتنضيد البنائي للحلقات، وحدّ الثقة في النواة"
-
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Tier-A MathlibExt core upstreaming subgraphs"
-msgstr "رسوم فرعية لرفع نواة MathlibExt من المستوى A إلى المصدر الأعلى"
-
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Clausen and Bloch--Wigner dilogarithm infrastructure"
-msgstr "البنية التحتية للوغاريتم الثنائي لكلاوزن وبلوخ–فيغنر"
-
 #: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:37
 msgid "(3) Faddeev-Kashaev quasi-classical limit"
 msgstr "(3) النهاية شبه الكلاسيكية لفاديف-كاشاييف"
@@ -33,11 +18,6 @@ msgstr "(3) النهاية شبه الكلاسيكية لفاديف-كاشايي
 #: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:3
 msgid "(A) The dilogarithm. Define $\\mathrm{Li}_2(z) = \\sum_{k \\ge 1} z^k/k^2$ as an unconditional sum over $\\mathbb{N}$. For $|z| \\le 1$ the $k$-th term has modulus at most $1/k^2$, and $\\sum 1/k^2$ converges, so by comparison the series converges absolutely on the closed unit disk and the sum is the classical dilogarithm there \\cite{zagier1986}. Outside the disk the series diverges; in Mathlib an unconditional sum of a non-summable family is assigned the value $0$, so the definition is total but carries the classical meaning only for $|z| \\le 1$. At $z = 0$ every term vanishes, which gives $\\mathrm{Li}_2(0) = 0$."
 msgstr "(A) ثنائي اللوغاريتم. عرِّف $\\mathrm{Li}_2(z) = \\sum_{k \\ge 1} z^k/k^2$ مجموعًا غير مشروط على $\\mathbb{N}$. فلـ $|z| \\le 1$ يكون معيار الحدّ ذي الرتبة $k$ على الأكثر $1/k^2$، والمتسلسلة $\\sum 1/k^2$ متقاربة، فبالمقارنة تتقارب المتسلسلة تقاربًا مطلقًا على قرص الوحدة المغلق ويكون المجموع هناك هو ثنائي اللوغاريتم الكلاسيكي \\cite{zagier1986}. وخارج القرص تتباعد المتسلسلة؛ وفي Mathlib يُسنَد إلى المجموع غير المشروط لعائلة غير قابلة للجمع القيمةُ $0$، فيكون التعريف كليًا لكنه لا يحمل المعنى الكلاسيكي إلا لـ $|z| \\le 1$. وعند $z = 0$ ينعدم كل حدّ، مما يعطي $\\mathrm{Li}_2(0) = 0$."
-
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Tier-B: Six standalone Lean 4 Reservoir community libraries"
-msgstr "المستوى B: ست مكتبات مجتمعية مستقلة في Lean 4 Reservoir"
 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:5
 msgid "(B) The Bloch--Wigner function. Set $D(z) = \\mathrm{Im}\\,\\mathrm{Li}_2(z) + \\log|z| \\cdot \\arg(1 - z)$, using the principal argument. This is the standard formula \\cite{zagier1986, bloch2000}, written with Mathlib's logarithm and argument, so it is a definition rather than a claim. At $z = 0$ the first term is $\\mathrm{Im}\\,\\mathrm{Li}_2(0) = 0$ by (A), and the second term vanishes because Mathlib sets $\\log 0 = 0$; this boundary value is a convention, since the classical $D$ is defined by continuity at $0$, where its limit is also $0$. On the unit circle $\\log|z| = 0$, so $D(e^{i\\theta}) = \\mathrm{Im}\\,\\mathrm{Li}_2(e^{i\\theta}) = \\mathrm{Cl}_2(\\theta)$; this is the bridge that makes (C) a statement about $D$ as well."
@@ -660,8 +640,8 @@ msgstr "كل مبرهنة مشروطة لاحقة تُظهر افتراضاته�
 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/formalisation-coverage.md:1
 #, python-brace-format
-msgid "Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. 777 of 782 (99.4%) provable claims (theorems, lemmas, propositions, corollaries) carry full Lean proofs; the remainder bear the {code0} marker against an explicit bibliographic reference. The paper poses 104 primary open conjectures of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which 74 (71.2%) are class-axiomatised in Lean using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at <a0>https://github.com/litlfred/qou</a0>."
-msgstr "لكل برهان في هذه الورقة تصويرٌ صوري مقابل في Lean 4، إلا حيث يُستشهَد صراحةً بمراجع خارجية لنتائج سابقة كبيرة. يحمل 777 من أصل 782 (99.4%) ادعاءً قابلًا للبرهان (مبرهنات، وتوطئات، وقضايا، ونتائج) براهينَ Lean كاملة؛ ويحمل الباقي العلامة {code0} مقابل مرجع ببليوغرافي صريح. وتطرح الورقة 104 حدسيات مفتوحة أولية خاصة بها—وتُحصى على حدة المسائلُ المفتوحة الخارجية الشهيرة التي ترتبط بها، والحدسياتُ المشروطة بتلك الأولية—منها 74 (71.2%) مُسلَّمة الأصناف في Lean وفق اصطلاح الأصناف المشروطة. ويتيح هذا بقاء النتائج اللاحقة مبرهناتٍ مشروطة متحقَّقًا منها تحققًا تامًا. وتوجد مصادر Lean في <a0>https://github.com/litlfred/qou</a0>."
+msgid "Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. 904 of 920 (98.3%) provable claims (theorems, lemmas, propositions, corollaries) carry full Lean proofs; the remainder bear the {code0} marker against an explicit bibliographic reference. The paper poses 205 primary open conjectures of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which 120 (58.5%) are class-axiomatised in Lean using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at <a0>https://github.com/litlfred/qou</a0>."
+msgstr ""
 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/mathlib-ext-jets-periods-homotopy-gerbes.md:7
 #, python-brace-format
@@ -899,14 +879,6 @@ msgstr "توطئات الإسقاط وانعدام كل علاقة خماسي ل
 msgid "proof needs full BlochGroup setup"
 msgstr "يحتاج البرهان إلى إعداد BlochGroup الكامل"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:1
-msgid "Proof. The construction is a presentation by generators and relations, so there are two things to check: that the relations are well-formed elements of the free group, and that the general facts about quotients of abelian groups deliver the structure claimed."
-msgstr "برهان. البناء تقديمٌ بالمولِّدات والعلاقات، ولذا ثمة أمران يجب التحقق منهما: أن العلاقات عناصر حسنة التكوين من الزمرة الحرة، وأن الحقائق العامة عن حواصل قسمة الزمر الأبيلية تعطي البنية المدَّعاة."
-
-#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:1
-msgid "Proof. The proposition says that three objects are available without hypotheses: the dilogarithm $\\mathrm{Li}_2$ as a definite complex function, the Bloch--Wigner function $D$ built from it, and the oddness of the Clausen function $\\mathrm{Cl}_2$. Each is either a definition or a short consequence of a definition, so the content of the proof is to say why the definitions are sound and why the identities follow from them term by term."
-msgstr "برهان. تنص القضية على أن ثلاثة كائنات متاحة دون فرضيات: ثنائي اللوغاريتم $\\mathrm{Li}_2$ بوصفه دالة عقدية محدَّدة، ودالة بلوخ--فيغنر $D$ المبنية منه، وفردية دالة كلاوزن $\\mathrm{Cl}_2$. وكلٌّ منها إما تعريف أو نتيجة قصيرة لتعريف، ولذا فإن مضمون البرهان هو بيان لماذا كانت التعاريف سليمة ولماذا تنتج المتطابقات منها حدًّا بحدّ."
-
 #: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:4 folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:7 folio/quantum-observable-universe/appendix-formalisation-notes/bloch-wigner-mathlib-filler-table2-data.md:8 folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler-table1-data.md:4
 #, python-brace-format
 msgid "proved by {code0}"
@@ -1135,6 +1107,10 @@ msgstr "صنف الأنماط {code0} هو صنف Lean الوسيطي الذي �
 msgid "The categorical transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ of <a0>a quantum observable universe</a0> maps morphisms of <a1>a quantum universe</a1> into linear endomorphisms over a commutative ground ring $R$ following Mac Lane (<a2>maclane1971</a2>) and Grothendieck (<a3>grothendieck1966</a3>) prior to any real or complex evaluation. In Lean 4, enforcing {code0}—with zero premature {code1} divisions or real-number imports—realises that mathematical stratification directly in the type system:"
 msgstr "يطبّق دالّي الانتساخ الفئوي $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ لـ <a0>كون كمومي قابل للرصد</a0> مورفيزماتِ <a1>كون كمومي</a1> إلى تشاكلات ذاتية خطية على حلقة أساسية إبدالية $R$ على نهج ماك لين (<a2>maclane1971</a2>) وغروتنديك (<a3>grothendieck1966</a3>) قبل أي تقييم حقيقي أو عقدي. وفي Lean 4، يحقّق فرضُ {code0}—دون أي قسمة {code1} مبكرة أو استيراد للأعداد الحقيقية—ذلك التطبّق الرياضي مباشرةً في نظام الأنماط:"
 
+#: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:1
+msgid "The construction is a presentation by generators and relations, so there are two things to check: that the relations are well-formed elements of the free group, and that the general facts about quotients of abelian groups deliver the structure claimed."
+msgstr ""
+
 #: folio/quantum-observable-universe/appendix-formalisation-notes/three-substantive-mathlib-fillers.md:1
 #, python-brace-format
 msgid "The file <a0>{code0}</a0> addresses three Mathlib gaps:"
@@ -1198,6 +1174,10 @@ msgstr "يتألف المحتوى المفتوح من مهمتين:"
 #, python-brace-format
 msgid "The pre-Bloch group $\\mathcal{P}(F)$ of a field {code0}, in Suslin's sense, admits a concrete Lean construction, named {code1} in Lean, as the quotient"
 msgstr "زمرة ما قبل بلوخ $\\mathcal{P}(F)$ لحقل {code0}، بمعنى سوسلين، تقبل بناءً ملموسًا في Lean، مسمّى {code1} في Lean، بوصفها حاصل القسمة"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions-proof.md:1
+msgid "The proposition says that three objects are available without hypotheses: the dilogarithm $\\mathrm{Li}_2$ as a definite complex function, the Bloch--Wigner function $D$ built from it, and the oddness of the Clausen function $\\mathrm{Cl}_2$. Each is either a definition or a short consequence of a definition, so the content of the proof is to say why the definitions are sound and why the identities follow from them term by term."
+msgstr ""
 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction-proof.md:9
 msgid "The quotient has the claimed structure. Let $R$ be the subgroup generated by all five-term elements. A subgroup of an abelian group is normal, so $\\mathrm{FreeAbelianGroup}(\\mathrm{PreBlochElement}\\,F)/R$ is an abelian group and the projection $[z] \\mapsto [z] + R$ is an additive homomorphism. Each five-term element lies in $R$, so it projects to $0$; this is the statement that the five-term relation holds in the quotient. The universal property is the standard one for quotients: a homomorphism $f$ to an abelian group $G$ that vanishes on $R$ factors through the projection, and the factorisation is unique because the projection is surjective. Since $R$ is generated by the five-term elements, it is enough that $f$ vanish on those, which is how one checks in practice that a function such as the Bloch--Wigner dilogarithm descends to the quotient. The relations are not vacuous: $(x, y) = (2, 3)$ is a Rogers pair in any field of characteristic zero, with derived arguments $3/2$, $3/4$, $1/2$."
@@ -1530,7 +1510,7 @@ msgctxt "title"
 msgid "Upstream Mathlib additions: complex dilogarithm via tsum + BW formula + $\\mathrm{Cl}_2$ oddness"
 msgstr "إضافات Mathlib في المصدر الأعلى: ثنائي اللوغاريتم العقدي عبر tsum + صيغة BW + فردية $\\mathrm{Cl}_2$"
 
-#. Title of proposition block "prop:li11-depth-reduction"
+#. Title of note block "prop:li11-depth-reduction"
 #: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.ts:5
 msgctxt "title"
 msgid "Weight-2 depth reduction of $\\mathrm{Li}_{1,1}$ at the level of the symbol"
@@ -1633,8 +1613,8 @@ msgid "where {code0} carries the pre-Bloch elements ({code1} and {code2}) and {c
 msgstr "حيث يحمل {code0} عناصر ما قبل بلوخ ({code1} و{code2}) و{code3} هو {code4} لمولِّدات الخماسي الخماسية الحدود المقيَّدة لسوسلين--روجرز ({code5}). ويرث حاصل القسمة بنية {code6} من {code7} في Mathlib، ويحمل الإسقاط الجمعي القانوني {code8}، ويحقّق الخاصية الكونية لحاصل القسمة ({code9})، ويُعدم كل مولِّد روجرز مقيَّد ({code10}). أما زمرة بلوخ $B(F)$ بحصر المعنى فهي نواة $\\mathcal{P}(F) \\to \\Lambda^2 F^{\\times}$، $[z] \\mapsto z \\wedge (1 - z)$ \\cite{suslin1991}؛ وحاصل القسمة هذا هو زمرتها المحيطة، لا $B(F)$ نفسها."
 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/li11-depth-reduction.md:22
-msgid "which expresses the depth-$2$ function through the classical dilogarithm \\cite[§1.1, §3.1]{gangl2016-weight4}. The convention matters: with the arguments of $\\mathrm{Li}_{1,1}$ in the other order the formula is false. The analytic identity is cited, not formalised. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis."
-msgstr "الذي يعبّر عن الدالة ذات العمق $2$ بواسطة ثنائي اللوغاريتم الكلاسيكي \\cite[§1.1, §3.1]{gangl2016-weight4}. والاصطلاح مهم: فإذا رُتِّبت وسائط $\\mathrm{Li}_{1,1}$ بالترتيب الآخر كانت الصيغة خاطئة. والمتطابقة التحليلية مُستشهَد بها، لا مصوَّرة صوريًا. ومتطابقة الرمز هي الجزء الذي تستطيع الحلقة رؤيته. وهي لا تحتاج إلى حقل، ولا إلى قسمة سوى على الوحدات المعطاة، ولا إلى تحليل."
+msgid "which expresses the depth-$2$ function through the classical dilogarithm \\cite[§1.1, §3.1]{gangl2016-weight4}. The convention matters: with the arguments of $\\mathrm{Li}_{1,1}$ in the other order the formula is false. The analytic identity is cited. The symbol identity is the part a ring can see. It needs no field, no division beyond the given units, and no analysis. It is the symbol-level form, for $\\mathrm{Li}_{1,1}$, of the classical $q = 1$ counterpart of the generation step in <a0>the depth-2 identification</a0>."
+msgstr ""
 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.md:22
 #, python-brace-format
@@ -1644,3 +1624,40 @@ msgstr "مع براهين صلاحية النطاق ({code0}، {code1}، {code2}
 #: folio/quantum-observable-universe/appendix-formalisation-notes/commring-constructivist-trust-boundary.md:21
 msgid "Zero-upward-import Reservoir isolation"
 msgstr "عزل Reservoir دون أي استيراد صاعد"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:61
+msgctxt "title"
+msgid "Bloch-group quotients, crystal combinatorics, and categorical MathlibExt subgraphs"
+msgstr "خوارج قسمة زمرة بلوخ، وتوافقيات البلّورة، والرسوم الفرعية الفئوية في MathlibExt"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:41
+msgctxt "title"
+msgid "Clausen and Bloch--Wigner dilogarithm infrastructure"
+msgstr "البنية التحتية للوغاريتم الثنائي لكلاوزن وبلوخ–فيغنر"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:19
+msgctxt "title"
+msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
+msgstr "مخطط DAG رباعي المستويات لرسم المعرفة، والتنضيد البنائي للحلقات، وحدّ الثقة في النواة"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:34
+msgctxt "title"
+msgid "Tier-A MathlibExt core upstreaming subgraphs"
+msgstr "رسوم فرعية لرفع نواة MathlibExt من المستوى A إلى المصدر الأعلى"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:78
+msgctxt "title"
+msgid "Tier-B: Six standalone Lean 4 Reservoir community libraries"
+msgstr "المستوى B: ست مكتبات مجتمعية مستقلة في Lean 4 Reservoir"
+
+#~ msgctxt "title"
+#~ msgid "Lean 4 Formalization Architecture and Reusable Community Libraries"
+#~ msgstr "بنية الصياغة الصورية في Lean 4 والمكتبات المجتمعية القابلة لإعادة الاستخدام"
+
+#~ msgctxt "title"
+#~ msgid "Bloch-group quotients, pentagon closure, and crystal combinatorics"
+#~ msgstr "خوارج قسمة زمرة بلوخ، وانغلاق الخماسي، وتوافقيات البلّورة"
+
+#~ msgctxt "title"
+#~ msgid "Categorical jets, divided-power series, motivic periods, spectral sequences, fibrations, and gerbes"
+#~ msgstr "النفاثات الفئوية، والمتسلسلات ذات القوى المقسومة، والدورات الحافزية، والمتتاليات الطيفية، والتليفات، والجربات"

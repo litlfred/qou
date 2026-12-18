@@ -34,6 +34,10 @@ $$
   \right).
 $$
 
-Multiplying the second equation by $q^{-2}$ yields the first. Hence $\partial_t G_q = -\Delta_q G_q$. The initial-data condition $G_q(t,\cdot) \to \delta_0$ as $t \downarrow 0$ follows from standard properties of the Gaussian heat kernel.
+Multiplying the second equation by $q^{-2}$ yields the first. Hence $\partial_t G_q = -\Delta_q G_q$.
+
+*Unit mass.* The Gaussian integral $\int_{\mathbb{R}^n} e^{-b|x|^2}\,dx = (\pi/b)^{n/2}$ with $b = q^2/4t$ equals $(4\pi t/q^2)^{n/2}$, which cancels the prefactor, so $\int G_q(t,x)\,dx = 1$; positivity is clear from the formula.
+
+*Initial condition.* Put $\varphi = G_q(1, \cdot)$ and $c = t^{-1/2}$. Then $G_q(t, x) = c^n \varphi(cx)$, so as $t \downarrow 0$ the kernel is the unit-mass bump $\varphi$ squeezed by the factor $c \to \infty$. Because $\varphi$ is positive with total mass $1$ and $|x|^n \varphi(x) \to 0$ as $|x| \to \infty$ (Gaussian decay beats every power), the mass of $c^n\varphi(c\,\cdot)$ outside any fixed ball around $0$ tends to $0$. Against an integrable $g$ continuous at $0$, the integral over a small ball is close to $g(0)$ times a mass close to $1$, and the rest tends to $0$; hence $\int G_q(t,x)\,g(x)\,dx \to g(0)$.
 
 **Existence at arbitrary $q > 0$.** The formula for $G_q$ defines a classical Gaussian, $\exp(-q^2|x|^2/4t) = \exp(-|x|^2/2\sigma^2)$, with variance $\sigma^2 = 2t/q^2$ in each coordinate. It is convergent and strictly positive for every $q > 0$ and $t > 0$. $\square$

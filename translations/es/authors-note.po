@@ -37,8 +37,8 @@ msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir 
 msgstr "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:5
-msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. Human adjudication remains incomplete."
-msgstr "Grandes modelos de lenguaje asistieron en la redacción y en la verificación formal, hecho que obedece a una discapacidad física que impide escribir a máquina de forma sostenida. La revisión humana sigue siendo incompleta."
+msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. This effort differs from the current practice of pointing an agent at a hard problem and asking it to verify a formal proof. The process was driven by the author: the approach, the strategy and the ideas are the author's, and the language models were used to formalise them. Because the approach is the author's, the result is a proof that a human can follow and understand, not only a formal verification of a statement. Human adjudication remains incomplete. Both the mathematics and the computational infrastructure rest on open mathematics, open science, open source software and open access publication. The author is profoundly grateful for these contributions, and apologises for any omissions in the prior art."
+msgstr "Grandes modelos de lenguaje asistieron en la redacción y en la verificación formal, hecho que obedece a una discapacidad física que impide escribir de forma sostenida. Este esfuerzo difiere de la práctica actual de dirigir un agente hacia un problema difícil y pedirle que verifique una demostración formal. El proceso fue dirigido por el autor: el enfoque, la estrategia y las ideas son del autor, y los modelos de lenguaje se emplearon para formalizarlos. Como el enfoque es del autor, el resultado es una demostración que un ser humano puede seguir y comprender, y no solo la verificación formal de un enunciado. La adjudicación humana sigue siendo incompleta. Tanto las matemáticas como la infraestructura computacional descansan sobre las matemáticas abiertas, la ciencia abierta, el software de código abierto y la publicación de acceso abierto. El autor agradece profundamente estas contribuciones y pide disculpas por cualquier omisión en los antecedentes."
 
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:7
 msgid "Open-access articles and books cited by the paper are ingested into a library that forms part of the same knowledge graph. The library is used to verify that a citation says what the paper claims it says, and to extract the statements of prior results so that they can be formalised in Lean and cross-referenced."
@@ -73,3 +73,147 @@ msgstr "Nota del autor"
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
 msgstr "Dónde están las lagunas. Los problemas abiertos se recogen allí donde surgen. Las dos colecciones principales son los <a0>problemas abiertos de la teoría de la masa</a0> y los <a1>problemas abiertos del apéndice del Modelo Estándar</a1>. Cada capítulo marca además sus conjeturas como conjeturas, y un teorema que depende de una de ellas declara esa dependencia en su primera línea."
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:20
+msgctxt "title"
+msgid "Status, machine verification, compute stack, and contributions"
+msgstr "Estado, verificación por máquina, pila de cómputo y contribuciones"
+
+#~ msgid "$-0.37$ ppb ($2.4\\sigma$)"
+#~ msgstr "$-0.37$ ppb ($2.4\\sigma$)"
+
+#~ msgid "$-29$ ppb ($0.1\\sigma$)"
+#~ msgstr "$-29$ ppb ($0.1\\sigma$)"
+
+#~ msgid "$-486$ ppm"
+#~ msgstr "$-486$ ppm"
+
+#~ msgid "$\\beta^-$ decays of nuclei, exothermic"
+#~ msgstr "desintegraciones $\\beta^-$ de núcleos, exotérmicas"
+
+#~ msgid "$+211$ ppb ($9.7\\sigma$)"
+#~ msgstr "$+211$ ppb ($9.7\\sigma$)"
+
+#~ msgid "$+51$ ppb"
+#~ msgstr "$+51$ ppb"
+
+#~ msgid "$+61$ ppm ($0.9\\sigma$)"
+#~ msgstr "$+61$ ppm ($0.9\\sigma$)"
+
+#~ msgid "$1009$ of $1009$"
+#~ msgstr "$1009$ de $1009$"
+
+#~ msgid "AME2020"
+#~ msgstr "AME2020"
+
+#~ msgid "Binding, all $2542$ nuclides with $A \\ge 2$"
+#~ msgstr "Energía de enlace, los $2542$ núclidos con $A \\ge 2$"
+
+#~ msgid "chain proxy"
+#~ msgstr "aproximación de cadena"
+
+#~ msgid "Conditional"
+#~ msgstr "Condicional"
+
+#~ msgid "Derived"
+#~ msgstr "Derivado"
+
+#~ msgid "Derived means computed from the three inputs with no unproved hypothesis; selected means an object (a pair, a grid cell, a chart) was chosen because it lands near the measured value, which counts as a fit; conditional means the value rests on a stated conjecture or an unproved step; open means the model does not yet reproduce the quantity. Two of the close agreements carry further qualifications: the fine-structure value is conditional on an open step in the Lean formalisation, and the kaon-to-pion ratio rests on a fusion pair chosen from a scan and includes a truncated correction series. The deuteron and helium-4 binding energies are the grid cell nearest the measured deuteron out of several few-body models and energy charts compared in the full scorecard. The ruled trace pipeline (a γγ-selected bond between the two nucleons, the tower energy scale and the logarithmic binding law) is shown beside them: it binds the deuteron by about $6\\;\\mathrm{keV}$, $99.7\\%$ short. Beyond the lightest nuclei the binding energies come from a chain proxy whose saturation is open, and they fall short by a median of $69\\%$. The $\\beta$-decay values and the binding energies are the clearest places where the model, as it stands, does not yet work."
+#~ msgstr "Derivado significa calculado a partir de las tres entradas sin ninguna hipótesis no demostrada; seleccionado significa que un objeto (un par, una celda de una cuadrícula, una carta) se eligió porque cae cerca del valor medido, lo cual cuenta como un ajuste; condicional significa que el valor descansa en una conjetura enunciada o en un paso no demostrado; abierto significa que el modelo aún no reproduce la magnitud. Dos de las concordancias estrechas llevan salvedades adicionales: el valor de la estructura fina es condicional a un paso abierto en la formalización en Lean, y el cociente kaón-pion descansa en un par de fusión elegido a partir de un barrido e incluye una serie de correcciones truncada. Las energías de enlace del deuterón y del helio-4 corresponden a la celda de la cuadrícula más próxima al deuterón medido entre varios modelos de pocos cuerpos y cartas de energía comparados en el cuadro de resultados completo. La cadena de traza dictaminada (un enlace seleccionado por γγ entre los dos nucleones, la escala de energía de la torre y la ley logarítmica de enlace) se muestra junto a ellas: liga el deuterón en unos $6\\;\\mathrm{keV}$, un $99.7\\%$ por debajo. Más allá de los núcleos más ligeros, las energías de enlace proceden de una aproximación de cadena cuya saturación está abierta, y se quedan cortas en una mediana del $69\\%$. Los valores de la desintegración $\\beta$ y las energías de enlace son los lugares más claros en los que el modelo, tal como está, todavía no funciona."
+
+#~ msgid "Deuteron binding (MeV)"
+#~ msgstr "Energía de enlace del deuterón (MeV)"
+
+#~ msgid "Deuteron binding, ruled trace pipeline (MeV)"
+#~ msgstr "Energía de enlace del deuterón, cadena de traza dictaminada (MeV)"
+
+#~ msgid "Difference"
+#~ msgstr "Diferencia"
+
+#~ msgid "Electroweak scale (GeV)"
+#~ msgstr "Escala electrodébil (GeV)"
+
+#~ msgid "Experiment"
+#~ msgstr "Experimento"
+
+#~ msgid "Helium-4 binding (MeV)"
+#~ msgstr "Energía de enlace del helio-4 (MeV)"
+
+#~ msgid "Inverse fine-structure constant"
+#~ msgstr "Inverso de la constante de estructura fina"
+
+#~ msgid "Iron-56 binding (MeV)"
+#~ msgstr "Energía de enlace del hierro-56 (MeV)"
+
+#~ msgid "Kaon-to-pion mass ratio"
+#~ msgstr "Cociente de masas kaón-pion"
+
+#~ msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. Human adjudication remains incomplete."
+#~ msgstr "Grandes modelos de lenguaje asistieron en la redacción y en la verificación formal, hecho que obedece a una discapacidad física que impide escribir a máquina de forma sostenida. La revisión humana sigue siendo incompleta."
+
+#~ msgid "median $69\\%$ low"
+#~ msgstr "mediana $69\\%$ por debajo"
+
+#~ msgid "median $93\\%$ in $Q$"
+#~ msgstr "mediana $93\\%$ en $Q$"
+
+#~ msgid "Model"
+#~ msgstr "Modelo"
+
+#~ msgid "Muon mass (MeV)"
+#~ msgstr "Masa del muon (MeV)"
+
+#~ msgid "Neutron $\\beta$-decay $Q$-value (MeV)"
+#~ msgstr "Valor $Q$ de la desintegración $\\beta$ del neutrón (MeV)"
+
+#~ msgid "Neutron mass (MeV)"
+#~ msgstr "Masa del neutrón (MeV)"
+
+#~ msgid "Neutron–proton mass difference (MeV)"
+#~ msgstr "Diferencia de masas neutrón–protón (MeV)"
+
+#~ msgid "Open"
+#~ msgstr "Abierto"
+
+#~ msgid "Quantity"
+#~ msgstr "Magnitud"
+
+#~ msgid "Selected"
+#~ msgstr "Seleccionado"
+
+#~ msgid "Status"
+#~ msgstr "Estado"
+
+#~ msgid "Tau-to-electron mass ratio"
+#~ msgstr "Cociente de masas tau-electrón"
+
+#~ msgid "The model takes three measured inputs: the electron mass, the proton-to-electron mass ratio (which fixes $q_0$), and the charged-pion mass. Every other entry below is computed from those three and compared with experiment. The full scorecard, with every observable, its uncertainty and its source, is <a0>ACCURACY.md</a0> in the repository; this table is generated from the same computations and changes when they do."
+#~ msgstr "El modelo toma tres entradas medidas: la masa del electrón, el cociente de masas protón-electrón (que fija $q_0$) y la masa del pion cargado. Cualquier otra entrada de la tabla siguiente se calcula a partir de esas tres y se compara con el experimento. El cuadro de resultados completo, con cada observable, su incertidumbre y su fuente, es <a0>ACCURACY.md</a0> en el repositorio; esta tabla se genera a partir de los mismos cálculos y cambia cuando estos cambian."
+
+#~ msgctxt "title"
+#~ msgid "Accuracy dashboard"
+#~ msgstr "Panel de precisión"
+
+#~ msgctxt "title"
+#~ msgid "Authors' Note"
+#~ msgstr "Nota de los autores"
+
+#~ msgctxt "title"
+#~ msgid "Status: a work in progress"
+#~ msgstr "Estado: un trabajo en curso"
+
+#~ msgctxt "title"
+#~ msgid "Verification and source"
+#~ msgstr "Verificación y fuente"
+
+#~ msgctxt "title"
+#~ msgid "Authoring method"
+#~ msgstr "Método de autoría"
+
+#~ msgctxt "title"
+#~ msgid "Compute infrastructure"
+#~ msgstr "Infraestructura de cómputo"
+
+#~ msgctxt "title"
+#~ msgid "Contributions and authorship"
+#~ msgstr "Contribuciones y autoría"

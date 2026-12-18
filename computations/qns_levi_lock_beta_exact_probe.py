@@ -47,17 +47,19 @@ Run: python3 -u computations/qns_levi_lock_beta_exact_probe.py 2>&1 | tee /tmp/q
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
-for _p in (_HERE, _HERE.parent / "tools" / "qou-substrate" / "python"):
+for _p in (_HERE, _HERE / "substrate", _HERE.parent / "tools" / "qou-substrate" / "python"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+from _precision import set_compute_dps  # noqa: E402
 from mpmath import mp, mpf, log  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(85)
 
 GAMMA = mpf(1)  # circulation; every conclusion below is Gamma-independent
 
@@ -125,7 +127,8 @@ def main() -> int:
     yb = sum(ys) / n
     beta_fit = (sum((x - xb) * (y - yb) for x, y in zip(xs, ys))
                 / sum((x - xb) ** 2 for x in xs))
-    recorded = mpf("0.9962774355467895")
+    _levi_wit = json.loads((_HERE / "qns-levi-lock-scaling-probe.witness.json").read_text(encoding="utf-8"))
+    recorded = mpf(str(_levi_wit["data"]["beta_fit"]))
     delta = abs(beta_fit - recorded)
     print(f"    beta_fit = {mp.nstr(beta_fit, 15)}")
     print(f"    sibling witness records {mp.nstr(recorded, 16)}")

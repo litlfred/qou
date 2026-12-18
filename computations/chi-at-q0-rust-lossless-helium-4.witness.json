@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:20:34.157542+00:00",
-  "commitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
+  "computedAt": "2026-12-16T12:09:23.602523+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "assertions": [
     {
       "name": "all_77_partitions_present",
@@ -14,15 +14,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 480170,
+  "durationMs": 13478,
   "computation": "chi-at-q0-rust-lossless-helium-4",
   "scriptFile": "chi_4he_via_rust_lossless.py",
-  "scriptHash": "60ce4d51abe3",
-  "scriptCommitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
+  "scriptHash": "a8c6dc006adf",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 90,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 30,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -34,7 +34,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -52,7 +52,7 @@
     "n_strands": 12,
     "n_partitions": 77,
     "tr_M_at_q0": "1.2965397889050088537095770742637805886342792814529658522708765214941715715669461",
-    "cache_path": "/Users/litlfred/space_cats/qou-wt/main-base/computations/chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json",
+    "cache_path": "/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke/computations/chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json",
     "lean_uniqueness_ref": {
       "nucleus": "helium-4",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",

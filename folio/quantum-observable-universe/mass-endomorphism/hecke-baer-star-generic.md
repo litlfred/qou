@@ -5,7 +5,7 @@
 
 *Then $H_n(q)$ is a Baer-*-ring: the right annihilator of any subset is $pH_n(q)$ for a projection $p$ (a self-adjoint idempotent), and likewise the left annihilator is $H_n(q)p'$ for a projection $p'$.*
 
-### Where hypothesis (S) holds
+**Where hypothesis (S) holds**
 
 In characteristic $0$, $H_n(q)$ is semisimple exactly when $[k]_q \neq 0$ for all $k \in \{2, 3, \ldots, n\}$ \cite{dipper-james1987}, where $[k]_q := (q^k - q^{-k}) / (q - q^{-1})$ is the symmetric quantum integer. The values of $q$ where (S) fails are therefore
 

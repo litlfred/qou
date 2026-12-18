@@ -37,8 +37,8 @@ msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir 
 msgstr "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — بليز باسكال، Lettres provinciales (XVI، 1657)"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:5
-msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. Human adjudication remains incomplete."
-msgstr "أسهمت النماذج اللغوية الكبيرة في الصياغة وفي التحقق الصوري، وقد اقتضى ذلك عجزٌ جسدي يحول دون الكتابة المتواصلة على لوحة المفاتيح. ولا يزال الحكم البشري غير مكتمل."
+msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. This effort differs from the current practice of pointing an agent at a hard problem and asking it to verify a formal proof. The process was driven by the author: the approach, the strategy and the ideas are the author's, and the language models were used to formalise them. Because the approach is the author's, the result is a proof that a human can follow and understand, not only a formal verification of a statement. Human adjudication remains incomplete. Both the mathematics and the computational infrastructure rest on open mathematics, open science, open source software and open access publication. The author is profoundly grateful for these contributions, and apologises for any omissions in the prior art."
+msgstr "أسهمت النماذج اللغوية الكبيرة في الصياغة وفي التحقق الصوري، وقد اقتضى ذلك عجزٌ جسدي يحول دون الكتابة المتواصلة. ويختلف هذا الجهد عن الممارسة السائدة حاليًا المتمثلة في توجيه وكيل إلى مسألة صعبة ومطالبته بالتحقق من برهان صوري. فقد قاد المؤلف هذه العملية: فالمنهج والاستراتيجية والأفكار هي للمؤلف، وقد استُخدمت النماذج اللغوية لصياغتها صوريًا. ولأن المنهج هو منهج المؤلف، فإن النتيجة برهانٌ يستطيع الإنسان متابعته وفهمه، لا مجرد تحقق صوري من قضية. ولا يزال التحكيم البشري غير مكتمل. وتقوم كلٌّ من الرياضيات والبنية التحتية الحاسوبية على الرياضيات المفتوحة، والعلم المفتوح، والبرمجيات مفتوحة المصدر، والنشر مفتوح الوصول. ويعرب المؤلف عن امتنانه العميق لهذه المساهمات، ويعتذر عن أي إغفال في الأعمال السابقة."
 
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:7
 msgid "Open-access articles and books cited by the paper are ingested into a library that forms part of the same knowledge graph. The library is used to verify that a citation says what the paper claims it says, and to extract the statements of prior results so that they can be formalised in Lean and cross-referenced."
@@ -73,3 +73,147 @@ msgstr "ملاحظة المؤلف"
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
 msgstr "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول."
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:20
+msgctxt "title"
+msgid "Status, machine verification, compute stack, and contributions"
+msgstr "حالة العمل، والتحقق الآلي، ومكدس الحوسبة، والمساهمات"
+
+#~ msgid "$-0.37$ ppb ($2.4\\sigma$)"
+#~ msgstr "$-0.37$ ppb ($2.4\\sigma$)"
+
+#~ msgid "$-29$ ppb ($0.1\\sigma$)"
+#~ msgstr "$-29$ ppb ($0.1\\sigma$)"
+
+#~ msgid "$-486$ ppm"
+#~ msgstr "$-486$ ppm"
+
+#~ msgid "$\\beta^-$ decays of nuclei, exothermic"
+#~ msgstr "اضمحلالات $\\beta^-$ للنوى، الطاردة للحرارة"
+
+#~ msgid "$+211$ ppb ($9.7\\sigma$)"
+#~ msgstr "$+211$ ppb ($9.7\\sigma$)"
+
+#~ msgid "$+51$ ppb"
+#~ msgstr "$+51$ ppb"
+
+#~ msgid "$+61$ ppm ($0.9\\sigma$)"
+#~ msgstr "$+61$ ppm ($0.9\\sigma$)"
+
+#~ msgid "$1009$ of $1009$"
+#~ msgstr "$1009$ من $1009$"
+
+#~ msgid "AME2020"
+#~ msgstr "AME2020"
+
+#~ msgid "Binding, all $2542$ nuclides with $A \\ge 2$"
+#~ msgstr "طاقة الربط، جميع النويدات البالغ عددها $2542$ ذات $A \\ge 2$"
+
+#~ msgid "chain proxy"
+#~ msgstr "وكيل السلسلة"
+
+#~ msgid "Conditional"
+#~ msgstr "مشروط"
+
+#~ msgid "Derived"
+#~ msgstr "مشتق"
+
+#~ msgid "Derived means computed from the three inputs with no unproved hypothesis; selected means an object (a pair, a grid cell, a chart) was chosen because it lands near the measured value, which counts as a fit; conditional means the value rests on a stated conjecture or an unproved step; open means the model does not yet reproduce the quantity. Two of the close agreements carry further qualifications: the fine-structure value is conditional on an open step in the Lean formalisation, and the kaon-to-pion ratio rests on a fusion pair chosen from a scan and includes a truncated correction series. The deuteron and helium-4 binding energies are the grid cell nearest the measured deuteron out of several few-body models and energy charts compared in the full scorecard. The ruled trace pipeline (a γγ-selected bond between the two nucleons, the tower energy scale and the logarithmic binding law) is shown beside them: it binds the deuteron by about $6\\;\\mathrm{keV}$, $99.7\\%$ short. Beyond the lightest nuclei the binding energies come from a chain proxy whose saturation is open, and they fall short by a median of $69\\%$. The $\\beta$-decay values and the binding energies are the clearest places where the model, as it stands, does not yet work."
+#~ msgstr "«مشتق» يعني أن القيمة محسوبة من المدخلات الثلاثة دون أي فرضية غير مبرهنة؛ و«مُنتقى» يعني أن كائنًا ما (زوجًا، أو خلية من شبكة، أو مخططًا) قد اختير لأنه يقع قرب القيمة المقيسة، وهذا يُعدّ ملاءمة؛ و«مشروط» يعني أن القيمة تستند إلى حدسية مصرَّح بها أو إلى خطوة غير مبرهنة؛ و«مفتوح» يعني أن النموذج لا يعيد إنتاج الكمية بعد. ويحمل اثنان من أوجه التوافق القريب تحفظات إضافية: فقيمة ثابت البنية الدقيقة مشروطة بخطوة مفتوحة في الصياغة الصورية بلغة Lean، ونسبة الكاوون إلى البيون تستند إلى زوج اندماج اختير من مسح، وتتضمن متسلسلة تصحيح مبتورة. أما طاقتا ربط الديوترون والهيليوم-4 فهما خلية الشبكة الأقرب إلى الديوترون المقيس من بين عدة نماذج للأجسام القليلة ومخططات للطاقة جرت مقارنتها في جدول النتائج الكامل. ويُعرض إلى جانبهما مسار الأثر المعتمد (رابطة بين النويتين منتقاة بـ γγ، ومقياس طاقة البرج، وقانون الربط اللوغاريتمي): وهو يربط الديوترون بنحو $6\\;\\mathrm{keV}$، أي بنقص قدره $99.7\\%$. وفيما يتجاوز أخف النوى، تأتي طاقات الربط من وكيل سلسلة لا يزال تشبّعه مسألة مفتوحة، وهي تقصر عن القيم المقيسة بوسيط قدره $69\\%$. وقيم اضمحلال $\\beta$ وطاقات الربط هي أوضح المواضع التي لا يعمل فيها النموذج، بصيغته الحالية، بعد."
+
+#~ msgid "Deuteron binding (MeV)"
+#~ msgstr "طاقة ربط الديوترون (MeV)"
+
+#~ msgid "Deuteron binding, ruled trace pipeline (MeV)"
+#~ msgstr "طاقة ربط الديوترون، مسار الأثر المعتمد (MeV)"
+
+#~ msgid "Difference"
+#~ msgstr "الفرق"
+
+#~ msgid "Electroweak scale (GeV)"
+#~ msgstr "المقياس الكهروضعيف (GeV)"
+
+#~ msgid "Experiment"
+#~ msgstr "التجربة"
+
+#~ msgid "Helium-4 binding (MeV)"
+#~ msgstr "طاقة ربط الهيليوم-4 (MeV)"
+
+#~ msgid "Inverse fine-structure constant"
+#~ msgstr "مقلوب ثابت البنية الدقيقة"
+
+#~ msgid "Iron-56 binding (MeV)"
+#~ msgstr "طاقة ربط الحديد-56 (MeV)"
+
+#~ msgid "Kaon-to-pion mass ratio"
+#~ msgstr "نسبة كتلة الكاوون إلى كتلة البيون"
+
+#~ msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. Human adjudication remains incomplete."
+#~ msgstr "أسهمت النماذج اللغوية الكبيرة في الصياغة وفي التحقق الصوري، وقد اقتضى ذلك عجزٌ جسدي يحول دون الكتابة المتواصلة على لوحة المفاتيح. ولا يزال الحكم البشري غير مكتمل."
+
+#~ msgid "median $69\\%$ low"
+#~ msgstr "أدنى بوسيط قدره $69\\%$"
+
+#~ msgid "median $93\\%$ in $Q$"
+#~ msgstr "وسيط $93\\%$ في $Q$"
+
+#~ msgid "Model"
+#~ msgstr "النموذج"
+
+#~ msgid "Muon mass (MeV)"
+#~ msgstr "كتلة الميون (MeV)"
+
+#~ msgid "Neutron $\\beta$-decay $Q$-value (MeV)"
+#~ msgstr "قيمة $Q$ لاضمحلال $\\beta$ للنيوترون (MeV)"
+
+#~ msgid "Neutron mass (MeV)"
+#~ msgstr "كتلة النيوترون (MeV)"
+
+#~ msgid "Neutron–proton mass difference (MeV)"
+#~ msgstr "فرق الكتلة بين النيوترون والبروتون (MeV)"
+
+#~ msgid "Open"
+#~ msgstr "مفتوح"
+
+#~ msgid "Quantity"
+#~ msgstr "الكمية"
+
+#~ msgid "Selected"
+#~ msgstr "مُنتقى"
+
+#~ msgid "Status"
+#~ msgstr "الحالة"
+
+#~ msgid "Tau-to-electron mass ratio"
+#~ msgstr "نسبة كتلة التاو إلى كتلة الإلكترون"
+
+#~ msgid "The model takes three measured inputs: the electron mass, the proton-to-electron mass ratio (which fixes $q_0$), and the charged-pion mass. Every other entry below is computed from those three and compared with experiment. The full scorecard, with every observable, its uncertainty and its source, is <a0>ACCURACY.md</a0> in the repository; this table is generated from the same computations and changes when they do."
+#~ msgstr "يأخذ النموذج ثلاثة مدخلات مقيسة: كتلة الإلكترون، ونسبة كتلة البروتون إلى كتلة الإلكترون (التي تحدد $q_0$)، وكتلة البيون المشحون. وكل مُدخَل آخر أدناه محسوب من هذه الثلاثة ومقارَن بالتجربة. وجدول النتائج الكامل، مع كل مَرصود ولايقينه ومصدره، هو <a0>ACCURACY.md</a0> في المستودع؛ وهذا الجدول مولَّد من الحسابات نفسها ويتغير بتغيرها."
+
+#~ msgctxt "title"
+#~ msgid "Accuracy dashboard"
+#~ msgstr "لوحة الدقة"
+
+#~ msgctxt "title"
+#~ msgid "Authors' Note"
+#~ msgstr "ملاحظة المؤلفين"
+
+#~ msgctxt "title"
+#~ msgid "Status: a work in progress"
+#~ msgstr "الحالة: عمل قيد الإنجاز"
+
+#~ msgctxt "title"
+#~ msgid "Verification and source"
+#~ msgstr "التحقّق والمصدر"
+
+#~ msgctxt "title"
+#~ msgid "Authoring method"
+#~ msgstr "منهج التأليف"
+
+#~ msgctxt "title"
+#~ msgid "Compute infrastructure"
+#~ msgstr "البنية التحتية للحوسبة"
+
+#~ msgctxt "title"
+#~ msgid "Contributions and authorship"
+#~ msgstr "المساهمات والتأليف"

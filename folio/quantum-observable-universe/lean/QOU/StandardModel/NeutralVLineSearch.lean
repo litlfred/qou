@@ -49,7 +49,10 @@ namespace QOU.StandardModel.NeutralVLineSearch
 variable {K : Type*} [CommRing K]
 
 /-- Electric charges of the five lines: two `V` lines `± h + yV`, three `W*` lines `yW`. -/
-def eLine (yV yW h : K) : Fin 5 → K := ![h + yV, -h + yV, yW, yW, yW]
+def eLine (yV yW h : K) : Fin 5 → K
+  | 0 => h + yV
+  | 1 => -h + yV
+  | _ => yW
 
 /-- Charge of the wedge of a set of lines: the derivation sums the line charges. -/
 def setCharge (yV yW h : K) (S : Finset (Fin 5)) : K := ∑ i ∈ S, eLine yV yW h i
@@ -79,16 +82,17 @@ theorem omit_line_charge {yV yW : K} (hdet : DetTrivial yV yW) (h : K) (k : Fin 
   linear_combination hsum + huniv + hdet
 
 /-- The two members of the lepton doublet `L`: the wedges omitting `V` line `0` or `1`. -/
-def lepton (yV yW h : K) : Fin 2 → K :=
-  ![setCharge yV yW h (Finset.univ.erase 0), setCharge yV yW h (Finset.univ.erase 1)]
+def lepton (yV yW h : K) : Fin 2 → K
+  | 0 => setCharge yV yW h (Finset.univ.erase 0)
+  | _ => setCharge yV yW h (Finset.univ.erase 1)
 
 theorem lepton_zero {yV yW : K} (hdet : DetTrivial yV yW) (h : K) :
     lepton yV yW h 0 = -(h + yV) := by
-  simp only [lepton, Matrix.cons_val_zero, omit_line_charge hdet]; simp [eLine]
+  simp only [lepton, omit_line_charge hdet]; rfl
 
 theorem lepton_one {yV yW : K} (hdet : DetTrivial yV yW) (h : K) :
     lepton yV yW h 1 = -(-h + yV) := by
-  simp only [lepton, Matrix.cons_val_one, Matrix.cons_val_zero, omit_line_charge hdet]; simp [eLine]
+  simp only [lepton, omit_line_charge hdet]; rfl
 
 theorem eLine_zero (yV yW h : K) : eLine yV yW h 0 = h + yV := by simp [eLine]
 

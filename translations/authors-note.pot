@@ -5,11 +5,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-12-11T20:22:22.158Z\n"
+"POT-Creation-Date: 2026-12-18T18:05:40.105Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: \n"
+"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -44,7 +44,7 @@ msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir 
 msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:5
-msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. Human adjudication remains incomplete."
+msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. This effort differs from the current practice of pointing an agent at a hard problem and asking it to verify a formal proof. The process was driven by the author: the approach, the strategy and the ideas are the author's, and the language models were used to formalise them. Because the approach is the author's, the result is a proof that a human can follow and understand, not only a formal verification of a statement. Human adjudication remains incomplete. Both the mathematics and the computational infrastructure rest on open mathematics, open science, open source software and open access publication. The author is profoundly grateful for these contributions, and apologises for any omissions in the prior art."
 msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:7
@@ -79,4 +79,9 @@ msgstr ""
 
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
+msgstr ""
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:20
+msgctxt "title"
+msgid "Status, machine verification, compute stack, and contributions"
 msgstr ""

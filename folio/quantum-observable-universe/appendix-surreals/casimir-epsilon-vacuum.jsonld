@@ -18,7 +18,9 @@
     "papers/quantum-observable-universe/blocks/conj-archimedean-stpart",
     "papers/quantum-observable-universe/blocks/def-standard-part-functor",
     "papers/quantum-observable-universe/blocks/conj-hoefsmit-scattering-pipeline",
-    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
+    "papers/quantum-observable-universe/blocks/conj-root-of-unity-truncation",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
   ],
   "cites": [
     "references/casimir1948",

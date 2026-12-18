@@ -25,6 +25,13 @@ in the dimension formula would shift every covariance silently and consistently.
 
 NO float64 anywhere: mpmath at 50 dps, integers where exact.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, os, sys, time
 from mpmath import mp, mpf, log, power, nstr
 
@@ -220,12 +227,10 @@ def main():
     }
     wit = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "m1-kappa-correction-exponent.witness.json")
-    with open(wit, "w") as fh:
-        out["q0Anchor"] = "independent"
-        out["q0AnchorReason"] = "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: M_1 correction exponent: what order must the effective bound actually prove?."
-        json.dump(out, fh, indent=1)
-        fh.write("\n")
-    print(json.dumps(out, indent=1))
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: M_1 correction exponent: what order must the effective bound actually prove?."
+    atomic_write_json(wit, out, indent=1, ensure_ascii=True)
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
     for c in checks:
         print(("  PASS  " if c["pass"] else "  FAIL  ") + c["name"] + " -- " + c["detail"])
     return 0 if all(c["pass"] for c in checks) else 1

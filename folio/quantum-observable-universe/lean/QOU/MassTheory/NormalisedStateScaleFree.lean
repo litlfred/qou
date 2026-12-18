@@ -1,7 +1,6 @@
 import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.CategoryTheory.Monoidal.Category
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import Mathlib.Algebra.NoZeroSMulDivisors.Defs
 
 
 /-!
@@ -28,7 +27,7 @@ open CategoryTheory MonoidalCategory
 
 universe u v
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
-variable {K : Type*} [Field K] [Linear K C]
+variable {K : Type*} [CommRing K] [Linear K C]
 
 /-- The matter term is bilinear in `(ψ*, ψ)`. -/
 theorem matter_rescale {A : C} (cs : A ⟶ 𝟙_ C) (st : 𝟙_ C ⟶ A) (D : A ⟶ A) (a b : K) :
@@ -41,7 +40,8 @@ theorem norm_rescale {A : C} (cs : A ⟶ 𝟙_ C) (st : 𝟙_ C ⟶ A) (a b : K)
   simp only [Linear.smul_comp, Linear.comp_smul, smul_smul]
 
 /-- Normalised before and after, the matter term is unchanged. -/
-theorem matter_invariant_of_normalised {A : C} (cs : A ⟶ 𝟙_ C) (st : 𝟙_ C ⟶ A) (D : A ⟶ A)
+theorem matter_invariant_of_normalised [NoZeroSMulDivisors K (𝟙_ C ⟶ 𝟙_ C)]
+    {A : C} (cs : A ⟶ 𝟙_ C) (st : 𝟙_ C ⟶ A) (D : A ⟶ A)
     (a b : K) (h1 : (𝟙 (𝟙_ C)) ≠ 0) (hn : st ≫ cs = 𝟙 (𝟙_ C))
     (hn' : (b • st) ≫ (a • cs) = 𝟙 (𝟙_ C)) :
     (a • cs) ≫ (b • st) ≫ D = cs ≫ st ≫ D := by

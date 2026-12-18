@@ -52,7 +52,10 @@ the Reshetikhin–Turaev normalisation with quantum dimension `[2]_q` on each co
    the adjacent insertion (non-covariant, labelled comparison) weights the three colourings by
    `(2,−4,2)/9` and `(−1,−4,−1)/9`.
 
-No numerical value enters. Generic `[Field R]`.
+No numerical value enters. Generic `[CommRing R]`: inverses are `Ring.inverse`, nonvanishing
+hypotheses are `IsUnit` (over a field, `x⁻¹` and `x ≠ 0`). The strand-tracked Jimbo crossing
+(§4, upstream `crossingR` is field-valued) and the field forms of the diagonal entries used by
+`NucleonSplitV3Diagonal` sit in the final `[Field R]` section.
 -/
 
 noncomputable section
@@ -65,183 +68,298 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 open QOU.BraidsAndKnots.NucleonWeightSpaceQTrace
 open QOU.QBeta.FlavourWeightSplit
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## 1. Definition -/
 
 /-- Ring-coloured trace on the proton-type space `W_p` (colourings `uud, udu, duu`). -/
-def tauP (q : R) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) : R := q * M i i / qd2 q ^ 3
+def tauP (q : R) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) : R :=
+  q * M i i * Ring.inverse (qd2 q ^ 3)
 
 /-- Ring-coloured trace on the neutron-type space `W_n` (colourings `udd, dud, ddu`). -/
-def tauN (q : R) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) : R := q⁻¹ * M i i / qd2 q ^ 3
+def tauN (q : R) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) : R :=
+  Ring.inverse q * M i i * Ring.inverse (qd2 q ^ 3)
 
 /-- `P_c` restricted to a weight space is the diagonal unit `Pi.single i 1`; the coloured trace is
 the `K`-weighted trace of `P_c ρ(b)`. -/
 theorem tauP_eq_trace_proj (q : R) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
-    tauP q M i = trace (Kp q * (diagonal (Pi.single i 1) * M)) / qd2 q ^ 3 := by
+    tauP q M i = trace (Kp q * (diagonal (Pi.single i 1) * M)) * Ring.inverse (qd2 q ^ 3) := by
   unfold tauP Kp
   rw [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
   congr 2
   fin_cases i <;> simp [Matrix.trace, Matrix.diagonal_mul, Pi.single_apply]
 
 theorem tauN_eq_trace_proj (q : R) (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
-    tauN q M i = trace (Kn q * (diagonal (Pi.single i 1) * M)) / qd2 q ^ 3 := by
+    tauN q M i = trace (Kn q * (diagonal (Pi.single i 1) * M)) * Ring.inverse (qd2 q ^ 3) := by
   unfold tauN Kn
-  simp only [Ring.inverse_eq_inv']
   rw [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
   congr 2
   fin_cases i <;> simp [Matrix.trace, Matrix.diagonal_mul, Pi.single_apply]
 
 /-! ## 2. The six colourings of `V³` -/
 
-theorem borromeanV3A_diag_zero (q : R) (hq : q ≠ 0) :
+theorem borromeanV3A_diag_zero (q : R) (hq : IsUnit q) :
     borromeanV3A q 0 0 = -(q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
   simp [borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; try ring
+  · linear_combination (3*q^4 - 3*q^3*Ring.inverse q + q^2*Ring.inverse q^2 - 3*q^2
+      + q*Ring.inverse q + 2) * e
 
-theorem borromeanV3A_diag_one (q : R) (hq : q ≠ 0) : borromeanV3A q 1 1 = 1 := by
+theorem borromeanV3A_diag_one (q : R) (hq : IsUnit q) : borromeanV3A q 1 1 = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   simp [borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; try ring
+  · linear_combination (1) * e
 
-theorem borromeanV3A_diag_two (q : R) (hq : q ≠ 0) :
-    borromeanV3A q 2 2 = (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 6 := by
+theorem borromeanV3A_diag_two (q : R) (hq : IsUnit q) :
+    borromeanV3A q 2 2 = (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 6 := by
+  have e := Ring.mul_inverse_cancel q hq
   simp [borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; try ring
+  · linear_combination (-q*Ring.inverse q*(2*q^4*Ring.inverse q^4
+      + 2*q^3*Ring.inverse q^3 - 3*q^2*Ring.inverse q^4
+      + 2*q^2*Ring.inverse q^2 - 3*q*Ring.inverse q^3 + q*Ring.inverse q + 3*Ring.inverse q^4
+      + 1)) * e
 
-theorem borromeanV3B_diag_zero (q : R) (hq : q ≠ 0) :
-    borromeanV3B q 0 0 = (q ^ 6 - 2 * q ^ 4 + 3 * q ^ 2 - 1) / q ^ 4 := by
+theorem borromeanV3B_diag_zero (q : R) (hq : IsUnit q) :
+    borromeanV3B q 0 0 = (q ^ 6 - 2 * q ^ 4 + 3 * q ^ 2 - 1) * Ring.inverse q ^ 4 := by
+  have e := Ring.mul_inverse_cancel q hq
   simp [borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; try ring
+  · linear_combination (-q*Ring.inverse q*(q^4*Ring.inverse q^2
+      + q^3*Ring.inverse q - 2*q^2*Ring.inverse q^2 + q^2 - 2*q*Ring.inverse q
+      + 3*Ring.inverse q^2 + 1)) * e
 
-theorem borromeanV3B_diag_one (q : R) (hq : q ≠ 0) :
+theorem borromeanV3B_diag_one (q : R) (hq : IsUnit q) :
     borromeanV3B q 1 1 =
-      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6 := by
+      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) *
+        Ring.inverse q ^ 6 := by
+  have e := Ring.mul_inverse_cancel q hq
   simp [borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; try ring
+  · linear_combination (q^11*Ring.inverse q^5 + q^10*Ring.inverse q^4 - 4*q^9*Ring.inverse q^5
+      + q^9*Ring.inverse q^3 - 4*q^8*Ring.inverse q^4 + q^8*Ring.inverse q^2
+      + 7*q^7*Ring.inverse q^5 - 4*q^7*Ring.inverse q^3 + q^7*Ring.inverse q
+      + 7*q^6*Ring.inverse q^4 - 4*q^6*Ring.inverse q^2 + q^6 - 9*q^5*Ring.inverse q^5
+      + 7*q^5*Ring.inverse q^3 - 4*q^5*Ring.inverse q - 9*q^4*Ring.inverse q^4
+      + 7*q^4*Ring.inverse q^2 + 2*q^4
+      + 7*q^3*Ring.inverse q^5 - 9*q^3*Ring.inverse q^3 - 8*q^3*Ring.inverse q
+      + 7*q^2*Ring.inverse q^4
+      + 11*q^2*Ring.inverse q^2 - 4*q*Ring.inverse q^5 - 8*q*Ring.inverse q^3 - q*Ring.inverse q
+      + 2*Ring.inverse q^4) * e
 
-theorem borromeanV3B_diag_two (q : R) (hq : q ≠ 0) :
-    borromeanV3B q 2 2 = -(q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1) / q ^ 2 := by
+theorem borromeanV3B_diag_two (q : R) (hq : IsUnit q) :
+    borromeanV3B q 2 2 = -(q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1) * Ring.inverse q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
   simp [borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; try ring
+  · linear_combination (q^5*Ring.inverse q + q^4 - 3*q^3*Ring.inverse q - q*Ring.inverse q
+      + Ring.inverse q^2) * e
 
 /-- The `uud` colouring is not the `udu` one: the W-exchange part starts at `h³`. -/
-theorem borromeanV3A_diag_zero_sub_one (q : R) (hq : q ≠ 0) :
+theorem borromeanV3A_diag_zero_sub_one (q : R) (hq : IsUnit q) :
     borromeanV3A q 0 0 - 1 = -(q - 1) ^ 3 * (q + 1) ^ 3 := by
   rw [borromeanV3A_diag_zero q hq]; ring
 
-theorem borromeanV3A_diag_two_sub_one (q : R) (hq : q ≠ 0) :
-    borromeanV3A q 2 2 - 1 = (q - 1) ^ 3 * (q + 1) ^ 3 / q ^ 6 := by
-  rw [borromeanV3A_diag_two q hq]; field_simp; try ring
+theorem borromeanV3A_diag_two_sub_one (q : R) (hq : IsUnit q) :
+    borromeanV3A q 2 2 - 1 = (q - 1) ^ 3 * (q + 1) ^ 3 * Ring.inverse q ^ 6 := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [borromeanV3A_diag_two q hq]
+  · linear_combination ((q*Ring.inverse q + 1)*(q^2*Ring.inverse q^2 - q*Ring.inverse q
+      + 1)*(q^2*Ring.inverse q^2 + q*Ring.inverse q + 1)) * e
 
-theorem borromeanV3B_diag_one_sub_one (q : R) (hq : q ≠ 0) :
-    borromeanV3B q 1 1 - 1 = -(q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + 1) / q ^ 6 := by
-  rw [borromeanV3B_diag_one q hq]; field_simp; try ring
+theorem borromeanV3B_diag_one_sub_one (q : R) (hq : IsUnit q) :
+    borromeanV3B q 1 1 - 1 =
+      -(q - 1) ^ 4 * (q + 1) ^ 4 * (q ^ 4 + 1) * Ring.inverse q ^ 6 := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [borromeanV3B_diag_one q hq]
+  · linear_combination ((q*Ring.inverse q + 1)*(q^2*Ring.inverse q^2 - q*Ring.inverse q
+      + 1)*(q^2*Ring.inverse q^2 + q*Ring.inverse q + 1)) * e
 
 /-! ## 3. Not a link invariant -/
 
 /-- Explicit `V³` on `W_p`. -/
-theorem borromeanV3A_eq (q : R) (hq : q ≠ 0) :
+theorem borromeanV3A_eq (q : R) (hq : IsUnit q) :
     borromeanV3A q = !![-(q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1), q * (q - 1) ^ 2 * (q + 1) ^ 2,
-        -(q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2;
-      -(q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 3, 1, (q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 5;
-      (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) / q ^ 4, -(q - 1) ^ 2 * (q + 1) ^ 2 / q,
-        (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 6] := by
+        -(q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q ^ 2;
+      -(q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q ^ 3, 1,
+        (q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q ^ 5;
+      (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 4,
+        -(q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q,
+        (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 6] := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three];
-      field_simp; try ring)
+    simp [borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
+  · linear_combination (3*q^4 - 3*q^3*Ring.inverse q + q^2*Ring.inverse q^2 - 3*q^2
+      + q*Ring.inverse q + 2) * e
+  · linear_combination (-q*(2*q^2 - q*Ring.inverse q - 1)) * e
+  · linear_combination (Ring.inverse q*(q^3 - Ring.inverse q)) * e
+  · linear_combination (q*Ring.inverse q*(q^2*Ring.inverse q + q - 2*Ring.inverse q)) * e
+  · linear_combination (1) * e
+  · linear_combination (-q*Ring.inverse q^3*(q^2*Ring.inverse q + q - 2*Ring.inverse q)) * e
+  · linear_combination (-q*(q^6*Ring.inverse q^3 + q^5*Ring.inverse q^2 - 3*q^4*Ring.inverse q^3
+      + q^4*Ring.inverse q - 3*q^3*Ring.inverse q^2 + q^3
+      + 4*q^2*Ring.inverse q^3 - 3*q^2*Ring.inverse q
+      + 4*q*Ring.inverse q^2 - 3*Ring.inverse q^3)) * e
+  · linear_combination (q^3 - Ring.inverse q) * e
+  · linear_combination (-q*Ring.inverse q*(2*q^4*Ring.inverse q^4
+      + 2*q^3*Ring.inverse q^3 - 3*q^2*Ring.inverse q^4
+      + 2*q^2*Ring.inverse q^2 - 3*q*Ring.inverse q^3 + q*Ring.inverse q + 3*Ring.inverse q^4
+      + 1)) * e
 
 /-- Explicit `V³` on `W_n`. -/
-theorem borromeanV3B_eq (q : R) (hq : q ≠ 0) :
-    borromeanV3B q = !![(q ^ 6 - 2 * q ^ 4 + 3 * q ^ 2 - 1) / q ^ 4,
-        -(q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 3 - q ^ 2 + 1) * (q ^ 3 + q ^ 2 - 1) / q ^ 5,
-        (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) / q ^ 4;
-      (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) / q ^ 5,
-        -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6,
-        (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 3 - q - 1) * (q ^ 3 - q + 1) / q ^ 5;
-      -(q - 1) ^ 2 * (q + 1) ^ 2 / q ^ 2, (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) / q ^ 3,
-        -(q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1) / q ^ 2] := by
+theorem borromeanV3B_eq (q : R) (hq : IsUnit q) :
+    borromeanV3B q = !![(q ^ 6 - 2 * q ^ 4 + 3 * q ^ 2 - 1) * Ring.inverse q ^ 4,
+        -(q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 3 - q ^ 2 + 1) * (q ^ 3 + q ^ 2 - 1) *
+          Ring.inverse q ^ 5,
+        (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 4;
+      (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 5,
+        -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) *
+          Ring.inverse q ^ 6,
+        (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 3 - q - 1) * (q ^ 3 - q + 1) * Ring.inverse q ^ 5;
+      -(q - 1) ^ 2 * (q + 1) ^ 2 * Ring.inverse q ^ 2,
+        (q - 1) ^ 2 * (q + 1) ^ 2 * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 3,
+        -(q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1) * Ring.inverse q ^ 2] := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    (simp [borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three];
-      field_simp; try ring)
+    simp [borromeanV3B, borromeanVB, B₁, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
+  · linear_combination (-q*Ring.inverse q*(q^4*Ring.inverse q^2
+      + q^3*Ring.inverse q - 2*q^2*Ring.inverse q^2 + q^2 - 2*q*Ring.inverse q
+      + 3*Ring.inverse q^2 + 1)) * e
+  · linear_combination (q^9*Ring.inverse q^4 + q^8*Ring.inverse q^3 - 3*q^7*Ring.inverse q^4
+      + q^7*Ring.inverse q^2 - 3*q^6*Ring.inverse q^3 + q^6*Ring.inverse q
+      + 5*q^5*Ring.inverse q^4 - 3*q^5*Ring.inverse q^2 + q^5
+      + 5*q^4*Ring.inverse q^3 - 3*q^4*Ring.inverse q - 6*q^3*Ring.inverse q^4
+      + 5*q^3*Ring.inverse q^2 + 2*q^3 - 6*q^2*Ring.inverse q^3 - 5*q^2*Ring.inverse q
+      + 4*q*Ring.inverse q^4 + 4*q*Ring.inverse q^2 - Ring.inverse q^3) * e
+  · linear_combination (-q^7*Ring.inverse q^3 - q^6*Ring.inverse q^2
+      + 3*q^5*Ring.inverse q^3 - q^5*Ring.inverse q
+      + 3*q^4*Ring.inverse q^2 - q^4 - 4*q^3*Ring.inverse q^3
+      + 3*q^3*Ring.inverse q - 4*q^2*Ring.inverse q^2 - q^2 + 3*q*Ring.inverse q^3
+      + 2*q*Ring.inverse q - Ring.inverse q^2) * e
+  · linear_combination (-Ring.inverse q*(q^7*Ring.inverse q^3
+      + q^6*Ring.inverse q^2 - 3*q^5*Ring.inverse q^3
+      + q^5*Ring.inverse q - 3*q^4*Ring.inverse q^2 + q^4
+      + 4*q^3*Ring.inverse q^3 - 3*q^3*Ring.inverse q + 4*q^2*Ring.inverse q^2
+      + q^2 - 3*q*Ring.inverse q^3 - 2*q*Ring.inverse q + Ring.inverse q^2)) * e
+  · linear_combination (q^11*Ring.inverse q^5 + q^10*Ring.inverse q^4 - 4*q^9*Ring.inverse q^5
+      + q^9*Ring.inverse q^3 - 4*q^8*Ring.inverse q^4 + q^8*Ring.inverse q^2
+      + 7*q^7*Ring.inverse q^5 - 4*q^7*Ring.inverse q^3 + q^7*Ring.inverse q
+      + 7*q^6*Ring.inverse q^4 - 4*q^6*Ring.inverse q^2 + q^6 - 9*q^5*Ring.inverse q^5
+      + 7*q^5*Ring.inverse q^3 - 4*q^5*Ring.inverse q - 9*q^4*Ring.inverse q^4
+      + 7*q^4*Ring.inverse q^2 + 2*q^4
+      + 7*q^3*Ring.inverse q^5 - 9*q^3*Ring.inverse q^3 - 8*q^3*Ring.inverse q
+      + 7*q^2*Ring.inverse q^4
+      + 11*q^2*Ring.inverse q^2 - 4*q*Ring.inverse q^5 - 8*q*Ring.inverse q^3 - q*Ring.inverse q
+      + 2*Ring.inverse q^4) * e
+  · linear_combination (-q^9*Ring.inverse q^4 - q^8*Ring.inverse q^3
+      + 4*q^7*Ring.inverse q^4 - q^7*Ring.inverse q^2
+      + 4*q^6*Ring.inverse q^3 - q^6*Ring.inverse q - 6*q^5*Ring.inverse q^4
+      + 4*q^5*Ring.inverse q^2 - q^5 - 6*q^4*Ring.inverse q^3 + 4*q^4*Ring.inverse q
+      + 5*q^3*Ring.inverse q^4 - 6*q^3*Ring.inverse q^2 - q^3 + 5*q^2*Ring.inverse q^3
+      + 4*q^2*Ring.inverse q - 3*q*Ring.inverse q^4 - 5*q*Ring.inverse q^2 + 2*Ring.inverse q^3) * e
+  · linear_combination (Ring.inverse q*(q^3 - Ring.inverse q)) * e
+  · linear_combination (-q^7*Ring.inverse q^2 - q^6*Ring.inverse q + 3*q^5*Ring.inverse q^2 - q^5
+      + 3*q^4*Ring.inverse q - 4*q^3*Ring.inverse q^2 - q^3
+      + 2*q^2*Ring.inverse q - q*Ring.inverse q^2 + Ring.inverse q^3) * e
+  · linear_combination (q^5*Ring.inverse q + q^4 - 3*q^3*Ring.inverse q - q*Ring.inverse q
+      + Ring.inverse q^2) * e
 
 /-- Conjugation by the pure braid `σ₁²` changes the `udu` colouring of `V³`. -/
-theorem conj_s1sq_V3A_diag_one (q : R) (hq : q ≠ 0) :
+theorem conj_s1sq_V3A_diag_one (q : R) (hq : IsUnit q) :
     (A₁ q * A₁ q * borromeanV3A q * (A₁Inv q * A₁Inv q)) 1 1 - borromeanV3A q 1 1 =
-      -(q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 8 := by
+      -(q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 8 := by
+  have e := Ring.mul_inverse_cancel q hq
   rw [borromeanV3A_eq q hq]
   simp [A₁, A₁Inv, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; try ring
+  · linear_combination (q^13*Ring.inverse q^7 + q^12*Ring.inverse q^6 - 4*q^11*Ring.inverse q^7
+      + q^11*Ring.inverse q^5 - 4*q^10*Ring.inverse q^6 + q^10*Ring.inverse q^4
+      + 8*q^9*Ring.inverse q^7 - 4*q^9*Ring.inverse q^5 + q^9*Ring.inverse q^3
+      + 8*q^8*Ring.inverse q^6 - 4*q^8*Ring.inverse q^4
+      + q^8*Ring.inverse q^2 - 11*q^7*Ring.inverse q^7
+      + 6*q^7*Ring.inverse q^5 - 4*q^7*Ring.inverse q^3
+      + q^7*Ring.inverse q - 7*q^6*Ring.inverse q^6
+      + 6*q^6*Ring.inverse q^4 - 4*q^6*Ring.inverse q^2
+      + 9*q^5*Ring.inverse q^7 - 4*q^5*Ring.inverse q^5
+      + 6*q^5*Ring.inverse q^3 - q^5*Ring.inverse q
+      + 3*q^4*Ring.inverse q^6 - 5*q^4*Ring.inverse q^4
+      + 3*q^4*Ring.inverse q^2 - 5*q^3*Ring.inverse q^7
+      + q^3*Ring.inverse q^5 - 4*q^3*Ring.inverse q^3 - 2*q^3*Ring.inverse q
+      + q^2*Ring.inverse q^6 + 3*q^2*Ring.inverse q^4 + 2*q^2*Ring.inverse q^2 - q^2
+      + q*Ring.inverse q^7 + q*Ring.inverse q^3
+      + 3*q*Ring.inverse q - Ring.inverse q^6 - Ring.inverse q^4 - 2*Ring.inverse q^2) * e
 
 /-- Conjugation by the pure braid `σ₂²` changes the `dud` colouring of `V³`. -/
-theorem conj_s2sq_V3B_diag_one (q : R) (hq : q ≠ 0) :
+theorem conj_s2sq_V3B_diag_one (q : R) (hq : IsUnit q) :
     (B₂ q * B₂ q * borromeanV3B q * (B₂Inv q * B₂Inv q)) 1 1 - borromeanV3B q 1 1 =
-      (q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 8 := by
+      (q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 - q ^ 2 + 1) * Ring.inverse q ^ 8 := by
+  have e := Ring.mul_inverse_cancel q hq
   rw [borromeanV3B_eq q hq]
   simp [B₂, B₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; try ring
+  · linear_combination (-Ring.inverse q^2*(q^13*Ring.inverse q^5
+      + q^13*Ring.inverse q^3 - q^12*Ring.inverse q^4
+      + q^12*Ring.inverse q^2 - 3*q^11*Ring.inverse q^5 - 5*q^11*Ring.inverse q^3
+      + q^11*Ring.inverse q + 5*q^10*Ring.inverse q^4 - 4*q^10*Ring.inverse q^2
+      + 4*q^9*Ring.inverse q^5
+      + 11*q^9*Ring.inverse q^3 - q^9*Ring.inverse q - 10*q^8*Ring.inverse q^4
+      + 4*q^8*Ring.inverse q^2
+      + q^8 - 4*q^7*Ring.inverse q^5 - 14*q^7*Ring.inverse q^3 - 4*q^7*Ring.inverse q
+      + 14*q^6*Ring.inverse q^4 + q^6*Ring.inverse q^2 - 3*q^6 + 2*q^5*Ring.inverse q^5
+      + 12*q^5*Ring.inverse q^3
+      + 9*q^5*Ring.inverse q - 12*q^4*Ring.inverse q^4 - 5*q^4*Ring.inverse q^2
+      + 2*q^4 - q^3*Ring.inverse q^5 - 7*q^3*Ring.inverse q^3 - 7*q^3*Ring.inverse q
+      + 7*q^2*Ring.inverse q^4 + 5*q^2*Ring.inverse q^2 - q^2 + 2*q*Ring.inverse q^3
+      + 3*q*Ring.inverse q - 2*Ring.inverse q^4 - 2*Ring.inverse q^2)) * e
 
 /-- `A₁Inv` is a two-sided inverse of `A₁`. -/
-theorem A₁Inv_mul_A₁ (q : R) (hq : q ≠ 0) : A₁Inv q * A₁ q = 1 :=
-  Matrix.mul_eq_one_comm.mp (A₁_mul_A₁Inv q hq.isUnit)
+theorem A₁Inv_mul_A₁ (q : R) (hq : IsUnit q) : A₁Inv q * A₁ q = 1 :=
+  Matrix.mul_eq_one_comm.mp (A₁_mul_A₁Inv q hq)
 
 /-- The class sum (the trace) IS invariant under the same conjugation. -/
-theorem trace_conj_s1sq_V3A (q : R) (hq : q ≠ 0) :
+theorem trace_conj_s1sq_V3A (q : R) (hq : IsUnit q) :
     trace (A₁ q * A₁ q * borromeanV3A q * (A₁Inv q * A₁Inv q)) = trace (borromeanV3A q) := by
   have hinv : (A₁Inv q * A₁Inv q) * (A₁ q * A₁ q) = 1 := by
     rw [mul_assoc, ← mul_assoc (A₁Inv q) (A₁ q), A₁Inv_mul_A₁ q hq, one_mul,
       A₁Inv_mul_A₁ q hq]
   rw [Matrix.trace_mul_comm, ← mul_assoc, hinv, one_mul]
 
-/-- **The single-colouring trace is not a link invariant.** For `q` with `q ≠ 0, ±1`,
-`q⁴ + 1 ≠ 0`, `q⁴ − q² + 1 ≠ 0`, `q² + 1 ≠ 0`, the coloured trace `τ_{udu}` takes different values
-on `V³` and on its conjugate by `σ₁²`, which have the same closure. -/
-theorem tauP_not_conj_invariant (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hm : q - 1 ≠ 0) (hp : q + 1 ≠ 0) (h4 : q ^ 4 + 1 ≠ 0) (h6 : q ^ 4 - q ^ 2 + 1 ≠ 0) :
+/-- `[2]_q = q + q⁻¹` is a unit whenever `q` and `q² + 1` are. -/
+theorem qd2_isUnit (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : IsUnit (qd2 q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [qd2, show q + Ring.inverse q = Ring.inverse q * (q ^ 2 + 1) by
+    linear_combination (-q) * e]
+  exact (isUnit_ringInverse.2 hq).mul hq2
+
+/-- `[2]_q⁻¹ = q / (q² + 1)`. -/
+theorem inverse_qd2 (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    Ring.inverse (qd2 q) = q * Ring.inverse (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have es := Ring.mul_inverse_cancel _ hq2
+  have et := Ring.mul_inverse_cancel _ (qd2_isUnit q hq hq2)
+  rw [qd2] at et ⊢
+  linear_combination (-Ring.inverse (q + Ring.inverse q)) * es +
+    (-Ring.inverse (q + Ring.inverse q) * Ring.inverse (q ^ 2 + 1)) * e +
+    (q * Ring.inverse (q ^ 2 + 1)) * et
+
+/-- `(q⁻¹)⁻¹ = q` for a unit `q`. -/
+theorem inverse_inverse_of_isUnit (q : R) (hq : IsUnit q) : Ring.inverse (Ring.inverse q) = q := by
+  have e := Ring.mul_inverse_cancel q hq
+  have et := Ring.mul_inverse_cancel _ (isUnit_ringInverse.2 hq)
+  linear_combination (-Ring.inverse (Ring.inverse q)) * e + q * et
+
+/-- **The single-colouring trace is not a link invariant.** For `q` with `q`, `q - 1`, `q + 1`,
+`q⁴ + 1`, `q⁴ − q² + 1`, `q² + 1` units in a nontrivial ring, the coloured trace `τ_{udu}` takes
+different values on `V³` and on its conjugate by `σ₁²`, which have the same closure. -/
+theorem tauP_not_conj_invariant [Nontrivial R] (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (hm : IsUnit (q - 1)) (hp : IsUnit (q + 1)) (h4 : IsUnit (q ^ 4 + 1))
+    (h6 : IsUnit (q ^ 4 - q ^ 2 + 1)) :
     tauP q (A₁ q * A₁ q * borromeanV3A q * (A₁Inv q * A₁Inv q)) 1 ≠ tauP q (borromeanV3A q) 1 := by
   intro h
-  have hd : qd2 q ^ 3 ≠ 0 := pow_ne_zero 3 (qd2_ne_zero q hq hq2)
+  have hd : IsUnit (Ring.inverse (qd2 q ^ 3)) :=
+    isUnit_ringInverse.2 ((qd2_isUnit q hq hq2).pow 3)
   unfold tauP at h
-  rw [div_left_inj' hd] at h
-  have h' := mul_left_cancel₀ hq h
+  rw [hd.mul_left_inj, hq.mul_right_inj] at h
   have key := conj_s1sq_V3A_diag_one q hq
-  rw [h', sub_self] at key
-  have : -(q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 8 ≠ 0 := by
-    apply div_ne_zero _ (pow_ne_zero 8 hq)
-    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr (pow_ne_zero 3 hm))
-      (pow_ne_zero 3 hp)) h4) h6
-  exact this key.symm
-
-/-! ## 4. Strand-tracked crossing: a flavour-preserving part and a W-exchange part -/
-
-/-- The position swap on `C² ⊗ C²` (basis `uu, ud, du, dd`). -/
-def swap4 : Matrix (Fin 4) (Fin 4) R := !![1, 0, 0, 0; 0, 0, 1, 0; 0, 1, 0, 0; 0, 0, 0, 1]
-
-/-- Unit matrix at row `1` (`ud`), column `2` (`du`): raise the left strand `d → u`. -/
-def eUD : Matrix (Fin 4) (Fin 4) R := !![0, 0, 0, 0; 0, 0, 1, 0; 0, 0, 0, 0; 0, 0, 0, 0]
-
-/-- Unit matrix at row `2` (`du`), column `1` (`ud`): lower the left strand `u → d`. -/
-def eDU : Matrix (Fin 4) (Fin 4) R := !![0, 0, 0, 0; 0, 0, 0, 0; 0, 1, 0, 0; 0, 0, 0, 0]
-
-/-- Inverse Jimbo crossing. -/
-def crossingRInv (q : R) : Matrix (Fin 4) (Fin 4) R :=
-  !![q⁻¹, 0, 0, 0; 0, -(q - q⁻¹), 1, 0; 0, 1, 0, 0; 0, 0, 0, q⁻¹]
-
-theorem crossingR_mul_inv (q : R) (hq : q ≠ 0) : crossingR q * crossingRInv q = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [crossingR, crossingRInv, Matrix.mul_apply, Fin.sum_univ_four] <;> field_simp
-
-/-- Positive crossing, labelled by strand: `R₀ = diag(q,1,1,q)` plus `h` times a W exchange. -/
-theorem strand_crossing_pos (q : R) :
-    swap4 * crossingR q = diagonal ![q, 1, 1, q] + (q - q⁻¹) • eUD := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [swap4, crossingR, eUD, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal]
-
-/-- Negative crossing, labelled by strand: `R₀' = diag(q⁻¹,1,1,q⁻¹)` minus `h` times the opposite
-exchange. -/
-theorem strand_crossing_neg (q : R) :
-    swap4 * crossingRInv q = diagonal ![q⁻¹, 1, 1, q⁻¹] - (q - q⁻¹) • eDU := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [swap4, crossingRInv, eDU, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal]
+  rw [h, sub_self] at key
+  have hu : IsUnit (-(q - 1) ^ 3 * (q + 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 - q ^ 2 + 1) *
+      Ring.inverse q ^ 8) :=
+    (((((hm.pow 3).neg).mul (hp.pow 3)).mul h4).mul h6).mul ((isUnit_ringInverse.2 hq).pow 8)
+  exact hu.ne_zero key.symm
 
 /-! ## 5. The W-free strict colouring -/
 
@@ -274,38 +392,44 @@ theorem track_v3 :
 /-- Weight of one crossing in the flavour-preserving part `R₀`: `q^{±1}` if the two strands have
 the same flavour, `1` otherwise (`strand_crossing_pos`, `strand_crossing_neg`). -/
 def crossWeight (q : R) (c : Fin 3 → Bool) : Fin 3 × Fin 3 × Bool → R
-  | (a, b, s) => if c a = c b then (if s then q else q⁻¹) else 1
+  | (a, b, s) => if c a = c b then (if s then q else Ring.inverse q) else 1
 
 /-- Amplitude of the W-free history: each component keeps its flavour all the way round. -/
 def strictAmp (q : R) (c : Fin 3 → Bool) : R := ((track v3Letters id).map (crossWeight q c)).prod
 
 /-- **The W-free amplitude of `V³` is `1` for every colouring.** -/
-theorem strictAmp_V3 (q : R) (hq : q ≠ 0) (c : Fin 3 → Bool) : strictAmp q c = 1 := by
+theorem strictAmp_V3 (q : R) (hq : IsUnit q) (c : Fin 3 → Bool) : strictAmp q c = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e' := Ring.inverse_mul_cancel q hq
   unfold strictAmp
   rw [track_v3]
   cases h0 : c 0 <;> cases h1 : c 1 <;> cases h2 : c 2 <;>
-    simp [crossWeight, h0, h1, h2, hq]
+    simp [crossWeight, h0, h1, h2, e, e']
 
 /-- The `K^{⊗3}` weight of a colouring (`true` = `u`). -/
-def kWeight (q : R) (c : Fin 3 → Bool) : R := ∏ i, (if c i then q else q⁻¹)
+def kWeight (q : R) (c : Fin 3 → Bool) : R := ∏ i, (if c i then q else Ring.inverse q)
 
 /-- Strict (W-free) ring-coloured trace. -/
-def tauStrict (q : R) (c : Fin 3 → Bool) : R := kWeight q c * strictAmp q c / qd2 q ^ 3
+def tauStrict (q : R) (c : Fin 3 → Bool) : R :=
+  kWeight q c * strictAmp q c * Ring.inverse (qd2 q ^ 3)
 
-theorem tauStrict_V3 (q : R) (hq : q ≠ 0) (c : Fin 3 → Bool) :
-    tauStrict q c = kWeight q c / qd2 q ^ 3 := by
+theorem tauStrict_V3 (q : R) (hq : IsUnit q) (c : Fin 3 → Bool) :
+    tauStrict q c = kWeight q c * Ring.inverse (qd2 q ^ 3) := by
   rw [tauStrict, strictAmp_V3 q hq, mul_one]
 
 /-- Strict class difference: (one-`u` class) − (two-`u` class) `= 3(q⁻¹ − q)/[2]³`. -/
-theorem strict_class_diff (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem strict_class_diff (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     (tauStrict q ![true, false, false] + tauStrict q ![false, true, false] +
         tauStrict q ![false, false, true]) -
       (tauStrict q ![true, true, false] + tauStrict q ![true, false, true] +
         tauStrict q ![false, true, true]) =
-      -3 * q ^ 2 * (q - 1) * (q + 1) / (q ^ 2 + 1) ^ 3 := by
-  simp only [tauStrict_V3 q hq, kWeight, Fin.prod_univ_three]
-  simp [qd2]
-  field_simp; try ring
+      -3 * q ^ 2 * (q - 1) * (q + 1) * Ring.inverse ((q ^ 2 + 1) ^ 3) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have es := Ring.mul_inverse_cancel _ hq2
+  simp only [tauStrict_V3 q hq, kWeight, Fin.prod_univ_three, ← Ring.inverse_pow,
+    inverse_qd2 q hq hq2]
+  simp
+  · linear_combination (-3*q^2*Ring.inverse (q ^ 2 + 1)^3*(q^2 - q*Ring.inverse q - 1)) * e
 
 /-! ## 6. Class sums: the already-scored components, and `ε_p = q² ε_n` -/
 
@@ -317,11 +441,13 @@ theorem sum_tauN_eq_epsN (q : R) (M : Matrix (Fin 3) (Fin 3) R) :
     tauN q M 0 + tauN q M 1 + tauN q M 2 = epsN q M := by
   unfold tauN epsN; rw [Matrix.trace, Fin.sum_univ_three]; simp; ring
 
-theorem epsP_V3_eq_qsq_mul_epsN_V3 (q : R) (hq : q ≠ 0) :
+theorem epsP_V3_eq_qsq_mul_epsN_V3 (q : R) (hq : IsUnit q) :
     epsP q (borromeanV3A q) = q ^ 2 * epsN q (borromeanV3B q) := by
-  simp only [epsP_eq, epsN_eq]
-  rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
-  field_simp
+  have e := Ring.mul_inverse_cancel q hq
+  unfold epsP epsN
+  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq]
+  · linear_combination (q*Ring.inverse q^6*Ring.inverse (qd2 q ^ 3)*(q^12 - 3*q^10
+      + 3*q^8 - 5*q^6 + 3*q^4 - 3*q^2 + 1)) * e
 
 /-! ## 7. Flip `u ↔ d` = mirror + bar -/
 
@@ -331,12 +457,15 @@ def mirrorV3A (q : R) : Matrix (Fin 3) (Fin 3) R :=
 
 /-- `⟨flip c|V³|flip c⟩(q) = ⟨c|(σ₁⁻¹σ₂)³|c⟩(q⁻¹)`; `flip` sends `udd, dud, ddu` to
 `duu, udu, uud`, i.e. reverses the index. -/
-theorem flip_diag (q : R) (hq : q ≠ 0) (i : Fin 3) :
-    borromeanV3B q i i = mirrorV3A q⁻¹ i.rev i.rev := by
+theorem flip_diag (q : R) (hq : IsUnit q) (i : Fin 3) :
+    borromeanV3B q i i = mirrorV3A (Ring.inverse q) i.rev i.rev := by
+  have e := Ring.mul_inverse_cancel q hq
   fin_cases i <;>
-    (simp [borromeanV3B, borromeanVB, B₁, B₂Inv, mirrorV3A, A₁Inv, A₂, Matrix.mul_apply,
-        Fin.sum_univ_three, Fin.rev];
-      try field_simp; try ring; try simp)
+    simp [borromeanV3B, borromeanVB, B₁, B₂Inv, mirrorV3A, A₁Inv, A₂, Matrix.mul_apply,
+        Fin.sum_univ_three, Fin.rev, inverse_inverse_of_isUnit q hq]
+  · ring
+  · ring
+  · ring
 
 /-! ## 8. Two-term insertions, colouring by colouring -/
 
@@ -362,5 +491,65 @@ theorem adjacentP_diag (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
 theorem adjacentN_diag (M : Matrix (Fin 3) (Fin 3) R) (i : Fin 3) :
     ((Q12n + Q23n : Matrix (Fin 3) (Fin 3) R) * M) i i = ![-1, -4, -1] i * M i i := by
   fin_cases i <;> simp [Q12n, Q23n, Matrix.mul_apply, Fin.sum_univ_three] <;> (try left) <;> ring
+
+/-! ## 9. Over a field: the strand-tracked Jimbo crossing and the field forms -/
+
+section FieldForms
+
+variable {R : Type*} [Field R]
+
+/-! ### Strand-tracked crossing: a flavour-preserving part and a W-exchange part -/
+
+/-- The position swap on `C² ⊗ C²` (basis `uu, ud, du, dd`). -/
+def swap4 : Matrix (Fin 4) (Fin 4) R := !![1, 0, 0, 0; 0, 0, 1, 0; 0, 1, 0, 0; 0, 0, 0, 1]
+
+/-- Unit matrix at row `1` (`ud`), column `2` (`du`): raise the left strand `d → u`. -/
+def eUD : Matrix (Fin 4) (Fin 4) R := !![0, 0, 0, 0; 0, 0, 1, 0; 0, 0, 0, 0; 0, 0, 0, 0]
+
+/-- Unit matrix at row `2` (`du`), column `1` (`ud`): lower the left strand `u → d`. -/
+def eDU : Matrix (Fin 4) (Fin 4) R := !![0, 0, 0, 0; 0, 0, 0, 0; 0, 1, 0, 0; 0, 0, 0, 0]
+
+/-- Inverse Jimbo crossing. -/
+def crossingRInv (q : R) : Matrix (Fin 4) (Fin 4) R :=
+  !![q⁻¹, 0, 0, 0; 0, -(q - q⁻¹), 1, 0; 0, 1, 0, 0; 0, 0, 0, q⁻¹]
+
+theorem crossingR_mul_inv (q : R) (hq : q ≠ 0) : crossingR q * crossingRInv q = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [crossingR, crossingRInv, Matrix.mul_apply, Fin.sum_univ_four] <;>
+    simp [mul_inv_cancel₀ hq]
+
+/-- Positive crossing, labelled by strand: `R₀ = diag(q,1,1,q)` plus `h` times a W exchange. -/
+theorem strand_crossing_pos (q : R) :
+    swap4 * crossingR q = diagonal ![q, 1, 1, q] + (q - q⁻¹) • eUD := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [swap4, crossingR, eUD, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal]
+
+/-- Negative crossing, labelled by strand: `R₀' = diag(q⁻¹,1,1,q⁻¹)` minus `h` times the opposite
+exchange. -/
+theorem strand_crossing_neg (q : R) :
+    swap4 * crossingRInv q = diagonal ![q⁻¹, 1, 1, q⁻¹] - (q - q⁻¹) • eDU := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [swap4, crossingRInv, eDU, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal]
+
+/-! ### Field forms of the diagonal entries (`x⁻¹ = 1/x`) -/
+
+theorem borromeanV3A_diag_two_field (q : R) (hq : q ≠ 0) :
+    borromeanV3A q 2 2 = (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 6 := by
+  rw [borromeanV3A_diag_two q hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+
+theorem borromeanV3B_diag_zero_field (q : R) (hq : q ≠ 0) :
+    borromeanV3B q 0 0 = (q ^ 6 - 2 * q ^ 4 + 3 * q ^ 2 - 1) / q ^ 4 := by
+  rw [borromeanV3B_diag_zero q hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+
+theorem borromeanV3B_diag_one_field (q : R) (hq : q ≠ 0) :
+    borromeanV3B q 1 1 =
+      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6 := by
+  rw [borromeanV3B_diag_one q hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+
+theorem borromeanV3B_diag_two_field (q : R) (hq : q ≠ 0) :
+    borromeanV3B q 2 2 = -(q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1) / q ^ 2 := by
+  rw [borromeanV3B_diag_two q hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+
+end FieldForms
 
 end QOU.BraidsAndKnots.BorromeanRingColouredTrace

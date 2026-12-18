@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import QOU.Core.RingInverse
+import QOU.Nuclear.QHankelGreenIdentity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -380,6 +381,37 @@ theorem qBesselLattice_jacobi_eq {u : Rˣ} {t : R} {F G : ℤ → R}
   have e2 : (((u ^ 2) ^ k : Rˣ) : R) * ((u ^ (1 - k) : Rˣ) : R) = ((u ^ (k + 1) : Rˣ) : R) := by
     rw [← Units.val_mul]; congr 1; group
   linear_combination t * h1n - h1 + (((u ^ 2) ^ k : Rˣ) : R) * h2 + G k * e1 - t * G (k + 1) * e2
+
+/-- **The Hahn–Exton `q`-difference equation gives the lattice hypothesis of
+`QOU.Nuclear.QHankel.jacobi_form`.** If `S` satisfies
+`a S(Q² y) − (Q + a) S(Q y) + Q S(y) + Q² y S(Q y) = 0` with `a = Q t²` (`Q`, `t` units), then
+`s_k = S(Q^k)` satisfies the symmetric three-term form on `ℤ`. -/
+theorem hahnExtonSeries_jacobi_form {Q t : Rˣ} {S : R → R}
+    (hqd : ∀ y : R, ((Q : R) * (t : R) ^ 2) * S ((Q : R) ^ 2 * y)
+      - ((Q : R) + (Q : R) * (t : R) ^ 2) * S ((Q : R) * y)
+      + (Q : R) * S y + (Q : R) ^ 2 * y * S ((Q : R) * y) = 0) (k : ℤ) :
+    (t : R) * (((t ^ (k + 1) : Rˣ) : R) * S ((Q ^ (k + 1) : Rˣ) : R)
+        + ((t ^ (k - 1) : Rˣ) : R) * S ((Q ^ (k - 1) : Rˣ) : R)) -
+      (1 + (t : R) ^ 2) * (((t ^ k : Rˣ) : R) * S ((Q ^ k : Rˣ) : R)) =
+      -(((Q ^ k : Rˣ) : R) * (((t ^ k : Rˣ) : R) * S ((Q ^ k : Rˣ) : R))) := by
+  refine QOU.Nuclear.QHankel.jacobi_form Q t (fun m => S ((Q ^ m : Rˣ) : R)) (fun j => ?_) k
+  have h := hqd ((Q ^ j : Rˣ) : R)
+  have e1 : (Q : R) * ((Q ^ j : Rˣ) : R) = ((Q ^ (j + 1) : Rˣ) : R) := by
+    rw [zpow_add_one, Units.val_mul, mul_comm]
+  have e2 : (Q : R) ^ 2 * ((Q ^ j : Rˣ) : R) = ((Q ^ (j + 2) : Rˣ) : R) := by
+    rw [show j + 2 = j + 1 + 1 by ring, zpow_add_one, zpow_add_one, Units.val_mul, Units.val_mul]
+    ring
+  rw [e1, e2] at h
+  have ei := Units.inv_mul Q
+  have e3 : (Q : R) * ((Q ^ (j + 1) : Rˣ) : R) = ((Q ^ (j + 2) : Rˣ) : R) := by
+    rw [show j + 2 = j + 1 + 1 by ring, zpow_add_one (Q) (j + 1), Units.val_mul]
+    ring
+  dsimp only
+  linear_combination ((Q⁻¹ : Rˣ) : R) * h
+    + ((Q⁻¹ : Rˣ) : R) * S ((Q ^ (j + 1) : Rˣ) : R) * e3
+    - ((t : R) ^ 2 * S ((Q ^ (j + 2) : Rˣ) : R)
+        - (1 + (t : R) ^ 2 - ((Q ^ (j + 1) : Rˣ) : R)) * S ((Q ^ (j + 1) : Rˣ) : R)
+        + S ((Q ^ j : Rˣ) : R)) * ei
 
 end FunctionalEquations
 

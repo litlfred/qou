@@ -20,7 +20,7 @@
     "impossibility",
     "isospin",
     "interface",
-    "convention-d"
+    "two-row-markov-trace"
   ],
   "leanRef": "qou:QOU.QBeta.GramSignature.interface_never_equals_isospin_weight",
   "text": "interface-never-realises-isospin-weight.md",

@@ -291,7 +291,7 @@ quantum dimension `∏ [N + c(x)]/[h(x)]` vanishes at `c(x) = -N`, i.e.
 at `X = Q^{+N}`, giving at most `N` **rows**.  So this file uses the
 *conjugate* convention.
 
-That collides with `mass-theory/hecke-radical-is-temperley-lieb.md`,
+That collides with `mass-endomorphism/hecke-radical-is-temperley-lieb.md`,
 which states the survivors are the **two-row** shapes `(n-k,k)` and
 tabulates them for `n = 2..7`.  The Catalan dimension counts there are
 unaffected (`dim λ = dim λ'`), so nothing numerical is wrong — but the

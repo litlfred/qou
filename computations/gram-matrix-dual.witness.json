@@ -1,31 +1,29 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.5.5",
-  "computedAt": "2026-12-11T19:48:35.298762+00:00",
-  "commitSha": "9b1645ba31328413218393825348402f7aca1529",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "numpy 2.5.0",
+  "computedAt": "2026-12-16T07:31:19.066648+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "durationMs": 0,
   "computation": "gram-matrix-dual",
   "scriptFile": "gram-matrix-dual.py",
-  "scriptHash": "f74cf190b7f2",
-  "scriptCommitSha": "9b1645ba31328413218393825348402f7aca1529",
+  "scriptHash": "5a164c70ac1a",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -34,7 +32,7 @@
     "reproduce": "python3 -u computations/gram-matrix-dual.py"
   },
   "name": "gram-matrix-dual",
-  "timestamp": "2026-12-11T19:48:35.259575+00:00",
+  "timestamp": "2026-12-16T07:31:18.985433+00:00",
   "parameters": {
     "q0": 1.1099785827513808,
     "HA": 0.20906029879563937,
@@ -306,9 +304,9 @@
       ],
       "dual": [
         0.020651171042533834,
-        -0.4135674776377467,
-        -0.4135674776377467,
-        -0.06580936940457235,
+        -0.41356747763774676,
+        -0.41356747763774676,
+        -0.06580936940457237,
         -0.06580936940457238,
         0.9012212173018039
       ]
@@ -323,10 +321,10 @@
         0.0
       ],
       "dual": [
-        -0.06580936940457242,
+        -0.06580936940457241,
         0.9012212173018039,
         -0.42732560406901926,
-        0.12260020756551256,
+        0.12260020756551254,
         0.12260020756551254,
         -0.4016947680429658
       ]

@@ -1,0 +1,557 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof",
+    "path": "folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:55:06.889Z",
+        "reviewed_sha": "5d7f0ff2443bce339f18629dcc1e386fd754720f",
+        "severity": "critical",
+        "evidence": "Lean: `bridge : τ.map (π_V ≫ d) = contactOp` is a structure field and the theorem returns it (self-assuming); `contactOp` is an arbitrary morphism, not Θ∧ℒ_ξ. Narrative: Cartan gives π_V(dα) = Θ∧ι_ξdα = Θ∧(ℒ_ξα − dι_ξα); the step \"because ℒ_ξΘ = 0 the identity π_V(dα) = Θ∧ℒ_ξα holds in all cases\" is false. Counterexample: standard contact ℝ³, Θ = dz − y dx, ξ = ∂_z, α = xΘ. Then ℒ_ξα = 0, so Θ∧ℒ_ξα = 0, but ι_ξdα = −dx and Θ∧ι_ξdα = −dz∧dx ≠ 0. The bridge holds only for horizontal α (ι_ξα = 0)",
+        "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "9f2ee4596f13",
+          "ts": "d66adfa96623"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:58:07.319Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "critical",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only; the counterexample (standard contact R^3, alpha = x Theta) still applies. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean: `bridge : τ.map (π_V ≫ d) = contactOp` is a structure field and the theorem returns it (self-assuming); `contactOp` is an arbitrary morphism, not Θ∧ℒ_ξ. Narrative: Cartan gives π_V(dα) = Θ∧ι_ξdα = Θ∧(ℒ_ξα − dι_ξα); the step \"because ℒ_ξΘ = 0 the identity π_V(dα) = Θ∧ℒ_ξα holds in all cases\" is false. Counterexample: standard contact ℝ³, Θ = dz − y dx, ξ = ∂_z, α = xΘ. Then ℒ_ξα = 0, so Θ∧ℒ_ξα = 0, but ι_ξdα = −dx and Θ∧ι_ξdα = −dz∧dx ≠ 0. The bridge holds only for horizontal α (ι_ξα = 0)"
+      },
+      {
+        "field_hash": {
+          "md": "a8916a57d6be",
+          "ts": "d66adfa96623"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:27:08.000Z",
+        "reviewed_sha": "fa3866476572e6ed743b8db2fde9259603e8097f",
+        "notes": "The R^3 counterexample targeted the old 'all cases' claim, now gone: the statement's bottom arrow is Theta wedge iota_xi d, proved for every alpha from the splitting, and Theta wedge L_xi only on horizontal forms (counterexample kept as the reason). Remaining gap made explicit: tau(pi_V) = projection onto Theta wedge Omega_H is a realisation hypothesis (weight is not the same as lying along Theta), as in the Lean field 'bridge'."
+      },
+      {
+        "field_hash": {
+          "md": "8a68f84019ba",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:47.000Z",
+        "reviewed_sha": "333fc06eb793175bd02979708272ae5104a8ea9c",
+        "notes": "Statement now assumes the realisation hypothesis tau o pi_V = (Theta wedge iota_xi) o tau; the proof derives the square from it via the splitting of forms and Cartan's formula, and the horizontal restriction for d_q, so nothing beyond the statement's hypothesis is assumed."
+      },
+      {
+        "field_hash": {
+          "md": "6d3d0d2cc14e",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "With pi_V the contact projection Theta_A wedge iota_xi, tau o pi_V = (Theta wedge iota_xi) o tau is derived from the stated hypothesis that tau carries the Reeb data to the Reeb data compatibly with wedge, contraction and d; the square and the horizontal d_q then follow from the splitting and Cartan's formula. Lean assumes the square itself, as the proof says."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:17:47.000Z",
+        "reviewed_sha": "01380a8cd5462535d2f5fc55b1c5e31358175be5",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.440Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.481Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.520Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.558Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.600Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.641Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.681Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.723Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.762Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "ddc09ef0f73b",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_05",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:23:44.801Z",
+        "reviewed_sha": "2b3b2d4ab5ef16efe321f2016e546303fc413fa1",
+        "evidence": "Full read (proof, ~1.7kB). Cartan's magic formula is applied correctly at the one place it is used: iota_xi d alpha = L_xi alpha - d(iota_xi alpha). No rhetorical construction in any of the ten categories - all clean. Three substantive defects (a final step that is false for forms with a vertical part, a conclusion that is not the proposition's statement, and a dropped Theta in the contact-integral bullet) are reported as anomalies, since a proof's mathematics is out of scope for a prose fix. Cosmetic: line 1 carries a trailing space."
+      }
+    ]
+  }
+}

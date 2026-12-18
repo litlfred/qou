@@ -29,7 +29,7 @@
     "symmetric-square",
     "clebsch-gordan"
   ],
-  "leanRef": "qou:QOU.Eightfold.Sym2AdjointSpinTwo.adjoint_sym2_traceless_is_spin_two",
+  "leanRef": "qou:Sl2Mod.sym2_adjoint_iso",
   "text": "sym2-adjoint-traceless-spin-two.md",
   "provenance": "authored"
 }

@@ -24,7 +24,7 @@ universe u v w
 
 /-- **Maximal torus and weight subcategory**.
 
-    Given a quantum observable universe `(C, A, ω)` with fundamental object
+    Given a quantum observable universe `(C, A, τ)` with fundamental object
     `V`, the weight subcategory `⟨V⟩ ⊂ C` is the full subcategory whose
     objects are direct sums of weight spaces of `V`.  The maximal torus is
     `T = Aut⊗(ω|_{⟨V⟩})`, the subgroup of `G = Aut⊗(ω)` consisting of

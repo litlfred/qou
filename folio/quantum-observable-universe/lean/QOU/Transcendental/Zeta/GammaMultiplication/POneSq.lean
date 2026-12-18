@@ -28,7 +28,7 @@ theorem P_one_sq (m : ℕ) :
   set n := m + 1 with hn
   have hnR : (0 : ℝ) < n := by exact_mod_cast Nat.succ_pos m
   have hP : P n 1 = ∏ k ∈ range m, Real.Gamma ((1 + k) / n) := by
-    rw [P, hn, prod_range_succ, ← hn]
+    rw [gammaProd, hn, prod_range_succ, ← hn]
     rw [show (1 + ((m : ℕ) : ℝ)) / n = 1 by rw [hn]; push_cast; field_simp; ring, Real.Gamma_one,
       mul_one]
   have hsin := prod_sin_pi_div n (Nat.succ_pos m)
