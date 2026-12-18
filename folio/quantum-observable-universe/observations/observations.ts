@@ -614,6 +614,7 @@ export default chapter({
         "recomputed-low-isotope-mass-table-table2-data",
         "recomputed-low-isotope-mass-table-table3-data",
         "recomputed-low-isotope-mass-table-table4-data",
+        "categorical-mass-markov-comparison",
       ],
     }),
 

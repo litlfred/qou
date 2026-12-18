@@ -1853,7 +1853,7 @@
   "QOUBlocks:BringsSurface.OrbitalFourierDecomposition": {
    "library": "QOUBlocks",
    "module": "BringsSurface.OrbitalFourierDecomposition",
-   "source": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

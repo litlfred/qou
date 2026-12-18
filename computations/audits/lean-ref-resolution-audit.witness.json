@@ -2279,7 +2279,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-volume.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.ts",
         "ref": "qou:QOU.Knot.SelfDuality.higgs_complex_volume_real",
         "kind": "proposition",
         "pkg": "qou",
@@ -3196,7 +3196,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.ts",
         "ref": "qou:QOU.orbital_fourier_decomposition",
         "kind": "conjecture",
         "pkg": "qou",
@@ -3207,7 +3207,7 @@
         "lake_root_declares": true,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+          "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
           "folio/quantum-observable-universe/lean/QOU/orbital_fourier_decomposition.lean"
         ],
         "grep_hit": true,
@@ -19816,7 +19816,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+          "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
           "folio/quantum-observable-universe/brings-surface/orbital-space-normal-bundle.lean",
           "folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean",
           "folio/quantum-observable-universe/mass-theory/hecke-1d-irrep-closed-form-character.lean",

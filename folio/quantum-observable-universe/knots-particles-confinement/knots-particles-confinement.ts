@@ -120,6 +120,8 @@ export default chapter({
         "knot-particle-generation",
         "linking-operations",
         "knot-particle-generation-table-data",
+        "knot-operator-energy-consumers",
+        "orbital-fourier-decomposition",
       ],
       subsections: [
         section({
@@ -158,6 +160,11 @@ export default chapter({
             "fusion-process",
           ],
         }),
+        "lepton-ladder-annulus-index",
+        "lepton-ladder-burau-alexander",
+        "lepton-ladder-confinement-chirality",
+        "cohomological-embedding-hadron-remark",
+        "torus-knot-generators-interpretation",
       ],
     }),
 
@@ -185,6 +192,8 @@ export default chapter({
         "shell-transition-knot-table1-data",
         "shell-transition-knot-table2-data",
         "shell-transition-knot-table3-data",
+        "proton-borromean-assembly",
+        "proton-normaliser-colour-closure",
       ],
     }),
 
@@ -218,6 +227,10 @@ export default chapter({
         "lepton-meson-torus-knot-dictionary-comparison",
         "c-equals-bar-iff-all-1dim",
         "c-equals-bar-iff-all-1dim-proof",
+        "frobenius-lepton-meson-bridge-interpretation",
+        "hoefsmit-binding-amplitude-pion-reading",
+        "meson-qcg-fusion-identity-mass-reading",
+        "meson-em-sinh-ratio-reading",
       ],
     }),
 
@@ -253,6 +266,9 @@ export default chapter({
         "three-generations-even-ladder-proof",
         "lepton-boson-strand-label",
         "hoefsmit-ew-cell-content-context",
+        "self-dual-higgs-real-volume",
+        "self-dual-higgs-real-volume-reading",
+        "self-dual-higgs-real-volume-proof",
       ],
     }),
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T22:51:00.513Z",
+  "generated": "2026-12-18T23:04:41.844Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -2416,9 +2416,9 @@
     },
     {
       "slug": "labelled-mass-trace",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:labelled-mass-trace",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.LabelledMassTrace.labelledMass"
