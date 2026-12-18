@@ -8,16 +8,18 @@ Route fixed in computations/benchmarks/PREREGISTRATION_balmer_zf1a.md (committed
 Comparison targets (NIST ASD v5.12, H I, accessed 2026-12-11, Kramida 2010; cited, not used in any proof):
   the unresolved n -> 2 lines that ASD lists with a relative intensity (fine structure unresolved),
   Ritz and observed vacuum wavelengths.
-Exact arithmetic: mpmath at 60 dps; ratios in O1 are exact rationals (fractions.Fraction).
+Exact arithmetic: every quantity is an exact rational (fractions.Fraction); no working precision.
 """
 from __future__ import annotations
 import json, sys
 from fractions import Fraction
 from pathlib import Path
-from mpmath import mp, mpf
 
-mp.dps = 60
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from exact_cuts import dec  # noqa: E402
+
+mpf = lambda x: Fraction(str(x))  # exact rational from a decimal string
 W = json.loads((HERE.parent / "master-atlas-80dps.witness.json").read_text())
 obs = W["data"]["observables"]; anc = W["data"]["anchors"]
 
@@ -35,6 +37,10 @@ NIST = [(3, "656.4632", "0.0007", "656.460", "0.003"),
         (6, "410.28991", "0.00024", "410.2892", "0.0006")]
 BANDS = {3: ("red", 620, 750), 4: ("cyan", 485, 500), 5: ("violet", 380, 450), 6: ("violet", 380, 450)}
 
+def nstr(x, d):
+    return dec((x, x), d)
+
+
 def sig_ratio(n: int) -> Fraction:
     return (Fraction(1, 4) - Fraction(1, n * n)) / Fraction(5, 36)
 
@@ -45,20 +51,20 @@ for n, rz, rzu, ob, obu in NIST:
     lam_pred = hc_eV_nm / (R_H_eV * (mpf(1) / 4 - mpf(1) / n ** 2))
     r_pred = sig_ratio(n)
     r_nist = lam3_nist / mpf(rz)                      # sigma_n / sigma_alpha = lambda_alpha / lambda_n
-    o1 = mpf(r_pred.numerator) / r_pred.denominator / r_nist - 1
+    o1 = r_pred / r_nist - 1
     o2_ritz = lam_pred / mpf(rz) - 1
     o2_obs = lam_pred / mpf(ob) - 1
     band, lo, hi = BANDS[n]
     o3 = lo <= lam_pred <= hi
     pass_n = (abs(o1) <= tol) and (abs(o2_ritz) <= tol) and o3
     ok &= pass_n
-    rows.append(dict(n=n, line=f"H{'αβγδ'[n-3]}", lambda_pred_nm=mp.nstr(lam_pred, 12),
+    rows.append(dict(n=n, line=f"H{'αβγδ'[n-3]}", lambda_pred_nm=nstr(lam_pred, 12),
                      lambda_ritz_nm=rz, lambda_obs_nm=ob, sigma_ratio_pred=str(r_pred),
-                     O1_rel=mp.nstr(o1, 6), O2_rel_ritz=mp.nstr(o2_ritz, 6), O2_rel_obs=mp.nstr(o2_obs, 6),
+                     O1_rel=nstr(o1, 6), O2_rel_ritz=nstr(o2_ritz, 6), O2_rel_obs=nstr(o2_obs, 6),
                      O3_band=band, O3_in_band=o3, pass_=pass_n))
 out = dict(bean="qou-zf1a", preregistration="computations/benchmarks/PREREGISTRATION_balmer_zf1a.md",
-           witness_commit=W.get("commitSha"), R_inf_eV=mp.nstr(R_inf_eV, 15), R_H_eV=mp.nstr(R_H_eV, 15),
-           tolerance_alpha_sq=mp.nstr(tol, 6), dataset="NIST ASD v5.12 H I (Kramida 2010), accessed 2026-12-11",
+           witness_commit=W.get("commitSha"), R_inf_eV=nstr(R_inf_eV, 15), R_H_eV=nstr(R_H_eV, 15),
+           tolerance_alpha_sq=nstr(tol, 6), dataset="NIST ASD v5.12 H I (Kramida 2010), accessed 2026-12-11",
            rows=rows, all_pass=ok)
 (HERE / "balmer-colour-zf1a.witness.json").write_text(json.dumps(out, indent=2) + "\n")
 for r in rows:
