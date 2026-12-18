@@ -898,21 +898,21 @@
        "entries": 509,
        "translated": 509,
        "fuzzy": 0,
-       "hash": "38ae0cea70531694"
+       "hash": "7983742bd6b19c0e"
       },
       "es": {
        "state": "machine",
        "entries": 509,
        "translated": 509,
        "fuzzy": 0,
-       "hash": "53dc85728658da1e"
+       "hash": "1063bf87d8dbd8ca"
       },
       "fr": {
        "state": "machine",
        "entries": 509,
        "translated": 509,
        "fuzzy": 0,
-       "hash": "ce1ee01fdff9417d"
+       "hash": "4b8ba5d0b7ac454c"
       },
       "qa": {
        "state": "none",
@@ -925,14 +925,14 @@
        "entries": 509,
        "translated": 509,
        "fuzzy": 0,
-       "hash": "7e340e48f0ffb43a"
+       "hash": "ad9de1368c0c2d48"
       },
       "zh": {
        "state": "machine",
        "entries": 509,
        "translated": 509,
        "fuzzy": 0,
-       "hash": "4768907886468444"
+       "hash": "d17bc9bfbe478f8b"
       }
      },
      "strings": "qou/information-theory.json"

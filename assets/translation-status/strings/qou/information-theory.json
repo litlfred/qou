@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "information-theory",
  "hashes": {
-  "ar": "38ae0cea70531694",
-  "es": "53dc85728658da1e",
-  "fr": "ce1ee01fdff9417d",
-  "ru": "7e340e48f0ffb43a",
-  "zh": "4768907886468444"
+  "ar": "7983742bd6b19c0e",
+  "es": "1063bf87d8dbd8ca",
+  "fr": "4b8ba5d0b7ac454c",
+  "ru": "ad9de1368c0c2d48",
+  "zh": "d17bc9bfbe478f8b"
  },
  "strings": [
   {
@@ -8360,38 +8360,38 @@
    }
   },
   {
-   "msgid": "Its numerator is strictly increasing on $q > 0$, and the channel is strictly positive for every $q \\geq 9/10$, in particular on the whole substrate side $q > 1$.",
-   "hash": "4d4a092cb00441f4",
+   "msgid": "Its numerator is strictly increasing on $q > 0$, and the channel is strictly positive for every $q \\geq 9/10$, in particular on the whole aether side $q > 1$.",
+   "hash": "96f12a5cc429680e",
    "sources": [
     "folio/quantum-observable-universe/information-theory/toffoli-lp-stability.md"
    ],
    "locales": {
     "ar": {
-     "text": "إن بسطها متزايد فعلياً على $q > 0$، وتكون القناة موجبة فعلياً لكل $q \\geq 9/10$، ولا سيما على جانب الركيزة بأكمله $q > 1$.",
+     "text": "إن بسطها متزايد فعلياً على $q > 0$، وتكون القناة موجبة فعلياً لكل $q \\geq 9/10$، ولا سيما على جانب الأثير بأكمله $q > 1$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Su numerador es estrictamente creciente en $q > 0$, y el canal es estrictamente positivo para todo $q \\geq 9/10$, en particular en todo el lado del sustrato $q > 1$.",
+     "text": "Su numerador es estrictamente creciente en $q > 0$, y el canal es estrictamente positivo para todo $q \\geq 9/10$, en particular en todo el lado del éter $q > 1$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Son numérateur est strictement croissant sur $q > 0$, et le canal est strictement positif pour tout $q \\geq 9/10$, en particulier sur tout le côté substrat $q > 1$.",
+     "text": "Son numérateur est strictement croissant sur $q > 0$, et le canal est strictement positif pour tout $q \\geq 9/10$, en particulier sur tout le côté de l'éther $q > 1$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Его числитель строго возрастает при $q > 0$, и этот канал строго положителен при любом $q \\geq 9/10$, в частности на всей субстратной полуоси $q > 1$.",
+     "text": "Его числитель строго возрастает при $q > 0$, и этот канал строго положителен при любом $q \\geq 9/10$, в частности на всей эфирной полуоси $q > 1$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "其分子在 $q > 0$ 上严格递增，且该通道对每一个 $q \\geq 9/10$ 严格为正，特别是在整个基底侧 $q > 1$ 上严格为正。",
+     "text": "其分子在 $q > 0$ 上严格递增，且该通道对每一个 $q \\geq 9/10$ 严格为正，特别是在整个以太侧 $q > 1$ 上严格为正。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

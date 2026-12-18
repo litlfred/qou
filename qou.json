@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/93317963d0f61a5c12644b83c5f9cde0b77543a9",
-  "sourceCommitSha": "93317963d0f61a5c12644b83c5f9cde0b77543a9",
-  "sourceTree": "82fd9ab075ad41d721bbe99a5c9bd88c6bba6cfc",
-  "sourceCommitAt": "2026-12-17T12:50:32-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/b045ae518b6f8f60ee2ac280d90e61716938fd43",
+  "sourceCommitSha": "b045ae518b6f8f60ee2ac280d90e61716938fd43",
+  "sourceTree": "3583d79e343c8128e3e9ce66d24239b4a99915f1",
+  "sourceCommitAt": "2026-12-17T18:09:32-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -45980,7 +45980,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 31169,
+      "fileCount": 31178,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -46046,7 +46046,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16164,
+      "fileCount": 16167,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -46352,7 +46352,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 9866,
+      "fileCount": 9875,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -46416,7 +46416,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/translation-sources"
       ],
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
-      "fileCount": 285,
+      "fileCount": 290,
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {

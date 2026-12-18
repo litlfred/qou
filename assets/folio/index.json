@@ -19056,8 +19056,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/townsend-biot-savart-strain.lean",
-          "bytes": 9267,
-          "size": "9.0 KB"
+          "bytes": 9130,
+          "size": "8.9 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/townsend-biot-savart-strain.md",
@@ -27851,8 +27851,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 70930,
-          "size": "69.3 KB"
+          "bytes": 72936,
+          "size": "71.2 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
@@ -42156,8 +42156,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 207078,
-          "size": "202.2 KB"
+          "bytes": 207335,
+          "size": "202.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -42995,6 +42995,11 @@
           "size": "11.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeAugmentationFiltrationBorromean.lean",
+          "bytes": 15255,
+          "size": "14.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeCanonicalTypeABridge.lean",
           "bytes": 2891,
           "size": "2.8 KB"
@@ -43058,6 +43063,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean",
           "bytes": 11071,
           "size": "10.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeWordTransferAllLengths.lean",
+          "bytes": 6691,
+          "size": "6.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/Helium3Witness.lean",
@@ -49123,6 +49133,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/QbetaFmapPowerClassPrune.lean",
           "bytes": 7087,
           "size": "6.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/QuVsQouAxiomBridge.lean",
+          "bytes": 3762,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/QuantaleCut.lean",
@@ -55865,6 +55880,11 @@
           "size": "8.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/RacahSumLoopVariableBridge.lean",
+          "bytes": 5783,
+          "size": "5.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/RadialVolRhoMirrorTest.lean",
           "bytes": 4173,
           "size": "4.1 KB"
@@ -60890,6 +60910,11 @@
           "size": "2.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2QuVsQouAxiomUnbundling.lean",
+          "bytes": 12110,
+          "size": "11.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2SchurWeylK.lean",
           "bytes": 1986,
           "size": "1.9 KB"
@@ -61208,6 +61233,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BraidChiralityBlindToHyperchargeSign.lean",
           "bytes": 7632,
           "size": "7.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BraidLengthFiltrationComponentsAndBrunnianBirth.lean",
+          "bytes": 9975,
+          "size": "9.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BraidedCarrierSelection.lean",
@@ -61925,6 +61955,16 @@
           "size": "33.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/N18MixedCableRecouplingDefect.lean",
+          "bytes": 8999,
+          "size": "8.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean",
+          "bytes": 15940,
+          "size": "15.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NamedChoiceReductions.lean",
           "bytes": 14480,
           "size": "14.1 KB"
@@ -62593,6 +62633,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog.lean",
           "bytes": 43700,
           "size": "42.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/VacuumRingCarrierBridges.lean",
+          "bytes": 8252,
+          "size": "8.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/VacuumRingDescent.lean",
@@ -70091,7 +70136,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/IsKummerAtOfConj.lean",
-          "bytes": 2547,
+          "bytes": 2546,
           "size": "2.5 KB"
         },
         {
@@ -70100,19 +70145,19 @@
           "size": "2.1 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/IsKummerAtOhtsukiArgs.ofForall.lean",
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/IsKummerAtOhtsukiArgsCLiTwoExt.lean",
+          "bytes": 1956,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/IsKummerAtOhtsukiArgsOfForall.lean",
           "bytes": 2046,
           "size": "2.0 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/IsKummerAtOhtsukiArgs.ofUpperHalfPlane.lean",
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/IsKummerAtOhtsukiArgsOfUpperHalfPlane.lean",
           "bytes": 2223,
           "size": "2.2 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/IsKummerAtOhtsukiArgsCLiTwoExt.lean",
-          "bytes": 1956,
-          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/KashaevEventuallyNeZero.lean",
@@ -70121,7 +70166,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/OhtsukiSumImEqThreeBlochWigner.lean",
-          "bytes": 11795,
+          "bytes": 11794,
           "size": "11.5 KB"
         },
         {
@@ -71391,7 +71436,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/EventuallySmall.lean",
-          "bytes": 1550,
+          "bytes": 1549,
           "size": "1.5 KB"
         },
         {
@@ -71415,7 +71460,7 @@
           "size": "2.0 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/VolumeTowerDecomposition.tendstoZero.lean",
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HyperbolicVolumeTranscendence/VolumeTowerDecompositionTendstoZero.lean",
           "bytes": 1404,
           "size": "1.4 KB"
         },
@@ -124956,8 +125001,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/golden-skew-dual-node-table-data.ts",
-          "bytes": 565,
-          "size": "565 B"
+          "bytes": 562,
+          "size": "562 B"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/golden-skew-dual-node.jsonld",
@@ -129476,13 +129521,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group.md",
-          "bytes": 1740,
+          "bytes": 1751,
           "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group.ts",
-          "bytes": 1399,
-          "size": "1.4 KB"
+          "bytes": 1681,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/aether-transcription-uniqueness-intro.jsonld",
@@ -132281,18 +132326,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.jsonld",
-          "bytes": 822,
-          "size": "822 B"
+          "bytes": 1008,
+          "size": "1008 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.md",
-          "bytes": 1540,
-          "size": "1.5 KB"
+          "bytes": 3095,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.ts",
-          "bytes": 1668,
-          "size": "1.6 KB"
+          "bytes": 2638,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.jsonld",
@@ -152831,7 +152876,7 @@
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-substrate-and-kummer-clearance.md",
-          "bytes": 1574,
+          "bytes": 1568,
           "size": "1.5 KB"
         },
         {
@@ -153001,7 +153046,7 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/navier-stokes-continuum-and-tower-bridge.md",
-          "bytes": 2825,
+          "bytes": 2819,
           "size": "2.8 KB"
         },
         {
@@ -153181,7 +153226,7 @@
         },
         {
           "path": "speculative-open-problems/introduction/graded-godel-consistency-reflection.md",
-          "bytes": 2943,
+          "bytes": 2940,
           "size": "2.9 KB"
         },
         {
@@ -153246,7 +153291,7 @@
         },
         {
           "path": "speculative-open-problems/introduction/speculative-scope-intro.md",
-          "bytes": 7010,
+          "bytes": 7004,
           "size": "6.8 KB"
         },
         {
@@ -154911,7 +154956,7 @@
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-framing-intro.md",
-          "bytes": 3622,
+          "bytes": 3616,
           "size": "3.5 KB"
         },
         {
@@ -154961,7 +155006,7 @@
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-surreal-bound.md",
-          "bytes": 2469,
+          "bytes": 2466,
           "size": "2.4 KB"
         },
         {
@@ -154991,7 +155036,7 @@
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.md",
-          "bytes": 3178,
+          "bytes": 3175,
           "size": "3.1 KB"
         },
         {
@@ -155006,8 +155051,8 @@
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/ym-continuum-walls-intro.md",
-          "bytes": 727,
-          "size": "727 B"
+          "bytes": 724,
+          "size": "724 B"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/ym-continuum-walls-intro.ts",
@@ -155021,7 +155066,7 @@
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/ym-ns-gm-torsion-coupling.md",
-          "bytes": 1610,
+          "bytes": 1604,
           "size": "1.6 KB"
         },
         {
@@ -155741,8 +155786,8 @@
         },
         {
           "path": "values/registry.ts",
-          "bytes": 214601,
-          "size": "209.6 KB"
+          "bytes": 214574,
+          "size": "209.5 KB"
         },
         {
           "path": "visualizer/overview/overview.ts",
