@@ -2440,6 +2440,15 @@ import QOU.Nuclear.TransferMatrixNoSurfaceTerm
 import QOU.Nuclear.TritonAxialMecAndRow2BondEnergy
 import QOU.Nuclear.TwoBodyIsovectorCount
 import QOU.Nuclear.TwoEndedProjectorShare
+import QOU.Nuclear.QuartetK4Share
+import QOU.Nuclear.QuartetLoopHalf
+import QOU.Nuclear.QuartetSingletClosure
+import QOU.Nuclear.LikeWeightSymmetryContent
+import QOU.Nuclear.PauliLadderVacuumScalar
+import QOU.Nuclear.ModularLevelWeight
+import QOU.Nuclear.FccLayerOscillatorCount
+import QOU.Nuclear.LadderTransferLinear
+import QOU.Nuclear.QuartetFromRankTwo
 import QOU.Nuclear.TwoRowContentSum
 import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
 import QOU.Nuclear.TwoRowRootsAndAugmentation

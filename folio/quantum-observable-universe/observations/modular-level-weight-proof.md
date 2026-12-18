@@ -1,0 +1,3 @@
+The modular operator measures how far the duality form is from symmetric, and on the two-state fibre that asymmetry is a single factor $q^2$ between particle and hole.
+
+The inverse of $E$ is $\begin{psmallmatrix} 0 & -q \\ 1 & 0 \end{psmallmatrix}$, and multiplying it by $E^{\mathsf T} = \begin{psmallmatrix} 0 & -q^{-1} \\ 1 & 0 \end{psmallmatrix}$ gives $\mathrm{diag}(-q, -q^{-1})$; the eigenvalues differ by the factor $q^2$. If the particle weight is $t$ times the hole weight $w_0 \neq 0$, the density $\rho = w_1/(w_0 + w_1)$ satisfies $\rho\,(w_0 + t w_0) = t w_0$, and cancelling $w_0$ gives $\rho\,(1 + t) = t$. At $t = q^2$ this is the Convention D density. Finally $t^{k+1} = t \cdot t^k$, so every level step carries the same factor.

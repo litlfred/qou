@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quartet-weight-not-port-share",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quartet-weight-not-port-share",
+  "kind": "proposition",
+  "title": "The quartet weight is not a reallocation of ports",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-bond-energy-counts-both-ends"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "edge-share",
+    "wigner-quartet"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuartetK4Share.quartet_reallocation_lt_w4",
+  "text": "quartet-weight-not-port-share.md",
+  "provenance": "authored"
+}
