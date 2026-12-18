@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.CategoricalConnection",
     validation: "not_checked",
   },
-  uses: ["def:higher-forms"],
+  uses: ["def:quantum-universe-model", "def:higher-forms"],
   examples: ["ex:connection-su2", "ex:categorical-connection-su2"],
   tags: ["connection", "curvature"],
   rendered: [
