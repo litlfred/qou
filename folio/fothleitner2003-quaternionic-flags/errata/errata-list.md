@@ -18,6 +18,12 @@ E4.1. [The commutator relations of $\mathfrak{sp}_2$](#sp2-commutator-table): $[
 
 E4.2 *(settled)*. [The radial factor](#hp1-radial-factor): the sentence before Proposition 4.2 gives $g(\rho)=\frac{1+3\rho^4}{(1+\rho^2)^3}$, which is $\aleph/\chi$; Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$. **Settled 2026-12-04 by the author:** Proposition 4.2 is right; the sentence before it is corrected.
 
+**Quatrisson structures on flag manifolds**
+
+E5.1. [Lemma 5.3](#lem:fl-kappa-multiplicative) has no proof and [Proposition 5.4](#prf:fl-action-multiplicative) is "straightforward": both proofs are supplied. Proposition 5.4 is read with the right action $\Sigma h\cdot g=\Sigma hg$, since $\mathrm{Sp}(n)$ does not act on the left on $\Sigma\backslash\mathrm{Sp}(n)$.
+
+E5.2 *(proposed)*. [Lemma 5.5](#prf:fl-embeddings-respect): false for $n\ge3$. For $A$ a real rotation by $\theta$ in $\mathrm{Sp}(2)$, $\kappa(f_{r,r+1}(A))-f_{r,r+1*}\kappa(A)$ has a coefficient $\tfrac14\sin4\theta$. The sum of two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant, unlike the symplectic form in the Poisson case. [Proposition 5.6](#prf:fl-leaves-in-cells) and Theorem 5.7 rely on the lemma and stay unproved here.
+
 **References**
 
 E-R.1. Draxl, *Skew Fields*, LMS Lecture Note Series 81, is dated 1993 in the bibliography; it was published in 1983.
