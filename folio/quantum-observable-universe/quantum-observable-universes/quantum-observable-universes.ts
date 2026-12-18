@@ -608,6 +608,7 @@ export default chapter({
         "pre-archimedean-figure-eight-bloch-class",
         "pre-archimedean-five-two-bloch-class",
         "five-two-triangulation-classes-agree",
+        "pre-archimedean-pretzel-237-bloch-class",
         "archimedean-realisation-volume-compatibility",
       ],
     }),
