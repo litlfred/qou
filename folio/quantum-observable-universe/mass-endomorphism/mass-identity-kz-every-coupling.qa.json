@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e58f8c992871",
+          "ts": "1c0efe55ca64",
+          "lean": "07537013cbda",
+          "lean_statement": "24e1e16daa69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_0151ZZJwX817xxFjnEwrYcT7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-12T19:04:40.831Z",
+        "reviewed_sha": "ce596e30b42edc3a5e00cc0a77d8212da868907e",
+        "evidence": "Read statement, prf:mass-identity-kz-every-coupling and KohnoWeightedAllCouplings.lean in full. Statement hypotheses match exists_tendsto_massClass_all (any kappa, c; hw: (1+q^2)wi=1 i.e. 1+q^2 != 0; w=(1,q^2)). Prose factor q^{-n-2w(beta)} equals the Lean strandFactor^n * writheFactor^w * wi^n = ((1+q^2)q^-1)^n q^-2w (1+q^2)^-n. M_N(l) matches scaledMultInt (s * swap * Euler product, inverse for negative letters). Connection form matches kzForm (kappa * sum over a,b of (P_ab - c) dlog). Pre-normalisation trace identity matches weighted_trace_kz_eq_jimbo_all (D = diag f(cnt a)). Proof steps match: Continuous.ext_on with countable_rootOfUnity_couplings.dense_compl (weighted_trace_word_kz_eq_jimbo), span induction over words, then braidTrace/massClass rewriting and tendsto_scaledMultInt. Non-vacuous: no sorry, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-12T19:04:40.831Z"
+}
