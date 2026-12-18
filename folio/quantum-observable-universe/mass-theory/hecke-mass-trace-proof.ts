@@ -10,4 +10,7 @@ export default proof({
   of: "conj:hecke-mass-trace",
   title: "Hecke mass trace conjecture",
   uses: ["conj:hecke-mass-trace"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Missing step (bean qou-skf0 triage, 2026-12-18): Step 4, that the norm is preserved by tau, is assumed and not shown." },
+  ],
 });

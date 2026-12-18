@@ -19,6 +19,7 @@ export default proof({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Sketch, not a proof (bean qou-skf0 triage, 2026-12-18). Both terms are computed exactly, but the argument rests on the additive postulate and on the [10]_q coefficient, neither of which is derived. Those are the missing steps." },
     { kind: "status", date: "2026-12-11", body: "Was the proof of the former prop:em-coupling-bring-zero-mode. The block is now conj:em-coupling-bring-zero-mode (bean qou-rfj2), so this text is the argument towards it, not a proof." },
   ],
 });
