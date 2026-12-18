@@ -12,3 +12,5 @@ $$
 This is the one place where the choice $S = a + c + abc$ matters: it is exactly the value that makes the three contributions to $f$ add up to $b$. The two expansions agree term by term, which proves item 1.
 
 *Item 2.* The products of the two matrix units are $e^2 = f^2 = 0$, $ef = \left(\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\right)$ and $fe = \left(\begin{smallmatrix} 0 & 0 \\ 0 & 1 \end{smallmatrix}\right)$, so $efe = (ef)e = e$ and $fef = (fe)f = f$. Item 1 then applies in the $k$-algebra of $2 \times 2$ matrices.
+
+*Item 3.* The expansion of item 1 goes through word for word, except that $efe = t\,e$ and $fef = t\,f$ now shorten the alternating words with a factor $t$. On the left the coefficient of $e$ becomes $a + c + t\,abc = S_t$; the coefficients of $f$, $ef$, $fe$ are still $b$, $ab$, $bc$. On the right, with $\beta = bc\,S_t^{-1}$ and $\gamma = ab\,S_t^{-1}$, the coefficients of $e$, $ef$, $fe$ are $S_t$, $S_t\gamma = ab$, $\beta S_t = bc$, and the coefficient of $f$ is $\beta + \gamma + t\,\beta S_t\gamma = b\,S_t^{-1}(c + a + t\,abc) = b$. Again $S_t$ is exactly the value that makes the three contributions to $f$ add up to $b$.
