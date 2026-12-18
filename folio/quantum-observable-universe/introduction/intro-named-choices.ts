@@ -6,8 +6,15 @@ import { introduction } from "../../schema/builders";
 export default introduction({
   label: "sec:introduction-named-choices",
   title: "Named choices",
+  cites: ["heckenberger-schmudgen1998"],
   defines: ["named-choice-n1", "named-choice-n2", "named-choice-n3", "named-choice-n4", "named-choice-n5", "named-choice-n6", "named-choice-n7", "named-choice-n8", "named-choice-n9", "named-choice-n10", "named-choice-n11", "named-choice-n12", "named-choice-n13", "named-choice-n14", "named-choice-n15", "named-choice-n16", "named-choice-n17", "named-choice-n18", "named-choice-n19", "named-choice-n20", "named-choice-n21", "named-choice-n22", "named-choice-n23", "named-choice-n24", "named-choice-n25", "named-choice-n26", "named-choice-n27", "named-choice-n28", "named-choice-n29", "named-choice-n30", "named-choice-n31", "named-choice-n32", "named-choice-n33", "named-choice-n34", "named-choice-n35", "named-choice-n36", "named-choice-n37", "named-choice-n38", "named-choice-n39", "named-choice-n40", "named-choice-n41", "named-choice-n42", "named-choice-n43", "named-choice-n44", "named-choice-n45", "named-choice-n46", "named-choice-n47", "named-choice-n48", "named-choice-n49", "named-choice-n50", "named-choice-n51", "named-choice-n52", "named-choice-n53", "named-choice-n54", "named-choice-n63", "named-choice-n64", "named-choice-n65", "named-choice-n66", "named-choice-n67", "named-choice-n68"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card tap 2026-12-18 21:11Z (\"Lean PR plus reword N28 and N44\"): N28 narrowed to the soldering plus the Ricci lift; the coframe Gamma_1(u) (dim 4, zeta = 1, sl2 + inner theta) is derived from Heckenberger-Schmudgen 1998 with a classical limit (Lean T2FundamentalCalculusClassicalLimit). N44 narrowed to the two boundary shares s_2, s_3: on simplex-dilate layers the edge energy is cubic in n (Lean T2SimplexDilateTranslates). Count unchanged at 14.",
+    },
     {
       kind: "status",
       date: "2026-12-17",
