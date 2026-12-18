@@ -81,6 +81,26 @@
         "reviewed_at": "2026-12-08T01:29:03.554Z",
         "reviewed_sha": "dc42b9ec6868fde3f231f031d8b77ba9f1eca110",
         "notes": "'Unconditional' in part 2 means no conjecture: the three pure-Tate evaluations are classical cited results (Euler, Bernoulli formula, prop:habiro-tail-archimedean-action), and the proof now states they enter the Lean by value so only the Q[pi] collapse and trdeg 1 are formally checked; parts 1 and 3 match the Lean with conditionality disclosed."
+      },
+      {
+        "field_hash": {
+          "md": "46994829302f",
+          "ts": "2be8a700430f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-rereview2-2026-12-08 at 2026-12-08T01:29:03.554Z (md hash 4501918e795e) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:surreals-agreement-rereview2-2026-12-08",
+          "reviewed_at": "2026-12-08T01:29:03.554Z",
+          "md": "4501918e795e"
+        }
       }
     ]
   }

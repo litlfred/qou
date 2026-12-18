@@ -47,8 +47,9 @@ benchmark):
      `ζ(3)/(32 π²)` residue) and `C2..C6`.
    - Proves `S₅` character orthogonality on Bring's holomorphic 1-forms
      `H⁰(Σ₄, Ω¹) ≅ [2, 1³] = [4, 1] ⊗ sgn`: `∑ |C| χ_{[2,1³]}(C)² = 120 = 1 · |S₅|` (abelian
-     photon singlet vertex multiplicity `1`) vs `∑ |C| χ_{[2,1³]}(C)³ = 0` (vanishing internal
-     3-mode sunset vertex), contrasted with untwisted `∑ |C| χ_{[4,1]}(C)³ = 120 ≠ 0`.
+     photon singlet vertex multiplicity `1`) vs `∑ |C| χ_{[2,1³]}(C)³ = 0` (no `S₅`-invariant
+     cubic vertex with three `H⁰(Σ₄, Ω¹)` legs; this says nothing about sunsets whose lines carry
+     other modes, such as the flat-torus sunset of `AlphaEmHaarModularSunsetBlochDefect`), contrasted with untwisted `∑ |C| χ_{[4,1]}(C)³ = 120 ≠ 0`.
 
 2. **Part 2 (`CR-A`, Gaps 1 & 3 — Trap-Fixed Without `× 3/4` on `α₀⁻¹`):**
    - Proves over arbitrary `[CommRing R]` (`q * qi = 1`) that the positive-framing 10-coset sum
@@ -511,8 +512,8 @@ def s5Chi2111 : Fin 7 → ℤ
 2. `∑ |C| χ_{[2,1³]}(C) = 0` (`⟨[2,1³], 1⟩ = 0`);
 3. `∑ |C| χ_{[2,1³]}(C)² = 120 = 1 · |S₅|` (abelian `S₅`-singlet photon coupling
    `1 ⊗ [2,1³]^{⊗2}` has exact multiplicity `1`);
-4. `∑ |C| χ_{[2,1³]}(C)³ = 0` (every internal 3-mode `[2,1³]^{⊗3}` cubic sunset vertex vanishes
-   by `S₅` symmetry);
+4. `∑ |C| χ_{[2,1³]}(C)³ = 0` (there is no `S₅`-invariant cubic vertex with three `H⁰(Σ₄, Ω¹)`
+   legs, i.e. on `[2,1³]^{⊗3}`; sunsets whose lines carry other modes are not covered);
 5. `∑ |C| χ_{[4,1]}(C)³ = 120 ≠ 0` (the chiral `sgn` twist of `[2,1³]` is essential). -/
 theorem s5_bring_holomorphic_character_orthogonality :
     (∑ c : Fin 7, s5ClassSize c) = 120 ∧

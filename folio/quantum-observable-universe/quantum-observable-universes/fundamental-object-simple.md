@@ -1,12 +1,20 @@
 Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) with distinguished [fundamental object](#def:fundamental-object) $V_0 \in \mathbf{C}$, whose transcribed image is $V = \tau(V_0)$.
 
-**Named choice N68 (simple fundamental object).** The fundamental object is simple: its only endomorphisms are the scalars,
+**Simple fundamental object (former named choice N68).** The fundamental object is simple: its only endomorphisms are the scalars,
 $$
   \operatorname{End}_{\mathbf{C}}(V_0) = R \cdot \mathrm{id}_{V_0} .
 $$
 
-Because $\epsilon$ identifies $V_0$ with its dual, morphisms $V_0 \otimes V_0 \to \mathbf 1$ correspond to endomorphisms of $V_0$. N68 is therefore equivalent to saying that every pairing $V_0 \otimes V_0 \to \mathbf 1$ is $r\,\epsilon$ for some $r \in R$: there is one volume form on $V_0$, up to the choice of unit.
+Because $\epsilon$ identifies $V_0$ with its dual, morphisms $V_0 \otimes V_0 \to \mathbf 1$ correspond to endomorphisms of $V_0$. The condition is therefore equivalent to saying that every pairing $V_0 \otimes V_0 \to \mathbf 1$ is $r\,\epsilon$ for some $r \in R$: there is one volume form on $V_0$, up to the choice of unit.
 
-**Why it is adopted.** A non-scalar idempotent $p \in \operatorname{End}(V_0)$ would split $V_0 = pV_0 \oplus (1-p)V_0$ into two sectors, so $V_0$ would be a composite. N68 says that the fundamental object has no such internal parts: it is elementary in the sense of Wigner, for whom an elementary system is an irreducible representation \cite{wigner1939}.
+**What it says.** A non-scalar idempotent $p \in \operatorname{End}(V_0)$ would split $V_0 = pV_0 \oplus (1-p)V_0$ into two sectors, so $V_0$ would be a composite. It says that the fundamental object has no such internal parts: it is elementary in the sense of Wigner, for whom an elementary system is an irreducible representation \cite{wigner1939}.
 
-The condition is stated inside $\mathbf{C}$ and mentions neither the aether parameter nor any quantum group. The definition of a fundamental object asks only for the volume form $\epsilon$ and the coform $\eta$, so the definition alone does not imply this: $V_0 \oplus V_0$ with the block-diagonal volume form satisfies the definition and has a matrix algebra of endomorphisms. N68 is adopted, not derived from the axioms.
+The condition is stated inside $\mathbf{C}$ and mentions neither the aether parameter nor any quantum group. The definition of a fundamental object asks only for the volume form $\epsilon$ and the coform $\eta$, so the definition alone does not imply this: $V_0 \oplus V_0$ with the block-diagonal volume form satisfies the definition and has a matrix algebra of endomorphisms. So the definition of a fundamental object does not give it.
+
+**Where it holds.** The axioms of a quantum observable universe give it on the observable quotient $\mathbf{C}_\tau$ of the [quantum universe](#def:quantum-universe), when the counting ring has no zero divisors and $V$ has rank two. Every endomorphism of $V_0$ commutes with the braiding, because a braiding is natural, and the transcription carries this to $V$. The two-strand chirality of the axioms is the condition $q - q^{-1} \neq 0$ on the transcribed braiding, and with it an endomorphism of $V$ that commutes with the braiding is a scalar. So $\tau$ sends $\operatorname{End}_{\mathbf{C}}(V_0)$ onto $R \cdot \mathrm{id}_V$.
+
+In $\mathbf{C}$ itself the condition holds exactly when $\tau$ is injective on $\operatorname{End}_{\mathbf{C}}(V_0)$. The conditions on the transcribed model do not force that: with $\operatorname{End}_{\mathbf{C}}(V_0) = R[\varepsilon]/(\varepsilon^2)$ and $\tau(\varepsilon) = 0$ they all hold. It does follow from injectivity of $\tau$ on $\operatorname{End}_{\mathbf{C}}(V_0 \otimes V_0)$, the hypothesis under which the fusion rule is proved. The cup–cap round trip
+$$
+  h \;\longmapsto\; (\epsilon \otimes \mathrm{id}) \circ (\mathrm{id} \otimes h) \circ (\mathrm{id} \otimes \eta)
+$$
+takes $\mathrm{id} \otimes f$ back to $f$ by the snake identity, so $f \mapsto \mathrm{id} \otimes f$ is injective, and a monoidal functor that is injective on $\operatorname{End}(V_0 \otimes V_0)$ is injective on $\operatorname{End}(V_0)$. The named choice is therefore merged into that hypothesis.

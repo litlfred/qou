@@ -353,7 +353,11 @@ realisations)
   # the mounted audit can (--snapshots): from a PDF the library holds, else the
   # entry's open arXiv copy, fetched once into build/library-pdf/.
   SNAP=(); grep -q -- '--snapshots' "$AUDIT" && SNAP=(--snapshots --fetch-open "$ROOT/build/library-pdf")
-  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" >/dev/null
+  # Every entry's results with their Lean status, not only the realised ones,
+  # once the mounted audit can (--overview; owner 2026-12-04, bean qou-uipl):
+  # the library page's "This paper's Lean" overview. Citing files link to GitHub at this commit.
+  OV=(); grep -q -- '--overview' "$AUDIT" && OV=(--overview --source-base "https://github.com/$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')/tree/${SITE_COMMIT:-$(git rev-parse HEAD)}")
+  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" "${OV[@]}" >/dev/null
   echo "== site-step realisations: $(find "$OUT" -name '*.json' | wc -l) realisation file(s) -> assets/library/realisations/"
   ;;
 papers)

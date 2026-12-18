@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-kelvin-dispersion-derivation",
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-interpretation"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-spectral-sobolev-sketch"
+  ],
   "tags": [
     "spectral-theory",
     "sobolev",

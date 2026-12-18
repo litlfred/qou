@@ -2022,6 +2022,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "walton-wang2016" },
   { id: "chirvasitu-walton-wang2019" },
 
+  // ── Colour vacuum ring (clause 4 of the flavoured universe) ───
+  { id: "dubois-violette2007-multilinear" },
+  { id: "stephenson-zhang1997" },
+  { id: "artin-tate-vandenbergh1991" },
+  { id: "bichon-dubois-violette2013" },
+
   { id: "etingof-ostrik2004" },
 
   // ── Murasugi 1996 — Knot Theory and Its Applications ──────────
@@ -3041,6 +3047,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "macdonald1971" },
 
   { id: "lusztig1989" },
+  { id: "lusztig1989-affine-hecke-graded" },
 
   { id: "feigin-hashizume2009" },
 
@@ -3460,6 +3467,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hayen2018" },
   { id: "dashen-jenkins-manohar1994" },
   { id: "cabibbo1963" },
+  { id: "beg-lee-pais1964" },
+  { id: "brodsky-schlumpf1994" },
+  { id: "gatto-sartori-tonin1968" },
+  { id: "wilczek-zee1977" },
+  { id: "blum-hagedorn-hohenegger2008" },
+  { id: "gavrilik-kachurik2003" },
+  { id: "gavrilik2004-cabibbo" },
+  { id: "seng2022-first-row" },
   { id: "kobayashi-maskawa1973" },
   { id: "chen-chew2017" },
   { id: "stern-tong-desbrun-marsden2007" },
@@ -3751,6 +3766,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kennelly1899" },
   { id: "curtis-ingerman-morrow1998" },
   { id: "dorfler-bullo2013" },
+  { id: "gorbounov-talalaev2019" },
   { id: "lam-pylyavskyy2015" },
   { id: "lyons-peres2016" },
   { id: "bramson-liggett2005" },
@@ -4196,12 +4212,26 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "schiavilla1998" },
   { id: "baroni2016" },
   { id: "slater1930" },
+  { id: "condon-shortley1935" },
+  { id: "fock1935" },
+  { id: "layzer1959" },
+  { id: "sansonetti-martin2005" },
   { id: "clementi-raimondi1963" },
   { id: "heitler-london1927" },
   { id: "cusachs1965" },
   // 2026-12-09: Two-loop QCD beta function & MS-bar heavy-quark flavor-threshold decoupling (qou-w6s2).
   { id: "caswell1974" },
   { id: "chetyrkin-kniehl-steinhauser1997" },
+  // 2026-12-18: alpha_s prior art (thread 'Attack the alpha_s conditional').
+  { id: "gross-wilczek1973" },
+  { id: "politzer1973" },
+  { id: "jones1974" },
+  { id: "gardi-grunberg-karliner1998" },
+  { id: "vanritbergen-vermaseren-larin1997" },
+  { id: "czakon2005" },
+  { id: "celmaster-gonsalves1979" },
+  { id: "deur-brodsky-deteramond2015" },
+  { id: "deur-brodsky-deteramond2016" },
   // 2026-12-09: Otsuka monopole tensor shell evolution & spin-saturation sum rule (qou-w5n3).
   { id: "otsuka2005" },
   // 2026-12-09: Higgs quartic 2-loop RGE criticality, Coleman-Weinberg effective potential & spectral action (qou-w6s3).
@@ -4327,6 +4357,20 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  { id: "grimus-joshipura-lavoura-tanimoto2004" },
+  { id: "branco-emmanuel-costa-simoes2010" },
+  { id: "branco-lavoura-mota1989" },
+  { id: "lu-liu-ding2020-modular-texture-zeros" },
+  { id: "yao-liu-ding2021-a5-double-cover" },
+  { id: "ding-king-liu2019-a5-modular" },
+  { id: "ludl-grimus2015-quark-texture-zeros" },
+  { id: "chen-fallbacher-mahanthappa-ratz-trautner2014" },
+  // 2026-12-18: free courses cited as further reading in Volume II (owner, thread "Reorganise the paper into Mechanics, Elements, Empirical").
+  { id: "tong-sm-lectures" },
+  { id: "quevedo-schachner2024" },
+  { id: "klute2020-mit-8701" },
+  { id: "pdg2026-quark-model" },
+  { id: "susskind2010-sm-lectures" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

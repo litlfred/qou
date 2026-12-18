@@ -874,7 +874,7 @@ msgid "Interpretation"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/toffoli-lp-stability.md:38
-msgid "Its numerator is strictly increasing on $q > 0$, and the channel is strictly positive for every $q \\geq 9/10$, in particular on the whole substrate side $q > 1$."
+msgid "Its numerator is strictly increasing on $q > 0$, and the channel is strictly positive for every $q \\geq 9/10$, in particular on the whole aether side $q > 1$."
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/jvw-tractable-orders.md:1

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/kuperberg-a2-web-space-dimension-readings",
+    "path": "folio/quantum-observable-universe/eightfold-way/kuperberg-a2-web-space-dimension-readings"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "765338915239",
+          "ts": "ae74fbf3c48c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:49.302324Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Remark (no Lean): carries the moved 65, 83, 6=1+4+1, 23=1+9+4+9 (partitions of 4 with <=3 rows), C3=5, C4=14 readings with cites kuperberg1996/jimbo1986/woronowicz1988; counts hand-checked; states the Lean checks only integer sums; listed in eightfold-way.ts:83."
+      }
+    ]
+  }
+}
