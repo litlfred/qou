@@ -151,7 +151,7 @@ theorem two_mul_sum_beads_one_le (B : Finset ℕ) :
     exact mem_range.mpr (by omega)
   have h1 := sum_le_sum_of_subset (f := fun y => y) hsub
   have h2 := sum_range_id_mul_two B.card
-  simp only at h1 ⊢
+  try simp only at h1 ⊢
   omega
 
 /-- **Abacus inequality.** `d · W_d(B) ≤ W_1(B)` for every bead set `B` and `d ≥ 1`. -/
@@ -385,7 +385,7 @@ theorem hookProd_dvd_qFactorial (μ : YoungDiagram) :
   rw [prod_qIntPoly_eq μ.cells (hook μ) M (fun x hx => one_le_hook hx)
       (fun x hx => (single_le_sum (fun _ _ => Nat.zero_le _) hx).trans (Nat.le_add_left _ _)),
     prod_qIntPoly_eq (range n) (· + 1) M (fun _ _ => Nat.succ_pos _)
-      (fun m hm => by have := mem_range.mp hm; simp only; omega)]
+      (fun m hm => by have := mem_range.mp hm; (try simp only); omega)]
   refine prod_dvd_prod_of_dvd _ _ fun d hd => pow_dvd_pow _ ?_
   have hd0 : 0 < d := by have := (mem_Icc.mp hd).1; omega
   have hmul := mul_card_filter_dvd_hook_le μ hd0

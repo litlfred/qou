@@ -11,6 +11,9 @@ import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -269,7 +272,7 @@ abbrev MurphySpectrumQuot {ι : Type*} [Fintype ι] (a : ι → K) :=
   Polynomial K ⧸ Ideal.span ({murphyNodalPoly a} : Set (Polynomial K))
 
 /-- Canonical `K`-algebra quotient projection `K[X] →ₐ[K] MurphySpectrumQuot a`. -/
-def murphyQuotMk {ι : Type*} [Fintype ι] (a : ι → K) :
+noncomputable def murphyQuotMk {ι : Type*} [Fintype ι] (a : ι → K) :
     Polynomial K →ₐ[K] MurphySpectrumQuot a :=
   Ideal.Quotient.mkₐ K (Ideal.span ({murphyNodalPoly a} : Set (Polynomial K)))
 
@@ -1045,7 +1048,7 @@ theorem h2IdemSym_idem {A : Type*} [Ring A] [Algebra K A]
     (s : A) (hquad : s * s = (q - q⁻¹) • s + 1) :
     h2IdemSym q s * h2IdemSym q s = h2IdemSym q s := by
   have h1 := congrArg (fun x => h2IdemSym q s * x) (h2Idem_add_eq_one q hq_add s)
-  dsimp only at h1
+  try dsimp only at h1
   rw [mul_add, h2IdemSym_mul_h2IdemAnti q hq0 s hquad, add_zero, mul_one] at h1
   exact h1
 
@@ -1153,7 +1156,7 @@ theorem h3QContent_separates (q : Kˣ) (hq4 : (q : K) ^ 4 ≠ 1) (hq6 : (q : K) 
       simpa using h
     rw [zpow_ofNat, zpow_neg, zpow_ofNat] at h1
     have h2 := congrArg (fun x => x * (q : K) ^ 2) h1
-    dsimp at h2
+    try dsimp at h2
     rw [inv_mul_cancel₀ (pow_ne_zero 2 hq0)] at h2
     linear_combination h2
   have hq4_ne_inv2 : qContent 0 2 q ≠ qContent 1 0 q := by
@@ -1164,7 +1167,7 @@ theorem h3QContent_separates (q : Kˣ) (hq4 : (q : K) ^ 4 ≠ 1) (hq6 : (q : K) 
       simpa using h
     rw [zpow_ofNat, zpow_neg, zpow_ofNat] at h1
     have h2 := congrArg (fun x => x * (q : K) ^ 2) h1
-    dsimp at h2
+    try dsimp at h2
     rw [inv_mul_cancel₀ (pow_ne_zero 2 hq0)] at h2
     linear_combination h2
   have hqinv4_ne_2 : qContent 2 0 q ≠ qContent 0 1 q := by
@@ -1175,7 +1178,7 @@ theorem h3QContent_separates (q : Kˣ) (hq4 : (q : K) ^ 4 ≠ 1) (hq6 : (q : K) 
       simpa using h
     rw [zpow_neg, zpow_ofNat, zpow_ofNat] at h1
     have h2 := congrArg (fun x => (q : K) ^ 4 * x) h1
-    dsimp at h2
+    try dsimp at h2
     rw [mul_inv_cancel₀ (pow_ne_zero 4 hq0)] at h2
     linear_combination -h2
   intro T T' hne

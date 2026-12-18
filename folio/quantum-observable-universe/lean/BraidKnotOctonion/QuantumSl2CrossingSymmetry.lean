@@ -63,7 +63,7 @@ theorem eq_zero_of_deltaF_comm (hF : ∀ i < m, qint q (i + 1) ≠ 0)
         rw [mul_apply]
         exact Finset.sum_eq_zero fun x _ => by rw [IH x k, mul_zero]
       rw [hR, mul_apply, deltaF] at h
-      simp only [add_apply, kroneckerMap_apply, mul_add, Finset.sum_add_distrib,
+      simp only [add_apply (A := _), kroneckerMap_apply, mul_add, Finset.sum_add_distrib,
         Fintype.sum_prod_type] at h
       have h1 : ∑ a : Fin (m + 1), ∑ b : Fin (m + 1),
           Z y (a, b) * (irrepKm q m a ⟨i, by omega⟩ * irrepF q m b k) = 0 := by
@@ -203,7 +203,7 @@ theorem rotOp_rCheck_mul_rCheck (hint : ∀ i, 0 < i → i ≤ m → qint (s ^ 2
   · rw [sub_mul, mul_sub, Matrix.one_mul, Matrix.mul_one, Matrix.mul_assoc, hRF,
       ← Matrix.mul_assoc, hrot, Matrix.mul_assoc]
   · intro y k
-    rw [sub_apply, mul_apply, Finset.sum_eq_single (k, (⟨0, by omega⟩ : Fin (m + 1)))]
+    rw [sub_apply (A := _), mul_apply, Finset.sum_eq_single (k, (⟨0, by omega⟩ : Fin (m + 1)))]
     · rw [rCheckMat_apply_col0, if_pos rfl, rotOp_apply]
       simp only
       -- only `β = γ = m − k` and `y = (0, k)` survive

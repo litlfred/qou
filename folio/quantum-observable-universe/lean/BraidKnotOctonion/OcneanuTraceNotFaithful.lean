@@ -71,7 +71,7 @@ def colThree : YoungDiagram := YoungDiagram.ofRowLens [1, 1, 1] (by decide)
 theorem colThree_card : colThree.cells.card = 3 := by decide
 
 theorem colThree_rowLen_two : 0 < colThree.rowLen 2 := by
-  rw [colThree, QOU.MathlibExt.WenzlSchurElementBridge.rowLen_ofRowLens_getD]
+  rw [colThree, QOU.MathlibExt.WenzlSchurElementBridge.rowLen_ofRowLens_getD (hl := by decide)]
   norm_num
 
 /-- **The weight vanishes on the column shape.**  This is the invariant the

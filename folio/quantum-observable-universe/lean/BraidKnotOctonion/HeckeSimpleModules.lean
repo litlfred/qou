@@ -1,6 +1,9 @@
 import BraidKnotOctonion.HeckeWedderburnGeneral
 import HeckeTemperleyLieb.SYTInsertMax
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Halverson–Ram, Theorem 2.4 for `r = 1`: the simple `H_{n+1}(q)`-modules
 
@@ -191,7 +194,7 @@ theorem exists_iso_col (M : Type*) [AddCommGroup M] [Module A M] [IsSimpleModule
     have hX : Φ.symm (Pi.single i (Matrix.single a k ((v : d i → K) k)⁻¹)) *
         Φ.symm (Pi.single i (colMat (v : d i → K) a)) = E i a a := by
       rw [Phi_symm_mul_apply, ← Pi.single_mul, single_mul_colMat, inv_mul_cancel₀ hk]
-    rw [← hX, MulAction.mul_smul, ← hf_apply, hv, smul_zero]
+    rw [← hX, mul_smul, ← hf_apply, hv, smul_zero]
   have hsurj : Function.Surjective f := by
     have hne : LinearMap.range f ≠ ⊥ := by
       intro h

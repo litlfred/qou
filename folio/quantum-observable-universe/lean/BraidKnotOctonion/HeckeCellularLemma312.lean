@@ -183,6 +183,6 @@ theorem lemma_3_12 (h : Specht.nOf μ = n + 1) (hg : (i + 1, j) ∈ μ)
       apply hne
       rw [← hdt, htg, dOf_garnirTab]
   · have hsplit := Finset.add_sum_erase E (fun e => xComp K q (rowComp μ h) * Tw K q n e) hegE
-    simp only at hsplit
+    try simp only at hsplit
     rw [dOf_garnirTab, eq_sub_iff_add_eq]
     exact hsplit.trans (hZE.symm.trans hZF)

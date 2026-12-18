@@ -445,7 +445,7 @@ theorem beltW_strVec (x : StrIdx m) :
   rw [smul_smul, smul_smul, mul_comm _ ((qfact (s ^ 2) x.2)⁻¹),
     mul_comm _ ((qfact (s ^ 2) x.2)⁻¹), ← smul_smul, ← smul_smul] at h2
   have h3 := smul_right_injective _ hpf h2
-  simp only at h3
+  try simp only at h3
   unfold beltSc
   rw [div_eq_inv_mul, ← smul_smul, ← h3, smul_smul, inv_mul_cancel₀ hN, one_smul]
 
