@@ -11,6 +11,10 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: these proofs unfold quotient-algebra and vector-literal definitions at default
+-- transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Reverse Crystal Limit `q → ∞`, `0`-Hecke Duality, and KL Bar Involution for All `n`
 
@@ -410,7 +414,7 @@ noncomputable instance : Algebra (Polynomial R) (InvPolyHecke R n) :=
   inferInstanceAs (Algebra (Polynomial R) (RingQuot (InvPolyHeckeRel R n)))
 
 /-- Rescaled generator `τ̂_i` (`= q⁻¹ σ_i`) of `InvPolyHecke R n`. -/
-def τHat (i : Fin n) : InvPolyHecke R n :=
+noncomputable def τHat (i : Fin n) : InvPolyHecke R n :=
   RingQuot.mkAlgHom (Polynomial R) (InvPolyHeckeRel R n) (ι (Polynomial R) i)
 
 /-- Quadratic relation `τ̂_i² = (1 - X) • τ̂_i + X • 1` in `InvPolyHecke R n`. -/
@@ -701,7 +705,7 @@ noncomputable def invPolyToLaurentHom (R : Type*) [CommRing R] (n : ℕ) :
         IwahoriHecke.σ_commute (LaurentPolynomial R) (LaurentPolynomial.T 1) n i j hij])).toRingHom
 
 /-- Scalar bar involution `T k ↦ T (-k)` on `LaurentPolynomial R` as an `R`-algebra equivalence. -/
-def laurentBarEquiv (R : Type*) [CommRing R] :
+noncomputable def laurentBarEquiv (R : Type*) [CommRing R] :
     LaurentPolynomial R ≃ₐ[R] LaurentPolynomial R :=
   AddMonoidAlgebra.domCongr R R (AddEquiv.neg ℤ)
 
@@ -710,19 +714,16 @@ def laurentBarEquiv (R : Type*) [CommRing R] :
 theorem laurentBarEquiv_T (R : Type*) [CommRing R] (k : ℤ) :
     laurentBarEquiv R (LaurentPolynomial.T k) = LaurentPolynomial.T (-k) := by
   unfold laurentBarEquiv LaurentPolynomial.T
-  exact AddMonoidAlgebra.domCongr_single R R (AddEquiv.neg ℤ) k 1
+  exact AddMonoidAlgebra.domCongr_single (R := R) (A := R) (AddEquiv.neg ℤ) k 1
 
 /-- `laurentBarEquiv` is an involution on `LaurentPolynomial R`. -/
 @[simp]
 theorem laurentBarEquiv_involutive (R : Type*) [CommRing R] (p : LaurentPolynomial R) :
     laurentBarEquiv R (laurentBarEquiv R p) = p := by
-  refine Finsupp.induction_linear p ?_ ?_ ?_
-  · simp
-  · intro f g hf hg
-    simp only [map_add, hf, hg]
-  · intro k a
-    change laurentBarEquiv R (laurentBarEquiv R (AddMonoidAlgebra.single k a)) =
-      AddMonoidAlgebra.single k a
+  induction p using AddMonoidAlgebra.induction_linear with
+  | zero => simp
+  | add f g hf hg => simp only [map_add, hf, hg]
+  | single k a =>
     unfold laurentBarEquiv
     rw [AddMonoidAlgebra.domCongr_single, AddMonoidAlgebra.domCongr_single]
     simp
@@ -785,7 +786,9 @@ noncomputable def klBarRingHom (R : Type*) [CommRing R] (n : ℕ) :
       Units.ext (IwahoriHecke.σ_braid (LaurentPolynomial R) (LaurentPolynomial.T 1) n i hi)
     have hinv := congrArg
       (fun u : (LaurentHecke R n)ˣ => ((u⁻¹ : (LaurentHecke R n)ˣ) : LaurentHecke R n)) hb
-    simpa only [mul_inv_rev, Units.val_mul, mul_assoc] using hinv
+    simp only [mul_inv_rev, Units.val_mul, mul_assoc] at hinv
+    rw [mul_assoc, mul_assoc]
+    exact hinv
   · have hc :
         IwahoriHecke.σUnit (LaurentPolynomial R) (LaurentPolynomial.T 1) n i *
             IwahoriHecke.σUnit (LaurentPolynomial R) (LaurentPolynomial.T 1) n j =
@@ -794,7 +797,8 @@ noncomputable def klBarRingHom (R : Type*) [CommRing R] (n : ℕ) :
       Units.ext (IwahoriHecke.σ_commute (LaurentPolynomial R) (LaurentPolynomial.T 1) n i j hij)
     have hinv := congrArg
       (fun u : (LaurentHecke R n)ˣ => ((u⁻¹ : (LaurentHecke R n)ˣ) : LaurentHecke R n)) hc
-    simpa only [mul_inv_rev, Units.val_mul] using hinv.symm
+    simp only [mul_inv_rev, Units.val_mul] at hinv
+    exact hinv.symm
 
 /-- Scalar action of `klBarRingHom`. -/
 @[simp]
@@ -849,7 +853,7 @@ theorem klBarRingHom_comp_self (R : Type*) [CommRing R] (n : ℕ) :
     `n : ℕ` over `[CommRing R]`. -/
 noncomputable def klBarRingEquiv (R : Type*) [CommRing R] (n : ℕ) :
     LaurentHecke R n ≃+* LaurentHecke R n :=
-  RingEquiv.ofHomInv (klBarRingHom R n) (klBarRingHom R n)
+  RingEquiv.ofRingHom (klBarRingHom R n) (klBarRingHom R n)
     (klBarRingHom_comp_self R n) (klBarRingHom_comp_self R n)
 
 /-- Involutive property `klBarRingEquiv (klBarRingEquiv x) = x`. -/

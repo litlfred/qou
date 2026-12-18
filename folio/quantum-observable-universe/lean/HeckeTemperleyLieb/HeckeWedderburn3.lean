@@ -81,7 +81,7 @@ theorem rho_injective (hq : q ≠ 0) : Function.Injective (rho q hq) := by
 /-- **`ρ` is bijective** (`q ≠ 0`): injective + equal finrank (`6 = 6`). -/
 theorem rho_bijective (hq : q ≠ 0) : Function.Bijective (rho q hq) := by
   haveI : FiniteDimensional ℝ (Hecke ℝ q q⁻¹ 2) :=
-    FiniteDimensional.of_fintype_basis (sixBasis q hq)
+    Module.Finite.of_basis (sixBasis q hq)
   have hfin : Module.finrank ℝ (Hecke ℝ q q⁻¹ 2)
       = Module.finrank ℝ (ℝ × ℝ × Matrix (Fin 2) (Fin 2) ℝ) := by
     rw [finrank_hecke3 q hq, finrank_rhs]
