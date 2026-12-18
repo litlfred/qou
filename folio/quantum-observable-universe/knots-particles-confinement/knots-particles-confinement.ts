@@ -66,7 +66,9 @@ export default chapter({
       blocks: [
         "nucleon-derivation-intro",
         "crossing-energy",
+        "crossing-energy-decomposition",
         "coulomb-charge",
+        "hopf-diquark",
         "quark-antiquark-production",
         "four-term-pair-nucleon",
         "four-term-pair-nucleon-table1-data",

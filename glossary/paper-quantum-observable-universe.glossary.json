@@ -163,8 +163,8 @@
       "prefLabel": "mirror unknot",
       "definition": "The **antineutrino** corresponds to the **mirror unknot** $T_{1,0}^{\\sigma}$. It serves as the antiparticle of the neutrino: the [antiparticle](#def:antiparticle) is the mirror word $\\sigma_1^{-1}$, with framing $-1$, and the dual strand weight. Its mass equals the neutrino's because the unknot is amphichiral.",
       "notation": "antineutrino-knot",
-      "scopeNote": "Defined at def:antineutrino-knot (definition) in \"Predicted Particle Spectra\", section \"Fundamental fermions\"; Lean: qou:QOU.StandardModel.Particles.antineutrinoWord.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/antineutrino-knot.md#def:antineutrino-knot",
+      "scopeNote": "Defined at def:antineutrino-knot (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.StandardModel.Particles.antineutrinoWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/antineutrino-knot.md#def:antineutrino-knot",
       "status": "authored"
     },
     {
@@ -172,8 +172,8 @@
       "prefLabel": "antiparticle",
       "definition": "The **antiparticle** of a particle word $w \\in B_n$ whose strands carry weights $\\lambda_1, \\dots, \\lambda_n$ of the fibre $V$ is its CP image: the mirror word $w^{\\sigma}$, obtained by reversing every crossing, $\\sigma_i^{\\varepsilon} \\mapsto \\sigma_i^{-\\varepsilon}$ with the letters kept in order, with every strand weight replaced by its dual, $\\lambda_i \\mapsto -\\lambda_i$. Here $\\lambda_i$ is the whole weight of the strand, so $T_3$, the baryon number $B$ and the hypercharge $Y$ all change sign:",
       "notation": "antiparticle",
-      "scopeNote": "Defined at def:antiparticle (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.antiparticleCP.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/antiparticle.md#def:antiparticle",
+      "scopeNote": "Defined at def:antiparticle (definition) in \"Particles\", section \"Antiparticles\"; Lean: qou:QOU.StandardModel.Particles.antiparticleCP.",
+      "source": "folio/quantum-observable-universe/particles-defined/antiparticle.md#def:antiparticle",
       "status": "authored"
     },
     {
@@ -190,8 +190,8 @@
       "prefLabel": "antiquark",
       "definition": "The [up](#def:up-quark) and [down](#def:down-quark) quarks are the generation-$1$ quarks of weight $+1$ and $-1$. The **antiquark** of a quark is its [antiparticle](#def:antiparticle), the CP image: its strand weight is dualised, $2T_3 \\mapsto -2T_3$, with the baryon number and the hypercharge changing sign as well; its crossings are reversed; and its generation index is kept. No crossing or strand datum of $\\mathcal{B}_3$ carries the generation index; it is recorded on the strand.",
       "notation": "antiquark",
-      "scopeNote": "Defined at def:quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/quark.md#def:quark",
+      "scopeNote": "Defined at def:quark (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
+      "source": "folio/quantum-observable-universe/particles-defined/quark.md#def:quark",
       "status": "authored"
     },
     {
@@ -226,8 +226,8 @@
       "prefLabel": "atom",
       "definition": "*An **atom of type $(Z, N)$**, or **atom word**, is an element $T_w$ of the Hecke algebra $H_{n(K)}(q)$ whose Gröbner–Shirshov normal form admits a block decomposition:*",
       "notation": "atom",
-      "scopeNote": "Defined at def:atom-word (definition) in \"Knots, Particles, and Confinement\", section \"Atom and isotope words\"; Lean: qou:QOU.BraidKnot.AtomWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/atom-word.md#def:atom-word",
+      "scopeNote": "Defined at def:atom-word (definition) in \"Particles\", section \"Nuclei and atoms\"; Lean: qou:QOU.BraidKnot.AtomWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/atom-word.md#def:atom-word",
       "status": "authored"
     },
     {
@@ -235,8 +235,8 @@
       "prefLabel": "atom word",
       "definition": "*An **atom of type $(Z, N)$**, or **atom word**, is an element $T_w$ of the Hecke algebra $H_{n(K)}(q)$ whose Gröbner–Shirshov normal form admits a block decomposition:*",
       "notation": "atom-word",
-      "scopeNote": "Defined at def:atom-word (definition) in \"Knots, Particles, and Confinement\", section \"Atom and isotope words\"; Lean: qou:QOU.BraidKnot.AtomWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/atom-word.md#def:atom-word",
+      "scopeNote": "Defined at def:atom-word (definition) in \"Particles\", section \"Nuclei and atoms\"; Lean: qou:QOU.BraidKnot.AtomWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/atom-word.md#def:atom-word",
       "status": "authored"
     },
     {
@@ -280,8 +280,8 @@
       "prefLabel": "bare photon",
       "definition": "The bare photon is the class of $\\gamma(0,0,0) = \\mathbf{1}$, which is $\\{\\mathbf{1}\\}$: the empty knot. Its representative is the identity element, not the unknot $0_1$, which is a closed strand and denotes the neutrino ([notation](#prose:notation-collisions)).",
       "notation": "bare-photon",
-      "scopeNote": "Defined at def:photon (definition) in \"Bring's Surface\", section \"Torus-knot generators and the Hecke photon vertex\"; Lean: qou:QOU.StandardModel.PhotonClass.photonClass.",
-      "source": "folio/quantum-observable-universe/brings-surface/photon.md#def:photon",
+      "scopeNote": "Defined at def:photon (definition) in \"Particles\", section \"The photon\"; Lean: qou:QOU.StandardModel.PhotonClass.photonClass.",
+      "source": "folio/quantum-observable-universe/particles-defined/photon.md#def:photon",
       "status": "authored"
     },
     {
@@ -307,8 +307,8 @@
       "prefLabel": "Beta decay",
       "definition": "Beta decay inserts the weak-force torus knot $T_{3,5}$ at the converting quark of a nuclear Gröbner–Shirshov normal form $\\mathcal{N}(Z, N)$. The braid word is $\\beta_{T_{3,5}} = (\\sigma_1\\sigma_2)^5$. It has $10$ crossings. The operation concludes with re-reduction. The emitted electron is the word $e^- = \\sigma_0\\sigma_1\\sigma_0$ ([electron](#def:electron-knot)), whose closure is the Hopf link; the positron is $e^+ = \\sigma_0^{-1}\\sigma_1^{-1}\\sigma_0^{-1}$ ([positron](#def:positron-knot)). Written in the generators $\\sigma_0, \\sigma_1$ of the electron word, the vertex is $(\\sigma_0\\sigma_1)^5$, and it carries the electron word as a braid factor:",
       "notation": "beta-decay-skein",
-      "scopeNote": "Defined at def:beta-decay-skein (definition) in \"Predicted Particle Spectra\", section \"Beta-decay skein surgery and the lepton continuant tower\"; Lean: qou:QOU.Archimedean.BetaDecaySkein.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.md#def:beta-decay-skein",
+      "scopeNote": "Defined at def:beta-decay-skein (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.Archimedean.BetaDecaySkein.",
+      "source": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.md#def:beta-decay-skein",
       "status": "authored"
     },
     {
@@ -361,8 +361,8 @@
       "prefLabel": "Borromean baryon",
       "definition": "A **Borromean baryon** is a hadron whose three constituents are unknots $K_{0_1}$ joined by the Borromean link $\\mathcal{B}_3$ and bound by the Hopf link $\\mathcal{L}_H$:",
       "notation": "borromean-baryon",
-      "scopeNote": "Defined at def:borromean-baryon (definition) in \"Knots, Particles, and Confinement\", section \"Borromean Baryons and Reidemeister Invariance\"; Lean: qou:QOU.Archimedean.BorromeanBaryon.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/borromean-baryon.md#def:borromean-baryon",
+      "scopeNote": "Defined at def:borromean-baryon (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.Archimedean.BorromeanBaryon.",
+      "source": "folio/quantum-observable-universe/particles-defined/borromean-baryon.md#def:borromean-baryon",
       "status": "authored"
     },
     {
@@ -388,8 +388,8 @@
       "prefLabel": "bottom quark",
       "definition": "The heavier quarks are named by weight and generation, as the [strange quark](#def:strange-quark) is: the **charm quark** has weight $+1$ and generation $2$, the **bottom quark** weight $-1$ and generation $3$, and the **top quark** weight $+1$ and generation $3$.",
       "notation": "bottom-quark",
-      "scopeNote": "Defined at def:quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/quark.md#def:quark",
+      "scopeNote": "Defined at def:quark (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
+      "source": "folio/quantum-observable-universe/particles-defined/quark.md#def:quark",
       "status": "authored"
     },
     {
@@ -433,8 +433,8 @@
       "prefLabel": "branch link",
       "definition": "**Branch links.** *Each averaged letter of the atom word, such as the $\\mathfrak{p}\\mathfrak{n}$ weight $\\tfrac{1}{2}(\\sigma + \\sigma^{-1})$, is the mean of two braid letters. Fixing one sign at every averaged letter gives a braid word $\\beta$ on $n(K)$ strands; its Markov closure $\\hat\\beta$ is a **branch link** of the atom. The atom word is the weighted mean of the images $T_\\beta$ over all branches, so it is in general not the image of a single braid.*",
       "notation": "branch-link",
-      "scopeNote": "Defined at def:atom-word (definition) in \"Knots, Particles, and Confinement\", section \"Atom and isotope words\"; Lean: qou:QOU.BraidKnot.AtomWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/atom-word.md#def:atom-word",
+      "scopeNote": "Defined at def:atom-word (definition) in \"Particles\", section \"Nuclei and atoms\"; Lean: qou:QOU.BraidKnot.AtomWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/atom-word.md#def:atom-word",
       "status": "authored"
     },
     {
@@ -649,8 +649,8 @@
       "prefLabel": "meson",
       "definition": "A **meson** is a valence-2 [hadron](#def:hadron): a quark and an antiquark. Its braid word is the Hopf class",
       "notation": "categorical-meson",
-      "scopeNote": "Defined at def:categorical-meson (definition) in \"Knots, Particles, and Confinement\", section \"Categorical neutron and meson\"; Lean: qou:QOU.Torsion.CategoricalMeson.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-meson.md#def:categorical-meson",
+      "scopeNote": "Defined at def:categorical-meson (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.Torsion.CategoricalMeson.",
+      "source": "folio/quantum-observable-universe/particles-defined/categorical-meson.md#def:categorical-meson",
       "status": "authored"
     },
     {
@@ -667,8 +667,8 @@
       "prefLabel": "categorical neutron",
       "definition": "The **neutron**, or **categorical neutron**, is the baryon characterized by the $1 + 2$ crossing partition: one up quark and two down quarks embedded in the Borromean braid $\\mathcal{B}_3$.",
       "notation": "categorical-neutron",
-      "scopeNote": "Defined at def:categorical-neutron (definition) in \"Knots, Particles, and Confinement\", section \"Categorical neutron and meson\"; Lean: qou:QOU.StandardModel.Particles.neutronContent.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.md#def:categorical-neutron",
+      "scopeNote": "Defined at def:categorical-neutron (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.StandardModel.Particles.neutronContent.",
+      "source": "folio/quantum-observable-universe/particles-defined/categorical-neutron.md#def:categorical-neutron",
       "status": "authored"
     },
     {
@@ -685,8 +685,8 @@
       "prefLabel": "categorical proton",
       "definition": "*The **proton**, or **categorical proton**, is the baryon governed by the $2 + 1$ strand-weight partition: two up quarks (strand weight $T_3 = +\\tfrac12$) and one down quark (strand weight $T_3 = -\\tfrac12$) bound within the Borromean braid $\\mathcal{B}_3$.*",
       "notation": "categorical-proton",
-      "scopeNote": "Defined at def:categorical-proton (definition) in \"Knots, Particles, and Confinement\", section \"Hadron Algebra and Knot Factorisation\"; Lean: qou:QOU.StandardModel.Particles.protonContent.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.md#def:categorical-proton",
+      "scopeNote": "Defined at def:categorical-proton (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.StandardModel.Particles.protonContent.",
+      "source": "folio/quantum-observable-universe/particles-defined/categorical-proton.md#def:categorical-proton",
       "status": "authored"
     },
     {
@@ -820,8 +820,8 @@
       "prefLabel": "charm quark",
       "definition": "The heavier quarks are named by weight and generation, as the [strange quark](#def:strange-quark) is: the **charm quark** has weight $+1$ and generation $2$, the **bottom quark** weight $-1$ and generation $3$, and the **top quark** weight $+1$ and generation $3$.",
       "notation": "charm-quark",
-      "scopeNote": "Defined at def:quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/quark.md#def:quark",
+      "scopeNote": "Defined at def:quark (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
+      "source": "folio/quantum-observable-universe/particles-defined/quark.md#def:quark",
       "status": "authored"
     },
     {
@@ -1054,8 +1054,8 @@
       "prefLabel": "colour weights",
       "definition": "Let $R$ be a commutative ring with a chosen unit $q \\in R^\\times$, let $H_3(R,q)$ be the Iwahori--Hecke algebra with generators $\\sigma_0, \\sigma_1$, and let $B \\subset H_3(R,q)^\\times$ be the subgroup generated by $\\sigma_0$ and $\\sigma_1$, the image of the braid group $B_3$. For colour weights $(\\varphi_0, \\varphi_1, \\varphi_{01}) \\in R^3$ put",
       "notation": "colour-weights",
-      "scopeNote": "Defined at def:photon (definition) in \"Bring's Surface\", section \"Torus-knot generators and the Hecke photon vertex\"; Lean: qou:QOU.StandardModel.PhotonClass.photonClass.",
-      "source": "folio/quantum-observable-universe/brings-surface/photon.md#def:photon",
+      "scopeNote": "Defined at def:photon (definition) in \"Particles\", section \"The photon\"; Lean: qou:QOU.StandardModel.PhotonClass.photonClass.",
+      "source": "folio/quantum-observable-universe/particles-defined/photon.md#def:photon",
       "status": "authored"
     },
     {
@@ -1414,8 +1414,8 @@
       "prefLabel": "down quark",
       "definition": "*The **down quark** is an unknot localized in a color tube within the Borromean link $\\mathcal{B}_3$, whose strand carries the **down weight** $T_3 = -\\tfrac12$ of the fibre $V$. It differs from the up quark by the strand weight, not by crossing orientation; the antiquark carries the dual weight.*",
       "notation": "down-quark",
-      "scopeNote": "Defined at def:down-quark (definition) in \"Knots, Particles, and Confinement\", section \"Nucleon derivation from pair production\"; Lean: qou:QOU.StandardModel.Particles.downQuark.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/down-quark.md#def:down-quark",
+      "scopeNote": "Defined at def:down-quark (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.downQuark.",
+      "source": "folio/quantum-observable-universe/particles-defined/down-quark.md#def:down-quark",
       "status": "authored"
     },
     {
@@ -1468,8 +1468,8 @@
       "prefLabel": "electron",
       "definition": "The **electron** is the braid word",
       "notation": "electron-knot",
-      "scopeNote": "Defined at def:electron-knot (definition) in \"Predicted Particle Spectra\", section \"Fundamental fermions\"; Lean: qou:QOU.StandardModel.Particles.electronWord.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/electron-knot.md#def:electron-knot",
+      "scopeNote": "Defined at def:electron-knot (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.StandardModel.Particles.electronWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/electron-knot.md#def:electron-knot",
       "status": "authored"
     },
     {
@@ -1810,8 +1810,8 @@
       "prefLabel": "gluon",
       "definition": "Let $\\rho$ be the seminormal representation of $H_4(q)$ on the $(3,1)$ block, with basis the standard tableaux $T$ of shape $(3,1)$, and let $L_0,\\dots,L_3$ be the Jucys--Murphy elements. A **gluon** is a nonzero traceless endomorphism $X$ of the $(3,1)$ block that is an eigenvector of $\\operatorname{ad}\\rho(L_k)$ for every $k$.",
       "notation": "gluon",
-      "scopeNote": "Defined at def:gluon (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.IsGluon.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/gluon.md#def:gluon",
+      "scopeNote": "Defined at def:gluon (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.IsGluon.",
+      "source": "folio/quantum-observable-universe/particles-defined/gluon.md#def:gluon",
       "status": "authored"
     },
     {
@@ -2017,8 +2017,8 @@
       "prefLabel": "hadron",
       "definition": "Let $K_1, \\ldots, K_n$ be prime knot types in the representation category $\\mathbf{C}$. Let $\\mathcal{L}$ be a link encoding their internal entanglement. A **hadron** is a composite",
       "notation": "hadron",
-      "scopeNote": "Defined at def:hadron (definition) in \"Knots, Particles, and Confinement\", section \"Hadron Algebra and Knot Factorisation\"; Lean: qou:QOU.Hadron.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/hadron.md#def:hadron",
+      "scopeNote": "Defined at def:hadron (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.Hadron.",
+      "source": "folio/quantum-observable-universe/particles-defined/hadron.md#def:hadron",
       "status": "authored"
     },
     {
@@ -2098,8 +2098,8 @@
       "prefLabel": "Higgs boson",
       "definition": "The **Higgs boson** is the braid word",
       "notation": "higgs-boson",
-      "scopeNote": "Defined at def:higgs-boson (definition) in \"Knots, Particles, and Confinement\", section \"Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder\"; Lean: qou:QOU.StandardModel.Particles.higgsBosonWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/higgs-boson.md#def:higgs-boson",
+      "scopeNote": "Defined at def:higgs-boson (definition) in \"Particles\", section \"The weak bosons and the Higgs\"; Lean: qou:QOU.StandardModel.Particles.higgsBosonWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/higgs-boson.md#def:higgs-boson",
       "status": "authored"
     },
     {
@@ -2107,8 +2107,8 @@
       "prefLabel": "Higgs field",
       "definition": "The **Higgs field** is the braid word",
       "notation": "higgs-field",
-      "scopeNote": "Defined at def:higgs-field (definition) in \"Knots, Particles, and Confinement\", section \"Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder\"; Lean: qou:QOU.StandardModel.Particles.higgsFieldWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/higgs-field.md#def:higgs-field",
+      "scopeNote": "Defined at def:higgs-field (definition) in \"Particles\", section \"The weak bosons and the Higgs\"; Lean: qou:QOU.StandardModel.Particles.higgsFieldWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/higgs-field.md#def:higgs-field",
       "status": "authored"
     },
     {
@@ -2170,8 +2170,8 @@
       "prefLabel": "Hopf diquark",
       "definition": "A **Hopf diquark** is a pair of quarks $(\\mathfrak{q}_i^a, \\mathfrak{q}_j^b)$ in distinct color tubes $a \\neq b$ of Bring's surface, joined by the Hopf link $\\mathcal{L}_H$:",
       "notation": "hopf-diquark",
-      "scopeNote": "Defined at def:hopf-diquark (definition) in \"Physical Observations\", section \"Strangelet crossing energy and Hopf-diquark deconfinement\"; Lean: qou:QOU.Archimedean.HopfDiquark.",
-      "source": "folio/quantum-observable-universe/observations/hopf-diquark.md#def:hopf-diquark",
+      "scopeNote": "Defined at def:hopf-diquark (definition) in \"Knots, Particles, and Confinement\", section \"Nucleon derivation from pair production\"; Lean: qou:QOU.Archimedean.HopfDiquark.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.md#def:hopf-diquark",
       "status": "authored"
     },
     {
@@ -2323,8 +2323,8 @@
       "prefLabel": "isotopes",
       "definition": "*Two atom words $K_1, K_2$ of types $(Z, N_1)$ and $(Z, N_2)$ are **isotopes** iff their NF block decompositions agree on the proton-quark block:*",
       "notation": "isotope-word",
-      "scopeNote": "Defined at def:isotope-word (definition) in \"Knots, Particles, and Confinement\", section \"Atom and isotope words\"; Lean: qou:QOU.BraidsAndKnots.IsotopeWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/isotope-word.md#def:isotope-word",
+      "scopeNote": "Defined at def:isotope-word (definition) in \"Particles\", section \"Nuclei and atoms\"; Lean: qou:QOU.BraidsAndKnots.IsotopeWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/isotope-word.md#def:isotope-word",
       "status": "authored"
     },
     {
@@ -2350,8 +2350,8 @@
       "prefLabel": "kaon",
       "definition": "The **kaon** $K^+$ is the two-strand meson word $\\sigma_0^2 \\in B_2$ with an up quark on one strand and an anti-strange quark on the other; $K^-$ is $\\sigma_0^{-2}$ with a strange quark and an anti-up quark. The kaon has the word of the [pion](#def:pion) and differs from it only in the generation of one strand.",
       "notation": "kaon",
-      "scopeNote": "Defined at def:kaon (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.kaonPlus.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/kaon.md#def:kaon",
+      "scopeNote": "Defined at def:kaon (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.StandardModel.Particles.kaonPlus.",
+      "source": "folio/quantum-observable-universe/particles-defined/kaon.md#def:kaon",
       "status": "authored"
     },
     {
@@ -2431,8 +2431,8 @@
       "prefLabel": "lepton",
       "definition": "A **lepton** is one of:",
       "notation": "lepton",
-      "scopeNote": "Defined at def:lepton (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Lepton.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/lepton.md#def:lepton",
+      "scopeNote": "Defined at def:lepton (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.StandardModel.Particles.Lepton.",
+      "source": "folio/quantum-observable-universe/particles-defined/lepton.md#def:lepton",
       "status": "authored"
     },
     {
@@ -2818,8 +2818,8 @@
       "prefLabel": "muon",
       "definition": "The **muon** is the braid word",
       "notation": "muon",
-      "scopeNote": "Defined at def:muon (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.muonWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/muon.md#def:muon",
+      "scopeNote": "Defined at def:muon (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.StandardModel.Particles.muonWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/muon.md#def:muon",
       "status": "authored"
     },
     {
@@ -3394,8 +3394,8 @@
       "prefLabel": "neutrino",
       "definition": "The **neutrino** corresponds to the unknot $K_{0_1}$.",
       "notation": "neutrino-knot",
-      "scopeNote": "Defined at def:neutrino-knot (definition) in \"Mass Analysis\", section \"Borromean Nucleon Topology and the Aether Flavor-Split Polynomial\"; Lean: qou:QOU.StandardModel.Particles.neutrinoWord.",
-      "source": "folio/quantum-observable-universe/mass-theory/neutrino-knot.md#def:neutrino-knot",
+      "scopeNote": "Defined at def:neutrino-knot (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.StandardModel.Particles.neutrinoWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/neutrino-knot.md#def:neutrino-knot",
       "status": "authored"
     },
     {
@@ -3403,8 +3403,8 @@
       "prefLabel": "neutron",
       "definition": "The **neutron**, or **categorical neutron**, is the baryon characterized by the $1 + 2$ crossing partition: one up quark and two down quarks embedded in the Borromean braid $\\mathcal{B}_3$.",
       "notation": "neutron",
-      "scopeNote": "Defined at def:categorical-neutron (definition) in \"Knots, Particles, and Confinement\", section \"Categorical neutron and meson\"; Lean: qou:QOU.StandardModel.Particles.neutronContent.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.md#def:categorical-neutron",
+      "scopeNote": "Defined at def:categorical-neutron (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.StandardModel.Particles.neutronContent.",
+      "source": "folio/quantum-observable-universe/particles-defined/categorical-neutron.md#def:categorical-neutron",
       "status": "authored"
     },
     {
@@ -3646,8 +3646,8 @@
       "prefLabel": "photon",
       "definition": "The photon with colour weights $\\varphi$ is the class of $\\gamma(\\varphi)$ under conjugation by $B$,",
       "notation": "photon",
-      "scopeNote": "Defined at def:photon (definition) in \"Bring's Surface\", section \"Torus-knot generators and the Hecke photon vertex\"; Lean: qou:QOU.StandardModel.PhotonClass.photonClass.",
-      "source": "folio/quantum-observable-universe/brings-surface/photon.md#def:photon",
+      "scopeNote": "Defined at def:photon (definition) in \"Particles\", section \"The photon\"; Lean: qou:QOU.StandardModel.PhotonClass.photonClass.",
+      "source": "folio/quantum-observable-universe/particles-defined/photon.md#def:photon",
       "status": "authored"
     },
     {
@@ -3673,8 +3673,8 @@
       "prefLabel": "pion",
       "definition": "The **pion** $\\pi^+$ is the two-strand meson word $\\sigma_0^2 \\in B_2$ with an up quark on one strand and an anti-down quark on the other. $\\pi^-$ is its [antiparticle](#def:antiparticle): the mirror word $\\sigma_0^{-2}$ with the dual weights, a down quark and an anti-up quark. The closure of $\\pi^+$ is the positive Hopf link, with linking number $+1$, and that of $\\pi^-$ is the negative Hopf link, with linking number $-1$.",
       "notation": "pion",
-      "scopeNote": "Defined at def:pion (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.pionPlus.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/pion.md#def:pion",
+      "scopeNote": "Defined at def:pion (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.StandardModel.Particles.pionPlus.",
+      "source": "folio/quantum-observable-universe/particles-defined/pion.md#def:pion",
       "status": "authored"
     },
     {
@@ -3754,8 +3754,8 @@
       "prefLabel": "positron",
       "definition": "The **positron** is the [antiparticle](#def:antiparticle) of the electron: the mirror word $\\sigma_0^{-1}\\sigma_1^{-1}\\sigma_0^{-1} \\in B_3$, whose closure is the negative Hopf link, with every strand weight replaced by its dual.",
       "notation": "positron-knot",
-      "scopeNote": "Defined at def:positron-knot (definition) in \"Predicted Particle Spectra\", section \"Fundamental fermions\"; Lean: qou:QOU.StandardModel.Particles.positronWord.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/positron-knot.md#def:positron-knot",
+      "scopeNote": "Defined at def:positron-knot (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.StandardModel.Particles.positronWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/positron-knot.md#def:positron-knot",
       "status": "authored"
     },
     {
@@ -3817,8 +3817,8 @@
       "prefLabel": "proton",
       "definition": "*The **proton**, or **categorical proton**, is the baryon governed by the $2 + 1$ strand-weight partition: two up quarks (strand weight $T_3 = +\\tfrac12$) and one down quark (strand weight $T_3 = -\\tfrac12$) bound within the Borromean braid $\\mathcal{B}_3$.*",
       "notation": "proton",
-      "scopeNote": "Defined at def:categorical-proton (definition) in \"Knots, Particles, and Confinement\", section \"Hadron Algebra and Knot Factorisation\"; Lean: qou:QOU.StandardModel.Particles.protonContent.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.md#def:categorical-proton",
+      "scopeNote": "Defined at def:categorical-proton (definition) in \"Particles\", section \"Hadrons: mesons and baryons\"; Lean: qou:QOU.StandardModel.Particles.protonContent.",
+      "source": "folio/quantum-observable-universe/particles-defined/categorical-proton.md#def:categorical-proton",
       "status": "authored"
     },
     {
@@ -4213,8 +4213,8 @@
       "prefLabel": "quark",
       "definition": "A **quark** is a strand of the Borromean braid $\\mathcal{B}_3 = (\\sigma_0\\sigma_1^{-1})^3$ carrying three data:",
       "notation": "quark",
-      "scopeNote": "Defined at def:quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/quark.md#def:quark",
+      "scopeNote": "Defined at def:quark (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
+      "source": "folio/quantum-observable-universe/particles-defined/quark.md#def:quark",
       "status": "authored"
     },
     {
@@ -4978,8 +4978,8 @@
       "prefLabel": "stable at $q$",
       "definition": "*The coefficient vector $x(K, q) := (x_\\lambda)_\\lambda$ is determined by $T_w$. The atom $K$ is **stable at $q$** if and only if this vector is an integer point of the positivity cone:*",
       "notation": "stable-atom",
-      "scopeNote": "Defined at def:stable-atom (definition) in \"Knots, Particles, and Confinement\", section \"Atom and isotope words\"; Lean: qou:QOU.BraidKnot.StableAtom.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/stable-atom.md#def:stable-atom",
+      "scopeNote": "Defined at def:stable-atom (definition) in \"Particles\", section \"Nuclei and atoms\"; Lean: qou:QOU.BraidKnot.StableAtom.",
+      "source": "folio/quantum-observable-universe/particles-defined/stable-atom.md#def:stable-atom",
       "status": "authored"
     },
     {
@@ -4987,8 +4987,8 @@
       "prefLabel": "nucleus",
       "definition": "Let $\\mathfrak{p}$ and $\\mathfrak{n}$ be the categorical proton and neutron ([categorical proton](#def:categorical-proton), [categorical neutron](#def:categorical-neutron)). The **nucleus** with $Z$ protons and $N$ neutrons ($Z$ the **atomic number**) is the iterated Hopf link",
       "notation": "stable-nucleus",
-      "scopeNote": "Defined at def:stable-nucleus (definition) in \"Predicted Particle Spectra\", section \"Stable nucleus and torus knots\"; Lean: qou:QOU.Torsion.StableNucleus.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/stable-nucleus.md#def:stable-nucleus",
+      "scopeNote": "Defined at def:stable-nucleus (definition) in \"Particles\", section \"Nuclei and atoms\"; Lean: qou:QOU.Torsion.StableNucleus.",
+      "source": "folio/quantum-observable-universe/particles-defined/stable-nucleus.md#def:stable-nucleus",
       "status": "authored"
     },
     {
@@ -5032,8 +5032,8 @@
       "prefLabel": "strange quark",
       "definition": "The **strange quark** $\\mathfrak{s}$ is the [quark](#def:quark) of strand weight $2T_3 = -1$ and generation $2$. It has the weight and crossing orientation of the down quark and differs from it only in the generation index.",
       "notation": "strange-quark",
-      "scopeNote": "Defined at def:strange-quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.strangeQuark.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/strange-quark.md#def:strange-quark",
+      "scopeNote": "Defined at def:strange-quark (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.strangeQuark.",
+      "source": "folio/quantum-observable-universe/particles-defined/strange-quark.md#def:strange-quark",
       "status": "authored"
     },
     {
@@ -5140,8 +5140,8 @@
       "prefLabel": "tau lepton",
       "definition": "The **tau lepton** is the link class $T(2,6)$ of three-strand words, with representative",
       "notation": "tau-lepton",
-      "scopeNote": "Defined at def:tau-lepton (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.tauWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/tau-lepton.md#def:tau-lepton",
+      "scopeNote": "Defined at def:tau-lepton (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.StandardModel.Particles.tauWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/tau-lepton.md#def:tau-lepton",
       "status": "authored"
     },
     {
@@ -5185,8 +5185,8 @@
       "prefLabel": "top quark",
       "definition": "The heavier quarks are named by weight and generation, as the [strange quark](#def:strange-quark) is: the **charm quark** has weight $+1$ and generation $2$, the **bottom quark** weight $-1$ and generation $3$, and the **top quark** weight $+1$ and generation $3$.",
       "notation": "top-quark",
-      "scopeNote": "Defined at def:quark (definition) in \"Knots, Particles, and Confinement\", section \"Prime-Knot Particle Dictionary and Schur–Weyl Correspondence\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/quark.md#def:quark",
+      "scopeNote": "Defined at def:quark (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.Quark.",
+      "source": "folio/quantum-observable-universe/particles-defined/quark.md#def:quark",
       "status": "authored"
     },
     {
@@ -5320,8 +5320,8 @@
       "prefLabel": "up quark",
       "definition": "*The **up quark** is an unknot localized in a color tube of the Bring's surface within the Borromean link $\\mathcal{B}_3$, whose strand carries the **up weight** $T_3 = +\\tfrac12$ of the fibre $V$. The antiquark carries the dual antiparticle weight; the crossing signs are fixed by the word, not by the flavour.*",
       "notation": "up-quark",
-      "scopeNote": "Defined at def:up-quark (definition) in \"Knots, Particles, and Confinement\", section \"Nucleon derivation from pair production\"; Lean: qou:QOU.StandardModel.Particles.upQuark.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/up-quark.md#def:up-quark",
+      "scopeNote": "Defined at def:up-quark (definition) in \"Particles\", section \"Quarks and gluons\"; Lean: qou:QOU.StandardModel.Particles.upQuark.",
+      "source": "folio/quantum-observable-universe/particles-defined/up-quark.md#def:up-quark",
       "status": "authored"
     },
     {
@@ -5401,8 +5401,8 @@
       "prefLabel": "W boson",
       "definition": "The **W boson** $W^+$ is the braid word",
       "notation": "w-boson",
-      "scopeNote": "Defined at def:w-boson (definition) in \"Knots, Particles, and Confinement\", section \"Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder\"; Lean: qou:QOU.StandardModel.Particles.wBosonWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/w-boson.md#def:w-boson",
+      "scopeNote": "Defined at def:w-boson (definition) in \"Particles\", section \"The weak bosons and the Higgs\"; Lean: qou:QOU.StandardModel.Particles.wBosonWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/w-boson.md#def:w-boson",
       "status": "authored"
     },
     {
@@ -5536,8 +5536,8 @@
       "prefLabel": "Z boson",
       "definition": "The **Z boson** is the braid word",
       "notation": "z-boson",
-      "scopeNote": "Defined at def:z-boson (definition) in \"Knots, Particles, and Confinement\", section \"Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder\"; Lean: qou:QOU.StandardModel.Particles.zBosonWord.",
-      "source": "folio/quantum-observable-universe/knots-particles-confinement/z-boson.md#def:z-boson",
+      "scopeNote": "Defined at def:z-boson (definition) in \"Particles\", section \"The weak bosons and the Higgs\"; Lean: qou:QOU.StandardModel.Particles.zBosonWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/z-boson.md#def:z-boson",
       "status": "authored"
     },
     {

@@ -1380,7 +1380,7 @@
     },
     "QOU.Archimedean.HopfDiquark": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/observations/hopf-diquark.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean",
       "checked_at": "2026-11-21T20:07:28.774Z"
     },
     "QOU.Archimedean.integer_stability": {
@@ -1600,7 +1600,7 @@
     },
     "QOU.ArchimedeanUniverse.alpha_em_categorical_trace_ratio": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.lean",
       "checked_at": "2026-11-21T22:05:50.068Z"
     },
     "QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root": {
@@ -1702,7 +1702,7 @@
     },
     "QOU.Braiding.crossingEnergy_split": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean",
       "checked_at": "2026-11-21T20:07:45.885Z"
     },
     "QOU.Braiding.hecke_gen_poly_reduction": {

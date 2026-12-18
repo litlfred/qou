@@ -1579,7 +1579,7 @@
     "QOU.Archimedean.HopfDiquark": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/hopf-diquark.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean",
       "lean_sha": "d23bd3995dcf",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -1603,7 +1603,7 @@
     "QOU.Braiding.crossingEnergy_split": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean",
       "lean_sha": "5c49b81491ce",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9932,7 +9932,7 @@
     "QOU.ArchimedeanUniverse.alpha_em_categorical_trace_ratio": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.lean",
       "lean_sha": "9fa3ef90b6ff",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"

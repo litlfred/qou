@@ -2353,7 +2353,7 @@
    "name": "QOU.Archimedean.HopfDiquark",
    "short": "HopfDiquark",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/observations/hopf-diquark.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean",
    "line": 51,
    "prop_fields": 2,
    "fields": 6,

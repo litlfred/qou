@@ -6314,12 +6314,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/observations/crossing-energy-decomposition.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts",
         "label": "prop:crossing-energy-decomposition",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/observations/crossing-energy-decomposition.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -7403,12 +7403,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.ts",
+        "path": "content/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.ts",
         "label": "prop:alpha-em-categorical-trace-ratio",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 2,
@@ -7623,7 +7623,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/em-coupling-projection.ts",
+        "path": "content/quantum-observable-universe/mass-theory/em-coupling-projection.ts",
         "label": "prop:em-coupling-projection",
         "kind": "proposition",
         "sibling_lean_exists": false,

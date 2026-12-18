@@ -7955,7 +7955,7 @@
   "QOUBlocks:Observations.CrossingEnergyDecomposition": {
    "library": "QOUBlocks",
    "module": "Observations.CrossingEnergyDecomposition",
-   "source": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8043,7 +8043,7 @@
   "QOUBlocks:Observations.HopfDiquark": {
    "library": "QOUBlocks",
    "module": "Observations.HopfDiquark",
-   "source": "folio/quantum-observable-universe/observations/hopf-diquark.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8318,7 +8318,7 @@
   "QOUBlocks:PredictedSpectra.AlphaEmCategoricalTraceRatio": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.AlphaEmCategoricalTraceRatio",
-   "source": "folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

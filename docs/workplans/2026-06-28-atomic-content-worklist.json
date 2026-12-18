@@ -339,7 +339,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/hopf-diquark.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.md",
   "chapter": "observations"
  },
  {
@@ -3318,7 +3318,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/em-coupling-projection.md",
   "chapter": "predicted-spectra"
  },
  {

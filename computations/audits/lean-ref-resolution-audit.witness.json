@@ -18883,7 +18883,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts",
         "ref": "qou:QOU.Braiding.crossingEnergy_split",
         "kind": "proposition",
         "pkg": "qou",
@@ -18894,7 +18894,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean",
+          "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean",
           "folio/quantum-observable-universe/lean/QOU/Mass/CrossingEnergySelectionEqualsCount.lean"
         ],
         "grep_hit": true,
@@ -19094,7 +19094,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/hopf-diquark.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.ts",
         "ref": "qou:QOU.Archimedean.HopfDiquark",
         "kind": "definition",
         "pkg": "qou",
@@ -19105,7 +19105,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/observations/hopf-diquark.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19595,7 +19595,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.ts",
         "ref": "qou:QOU.ArchimedeanUniverse.alpha_em_categorical_trace_ratio",
         "kind": "proposition",
         "pkg": "qou",
@@ -19606,7 +19606,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean"
+          "folio/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20140,7 +20140,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/em-coupling-projection.ts",
         "ref": "qou:QOU.Archimedean.isEmCoupling_iff",
         "kind": "proposition",
         "pkg": "qou",

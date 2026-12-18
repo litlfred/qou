@@ -1662,7 +1662,7 @@
       "lean_sha": "25447490fcf6",
       "checked_at": "2026-06-13T03:15:39.401Z"
     },
-    "content/quantum-observable-universe/observations/crossing-energy-decomposition.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean": {
       "errors": [],
       "lean_sha": "aad112d21eb2",
       "checked_at": "2026-06-13T03:15:39.402Z"
@@ -1717,7 +1717,7 @@
       "lean_sha": "a4523498f03a",
       "checked_at": "2026-06-13T03:15:39.411Z"
     },
-    "content/quantum-observable-universe/observations/hopf-diquark.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean": {
       "errors": [],
       "lean_sha": "b95007fab2c2",
       "checked_at": "2026-06-13T03:15:39.416Z"
@@ -2327,7 +2327,7 @@
       "lean_sha": "6c65f701e0cb",
       "checked_at": "2026-06-13T03:15:39.651Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean": {
+    "content/quantum-observable-universe/mass-theory/alpha-em-categorical-trace-ratio.lean": {
       "errors": [],
       "lean_sha": "870b856da170",
       "checked_at": "2026-06-13T03:15:39.661Z"

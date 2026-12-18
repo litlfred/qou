@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T16:29:37.534Z",
+  "generated": "2026-12-18T18:14:07.493Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -157,18 +157,18 @@
     },
     {
       "slug": "antineutrino-knot",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Fundamental fermions",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:antineutrino-knot",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.antineutrinoWord"
     },
     {
       "slug": "antiparticle",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Antiparticles",
       "block": "def:antiparticle",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.antiparticleCP"
@@ -184,9 +184,9 @@
     },
     {
       "slug": "antiquark",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:quark",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.Quark"
@@ -220,18 +220,18 @@
     },
     {
       "slug": "atom",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope words",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Nuclei and atoms",
       "block": "def:atom-word",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.AtomWord"
     },
     {
       "slug": "atom-word",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope words",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Nuclei and atoms",
       "block": "def:atom-word",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.AtomWord"
@@ -274,9 +274,9 @@
     },
     {
       "slug": "bare-photon",
-      "chapter": "brings-surface",
-      "chapterTitle": "Bring's Surface",
-      "section": "Torus-knot generators and the Hecke photon vertex",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
       "block": "def:photon",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
@@ -301,9 +301,9 @@
     },
     {
       "slug": "beta-decay-skein",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Beta-decay skein surgery and the lepton continuant tower",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:beta-decay-skein",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.BetaDecaySkein"
@@ -355,9 +355,9 @@
     },
     {
       "slug": "borromean-baryon",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Borromean Baryons and Reidemeister Invariance",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:borromean-baryon",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.BorromeanBaryon"
@@ -382,9 +382,9 @@
     },
     {
       "slug": "bottom-quark",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:quark",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.Quark"
@@ -427,9 +427,9 @@
     },
     {
       "slug": "branch-link",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope words",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Nuclei and atoms",
       "block": "def:atom-word",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.AtomWord"
@@ -643,9 +643,9 @@
     },
     {
       "slug": "categorical-meson",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Categorical neutron and meson",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-meson",
       "kind": "definition",
       "lean": "qou:QOU.Torsion.CategoricalMeson"
@@ -661,9 +661,9 @@
     },
     {
       "slug": "categorical-neutron",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Categorical neutron and meson",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-neutron",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.neutronContent"
@@ -679,9 +679,9 @@
     },
     {
       "slug": "categorical-proton",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Hadron Algebra and Knot Factorisation",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-proton",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.protonContent"
@@ -814,9 +814,9 @@
     },
     {
       "slug": "charm-quark",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:quark",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.Quark"
@@ -1048,9 +1048,9 @@
     },
     {
       "slug": "colour-weights",
-      "chapter": "brings-surface",
-      "chapterTitle": "Bring's Surface",
-      "section": "Torus-knot generators and the Hecke photon vertex",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
       "block": "def:photon",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
@@ -1408,9 +1408,9 @@
     },
     {
       "slug": "down-quark",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Nucleon derivation from pair production",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:down-quark",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.downQuark"
@@ -1462,9 +1462,9 @@
     },
     {
       "slug": "electron-knot",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Fundamental fermions",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:electron-knot",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.electronWord"
@@ -1804,9 +1804,9 @@
     },
     {
       "slug": "gluon",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:gluon",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.IsGluon"
@@ -2011,9 +2011,9 @@
     },
     {
       "slug": "hadron",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Hadron Algebra and Knot Factorisation",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:hadron",
       "kind": "definition",
       "lean": "qou:QOU.Hadron"
@@ -2092,18 +2092,18 @@
     },
     {
       "slug": "higgs-boson",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The weak bosons and the Higgs",
       "block": "def:higgs-boson",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.higgsBosonWord"
     },
     {
       "slug": "higgs-field",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The weak bosons and the Higgs",
       "block": "def:higgs-field",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.higgsFieldWord"
@@ -2164,9 +2164,9 @@
     },
     {
       "slug": "hopf-diquark",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Strangelet crossing energy and Hopf-diquark deconfinement",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Nucleon derivation from pair production",
       "block": "def:hopf-diquark",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.HopfDiquark"
@@ -2317,9 +2317,9 @@
     },
     {
       "slug": "isotope-word",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope words",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Nuclei and atoms",
       "block": "def:isotope-word",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.IsotopeWord"
@@ -2344,9 +2344,9 @@
     },
     {
       "slug": "kaon",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:kaon",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.kaonPlus"
@@ -2425,9 +2425,9 @@
     },
     {
       "slug": "lepton",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:lepton",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.Lepton"
@@ -2812,9 +2812,9 @@
     },
     {
       "slug": "muon",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:muon",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.muonWord"
@@ -3388,18 +3388,18 @@
     },
     {
       "slug": "neutrino-knot",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Borromean Nucleon Topology and the Aether Flavor-Split Polynomial",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:neutrino-knot",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.neutrinoWord"
     },
     {
       "slug": "neutron",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Categorical neutron and meson",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-neutron",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.neutronContent"
@@ -3640,9 +3640,9 @@
     },
     {
       "slug": "photon",
-      "chapter": "brings-surface",
-      "chapterTitle": "Bring's Surface",
-      "section": "Torus-knot generators and the Hecke photon vertex",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
       "block": "def:photon",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.PhotonClass.photonClass"
@@ -3667,9 +3667,9 @@
     },
     {
       "slug": "pion",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:pion",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.pionPlus"
@@ -3748,9 +3748,9 @@
     },
     {
       "slug": "positron-knot",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Fundamental fermions",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:positron-knot",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.positronWord"
@@ -3811,9 +3811,9 @@
     },
     {
       "slug": "proton",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Hadron Algebra and Knot Factorisation",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:categorical-proton",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.protonContent"
@@ -4207,9 +4207,9 @@
     },
     {
       "slug": "quark",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:quark",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.Quark"
@@ -4990,18 +4990,18 @@
     },
     {
       "slug": "stable-atom",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Atom and isotope words",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Nuclei and atoms",
       "block": "def:stable-atom",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.StableAtom"
     },
     {
       "slug": "stable-nucleus",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Stable nucleus and torus knots",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Nuclei and atoms",
       "block": "def:stable-nucleus",
       "kind": "definition",
       "lean": "qou:QOU.Torsion.StableNucleus"
@@ -5044,9 +5044,9 @@
     },
     {
       "slug": "strange-quark",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:strange-quark",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.strangeQuark"
@@ -5152,9 +5152,9 @@
     },
     {
       "slug": "tau-lepton",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:tau-lepton",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.tauWord"
@@ -5197,9 +5197,9 @@
     },
     {
       "slug": "top-quark",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:quark",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.Quark"
@@ -5332,9 +5332,9 @@
     },
     {
       "slug": "up-quark",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Nucleon derivation from pair production",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Quarks and gluons",
       "block": "def:up-quark",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.upQuark"
@@ -5413,9 +5413,9 @@
     },
     {
       "slug": "w-boson",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The weak bosons and the Higgs",
       "block": "def:w-boson",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.wBosonWord"
@@ -5548,9 +5548,9 @@
     },
     {
       "slug": "z-boson",
-      "chapter": "knots-particles-confinement",
-      "chapterTitle": "Knots, Particles, and Confinement",
-      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The weak bosons and the Higgs",
       "block": "def:z-boson",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.zBosonWord"

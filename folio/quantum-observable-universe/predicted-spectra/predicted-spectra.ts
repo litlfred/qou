@@ -119,8 +119,6 @@ export default chapter({
       blocks: [
         "intro-em-completeness-gauge-coupling",
         "force-carrier-spectral-interpretation",
-        "em-coupling-projection",
-        "em-coupling-projection-proof",
         "em-completeness-interpretation",
         "em-coupling-projection-table2-data",
         "em-coupling-projection-interpretation",
@@ -195,7 +193,6 @@ export default chapter({
       label: "sec:archimedean-hartree-crystal-alpha-em-categorical",
       blocks: [
         "archimedean-hartree-crystal-alpha-em-categorical-intro",
-        "alpha-em-categorical-trace-ratio",
         "alpha-em-categorical-trace-ratio-table-data",
         "alpha-em-categorical-trace-ratio-interpretation",
         "alpha-em-shift-multiplicative-chain",
