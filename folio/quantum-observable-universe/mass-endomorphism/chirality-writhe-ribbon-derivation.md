@@ -1,4 +1,4 @@
-*Let $\beta \in H_n(q)$ be a braid with integer writhe $w(\beta)$, let $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$ be the Markov trace in Wedderburn form, and let $\Delta_n^2$ be the full twist. Suppose $\mathrm{tr}_M(\beta)$ does not vanish at $q = 1$. Then the ribbon-framed chirality factor*
+*Let $\beta \in H_n(q)$ be a braid with integer writhe $w(\beta)$, let $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$ be the Markov trace in Wedderburn form, and let $\Delta_n^2$ be the full twist. Suppose each $y_\lambda$ and each $\chi^\lambda(\beta)$ is a rational function of $q$ regular at $q = 1$, and $\mathrm{tr}_M(\beta)$ does not vanish at $q = 1$. Then the ribbon-framed chirality factor*
 
 $$
   a^{\mathrm{fr}}_K(\beta)
@@ -18,4 +18,4 @@ $$
 
 *where $h = q - q^{-1}$ and $\kappa_\lambda = \sum_{x \in \lambda} c(x)$ is the total content of $\lambda$. In particular $a^{\mathrm{fr}}_K(\beta) = 1 + w(\beta)\,h + O(h^2)$ whenever $\langle c\rangle_\beta = 1$.*
 
-The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the :refterm[chirality factor]{#frobenius-self-pairing-chirality} in the Kauffman framing; its identification with the normalised Frobenius self-pairing is not derived here.
+The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the :refterm[chirality factor]{#frobenius-self-pairing-chirality} in the Kauffman framing; its identification with the normalised Frobenius self-pairing is pending.

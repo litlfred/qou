@@ -3,7 +3,7 @@ already assigns a rational weight to each pair of colour sheets, it is normalise
 it is upstream of the same $D_6$ structure the interface sits in. It cannot supply the
 tilt, and the reason is a category error rather than a numerical miss.
 
-## The category error
+**The category error**
 
 The colour-tube weight is a function
 $W_{c_1c_2}(F_1, F_2)$ of two colour sheets and two **nucleon colour contents**, where
@@ -24,7 +24,7 @@ weight is allowed to depend on, exactly as in
 [the content-keyed refutation](#prop:content-keyed-interface-refuted), and no
 adjustment of the weights repairs it.
 
-## The numerical corroboration, and what backs it
+**The numerical corroboration, and what backs it**
 
 Independently of the above, the family the rule generates has been scanned for the
 $pn$ binding it would predict. **The figures in this paragraph are provisional: they
@@ -43,7 +43,7 @@ error excludes the construction outright; the scan reports that this family, on 
 own and on the grid scanned, does not reach the target. The scan is corroboration, and
 it is the weaker of the two.
 
-## Convergence with the band separation
+**Convergence with the band separation**
 
 Three independent routes now arrive at the same wall. The interface band lies strictly
 between the two isospin weights, so no admissible element realises either; the

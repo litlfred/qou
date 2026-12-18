@@ -9,9 +9,9 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:crystal-isospin-degeneracy",
+    "prop:crystal-isospin-degeneracy",
     "conj:inter-nucleon-channel-color-tube",
-    "conj:flavor-split-aether-mass",
+    "ident:flavor-split-aether-mass",
     "def:bar-involution",
   ],
   computation: {

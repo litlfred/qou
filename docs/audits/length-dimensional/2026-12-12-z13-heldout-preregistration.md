@@ -1,0 +1,7 @@
+# Z^(1/3) depth profile on held-out series: preregistration (2026-12-12)
+
+POST-SELECTION EXPLORATION, scope (a). Run under the owner's backup rule (the option held back in the depth-ratio findings). Selection-hazard count, stated before running: Z^(1/3) was picked from 10 candidates on 3 series after seeing it pass X2 (6.4 %) and HX (4.4 %) and fail M2 (40.1 %); HX shares the halogen Z, so it is one independent pass. Chance pass rate per series for a random exponent on m is 21 to 30 %; for one of 10 candidates passing one series the chance of at least one pass is about 1 - 0.774^10 = 92 %. So the X2 pass alone carries essentially no evidence; only new series can.
+
+Held-out series (new data, r_e in Angstrom, bond order constant within a series; Z per atom): chalcogen dimers O2 1.208, S2 1.889, Se2 2.166, Te2 2.557 (Z 8, 16, 34, 52); pnictogen dimers N2 1.098, P2 1.893, As2 2.103 (Z 7, 15, 33). Ratios to the first member.
+Candidates: (V1) Z^(1/3); (V2) valence-count N_v^(1/3) with N_v the number of electrons outside the preceding noble-gas core (constant down a group, so it predicts ratio 1; included because the coordinator's wording "valence-count" would read that way). Pass: mean absolute ratio error under 10 %.
+Predictions: P1 V1 fails at least one of the two held-out series. P2 V2 fails both (predicts all ratios 1, errors equal the measured growth, 60 to 130 %). P3 a positive result on both would still be one selection step deep and is reported as a Conditional reading only.

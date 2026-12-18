@@ -41,7 +41,7 @@ to `-2`. -/
 /-- The Jones polynomial of the Hopf link in q. -/
 noncomputable def jonesHopf (q : ℝ) : ℝ := -q^2 * (1 + q^2)
 
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 -- Ref: [leitner2026] rem:q-beta-c3-hopf-three-fold-markov §"Fact 4"
 /-- At q=1 (the classical / Kazhdan-Lusztig decategorification limit per
     AGENTS.md §7b), the Hopf-link Jones polynomial equals -2. -/
@@ -84,7 +84,7 @@ The categorical-derivation result: under the axiomatic class hypothesis,
 `c_3 = -2 = J_Hopf(q=1)` is structurally derived. -/
 
 -- Ref: [leitner2026] rem:q-beta-c3-hopf-three-fold-markov
--- Ref: [jones1985] doi:10.2307/1971403   (Jones polynomial)
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2   (Jones polynomial)
 -- Ref: [kashiwara1990-duke] Duke Math. J. 71 (1993) 839–858 (DOI 10.1215/S0012-7094-93-07131-1 — distinct from kashiwara1990 = CMP BF02097367)   (KL crystal)
 /-- **$Q_\beta$ precision-ladder $c_3$ structural derivation.** Under
     the `ThreeFoldMarkovHopfExtraction` class, the canonical `c_3`

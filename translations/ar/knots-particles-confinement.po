@@ -33,6 +33,16 @@ msgstr "توليد السكين وتقابل الجسيمات"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
+msgid "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence"
+msgstr "قاموس الجسيمات للعقد الأوّلية ومراسلة شور–فايل"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder"
+msgstr "الحوامل الكهروضعيفة، والمركّبات الباريونية الخفيفة، وسلّم ضفائر اللبتونات"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
 msgid "Borromean Baryons and Reidemeister Invariance"
 msgstr "الباريونات البوروميّة ولا تغيّر رايدمايستر"
 
@@ -48,18 +58,28 @@ msgstr "التوازي البنيوي بين اللبتونات والميزون
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
-msgstr "القطاع الكهروضعيف وقطاع هيغز بوصفهما ثلاثية وصلات طوقية ذات التواء زوجي"
+msgid "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content"
+msgstr "التفاف اللف المغزلي، والروابط الطورية المتبادلة عن بُعد، والمحتوى الكهروضعيف لهوفسميت"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Confined particles and shells"
-msgstr "الجسيمات المحبوسة والقشرات"
+msgid "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents"
+msgstr "إسناد الشحنة واللف المغزلي الكهروضعيف، وعوائق المواضع، وعناصر الخلاء المتساوية القوى"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Atom and isotope knots"
-msgstr "عقد الذرات والنظائر"
+msgid "Confined Particles, Collision Gaps, and Dirichlet Separation"
+msgstr "الجسيمات المحصورة، وفجوات التصادم، وفصل ديريخليه"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals"
+msgstr "فئة الحصر، والذرات المكسوّة بالأغلفة، والنواظم-$q$ لأزواج الفوتونات"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Atom and isotope words"
+msgstr "كلمات الذرات والنظائر"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
@@ -70,3 +90,25 @@ msgstr "القشرات السحرية والاقتران $\\\\kappa$"
 msgctxt "title"
 msgid "Categorical neutron and meson"
 msgstr "النيوترون والميزون الفئويان"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Задачи: Hecke elements and normal form of the proton and neutron"
+msgstr "Задачи: عناصر هيكه والصيغة الطبيعية للبروتون والنيوترون"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Notes et remarques: quarks, hadrons and binding knots"
+msgstr "Notes et remarques: الكواركات والهادرونات وعقد الارتباط"
+
+#~ msgctxt "title"
+#~ msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
+#~ msgstr "القطاع الكهروضعيف وقطاع هيغز بوصفهما ثلاثية وصلات طوقية ذات التواء زوجي"
+
+#~ msgctxt "title"
+#~ msgid "Confined particles and shells"
+#~ msgstr "الجسيمات المحبوسة والقشرات"
+
+#~ msgctxt "title"
+#~ msgid "Atom and isotope knots"
+#~ msgstr "عقد الذرات والنظائر"

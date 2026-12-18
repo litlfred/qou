@@ -106,11 +106,16 @@ import mpmath as mp
 import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "substrate"))
+if str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
 
-from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-mp.mp.dps = 50
 
 u = sp.Symbol("u", positive=True)   # u = sqrt(q); the corpus Gram's variable
 q = u ** 2
@@ -230,18 +235,18 @@ def main() -> int:
     u_th = 1 / psi
     q_th = u_th ** 2
     y21C = sp.lambdify(u, sp.simplify(Y21.subs(z, Z_C)), "mpmath")
-    below = y21C(u_th * mp.mpf("0.9"))
+    below = y21C(u_th * (mp.mpf(9) / mp.mpf(10)))
     at = y21C(u_th)
-    above = y21C(u_th * mp.mpf("1.1"))
-    q0 = mp.mpf("1.1099785827513808")   # proton pin
+    above = y21C(u_th * (mp.mpf(11) / mp.mpf(10)))
+    q0 = q_at(85)   # proton pin
     at_q0 = y21C(mp.sqrt(q0))
-    chk("melt_is_below_not_above", below < 0 < above and abs(at) < mp.mpf("1e-40"),
+    chk("melt_is_below_not_above", below < 0 < above and abs(at) < mp.mpf(10) ** (-40),
         f"y_(2,1)(z_C) < 0 for u < 1/psi and > 0 for u > 1/psi "
         f"(below={mp.nstr(below,10)}, above={mp.nstr(above,10)})")
     chk("substrate_is_on_the_stable_side", at_q0 > 0,
         f"y_(2,1)(z_C) = {mp.nstr(at_q0,12)} > 0 at the proton pin q0")
     chk("threshold_q_is_inv_psi_squared_not_psi",
-        abs(q_th - mp.mpf(1) / (psi * psi)) < mp.mpf("1e-45") and q_th < 1 < psi,
+        abs(q_th - mp.mpf(1) / (psi * psi)) < mp.mpf(10) ** (-45) and q_th < 1 < psi,
         f"threshold in q is 1/psi^2 = {mp.nstr(q_th,20)}, NOT psi = {mp.nstr(psi,20)}")
 
     # --- the third supergolden location: z_D = 1 (trace collapses onto counit) ---
@@ -305,9 +310,13 @@ def main() -> int:
         "untouched."))
     for n, ok, _ in checks:
         w.add_assertion(n, "pass" if ok else "fail", "pass")
-    w.save(extra={"q0Anchor": "independent",
-             "q0AnchorReason": "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: Where the H_3(q) Gram degenerates, and whether the \"hadronic melt\" survives.",
-             })
+    _payload = w.build()
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    atomic_write_json(
+        HERE / "h3-gram-degeneracy-is-wedderburn-weight-vanishing.witness.json",
+        _payload,
+    )
     return 0 if npass == len(checks) else 1
 
 

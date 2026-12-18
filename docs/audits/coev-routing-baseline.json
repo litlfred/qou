@@ -1,54 +1,6 @@
 {
  "boundary": "QOU/Transcendental/",
  "quantities": {
-  "BirthdayAxiomAudit.lean": {
-   "flatScalarGrading": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/CechDominantCover.lean": {
-   "IsOpenCover": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/CechNerveValues.lean": {
-   "nconstOneCochain": [
-    "classical-choice"
-   ],
-   "nval": [
-    "classical-choice"
-   ],
-   "nval1": [
-    "classical-choice"
-   ],
-   "ofNval": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
-   "realRoot": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
-   "Near": [
-    "classical-choice"
-   ],
-   "Polygon.withV": [
-    "classical-choice"
-   ],
-   "lk": [
-    "classical-choice"
-   ],
-   "lkConeV": [
-    "classical-choice"
-   ]
-  },
-  "BraidKnotOctonion/PLPush.lean": {
-   "pullTime": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
    "BraidGeneric": [
     "classical-choice"
@@ -63,88 +15,9 @@
     "classical-choice"
    ]
   },
-  "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
-   "genFund": [
-    "classical-choice"
-   ]
-  },
-  "HyperrealLimitTransfer.lean": {
-   "surrealBaseHyperreal": [
-    "classical-choice"
-   ],
-   "surrealFieldHyperreal": [
-    "classical-choice"
-   ],
-   "surrealLimitTransferHyperreal": [
-    "classical-choice"
-   ]
-  },
-  "MassTheory/HyperbolicMetric.lean": {
-   "dH": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/SuqHaarReal.lean": {
-   "IsWoronowiczHaarSpectral": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MTower/SuqStatesReal.lean": {
-   "stateApply": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/McSpiritRolenModularResurgence.lean": {
-   "HalfIntegralCuspForm.eichler": [
-    "limit-existence"
-   ],
-   "MaassWaveformHalf.periodic": [
-    "limit-existence"
-   ],
-   "type6": [
-    "limit-existence"
-   ]
-  },
-  "MassTheory/MobiusRegulator.lean": {
-   "regEnergy": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/CechChernGoodCoverLift.lean": {
-   "nullHomotopicRealLift": [
-    "classical-choice"
-   ]
-  },
   "MathlibExt/CechPrincipalCircleClassification.lean": {
    "paracompactCocycleChern": [
     "classical-choice"
-   ]
-  },
-  "Nuclear/PressureRadiusGrowth.lean": {
-   "lam0": [
-    "limit-existence"
-   ]
-  },
-  "Observations/ConjecturesReal.lean": {
-   "ClassicalLimitIsStandardPart.instProvable": [
-    "classical-choice"
-   ],
-   "KashaevSurrealReal": [
-    "classical-choice"
-   ],
-   "classicalLimit": [
-    "classical-choice"
-   ],
-   "surrealExp": [
-    "classical-choice"
-   ],
-   "surrealLog": [
-    "classical-choice"
-   ]
-  },
-  "QCalculus/GaroufalidisWheelerFigureEight.lean": {
-   "f1": [
-    "limit-existence"
    ]
   }
  },

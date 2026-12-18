@@ -17,7 +17,7 @@ Combines:
   • CANONICAL single-brane Markov trace (markov_trace_canonical.
     tr_M_element) — matches prop:categorical-mass-markov exactly.
   • PROPER Φ_q tower over exceptional divisors per
-    conj:mass-endomorphism-tower — NO H_3 per-generator shortcut.
+    ident:mass-endomorphism-tower — NO H_3 per-generator shortcut.
 
 Per the prop's formula at jet level n:
 
@@ -139,23 +139,22 @@ multi-level extension requires per-level V̂ propagation via the
 Kähler differential action on H_n(q) — still open.
 """
 from __future__ import annotations
-import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
-_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
-from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import math
 import warnings
-import json
 import time
+from decimal import Decimal
 from pathlib import Path
 from datetime import datetime, timezone
 from itertools import combinations
 
+import mpmath as mp
 import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).parent))
+from _precision import fmt, fmt_datum, json_safe_float, set_compute_dps
 from q_parameter import Q as Q0, Q_INV as QI, HA as H0
 from experimental_constants import M_P_MEV
 from mass_endomorphism import Phi_q, z_mark
@@ -163,8 +162,19 @@ from hecke_characters import (partitions_of, dim_q, qfac,
                                 standard_young_tableaux)
 from hecke_3a_weights import partitions_of_n
 from mass_at_3A_proper import atom_braid_word_3A, E_0_CALIBRATION_MEV
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION
+from qou_substrate.codata import value_str as _codata_value_str
+from qou_substrate.constants import Q as Q0_PROTON, q_at as _q_at_proton  # noqa: E402
+from qou_substrate.particles import Nuclide as _Nuclide
+from witness_base import WitnessBuilder, atomic_write_json
+
+
+def _q_params() -> tuple[mp.mpf, mp.mpf, mp.mpf]:
+    """Full-precision proton-pinned (q0, q0^-1, z_D) at >= 85 dps."""
+    dps = max(int(mp.mp.dps), 85)
+    q0_mp = _q_at_proton(dps)
+    qi_mp = mp.mpf(1) / q0_mp
+    z_mp = (q0_mp ** 3) / (q0_mp ** 2 + 1)
+    return q0_mp, qi_mp, z_mp
 
 
 # ── Jucys–Murphy eigenvalue averages ─────────────────────────
@@ -187,7 +197,7 @@ def _syt_content(shape: tuple[int, ...], syt: dict[int, int],
     return col - row
 
 
-def jm_eigenvalue_avg(n: int, k: int) -> float:
+def jm_eigenvalue_avg(n: int, k: int) -> mp.mpf:
     """Plancherel-weighted average of q^{2 c_T(k)} over all λ ⊢ n, T ∈ SYT(λ).
 
     V̂_{k−1}^canonical  =  Σ_λ w_λ · (1/d_λ) Σ_{T ∈ SYT(λ)} q^{2 c_T(k)}
@@ -196,11 +206,12 @@ def jm_eigenvalue_avg(n: int, k: int) -> float:
     irrep, giving the canonical per-generator "value" for the tower.
     """
     if n < 1:
-        return 1.0
-    nfac = qfac(n, Q0_PROTON)
-    total = 0.0
+        return mp.mpf(1)
+    q0_mp, _, _ = _q_params()
+    nfac = qfac(n, q0_mp)
+    total = mp.mpf(0)
     for shape in partitions_of(n):
-        dq = dim_q(shape, Q0_PROTON)
+        dq = dim_q(shape, q0_mp)
         if dq == 0:
             continue
         # Use SYT enumeration from hecke_characters
@@ -210,19 +221,19 @@ def jm_eigenvalue_avg(n: int, k: int) -> float:
             continue
         w_lam = (dq * dq) / nfac
         # Average q^{2 c_T(k)} over SYTs of shape λ
-        sum_eig = 0.0
+        sum_eig = mp.mpf(0)
         for syt in syts:
             c = _syt_content(shape, syt, cells, k)
-            sum_eig += Q0 ** (2 * c)
+            sum_eig += q0_mp ** (2 * c)
         total += w_lam * sum_eig / d_cl
     return total
 
 
-_JM_CACHE: dict[tuple[int, int], float] = {}
+_JM_CACHE: dict[tuple[int, int, int], mp.mpf] = {}
 
 
-def cached_jm_avg(n: int, k: int) -> float:
-    key = (n, k)
+def cached_jm_avg(n: int, k: int) -> mp.mpf:
+    key = (max(int(mp.mp.dps), 85), n, k)
     if key not in _JM_CACHE:
         _JM_CACHE[key] = jm_eigenvalue_avg(n, k)
     return _JM_CACHE[key]
@@ -308,18 +319,18 @@ def eigen_multiplicities(shape: tuple[int, ...], i: int) -> tuple[int, int]:
 def per_irrep_V_hat(Z: int, N: int, shape: tuple[int, ...], *,
                       include_inter: bool = True,
                       m_pp: int = 1, m_pn: int = 1,
-                      m_nn: int = 1) -> list[float]:
+                      m_nn: int = 1) -> list[mp.mpf]:
     """V̂_i^λ = tr_λ(M_i^λ) / d_λ for each generator i.
 
     Uses eigenvalue factorization — O(num_factors) per (i, λ).
     """
-    from hecke_characters import dim_q as _dim_q
+    q0_mp, qi_mp, _ = _q_params()
     A = Z + N
     n_strands = 3 * A
     word = atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
-                                include_inter=include_inter)
+                                include_inter=include_inter, q=q0_mp)
     n_gens = n_strands - 1
-    word_by_gen: list[list[tuple[float, float]]] = [[]
+    word_by_gen: list[list[tuple[mp.mpf, mp.mpf]]] = [[]
                                                       for _ in range(n_gens)]
     for (c, d, g) in word:
         if 0 <= g < n_gens:
@@ -327,20 +338,20 @@ def per_irrep_V_hat(Z: int, N: int, shape: tuple[int, ...], *,
 
     d_cl = len(standard_young_tableaux(shape)[0])
     if d_cl == 0:
-        return [0.0] * n_gens
+        return [mp.mpf(0)] * n_gens
 
-    V = [0.0] * n_gens
+    V = [mp.mpf(0)] * n_gens
     for i in range(n_gens):
         factors = word_by_gen[i]
         if not factors:
-            V[i] = 1.0  # identity at this position
+            V[i] = mp.mpf(1)  # identity at this position
             continue
         # Eigenvalue-factored trace
-        prod_pos = 1.0  # Π (c_k q + d_k)
-        prod_neg = 1.0  # Π (-c_k q^{-1} + d_k)
+        prod_pos = mp.mpf(1)  # Π (c_k q + d_k)
+        prod_neg = mp.mpf(1)  # Π (-c_k q^{-1} + d_k)
         for (c, d) in factors:
-            prod_pos *= c * Q0 + d
-            prod_neg *= -c * QI + d
+            prod_pos *= c * q0_mp + d
+            prod_neg *= -c * qi_mp + d
         m_plus, m_minus = eigen_multiplicities(shape, i)
         tr_lam = m_plus * prod_pos + m_minus * prod_neg
         V[i] = tr_lam / d_cl
@@ -352,7 +363,7 @@ def per_irrep_V_hat(Z: int, N: int, shape: tuple[int, ...], *,
 def per_gen_V_hat_canonical(Z: int, N: int, *,
                               include_inter: bool = True,
                               m_pp: int = 1, m_pn: int = 1,
-                              m_nn: int = 1) -> list[float]:
+                              m_nn: int = 1) -> list[mp.mpf]:
     """Canonical V̂_i list for the atom braid.
 
     V̂_i is the Plancherel-averaged JM eigenvalue at position i+1,
@@ -373,9 +384,10 @@ def per_gen_V_hat_canonical(Z: int, N: int, *,
     A = Z + N
     if A < 1:
         return []
+    q0_mp, qi_mp, _ = _q_params()
     n_strands = 3 * A
     word = atom_braid_word_3A(Z, N, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn,
-                                include_inter=include_inter)
+                                include_inter=include_inter, q=q0_mp)
     if include_inter:
         n_gens = n_strands - 1
     else:
@@ -386,8 +398,8 @@ def per_gen_V_hat_canonical(Z: int, N: int, *,
                                  # have empty word
 
     # Aggregate crossing coefficients per generator
-    V = [0.0] * n_gens
-    word_by_gen: list[list[tuple[float, float]]] = [[]
+    V = [mp.mpf(0)] * n_gens
+    word_by_gen: list[list[tuple[mp.mpf, mp.mpf]]] = [[]
                                                       for _ in range(n_gens)]
     for (c, d, g) in word:
         if 0 <= g < n_gens:
@@ -399,18 +411,18 @@ def per_gen_V_hat_canonical(Z: int, N: int, *,
             # Trivial at this generator (e.g., inter position in free
             # baseline).  V̂ = 1 (identity element's JM average is
             # q^0 = 1 on the trivial SYT cell).
-            V[i] = 1.0
+            V[i] = mp.mpf(1)
             continue
         # Multiply (c_k · σ_i + d_k) factors.  In a single-partition
         # 1-dimensional projection (sym rep or alt rep), σ_i acts as
         # scalar eigenvalue q or -q^{-1}.  Take the Markov-weighted
         # blend via the JM eigenvalue average.
         # Product in sym (λ = (n)): each factor gives c·q + d.
-        prod_sym = 1.0
-        prod_alt = 1.0
+        prod_sym = mp.mpf(1)
+        prod_alt = mp.mpf(1)
         for (c, d) in factors:
-            prod_sym *= c * Q0 + d
-            prod_alt *= -c * QI + d
+            prod_sym *= c * q0_mp + d
+            prod_alt *= -c * qi_mp + d
         # OWNER RULING 2026-11-20 (PR #8590): this V-hat is NOT the convention-D Markov
         # trace either: it is a JM-weighted sym/alt blend (not the W_sym/W_std/W_alt
         # mixture its module docstring names). The 11-18 ruling
@@ -426,16 +438,16 @@ def per_gen_V_hat_canonical(Z: int, N: int, *,
         # The proper canonical V̂ uses cached_jm_avg at position i+1:
         jm_avg = cached_jm_avg(n_strands, i + 1)
         # Blend: average of sym-product and alt-product, JM-weighted
-        V[i] = 0.5 * (prod_sym + prod_alt) * jm_avg / Q0 ** (2 * 0)
+        V[i] = ((prod_sym + prod_alt) / 2) * jm_avg / (q0_mp ** (2 * 0))
         # Normalization: divide by Q0^{2·0} = 1 (placeholder; refine)
     return V
 
 
 # ── Tower mass from canonical V̂ ─────────────────────────────
 
-def canonical_tower_mass(V: list[float], *,
+def canonical_tower_mass(V: list, *,
                            pair_mode: str = "full",
-                           cap_frac: float = 0.98,
+                           cap_frac: float | str = "0.98",
                            term: str = "tower_term") -> dict:
     """Φ_q tower mass from canonical V̂_i, with saturation-safe Φ_q.
 
@@ -446,21 +458,23 @@ def canonical_tower_mass(V: list[float], *,
     Returns {desc, single, cross, total}.
     """
     from mass_at_3A_proper import _tower_spec
-    _spec = _tower_spec(term, cap_frac)
+    _, _, z_mp = _q_params()
+    cap_mp = mp.mpf(cap_frac) if isinstance(cap_frac, str) else mp.mpf(str(cap_frac))
+    _spec = _tower_spec(term, cap_mp)
     n = len(V)
-    desc = 1.0
+    desc = mp.mpf(1)
     for v in V:
         desc *= v
     desc = abs(desc)
-    single = sum(_spec(abs(v)) for v in V)
-    cross = 0.0
+    single = sum((_spec(abs(v)) for v in V), mp.mpf(0))
+    cross = mp.mpf(0)
     if pair_mode == "adjacent":
         for i in range(n - 1):
-            cross += z_mark ** 2 * _spec(abs(V[i] * V[i + 1]))
+            cross += (z_mp ** 2) * _spec(abs(V[i] * V[i + 1]))
     elif pair_mode == "full":
         for i in range(n):
             for j in range(i + 1, n):
-                cross += z_mark ** 2 * _spec(abs(V[i] * V[j]))
+                cross += (z_mp ** 2) * _spec(abs(V[i] * V[j]))
     else:
         raise ValueError(pair_mode)
     return {"desc": desc, "single": single, "cross": cross,
@@ -518,7 +532,7 @@ def calibrate_E0_tower(pair_mode: str = "full") -> float:
     # towerTerm discipline is applied to the binding_* consumers below.
     m_p = canonical_tower_mass(V_p, pair_mode=pair_mode, term="phi_q")
     if m_p["total"] <= 0 or not math.isfinite(m_p["total"]):
-        return 1.0
+        return mp.mpf(1)
     # NOTE: alt-calibration (diagnostic). The canonical E_0 is
     # `mass_at_3A_proper.E_0_CALIBRATION_MEV` = Q_β. (Two corrections,
     # bean qou-0gqn: there is no `hecke_core` module — the constant lives in
@@ -526,13 +540,14 @@ def calibrate_E0_tower(pair_mode: str = "full") -> float:
     # 2026-06-26 decay-width ruling in AGENTS.md. CAL-3 is P_avg^π, proxy m_π.)
     # This proton-tower-
     # anchored variant is retained for per-block comparison only.
-    E0 = float(M_P_MEV) / m_p["total"]
+    m_p_mp = mp.mpf(_codata_value_str("proton mass energy equivalent in MeV"))
+    E0 = m_p_mp / m_p["total"]
     _E0_TOWER_CACHE[key] = E0
     return E0
 
 
 def binding_per_irrep_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
-                              E_0: float | None = None,
+                              E_0: mp.mpf | float | None = None,
                               pair_mode: str = "full",
                               verbose: bool = False,
                            term: str = "tower_term") -> dict:
@@ -548,12 +563,13 @@ def binding_per_irrep_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
     A = Z + N
     if A < 1:
         return {"status": "trivial"}
+    q0_mp, _, _ = _q_params()
     n_strands = 3 * A
-    nfac = qfac(n_strands, Q0_PROTON)
-    m_atom_total = 0.0
-    m_free_total = 0.0
+    nfac = qfac(n_strands, q0_mp)
+    m_atom_total = mp.mpf(0)
+    m_free_total = mp.mpf(0)
     for shape in partitions_of(n_strands):
-        dq = _dim_q(shape)
+        dq = _dim_q(shape, q0_mp)
         if dq == 0:
             continue
         w_lam = (dq * dq) / nfac
@@ -582,7 +598,7 @@ def binding_per_irrep_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
         # E_0 of 6.79e-5 -- four orders too small, and amplifying its input's
         # relative error 48x. Measured in
         # `probes/tower_e0_pole_conditioning_probe.py`.
-        E_0 = E_0_CALIBRATION_MEV
+        E_0 = mp.mpf(fmt_datum(E_0_CALIBRATION_MEV, 11))
     B = E_0 * (m_free_total - m_atom_total)
     return {
         "Z": Z, "N": N, "A": A,
@@ -594,10 +610,10 @@ def binding_per_irrep_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
     }
 
 
-_E0_PI_CACHE: dict[str, float] = {}
+_E0_PI_CACHE: dict[str, mp.mpf] = {}
 
 
-def _calibrate_E0_per_irrep(pair_mode: str = "full") -> float:
+def _calibrate_E0_per_irrep(pair_mode: str = "full") -> mp.mpf:
     """E_0 via proton tower in per-irrep formulation.
 
     DEPRECATED (bean qou-0gqn). Not the canonical scale and measurably broken;
@@ -619,21 +635,22 @@ def _calibrate_E0_per_irrep(pair_mode: str = "full") -> float:
         return _E0_PI_CACHE[pair_mode]
     # MASS context (proton absolute vs M_P_MEV) even though it reuses the
     # binding_* entry point, so it pins term="phi_q" per `_li_2_q_util`'s rule.
-    r = binding_per_irrep_tower(1, 0, E_0=1.0, pair_mode=pair_mode,
+    r = binding_per_irrep_tower(1, 0, E_0=mp.mpf(1), pair_mode=pair_mode,
                                  term="phi_q")
     m_p = r["m_free_per_irrep_total"]  # A=1 has no atom (no inter)
     if m_p <= 0 or not math.isfinite(m_p):
-        return 1.0
+        return mp.mpf(1)
     # NOTE: alt-calibration (diagnostic per-irrep variant). CAL-3
     # canonical E_0 is `mass_at_3A_proper.E_0_CALIBRATION_MEV` = Q_β — the
     # CAL-2 proxy, not CAL-3, and not in a `hecke_core` module (qou-0gqn).
-    E_0 = float(M_P_MEV) / m_p
+    m_p_mp = mp.mpf(_codata_value_str("proton mass energy equivalent in MeV"))
+    E_0 = m_p_mp / m_p
     _E0_PI_CACHE[pair_mode] = E_0
     return E_0
 
 
 def binding_canonical_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
-                              E_0: float | None = None,
+                              E_0: mp.mpf | float | None = None,
                               pair_mode: str = "full",
                               verbose: bool = False,
                            term: str = "tower_term") -> dict:
@@ -649,14 +666,14 @@ def binding_canonical_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
     if E_0 is None:
         # CANONICAL — see the note on the same default in
         # `binding_per_irrep_tower` above (bean qou-0gqn).
-        E_0 = E_0_CALIBRATION_MEV
+        E_0 = mp.mpf(fmt_datum(E_0_CALIBRATION_MEV, 11))
     V_atom = per_gen_V_hat_canonical(
         Z, N, include_inter=True, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn)
     V_free = per_gen_V_hat_canonical(
         Z, N, include_inter=False, m_pp=m_pp, m_pn=m_pn, m_nn=m_nn)
     if verbose:
-        print(f"  V_atom: {[f'{v:+.4f}' for v in V_atom]}")
-        print(f"  V_free: {[f'{v:+.4f}' for v in V_free]}")
+        print(f"  V_atom: {[mp.nstr(v, 5) for v in V_atom]}")
+        print(f"  V_free: {[mp.nstr(v, 5) for v in V_free]}")
     m_a = canonical_tower_mass(V_atom, pair_mode=pair_mode, term=term)
     m_f = canonical_tower_mass(V_free, pair_mode=pair_mode, term=term)
     B = E_0 * (m_f["total"] - m_a["total"])
@@ -669,19 +686,46 @@ def binding_canonical_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
     }
 
 
+def _ame_total_mev_str(Z: int, N: int) -> str:
+    """Exact base-10 total binding energy string (MeV) from vendored AME2020."""
+    per_a_str = _Nuclide(Z, N).ame2020("binding_energy_per_A_keV")
+    if per_a_str is None:
+        raise KeyError((Z, N, "binding_energy_per_A_keV"))
+    dec_val = (Decimal(per_a_str) * Decimal(Z + N)) / Decimal(1000)
+    norm = dec_val.normalize()
+    return "0" if norm == 0 else format(norm, "f")
+
+
+def _serialize_mp_tree(obj):
+    """Recursively serialize mpmath scalars as output-precision strings (0 raw float64)."""
+    if isinstance(obj, mp.mpf):
+        return fmt(obj) if mp.isfinite(obj) else json_safe_float(float(obj))
+    if isinstance(obj, dict):
+        return {k: _serialize_mp_tree(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_serialize_mp_tree(v) for v in obj]
+    return obj
+
+
 # ── CLI ─────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    set_compute_dps(85)
+    q0_mp, _, _ = _q_params()
+    m_p_mp = mp.mpf(_codata_value_str("proton mass energy equivalent in MeV"))
+    e0_datum_str = fmt_datum(E_0_CALIBRATION_MEV, 11)
+    # B_AME from the vendored AME2020 table (owner 2026-12-04: single source;
+    # bean qou-sdx6), never typed in. Comparison only.
     ATOMS = [
-        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
-        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
-        ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
-        ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
+        ("D",    1, 1, _ame_total_mev_str(1, 1)),
+        ("T",    1, 2, _ame_total_mev_str(1, 2)),
+        ("3He",  2, 1, _ame_total_mev_str(2, 1)),
+        ("4He",  2, 2, _ame_total_mev_str(2, 2)),
     ]
     print("=" * 100)
     print("CANONICAL-WITH-PROPER-TOWER: JM-based V̂ + Φ_q tower "
-          "(conj:mass-endomorphism-tower)")
-    print(f"q₀ = {Q0}, E_0 calibrated via proton tower (MeV/cat unit)")
+          "(ident:mass-endomorphism-tower)")
+    print(f"q₀ = {mp.nstr(q0_mp, 18)}, E_0 calibrated via proton tower (MeV/cat unit)")
     print("V̂_i = Plancherel-averaged JM eigenvalue at position i+1, "
           "weighted by crossing factors")
     print("=" * 100)
@@ -695,18 +739,22 @@ if __name__ == "__main__":
             print(f"  {'Atom':>6} {'A':>3} {'B_AME':>8} "
                   f"{'B_pred':>10} {'|Δm/m|%':>10}")
             print("  " + "-" * 60)
-            for name, Z, N, B_AME in ATOMS:
+            for name, Z, N, b_ame_str in ATOMS:
                 A = Z + N
+                b_ame_mp = mp.mpf(b_ame_str)
                 try:
                     r = binder_fn(Z, N, pair_mode=pair_mode)
-                    dm = (abs(r["B_MeV"] - B_AME) / (A * float(M_P_MEV)) * 100
-                           if math.isfinite(r["B_MeV"]) else float("nan"))
-                    print(f"  {name:>6} {A:>3} {B_AME:>8.3f} "
-                          f"{r['B_MeV']:>+10.4f} {dm:>9.4f}%")
-                    results.append({**r, "atom": name,
-                                     "binder": binder_name,
-                                     "B_AME_MeV": B_AME,
-                                     "delta_m_over_m_pct": dm})
+                    dm = (abs(r["B_MeV"] - b_ame_mp) / (mp.mpf(A) * m_p_mp) * mp.mpf(100)
+                           if mp.isfinite(r["B_MeV"]) else mp.mpf("nan"))
+                    print(f"  {name:>6} {A:>3} {mp.nstr(b_ame_mp, 6):>8} "
+                          f"{mp.nstr(r['B_MeV'], 6):>10} {mp.nstr(dm, 5):>9}%")
+                    row_ser = _serialize_mp_tree(r)
+                    row_ser["E_0_MeV_per_cat"] = e0_datum_str
+                    row_ser["atom"] = name
+                    row_ser["binder"] = binder_name
+                    row_ser["B_AME_MeV"] = b_ame_str
+                    row_ser["delta_m_over_m_pct"] = _serialize_mp_tree(dm)
+                    results.append(row_ser)
                 except Exception as e:
                     print(f"  {name:>6} ERR: {type(e).__name__}: "
                           f"{str(e)[:60]}")
@@ -717,14 +765,14 @@ if __name__ == "__main__":
             "Canonical-with-proper-tower binding: per-generator V̂_i "
             "computed via Jucys-Murphy eigenvalue Plancherel averages "
             "(no H_3 shortcut), fed into the Φ_q tower formula of "
-            "conj:mass-endomorphism-tower.  Single jet level; "
+            "ident:mass-endomorphism-tower.  Single jet level; "
             "multi-level extension requires Kähler-differential "
             "propagation (open).  pair_mode ∈ {adjacent, full} "
             "toggles the audit-flagged adjacent-only restriction."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {
-            "q0": Q0,
+            "q0": fmt(q0_mp),
             "vhat_weights": VHAT_WEIGHTS_LABEL,
             "E_0_calibration": "proton-tower (m_p_CODATA / m_proton_tower)",
             "note": (
@@ -735,6 +783,13 @@ if __name__ == "__main__":
         },
         "results": results,
     }
+    WitnessBuilder.stamp_staleness_metadata(
+        witness,
+        script_path=__file__,
+        engine="mpmath",
+        q0_anchor="proton",
+        q0_value=fmt(q0_mp),
+    )
     out = Path(__file__).parent / "canonical-with-proper-tower.witness.json"
-    out.write_text(json.dumps(witness, indent=2, default=str))
+    atomic_write_json(out, witness)
     print(f"\nWitness: {out}")

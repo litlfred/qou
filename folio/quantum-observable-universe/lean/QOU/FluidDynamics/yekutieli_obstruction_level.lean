@@ -49,7 +49,7 @@ exponent `s` lives in any ordered commutative ring `K` with a floor (`FloorSemir
 - [leitner2026] lifting-and-descent/p3-blowup-yekutieli (`def:blowup-yekutieli`)
 - [leitner2026] fluid-dynamics/ns-obstruction-tower, regularity-breakdown
 - Yekutieli, *Nonabelian multiplicative integration on surfaces* / the lifting
-  framework (DOI 10.1007/s00029-010-0029-8, `yekutieli2010`)
+  framework (DOI 10.1016/j.aim.2010.03.002, `yekutieli2010`)
 -/
 
 namespace QOU.FluidDynamics

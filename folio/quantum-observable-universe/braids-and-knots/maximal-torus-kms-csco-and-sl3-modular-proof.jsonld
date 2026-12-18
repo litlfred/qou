@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-maximal-torus-kms-csco-and-sl3-modular",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:maximal-torus-kms-csco-and-sl3-modular",
+  "kind": "proof",
+  "title": "Cayley--Hamilton symmetrized tensor span, Krylov--Vandermonde factorization, binomial Gelfand--Tsetlin summation, and explicit $(R^3)^{\\otimes 3}$ Yang--Baxter verification",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-maximal-torus-kms-csco-and-sl3-modular",
+    "papers/quantum-observable-universe/blocks/thm-borromean-character-fibre"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.companionE_three_strand_tl_and_yang_baxter",
+  "text": "maximal-torus-kms-csco-and-sl3-modular-proof.md",
+  "provenance": "authored"
+}

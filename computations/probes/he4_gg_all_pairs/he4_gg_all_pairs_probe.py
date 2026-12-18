@@ -104,7 +104,7 @@ def main():
             return _trM(chi, y)
 
         tr_free = tr(list(atom_braid_word_3A(Z, N, include_inter=False)))
-        tr_free_prod = tr_m_atom_zn(Z, N)[1]
+        tr_free_prod = tr_m_atom_zn(Z, N, max_rows=2)[1]
         checks[NAME[(Z, N)]] = {"free_vs_tr_m_atom_zn": mp.nstr(abs(tr_free - tr_free_prod), 5)}
         ame = mp.mpf(str(AME[(Z, N)]))
 

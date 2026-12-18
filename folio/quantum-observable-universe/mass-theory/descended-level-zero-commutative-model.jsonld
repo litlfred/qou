@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Descended level zero fails at the unknot in the commutative jet model",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-descended-level-zero",
+    "papers/quantum-observable-universe/blocks/prop-descended-level-zero",
     "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
     "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
     "papers/quantum-observable-universe/blocks/lem-descent"

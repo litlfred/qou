@@ -4,6 +4,16 @@ binding_multibond_wenzl.py — test the multi-bond binding hypothesis in
 the CANONICAL Wenzl Jones-Markov convention (conventions now reconciled,
 trace_convention_reconciliation.py).
 
+2026-12-15 — RECORDED AS A NEGATIVE (owner card tap 16:14Z, "Switch both,
+record as negatives"; beans qou-t29k, qou-y1w0). Each nucleon now carries the
+CANONICAL intra word from `pyhecke.atom.nucleon_word_letters`. The difference
+route Δtr scales with the absolute free trace, so it moves by the documented
+absolute-trace factor (3.785× at ²H): B(²H) goes from −6.3 % (grouped word) to
+about −75 % of AME. The deuteron agreement held only in the superseded grouped
+word; the grouped version is kept in fsh-guts at
+retired-compute/2026-12-15-t29k-grouped-word/. The percentages quoted below
+are grouped-word numbers, kept for provenance.
+
 The atom braid is a chain of A−1 inter-nucleon bonds (pp/pn/nn). The
 single-link endomorphism B = m_e·Vol(𝓑₃)·Δtr_combined gives ²H
 (−6.3%) and fails A≥3 (−56%) because the COMBINED Δtr (all bonds
@@ -53,9 +63,8 @@ from codata_constants import (  # noqa: E402
     AME_B_HE4_MEV_VALIDATION,
 )
 from tr_m_wenzl_bridge_mpfr import tr_M_via_wenzl_bridge_mpfr  # noqa: E402
-from hecke_core import (  # noqa: E402
-    _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1, h as H_VAL,
-)
+from hecke_core import h as H_VAL  # noqa: E402
+from pyhecke.atom import nucleon_word_letters  # noqa: E402
 
 
 def _chain_word(Z, N, active_bonds):
@@ -66,12 +75,13 @@ def _chain_word(Z, N, active_bonds):
     ordering = ["p"] * Z + ["n"] * N
     word = []
     for k, nuc in enumerate(ordering):
-        g0 = _PROTON_G0 if nuc == "p" else _NEUTRON_G0
-        g1 = _PROTON_G1 if nuc == "p" else _NEUTRON_G1
-        for c, d in g0:
-            word.append((float(c), float(d), 3 * k))
-        for c, d in g1:
-            word.append((float(c), float(d), 3 * k + 1))
+        # The CANONICAL intra-nucleon word (confinement core (σ₀σ₁⁻¹)³,
+        # then quark pairs, then gluons), from the one builder. Until
+        # 2026-12-15 this hand-assembled the GROUPED word; see the module
+        # docstring and bean qou-y1w0.
+        quarks = ["u", "u", "d"] if nuc == "p" else ["u", "d", "d"]
+        for c, d, off in nucleon_word_letters(quarks):
+            word.append((float(c), float(d), 3 * k + off))
         if k < A - 1 and k in active_bonds:
             nxt = ordering[k + 1]
             if nuc == "p" and nxt == "p":
@@ -128,9 +138,11 @@ def main():
         sum_per_bond = sum(per_bond, mpf(0))
         B_sum = m_e * VOL_B3 * sum_per_bond
         B_combined = m_e * VOL_B3 * dtr_combined
-        err_sum = float((B_sum - ame) / ame * 100)
-        err_comb = float((B_combined - ame) / ame * 100)
+        err_sum = (B_sum - ame) / ame * 100
+        err_comb = (B_combined - ame) / ame * 100
 
+        if iso == "2H":
+            err_2h = (err_sum, err_comb)
         results[iso] = {
             "n_bonds": n_bonds,
             "per_bond_dtr": [mp.nstr(x, 12) for x in per_bond],
@@ -139,8 +151,8 @@ def main():
             "B_sum_MeV": mp.nstr(B_sum, 10),
             "B_combined_MeV": mp.nstr(B_combined, 10),
             "B_AME_MeV": mp.nstr(ame, 10),
-            "err_sum_pct": err_sum,
-            "err_combined_pct": err_comb,
+            "err_sum_pct": mp.nstr(err_sum, 12),
+            "err_combined_pct": mp.nstr(err_comb, 12),
         }
         print(f"  {iso} (A={A}, {n_bonds} bond{'s' if n_bonds>1 else ''}):")
         print(f"    per-bond Δtr = [{', '.join(f'{float(x):.4f}' for x in per_bond)}]")
@@ -160,12 +172,23 @@ def main():
         "scale fit (deuteron-fixed m_e·Vol(𝓑₃))."
     )
     wb.add_data("isotopes", results)
+    wb.add_data("verdict",
+                "NEGATIVE (2026-12-15, canonical word): the difference route "
+                "under-binds the deuteron by about 75 %; its earlier -6.3 % "
+                "held only in the superseded grouped word (bean qou-y1w0).")
     wb.add_assertion(
-        "deuteron_single_bond_holds",
-        computed=abs(results["2H"]["err_sum_pct"]),
+        "deuteron_single_bond_sum_equals_combined",
+        computed=mp.nstr(abs(err_2h[0] - err_2h[1]), 20),
         expected=0,
-        tolerance=1,
-        source="²H (1 bond): Σ-per-bond = combined within 1%",
+        tolerance=1e-9,
+        source="²H has one bond, so Σ-per-bond and combined coincide",
+    )
+    wb.add_assertion(
+        "canonical_word_deuteron_misses_ame",
+        computed=1 if err_2h[0] < -50 else 0,
+        expected=1,
+        tolerance=0,
+        source="1 iff B(²H) is more than 50 % below AME in the canonical word",
     )
     # Lean SDP-uniqueness cross-reference (post-#1537 wiring).
     wb.add_data("lean_uniqueness_ref", {

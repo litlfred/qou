@@ -8,7 +8,7 @@ export default theorem({
     ref: "qou:QOU.ParticleInteractions.ew_charge_spin_forced",
     validation: "not_checked",
   },
-  // NB: does NOT `use` conj:electroweak-higgs-torus-link-triplet, to avoid a
+  // NB: does NOT `use` ident:electroweak-higgs-torus-link-triplet, to avoid a
   // dependency cycle (that conjecture `uses` this theorem) and a false-positive
   // conjectural-propagation flag. This theorem is honestly conditional on its
   // *own* in-type postulate class `EWSectorSelection` (the §3b-cond pattern);
@@ -80,7 +80,7 @@ export default theorem({
         "physical inputs — H ∈ A₊ and B ∈ A₋ of σ₅⁸ are FORCED, not chosen. The " +
         "only residual postulate is that both inhabit the one σ₅⁸ slot. " +
         "`conj:weinberg-angle-categorical` (reads A₋ = B) and " +
-        "`conj:electroweak-higgs-torus-link-triplet` (reads A₊ = H) agree by " +
+        "`ident:electroweak-higgs-torus-link-triplet` (reads A₊ = H) agree by " +
         "derivation. 4₁ in `prop:self-dual-higgs-real-volume` is the Higgs mass " +
         "MECHANISM (muon scale m_μ/m_e = Vol(4₁)/ℏ_q²), distinct from the " +
         "125-GeV Higgs boson H = T(2,8) = A₊ of σ₅⁸.",
@@ -101,7 +101,7 @@ export default theorem({
         "proved constraint. The paper's W=σ₁⁴ rests only on mass ordering " +
         "4<6<8 (necessary, not sufficient). What would force it: a genuine " +
         "crossing/linking→T₃ map — carried as the free-label field t3Label of " +
-        "conj:electroweak-higgs-torus-link-triplet.",
+        "ident:electroweak-higgs-torus-link-triplet.",
     },
     {
       kind: "note",

@@ -25,6 +25,7 @@
     "classical",
     "knot-theory"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.closed_braid_connected_sum_complete",
   "text": "closed-braid-connected-sum.md",
   "provenance": "authored"
 }

@@ -1,8 +1,8 @@
 {
-  "engine": "/Users/litlfred/space_cats/qou-wt/ws1-precision/computations/chemistry/organic_toolbox_95dps.py",
+  "engine": "/Users/litlfred/space_cats/qou-wt/ws18-postmerge-qa/computations/chemistry/organic_toolbox_95dps.py",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-09T18:27:46.472697+00:00",
-  "commitSha": "ae2f8600eb3894337aa041d1cb93a9f5214638df",
+  "computedAt": "2026-12-16T21:48:26.263770+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "oc1_tl4_catalan14_and_cleared_jones_wenzl_exact",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 800,
+  "durationMs": 1058,
   "computation": "organic-toolbox-95dps",
   "scriptFile": "organic_toolbox_95dps.py",
   "scriptHash": "132237adff19",
-  "scriptCommitSha": "101b176b90437918dbefc85a9a4a04d27b5f9bab",
+  "scriptCommitSha": "0514d589c1321a94a69875e9094cc73b9c06ebc7",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -420,7 +420,7 @@
       "pi_to_pi_star_gap_kJmol": "734.2086159571861828772425",
       "n_to_pi_star_lambda_nm": "297.05542003578818488",
       "amide_planar_rotational_barrier_kJmol": "76.54774900378637897286017",
-      "amide_vieta_vs_eigsy_resid": "4.7940365872048110870e-94"
+      "amide_vieta_vs_eigsy_resid": "9.5880731744096221740e-94"
     },
     "b7_woodward_hoffmann_pericyclic": {
       "diels_alder_4plus2": {
@@ -449,13 +449,13 @@
       "n_C20H42_folded_leaves": 19,
       "n_C20H42_crt_unpruned_diff": 0,
       "n_C20H42_crt_reconstructed": "407438123168784051332934106",
-      "n_C20H42_elapsed_ns": 59166,
-      "n_C20H42_elapsed_ms": "0.0591660000000",
+      "n_C20H42_elapsed_ns": 69042,
+      "n_C20H42_elapsed_ms": "0.0690420000000",
       "taxol_C47_heavy_atoms": 62,
       "taxol_C47_folded_alkyl_leaves": 6,
       "taxol_C47_crt_unpruned_diff": 0,
       "taxol_C47_tier": "Tier C0",
-      "taxol_C47_elapsed_ms": "0.0806670000000",
+      "taxol_C47_elapsed_ms": "0.0959160000000",
       "r4_jet_cutoff_bound_kJmol": "0.08132898844849526989566947",
       "r4_jet_cutoff_bound_kcalmol": "0.01943809475346445265192865"
     }
