@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/leitner2005-formal-groups/introduction/main-equivalence",
+    "path": "folio/leitner2005-formal-groups/introduction/main-equivalence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2bf4d7947e89",
+          "ts": "a90abcc7aa3e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:25:45.728980Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "main-equivalence.md:5 Erratum E1.3 says the thesis gives no proof (natural isos not written); no prf block, no lean.ref, cites[leitner2005] but no provedIn and leitner2005 itself does not prove it. Theorem kind with no proof -> needs owner rule 2026-12-11 (1): restate as conjecture + tracking bean (or owner keeps theorem with an explicit decision). Not a small fix; not edited."
+      }
+    ]
+  }
+}

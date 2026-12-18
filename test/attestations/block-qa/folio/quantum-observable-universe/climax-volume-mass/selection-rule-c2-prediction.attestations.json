@@ -126,6 +126,26 @@
         "reviewed_at": "2026-12-08T00:06:50.350Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read statement, proof and selection-rule-c2-prediction.lean. selection_rule_c2_prediction_derived: (dimQ[3]+dimQ[2,1]+dimQ[1,1,1])/3 = (q+1)^2/(3q) for 0<q, from the hook multisets, as the proof computes."
+      },
+      {
+        "field_hash": {
+          "md": "8866afda4528",
+          "ts": "defc07e4900a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:qou-snrz-drain-review at 2026-12-08T00:06:50.350Z (md hash 994564d8d5ac) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:qou-snrz-drain-review",
+          "reviewed_at": "2026-12-08T00:06:50.350Z",
+          "md": "994564d8d5ac"
+        }
       }
     ],
     "proof-statement-integrity": [
