@@ -20,6 +20,7 @@
     "geometric-langlands",
     "proof-sketch"
   ],
+  "proofSketch": true,
   "text": "q-gl-obstruction-calc-proof.md",
   "provenance": "authored"
 }

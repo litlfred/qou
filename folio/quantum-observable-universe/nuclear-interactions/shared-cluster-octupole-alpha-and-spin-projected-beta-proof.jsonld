@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta"
   ],
   "leanRef": "qou:QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.shared_cluster_octupole_alpha_and_spin_projected_beta_package",
+  "leanVerified": true,
   "text": "shared-cluster-octupole-alpha-and-spin-projected-beta-proof.md",
   "provenance": "authored"
 }

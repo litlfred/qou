@@ -20,6 +20,7 @@
     "references/woronowicz1987",
     "references/klimyk-schmudgen1997"
   ],
+  "proofSketch": true,
   "text": "quantum-peter-weyl-proof.md",
   "provenance": "authored"
 }
