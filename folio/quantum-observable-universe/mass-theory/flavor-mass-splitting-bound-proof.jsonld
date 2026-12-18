@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/ident-flavor-split-aether-mass",
     "papers/quantum-observable-universe/blocks/prop-terminal-resolution"
   ],
+  "proofSketch": true,
   "text": "flavor-mass-splitting-bound-proof.md",
   "provenance": "authored"
 }
