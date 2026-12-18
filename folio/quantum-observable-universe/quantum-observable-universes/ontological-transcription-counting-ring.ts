@@ -25,7 +25,7 @@ export default theorem({
     status: "verified",
   },
   uses: ["prop:vacuum-monoid", 
-    "def:quantum-universe",
+    "def:quantum-universe", "def:quantum-universe-model",
     "def:quantum-observable-universe",
     "def:aether-parameter",
     "rem:q-generic-ground-ring",
