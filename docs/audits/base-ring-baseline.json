@@ -1247,12 +1247,8 @@
   "HeckeTemperleyLieb/QGaussianBinomialPascal.lean": {
    "field-tactic": 1
   },
-  "HeckeTemperleyLieb/QHookBound.lean": {
-   "field-tactic": 10
-  },
   "HeckeTemperleyLieb/QHookDimension.lean": {
-   "field-class": 6,
-   "field-tactic": 8
+   "field-class": 1
   },
   "HeckeTemperleyLieb/QHookDimensionBalanced.lean": {
    "field-class": 1
