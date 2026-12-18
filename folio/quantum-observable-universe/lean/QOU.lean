@@ -1758,6 +1758,7 @@ import QOU.MassTheory.BranchConvexityBound
 import QOU.MassTheory.BraneGeometricResummation
 import QOU.MassTheory.BreitWheelerPairProduction
 import QOU.MassTheory.BridgeAAetherInstance
+import QOU.MassTheory.NucleonAetherLink
 import QOU.MassTheory.BridgeAAssembly
 import QOU.MassTheory.BridgeAAssemblyModel
 import QOU.MassTheory.BridgeAClusterFactorization
@@ -2288,6 +2289,11 @@ import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.NucleonContactGeometry
 import QOU.Nuclear.NucleonEMMagneticSign
 import QOU.Nuclear.NucleonEMSharedCell
+import QOU.Nuclear.NPSelfPairingForced
+import QOU.Nuclear.NPPremiseNSuperselection
+import QOU.Nuclear.NPChargeSymmetryTheta
+import QOU.Nuclear.NPSectorTracialState
+import QOU.Nuclear.NPElectronCountHabiro
 import QOU.Nuclear.NucleonFlavourIsDetermined
 import QOU.Nuclear.NucleonFlavourTypedLetters
 import QOU.Nuclear.NucleonSU4Characters
