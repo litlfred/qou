@@ -72,7 +72,6 @@ export default chapter({
         "organic-gb-confinement-toolbox",
         "organic-gb-confinement-toolbox-proof",
         "organic-gb-confinement-toolbox-conjecture",
-        "organic-gb-confinement-toolbox-comparison",
         "outro-organic-chemistry",
       ],
     }),

@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-s5-equivariant-torus-knots",
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",
     "papers/quantum-observable-universe/blocks/rem-color-tube-interpretation",
-    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
   "text": "torus-knot-generators-interpretation.md",

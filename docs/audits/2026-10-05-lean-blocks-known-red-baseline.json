@@ -2304,7 +2304,7 @@
   "QOUBlocks:FluidDynamics.NsObstruction": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.NsObstruction",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2315,7 +2315,7 @@
   "QOUBlocks:FluidDynamics.NsRegularQou": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.NsRegularQou",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
