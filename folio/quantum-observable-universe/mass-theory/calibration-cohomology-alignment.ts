@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:calibration-cohomology-alignment",
+  proofs: ["prf:calibration-cohomology-alignment-sketch"],
   title: "$\\mathrm{Cal}_e$ and $\\mathrm{Cal}_q$ are the scale and period of the Hodge data on $H^1(\\mathrm{Bring})$",
   uses: [
     "thm:equivariant-hodge-moduli-three-parameters",

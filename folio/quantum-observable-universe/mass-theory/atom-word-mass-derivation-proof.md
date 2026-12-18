@@ -1,4 +1,4 @@
-**Proof sketch.** After the pre-Archimedean / post-Archimedean simplification
+After the pre-Archimedean / post-Archimedean simplification
 (Yekutieli at finite slices replaces any geometric-leg construction
 with finite-categorical Markov trace), the proof is a single
 pre-Archimedean categorical pipeline, terminated by the Archimedean
