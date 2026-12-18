@@ -35,8 +35,26 @@
         "reviewed_at": "2026-12-11T14:42:50.702Z",
         "reviewed_sha": "6a404c6e68e85f07da0f1456eba516ac8a8595ae",
         "evidence": "All four items match connection_jet_of_coaction conjuncts under f≫g = g∘f. (1) Item 1 now states (j⊗1)∘(δ_X − (η⊗1)∘λ_X⁻¹), unitor explicit, matching jetConnection_eq_sub_unit. (2) Item 2 states (ε⊗1_Y)∘Def(f)=0 as in defect_counit; the A⁺⊗Y reading is hedged under ε∘η=1 and kernels, and holds there since ε splits and whiskering is additive. (3) Model case states ε∘η=1. Item 3 = connection_defect_eq_jet; item 4 = defect_comp. The claim that only item 1 uses additive whiskering matches the MonoidalPreadditive hypotheses. Proof steps match the Lean rewrites (whisker_exchange, leftUnitor_inv_naturality). Nit, not blocking: the Lean docstring of defect_counit still says 'lies in A⁺ ⊗ Y'."
+      },
+      {
+        "field_hash": {
+          "md": "b4bdafd37d1d",
+          "ts": "af7ba2810cbe",
+          "lean": "db00680eb76b",
+          "lean_statement": "927b209bd350"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pnle-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:53:27.533Z",
+        "reviewed_sha": "77c936b2792a686f84460abb5c6e99fc0425fa2e",
+        "evidence": "Reviewer independent of the author. QOU/PreTranscription/T2CoactionDefect.lean connection_jet_of_coaction ([Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C], η : 1⟶A, ε : A⟶1, ϖ : A⟶L, hϖ : η≫ϖ=0, coactions δX δY δZ, counit axioms hX hY : δ≫(ε▷X)=λ⁻¹, f, g) has four conjuncts matching items 1-4 under f≫g = g∘f: jetConnection_eq_sub_unit (item 1, ∇_X = (ϖ⊗1)∘(δ_X − (η⊗1)∘λ_X⁻¹)), connection_defect_eq_jet (item 3), defect_counit (item 2), defect_comp on the jet family (item 4). Hypothesis attribution in the statement is correct: only item 1 needs MonoidalPreadditive, only item 2 the counit axiom (defect_counit and connection_defect_eq_jet carry no MonoidalPreadditive). Item 2's A⁺⊗Y reading is explicitly conditional on ε∘η=1 and kernels and is not claimed by the Lean; 'colinear commutes with jets' is the Def(f)=0 instance of item 3. Non-vacuous, no sorry/axiom. Narrative proof names the mechanism (interchange law moves morphisms on different factors past each other) and each item follows the Lean step (comp_whiskerRight + zero_whiskerRight; whisker_exchange + unitor naturality; whisker_exchange + bilinearity; defect_comp applied to (L, ∇)).",
+        "notes": "Lean not rebuilt by this reviewer (no toolchain in container); the built olean predates only the j→ϖ rename commit 9d5d4b2a7f2, a pure identifier rename."
       }
     ]
   },
-  "updated_at": "2026-12-11T14:42:50.702Z"
+  "updated_at": "2026-12-18T14:53:27.533Z"
 }
