@@ -70,6 +70,12 @@ Results.
    `sigma_invariant_holomorphic_is_scalar`: a map invariant under the full group of holomorphic and
    antiholomorphic automorphisms is CP-even, so a non-zero CP-odd coupling map must carry the
    orientation character; symmetry of Bring's curve alone cannot supply it.
+12. `OrientationOddFlipPremise` (`[Conditional]`, zero instances; `conj:ckm-hodge-dual-coupling` as
+   restated on the owner card of 2026-12-18 19:52Z): the up/down flip carries the orientation
+   character (`σ X σ = -X`), and is holomorphic and non-zero. `orientationOddFlip_iff_cpOddCouplingMap`,
+   `orientation_odd_flip_gives_phase_shape`, `orientation_odd_exchanges_copies` (it swaps
+   `[2,1,1,1]^±`), `orientation_odd_not_holomorphic_example` (holomorphy is a separate field),
+   `plaquette_odd_under_orientation_flip` (flipping the orientation bit negates the plaquette).
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no proof holes, no axioms beyond Lean's core three.
 
@@ -865,5 +871,140 @@ theorem sigma_invariant_holomorphic_is_scalar {R : Type*} [CommRing R] [LinearOr
   have hmj : X = multJ X.e21 := (holomorphic_definite_cp_parity a b hab X hJ).2 hodd
   have h11 : X.e11 = 0 := by rw [hmj]; rfl
   rw [hsc, h11]
+
+/-! ## §12. `[Conditional]` the orientation-odd up/down flip (zero instances)
+
+Owner card 2026-12-18 19:52Z ("Orientation-odd flip premise"): the remaining premise of
+`conj:ckm-hodge-dual-coupling` is that the up/down flip acts on `H¹(Bring)` orientation-oddly, i.e.
+it carries the orientation character of `Aut^±(Bring) = S₅ × ⟨c⟩`. On the multiplicity plane the
+orientation reversal `c` is the reflection `σ`, and "carries the orientation character" means
+`σ X σ = -X`. Its `±1`-eigenlines are the two copies `[2,1,1,1]^±` of `H¹`
+(`prop:hypercharge-sign-is-bring-orientation`), and an orientation-odd `X` exchanges them
+(`orientation_odd_exchanges_copies`). Orientation-oddness alone does not make `X` holomorphic
+(`X = r J + s σ J`), so holomorphy and non-vanishing stay explicit fields. -/
+
+open PlaneEndo in
+/-- **Orientation-odd maps exchange the two copies (standard).** Let `σ = (a, b; b, -a)` with
+`a² + b² = 1` and `σ X σ = -X`. If `v = (v₁, v₂)` lies on the `σ = +1` line (the `[2,1,1,1]^+`
+copy), then `X v = (u₁, u₂)` lies on the `σ = -1` line (the `[2,1,1,1]^-` copy), and conversely. -/
+theorem orientation_odd_exchanges_copies {R : Type*} [CommRing R] (a b : R)
+    (hab : a * a + b * b = 1) (X : PlaneEndo R)
+    (hodd : comp (reflection a b) (comp X (reflection a b)) = neg X) (v1 v2 : R) :
+    (a * v1 + b * v2 = v1 → b * v1 - a * v2 = v2 →
+      a * (X.e11 * v1 + X.e12 * v2) + b * (X.e21 * v1 + X.e22 * v2) =
+          -(X.e11 * v1 + X.e12 * v2) ∧
+      b * (X.e11 * v1 + X.e12 * v2) - a * (X.e21 * v1 + X.e22 * v2) =
+          -(X.e21 * v1 + X.e22 * v2)) ∧
+    (a * v1 + b * v2 = -v1 → b * v1 - a * v2 = -v2 →
+      a * (X.e11 * v1 + X.e12 * v2) + b * (X.e21 * v1 + X.e22 * v2) =
+          X.e11 * v1 + X.e12 * v2 ∧
+      b * (X.e11 * v1 + X.e12 * v2) - a * (X.e21 * v1 + X.e22 * v2) =
+          X.e21 * v1 + X.e22 * v2) := by
+  have hcomm : comp X (reflection a b) = neg (comp (reflection a b) X) :=
+    ((cp_parity_iff_conj a b hab X).1).2 hodd
+  obtain ⟨x11, x12, x21, x22⟩ := X
+  simp only [comp, reflection, neg, PlaneEndo.mk.injEq] at hcomm
+  obtain ⟨g1, g2, g3, g4⟩ := hcomm
+  refine ⟨fun h1 h2 => ⟨?_, ?_⟩, fun h1 h2 => ⟨?_, ?_⟩⟩
+  · linear_combination (-x11) * h1 + (-x12) * h2 + v1 * g1 + v2 * g2
+  · linear_combination (-x21) * h1 + (-x22) * h2 + v1 * g3 + v2 * g4
+  · linear_combination (-x11) * h1 + (-x12) * h2 + v1 * g1 + v2 * g2
+  · linear_combination (-x21) * h1 + (-x22) * h2 + v1 * g3 + v2 * g4
+
+/-- **Flipping the orientation bit negates the plaquette (standard).** Replacing the Hodge-dual
+up couplings `i a_u, i c_u` by their orientation-reversed images `-i a_u, -i c_u` (`r J ↦ -r J`,
+the conjugation by `σ`) negates the Jarlskog plaquette. So the sign of CP violation is the
+orientation bit of the coupling map. -/
+theorem plaquette_odd_under_orientation_flip {R : Type*} [CommRing R] (au cu ad cd : R) :
+    jarlskogPlaquette1122 (ckmTwoSectorNumer ⟨0, -au⟩ ⟨0, -cu⟩ ⟨ad, 0⟩ ⟨cd, 0⟩) =
+      - jarlskogPlaquette1122 (ckmTwoSectorNumer ⟨0, au⟩ ⟨0, cu⟩ ⟨ad, 0⟩ ⟨cd, 0⟩) := by
+  dsimp [jarlskogPlaquette1122, ckmTwoSectorNumer, cayleySectorNumer, CkmMat3.mul,
+    CkmMat3.sum3, CkmMat3.conjTranspose, CkmGauss.mul, CkmGauss.conj, CkmGauss.add,
+    CkmGauss.ofReal, CkmGauss.scaleReal, CkmGauss.normSq]
+  ring
+
+/-- **`[Conditional]` `OrientationOddFlipPremise` (zero instances).** The map `X` taking the down
+coupling to the up coupling (the up/down flip on the multiplicity plane of `H¹(Bring)`) carries the
+orientation character, `σ X σ = -X`; it is holomorphic and non-zero (oriented so that `a_u > 0`);
+the down data and the hop shapes are as in `CpOddHolomorphicCouplingMap`. -/
+class OrientationOddFlipPremise {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R) : Prop where
+  real_structure : a * a + b * b = 1
+  orientation_odd : PlaneEndo.comp (PlaneEndo.reflection a b)
+    (PlaneEndo.comp X (PlaneEndo.reflection a b)) = PlaneEndo.neg X
+  holomorphic : PlaneEndo.comp X PlaneEndo.hodgeJ = PlaneEndo.comp PlaneEndo.hodgeJ X
+  oriented_nonzero : 0 < X.e21 * cu12
+  phid_pos : 0 < phid
+  yd_pos : 0 < yd12 ∧ 0 < yd23
+  up_hops : w12 = CkmGauss.mul ⟨X.e11, X.e21⟩ ⟨cu12 * phid, 0⟩ ∧
+    w23 = CkmGauss.mul ⟨X.e11, X.e21⟩ ⟨cu23 * phid, 0⟩
+  down_hops : z12 = ⟨yd12 * phid, 0⟩ ∧ z23 = ⟨yd23 * phid, 0⟩
+
+/-- **The orientation-odd flip is the CP-odd coupling map (equivalence).** With the same data,
+`OrientationOddFlipPremise` holds iff `CpOddHolomorphicCouplingMap` holds (`cp_parity_iff_conj`). -/
+theorem orientationOddFlip_iff_cpOddCouplingMap {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R) :
+    OrientationOddFlipPremise a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 ↔
+      CpOddHolomorphicCouplingMap a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 := by
+  constructor
+  · intro h
+    exact
+      { real_structure := h.real_structure
+        holomorphic := h.holomorphic
+        cp_odd := ((cp_parity_iff_conj a b h.real_structure X).1).2 h.orientation_odd
+        oriented_nonzero := h.oriented_nonzero
+        phid_pos := h.phid_pos
+        yd_pos := h.yd_pos
+        up_hops := h.up_hops
+        down_hops := h.down_hops }
+  · intro h
+    exact
+      { real_structure := h.real_structure
+        orientation_odd := ((cp_parity_iff_conj a b h.real_structure X).1).1 h.cp_odd
+        holomorphic := h.holomorphic
+        oriented_nonzero := h.oriented_nonzero
+        phid_pos := h.phid_pos
+        yd_pos := h.yd_pos
+        up_hops := h.up_hops
+        down_hops := h.down_hops }
+
+/-- **Orientation-odd flip ⇒ Hodge dual and the CKM phase.** Under `OrientationOddFlipPremise`,
+`X = r J` and `w₁₂ = i a_u`, `w₂₃ = i c_u` with `a_u > 0`, and the down hops are positive reals. -/
+theorem orientation_odd_flip_gives_phase_shape {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (X : PlaneEndo R) (cu12 cu23 yd12 yd23 phid : R)
+    (w12 w23 z12 z23 : CkmGauss R)
+    [inst : OrientationOddFlipPremise a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23] :
+    X = PlaneEndo.multJ X.e21 ∧
+    w12 = ⟨0, X.e21 * cu12 * phid⟩ ∧ 0 < X.e21 * cu12 * phid ∧
+    w23 = ⟨0, X.e21 * cu23 * phid⟩ ∧
+    z12 = ⟨yd12 * phid, 0⟩ ∧ 0 < yd12 * phid ∧
+    z23 = ⟨yd23 * phid, 0⟩ ∧ 0 < yd23 * phid := by
+  have hc : CpOddHolomorphicCouplingMap a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23 :=
+    (orientationOddFlip_iff_cpOddCouplingMap a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23).1
+      inst
+  exact ⟨(holomorphic_definite_cp_parity a b hc.real_structure X hc.holomorphic).2 hc.cp_odd,
+    cp_odd_coupling_map_gives_phase_shape a b X cu12 cu23 yd12 yd23 phid w12 w23 z12 z23⟩
+
+/-- **Holomorphy is needed (standard).** `σ J` is orientation-odd and non-zero but not
+holomorphic: it anticommutes with `J`. So the orientation character alone does not give a
+holomorphic coupling map. -/
+theorem orientation_odd_not_holomorphic_example {R : Type*} [CommRing R] [Nontrivial R] :
+    PlaneEndo.comp (PlaneEndo.reflection (1 : R) 0)
+        (PlaneEndo.comp (PlaneEndo.comp (PlaneEndo.reflection 1 0) PlaneEndo.hodgeJ)
+          (PlaneEndo.reflection 1 0)) =
+      PlaneEndo.neg (PlaneEndo.comp (PlaneEndo.reflection 1 0) PlaneEndo.hodgeJ) ∧
+    PlaneEndo.comp (PlaneEndo.comp (PlaneEndo.reflection (1 : R) 0) PlaneEndo.hodgeJ)
+        PlaneEndo.hodgeJ =
+      PlaneEndo.neg (PlaneEndo.comp PlaneEndo.hodgeJ
+        (PlaneEndo.comp (PlaneEndo.reflection 1 0) PlaneEndo.hodgeJ)) ∧
+    PlaneEndo.comp (PlaneEndo.reflection (1 : R) 0) PlaneEndo.hodgeJ ≠ PlaneEndo.scalar 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · ext <;> simp [PlaneEndo.comp, PlaneEndo.reflection, PlaneEndo.hodgeJ, PlaneEndo.neg]
+  · ext <;> simp [PlaneEndo.comp, PlaneEndo.reflection, PlaneEndo.hodgeJ, PlaneEndo.neg]
+  · intro h
+    have := congrArg PlaneEndo.e12 h
+    simp [PlaneEndo.comp, PlaneEndo.reflection, PlaneEndo.hodgeJ, PlaneEndo.scalar] at this
 
 end QOU.StandardModel.CkmCyclicSelectionRuleTexture
