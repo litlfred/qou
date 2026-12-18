@@ -36,7 +36,8 @@ universe u v
 
 /-- **Categorical q-deformed connection**.
 
-    Given a connection `∇ : A → A ⊗ Ω¹` and the Reeb derivation `ξ`,
+    Given a connection `∇ : A → A ⊗ Ω¹` and a vertical direction `(ξ, θ_A)`
+    with `ι_ξ θ_A = 1` (the Reeb derivation is the transcribed instance),
     the q-deformed connection is:
     `∇_q = q⁻¹ · ∇ + (1 − q⁻¹) · (ξ ⌟ ∇) · θ_A`
 

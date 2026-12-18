@@ -51,9 +51,9 @@ structure CategoricalQLieBracket (C : Type u) [Category.{v} C]
   A : C
   /-- The classical Lie bracket `[−, −] : End(A) × End(A) → End(A)`. -/
   bracket : (A ⟶ A) → (A ⟶ A) → (A ⟶ A)
-  /-- The Reeb derivation `ξ : A → A`. -/
+  /-- A derivation `ξ : A → A` (the Reeb derivation in the transcribed instance). -/
   xi : A ⟶ A
-  /-- The canonical 1-form `θ_A : A → 𝟙`, dual to `ξ`. -/
+  /-- A 1-form `θ_A : A → 𝟙` dual to `ξ` (the contact form in the transcribed instance). -/
   theta : A ⟶ (𝟙_ C)
   /-- The deformation parameter `q`, non-zero. -/
   q : R_q

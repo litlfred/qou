@@ -15,9 +15,9 @@ $$
   \pi_H \circ d_q = q^{-1}\,\pi_H d + (1 - q^{-1})\,\pi_H\pi_V d = q^{-1}\,\pi_H d .
 $$
 
-These are (2) and (1). Together with uniqueness, $d_q$ is the one morphism with both properties.
+These are (2) and (1). Together with uniqueness, $d_q$ is the one morphism with both properties; for the de Rham instance take $X = \Omega^k(A)$, $Y = \Omega^{k+1}(A)$ and $\pi_V$ a vertical projection.
 
-**The contact case.** For the de Rham instance take $X = \Omega^k(A)$, $Y = \Omega^{k+1}(A)$ and $\pi_V = \varTheta_A \wedge \iota_\xi$. All that the argument above needs is idempotency, and it follows from the hypotheses on $\iota_\xi$. The graded Leibniz rule on the $1$-form $\varTheta_A$ gives $\iota_\xi(\varTheta_A \wedge \beta) = \varTheta_A(\xi)\,\beta - \varTheta_A \wedge \iota_\xi\beta$; with $\beta = \iota_\xi\alpha$, the normalisation $\varTheta_A(\xi) = 1$ and $\iota_\xi^2 = 0$ this is $\iota_\xi(\pi_V\alpha) = \iota_\xi\alpha$, so $\pi_V(\pi_V\alpha) = \varTheta_A \wedge \iota_\xi\alpha = \pi_V\alpha$. $\square$
+**The contact case.** Take $\pi_V = \varTheta_A \wedge \iota_\xi$. All that the argument above needs is idempotency, and it follows from the hypotheses on $\iota_\xi$. The graded Leibniz rule on the $1$-form $\varTheta_A$ gives $\iota_\xi(\varTheta_A \wedge \beta) = \varTheta_A(\xi)\,\beta - \varTheta_A \wedge \iota_\xi\beta$; with $\beta = \iota_\xi\alpha$, the normalisation $\varTheta_A(\xi) = 1$ and $\iota_\xi^2 = 0$ this is $\iota_\xi(\pi_V\alpha) = \iota_\xi\alpha$, so $\pi_V(\pi_V\alpha) = \varTheta_A \wedge \iota_\xi\alpha = \pi_V\alpha$. $\square$
 
 Expanding $T_q \circ d$ for $T_q = q^{-1}\pi_H + \pi_V$ gives $q^{-1}d + (1 - q^{-1})\,\pi_V \circ d$, so $d_q = T_q \circ d$: the operator $T_q$ leaves the vertical part of a form alone and multiplies the horizontal part by $q^{-1}$.
 

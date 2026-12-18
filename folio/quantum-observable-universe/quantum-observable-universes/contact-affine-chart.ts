@@ -8,10 +8,7 @@ export default definition({
   lean: { ref: "qou:QOU.ContactAffineChart",
     validation: "not_checked",
   },
-  uses: [
-    "def:projective-line-object",
-    "def:categorical-reeb",
-  ],
+  uses: [],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/contact-affine-chart-0.svg", blockIndex: 0, hash: "3081f2a1b61e" },
   ],

@@ -1,4 +1,4 @@
-Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$ and inverse $q^{-1}$), let $\mathbf{C}$ be an $R$-linear category, and let $\nabla, \theta_\nabla \colon A \to A \otimes \Omega^1$ and $\iota_\xi\nabla \colon A \to A$ be morphisms. Write $\Theta = \iota_\xi\nabla \mathbin{;} \theta_\nabla \colon A \to A \otimes \Omega^1$ for the Reeb-flow term. Say that $\nabla_q \colon A \to A \otimes \Omega^1$ obeys the *scaling law* if
+Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$ and inverse $q^{-1}$), let $\mathbf{C}$ be an $R$-linear category, and let $\nabla, \theta_\nabla \colon A \to A \otimes \Omega^1$ and $\iota_\xi\nabla \colon A \to A$ be morphisms. Write $\Theta = \iota_\xi\nabla \mathbin{;} \theta_\nabla \colon A \to A \otimes \Omega^1$ for the vertical term. Say that $\nabla_q \colon A \to A \otimes \Omega^1$ obeys the *scaling law* if
 
 $$
   q\,(\nabla_q - \Theta) \;=\; \nabla - \Theta .

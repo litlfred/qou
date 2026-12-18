@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Extraction of $q$ from the braiding eigenvalues",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-braiding-eigenvalue-extraction"
@@ -30,7 +30,7 @@
     "hecke-algebra",
     "categorical"
   ],
-  "leanRef": "qou:QOU.BraidingHecke.braiding_hecke_extraction",
+  "leanRef": "qou:QOU.PreTranscription.T2BraidingEigenvalue.braiding_eigenvalue_extraction",
   "text": "braiding-eigenvalue-extraction.md",
   "leanSource": "braiding-eigenvalue-extraction.lean",
   "provenance": "authored"

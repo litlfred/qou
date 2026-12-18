@@ -14,8 +14,8 @@
   "kind": "definition",
   "title": "Categorical Laplace transform",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-adjoint-trace",
-    "papers/quantum-observable-universe/blocks/def-q-heat-equation"
+    "papers/quantum-observable-universe/blocks/def-q-exponential",
+    "papers/quantum-observable-universe/blocks/def-categorical-trace"
   ],
   "tags": [
     "hopf-algebra",

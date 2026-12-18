@@ -7,8 +7,9 @@ import Mathlib.Data.Int.Basic
 /-!
 # QOU.ContactAffineChart
 
-The contact affine chart U_ξ ⊂ P(V) is the open dense subset of states
-with non-vanishing Reeb component. The affine coordinate is:
+The contact affine chart U_ξ ⊂ P(V) is the subset of lines with
+non-vanishing vertical component, for any vertical direction (ξ, Θ) with
+ι_ξ Θ = 1; the Reeb derivation on G/T is the transcribed instance. The affine coordinate is:
 
   Z([α]) = α_H / ι_ξ α
 
