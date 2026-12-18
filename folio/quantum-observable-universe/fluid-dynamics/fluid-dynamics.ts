@@ -80,80 +80,23 @@ export default chapter({
       ],
     }),
 
-    section({
-      title: "Global regularity for $q > 1$",
-      label: "sec:q-ns-regularity",
-      blocks: [
-        "q-ns-regularity-intro",
-        "q-ns-wellposedness",
-        "q-ns-proof-strategy",
-        "p1-spectral-sobolev",
-        "quantum-peter-weyl",
-        "quantum-peter-weyl-proof",
-        "quantum-peter-weyl-casimir",
-        "p1-spectral-sobolev-proof",
-        "quantum-peter-weyl-interpretation",
-        "p1-nonlinear-uniqueness",
-        "q-ns-proof-details",
-        "q-bkm-criterion",
-        "q-bkm-criterion-interpretation",
-      ],
-    }),
 
-    section({
-      title: "Levi vorticity twist and NS-regular observability",
-      label: "sec:ns-obstruction-statement",
-      blocks: [
-        "ns-obstruction-intro",
-        "ns-regular-qou",
-        "observability-in-fluid-context",
-        "observability-independent-motivation",
-        "observability-independent-motivation-table-data",
-      ],
-    }),
 
     section({
       title: "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
       label: "sec:aether-line-bundle-ns-euler-class",
       blocks: [
-        "aether-line-bundle-ns-euler-intro",
-        "substrate-gm-torsion",
-        "ns-obstruction",
         "ns-obstruction-spectral-gap",
-        "ns-classical-formulation",
-        "blowup-regularity-as-lifting",
-        "blowup-local-cohomology-origin",
         "blowup-topological-selection",
       ],
     }),
 
-    section({
-      title: "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows",
-      label: "sec:ns-obstruction-tower-mtc",
-      blocks: [
-        "intro-ns-obstruction-tower-mtc",
-        "ns-obstruction-tower",
-        "ns-obstruction-tower-summary",
-        "ns-obstruction-computation",
-        "ns-obstruction-computation-asymptotic",
-        "ns-obstruction-computation-interpretation",
-        "ns-kummer-specialisation",
-        "ns-kummer-specialisation-consequence",
-        "ns-singularity-descartes",
-        "ns-singularity-descartes-proof",
-        "ns-singularity-descartes-interpretation",
-        "torus-ns-regular",
-        "torus-ns-regular-table-data",
-        "reeb-beltrami-regular-flow",
-        "reeb-beltrami-regular-flow-proof",
-        "reeb-beltrami-regular-flow-scope",
-      ],
-    }),
 
     section({
       title: "Observable modular tensor categories and non-symmetric braiding at roots of unity",
       label: "sec:observable-mtc-root-of-unity-braiding",
       blocks: [
+        "intro-ns-obstruction-tower-mtc",
         "observable-mtc-braiding-intro",
         "observable-mtc",
         "observable-mtc-remark",

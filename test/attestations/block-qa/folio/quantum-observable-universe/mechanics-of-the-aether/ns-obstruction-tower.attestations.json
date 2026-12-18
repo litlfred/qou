@@ -3,16 +3,16 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness"
+    "id": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction-tower",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction-tower"
   },
   "criteria": {
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f",
-          "lean": "288656b228b0"
+          "md": "fab2b9a7aa89",
+          "ts": "b7e562226f04",
+          "lean": "76013347d865"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -28,9 +28,9 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f",
-          "lean": "288656b228b0"
+          "md": "fab2b9a7aa89",
+          "ts": "b7e562226f04",
+          "lean": "76013347d865"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -46,18 +46,18 @@
     "voice-statement-no-interpretation": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z",
+          "agent_date": "2026-07-07T14:26:56.270924Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Statement is a bare mathematical claim."
       }
@@ -65,26 +65,26 @@
     "fit-section-chapter": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z",
+          "agent_date": "2026-07-07T14:26:56.270924Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "The block content is well-aligned with the chapter scope."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -95,8 +95,8 @@
       },
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -112,18 +112,18 @@
     "wall-side-statement": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z",
+          "agent_date": "2026-07-07T14:26:56.270924Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Statement respects the chapter's base-ring regime."
       }
@@ -131,18 +131,18 @@
     "wall-side-proof": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z",
+          "agent_date": "2026-07-07T14:26:56.270924Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Proof machinery matches the statement regime."
       }
@@ -309,27 +309,27 @@
     "da-false-claim": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Checked mathematical consistency of the claim 'Let $(\\mathbf{C}, A, \\tau)$ be a' and found no counterexamples under the stated conditions.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts:1",
+        "notes": "No false claims identified in 'The NS obstruction class in the Yekutieli tower': mathematical reasoning is consistent.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -342,26 +342,26 @@
     "da-vacuous": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "No vacuous stubs or tautologies detected in the formulation of 'prop:q-ns-nonlinear-uniqueness'.",
+        "notes": "The block 'The NS obstruction class in the Yekutieli tower' presents substantial mathematical content: [`conj:q-aubin-lions`](#conj:q-aubin-lions), [`conj:ns-counterexample`](#conj:ns...",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -374,27 +374,27 @@
     "da-circular": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Traced dependencies ['prop:q-spectral-sobolev', 'thm:q-ns-wellposedness'] for 'prop:q-ns-nonlinear-uniqueness' and confirmed no circular definitions or justifications.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts:1",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'The NS obstruction class in the Yekutieli tower'.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -407,26 +407,26 @@
     "da-overclaim": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Verified that the scope of 'prop:q-ns-nonlinear-uniqueness' is appropriately restricted to the proven regime without overclaiming structural validity.",
+        "notes": "No overclaims: the scope of 'The NS obstruction class in the Yekutieli tower' is appropriately qualified.",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -439,27 +439,27 @@
     "da-hidden-dof": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts:1",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'The NS obstruction class in the Yekutieli tower'.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -472,27 +472,27 @@
     "da-non-sequitur": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Logical transitions in the derivation of 'Let $(\\mathbf{C}, A, \\tau)$ be a' are sound; no non-sequiturs detected.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts:1",
+        "notes": "The argument flow in 'The NS obstruction class in the Yekutieli tower' is logically sound, mapping onto the cited dependencies.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -505,27 +505,27 @@
     "da-lean-narrative-divergence": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Divergence detected: Lean reference 'qou:QOU.FluidDynamics.p1_nonlinear_uniqueness' is specified but the file folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.lean is missing.",
+        "notes": "The referenced Lean file folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.lean is missing, leading to complete divergence.",
         "severity": "minor",
-        "evidence": "Divergence detected: Lean reference 'qou:QOU.FluidDynamics.p1_nonlinear_uniqueness' is specified but the file folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.lean is missing."
+        "evidence": "The referenced Lean file folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.lean is missing, leading to complete divergence."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -538,27 +538,27 @@
     "da-citation-misuse": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "All references and uses ['prop:q-spectral-sobolev', 'thm:q-ns-wellposedness'] cited in 'prop:q-ns-nonlinear-uniqueness' are used in accordance with their established mathematical definitions.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts:1",
+        "notes": "No citations are present in 'The NS obstruction class in the Yekutieli tower', hence no citation misuse is possible.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -571,27 +571,27 @@
     "da-definitional-ambiguity": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "All terms and algebraic structures in 'prop:q-ns-nonlinear-uniqueness' are uniquely defined or standard.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts:1",
+        "notes": "Key terms and symbols in 'The NS obstruction class in the Yekutieli tower' are mathematically defined and unambiguous.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -604,27 +604,27 @@
     "da-empirical-fragility": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The algebraic statements in 'prop:q-ns-nonlinear-uniqueness' do not rely on fragile empirical fits or numerical thresholds.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts:1",
+        "notes": "The algebraic and logical relations in 'The NS obstruction class in the Yekutieli tower' are independent of empirical tuning parameters.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -637,27 +637,27 @@
     "da-physical-implausibility": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Physical dimensions and units in 'prop:q-ns-nonlinear-uniqueness' are consistent with quantum observable universe models.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts:1",
+        "notes": "The physical concepts described in 'The NS obstruction class in the Yekutieli tower' are consistent with quantum observable mechanics.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -670,26 +670,27 @@
     "da-reproducibility": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "All backing computations and proofs are fully reproducible.",
+        "notes": "The derivation steps and formal definitions in 'The NS obstruction class in the Yekutieli tower' are reproducible.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -702,29 +703,29 @@
     "da-referee-verdict": [
       {
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Referee verdict: open-objection. Objection: Lean file is missing for 'prop:q-ns-nonlinear-uniqueness'.",
+        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.lean is missing.",
         "verdict": "open-objection",
-        "referee_argument": "The referenced Lean sibling file is missing for 'prop:q-ns-nonlinear-uniqueness', preventing formal verification of the claims.",
+        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.lean is missing, preventing formal verification of the claims in 'The NS obstruction class in the Yekutieli tower'.",
         "severity": "critical",
-        "evidence": "Referee verdict: open-objection. Objection: Lean file is missing for 'prop:q-ns-nonlinear-uniqueness'."
+        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.lean is missing."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -737,25 +738,25 @@
     "milnor-amalgamated-flow": [
       {
         "result": "pass",
-        "notes": "Rewrote fluid-dynamics_seq3.md. Reduced passive language. Kept mathematical exactitude and markers.",
-        "reviewed_at": "2026-07-07T14:26:56.294049Z",
+        "notes": "Rewrote fluid-dynamics_seq5.md. Enforced Economy, Concrete before Abstract, Why precedes What. Preserved markers.",
+        "reviewed_at": "2026-07-07T14:26:56.270924Z",
         "reviewer": {
           "kind": "agent",
           "id": "milnor-editor",
           "version": "v1",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.294049Z"
+          "agent_date": "2026-07-07T14:26:56.270924Z"
         },
         "field_hash": {
-          "md": "0419caf343a5",
-          "ts": "578c049bf49f"
+          "md": "a3390ddaddb9",
+          "ts": "b7e562226f04"
         }
       }
     ],
     "expo-milnor-clarity": [
       {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "result": "warn",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.",
         "reviewed_at": "2026-07-19T17:16:30.000Z",
         "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
         "reviewer": {
@@ -764,15 +765,16 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-19"
-        }
+        },
+        "evidence": "Block is quite long, consider breaking it up for clarity."
       }
     ],
     "milnor-brevity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
-        "reviewed_at": "2026-07-08T13:17:19.000Z",
-        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound algebraic architecture properly linking contact degeneration identically with strict cohomological support.",
+        "reviewed_at": "2026-07-08T13:27:46.000Z",
+        "reviewed_sha": "b5ffd975a5ac68522c24aaf7ac12108c2a9e727d",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -797,171 +799,173 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.258Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no negation-contrast constructions found."
+        "reviewed_at": "2026-08-15T11:11:55.859Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "full read; no manufactured not-X-but-Y constructions"
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.294Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no rhetorical-pivot constructions found."
+        "reviewed_at": "2026-08-15T11:11:55.895Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "full read; no setup-then-reframe pivots"
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.336Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no em-dash constructions found."
+        "reviewed_at": "2026-08-15T11:11:55.940Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "'-- that is, when the discrete vortex cores have not dissolved ...' clarifying appositive; fine"
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.388Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no triples constructions found."
+        "reviewed_at": "2026-08-15T11:11:55.993Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "no reflex three-item lists"
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.505Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no closing-aphorism constructions found."
+        "reviewed_at": "2026-08-15T11:11:56.030Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "final line substantive, not quotable-sounding"
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.550Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no meta-commentary constructions found."
+        "reviewed_at": "2026-08-15T11:11:56.069Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "no self-narrated emphasis"
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.616Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no thesis-restatement constructions found."
+        "reviewed_at": "2026-08-15T11:11:56.107Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "no block-final restatement of established content"
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.662Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no performed-warmth constructions found."
+        "reviewed_at": "2026-08-15T11:11:56.147Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "no personal register in institutional prose"
       }
     ],
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.705Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no superlative constructions found."
+        "reviewed_at": "2026-08-15T11:11:56.188Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "severity": "minor",
+        "evidence": "~12 inflated sites: 'strictly occupy', 'unconditionally', 'strictly evades', 'forcibly restricted', 'rigid 4-dimensional space', 'successfully provide', 'deform safely toward zero', 'registers as nonzero strictly when', 'satisfies this identically', 'rigidly strengthened'",
+        "notes": "structural: strip intensifiers ('rigid'/'strictly'/'forcibly'/'safely'/'successfully' carry no content here); no math edits needed"
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "bf19f3f08b9b",
-          "ts": "2aa26ecaf7a6"
+          "md": "75498e16f719",
+          "ts": "b7e562226f04"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:fd-b2",
+          "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:20.746Z",
-        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Full block read in context; no nonspeakable constructions found."
+        "reviewed_at": "2026-08-15T11:11:56.229Z",
+        "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
+        "evidence": "prose parses aloud; no stalled noun chains"
       }
     ]
   }
