@@ -14,7 +14,7 @@ $$
   (c_4, \Delta, j)\bigl(E_{50a,3}\bigr) = \bigl(145, -800, -\tfrac{121945}{32}\bigr).
 $$
 
-2. *Ordered-ring disjointness from real split-nome Tate and colour spectral curves, and quadratic aether extension $k_{q(x)}$.* Let $R$ be a strict linearly ordered commutative ring. Every Weierstrass or real split-nome Tate curve $E_{q_T}$ ($0 < q_T < 1$) with $\Delta > 0$ satisfies $c_4^3 = 1728\Delta + c_6^2 \ge 1728\Delta > 0$, while the colour spectral quartic invariant $P_4(s)$ ($s = q^{1/2}$) satisfies the sum-of-squares bound
+2. *Ordered-ring disjointness from real split-nome Tate and colour spectral curves, and quadratic aether extension $k_{q(x)}$.* Let $R$ be a strict linearly ordered commutative ring. Every Weierstrass or real split-nome Tate curve $E_{q_T}$ ($0 < q_T < 1$) with $\Delta > 0$ satisfies $c_4^3 = 1728\Delta + c_6^2 \ge 1728\Delta > 0$, while the colour spectral quartic invariant $P_4(s)$ (with $q = s^2$) satisfies the sum-of-squares bound
 
 $$
   32\,P_4(s) \;=\; (8s^2 + 2s - 5)^2 + 3(2s - 1)^2 + 36 \;\ge\; 36 \;>\; 0
