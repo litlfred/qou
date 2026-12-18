@@ -304,6 +304,67 @@ premise says.
   is about the four `C₅` characters of the genus-4 `H^{1,0}`; `n = 2` does not touch it.
   Not cited in any block until the axiom is on main.
 
+## 6d. Fourth round (after the 19:31Z tap "Restate as CP-odd map"): why CP-odd?
+
+Owner card 2026-12-18 19:31Z (`cmsg_01CLiYvjTLE97k3bqmy2GDQMLqTFhQ8GaBC1Yv5ig1Pujk`), verbatim
+option *"Restate as CP-odd map"*. `conj:ckm-hodge-dual-coupling` now says the down→up coupling
+map is `S₅`-equivariant, holomorphic, CP-odd and non-zero. `lean.ref` points to the new
+zero-instance class `CpOddHolomorphicCouplingMap`. `cpOddCouplingMap_iff_hodgeDualSpurionBridge`
+proves the new form equivalent to the old Hodge-dual bridge (R9 as an equivalence);
+`cp_odd_coupling_map_gives_phase_shape`; witness `cpOddHolomorphicCouplingMap_consistent_int`.
+The old wording went to fsh-guts at `retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-2026-12-18`
+(fsh-guts commit `faa8407dee`). No probe ran against data.
+
+**Literature.**
+- Chen, Fallbacher, Mahanthappa, Ratz, Trautner, *CP Violation from Finite Groups*, arXiv:1402.0507
+  (title and authors verified; journal not verified). They classify finite groups by the twisted
+  Frobenius–Schur indicator. Type I groups (e.g. `Δ(27)`) force CP violation from group theory
+  alone. `A₅` is type II A: a CP with real Clebsch–Gordan coefficients exists. So the flavour
+  group of Bring's curve gives no group-theoretic origin of CP violation. Added as bib entry
+  `chen-fallbacher-mahanthappa-ratz-trautner2014` and cited in the block. The review by Chen and
+  Ratz, arXiv:1903.00792, says the same thing.
+- Generalised CP with modular symmetry: Novichkov et al. arXiv:1905.11970; Ding, Feruglio, Liu
+  arXiv:2102.06716; Baur et al. arXiv:2012.09586 (§6c). There the CP violation comes from a
+  modulus away from the CP-conserving locus. Bring's curve is defined over `ℚ`, so its modulus is
+  CP-conserving.
+- Branco, Gerard, Grimus, *Geometrical T-violation* (PLB 1984; not fetched this round) and
+  de Medeiros Varzielas et al., *Fermion mixing with geometrical CP violation*, arXiv:1302.3991
+  (title from the search listing only). In these papers the phases are fixed by the symmetry
+  ("calculable phases") through a vev. This is the nearest prior art for a phase of exactly `π/2`
+  set by structure rather than fitted.
+
+**R12 proved, standard: invariance under `Aut^±(Bring)` forces CP-even.**
+- `reflection_sq`: `σ² = 1`.
+- `cp_parity_iff_conj`: CP-odd ⇔ `σXσ = −X`, and CP-even ⇔ `σXσ = X`.
+- `sigma_invariant_holomorphic_is_scalar`: a holomorphic map invariant under conjugation by `σ`
+  is a scalar, and it is zero if it is also CP-odd.
+
+`Aut^±(Bring) = S₅ × ⟨σ⟩`, with `σ` central because the equations are real and `S₅`-symmetric.
+So a coupling map invariant under every holomorphic and antiholomorphic automorphism is CP-even
+and gives no CP violation. A non-zero CP-odd map carries the **orientation character**
+`Aut^± → {±1}`, the way a pseudo-scalar does. The same parity holds for every generalised CP
+`σg` with `g ∈ S₅`, because an `S₅`-equivariant map has the same parity under each of them (an
+argument, not in Lean).
+
+**Verdict.** This is a sharp no-go for a symmetry-only derivation: no `Aut^±(Bring)`-invariant
+datum, and no choice of generalised CP, makes the map CP-odd. A derivation needs an
+orientation-odd datum of the framework that the up/down distinction carries. The corpus already
+ties the hypercharge sign to Bring's orientation (`prop:hypercharge-sign-is-bring-orientation`).
+Up and down quarks differ in weak isospin and hypercharge, so the open step is now precise:
+
+> Show that the map from the down coupling to the up coupling is built from an
+> orientation-odd quantity, for example the hypercharge sign or the `I₃` flip read through
+> `prop:hypercharge-sign-is-bring-orientation`.
+
+I did not attempt that step this round. It needs a statement of how the up/down flip acts on
+`H¹`, which the corpus does not have.
+
+**Candidate card for Carl, later.**
+- (A, recommended) Try the orientation route: state "the up/down flip is orientation-odd on `H¹`"
+  as the remaining premise, tied to the hypercharge-sign proposition.
+- (B) Keep the CP-odd map as the premise and stop here.
+- (C) Look for a type-I group inside the framework's flavour data (`A₅` and `S₅` are not type I).
+
 ## 7. Decisions only Carl can make
 
 1. Whether the generation basis is graded by the Bring face rotation `C₅` (needed for R5)
@@ -314,8 +375,9 @@ premise says.
 3. (Bib entries: done after the 14:32Z "Open both PRs" tap.) Whether to correct any corpus
    wording that calls Bring "X(5)" (it is `X(Γ₀(2)∩Γ(5))`, a cubic cover of `X(5)`).
 4. (Decided 18:36Z, "Name both, keep attacking": both stated as named conjectures, §6c.)
-5. Open for a later card: whether to adopt "the down→up map is CP-odd" (R9) as the restated
-   Hodge premise, and whether any corpus datum marks one of the four `C₅`-fixed face centres (R10).
+5. (Decided 19:31Z, "Restate as CP-odd map", §6d.) Still open: whether any corpus datum marks one
+   of the four `C₅`-fixed face centres (R10).
+6. Open for a later card: whether to try the orientation route for the CP-odd parity (§6d, R12).
 
 ## Sources
 
@@ -337,3 +399,6 @@ premise says.
 - https://arxiv.org/abs/2102.06716
 - https://arxiv.org/pdf/2012.09586
 - https://ar5iv.arxiv.org/html/1110.6233
+- https://arxiv.org/pdf/1402.0507
+- https://ar5iv.labs.arxiv.org/html/1903.00792
+- https://arxiv.org/pdf/1302.3991
