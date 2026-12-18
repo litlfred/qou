@@ -1,5 +1,8 @@
 import QOU.Core.KashaevHermitianCertificate
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The reflection identity for `⟨4₁⟩_N` and the bound `N² + (N-1)²` (bean `qou-pc7n`, stage 2)
 

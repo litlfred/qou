@@ -1,5 +1,8 @@
 import QOU.Transcendental.MassTheory.MTower.SuqHaarReal.RpowInjOfOneLt
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `SuqHaarReal`, step 2 of 7: `jackson_moment_hasSum`
 

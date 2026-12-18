@@ -1,5 +1,8 @@
 import QOU.Transcendental.MassTheory.GeodesicFaceH3
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `HyperbolicDihedralAngle`, step 1 of 8: `inner2`
 

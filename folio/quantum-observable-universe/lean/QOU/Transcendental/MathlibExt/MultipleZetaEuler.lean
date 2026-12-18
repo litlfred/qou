@@ -1,5 +1,8 @@
 import QOU.Transcendental.MathlibExt.MultipleZetaReal
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Transcendental.MathlibExt.MultipleZetaEuler — Euler's Identity `ζ(2, 1) = ζ(3)`
 

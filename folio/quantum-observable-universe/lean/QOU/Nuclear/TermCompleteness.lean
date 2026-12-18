@@ -6,6 +6,9 @@ import QOU.Nuclear.BlockChargeSectorTrace
 import BraidKnotOctonion.QuantumSl2Fundamental
 import QOU.Nuclear.TwoRowNormalisation
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # When is a list of mass, binding or decay terms complete?
 

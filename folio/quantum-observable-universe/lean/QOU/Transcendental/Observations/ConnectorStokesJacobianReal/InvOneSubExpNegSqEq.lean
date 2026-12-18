@@ -1,6 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import QOU.Transcendental.Observations.ConnectorStokesJacobianReal.StokesJacobianGtInvHbarSq
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `ConnectorStokesJacobianReal`, step 8 of 11: `inv_one_sub_exp_neg_sq_eq`
 

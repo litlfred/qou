@@ -6,6 +6,9 @@ import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import QOU.Core.ChainTraceFactorRealAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `ChainTraceFactorReal`, step 1 of 2: `neg_log_prod`
 

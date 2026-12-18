@@ -2,6 +2,9 @@ import Mathlib.NumberTheory.Real.Irrational
 import QOU.Core.EdgeShareTraceAlgebra
 import QOU.Transcendental.Nuclear.EdgeShare.Endpoints
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The angle fraction is irrational on every partly closed FCC edge class
 

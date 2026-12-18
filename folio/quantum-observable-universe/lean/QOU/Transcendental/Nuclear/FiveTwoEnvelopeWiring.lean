@@ -2,6 +2,9 @@ import QOU.Transcendental.Nuclear.FiveTwoBranchPinned
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Core.FiveTwoEnvelopeWiring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The envelope, wired: `d/dφ V(x φ, y φ) = ∂V/∂x · x′` along the curve: the archimedean step
 

@@ -6,6 +6,9 @@ import QOU.StandardModel.ElectroweakVevGaps
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.Core.CategoricalHiggsIdempotent
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds — Sweedler `(q² - 1)^k` EWSB Scale
 # Reconciliation, Split-Bundle Goldstone/Higgs Stability, and Exact 1- and 2-Loop SM RG Thresholds

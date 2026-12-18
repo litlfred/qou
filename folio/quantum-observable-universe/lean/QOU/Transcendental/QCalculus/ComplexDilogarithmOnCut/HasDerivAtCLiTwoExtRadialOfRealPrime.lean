@@ -1,5 +1,8 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut.IntervalIntegrableClogOneSubDivOfRealPrime
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `ComplexDilogarithmOnCut`, step 15 of 26: `hasDerivAt_cLiTwoExt_radial_ofReal'`
 

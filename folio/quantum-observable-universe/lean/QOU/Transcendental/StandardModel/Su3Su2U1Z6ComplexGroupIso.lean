@@ -7,6 +7,9 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

@@ -1,5 +1,8 @@
 import BraidKnotOctonion.HeckeStableScalarCascade
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The bounded Hecke presentation, and the Jucys–Murphy spectral half at `n = 3`
 

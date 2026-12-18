@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.BringsSurface.IcosahedralBranchedCoversG2` — Icosahedral `S²` Base Map and Classical `A₅`-Equivariant Branched Covers (`d = 2, g = 5` vs `d = 3, g = 4` Bring)
 

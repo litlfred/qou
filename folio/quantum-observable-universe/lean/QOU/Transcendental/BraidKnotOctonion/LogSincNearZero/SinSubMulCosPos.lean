@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero.AbsLogSincLe
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `LogSincNearZero`, step 4 of 12: `sin_sub_mul_cos_pos`
 

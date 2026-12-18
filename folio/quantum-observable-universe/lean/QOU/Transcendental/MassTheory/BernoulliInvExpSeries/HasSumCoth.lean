@@ -5,6 +5,9 @@ import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Normed
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `BernoulliInvExpSeries`, step 1 of 5: `hasSum_coth`
 

@@ -1,6 +1,9 @@
 import QOU.Transcendental.LiftingDescent.AnalyticChenKZODE.HasDerivWithinAtIciOfIccZeroOne
 import Mathlib.Analysis.ODE.ExistUnique
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `AnalyticChenKZODE`, step 3 of 12: `IsLinearFundSol.eqOn`
 

@@ -4,6 +4,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Topology.Algebra.Order.Field
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.MathlibExt.ExponentialGrowthRate — asymptotics that survive `(1/N)·log‖·‖`
 

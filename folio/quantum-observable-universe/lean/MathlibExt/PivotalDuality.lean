@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import Mathlib.CategoryTheory.Preadditive.Basic
 import MathlibExt.PivotalCategory
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # MathlibExt.PivotalDuality — the pivotor respects duals; quantum traces and the left/right swap
 

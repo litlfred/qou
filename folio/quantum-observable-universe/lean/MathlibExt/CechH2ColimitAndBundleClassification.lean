@@ -10,6 +10,9 @@ import Mathlib.Topology.Sets.Opens
 import Mathlib.Topology.FiberBundle.Basic
 import Mathlib.CategoryTheory.Category.Preorder
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Čech $\check{H}^2(\mathcal{U}; A)$ Group, Refinement Colimit, and Principal $G$-Bundle Classification
 

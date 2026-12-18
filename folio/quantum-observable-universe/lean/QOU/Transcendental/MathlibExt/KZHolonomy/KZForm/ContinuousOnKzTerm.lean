@@ -1,5 +1,8 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.SmulRightSmulEq
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `KZForm`, step 10 of 13: `continuousOn_kzTerm`
 

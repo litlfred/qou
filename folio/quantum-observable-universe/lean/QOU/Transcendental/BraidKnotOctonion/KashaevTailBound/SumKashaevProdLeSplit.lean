@@ -1,5 +1,8 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound.LeSumKashaevProdLeftOfSq
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `KashaevTailBound`, step 15 of 22: `sum_kashaevProd_le_split`
 

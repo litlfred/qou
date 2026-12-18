@@ -8,6 +8,9 @@ import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Discrete Symmetric Window Reindexing and Quadratic Completion of the Square
 

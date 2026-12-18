@@ -6,6 +6,9 @@ import BraidKnotOctonion.HeckeJucysMurphyCommutation
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NoncommRing
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Full Jucys–Murphy Commutativity, Full-Twist Factorization, and the Symmetric Center of `H_n(q)`
 

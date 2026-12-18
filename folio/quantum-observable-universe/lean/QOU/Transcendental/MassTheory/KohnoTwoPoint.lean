@@ -9,6 +9,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import QOU.Core.KohnoTwoPoint
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Drinfeld–Kohno for two strands, proved
 

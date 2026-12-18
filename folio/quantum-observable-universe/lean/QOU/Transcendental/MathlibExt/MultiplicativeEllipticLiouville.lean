@@ -5,6 +5,9 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.DSlope
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Multiplicative Elliptic Liouville and Theta-Multiplier Rigidity on `ℂ*`
 

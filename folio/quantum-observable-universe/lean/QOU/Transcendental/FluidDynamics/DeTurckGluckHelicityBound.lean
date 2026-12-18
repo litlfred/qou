@@ -5,6 +5,9 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # DeTurck–Gluck, Theorem 7: upper bounds for the Biot–Savart operator and helicity
 

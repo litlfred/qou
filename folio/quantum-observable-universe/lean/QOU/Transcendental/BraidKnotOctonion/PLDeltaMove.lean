@@ -6,6 +6,9 @@ import QOU.Transcendental.BraidKnotOctonion.PLDeltaIsotopy
 import QOU.Core.PL.PolygonIndex
 import Mathlib.Topology.Algebra.Order.Floor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

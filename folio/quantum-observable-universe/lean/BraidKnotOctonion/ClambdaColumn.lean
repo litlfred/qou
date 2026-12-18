@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.SeminormalCharacterConnector
 import BraidKnotOctonion.SYTHookGNW
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidKnot.ClambdaColumn — the tabulated `c_λ ∈ {1,3,8,10}` of `symbolic_character_table`
 

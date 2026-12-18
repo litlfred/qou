@@ -8,6 +8,9 @@ import Mathlib.Analysis.Calculus.Deriv.ZPow
 import Mathlib.Tactic
 import QOU.Core.RingMassLinkingThreeStrand
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `RingMassLinkingThreeStrand`, step 1 of 5: `hasDerivAt_genR`
 

@@ -7,6 +7,9 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 import QOU.Nuclear.StrandRoutingMergeCount
 import Mathlib.SetTheory.Cardinal.Finite
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 
 /-!
 # Each bond vertex merges at most two strand cycles

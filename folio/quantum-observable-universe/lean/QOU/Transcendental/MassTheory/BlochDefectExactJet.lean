@@ -1,5 +1,8 @@
 import QOU.Transcendental.MassTheory.BlochDefectExactJet.AbsEvenTermLe
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # A certified cut on the two-loop Bloch defect from its exact jet
 

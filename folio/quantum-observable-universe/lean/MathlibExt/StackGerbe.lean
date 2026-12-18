@@ -1,6 +1,9 @@
 import Mathlib.CategoryTheory.Sites.SheafHom
 import Mathlib.CategoryTheory.Sites.Subsheaf
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Stacks and gerbes, design D3: descent of morphisms, `Hom = Iso` on torsors, and `Tors(A)` gerbe axioms
 

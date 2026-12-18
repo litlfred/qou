@@ -9,6 +9,9 @@ import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.Algebra.Polynomial
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!

@@ -1,5 +1,8 @@
 import QOU.Transcendental.MassTheory.BalancedKernelTightness.MeasureComplClosedBallLe
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `BalancedKernelTightness`, step 3 of 7: `isTightMeasureSet_of_integral_sq_le`
 

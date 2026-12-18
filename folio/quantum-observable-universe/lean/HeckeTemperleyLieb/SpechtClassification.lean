@@ -9,6 +9,9 @@ import HeckeTemperleyLieb.Specht
 import HeckeTemperleyLieb.SpechtCrossKappa
 import MathlibExt.RepresentationCharacter
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidKnot.SpechtClassification — brick 3 of the Okounkov–Vershik tower
 

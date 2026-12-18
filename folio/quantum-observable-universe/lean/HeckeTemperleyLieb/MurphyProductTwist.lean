@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.QJucysMurphyEigen
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `HeckeTemperleyLieb.MurphyProductTwist` — the Murphy product acts by `q^{2 c(λ)}`
 

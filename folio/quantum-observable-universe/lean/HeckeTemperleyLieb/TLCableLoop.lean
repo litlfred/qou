@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.TLMeridianClosure
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The cup slide and naturality for cabled loops on the Temperley–Lieb tower
 

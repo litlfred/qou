@@ -1,5 +1,8 @@
 import QOU.Transcendental.FluidDynamics.KhesinHelicityR3.PullCovDot
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `KhesinHelicityR3`, step 8 of 25: `dForm_pullCov`
 

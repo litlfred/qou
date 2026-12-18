@@ -3,6 +3,9 @@ import BraidKnotOctonion.SYTEnumerationFintype
 import HeckeTemperleyLieb.RSKBurnsideTarget
 import BraidKnotOctonion.IdentityIContentDecomposition
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Mathlib.IdentityIHLFBridge — the hook-length bridge `dimSYT = dimHLF ∘ toList` (proved)
 

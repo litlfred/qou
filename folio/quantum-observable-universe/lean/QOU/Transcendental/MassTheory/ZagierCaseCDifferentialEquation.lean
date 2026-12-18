@@ -7,6 +7,9 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
 import QOU.Core.ZagierCaseCCertificate
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Zagier's case-C family: the creative-telescoping certificate
 

@@ -1,5 +1,8 @@
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral.LiTwoDivEqTsum
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.

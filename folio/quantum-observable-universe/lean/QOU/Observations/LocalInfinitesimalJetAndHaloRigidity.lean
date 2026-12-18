@@ -9,6 +9,9 @@ import QOU.Observations.ConwayBirthday
 import QOU.Core.LawvereCut
 import Mathlib.RingTheory.PowerSeries.Inverse
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Valuation-Ring Units, Constructive `ω⁻¹` Models & Falsification Non-Rigidity of `LocalInfinitesimalField`, `[CommRing R]` Formal Jets, and Universal Limit-Transfer Converse No-Go (`cj52`, `hypr`)
 

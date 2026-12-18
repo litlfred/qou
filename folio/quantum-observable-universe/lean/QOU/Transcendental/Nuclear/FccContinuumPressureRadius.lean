@@ -4,6 +4,9 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import QOU.Transcendental.Nuclear.PressureRadiusGrowth
 import QOU.Core.FccContinuumPressureRadius
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Continuum anchor for the pressure radius on the FCC graph: the archimedean step
 

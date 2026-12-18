@@ -1,6 +1,9 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Core.DilogArgumentMaps
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Landen's combination is locally constant — the analytic core the corpus lacks
 

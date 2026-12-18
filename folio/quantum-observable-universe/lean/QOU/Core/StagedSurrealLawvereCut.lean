@@ -7,6 +7,9 @@ import QOU.Core.TarskiSignKashaev
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import Mathlib.Algebra.Polynomial.Laurent
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Surreal Pole-Jet Realization (`LaurentPolynomial`), Staged Categorical `LawvereCut`s, and Kashaev Galois-Conjugate Positivity
 

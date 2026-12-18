@@ -1,6 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import QOU.Transcendental.Zeta.CarlsonTheorem.OneLeNormSinOfRe
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `CarlsonTheorem`, step 4 of 9: `one_le_norm_sin_of_im`
 

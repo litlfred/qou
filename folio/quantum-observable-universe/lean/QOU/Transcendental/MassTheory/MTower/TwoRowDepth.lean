@@ -2,6 +2,9 @@ import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import QOU.MassTheory.MTower.TwoRowDepth
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Uniform tail bound for deep truncations of the brane tower: the exponential step
 

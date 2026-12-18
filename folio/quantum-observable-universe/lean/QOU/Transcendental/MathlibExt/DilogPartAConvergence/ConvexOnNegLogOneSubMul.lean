@@ -1,5 +1,8 @@
 import QOU.Transcendental.MathlibExt.DilogPartAConvergence.IntegralZeroOneEqLiTwo
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `DilogPartAConvergence`, step 2 of 14: `convexOn_neg_log_one_sub_mul`
 

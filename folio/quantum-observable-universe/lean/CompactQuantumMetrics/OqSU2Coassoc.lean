@@ -1,5 +1,8 @@
 import CompactQuantumMetrics.OqSU2PBW
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Coassociativity of `Δ` on `O_q(SU(2))`, commuting convolutions, and the transpose
 

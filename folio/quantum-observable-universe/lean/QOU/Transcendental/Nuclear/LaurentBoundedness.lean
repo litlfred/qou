@@ -90,6 +90,9 @@ import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Reverse
 import QOU.Core.LaurentBoundedness
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 open Polynomial Filter
 
 namespace QOU.QBeta.LaurentBoundedness

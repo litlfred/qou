@@ -3,6 +3,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The logarithm is the only regular way to turn chain traces into sums
 

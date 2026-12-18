@@ -1,6 +1,9 @@
 import Mathlib.Probability.Distributions.Gaussian.Real
 import QOU.MassTheory.SWJacksonMomentFactorization
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `SWGaussianLogNormalMoments`, step 1 of 3: `integral_exp_nat_mul_swGaussian`
 

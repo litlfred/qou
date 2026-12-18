@@ -5,6 +5,9 @@ import BraidKnotOctonion.TwistedQuantumDimension
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.MathlibExt.RibbonHeckeDimension — a Hecke skein relation fixes the quantum dimension
 

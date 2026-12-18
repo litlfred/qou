@@ -28,6 +28,9 @@ ruling 2026-11-27, bean `qou-dk7p`).
 import MathlibExt.RothVariableSplit
 import Mathlib.Data.Rat.Cast.Lemmas
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace MvPolynomial
 
 /-! ### The `2^n`-th root, in any ordered field with square roots

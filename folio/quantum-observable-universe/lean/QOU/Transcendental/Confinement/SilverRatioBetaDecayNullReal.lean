@@ -3,6 +3,9 @@ import QOU.Confinement.silver_ratio_beta_decay_null
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Archimedean `Real.sqrt 2` & `q → ∞` Volume-Term Companion for `SilverRatioBetaDecayNull`
 

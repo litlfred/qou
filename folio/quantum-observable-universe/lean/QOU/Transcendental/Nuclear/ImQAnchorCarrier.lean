@@ -1,6 +1,9 @@
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
 import QOU.Core.ImQAnchorCarrier
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Im(q) reframe of the c₃ anchor-swing, tested against #4293's proved `∂S/∂φ`
 — a single global `Im(q₀)` cannot carry the swing; per-anchor `Im(q)` fits anything

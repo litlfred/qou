@@ -7,6 +7,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Left-Coupled Crossing Chirality Selection, Signed Action Readouts, and `k ≥ 1` `Ppos` Two-Term Jets (`qou-gtv6`)
 

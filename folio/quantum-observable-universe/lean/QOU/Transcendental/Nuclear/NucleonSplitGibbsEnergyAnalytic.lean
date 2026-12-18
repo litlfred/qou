@@ -4,6 +4,9 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import QOU.Core.NucleonSplitGibbsEnergyAnalytic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Gibbs map of the nucleon split: the analytic part: the archimedean step
 

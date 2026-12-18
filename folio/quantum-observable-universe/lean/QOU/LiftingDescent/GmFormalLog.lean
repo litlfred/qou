@@ -1,5 +1,8 @@
 import QOU.MassTheory.EnergyReadingTower
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The formal logarithm of `G_m`: a homomorphism `(1 + t K⟦t⟧, ×) → (t K⟦t⟧, +)`
 

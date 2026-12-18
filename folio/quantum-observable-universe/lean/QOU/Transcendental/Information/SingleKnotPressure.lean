@@ -1,5 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Quantum pressure of a single knot (bean `qou-2k68`, owner card P1, 2026-11-30)
 

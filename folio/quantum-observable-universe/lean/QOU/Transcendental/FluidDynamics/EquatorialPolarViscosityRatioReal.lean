@@ -4,6 +4,9 @@ import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Pi.Bounds
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Archimedean `ℝ` Companion for Equatorial Polar Diffusivity Ratio (`ν_{q₀} / ν_1`) & Pion-Sphere Fermi Slope
 
