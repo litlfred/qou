@@ -4342,12 +4342,30 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  // 2026-12-18: electroweak-vev attack prior art, entries verified against the arXiv listing
+  // (docs/audits/2026-12-18-ew-vev-attack.md). Unverified fields are named in each note.
+  // Hand-added to references.bib in fc175bcc0f1, dropped by a --write regeneration in
+  // 3c572585b22, restored here.
+  { id: "acharya-narayanaswamy-1997" },
+  { id: "quigg-shrock-2009" },
+  { id: "lopezcastro-pestieau-2007" },
+  { id: "lopezcastro-pestieau-2013" },
+  { id: "martin-ruizruiz-2001" },
+  { id: "witten1992-2d-revisited" },
+  { id: "aganagic-ooguri-saulina-vafa-2005" },
+  { id: "hill-simmons-2003" },
+  { id: "nink-reuter-2013" },
+  { id: "stevan2010" },
   // 2026-12-18: free courses cited as further reading in Volume II (owner, thread "Reorganise the paper into Mechanics, Elements, Empirical").
   { id: "tong-sm-lectures" },
   { id: "quevedo-schachner2024" },
   { id: "klute2020-mit-8701" },
   { id: "pdg2026-quark-model" },
   { id: "susskind2010-sm-lectures" },
+  // 2026-12-18: cited by condition 3(b) of def:quantum-observable-universe (405c1ae00a5, 6b7e07d43b5);
+  // the files were added without ORDER lines.
+  { id: "stephenson-zhang1997" },
+  { id: "zhang1998" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
