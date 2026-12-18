@@ -23,12 +23,14 @@ for i in w:
         else: quad_events += 1; new[x] += c; new[xs] += c  # count h and 1 branches (coefficients as term counts)
     state = dict(new)
 print('quadratic reductions over all branches:', quad_events, '; normal-form support size', len(state))
-q0 = 1.10997858275
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from exact_inputs import Q0, MEAS, PRIOR, fl
+q0 = Q0; obs = MEAS["re_H2"]
 r_a = q0**L; r_b = q0**2
 for tag, r in (('(a) q0^L', r_a), ('(b) q0^2', r_b)):
-    m = (r - 1.4011)/1.4011*100
-    print('%s: r_e/a0 = %.4f obs 1.4011 miss %+.1f %% %s' % (tag, r, m, 'PASS' if abs(m) < 10 else 'FAIL'))
-# info: Delta with Wang k (R12) and QOU depth
+    m = fl((r - obs)/obs*100)
+    print('%s: r_e/a0 = %.4f obs 1.4011 miss %+.1f %% %s' % (tag, fl(r), m, 'PASS' if abs(m) < 10 else 'FAIL'))
 # info: Delta with Wang k (R12/R14: Delta = 2.0370 at Wang r_e = 1.4140 a0, QOU depth) and r_e replaced by reading (a)
-Delta = 2.0370*(r_a/1.4140)**2
-print('info Delta (Wang k, QOU depth, r_e from (a)) = %.3f vs 1.994 miss %+.1f %%' % (Delta, (Delta-1.994)/1.994*100))
+Delta = PRIOR["Delta_Wang"]*(r_a/PRIOR["re_Wang"])**2; wxB = MEAS["wxB_H2"]
+print('info Delta (Wang k, QOU depth, r_e from (a)) = %.3f vs 1.994 miss %+.1f %%' % (fl(Delta), fl((Delta-wxB)/wxB*100)))
