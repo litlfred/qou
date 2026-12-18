@@ -27,3 +27,7 @@ docs/audits/2026-12-18-like-weight-symmetry-content.md), too little to be the do
 quartet cell's Wigner term, linear in |N − Z|: w₄/4 = 1.588 MeV per unit, 69.9 MeV at ²⁰⁸Pb, the same size as the
 ladder's 70.2 MeV there. That audit already flagged an unidentified heavy-band compensation; this is it, to be derived.
 Nothing is adopted. Next: derive whether the quartet Wigner term and the ladder count the same Pauli cost; no scaling.
+
+Superseded reading (2026-12-18, DIAGNOSTIC-ladder-vs-quartet-wigner.md): along isobars the base, which already holds
+the quartet term, still overbinds with a ladder-sized slope, so the ladder and the quartet term are not the same cost.
+The heavy miss is a D-independent shortfall the ladder exposes, not a double count.
