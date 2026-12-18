@@ -1229,15 +1229,14 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuRankFamily.lean": {
-   "field-tactic": 4
+   "field-tactic": 1
   },
   "HeckeTemperleyLieb/OcneanuTwoThreeNotProportional.lean": {
    "field-class": 1,
-   "field-tactic": 5
+   "field-tactic": 1
   },
   "HeckeTemperleyLieb/OcneanuWeight.lean": {
-   "field-class": 10,
-   "field-tactic": 2
+   "field-class": 10
   },
   "HeckeTemperleyLieb/OcneanuWeightAddCell.lean": {
    "field-class": 1
@@ -1246,7 +1245,7 @@
    "field-class": 5
   },
   "HeckeTemperleyLieb/OcneanuWeightMarkov3.lean": {
-   "field-tactic": 8
+   "field-tactic": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightMarkovCorner.lean": {
    "field-class": 1,
@@ -1268,7 +1267,7 @@
   },
   "HeckeTemperleyLieb/OcneanuWeightWindowInvolution.lean": {
    "field-class": 1,
-   "field-tactic": 8
+   "field-tactic": 4
   },
   "HeckeTemperleyLieb/OffDiagNonvanishing.lean": {
    "field-class": 1,
@@ -1308,7 +1307,7 @@
   },
   "HeckeTemperleyLieb/QIntegerCanonical.lean": {
    "field-class": 7,
-   "field-tactic": 2
+   "field-tactic": 1
   },
   "HeckeTemperleyLieb/QIntegerFactorial.lean": {
    "field-class": 1
@@ -1383,8 +1382,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalV21Trace.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalWeight.lean": {
    "field-class": 1,
@@ -1512,12 +1510,10 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/WenzlWeightLevelR.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "HeckeTemperleyLieb/WenzlWeightVanishing.lean": {
-   "field-class": 3,
-   "field-tactic": 3
+   "field-class": 3
   },
   "HeckeTemperleyLieb/chirality_frobenius_self_pairing.lean": {
    "field-class": 1
