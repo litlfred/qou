@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lagrangian-degree-split",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lagrangian-degree-split",
+  "kind": "proposition",
+  "title": "Degree split of the Lagrangian and the velocity Legendre transform",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
+  ],
+  "tags": [
+    "lagrangian",
+    "legendre-transform",
+    "degree-split",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Core.CategoricalHamiltonianLegendre.categoricalHamiltonianVel_eq",
+  "text": "lagrangian-degree-split.md",
+  "provenance": "authored"
+}

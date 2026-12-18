@@ -85,6 +85,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "brings-surface",
       "mass-endomorphism",
       "climax-volume-mass",
+      "mechanics-of-the-aether",
     ],
   },
   {
