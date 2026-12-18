@@ -23,7 +23,7 @@ prefactor (Catalan's constant ×8), per the canonical chain
 prop:gravity-spectral-prefactor and binding-scale-catalan.
 
 Per the watched-branch's methodology audit
-(`methodology-deprecation.witness.json` `recursive-atom-knot-atlas.md`),
+(`methodology-deprecation.witness.json` `recursive-atom-atlas.md`),
 this rule is **only used for ⁴He at light A**; ⁸Be and heavier atoms
 use `recursive-on-4He` (see alpha_cluster_recursion.py).
 
@@ -32,7 +32,7 @@ The reason ⁴He uses the magic-A rule rather than tr_M(T_w) is that
 both magic) and the shell-closure structure replaces the per-knot
 Markov-trace evaluation.
 
-Reference: prop:atom-knot-mass-derivation (`B(𝔥) = m_e · ρ · tr_M(T_w)`)
+Reference: prop:atom-word-mass-derivation (`B(𝔥) = m_e · ρ · tr_M(T_w)`)
 specialises here; see docs/b-over-a-error-budget.md Appendix C.
 """
 from __future__ import annotations

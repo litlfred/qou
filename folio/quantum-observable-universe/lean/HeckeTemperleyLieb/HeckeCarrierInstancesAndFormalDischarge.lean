@@ -7,6 +7,7 @@ import BraidKnotOctonion.YangBaxterBlowupTruncation
 import BraidKnotOctonion.CentralIdempotentInvolution
 import BraidKnotOctonion.StandardTableauSpectral
 import HeckeTemperleyLieb.Generators
+import HeckeTemperleyLieb.HeckeTowerWitness
 import HeckeTemperleyLieb.MarkovUniqueness
 import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
@@ -28,11 +29,11 @@ supplying genuine non-vacuous `[CommRing R]` inhabitants and non-degeneracy witn
 foundational braid / Hecke / Specht / Kazhdan–Lusztig carriers (`72` downstream consumers):
 
 1. **`BraidMonoidGen` (`QOU.BraidKnot.HeckeSymmetricCenter.BraidMonoidGen`):**
-   Infinite-strand Iwahori–Hecke inductive limit `HeckeInf R q qi` over any `[CommRing R]`,
-   equipped with `heckeInfBraidMonoidGen` and symmetric-group separation `σ i ≠ σ j` (`i ≠ j`)
+   the presented infinite-strand tower `HeckeTower R h` over any `[CommRing R]`,
+   equipped with `heckeTowerBraidMonoidGen` and symmetric-group separation `σ i ≠ σ j` (`i ≠ j`)
    over every `[Nontrivial R]`.
 2. **`BraidRelation` (`QOU.BraidKnot.BraidRelation` & `QOU.Hecke.BraidRelation`):**
-   `instance heckeInfBraidRelation` on `HeckeInf R q qi`, plus finite-strand `QOU.Hecke.BraidRelation`
+   `instance heckeTowerBraidRelation` on `HeckeTower R h`, plus finite-strand `QOU.Hecke.BraidRelation`
    and `QOU.Hecke.FarCommutativity` on `QOU.SchurWeyl.Hecke R q qi (n - 1)`.
 3. **`IsBar` & `BarInvolution` (`QOU.BraidKnot.CentralIdempotentInvolution.IsBar` & `QOU.Mathlib.KL.BarInvolution`):**
    Scalar-twisted `τ`-semilinear ring endomorphism `heckeBarRingHom` on `Hecke K q qi n` over
@@ -68,111 +69,30 @@ open scoped BigOperators
 
 universe u
 
-/-! ## §1. Infinite-Strand Hecke Algebra `HeckeInf` — `BraidMonoidGen` & `BraidRelation` -/
+/-! ## §1. The presented infinite-strand Hecke tower — `BraidMonoidGen` & `BraidRelation`
 
-/-- Defining relations of the infinite-strand Iwahori–Hecke algebra `H_∞(q)` over `[CommRing R]`. -/
-inductive HeckeInfRel (R : Type u) [CommRing R] (q qi : R) :
-    FreeAlgebra R ℕ → FreeAlgebra R ℕ → Prop where
-  | quadratic (i : ℕ) :
-      HeckeInfRel R q qi (FreeAlgebra.ι R i * FreeAlgebra.ι R i)
-        ((q - qi) • FreeAlgebra.ι R i + (q * qi) • 1)
-  | braid (i : ℕ) :
-      HeckeInfRel R q qi
-        (FreeAlgebra.ι R i * FreeAlgebra.ι R (i + 1) * FreeAlgebra.ι R i)
-        (FreeAlgebra.ι R (i + 1) * FreeAlgebra.ι R i * FreeAlgebra.ι R (i + 1))
-  | far (i j : ℕ) (h : i + 1 < j) :
-      HeckeInfRel R q qi (FreeAlgebra.ι R i * FreeAlgebra.ι R j)
-        (FreeAlgebra.ι R j * FreeAlgebra.ι R i)
+The infinite-strand inhabitants live on the presented tower
+`QOU.MathlibExt.HeckeTowerWitness.HeckeTower R h` (generators `σ_0, σ_1, …`, `σ² = h σ + 1`, braid,
+far commutation), which is the colimit of the canonical presentation C at `h = q − qi`
+(`QOU.SchurWeyl.HeckeLimEquivTower.heckeLimEquivTower`). The separate two-parameter copy
+`HeckeInf` that used to carry them is in the Recycle Bin (owner card 2026-12-15 14:48Z,
+bean `qou-img9` plan step 5). -/
 
-/-- Infinite-strand `[CommRing R]` Iwahori–Hecke algebra `H_∞(q)`. -/
-def HeckeInf (R : Type u) [CommRing R] (q qi : R) : Type u :=
-  RingQuot (HeckeInfRel R q qi)
-
-namespace HeckeInf
-
-variable (R : Type u) [CommRing R] (q qi : R)
-
-instance : Ring (HeckeInf R q qi) :=
-  inferInstanceAs (Ring (RingQuot (HeckeInfRel R q qi)))
-
-instance : Algebra R (HeckeInf R q qi) :=
-  inferInstanceAs (Algebra R (RingQuot (HeckeInfRel R q qi)))
-
-/-- Canonical quotient map `FreeAlgebra R ℕ →ₐ[R] HeckeInf R q qi`. -/
-def mk : FreeAlgebra R ℕ →ₐ[R] HeckeInf R q qi :=
-  RingQuot.mkAlgHom R (HeckeInfRel R q qi)
-
-/-- Generator `σ_i ∈ HeckeInf R q qi` (`i : ℕ`). -/
-def σ (i : ℕ) : HeckeInf R q qi :=
-  mk R q qi (FreeAlgebra.ι R i)
-
-theorem sigma_quadratic (i : ℕ) :
-    σ R q qi i * σ R q qi i = (q - qi) • σ R q qi i + (q * qi) • 1 := by
-  have h := RingQuot.mkAlgHom_rel (S := R) (HeckeInfRel.quadratic (q := q) (qi := qi) i)
-  simpa only [σ, mk, map_mul, map_add, map_smul, map_one] using h
-
-theorem sigma_braid (i : ℕ) :
-    σ R q qi i * σ R q qi (i + 1) * σ R q qi i =
-      σ R q qi (i + 1) * σ R q qi i * σ R q qi (i + 1) := by
-  have h := RingQuot.mkAlgHom_rel (S := R) (HeckeInfRel.braid (q := q) (qi := qi) i)
-  simpa only [σ, mk, map_mul] using h
-
-theorem sigma_far (i j : ℕ) (h : i + 1 < j) :
-    σ R q qi i * σ R q qi j = σ R q qi j * σ R q qi i := by
-  have hr := RingQuot.mkAlgHom_rel (S := R) (HeckeInfRel.far (q := q) (qi := qi) i j h)
-  simpa only [σ, mk, map_mul] using hr
-
-/-- Universal property of `HeckeInf R q qi`. -/
-def lift {A : Type*} [Ring A] [Algebra R A] (g : ℕ → A)
-    (hquad : ∀ i, g i * g i = (q - qi) • g i + (q * qi) • 1)
-    (hbraid : ∀ i, g i * g (i + 1) * g i = g (i + 1) * g i * g (i + 1))
-    (hfar : ∀ i j, i + 1 < j → g i * g j = g j * g i) :
-    HeckeInf R q qi →ₐ[R] A :=
-  RingQuot.liftAlgHom R ⟨FreeAlgebra.lift R g, by
-    intro x y hrel
-    induction hrel with
-    | quadratic i =>
-        simp only [map_mul, map_add, map_smul, map_one, FreeAlgebra.lift_ι_apply]
-        exact hquad i
-    | braid i =>
-        simp only [map_mul, FreeAlgebra.lift_ι_apply]
-        exact hbraid i
-    | far i j hij =>
-        simp only [map_mul, FreeAlgebra.lift_ι_apply]
-        exact hfar i j hij⟩
-
-@[simp]
-theorem lift_sigma {A : Type*} [Ring A] [Algebra R A] (g : ℕ → A)
-    (hquad : ∀ i, g i * g i = (q - qi) • g i + (q * qi) • 1)
-    (hbraid : ∀ i, g i * g (i + 1) * g i = g (i + 1) * g i * g (i + 1))
-    (hfar : ∀ i j, i + 1 < j → g i * g j = g j * g i) (i : ℕ) :
-    lift R q qi g hquad hbraid hfar (σ R q qi i) = g i :=
-  (RingQuot.liftAlgHom_mkAlgHom_apply R (FreeAlgebra.lift R g) _ (FreeAlgebra.ι R i)).trans
-    (FreeAlgebra.lift_ι_apply g i)
-
-end HeckeInf
-
+open QOU.MathlibExt.HeckeTowerWitness in
 /-- **Carrier 1 (`BraidMonoidGen`):** `[CommRing R]` Artin braid-monoid generator package on
-`HeckeInf R q qi`. -/
-def heckeInfBraidMonoidGen (R : Type u) [CommRing R] (q qi : R) :
-    QOU.BraidKnot.HeckeSymmetricCenter.BraidMonoidGen (HeckeInf R q qi) where
-  σ := HeckeInf.σ R q qi
-  braid := HeckeInf.sigma_braid R q qi
-  far i j h := HeckeInf.sigma_far R q qi i j h
+the presented tower `HeckeTower R h`. -/
+noncomputable def heckeTowerBraidMonoidGen (R : Type u) [CommRing R] (h : R) :
+    QOU.BraidKnot.HeckeSymmetricCenter.BraidMonoidGen (HeckeTower R h) where
+  σ := twGen h
+  braid i := (twGen_braid h i).symm
+  far i j hij := (twGen_far h j i hij).symm
 
-/-- **Carrier 2a (`QOU.BraidKnot.BraidRelation`):** typeclass instance on `HeckeInf R q qi`. -/
-instance heckeInfBraidRelation (R : Type u) [CommRing R] (q qi : R) :
-    QOU.BraidKnot.BraidRelation (HeckeInf R q qi) (HeckeInf.σ R q qi) where
-  yang_baxter := HeckeInf.sigma_braid R q qi
-  far_commute i j h := HeckeInf.sigma_far R q qi i j (by omega)
-
-/-- Canonical `R`-algebra embedding of finite-strand `Hecke R q qi n` into `HeckeInf R q qi`. -/
-def heckeToInf (R : Type u) [CommRing R] (q qi : R) (n : ℕ) :
-    QOU.SchurWeyl.Hecke R q qi n →ₐ[R] HeckeInf R q qi :=
-  QOU.SchurWeyl.Hecke.lift R q qi n (fun i => HeckeInf.σ R q qi i.1)
-    (fun i => HeckeInf.sigma_quadratic R q qi i.1)
-    (fun i _ => HeckeInf.sigma_braid R q qi i.1)
-    (fun i j hij => (HeckeInf.sigma_far R q qi j.1 i.1 (by omega)).symm)
+open QOU.MathlibExt.HeckeTowerWitness in
+/-- **Carrier 2a (`QOU.BraidKnot.BraidRelation`):** typeclass instance on `HeckeTower R h`. -/
+instance heckeTowerBraidRelation (R : Type u) [CommRing R] (h : R) :
+    QOU.BraidKnot.BraidRelation (HeckeTower R h) (twGen h) where
+  yang_baxter i := (twGen_braid h i).symm
+  far_commute i j hij := (twGen_far h j i (by omega)).symm
 
 theorem swap_nat_adj_braid (i : ℕ) :
     Equiv.swap i (i + 1) * Equiv.swap (i + 1) (i + 1 + 1) * Equiv.swap i (i + 1) =
@@ -226,30 +146,41 @@ theorem swap_nat_adj_far (i j : ℕ) (hij : i + 1 < j) :
     have hj : (Equiv.swap j (j + 1)) k = k := Equiv.swap_apply_of_ne_of_ne hk2 hk3
     simp only [hi, hj]
 
-/-- Symmetric-group specialization `HeckeInf R 1 1 →ₐ[R] MonoidAlgebra R (Equiv.Perm ℕ)`
+open QOU.MathlibExt.HeckeTowerWitness in
+/-- Symmetric-group specialization `HeckeTower R 0 →ₐ[R] MonoidAlgebra R (Equiv.Perm ℕ)`
 witnessing non-vacuity (`σ i ≠ σ j` for `i ≠ j`). -/
-noncomputable def heckeInfToPermAlg (R : Type u) [CommRing R] :
-    HeckeInf R 1 1 →ₐ[R] MonoidAlgebra R (Equiv.Perm ℕ) :=
-  HeckeInf.lift R 1 1 (fun i => MonoidAlgebra.single (Equiv.swap i (i + 1)) 1)
-    (fun i => by
-      rw [sub_self, zero_smul, zero_add, mul_one, one_smul, MonoidAlgebra.single_mul_single,
-        mul_one]
-      have hsq : Equiv.swap i (i + 1) * Equiv.swap i (i + 1) = 1 := by ext k; simp
-      rw [hsq]; rfl)
-    (fun i => by
-      simp only [MonoidAlgebra.single_mul_single, mul_one]
-      exact congrArg (fun p => MonoidAlgebra.single p 1) (swap_nat_adj_braid i))
-    (fun i j hij => by
-      simp only [MonoidAlgebra.single_mul_single, mul_one]
-      exact congrArg (fun p => MonoidAlgebra.single p 1) (swap_nat_adj_far i j hij))
+noncomputable def heckeTowerToPermAlg (R : Type u) [CommRing R] :
+    HeckeTower R 0 →ₐ[R] MonoidAlgebra R (Equiv.Perm ℕ) :=
+  RingQuot.liftAlgHom R ⟨FreeAlgebra.lift R (fun i => MonoidAlgebra.single (Equiv.swap i (i + 1)) 1), by
+    intro x y hxy
+    induction hxy with
+    | quad i =>
+        simp only [fgen, map_mul, map_add, map_smul, map_one, FreeAlgebra.lift_ι_apply,
+          zero_smul, zero_add, MonoidAlgebra.single_mul_single, mul_one]
+        have hsq : Equiv.swap i (i + 1) * Equiv.swap i (i + 1) = 1 := by ext k; simp
+        rw [hsq]; rfl
+    | braid i =>
+        simp only [fgen, map_mul, FreeAlgebra.lift_ι_apply, MonoidAlgebra.single_mul_single,
+          mul_one]
+        exact congrArg (fun p => MonoidAlgebra.single p 1) (swap_nat_adj_braid i).symm
+    | far m k hk =>
+        simp only [fgen, map_mul, FreeAlgebra.lift_ι_apply, MonoidAlgebra.single_mul_single,
+          mul_one]
+        exact congrArg (fun p => MonoidAlgebra.single p 1) (swap_nat_adj_far k m hk).symm⟩
 
-theorem hecke_inf_sigma_injective (R : Type u) [CommRing R] [Nontrivial R] :
-    Function.Injective (HeckeInf.σ R 1 1) := by
+open QOU.MathlibExt.HeckeTowerWitness in
+theorem heckeTowerToPermAlg_twGen (R : Type u) [CommRing R] (i : ℕ) :
+    heckeTowerToPermAlg R (twGen 0 i) = MonoidAlgebra.single (Equiv.swap i (i + 1)) 1 := by
+  simp [heckeTowerToPermAlg, twGen, fgen]
+
+open QOU.MathlibExt.HeckeTowerWitness in
+theorem hecke_tower_twGen_injective (R : Type u) [CommRing R] [Nontrivial R] :
+    Function.Injective (twGen (R := R) 0) := by
   classical
   intro i j hij
   by_contra hne
-  have himg := congrArg (heckeInfToPermAlg R) hij
-  simp only [heckeInfToPermAlg, HeckeInf.lift_sigma] at himg
+  have himg := congrArg (heckeTowerToPermAlg R) hij
+  rw [heckeTowerToPermAlg_twGen, heckeTowerToPermAlg_twGen] at himg
   have hswap : Equiv.swap i (i + 1) ≠ Equiv.swap j (j + 1) := by
     intro hs
     rcases lt_or_gt_of_ne hne with hlt | hgt

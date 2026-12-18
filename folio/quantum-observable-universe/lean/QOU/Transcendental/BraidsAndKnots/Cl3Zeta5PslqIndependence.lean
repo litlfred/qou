@@ -1,6 +1,8 @@
 import Mathlib.Data.Nat.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.PSeries
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import BraidKnotOctonion.BringTrilogDepth3Witness
 
 /-!
 # PSLQ certifies Cl_3(2π/5) - Cl_3(4π/5) is independent
@@ -150,5 +152,13 @@ anywhere in the corpus**, including in this file. A caller wanting the fact
 writes the projection directly, which is what the removed body did.
 Bean `qou-z9ws`.
 -/
+
+/-- **`conj:bring-trilog-depth-3-witness`, typed on the analytic objects.**
+    The `ζ₅` orbit sum of `Cl₃` is `−(24/25) ζ(3)`, with `Cl₃ = clausenCos3`
+    and `ζ(3)` Mathlib's `riemannZeta 3`. Open in Lean; the predicate and its
+    two-sided witnesses are `QOU.BraidKnot.Cl3OrbitSumIs` and its lemmas. -/
+def BringTrilogDepth3Statement : Prop :=
+  QOU.BraidKnot.Cl3OrbitSumIs (fun N k => clausenCos3 (2 * π * k / N)) (riemannZeta 3).re 5
+    (-(24 / 25))
 
 end QOU.BraidKnot.Cl3Zeta5PslqIndependence

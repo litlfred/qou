@@ -11,6 +11,11 @@ export default proposition({
     "rem:energy-scale-planck",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): KMS relation $\\mathrm{tr}(K F X) = q^{-2}\\,\\mathrm{tr}(K X F)$: `lower_kms`." },
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Pivotal trace $[2]_q^3$: `pivot_trace_three`." },
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Bar image of the $\\beta^-$ relation: `QOU.Nuclear.PivotVertex.pivot_conj_lower`, `bar_lower_eq_raise_coeff`." },
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Trace on $W_{\\mathfrak{n}}$: `epsFlavourV3_eq_neg_h_trace`." },
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Conjecture C1 is the Lean class `DecayFunctionalIsWeightTrace`; the theorem is `QOU.QBeta.DecayConjectures.sectorDecay_isWeightTrace`; the isospin-commutator form is `QOU.QBeta.FlavourDecayIsospinCommutator.isWeightTrace_iff_eq_epsIso`." },
     {
       kind: "status",
       date: "2026-12-07",

@@ -29,69 +29,89 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
-import json, sys, warnings
+import sys, warnings
 from pathlib import Path
 from datetime import datetime, timezone
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent))
 
 import mpmath as mp
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-import numpy as np
-from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from _precision import fmt, set_compute_dps  # noqa: E402
 
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP
-from hecke_characters import build_seminormal_matrices, dim_q, qfac, q_int
-# F6 (PR #565): wire numerical-q Hoefsmit matrix construction through
-# BlockCache. Effect on H_3 partitions is modest (dim ≤ 2) but the
-# pattern is correct; carries forward for later-extended H_n callers.
-from syt_prefix_cache import BlockCache, build_seminormal_matrices_cached
+DPS = 85
+set_compute_dps(DPS)
+
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from hecke_characters import build_seminormal_matrices_mp, young_hooks  # noqa: E402
 # CAL-1: m_e from codata_constants registry (P31-triage Phase A).
-from codata_constants import M_E_MEV as m_e
+from codata_constants import M_E_MEV as m_e  # noqa: E402, F401
 
-Q0 = Q_MP; QI = Q_INV_MP  # was f64 roundtrip
+Q0 = q_at(DPS)
+QI = mp.mpf(1) / Q0
 h_amp = Q0 - QI
-z_mark = Q0**3 / (Q0**2 + 1)
+z_mark = Q0 ** 3 / (Q0 ** 2 + 1)
 
 
-# Build seminormal matrices for each partition of 3
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
+def _q_int_mp(k: int, q: mp.mpf) -> mp.mpf:
+    if k == 0:
+        return mp.mpf(0)
+    return (q ** k - q ** (-k)) / (q - mp.mpf(1) / q)
+
+
+def _dim_q_mp(shape: tuple[int, ...], q: mp.mpf) -> mp.mpf:
+    n = sum(shape)
+    num = mp.mpf(1)
+    for k in range(1, n + 1):
+        num *= _q_int_mp(k, q)
+    den = mp.mpf(1)
+    for hk in young_hooks(shape):
+        den *= _q_int_mp(hk, q)
+    return num / den
+
+
+def _trace_mp(M: mp.matrix) -> mp.mpf:
+    return mp.fsum(M[i, i] for i in range(M.rows))
+
+
+# Build 85-dps seminormal matrices for each partition of 3
 shapes = [(3,), (2, 1), (1, 1, 1)]
-_block_cache = BlockCache(float(Q0_FLOAT), float(Q0_FLOAT - 1.0/Q0_FLOAT))
 data = {}
 for shape in shapes:
-    sigmas, d_lam, _ = build_seminormal_matrices_cached(
-        shape, cache=_block_cache,
-    )
-    if hasattr(sigmas[0], 'toarray'):
-        sigmas_dense = [s.toarray() for s in sigmas]
-    else:
-        sigmas_dense = list(sigmas)
-    data[shape] = {"sigmas": sigmas_dense, "dim": d_lam,
-                   "dim_q": float(dim_q(shape, Q0_PROTON))}
+    sigmas, d_lam, _ = build_seminormal_matrices_mp(shape, Q0)
+    data[shape] = {
+        "sigmas": list(sigmas),
+        "dim": d_lam,
+        "dim_q": _dim_q_mp(shape, Q0),
+    }
 
 
-def chi_lambda(shape, words_with_coeffs):
-    """χ_λ(Σ c_i · word_i) at given partition shape."""
-    sigmas = data[shape]["sigmas"]; d = data[shape]["dim"]
-    M = np.zeros((d, d))
+def chi_lambda(shape, words_with_coeffs) -> mp.mpf:
+    """χ_λ(Σ c_i · word_i) at given partition shape in 85-dps mpmath."""
+    sigmas = data[shape]["sigmas"]
+    d = data[shape]["dim"]
+    M = mp.zeros(d, d)
     for word, coeff in words_with_coeffs.items():
         if word == "1":
-            Me = np.eye(d)
+            Me = mp.eye(d)
         elif word == "s1":
             Me = sigmas[0]
         elif word == "s2":
             Me = sigmas[1]
         elif word == "s1s2":
-            Me = sigmas[0] @ sigmas[1]
+            Me = sigmas[0] * sigmas[1]
         elif word == "s2s1":
-            Me = sigmas[1] @ sigmas[0]
+            Me = sigmas[1] * sigmas[0]
         elif word == "s1s2s1":
-            Me = sigmas[0] @ sigmas[1] @ sigmas[0]
+            Me = sigmas[0] * sigmas[1] * sigmas[0]
         else:
             continue
-        M += coeff * Me
-    return float(np.trace(M))
+        M = M + mp.mpf(coeff) * Me
+    return _trace_mp(M)
 
 
 # Compute χ for the constraint elements: 1, σ_1, σ_1σ_2
@@ -106,27 +126,27 @@ print(f"  q_0 = {float(Q0):.10f}, h = {float(h_amp):.6f}, z = {float(z_mark):.6f
 print()
 print(f"  {'element':<8} {'χ_(3)':>10} {'χ_(2,1)':>10} {'χ_(1,1,1)':>12}")
 for elem in ["1", "s1", "s1s2"]:
-    print(f"  {elem:<8} {chi_table[elem][(3,)]:>+10.6f} {chi_table[elem][(2, 1)]:>+10.6f} {chi_table[elem][(1, 1, 1)]:>+12.6f}")
+    print(f"  {elem:<8} {float(chi_table[elem][(3,)]):>+10.6f} "
+          f"{float(chi_table[elem][(2, 1)]):>+10.6f} "
+          f"{float(chi_table[elem][(1, 1, 1)]):>+12.6f}")
 print()
 
 # Linear system:  y_sym · χ_sym(elem) + y_std · χ_std(elem) + y_alt · χ_alt(elem) = tr_M(elem)
 # Constraints: tr_M(1) = 1, tr_M(σ_1) = z, tr_M(σ_1σ_2) = z²
-A = np.array([
-    [chi_table["1"][(3,)],  chi_table["1"][(2, 1)],  chi_table["1"][(1, 1, 1)]],
-    [chi_table["s1"][(3,)], chi_table["s1"][(2, 1)], chi_table["s1"][(1, 1, 1)]],
+A = mp.matrix([
+    [chi_table["1"][(3,)],    chi_table["1"][(2, 1)],    chi_table["1"][(1, 1, 1)]],
+    [chi_table["s1"][(3,)],   chi_table["s1"][(2, 1)],   chi_table["s1"][(1, 1, 1)]],
     [chi_table["s1s2"][(3,)], chi_table["s1s2"][(2, 1)], chi_table["s1s2"][(1, 1, 1)]],
 ])
-b = np.array([1.0, float(z_mark), float(z_mark**2)])
-y = np.linalg.solve(A, b)
+b = mp.matrix([mp.mpf(1), z_mark, z_mark ** 2])
+y_vec = mp.lu_solve(A, b)
+y = [y_vec[i] for i in range(3)]
+y_sum = mp.fsum(y)
 print(f"Linear system A y = b:")
-print(f"  A = {A}")
-print(f"  b = {b}")
-print(f"  y = {y}  (Jones-Markov weights at H_3)")
-print()
-print(f"  y_sym  (λ=(3))     = {y[0]:.10f}")
-print(f"  y_std  (λ=(2,1))   = {y[1]:.10f}")
-print(f"  y_alt  (λ=(1,1,1)) = {y[2]:.10f}")
-print(f"  Σ y_λ              = {y.sum():.6f}")
+print(f"  y_sym  (λ=(3))     = {float(y[0]):.10f}")
+print(f"  y_std  (λ=(2,1))   = {float(y[1]):.10f}")
+print(f"  y_alt  (λ=(1,1,1)) = {float(y[2]):.10f}")
+print(f"  Σ y_λ              = {float(y_sum):.6f}")
 print()
 
 
@@ -142,11 +162,11 @@ trM_s2, _ = Markov_trace_with_y({"s2": 1})
 trM_s1s2, _ = Markov_trace_with_y({"s1s2": 1})
 trM_s2s1, _ = Markov_trace_with_y({"s2s1": 1})
 print(f"Sanity (Jones-Markov):")
-print(f"  tr_M(1)        = {trM_1:.6f}  (expected 1)")
-print(f"  tr_M(σ_1)      = {trM_s1:.6f}  (expected z = {float(z_mark):.6f})")
-print(f"  tr_M(σ_2)      = {trM_s2:.6f}  (expected z by symmetry)")
-print(f"  tr_M(σ_1σ_2)   = {trM_s1s2:.6f}  (expected z² = {float(z_mark**2):.6f})")
-print(f"  tr_M(σ_2σ_1)   = {trM_s2s1:.6f}  (expected z² by Markov-cyclicity)")
+print(f"  tr_M(1)        = {float(trM_1):.6f}  (expected 1)")
+print(f"  tr_M(σ_1)      = {float(trM_s1):.6f}  (expected z = {float(z_mark):.6f})")
+print(f"  tr_M(σ_2)      = {float(trM_s2):.6f}  (expected z by symmetry)")
+print(f"  tr_M(σ_1σ_2)   = {float(trM_s1s2):.6f}  (expected z² = {float(z_mark**2):.6f})")
+print(f"  tr_M(σ_2σ_1)   = {float(trM_s2s1):.6f}  (expected z² by Markov-cyclicity)")
 print()
 
 
@@ -160,15 +180,15 @@ trM_pair_sym, _ = Markov_trace_with_y({"s1s2": 1, "s2s1": 1})
 trM_pair_anti, _ = Markov_trace_with_y({"s1s2": 1, "s2s1": -1})
 trM_max,   _ = Markov_trace_with_y({"s1s2s1": 1})
 
-print(f"\n  E_∞^{{0,*}} = [1]:                tr_M = {trM_1:.10f}    α_0 = 1 (after normalization)")
-print(f"\n  E_∞^{{1,*}} = [σ_1 - σ_2]:        tr_M = {trM_minus:.10f}    α_1 = {trM_minus:.6f}")
-print(f"     (compare: σ_1 + σ_2:           tr_M = {trM_plus:.10f}, killed by d_1)")
-print(f"\n  E_∞^{{2,*}} = [σ_1σ_2 + σ_2σ_1]:   tr_M = {trM_pair_sym:.10f}")
-print(f"     α_2 = (pair-sym pairing)/2     = {trM_pair_sym/2:.10f}")
-print(f"     compare to z² = {float(z_mark**2):.10f} → ratio = {(trM_pair_sym/2)/float(z_mark**2):.6f}")
-print(f"     (anti pair killed: tr_M(σ_1σ_2 - σ_2σ_1) = {trM_pair_anti:.10f})")
-print(f"\n  E_∞^{{3,*}} = [σ_1σ_2σ_1]:        tr_M = {trM_max:.10f}")
-print(f"     α_3 = {trM_max:.6f}; compare to z³ = {float(z_mark**3):.10f}, ratio = {trM_max/float(z_mark**3):.6f}")
+print(f"\n  E_∞^{{0,*}} = [1]:                tr_M = {float(trM_1):.10f}    α_0 = 1 (after normalization)")
+print(f"\n  E_∞^{{1,*}} = [σ_1 - σ_2]:        tr_M = {float(trM_minus):.10f}    α_1 = {float(trM_minus):.6f}")
+print(f"     (compare: σ_1 + σ_2:           tr_M = {float(trM_plus):.10f}, killed by d_1)")
+print(f"\n  E_∞^{{2,*}} = [σ_1σ_2 + σ_2σ_1]:   tr_M = {float(trM_pair_sym):.10f}")
+print(f"     α_2 = (pair-sym pairing)/2     = {float(trM_pair_sym/2):.10f}")
+print(f"     compare to z² = {float(z_mark**2):.10f} → ratio = {float((trM_pair_sym/2)/(z_mark**2)):.6f}")
+print(f"     (anti pair killed: tr_M(σ_1σ_2 - σ_2σ_1) = {float(trM_pair_anti):.10f})")
+print(f"\n  E_∞^{{3,*}} = [σ_1σ_2σ_1]:        tr_M = {float(trM_max):.10f}")
+print(f"     α_3 = {float(trM_max):.6f}; compare to z³ = {float(z_mark**3):.10f}, ratio = {float(trM_max/(z_mark**3)):.6f}")
 
 print()
 print("=" * 100)
@@ -176,11 +196,12 @@ print("FINAL: Explicit α_k at H_3 (Jones-Markov normalized)")
 print("=" * 100)
 alpha_2_jones = trM_pair_sym / 2
 alpha_3_jones = trM_max
+alpha_2_check = abs(alpha_2_jones - z_mark ** 2)
 print(f"  α_0 = 1                                                 (canonical)")
-print(f"  α_1 = {trM_minus:.10e}                       (~0; needs higher op)")
-print(f"  α_2 = z² = {alpha_2_jones:.10f} (verified ≡ z² to {abs(alpha_2_jones - float(z_mark**2)):.2e})")
-print(f"  α_3 = {alpha_3_jones:.10f}  vs  z³ = {float(z_mark**3):.10f}  (ratio {alpha_3_jones/float(z_mark**3):.4f})")
-print(f"      → α_3 has same magnitude as z³ but with NUMERICAL FACTOR ~ {alpha_3_jones/float(z_mark**3):.4f}")
+print(f"  α_1 = {float(trM_minus):.10e}                       (~0; needs higher op)")
+print(f"  α_2 = z² = {float(alpha_2_jones):.10f} (verified ≡ z² to {float(alpha_2_check):.2e})")
+print(f"  α_3 = {float(alpha_3_jones):.10f}  vs  z³ = {float(z_mark**3):.10f}  (ratio {float(alpha_3_jones/(z_mark**3)):.4f})")
+print(f"      → α_3 has same magnitude as z³ but with NUMERICAL FACTOR ~ {float(alpha_3_jones/(z_mark**3)):.4f}")
 print(f"      → Likely structural multiplier from d_2 quotient (Yang-Baxter image)")
 
 out = {
@@ -191,26 +212,26 @@ out = {
                     "normalization.  Confirms α_2 = z² structurally derived; "
                     "α_1 = 0 vanishes; α_3 has q-rational form related to z³."),
     "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-    "q_0": float(Q0), "z": float(z_mark),
+    "q_0": _fmt(Q0), "z": _fmt(z_mark),
     "jones_markov_weights": {
-        "y_sym (λ=(3))": float(y[0]),
-        "y_std (λ=(2,1))": float(y[1]),
-        "y_alt (λ=(1,1,1))": float(y[2]),
-        "sum": float(y.sum())
+        "y_sym (λ=(3))": _fmt(y[0]),
+        "y_std (λ=(2,1))": _fmt(y[1]),
+        "y_alt (λ=(1,1,1))": _fmt(y[2]),
+        "sum": _fmt(y_sum)
     },
     "alpha_k_at_H3_jones_markov": {
-        "alpha_0": 1.0,
-        "alpha_1": float(trM_minus),
-        "alpha_2": float(alpha_2_jones),
-        "alpha_2_eq_z_squared_check": float(abs(alpha_2_jones - float(z_mark**2))),
-        "alpha_3": float(alpha_3_jones),
-        "alpha_3_over_z_cubed": float(alpha_3_jones / float(z_mark**3))
+        "alpha_0": "1",
+        "alpha_1": _fmt(trM_minus),
+        "alpha_2": _fmt(alpha_2_jones),
+        "alpha_2_eq_z_squared_check": _fmt(alpha_2_check),
+        "alpha_3": _fmt(alpha_3_jones),
+        "alpha_3_over_z_cubed": _fmt(alpha_3_jones / (z_mark ** 3))
     },
     "verification": {
-        "tr_M(1)": trM_1,
-        "tr_M(σ_1)": trM_s1,
-        "tr_M(σ_1σ_2)": trM_s1s2,
-        "expected": {"1": 1, "σ_1": float(z_mark), "σ_1σ_2": float(z_mark**2)}
+        "tr_M(1)": _fmt(trM_1),
+        "tr_M(σ_1)": _fmt(trM_s1),
+        "tr_M(σ_1σ_2)": _fmt(trM_s1s2),
+        "expected": {"1": 1, "σ_1": _fmt(z_mark), "σ_1σ_2": _fmt(z_mark ** 2)}
     }
 }
 import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
@@ -219,6 +240,5 @@ from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath")
 out["scriptFile"] = Path(__file__).name
 out_path = Path(__file__).parent / "alpha-k-jones-markov-h3.witness.json"
-with open(out_path, "w") as fp:
-    json.dump(out, fp, indent=2)
+atomic_write_json(out_path, out, indent=2)
 print(f"\nWitness: {out_path}")

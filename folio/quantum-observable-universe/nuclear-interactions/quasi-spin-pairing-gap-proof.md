@@ -14,4 +14,4 @@ $$
 $$
 and the dependence on $m$ cancels. Halving and changing sign gives $\Delta^{(3)} = G\Omega/2$. $\square$
 
-The algebra stays in the ring, so the Lean statement records $2\Delta^{(3)} = G\Omega$ without dividing by $2$: `pairing_staggering` is the identity above (one `ring` call after unfolding $E_v$), and `quasi_spin_pairing_gap_package` bundles it with the three eigenvector statements from `pairing_eigen`.
+The algebra stays in the ring, so the identity is stated as $2\Delta^{(3)} = G\Omega$, without dividing by $2$. It follows by expanding $E_v$, and the statement pairs it with the three eigenvector statements obtained above from the seniority energy.

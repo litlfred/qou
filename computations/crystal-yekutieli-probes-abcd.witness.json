@@ -1,30 +1,29 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-20T15:04:52.110320+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T06:44:16.812646+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "crystal-yekutieli-probes-abcd",
   "scriptFile": "crystal_yekutieli_probes_abcd.py",
-  "scriptHash": "160646afa89b",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "65d1a0d62c7a",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -83,7 +82,7 @@
     "verdict": "NEGATIVE — no naive bijection"
   },
   "probe_b_wedderburn_vs_closed": {
-    "chi_std_at_q0": 1.9941858129799641,
+    "chi_std_at_q0": "1.99418581297996408672819936801871670008913958251181483468283",
     "verdict": "Structural form CONFIRMED — algebraic Wedderburn matches"
   },
   "probe_c_jet_distance_hypothesis": {
@@ -92,9 +91,9 @@
     "verdict": "NEGATIVE for simple distance hypothesis. Crystal-graph diameter = 2 underestimates h-order = 6. Refinement (distance × generators-per-step) might match but is speculative without deeper crystal-graph computation."
   },
   "probe_d_multi_tessellation_consistency": {
-    "R1_closed_form_at_substrate": 0.9985621638367873,
-    "R3_jones_over_bracket2_at_substrate": 0.9917979054017241,
-    "abs_diff_R1_R3": 0.006764258435063231,
+    "R1_closed_form_at_substrate": "0.998562163836787265951213135146650202094025880059411079206022",
+    "R3_jones_over_bracket2_at_substrate": "0.991797905401724059430905956813479091619301179594190422236651",
+    "abs_diff_R1_R3": "0.00676425843506320652030717833317111047472470046522065696937100",
     "symbolic_residual": "h**2*(-135*h**4 - 1528*h**2 + 384)/2048",
     "verdict": "INCONCLUSIVE — R1 (framework-cited closed form) ≠ R3 (Jones polynomial / [2]_q² with my normalization). Numerical diff at substrate ≈ 6.74e-3. Symbolic h-series residual: h²·(-135h⁴ − 1528h² + 384)/2048, nonzero. This reflects normalization convention differences between the Markov trace and the Jones polynomial (writhe factors), NOT a failure of tessellation-coordinate-freedom. To properly test the audit §11 claim, both routes need to be at matching framing. Probe D as written conflates normalization with tessellation choice; needs redo."
   },

@@ -69,7 +69,7 @@ instance instIsSimpleModule_vec [Nonempty n] :
     have h1 : (fun _ => (1 : K)) ∈ (⊤ : Submodule (Matrix n n K) (n → K)) :=
       Submodule.mem_top
     rw [← h, Submodule.mem_bot] at h1
-    exact one_ne_zero (congrFun h1 (Classical.arbitrary n))
+    exact Nonempty.elim ‹Nonempty n› fun i => one_ne_zero (congrFun h1 i)
   eq_bot_or_eq_top N := by
     by_cases hN : N = ⊥
     · exact Or.inl hN

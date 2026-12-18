@@ -223,9 +223,10 @@ def _main_convention_c_historical() -> int:
         _d = _os.path.dirname(_d)
     _sys.path.insert(0, _os.path.join(_d, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
+    from qou_substrate.witness import atomic_write_json  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath")
     out["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(out, indent=2))
+    atomic_write_json(out_path, out, indent=2)
     print(f"\n  Witness: {out_path.name}")
     return 0
 

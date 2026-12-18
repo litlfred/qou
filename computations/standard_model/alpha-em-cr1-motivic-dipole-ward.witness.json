@@ -1,0 +1,352 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T11:29:58.851282+00:00",
+  "commitSha": "04660c31f0793a57ee50f9ea48507f06f24b503a",
+  "assertions": [
+    {
+      "name": "crd_relative_3chain_log_derivative_and_suslin_goncharov_nonvanishing",
+      "computed": "3.66655278700014888939529373808827725321927757956276587051481e-84",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "AlphaEmRelativeMotivic3ChainDipoleCosetAndExteriorTrace.relative_3chain_suslin_goncharov_nonvanishing"
+    },
+    {
+      "name": "crd_ohbar_pi2_cancellation_c1_slope_1_over_96_separates_d3_and_c2_to_c6",
+      "computed": "2.91526930659042025284892126030566053431415027102185259485418e-21",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.00000000000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "AlphaEmRelativeMotivic3ChainDipoleCosetAndExteriorTrace.ohbar_pi2_cancellation_filter_selects_c1_slope_1_over_96"
+    },
+    {
+      "name": "crd_s5_character_orthogonality_cubic_zero_vs_abelian_photon_one",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "AlphaEmRelativeMotivic3ChainDipoleCosetAndExteriorTrace.s5_bring_holomorphic_character_orthogonality"
+    },
+    {
+      "name": "cra_sesquilinear_dipole_coset_q_q9_q10_uncoupled_from_f8_exterior_trace_4",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "AlphaEmRelativeMotivic3ChainDipoleCosetAndExteriorTrace.sesquilinear_dipole_coset_eq_q_q9_q10"
+    },
+    {
+      "name": "cra_block_schur_1pi_additivity_and_q_difference_ward_z1_eq_z2",
+      "computed": "8.39201931528938554671341360192904254510097197441854395592344e-83",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "AlphaEmRelativeMotivic3ChainDipoleCosetAndExteriorTrace.polynomial_q_difference_ward_identity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "alpha-em-cr1-motivic-dipole-ward",
+  "scriptFile": "alpha_em_cr1_motivic_dipole_ward_probe.py",
+  "scriptHash": "244e7443985b",
+  "scriptCommitSha": "04660c31f0793a57ee50f9ea48507f06f24b503a",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/alpha_em_cr1_motivic_dipole_ward_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/alpha_em_cr1_motivic_dipole_ward_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-parameter verification of FSC Derivation Lanes Pair 1 (CR-1: trap-fixed CR-D + CR-A, AlphaEmRelativeMotivic3ChainDipoleCosetAndExteriorTrace.lean): (1) CR-D relative motivic 3-chain boundary delta_3([1]_3 - [q^-2]_3) = +2 [q^-2]_2 (x) q (q d/dq Delta_{B_3}(q_0) = +2 Li_2(q_0^-2) to < 1e-82), Suslin Borel-Goncharov non-vanishing (delta_2 (x) id)(delta_3(xi_3)) = -4 != 0 on both (ord_q, ord_{q-1}) and (v_2, v_3) at q = 2, and O(hbar_q) rational-slope pi^2-cancellation filter (c_2 / hbar_q -> 1/96 for C1 vs D_3 and C2..C6); (2) S_5 character orthogonality <[2,1^3]^3, 1> = 0 vs <1 (x) [2,1^3]^2, 1> = 1; (3) CR-A sesquilinear opposite-framing dipole coset S_10^+(q_0) S_9^-(q_0^-1) = q_0 [9]_{q_0} [10]_{q_0} = 136.823208854... uncoupled from F8 exterior-derivation trace tr_{Lambda^even R^5}(d(X)^2) = 4 tr_5(X^2) (16/3 = 4 * 4/3); and (4) 1PI block Schur complement + zero-momentum q-difference Ward identity Z_1 = Z_2.",
+  "auditOnly": "docs/audits/2026-12-17-alpha-em-cr1-motivic-dipole-ward.md",
+  "data": {
+    "substrate_field_and_calibration_scope": {
+      "q0Anchor": "proton",
+      "calibration_triple": "(Cal_e, Cal_q, Cal_pi)",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across spacetime patches; q_0 is solely our local ambient solar/galactic patch benchmark."
+    },
+    "crd_motivic_3chain_and_pi2_filter": {
+      "two_li2_q0_minus_2_85dps": "2.196998397129278430567623815558660421207988042081379135478177963448859472309051103770",
+      "series_log_derivative_q0_85dps": "2.196998397129278430567623815558660421207988042081379135478177963448859472309051103770",
+      "series_log_derivative_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-95",
+      "stencil8_log_derivative_q0_85dps": "2.196998397129278430567623815558660421207988042081379135478177963448859472309051103766",
+      "stencil8_log_derivative_residual_85dps": "3.666552787000148889395293738088277253219277579562765870514808287085260265733212228121e-84",
+      "suslin_borel_goncharov_valuations": {
+        "function_field_ord_q_ord_q_minus_1": {
+          "g_q": [
+            1,
+            0
+          ],
+          "g_1_minus_q_inv_2": [
+            -2,
+            1
+          ],
+          "suslin_delta2_q_inv_2": -2,
+          "goncharov_delta2_tensor_ord_q_on_delta3_xi3": -4
+        },
+        "arithmetic_q_eq_2_v2_v3": {
+          "q_rational": "2",
+          "one_minus_q_inv_2_rational": "3/4",
+          "g_2": [
+            1,
+            0
+          ],
+          "g_3_over_4": [
+            -2,
+            1
+          ],
+          "suslin_delta2_1_over_4": -2,
+          "goncharov_delta2_tensor_v2_on_delta3_xi3": -4
+        }
+      },
+      "ohbar_pi2_cancellation_filter_table": [
+        {
+          "candidate": "C1_relative_3chain_Delta_B3",
+          "jet_O1_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "jet_Ohbar_1_pi2_zeta3": [
+            "0",
+            "1/3",
+            "0"
+          ],
+          "vanishes_at_q_eq_1": true,
+          "purely_rational_Ohbar_slot": true,
+          "exact_rational_Ohbar_slope": "1/96",
+          "numerical_c2_div_hbar_at_1e_minus_20": "0.0104166666666666666637513973601"
+        },
+        {
+          "candidate": "D3_single_valued_Bloch_Wigner_raw",
+          "jet_O1_1_pi2_zeta3": [
+            "0",
+            "0",
+            "1"
+          ],
+          "jet_Ohbar_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vanishes_at_q_eq_1": false,
+          "purely_rational_Ohbar_slot": false,
+          "exact_rational_Ohbar_slope": "divergent_zeta3_over_32pi2_div_hbar",
+          "numerical_c2_div_hbar_at_1e_minus_20": "380605713229915884.753144130889"
+        },
+        {
+          "candidate": "D3_single_valued_subtracted_zeta3_minus_D3",
+          "jet_O1_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "jet_Ohbar_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vanishes_at_q_eq_1": true,
+          "purely_rational_Ohbar_slot": true,
+          "exact_rational_Ohbar_slope": "0 (starts at O(hbar_q^2 ln hbar_q) / pi^2)",
+          "numerical_c2_div_hbar_at_1e_minus_20": "3.16628698882305535763178751527e-23"
+        },
+        {
+          "candidate": "C2_bare_Delta_B3_without_doublet_trace",
+          "jet_O1_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "jet_Ohbar_1_pi2_zeta3": [
+            "0",
+            "1/6",
+            "0"
+          ],
+          "vanishes_at_q_eq_1": true,
+          "purely_rational_Ohbar_slot": true,
+          "exact_rational_Ohbar_slope": "1/192 (misses [2]_1 = 2 doublet trace)",
+          "numerical_c2_div_hbar_at_1e_minus_20": "0.00520833333333333333187569868004"
+        },
+        {
+          "candidate": "C3_Jost_Luttinger_QED_3_over_4pi_H",
+          "jet_O1_1_pi2_zeta3": [
+            "6",
+            "0",
+            "0"
+          ],
+          "jet_Ohbar_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vanishes_at_q_eq_1": false,
+          "purely_rational_Ohbar_slot": false,
+          "exact_rational_Ohbar_slope": "divergent_3_over_16pi2_div_hbar",
+          "numerical_c2_div_hbar_at_1e_minus_20": "1899772193293833214.57273993518"
+        },
+        {
+          "candidate": "C4_Petermann_Sommerfield_H_CPS_over_pi",
+          "jet_O1_1_pi2_zeta3": [
+            "985/9_equiv_nonvanishing",
+            "nonvanishing_ln2",
+            "6"
+          ],
+          "jet_Ohbar_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vanishes_at_q_eq_1": false,
+          "purely_rational_Ohbar_slot": false,
+          "exact_rational_Ohbar_slope": "divergent_O1_transcendental_div_hbar",
+          "numerical_c2_div_hbar_at_1e_minus_20": "-832046939852366028.911075925197"
+        },
+        {
+          "candidate": "C5_Bring_zero_mode_h2",
+          "jet_O1_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "jet_Ohbar_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vanishes_at_q_eq_1": true,
+          "purely_rational_Ohbar_slot": true,
+          "exact_rational_Ohbar_slope": "0 (starts at 8 hbar_q^2 / (3 pi))",
+          "numerical_c2_div_hbar_at_1e_minus_20": "8.48826363156775124109201668285e-21"
+        },
+        {
+          "candidate": "C6_Theta_graph_residual",
+          "jet_O1_1_pi2_zeta3": [
+            "-3/2",
+            "0",
+            "0"
+          ],
+          "jet_Ohbar_1_pi2_zeta3": [
+            "0",
+            "0",
+            "0"
+          ],
+          "vanishes_at_q_eq_1": false,
+          "purely_rational_Ohbar_slot": false,
+          "exact_rational_Ohbar_slope": "divergent_neg_3_over_64pi2_div_hbar",
+          "numerical_c2_div_hbar_at_1e_minus_20": "-474943048323458303.643184983796"
+        }
+      ]
+    },
+    "crd_s5_character_orthogonality": {
+      "conjugacy_class_sizes": [
+        1,
+        10,
+        15,
+        20,
+        20,
+        30,
+        24
+      ],
+      "group_order": 120,
+      "chi_4_1_standard": [
+        4,
+        2,
+        0,
+        1,
+        -1,
+        0,
+        -1
+      ],
+      "chi_2_1_1_1_bring_holomorphic_1forms": [
+        4,
+        -2,
+        0,
+        1,
+        1,
+        0,
+        -1
+      ],
+      "chi_2_1_1_1_eq_chi_4_1_times_sgn": true,
+      "abelian_photon_singlet_vertex_sum_chi_2111_sq": 120,
+      "abelian_photon_singlet_multiplicity": 1,
+      "internal_3mode_sunset_sum_chi_2111_cube": 0,
+      "internal_3mode_sunset_multiplicity": 0,
+      "untwisted_contrast_sum_chi_41_cube": 120,
+      "untwisted_contrast_multiplicity": 1,
+      "all_120_permutations_direct_crosscheck": {
+        "perm_sq_2111": 120,
+        "perm_cube_2111": 0,
+        "perm_cube_41": 120
+      }
+    },
+    "cra_dipole_coset_exterior_trace_and_ward": {
+      "sesquilinear_opposite_framing_dipole_coset": {
+        "symbolic_identities_verified": true,
+        "q9_balanced_q0_85dps": "10.36351758814481461547600523561812333604877363511273756949721832282550002549818579397",
+        "q10_balanced_q0_85dps": "11.89427522820016978504740777238092244938011281391924746506418488888182273522552201082",
+        "S10_plus_q0_85dps": "30.42071205379566893505505962896900475044596857290355707147095436049511778034575415732",
+        "S9_minus_qi0_85dps": "4.497699087767105951137097765200735352119104003046331204595308360076504667904076967930",
+        "sesquilinear_product_S10_plus_times_S9_minus_85dps": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+        "tree_dipole_q0_q9_q10_85dps": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+        "sesquilinear_vs_q_q9_q10_residual_85dps": "0.0",
+        "same_framing_contrast_q17_q9_q10_85dps": "726.4293064628003492981948036500557870744967972538581940577727448478055994274533972346",
+        "same_framing_identity_residual_85dps": "9.588073174409622174015179599582569615185967797850487431858494369506064950628351282149e-94",
+        "f8_three_quarters_factor_applied_to_alpha0_inv": false
+      },
+      "f8_exterior_derivation_factor_of_4_trace": {
+        "symbolic_wedge2_wedge4_identities_verified": true,
+        "three_Q_vector_on_5": [
+          -1,
+          -1,
+          -1,
+          3,
+          0
+        ],
+        "tr_5_3Q_sq": 12,
+        "tr_Lambda0_d3Q_sq": 0,
+        "tr_Lambda2_d3Q_sq": 36,
+        "tr_Lambda4_d3Q_sq": 12,
+        "tr_Lambda_even_d3Q_sq": 48,
+        "tr_5_Q_sq_rational": "4/3",
+        "tr_16_generation_Q_sq_rational": "16/3",
+        "f8_crossing_exponent_a_on_5": "3/4",
+        "f8_crossing_exponent_a_on_16_generation": "3/16"
+      },
+      "schur_1pi_additivity_and_q_difference_ward": {
+        "symbolic_block_schur_complement_verified": true,
+        "two_row_markov_evaluation_point_z0_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+        "z_dz_Dq0_at_z0_85dps": "9.295360143419715157520119732254931106064400690686108620047454096247633286153297258844",
+        "vertex_Gamma_at_u_eq_1_residual_85dps": "0.0",
+        "finite_u_ward_identity_residual_85dps": "1.123602325126127598517403859326082376779605601310603995920917308926491986401759915877e-95",
+        "u_to_1_vertex_limit_residual_at_1e_minus_83_85dps": "8.392019315289385546713413601929042545100971974418543955923437417966110582913043742585e-83",
+        "symmetric_central_divided_diff_residual_at_1e_minus_42": "5.208813377463975233868371252532365868270120333630805521974554481416867770316985126559e-54"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "work_dps": 95,
+  "out_dps": 85,
+  "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,4 +1,4 @@
-**Proof.** This is a published theorem, and the proof here says how its parts
+This is a published theorem, and the proof here says how its parts
 fit together rather than reproducing it. There are two steps: a dictionary
 that turns steady Euler flows into Reeb flows, and a construction of a Reeb
 flow whose dynamics encodes a Turing machine. Undecidability then follows from
@@ -22,6 +22,6 @@ region that encodes the halting state would decide the halting problem, which
 is impossible.
 
 Both steps are cited \cite{cardona2021,cardona2023}.
-Nothing is formalised beyond the named statement. The identification of the categorical Reeb derivation at
+The identification of the categorical Reeb derivation at
 $q = 1$ with this contact Reeb field, which carries the result to the aether,
 is the framework's reading. $\square$

@@ -10,6 +10,7 @@ export default conjecture({
   tags: ["normalization", "no-fitting", "uniqueness", "bring", "residue"],
   lean: { ref: "qou:QOU.BraidKnot.bring_residue_equation" },
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"so the statement is a conjecture and its Lean carrier states it rather than proving it.\"" },
     {
       kind: "status",
       date: "2026-12-11",

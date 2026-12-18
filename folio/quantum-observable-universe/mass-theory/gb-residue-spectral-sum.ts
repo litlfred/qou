@@ -9,6 +9,8 @@ export default proposition({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"The same principal parts appear as the cyclotomic-root terms of the Mittag-Leffler side of the [Habiro / residue-sum equivalence](#prop:habiro-residue-sum-equivalence).\" The equivalence and its interpretation refer back to this proposition." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"and is not part of the proposition or of its Lean proof.\"" },
     {
       kind: "status",
       date: "2026-12-11",

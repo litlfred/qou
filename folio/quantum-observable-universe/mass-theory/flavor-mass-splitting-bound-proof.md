@@ -30,7 +30,7 @@ Two ingredients:
      \frac{1}{3},
    $$
  The aether factor of the proposition equals $1/3$ of the
- bound expression times the convention-D Skein factor
+ bound expression times the two-row Markov Skein factor
  $q(q^2+1)/(q^4+1)$. That factor is at most $1$ for $q > 0$,
  because
  $$
@@ -39,7 +39,7 @@ Two ingredients:
  So the splitting is at most $\tfrac13 M_N \hbar_q^2 h_q [2]_q$,
  which is strictly below $M_N \hbar_q^2 h_q [2]_q$.
 
-## Tightness
+**Tightness**
 
 The bound is **not** tight: the slack-ratio identity above shows
 that the realised splitting is exactly $(1/3) \cdot
@@ -58,7 +58,7 @@ Tightening would require either:
  applied to the splitting word), which would need a separate
  argument.
 
-## Per-flavor bounds (out of scope)
+**Per-flavor bounds (out of scope)**
 
 This theorem does not assert per-flavor bounds
 $0 < \mu_q < c \cdot M_N$. Such bounds require additional

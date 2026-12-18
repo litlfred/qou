@@ -1,4 +1,4 @@
-**Proof.** An invariant vector must commute with every element of $\mathfrak{sl}_2(K)$, and it is enough to test it against the raising and lowering matrices $E = E_{01}$ and $F = E_{10}$: commuting with $E$ kills the lower-left entry and the diagonal, commuting with $F$ kills the upper-right entry. Write
+An invariant vector must commute with every element of $\mathfrak{sl}_2(K)$, and it is enough to test it against the raising and lowering matrices $E = E_{01}$ and $F = E_{10}$: commuting with $E$ kills the lower-left entry and the diagonal, commuting with $F$ kills the upper-right entry. Write
 $$
 x = \begin{pmatrix} a & b \\ c & -a \end{pmatrix},
 $$

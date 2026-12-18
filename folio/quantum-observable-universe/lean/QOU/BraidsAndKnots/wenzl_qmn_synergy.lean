@@ -42,8 +42,8 @@ class WenzlQmnSynergyContext extends QOU.Shared.MarkovTraceContext where
   -- hyperbolic knots and comparing `tr_M(β_K)` against the AME binding ×
   -- hyperbolic-volume ratio", carried as
   --
-  --     claim_iii_atom_knot_identification : Prop
-  --     claim_iii_atom_knot_identification_holds : claim_iii_atom_knot_identification
+  --     claim_iii_atom_word_identification : Prop
+  --     claim_iii_atom_word_identification_holds : claim_iii_atom_word_identification
   --
   -- a field typed with the *universe* `Prop` plus its own witness, so the
   -- instance chose the proposition and `⟨True, trivial⟩` discharged it.
@@ -112,7 +112,7 @@ Three orthogonal speedups combine:
 | $\chi_\lambda(T_w; q)$ canonical | Hoefsmit $O(\dim_\lambda^2 \cdot \ell(w))$ | q-MN $O(n^2)$ | $10^2 \times$ at $n = 12$ |
 | $\mathrm{tr}_M$ on closed braid | Direct seminormal matrix-trace | $\sum y_\lambda \chi_\lambda$ via above | combined $10^6 \times$ |
 
-For atom-knot identification at $n = 18$ ($p(n) = 385$, $\max\dim_\lambda \approx 1000$) or $n = 21$ ($p(n) = 792$, $\max\dim_\lambda \approx 5000$),
+For atom-word identification at $n = 18$ ($p(n) = 385$, $\max\dim_\lambda \approx 1000$) or $n = 21$ ($p(n) = 792$, $\max\dim_\lambda \approx 5000$),
 this drops the per-isotope compute time from
 
     The two measured speedups (i), (ii) are carried as class fields: they are

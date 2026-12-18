@@ -30,7 +30,7 @@
     "topological-invariant",
     "linking-weight"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.borromean_markov_trace_closed_form",
+  "leanRef": "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.borromean_markov_trace_closed_form_complete",
   "text": "borromean-markov-trace-closed-form.md",
   "provenance": "authored"
 }

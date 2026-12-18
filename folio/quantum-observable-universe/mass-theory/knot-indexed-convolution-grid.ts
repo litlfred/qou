@@ -27,6 +27,11 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-18",
+      body: "Merge of main into the fill-lean W4 branch (review R8): main (2026-12-15, issue #14945 pullback, owner card) had meanwhile proved the same Hoefsmit item as its own block prop:knot-indexed-convolution-grid-hoefsmit (Lean QOU.BraidKnot.SeminormalRationalField.ratData), in place of the conjecture this branch retired. Both are kept: item 3 here (ring-first, any subring S containing q, qi and the inverses of 1 - q^m) and the separate proposition, which the statement now cross-references. Whether to keep both or fold one into the other is open for the owner.",
+    },
+    {
       kind: "status",
       date: "2026-12-11",
       body: "Fully proved in Lean (bean qou-55ub, fill-lean wave 3): the Hoefsmit-pairing item is restored as item 3 and conj:knot-indexed-convolution-grid-hoefsmit is retired to fsh-guts. knot_indexed_convolution_grid_depth_zero_all in QOU/MassTheory/HoefsmitPairingPlacement.lean bundles the trace and coupling items (MarkovTracePoleStructure.knot_indexed_convolution_grid_depth_zero) with knot_indexed_convolution_grid_hoefsmit: over a commutative ring with q * qi = 1 and the poles 1 - q^m units (GenericUnits), for any subring S containing q, qi and the inverses of 1 - q^m (m != 0), every entry of the seminormal representation seminormalRepOf (Hoefsmit's square-root-free form) of an S-combination of the sigma_i lies in S, hence so does its trace (seminormalRepOf_apply_mem, hoefsmit_pairing_mem); hoefsmitCoeffRing is the smallest such S. No new coordinate (Matrix) use: the entries are read through the existing representation. Axioms: propext, Classical.choice, Quot.sound. The identification of this rational form with the orthogonal form of prop:hoefsmit-seminormal-form (a diagonal similarity, same character) is in the narrative proof, not in Lean.",

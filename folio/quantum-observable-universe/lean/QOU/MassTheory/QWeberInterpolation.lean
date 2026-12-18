@@ -27,7 +27,7 @@ downstream is **proved**:
 * **two-step decoupling transfer at `t = −1`** and **odd-term vanishing transfer**
   (`interp_two_step_at_neg_one`, `interp_odd_vanishes_at_neg_one`) — the proved parity
   split of `BindingQHermiteOscillator` lifts through the interpolation;
-* **non-vacuity** — an explicit (classical-choice) model `demoA`/`demoB`/`demoD`
+* **non-vacuity** — an explicit constructive zero-coefficient model `demoA`/`demoB`/`demoD`
   inhabits the class over any field (`demo_family`), so the axiomatisation is consistent.
 
 Ground ring: a generic field `K` (§7c — fibre-level / q-formal; no archimedean
@@ -128,18 +128,14 @@ theorem interp_even_at_neg_one {D : K → ℕ → K} (E O : ℕ → K) (A B : K 
 
 section DemoModel
 
-open Classical in
-/-- Demo even-channel coefficient: `1` off the odd integer lattice, `0` on it. -/
-noncomputable def demoA (ν : K) : K :=
-  if ∃ j : ℕ, ν = ((2 * j + 1 : ℕ) : K) then 0 else 1
+/-- Demo even-channel coefficient: identically `0` (vanishes on the odd integer lattice). -/
+def demoA (_ : K) : K := 0
 
-open Classical in
-/-- Demo odd-channel coefficient: `1` off the even integer lattice, `0` on it. -/
-noncomputable def demoB (ν : K) : K :=
-  if ∃ j : ℕ, ν = ((2 * j : ℕ) : K) then 0 else 1
+/-- Demo odd-channel coefficient: identically `0` (vanishes on the even integer lattice). -/
+def demoB (_ : K) : K := 0
 
 /-- Demo interpolating family built from the demo coefficients. -/
-noncomputable def demoD (E O : ℕ → K) : K → ℕ → K :=
+def demoD (E O : ℕ → K) : K → ℕ → K :=
   fun ν m => demoA ν * E m + demoB ν * O m
 
 /-- **Non-vacuity.** The demo model inhabits `QWeberFamily` for any pair of towers over
@@ -150,12 +146,8 @@ the instance is wanted). -/
 theorem demo_family (E O : ℕ → K) :
     QWeberFamily (demoD E O) E O (demoA (K := K)) (demoB (K := K)) :=
   { combination := fun _ _ => rfl
-    A_vanishes_at_odd := fun j => by
-      simp only [demoA]
-      exact if_pos ⟨j, rfl⟩
-    B_vanishes_at_even := fun j => by
-      simp only [demoB]
-      exact if_pos ⟨j, rfl⟩ }
+    A_vanishes_at_odd := fun _ => rfl
+    B_vanishes_at_even := fun _ => rfl }
 
 end DemoModel
 

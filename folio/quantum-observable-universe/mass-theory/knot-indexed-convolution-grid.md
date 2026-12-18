@@ -4,6 +4,8 @@
 2. *the electroweak interface coupling $\bowtie_K$, which sends an electroweak braid word in $B_6$ with interface $I$ to its image in $H_6(q)$: that image has coefficients in $\mathbb{Z}[q^{\pm 1}] \subset \mathbb{Q}(q)$;*
 3. *the Hoefsmit pairing $x \mapsto \chi_\lambda(x) = \mathrm{tr}\,\rho_\lambda(x)$ of $x \in H_m(q)$ with the irreducible representation of shape $\lambda \vdash m$, where $\rho_\lambda$ is the [seminormal representation](#prop:hoefsmit-seminormal-form) in Hoefsmit's rational normalisation (the two off-diagonal entries joining $s$ and $s_i$ are $1$ and $a_\rho a_{-\rho} + 1$): for $x$ with coefficients in $\mathbb{Q}(q)$, every entry of $\rho_\lambda(x)$, and so $\chi_\lambda(x)$, lies in $\mathbb{Q}(q)$; more precisely, in any subring of $\mathbb{Q}(q)$ that contains $q$, $q^{-1}$, the inverses $(1 - q^k)^{-1}$ for $k \neq 0$, and the coefficients of $x$.*
 
+Item 3 is also stated on its own, with Hoefsmit's operators written out, as the [Hoefsmit-pairing placement](#prop:knot-indexed-convolution-grid-hoefsmit).
+
 The knot index $K$ of the stratum is read off from the input: a closed braid for the trace and the pairing, the electroweak braid for the coupling. The placement table also lists categorical linking $\mathrm{Lk}_R^{(k)}$ at depth $0$, which rests on a conjectural operation, and places the hyperbolic volume at depth $2$, the Chern–Simons invariant and the Bring trilogarithm at depth $3$; those placements concern archimedean values or conjectural operations and are not part of the proposition. The grid structure and its role in separating input shape from output
 transcendence depth are described in
 [the convolution-grid context](#rem:knot-indexed-convolution-grid-context).

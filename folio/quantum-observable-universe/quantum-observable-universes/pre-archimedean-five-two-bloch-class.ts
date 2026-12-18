@@ -1,0 +1,25 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:pre-archimedean-five-two-bloch-class",
+  title:
+    "The $5_2$ shape gives a class in the Bloch group, and its gluing rows put it there",
+  lean: {
+    ref: "qou:QOU.Archimedean.FiveTwoShapeBloch.five_two_bloch_class_statement",
+    validation: "not_checked",
+  },
+  uses: [
+    "prop:bloch-group-quotient-construction",
+    "prop:pre-archimedean-figure-eight-bloch-class",
+  ],
+  cites: ["suslin1991", "neumann-zagier1985", "zagier-dilogarithm", "thurston1978"],
+  tags: ["bloch-group", "five-two-knot", "pre-archimedean", "dilogarithm", "gluing-equations"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body:
+        "Lean: `QOU/MassTheory/FiveTwoShapeBlochClass.lean` (namespace `QOU.Archimedean.FiveTwoShapeBloch`), sorry-free, lean-direct exit 0; axioms `propext`, `Classical.choice`, `Quot.sound`. The archimedean step is in `QOU/Transcendental/MassTheory/FiveTwoShapeRegulator.lean` (`regulator_fiveTwoClass`: D(3[y]) = VOL_5_2) and `FiveTwoShapeRegulator/SixEps.lean` (`VOL_5_2_eq_six_blochD`: VOL_5_2 = 6 D(ε)), one archimedean step each.",
+    },
+  ],
+});

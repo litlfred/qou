@@ -1,15 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1112",
-  "status": "raised",
+  "status": "closed",
   "kind": "named-choice",
   "milestone": "qou-nt00",
-  "title": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the Lipkin–Nogami shared-core conjecture",
+  "title": "N50: Derived from N43 clauses (b) and (d) (eliminating the rounded literature fit $\\tfrac{11}{500}$): the zero-parameter raw-normalised Thomas orbit–orbit coefficient…",
   "decides": "Can named choice N50 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the Lipkin–Nogami shared-core conjecture. It is one point of an interval, not a derived value: at the spin–orbit coupling $C_K(q_0)$ every $D$ in about $(0.02014, 0.02556)$ lies in both the Mayer–Jensen intruder cone and the zero-false-positive magic chamber (framing spin–orbit belt scale), and that chamber is cut out by the seven magic numbers. Across the interval the compared medians move by under one per cent of their values (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, binding unchanged to four digits); the six-emitter α half-life spread moves from $0.906$ to $1.044$ dex.",
+  "statement": "N50: Derived from N43 clauses (b) and (d) (eliminating the rounded literature fit $\\tfrac{11}{500}$): the zero-parameter raw-normalised Thomas orbit–orbit coefficient $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ lies simultaneously inside the Mayer–Jensen intruder cone and the seven-magic-number zero-false-positive chamber across $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, within $1/3000$ of $\\tfrac{11}{500}$, framing spin–orbit belt scale), and replaces $\\tfrac{11}{500}$ directly in the Lipkin–Nogami shared-core spectrum with zero independent constant.",
   "topics": [
     "named-choices",
-    "production-nuclear-arm"
+    "retired"
   ],
   "participants": [
     {
@@ -28,8 +28,12 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L17",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L17"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L53",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L53"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
     }
   ],
   "history": [
@@ -39,32 +43,39 @@
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from the N-table register, row 13"
+    },
+    {
+      "at": "2026-12-17",
+      "transition": "close",
+      "by": "agent:w4-named-choices",
+      "task": "Process_DecisionLog#Task_Close",
+      "note": "Closed (derived) under DR-1153 (issue #15349)."
     }
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 12,
-    "groupCell": "Production nuclear arm (selected constants)",
-    "group": "Production nuclear arm (selected constants)",
+    "order": 48,
+    "groupCell": "",
+    "group": "Retired",
     "idCell": ":defterm[N50]{#named-choice-n50}",
-    "statementCell": "The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the [Lipkin–Nogami shared-core conjecture](#conj:lipkin-nogami-shared-core-qbeta-qalpha). It is one point of an interval, not a derived value: at the spin–orbit coupling $C_K(q_0)$ every $D$ in about $(0.02014, 0.02556)$ lies in both the Mayer–Jensen intruder cone and the zero-false-positive magic chamber ([framing spin–orbit belt scale](#prop:framing-spin-orbit-belt-scale)), and that chamber is cut out by the seven magic numbers. Across the interval the compared medians move by under one per cent of their values (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, binding unchanged to four digits); the six-emitter α half-life spread moves from $0.906$ to $1.044$ dex.",
-    "restsOnCell": ":refterm[N47]{#named-choice-n47}",
+    "statementCell": "Derived from :refterm[N43]{#named-choice-n43} clauses (b) and (d) (eliminating the rounded literature fit $\\tfrac{11}{500}$): the zero-parameter raw-normalised Thomas orbit–orbit coefficient $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ lies simultaneously inside the Mayer–Jensen intruder cone and the seven-magic-number zero-false-positive chamber across $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, within $1/3000$ of $\\tfrac{11}{500}$, [framing spin–orbit belt scale](#prop:framing-spin-orbit-belt-scale)), and replaces $\\tfrac{11}{500}$ directly in the [Lipkin–Nogami shared-core spectrum](#conj:lipkin-nogami-shared-core-qbeta-qalpha) with zero independent constant.",
+    "restsOnCell": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
     "ids": [
       "N50"
     ],
-    "counted": true,
-    "epic": "qou-nt14",
-    "blockedBy": [
-      "qou-nq47"
-    ]
+    "counted": false,
+    "epic": "qou-nt00"
   },
-  "context": "Rests on or refers to N47.",
+  "outcome": "derived",
+  "authority": "delegated",
+  "decidedAt": "2026-12-17",
+  "context": "Rests on or refers to N43, N47.",
   "workItem": "qou-nq50",
-  "summary": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the Lipkin–Nogami shared-core conjecture",
-  "createdAt": "2026-12-11",
+  "summary": "N50: Derived from N43 clauses (b) and (d) (eliminating the rounded literature fit $\\tfrac{11}{500}$): the zero-parameter raw-normalised Thomas orbit–orbit coefficient…",
+  "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L17",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L53",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,7 +1,7 @@
 {
   "description": "Schur-Weyl / q-Plancherel structural refinement of the lambda-coloured WRT handoff (#2603). Shows (A) W_lambda is the conjugation-symmetric q-Plancherel measure with only 4 distinct values on lambda|-5, so the right count comparison is 4 WRT components <-> 4 distinct W_lambda (a MATCH, refining #2603's '4!=7,4!=3'); (B) the ordered 4<->4 identification is NOT a numerical identity (no fit); (C) the #2364 SU(2) Schur-Weyl row-bound annihilates the (3,1,1) peak block. No fit; nothing wired.",
   "computation": "docs/audits/scripts/keystone_wrt_schurweyl_plancherel_4count_probe.py",
-  "q0": "1.1099785955541805",
+  "q0_frozen_codata2018_muon": "1.1099785955541805",
   "convention": "balanced q-integers [k]=(q^k-q^-k)/(q-q^-1); W_lambda=d_q(lambda)^2/[5]_q!",
   "W_lambda": {
     "(5,)": 0.007615387159641052,
