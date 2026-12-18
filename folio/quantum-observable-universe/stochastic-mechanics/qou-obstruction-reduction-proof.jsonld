@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
   ],
-  "proofSketch": true,
   "text": "qou-obstruction-reduction-proof.md",
   "provenance": "authored"
 }

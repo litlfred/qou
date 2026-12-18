@@ -4342,6 +4342,16 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  // 2026-12-18: free courses cited as further reading in Volume II (owner, thread "Reorganise the paper into Mechanics, Elements, Empirical").
+  { id: "tong-sm-lectures" },
+  { id: "quevedo-schachner2024" },
+  { id: "klute2020-mit-8701" },
+  { id: "pdg2026-quark-model" },
+  { id: "susskind2010-sm-lectures" },
+  // 2026-12-18: cited by condition 3(b) of def:quantum-observable-universe (405c1ae00a5, 6b7e07d43b5);
+  // the files were added without ORDER lines.
+  { id: "stephenson-zhang1997" },
+  { id: "zhang1998" },
   // Strong-CP light ingest, 2026-12-18 (docs/audits/2026-12-18-strong-cp-light-ingest.md).
   { id: "feruglio-parriciatu-strumia-titov2024-strong-cp-without-axions" },
   { id: "vecchi2025-cp-theta-zero-not-pi" },
