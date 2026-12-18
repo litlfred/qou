@@ -23,10 +23,14 @@ msgstr "Protocolo de calibración, propagación de errores de Fréchet--Jacobi y
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
-msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
-msgstr "Registro de núclidos ($Z = 0\\ldots 118$) y diagramas de nudos de átomos ligeros"
+msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams"
+msgstr "Registro de núclidos ($Z = 0\\ldots 118$) y diagramas de palabras de átomos ligeros"
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
 msgid "Knot-centric periodic table and interactive visualisations"
 msgstr "Tabla periódica centrada en nudos y visualizaciones interactivas"
+
+#~ msgctxt "title"
+#~ msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
+#~ msgstr "Registro de núclidos ($Z = 0\\ldots 118$) y diagramas de nudos de átomos ligeros"

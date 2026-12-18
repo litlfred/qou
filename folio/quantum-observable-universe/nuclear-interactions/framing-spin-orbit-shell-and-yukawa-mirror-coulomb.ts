@@ -41,6 +41,7 @@ export default proposition({
     "yukawa-potential",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): two links to later-chapter conjectures, whose content the statement assumes explicitly as hypotheses: \"the [packed-site spacing](#conj:site-packed-charge) $2d = 3\\bar\\lambda_\\pi$\" (line 1) and \"defining [charge-symmetric mirror-placed](#conj:strong-charge-symmetric) total binding\" (item 3). Reversed: each conjecture now links back here." },
     {
       kind: "status",
       date: "2026-12-08",

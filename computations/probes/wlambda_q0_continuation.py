@@ -18,6 +18,13 @@ Scope-(a): this certifies the VALUE-MAP continuation is polynomial evaluation; i
 does NOT derive loc_matches (the gauge = categorical identification). No fit;
 nothing wired; L2 unchanged (2/7).
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import hashlib
 import json
 import subprocess
@@ -123,7 +130,7 @@ for p, c in qi_poly(5).items():
 split = {p: c for p, c in split.items() if c != 0}
 assertions.append({
     "name": "electron_muon_split_is_plus_one",
-    "computed": json.dumps(split),
+    "computed": json.dumps(split, default=_mpf_strict_json_default),
     "expected": '{"0": 1}',
     "passed": split == {0: 1},
     "tolerance": 0,
@@ -135,8 +142,8 @@ muon_poly = qi_poly(5)
 expected_muon = {4: 1, 2: -3, 0: 1}
 assertions.append({
     "name": "muon_block_unfolds_to_quartic",
-    "computed": json.dumps({str(k): v for k, v in sorted(muon_poly.items())}),
-    "expected": json.dumps({str(k): v for k, v in sorted(expected_muon.items())}),
+    "computed": json.dumps({str(k): v for k, v in sorted(muon_poly.items())}, default=_mpf_strict_json_default),
+    "expected": json.dumps({str(k): v for k, v in sorted(expected_muon.items())}, default=_mpf_strict_json_default),
     "passed": muon_poly == expected_muon,
     "tolerance": 0,
     "source": "d((3,2))(t) = t⁴−3t²+1 (qi_five); Lean muon_unfolds_generic.",
@@ -220,7 +227,7 @@ import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
     witness, script_path=__file__, engine=None, q0_anchor=None)
-out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 print(f"wrote {out}  (allPassed={all_passed}, {len(assertions)} assertions)")
 for name, row in table.items():
     print(f"  {name:28} root={row['root_d_q(phi)']:>9}  q0={row['q0_d_q(t0)']:>9}  W={row['W_lambda(q0)']}")

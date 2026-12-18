@@ -10,7 +10,7 @@ export default conjecture({
   uses: [
     "def:six-term-mass-expression",
     "prop:chirality-dual-space-derivation",
-    "conj:full-pole-structure-mass-trace",
+    "prop:full-pole-structure-mass-trace",
   ],
   cites: ["ame2020", "codata2022"],
   computation: {

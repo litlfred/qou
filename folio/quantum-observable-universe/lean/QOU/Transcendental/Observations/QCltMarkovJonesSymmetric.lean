@@ -3,6 +3,7 @@ import QOU.Observations.QCltMarkovShift
 import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure
 import Mathlib.LinearAlgebra.Matrix.Spectrum
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.QCltMarkovJonesSymmetric
 
 /-!
 # The spin-chain Markov trace at real `q > 0`: symmetric matrices and a positive trace
@@ -79,26 +80,6 @@ section SpinSymm
 
 variable {n : ℕ}
 
-theorem put_self (τ : Spin n) (i : Fin n) : put τ i (τ i.castSucc) (τ i.succ) = τ := by
-  funext t
-  simp only [put, Function.update_apply]
-  split_ifs with h1 h2 <;> simp_all
-
-theorem put_eq_iff (a b : Spin n) (i : Fin n) (x y : Fin 2) :
-    put a i x y = b ↔
-      (b i.castSucc = x ∧ b i.succ = y ∧ put b i (a i.castSucc) (a i.succ) = a) := by
-  constructor
-  · rintro rfl
-    refine ⟨put_castSucc _ _ _ _, put_succ _ _ _ _, ?_⟩
-    rw [put_put, put_self]
-  · rintro ⟨hx, hy, h⟩
-    rw [← h, put_put, ← hx, ← hy, put_self]
-
-theorem put_agree_comm (a b : Spin n) (i : Fin n) :
-    put b i (a i.castSucc) (a i.succ) = a ↔ put a i (b i.castSucc) (b i.succ) = b := by
-  rw [put_eq_iff a b i]
-  simp
-
 theorem toMatrix'_Eq_apply (q : ℝ) (i : Fin n) (a b : Spin n) :
     LinearMap.toMatrix' (Eq q i) a b =
       aq q (a i.castSucc) (a i.succ) *
@@ -123,16 +104,6 @@ end SpinSymm
 section Rep
 
 variable {n : ℕ} {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q + q⁻¹)
-
-omit hq in
-theorem two_le_delta (hq : 0 < q) (hδ : δ = q + q⁻¹) : 2 ≤ δ := by
-  have h : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by field_simp; ring
-  have : 0 ≤ (q - 1) ^ 2 / q := by positivity
-  linarith
-
-include hq hδ in
-theorem delta_ne_zero : δ ≠ 0 := by
-  have := two_le_delta hq hδ; linarith
 
 /-- The spin-chain representation, as real matrices in the configuration basis. -/
 noncomputable def rep (n : ℕ) : TLFin ℝ δ n →ₐ[ℝ] Matrix (Spin n) (Spin n) ℝ :=
@@ -168,7 +139,8 @@ noncomputable def trM (δ : ℝ) (n : ℕ) : Matrix (Spin n) (Spin n) ℝ →ₗ
 
 theorem trM_rep (x : TLFin ℝ δ n) :
     trM q δ n (rep hq hδ n x) =
-      (spinMarkovTower q hq.ne' hδ (delta_ne_zero hq hδ)).τ n x := by
+      (spinMarkovTower q hq.ne' hδ
+        (delta_ne_zero hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv])))).τ n x := by
   show (δ⁻¹) ^ (n + 1) * ∑ τ, wt q τ * LinearMap.toMatrix' (spinRepQ q hq.ne' hδ n x) τ τ = _
   show _ = (δ⁻¹) ^ (n + 1) * ∑ τ, wt q τ * (spinRepQ q hq.ne' hδ n x) (Pi.single τ 1) τ
   congr 1
@@ -216,7 +188,8 @@ theorem specWeight_nonneg {Λ : Finset ℝ} (hann : aeval (sMat hq hδ n) (Lagra
         Lagrange.eval_basis_of_ne (v := id) (Ne.symm hbl) hb, zero_mul, zero_smul]
     · intro h'; exact absurd hl h'
   show 0 ≤ (δ⁻¹) ^ (n + 1) * ∑ τ, wt q τ * P τ τ
-  have hδ0 : 0 ≤ δ⁻¹ := inv_nonneg.2 (by linarith [two_le_delta hq hδ])
+  have hδ0 : 0 ≤ δ⁻¹ := inv_nonneg.2
+    (by linarith [two_le_delta hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))])
   exact mul_nonneg (pow_nonneg hδ0 _) (diagWeight_nonneg hPT hPP fun τ => (wt_pos hq τ).le)
 
 end Rep

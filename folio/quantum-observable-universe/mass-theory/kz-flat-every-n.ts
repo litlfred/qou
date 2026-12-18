@@ -8,6 +8,7 @@ export default proposition({
   cites: ["kohno1987", "drinfeld1991"],
   tags: ["kz-connection", "drinfeld-kohno", "lie-algebra", "flatness", "differential-equation"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"That step is proved here for two strands only ([Hecke monodromy](#conj:hecke-monodromy-step-two)).\" The back-reference now sits in conj:hecke-monodromy-step-two." },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:hecke-monodromy-step-two` from uses: flatness is proved from invariance of the Casimir and the Arnold relation; the conjecture is the monodromy step that follows and is cited as not proved." },
     {
       kind: "status",

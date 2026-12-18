@@ -42,11 +42,10 @@ _SUB = _P(__file__).resolve().parent / "substrate"
 if str(_SUB) not in sys.path:
     sys.path.insert(0, str(_SUB))
 import mpmath as mp  # noqa: E402
-from _precision import fmt, COMPUTE_DPS  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
-
-mp.mp.dps = COMPUTE_DPS
 
 
 def _ser(o):
@@ -219,7 +218,7 @@ def main() -> None:
         "parameters": {
             "q_0": Q0,
             "q_0_pin": Q0_PIN,
-            "m_e_MeV": M_E_MEV,
+            "m_e_MeV": fmt_datum(M_E_MEV, 11),
             "kappa_empirical_MeV": KAPPA_EMPIRICAL,
             "magic_anchors": MAGIC,
         },
@@ -247,12 +246,12 @@ def main() -> None:
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
     import os as _os  # noqa: E402 -- provenance stamp
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2)
     print(f"\nwitness -> {out.name}  (allPassed={witness_raw['allPassed']})")
 
 

@@ -12,9 +12,9 @@
   ],
   "label": "prf:q-rogers-pentagon-archimedean",
   "kind": "proof",
-  "title": "Proof sketch (the claim is a conjecture until formalised): Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction",
+  "title": "Proof: Post-τ pentagon = pre-τ pentagon + q-log² Rogers correction",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-q-rogers-pentagon-archimedean"
+    "papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean"
   ],
   "text": "q-rogers-pentagon-archimedean-proof.md",
   "provenance": "authored"

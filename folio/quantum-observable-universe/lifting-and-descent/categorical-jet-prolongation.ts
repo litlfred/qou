@@ -9,10 +9,6 @@ export default proposition({
   proofs: ["prf:categorical-jet-prolongation"],
   tags: ["jet-bundle", "frobenius-hopf", "category-theory"],
   uses: ["def:categorical-jet", "lem:jet-prolongation-categorical-jet", "prop:jet-prolongation"],
-  rendered: [
-    { mime: "image/svg+xml", url: "rendered/categorical-jet-prolongation-0.svg", blockIndex: 0, hash: "4cae20680c94" },
-  ],
-
   authorNotes: [
     {
       kind: "refined-framing",
@@ -50,4 +46,8 @@ export default proposition({
       see: "docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/categorical-jet-prolongation-0.svg", blockIndex: 0, hash: "829b4c32897e" },
+  ],
+
 });

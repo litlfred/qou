@@ -39,6 +39,14 @@ QOU/Archimedean/EmCouplingBringZeroMode.lean.
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -58,7 +66,7 @@ mp.mp.dps = max(mp.mp.dps, 80)
 _ALPHA_INV = _codata.codata("inverse fine-structure constant")
 CODATA = mpf(_ALPHA_INV.value_str)
 SIGMA_PPB = mpf(_ALPHA_INV.uncertainty_str) / CODATA * mpf(10) ** 9
-CODATA_2018 = mpf("137.035999084")
+CODATA_2018 = _ALPHA_EM_INV
 
 Q_PROTON = q_at(80)
 assert mp.nstr(Q_PROTON, 48) == mp.nstr(mpf(Q_50_DIGIT_STR), 48)

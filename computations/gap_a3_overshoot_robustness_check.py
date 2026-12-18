@@ -31,6 +31,7 @@ nothing.
 """
 import mpmath as mp
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -135,7 +136,7 @@ TRM = {lbl: mp.mpf(_BY_ZN[zn])
 # `computations/probes/a3_vol_is_pseudovolume_not_convention_probe.py` (7/7).
 VOL = {"D": mp.mpf("12.776"), "3He": mp.mpf("12.554"), "4He": mp.mpf("12.554")}
 B_OVER_ME = {"D": mp.mpf("4.353"), "3He": mp.mpf("15.10"), "4He": mp.mpf("55.37")}
-ZN = {"D": (1, 1), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "3He", "4He")}
 EPS = mp.mpf("0.025")   # ≤2.5% Phase-4 modeling accuracy
 
 

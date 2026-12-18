@@ -39,14 +39,4 @@ column vanishes. Both off-diagonal entries equal $b$. Hence the two
 $H_2$-channels are $H_3$-submodules, that is, they decouple, if and
 only if $b = 0$.
 
-*Frobenius reciprocity.* For a subalgebra $B \subset A$ of split
-semisimple algebras, $\mathrm{Hom}_B(\mathrm{Res}\,V, W) \cong
-\mathrm{Hom}_A(V, \mathrm{Ind}\,W)$ with $\mathrm{Ind}\,W = A \otimes_B W$.
-Taking $V = V_{(2,1)}$ and $W = V_{(2)}$, the left side has dimension
-equal to the multiplicity of $V_{(2)}$ in $V_{(2,1)}\!\downarrow$, which
-is $1$ by the branching rule. Independently, adding a box to $(2)$ gives
-$\mathrm{Ind}\,V_{(2)} = V_{(3)} \oplus V_{(2,1)}$, in which $V_{(2,1)}$
-occurs once. Both sides equal $1$. The same argument with
-$W = V_{(1,1)}$ gives multiplicity $1$, so each one-dimensional
-irreducible representation of $H_2(q)$ occurs exactly once in the
-restriction. $\square$
+*Frobenius reciprocity.* For any ring extension $B \subset A$, restriction is left adjoint to coinduction $\mathrm{Coind}\,W = \mathrm{Hom}_B(A, W)$: a $B$-map $\mathrm{Res}\,V \to W$ corresponds to the $A$-map $v \mapsto (a \mapsto f(av))$. This needs no semisimplicity, so $\mathrm{Hom}_{H_2}(\mathrm{Res}\,V_{(2,1)}, W) \cong \mathrm{Hom}_{H_3}(V_{(2,1)}, \mathrm{Coind}\,W)$. The left side is computed directly. An $H_2$-map $f \colon \mathrm{Res}\,V_{(2,1)} \to V_{(2)}$ intertwines $\sigma_1$, so $q f(v_{T_2}) = -q^{-1} f(v_{T_2})$, that is $(q + q^{-1}) f(v_{T_2}) = 0$. Since $[2]_q \neq 0$ in an integral domain, $f(v_{T_2}) = 0$, and $f$ is fixed by the free value $f(v_{T_1})$. So the space has rank $1$, and the same argument with $W = V_{(1,1)}$, now killing $v_{T_1}$, gives rank $1$ again. Each one-dimensional irreducible representation of $H_2(q)$ therefore occurs exactly once in the restriction. $\square$

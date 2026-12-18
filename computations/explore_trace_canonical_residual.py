@@ -8,13 +8,12 @@ sys.path.insert(0, str(HERE))
 
 from mass_table_comprehensive import try_binding_canonical, AME_BINDING
 from q_parameter import Q_50_DIGIT_STR
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
-atoms = [
-    ("D", 1, 1),
-    ("T", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2)
-]
+atoms = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 q = float(Q_50_DIGIT_STR)
 
