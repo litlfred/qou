@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-18T16:38:13.237501Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "Explanatory proof: |q^rho| = q^{Re rho} (abs_cpow_ofReal_eq_rpow_re), Hasse-Weil |alpha|=q^{1/2} + injectivity of t->q^t for item 1, functional-equation permutation and reflection rho->1-rho for item 2 (S = 8 - S), names the classes it rests on (HasReebSpectralCoords no instance, IsWeilZeta). Matches reeb_spectrum_on_critical_line / reeb_spectrum_sum_re (compiled)."
+      },
+      {
+        "field_hash": {
+          "md": "e2858ff33f7c",
+          "ts": "b8d8a6c94738"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.393375Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "spectral-half-line-proof.md:13 citation moved to qou-rsid (open); proof explains |q^rho|=q^Re rho, Hasse-Weil, and the reflection sum S=8-S, matching reeb_spectrum_on_critical_line and reeb_spectrum_sum_re used by spectral_half_line_package."
       }
     ]
   }

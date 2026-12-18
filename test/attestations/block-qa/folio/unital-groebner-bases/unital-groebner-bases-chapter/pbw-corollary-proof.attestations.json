@@ -54,6 +54,23 @@
           "version": "gemini-3.1-pro"
         }
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3934d35229a1",
+          "ts": "669e9eaec7b6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.021134Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "pbw-corollary-proof.md:57-60 cites the Composition-Diamond lemma 'for a free algebra over a commutative ring whose leading coefficients are units' to bokutchenli2011, but that paper states and proves it only over a field (library/arxiv-1101.1563v1/sections/sec-001-2-a-short-survey-on-gröbner-shirshov-bases.md:118 'free associative algebra over a field k'; Thm 4.4 is for kC(X), k a field). Fix: cite bergman1978 (references.bib:2194, diamond lemma over a commutative base ring) for the ring version, or say the commutative-ring CD lemma is the formalised SplayData.normalFormBasis. Also add one sentence that the Lean stops at the sorted-word basis of k<G>/J (lie_normalFormBasis_sorted) and the bijection-of-bases step U g = S g (lines 62-69) is not formalised; pbw-corollary-proof.ts note 2026-12-18 currently lists that step as part of the Lean route. The Jacobi overlap computation (lines 31-47) checked by hand: B-A = x_i[jk]-[jk]x_i + x_k[ij]-[ij]x_k + [ik]x_j-x_j[ik], reduces to the Jacobi sum; correct."
+      }
     ]
   }
 }

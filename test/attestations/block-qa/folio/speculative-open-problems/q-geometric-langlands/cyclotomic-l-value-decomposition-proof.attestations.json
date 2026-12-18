@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-18T16:37:49.415891Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "Finite step, termwise summation, parity split and inversion all correct (checked by hand and mpmath at K=5). FAIL: final sentence of the Inversion paragraph ('Both directions have coefficients in Q(zeta_K), since G(chi) in Q(zeta_K) ... and the character values are roots of unity') is false: chi values are (K-1)-th roots of unity, G(chi) in Q(zeta_K,zeta_{K-1}); counterexample quartic chi mod 5 (G(chi) != G(chibar) though i->-i fixes Q(zeta_5)). Fix: coefficients in Q(zeta_{K(K-1)}), matching a corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "6dd5e522602f",
+          "ts": "353cbc80bd62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:33.863534Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "cyclotomic-l-value-decomposition-proof.md:24 Inversion paragraph claims only sufficiency of F_{K,n} (Gauss sums in Q(zeta_K,zeta_{K-1})=Q(zeta_{K(K-1)}), |G|^2=K, 1/(K-1), K^{1-n}-1 nonzero) and that Q(zeta_K) fails in general; both counterexamples check (quartic mod 5: coefficient i/G(chi) not in Q(zeta_5) by Galois probe; K=3,n=2: eps/G=1/sqrt3). Formulas verified K=3,5,7,11, n=2..5, 40 dps. Lean twisted_char_sum_eq_inv_mul_gaussSum compiles, axioms propext/Classical.choice/Quot.sound; analytic step tracked by open bean qou-u7cl (status todo)."
       }
     ]
   }

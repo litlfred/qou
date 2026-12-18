@@ -55,6 +55,22 @@
         "reviewed_at": "2026-12-18T16:37:29.864070Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "Re-review at b0733af8223. Item 2 now states only the linear face-incidence identities under F=F0+F1+F2, 4N=F1+2F2; matches simplicial_hodge_general_face_grading (folio/quantum-observable-universe/lean/QOU/FluidDynamics/EquatorialPolarKineticAndSimplicialHodge.lean:285, rfl conjunct and unused E removed) and simplicial_hodge2_glued_tetrahedral_trace :302; the trace reading is in rem:equatorial-polar-simplicial-hodge-trace-reading (cited eckmann1944/horak-jost2013, bean qou-hd2t exists on cat/cat-harness/beans). Proof item 2 derives both identities by linear combination as the Lean does. Items 1,3,4 and the cube ratio unchanged and agree (package theorem :550). Compiled lean-direct exit 0 (deps rebuilt in /tmp/rb/ov); axioms propext/Classical.choice/Quot.sound, no sorryAx. Minor: docstrings of :302 and the package :541 still say 'Tr(Delta_2^filled)'; harmless, could be reworded to '3F + 4N_alpha'."
+      },
+      {
+        "field_hash": {
+          "md": "ece75f51ed96",
+          "ts": "ca4dbe34d2bd",
+          "lean": "f182d3828f1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.269669Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "EquatorialPolarKineticAndSimplicialHodge.lean:295-302 and :546-552 docstrings now state only the linear face-count identities and defer the Tr(Delta2^filled) reading to rem:equatorial-polar-simplicial-hodge-trace-reading (exists, fluid-dynamics/equatorial-polar-simplicial-hodge-trace-reading.ts); no other Tr(Delta claim left. Compiled in overlay; package and simplicial_hodge2_glued_tetrahedral_trace standard axioms."
       }
     ]
   }

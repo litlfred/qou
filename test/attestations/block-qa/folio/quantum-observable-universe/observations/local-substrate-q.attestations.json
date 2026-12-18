@@ -249,6 +249,22 @@
         "reviewed_at": "2026-12-18T16:37:57.664879Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "Lean sibling folio/quantum-observable-universe/observations/local-substrate-q.lean edited: codata_ratio_in_range (decimal literals 2.02988/206.7682827) and the measured docstring decimals removed; byte copy of the pre-edit file is in fsh-guts at fsh-guts/retired-lean/codata-ratio-in-range-2026-12-18/observations/local-substrate-q.lean with a RETIRED.md row (branch cat/cat-harness/fsh-guts, verified). No remaining reference to codata_ratio_in_range in folio/. lean.ref QOU.Experimental.local_aether_q_unique_root (0<V<r => unique root q>1 = (1-sqrt(V/r))^-1) matches the md statement and proof; no numerical value in the Lean. Compiled lean-direct exit 0; axioms propext/Classical.choice/Quot.sound. Minor: the 2026-11-29 caveat author note in the .ts is stale (superseded by the 2026-12-07 status) and the structure LocalAetherQ docstring still says 'CODATA' (names only, no values)."
+      },
+      {
+        "field_hash": {
+          "md": "10531fe3ac46",
+          "ts": "94aab7c4d051",
+          "lean": "f5f02dee9ffc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.454662Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "local-substrate-q.ts:5 caveat matches the code: local-substrate-q.lean:39-53 LocalAetherQ has no measured field; codata_ratio_in_range and q_approx are in fsh-guts (cat/cat-harness/fsh-guts: retired-lean/codata-ratio-in-range-2026-12-18/observations/local-substrate-q.lean, retired-lean/q-1-1097-literals-2026-12-11/observations/local-substrate-q.lean). local_aether_q_unique_root (:98) compiles, axioms propext/Classical.choice/Quot.sound; statement matches (0<V<r)."
       }
     ],
     "proof-rater-strategy-clarity": [

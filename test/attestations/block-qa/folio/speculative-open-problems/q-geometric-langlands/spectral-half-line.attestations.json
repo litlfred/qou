@@ -231,6 +231,22 @@
         "reviewed_at": "2026-12-18T16:38:13.176033Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "Lean OK (spectral-half-line.lean lean-direct exit 0 with rebuilt WeilZeta/LocalQZetaFunction deps; spectral_half_line_package and reeb_spectrum_sum_re_witness axioms propext/Classical.choice/Quot.sound). Hidden hypothesis now stated: Weil inputs (IsWeilZeta) and Reeb identification alpha_i = q^{rho_i} (HasReebSpectralCoords, no instance) are in the statement; items Re=1/2 and sum=4 are exactly the two conjuncts (spectral-half-line.lean:628); non-vacuity witness reeb_spectrum_sum_re_witness compiles. FLAG: bean qou-qspc, cited as tracking the open identification, has status completed on cat/cat-harness/beans although its text says the identification stays open; reopen it or file an open successor bean."
+      },
+      {
+        "field_hash": {
+          "md": "f4e3d610635e",
+          "ts": "0ad115dba5d8",
+          "lean": "40a0346a7313"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.331120Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "spectral-half-line.md:1-12 Reeb identification is an explicit hypothesis, cites qou-rsid; bean qou-rsid exists on cat/cat-harness/beans (commit 9aa383d), status todo, linked from qou-qspc (completed). spectral_half_line_package compiles, axioms propext/Classical.choice/Quot.sound; HasReebSpectralCoords has no instance (ReebSpectrum.lean:64-72)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -68,6 +68,21 @@
         "reviewed_at": "2026-12-18T16:37:49.358933Z",
         "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
         "evidence": "Formulas correct (mpmath 30 dps: Cl3(2pi/5)-Cl3(4pi/5)=sqrt5/2 L((./5),3)=0.9557231435; quartic chi mod 5, n=2: L(chibar,2)=(i/G)sum chi(a)Cl2 both 0.958716-0.145566i; inversion at K=5,n=3,a=1 agrees). Lean twisted_char_sum_eq_inv_mul_gaussSum compiles (axioms propext/Classical.choice/Quot.sound) and is the honest finite core; narrative-only analytic step + bean qou-u7cl would be acceptable. FAIL: cyclotomic-l-value-decomposition.md:1 and :19 claim the span/combination is over Q(zeta_K), and prf:cyclotomic-l-value-decomposition (inversion paragraph, last sentences) justifies it by 'the character values are roots of unity'. Character values mod K are (K-1)-th roots of unity and G(chi) lies in Q(zeta_K, zeta_{K-1}), not Q(zeta_K): for quartic chi mod 5, G(chi)=-1.1756+1.9021i but G(chibar)=+1.1756+1.9021i, so G(chi) is moved by i->-i and is not in Q(zeta_5). Fix: replace Q(zeta_K) by Q(zeta_K, zeta_{K-1}) = Q(zeta_{K(K-1)}) in the statement (line 1 and the 'Each Cl_n ... Q(zeta_K)-linear combination' sentence) and in the proof's last inversion sentence (or restrict to quadratic chi)."
+      },
+      {
+        "field_hash": {
+          "md": "b3796089d283",
+          "ts": "a0422270313d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:33.803509Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "cyclotomic-l-value-decomposition.md:1 'The field must be this large' is false as stated and not proved: F_{K,n}=Q(zeta_{K(K-1)},eps_n) suffices (verified K=3,5,7,11,13, n=2..5 at 40 dps; forward and inversion residuals <2e-40) but is not minimal. Exact Galois-orbit probe of the coefficient field (eps chi(a)/G(chi), chi-bar(a)G(chi)/eps): K=3 n odd deg 1 (Q) vs [F:Q]=2; K=3 n even deg 2 (Q(sqrt3)) vs 4; K=5 n odd deg 2 (Q(sqrt5), only the quadratic character is even) vs 8; K=7 odd 6 vs 12; K=11 odd 20 vs 40; K=13 odd 12 vs 48. Fix: replace 'The field must be this large: ... in general not in Q(zeta_K)' by 'This field suffices; it need not be the smallest (at odd n only even characters enter, e.g. at K=5 the coefficients lie in Q(sqrt5) subset Q(zeta_5)), but Q(zeta_K) alone does not suffice in general (quartic character mod 5 at even n; K=3, n=2, see the proof).' Formulas themselves verified."
       }
     ],
     "proof-statement-integrity": [
