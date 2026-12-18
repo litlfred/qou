@@ -1,4 +1,6 @@
 import Mathlib.Tactic
+import Mathlib.Algebra.FreeAlgebra
+import Mathlib.Algebra.RingQuot
 import QOU.BraidsAndKnots.FibreRankGrowth
 
 /-!
@@ -420,6 +422,27 @@ theorem coloured_strand_two_pow_le {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h
     (k : ℕ) : 2 ^ k ≤ a k :=
   two_pow_le_of_gs h0 h1 hp (by norm_num) (by omega) k
 
+/-- **The sum `V ⊕ W` needs crossing relations.** On the five generators of
+`V ⊕ W` (`dim V = 2`, `dim W = 3`), at most six quadratic relations force
+`2 ^ k ≤ a k` (`4 · 6 ≤ 5²`). So the total coevaluation `η_V + η_W` alone
+(one relation), or `η_V` and `η_W` kept apart (two), or these with the three
+`∂ᵢ w` (four), gives no Noetherian vacuum ring: at least seven relations, so
+some mixing `V`–`W` crossings, are needed (quantum 5-space has ten). -/
+theorem sum_strand_two_pow_le {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = 5)
+    (hp : ∀ k, ((5 * a (k + 1) : ℕ) : ℤ) - (r * a k : ℕ) ≤ a (k + 2)) (hr : r ≤ 6)
+    (k : ℕ) : 2 ^ k ≤ a k :=
+  two_pow_le_of_gs h0 h1 hp (by norm_num) (by omega) k
+
+/-- With at most six relations on `V ⊕ W`, the ranks are not subexponential in
+the weak sense `∃ k, a k < 2 ^ k` used for condition 3(b). -/
+theorem sum_strand_not_subexp {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = 5)
+    (hp : ∀ k, ((5 * a (k + 1) : ℕ) : ℤ) - (r * a k : ℕ) ≤ a (k + 2)) (hr : r ≤ 6) :
+    ¬ NotTwoPowGrowth (fun k => (a k : ℤ)) := by
+  intro ⟨k, hk⟩
+  have := sum_strand_two_pow_le h0 h1 hp hr k
+  have : ((2 : ℤ) ^ k) ≤ (a k : ℤ) := by exact_mod_cast this
+  linarith
+
 end GolodShafarevich
 
 /-! ### The antisymmetric form `ε` on `R³` is 3-regular
@@ -719,5 +742,90 @@ theorem segre_two_pow_le {a b : ℕ → ℕ} (ha : ∀ k, 2 ^ k ≤ a k) (hb : �
 /- The Segre product is the weight-zero part of the twisted tensor product
 `A ⊗_ψ B` (`deg V = 1`, `deg W = −1`); it is Noetherian when `A ⊗_ψ B` is, by
 `Subring.isNoetherianRing_of_retraction` (MathlibExt). -/
+
+/-! ### Spin one: clause 4 holds, yet `W` is self-dual
+
+`W = Sym² V` (spin one) carries `so(3)`, the antisymmetric `3 × 3` matrices.
+`ε` is invariant under `so(3)` (so `W` has a 3-regular volume form whose colour
+ring is the polynomial ring, Dubois-Violette §6.3), and so is the symmetric
+pairing `δ`. So clause 4 does not imply non-self-duality: that stays a datum. -/
+
+section SpinOne
+
+variable {R : Type*} [CommRing R]
+
+/-- `L` lies in `so(3)`: antisymmetric (hence zero diagonal when `2` is not a
+zero divisor; we assume zero diagonal outright). -/
+def SoThree (L : Fin 3 → Fin 3 → R) : Prop :=
+  (∀ i j, L i j = -L j i) ∧ ∀ i, L i i = 0
+
+/-- `ε` is `so(3)`-invariant. -/
+theorem eps3_soThree_invariant {L : Fin 3 → Fin 3 → R} (hL : SoThree L) (i j k : Fin 3) :
+    ∑ a, (L a i * eps3 a j k + L a j * eps3 i a k + L a k * eps3 i j a) = 0 := by
+  obtain ⟨hA, hD⟩ := hL
+  have e10 := hA 1 0; have e20 := hA 2 0; have e21 := hA 2 1
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [Fin.sum_univ_three, eps3, e10, e20, e21, hD]
+
+/-- The symmetric pairing `δ` is `so(3)`-invariant: `W ≅ W*`. -/
+theorem delta_soThree_invariant {L : Fin 3 → Fin 3 → R} (hL : SoThree L) (i j : Fin 3) :
+    ∑ a, (L a i * (if a = j then 1 else 0) + L a j * (if i = a then 1 else 0)) = 0 := by
+  simp [Finset.sum_add_distrib, hL.1 j i]
+
+end SpinOne
+
+/-! ### The colour ring as a quotient of the free algebra
+
+`R⟨x₁,…,xₙ⟩ / (∂₁ w, …, ∂ₙ w)` with `∂ᵢ w = Σⱼₖ w i j k xⱼ xₖ`. For `w = ε` the
+relations are the commutators, so the colour ring is commutative on generators
+(the polynomial ring, Dubois-Violette §6.3). -/
+
+section ColourRing
+
+variable (R : Type*) [CommRing R] {m : ℕ}
+
+/-- The relations `∂ᵢ w = 0`. -/
+inductive ColourRel (w : Fin m → Fin m → Fin m → R) :
+    FreeAlgebra R (Fin m) → FreeAlgebra R (Fin m) → Prop
+  | deriv (i : Fin m) :
+      ColourRel w (∑ j, ∑ k, w i j k • (FreeAlgebra.ι R j * FreeAlgebra.ι R k)) 0
+
+/-- The colour ring `R⟨τ(W)⟩ / (∂ᵢ w)`. -/
+abbrev ColourRing (w : Fin m → Fin m → Fin m → R) := RingQuot (ColourRel R w)
+
+variable {R}
+
+/-- The image of the `i`-th generator. -/
+def gen (w : Fin m → Fin m → Fin m → R) (i : Fin m) : ColourRing R w :=
+  RingQuot.mkAlgHom R (ColourRel R w) (FreeAlgebra.ι R i)
+
+/-- The defining relations hold in the colour ring. -/
+theorem deriv_eq_zero (w : Fin m → Fin m → Fin m → R) (i : Fin m) :
+    ∑ j, ∑ k, w i j k • (gen w j * gen w k) = 0 := by
+  have h := RingQuot.mkAlgHom_rel R (ColourRel.deriv (w := w) i)
+  simpa [gen, map_sum, map_smul, map_mul] using h
+
+/-- `ε` as an `R`-valued form. -/
+def epsW : Fin 3 → Fin 3 → Fin 3 → R := fun a b c => (eps3 a b c : R)
+
+/-- **For `w = ε` the generators commute** (Dubois-Violette §6.3). -/
+theorem epsW_gen_comm (j k : Fin 3) :
+    gen (epsW (R := R)) j * gen epsW k = gen epsW k * gen epsW j := by
+  have h0 := deriv_eq_zero (epsW (R := R)) 0
+  have h1 := deriv_eq_zero (epsW (R := R)) 1
+  have h2 := deriv_eq_zero (epsW (R := R)) 2
+  have e : ∀ a b c, epsW (R := R) a b c = (eps3 a b c : R) := fun _ _ _ => rfl
+  simp only [Fin.sum_univ_three, e] at h0 h1 h2
+  simp [eps3] at h0 h1 h2
+  set x0 := gen (epsW (R := R)) 0
+  set x1 := gen (epsW (R := R)) 1
+  set x2 := gen (epsW (R := R)) 2
+  have h0' : x1 * x2 = x2 * x1 := by rw [← sub_eq_zero, ← h0]; module
+  have h1' : x0 * x2 = x2 * x0 := by rw [← sub_eq_zero, ← neg_eq_zero, ← h1]; module
+  have h2' : x0 * x1 = x1 * x0 := by rw [← sub_eq_zero, ← h2]; module
+  fin_cases j <;> fin_cases k
+  all_goals first | rfl | exact h0' | exact h0'.symm | exact h1' | exact h1'.symm | exact h2' | exact h2'.symm
+
+end ColourRing
 
 end QOU.BraidsAndKnots.ColourVacuumRingGrowth
