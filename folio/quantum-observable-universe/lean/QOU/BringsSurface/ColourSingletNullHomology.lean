@@ -30,7 +30,13 @@ by a subgroup `H` is dual to a class in `H¹` fixed by `H`. So:
 > permutations of three colour coordinates among Bring's five, as in the Georgi–Glashow slot
 > assignment `5̄ = 3̄ ⊕ 2`), the component is null-homologous on `Σ₄`.
 
-A lepton is a colour singlet, so under that slot assignment its data is `S₃`-invariant, and the
+**Caveat (trivial character).** The hypothesis is `σ · x = x`. If a colour permutation could
+act on the class by the sign character, `σ · x = sgn(σ) x`, the conclusion fails: such classes
+exist (`signTwisted_colour_exists`, #13720). So the reduction needs a colour singlet to transform
+by the trivial character of `S₃`, which is a second named premise alongside the slot assignment.
+
+A lepton is a colour singlet, so under that slot assignment and the trivial-character premise its
+data is `S₃`-invariant, and the
 null-homology premise of `EvenLadderEssentialCurves` follows. The remaining premise is therefore
 the slot assignment itself (which three of Bring's coordinates are colour), the same conditional
 definition `StrandSlotSeparatesGen1` (PR #9674) already uses for chirality. Note the contrast: a
