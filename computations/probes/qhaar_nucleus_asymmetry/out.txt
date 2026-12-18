@@ -12,7 +12,7 @@
     "1.07012e-8"
   ],
   "spread": "5.12791e+8",
-  "check_dirac": "4.2764e-49",
+  "check_dirac": "0.0",
   "P1_overshoot_f_A200_gt_100": true,
   "pass": false
 }

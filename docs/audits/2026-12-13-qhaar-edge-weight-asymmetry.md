@@ -2,7 +2,7 @@
 
 Attack 3 of `docs/audits/2026-12-13-recent-results-vs-accuracy-gaps.md` (#14125). Issue #14127, bean `qou-o16c`.
 Preregistration `computations/probes/qhaar_edge_asymmetry/PREREGISTRATION.md` (commit `0860ee2569`, before any run).
-Probe, `out.txt`, `result.json` beside it (exact Arb at q₀ read as a rational, mpmath 40 digits, no float64).
+Probe, `out.txt`, `result.json` beside it (exact: q₀ read as a rational, exact rationals and certified Arb balls, every test decided on separated cuts, no float64).
 Lean `QOU/Nuclear/QHaarChannelSplit.lean` (ring-first, 0 `sorry`, standard axioms only, lean-direct exit 0).
 
 **Verdict: negative.** The q-Haar average does not supply the missing asymmetry. Its size is wrong
@@ -51,7 +51,7 @@ in κ_W, which is worth knowing whichever is meant. Recommendation (judgement): 
 open (the gap is still open), and point the asymmetry work at an A-dependent object, not an edge weight.
 
 ## Follow-up: nucleus-level quantum averages (preregistration 2, commit `ab13dc0f97`)
-`computations/probes/qhaar_nucleus_asymmetry/` (PREREGISTRATION.md, jm_probe.py, out.txt, result.json; mpmath 50 digits).
+`computations/probes/qhaar_nucleus_asymmetry/` (PREREGISTRATION.md, jm_probe.py, out.txt, result.json; exact rationals and certified Arb balls).
 
 * **Structural (stated before running).** The q-Haar invariant state averages a central operator to its
   eigenvalue on each irrep, so averaging over the isobaric multiplet adds nothing; the only freedom at nucleus
