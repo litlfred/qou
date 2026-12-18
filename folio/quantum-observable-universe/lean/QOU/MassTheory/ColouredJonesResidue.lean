@@ -449,12 +449,12 @@ theorem isKnotClosure_trefoil :
 
 /-! ### The knot convolution operator is unipotent
 
-The logarithm of `KnotConvolutionLog` is stated over a field of characteristic `0`, so this last
-section is too; it uses the ring theorems above at `K = F`. -/
+The logarithm of `KnotConvolutionLog` is stated over a commutative `ℚ`-algebra, like the rest of
+this file; this section uses the theorems above at `K = F`. -/
 
 section ConvolutionOperator
 
-variable {F : Type*} [Field F] [CharZero F]
+variable {F : Type*} [CommRing F] [Algebra ℚ F]
 
 /-- The `ℏ`-expansion `c_N(K) ∈ K⟦ℏ⟧` of the normalised coloured Jones polynomial, with
 `c_0 = 1`. It is unique, since `K⟦ℏ⟧ → K((ℏ))` is injective. -/
