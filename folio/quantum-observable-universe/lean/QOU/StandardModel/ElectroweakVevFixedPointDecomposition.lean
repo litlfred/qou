@@ -168,7 +168,7 @@ def ewShapeCubic {R : Type*} [CommRing R] (T H c α : R) : R :=
 
 theorem ewFixedPointCubicP_eq_shape {K : Type*} [Field K] [CharZero K] (p q α : K) :
     ewFixedPointCubicP p q α =
-      ewShapeCubic (ewFixedPointConstP p q) (ewHabiroNormP p q) ((hbarQ q) ^ 2) α := by
+      ewShapeCubic (ewFixedPointConstP p q) (ewHabiroNormP p q) (ewLoopContraction q) α := by
   unfold ewFixedPointCubicP ewShapeCubic
   ring
 
@@ -207,7 +207,7 @@ class EwVevHypothesesP {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRin
   tree : treeTerm = ewDressedTreeComplexity q
   zero_mode : zeroMode = carrierRuleZeroModeP p (ewSeifertGenusSum : K)
   sign : s = -1
-  c_loop : c = (hbarQ q) ^ 2
+  c_loop : c = ewLoopContraction q
   self_consistency : αloop * Nv = 1
 
 theorem ewVevHypothesesP_imp_class {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]

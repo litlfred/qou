@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/transfer-element-identities",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/transfer-element-identities"
+  },
+  "criteria": {
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "325aa8a749ca",
+          "ts": "695f2106adf5",
+          "lean": "1391cad2a27f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "human",
+          "id": "litlfred"
+        },
+        "reviewed_at": "2026-12-18T17:08:08Z",
+        "reviewed_sha": "fc4ce86201c25c227e43dc37b2b1ad5ba135731f",
+        "notes": "Owner approval by decision-card tap (2026-12-18 17:08Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMLLExZab68PadHcp7dHYq3i, \"Approve, record it\"), transcribed by agent after review of the Dynamics of the vacuum chapter PRs 15501/15502."
+      }
+    ]
+  }
+}

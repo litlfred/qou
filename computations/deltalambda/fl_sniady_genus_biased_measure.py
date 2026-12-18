@@ -49,6 +49,7 @@ grading does not directly close it. scope-(a); no fit; nothing wired; no c_k; L2
 from __future__ import annotations
 
 import math
+from qou_substrate.precision import f64_repr_strings  # float64 by construction
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -241,15 +242,15 @@ def main() -> int:
             "Kernel OPEN. scope-(a); no fit; nothing wired; no c_k; L2 2/7.")
         w.add_data("kmax", KMAX)
         w.add_data("delta_all_negative", bool(kernel_ok))
-        w.add_data("delta_leading_exponent_p", float(pav))
-        w.add_data("delta_leading_constant_c_at_p1p5", float(c_est))
+        w.add_data("delta_leading_exponent_p", f64_repr_strings(float(pav)))
+        w.add_data("delta_leading_constant_c_at_p1p5", f64_repr_strings(float(c_est)))
         w.add_data("tilt_cov_C2_lnf_negative", bool(tilt_neg))
-        w.add_data("tilt_leading_exponent", float(tpav))
+        w.add_data("tilt_leading_exponent", f64_repr_strings(float(tpav)))
         w.add_data("table_k_delta_Ep3R4_covC2lnf",
-                   [[k, float(d), float(r4), cv] for (k, d, r4, cv) in rows])
+                   f64_repr_strings([[k, float(d), float(r4), cv] for (k, d, r4, cv) in rows]))
         w.add_assertion(
             "biased_measure_content_spread_deficit_subquadratic_near_k32",
-            computed=f"{pav:.3f}", expected="1.55", tolerance=0.25,
+            computed=f"{pav:.3f}", expected="1.55", tolerance="0.25",
             source=("E_{P₃}[C₂]−C(k,2) < 0 all k≤44 with fitted leading exponent ≈1.5–1.65 "
                     "(sub-quadratic, near the Kerov-CLT fluctuation order k^{3/2}; not claimed exactly "
                     "3/2); infinitesimal tilt Cov_Planch(C₂,ln f) < 0 same order. Genus grading does "

@@ -1092,9 +1092,6 @@
   "HeckeTemperleyLieb/HeckeQuadraticClassicalShadow.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/HeckeRealVsRootOfUnityModularity.lean": {
-   "field-class": 17
-  },
   "HeckeTemperleyLieb/HeckeStokesEigenvalues.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -1116,8 +1113,7 @@
    "field-tactic": 4
   },
   "HeckeTemperleyLieb/HoefsmitV21CosSymmetrization.lean": {
-   "field-class": 20,
-   "field-tactic": 4
+   "field-class": 1
   },
   "HeckeTemperleyLieb/HookContentMarkovParam.lean": {
    "field-tactic": 7
@@ -1133,10 +1129,6 @@
   },
   "HeckeTemperleyLieb/IwahoriHecke/Hoefsmit.lean": {
    "field-class": 5
-  },
-  "HeckeTemperleyLieb/JonesNormalisation.lean": {
-   "field-class": 4,
-   "field-tactic": 11
   },
   "HeckeTemperleyLieb/JucysMurphy.lean": {
    "field-class": 3,
@@ -1469,7 +1461,7 @@
    "field-tactic": 4
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
-   "field-class": 9,
+   "field-class": 8,
    "field-tactic": 7
   },
   "HeckeTemperleyLieb/TraceRadicalNondegenerate.lean": {
@@ -1845,10 +1837,6 @@
    "field-class": 3,
    "field-tactic": 1
   },
-  "QOU/BraidsAndKnots/FlavourSplitBarParity.lean": {
-   "field-class": 1,
-   "field-tactic": 8
-  },
   "QOU/BraidsAndKnots/FuchsianFormal.lean": {
    "field-class": 4
   },
@@ -1929,9 +1917,15 @@
   "QOU/BraidsAndKnots/NonResonantInt.lean": {
    "field-tactic": 1
   },
+<<<<<<< HEAD
   "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "field-class": 1,
    "field-tactic": 8
+=======
+  "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
+   "field-class": 1,
+   "field-tactic": 6
+>>>>>>> origin/main
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1,
@@ -2474,8 +2468,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/BlochRigidity/Algebra.lean": {
-   "field-class": 1,
-   "field-tactic": 20
+   "field-class": 1
   },
   "QOU/MassTheory/BlochRigidity/ComplexAlgebra.lean": {
    "field-tactic": 3
@@ -2517,8 +2510,7 @@
    "field-tactic": 8
   },
   "QOU/MassTheory/BrunnianWordN3TwoRow.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "QOU/MassTheory/C1FormalSolutionGrowth.lean": {
    "field-class": 1,
@@ -2649,8 +2641,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/GermRootVectorGaugeFixing.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "QOU/MassTheory/GradedBindingFunctionalPairTerm.lean": {
    "field-class": 1,
@@ -2849,7 +2840,7 @@
   },
   "QOU/MassTheory/RossoJonesH4.lean": {
    "field-class": 3,
-   "field-tactic": 31
+   "field-tactic": 8
   },
   "QOU/MassTheory/RossoJonesLinks.lean": {
    "field-class": 1
