@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.BraidGroup
 import HeckeTemperleyLieb.MarkovMoves
 import Mathlib.GroupTheory.FreeGroup.Reduce
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Closures of braids and Markov invariance
 
@@ -262,8 +265,8 @@ theorem reidemeisterEquiv_of_markovEquiv {p q : Tot BraidGroup}
   | rel _ _ hm =>
     cases hm with
     | conj n a b => exact braidGroupClosure_conj a b
-    | stab n x => simpa using braidGroupClosure_stab n x true
-    | stabInv n x => simpa using braidGroupClosure_stab n x false
+    | stab n x => exact braidGroupClosure_stab n x true
+    | stabInv n x => exact braidGroupClosure_stab n x false
   | refl => exact .refl _
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih ih' => exact ih.trans ih'

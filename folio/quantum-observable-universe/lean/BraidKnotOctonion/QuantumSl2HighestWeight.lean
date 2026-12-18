@@ -377,7 +377,7 @@ theorem rCheckMat_deltaF (m m' : ℕ) (hint : ∀ k < rOrder m m', qint (s ^ 2) 
     submatrix_mul _ _ _ Prod.swap _ Prod.swap_bijective]
   congr 1
   ext x y
-  simp only [submatrix_apply, Prod.swap, add_apply, kroneckerMap_apply, one_apply]
+  simp only [submatrix_apply, Prod.swap, Matrix.add_apply, kroneckerMap_apply, one_apply]
   ring
 
 include hq2 in

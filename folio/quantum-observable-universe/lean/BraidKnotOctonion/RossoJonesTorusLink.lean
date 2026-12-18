@@ -274,7 +274,7 @@ theorem rot_fixed_iff_gcd {n p : ℕ} (b : Fin (n + 1) → Fin 2) :
           have h1 : Nat.gcd p (n + 1) ≤ n + 1 := Nat.gcd_le_right _ (Nat.succ_pos n)
           have h2 : Nat.gcd p (n + 1) = n + 1 := le_antisymm h1 h
           rw [← h2]; exact Nat.gcd_dvd_left _ _
-      obtain ⟨x, hx⟩ := Nat.exists_mul_emod_eq_gcd hlt
+      obtain ⟨x, -, hx⟩ := Nat.exists_mul_mod_eq_gcd hlt
       have hpx : (p * x) • (1 : Fin (n + 1)) = d • (1 : Fin (n + 1)) := by
         apply Fin.ext
         rw [val_nsmul_one, val_nsmul_one, hx, hd, Nat.gcd_comm (n + 1) p, Nat.mod_eq_of_lt hlt]
