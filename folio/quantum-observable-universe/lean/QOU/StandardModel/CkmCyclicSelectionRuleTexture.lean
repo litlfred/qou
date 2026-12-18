@@ -58,6 +58,10 @@ Results.
    hop non-vanishing assumed; `three_plus_one_and_hodge_dual_give_ckm_shape`: with
    `HodgeDualSpurionBridge` (`conj:ckm-hodge-dual-coupling`), the texture, phase and positivity
    fields of `ComplexSkewCayleyJarlskogClass`.
+9. Attacks (standard): `holomorphic_definite_cp_parity` (a `J`-linear map of the `H¹` multiplicity
+   plane with definite parity under the real structure is a scalar or a multiple of `J`),
+   `cp_even_map_gives_no_cp`; `zmod5_units_simply_transitive`, `zmod5_doubling_orbit_full`,
+   `zmod5_negation_does_not_mark` (marking the coupling line breaks all of `N_{S₅}(C₅)/C₅`).
 
 Ring-first: no `ℝ`, no `ℂ`, no `Field`, no `sorry`, no axioms beyond Lean's core three.
 
@@ -544,5 +548,139 @@ theorem three_plus_one_and_hodge_dual_give_ckm_shape {R : Type*} [CommRing R] [L
   refine ⟨?_, ?_, hau, had, hcd⟩
   · rw [tu, hw12, hw23]
   · rw [td, hz12, hz23]
+
+/-! ## §9. Attacks on the two premises (2026-12-18, after "Name both, keep attacking")
+
+**Hodge-dual coupling.** `H¹(Bring; ℝ) ≅ W ⊗ ℝ²` as an `S₅`-module (`W` absolutely irreducible),
+so an `S₅`-equivariant endomorphism is an endomorphism of the multiplicity plane `ℝ²`. The Hodge
+star `J` acts there as the rotation `(x, y) ↦ (-y, x)`. Bring's curve is defined over `ℚ` by
+`S₅`-invariant equations, so complex conjugation is an antiholomorphic involution `σ` commuting
+with `S₅`; on the multiplicity plane it is a reflection `(a, b; b, -a)` with `a² + b² = 1`, and
+`σ J = -J σ`. We prove: an endomorphism of the plane that commutes with `J` (holomorphic) and has
+a definite parity under `σ` (CP-even or CP-odd) is a real scalar (even) or a real multiple of `J`
+(odd). With `real_spurions_no_cp`, the even case has no CP violation. So the Hodge-dual premise is
+equivalent to: *the map from the down coupling to the up coupling is `S₅`-equivariant,
+holomorphic, CP-odd and non-zero*.
+
+**Three-plus-one lines.** The four `C₅` lines of `H^{1,0}` correspond to the four points of
+Bring's curve fixed by the face rotation (the centres of the four pentagons it stabilises) by
+equal tangent character. The arithmetic behind it: the units of `ℤ/5` (`N_{S₅}(C₅)/C₅`) act simply
+transitively on the non-zero charges, and the doubling map alone has one orbit of size four. So
+marking the coupling line is marking one of four fixed face centres, and its stabiliser in
+`N_{S₅}(C₅)` is `C₅`: an orientation-type bit (`x ↦ -x`) is not enough; a second bit, the class of
+the doubling map (an odd permutation of `S₅`), must also be broken. -/
+
+/-- An endomorphism of a real plane, by its four entries. -/
+@[ext]
+structure PlaneEndo (R : Type*) where
+  e11 : R
+  e12 : R
+  e21 : R
+  e22 : R
+
+namespace PlaneEndo
+
+variable {R : Type*} [CommRing R]
+
+/-- Composition `X ∘ Y`. -/
+def comp (X Y : PlaneEndo R) : PlaneEndo R :=
+  ⟨X.e11 * Y.e11 + X.e12 * Y.e21, X.e11 * Y.e12 + X.e12 * Y.e22,
+   X.e21 * Y.e11 + X.e22 * Y.e21, X.e21 * Y.e12 + X.e22 * Y.e22⟩
+
+/-- Negation. -/
+def neg (X : PlaneEndo R) : PlaneEndo R := ⟨-X.e11, -X.e12, -X.e21, -X.e22⟩
+
+/-- The scalar `p`. -/
+def scalar (p : R) : PlaneEndo R := ⟨p, 0, 0, p⟩
+
+/-- The Hodge star on the multiplicity plane, `(x, y) ↦ (-y, x)`. -/
+def hodgeJ : PlaneEndo R := ⟨0, -1, 1, 0⟩
+
+/-- A reflection `(a, b; b, -a)`: the real structure on the multiplicity plane. -/
+def reflection (a b : R) : PlaneEndo R := ⟨a, b, b, -a⟩
+
+/-- `r J`. -/
+def multJ (r : R) : PlaneEndo R := ⟨0, -r, r, 0⟩
+
+/-- `J² = -1` and a reflection anticommutes with `J` (standard). -/
+theorem hodgeJ_sq_and_reflection_anticomm (a b : R) :
+    comp (hodgeJ (R := R)) hodgeJ = neg (scalar 1) ∧
+    comp (reflection a b) hodgeJ = neg (comp hodgeJ (reflection a b)) := by
+  constructor <;> ext <;> simp [comp, hodgeJ, neg, scalar, reflection]
+
+end PlaneEndo
+
+open PlaneEndo in
+/-- **CP-parity dichotomy (standard).** Let `σ = (a, b; b, -a)` with `a² + b² = 1`. An
+endomorphism `X` of the plane commuting with the Hodge star `J` is `p + r J`; if moreover `X` is
+CP-even (`X σ = σ X`) then `X` is the scalar `p`, and if `X` is CP-odd (`X σ = -σ X`) then
+`X = r J`. -/
+theorem holomorphic_definite_cp_parity {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (hab : a * a + b * b = 1) (X : PlaneEndo R)
+    (hJ : comp X hodgeJ = comp hodgeJ X) :
+    (comp X (reflection a b) = comp (reflection a b) X → X = scalar X.e11) ∧
+    (comp X (reflection a b) = neg (comp (reflection a b) X) → X = multJ X.e21) := by
+  obtain ⟨x11, x12, x21, x22⟩ := X
+  simp only [comp, hodgeJ, PlaneEndo.mk.injEq] at hJ
+  obtain ⟨h1, h2, h3, h4⟩ := hJ
+  have e12 : x12 = -x21 := by linarith
+  have e22 : x11 = x22 := by linarith
+  subst e12 e22
+  constructor
+  · intro h
+    simp only [comp, reflection, PlaneEndo.mk.injEq] at h
+    obtain ⟨g1, g2, g3, g4⟩ := h
+    have hra : x21 * a = 0 := by linarith
+    have hrb : x21 * b = 0 := by linarith
+    have hr : x21 = 0 := by
+      have : x21 * (a * a + b * b) = 0 := by linear_combination a * hra + b * hrb
+      rwa [hab, mul_one] at this
+    subst hr
+    ext <;> simp [scalar]
+  · intro h
+    simp only [comp, reflection, neg, PlaneEndo.mk.injEq] at h
+    obtain ⟨g1, g2, g3, g4⟩ := h
+    have hpa : x11 * a = 0 := by linarith
+    have hpb : x11 * b = 0 := by linarith
+    have hp : x11 = 0 := by
+      have : x11 * (a * a + b * b) = 0 := by linear_combination a * hpa + b * hpb
+      rwa [hab, mul_one] at this
+    subst hp
+    ext <;> simp [multJ]
+
+/-- **The Hodge-dual premise, reduced (standard + `real_spurions_no_cp`).** In the
+`CkmGauss` coordinates of the `H^{1,0}` component, a holomorphic map is multiplication by
+`p + i r`. The CP-even one (`r = 0`) sends a real down coupling to a real up coupling, and real
+couplings in both sectors give a vanishing plaquette; the CP-odd one (`p = 0`) sends it to `i r`
+times it, the Hodge dual. -/
+theorem cp_even_map_gives_no_cp {R : Type*} [CommRing R] (p yu12 yu23 yd12 yd23 phid : R) :
+    CkmGauss.mul ⟨p, 0⟩ ⟨yu12 * phid, 0⟩ = ⟨p * (yu12 * phid), 0⟩ ∧
+    jarlskogPlaquette1122 (ckmTwoSectorNumer ⟨p * (yu12 * phid), 0⟩ ⟨p * (yu23 * phid), 0⟩
+      ⟨yd12 * phid, 0⟩ ⟨yd23 * phid, 0⟩) = 0 := by
+  refine ⟨?_, real_spurions_no_cp _ _ _ _⟩
+  ext <;> simp [CkmGauss.mul]
+
+/-- **Units act simply transitively on the non-zero charges (standard, `decide`).** For non-zero
+`a, b ∈ ℤ/5` there is exactly one `u` with `u a = b`; so the stabiliser in `N_{S₅}(C₅)/C₅ ≅ (ℤ/5)ˣ`
+of a marked coupling line is trivial. -/
+theorem zmod5_units_simply_transitive :
+    ∀ a b : ZMod 5, a ≠ 0 → b ≠ 0 → ∃ u : ZMod 5, u * a = b ∧ ∀ v : ZMod 5, v * a = b → v = u := by
+  decide
+
+/-- **The doubling map has one orbit of size four (standard, `decide`).** For `j ≠ 0`,
+`j, 2j, 4j, 3j` are the four non-zero charges. If an orientation-preserving symmetry `n` with
+`n g n⁻¹ = g²` maps a `g`-fixed point of tangent character `j` to one of character `3j`
+(`2⁻¹ = 3` in `ℤ/5`), the four `g`-fixed face centres carry the four characters once each. -/
+theorem zmod5_doubling_orbit_full :
+    ∀ j : ZMod 5, j ≠ 0 → ∀ x : ZMod 5, x ≠ 0 →
+      (x = j ∨ x = 2 * j ∨ x = 4 * j ∨ x = 3 * j) := by
+  decide
+
+/-- **Negation alone leaves a choice (standard, `decide`).** The subgroup `{±1}` (the `D₅` /
+orientation bit) does not fix a non-zero charge: `-d ≠ d` for `d ≠ 0`, and the doubling class
+is still free (`2d ≠ ±d`). -/
+theorem zmod5_negation_does_not_mark :
+    ∀ d : ZMod 5, d ≠ 0 → (-d ≠ d ∧ 2 * d ≠ d ∧ 2 * d ≠ -d) := by
+  decide
 
 end QOU.StandardModel.CkmCyclicSelectionRuleTexture
