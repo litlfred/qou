@@ -120,7 +120,6 @@ export default chapter({
         "skein-polynomial-transfer-matrix-proof",
         "beta-decay-transfer-matrix",
         "beta-decay-transfer-matrix-proof",
-        "transfer-matrix-difference-equation",
         "photon-vertex-sl2",
         "borromean-two-photon-factorisation",
         "borromean-photon-factorisations",

@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe), with associative multiplication $\mu \colon A \otimes A \to A$. Let $\gamma \colon \mathbf{1} \to A \otimes A$ be the copairing of the [Frobenius pairing](#def:frobenius-pairing) (its coevaluation $\tilde{\eta}$), and let
+Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe), with associative multiplication $\mu \colon A \otimes A \to A$. Let $\gamma \colon \mathbf{1} \to A \otimes A$ be the copairing of the [Frobenius pairing](#def:frobenius-pairing) (its coevaluation $\tilde{\eta}$), and let
 $$
   \Delta_\mu = (\mu \otimes \mathrm{id}) \circ \alpha^{-1} \circ (\mathrm{id} \otimes \gamma) \circ \rho^{-1} \colon A \to A \otimes A
 $$
