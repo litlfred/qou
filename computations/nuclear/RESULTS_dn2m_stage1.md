@@ -430,3 +430,18 @@ Two derived values of the same quantity, each obtained by projecting a curve ont
 - **Neither gives 4.** Writing the shell oscillation as periodic in the Fermi momentum (k_F R ∝ M^{1/3}, the periodic-orbit variable) gives a skew of the right sign but 4–5 times too small. The derived oscillator levels give no skew, or a skew of the opposite sign.
 - So k_skew = 4 stays a selected constant: no derivation found here. It is also not something c1bP lacks, because c1bP computes its shell energy from levels and has no table to damp. The heavy Q_α gap between the two arms is the gap between arm_4's selected skew and what the derived levels give.
 - These runs were exploratory and were not preregistered. A scored use of the derived k ≈ 0.8 needs a preregistration first.
+
+## Stage 11: arm_4 with the shell profile in the Fermi-momentum variable (preregistered)
+
+All other parts are main's arm_4. The ref arm reproduces main exactly.
+
+| arm | skew | binding 2548 | Q_α 1051 | Q_α A≥150 | Q_α 150–209 | Q_β 1013 | WKB 6 emitters | ²¹⁰Po WKB |
+|---|---|---|---|---|---|---|---|---|
+| ref (main) | selected k = 4 | 0.5571 % | 17.93 % | 15.53 % | 23.01 % | 9.631 % | 1.35 dex | 0.51 dex |
+| **u (derived)** | symmetric in u ∝ M^{1/3} | 0.6027 % | 19.73 % | 18.64 % | 23.86 % | 9.646 % | 5.39 dex | 16.6 dex |
+| kproj | per-shell projection of u | 0.6020 % | 20.00 % | 18.67 % | 23.84 % | 9.631 % | 5.54 dex | 16.5 dex |
+| k0 | none | 0.6193 % | 20.13 % | 19.77 % | 23.84 % | 9.631 % | 6.57 dex | 23.8 dex |
+
+- **Reading (a) holds for binding and Q_α.** The derived u profile stays on main's error scale (Q_α 19.73 % < 1.25 × 17.93 %). It recovers about a third of what k = 4 gains over no skew (binding 0.619 → 0.603 against 0.557; Q_α 20.13 → 19.73 against 17.93). u and its polynomial stand-in agree.
+- **The α half-lives break.** The WKB median goes from 1.35 to 5.4 dex, and ²¹⁰Po from 0.5 to 16.6 dex. Just past N = 126, k = 4 sets a Q_α that the derived profile does not reproduce, and the half-life is exponentially sensitive to it. This was not among the preregistered readings, and it is reported as found.
+- Conclusion: k_skew = 4 is still a selected constant. The Fermi-momentum variable explains part of its sign and size, not the N = 126 behaviour. Nothing is adopted, and production is unchanged.
