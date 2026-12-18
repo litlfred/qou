@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:11:56Z
-updated_at: 2026-12-17T22:56:53Z
+updated_at: 2026-12-18T23:29:38Z
 parent: qou-qrrb
 ---
 
@@ -32,3 +32,6 @@ Status in-progress -> todo. No update since 2026-11-30 or earlier and no live ow
 
 
 2026-12-17: Round trip closed in Lean, PR #15432 (owner card: admit as transcription). RieraRodriguezCharacterBridge.lean: alpha = (01234) and beta = (34) satisfy the paper's presentation, and trace(word in A, B) = 2 psi(word in alpha, beta) on all 7 class reps. With BringH1Standard (tr(g|H1) = 2 psi, by siblings, qou-w8es), the paper's integral action has the character of H1 of the {5,4} map. The Python check covers all 120 elements. Still open: the Omega transcription (explicit basis identification).
+
+
+2026-12-18: PR #15432 merged. RieraRodriguezCharacterBridge is on main: the paper's H1 action has character 2 psi, matching BringH1Standard. Another session made it Matrix-free (A^0), so no ratchet is crossed. The bean stays open for one item: transcribe Omega (p. 182) by hand from the page image for the explicit basis identification.
