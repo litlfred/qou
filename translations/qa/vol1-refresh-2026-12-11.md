@@ -107,3 +107,30 @@ Segment ids in this report and in the payloads now follow the catalogue order af
 | quantum-universes#286 | ru | quantum-universes#286: "tau represents the observer's proper time" — tau is elsewhere the transcription functor (notation overload); translated as it stands. |
 | quantum-observable-universes#1139 | ru | quantum-observable-universes#1139 ("The categorical Lichnerowicz identity provides the gauge Hessian ..."): second sentence is ungrammatical ("Under the hypotheses of ..., the $q$-Weitzenböck identity ..., together with ..., this $q$-Laplacian ... equals ...") -- subject/verb structure broken. Trans |
 | lifting-and-descent#805 | ru | lifting-and-descent#805: "The algebraic filter (<a0>algebraic filter</a0>)" repeats the name inside its own link; redundant. Translated as written. **Resolved:** the source is fixed in this PR, and the msgid and translations are updated to match. |
+
+## Addendum, 2026-12-18: catch-up with a week of main
+
+Main changed the source for a week after the first pass, and also refreshed some catalogues itself (titles, and for Vol 0 the introduction). The branch now merges main. Catalogues are re-extracted from the current source with the fixed extractor (cat-harness-tools PR 2658). Translations come from main first, then from this branch, so main's own Vol 0 introduction refresh wins.
+
+539 segments per locale were new or changed. Edited paragraphs were revised from their earlier translation, the rest translated in full. Every chunk passes the token gate with 0 problems.
+
+Blind round trip on a fresh sample (20 new segments per locale across Vol 0 and Vol I, back-translated blind and graded against the source): this volume's share is 80 ok, 11 minor, 2 major. Over both volumes: ar 15/3/2, es 18/2/0, fr 20/0/0, ru 16/3/1, zh 17/3/0 (ok/minor/major).
+
+- ar `quantum-observable-universes` (minor): "Their quantum analogue" (of the binary dihedral groups) became "its quantum analogue", shifting the referent toward the conjecture. Logged, not changed.
+- ar `quantum-universes` (minor): "two-strand volume constraint" became "two-strand size constraint". Logged, not changed.
+- ar `quantum-observable-universes` (minor): "the two summands" became "the direct summands" (drops "two"). Logged, not changed.
+- ar `quantum-observable-universes` (major): "range over all covectors" became "range over all conjugate vectors" (a different object in the hypothesis). Fixed: المتجهات الثنوية (covectors), both occurrences.
+- es `quantum-universes` (minor): "All of $\downarrow w$ contains w" became "Every $\downarrow w$ contains w" (whole down-set read as a quantifier over down-sets). Logged, not changed.
+- es `quantum-observable-universes` (minor): "parent theorem" became "main theorem". Logged, not changed.
+- ru `quantum-universes` (minor): "beside the source strand of f" became "next to the original strand f". Logged, not changed.
+- ru `quantum-observable-universes` (minor): technical term "shape" became "form". Logged, not changed.
+- ru `quantum-observable-universes` (major): status changed: "Why the hypotheses are not derived", "the second hypothesis", "states the case ... as a hypothesis" all became "conjecture(s)". Fixed: гипотеза → предположение for "hypothesis" in this item (гипотеза is the ru term for conjecture).
+- ru `quantum-observable-universes` (minor): "shapes" became "forms". Logged, not changed.
+- zh `models-of-qous` (minor): "at a root of unity" became "at roots of unity"; "archimedean models" became singular "model". Logged, not changed.
+- zh `quantum-observable-universes` (minor): "with the linear trace on End_R(A)" became "a linear trace" (definite to indefinite). Logged, not changed.
+- zh `quantum-observable-universes` (minor): "intertwining relations" became "tangle relations". Logged, not changed.
+
+Source notes from the translators (translated as written, for the author):
+- quantum-observable-universes, remark ending "The same bracket argument is step (3) of the proof of the fibre-adjoint involution": the remark has no bracket argument; the sentence looks misplaced.
+- quantum-observable-universes, "Slot totality": with $[k]_{q_0}\sim q_0^k/(q_0-1)$ and $q_0>1$ the series $\sum x^k/(k[k]_{q_0})$ has radius $q_0>1$ and converges at $x=1$; the source says radius $q_0^{-1}<1$ and divergence at $x=1$.
+- introduction, named-choices paragraph: says the active choices are "numbered N1 to N68" while the same sentence lists N1 and N68 as retired.
