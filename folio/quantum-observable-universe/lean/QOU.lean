@@ -1272,9 +1272,11 @@ import QOU.Core.QHankelLatticeDarbouxCut
 import QOU.Core.QHankelLatticeBottomCut
 import QOU.Core.QHankelLatticeNegCut
 import QOU.Core.QHankelLatticeCut
+import QOU.Core.QHankelOrthogonalityCut
 import QOU.Core.QHankelPhiCut
 import QOU.Core.QHankelPochhammer
 import QOU.Core.QHankelSeriesCut
+import QOU.Core.QHankelWindowCut
 import QOU.Core.QIntegerConventionBridge
 import QOU.Core.QIntegralTransforms
 import QOU.Core.QLiouville
