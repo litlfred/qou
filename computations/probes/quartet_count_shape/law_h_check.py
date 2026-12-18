@@ -1,0 +1,29 @@
+"""Law H / L2 check of PREREGISTRATION-law-h.md (mpmath 50 digits)."""
+import json, os
+from statistics import median
+import mpmath as mp
+mp.mp.dps = 50
+H = os.path.dirname(os.path.abspath(__file__))
+from qou_substrate.constants import q_at
+q0 = q_at(30); qs = q0 ** 2
+cf = mp.cbrt(mp.mpf(3) / (4 * mp.pi * mp.sqrt(2))) * mp.mpf(3) / 2
+cH = lambda A: mp.sqrt(cf ** 2 + (qs ** 2 - cf ** 2) * (mp.mpf(3) / A) ** (mp.mpf(2) / 3))
+cL = lambda A: cf + (qs - cf) * mp.mpf(A) ** (-mp.mpf(1) / 3)
+c = json.load(open(os.path.join(H, "..", "binding_error_budget", "rows_cache.json")))
+out = {"c_H_208": mp.nstr(cH(208), 10), "c_L2_208": mp.nstr(cL(208), 10), "bands": {}}
+for lo, hi in [(21, 40), (41, 60), (61, 100), (101, 150), (151, 300)]:
+    P, Hh, L = [], [], []
+    for r in c["rows"]:
+        Z, N = r["Z"], r["N"]; A = Z + N; nq = min(Z // 2, N // 2)
+        if not (lo <= A <= hi) or nq == 0: continue
+        e, f, t, h, C, sh, B = (mp.mpf(r[x]) for x in ("edge_unc", "face", "tet", "hinge", "Cc", "shell", "Bame"))
+        R = B - (e / 2 + f + t + h - C + sh)
+        P.append(float(R / nq)); Hh.append(float((R + C * (qs / cH(A) - 1)) / nq)); L.append(float((R + C * (qs / cL(A) - 1)) / nq))
+    out["bands"][f"{lo}-{hi}"] = {"n": len(P), "P": median(P), "H": median(Hh), "L2": median(L)}
+for k in ("P", "H", "L2"):
+    v = [b[k] for b in out["bands"].values()]; v41 = v[1:]
+    out[f"S_{k}_all"] = max(v) / min(v) - 1; out[f"S_{k}_A41"] = max(v41) / min(v41) - 1
+out["pred1"] = out["S_H_A41"] <= 0.3
+out["pred2"] = out["S_H_all"] < out["S_L2_all"] < out["S_P_all"]
+json.dump(out, open(os.path.join(H, "law-h-check.witness.json"), "w"), indent=1)
+print(json.dumps(out, indent=1))
