@@ -1100,6 +1100,10 @@ def main() -> int:
             b_oct_v = octupole_binding_zn(zi, ni)
             pauli_blk = pauli_4n_core_and_seniority_blocking_mev(zi, ni, th2_sq) if use_pauli_blk else zero
 
+            if os.environ.get("DN2M_S13_DIAG") and arm_name.startswith("arm_4") and (zi, ni) in {(84,126),(82,124),(84,128),(82,126),(84,130),(82,128),(86,136),(84,134),(88,138),(86,136),(92,146),(90,144)}:
+                print("S13", zi, ni, "tblZ", mp.nstr(sh_tbl_skew4[zi], 6), "tblN", mp.nstr(sh_tbl_skew4[ni], 6), "th2", mp.nstr(th2_sq, 6),
+                      "sh_sph", mp.nstr(sh_sph, 6), "sh_d", mp.nstr(sh_d, 6), "db_def", mp.nstr(db_def, 6),
+                      "branch", "sph" if (use_hf_relax and sh_sph >= sh_d + db_def) else "def", "tot", mp.nstr(tot_def_sh, 6))
             bmap[(zi, ni)] = (
                 am * a_vol_tfcg
                 - a_surf_tfcg * (am ** (two / three))

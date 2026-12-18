@@ -456,3 +456,17 @@ All other parts are main's arm_4. The ref arm reproduces main exactly.
 
 - **Reading (b).** Binding and Q_α stay on scale, but the WKB median of 5.22 dex is above 2 × 1.35, so (a) fails. The intruder shift moves every column slightly toward ref (Q_α 19.73 → 19.31 %), but it does not supply the N = 126 behaviour: ²¹⁰Po stays at 16 dex.
 - Two derived profiles (stages 11 and 12) both reproduce binding and Q_α on main's scale and both lose the α half-lives. What k = 4 carries is concentrated at the ²¹⁰Po Q_α, which neither profile reproduces. k_skew = 4 stays a selected constant, and production is unchanged.
+
+## Stage 13: Q_α(²¹⁰Po) between the selected (k = 4) and the derived (uHO) shell tables (preregistered diagnostic)
+
+²¹⁰Po (84, 126) → ²⁰⁶Pb (82, 124). Both nuclides are spherical in both arms (θ₂² ≤ 1.3 × 10⁻⁵), and the floor takes the spherical branch, so the attenuation/floor part is 0.
+
+| term (MeV) | ref k = 4 | uHO | contribution to ΔQ = Q_uHO − Q_ref |
+|---|---|---|---|
+| table at Z = 84 (parent) | 4.032 | 4.838 | −0.806 (Z side, 41 %) |
+| table at N = 124 (daughter) | 8.440 | 7.268 | −1.172 (N side, 59 %) |
+| table at Z = 82, N = 126 | 6.806, 9.528 | same | 0 |
+| shell part of Q | +1.685 | −0.292 | **−1.977** |
+
+- **Carrier: the table shape right at the doubly magic closure, on both sides.** k = 4 makes the shell energy rise faster into a closure (N = 124 is 1.17 MeV higher) and fall faster just past it (Z = 84 is 0.81 MeV lower). The derived profiles are smooth in M (or M^{1/3}) and cannot make that cusp. The floor and the deformation play no part.
+- A cusp at a closure is what a single-particle gap does: the first pair past a closure goes above the gap. The corpus derives those gaps: `n50_thomas_in_seven_magic_chamber` (Lean) gives every magic gap at (1, C_K, D_Thomas), and main's witness records `seven_magic_closure_gaps_over_hw`. A derived cusp, the gap times the pair count within one pair of the closure, is the next candidate.
