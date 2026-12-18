@@ -52,12 +52,17 @@ MEAS = {
     "D_QOU_H2_eV": Q("4.50243"), "D_QOU_OH_eV": Q("4.74119"),
     # Huber-Herzberg spectroscopic constants (cm^-1)
     "we_H2": Q("4401.21"), "wexe_H2": Q("121.33"), "Be_H2": Q("60.853"),
+    "we_H2_short": Q("4401.2"),   # as quoted in R12
     "we_OH": Q("3737.76"), "wexe_OH": Q("84.88"),
     # H2 reference: r_e (a0), D_e (E_h), omega_e x_e / B_e, x for H2/D2/HD
     "re_H2": Q("1.4011"), "re_H2_short": Q("1.401"), "De_H2": Q("0.1745"),
     "wxB_H2": Q("1.994"), "wxB_alt": Q("2.078"),
     "x_H2": Q("0.02757"), "x_D2": Q("0.01984"), "x_HD": Q("0.02404"),
     # CO2 / water band centres (cm^-1)
+    # H2+ fundamental interval (Doran, Hoelsch, Beyer, Merkt et al., arXiv:2401.09194), cm^-1
+    "dG12_H2plus": Q("2191.126614"),
+    # theory reference (not measured): H2 BO energy at R = 1.4 a0 (kolos1968 / pachucki2010), E_h
+    "E_BO_H2_1p4": Q("-1.1744757"),
     "CO2_12_nu3": Q("2349.143"), "CO2_12_nu2": Q("667.380"),
     "CO2_13_nu3": Q("2283.488"), "CO2_13_nu2": Q("648.478"), "CO2_nu1_unpert": Q("1337"),
     "H2O_nu1": Q("3657.05"), "H2O_nu2": Q("1594.75"), "H2O_nu3": Q("3755.93"),
@@ -105,3 +110,49 @@ def rational_cut(g, lo, hi, steps: int = 48):
         else:
             hi = mid
     return lo, hi
+
+
+def sign_cut(g, samples, steps: int = 48):
+    """The first sign change of g along an exact rational sample list, cut to width 2^-steps.
+
+    Returns (lo, hi) with g(lo), g(hi) of opposite signs (decided from the exact expression),
+    or None when g keeps one sign on the samples. Works for either direction of the change.
+    """
+    samples = [sp.Rational(s) for s in samples]
+    a, ga = samples[0], fl(g(samples[0]))
+    for b in samples[1:]:
+        if ga == 0:
+            return a, a
+        gb = fl(g(b))
+        if (ga < 0) != (gb < 0):
+            sgn = 1 if ga < 0 else -1
+            return rational_cut(lambda t: sgn*g(t), a, b, steps)
+        a, ga = b, gb
+    return None
+
+
+# Truncated power series (lists of coefficients, orders 0..4) for derivatives along a curve.
+SER_N = 4
+
+
+def smul(a, b):
+    return [sum(a[i]*b[k - i] for i in range(k + 1)) for k in range(SER_N + 1)]
+
+
+def sinv(a):
+    out = [1/a[0]]
+    for k in range(1, SER_N + 1):
+        out.append(-sum(a[i]*out[k - i] for i in range(1, k + 1))/a[0])
+    return out
+
+
+def r_derivatives(Rser, Eser):
+    """d^k E/dR^k (k = 2, 3, 4) at t = 0 of the curve t -> (R(t), E(t)), by series reversion."""
+    r1, r2, r3, r4 = Rser[1:5]
+    b1 = 1/r1; b2 = -r2/r1**3; b3 = (2*r2**2 - r1*r3)/r1**5
+    b4 = (5*r1*r2*r3 - r1**2*r4 - 5*r2**3)/r1**7
+    tu = [0, b1, b2, b3, b4]
+    acc = [Eser[0], 0, 0, 0, 0]; p = [1, 0, 0, 0, 0]
+    for k in range(1, SER_N + 1):
+        p = smul(p, tu); acc = [acc[i] + Eser[k]*p[i] for i in range(SER_N + 1)]
+    return [acc[k]*sp.factorial(k) for k in (2, 3, 4)]
