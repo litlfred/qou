@@ -57,7 +57,7 @@ open (the gap is still open), and point the asymmetry work at an A-dependent obj
   eigenvalue on each irrep, so averaging over the isobaric multiplet adds nothing; the only freedom at nucleus
   level is which central element stands for the isospin energy.
 * **C1, the Hecke Jucys–Murphy sum** Σ_boxes q^c[c]_q on the two-row isospin shape (A/2+T, A/2−T), the
-  corpus-algebra q-analogue of Dirac's pair sum (check: its q → 1 difference is T(T+1) to 4e-49).
+  corpus-algebra q-analogue of Dirac's pair sum (check: its q → 1 difference is exactly T(T+1)).
   Coupling factor f = 15.6, 785, 3.1e5, 3.0e9 at A = 28, 65, 120, 200. Spread of g_needed/f is 5.1e8 against
   the 1.3 bar. **Negative, as predicted (P1 held)**: the factor grows like q^{A/2}.
 
