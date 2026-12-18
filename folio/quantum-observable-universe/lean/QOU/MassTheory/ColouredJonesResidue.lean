@@ -240,7 +240,8 @@ theorem mres_rCheckMatOf (d : ℕ) :
   (mres_rMatOf d d).submatrix Prod.swap id
 
 theorem mres_rCheckInvOf (d : ℕ) : MRes (rCheckInvOf (sH : 𝕃) siH sH_mul_siH d) (flipMat d) := by
-  rw [rCheckInvOf, Matrix.coe_units_inv, IsUnit.unit_spec]
+  rw [rCheckInvOf, ← (LinkDiagramRing.isUnit_rCheckMatOf (sH : 𝕃) siH sH_mul_siH d).unit_spec, Ring.inverse_unit,
+    Matrix.coe_units_inv, IsUnit.unit_spec]
   exact ((mres_rCheckMatOf d).inv (isUnit_det_flipMat d)).congr'
     (Matrix.inv_eq_left_inv (flipMat_mul_flipMat d))
 
@@ -449,12 +450,12 @@ theorem isKnotClosure_trefoil :
 
 /-! ### The knot convolution operator is unipotent
 
-The logarithm of `KnotConvolutionLog` is stated over a field of characteristic `0`, so this last
-section is too; it uses the ring theorems above at `K = F`. -/
+The logarithm of `KnotConvolutionLog` is stated over a commutative `ℚ`-algebra, like the rest of
+this file; this section uses the theorems above at `K = F`. -/
 
 section ConvolutionOperator
 
-variable {F : Type*} [Field F] [CharZero F]
+variable {F : Type*} [CommRing F] [Algebra ℚ F]
 
 /-- The `ℏ`-expansion `c_N(K) ∈ K⟦ℏ⟧` of the normalised coloured Jones polynomial, with
 `c_0 = 1`. It is unique, since `K⟦ℏ⟧ → K((ℏ))` is injective. -/

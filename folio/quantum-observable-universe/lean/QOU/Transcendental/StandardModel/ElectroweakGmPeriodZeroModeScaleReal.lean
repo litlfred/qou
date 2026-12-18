@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.FormalGroups.GmPeriod
-import QOU.StandardModel.ElectroweakConditionalDischarge
+import QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal
 
 /-!
 # `G_m` Residue Period Reduction for `BringZeroModeScaleIdentification` (`qou-vewd`)
@@ -96,7 +96,7 @@ theorem bringZeroModeScale_iff_gmPeriod_equation (q Nv : ℝ) (hq : 1 < q) (hNv 
         ewBareCrossingComplexity q * (qIntBal q 2 / 2) +
         2 / gmCirclePeriod -
         (1 / Nv) * (qIntBal q 2 / (((bringMapBettiOne / 2 : ℤ) : ℝ) * gmCirclePeriod)) *
-          (1 - (hbarQ q) ^ 2 * (1 / Nv)) := by
+          (1 - ewLoopContraction q * (1 / Nv)) := by
   have hg4 : ((bringMapBettiOne / 2 : ℤ) : ℝ) = 4 := by
     rw [bringMapBettiOne_eq_eight_and_genus_four.2]; norm_num
   obtain ⟨_, _, hz, hhab⟩ := ew_transcendentals_from_gmPeriod_and_bringMap q

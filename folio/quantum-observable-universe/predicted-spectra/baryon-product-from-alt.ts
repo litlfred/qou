@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:baryon-product-from-alt",
+  proofs: ["prf:baryon-product-from-alt-sketch"],
   title:
     "The baryon integrand is the $\\mathrm{Alt}^3$ Vandermonde of the color-sheet velocities",
   cites: ["fulton1997", "macdonald1995"],

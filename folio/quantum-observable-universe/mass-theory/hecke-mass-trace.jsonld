@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-hecke-mass-element",
     "papers/quantum-observable-universe/blocks/conj-topological-mass"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-mass-trace-sketch"
+  ],
   "tags": [
     "hecke-algebra",
     "mass",

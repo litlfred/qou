@@ -6,6 +6,7 @@ export default proposition({
   title: "Transfer matrix identities: $T_{pp}T_{nn} = I$ and $T_{pn}^2 = [2]_q^2/4 \\cdot I$",
   uses: [
     "prop:beta-decay-transfer-matrix",
+    "prop:transfer-element-identities",
     "def:typed-crossing-operator",
   ],
   authorNotes: [

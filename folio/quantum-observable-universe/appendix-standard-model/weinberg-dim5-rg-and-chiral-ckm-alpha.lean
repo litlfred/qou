@@ -23,10 +23,11 @@ The canonical declarations — `weinbergDim5Alpha`,
 `skewCayley_cleared_unitarity_and_cubic_det`,
 `skewCayley_ckm_unitarity_and_unit_det`,
 `skewCayley_vub_cleared_interference_and_bring_z5`, and
-`weinberg_dim5_rg_and_chiral_quark_ratio_package` — live in
+`weinberg_dim5_rg_and_chiral_quark_ratio_package`, and
+`weinberg_dim5_rg_and_chiral_quark_ratio_statement` — live in
 [`QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio`](../lean/QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean),
 matching `lean.ref`
-`qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_rg_and_chiral_quark_ratio_package`.
+`qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_rg_and_chiral_quark_ratio_statement`.
 
 -- Ref: [leitner2026] thm:weinberg-dim5-rg-and-chiral-ckm-alpha — content block
 -/
