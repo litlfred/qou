@@ -307,8 +307,8 @@
       "prefLabel": "Beta decay",
       "definition": "Beta decay inserts the weak-force torus knot $T_{3,5}$ at the converting quark of a nuclear Gröbner–Shirshov normal form $\\mathcal{N}(Z, N)$. The braid word is $\\beta_{T_{3,5}} = (\\sigma_1\\sigma_2)^5$. It has $10$ crossings. The operation concludes with re-reduction. The emitted electron is the word $e^- = \\sigma_0\\sigma_1\\sigma_0$ ([electron](#def:electron-knot)), whose closure is the Hopf link; the positron is $e^+ = \\sigma_0^{-1}\\sigma_1^{-1}\\sigma_0^{-1}$ ([positron](#def:positron-knot)). Written in the generators $\\sigma_0, \\sigma_1$ of the electron word, the vertex is $(\\sigma_0\\sigma_1)^5$, and it carries the electron word as a braid factor:",
       "notation": "beta-decay-skein",
-      "scopeNote": "Defined at def:beta-decay-skein (definition) in \"Predicted Particle Spectra\", section \"Beta-decay skein surgery and the lepton continuant tower\"; Lean: qou:QOU.Archimedean.BetaDecaySkein.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.md#def:beta-decay-skein",
+      "scopeNote": "Defined at def:beta-decay-skein (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.Archimedean.BetaDecaySkein.",
+      "source": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.md#def:beta-decay-skein",
       "status": "authored"
     },
     {
@@ -2170,8 +2170,8 @@
       "prefLabel": "Hopf diquark",
       "definition": "A **Hopf diquark** is a pair of quarks $(\\mathfrak{q}_i^a, \\mathfrak{q}_j^b)$ in distinct color tubes $a \\neq b$ of Bring's surface, joined by the Hopf link $\\mathcal{L}_H$:",
       "notation": "hopf-diquark",
-      "scopeNote": "Defined at def:hopf-diquark (definition) in \"Physical Observations\", section \"Strangelet crossing energy and Hopf-diquark deconfinement\"; Lean: qou:QOU.Archimedean.HopfDiquark.",
-      "source": "folio/quantum-observable-universe/observations/hopf-diquark.md#def:hopf-diquark",
+      "scopeNote": "Defined at def:hopf-diquark (definition) in \"Knots, Particles, and Confinement\", section \"Nucleon derivation from pair production\"; Lean: qou:QOU.Archimedean.HopfDiquark.",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.md#def:hopf-diquark",
       "status": "authored"
     },
     {
@@ -3754,8 +3754,8 @@
       "prefLabel": "positron",
       "definition": "The **positron** is the [antiparticle](#def:antiparticle) of the electron: the mirror word $\\sigma_0^{-1}\\sigma_1^{-1}\\sigma_0^{-1} \\in B_3$, whose closure is the negative Hopf link, with every strand weight replaced by its dual.",
       "notation": "positron-knot",
-      "scopeNote": "Defined at def:positron-knot (definition) in \"Predicted Particle Spectra\", section \"Fundamental fermions\"; Lean: qou:QOU.StandardModel.Particles.positronWord.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/positron-knot.md#def:positron-knot",
+      "scopeNote": "Defined at def:positron-knot (definition) in \"Particles\", section \"Leptons\"; Lean: qou:QOU.StandardModel.Particles.positronWord.",
+      "source": "folio/quantum-observable-universe/particles-defined/positron-knot.md#def:positron-knot",
       "status": "authored"
     },
     {
