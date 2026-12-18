@@ -170,6 +170,18 @@ Predictions were frozen before any comparison. Observable: N_λ = 1/λ, with m_H
 - χ is physical, not a convention: the two readings differ by exactly q₀² in both trees.
 - Named premise `TreeCarriesDominantHaarWeight` (replaces `TreeOrderedSingletWeight`). Not adopted; χ stays "record both, adopt none".
 
+
+### Walking the two corpus sign bits (owner: "walk it from there"; `/mnt/project-files/ew-vev-attack-2026-12-18/BITS/`)
+
+- **Tree factor q** depends only on χ, through q ↦ q⁻¹ (`ewTreeF_bar`). C is invisible at real q₀ (`conj_not_inversion_at_real`).
+  - χ = +1: N_v = 262.4181689, α⁻¹ = 137.0359991.
+  - χ = −1: both trees are smaller by q₀² (N_v = 213.05, α⁻¹ = 111.27).
+  - The two values of C give identical numbers row by row.
+- **Loop sign σ** depends on neither bit. χ (A ↦ A⁻¹) and χ·C (A ↦ −A) both leave d = −A² − A⁻² fixed. Flipping d needs q ↦ −q, which q₀ > 0 rules out (`TLSignTwist.positivity_fixes_sign`). So σ is the Frobenius–Schur indicator of the loop content, which stays `EwLoopContentIsDoublet`.
+- **Observation tie (2026-12-11 ruling).** For the EM tree, `prop:em-coupling-projection` takes q from the same T(3,5) and aether parameter that `def:beta-decay-skein` inserts as the positive β⁻ vertex. β⁺ is its mirror (q ↔ q⁻¹), and `NPSplittingSignOrientation` gives β⁻ positive ⇒ m_n > m_p ⟺ q > 1. So "the neutron β⁻-decays" ties the EM tree to the dominant weight, as a choice tied to an observation (N5), inheriting N5's open conditions. The vev tree is tied only through "same orientation in both sectors".
+- **What survives.** On observations alone one set of values survives: the published trees, χ = +1, with C unconstrained and numerically irrelevant. Nothing is adopted.
+- **Wording to check.** `NPSplittingSignOrientation` files the β⁻ label under the C/isospin bit, while the 2026-12-11 ruling ties N5 to χ.
+
 ## Lean and doc hygiene in this PR
 
 - `ElectroweakConditionalDischarge`: the docstrings no longer call the loop sign discharged. It
