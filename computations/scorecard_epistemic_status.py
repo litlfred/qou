@@ -75,6 +75,7 @@ COLLISION_NET = "computations/obs/collision_and_network_predictions_scorecard.py
 CUSHION_LEAN = "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/Cushion.lean"
 FOLDING_REBOUND_LEAN = "folio/quantum-observable-universe/lean/QOU/Core/ElectricalFoldingRebound.lean"
 EW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean"
+WZ_FIBRE_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean"
 SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
@@ -431,6 +432,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                  "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
+    # Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option
+    # "Promote, record t28 negative": the kappa-hat row is Conditional on three named premises.
+    "sin2_thetaw_msbar_kappa_hat": ("Conditional", WZ_FIBRE_LEAN, "class WZCarrierFibreSurfaceMass",
+                                    "MS-bar s-hat^2(M_Z) = 1 - c^2_OS (1 - Delta rho-hat) (DGG 2015 full SM) from QOU's on-shell "
+                                    "M_W/M_Z = (P_3/P_2)([2]_q/2)^2; conditional on WZCarrierFibreSurfaceMass "
+                                    "(CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear) and the torus-link triplet; "
+                                    "external Delta alpha_had^(5); a corollary of s^2_OS"),
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
                  "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, "
                  "conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"),
@@ -597,6 +605,7 @@ CONJECTURES: dict[str, list[str]] = {
                            "conj:nine-strand-electron-anchor"],
     # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named conj:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
     "v_weak": ["ident:electroweak-vev-fixed-point"],
+    "sin2_thetaw_msbar_kappa_hat": ["conj:wz-carrier-fibre-surface-mass", "ident:electroweak-higgs-torus-link-triplet"],
     "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
     "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
     "mu_p_mu_n": ["conj:shared-spin-isospin-element"],
@@ -856,7 +865,7 @@ NAMES: dict[str, str] = {
     "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",
     "be8_wkb_width": "beryllium-8 width", "q_beta_tritium_15_strand": "tritium beta-decay Q-value",
-    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "v_weak": "electroweak scale",
+    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "coulomb_3h_3he_fcc_poisson": "helium-3 to tritium Coulomb split, FCC discrete Poisson", "v_weak": "electroweak scale", "sin2_thetaw_msbar_kappa_hat": "MS-bar weak mixing angle (kappa-hat route)",
     "g_a_zero": "nucleon axial coupling", "g_a_shared_g": "nucleon axial coupling, shared-G form", "v_ud_cayley": "Cabibbo matrix element", "tau_n_bare": "neutron lifetime, bare phase space",
     "tau_n_coulomb": "neutron lifetime, Coulomb phase space", "tau_n_outer": "neutron lifetime with outer correction", "tau_n_inner_sym3": "neutron lifetime with inner box, 5/3 arm", "tau_n_inner_sharedg": "neutron lifetime with inner box, shared-G arm",
     "mu_p_mu_n": "proton-to-neutron moment ratio", "nuclear_rest_mass_3d": "nuclear rest masses",

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-17T23:09:44.979868+00:00",
-  "commitSha": "678a0ab8824124232f08feb84cfac34df1abf005",
+  "computedAt": "2026-12-18T16:02:24.294150+00:00",
+  "commitSha": "b656707b810ea25c771426ab5467191e90bc13e7",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "7bbb5e8ebeab",
-  "scriptCommitSha": "ffa747f42daa00870f4cdc028b47791d803fcfe7",
+  "scriptHash": "1e3628567d0e",
+  "scriptCommitSha": "f277b4409181133a1d74b732f5a78182ce202af2",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 60,
@@ -1692,6 +1692,29 @@
         ],
         "name": "electroweak scale"
       },
+      "sin2_thetaw_msbar_kappa_hat": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean",
+        "basis_excerpt": "class WZCarrierFibreSurfaceMass",
+        "gloss": "MS-bar s-hat^2(M_Z) = 1 - c^2_OS (1 - Delta rho-hat) (DGG 2015 full SM) from QOU's on-shell M_W/M_Z = (P_3/P_2)([2]_q/2)^2; conditional on WZCarrierFibreSurfaceMass (CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear) and the torus-link triplet; external Delta alpha_had^(5); a corollary of s^2_OS",
+        "conjectures": [
+          {
+            "label": "conj:wz-carrier-fibre-surface-mass",
+            "md": "folio/quantum-observable-universe/appendix-standard-model/wz-carrier-fibre-surface-mass.md",
+            "lean_ref": "qou:QOU.StandardModel.CarrierFibreSurfaceMassRatio.WZCarrierFibreSurfaceMass",
+            "title": "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$"
+          },
+          {
+            "label": "ident:electroweak-higgs-torus-link-triplet",
+            "md": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md",
+            "lean_ref": "qou:QOU.ParticleInteractions.EWHiggsTorusLinkTriplet",
+            "title": "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — non-Bring even-twist 2-component torus-link triplet"
+          }
+        ],
+        "name": "MS-bar weak mixing angle (kappa-hat route)"
+      },
       "g_a_zero": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -2318,7 +2341,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 11,
-      "Conditional": 53,
+      "Conditional": 54,
       "Identification": 1,
       "Unclassified": 8
     },

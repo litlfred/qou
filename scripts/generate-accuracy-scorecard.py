@@ -137,6 +137,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.6% med & composite FNS beta half-lives, conditional)"),
     ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s, conditional)"),
     ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
+    ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
     ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running alpha_s(M_Z) = 0.11795 -0.045% & alpha_s(m_tau) = 0.3250, conditional)"),
     ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.13 GeV -0.68 sigma 2L H_3, conditional)"),
@@ -1221,6 +1222,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cbhq = loaded["computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"]["data"]
     ewut = loaded["computations/standard_model/electroweak-unitarity-triangle.witness.json"]["data"]
     w2st = loaded["computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"]["data"]
+    wkh = loaded["computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json"]["data"]
     scps = loaded["computations/standard_model/strong-cp-su3-audit.witness.json"]["data"]
     scur = loaded["computations/standard_model/strong-coupling-upward-rg-audit.witness.json"]["data"]
     hqpr = loaded["computations/standard_model/higgs-quartic-plancherel-rg.witness.json"]["data"]
@@ -2694,7 +2696,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     s2w_2st_med = (s2w_2st_adm[(_n_adm - 1) // 2] + s2w_2st_adm[_n_adm // 2]) / 2
     # B-test with M_U eliminated (Giveon-Hall-Sarid B-test, two-stage form): for this content
     # sin^2 theta_W = 1/4 + (alpha_s^-1 - 5 L_R)/(3 alpha_EM^-1), L_R = ln(M_R/M_Z)/(2 pi). Inputs are
-    # QOU's own alpha_EM^-1(M_Z) and alpha_s(M_Z) (dressed 2L-4L midpoint, row [17]); M_R = M_R^(k=14).
+    # QOU's own alpha_EM^-1(M_Z) and alpha_s(M_Z) (dressed 2L-4L midpoint, the strong-coupling row); M_R = M_R^(k=14).
     w2st_cal = w2st["calibration_and_electroweak_scales"]
     _uem = _m(w2st_cal["inv_alpha_EM_MZ_qou_internal_85dps"])
     _q0w = _m(w2st_cal["q0_proton_85dps"])
@@ -2714,6 +2716,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     as_exp = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ"])
     as_unc = _m(scur["comparison_boundary"]["pdg2024_alpha_s_MZ_unc"])
     th_loop = _m(scps["ellis_gaillard_3loop_radiative_bound"]["delta_theta_bar_loop_4pi_measure_qou"])
+    kh_val = _m(wkh["result"]["s2hat_Z_MSbar_decoupled"])
+    kh_exp = _m(wkh["comparison_boundary"]["pdg_s2hat_Z"])
+    kh_unc = _m(wkh["comparison_boundary"]["pdg_s2hat_Z_unc"])
+    kh_rel = (kh_val - kh_exp) / kh_exp
+    kh_pull = (kh_val - kh_exp) / kh_unc
+    kh_s2os = _m(wkh["inputs"]["s2_OS"]["value"])
+    kh_kappa = _m(wkh["result"]["kappa_hat_Z"])
+    kh_th = _m(wkh["theory_error_budget_preregistered"]["total"])
+    kh_da5 = _m(wkh["inputs"]["delta_alpha_had5_MZ"]["value"])
+    kh_da5_sens = _m(wkh["sensitivities_shift_of_s2hat_Z"]["delta_alpha_had_plus_1sigma_external"])
+    kh_mt_sens = _m(wkh["sensitivities_shift_of_s2hat_Z"]["m_t_plus_1_GeV"])
     charge_rows.extend([
         (
             f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (two-stage Left–Right RG) | `{_fmt_fixed(s2w_2st_lo, 5)}–{_fmt_fixed(s2w_2st_hi, 5)}` | "
@@ -2722,7 +2735,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the {len(s2w_2st_all)} to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
             f"stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md) (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$). "
             f"Eliminating $M_U$ with QOU's own $\\alpha_s(M_Z)$ ([B-test](folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md)) gives, for this content, "
-            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, row [17]), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
+            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the strong-coupling row below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
+        (
+            # Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option
+            # "Promote, record t28 negative": the kappa-hat row, Conditional on three named premises.
+            f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (on-shell $M_W/M_Z$ + full-SM $\\hat\\kappa$) | `{_fmt_fixed(kh_val, 6)}` | "
+            f"`{_fmt_fixed(kh_exp, 5)} ± {_fmt_fixed(kh_unc, 5)}` | `{_fmt_rel_human(kh_rel)}` | "
+            f"`{_fmt_ppq(kh_rel)}` | **`{_fmt_fixed(kh_pull, 2, signed=True)}σ`** | "
+            f"{_st('sin2_thetaw_msbar_kappa_hat')} (also on [`ident:electroweak-higgs-torus-link-triplet`](folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md), $W = T(2,4)$, $Z = T(2,6)$; three premises of the conjecture: `CarrierMassOnFibreSurface`, the $W$ and $Z$ masses are read on the carriers' fibre surfaces with the raw Euler weight $D^{{-\\chi}}$, $D = [2]_q/2$; `StepFromHeckeTrace`, the step is $P_3/P_2$; `MassLinear`, mass is linear in the weight; together $M_Z/M_W = (P_3/P_2)D^2$, `QOU.StandardModel.CarrierFibreSurfaceMassRatio`). "
+            f"$\\hat s^2 = 1 - c^2_{{\\mathrm{{OS}}}}(1 - \\Delta\\hat\\rho)$ at full SM one loop with the Degrassi–Gambino–Giardino higher orders and PDG top decoupling, from QOU's $s^2_{{\\mathrm{{OS}}}} = {_fmt_fixed(kh_s2os, 6)}$, $\\hat\\kappa_Z = {_fmt_fixed(kh_kappa, 6)}$; "
+            f"so $\\hat s^2$ is a corollary of $s^2_{{\\mathrm{{OS}}}}$ and carries no information beyond it. Theory error `±{_fmt_sci(kh_th, 2)}` (preregistered, omitted orders); "
+            f"external input $\\Delta\\alpha_{{\\mathrm{{had}}}}^{{(5)}}(M_Z^2) = {_fmt_fixed(kh_da5, 5)}$ (PDG, not a QOU value; `{_fmt_sci(kh_da5_sens, 1)}` per $1\\sigma$). "
+            f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the strong-coupling row below, Selected: its charm and bottom thresholds are measured), $m_H$, $m_b$ |"
+        ),
         (
             f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_mid, 6)}` | "
             f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_mid_rel)}` | "

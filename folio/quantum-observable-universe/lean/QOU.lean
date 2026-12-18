@@ -2601,6 +2601,7 @@ import QOU.StandardModel.BringThreeGenerationsAndTauSatellite
 import QOU.StandardModel.BringTwistFlipsHypercharge
 import QOU.StandardModel.CSGramKappaAlgebraic
 import QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment
+import QOU.StandardModel.CarrierFibreSurfaceMassRatio
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
 import QOU.StandardModel.ChiralFermionBraidWords

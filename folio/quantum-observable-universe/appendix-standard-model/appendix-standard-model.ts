@@ -127,6 +127,7 @@ export default chapter({
         "two-stage-weinberg-chiral-threshold-conjecture",
         "btest-weinberg-unification-scale-free",
         "btest-weinberg-unification-scale-free-proof",
+        "wz-carrier-fibre-surface-mass",
         "sm-params-strong-coupling",
         "sm-params-higgs",
         "weinberg-rg-and-strange-meson-channel",
