@@ -40,6 +40,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
 import random
@@ -150,8 +151,7 @@ def evaluate(tr, zv, tv):
     return mp.fsum(v * zv ** zp * tv ** tp for (zp, tp), v in tr.items())
 
 
-NUCLEI = [("4H", 1, 3), ("5He", 2, 3), ("5Li", 3, 2), ("8Be", 4, 4),
-          ("8Li", 3, 5), ("10B", 5, 5), ("10Be", 4, 6)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("4H", "5He", "5Li", "8Be", "8Li", "10B", "10Be")]
 
 
 def main() -> int:

@@ -48,7 +48,7 @@ and `AGENTS.md §7c` base-ring generality:
 
 ## §3. Exact `9q` & `12q` Cyclic Colour-Reconnection Traces over `[CommRing R]` & `[Field K]`
 - Division-free over `[CommRing R]` (for any `q, qinv : R` with `q * qinv = 1`, bridged by `rfl` to
-  `QOU.Braiding.JimboGl3Singlet.eps` and `R` over `[Field K]`):
+  `QOU.Braiding.JimboGl3Singlet.eps` and `R` at `qinv = Ring.inverse q`):
   1. `nineQuark_R34_R67_and_cyclic_overlap_ring` & `nineQuark_R34_R67_overlap_field`: exact
      `3⁹ = 19,683`-term 9-quark 2-interface overlap `⟨ε_q^{⊗ 3} | Ř_{3,4} Ř_{6,7} | ε_q^{⊗ 3}⟩ /
      ‖ε_q‖⁶ = (q³ / [3]_q)²` and single-quark-per-cluster cyclic 3-cycle overlap;
@@ -461,9 +461,9 @@ def jRMat {R : Type*} [CommRing R] (q qinv : R) (c a c' a' : Fin 3) : R :=
   else (if c' = a ∧ a' = c then 1 else 0) +
        (if a < c ∧ c' = c ∧ a' = a then q - qinv else 0)
 
-/-- **Exact definitional bridges (`rfl`) to `QOU.Braiding.JimboGl3Singlet` over `[Field K]`.** -/
-theorem epsRing_and_jR_eq_jimbo {K : Type*} [Field K] (q : K) :
-    epsRing q⁻¹ = eps q ∧ jR q q⁻¹ = R q :=
+/-- **Exact definitional bridges (`rfl`) to `QOU.Braiding.JimboGl3Singlet`** at `qinv = Ring.inverse q`. -/
+theorem epsRing_and_jR_eq_jimbo {K : Type*} [CommRing K] (q : K) :
+    epsRing (Ring.inverse q) = eps q ∧ jR q (Ring.inverse q) = R q :=
   ⟨rfl, rfl⟩
 
 theorem jR_eq_sum_jRMat {R : Type*} [CommRing R] (q qinv : R)

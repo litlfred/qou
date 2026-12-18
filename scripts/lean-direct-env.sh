@@ -22,6 +22,11 @@ if [ ! -x "$TCDIR/bin/lean" ]; then
 fi
 export PATH="$TCDIR/bin:$PATH"
 LP=""
-for p in "$ROOT"/.lake/packages/*/.lake/build/lib/lean; do [ -d "$p" ] && LP="$LP${LP:+:}$p"; done
+# Root Lake workspace and the paper's own (bean qou-ldcp); each directory once.
+for p in "$ROOT"/.lake/packages/*/.lake/build/lib/lean \
+         "$ROOT"/folio/quantum-observable-universe/lean/.lake/packages/*/.lake/build/lib/lean; do
+  [ -d "$p" ] || continue
+  case ":$LP:" in *":$p:"*) ;; *) LP="$LP${LP:+:}$p" ;; esac
+done
 for p in "$ROOT"/folio/*/lean/.lake/build/lib/lean; do [ -d "$p" ] && LP="$LP${LP:+:}$p"; done
 export LEAN_PATH="$LP"

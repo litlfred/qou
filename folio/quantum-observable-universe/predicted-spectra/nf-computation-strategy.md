@@ -1,6 +1,6 @@
 The Gröbner--Shirshov normal form computation separates into three complexity regimes.
 
-## The three regimes
+**The three regimes**
 
 **Regime 1: Transfer matrix ($O(A^2)$).**
 The optimal normal form $\{\mathbf{1}, \sigma_0, \ldots, \sigma_{A-2}\}$ possesses coefficients equal to the Markov-traced volumes $\hat{V}_i(q)$. Each $\hat{V}_i$ is a product of $A - i - 1$ transfer matrices $T(c_j, d_j)$. This requires $\binom{A}{2}$ multiplications. This yields the $Q$-value, the Skein polynomial, and the optimal normal form coefficients without Iwahori--Hecke algebra expansion.
@@ -11,7 +11,7 @@ The full normal form dictates the Pauli factor $F_{\mathrm{Pauli}}$, the color c
 **Regime 3: Full expansion ($O(A!)$).**
 Without stripping, the raw normal form generates up to $A!$ terms. This limits tractability to $A \leq 9$. The full expansion exposes the raw histogram and palindromic structure. It contributes to no physical observable.
 
-## Inductive quotient chaining
+**Inductive quotient chaining**
 
 Apply the chain collapse ideal I$_{9}$ at each strand boundary. The Pauli data of stripped terms are accumulated as symbolic polynomials. The surviving optimal basis contains roughly $A$ terms. The subsequent strand computation initiates from these $A$ terms, bypassing the $A!$ explosion.
 
@@ -19,7 +19,7 @@ The accumulation is exact. Each stripped term contributes its coefficient $c_w(t
 
 Only stripped terms are accumulated. If all terms were accumulated before stripping, surviving terms would double-count when contributing to subsequent strands.
 
-## The bottleneck: strand 8
+**The bottleneck: strand 8**
 
 For nuclei with $A > 8$, the computation exhibits a characteristic bottleneck:
 
@@ -29,7 +29,7 @@ For nuclei with $A > 8$, the computation exhibits a characteristic bottleneck:
 
 The bottleneck is the final crossing of a large strand. This typically involves neutron–neutron crossings characterized by $c = 1, d = -(q - q^{-1})$. Peak memory occurs immediately before stripping.
 
-## Optimisation strategies
+**Optimisation strategies**
 
 **Monomial ordering (LenLex).**
 Use length-lexicographic ordering. The engine reduces shorter words first, then applies lexicographic ordering within the same degree. This aligns with the Iwahori--Hecke algebra. The Hecke relation $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$ acts as the sole degree-changing rule.
@@ -49,7 +49,7 @@ For large strands, the quotient strip fires within a crossing multiplication onc
 **Pattern discovery.**
 At each strand boundary, the engine identifies frequent suffix patterns. These candidate sub-words suggest structural ideals beyond I$_{8}$ and I$_{9}$. Persisting patterns indicate universal structural operations eligible for inclusion in the quotient ideal.
 
-## Scalability
+**Scalability**
 
 | $A$ | Strategy | Time | Memory | Coefficients |
 |:---:|----------|-----:|-------:|:------------:|

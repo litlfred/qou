@@ -36,13 +36,102 @@ extrapolated the expensive one.
 number-field dependency is opt-in.
 -/
 import MathlibExt.RothAuxiliaryPolynomial
+import MathlibExt.RothAuxiliaryConstruction
 import Mathlib.NumberTheory.NumberField.House
 
 namespace MvPolynomial
 
-open NumberField
+open NumberField Finset
 
 variable {K : Type*} [Field K] [NumberField K]
+
+/-- **One `𝓞 K`-linear condition is `deg α` integer ones.** The element of `𝓞 K` vanishes exactly
+when every coordinate in an integral basis does, and the coordinates of a `ℤ`-combination are the
+`ℤ`-combinations of the coordinates. -/
+theorem sum_smul_eq_zero_iff_repr {ι : Type*} (s : Finset ι) (c : ι → ℤ) (v : ι → 𝓞 K) :
+    (∑ n ∈ s, (c n : 𝓞 K) * v n = 0)
+      ↔ ∀ l, ∑ n ∈ s, c n * (RingOfIntegers.basis K).repr (v n) l = 0 := by
+  have hrepr : ∀ l, (RingOfIntegers.basis K).repr (∑ n ∈ s, (c n : 𝓞 K) * v n) l
+      = ∑ n ∈ s, c n * (RingOfIntegers.basis K).repr (v n) l := by
+    intro l
+    rw [map_sum, Finsupp.finset_sum_apply]
+    refine Finset.sum_congr rfl (fun n _ => ?_)
+    rw [← zsmul_eq_mul, map_zsmul, Finsupp.smul_apply, smul_eq_mul]
+  constructor
+  · intro h l
+    rw [← hrepr l, h, map_zero, Finsupp.coe_zero, Pi.zero_apply]
+  · intro h
+    have hz : (RingOfIntegers.basis K).repr (∑ n ∈ s, (c n : 𝓞 K) * v n) = 0 := by
+      ext l
+      rw [hrepr l, h l, Finsupp.coe_zero, Pi.zero_apply]
+    exact (map_eq_zero_iff _ (RingOfIntegers.basis K).repr.injective).mp hz
+
+/-- The number of integral-basis coordinates is `deg α`. -/
+theorem card_chooseBasisIndex_eq_finrank :
+    Fintype.card (Module.Free.ChooseBasisIndex ℤ (𝓞 K)) = Module.finrank ℚ K := by
+  rw [← RingOfIntegers.rank K, Module.finrank_eq_card_chooseBasisIndex]
+
+/-- **The counting condition, discharged.** `deg α · #conditions < #unknowns` from the variance
+argument, in the shape Siegel over `ℤ` consumes. -/
+theorem card_prod_lt_card_idxBoxF {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0) {ε : ℚ} (hε : 0 < ε)
+    (hm : ((Module.finrank ℚ K : ℕ) : ℚ) < 4 * ε ^ 2 * (m : ℚ)) :
+    Fintype.card ({i // i ∈ (idxBoxF r).filter
+          (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))}
+        × Module.Free.ChooseBasisIndex ℤ (𝓞 K))
+      < Fintype.card {n // n ∈ idxBoxF r} := by
+  rw [Fintype.card_prod, card_chooseBasisIndex_eq_finrank, mul_comm]
+  exact nsmul_fintypeCard_idxWeight_lt r hr (Module.finrank ℚ K) hε hm
+
+/-- **The threshold with room to spare.** `2·deg α < 4ε²m` makes the vanishing conditions at most
+half the unknowns, which is what bounds Siegel's exponent. -/
+theorem two_card_prod_le_card_idxBoxF {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r h ≠ 0) {ε : ℚ}
+    (hε : 0 < ε) (hm : 2 * ((Module.finrank ℚ K : ℕ) : ℚ) < 4 * ε ^ 2 * (m : ℚ)) :
+    2 * Fintype.card ({i // i ∈ (idxBoxF r).filter
+          (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))}
+        × Module.Free.ChooseBasisIndex ℤ (𝓞 K))
+      ≤ Fintype.card {n // n ∈ idxBoxF r} := by
+  have h := nsmul_fintypeCard_idxWeight_lt r hr (2 * Module.finrank ℚ K) hε
+    (by push_cast; exact_mod_cast hm)
+  rw [Fintype.card_prod, card_chooseBasisIndex_eq_finrank]
+  calc 2 * (Fintype.card {i // i ∈ (idxBoxF r).filter
+          (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))} * Module.finrank ℚ K)
+      = 2 * Module.finrank ℚ K * Fintype.card {i // i ∈ (idxBoxF r).filter
+          (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))} := by ring
+    _ ≤ Fintype.card {n // n ∈ idxBoxF r} := le_of_lt h
+
+/-- **The condition count is positive.** `i = 0` sits in the box with weight `0`, which is `≤ μ`
+when `ε ≤ 1/2`, and `[K : ℚ] ≥ 1`. -/
+theorem card_prod_pos {m : ℕ} (r : Fin m → ℕ) {ε : ℚ} (hε2 : ε ≤ 1 / 2) (hm : 0 < m) :
+    0 < Fintype.card ({i // i ∈ (idxBoxF r).filter
+        (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))}
+      × Module.Free.ChooseBasisIndex ℤ (𝓞 K)) := by
+  have hmQ : (0 : ℚ) < (m : ℚ) := by exact_mod_cast hm
+  have hμ0 : (0 : ℚ) ≤ (m : ℚ) / 2 - ε * (m : ℚ) := by nlinarith
+  have hzero : (0 : Fin m →₀ ℕ) ∈ (idxBoxF r).filter
+      (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ)) := by
+    rw [Finset.mem_filter]
+    exact ⟨(mem_idxBoxF r 0).mpr (fun _ => Nat.zero_le _), by simpa [idxWeight] using hμ0⟩
+  rw [Fintype.card_prod]
+  refine Nat.mul_pos (Fintype.card_pos_iff.mpr ⟨⟨0, hzero⟩⟩) ?_
+  rw [card_chooseBasisIndex_eq_finrank]
+  exact Module.finrank_pos
+
+open private c from Mathlib.NumberTheory.NumberField.House in
+/-- **The coordinate comparison, discharged from Mathlib.** An integral-basis coordinate of `x`
+is at most a constant of `K` times the `house` of `x`. -/
+theorem abs_basis_repr_le [DecidableEq (K →+* ℂ)]
+    (x : 𝓞 K) (l : Module.Free.ChooseBasisIndex ℤ (𝓞 K)) :
+    |(((RingOfIntegers.basis K).repr x l : ℤ) : ℝ)|
+      ≤ c K * house ((algebraMap (𝓞 K) K) x) := by
+  have h := NumberField.house.basis_repr_norm_le_const_mul_house K x ((equivReindex K).symm l)
+  have hrepr : ((integralBasis K).reindex (equivReindex K).symm).repr
+      ((algebraMap (𝓞 K) K) x) ((equivReindex K).symm l)
+      = (((RingOfIntegers.basis K).repr x l : ℤ) : ℚ) := by
+    rw [Module.Basis.repr_reindex_apply, Equiv.symm_symm, Equiv.apply_symm_apply,
+      integralBasis_repr_apply]
+    simp
+  rw [hrepr] at h
+  simpa using h
 
 
 theorem submultSeminorm_house : SubmultSeminorm (house : K → ℝ) :=

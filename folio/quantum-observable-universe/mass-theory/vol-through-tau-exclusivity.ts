@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:vol-through-tau-exclusivity",
-  title: "Is $\\tau$ the only archimedean route to the knot volume?",
+  title: "Exclusivity of $\\tau$ as the archimedean route to the knot volume",
   interprets: "prop:vol-through-tau",
   uses: ["prop:vol-through-tau", "conj:kashaev-volume-conjecture", "def:algebraic-quantum-volume"],
   tags: ["fibre-functor", "knot-volume", "archimedean", "tannaka-krein"],

@@ -2,13 +2,13 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `pontryagin_dual_coxeter_character_structural` proves, for every $n \\geq 2$, that an additive endomorphism of $\\mathbb{Z}/2$ is determined by its value at $1$ and that the transposition $(0\\,1)$ has sign $-1$; the identification $\\mathrm{Hom}(\\mathbb{Z}/2, \\mathbb{C}^\\times) \\cong \\mathbb{Z}/2$, the isomorphism $S_n^{\\mathrm{ab}} \\cong \\mathbb{Z}/2$, and the link to the bar involution are not formalised." },
+    { kind: "note", date: "2026-12-10", body: "lean.ref is `pontryagin_dual_coxeter_character`: for $n \\geq 2$, $S_n^{\\mathrm{ab}} \\simeq \\mathbb{Z}^\\times$ via the sign (`abelianizationPermEquivSign`, from `commutator_perm_eq_alternatingGroup`, valid for every $n$), every character $S_n^{\\mathrm{ab}} \\to \\mathbb{C}^\\times$ is trivial or the sign, and the sign character is non-trivial. Replaces the 2026-11-29 caveat. Not formalised: the identification with the bar-involution $\\mathbb{Z}/2$ in the statement's last sentence." },
   ],
   label: "thm:pontryagin-dual-coxeter-character",
   title:
     "Pontryagin self-duality on abelianised Coxeter group $S_n^{\\mathrm{ab}} \\cong \\mathbb{Z}/2$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.pontryagin_dual_coxeter_character_structural",
+    ref: "qou:QOU.BraidsAndKnots.pontryagin_dual_coxeter_character",
     validation: "not_checked",
   },
   uses: [

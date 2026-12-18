@@ -1,0 +1,47 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-six-rung-obstruction-hierarchy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:six-rung-obstruction-hierarchy",
+  "kind": "remark",
+  "title": "The six-rung relational obstruction hierarchy from Gödel consistency reflection to continuum degeneration",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-causal-writhe-and-tarski-decidability",
+    "papers/speculative-open-problems/blocks/rem-graded-godel-consistency-reflection",
+    "papers/speculative-open-problems/blocks/rem-lacunary-qseries-logical-bridge",
+    "papers/speculative-open-problems/blocks/rem-collatz-substrate-and-kummer-clearance",
+    "papers/speculative-open-problems/blocks/rem-collatz-vtwo-dinf-refutation",
+    "papers/speculative-open-problems/blocks/rem-collatz-eisenstein-backward-tree",
+    "papers/speculative-open-problems/blocks/rem-collatz-q-steiner-and-height-wall",
+    "papers/speculative-open-problems/blocks/rem-pnp-hochschild-two-axis-split",
+    "papers/speculative-open-problems/blocks/rem-pnp-toda-valiant-counting-barriers",
+    "papers/speculative-open-problems/blocks/rem-pnp-transseries-grade-vs-cancelled-surreal",
+    "papers/quantum-observable-universe/blocks/prop-cocenter-trace-and-outer-derivation-wall",
+    "papers/quantum-observable-universe/blocks/prop-skein-transseries-grade-and-counting-decision-barrier",
+    "papers/speculative-open-problems/blocks/rem-rh-kummer-padic-lim1",
+    "papers/speculative-open-problems/blocks/rem-rh-fibre-functor-polarisation",
+    "papers/speculative-open-problems/blocks/rem-bsd-bring-h1-and-kummer-torsion-wall",
+    "papers/speculative-open-problems/blocks/prop-ym-two-strand-quantum-pressure-gap",
+    "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
+    "papers/speculative-open-problems/blocks/rem-ym-coamenability-and-continuum-walls",
+    "papers/speculative-open-problems/blocks/rem-ym-ns-gm-torsion-coupling"
+  ],
+  "tags": [
+    "relational-hierarchy",
+    "obstruction-poset",
+    "hochschild",
+    "lim1",
+    "quantum-pressure"
+  ],
+  "leanRef": "qou:QOU.InformationTheory.SkeinObservationBridge",
+  "text": "six-rung-obstruction-hierarchy.md",
+  "provenance": "authored"
+}

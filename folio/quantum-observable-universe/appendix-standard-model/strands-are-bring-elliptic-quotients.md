@@ -1,4 +1,4 @@
-**Proposition.** *For a strand $i$, let $\mathrm{Stab}(i) \cong S_4$ be its stabiliser in $S_5$ and $\mathrm{Alt}(i) = \mathrm{Stab}(i)\cap A_5 \cong A_4$. Then:*
+*For a strand $i$, let $\mathrm{Stab}(i) \cong S_4$ be its stabiliser in $S_5$ and $\mathrm{Alt}(i) = \mathrm{Stab}(i)\cap A_5 \cong A_4$. Then:*
 
 1. *$g\,\mathrm{Stab}(i)\,g^{-1} = \mathrm{Stab}(g i)$ and $g\,\mathrm{Alt}(i)\,g^{-1} = \mathrm{Alt}(g i)$, so the strands are permuted exactly as these subgroups of $\mathrm{Aut}^+(B) = S_5$.*
 2. *Under the sign-twisted action on charges, the strand vector $u_i = 5e_i - (1,\dots,1)$ is fixed by $\mathrm{Alt}(i)$ and negated by the odd elements of $\mathrm{Stab}(i)$.*

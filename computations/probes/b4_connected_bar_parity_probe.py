@@ -50,18 +50,20 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
-for _p in (str(_COMP), str(_COMP / "substrate")):
+for _p in (str(_COMP), str(_COMP / "substrate"), str(_COMP.parent / "tools" / "qou-substrate" / "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
 import closed_form_tau_M as C  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 
 COMP = str(_COMP)
-Q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
+Q0 = q_at(85)
 
 
 def bar_split(f, q):
@@ -123,7 +125,14 @@ def main() -> int:
     wb.add_assertion("z_is_bar_even", computed=str(bool(z_is_even)), expected="True")
     wb.add_assertion("h_is_bar_odd", computed=str(bool(h_is_odd)), expected="True")
     wb.add_assertion("pn_factor_is_bar_mixed", computed=str(bool(pn_is_mixed)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    _payload = wb.build()
+    _payload["auditOnly"] = True
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(Q0)
+    out = atomic_write_json(
+        os.path.join(COMP, "probes", "b4-connected-bar-parity.witness.json"),
+        _payload,
+    )
 
     print("=== I-par: bar-parity of the connected 4-body building blocks ===")
     print(f"  z  = {float(z_q):.6f}   bar-EVEN  (z(q)=z(q⁻¹))")

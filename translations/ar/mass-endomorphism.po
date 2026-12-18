@@ -13,18 +13,18 @@ msgstr "تشاكل الكتلة الذاتي"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "The mass identity"
-msgstr "متطابقة الكتلة"
+msgid "The Mass Endomorphism and the Categorical Mass Identity"
+msgstr "التشاكل الداخلي للكتلة ومتطابقة الكتلة الفئوية"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Topological mass"
-msgstr "الكتلة الطوبولوجية"
+msgid "Topological Mass Decomposition and Quantum Dilogarithm"
+msgstr "التفكيك الطوبولوجي للكتلة وثنائي اللوغاريتم الكمومي"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Spectral sequence and shell condensation"
-msgstr "المتتالية الطيفية وتكاثف القشرات"
+msgid "Spectral Sequence and Homological Shell Condensation"
+msgstr "المتتالية الطيفية وتكاثف الأغلفة الهومولوجي"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
@@ -43,13 +43,8 @@ msgstr "الحجم العقدي $\\mathfrak{V}$: الربط والاضمحلال
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
-msgstr "إحداثي هيكه $u$ والصيغ المغلقة للمميِّز $\\chi$"
-
-#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
-msgctxt "title"
-msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
-msgstr "الصيغ المغلقة للمميِّز $\\chi$ الدائري ونظرية التمثيلات التقاربية"
+msgid "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms"
+msgstr "الصيغ المغلقة لإحداثي-$u$ لهيكه وللشاخص الدويري $\\chi$"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
@@ -60,3 +55,38 @@ msgstr "الصيغ المغلقة لـ $\\chi$ لكل كتلة، وآليات $\
 msgctxt "title"
 msgid "Hecke-Baer-star foundation and chirality pairing"
 msgstr "أساس هيكه–بير-النجمي وإقران اليدوانية"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$"
+msgstr "Задачи: متطابقة الكتلة والكتلة الطوبولوجية لـ $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Compléments sur l'identité de masse: Complements on the Mass Identity"
+msgstr "Compléments sur l'identité de masse: متممات حول متطابقة الكتلة"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Compléments sur le volume complexe: Complements on Complex Volume"
+msgstr "Compléments sur le volume complexe: متممات حول الحجم المركّب"
+
+#~ msgctxt "title"
+#~ msgid "The mass identity"
+#~ msgstr "متطابقة الكتلة"
+
+#~ msgctxt "title"
+#~ msgid "Topological mass"
+#~ msgstr "الكتلة الطوبولوجية"
+
+#~ msgctxt "title"
+#~ msgid "Spectral sequence and shell condensation"
+#~ msgstr "المتتالية الطيفية وتكاثف القشرات"
+
+#~ msgctxt "title"
+#~ msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
+#~ msgstr "إحداثي هيكه $u$ والصيغ المغلقة للمميِّز $\\chi$"
+
+#~ msgctxt "title"
+#~ msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
+#~ msgstr "الصيغ المغلقة للمميِّز $\\chi$ الدائري ونظرية التمثيلات التقاربية"

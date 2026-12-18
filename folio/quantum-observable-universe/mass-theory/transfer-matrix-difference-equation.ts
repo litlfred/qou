@@ -8,6 +8,8 @@ export default proposition({
   cites: ["iwahori1964"],
   tags: ["transfer-matrix", "hecke-algebra", "difference-equation", "cayley-hamilton"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): formal-check names: \"The formal check is `QOU.TransferMatrixLie.transfer_matrix_difference_equation`, which bundles the quadratic, the recurrence and the root identities.\"" },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"both facts are proved for any commutative ring in `QOU.Conjectures.pow_eq_heckeCoeff` and `QOU.Conjectures.heckeCoeff_closed`.\"" },
     {
       kind: "status",
       date: "2026-12-11",

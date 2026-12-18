@@ -19,7 +19,7 @@ $$
    L(S \cap \mathcal{B})$ for every $S$, then $\mathrm{cum}(S) = 0$ whenever
    $S$ meets both $\mathcal{A}$ and $\mathcal{B}$.*
 
-## What it is for
+**What it is for**
 
 The bond model of binding reads the many-body content of a nucleus off the
 Markov trace: with bonds placed among the nucleons in $S$, in the interleaved
@@ -41,7 +41,7 @@ nucleons outside $S$. At $A = 6$ that is five trace pairs, one of them at
 $n = 18$, in place of fifty-seven traces at $n = 18$; it is the difference
 between an order-six cumulant existing and not.
 
-## What is a theorem and what is a measurement
+**What is a theorem and what is a measurement**
 
 The three items are algebra, true for every set function on every commutative
 ring, and are proved. The two

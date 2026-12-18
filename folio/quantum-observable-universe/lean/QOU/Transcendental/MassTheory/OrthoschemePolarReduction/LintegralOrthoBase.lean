@@ -35,7 +35,6 @@ integral. -/
 theorem lintegral_orthoBase {R ψ : ℝ} (hR : 0 < R) (hψ0 : 0 < ψ) (hψ : ψ < π / 2) :
     ∫⁻ w in orthoBase R ψ, ENNReal.ofReal (1 / (2 * (R ^ 2 - w.1 ^ 2 - w.2 ^ 2)))
       = ENNReal.ofReal (Lob ψ / 2) := by
-  classical
   have hπ : 0 < π := Real.pi_pos
   have hcosψ : 0 < Real.cos ψ := Real.cos_pos_of_mem_Ioo ⟨by linarith, hψ⟩
   set g : ℝ × ℝ → ENNReal :=

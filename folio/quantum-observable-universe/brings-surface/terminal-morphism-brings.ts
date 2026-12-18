@@ -12,9 +12,9 @@ export default example({
     "archimedean-universe",
   ],
   uses: [
+    "def:quantum-observable-universe",
     "thm:descartes",
     "rem:brings-is-qou-passage",
-    "speculative-open-problems:ex:tannaka-krein-su2",
     "prop:vacuum-state",
   ],
   authorNotes: [

@@ -27,10 +27,15 @@ y_λ and the proton↔neutron character difference — the heavy per-λ probe.
 """
 from __future__ import annotations
 
-import json
 import pathlib
+import sys
 
 import sympy as sp
+
+_QOU_SUB_PY = str(pathlib.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in sys.path:
+    sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 eta = sp.symbols("eta", positive=True)
 q = sp.exp(eta)
@@ -98,7 +103,13 @@ observe_opp = sp.simplify(y1 * sp.Abs(ssym) + y2 * sp.Abs(-ssym))
 check("coherent (opposite signs) = (y1-y2)·s  → nulls at y1=y2", sp.simplify(coherent_opp - (y1 - y2) * ssym) == 0)
 check("observe-last (opposite signs) = (y1+y2)·s  → survives", sp.simplify(observe_opp - (y1 + y2) * ssym) == 0)
 # numeric at the proton-pinned q₀
-q0 = sp.Rational(110997859556, 10 ** 11)  # 1.10997859556
+# The live proton pin, exactly (bean qou-q0dr): the 11-digit literal
+# 110997859556/10^11 that stood here was a rounding of the RETIRED muon pin,
+# matching neither documented anchor.
+import os as _os0, sys as _sys0  # noqa: E402
+_sys0.path.insert(0, _os0.path.join(_os0.path.dirname(_os0.path.dirname(_os0.path.abspath(__file__))), "substrate"))
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+q0 = sp.Rational(Q_50_DIGIT_STR)
 eta0 = sp.log(q0)
 s0 = sp.sinh(eta0)
 coh = float((sp.Rational(1, 1) * s0 + sp.Rational(1, 1) * (-s0)))
@@ -167,6 +178,6 @@ _sys.path.insert(0, _os.path.join(_d, "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = _os.path.basename(__file__)
-out.write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 print(f"\nallPassed={ok}; witness → {out.name}")
 raise SystemExit(0 if ok else 1)

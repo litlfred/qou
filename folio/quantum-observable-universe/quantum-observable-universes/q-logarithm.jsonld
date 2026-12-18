@@ -12,20 +12,19 @@
   ],
   "label": "def:q-logarithm",
   "kind": "definition",
-  "title": "$q$-Logarithm (categorical adjoint)",
+  "title": "$q$-Logarithm",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-exponential"
   ],
   "tags": [
     "hopf-algebra",
     "primitive",
-    "q-logarithm",
-    "adjoint"
+    "q-logarithm"
   ],
   "defines": [
     "q-logarithm"
   ],
-  "leanRef": "qou:QOU.QLogarithm",
+  "leanRef": "qou:QOU.QLogarithm.inverse",
   "text": "q-logarithm.md",
   "leanSource": "q-logarithm.lean",
   "provenance": "authored"

@@ -9,7 +9,7 @@ The remarks [Gravity emergent](#rem:gravity-emergent) and [GR aether geometry](#
 **Corollaries.**
 
 1. *No fitting.* Under the hypothesis, the tail prefactor contains no independent parameter: $\alpha/(8\,m_e) = G$ is Catalan's constant, and $8G$ is the Borromean volume.
-2. *$q$-dependence.* If the residual cyclotomic pole structure ([full pole structure](#conj:full-pole-structure-mass-trace)) varies with $q$, then $G_q$ varies identically, and the hypothesis $G_q = G$ fails away from the $q$ at which it holds.
+2. *$q$-dependence.* If the residual cyclotomic pole structure ([full pole structure](#prop:full-pole-structure-mass-trace)) varies with $q$, then $G_q$ varies identically, and the hypothesis $G_q = G$ fails away from the $q$ at which it holds.
 3. *Falsifiability.* Any deviation of the deep-tower mass from $\alpha \cdot \sum_{k \geq 4} \Phi_k$ implies either a new stratum prefactor or a violation of Plancherel completeness.
 
 $\square$

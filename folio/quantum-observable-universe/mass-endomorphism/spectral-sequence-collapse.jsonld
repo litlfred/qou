@@ -19,6 +19,7 @@
   "cites": [
     "references/weibel1994"
   ],
+  "leanRef": "qou:MathlibExt.HochschildSeparableVanishing.separable_hochschild",
   "text": "spectral-sequence-collapse.md",
   "leanSource": "spectral-sequence-collapse.lean",
   "provenance": "authored"

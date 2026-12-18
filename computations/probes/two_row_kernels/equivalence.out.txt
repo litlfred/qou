@@ -1,0 +1,130 @@
+two-row cap equivalence; dps=50 requested; tolerance 1.0e-48 relative; q0 = 1.10997858275138080759166909561
+
+== D  n=6  partitions=11  nonzero y on >=3 rows: 0
+  atom: <=2-row lambda=4  bitwise-equal=4  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.15196833920423160759266569775106614127124096465525
+        tr_M capped=0.15196833920423160759266569775106614127124096465525  rel=0.0
+  free: <=2-row lambda=4  bitwise-equal=4  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.29901501718464007670216042677098383227494947439701
+        tr_M capped=0.29901501718464007670216042677098383227494947439701  rel=0.0
+  tr_m_atom_zn default: atom rel=0.0 free rel=0.0 chi_atom keys same=True chi_atom max rel=0.0
+  tr_m_atom_zn max_rows=2: atom rel=0.0 free rel=0.0 chi_atom entries=4
+  wall (atom+free words): uncapped 0.009 s, capped 0.003 s; entry point default 0.008 s, max_rows=2 0.005 s;  PASS
+
+== T  n=9  partitions=30  nonzero y on >=3 rows: 0
+  atom: <=2-row lambda=5  bitwise-equal=5  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.029144042360972065357254218791869844065838803564736
+        tr_M capped=0.029144042360972065357254218791869844065838803564736  rel=0.0
+  free: <=2-row lambda=5  bitwise-equal=5  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.14207205679730479747049860425505585620688877446833
+        tr_M capped=0.14207205679730479747049860425505585620688877446833  rel=0.0
+  tr_m_atom_zn default: atom rel=0.0 free rel=0.0 chi_atom keys same=True chi_atom max rel=0.0
+  tr_m_atom_zn max_rows=2: atom rel=0.0 free rel=0.0 chi_atom entries=5
+  wall (atom+free words): uncapped 0.066 s, capped 0.007 s; entry point default 0.044 s, max_rows=2 0.014 s;  PASS
+
+== 3He  n=9  partitions=30  nonzero y on >=3 rows: 0
+  atom: <=2-row lambda=5  bitwise-equal=5  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.058596253654436380218956715452130256830877107284181
+        tr_M capped=0.058596253654436380218956715452130256830877107284181  rel=0.0
+  free: <=2-row lambda=5  bitwise-equal=5  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.18817864299948877926347903714586689992069257358943
+        tr_M capped=0.18817864299948877926347903714586689992069257358943  rel=0.0
+  tr_m_atom_zn default: atom rel=0.0 free rel=0.0 chi_atom keys same=True chi_atom max rel=0.0
+  tr_m_atom_zn max_rows=2: atom rel=0.0 free rel=0.0 chi_atom entries=5
+  wall (atom+free words): uncapped 0.065 s, capped 0.007 s; entry point default 0.043 s, max_rows=2 0.014 s;  PASS
+
+== 4He  n=12  partitions=77  nonzero y on >=3 rows: 0
+  atom: <=2-row lambda=7  bitwise-equal=7  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.011237417659767421564199549374410607269662696081261
+        tr_M capped=0.011237417659767421564199549374410607269662696081261  rel=0.0
+  free: <=2-row lambda=7  bitwise-equal=7  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.089409980501930600382047565819885657048241375217175
+        tr_M capped=0.089409980501930600382047565819885657048241375217175  rel=0.0
+  tr_m_atom_zn default: atom rel=0.0 free rel=0.0 chi_atom keys same=True chi_atom max rel=0.0
+  tr_m_atom_zn max_rows=2: atom rel=0.0 free rel=0.0 chi_atom entries=7
+  wall (atom+free words): uncapped 0.394 s, capped 0.013 s; entry point default 0.217 s, max_rows=2 0.035 s;  PASS
+
+== 6Li  n=18  partitions=385  nonzero y on >=3 rows: 0
+  atom: <=2-row lambda=10  bitwise-equal=10  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.00083095963489042603458454278929601607752388409635512
+        tr_M capped=0.00083095963489042603458454278929601607752388409635512  rel=0.0
+  free: <=2-row lambda=10  bitwise-equal=10  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.026734926856263112663873293656529553866636001053183
+        tr_M capped=0.026734926856263112663873293656529553866636001053183  rel=0.0
+  tr_m_atom_zn default: atom rel=0.0 free rel=0.0 chi_atom keys same=True chi_atom max rel=0.0
+  tr_m_atom_zn max_rows=2: atom rel=0.0 free rel=0.0 chi_atom entries=10
+  wall (atom+free words): uncapped 6.756 s, capped 0.041 s; entry point default 3.603 s, max_rows=2 0.214 s;  PASS
+
+== 7Li  n=21  partitions=792  nonzero y on >=3 rows: 0
+  atom: <=2-row lambda=11  bitwise-equal=11  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.00015935900152832697814931074981055015299888872484557
+        tr_M capped=0.00015935900152832697814931074981055015299888872484557  rel=0.0
+  free: <=2-row lambda=11  bitwise-equal=11  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.012702659828116198761524889644153143807119002321604
+        tr_M capped=0.012702659828116198761524889644153143807119002321604  rel=0.0
+  tr_m_atom_zn default: atom rel=0.0 free rel=0.0 chi_atom keys same=True chi_atom max rel=0.0
+  tr_m_atom_zn max_rows=2: atom rel=0.0 free rel=0.0 chi_atom entries=11
+  wall (atom+free words): uncapped 24.466 s, capped 0.054 s; entry point default 12.819 s, max_rows=2 0.442 s;  PASS
+
+== 9Be  n=27  partitions=3010  nonzero y on >=3 rows: 0
+  atom: <=2-row lambda=14  bitwise-equal=14  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.000011783925963754035397286797495747227393653352421142
+        tr_M capped=0.000011783925963754035397286797495747227393653352421142  rel=0.0
+  free: <=2-row lambda=14  bitwise-equal=14  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.0037982860467948023356375707450653400001362494561631
+        tr_M capped=0.0037982860467948023356375707450653400001362494561631  rel=0.0
+  tr_m_atom_zn default: atom rel=0.0 free rel=0.0 chi_atom keys same=True chi_atom max rel=0.0
+  tr_m_atom_zn max_rows=2: atom rel=0.0 free rel=0.0 chi_atom entries=14
+  wall (atom+free words): uncapped 192.339 s, capped 0.070 s; entry point default 102.273 s, max_rows=2 2.162 s;  PASS
+
+== 10B  n=30  partitions=5604  nonzero y on >=3 rows: 0
+  atom: <=2-row lambda=16  bitwise-equal=16  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.0000045436695461234803956310166424284327308512913663642
+        tr_M capped=0.0000045436695461234803956310166424284327308512913663642  rel=0.0
+  free: <=2-row lambda=16  bitwise-equal=16  max rel chi diff=0.0  missing=[] extra(>2 rows)=[]
+        tr_M full =0.0023903692889390256661489295334179651538603320506265
+        tr_M capped=0.0023903692889390256661489295334179651538603320506265  rel=0.0
+  tr_m_atom_zn default: atom rel=0.0 free rel=0.0 chi_atom keys same=True chi_atom max rel=0.0
+  tr_m_atom_zn max_rows=2: atom rel=0.0 free rel=0.0 chi_atom entries=16
+  wall (atom+free words): uncapped 477.296 s, capped 0.087 s; entry point default 244.418 s, max_rows=2 4.351 s;  PASS
+
+| atom | n | max rel diff (chi <=2-row, tr_M, entry point) | uncapped s | capped s | entry default s | entry max_rows=2 s |
+|---|---|---|---|---|---|---|
+| D | 6 | 0.0 | 0.009 | 0.003 | 0.008 | 0.005 |
+| T | 9 | 0.0 | 0.066 | 0.007 | 0.044 | 0.014 |
+| 3He | 9 | 0.0 | 0.065 | 0.007 | 0.043 | 0.014 |
+| 4He | 12 | 0.0 | 0.394 | 0.013 | 0.217 | 0.035 |
+| 6Li | 18 | 0.0 | 6.756 | 0.041 | 3.603 | 0.214 |
+| 7Li | 21 | 0.0 | 24.466 | 0.054 | 12.819 | 0.442 |
+| 9Be | 27 | 0.0 | 192.339 | 0.070 | 102.273 | 2.162 |
+| 10B | 30 | 0.0 | 477.296 | 0.087 | 244.418 | 4.351 |
+
+VERDICT: PASS (preregistered tolerance 1.0e-48 relative)
+
+----- supplementary: python3 -u equivalence.py --monotone -----
+monotone kernels, grouped word (supplementary to the preregistration)
+  D    inter=True  chi_all_lambda  <=2-row=  4 bitwise=  4 max rel=0.0  uncapped 0.001 s capped 0.000 s  PASS
+  D    inter=True  reduced_block   <=2-row=  4 bitwise=  4 max rel=0.0  uncapped 0.001 s capped 0.001 s  PASS
+  D    inter=False chi_all_lambda  <=2-row=  4 bitwise=  4 max rel=0.0  uncapped 0.001 s capped 0.000 s  PASS
+  D    inter=False reduced_block   <=2-row=  4 bitwise=  4 max rel=0.0  uncapped 0.001 s capped 0.001 s  PASS
+  T    inter=True  chi_all_lambda  <=2-row=  5 bitwise=  5 max rel=0.0  uncapped 0.002 s capped 0.001 s  PASS
+  T    inter=True  reduced_block   <=2-row=  5 bitwise=  5 max rel=0.0  uncapped 0.005 s capped 0.001 s  PASS
+  T    inter=False chi_all_lambda  <=2-row=  5 bitwise=  5 max rel=0.0  uncapped 0.002 s capped 0.001 s  PASS
+  T    inter=False reduced_block   <=2-row=  5 bitwise=  5 max rel=0.0  uncapped 0.005 s capped 0.001 s  PASS
+  3He  inter=True  chi_all_lambda  <=2-row=  5 bitwise=  5 max rel=0.0  uncapped 0.002 s capped 0.001 s  PASS
+  3He  inter=True  reduced_block   <=2-row=  5 bitwise=  5 max rel=0.0  uncapped 0.006 s capped 0.001 s  PASS
+  3He  inter=False chi_all_lambda  <=2-row=  5 bitwise=  5 max rel=0.0  uncapped 0.002 s capped 0.001 s  PASS
+  3He  inter=False reduced_block   <=2-row=  5 bitwise=  5 max rel=0.0  uncapped 0.002 s capped 0.001 s  PASS
+  4He  inter=True  chi_all_lambda  <=2-row=  7 bitwise=  7 max rel=0.0  uncapped 0.006 s capped 0.001 s  PASS
+  4He  inter=True  reduced_block   <=2-row=  7 bitwise=  7 max rel=0.0  uncapped 0.023 s capped 0.002 s  PASS
+  4He  inter=False chi_all_lambda  <=2-row=  7 bitwise=  7 max rel=0.0  uncapped 0.006 s capped 0.001 s  PASS
+  4He  inter=False reduced_block   <=2-row=  7 bitwise=  7 max rel=0.0  uncapped 0.025 s capped 0.001 s  PASS
+  6Li  inter=True  chi_all_lambda  <=2-row= 10 bitwise= 10 max rel=0.0  uncapped 0.053 s capped 0.002 s  PASS
+  6Li  inter=True  reduced_block   <=2-row= 10 bitwise= 10 max rel=0.0  uncapped 0.431 s capped 0.004 s  PASS
+  6Li  inter=False chi_all_lambda  <=2-row= 10 bitwise= 10 max rel=0.0  uncapped 0.054 s capped 0.002 s  PASS
+  6Li  inter=False reduced_block   <=2-row= 10 bitwise= 10 max rel=0.0  uncapped 0.364 s capped 0.004 s  PASS
+  7Li  inter=True  chi_all_lambda  <=2-row= 11 bitwise= 11 max rel=0.0  uncapped 0.149 s capped 0.003 s  PASS
+  7Li  inter=True  reduced_block   <=2-row= 11 bitwise= 11 max rel=0.0  uncapped 0.926 s capped 0.004 s  PASS
+  7Li  inter=False chi_all_lambda  <=2-row= 11 bitwise= 11 max rel=0.0  uncapped 0.147 s capped 0.003 s  PASS
+  7Li  inter=False reduced_block   <=2-row= 11 bitwise= 11 max rel=0.0  uncapped 1.088 s capped 0.004 s  PASS
+MONOTONE VERDICT: PASS

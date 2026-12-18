@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:23:43.864555+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:58:21.823393+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [
     {
       "name": "verdict == DERIVED",
@@ -15,23 +15,24 @@
   "durationMs": 0,
   "computation": "interface-factor-categorical-derivation",
   "scriptFile": "computations/probes/interface_factor_categorical_derivation_probe.py",
-  "scriptHash": "0a03f108f00f",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "6dd184714719",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -49,16 +50,16 @@
     },
     "markov_move": {
       "I": {
-        "neg_minus_(pos-h*trx)": "0.0",
-        "bar_minus_(pos-h/2*trx)": "4.33328e-73"
+        "neg_minus_(pos-h*trx)": "-4.02153e-87",
+        "bar_minus_(pos-h/2*trx)": "-1.8144e-87"
       },
       "sigma_1": {
-        "neg_minus_(pos-h*trx)": "0.0",
-        "bar_minus_(pos-h/2*trx)": "7.78222e-73"
+        "neg_minus_(pos-h*trx)": "-5.02691e-88",
+        "bar_minus_(pos-h/2*trx)": "-2.35636e-88"
       },
       "I+sigma_1": {
-        "neg_minus_(pos-h*trx)": "0.0",
-        "bar_minus_(pos-h/2*trx)": "7.07475e-74"
+        "neg_minus_(pos-h*trx)": "-6.03229e-87",
+        "bar_minus_(pos-h/2*trx)": "-2.81193e-87"
       },
       "module_factor_check": {
         "positive": "0.0",
@@ -69,5 +70,7 @@
       "h": "0.209060298796"
     },
     "verdict": "DERIVED"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

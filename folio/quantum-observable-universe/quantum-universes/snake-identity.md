@@ -13,7 +13,7 @@ Let $(\mathbf{C}, \otimes, \mathbf{1})$ be a :refterm[monoidal category]{#monoid
   & V
 \end{tikzcd}
 \\[-0.5em]
-\text{\small (left snake identity)}
+\text{(left snake identity)}
 \end{gathered}
 \qquad\qquad
 \begin{gathered}
@@ -27,7 +27,7 @@ Let $(\mathbf{C}, \otimes, \mathbf{1})$ be a :refterm[monoidal category]{#monoid
   & V^{\vee}
 \end{tikzcd}
 \\[-0.5em]
-\text{\small (right snake identity)}
+\text{(right snake identity)}
 \end{gathered}
 \end{equation}
 ```
