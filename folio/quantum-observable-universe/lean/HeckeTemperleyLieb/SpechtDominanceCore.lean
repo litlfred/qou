@@ -129,7 +129,6 @@ theorem support_subset_colStab_image (T : StandardYoungTableau μ) :
     ∀ a ∈ (standardPolytabloid (k := k) T).support,
       ∃ π : Specht.colStab (sytToTableau T),
         a = Specht.Tabloid.mk ((π : Equiv.Perm (Fin (Specht.nOf μ))) • sytToTableau T) := by
-  classical
   intro a ha
   -- unfold standardPolytabloid to the polytabloid sum
   rw [standardPolytabloid, Specht.polytabloid] at ha
@@ -170,7 +169,6 @@ theorem exists_linearOrder_of_partialOrder {α : Type*} [Fintype α] [DecidableE
     (rtrans : ∀ a b c, r a b → r b c → r a c)
     (rantisymm : ∀ a b, r a b → r b a → a = b) :
     ∃ _ : LinearOrder α, ∀ a b, r a b → a ≤ b := by
-  classical
   -- a globally-injective tie-breaker (the Fintype index)
   let idx : α → ℕ := fun a => (Fintype.equivFin α a : ℕ)
   have hidx : Function.Injective idx := by
@@ -273,7 +271,6 @@ theorem domCount_succ (f : Fin (Specht.nOf μ) → ℕ) (i m : ℕ) :
     domCount f i (m + 1) =
       domCount f i m
         + (Finset.univ.filter (fun l : Fin (Specht.nOf μ) => (l : ℕ) = m ∧ f l ≤ i)).card := by
-  classical
   unfold domCount
   rw [← Finset.card_union_of_disjoint]
   · congr 1
@@ -298,7 +295,6 @@ theorem singleton_filter_card (f : Fin (Specht.nOf μ) → ℕ) (i : ℕ)
     (l₀ : Fin (Specht.nOf μ)) :
     (Finset.univ.filter (fun l : Fin (Specht.nOf μ) => (l : ℕ) = (l₀ : ℕ) ∧ f l ≤ i)).card
       = if f l₀ ≤ i then 1 else 0 := by
-  classical
   by_cases hf : f l₀ ≤ i
   · rw [if_pos hf, Finset.card_eq_one]
     refine ⟨l₀, ?_⟩
@@ -344,7 +340,6 @@ theorem domCount_inj (f g : Fin (Specht.nOf μ) → ℕ)
 no longer moves. -/
 theorem domCount_sat_m (f : Fin (Specht.nOf μ) → ℕ) (i m : ℕ)
     (hm : Specht.nOf μ ≤ m) : domCount f i m = domCount f i (Specht.nOf μ) := by
-  classical
   unfold domCount
   apply congrArg Finset.card
   apply Finset.filter_congr
@@ -358,7 +353,6 @@ so the count no longer moves. -/
 theorem domCount_sat_i (f : Fin (Specht.nOf μ) → ℕ) (i m : ℕ)
     (hbound : ∀ l, f l < Specht.nOf μ) (hi : Specht.nOf μ ≤ i) :
     domCount f i m = domCount f (Specht.nOf μ) m := by
-  classical
   unfold domCount
   apply congrArg Finset.card
   apply Finset.filter_congr
@@ -372,7 +366,6 @@ theorem domCount_sat_i (f : Fin (Specht.nOf μ) → ℕ) (i m : ℕ)
 theorem domCount_clamp (f : Fin (Specht.nOf μ) → ℕ) (i m : ℕ)
     (hbound : ∀ l, f l < Specht.nOf μ) :
     domCount f i m = domCount f (min i (Specht.nOf μ)) (min m (Specht.nOf μ)) := by
-  classical
   rcases le_or_gt (Specht.nOf μ) i with hi | hi
   · rw [domCount_sat_i f i m hbound hi, min_eq_right hi]
     rcases le_or_gt (Specht.nOf μ) m with hm | hm
@@ -584,7 +577,6 @@ of a fintype and a decidable predicate `p`, `#{l | p (σ l)} = #{l | p l}`
 theorem card_filter_perm {α : Type*} [Fintype α] [DecidableEq α]
     (σ : Equiv.Perm α) (p : α → Prop) [DecidablePred p] :
     (Finset.univ.filter (fun l => p (σ l))).card = (Finset.univ.filter p).card := by
-  classical
   refine Finset.card_bij' (fun l _ => σ l) (fun l _ => σ.symm l) ?_ ?_ ?_ ?_
   · intro l hl; rw [Finset.mem_filter] at hl ⊢; exact ⟨Finset.mem_univ _, hl.2⟩
   · intro l hl; rw [Finset.mem_filter] at hl ⊢
@@ -602,7 +594,6 @@ theorem col_downsets_nested {n : ℕ} (f c : Fin n → ℕ) (i m v : ℕ)
         ⊆ ((Finset.univ.filter (fun l : Fin n => c l = v)).filter (fun l : Fin n => (l : ℕ) < m)) ∨
       ((Finset.univ.filter (fun l : Fin n => c l = v)).filter (fun l : Fin n => (l : ℕ) < m))
         ⊆ ((Finset.univ.filter (fun l : Fin n => c l = v)).filter (fun l : Fin n => f l ≤ i)) := by
-  classical
   by_contra hcon
   push_neg at hcon
   obtain ⟨hne1, hne2⟩ := hcon
@@ -637,7 +628,6 @@ theorem col_count_le {n : ℕ} (f c : Fin n → ℕ) (σ : Equiv.Perm (Fin n)) (
     (hmono : ∀ l₁ l₂, c l₁ = c l₂ → (l₁ : ℕ) < (l₂ : ℕ) → f l₁ < f l₂) :
     (Finset.univ.filter (fun l : Fin n => (σ l : ℕ) < m ∧ f l ≤ i)).card
       ≤ (Finset.univ.filter (fun l : Fin n => (l : ℕ) < m ∧ f l ≤ i)).card := by
-  classical
   -- decompose both cards by the column value c
   set cols : Finset ℕ := Finset.image c Finset.univ with hcols
   have hmem_cols : ∀ x : Fin n, c x ∈ cols := by
@@ -737,7 +727,6 @@ theorem dominance_colStab_lemma (T : StandardYoungTableau μ)
     (π : Specht.colStab (sytToTableau T)) :
     domRel (Specht.Tabloid.mk ((π : Equiv.Perm (Fin (Specht.nOf μ))) • sytToTableau T))
       (Specht.Tabloid.mk (sytToTableau T)) := by
-  classical
   -- abbreviations (no `set` on `sytToTableau T` to avoid disturbing π's dependent type)
   set σ : Equiv.Perm (Fin (Specht.nOf μ)) := (π : Equiv.Perm (Fin (Specht.nOf μ))) with hσ
   set f : Fin (Specht.nOf μ) → ℕ := Specht.rowPattern (sytToTableau T) with hf
@@ -808,7 +797,6 @@ theorem exists_order_colStab_decreasing :
         ∀ π : Specht.colStab (sytToTableau T),
           Specht.Tabloid.mk ((π : Equiv.Perm (Fin (Specht.nOf μ))) • sytToTableau T)
             ≤ leadTab T := by
-  classical
   obtain ⟨D⟩ := dominance_relation_exists μ
   have : DecidableRel D.dom := D.domDec
   obtain ⟨ord, hle⟩ :=

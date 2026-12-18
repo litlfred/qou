@@ -54,8 +54,9 @@ from mpmath import mp, mpf
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-# Centralised precision (COMPUTE 65 dps / SERIALIZE 50 dps defaults).
-from _precision import set_compute_dps, fmt  # noqa: E402
+# Centralised precision (COMPUTE 85 dps / SERIALIZE 60 dps).
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 
 from canonical_braid_crossings import (  # noqa: E402
     atom_canonical_crossings, d_for_ctype,
@@ -84,7 +85,7 @@ Q0_STR_FALLBACK = "1.1099785827513808075916690956107688798744991218736"
 # CODATA electron mass (MeV); matches docs/audits gating residual −4.353.
 M_E_MEV_STR = "0.51099895069"
 # B_D AME (MeV) — used ONLY to report the honest residual, never to fit.
-B_D_AME_MEV_STR = _ame_nstr(AME_B_DEUTERON_MEV_VALIDATION, 30)
+B_D_AME_MEV_STR = fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)
 
 
 # ----------------------------------------------------------------------------
@@ -322,7 +323,7 @@ def rho_lambda_of_word(lam, word, q, qi):
 # ----------------------------------------------------------------------------
 def main() -> int:
     t0 = time.time()
-    set_compute_dps()
+    set_compute_dps(85)
     # q comes from the χ cache this script cross-checks against, so both sides
     # of `Σ_w ρ_w = χ^λ` are evaluated at one anchor by construction.
     _cache_path0 = _pb.witness_path("chi-deuteron-h6-at-q0-50dps.witness.json", HERE)
@@ -464,7 +465,7 @@ def main() -> int:
         "crosscheck_max_abs_err_vs_chi_cache": fmt(max_xcheck_err),
         "sum_signed_y_delta_sgn_f": fmt(sum_signed),
         "B_pred_MeV": fmt(B_pred),
-        "B_D_AME_MeV": fmt(B_D_AME),
+        "B_D_AME_MeV": B_D_AME_MEV_STR,
         "rel_err": fmt(rel_err),
         "captured_fraction": fmt(captured),
         "delta_lambda_residual_predicted_m_e": fmt(delta_pred),
@@ -479,8 +480,9 @@ def main() -> int:
             "unreachable without the forbidden back-solve C_knot. Negative result: "
             "Option-E crystal weights do NOT close the Δ_λ gate."
         ),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": by_partition,
-        "compute_time_sec": round(time.time() - t0, 2),
+        "compute_time_sec": f"{time.time() - t0:.2f}",
         "design_note": "docs/audits/2026-05-31-rho-w-crystal-vertex-trace-design.md",
     }
     out_path = HERE / "rho-w-crystal-vertex-trace.witness.json"
@@ -489,11 +491,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out_path.write_text(json.dumps(witness, indent=2) + "\n")
+    _atomic_write_json(out_path, witness)
     print(f"\n[rho_w] closure_status = {closure_status}")
     print(f"[rho_w] witness -> {out_path}")
     print(f"[rho_w] done in {time.time()-t0:.1f}s")

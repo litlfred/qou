@@ -13,6 +13,13 @@ Readings (none chosen by this comparison; all fixed before it, see the audit sec
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 from pathlib import Path
 
@@ -77,8 +84,8 @@ def main() -> int:
                                     "s_nucleon_self_term": mp.nstr(Ra(1), 12),
                                     "T3": mp.nstr(mp.mpf(3) / 2 * b_E0, 12)},
            "named": light, "stats": stats}
-    (HERE / "strand-end-merge-ceiling-ame-comparison.witness.json").write_text(json.dumps(out, indent=2) + "\n")
-    print(json.dumps(out, indent=1))
+    atomic_write_json(HERE / "strand-end-merge-ceiling-ame-comparison.witness.json", out, indent=2, ensure_ascii=True)
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
     return 0
 
 

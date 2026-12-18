@@ -38,6 +38,13 @@ each consumer solver).
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import json
@@ -193,7 +200,7 @@ def main() -> int:
         sample_problem = {"name": "demo SDP", "variables": []}
         decorate_solver_problem(sample_problem, first, enforce_strict=False)
         print(f"\n  Demo decoration on '{first.name}':")
-        print("    " + json.dumps(sample_problem["jet_order_hints"], indent=4))
+        print("    " + json.dumps(sample_problem["jet_order_hints"], indent=4, default=_mpf_strict_json_default))
 
     # Audit witness output
     out = {

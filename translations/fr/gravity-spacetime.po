@@ -13,10 +13,18 @@ msgstr "Gravitation et émergence de l'espace-temps"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Introduction"
+msgid "Kinematics and positioning against canonical quantum-gravity programmes"
+msgstr "Cinématique et positionnement vis-à-vis des programmes canoniques de gravité quantique"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Positioning against canonical quantum-gravity programmes"
-msgstr "Positionnement par rapport aux programmes canoniques de gravitation quantique"
+msgid "Routes to a gravitational coupling"
+msgstr "Voies vers un couplage gravitationnel"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Introduction"
+
+#~ msgctxt "title"
+#~ msgid "Positioning against canonical quantum-gravity programmes"
+#~ msgstr "Positionnement par rapport aux programmes canoniques de gravitation quantique"

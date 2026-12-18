@@ -24,6 +24,6 @@ export default conjecture({
   cites: ["robinson1966", "berarducci-mantova2018"],
   lean: {
     ref: "qou:QOU.Observations.ClassicalLimitStpart",
-    validation: "not_checked",
+    validation: "leanok",
   },
 });

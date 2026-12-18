@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "elliott1953",
+  "type": "article-journal",
+  "title": "Theoretical studies in nuclear structure. V. The matrix elements of non-central forces with an application to the 2p-shell",
+  "author": [
+    {
+      "family": "Elliott",
+      "given": "J. P."
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London A",
+  "issued": {
+    "date-parts": [
+      [
+        1953
+      ]
+    ]
+  },
+  "volume": "218",
+  "page": "345-370"
+}

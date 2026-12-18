@@ -24,6 +24,7 @@ Archimedean (ℝ): `‖·‖`, inner product — §7c.
 -/
 
 import QOU.Transcendental.MassTheory.HyperbolicMetric
+import QOU.Transcendental.MassTheory.HyperbolicMetric.DHEqZeroHeight
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 

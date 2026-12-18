@@ -4,8 +4,7 @@ export default proposition({
   label: "prop:parallel-fibre-noninteraction",
   title: "Parallel placement of one-dimensional channels forms a commutative monoid",
   lean: {
-    ref: "qou:QOU.Information.OneDimChannel.parallel_noninteraction",
-    validation: "not_checked",
+    ref: "qou:QOU.Information.OneDimChannel.parallel_fibre_noninteraction_statement",
   },
   uses: ["def:one-dim-qou-channel"],
   tags: [
@@ -16,6 +15,7 @@ export default proposition({
     "commutative-monoid",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Result-completeness drain (standing rule 2026-12-11): the caveat below names parallel_comm, parallel_assoc, vacuum_parallel and parallel_vacuum, which did not exist; the old ref parallel_noninteraction only restated the multiplicative field of the SplitLinkTrace class. New Lean: TraceChannel (a channel modelled by its trace value), its parallel placement and vacuum, and parallel_fibre_noninteraction_statement proving the product rule, commutativity, associativity and both vacuum identities, i.e. the statement as written. Lean ref moved to it." },
     {
       kind: "caveat",
       date: "2026-11-22",

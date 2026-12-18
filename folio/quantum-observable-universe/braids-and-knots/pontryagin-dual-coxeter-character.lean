@@ -1,5 +1,8 @@
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Data.ZMod.Basic
+import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.GroupTheory.Abelianization.Defs
+import Mathlib.Data.Complex.Basic
 
 /-!
 # `thm:pontryagin-dual-coxeter-character` — Pontryagin self-duality on $S_n^{\mathrm{ab}}$
@@ -106,6 +109,116 @@ theorem pontryagin_dual_coxeter_character_structural
   refine ⟨?_, ?_⟩
   · exact zmodTwo_pontryagin_self_dual_via_value_at_one
   · exact signHom_surjective_witness n hn
+
+
+/-! ## The abelianisation of `S_n` and its character group
+
+The structural theorem above records two witnesses.  The declarations below prove
+the statement itself:
+
+* `commutator_perm_eq_alternatingGroup`: for every finite `α`, the commutator
+  subgroup of `Perm α` is the alternating group `ker sign`.  Mathlib proves this
+  for `|α| ≥ 5` (where `A_n` is perfect, in `Alternating.Centralizer`); the argument here works for every `α`,
+  because a 3-cycle is conjugate in `Perm α` to its square and is therefore a
+  commutator, and the 3-cycles generate `A_n`.
+* `abelianizationPermEquivSign`: `S_n^ab ≃* ℤˣ` for `n ≥ 2`, sending the class of
+  `g` to `sign g`.
+* `character_perm_eq_one_or_sign`: every character `S_n → ℂˣ` is trivial or the
+  sign character, so `Hom(S_n^ab, ℂˣ)` has exactly the two elements `1` and
+  `sign`, and is canonically `ℤˣ ≅ ℤ/2` again. -/
+
+open Equiv Equiv.Perm Subgroup
+
+section Abelianisation
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- A 3-cycle is a commutator in `Perm α`: it has the same cycle type as its
+square, hence is conjugate to it. -/
+theorem threeCycle_mem_commutatorSet {g : Perm α} (hg : IsThreeCycle g) :
+    g ∈ commutatorSet (Perm α) := by
+  apply mem_commutatorSet_of_isConj_sq
+  have h1 : g.cycleType = {3} := hg
+  have h2 : (g * g).cycleType = {3} := hg.isThreeCycle_sq
+  rw [isConj_iff_cycleType_eq, sq, h1, h2]
+
+/-- **The commutator subgroup of `S_n` is `A_n`, for every `n`.** -/
+theorem commutator_perm_eq_alternatingGroup :
+    commutator (Perm α) = alternatingGroup α := by
+  apply le_antisymm
+  · -- `ℤˣ` is commutative, so `sign` kills every commutator.
+    rw [commutator_eq_closure, closure_le]
+    rintro _ ⟨p, q, rfl⟩
+    simp only [SetLike.mem_coe, mem_alternatingGroup, commutatorElement_def, map_mul, map_inv,
+      Int.units_inv_eq_self]
+    rw [mul_assoc]; exact Int.units_mul_self _
+  rw [← closure_three_cycles_eq_alternating, commutator_eq_closure]
+  exact closure_mono fun g hg => threeCycle_mem_commutatorSet hg
+
+/-- The sign character with values in `ℂˣ`. -/
+noncomputable def signCharC : ℤˣ →* ℂˣ := Units.map (Int.castRingHom ℂ).toMonoidHom
+
+/-- **Characters of `S_n`.** Every homomorphism `χ : Perm α →* ℂˣ` is trivial or
+the sign character.  All transpositions are conjugate, so `χ` takes one value
+`u` on them; `u² = χ(τ²) = 1` forces `u = ±1`; and the transpositions generate
+`Perm α`. -/
+theorem character_perm_eq_one_or_sign {x y : α} (hxy : x ≠ y) (χ : Perm α →* ℂˣ) :
+    χ = 1 ∨ χ = signCharC.comp sign := by
+  have hconst : ∀ σ : Perm α, σ.IsSwap → χ σ = χ (swap x y) := by
+    rintro σ ⟨a, b, hab, rfl⟩
+    exact isConj_iff_eq.mp (χ.map_isConj (isConj_swap hab hxy))
+  have hsq : ((χ (swap x y) : ℂˣ) : ℂ) * (χ (swap x y) : ℂ) = 1 := by
+    rw [← Units.val_mul, ← map_mul, swap_mul_self, map_one, Units.val_one]
+  rcases mul_self_eq_one_iff.mp hsq with h | h
+  · left
+    apply MonoidHom.eq_of_eqOn_dense (closure_isSwap (α := α))
+    intro σ hσ
+    rw [hconst σ hσ]
+    exact Units.ext (by simpa using h)
+  · right
+    apply MonoidHom.eq_of_eqOn_dense (closure_isSwap (α := α))
+    intro σ hσ
+    rw [hconst σ hσ]
+    obtain ⟨a, b, hab, rfl⟩ := hσ
+    apply Units.ext
+    simp [signCharC, sign_swap hab, h]
+
+end Abelianisation
+
+/-- **`S_n^ab ≃* ℤˣ` via the sign**, for `n ≥ 2`. -/
+noncomputable def abelianizationPermEquivSign (n : ℕ) (hn : 2 ≤ n) :
+    Abelianization (Perm (Fin n)) ≃* ℤˣ :=
+  haveI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
+  (QuotientGroup.quotientMulEquivOfEq (commutator_perm_eq_alternatingGroup (α := Fin n))).trans
+    (QuotientGroup.quotientKerEquivOfSurjective sign (sign_surjective (Fin n)))
+
+theorem abelianizationPermEquivSign_of (n : ℕ) (hn : 2 ≤ n) (g : Perm (Fin n)) :
+    abelianizationPermEquivSign n hn (Abelianization.of g) = sign g := rfl
+
+/-- **Pontryagin self-duality of `S_n^ab`.** For `n ≥ 2`:
+(1) the abelianisation `S_n^ab` is `ℤˣ ≅ ℤ/2`, the class of `g` going to `sign g`;
+(2) every character `S_n^ab → ℂˣ` is trivial or the sign character; and
+(3) the sign character is not trivial.
+So `Hom(S_n^ab, ℂˣ) = {1, sign}` is again `ℤ/2`, with the unique non-trivial
+character the sign. -/
+theorem pontryagin_dual_coxeter_character (n : ℕ) (hn : 2 ≤ n) :
+    (∀ g : Perm (Fin n), abelianizationPermEquivSign n hn (Abelianization.of g) = sign g) ∧
+    (∀ χ : Abelianization (Perm (Fin n)) →* ℂˣ,
+      χ = 1 ∨ χ = signCharC.comp (abelianizationPermEquivSign n hn).toMonoidHom) ∧
+    signCharC.comp (abelianizationPermEquivSign n hn).toMonoidHom ≠ 1 := by
+  have h01 : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by
+    intro h; exact absurd (congrArg Fin.val h) (by simp)
+  refine ⟨abelianizationPermEquivSign_of n hn, fun χ => ?_, fun h => ?_⟩
+  · rcases character_perm_eq_one_or_sign h01 (χ.comp Abelianization.of) with h | h
+    · left
+      apply Abelianization.hom_ext
+      simpa using h
+    · right
+      apply Abelianization.hom_ext
+      rw [h]; rfl
+  · have := congrArg (fun f => ((f (Abelianization.of (swap ⟨0, by omega⟩ ⟨1, by omega⟩)) : ℂˣ) : ℂ)) h
+    simp [signCharC, abelianizationPermEquivSign_of, sign_swap h01] at this
+    norm_num at this
 
 /-! ## §3b-cond compatibility shim
 

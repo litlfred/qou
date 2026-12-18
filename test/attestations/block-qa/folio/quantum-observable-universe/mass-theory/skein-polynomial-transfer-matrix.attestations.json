@@ -91,6 +91,41 @@
         "reviewed_at": "2026-11-21T08:16:22.109Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: convention-C history sentence reworded ('Under the alternative Convention-C parameter z_C'); no change to the claimed span bound or the Lean. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: S↔L: the sibling has no `skein_polynomial_transfer_matrix`, so the ref resolves to the library stub `lean/QOU/Archimedean/skein_polynomial_transfer_matrix.lean:113-118`. That stub is a self-assuming projection `⟨ctx.claim_i_factorisation, ctx.claim_ii_degree_bound, ctx.claim_iii_binomial_cost⟩` of class fields (library:40-49) and is self-described \"**Placeholder canonical** … The full Lean statement is pending\" (library:9-12). It also states the stale convention-C claim `degree ≤ (Z + N) ^ 2 - 1` (library:44, docstring z = 1/(q^{1/2}+q^{-1/2}) at library:80), while the md now claims a rational function with numerator span ≤ (A−1)(A+3) (md:18-20). The sibling differs from the ref: its theorems are bare arithmetic, `2 * choose A 2 + (A - 1) = A ^ 2 - 1` (sibling lean:103-104, the stale C bound) and Σ(A−i−1) = C(A,2). The sibling docstring still says \"Each V̂_i(q) is a polynomial in q^{1/2}\" (sibling lean:10). Nothing about P_N, z_D, the denominator (q²+1)^{A−1} or the (A−1)(A+3) span is formalised. S↔P: the span bound is correct. Entry exponents of M_i lie in [−k_i, k_i]; the numerator q³M₁₁ + (q²+1)M₂₁ spans ≤ 2k_i+3; the sum is A(A−1)+3(A−1) = (A−1)(A+3) (prf:53-73). The table checks for A = 2, 3, 4, 14, 56, 210 (5, 12, 21, 221, 3245, 44517). Gaps: P_N = ∏V̂_i is taken from the cited factorisation theorem, not proved here. \"The bound is attained\" rests on \"a symbolic check over random crossing sequences for A ≤ 5\" (prf:76-77), though it is not in the statement. The beta-decay consequence calls Q \"the ratio of two Skein polynomials\" but displays a difference (prf:120-130)."
+      },
+      {
+        "field_hash": {
+          "md": "900d5bc27eca",
+          "ts": "f424d67b064a",
+          "lean": "43cc84de3599",
+          "lean_statement": "6d61062b7b96"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:16.983Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref QOU.MassTheory.skein_polynomial_transfer_matrix is a Context-class encoding; the claim P_N = tr_Markov(N(Z,N)) = prod V_i refers to a nuclear braid not defined in Lean, and the denominator/span bound over Z[1/2][q^+-1] is not formalised. Not provable as stated in this pass."
+      },
+      {
+        "field_hash": {
+          "md": "2185af589b1b",
+          "ts": "be42f889213a",
+          "lean": "367c78b48d03",
+          "lean_statement": "a6b11d396c07"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:29:57.512Z",
+        "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
+        "evidence": "skein-polynomial-transfer-matrix.md:11-26 vs .lean SkeinTransfer: chain_readout (row (0,1) times T_j = second row (a_i,b_i), any algebra with sigma^2=h sigma+1), readout_scale, crossingEntries_deg2, skein_transfer_matrix_product (prod of numerators q^3 a_i+(q^2+1) b_i has natDegree <= (A-1)(A+3); sum k_i = C(A,2)). Checked by hand: (a,b)T=(a(ch+d)+bc, ac+bd); one pp crossing gives (1,0), V=z; T_j are polynomials in [[h,1],[1,0]] so commute, first row = chain sigma_i X_i; span sum 2C(A,2)+3(A-1)=(A-1)(A+3). Trace factorisation itself is thm:markov-trace-factorization (uses). Compiled, axioms propext/Classical.choice/Quot.sound. Note: lean.ref bundles bounds+count only; the readout is chain_readout in the same file."
       }
     ],
     "milnor-amalgamated-flow": [

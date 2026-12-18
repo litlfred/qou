@@ -1,4 +1,4 @@
-Extending the two- and three-strand Hecke calculus equipped with the [bar involution](#def:bar-involution) to an arbitrary $n$-strand braid tower brings the Coxeter geometry of the symmetric group $S_n$ to the foreground. The quadratic skein relation deforms the simple reflections of a Coxeter system while preserving reduced-word combinatorics and parabolic coset decompositions.
+Extending the two- and three-strand :refterm[Hecke]{#hecke-algebra} calculus equipped with the [bar involution](#def:bar-involution) to an arbitrary $n$-strand braid tower brings the Coxeter geometry of the symmetric group $S_n$ to the foreground. The quadratic skein relation deforms the simple reflections of a Coxeter system while preserving reduced-word combinatorics and parabolic coset decompositions.
 
 Four foundational properties of Coxeter systems underpin this arbitrary-rank presentation: the strong exchange condition governed by the reflection cocycle, dihedral parabolic transversals that verify the Hecke relations across all ranks, collapse of Tits chamber residues to simple-reflection distinctness, and faithfulness of the geometric root representation.
 

@@ -12,7 +12,7 @@ export default theorem({
     "vertex-operator",
   ],
   lean: { ref: "qou:QOU.Hecke.markov_trace_product",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:vertex-operator"],
 });

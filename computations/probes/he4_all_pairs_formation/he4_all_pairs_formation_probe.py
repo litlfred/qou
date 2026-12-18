@@ -171,7 +171,7 @@ def main() -> int:
     for (Z, N) in [(1, 2), (2, 1), (2, 2)]:
         n = 3 * (Z + N)
         y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, Q0).items()}
-        tr_atom_prod, tr_free_prod = tr_m_atom_zn(Z, N)[:2]
+        tr_atom_prod, tr_free_prod = tr_m_atom_zn(Z, N, max_rows=2)[:2]
         free = atom_braid_word_3A(Z, N, include_inter=False)
         tr_free = _trM(chi_all_lambda_any(free, n, dps=DPS), y)
         prod = atom_braid_word_3A(Z, N, include_inter=True)

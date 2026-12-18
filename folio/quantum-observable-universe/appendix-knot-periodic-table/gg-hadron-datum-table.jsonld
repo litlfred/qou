@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/prop-borromean-two-photon-factorisation",
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
-    "papers/quantum-observable-universe/blocks/rem-particle-nf-table"
+    "papers/quantum-observable-universe/blocks/rem-particle-nf-table",
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-borromean-two-photon-factorisation",
   "cites": [

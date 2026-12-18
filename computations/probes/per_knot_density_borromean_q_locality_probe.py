@@ -50,7 +50,6 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
 import json
@@ -62,10 +61,11 @@ from pathlib import Path
 import mpmath as mp
 from mpmath import mpf
 
-# 50-dps compute discipline (AGENTS.md §Precision goals L1 floor)
-from _precision import set_compute_dps, fmt  # noqa: E402
+# 85-dps compute discipline (AGENTS.md §Precision goals L1 floor)
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 # Import canonical infrastructure
 sys.path.insert(0, str(Path(__file__).parent))
@@ -73,9 +73,7 @@ from _li_2_q_util import per_knot_density_borromean  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 # Constants — anchored on the registry / CODATA values
-# CAL-1 from the registry, not re-typed: the literal here was
-# "0.510998950", CODATA truncated to 9 s.f. (canonical 0.51099895069).
-from codata_constants import M_E_MEV  # noqa: E402  # CAL-1
+from codata_constants import M_E_MEV as _CODATA_M_E_MEV, M_P_MEV_VALIDATION  # noqa: E402
 from mpmath import mpf as mpf_type  # noqa: E402
 
 def _fmt_deep(obj):
@@ -101,7 +99,10 @@ def _fmt_deep(obj):
         return fmt(obj)
     return obj
 
-M_P_CODATA_MEV = mpf(M_P_MEV_VALIDATION)
+M_E_MEV_STR = fmt_datum(_CODATA_M_E_MEV, 11)
+M_P_CODATA_MEV_STR = fmt_datum(M_P_MEV_VALIDATION, 11)
+M_E_MEV = mpf(M_E_MEV_STR)
+M_P_CODATA_MEV = mpf(M_P_CODATA_MEV_STR)
 Q_0 = mpf(Q_50_DIGIT_STR)  # canonical 50-digit substrate pin
 
 # q-locality discipline: tolerance and sweep window
@@ -207,12 +208,12 @@ def run_probe() -> dict:
         ),
         "parameters": {
             "precision": "mpfr",
-            "dps": 50,
-            "Q_0": str(Q_0),
-            "M_E_MEV": str(M_E_MEV),
-            "M_P_CODATA_MEV": str(M_P_CODATA_MEV),
+            "dps": 85,
+            "Q_0": Q_50_DIGIT_STR,
+            "M_E_MEV": M_E_MEV_STR,
+            "M_P_CODATA_MEV": M_P_CODATA_MEV_STR,
             "tolerance_ppm_per_q": TOLERANCE_PPM_PER_Q,
-            "sweep_deltas": list(SWEEP_DELTAS),   # already mpf; do not downcast
+            "sweep_deltas": [mp.nstr(d, 4) for d in SWEEP_DELTAS],
         },
         "results": {
             "linking_weight_at_q0": lw_q0,
@@ -221,7 +222,7 @@ def run_probe() -> dict:
             "gap_ppm_at_q0": gap_ppm,
             "per_knot_density_at_q0": gf_q0,
             "m_p_pred_MeV": m_p_pred,
-            "m_p_codata_MeV": M_P_CODATA_MEV,
+            "m_p_codata_MeV": M_P_CODATA_MEV_STR,
             "relative_error": relative_err,
             "relative_error_pct": relative_err * 100,
             "slopes_by_delta": results,
@@ -282,8 +283,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out_path.write_text(
-        json.dumps(_fmt_deep(witness), indent=2, sort_keys=True) + "\n")
+    atomic_write_json(out_path, _fmt_deep(witness), indent=2)
     print(f"\nWitness written to: {out_path.relative_to(Path.cwd())}")
 
 

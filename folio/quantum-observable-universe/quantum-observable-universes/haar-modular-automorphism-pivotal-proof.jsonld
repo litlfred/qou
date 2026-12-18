@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-haar-modular-automorphism-pivotal",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:haar-modular-automorphism-pivotal",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal"
+  ],
+  "text": "haar-modular-automorphism-pivotal-proof.md",
+  "provenance": "authored"
+}

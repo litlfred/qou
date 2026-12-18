@@ -73,6 +73,13 @@ Honesty: quadrature only, no sampling, no fit; scope-(a); nothing wired; gap
 qou-k5r5 stays OPEN.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import time
 from pathlib import Path
@@ -331,8 +338,7 @@ def main():
           f"bound.")
 
     ms = (time.monotonic_ns() - t0) // 1_000_000
-    Path(__file__).with_name("m1-limit-closed-form.witness.json").write_text(
-        json.dumps({
+    atomic_write_json(Path(__file__).with_name("m1-limit-closed-form.witness.json"), {
         "q0Anchor": "independent",
         "q0AnchorReason": "No substrate pin enters this computation: neither the producer nor its transitive import cone inside computations/ references q_at, q_muon_at, Q_50_DIGIT_STR, q_parameter or resolve_q0_anchor outside comments (AST import-cone walk, 2026-09-03). The probe computes: M_1>0: the whole budget in CLOSED FORM, and whether the route closes.",
             "probe": "m1_limit_closed_form",
@@ -344,7 +350,7 @@ def main():
             "w_opp": "1/2 exactly",
             "checks": checks, "passed": sum(1 for c in checks if c["pass"]),
             "total": len(checks), "ms": int(ms),
-        }, indent=1) + "\n")
+        }, indent=1, ensure_ascii=True)
     for c in checks:
         print(("  PASS  " if c["pass"] else "  FAIL  ") + c["name"] + " -- " + c["detail"])
     print()

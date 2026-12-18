@@ -1,0 +1,26 @@
+Q1 bare (L/ln[2]):
+  a=0 b=7 over  3.0000000000000
+  a=0 b=7 under 3.0000000000000
+  a=0 b=8 over  3.0000000000000
+  a=0 b=8 under 3.0000000000000
+  a=1 b=7 over  3.0000000000000
+  a=1 b=7 under 3.0000000000000
+  a=1 b=8 over  3.0000000000000
+  a=1 b=8 under 3.0000000000000
+3H   over  primary  B = 8.890903 MeV (AME 8.481796284, +4.82 %)
+3H   over  uniform  B = 8.890305 MeV (AME 8.481796284, +4.82 %)
+3H   under primary  B = 8.940253 MeV (AME 8.481796284, +5.41 %)
+3H   under uniform  B = 8.938214 MeV (AME 8.481796284, +5.38 %)
+3He  over  primary  B = 8.915497 MeV (AME 7.718041308, +15.52 %)
+3He  over  uniform  B = 8.912308 MeV (AME 7.718041308, +15.47 %)
+3He  under primary  B = 8.955498 MeV (AME 7.718041308, +16.03 %)
+3He  under uniform  B = 8.952149 MeV (AME 7.718041308, +15.99 %)
+Q3 over: B(3He)-B(3H) = +0.0246 MeV
+Q3 under: B(3He)-B(3H) = +0.0152 MeV
+per-order detail (over, strand-averaged L/ln[2]):
+  ppn 3.016066827
+  pnp 3.006852392
+  npp 3.030605575
+  pnn 3.004233120
+  npn 3.018846788
+  nnp 3.008033552

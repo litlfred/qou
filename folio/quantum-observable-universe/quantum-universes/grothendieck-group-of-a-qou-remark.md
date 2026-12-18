@@ -1,9 +1,9 @@
 The group $K_0(\mathbf{C})$ is the *split* :refterm[Grothendieck group]{#grothendieck-group}, the invariant attached to an additive category without imposing an exact structure; on any semisimple sector every short exact sequence splits and the split and exact Grothendieck groups coincide.
 
-**Trace and quantum dimension.** Whenever $\mathbf{C}$ is a [rigid monoidal category](#def:rigid-monoidal-category) whose unit endomorphisms identify with $R$, every object $X$ is dualizable and carries its categorical trace $\dim_q(X) = \mathrm{tr}(\mathrm{id}_X) \in \mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong R$. Because the categorical trace of a direct sum is the sum of the traces on its summands, $\dim_q(X \oplus Y) = \dim_q(X) + \dim_q(Y)$, the assignment $X \mapsto \dim_q(X)$ descends unconditionally to a group homomorphism
+**Trace and categorical dimension.** Whenever $\mathbf{C}$ is a [rigid monoidal category](#def:rigid-monoidal-category) whose unit endomorphisms identify with $R$, every object $X$ is dualizable and carries its [categorical dimension](#def:categorical-trace) $\operatorname{dim}_{\mathbf{C}}(X) = \mathrm{tr}(\mathrm{id}_X) \in \mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong R$. Because the categorical trace of a direct sum is the sum of the traces on its summands, $\operatorname{dim}_{\mathbf{C}}(X \oplus Y) = \operatorname{dim}_{\mathbf{C}}(X) + \operatorname{dim}_{\mathbf{C}}(Y)$, the assignment $X \mapsto \operatorname{dim}_{\mathbf{C}}(X)$ descends unconditionally to a group homomorphism
 
 $$
-  \dim_q \colon K_0(\mathbf{C}) \longrightarrow R, \qquad [X] \longmapsto \mathrm{tr}(\mathrm{id}_X),
+  \operatorname{dim}_{\mathbf{C}} \colon K_0(\mathbf{C}) \longrightarrow R, \qquad [X] \longmapsto \mathrm{tr}(\mathrm{id}_X),
 $$
 
 with no semisimplicity assumption required.
@@ -14,6 +14,6 @@ $$
   K_0 \;=\; \bigoplus_{\lambda \in \Lambda} \mathbb{Z}\,[V_\lambda] \;\cong\; \mathbb{Z}^{\Lambda}.
 $$
 
-In this basis the *rank* homomorphism $K_0 \to \mathbb{Z}$ sends each $[V_\lambda]$ to $1$, counting simple constituents with multiplicity, and the quantum dimension acts by $\sum_{\lambda \in \Lambda} n_\lambda [V_\lambda] \mapsto \sum_{\lambda \in \Lambda} n_\lambda \dim_q(V_\lambda)$.
+In this basis the *rank* homomorphism $K_0 \to \mathbb{Z}$ sends each $[V_\lambda]$ to $1$, counting simple constituents with multiplicity, and the categorical dimension acts by $\sum_{\lambda \in \Lambda} n_\lambda [V_\lambda] \mapsto \sum_{\lambda \in \Lambda} n_\lambda \operatorname{dim}_{\mathbf{C}}(V_\lambda)$.
 
-**The ring structure.** Because $\otimes$ distributes over $\oplus$ in an $R$-linear :refterm[monoidal category]{#monoidal-category}, the tensor product descends to $K_0(\mathbf{C})$ via $[X]\cdot[Y] = [X \otimes Y]$; when $\mathbf{C}$ is braided this multiplication is commutative with unit $[\mathbf{1}]$, forming the *fusion ring* of $\mathbf{C}$. In a rigid braided category, $\dim_q(X \otimes Y) = \dim_q(X)\dim_q(Y)$ \cite{kassel1995}, so $\dim_q \colon K_0(\mathbf{C}) \to R$ is a ring homomorphism.
+**The ring structure.** Because $\otimes$ distributes over $\oplus$ in an $R$-linear :refterm[monoidal category]{#monoidal-category}, the tensor product descends to $K_0(\mathbf{C})$ via $[X]\cdot[Y] = [X \otimes Y]$; when $\mathbf{C}$ is braided this multiplication is commutative with unit $[\mathbf{1}]$, forming the *fusion ring* of $\mathbf{C}$. In a rigid braided category, $\operatorname{dim}_{\mathbf{C}}(X \otimes Y) = \operatorname{dim}_{\mathbf{C}}(X)\operatorname{dim}_{\mathbf{C}}(Y)$ \cite{kassel1995}, so $\operatorname{dim}_{\mathbf{C}} \colon K_0(\mathbf{C}) \to R$ is a ring homomorphism.

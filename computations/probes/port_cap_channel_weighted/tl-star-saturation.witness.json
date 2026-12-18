@@ -1,0 +1,127 @@
+{
+ "arms": {
+  "positive_band": [
+   {
+    "k": 1,
+    "n": 6,
+    "tl_terms": 12,
+    "trace_numerator_laurent": {
+     "-5": 1,
+     "-3": 5,
+     "-1": 10,
+     "1": 10,
+     "3": 5,
+     "5": 1
+    },
+    "L_over_lnd": "1.0",
+    "dL_over_lnd": "1.0",
+    "classical_G": "1.0",
+    "classical_M_LP_ILP": 1
+   },
+   {
+    "k": 2,
+    "n": 9,
+    "tl_terms": 254,
+    "trace_numerator_laurent": {
+     "-7": 1,
+     "-5": 7,
+     "-3": 21,
+     "-1": 35,
+     "1": 35,
+     "3": 21,
+     "5": 7,
+     "7": 1
+    },
+    "L_over_lnd": "2.0",
+    "dL_over_lnd": "1.0",
+    "classical_G": "2.0",
+    "classical_M_LP_ILP": 2
+   },
+   {
+    "k": 3,
+    "n": 12,
+    "tl_terms": 7734,
+    "trace_numerator_laurent": {
+     "-9": 1,
+     "-7": 9,
+     "-5": 36,
+     "-3": 84,
+     "-1": 126,
+     "1": 126,
+     "3": 84,
+     "5": 36,
+     "7": 9,
+     "9": 1
+    },
+    "L_over_lnd": "3.0",
+    "dL_over_lnd": "1.0",
+    "classical_G": "3.0",
+    "classical_M_LP_ILP": 3
+   }
+  ],
+  "negative_band": [
+   {
+    "k": 1,
+    "n": 6,
+    "tl_terms": 12,
+    "trace_numerator_laurent": {
+     "-5": 1,
+     "-3": 5,
+     "-1": 10,
+     "1": 10,
+     "3": 5,
+     "5": 1
+    },
+    "L_over_lnd": "1.0",
+    "dL_over_lnd": "1.0",
+    "classical_G": "1.0",
+    "classical_M_LP_ILP": 1
+   },
+   {
+    "k": 2,
+    "n": 9,
+    "tl_terms": 254,
+    "trace_numerator_laurent": {
+     "-7": 1,
+     "-5": 7,
+     "-3": 21,
+     "-1": 35,
+     "1": 35,
+     "3": 21,
+     "5": 7,
+     "7": 1
+    },
+    "L_over_lnd": "2.0",
+    "dL_over_lnd": "1.0",
+    "classical_G": "2.0",
+    "classical_M_LP_ILP": 2
+   },
+   {
+    "k": 3,
+    "n": 12,
+    "tl_terms": 7734,
+    "trace_numerator_laurent": {
+     "-9": 1,
+     "-7": 9,
+     "-5": 36,
+     "-3": 84,
+     "-1": 126,
+     "1": 126,
+     "3": 84,
+     "5": 36,
+     "7": 9,
+     "9": 1
+    },
+    "L_over_lnd": "3.0",
+    "dL_over_lnd": "1.0",
+    "classical_G": "3.0",
+    "classical_M_LP_ILP": 3
+   }
+  ]
+ },
+ "q0": "1.1099785827513808075916690956107688798744991218736",
+ "ln_d": "0.698580824894173876038362727441",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorReason": "evaluates at Q0 = Q_50_DIGIT_STR (proton pin)"
+}

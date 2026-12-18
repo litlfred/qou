@@ -1,0 +1,4 @@
+# Preregistration: volume row on O_q(SU(2)) (written before run, 2026-12-13)
+Claim tested (scope a): the volume constraint q-det = ad - q bc = 1 is compatible with the Hopf structure, i.e. Delta is a well-defined algebra map on the quotient: for every defining relation r (lhs - rhs), Delta(lhs) and Delta(rhs) reduce to the same normal form in A (x) A; in particular Delta(ad - q bc) = 1 (x) 1. Also the invariant h satisfies h(det * x) = h(x) trivially because det = 1; so the row is a relation-compatibility statement, not a numerical one.
+Prediction P7: all 7 reductions (ab=qba, ac=qca, bd=qdb, cd=qdc, bc=cb, ad-da=(q-q^-1)bc, ad-q bc=1) are Delta-compatible at q=2, 3/2. Falsified by any mismatch.
+Measurability (c1=c2=0, a topological Chern-class statement) is NOT testable by this algebraic probe and is not attempted here.

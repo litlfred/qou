@@ -30,18 +30,18 @@ This file discharges `ZetaCarlsonType`, the one growth hypothesis left in
 The bound is crude (polynomial growth of `ζ(1+s)` on `Re s ≥ 0`), but Carlson only needs a type
 below `π`, and the functional-equation factor already contributes `π/2`. No measured value enters.
 
-Archimedean step: T1 QOU.Transcendental.Zeta.ZetaGrowth.zetaCarlson_hasType (proved; growth input to Carlson index continuation)
+Archimedean step: T1 zeta_sub_bound_of_one_lt (the marker formerly named `QOU.Transcendental.Zeta.ZetaGrowth.zetaCarlson_hasType`, now in the chain) (proved; growth input to Carlson index continuation)
 (the Abel-summation integral for `ζ` on `Re w ≥ 1` and the functional equation; proved,
 unconditional).
 
 Sorry-free, axiom-free (`#print axioms zeta_neg_eq_of_interpolation'`: `propext`,
 `Classical.choice`, `Quot.sound`).
+
+The other archimedean statements of this file are one per module in the `ZetaGrowth/` chain; import `QOU.Transcendental.Zeta.ZetaGrowth.ZetaNegEqOfInterpolationPrime` for all of them.
 -/
 
 open Complex Filter Topology MeasureTheory Set
-
 namespace QOU.Transcendental.Zeta.ZetaGrowth
-
 open QOU.Transcendental.Zeta.CarlsonReduction
 
 /-- **Abel-summation bound for `ζ` right of `Re w = 1`.** -/
@@ -133,136 +133,5 @@ theorem zeta_sub_bound_of_one_lt {w : ℂ} (hw : 1 < w.re) :
   calc ‖w‖ * ‖∫ t in Ioi (1 : ℝ), g t‖ ≤ ‖w‖ * (1 / w.re) :=
         mul_le_mul_of_nonneg_left hnorm (norm_nonneg _)
     _ = ‖w‖ / w.re := by ring
-
-/-- The bound of `zeta_sub_bound_of_one_lt` extends to the closed half-plane `Re w ≥ 1`, `w ≠ 1`,
-by continuity of `ζ` away from its pole. -/
-theorem zeta_sub_bound {w : ℂ} (hw : 1 ≤ w.re) (hw1 : w ≠ 1) :
-    ‖riemannZeta w - w / (w - 1)‖ ≤ ‖w‖ / w.re := by
-  rcases hw.lt_or_eq with h | h
-  · exact zeta_sub_bound_of_one_lt h
-  have h1 : Continuous (fun ε : ℝ => w + (ε : ℂ)) := continuous_const.add continuous_ofReal
-  have hz : ContinuousAt riemannZeta w := (differentiableAt_riemannZeta hw1).continuousAt
-  have hf : ContinuousAt (fun ε : ℝ => ‖riemannZeta (w + ε) - (w + ε) / (w + ε - 1)‖) 0 := by
-    refine ((hz.comp_of_eq h1.continuousAt (by simp)).sub
-      (h1.continuousAt.div (h1.continuousAt.sub continuousAt_const) ?_)).norm
-    simpa [sub_eq_zero] using hw1
-  have hg : ContinuousAt (fun ε : ℝ => ‖w + ε‖ / (w + (ε : ℂ)).re) 0 :=
-    ContinuousAt.div h1.norm.continuousAt (continuous_re.comp h1).continuousAt
-      (by simp; linarith)
-  have key := le_of_tendsto_of_tendsto (hf.tendsto.mono_left nhdsWithin_le_nhds)
-    (hg.tendsto.mono_left nhdsWithin_le_nhds)
-    (eventually_nhdsWithin_of_forall (s := Ioi (0 : ℝ)) fun ε (hε : 0 < ε) =>
-      zeta_sub_bound_of_one_lt (w := w + ε) (by simp; linarith))
-  simpa using key
-
-/-- `‖cos z‖ ≤ exp |Im z|`. -/
-theorem norm_cos_le_exp_abs_im (z : ℂ) : ‖cos z‖ ≤ Real.exp |z.im| := by
-  have h2 : cos z = (exp (z * I) + exp (-z * I)) / 2 := by
-    rw [← two_cos]; ring
-  rw [h2, norm_div, Complex.norm_two]
-  have ha : ‖exp (z * I)‖ ≤ Real.exp |z.im| := by
-    rw [norm_exp]; exact Real.exp_le_exp.mpr (by simp; exact neg_le_abs _)
-  have hb : ‖exp (-z * I)‖ ≤ Real.exp |z.im| := by
-    rw [norm_exp]; exact Real.exp_le_exp.mpr (by simp; exact le_abs_self _)
-  have := norm_add_le (exp (z * I)) (exp (-z * I))
-  linarith
-
-/-- `‖ζ(1+s)‖ ≤ 2(1 + ‖s‖)` on `Re s ≥ 0`, `‖s‖ ≥ 1`. -/
-theorem norm_zeta_one_add_le {s : ℂ} (hs : 0 ≤ s.re) (h1 : 1 ≤ ‖s‖) :
-    ‖riemannZeta (1 + s)‖ ≤ 2 * (1 + ‖s‖) := by
-  have hs0 : s ≠ 0 := by rintro rfl; simp at h1; linarith
-  have hw : 1 ≤ (1 + s).re := by simp; linarith
-  have hb := zeta_sub_bound hw (by simpa using hs0)
-  have hsimp : (1 + s) / (1 + s - 1) = (1 + s) / s := by ring_nf
-  rw [hsimp] at hb
-  have hn : ‖1 + s‖ ≤ 1 + ‖s‖ := by simpa using norm_add_le (1 : ℂ) s
-  have hp : 0 < ‖s‖ := norm_pos_iff.mpr hs0
-  have hq : ‖(1 + s) / s‖ ≤ 1 + ‖s‖ := by
-    rw [norm_div, div_le_iff₀ hp]; nlinarith [norm_nonneg (1 + s)]
-  have hr : ‖1 + s‖ / (1 + s).re ≤ 1 + ‖s‖ := by
-    rw [div_le_iff₀ (by linarith)]; nlinarith [norm_nonneg (1 + s)]
-  calc ‖riemannZeta (1 + s)‖
-      = ‖(riemannZeta (1 + s) - (1 + s) / s) + (1 + s) / s‖ := by ring_nf
-    _ ≤ ‖riemannZeta (1 + s) - (1 + s) / s‖ + ‖(1 + s) / s‖ := norm_add_le _ _
-    _ ≤ 2 * (1 + ‖s‖) := by linarith
-
-/-- The functional equation in the form used here: for `Re s ≥ 0`, `s ≠ 0`,
-`ζ(−s)/Γ(1+s) = 2 (2π)^{−(1+s)} cos(π(1+s)/2) ζ(1+s)`. -/
-theorem zetaCarlson_eq {s : ℂ} (hs : 0 ≤ s.re) (hs0 : s ≠ 0) :
-    zetaCarlson s = 2 * (2 * (Real.pi : ℂ)) ^ (-(1 + s)) * cos ((Real.pi : ℂ) * (1 + s) / 2) *
-      riemannZeta (1 + s) := by
-  have hn : ∀ n : ℕ, 1 + s ≠ -n := by
-    intro n h
-    have := congrArg re h
-    simp at this
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
-  have hfe := riemannZeta_one_sub hn (by simpa using hs0)
-  rw [show 1 - (1 + s) = -s by ring] at hfe
-  have hG : Gamma (1 + s) ≠ 0 := Gamma_ne_zero hn
-  rw [zetaCarlson, hfe]
-  field_simp
-
-/-- **The exponential-type bound for `ζ(−s)/Γ(1+s)`** on `Re s ≥ 0`, with type `π/2 + 1 < π`.
-Away from the unit disc it follows from the functional equation, `‖cos z‖ ≤ e^{|Im z|}` and the
-Abel-summation bound on `ζ(1+s)`; on the compact part `‖s‖ ≤ 1` from continuity. -/
-theorem zetaCarlson_hasType : HasTypeOnRight zetaCarlson (Real.pi / 2 + 1) := by
-  set K : Set ℂ := Metric.closedBall 0 1 ∩ {z | 0 ≤ z.re}
-  have hK : IsCompact K :=
-    (isCompact_closedBall 0 1).inter_right (isClosed_le continuous_const continuous_re)
-  obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn
-    (continuousOn_zetaCarlson.mono Set.inter_subset_right)
-  refine ⟨max B 4, fun s hs => ?_⟩
-  have hE : 1 ≤ Real.exp ((Real.pi / 2 + 1) * ‖s‖) :=
-    Real.one_le_exp (by positivity)
-  rcases le_or_gt ‖s‖ 1 with h | h
-  · have := hB s ⟨by simpa using h, hs⟩
-    calc ‖zetaCarlson s‖ ≤ max B 4 := this.trans (le_max_left _ _)
-      _ = max B 4 * 1 := (mul_one _).symm
-      _ ≤ max B 4 * Real.exp ((Real.pi / 2 + 1) * ‖s‖) :=
-        mul_le_mul_of_nonneg_left hE (by positivity)
-  · have hs0 : s ≠ 0 := by rintro rfl; norm_num at h
-    rw [zetaCarlson_eq hs hs0]
-    have hpi : (2 * (Real.pi : ℂ)) = ((2 * Real.pi : ℝ) : ℂ) := by push_cast; ring
-    have h2p : ‖(2 * (Real.pi : ℂ)) ^ (-(1 + s))‖ ≤ 1 := by
-      rw [hpi, norm_cpow_eq_rpow_re_of_pos (by positivity)]
-      apply Real.rpow_le_one_of_one_le_of_nonpos
-      · linarith [Real.pi_gt_three]
-      · simp; linarith
-    have hc : ‖cos ((Real.pi : ℂ) * (1 + s) / 2)‖ ≤ Real.exp (Real.pi / 2 * ‖s‖) := by
-      refine (norm_cos_le_exp_abs_im _).trans (Real.exp_le_exp.mpr ?_)
-      have him : ((Real.pi : ℂ) * (1 + s) / 2 : ℂ).im = Real.pi / 2 * s.im := by simp; ring
-      rw [him, abs_mul, abs_of_pos (by positivity)]
-      exact mul_le_mul_of_nonneg_left (abs_im_le_norm s) (by positivity)
-    have hz := norm_zeta_one_add_le hs h.le
-    have hx : 1 + ‖s‖ ≤ Real.exp ‖s‖ := by linarith [Real.add_one_le_exp ‖s‖]
-    have hsplit : Real.exp ((Real.pi / 2 + 1) * ‖s‖) =
-        Real.exp (Real.pi / 2 * ‖s‖) * Real.exp ‖s‖ := by
-      rw [← Real.exp_add]; ring_nf
-    rw [norm_mul, norm_mul, norm_mul, Complex.norm_two, hsplit]
-    calc 2 * ‖(2 * (Real.pi : ℂ)) ^ (-(1 + s))‖ * ‖cos ((Real.pi : ℂ) * (1 + s) / 2)‖ *
-          ‖riemannZeta (1 + s)‖
-        ≤ 2 * 1 * Real.exp (Real.pi / 2 * ‖s‖) * (2 * Real.exp ‖s‖) := by
-          gcongr
-          linarith
-      _ = 4 * (Real.exp (Real.pi / 2 * ‖s‖) * Real.exp ‖s‖) := by ring
-      _ ≤ max B 4 * (Real.exp (Real.pi / 2 * ‖s‖) * Real.exp ‖s‖) :=
-          mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
-
-/-- **`ZetaCarlsonType` holds**: `ζ(−s)/Γ(1+s)` has exponential type `π/2 + 1 < π` on
-`Re s ≥ 0`. -/
-theorem zetaCarlsonType : ZetaCarlsonType :=
-  ⟨Real.pi / 2 + 1, by linarith [Real.pi_gt_three], zetaCarlson_hasType⟩
-
-/-- **`ζ` at the non-positive reals from its values at the negative integers, unconditionally.**
-If `G` is holomorphic on `Re s > 0`, continuous on `Re s ≥ 0`, of exponential type `< π` there,
-and takes the rational values `(-1)^n B_{n+1} / ((n+1) n!)` at `n ∈ ℕ`, then
-`ζ(−s) = Γ(1+s) G(s)` on `Re s ≥ 0`. -/
-theorem zeta_neg_eq_of_interpolation' {G : ℂ → ℂ} {σ : ℝ} (hσ : σ < Real.pi)
-    (hGd : DifferentiableOn ℂ G {z | 0 < z.re}) (hGc : ContinuousOn G {z | 0 ≤ z.re})
-    (hG : HasTypeOnRight G σ)
-    (hval : ∀ n : ℕ, G n = ((-1 : ℚ) ^ n * bernoulli (n + 1) / ((n + 1) * n.factorial) : ℚ)) :
-    ∀ s : ℂ, 0 ≤ s.re → riemannZeta (-s) = Gamma (1 + s) * G s :=
-  zeta_neg_eq_of_interpolation zetaCarlsonType hσ hGd hGc hG hval
 
 end QOU.Transcendental.Zeta.ZetaGrowth

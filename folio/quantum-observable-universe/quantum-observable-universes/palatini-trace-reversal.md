@@ -1,4 +1,4 @@
-**Proposition.** *Let $R$ be a commutative ring in which $2$ is invertible and let $M$ be an $R$-module. For indices $a, b, c, d, m, n \in \{0, 1, 2, 3\}$ let $R^{cd}_{mn} \in M$ be antisymmetric in $c, d$ and in $m, n$, and write*
+*Let $R$ be a commutative ring in which $2$ is invertible and let $M$ be an $R$-module. For indices $a, b, c, d, m, n \in \{0, 1, 2, 3\}$ let $R^{cd}_{mn} \in M$ be antisymmetric in $c, d$ and in $m, n$, and write*
 $$
   \mathrm{Ric}^c_m = \sum_d R^{cd}_{md}, \qquad \mathrm{Scal} = \sum_{c, d} R^{cd}_{cd},
 $$

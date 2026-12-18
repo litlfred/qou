@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "The $\\beta$-decay $S = \\mathfrak{Q}_\\beta/E_0$ realizes candidate (iii): a small sign-flipped $\\mathrm{Im}(q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-im-q-physical-role"
+    "papers/quantum-observable-universe/blocks/rem-im-q-physical-role"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-im-q-physical-role",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-im-q-physical-role",
   "tags": [
     "im-q",
     "decay-width",

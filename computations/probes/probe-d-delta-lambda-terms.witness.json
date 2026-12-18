@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T03:52:12.718333+00:00",
-  "commitSha": "6ca25f9fe2013bf138511d937c5b5147db990e52",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-15T20:11:20.926628+00:00",
+  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
   "assertions": [
     {
       "name": "wedderburn_closure",
-      "computed": "0.0",
+      "computed": "1.5043415332870972761e-81",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-9",
@@ -21,24 +21,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 13,
   "computation": "probe-d-delta-lambda-terms",
   "scriptFile": "probe_d_delta_lambda_terms.py",
-  "scriptHash": "2e99596f25b3",
-  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
+  "scriptHash": "2ddd130181e7",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -49,10 +52,11 @@
   "description": "Deuteron Δ_λ per-partition term analysis: y_λ, χ^λ(β_D) bound/free/q⁻¹, Δχ, and per-block binding y_λ·Δχ for all 11 λ⊢6, from committed 50-dps witnesses. Symbolic relations: Wedderburn closure Σy_λχ^λ=tr_M; bar-conjugate law χ(1/q)=(−1)^Lχ_{λ'}(q); χ_bound zeros; (3,2,1) self-conjugate; magnitude/sign dominance. Δ_λ under-determined at A=2 (1 eq, 11 unknowns); uniform-δ magnitude reported. Structural characterisation, NOT a closure ansatz (Δ_λ gate).",
   "auditOnly": "docs/audits/2026-07-04-deuteron-dressing-is-proton-net.md",
   "parameters": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "beta_D_word_length": 23
   },
   "data": {
+    "weight_family": "markov_y_lambda_convention_D",
     "terms": [
       {
         "lambda": [

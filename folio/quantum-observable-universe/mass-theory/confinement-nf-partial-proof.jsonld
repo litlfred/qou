@@ -22,6 +22,7 @@
   ],
   "cites": [
     "references/schrijver1986theory",
+    "references/goldman-tucker1956",
     "references/macdonald1995"
   ],
   "tags": [
@@ -32,7 +33,7 @@
     "littlewood-richardson",
     "partial-proof"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof",
   "text": "confinement-nf-partial-proof.md",
   "leanSource": "confinement-nf-partial-proof.lean",
   "provenance": "authored"

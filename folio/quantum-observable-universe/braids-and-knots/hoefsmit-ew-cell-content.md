@@ -14,7 +14,7 @@ $$
    $$
 4. *(Closure invariants of the carrier powers.) For $k = 2, 3, 4$, the word $\sigma^{2k}$ in the :refterm[braid group]{#braid-group} $B_2$ of a single strand pair induces the identity permutation of the strand endpoints, so its closure has two components, and its writhe is $2k$.*
 
-### Computed tableau multiplicities
+**Computed tableau multiplicities**
 
 Enumerating the $76$ standard Young tableaux of size $6$ and classifying each of $\sigma_1, \sigma_3, \sigma_5$ on the Hoefsmit seminormal basis vector as sym, alt or mixed gives exactly $20$ tableaux on which all three act diagonally. Their sym/alt patterns occur with multiplicities
 

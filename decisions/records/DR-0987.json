@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0987",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Figures: shared style module + snapshot pipeline wiring (plan A, steps 0–1)",
+  "decides": "Should PR #13063 land: Figures: shared style module + snapshot pipeline wiring (plan A, steps 0–1)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13063",
+      "url": "https://github.com/litlfred/qou/pull/13063"
+    }
+  ],
+  "raisedAt": "2026-12-07T18:43:26Z",
+  "history": [
+    {
+      "at": "2026-12-07T18:43:26Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "Figures: shared style module + snapshot pipeline wiring (plan A, steps 0–1)",
+  "createdAt": "2026-12-07T18:43:26Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13063",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13063",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

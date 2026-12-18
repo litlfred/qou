@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Tactic
+import QOU.Core.FlavourCellUnitPole
 
 /-!
 # The `q = 1` value of the flavour cell is the pole of its energy unit, not a count
@@ -83,11 +84,6 @@ theorem cell_tendsto_classUnit (m : ℝ) :
   have h := cell_tendsto_two_div m _ hc (by norm_num)
   have e : 2 * m / ((1 : ℝ) ^ 2 * (1 + 1) / (1 ^ 4 + 1)) = 2 * m := by ring
   rwa [e] at h
-
-/-- `f = q²(q² − 1)/(q⁴ + 1)` is `(q − 1)·g` with `g = q²(q + 1)/(q⁴ + 1)`. -/
-theorem classUnit_f_eq (q : ℝ) :
-    q ^ 2 * (q ^ 2 - 1) / (q ^ 4 + 1) = (q - 1) * (q ^ 2 * (q + 1) / (q ^ 4 + 1)) := by
-  ring
 
 /-- A unit without a pole (continuous at 1) gives the cell value `0` at `q = 1`. -/
 theorem cell_tendsto_zero_of_continuous (U : ℝ → ℝ) (hU : ContinuousAt U 1) :

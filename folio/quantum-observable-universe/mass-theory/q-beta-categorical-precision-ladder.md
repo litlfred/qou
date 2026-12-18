@@ -1,5 +1,5 @@
 **$\mathfrak{Q}_\beta$ categorical-derivation precision ladder.**
-This derives the free-neutron $\beta$-decay Q-value $\mathfrak{Q}_\beta$ at the :refterm[aether]{#aether} $q_0$ via a four-rung categorical recursion. Residuals are quoted as $(\mathfrak{Q}_\beta^{\mathrm{cat}} - \mathfrak{Q}_\beta^{\mathrm{CODATA}}) / \mathfrak{Q}_\beta^{\mathrm{CODATA}}$, and the ladder approaches CODATA \cite{codata2022} from above, so every rung is positive. At the muon-pinned (CAL-2) parameter $q_0$, the five-rung series reaches a $+0.0071$ ppm residual against CODATA; at the canonical :refterm[proton]{#categorical-proton} pin the same five rungs give $+0.0377$ ppm.
+This derives the free-neutron $\beta$-decay Q-value $\mathfrak{Q}_\beta$ at the :refterm[aether]{#aether} $q_0$ via a four-rung categorical recursion. Residuals are quoted as $(\mathfrak{Q}_\beta^{\mathrm{cat}} - \mathfrak{Q}_\beta^{\mathrm{CODATA}}) / \mathfrak{Q}_\beta^{\mathrm{CODATA}}$, and the ladder approaches CODATA \cite{codata2022} from above, so every rung is positive. At the muon-pinned ($\mathrm{Cal}_q$) parameter $q_0$, the five-rung series reaches a $+0.0071$ ppm residual against CODATA; at the canonical :refterm[proton]{#categorical-proton} pin the same five rungs give $+0.0377$ ppm.
 
 $$
 \boxed{
@@ -20,7 +20,7 @@ where:
   is the single-wrap Form A baseline;
 - $\alpha = (z-1)h/2$ is the single-wrap eigenphase on $V_{(2,1)}$;
 - $b = \sqrt{q^4+q^2+1}/(q^2+1)$ is the Hoefsmit off-diagonal coupling
-  on $V_{(2,1)}$ (per [Hoefsmit seminormal matrix for $V_{(2,1)}$ + Markov-symmetrized cos character](#prop:hoefsmit-V21-cos-symmetrization));
+  on $V_{(2,1)}$ (per [the cosine ansatz on $V_{(2,1)}$](#rem:hoefsmit-V21-cos-ansatz), on the [Hoefsmit matrices](#prop:hoefsmit-V21-cos-symmetrization));
 - $\hbar_q = (q-1)/q$ is the aether :refterm[quantum Planck constant]{#quantum-planck-constant}.
 
 The per-rung categorical sources, the truncation-order and error
