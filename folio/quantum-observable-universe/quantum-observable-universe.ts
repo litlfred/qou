@@ -111,6 +111,7 @@ export default paper({
     chapterRef({ dir: "brings-surface" }), // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
     chapterRef({ dir: "mass-endomorphism" }), // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
     chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
+    chapterRef({ dir: "mechanics-of-the-aether" }), // Mechanics of the Aether: emergence material that cites nothing in Vols II–III (pressure, q-NS and vortices so far; owner 2026-12-18)
 
     // ── Volume II: Elements. Particle definitions, the Standard Model and the
     // eightfold way, nuclei, atoms and molecules, then the emergence chapters.

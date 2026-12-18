@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-alpha-k-derivation-procedure"
   ],
-  "proofSketch": true,
   "text": "alpha-k-derivation-procedure-proof.md",
   "provenance": "authored"
 }
