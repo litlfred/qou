@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.HAdicDrinfeld.Pentagon
 import QOU.BraidsAndKnots.RationalAssociator.BaseChangeAction
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Quasi-bialgebra axioms for the h-adic Drinfeld data
 
@@ -102,6 +105,7 @@ theorem middleCounit_leg23 (U : CounitData D) (x : A ⊗[k] A) :
     simp only [middleCounit, leg23, map_tmul, includeRight_apply, AlgHom.coe_comp,
       Function.comp_apply, AlgHom.id_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
       Algebra.TensorProduct.rid_tmul, Algebra.TensorProduct.lid_tmul, map_one]
+    erw [Algebra.TensorProduct.rid_tmul]
     rw [Algebra.smul_def, Algebra.smul_def, mul_one, Algebra.algebraMap_eq_smul_one,
       smul_mul_assoc, one_mul, TensorProduct.smul_tmul]
   | add x y hx hy => simp only [map_add, hx, hy]
