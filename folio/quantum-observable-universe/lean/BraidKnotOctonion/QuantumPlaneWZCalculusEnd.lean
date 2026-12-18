@@ -27,7 +27,7 @@ This file builds them (`du`, `dv`) and proves:
     `Δ_q² = q² Λ + qi² Λ⁻¹ + 2`,
 
   with `Δ_q` the cleared Casimir of `CovariantQLaplacian` acting through `planeRep`. So the
-  first-order Wess–Zumino calculus already determines the Casimir up to sign, through `Λ`.
+  first-order Wess–Zumino calculus already determines `Δ_q²`, through `Λ`.
 
 The derivatives are built as one algebra map `P → End(P × P × P)`,
 `x ↦ ((f, a, b) ↦ (x f, ∂_u(x f), ∂_v(x f)))` written on the generators, so only the one
