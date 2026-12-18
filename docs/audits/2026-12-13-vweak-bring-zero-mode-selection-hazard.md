@@ -10,7 +10,7 @@ was not opened (arxiv blocked here); this probe does not need it.
 ## What was run
 `computations/eightfold_way/vweak_bring_zero_mode/` (preregistered first, commit before the probe).
 300 variants of the same fixed-point equation: sign s in {-1,+1}, carriers n in {1,2,3,4,6}, genus g in {2..6},
-dressing D in {1, [2]/2, [2]}, Habiro term on/off. Exact mpmath at the proton-pinned q0, every positive cubic root kept.
+dressing D in {1, [2]/2, [2]}, Habiro term on/off. Exact rationals at the proton-pinned q0 (pi through a certified Machin bracket), every positive cubic root kept as a certified rational cut (width 1e-40; the 60-digit mpmath polyroots run of the preregistration gives identical printed output).
 The measured v_weak/m_p enters only at the final comparison.
 
 ## Results
