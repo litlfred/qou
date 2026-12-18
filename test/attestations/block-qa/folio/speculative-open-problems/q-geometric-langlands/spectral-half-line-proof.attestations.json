@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/q-geometric-langlands/spectral-half-line-proof",
+    "path": "folio/speculative-open-problems/q-geometric-langlands/spectral-half-line-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3797de953299",
+          "ts": "b8d8a6c94738"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:38:13.237501Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Explanatory proof: |q^rho| = q^{Re rho} (abs_cpow_ofReal_eq_rpow_re), Hasse-Weil |alpha|=q^{1/2} + injectivity of t->q^t for item 1, functional-equation permutation and reflection rho->1-rho for item 2 (S = 8 - S), names the classes it rests on (HasReebSpectralCoords no instance, IsWeilZeta). Matches reeb_spectrum_on_critical_line / reeb_spectrum_sum_re (compiled)."
+      }
+    ]
+  }
+}

@@ -53,6 +53,21 @@
         "reviewed_at": "2026-12-18T14:42:21.199398Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Structural findings no-narrative-proof + cites-but-no-provedIn confirmed. The statement's main content (L(chi-bar,n) = eps_n/G(chi)·sum chi(a)Cl_n(2 pi a/K) for prime K, nontrivial chi of parity (-1)^{n+1}, and the orthogonality inversion with the (K^{1-n}-1)zeta(n) term) has only a one-sentence sketch in the .md (checked by hand: correct via sum_a chi(a)zeta^{am} = chi-bar(m)G(chi)); no prf: block, no provedIn. lean.ref beta_3_from_jonquiere (lean/BraidKnotOctonion/CyclotomicLValueDecomposition.lean:28, compiles, standard axioms) only proves the rational arithmetic (4-1)(4-2)pi3/(3·4^3) = pi3/32 for a symbol pi3 (MathlibExt/Polylogarithm.lean:43) - it does not touch Clausen functions, Gauss sums or L-values, so it is vacuous for the statement. The beta(3)=pi^3/32 corollary rests on prop:jonquiere-cyclotomic-tate-rationality (not checked here). Needs: provedIn for the classical decomposition (e.g. washington1997 / lewin1981 are in folio/references) + Lean bean, or a prf: block, and lean.ref honest about scope."
+      },
+      {
+        "field_hash": {
+          "md": "269c5b2630b1",
+          "ts": "a0422270313d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:49.358933Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Formulas correct (mpmath 30 dps: Cl3(2pi/5)-Cl3(4pi/5)=sqrt5/2 L((./5),3)=0.9557231435; quartic chi mod 5, n=2: L(chibar,2)=(i/G)sum chi(a)Cl2 both 0.958716-0.145566i; inversion at K=5,n=3,a=1 agrees). Lean twisted_char_sum_eq_inv_mul_gaussSum compiles (axioms propext/Classical.choice/Quot.sound) and is the honest finite core; narrative-only analytic step + bean qou-u7cl would be acceptable. FAIL: cyclotomic-l-value-decomposition.md:1 and :19 claim the span/combination is over Q(zeta_K), and prf:cyclotomic-l-value-decomposition (inversion paragraph, last sentences) justifies it by 'the character values are roots of unity'. Character values mod K are (K-1)-th roots of unity and G(chi) lies in Q(zeta_K, zeta_{K-1}), not Q(zeta_K): for quartic chi mod 5, G(chi)=-1.1756+1.9021i but G(chibar)=+1.1756+1.9021i, so G(chi) is moved by i->-i and is not in Q(zeta_5). Fix: replace Q(zeta_K) by Q(zeta_K, zeta_{K-1}) = Q(zeta_{K(K-1)}) in the statement (line 1 and the 'Each Cl_n ... Q(zeta_K)-linear combination' sentence) and in the proof's last inversion sentence (or restrict to quadratic chi)."
       }
     ],
     "proof-statement-integrity": [

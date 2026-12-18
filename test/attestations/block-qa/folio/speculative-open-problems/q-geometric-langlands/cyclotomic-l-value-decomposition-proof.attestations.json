@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition-proof",
+    "path": "folio/speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e1ec82fc99cb",
+          "ts": "353cbc80bd62"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:49.415891Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Finite step, termwise summation, parity split and inversion all correct (checked by hand and mpmath at K=5). FAIL: final sentence of the Inversion paragraph ('Both directions have coefficients in Q(zeta_K), since G(chi) in Q(zeta_K) ... and the character values are roots of unity') is false: chi values are (K-1)-th roots of unity, G(chi) in Q(zeta_K,zeta_{K-1}); counterexample quartic chi mod 5 (G(chi) != G(chibar) though i->-i fixes Q(zeta_5)). Fix: coefficients in Q(zeta_{K(K-1)}), matching a corrected statement."
+      }
+    ]
+  }
+}
