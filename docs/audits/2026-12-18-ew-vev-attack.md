@@ -182,6 +182,18 @@ Predictions were frozen before any comparison. Observable: N_λ = 1/λ, with m_H
 - **What survives.** On observations alone one set of values survives: the published trees, χ = +1, with C unconstrained and numerically irrelevant. Nothing is adopted.
 - **Wording to check.** `NPSplittingSignOrientation` files the β⁻ label under the C/isospin bit, while the 2026-12-11 ruling ties N5 to χ.
 
+
+### Frobenius/dagger test of the dominant weight (owner question; `/mnt/project-files/ew-vev-attack-2026-12-18/FROB/`)
+
+**Scope-(a) negative.** There is no contradiction with the dagger or involution if the tree carries the smaller weight.
+
+- **The convention-keeping relabelling.** R' = (α↔δ, β↔γ, q→q⁻¹) is an algebra isomorphism. It respects the involution (α* = δ, β* = −qγ) on all four generators, preserves the Haar state on all 16 degree-2 monomials, and fixes [2]h(δα) = q. CHI's relabelling (β, γ fixed) does not respect the involution; its conclusion stands with R'.
+- **Positivity.** h(δα) = ‖α‖² and h(αδ) = ‖δ‖² are both GNS norms, and R' swaps them. The modular operator Δ only says which weight is dominant, not that the tree must use it.
+- **Dagger braiding.** At real q, σ† = σ in both readings. Unitary braiding fails for both unless |q| = 1, so no sign is forced.
+- **Special Frobenius algebra.** K = diag(q, q⁻¹) and K = diag(q⁻¹, q) are both positive and special (μμ† = [2]·id). The Nakayama twist has eigenvalues q^{±2}, so picking "the one > 1" names a matrix slot.
+
+Only a structure that picks a crossing can decide χ, such as the β⁻-vertex tie in the sign-bit walk.
+
 ## Lean and doc hygiene in this PR
 
 - `ElectroweakConditionalDischarge`: the docstrings no longer call the loop sign discharged. It
