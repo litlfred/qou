@@ -148,14 +148,13 @@ theorem qn_succ (q : R) (k : ℕ) : qn q (k + 1) = q ^ k + q⁻¹ * qn q k := rf
 theorem qn_one (q : R) : qn q 1 = 1 := by simp [qn_succ]
 
 /-- The other recursion, `[k+1] = q[k] + q^{−k}`. -/
-theorem qn_succ' {q : R} (hq : q ≠ 0) (k : ℕ) : qn q (k + 1) = q * qn q k + q⁻¹ ^ k := by
+theorem qn_succ' {q : R} (_hq : q ≠ 0) (k : ℕ) : qn q (k + 1) = q * qn q k + q⁻¹ ^ k := by
   induction k with
   | zero => simp [qn_succ]
   | succ k ih =>
     conv_lhs => rw [qn_succ, ih]
     conv_rhs => rw [qn_succ]
     simp only [inv_pow, pow_succ]
-    field_simp
     ring
 
 /-- `[k]` is invariant under `q ↦ q⁻¹`. -/
@@ -172,8 +171,7 @@ theorem qn_mul {q : R} (hq : q ≠ 0) (a b : ℕ) :
   | succ a ih =>
     have hb : q ^ (a + 1) * qn q (b + 1) = q ^ a * qn q b + q ^ (a + b + 1) := by
       rw [qn_succ, mul_add, ← pow_add, show a + 1 + b = a + b + 1 by ring, pow_succ]
-      field_simp
-      ring
+      linear_combination q ^ a * qn q b * mul_inv_cancel₀ hq
     rw [qn_succ q (a + 1), add_mul, hb, mul_assoc, ih, qn_succ q a,
       show a + 1 + b + 1 = (a + b + 1) + 1 by ring, qn_succ q (a + b + 1)]
     ring
@@ -201,20 +199,18 @@ theorem sq_succ_left {q : R} (hq : q ≠ 0) (o z : ℕ) :
     obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (show z ≤ o by omega)
     rw [show z + t - z = t by omega, pow_add, inv_pow, inv_pow]
     try simp only [inv_pow]
-    field_simp
+    linear_combination (-q⁻¹ ^ t) * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ z * q⁻¹ ^ z = 1)
   · subst h
     rw [if_pos le_rfl, if_neg (by omega), Nat.sub_self, show o + 1 - o = 1 by omega, qn_one,
       qn_zero, pow_succ]
     try simp only [inv_pow]
-    field_simp
-    ring
+    linear_combination (-q) * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ o * q⁻¹ ^ o = 1)
   · rw [if_neg (by omega), if_neg (by omega)]
     obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (show o + 1 ≤ z by omega)
     rw [show o + 1 + t - (o + 1) = t by omega, show o + 1 + t - o = t + 1 by omega, qn_succ,
       pow_add, pow_add]
     try simp only [inv_pow]
-    field_simp
-    ring
+    linear_combination qn q t * mul_inv_cancel₀ hq - q * q ^ t * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ o * q⁻¹ ^ o = 1)
 
 theorem sq_succ_right {q : R} (hq : q ≠ 0) (o z : ℕ) :
     sq q o (z + 1) = q⁻¹ * sq q o z - q ^ z * q⁻¹ ^ o := by
@@ -225,27 +221,23 @@ theorem sq_succ_right {q : R} (hq : q ≠ 0) (o z : ℕ) :
     rw [show z + 1 + t - (z + 1) = t by omega, show z + 1 + t - z = t + 1 by omega, qn_succ' hq,
       pow_add, pow_add]
     try simp only [inv_pow]
-    field_simp
-    ring
+    linear_combination -qn q t * mul_inv_cancel₀ hq + q⁻¹ * q⁻¹ ^ t * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ z * q⁻¹ ^ z = 1)
   · subst h
     rw [if_pos le_rfl, if_pos (by omega), Nat.sub_self, show z + 1 - z = 1 by omega, qn_one,
       qn_zero, pow_succ]
     try simp only [inv_pow]
-    field_simp
-    ring
+    linear_combination q⁻¹ * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ z * q⁻¹ ^ z = 1)
   · rcases Nat.eq_or_lt_of_le (show o ≤ z by omega) with h' | h'
     · subst h'
       rw [if_neg (by omega), if_pos le_rfl, Nat.sub_self, show o + 1 - o = 1 by omega, qn_one,
         qn_zero]
       simp only [inv_pow]
-      field_simp
-      ring
+      linear_combination (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ o * q⁻¹ ^ o = 1)
     · rw [if_neg (by omega), if_neg (by omega), show z + 1 - o = (z - o) + 1 by omega, qn_succ]
       obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (show o ≤ z by omega)
       rw [show o + t - o = t by omega, pow_add]
       simp only [inv_pow]
-      field_simp
-      ring
+      linear_combination q ^ t * (by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow] : q ^ o * q⁻¹ ^ o = 1)
 
 
 /-! ### Signed quantum integers on `ℤ` -/
@@ -273,8 +265,7 @@ theorem qZ_succ {q : R} (hq : q ≠ 0) (N : ℤ) : qZ q (N + 1) = q * qZ q N + q
       rw [qn_one, qn_zero]; ring
     · rw [show -((j + 1 : ℕ) : ℤ) + 1 = -(j : ℤ) by push_cast; ring, qZ_neg_nat, qZ_neg_nat,
         neg_neg, zpow_natCast, qn_succ]
-      field_simp
-      ring
+      linear_combination qn q j * mul_inv_cancel₀ hq
 
 theorem sq_eq_qZ (q : R) (o z : ℕ) : sq q o z = qZ q ((o : ℤ) - z) := by
   unfold sq
@@ -416,9 +407,9 @@ theorem weight_swap {q : R} (hq : q ≠ 0) {N : ℕ} (b : Fin N → Fin 2) (k l 
     change psi q k (Function.update b l 1) * kin q 0 = psi q k b * kin q 1 at h2
     simp only [ki, kin, if_true, show (1 : Fin 2) ≠ 0 by decide, if_false] at h1 h2
     have e1 : phiN q l (Function.update b k 0) = phiN q l b * q⁻¹ * q⁻¹ := by
-      field_simp at h1 ⊢; linear_combination h1
+      linear_combination q⁻¹ * h1 - phiN q l (Function.update b k 0) * mul_inv_cancel₀ hq
     have e2 : psi q k (Function.update b l 1) = psi q k b * q⁻¹ * q⁻¹ := by
-      field_simp at h2 ⊢; linear_combination h2
+      linear_combination q⁻¹ * h2 - psi q k (Function.update b l 1) * mul_inv_cancel₀ hq
     rw [e1, e2]; ring
 
 theorem Em_apply' (q : R) {n : ℕ} (a w : Fin (n + 1) → Fin 2) :
@@ -1596,7 +1587,7 @@ theorem markov_fullTwist (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) {n : ℕ}
   rw [markov_cox_eq_quantumTrace' hq hq1 hs tr ht1 hcyc hmark hn, ← gam,
     ← trace_W_fullTwist hq hqn t]
   have h1 : (q ^ 2 + 1) ^ (n + 1) ≠ 0 := pow_ne_zero _ hq1
-  field_simp
+  exact mul_inv_cancel_left₀ h1 _
 
 /-! ## 12. The trace of `γ^p` on each standard module, for every `p` -/
 
@@ -1650,7 +1641,7 @@ theorem markov_gam_pow_explicit (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) {n : ℕ}
   rw [markov_cox_eq_quantumTrace' hq hq1 hs tr ht1 hcyc hmark hn, ← gam,
     ← trace_W_gam_pow_explicit hq hqn p]
   have h1 : (q ^ 2 + 1) ^ (n + 1) ≠ 0 := pow_ne_zero _ hq1
-  field_simp
+  exact mul_inv_cancel_left₀ h1 _
 
 end QOU.Archimedean.SchurWeylTrace
 

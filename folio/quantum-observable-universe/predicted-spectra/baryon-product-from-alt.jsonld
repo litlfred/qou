@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-atom-word-mass-derivation"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-baryon-product-from-alt-sketch"
+  ],
   "cites": [
     "references/fulton1997",
     "references/macdonald1995"

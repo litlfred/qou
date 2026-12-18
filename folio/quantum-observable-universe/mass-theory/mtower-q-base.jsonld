@@ -12,10 +12,7 @@
   ],
   "label": "prop:mtower-q-base",
   "kind": "proposition",
-  "title": "The $q$-base expansion of $\\mathrm{Li}_2^q$, the radial weights and the two-row Markov parameter",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
-  ],
+  "title": "The $q$-base expansion of $1/(n\\,[n]_q)$, the radial weights and the two-row Markov parameter",
   "tags": [
     "mass-tower",
     "markov-trace"
