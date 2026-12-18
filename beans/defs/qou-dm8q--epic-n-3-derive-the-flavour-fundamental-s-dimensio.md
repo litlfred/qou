@@ -22,3 +22,6 @@ Derive N = 3 instead of postulating it. Routes: docs/coordination/eightfold-n3-s
 **Related beans:** qou-8pl3, qou-atsd-t2, qou-atsd-t3, qou-atsd-t4.
 
 Rules: no empirical values in formal proofs; no fitting; literature first; axiom / core-definition / master-parameter changes need Carl's own tap. Cross-front map: project file stability-sm-8fold-2026-12-04/gap-map.md.
+
+## 2026-12-18 — S1 follow-on (PR #15614)
+`QOU/Confinement/AtomicityTangentForm.lean`: T6 proved from the definitions (a dual-number tangent of a J-preserving group is symplectic ⇒ `SelfDualToSymplectic`). T4 evidence at SL₂ only: the diagonal-torus tangent space is K·diag(1,−1), dim 1 = rank 𝔰𝔩₂; general `RankGroupEqRankLie` open. W stays postulated.
