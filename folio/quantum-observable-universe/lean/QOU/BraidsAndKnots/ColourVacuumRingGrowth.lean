@@ -787,7 +787,7 @@ variable (R : Type*) [CommRing R] {m : ℕ}
 /-- The relations `∂ᵢ w = 0`. -/
 inductive ColourRel (w : Fin m → Fin m → Fin m → R) :
     FreeAlgebra R (Fin m) → FreeAlgebra R (Fin m) → Prop
-  | deriv (i : Fin m) :
+  | partialRel (i : Fin m) :
       ColourRel w (∑ j, ∑ k, w i j k • (FreeAlgebra.ι R j * FreeAlgebra.ι R k)) 0
 
 /-- The colour ring `R⟨τ(W)⟩ / (∂ᵢ w)`. -/
@@ -800,9 +800,9 @@ def gen (w : Fin m → Fin m → Fin m → R) (i : Fin m) : ColourRing R w :=
   RingQuot.mkAlgHom R (ColourRel R w) (FreeAlgebra.ι R i)
 
 /-- The defining relations hold in the colour ring. -/
-theorem deriv_eq_zero (w : Fin m → Fin m → Fin m → R) (i : Fin m) :
+theorem partialRel_eq_zero (w : Fin m → Fin m → Fin m → R) (i : Fin m) :
     ∑ j, ∑ k, w i j k • (gen w j * gen w k) = 0 := by
-  have h := RingQuot.mkAlgHom_rel R (ColourRel.deriv (w := w) i)
+  have h := RingQuot.mkAlgHom_rel R (ColourRel.partialRel (w := w) i)
   simpa [gen, map_sum, map_smul, map_mul] using h
 
 /-- `ε` as an `R`-valued form. -/
@@ -811,9 +811,9 @@ def epsW : Fin 3 → Fin 3 → Fin 3 → R := fun a b c => (eps3 a b c : R)
 /-- **For `w = ε` the generators commute** (Dubois-Violette §6.3). -/
 theorem epsW_gen_comm (j k : Fin 3) :
     gen (epsW (R := R)) j * gen epsW k = gen epsW k * gen epsW j := by
-  have h0 := deriv_eq_zero (epsW (R := R)) 0
-  have h1 := deriv_eq_zero (epsW (R := R)) 1
-  have h2 := deriv_eq_zero (epsW (R := R)) 2
+  have h0 := partialRel_eq_zero (epsW (R := R)) 0
+  have h1 := partialRel_eq_zero (epsW (R := R)) 1
+  have h2 := partialRel_eq_zero (epsW (R := R)) 2
   have e : ∀ a b c, epsW (R := R) a b c = (eps3 a b c : R) := fun _ _ _ => rfl
   simp only [Fin.sum_univ_three, e] at h0 h1 h2
   simp [eps3] at h0 h1 h2
