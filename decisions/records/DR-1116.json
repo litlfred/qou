@@ -1,15 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1116",
-  "status": "raised",
+  "status": "closed",
   "kind": "named-choice",
   "milestone": "qou-nt00",
-  "title": "N54: The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the Lipkin–Nogami shared-core conjecture",
+  "title": "N54: Relabelled a fit: the pair-preformation factor $\\tfrac{1}{20}$ for α parents with $N = 126$ enters only the α half-life check",
   "decides": "Can named choice N54 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N54: The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the Lipkin–Nogami shared-core conjecture. It enters only the α half-life check.",
+  "statement": "N54: Relabelled a fit: the pair-preformation factor $\\tfrac{1}{20}$ for α parents with $N = 126$ enters only the α half-life check. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice.",
   "topics": [
     "named-choices",
-    "production-nuclear-arm"
+    "retired"
   ],
   "participants": [
     {
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L21",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L21"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L56",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L56"
     }
   ],
   "history": [
@@ -43,28 +43,28 @@
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 16,
+    "order": 51,
     "groupCell": "",
-    "group": "Production nuclear arm (selected constants)",
+    "group": "Retired",
     "idCell": ":defterm[N54]{#named-choice-n54}",
-    "statementCell": "The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the [Lipkin–Nogami shared-core conjecture](#conj:lipkin-nogami-shared-core-qbeta-qalpha). It enters only the α half-life check.",
+    "statementCell": "Relabelled a fit: the pair-preformation factor $\\tfrac{1}{20}$ for α parents with $N = 126$ enters only the α half-life check. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice.",
     "restsOnCell": ":refterm[N51]{#named-choice-n51}",
     "ids": [
       "N54"
     ],
-    "counted": true,
-    "epic": "qou-nt14",
-    "blockedBy": [
-      "qou-nq51"
-    ]
+    "counted": false,
+    "epic": "qou-nt00"
   },
+  "outcome": "relabelled",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
   "context": "Rests on or refers to N51.",
   "workItem": "qou-nq54",
-  "summary": "N54: The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the Lipkin–Nogami shared-core conjecture",
+  "summary": "N54: Relabelled a fit: the pair-preformation factor $\\tfrac{1}{20}$ for α parents with $N = 126$ enters only the α half-life check",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L21",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L56",
   "tags": {
     "roles": [
       "adjudicator",

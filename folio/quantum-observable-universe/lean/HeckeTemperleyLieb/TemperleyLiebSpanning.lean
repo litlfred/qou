@@ -150,6 +150,13 @@ theorem tl2_span_eq_top :
     · rw [tl2e, e_sq, ← Algebra.smul_def]
       exact Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
 
+/-- **Coordinates in `TL₂(δ)`**: every element is `a • 1 + b • e₀`. The element form of
+`tl2_span_eq_top`, for callers that work in the algebra rather than with submodules. -/
+theorem tl2_exists_coord (t : TL2 (R := R) δ) : ∃ a b : R, a • 1 + b • tl2e (R := R) δ = t := by
+  have hmem : t ∈ Submodule.span R ({1, tl2e (R := R) δ} : Set (TL2 (R := R) δ)) := by
+    rw [tl2_span_eq_top]; exact Submodule.mem_top
+  exact Submodule.mem_span_pair.mp hmem
+
 /-- **`{1, e₀}` is linearly independent in `TL₂(δ)`**, restated from
 `TemperleyLiebAlgebra.tl2_linearIndependent` in the `LinearIndependent` form
 `Basis.mk` wants. The mathematical content is entirely that lemma's. -/

@@ -24,6 +24,7 @@ export default theorem({
   ],
   cites: ["bergman1978"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"Lean statement pending\" for the cited composition-diamond theorem." },
     {
       kind: "status",
       date: "2026-12-11",

@@ -1,6 +1,6 @@
 Every particle is built from knots and links embeddable on :refterm[Bring's surface]{#brings-surface}. The building blocks are catalogued here.
 
-## Visual convention
+**Visual convention**
 
 - **Solid** (filled ●) = particle
 - **Outlined** (hollow ○) = antiparticle
@@ -8,7 +8,7 @@ Every particle is built from knots and links embeddable on :refterm[Bring's surf
 
 The mirror operation $\sigma$ reverses all crossings. For chiral knots, it produces a distinct knot. For amphichiral knots, it returns the same knot.
 
-## Table 1: Fundamental knots
+**Table 1: Fundamental knots**
 
 Throughout Tables 1, 3, and 5, $J(q)$ denotes the unknot-normalized Jones polynomial determined by $J(0_1) = 1$ and the skein relation $q^{-1} J(L_+) - q J(L_-) = (q^{1/2} - q^{-1/2}) J(L_0)$ (specializing the two-variable HOMFLY polynomial at $v = q$, $z = q^{1/2} - q^{-1/2}$).
 
@@ -16,23 +16,23 @@ See [Table 1](#tbl:building-block-knots-table1-data).
 
 Torus knots have $\mathrm{Vol} = 0$. Their mass arises entirely from crossing energy at $q \neq 1$.
 
-## Table 2: Derived knots
+**Table 2: Derived knots**
 
 See [Table 2](#tbl:building-block-knots-table2-data).
 
 The figure-eight knot $4_1$ is amphichiral. Its volume $\mathrm{Vol}(4_1) = 2.0299$ drives the mass mechanism ([cohomological embedding](#prop:cohomological-embedding)).
 
-## Table 3: Links
+**Table 3: Links**
 
 See [Table 3](#tbl:building-block-knots-table3-data).
 
-## Table 4: Mirror completion
+**Table 4: Mirror completion**
 
 Table 4 lists each word's mirror, which is the knot of its [antiparticle](#def:antiparticle): the antiparticle is the mirror word with the dual strand weights.
 
 See [Table 4](#tbl:building-block-knots-table4-data).
 
-## Mass from knot energy
+**Mass from knot energy**
 
 The mass of a knot $K$ is:
 
@@ -42,16 +42,16 @@ $$
 $$
 
 - **Torus knots** ($\mathrm{Vol} = 0$): Mass comes from crossing energy; in the two-strand torus-knot model the trefoil yields $m_{e} = 3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$.
-- **Hyperbolic knots** ($\mathrm{Vol} > 0$): Mass combines volume and crossing terms. At the active proton-pinned aether parameter $q_0$, the figure-eight Higgs period coupling gives $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ as a $+211.21\;\mathrm{ppb}$ forward prediction (while the ideal-layer CAL-2 muon-ratio pin stays on hold pending rederivation from the muon carrier).
+- **Hyperbolic knots** ($\mathrm{Vol} > 0$): Mass combines volume and crossing terms. At the active proton-pinned aether parameter $q_0$, the figure-eight Higgs period coupling gives $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ as a $+211.21\;\mathrm{ppb}$ forward prediction (while the ideal-layer $\mathrm{Cal}_q$ muon-ratio pin stays on hold pending rederivation from the muon carrier).
 - **Links**: Linking numbers and hyperbolic link complements govern multi-component closures, including the primary three-strand charged-lepton ladder ($e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, and $\tau^-: \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$ Whitehead link with $\mathrm{Vol}(5^2_1) = 4G \approx 3.6639$).
 
-## Jones polynomial at $q = q_0$
+**Jones polynomial at $q = q_0$**
 
 See [Table 5](#tbl:building-block-knots-table5-data).
 
 Evaluating the exact polynomials $J(q)$ of Tables 1--3 at the proton-anchored aether parameter $q_0 \approx 1.10997858$ yields the numerical values in Table 5, encoding the $q$-deformation of each knot's categorical action.
 
-## Table 5: Categorical action at $q = q_0$
+**Table 5: Categorical action at $q = q_0$**
 
 The categorical action $\mathfrak{S}_q(K) = \mathrm{tr}_\tau(\rho(\mathcal{B}_K))$ decomposes into a hyperbolic volume term and a crossing energy term. 
 

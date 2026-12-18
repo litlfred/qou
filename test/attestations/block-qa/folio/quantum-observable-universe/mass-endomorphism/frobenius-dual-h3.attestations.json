@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/frobenius-dual-h3",
-    "path": "folio/quantum-observable-universe/mass-theory/frobenius-dual-h3"
+    "id": "folio/quantum-observable-universe/mass-endomorphism/frobenius-dual-h3",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/frobenius-dual-h3"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

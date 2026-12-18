@@ -45,4 +45,4 @@ $$
 
 5. **Shell confluence.** On the capacitated shell fibers $u_s + w_s = C_s$ with every $C_s \ge 1$, the $S - 1$ adjacent single-shell promotions $u_{s+1} w_s \to u_s w_{s+1}$ are globally confluent: any two reducts of one occupation have a common reduct, and each total occupation has exactly one normal form, the bottom-up filling.
 
-The Graver, circuit, universal Gröbner and Gröbner-fan counts of $\ker_{\mathbb{Z}}(A_0)$ are [the chamber enumeration conjecture](#conj:nuclear-chamber-graver-enumeration).
+The Graver, circuit, universal Gröbner and Gröbner-fan counts of $\ker_{\mathbb{Z}}(A_0)$ are not claimed here; they are stated as a separate conjecture.

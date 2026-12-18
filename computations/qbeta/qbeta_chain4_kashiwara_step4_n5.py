@@ -41,14 +41,15 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
+set_compute_dps(85)
 
 # Residue A — established by PR #1727 (simple pole, fibre-level, anchor-independent)
 RESIDUE_A = mp.mpf("1.804e-15")
 # Proton-pinned q_0 (post 2026-05-28 re-pin)
-Q_PROTON_50 = mp.mpf("1.10997858275138080759166909561")
+Q_PROTON_50 = q_at(85)
 # Muon-pinned q_0 for cross-anchor (Step 5b)
-Q_MUON_50 = mp.mpf("1.1099785955541805752815940796095093779932822799587")
+Q_MUON_50 = q_muon_at(85)
 
 
 def h_q(q: mp.mpf) -> mp.mpf:

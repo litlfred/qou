@@ -12,7 +12,7 @@ Archimedean step: T3 hoefsmitB_bar_invariant
 namespace QOU.BraidKnot
 
 -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1987] doi:10.2307/1971403
 -- Ref: [wenzl1988] doi:10.1007/BF01239526
 theorem hoefsmitB_bar_invariant (q : ℝ) (_hq : 0 < q) :
     hoefsmitB q⁻¹ = hoefsmitB q := by

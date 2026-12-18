@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "75caea18db86",
+          "ts": "4866561befdb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-15154",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T11:43:02.218Z",
+        "reviewed_sha": "e15fae22cb4db4e591b5c991c3277db5d58867ef",
+        "evidence": "Statement (x, u in R^d, A = {i : u_i > 0}, M symmetric, p(O, j); stationarity x_j = sum_{i in A} M_ji u_i on A and x_j = 0 off A; then (1) sum_j x_j p(O,j) = sum_{i,j in A} u_i M_ij p(O,j), (2) i in A iff u_i > 0, (3) x != 0 implies A nonempty) matches QOU.ParticleInteractions.confinement_frobenius_reciprocity at e15fae22cb: hypotheses hsymm, hlin (physExp O = sum_j x_j pairing O j), hstat, hsupp; conclusions item 1, mem_activeSet, and ((exists i, x i != 0) -> (activeSet u).Nonempty). Lean allows d = 0, more general than d >= 1. Proof route matches: drop off-support terms (Finset.sum_subset), substitute stationarity, exchange sums, apply symmetry; item 3 by contradiction from support. Reviewer read the diff; authoring thread reports lean-direct exit 0; sorry-free."
+      }
+    ]
+  }
+}

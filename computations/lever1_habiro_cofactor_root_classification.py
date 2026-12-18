@@ -104,17 +104,35 @@ def main() -> int:
         for f, _mult in facs:
             deg = sp.Poly(f, q).degree()
             if deg >= 1 and not is_cyclotomic(f):
-                coeffs = [complex(c) for c in sp.Poly(f, q).all_coeffs()]
-                roots = mp.polyroots(coeffs, maxsteps=250, extraprec=120)
-                mods = sorted(float(abs(r)) for r in roots)
-                on = sum(1 for m_ in mods if abs(m_ - 1) < 1e-9)
-                off_pairs = sum(1 for m_ in mods if m_ > 1 + 1e-9)     # each >1 root pairs with 1/r
+                from exact_algebraic import all_roots_mp
+                poly_f = sp.Poly(f, q)
+                coeffs = [int(c) for c in poly_f.all_coeffs()]
+                assert deg % 2 == 0 and coeffs == coeffs[::-1]
+                half = deg // 2
+                u_sym = sp.Symbol("u")
+                cheb = [sp.Integer(2), u_sym]
+                for k_c in range(2, half + 1):
+                    cheb.append(sp.expand(u_sym * cheb[-1] - cheb[-2]))
+                p_expr = sp.Integer(coeffs[half])
+                for k_c in range(1, half + 1):
+                    p_expr += coeffs[half - k_c] * cheb[k_c]
+                p_poly = sp.Poly(sp.expand(p_expr), u_sym)
+                # Exact Sturm count over Q: |q| = 1 iff u = q + 1/q is real in [-2, 2].
+                on = 2 * int(p_poly.count_roots(sp.Integer(-2), sp.Integer(2)))
+                off_pairs = (deg - on) // 2
+                u_roots = all_roots_mp([int(c) for c in p_poly.all_coeffs()], dps=25, multiplicity=True)
+                q_roots = []
+                for ur in u_roots:
+                    disc = mp.sqrt(mp.mpc(ur) ** 2 - 4)
+                    q_roots.append((mp.mpc(ur) + disc) / 2)
+                    q_roots.append((mp.mpc(ur) - disc) / 2)
+                max_mod = max(abs(r) for r in q_roots)
                 gt1 = off_pairs
                 salem = (gt1 == 1 and on == deg - 2)                  # Salem: exactly one off pair
                 any_salem = any_salem or salem
                 rows[n] = dict(deg=deg, on_circle=on, off_pairs=off_pairs,
-                               max_mod=max(mods), salem=salem)
-                print(f"  {n:>2} {deg:>4} {on:>10} {off_pairs:>10} {max(mods):>10.4f} {str(salem):>8}")
+                               max_mod=mp.nstr(max_mod, 15), salem=salem)
+                print(f"  {n:>2} {deg:>4} {on:>10} {off_pairs:>10} {mp.nstr(max_mod, 5):>10} {str(salem):>8}")
 
     off_growth = [rows[n]["off_pairs"] for n in sorted(rows)]
     multiple_off = all(v >= 2 for v in off_growth)   # NOT Salem: ≥2 off-circle pairs each

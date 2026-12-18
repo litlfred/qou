@@ -102,13 +102,9 @@ theorem acoustic_horizon_conditions {K : Type*} [CommRing K] [LinearOrder K] [Is
     ctx.mach = 1 :=
   (acoustic_horizon_criterion_iff).mp ctx.transonic
 
-/-- **Non-degeneracy + energy condition** hold on the horizon surface.
-    **Assumed, not derived here:** bundles `ctx.nondegenerate` and
-    `ctx.energy_condition` from `[AcousticHorizonContext]`. -/
--- Ref: [leitner2026] prop:acoustic-horizon-conditions
-theorem acoustic_horizon_regularity {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : AcousticHorizonContext K] :
-    ctx.gradMachSq ≠ 0 ∧ 0 ≤ ctx.T00 := by
-  exact ⟨ctx.nondegenerate, ctx.energy_condition⟩
+-- `acoustic_horizon_regularity` restated the hypotheses `AcousticHorizonContext.nondegenerate` and `AcousticHorizonContext.energy_condition` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `AcousticHorizonContext.nondegenerate` and `AcousticHorizonContext.energy_condition`.
 
 /-- **Brane Hawking temperature.** Substituting `ℏ_q = (q−1)/q` into
     `T_H = ℏ_q κ_H / (2π c_s)` gives `T_H = (q−1)/(2π q) · κ_H / c_s`, stated with

@@ -39,3 +39,13 @@ msgstr "纽结算子能量"
 msgctxt "title"
 msgid "Braiding Relations and the Spectral Filter"
 msgstr "辫结关系与谱滤子"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Задачи: trefoil crossing energy and building-block $q$-momenta"
+msgstr "Задачи: 三叶结交叉能量与基本构件 $q$-动量"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Notes et remarques: crossing weights and the three energy terms"
+msgstr "Notes et remarques: 交叉权与三项能量项"

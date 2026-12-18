@@ -1,4 +1,4 @@
-*The **:defterm[proton]{#categorical-proton}** is the baryon governed by the $2 + 1$ strand-weight partition: two up quarks (strand weight $T_3 = +\tfrac12$) and one :refterm[down quark]{#down-quark} (strand weight $T_3 = -\tfrac12$) bound within the Borromean braid $\mathcal{B}_3$.*
+*The **:defterm[proton]{#proton}**, or **:defterm[categorical proton]{#categorical-proton}**, is the baryon governed by the $2 + 1$ strand-weight partition: two up quarks (strand weight $T_3 = +\tfrac12$) and one :refterm[down quark]{#down-quark} (strand weight $T_3 = -\tfrac12$) bound within the Borromean braid $\mathcal{B}_3$.*
 
 $$
   \mathfrak{p} = \mathcal{B}_3(\mathfrak{u},\mathfrak{u},\mathfrak{d})

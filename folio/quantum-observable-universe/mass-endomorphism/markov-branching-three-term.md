@@ -13,7 +13,7 @@ $$
   \boxed{\;\; [m+2]_q \;+\; [m]_q \;=\; [2]_q\,[m+1]_q. \;\;}
 $$
 
-## One identity, every level of the tower
+**One identity, every level of the tower**
 
 The Bratteli diagram of the tower $H_2(q) \subset H_3(q) \subset \cdots$ branches a
 two-row shape $\lambda = (n-k,k)$ into the two shapes obtained by adding a box to the
@@ -36,7 +36,7 @@ aether parameter $[2]_q \ge 2$; over $\mathbb{C}$, however, $q^{2} = -1$ makes t
 weights undefined. The recursion is therefore an identity of the *real* tower, and the
 qualification travels with it.
 
-## What it buys
+**What it buys**
 
 Three facts the framework uses separately are the same fact.
 

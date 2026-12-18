@@ -1,4 +1,4 @@
-**Proof.** The cubic comes from Bring's defining equations by elimination, and the two elliptic curves come from reading that one cubic in two ways: as a curve in the plane with coordinates $(X,z)$, and as a polynomial in $X$ alone for fixed $z$.
+The cubic comes from Bring's defining equations by elimination, and the two elliptic curves come from reading that one cubic in two ways: as a curve in the plane with coordinates $(X,z)$, and as a polynomial in $X$ alone for fixed $z$.
 
 *The cubic.* Write $p_k=\sum_j x_j^k$ for the power sums, so :refterm[Bring's surface]{#brings-surface} is $p_1=p_2=p_3=0$. The complete homogeneous cubic $h_3(x_2,x_0,x_1)$ lies in the ideal they generate, by the explicit polynomial identity
 $$

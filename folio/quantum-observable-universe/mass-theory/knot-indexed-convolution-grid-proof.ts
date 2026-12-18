@@ -2,12 +2,12 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:knot-indexed-convolution-grid",
-  title: "Proof sketch (the claim is a conjecture until formalised): the Markov trace, the Hoefsmit pairing and the interface coupling sit at depth 0",
+  title: "Proof: the Markov trace and the interface coupling sit at depth 0",
   uses: [
-    "conj:knot-indexed-convolution-grid",
+    "prop:knot-indexed-convolution-grid",
     "def:hq-bi-filtration",
     "thm:jones-markov-trace",
-    "prop:hoefsmit-seminormal-form",
+    "prop:full-pole-structure-mass-trace",
   ],
-  cites: ["jones1987", "hoefsmit1974", "mathas1999"],
+  cites: ["jones1987"],
 });

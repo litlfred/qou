@@ -16,9 +16,11 @@
     "QOU.BraidKnot.SpechtAbsolutelyIrreducible.simple_end_sub_scalar_eq_zero"
   ],
   "scriptPath": "computations/probes/qou_round117_rowstd_sytbridge_searchcoerc_spechtsplit_spechtirred_43c1_probe.py",
-  "scriptCommitSha": "7394899fa3d68e840be952fb8f3164f85b3eb8f6",
-  "scriptHash": "1182874556d11de9b2ac2ef726dd3adb4781327d13ca7cea3b31daf15fe632e9",
-  "scriptSha256": "1182874556d11de9b2ac2ef726dd3adb4781327d13ca7cea3b31daf15fe632e9",
+  "scriptCommitSha": "e5a2ec54987b73a447ff2c0d8c05fdcfaa02584f",
+  "scriptHash": "444a0286f596eb863aabe068c961f8b3c3dd4dbd154c1a1d27657eb1dee082f1",
+  "scriptSha256": "444a0286f596eb863aabe068c961f8b3c3dd4dbd154c1a1d27657eb1dee082f1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symmetric-group Specht/SYT combinatorics; no substrate q_0 dependence",
   "mpmathDps": 80,
   "metrics": {
     "col0NatSub": 0,

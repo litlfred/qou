@@ -2,8 +2,9 @@ import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.Group.Commute.Units
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # What the colour-singlet reduction does to braid words (working assumption, issue #9106)
@@ -72,19 +73,18 @@ theorem word_eval_smul {n : ℕ} (g : Fin n → Mˣ) (c : Mˣ) (hc : ∀ x : Mˣ
 /-- **Traces pick up the exponent-sum factor.** For a `K`-algebra `A`, a `K`-linear trace
 `τ : A →ₗ[K] K`, a scalar unit `c` of `K` and generators `g i` in `Aˣ`: the trace of a word on the
 generators `c·g i` is `c^{e}` times the trace of the same word on the `g i`. -/
-theorem trace_word_smul {K A : Type*} [Field K] [Ring A] [Algebra K A] {n : ℕ}
+theorem trace_word_smul {K A : Type*} [CommRing K] [Ring A] [Algebra K A] {n : ℕ}
     (τ : A →ₗ[K] K) (g : Fin n → Aˣ) (c : Kˣ) (w : Word n) :
     τ (eval (fun i => Units.map (algebraMap K A).toMonoidHom c * g i) w : Aˣ)
-      = (c : K) ^ expSum w * τ (eval g w : Aˣ) := by
+      = ((c ^ expSum w : Kˣ) : K) * τ (eval g w : Aˣ) := by
   have hc : ∀ x : Aˣ, Commute (Units.map (algebraMap K A).toMonoidHom c) x := by
     intro x
     apply Units.ext
     simp [Algebra.commutes]
   rw [word_eval_smul g _ hc w]
   have : ((Units.map (algebraMap K A).toMonoidHom c ^ expSum w : Aˣ) : A)
-      = algebraMap K A ((c : K) ^ expSum w) := by
-    rw [← map_zpow (Units.map (algebraMap K A).toMonoidHom) c (expSum w), Units.coe_map,
-      Units.val_zpow_eq_zpow_val]
+      = algebraMap K A ((c ^ expSum w : Kˣ) : K) := by
+    rw [← map_zpow (Units.map (algebraMap K A).toMonoidHom) c (expSum w), Units.coe_map]
     rfl
   rw [Units.val_mul, this, ← Algebra.smul_def, map_smul, smul_eq_mul]
 
@@ -102,18 +102,22 @@ theorem hecke_inv {K : Type*} [CommRing K] (q qi b : K) (hqi : q * qi = 1)
 
 /-- **Raw-generator p–p bond factor is negative.** If bond factors are written in the raw strand
 braiding `X = −q⁻¹·b` instead of `b`, the p–p factor `E(X) = −q⁻¹·z_D` with
-`z_D = q³/(q²+1)` equals `−q²/(q²+1)`, which is negative for real `q > 0`. So the per-bond law
-`B = E₀·Σ log(1/f_bond)` has no real value on that reading; on the rescaled generator `−q·X = b`
-the factor is `z_D` unchanged. -/
-theorem raw_pp_factor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q : K) (hq : 0 < q) :
-    -q⁻¹ * (q ^ 3 / (q ^ 2 + 1)) = -(q ^ 2 / (q ^ 2 + 1)) ∧
-      -q⁻¹ * (q ^ 3 / (q ^ 2 + 1)) < 0 := by
-  have hq0 : q ≠ 0 := hq.ne'
-  have h1 : -q⁻¹ * (q ^ 3 / (q ^ 2 + 1)) = -(q ^ 2 / (q ^ 2 + 1)) := by
-    field_simp
+`z_D = q³·u⁻¹` (`u = q² + 1`) equals `−q²·u⁻¹`, which is negative for `q > 0`. -/
+theorem raw_pp_factor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (q u : Kˣ) (hq : (0 : K) < (q : K)) (hu : (u : K) = (q : K) ^ 2 + 1) :
+    -(↑q⁻¹ : K) * ((q : K) ^ 3 * (↑u⁻¹ : K)) = -((q : K) ^ 2 * (↑u⁻¹ : K)) ∧
+      -(↑q⁻¹ : K) * ((q : K) ^ 3 * (↑u⁻¹ : K)) < 0 := by
+  have h1 : -(↑q⁻¹ : K) * ((q : K) ^ 3 * (↑u⁻¹ : K)) = -((q : K) ^ 2 * (↑u⁻¹ : K)) := by
+    linear_combination -((q : K) ^ 2 * (↑u⁻¹ : K)) * q.inv_mul
   refine ⟨h1, ?_⟩
   rw [h1, neg_lt_zero]
-  exact div_pos (pow_pos hq 2) (by positivity)
+  have hu_pos : (0 : K) < (u : K) := by rw [hu]; positivity
+  have huinv_pos : (0 : K) < (↑u⁻¹ : K) := by
+    by_contra hle
+    push_neg at hle
+    have hnp : (u : K) * (↑u⁻¹ : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu_pos.le hle
+    rw [u.mul_inv] at hnp
+    exact not_lt_of_ge hnp zero_lt_one
+  exact mul_pos (pow_pos hq 2) huinv_pos
 
 end QOU.Braiding.ColourSingletDownstream
