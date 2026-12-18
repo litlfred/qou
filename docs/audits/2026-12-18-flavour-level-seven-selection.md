@@ -70,7 +70,7 @@ forms here: `G` primitive ⇔ `G` non-solvable ⇔ `G` perfect.
 Cited, not formalised: Blichfeldt's list; finiteness and orders of spherical triangle groups
 (Coxeter); character tables and Schur multipliers (ATLAS). Checked by enumeration
 (`computations/flavour-level-selection/`): `A₅`, `PSL(2,7)` are `(2,3)`-generated with
-`N = 5, 7`; `A₆` and the three Hessian groups are not; the witness has image order 294.
+`N = 5, 7`; `A₆` and the three Hessian groups are not; the witness has image order 294 (numeric probe kept outside the repo, in the project files).
 
 ## Tiers
 
