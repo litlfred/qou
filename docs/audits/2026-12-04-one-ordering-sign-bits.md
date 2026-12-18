@@ -136,15 +136,14 @@ crossing sign. The owner fixed the label on 2026-12-05 (*"Switch label to d, e�
 card `cmsg_01CLiYvjTLE97k3bqmy2GDQMQPb4t4Nn6xfPSXzLAiCUWc`): the dictionary is
 `K = q^{−2T³}`.
 
-**Observation (argued, not formalised).** The time bit χ sends `q ↦ q⁻¹`, so at a fixed
-dictionary `K = q^{−2T³}` it exchanges which isospin member sits on `K = q`. Read through the
-dictionary, the T₃ order is therefore χ-odd. Y was the row "C relative to the T₃ order"
-(`hypercharge_sign_is_neutrino_isospin`, `minus_copy_c_flips`). Composing the two, Y read
-through the dictionary is the row **s₀·χ·C**: the same character as the common Witt
-orientation of the hypercharge glue (`witt_common_orientation_sign`), and fixed by the product
-bit. The CKM CP phase stays on C alone, so on this reading sign(J_CKM)·sign(Y) is χ-odd, not
-invariant. Which reading holds depends on whether the T₃ order is an independent lex datum or
-is read off `K`. That is the next thing to formalise; nothing is adopted.
+**The T₃ order is χ-even (checked, standard).** The time bit χ is the bar involution of
+`U_q`: `q ↦ q⁻¹`, `K ↦ K⁻¹` together (Lusztig, *Introduction to Quantum Groups*, §1.2.12). It
+maps the relation `K v = q^{−2T³} v` to `K⁻¹ v = (q⁻¹)^{−2T³} v`, which is the same relation, so
+it preserves every weight space and the label of the `K = q` line. (A first draft of this
+section said χ swaps the lines; that only happens if `q` is inverted on scalars while `K` is
+kept, which is not χ.) So the T₃ order is not moved by χ, Y stays the row **s₀·C** relative to
+the T₃ order, and sign(J_CKM)·sign(Y) is C-invariant, as in the CKM row above. The n–p sign,
+read through the fixed dictionary, is χ-even as well.
 
 ## The ε row (qou-4065)
 
