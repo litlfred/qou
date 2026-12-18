@@ -1268,6 +1268,7 @@ import QOU.Core.QHankelCasoratianCut
 import QOU.Core.QHankelEulerCut
 import QOU.Core.QHankelLatticeBoundsCut
 import QOU.Core.QHankelLatticeDarbouxCut
+import QOU.Core.QHankelLatticeBottomCut
 import QOU.Core.QHankelLatticeNegCut
 import QOU.Core.QHankelLatticeCut
 import QOU.Core.QHankelPhiCut
