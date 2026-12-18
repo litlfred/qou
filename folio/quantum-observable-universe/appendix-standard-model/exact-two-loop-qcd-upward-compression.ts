@@ -34,9 +34,9 @@ export default proposition({
   computation: {
     engine: "python+mpmath",
     script:
-      "computations/eightfold_way/eightfold_quark_mass_gates_alphas_scale_probe.py",
+      "computations/standard_model/strong_coupling_upward_rg_probe.py",
     witness:
-      "computations/eightfold_way/eightfold-quark-mass-gates-alphas-scale.witness.json",
+      "computations/standard_model/strong-coupling-upward-rg-audit.witness.json",
     status: "verified",
     requires: ["mpmath", "sympy"],
   },
