@@ -39,7 +39,6 @@ open TableauCells SeminormalRep
 /-- The Hecke algebra is finite-dimensional: the coset family is a finite spanning set. -/
 theorem finiteDimensional_hecke {K : Type*} [Field K] (q qi : K) (n : ℕ) :
     FiniteDimensional K (Hecke K q qi n) := by
-  classical
   rw [FiniteDimensional, Module.finite_def,
     ← HeckeCoset.span_cosetFam_eq_top (K := K) (q := q) (qi := qi) n]
   exact Submodule.fg_span (Set.finite_range _)
@@ -50,7 +49,6 @@ theorem finrank_blocks {K : Type*} [CommRing K] [Nontrivial K] (n : ℕ) :
         Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
           (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K)
       = ∑ lam : Partition (n + 1), (dLambda lam) ^ 2 := by
-  classical
   rw [Module.finrank_pi_fintype]
   refine Finset.sum_congr rfl (fun lam _ => ?_)
   rw [Module.finrank_matrix]
@@ -139,7 +137,6 @@ it is forced by the surjection onto a space of dimension `(n+1)!`.  So the Gröb
 (`qou-auq3`) is not on the critical path for this statement. -/
 theorem finrank_hecke_eq_factorial {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Module.finrank K (Hecke K q q⁻¹ n) = (n + 1).factorial := by
-  classical
   haveI := finiteDimensional_hecke q q⁻¹ n
   have hsurj := heckeProduct_surjective q hq0 hq2 n
   have hle : Module.finrank K (Hecke K q q⁻¹ n) ≤ (n + 1).factorial := by
@@ -158,7 +155,6 @@ theorem finrank_hecke_eq_factorial {K : Type*} [Field K] [CharZero K] (q : K) (h
 /-- **The Wedderburn split of `H_{n+1}(q)`, for every `n`.** -/
 theorem heckeProduct_bijective {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Function.Bijective (heckeProduct q hq0 hq2 n) := by
-  classical
   haveI := finiteDimensional_hecke q q⁻¹ n
   refine ⟨?_, heckeProduct_surjective q hq0 hq2 n⟩
   have hdim : Module.finrank K (Hecke K q q⁻¹ n)
