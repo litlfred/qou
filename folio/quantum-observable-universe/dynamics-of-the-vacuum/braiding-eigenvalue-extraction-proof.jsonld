@@ -15,12 +15,7 @@
   "title": "Proof of the extraction of $q$ from the braiding eigenvalues",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
-    "papers/quantum-observable-universe/blocks/thm-su2-emergence",
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter",
-    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
-    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
-    "papers/quantum-observable-universe/blocks/conj-braiding-eigenvalue-extraction-conjecture"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "text": "braiding-eigenvalue-extraction-proof.md",
   "provenance": "authored"

@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Extraction of $q$ from the braiding eigenvalues",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-braiding-eigenvalue-extraction"

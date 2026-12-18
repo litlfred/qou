@@ -49,6 +49,8 @@ export default chapter({
       blocks: [
         "vacuum-braid-relations-intro",
         "hecke-relations-from-braiding",
+        "braiding-eigenvalue-extraction",
+        "braiding-eigenvalue-extraction-proof",
       ],
     }),
 

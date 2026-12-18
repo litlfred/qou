@@ -159,8 +159,6 @@ export default chapter({
       label: "sec:aether-braiding-eigenvalues",
       blocks: [
         "substrate-parameter-intro",
-        "braiding-eigenvalue-extraction",
-        "braiding-eigenvalue-extraction-proof",
         "braiding-eigenvalue-extraction-conjecture",
         "spectral-chart-correspondence",
         "spectral-chart-correspondence-proof",
