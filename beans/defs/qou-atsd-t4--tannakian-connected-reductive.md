@@ -2,14 +2,14 @@
 # qou-atsd-t4
 $schema: bean/1.0.0
 title: 'T4: hard Mathlib gap — Tannakian reconstruction gives G connected reductive positive-dim (rank exactly 1, not finite SL2 subgroup)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-atomicity
 created_at: 2026-07-25T20:32:48Z
-updated_at: 2026-11-29T10:26:08Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 
@@ -20,3 +20,5 @@ parent: qou-8lxd
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- **Completed (2026-12-16T21:23:12Z)**: Merged in `litlfred/qou#15267` (`origin/main @ 8c9c1828398`, owner Q2 Option 1 approval).

@@ -1,7 +1,7 @@
 ---
 # qou-qzdm
 $schema: bean/1.0.0
-title: Cite [kronheimer2004] at qou:QOU.MassTheory.qou_proton_MeV
+title: 'Cite [kronheimer2004] at qou:QOU.MassTheory.qou_proton_MeV'
 status: completed
 type: task
 priority: normal

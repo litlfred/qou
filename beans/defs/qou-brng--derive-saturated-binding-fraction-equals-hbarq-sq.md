@@ -2,14 +2,14 @@
 # qou-brng
 $schema: bean/1.0.0
 title: 'OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)'
-status: completed
+status: todo
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-21T15:05:00Z
-updated_at: 2026-12-11T15:40:00Z
+updated_at: 2026-12-13T23:52:00Z
 parent: qou-v2om
 ---
 
@@ -3656,3 +3656,20 @@ Under the ruled bond e = q − σ (`docs/audits/2026-12-11-cupcap-cycle-term.md`
   - ⁴He is −38 %;
   - the cycle and cell corrections are ≤ 0.1 ln[2]_q.
 **Answer: the bond network supplies no positive many-body term.** About 10.6 MeV at ⁴He (AME B(⁴He)/B(³H) = 3.34 against 2 from bonds) must come from outside the pair bonds; see qou-h1e0 and the M1 four-body coupler. The title kernel (saturated fraction = ℏ_q²) is not derived here and stays with qou-h1e0. The bean is closed on owner card "Check 4He, then close bean".
+
+## 2026-12-13 — REOPENED (rule 13a, bean qou-03xy)
+Reopened by thread "Fix SM bookkeeping beans" under AGENTS.md rule 13a (owner, 2026-09-06: *"Don't close beans with open conjectures!!!"*). The 2026-12-11 close settled the cup–cap cycle term (PR #13472) and itself says *"The title kernel (saturated fraction = ℏ_q²) is not derived here and stays with qou-h1e0."* The title kernel is an open conjecture (refuted at the pin for every derived form on file, PR #11613; no mechanism), so this bean cannot be completed while it stands. Discharge: derive the kernel, name it, or re-scope the title to the scope-(a) negative and close on an owner card. The cycle-term result stands.
+
+## 2026-12-13 — #14125 attacks 1 and 2 (PR #14137, issue #14136), scope (a)
+- Attack 1 negative: clique cluster coefficients of the cup-cap network under P1 (c3bar +0.014/+0.029, c4bar -0.159/-0.137 bond, over/under) give R-1 <= +0.016 and negative once tets count, vs observed +0.093..+0.026, wrong A-shape. The deficit is not a bond-network cluster term.
+- Lean (PortRuleBondCountBound.lean): P1 graphs have 2|E| <= 3A; a K4 alpha is saturated. Bonds give <= 4.43 MeV/A, so the missing half must come from cells. 6Li <= 9 bonds (26.58 MeV, -16.9 %), alpha+d 7 bonds.
+- Caution: nucleon-cell terms depend on the strand route (one P1 route gives a negative trace ratio for 4He ppnn). Next: Haar average over strand routes for K4 cells.
+Still open; do not close (rule 13a).
+
+
+2026-12-13 (later, PR #14137 a282bdd0d): exact route average over all 6^A strand assignments (cells conjugated by S3 permutation braids; a Reading). 4He -10.3/-12.6 %, 6Li prism -5.9/-6.1 % vs AME (lift +/-). Attack 1 on averaged cells: c3bar ~ +0.64 bond, band R-1 +0.29..+0.37 vs observed +0.09..+0.03, rising with A: still negative. Open: derive the lift/average; bulk overshoot of the triangle term.
+
+## 2026-12-13T23:52:00Z: F1/F2 negatives from the Müger-centre thread (PR 14208, merged 2026-12-13T23:51Z, merge 9d3f4a6917)
+- **F1 (scope a):** the third-order cluster term b3 is 0 when the strands are disjoint and negative otherwise. The Mayer wall stands; this route does not give b3 > 0.
+- **F2 (scope a):** α is nearly transparent to α (|δ| ≤ 0.032 in every labelling) but not to a nucleon (up to 0.129); the effect scales like ln²q. Transparency does not supply the missing binding term.
+- Paper: prop:vacuum-restriction-braided and rem:transparency-does-not-give-restriction. Thread: "Prove restriction via the Müger centre" (cmsg_011bkBLBMGfXd4kzKFRJBWKuG9VKoMM4GHDqjjhge95g75). Open conjecture work stays open; this bean is not closed.

@@ -8,7 +8,7 @@ priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T17:40:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -1152,3 +1152,16 @@ Was in-progress with no bean update since 2026-09-12 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8288, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-12: "beans(qou-w3eg): the γ = π/2 slice is closed — and I had its difficulty backwards"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).
+
+## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P5: once IdealPoincarePolyhedron is discharged, the volume of the glued manifold is the sum of the chimney volumes, the input this bean decomposes. Close at P5 merge if H4-1..5 are then all met; otherwise narrow it.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 (#14934) discharges `IdealPoincarePolyhedron`, so the glued-manifold volume is the sum of the chimney volumes with no hypothesis. Check H4-1..5 at merge; close or narrow.
+
+## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
+Second look after P5 merged (#14934): H4-1..5 are met. The only open item is the owner call on the shared cited `geodesicPlaneThrough` identification. The knot-volume route (`hypVolume_placedIdealTet`, `placedIdealTet_eq_halfSpaces`, P4h, P5) does not import `geodesicPlaneThrough`. The citation is load-bearing only for the vertex-defined forms (IdealTetFromVertices, ObtuseTiling, MostowIdealTetVolume). Owner card posted in the library thread.

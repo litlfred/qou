@@ -2,7 +2,7 @@
 # qou-s2gm
 $schema: bean/1.0.0
 title: precision-gates.sh --changed silently passes after a commit; full run stamps sandbox lib versions into an audit witness
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - needs-owner
     - compute-accuracy
 created_at: 2026-08-16T13:48:36Z
-updated_at: 2026-11-27T14:18:45Z
+updated_at: 2026-12-15T12:03:56Z
 parent: qou-9nnz
 ---
 
@@ -149,3 +149,6 @@ Re-close it when the work its body names is actually done.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## 2026-12-15: completed (milestone drain, round 2)
+Both defects are fixed on main at 12921188384. Defect 1: `scripts/precision-gates.sh` --changed now unions the merge-base diff with the working tree (lines ~690-713, citing PR #5241's measurement), so a committed change is still seen. Defect 2: `environment` is in qou_substrate.witness._EPHEMERAL_META_FIELDS and the gate reverts an audit witness whose only change is the runner's environment stamp (lines ~857-920).

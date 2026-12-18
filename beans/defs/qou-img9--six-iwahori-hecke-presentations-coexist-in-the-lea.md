@@ -2,13 +2,13 @@
 # qou-img9
 $schema: bean/1.0.0
 title: Six Iwahori-Hecke presentations coexist in the Lean tree
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T04:13:13Z
-updated_at: 2026-11-29T10:23:40Z
+updated_at: 2026-12-15T12:21:03Z
 parent: qou-k4oq
 ---
 
@@ -287,3 +287,16 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+2026-12-15: PR #14505 adds Sl3AltIwahori.toIwahoriSq, an explicit AlgEquiv between the skein presentation Hecke R q qi n (σ² = (q−qi)σ + q·qi) and IwahoriHecke R (qi²) n (T² = (Q−1)T + Q), σ ↦ −q·T, over any CommRing with q·qi = 1. One more cheap isomorphism for the consolidation map.
+
+2026-12-15: migration plan on draft PR #14616 (issue #14614), measured on main 088284e8f4. C (SchurWeyl.Hecke) has 255 consumers and B (Hecke.IwahoriHecke) has 78. B carries the Murphy basis, so it is ported by transport. D and HeckeTwBasis.Hecke have 0 consumers. Session https://claude.ai/code/session_01Qmmkt88rCRVW6cTqNPcmjv
+
+
+2026-12-15 thread "Build Hecke cell modules through Wenzl": plan §7 step 1 done on PR #14784 (issue #14782). BraidKnotOctonion/MurphyCellular.lean: cellular rule (Mathas 3.20) left and right, H^{>λ} = span of Murphy basis vectors above λ, cell module S^λ ⊂ H/H^{>λ} with a K-basis indexed by standard tableaux; MurphyCellularCanonical.lean transports the rule and ideal to A and C. Ring-first, no new axioms, ratchet clean, KG PASS. Next: highest weight, Schur–Weyl, Wenzl.
+
+2026-12-15 thread "Build Hecke cell modules through Wenzl": step 1 extended on PR #14784 (head 3521a7736) with MurphyCellularGram.lean (Gram form symmetric and invariant, radical an H-submodule). Step 2 ring-first on PR #14809 (issue #14808): QuantumGLWeightsRing.lean, Jimbo action of C over any ring on Module.End, V = ⊕ V_μ, weight preservation, HW spaces H-stable; one declared matrix-use admit (2). dim HW = f^λ and HW ≅ S^λ already on main at field level.
+
+2026-12-15 thread "Build Hecke cell modules through Wenzl": #14784 merged. Step 2b on PR #14817 (issue #14816): MurphyCellularGramRef.lean, ⟨x_λ,x_λ⟩ = P_λ(q). Step 2c on PR #14825 (issue #14824, stacked on #14817): MurphyCellularSandwich.lean, x_λ a x_λ ≡ κ·x_λ mod H^{>λ}, Graham–Lehrer action rule, and any H-submodule of S^λ holding x with ⟨y,x⟩ a unit is S^λ (Mathas 2.9, ring-first). Next: S^λ ≅ seminormal Specht at generic q.

@@ -1,6 +1,5 @@
 ---
 # qou-po7i
-$schema: bean/1.0.0
 title: q0 anchor is selected by sys.argv[0] — 2384 of 2785 producers undeclared, 1887 witnesses carry no anchor
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T02:20:19Z
-updated_at: 2026-11-29T10:24:01Z
+updated_at: 2026-12-15T21:05:43Z
 parent: qou-5vkl
 ---
 
@@ -305,3 +304,17 @@ Was in-progress with no bean update since 2026-09-08 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## 2026-12-15 (thread Reconcile the compute and accuracy backlog)
+- Ratchet: computations/audits/q0_declared_producer_ratchet.py with baseline computations/q0-undeclared-producers-baseline.json, in PR #15039. It is the strict compute-qa gate q0-declared-producer (post-merge QA). Re-measured on main: 4347 witness-writing producers; 1784 declared via the manifest, 672 self-stamping, 1891 undeclared.
+- First drain, PR #15043 (stacked on #15039): regenerated q0_anchor_manifest.json from the committed witnesses' own q0, adding 383 proton stems (+ hadron_knot_table muon, a retired producer, and 1 ambiguous). The baseline drains to 1674. No live value moves; q0_anchor_consistency_audit output is identical.
+- Next: per-directory batches for the 1674. Mostly producer-side 'independent' stamps, decided by reading each producer (no guessing). Biggest directories: computations/ (top level), probes/, qbeta/, deltalambda/.
+- Note: #15014 (port cap) and #15015 (averaged strong readout) self-stamp 12 more. Run --update after they merge.
+
+
+- 2026-12-15 later: #15059 stamps the 2 producers behind ACCURACY rows that had no anchor (binding_qhamiltonian_rotational_scale, mirror_nuclei_coulomb_systematics). #15061 stamps 14 producers behind paper-cited witnesses (q via q_parameter or constants.q_at). No value moved past the last carried digits in any re-run. The ratchet now counts q0_comparison() as a stamp (1869 on main; 1669 after #15043). Paper-cited, still to do: 6 producers that mention muon (read each one), 48 that read q only through imported modules, and 17 that hand-roll their JSON. List: 85 producers, regenerate it with the cited-witness scan in this thread's PR bodies.

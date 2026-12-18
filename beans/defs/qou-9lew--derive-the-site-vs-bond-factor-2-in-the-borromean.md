@@ -2,14 +2,13 @@
 # qou-9lew
 $schema: bean/1.0.0
 title: Derive the site-vs-bond factor 2 in the Borromean volume term (measured 1.966)
-status: todo
-pr: 8219
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:56:24Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-14T23:49:54Z
 parent: qou-v2om
 ---
 
@@ -24,3 +23,9 @@ First forward result on the extended-Bloch route, hyperbolicity granted by owner
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8219, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Evidence: PR #10861 (003c7dcbb30, merged 2026-12-02) derives the factor 2 over [CommRing R] in QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean: the finite-graph handshaking identity siteIncidentSum w = 2 * unorderedBondSum w, its regular-load specialisation, and the Borromean/figure-eight octahedral and crossing pairings (0 sorry, 0 custom axioms). The measured 1.966 is not an input to the proof.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

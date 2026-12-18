@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-11-29T23:15:00Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-10v9
 ---
 
@@ -16,3 +16,6 @@ Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map
 
 ## Done when
 Bound and W*-invariance proved in Lean; ACCURACY note added.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+Not found in Lean on main: no bound on the neutron R(1) under the weak vertex. Stays open.

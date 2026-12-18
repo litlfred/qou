@@ -2,13 +2,13 @@
 # qou-gpb5
 $schema: bean/1.0.0
 title: 'Implement the multi-level character ratio: quark and nuclear-jet levels are unbuilt'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T06:49:42Z
-updated_at: 2026-11-29T10:24:34Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-10v9
 ---
 
@@ -340,3 +340,5 @@ Claimed 2026-11-23 by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15235` (`origin/main @ 9f251112c28`, owner Option 1 approval).

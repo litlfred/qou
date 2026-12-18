@@ -410,3 +410,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
 
 Verdict: **RESCOPE (owner card).** #12768 proves the derived binding period `a_D^{(n)} = S^bal(n;q)/n` solves no linear q-difference equation of any order (D1, proof) and no recurrence with coefficients of degree ≤ 2 in q^n (D3). So a fibre q-difference kernel R(q,x) for the derived period does not exist. A kernel R(q,x) can exist only for a chosen q-holonomic period (`f_n/[n]_q` or `f_n/n`, `docs/audits/2026-12-07-qborel-derived-period.md` §What remains), which needs the owner's named choice.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). Stays open by owner ruling 2026-12-07 (owner-rulings row 960): needs the named q-lift choice. Grouped under Theme B (bond saturation, surface and cluster binding).

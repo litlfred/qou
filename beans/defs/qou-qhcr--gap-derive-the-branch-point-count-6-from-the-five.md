@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T06:16:39Z
-updated_at: 2026-11-29T10:25:01Z
+updated_at: 2026-12-15T12:45:08Z
 parent: qou-6qbv
 ---
 
@@ -588,3 +588,15 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-03 — Bring gaps thread (session_0151ZZJwWJeKmxFdwiSoh9Gz, PR #11138)
 S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signature (2,2,2,2), (3,3,3), (2,4,4), (2,3,6). So s5_least_genus_four holds with hEuc replaced by hMono (monodromy half of Riemann existence, qou-gu23). Audit docs/audits/2026-12-03-bring-gaps-status.md. Owner decision cards posted in the thread (G2, G3, existence step). Open; do not close.
+
+
+2026-12-14 (branch claude/project-thread-7a4kfc, commit bb9185f59): QOU/BringsSurface/S5GenusFourSignature.lean proves every connected free S5-hypermap of genus 4 has signature (0;2,4,5) (transposition, 4-cycle, 5-cycle) and cellular Lefschetz count 2-Σfix = 2ψ(g), Σψ²=120. Sorry-free. Audit docs/audits/2026-12-14-s5-genus-four-signature.md. Parent: G3 input narrowed, G2 unchanged. Never close.
+
+
+2026-12-14 (PR #14236, commit d2f71bf59): H1 bridge closed for map surfaces. QOU/BringsSurface/S5H1Character.lean `free_hypermap_H1_character`: connected free S5-hypermap of genus 4 => tr(g | H1(-;Q)) = 2psi(g) for every g, dim H1 = 8 (with HopfTraceThreeTerm.hopf_trace and HypermapCochainTrace.trace_H1). Sorry-free, standard axioms. Character-level Chevalley-Weil H1 = 2(W x sgn) for map surfaces; no H1-irreducibility hypothesis needed. STILL OPEN: Riemann surface -> hypermap (qou-gu23), G2 (S5 base symmetry, owner-named choice). Strangler field-class/pre-transcription crossings await owner card. Keep open.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+Not closed: progress on main (S5GenusFourSignature.lean, S5H1Character.lean, #14236) but the 6 is still not derived from the five axioms.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

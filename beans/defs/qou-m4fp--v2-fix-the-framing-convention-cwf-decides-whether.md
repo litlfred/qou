@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T18:23:24Z
-updated_at: 2026-11-29T10:25:36Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
 ---
 
@@ -32,3 +32,13 @@ writhe is NOT an ambient-isotopy invariant (Reidemeister I shifts it +-1), so
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-A handoff 2026-12-15
+Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+## 2026-12-15 — re-checked on main 13a638a0c2 (binding hand-off, thread "Probe lattice stiffness and anisotropy")
+The corpus has picked a row of the decision table: def:strand-twist-datum (appendix-standard-model/strand-twist-datum.md) defines t as "an independent label on β, not the twist the ambient ribbon structure already carries", and the remark says it "is not a reading of the ribbon structure". That is the free/independent row: Calugareanu-White-Fuller does not collapse T(t) into the writhe, but T(t) is then a free label, so the fit risk recorded under TwistBatteryVacuity is the live question. What remains open is not which framing, but whether a free integer label per strand can carry charge without selection. That is a math and content call for the owner, so this stays todo. Related: qou-kl39.

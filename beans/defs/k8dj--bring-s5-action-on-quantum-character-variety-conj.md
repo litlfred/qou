@@ -6,7 +6,8 @@ status: todo
 type: task
 priority: low
 created_at: 2026-12-10T18:49:54Z
-updated_at: 2026-12-10T18:49:54Z
+updated_at: 2026-12-15T12:45:00Z
+parent: b9cj
 ---
 
 Tracking bean for `conj:bring-factorization-homology-s5-action` (speculations paper, chapter q-geometric-langlands, section "q-Local systems"; branch `claude/bzbj-bring-s5-conjecture-2026-12-10`).
@@ -22,3 +23,10 @@ Open, and the condition for any future work: construct an S5-invariant functiona
 Done when: the block lands in the speculations paper, or the owner retires it. Promotion to compute needs a new owner card.
 
 Source: analysis /home/claude/coord/bzbj-analysis.md (§2 claims 25–31, §5 C1).
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).
+
+## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.

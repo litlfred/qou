@@ -2,13 +2,13 @@
 # qou-bypn
 $schema: bean/1.0.0
 title: 'TRIAGE: 13 ideal_muon producers carry no anchor rationale in their own source'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:40:03Z
-updated_at: 2026-11-29T10:23:24Z
+updated_at: 2026-12-15T12:35:00Z
 parent: qou-2002
 ---
 
@@ -141,3 +141,13 @@ to hold each one for the author.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+## 2026-12-15 12:30Z — claimed (thread "Migrate muon-q0 records to the proton anchor", https://claude.ai/code/session_01Qmmkt5vqqmWeRdcQDLSHfQ)
+Owner tapped "Everything, including migrations" on drain card R. Re-measured on main 088284e8f with `q0_provenance_audit.py` (whole tree): 206 witnesses carry a muon-valued anchor key (179 under computations/, 1 of them _deprecated; 25 docs/, 2 qou-mass/); 121 of them also carry proton. Manifest: ideal_muon 6, physical_proton 1803. Plan: classify each (comparison E1 / ideal E2 / anchor-defining / migrate), then one PR per directory (probes/, qbeta/, top level, …), regenerated from producers only.
+
+
+## 2026-12-15 14:45Z — re-measured
+Manifest ideal_muon is down to 6 stems; group A's five left it in the 2026-11-28 move. Group B (hydrogen_step_by_step, low_isotope_sign_flip_diagnostic, qbeta_fsc_g_pattern_comparison, verify_isospin_bar_anomaly) now keep the pin file only as an upstream record; q comes through q_parameter. mass_sweep_wiring_status is float64 (see qou-1c4y). qbeta_decay_sdp_extended_ck stays ideal_muon. Other direct readers moved in #14771 and #14777.
+
+- 2026-12-15T14:25Z (claude, thread "Migrate muon-q0 records to the proton anchor"): all six migration PRs merged (#14700, #14742, #14744, #14754, #14771, #14777). Census on main: 183 witnesses still hold a muon-valued anchor (206 at start). Remaining: labelled comparison/E1-E2 records, *-muon switch variants, ideal/anchor-defining records, docs/audits; producers failing on main and 6 orphan witnesses reported; float64 producers tracked in issue #14781 (owner card pending).
+
+- 2026-12-15T15:40Z (claude, thread "Migrate muon-q0 records to the proton anchor"): owner said "fix" on the remaining-work card. PRs to the steward: #14813 (4 producers that failed on main: habiro_ladder_bridge, qbeta jackson probe, lr_hecke_character_probe, garside-irrep-qvalues), #14823 (closes #14781: 6 production float64 producers ported to exact arithmetic at the proton pin; the Jones-Markov atlas now uses the closed-form convention-D y_lambda, agreeing with tr_m_atomic_mpfr to 1e-69; 2 exploratory producers tiered), #14831 (muon duplicate of hecke-core-symbolic-migration to fsh-guts). Still blocked: build_six_term_substrate_model_b (qou-imkb), delta_n2_placeholder_audit (qou-s1yn), keystone plancherel-4count (qou-tekx, missing #2603 witness).

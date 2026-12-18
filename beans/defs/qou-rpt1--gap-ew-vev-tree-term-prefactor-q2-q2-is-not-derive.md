@@ -8,7 +8,7 @@ priority: normal
 tags:
     - 8f-ew
 created_at: 2026-11-20T17:51:02Z
-updated_at: 2026-11-20T20:10:00Z
+updated_at: 2026-12-13T12:49:25Z
 parent: qou-20sx
 ---
 
@@ -58,3 +58,6 @@ Audit: `docs/audits/2026-11-20-ew-vev-gaps.md` §1.
   against 262.10 needed. Scope (a).
 
 Remaining hypothesis: `EwVevReducedHypotheses.dressing_exponent : k = 1`, plus the shared q.
+
+## 2026-12-13T12:49:25Z attempt (PR #14095, commit fb80db7ec; thread "Derive Higgs prefactor and weak-scale integer")
+Two bar-breaking corpus objects give the whole prefactor exactly: Iwahori T = q*sigma has eigenvalues q^2, -1 with |mean| (q^2+1)/2 = q[2]/2, and q[2]/2 = q^3/(2 z_D) (Lean EwTreePrefactorSources.lean, sorry-free). Preregistered consistency test: same rule on the EM tree gives q[2]/2*[9][10] = 137.5687, +0.389 % above alpha^-1(0); the EM loop term is positive, so it fails. Sector-specific choice, scope (a). Bean stays open. Audit docs/audits/2026-12-13-higgs-vweak-premise-sources.md.

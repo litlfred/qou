@@ -2,11 +2,11 @@
 # qou-ldcp
 $schema: bean/1.0.0
 title: lean-direct-cone.sh builds LEAN_PATH from root .lake/packages only, misses the paper-tree packages
-status: todo
+status: completed
 type: bug
 priority: normal
 created_at: 2026-12-01T09:55:01Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-15T00:15:37Z
 parent: qou-trd0
 ---
 
@@ -36,3 +36,11 @@ restore populates (root vs paper), since that decides which glob is primary.
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `(none)` -> `qou-trd0`. It was an orphan; it is a defect in a Lean verification helper, which is QA-gate integrity (`qou-trd0`). Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+## 2026-12-14 — claimed (Stability backlog drain, qou-sfms batch D, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Fixed in PR #14483 (issue #14478), head 5ae8f86035: both `lean-direct-cone.sh` and `lean-direct-env.sh` now glob the paper Lake workspace's packages as well as the root one, each directory once. Checked on a scratch tree. Close when #14483 merges.
+
+## 2026-12-15 — completed
+
+PR #14483 merged (f73561840e): `scripts/lean-direct-cone.sh` and `scripts/lean-direct-env.sh` take package oleans from the paper Lake workspace as well as the root one.

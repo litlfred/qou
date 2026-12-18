@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-22T09:18:20Z
-updated_at: 2026-11-22T10:47:51Z
+updated_at: 2026-12-15T12:19:52Z
 parent: qou-wxhi
 ---
 
@@ -43,3 +43,10 @@ not by tensor-order choice.
 
 
 2026-11-22: the 0.41979 (placement B) / 0.78233 (placement C) MeV budgets hold under the pure-number reading of def:mass-energy (the current default). Under the conversion reading they become 0.00508 / 0.00946 MeV. Owner call tracked in qou-91w7. Complex-view issues from the same session: qou-t1n8, qou-gg4e, qou-bf19, qou-zslg.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+
+## 2026-12-15: q = 1 trace definition settled (owner tap 12:17Z, card T1a option A)
+The neutron trace keeps the Markov [2]^3 normalisation and g(1) = 1, so the ×2.236 Q_β gap is not in the trace definition. The open item is now reading step D1 (Q_β = |ε_flavour(V³)|·E₀). Audit §4e, issue #14612. Rejected alternatives at q₀: per-state ÷3 gives Q_β 1.296910 MeV (+65.78 %); g(1) = 1/2 gives 0.699758 MeV (−10.55 %).

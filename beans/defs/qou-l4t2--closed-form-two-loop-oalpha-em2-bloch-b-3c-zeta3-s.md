@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-11-29T10:23:22Z
+updated_at: 2026-12-15T15:51:18Z
 parent: qou-3l2l
 ---
 
@@ -126,3 +126,17 @@ Lean now states μ₁ = 1/(8π) as an implication from two hypotheses with no in
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-13 (thread Derive two-loop alpha coefficient, PR #14088): Lean proves Delta_B3 has no second-order germ at q = 1 (FormCDefectGerm.no_second_order_germ_log), so no finite-graph route to c2. A derivation needs an all-orders resummation (H-resum). c2 stays Conditional. Audit docs/audits/2026-12-13-formc-two-loop-coefficient.md.
+
+## Round-3 note 2026-12-15
+
+Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## 2026-12-15 — received by the resurgence lane (hand-off from card R3-B)
+Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 proposes parking it in the resurgence lane until the owner staffs the alpha_EM keystone.
+
+Note: PR #14088 (no_second_order_germ_log) is still OPEN, not merged, as of 2026-12-15 16:00Z.
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.

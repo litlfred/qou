@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-20T21:28:46Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-15T12:44:53Z
 parent: qou-dxbw
 ---
 
@@ -39,3 +39,9 @@ Open: LR commutativity/conjugation symmetry; lr_conj-free refutation; bridge to 
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-dxbw`: old parent `qou-dx7g` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+Not closed. Classes still present on main: MassCoefficientShadowPrice (mass-theory/mass-coefficient-shadow-price.lean:99), SaturatedShellConjecture (BraidKnotOctonion/ShellNeutrality.lean:360 and mass-endomorphism/categorical-neutrality-saturated-shells.lean:83). Each still needs the object named above.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

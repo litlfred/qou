@@ -1,0 +1,37 @@
+---
+# qou-5e3y
+$schema: bean/1.0.0
+title: 'SM gap: fused vertex words for g g g and g g g g'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - sm-closure
+    - forces-table
+created_at: 2026-12-13T12:23:42Z
+updated_at: 2026-12-13T12:56:43Z
+parent: qou-4iop
+blocking:
+    - qou-bukc
+---
+
+## Gap
+The f^abc, d^abc tensor is Lean-proved (Su3StructureConstants); there is no QOU vertex word, and the SU(3) action on W is N34.
+
+## Lean class / file
+folio/quantum-observable-universe/lean/QOU/StandardModel/Su3StructureConstants.lean (tensor only)
+
+## What would discharge it
+Build fused gluon words in the 3-strand space once ColourBridge holds. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+unowned
+
+## Source
+PR 14062 §1b. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-13 claimed (thread 'Build gauge self-coupling vertex words')
+Owner thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMhbBpQT4t9xiNQUhPSrYkK . Issue #14090. Branch claude/project-thread-9559u2. Reading B (bracket of gauge words), preregistered; results in docs/audits/2026-12-13-gauge-self-coupling-brackets.md.
+
+2026-12-13 results (branch claude/project-thread-9559u2 @907f09d402, issue #14090, audit docs/audits/2026-12-13-gauge-self-coupling-brackets.md). Reading B (vertex = trace of brackets), exact compute, 10/10 preregistered predictions held. WWgamma = phi01 * (-f4^2 [3]) != 0, order h^2. WWZ = 0 for a single-pair Z (same-pair words commute); nonzero (order h^3) when Z goes through a chirality sandwich. Quartics obey the sl2 identity; WWZZ same-pair = 0. ggg needs 4 strands: gluon words generate sl3 in the (3,1) block of H4. Lean GaugeSelfCouplingBracket.lean sorry-free (bracket_pow, wwgamma_reduces, wwz_vanish, sandwich_sq, sandwich_ad); generator triple value is compute-only. NOT derived: free factors y_(2,1), phi01, W placement; Z word still open (qou-faa1). Stays open.

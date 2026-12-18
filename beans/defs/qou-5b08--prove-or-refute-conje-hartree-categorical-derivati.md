@@ -1,7 +1,7 @@
 ---
 # qou-5b08
 $schema: bean/1.0.0
-title: Prove or refute conj:e-hartree-categorical-derivation
+title: 'Prove or refute conj:e-hartree-categorical-derivation'
 status: todo
 type: task
 priority: normal

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:49:12Z
-updated_at: 2026-11-20T08:32:31Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -127,3 +127,7 @@ not an idle drain.
 
 
 **2026-11-20T08:32:31Z — owner-approved status change (coordinator session_01VQDpPdnjTBLBcPi6D5gj61, PR #8542 batch B):** in-progress → todo. Stale claim (session ended); work not finished — see docs/coordination/2026-11-20-dangling-claims-proposal.md.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

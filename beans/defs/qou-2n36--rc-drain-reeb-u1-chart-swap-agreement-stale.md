@@ -18,3 +18,5 @@ folio/quantum-observable-universe/quantum-observable-universes/reeb-u1-chart-swa
 The block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.
 
 2026-12-08: owner card chose 'Write real Lean proofs'. Branch claude/rc-drain-qou-nz-lean3.
+
+2026-12-12: on main the block is conj:reeb-u1-chart-swap (owner card 2026-12-11), tracked by this bean and qou-ak2j; result-completeness finding cleared. Stays open as the tracking bean.

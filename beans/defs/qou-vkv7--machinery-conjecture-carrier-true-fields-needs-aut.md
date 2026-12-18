@@ -1,14 +1,14 @@
 ---
 # qou-vkv7
 $schema: bean/1.0.0
-title: Machinery/* conjecture-carrier :True fields (needs author intent)
+title: 'Machinery/* conjecture-carrier :True fields (needs author intent)'
 status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-11T18:41:39Z
-updated_at: 2026-11-29T10:26:40Z
+updated_at: 2026-12-15T11:56:27Z
 parent: qou-5p7n
 ---
 
@@ -28,3 +28,7 @@ KLRAlgebraBasic(50,72,85), KashiwaraCrystalBasic(66,72,78), MarkovTraceOnHecke(4
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-15 12:12Z drain manager, re-measured on main 129211883: ': True' still appears in KLRAlgebraBasic (2), KashiwaraCrystalBasic (1), HeckeTemperleyLieb/MarkovTraceOnHecke (3), SpectralSequenceBasic (2) (some may be comments); QDilogarithm, QPochhammer, DerivedCharacterCatalogue have none.
+
+- 2026-12-15 12:29Z (carriers thread, relayed by manager): PR #14634 (issue #14617, head af364ac1c) with the steward. No live True field remains; close when #14634 merges.

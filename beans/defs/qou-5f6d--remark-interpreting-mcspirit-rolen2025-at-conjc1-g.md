@@ -1,7 +1,7 @@
 ---
 # qou-5f6d
 $schema: bean/1.0.0
-title: Remark interpreting [mcspirit-rolen2025] at conj:c1-ggm-bar-parity-faces
+title: 'Remark interpreting [mcspirit-rolen2025] at conj:c1-ggm-bar-parity-faces'
 status: completed
 pr: 8305
 type: task

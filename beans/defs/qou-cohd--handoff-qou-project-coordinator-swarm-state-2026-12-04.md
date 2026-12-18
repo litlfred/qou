@@ -9,11 +9,13 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T22:40:00Z
+updated_at: 2026-12-13T23:00:00Z
 parent: qou-s028
 ---
 
 User, 2026-12-04 15:04Z, verbatim: "you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here".
+
+**SUPERSEDED 2026-12-13: read qou-ho13 (beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md) first. This bean stays as history; its section 0 standing rules still apply.**
 
 **HANDOVER 2026-12-06: read section 8 first (what changed in 48 h, sibling table, update instructions).**
 
@@ -495,6 +497,10 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
   - cat-harness PR 1495: swarm handover duties in the KG; gates thread cmsg_011bkBLBMGfXd4kzKFRJBWKu3J352Mssc9PKs2y7A8ix4s (qou-side thread cmsg_011bkBLBMGfXd4kzKFRJBWKu37H7BsPRQLs2LA1sMK3r6h).
   - README regeneration PR 12577; site and PDF publish done (coordinator report; not verified by this thread).
 - **Update 22:40Z (U(1) / Bring-to-SU(2) thread):** PR 12401 is MERGED (audit sections 21 to 28 plus 4 core-Lean files; strangler ratchet 9/9 clean, KG check passes, lean-direct exit 0). This supersedes the 21:52Z note that the ratchet and KG check were not run. Results are scope-(a) negatives: the H_3(q) block matches the A5 axes only at roots of unity; symmetry alone cannot lower Q; the n-p ratio is the already-flagged 2.2360116. Open (all waiting on the term-origin thread): the Mathlib compile, the decoy null (no definition found), N30 mixed pairs, the Coulomb edge test. New repo https://github.com/litlfred/mathlib4-contrib, harness PR 2 open, port of the generic-ring files next. Full text: section-u1-bring-su2.md.
+- **Update 2026-12-12 11:00Z (coordinator note 10:53Z):** new threads started 2026-12-12: Lean paydown, strangler umbrella shards, exact-forms tail, accuracy gaps, compute speedups, transcendental strangler, Bruhat, molecular spectra (four threads), arXiv light ingest (thread ids not supplied; see qou-h0v1 for the current owner table). Merge delegation renewed to 2026-12-13 about 10:43Z (this supersedes the 'not active' note in qou-h0v1; the merge steward is cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2). Open cards: A>=5 bond rule premises. Answered: S1 period, Gamma(8Be). Bean qou-sdx15 (CODATA constants depend on import-time precision) completed, PR 13790 merged.
+- **Thread ids (2026-12-12 11:00Z):** [Lean sorry paydown](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPx4GnvJkM91JMxEPAyMSoE); [strangler umbrella shards](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6pJfQeBkVvQK33Z7PEtQEg); [exact-forms tail](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSPbbpcqfgV1EmJUNkPPFnt); [accuracy gaps](#cmsg_011bkBLBMGfXd4kzKFRJBWKuV9hd6hLa9SxMG3AHKejoJQ); [compute speedups](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVaMCtQsnKt4JsHwXgbTrLQ); [transcendental strangler](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6465qMqftBhcQMjveF7qTg); [Bruhat](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHNGGcr3xConHi2cWX3qCeE); [spectra coordinator](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFoNG36BjZkhH93Km3y2Jt2); [hydrogen lines](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSjfQ2GQqPDPYMZNzpRZ6A5); [diatomic constants](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYC3ssdSNoSD6aseXF6Ftim); [colours](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6vsGL4GEixVqWHQYwZ7zRx); [arXiv light ingest](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYCirSjAHkUKTnkdTx3xTtL).
+- **Update 2026-12-12 12:30Z (coordinator note 12:21Z): merged today (from the GitHub merged list, newest first):** #13805 references ORDER (five missing ids); #13403 result-completeness drain batch 1 (six braids-and-knots results); #13780 g_A skein identity for both arms (scope a); #13777 muon pin: m_mu_type_b relabelled Conditional, Lambda_Bor tests; #13784 Gamma(8Be) diagnostic (two of eight cells within 1 sigma, nothing wired); #13786 canonical_plus_multibrane skips sympy.simplify (79 s to 0.14 s); #13790 CODATA constants parse width (qou-sdx15, completed); #13788 Lean paydown: Jonquiere inversion at roots of unity, sorry-free; #13776 E0 closure-unit route (preregistered, results); #13714 flavour-magneton route for the shared weight is the wrong sign; #13724 SU(4) two-coupling scale g probe; #13646 result-completeness drain round two (23 findings); #13722 SU(4) Casimir replaces the isospin cusp (beta before/after); #13768 B2 colour k=2 Markov-II stabilisation scalars (exact); #13708 qa drain of narrative-Lean agreement findings.
+- **New milestone qou-bukc, "Forces table complete"** (parent qou-s028, created 12:10Z, status todo): goal that every cell of the forces table (section 0 of docs/audits/2026-12-12-forces-and-vertex-operators-catalogue.md, PR 13815) is Derived (compiled Lean, no open hypothesis class) or an honest labelled gap; the owner asked for it as a milestone. Owner thread: see the bean.
 - **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
 
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
@@ -1053,6 +1059,12 @@ Open for the sibling: derive the scale (a_kin 8.025 vs 11.673 unresolved), Lean 
 - Lean: ExtensivePairWeight class (no instance) + two conditional theorems, exit 0.
 - Record: docs/audits/2026-12-06-binding-term-origins.md, Round 4 section.
 
+#### Milestone 18 (2026-12-06, late): PR 12567 merge blockers cleared
+- FoldLevelLadder.lean and SymmetryContentIdentities.lean restated division-free (unit-based flavourWeight; ExtensivePairWeight A*alpha(A)=c). Strangler ratchet clean vs c602a4d5b8, no rebaseline. lean-direct exit 0 on both.
+- Six probes: Cardano closed form instead of findroot, set_compute_dps, strict mpf json default. Results unchanged.
+- Precision gates: none of my files NEW. Remaining reds are other threads' probes (neutron_*, vertex_average_strong_em, gibbs_two_leg_gap_survey, yd_star_triangle, weyl_surface_size). Merge thread told.
+- U(1)/Bring-SU(2) thread answered: no table row carries a one-sided (1+o)^-2; it is a neutron-Q vertex normalisation, doublet chart-neutral.
+
 <!-- file:section-doppler-folding.md -->
 #### Section: Doppler / folding / heat dispersion (thread "Trace Doppler factor through folding and heat dispersion", session 0151ZZJxm9)
 Updated 2026-12-06. Scope (a) throughout, Conditional, nothing Derived. Probes in qou `computations/probes/doppler_fold/` (findings.md has the full log).
@@ -1237,6 +1249,9 @@ Source: /mnt/user-data/uploads/ae43e2eb-S0002-9939-1994-1172954-7.pdf (Proc. AMS
 - So the restatement is: ONE archimedean statement (the Sondow bound, real-analytic, cpow derivative) + generic Core (Euler-transform domination, Δ^jΔ^k = Δ^{j+k}, positive-term double series). This replaces the Mellin/Gamma chain (mellin_kernel, norm_Gamma_mul_delta_le, norm_delta_le, hasSum_mellin_*, eta kernels) for convergence; the identification with (1-2^{1-s})ζ(s) still needs the Re s>1 identity or the adelic thread's eta cut.
 - Caveat: Sondow proves convergence and entire-ness (uniform on compacts) but not the uniform-in-n Γ bound; PolyGrowth/HasseControl stays valid but is no longer on the critical path.
 
+#### Handover received 2026-12-12 (from the 4ljd thread, PR 11832)
+`QOU/Core/HasseDavenportProduct` has a `classical` tactic that could not be verified (missing Mathlib oleans). When next touching that file: replace it with an explicit Decidable instance and run `scripts/local-classical-ratchet.py --check`; never raise the baseline. Not started.
+
 <!-- file:section-ingest-17.md -->
 #### Section: "Ingest 17 more uploaded papers" (literature light-ingest)
 
@@ -1376,6 +1391,11 @@ Started 2026-12-06 19:54Z. Issue qou#12574, PR qou#12575 (stacked on 12567), bea
 - Shape null: flat coefficient does as well; omega = E0[3]_q selected among four. Never Derived.
 - Open: one base-ring strangler crossing (division by 8), FoldLevelLadder crossings belong to the other open PR; precision gates full run was killed by timeout (run in background before merge).
 
+#### Milestone 3 (eigenline / cross-ratio exploration, commit 24216fe74)
+- Lean `QOU/Nuclear/LayerSpacingCrossRatio.lean`: braid_relation, eigenline_cross_ratio (0 sorry).
+- Negative: cross-ratio -[3]_q is layer-independent (braid relation), so it can only give the constant w, not the shape. Unit (E0, U1, m_e) not selected by data. A5/icosahedral match only at q^2 a primitive 10th root of unity, fails at the pin.
+- Remark added to layer-spacing-law.md, labelled reading, Conditional. Still waiting: PR 12567 must merge before 12575.
+
 <!-- file:section-u1-bring-su2.md -->
 #### Section: U(1) / Bring→SU(2) thread (updated 2026-12-06)
 
@@ -1445,3 +1465,65 @@ Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg
 - Beans: none created. Lean toolchain/cache restored in my container (scripts/setup-lean-toolchain.sh).
 - Open: (1) does folding act as the E_r(2) dilation? (2) lepton six-fold test waits on PR 12499 merge; (3) Koelink Duke 1994 text still not held (bib entry koelink1994 exists).
 - UPDATE 19:50Z: 12553 and 12532 merged. User asked 'is folding a dilation': PR 12572 (issue 12570, branch claude/doppler-fold-dilation-2026-12-06) says NO: Lean determinant obstruction (finite fold word cannot satisfy X C = tau C X unless tau^n=1) plus exact test on H_9 irreps; each fold is an index shift L_(s+1)=sigma_s L_s sigma_s, ratio q^2 only on 25-77% of the space. Open: a Hecke->E_r(2) contraction map sending sigma_s to the shift (none known). Next: user's merge tap on 12572.
+
+
+### Forces table (catalogue thread, 2026-12-12)
+Milestone qou-bukc 'Forces table complete', children qou-4eki, qou-7kxf, qou-fejz, qou-bnvr, qou-sof5, qou-27xx, qou-7764. PR https://github.com/litlfred/qou/pull/13815, doc docs/audits/2026-12-12-forces-and-vertex-operators-catalogue.md. Open decision: none. Next: routes for the top two gap cells.
+
+### SM term ledger (thread "Build SM term ledger with status", 2026-12-13)
+Claimed 2026-12-13 12:10Z. Goal: ONE ledger of every QOU standard-model term (26 params, 36 operator rows, N-register, E/S gap items) with status Derived/Conditional/Selected/Fit/Open, owner, bean, PR, missing step, plus what "exhausted" would require. Doc: docs/audits/2026-12-13-sm-term-ledger.md (PR in the thread). Scope: audit only, no claims changed, no measured value in any proof.
+
+
+
+### Derived-vs-Conditional audit (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuPeBmdRBni5JZUVQRXh3EgR, 2026-12-13)
+Bean qou-zjf8 (in-progress). Branch claude/project-thread-xwrzr2. Findings: none of the 13 Derived scorecard rows passes the strict rule (sorry-free, no uninstantiated class, no choice); muon bare row (+211 ppb, Conditional) present since 2026-11-24; Type-B muon (-1.025 ppb) Conditional, stale Derived wording in 5 places; wording PR + owner cards to follow.
+
+## Thread "Derive weak-mixing running period (Opus)" (cmsg_011bkBLBMGfXd4kzKFRJBWKuKdNYo6kvCkQn5fi8NiakuC), update 2026-12-14 11:15Z
+
+Updated 2026-12-14 11:13Z (replaces earlier text; history is in git and the beans).
+
+## PRs
+- PR 14238 (open, issue 14237): branch claude/project-thread-khcufq, head 63fa9d72d. Handed to merge steward; CI green.
+  Probe dir computations/probes/averaged_strong_readout_budget/ (PREREGISTRATION.md items 1-5 + addenda 1-4,
+  RESULTS.md, averaged_strong_readout_probe.py, ground_state_check.py, ground_state_readout.py, exact_maximum_ip.py).
+  Lean QOU/Nuclear/ArrangementComplementSymmetry.lean (sorry-free): averaged and max readouts are mirror symmetric.
+- PR 14232 merged (matrix-free tower, charge-symmetry H1/H2). PR 14202 merged (port cap, vacuum ring negatives).
+- PR 14065 open: Λ/f_π options; step 3 blocked (no structural pivot), bean qou-377n.
+
+## Results this session (2026-12-14)
+- Averaged (uniform over C(A,Z) arrangements) strong readout: mean |err| 9.35% -> 30.35% (3547 AME nuclides). Worse.
+- Uniform average IS the z_D Markov/quantum trace in the fixed-Z sector for any diagonal (cell-count) operator
+  (each strand weight q^{+-1}, constant at fixed Z). So "weight by y_lambda" adds nothing for cell counts.
+- Ground-state (max over arrangements) readout, swap search, lower bound: A 17-56 9.67->8.10%, 57-150 7.47->6.54%,
+  151-300 2.26->1.81%; A 2-16 mean dominated by 5Be (AME 0.09 MeV). Light nuclei overbind neutron-rich (13Li +59%).
+- Exact integer program (HiGHS, /tmp/ip.log, still running at 11:13Z): swap search is NOT optimal; IP beats it by
+  1.5-10 MeV for most nuclides. RESULTS.md and the Addendum-3 table must be redone with IP values when it finishes.
+
+## Owner direction 2026-12-14 ~11:00-11:12Z
+- Owner asked where the error comes from (definitions of mass via non-abelian Stokes + trace, and binding),
+  whether binding uses complex geometry / Jones polynomial, whether strand averaging is weighted properly.
+  Answer: production strong part is letter-level cell counting with one fixed arrangement; no volume, no
+  link invariant beyond b_pair; violates owner ruling 2026-12-13 19:14Z (no word dependence).
+- Owner chose route A (card): binding from the Jones polynomial / Markov trace at z_D of the nucleus closure, A<=6,
+  "do things properly".
+- Existing corpus negative: gamma_gamma_bond_is_pair_independent witness, bond G^3 gives mu ~1.0006-1.0011 for all
+  pairs (every pair slightly unbound; deuteron ~ -0.003 MeV vs +2.22), b3 ~ -6e-7 for 3He/3H.
+- Definition gap found: G^3 = (s2 s3^-1)^3 sits partly inside the second block, so pn and np are DIFFERENT links;
+  the nucleon "ud" letter is (s + s^-1)/2 (skein average); bonds between non-adjacent nucleons are undefined.
+- Owner card 11:12Z chose "1: average over bond placements": the nucleus link is the average over its bond
+  placements (deuteron = average of pn and np links; chains averaged over orderings). Backup: N26 nucleon classes.
+  Route-A prereg being written next.
+
+## Coordination
+- N26 thread (cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U): reuse its trace normalisation
+  (convention D, tr(1)=1, Ocneanu y_lambda, two-row TL exact; QOU/MassTheory/NucleonCharacterChannels.lean on
+  branch claude/project-thread-z5xvy2, unpushed until PR 14230 merges); do not use `net`; exact sympy with
+  q0 = Rational(Q_50_DIGIT_STR), no mp.dps.
+
+## Beans
+- qou-i9et (charge symmetry, open), qou-377n (Λ/f_π), qou-6ldx (port cap), qou-brng (extensive term, open).
+
+## Next
+1. Write route-A prereg (placement average, A=2 and chains A=3,4) in a new probe dir, commit before running.
+2. When /tmp/ip.log finishes: commit ground-state-exact-maximum witness, update RESULTS.md, gates, PR comment.
+- 11:12Z owner (in N26 thread): placement average is only a start; keep symmetric bond and N26 classes as backups (one may be right); look at the weak vertex's one-sided averaging from braiding ((1+o)^-2, PR 12419): test a braiding-oriented pn/np weighting too, report all.

@@ -22,3 +22,7 @@ Claimed by thread "Make all compute exact", branch `claude/exact-compute-sdx6-20
 ## 2026-12-07 — two slices on PR #12883 (draft)
 
 Head `ab3d97c2c71c`. (1) Typed AME/CODATA comparison literals in `mass_at_3A_proper`, `canonical_tower`, `mass_endomorphism` read from `ame_binding_mev` / `qou_substrate.codata` (several were stale: ⁹Be, ⁷Li, ⁶Li). (2) `wenzl_qpoch`, `daha_macdonald`, `demazure` exact over Z[q^±1] / Q(q,t), cut at q0 last; their "never −1" conclusions proved for all real q > 0. Remaining here: the `mp.dps` sites in `y_lambda_su_n`, `y_lambda_wenzl_bridge`, `q_parameter`, `canonical_trm_reference`, the chi transfer modules, and all of `crates/hecke-engine` (f64).
+
+## 2026-12-13 — slice: y_lambda_su_n global mp.dps assignments (thread "Run gap backups…")
+
+PR 12883 is merged, so no draft files to avoid. Slice taken: the four global `mp.mp.dps = N` assignments in `computations/y_lambda_su_n.py` (self-test and CLI) now run under `mp.workdps`; same 43/43 self-test, same CLI output; ratchet entry for that file drained 4 → 0. Not done: the `qou-mass/_internal/y_lambda_su_n.py` mirror (running `sync-qou-mass-vendor.py --apply` rewrites 14 unrelated mirror files and 100+ data witnesses, so it is left to its own owner), and `y_lambda_wenzl_bridge`, `q_parameter`, `canonical_trm_reference`, chi transfer modules, hecke-engine f64 remain open.

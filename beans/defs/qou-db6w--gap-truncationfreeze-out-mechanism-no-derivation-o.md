@@ -2,7 +2,7 @@
 # qou-db6w
 $schema: bean/1.0.0
 title: 'GAP: truncation/freeze-out mechanism — no derivation of suppression of high-action morphisms'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - 8f-tseries
     - 8f-open
 created_at: 2026-07-31T19:56:30Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 blocked_by:
     - qou-qhrw
@@ -65,3 +65,6 @@ Tagged `8f-open`.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-16 — Closed in PR #15271 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15271` under owner Option-1 approval.

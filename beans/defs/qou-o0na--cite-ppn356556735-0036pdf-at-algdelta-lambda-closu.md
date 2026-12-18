@@ -1,7 +1,7 @@
 ---
 # qou-o0na
 $schema: bean/1.0.0
-title: Cite PPN356556735_0036.pdf at alg:delta-lambda-closure
+title: 'Cite PPN356556735_0036.pdf at alg:delta-lambda-closure'
 status: completed
 type: task
 priority: normal

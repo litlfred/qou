@@ -2,11 +2,11 @@
 # qou-abzr
 $schema: bean/1.0.0
 title: 'GAP: no scale variable for a running coupling'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-22T16:16:13Z
-updated_at: 2026-11-29T10:24:39Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 blocking:
     - qou-5iaz
@@ -20,3 +20,5 @@ qou has no object a coupling can run along. q0 is a boundary value only (q0 deri
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15250` (`origin/main @ 9f251112c28`, owner Option 1 approval).

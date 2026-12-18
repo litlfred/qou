@@ -2,13 +2,13 @@
 # qou-s7ld
 $schema: bean/1.0.0
 title: 'chi scaling wall: the Rust GP minimal-length reduction is the cost, not dim — a dim-free seminormal path-sum makes 5Li/6Li seconds'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T04:08:11Z
-updated_at: 2026-11-29T10:25:03Z
+updated_at: 2026-12-14T23:50:13Z
 parent: qou-v2om
 ---
 
@@ -48,3 +48,9 @@ Was in-progress with no bean update since 2026-09-08 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Evidence: PR #10879 (04c26896618, merged 2026-12-02, with sibling qou-86d0 already completed) landed the fix this bean proposed: a DensePermutahedron hybrid reducer and a 325-bit MPFR dim-free path-sum kernel in tools/hecke-engine, the [CommRing R] LevelLocalPathSumContraction proof, and an 85-dps certified H6-H18 speedup. Open question #1 (are all binding producer words level-local) was answered in the body (span <= 2 on all 32 words).
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

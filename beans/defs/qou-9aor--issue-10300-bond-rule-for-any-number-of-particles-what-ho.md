@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-05T09:00:00Z
+updated_at: 2026-12-15T04:20:00Z
 parent: qou-5vkl
 ---
 
@@ -53,3 +53,6 @@ Open gaps:
 Project thread: https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1dRDSQD8vXzbHxbibuT7G8
 
 2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Done: #10301 (Lean for the N-general parts, ILP optimum from feasibility hypotheses, linear transfer-matrix probe), #10384 (k-independence near q = 1 reduced to valuation gaps). Open: prove k-independence in general (measured only for N = 3..6, gaps are hypotheses) and the N = 5, 6 next-level facts.
+
+## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
+The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.

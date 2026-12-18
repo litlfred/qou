@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T19:44:28Z
-updated_at: 2026-12-05T09:27:23Z
+updated_at: 2026-12-14T23:51:08Z
 parent: qou-v2om
 ---
 
@@ -669,3 +669,8 @@ type-A tower, which is the one thing that would let `SandwichReduces` be proved
 against a non-degenerate filtration and so discharge R12, the disjoint-block law
 and its 16 consumers at once. The value argument in item 1 stands unchanged and
 is the reason to do it.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, but this bean has newer work (December 2026) on the gamma-gamma word, so it is not recorded as blocked.

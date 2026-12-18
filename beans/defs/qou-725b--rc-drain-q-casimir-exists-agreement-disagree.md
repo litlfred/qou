@@ -2,7 +2,7 @@
 # qou-725b
 $schema: bean/1.0.0
 title: 'RC drain: q-casimir-exists (agreement disagree)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:

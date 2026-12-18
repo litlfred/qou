@@ -2,13 +2,18 @@
 # qou-xs4g
 $schema: bean/1.0.0
 title: 'Koide''s relation in QOU: state the CV and power-mean forms in Lean; record the Z3-orbit vs reflection result'
-status: todo
+status: in-progress
 type: task
+priority: normal
 created_at: 2026-11-29T16:44:49Z
-updated_at: 2026-11-29T16:44:49Z
+updated_at: 2026-12-15T12:47:13Z
 parent: qou-8lxd
 ---
 
 First pass (pre-registered). The angle/equipartition/circulant forms are already proved over a CommRing; the CV and power-mean forms are one-line corollaries not yet stated. In the Hecke (2,1) block the e→μ connector is a rotation but every step into τ is a reflection, so the ruled words do not form Brannen's Z3 orbit without a chosen axis (a selection, not a derivation).
 
 Source: /mnt/project-files/koide-2026-11-29/report.md (filed 2026-11-29 by the thread "File today's explorations under milestones").
+
+2026-12-15: CV and power-mean forms proved in Lean (koide_iff_variance_eq_mean_sq, koide_iff_power_mean) in PR #14658 / issue #14657. The Z3-orbit vs reflection record is not done here. Complete on merge only if that part is judged covered.
+
+2026-12-15: PR #14658 merged (CV and power-mean forms). The Z3-orbit vs reflection record remains, so the bean stays open.

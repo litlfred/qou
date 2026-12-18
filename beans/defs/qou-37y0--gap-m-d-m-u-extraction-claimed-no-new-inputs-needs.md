@@ -2,14 +2,14 @@
 # qou-37y0
 $schema: bean/1.0.0
 title: 'GAP: m_d - m_u extraction claimed ''no new inputs'' — needs the underived EM coupling k, and does not cite the existing substrate split'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-08-08T08:11:57Z
-updated_at: 2026-11-29T10:23:28Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -113,3 +113,13 @@ EOS 2026-11-23 (PR #9219, HEAD 23ab7c141ec): Proved proton_pair_charge_sum_eq_ze
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: GAP: m_d - m_u extraction claimed 'no new inputs' — needs the underived EM coupling k, and does not cite the existing substrate split. Status todo; last recorded section before today: "2026-11-29 — claim released (owner card: reset claims quiet > 3 h)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15239` (`origin/main @ 9f251112c28`, owner Option 1 approval).

@@ -1,7 +1,7 @@
 ---
 # trm1
 $schema: bean/1.0.0
-title: prop:terminal-resolution claims sub-keV; its own proof reports ~7 keV
+title: 'prop:terminal-resolution claims sub-keV; its own proof reports ~7 keV'
 status: completed
 type: task
 priority: normal

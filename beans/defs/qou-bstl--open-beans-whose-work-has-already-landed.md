@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:40:00Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -373,3 +373,7 @@ Read queue worked again on beans at e19a785 (main shallow since 2026-11-15).
 - Read and left open: qou-5lib, qou-y7o7, qou-iiz4 (derivation still open), qou-wg3c, qou-2k68, qou-lpio (needs a check whether #8058 drained all 9), vvcw (Lean sorry-free on main but conditional on a sign-structure class), qou-pn77 (Lean on main, one owner card on choice routing pending).
 
 Precision of the close-condition pass: 4 of 11 merged-PR hits. Still a read queue, not a close list.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

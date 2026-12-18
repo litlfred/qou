@@ -2,7 +2,7 @@
 # qou-u8ji
 $schema: bean/1.0.0
 title: 'b_pred''s agreement with the measured mirror slope exists ONLY in the grouped ordering: canonical moves the plateau 1.42 -> 2.69 and flips the sign of kappa_AME'
-status: todo
+status: completed
 pr: 8321
 branch: feat/qou-ai7v-cgyn-k12x-u8ji-y2np
 type: task
@@ -10,7 +10,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T06:47:34Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T16:40:00Z
 parent: qou-v2om
 ---
 
@@ -98,3 +98,7 @@ Formalized in Lean 4 (`v4.24.0`, zero `sorry`) under `QOU.MassTheory` (`Fallback
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8321, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-15 — completed as a NEGATIVE (owner card tap 16:14Z, "Switch both, record as negatives")
+The probe now builds the canonical word through `nucleon_word_letters`. The plateau is log_q0(tau_p/tau_n) = 2.6936 against a measured ~1.37, so the closed form does not reproduce the mirror slope in the canonical word, and kappa_FW = -0.6734. The grouped version is in fsh-guts at retired-compute/2026-12-15-t29k-grouped-word/. PR https://github.com/litlfred/qou/pull/14901, issue #14898.

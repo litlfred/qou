@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T22:14:22Z
-updated_at: 2026-11-29T10:24:38Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -23,3 +23,16 @@ parent: b9cj
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).
+
+## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P5 (partly): P5 makes Vol(4_1) and Vol(5_2) unconditional; the baseline tower decompositions themselves stay a separate defect. Revisit at P5 merge.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 (#14934) makes Vol(4_1) and Vol(5_2) unconditional. The baseline tower decompositions remain a separate defect; revisit after merge.
+
+## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
+Second look after P5 merged (#14934): the unconditional volumes `quotientVolume_figureEight_proved` / `quotientVolume_fiveTwo_proved` do not use `VolumeTowerDecomposition`, so this defect is untouched by the library. Stays open; not hyperbolic-library work.

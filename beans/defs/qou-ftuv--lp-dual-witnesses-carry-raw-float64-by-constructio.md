@@ -10,7 +10,7 @@ tags:
     - needs-owner
     - compute-accuracy
 created_at: 2026-08-10T09:13:32Z
-updated_at: 2026-11-27T14:18:32Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-9nnz
 ---
 
@@ -2333,3 +2333,10 @@ Re-close it when the work its body names is actually done.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.

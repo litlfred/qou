@@ -36,3 +36,6 @@ halfTwist_eigen_of_fullTwist, doubled_degree_of_square, affine_casimir_eq_sq_iff
 ## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
 
 Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). The false Rydberg sentence is corrected on main (shell-structure-eigenvalues-proof.md now says the ladder is geometric, not Rydberg). Open items left: derive the reciprocal law / ratio 2 (#10351). Grouped under Theme G (geometry, spectra and owner calls).

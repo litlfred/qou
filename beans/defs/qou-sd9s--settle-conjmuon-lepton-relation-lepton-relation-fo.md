@@ -18,3 +18,6 @@ Tracking bean for the conjecture block `folio/quantum-observable-universe/observ
 Either (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.
 
 Created by the observations result-completeness drain (epic qou-dtrs).
+
+## 2026-12-14 — leading order derived, exactness is the calibration (thread "Derive the muon mass relation")
+Owner card 19:37Z "Label as derived leading order". Vol(4_1) comes from the connector g = mu e^-1 (bundle = 4_1 complement, rem:vol41-from-connector); 1/hbar_q^2 is the derivative readout of the leading exponent Vol/hbar. Next orders are nonzero (one loop +7.3 %, Ohtsuki 2-3 loops 2.4e-5), so the exact identity at q0 is a truncation. A Q(q)-valued ring mass can match Vol/hbar^2 for all q only if Vol(4_1) is rational (open). Block reworded; stays a conjecture. Report /mnt/project-files/muon-relation-2026-12-14/report.md.

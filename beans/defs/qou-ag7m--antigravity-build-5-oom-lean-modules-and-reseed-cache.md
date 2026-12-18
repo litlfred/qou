@@ -8,7 +8,7 @@ priority: normal
 owner: Antigravity
 parent: qou-ahxm
 created_at: 2026-11-21T05:45:00Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-15T13:00:00Z
 ---
 
 Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a
@@ -93,3 +93,7 @@ QOU.Confinement.GramQuotientDetD. The root QOU is ok (120.1 s, at 74a6167bd).
 ## 2026-12-03 — reparented qou-c20n -> qou-ahxm (Stability migration sweep)
 Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
 Session epic `qou-c20n` (coordinator 2026-11-20) is being closed. Steps 1-2 are done (2026-11-25: all 17 modules green by lean-direct). Step 3 (reseeding the Lake-traced base cache) is still open: base head `7c61a1ba876` is dated 2026-11-21, before the 559a7210b rename. It belongs with the Lean-as-content migration (L3 `qou-1f1w`).
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

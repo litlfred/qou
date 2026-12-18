@@ -2,11 +2,11 @@
 # qou-4r7y
 $schema: bean/1.0.0
 title: 'q-CLT: truncated cumulant sums converge to the log-mgf of exp(−βS_n)'
-status: todo
+status: completed
 type: task
 priority: low
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-14T23:46:29Z
 parent: qou-dk7p
 ---
 
@@ -29,3 +29,6 @@ Lean, sorry-free (axioms: propext, Classical.choice, Quot.sound), under QOU/Tran
 - tendsto_density_series (no law needed): (1/n) Σ_r κ_r(S_n) t^r/r! → Σ_r c_r t^r/r!, with c_r the kap_affine slope. Proof: Tannery, with the tree-graph bound as the dominator.
 - tendsto_cgf_div_lawS: with hann/hpos at every level, (1/n) log τ_n(e^{tS_n}) → the slope series. This is the free-energy density at t = −β.
 Done-when is met on the disc |t| < 1/(24eA). Still open, NOT closed here: |t| ≥ ρ (the radius is not shown to be sharp); a closed form for the slope series (C1/(D) of qou-qc3e); wiring hann/hpos from QCltMarkovJonesFaithful (δ ≥ 2) into the density theorem. Status left for the owner to set after PR review.
+
+## 2026-12-14 — reconciled (milestone drain batch E, thread "Work the strangler and mass-formula beans", session https://claude.ai/code/session_01Qmmkt5DCoqzswwWafzPcYV)
+Done when (convergence proved) is met on the uniform disc |t| < 1/(24eA): PR #10949 merged 2026-12-03 (hasSum_kap_cgf_lawS, tendsto_cgf_div_lawS, sorry-free). The owner merged it, which settles the status the 2026-12-03 note left open. The residues (sharpness of the radius, a closed form for the slope series, wiring hann/hpos from QCltMarkovJonesFaithful) are qou-qc3e's C1/D items, not this bean.

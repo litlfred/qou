@@ -9,7 +9,7 @@ tags:
     - alien-habiro
     - reorg-2026-10-04
 created_at: 2026-07-18T17:08:37Z
-updated_at: 2026-11-29T10:26:09Z
+updated_at: 2026-12-15T12:15:50Z
 parent: qou-frzo
 ---
 
@@ -24,3 +24,11 @@ G4 (utilization audit): 'the c_k recursion IS the bridge recursion; higher c_k =
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (resurgence lane, swarm qou-sfms)
+
+Checked against origin/main 129211883: not completed, not superseded; stays todo.
+The progress notes citing PR #8191 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
+Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): see below.
+D re-check answers this bean's question for the D frame: the D-frame c_k are rungs of a rational function (DFrameCkLadderExact) and carry no alien-derivative data. Proposed for scrapping on the R3 card; left todo until the owner answers.
+Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.

@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-05T09:00:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -34,3 +34,7 @@ Follow-up to #9106 / #9107. On 2026-11-22 the owner chose "Prove it, plus fetch 
 2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. #9130 proved the colour-singlet slice at n = 3. Open: the general skew Howe pairing and its citations; Cautis-Kamnitzer-Morrison, Jimbo 1986, Letzter/Kolb, Greenberg, Han-Nambu are not in library/ (owner upload needed).
 
 2026-12-05: row slice and eigen-tensor criterion in PR #11738; general pairing cited by Ref. Open: mixed shape (2,1), library PDFs.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

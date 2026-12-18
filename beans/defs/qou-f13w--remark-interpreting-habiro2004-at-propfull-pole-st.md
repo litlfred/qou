@@ -1,7 +1,7 @@
 ---
 # qou-f13w
 $schema: bean/1.0.0
-title: Remark interpreting [habiro2004] at prop:full-pole-structure-mass-trace
+title: 'Remark interpreting [habiro2004] at prop:full-pole-structure-mass-trace'
 status: completed
 type: task
 priority: normal

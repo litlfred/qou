@@ -21,3 +21,8 @@ Owner, 2026-11-21: "Land patch in 8717." This session (W14b) can push only to `l
 **Why.** The qou `definition-index.md` on `main` was regenerated with this patch applied locally (#8717). Until the platform generator carries it, any regeneration with the old generator restores the column. That re-adds 7 L1 hits, which the voice ratchet flags and the commit hook warns about.
 
 **Check after landing.** Run `bun run folio-assistant/folio-assistant-sci/pipeline/generate-index.ts --paper quantum-observable-universe` in qou: there should be no `| Lean |` header, and `voice-leak-ratchet.ts` should report no new index-of-definitions entries. Then bump `.folio-assistant-pin`.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: cross-repo. Verdict: open; blocked: the patch lands in folio-assistant-sci, which this session cannot push; main's definition-index.md again has the '| Lean |' header (3 tables). Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

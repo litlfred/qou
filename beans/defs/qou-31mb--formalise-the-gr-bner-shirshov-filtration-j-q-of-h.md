@@ -1,12 +1,13 @@
 ---
 # qou-31mb
 $schema: bean/1.0.0
-title: 'Formalise the Gröbner–Shirshov filtration J^•(q) of H_n(q) with its graded Markov trace, residues and GS masses'
+title: Formalise the Gröbner–Shirshov filtration J^•(q) of H_n(q) with its graded Markov trace, residues and GS masses
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-11T20:30:00Z
+updated_at: 2026-12-14T23:39:20Z
+parent: qou-rtxm
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean of these conjectures was vacuous because the filtration is not defined (free class fields, a tautological cardinality theorem, an inconsistent carrier, a carrier that assumed its claim); the empty encodings are in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjectures stay.

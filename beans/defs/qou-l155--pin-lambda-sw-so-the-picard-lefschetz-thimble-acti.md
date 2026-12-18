@@ -2,13 +2,13 @@
 # qou-l155
 $schema: bean/1.0.0
 title: Pin lambda_SW so the Picard-Lefschetz thimble action is computable
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T09:30:03Z
-updated_at: 2026-11-29T10:26:11Z
+updated_at: 2026-12-14T23:48:13Z
 parent: qou-wp3h
 ---
 
@@ -66,3 +66,9 @@ is missing was wrong.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Answered / re-scoped by its 2026-09-06 entry: the classical-jet period is Lean-proved zero, so lambda_SW cannot be pinned on that route, and W1 (no q-jet bundle over Sigma) stands. The later correction only fixed the description of missing infrastructure; the bean's verdict did not change and nothing is left open in it.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

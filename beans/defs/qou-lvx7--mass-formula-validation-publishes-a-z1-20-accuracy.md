@@ -1,7 +1,7 @@
 ---
 # qou-lvx7
 $schema: bean/1.0.0
-title: mass-formula-validation publishes a Z=1-20 accuracy table at status:verified with NO producer that can make it
+title: 'mass-formula-validation publishes a Z=1-20 accuracy table at status:verified with NO producer that can make it'
 status: todo
 type: bug
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-6wlx
 $schema: bean/1.0.0
-title: Lean for prop:frobenius-pairing-unique, central symmetric case
+title: 'Lean for prop:frobenius-pairing-unique, central symmetric case'
 status: todo
 type: task
 tags:

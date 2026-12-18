@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:34:15Z
-updated_at: 2026-11-29T10:23:27Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-2002
 ---
 
@@ -45,3 +45,13 @@ Priority: normal. Not blocking anything; it is a correctness-hygiene sweep.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+`QOU/MassTheory/CrossAnchorStraddleAndSelfCertification.lean` was never merged (its batch PR closed), so it is not on main; the claim above does not hold for main. The straddle sweep stays open.
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.

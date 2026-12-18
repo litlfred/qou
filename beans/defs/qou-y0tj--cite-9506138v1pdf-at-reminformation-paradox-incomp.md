@@ -1,7 +1,7 @@
 ---
 # qou-y0tj
 $schema: bean/1.0.0
-title: Cite 9506138v1.pdf at rem:information-paradox-incompleteness
+title: 'Cite 9506138v1.pdf at rem:information-paradox-incompleteness'
 status: completed
 type: task
 priority: normal

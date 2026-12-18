@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:56:57Z
-updated_at: 2026-10-04T15:25:10Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -74,3 +74,7 @@ rather than sub-item: `cmiy`, `qou-f7je`, `qou-n1dj`, `qou-58r5`,
 Normal, not high. It misleads the §4 idle-backlog policy, which is real
 but bounded — unlike the 14,688 duplicate beans (`qou-2ryn`), it does not
 drown the signal, and one misread bean costs minutes, not a session.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

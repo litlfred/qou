@@ -2,14 +2,13 @@
 # qou-4g4a
 $schema: bean/1.0.0
 title: 'DERIVED: interface band lies strictly BETWEEN the two isospin weights -- the two NN mechanisms compute on disjoint sets'
-status: todo
-pr: 8215
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T14:09:04Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:21:26Z
 parent: qou-v2om
 ---
 
@@ -119,3 +118,16 @@ Was in-progress with no bean update since 2026-08-09 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8215, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-15 — re-checked against the V(2)³ bond ruling (milestone drain qou-sfms, batch A, theme card 'bond' option A)
+Still open: its listed next steps (radical as a subspace/ideal, a space index for ³S₁–³D₁ mixing, the two-row channel) are not settled by the h³ result. Note that under V(2)³ the isospin dependence sits in the T-projected channel ratios, which both start at h³.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — bond theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+SCRAPPED (not deleted): the band separation is between the two isospin weights of the single-crossing interface scalar. Lean stays on main at QOU/Nuclear/GramSignature.lean (section BandSeparation). Its letter-independent next step, the two-row channel, is tracked on qou-xwur.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.com/litlfred/qou/pull/14511 (V(2)³ isospin gap is order h³); bond-switch check, draft PR https://github.com/litlfred/qou/pull/14588 (production already uses V(2)³; the spin reading made binding worse, median 0.556% → 3.37%, so production keeps its j-parity split; this corrects the 'read on spin' wording of the earlier note). Session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

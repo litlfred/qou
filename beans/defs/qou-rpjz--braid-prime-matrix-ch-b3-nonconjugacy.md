@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Formalise ring-first the matrix specialisation and B3 non-conjugacy for the braid-prime tests'
 status: completed
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -22,3 +23,16 @@ A ring-first Lean (no Matrix / !![ ) proves both, passing the pre-transcription 
 ## Fill-lean 2026-12-11 (qou PR #13695, branch claude/fill-lean-F2-2026-12-11)
 
 Proved ring-first: prop:braid-prime-matrix-specialisation-and-b3-nonconjugacy, Lean BraidPrimeFrobenius.braid_matrix_specialisation_and_nonconjugacy (2x2 matrices as the quaternion algebra; Burau traces 40/36).
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — formalised ring-first (PR #14909, issue #14908)
+QOU/BraidsAndKnots/BraidPrimeTestsRingFirst.lean: hand-rolled M2 over a CommRing (no Matrix), cayley_hamilton, sq_of_trace_det, trace_conj, rho : B3 →* (M2 ℤ)ˣ, rho_braid37/41 (traces 40, 36), stern_brocot_not_conj. 0 sorry; axioms propext, Classical.choice, Quot.sound. lean.ref of rem:braid-prime-tests-interpretation. Ratchets clean, KG PASS. Complete when #14909 merges.
+
+## 2026-12-15 — completed: PR #14909 merged.

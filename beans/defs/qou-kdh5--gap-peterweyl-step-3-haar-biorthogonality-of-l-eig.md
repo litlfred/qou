@@ -27,3 +27,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-11-29 — closed after merge of #10284 (Stability drain check)
 q_ns_peter_weyl_haar_complete.lean: haarState diag ne_zero, peterWeylBasis, dual biorthogonality (assumes q non-torsion). Checked on main by reading files (sorry/admit/axiom grep clean); not compiled in this check. Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4
+
+
+## 2026-12-13 — Follow-up from Haar computation
+SU(2) Haar diagonal values now have a Lean derivation + instance (PR #14010 merged). SU(3) side: PR #13901 computes exact jets (open), PR #14012 builds O_q(M_n) FRT algebra (open). Status unchanged (completed for step 3).

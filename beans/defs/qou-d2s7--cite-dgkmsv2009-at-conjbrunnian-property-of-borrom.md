@@ -1,7 +1,7 @@
 ---
 # qou-d2s7
 $schema: bean/1.0.0
-title: Cite [dgkmsv2009] at conj:brunnian-property-of-borromean
+title: 'Cite [dgkmsv2009] at conj:brunnian-property-of-borromean'
 status: completed
 type: task
 priority: normal

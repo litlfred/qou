@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:29:38Z
-updated_at: 2026-12-05T09:27:46Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-v2om
 ---
 
@@ -551,3 +551,6 @@ labelled as such in its own audit.
 
 Record and the full open list: bean `qou-u5qs`, 2026-12-05 entry (handover from
 session `3a18ea13`, archiving). No claim taken on this bean.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+Not closable: connected-sum multiplicativity of the Markov trace is still a hypothesis of the ArchimedeanTraceBridge. Stays open.

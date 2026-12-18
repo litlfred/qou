@@ -1,7 +1,7 @@
 ---
 # qou-wqsn
 $schema: bean/1.0.0
-title: Cite 0302267v2.pdf at conj:qou-infra-discharges-goncharov-zeta5
+title: 'Cite 0302267v2.pdf at conj:qou-infra-discharges-goncharov-zeta5'
 status: completed
 type: task
 priority: normal

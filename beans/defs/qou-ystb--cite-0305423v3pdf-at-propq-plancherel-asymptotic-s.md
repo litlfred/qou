@@ -1,7 +1,7 @@
 ---
 # qou-ystb
 $schema: bean/1.0.0
-title: Cite 0305423v3.pdf at prop:q-plancherel-asymptotic-skeleton
+title: 'Cite 0305423v3.pdf at prop:q-plancherel-asymptotic-skeleton'
 status: scrapped
 pr: 8440
 type: task

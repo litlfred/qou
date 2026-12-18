@@ -2,13 +2,13 @@
 # qou-srvu
 $schema: bean/1.0.0
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-11-29T10:25:08Z
+updated_at: 2026-12-16T11:10:00Z
 parent: qou-5vkl
 ---
 
@@ -208,3 +208,18 @@ rather than rediscovering it.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — claimed (milestone drain qou-sfms, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+The ratchet `computations/audits/vacuous_green_witness_audit.py` was in no gate array. At main bef0c2941d it reads 395 live vacuous-green witnesses, 65 NEW against the 336 baseline, 6 drained. PR #14494 (issue #14491) runs it from scripts/precision-gates.sh as advisory. Draining the 65 waits for the ACCURACY rebuild.
+
+## 2026-12-15 — guard merged, drain waits
+
+PR #14494 merged (9ef680d40b623cae0eb9078b60074c65d54e482a): the ratchet now runs from scripts/precision-gates.sh. Draining the remaining witnesses moves numbers, so it waits for the ACCURACY rebuild (card W, option A). Released back to todo.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: witness. Verdict: open; card W (producer re-runs move digits). Re-measured on main 13a638a0c2: 362 live witnesses (outside fsh-guts) have an empty assertions list and allPassed=true; it was 470. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+- 2026-12-16T12:41:49Z: PR #15170 (`54104fb3780`) shrunk `docs/audits/vacuous-green-baseline.json` from 47 -> 22 (-25 scripts); remaining 22 scripts audited as structural probes / library helpers.

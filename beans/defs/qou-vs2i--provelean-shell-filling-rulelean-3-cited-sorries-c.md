@@ -2,7 +2,7 @@
 # qou-vs2i
 $schema: bean/1.0.0
 title: 'PROVE(lean): shell_filling_rule.lean — 3 cited sorries [cited bertsimas1997,manuscript]'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -52,3 +52,13 @@ parent: qou-wp6m
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
+The three cited sorries are gone on main: shell_filling_rule.lean (now QOU/Observations/) is sorry-free and claim (iii) is derived from lp_strong_duality_uncond. Residual gap: claims (i) aufbau and (ii) Hund come from the hypothesis fields inner_shells_maximised / ground_singly_eq_max + singly_le_max, not from Φ₁ monotonicity. Fixing needs a Φ₁ model in Lean or restating (i)/(ii) as conjectures (three-kinds rule); owner card posted.
+
+## 2026-12-15 — conjectures stated, reduction proved (PR #14931, issue #14930)
+Owner taps "A. Shell filling as conjectures" and "work conjectures". prop:shell-filling-exchange (Lean QOU/Observations/ShellFillingExchange.lean, 0 sorry) proves aufbau from CostSeparation and Hund from PairingGap via one exchange lemma. Open, tracked here: conj:shell-filling-cost-separation and conj:shell-filling-pairing-gap (the Φ₁ site-cost inequalities). Scope caution recorded on the separation conjecture: with principal-level shells of capacity 2n², observed Z ≥ 19 ground states contradict it; the shell index must follow fill order. Next: derive either inequality from the braid's Φ₁ once site costs are defined.

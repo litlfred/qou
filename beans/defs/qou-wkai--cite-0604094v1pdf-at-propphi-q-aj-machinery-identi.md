@@ -1,7 +1,7 @@
 ---
 # qou-wkai
 $schema: bean/1.0.0
-title: Cite 0604094v1.pdf at prop:phi-q-aj-machinery-identification
+title: 'Cite 0604094v1.pdf at prop:phi-q-aj-machinery-identification'
 status: completed
 pr: 8425
 type: task

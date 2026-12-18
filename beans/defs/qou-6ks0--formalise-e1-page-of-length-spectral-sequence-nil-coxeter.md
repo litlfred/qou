@@ -11,7 +11,8 @@ tags:
     - spectral-sequence
     - nil-coxeter
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-11T21:00:00Z
+updated_at: 2026-12-14T23:38:48Z
+parent: qou-rtxm
 ---
 
 Owner card 2026-12-11 "Formalise part 1, cite Weibel" for prop:gb-spectral-sequence. The former part (2) of that proposition (E_1^{p,k} is the weight-p part of HH^k(gr_L H_n, gr_L H_n), gr_L H_n the nil-Coxeter algebra) is neither formalised nor proved by the Weibel citation (Weibel gives E_1 = H(gr C); identifying gr C with the Hochschild complex of the nil-Coxeter algebra is Hecke-specific). Under the owner standing rule of 2026-12-11 (rule 3, unproved trailing claim -> remark) it moved to rem:gb-spectral-sequence-first-page with its argument. No proved block depends on it.

@@ -1,14 +1,14 @@
 ---
 # qou-w61k
 $schema: bean/1.0.0
-title: prop:volume-from-rigidity refs the WEAKER of two formalisations
+title: 'prop:volume-from-rigidity refs the WEAKER of two formalisations'
 status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T10:38:07Z
-updated_at: 2026-11-29T10:23:53Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -62,3 +62,16 @@ block has one formalisation rather than two disagreeing ones.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: The PR it cites (#8206) was closed unmerged. The block now lives as su2-volume-from-rigidity; the label in the title is renamed, so re-read the defect against that block.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).
+
+## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P5: the rigidity route is replaced by the Poincare-polyhedron route for 4_1 and 5_2. Note the label is now su2-volume-from-rigidity. Revisit at P5 merge.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 (#14934) gives Vol(4_1), Vol(5_2) via Poincare's polyhedron theorem, replacing the rigidity route for these knots. Revisit the label at merge.
+
+## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
+Second look after P5 merged (#14934): correction to the earlier note. This bean is a mis-aimed `lean.ref` on a monoidal-category factorisation block (`volume-from-rigidity`), not a volume computation, so the Poincare-polyhedron route does not bear on it. Stays open; not hyperbolic-library work.

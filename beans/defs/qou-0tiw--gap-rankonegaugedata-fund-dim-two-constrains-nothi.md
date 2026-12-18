@@ -2,7 +2,7 @@
 # qou-0tiw
 $schema: bean/1.0.0
 title: 'GAP: RankOneGaugeData fund_dim_two constrains nothing -- circular with SpinDecomposition'
-status: todo
+status: completed
 pr: 8209
 type: task
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - reorg-2026-10-04
     - 8f-open
 created_at: 2026-08-17T22:44:34Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -72,3 +72,12 @@ The 1bc67fbe docstring scope-warning remains the honest interim state.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8209, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
+su2_emergence is now a theorem, not an axiom. fund_dim_two is still a literal about SpinLabels. Route (b) would state it as the categorical dimension ev∘coev of qou.fundamentalObj from the rigid structure; but for a q-deformed fundamental that dimension is ±[2]_q, equal to 2 only at q = 1, so the field's intended value is a math choice; owner card posted.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15234` (`origin/main @ 9f251112c28`, owner Option 1 approval).

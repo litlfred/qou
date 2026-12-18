@@ -2,13 +2,13 @@
 # qou-165j
 $schema: bean/1.0.0
 title: 'Result-completeness drain: mass-theory q–z disagreements and untracked conjectures (7 items)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - result-completeness
 created_at: 2026-12-07T23:32:37Z
-updated_at: 2026-12-07T23:32:37Z
+updated_at: 2026-12-14T16:29:35Z
 parent: qou-8lxd
 ---
 

@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-mfx2
 created_at: 2026-11-30T17:20:00Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-15T12:20:00Z
 ---
 
 Per the 2026-11-28 cited-result ruling, ingest before use: Goncharov–Kenyon arXiv:1107.5588; Fock–Goncharov math/0311245; Keller 1102.4148; Kashaev–Korepanov–Sergeev solv-int/9801015; Bazhanov–Mangazeev–Sergeev 0801.0149; Lam–Pylyavskyy 1103.3475; Kenyon–Pemantle 1404.1354; Guttmann 1004.1435; Bloch–Kerr–Vanhove 1406.2664; Woronowicz 1987 (SU_q(2) Haar state); Koelink–Swarttouw 1994 (q-Bessel). Source: docs/external/2026-11-30-su2-lattice-network-paste-triage.md.
@@ -28,3 +28,7 @@ Per the 2026-11-28 cited-result ruling, ingest before use: Goncharov–Kenyon ar
 ## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
 
 Status in-progress -> todo. No update since 2026-11-30 or earlier and no live owner in the 2026-12-03 swarm status (/mnt/project-files/swarm-status/status.md, section 4). Not closed: the bean's own open items still stand. Nothing in the body was changed. Re-claim with `beans update <id> --status in-progress` when working it.
+
+## 2026-12-15 — reconciled and narrowed (milestone drain round 2, theme T3 option A, manager call; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Settled on main: 22 papers ingested (PR #10514), six publisher books as referenced entries (PR #10542); sections withheld by default (owner-rulings row 384).
+Still open: Four sources not held: Woronowicz 1987 Haar state, Koelink–Swarttouw 1994, Joyce's fcc lattice Green function, Cox–Little–Schenck §9.4. Owner-gated: they need uploads.

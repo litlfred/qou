@@ -44,3 +44,8 @@ Deliverables 1+2: the W13 diff is applied as litlfred/cat-harness-tools#2479 (he
 Pin-bump chain: qou's .folio-assistant-pin and build.yml `uses:` name a folio-assistant sha, not a cat-harness-tools sha. So after #2479 merges, folio-assistant's index.lock.json must re-pin cat-harness-tools past it. Only then can qou bump to that folio-assistant sha. Known break: build.yml `uses:` names publish.yml, which folio-assistant deleted in 0c5468ac46. Deliverable 3 still waits on the owner ask on #8526.
 
 2026-11-27 (W13 scheduled run, final): Deliverables 1 and 2 are on qou main. cat-harness-tools#2479 merged as 9e30984, which is an ancestor of the cat-harness-tools 6d48e106 that the folio-assistant pin 42bd8d605 (#8978) uses. Checked live against qou 307954bad: subdirectory Liquid resolves (qbeta/a3-branching-asymmetry-vs-required.computedAt), and the confinement :val renders in Markdown when the registry preload is used. Deliverable 3 (registry) is still waiting on the owner's answer on #8526, so this stays todo. Report: https://github.com/litlfred/qou/pull/8526#issuecomment-7225794529
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

@@ -38,3 +38,8 @@ verdict -- record it rather than guessing.
 Equations_aux_q-differences, and many more) and this sandbox has no pdftotext,
 but text extracts fine straight from the FlateDecode streams -- see the method
 used in `qou-qbp5`. So "no PDF tooling" is not a reason to skip a check.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

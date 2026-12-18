@@ -1,7 +1,7 @@
 ---
 # qou-uamy
 $schema: bean/1.0.0
-title: Add reference for PPN356556735_0036.pdf at alg:delta-lambda-closure
+title: 'Add reference for PPN356556735_0036.pdf at alg:delta-lambda-closure'
 status: completed
 type: task
 priority: normal

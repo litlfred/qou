@@ -6,7 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-03T22:47:17Z
-updated_at: 2026-12-07T07:50:00Z
+updated_at: 2026-12-14T23:38:53Z
+parent: qou-0uga
 ---
 
 Related: qou-qhcr (Bring gaps), qou-khmu (G2 lift). Reading only, literature first. Degree-3 Bring map to icosahedral sphere has S3 Galois closure (genus 13); S3 = W(SU(3)); W(G2) = S3 x Z2; SU(3) subset G2 stabilises an imaginary octonion unit (eightfold-way/dictionary-flavor-layer.md). Not shown: S3 deck group and S5 parity combine into W(G2). Thread Close the Bring surface gaps, coordinator 2026-12-03 22:46Z.

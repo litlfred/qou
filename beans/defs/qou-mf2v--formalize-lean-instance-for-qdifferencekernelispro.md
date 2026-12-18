@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T20:45:16Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -32,3 +32,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8281, closed o
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. QDifferenceKernelIsProlongationSymbol instance still missing. #8281 closed unmerged.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: structural carriers and constructions (card G2).

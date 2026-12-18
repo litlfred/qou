@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T03:12:45Z
-updated_at: 2026-11-29T10:24:55Z
+updated_at: 2026-12-15T12:45:02Z
 parent: qou-6qbv
 ---
 
@@ -96,3 +96,9 @@ that fails.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+Not closed. QuantumUniverse is now `structure QuantumUniverse (R) [CommRing R]` (the [Field k] mismatch is fixed), in two copies (quantum-observable-universes/quantum-observable-universe.lean:82 and quantum-universes/quantum-universe.lean:175). A grep finds no construction of it on main, so the no-instances point stands.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

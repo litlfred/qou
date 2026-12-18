@@ -1,7 +1,7 @@
 ---
 # qou-qc6s
 $schema: bean/1.0.0
-title: def:mass-identity — categorical-trace mass over R is unformalised; audit corpus for conflated 'categorical mass' terminology
+title: 'def:mass-identity — categorical-trace mass over R is unformalised; audit corpus for conflated ''categorical mass'' terminology'
 status: completed
 type: task
 parent: qou-ywyq

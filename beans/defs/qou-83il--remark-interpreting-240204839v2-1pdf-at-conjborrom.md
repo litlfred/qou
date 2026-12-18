@@ -1,7 +1,7 @@
 ---
 # qou-83il
 $schema: bean/1.0.0
-title: Remark interpreting 2402.04839v2 (1).pdf at conj:borromean-bloch-group-element
+title: 'Remark interpreting 2402.04839v2 (1).pdf at conj:borromean-bloch-group-element'
 status: completed
 type: task
 priority: normal

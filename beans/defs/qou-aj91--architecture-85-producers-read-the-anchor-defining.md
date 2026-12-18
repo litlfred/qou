@@ -1,6 +1,5 @@
 ---
 # qou-aj91
-$schema: bean/1.0.0
 title: 'ARCHITECTURE: 85 producers read the anchor-defining witness directly, bypassing q_parameter'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T17:35:38Z
-updated_at: 2026-11-29T10:26:02Z
+updated_at: 2026-12-15T19:55:12Z
 parent: qou-5vkl
 ---
 
@@ -991,3 +990,11 @@ In-progress in Round 100 PR litlfred/qou#8447.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## 2026-12-15 (thread Reconcile the compute and accuracy backlog), issue #15016
+Re-measured on main: 22 producers read derived_50_digit.q (the muon field) in code, down from 85. 18 are deliberate (two-anchor q_pr/q_mu comparisons, ideal definers, the li_2 loader's muon branch, habiro guards, audits, and the alpha_EM bring_2loop probe whose uncertainty model is muon). 1 is validation only (q1_mass_gap). 3 were straddles, now fixed: #15022 (barodd q_proton held muon; c3_per_block mixed a muon q0 with proton y_lambda) and #15023 (symbolic_tbeta_min_l2; its re-run also replaces a convention-C record). Done under the 2026-11-28 and 2026-12-15 rulings. Suggest closing once #15022 and #15023 merge.

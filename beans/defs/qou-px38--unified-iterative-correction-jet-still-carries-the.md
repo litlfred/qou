@@ -2,13 +2,13 @@
 # qou-px38
 $schema: bean/1.0.0
 title: unified_iterative_correction_jet still carries the disproved sign gate (zero callers, so not changed)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T22:56:20Z
-updated_at: 2026-11-29T10:23:21Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
 ---
 
@@ -63,3 +63,16 @@ Related: `qou-ai7v` (the q-Gaussian tier, same argument, also unchanged),
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+The disproved sign gate is code, not a Lean statement. Changing it touches a producer under the ACCURACY hold, so it waits for that rebuild.
+
+## Round-3 note 2026-12-15
+
+Re-measured on main 2026-12-15: unified_iterative_correction_jet still has no caller. Outside its own definition, its name appears only as a string in computations/probes/uic_float64_excision_probe.py:100. The disproved gate is dead code. Still open: retire it to fsh-guts or leave it. Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Zero callers re-confirmed on main (only the AST-scan list CONE in uic_float64_excision_probe.py:100 named it). Retired to fsh-guts (retired-code/px38, bin commit 896103500671) in PR #14869 (issue #14868), handed to the merge steward. Complete when it merges. Side finding: uic_float64_excision_probe already fails 2/12 when re-run on unchanged main (input-ceiling and residual diagnoses are stale).
+
+## Completed 2026-12-15
+PR #14869 merged (retired to fsh-guts retired-code/px38).

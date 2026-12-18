@@ -9,7 +9,8 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T17:00:00Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-14T23:39:28Z
+parent: qou-rtxm
 ---
 
 prop:demazure-fiber-markov-trace (folio/quantum-observable-universe/mass-theory/demazure-fiber-markov-trace.ts) asserts that D_{w0}(lambda) is non-zero for q > 0. The current lean.ref is QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum (fix round 3, commit 8d83aeb8c; it replaced demazure_at_w0_equals_y_lambda_of_tableau_sum and demazure_at_w0_equals_y_lambda_of_ssyt_sum, which worked under the DemazureModel class). It takes D, w0 and y_lambda as explicit arguments with no class, proves the non-emptiness of the tableau set from l(lambda) <= n (Mathlib highestWeight), and derives the non-vanishing (and the saturation T^Dem(lambda; w0) = y_lambda) from the hypothesis hD that D_{w0}(lambda), at x_i -> q^{i-1}, is a sum of powers of q over a finite set containing every semistandard tableau of the shape with entries < n. That hypothesis is the cited classical input: the Demazure character at the longest element is the character of V(lambda) (argued in Step 1 of the proof), which is the Schur polynomial (fulton-harris1991 Thm. 6.3 for the character of S_lambda C^n; the identification of S_lambda C^n as the irreducible of highest weight lambda is cited to fulton-harris1991 with no theorem number) and s_lambda is the sum over semistandard tableaux of shape lambda with entries in {1..n} (macdonald1995, I (5.12)); the set is non-empty when l(lambda) <= n. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Found in the fix round of the Vol III-VI result-completeness drain (PR #13507).

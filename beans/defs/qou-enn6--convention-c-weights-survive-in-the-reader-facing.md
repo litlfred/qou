@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T19:55:48Z
-updated_at: 2026-11-29T10:23:30Z
+updated_at: 2026-12-15T12:33:21Z
 parent: qou-cdx1
 ---
 
@@ -272,3 +272,19 @@ table, which is `qou-5ll9`'s arc as much as this one's.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — re-measured (milestone drain qou-sfms, batch A, theme card 'convC' option A)
+Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
+The residue is tracked on qou-wgta. This bean's own open items were not verified closed, so its status is unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

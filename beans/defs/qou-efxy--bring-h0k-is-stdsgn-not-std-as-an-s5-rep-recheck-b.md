@@ -2,11 +2,11 @@
 # qou-efxy
 $schema: bean/1.0.0
 title: 'Bring H0(K) is std⊗sgn, not std, as an S5-rep: recheck BringPrymRiemannRochGenerations (S4 pairing, Pic[3] count)'
-status: todo
+status: completed
 type: bug
 priority: high
 created_at: 2026-11-27T21:38:08Z
-updated_at: 2026-11-29T16:45:04Z
+updated_at: 2026-12-14T23:45:44Z
 parent: b9cj
 ---
 
@@ -22,3 +22,7 @@ Found 2026-11-27 by the q-Bessel dictionary thread, checked by the χ = −6 cha
 
 
 2026-11-27: Independent check from PR #9746 (branch claude/bring-harmonics-exhaustive-2026-11-27). The probe computations/probes/bring_discrete_harmonics_probe.py computes the harmonic 1-cochains of the Hodge Laplacian on the 60 edges of the {5,4} map in exact sympy arithmetic. It finds dim 8 and S5 character (8,-4,0,2,2,0,-2) = 2*[2,1,1,1], so H1 = 2*(std x sgn) and std is excluded. Lean: QOU/BringsSurface/BringSymmetryQuotientGenus.lean, h0K_character_forced.
+
+## 2026-12-14 — reconciled: completed (milestone drain wave 2, batch B, qou-sfms)
+Verified on main @ bef0c2941dd. Session https://claude.ai/code/session_01Qmmkt5rgZTGsBSSqJSYpHA.
+Done on main: PR #10266 ("Closes: qou-efxy") rechecked `BringPrymRiemannRochGenerations.lean` under H⁰(K) = std ⊗ sgn, updated `BringSymmetryQuotientGenus.lean` and `StrandCountFromBring.lean`, audit `docs/audits/2026-11-28-efxy-bring-h0k-std-sgn-recheck.md`. The physics reading stays the owner's call (`BringKummerGenerationClosureHypothesis` left uninstantiated), as this bean asked.

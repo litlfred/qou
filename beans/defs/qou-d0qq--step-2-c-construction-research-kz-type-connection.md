@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T08:13:53Z
-updated_at: 2026-11-29T10:25:37Z
+updated_at: 2026-12-14T23:51:08Z
 parent: qou-wp3h
 ---
 
@@ -84,3 +84,16 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, but this bean has newer work (December 2026) on the gamma-gamma word, so it is not recorded as blocked.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: Step-2 option C (research): the sl2 KZ connection on Conf3(C) pulled back along the colour cubic's root map, at the level FIXED BY q0 (q0 is input; forever-gate) — does its monodromy reproduce the Hecke quadratic and z_D = q^3/(q^2+1)?. Status todo; last recorded section before today: "2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)". Research or derivation, with no chore part; it stays open until a thread claims it.

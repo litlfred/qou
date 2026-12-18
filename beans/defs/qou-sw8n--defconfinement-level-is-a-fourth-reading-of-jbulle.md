@@ -1,14 +1,14 @@
 ---
 # qou-sw8n
 $schema: bean/1.0.0
-title: def:confinement-level is a FOURTH reading of J^bullet that no audit has, and it evades both exclusion routes
+title: 'def:confinement-level is a FOURTH reading of J^bullet that no audit has, and it evades both exclusion routes'
 status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T17:53:42Z
-updated_at: 2026-12-05T09:30:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
 ---
 
@@ -205,3 +205,10 @@ not this note's.
 cites it; cite the 2026-08-30 audit as the source, not report F. Note also that
 the identifier now occurs **only under `docs/audits/`** on `main`, nowhere under
 `folio/`, so whether that carrier is still live was NOT established here.
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-A handoff 2026-12-15
+Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.

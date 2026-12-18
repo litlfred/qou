@@ -1,7 +1,7 @@
 ---
 # qou-otbb
 $schema: bean/1.0.0
-title: Wenzl semisimplicity criterion for H_n(q) in Lean — residue-semisimplicity bridge for conj:qou-p-neq-np
+title: 'Wenzl semisimplicity criterion for H_n(q) in Lean — residue-semisimplicity bridge for conj:qou-p-neq-np'
 status: todo
 type: feature
 priority: normal

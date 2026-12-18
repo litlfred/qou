@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T20:22:55Z
-updated_at: 2026-11-27T14:18:42Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-9nnz
 ---
 
@@ -66,3 +66,16 @@ launch blind.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). Detector scripts exist (scripts/known-constant-literal-audit.py); the sampled defect-rate audit this bean asks for is not on main. Taken as a non-math chore in this drain. Grouped under non-math chore.
+
+## 2026-12-15 — sampled defect rate measured (PR #14598, issue #14597)
+Scan on main 129211883: 3,045 sites / 810 files; 750 with >= 6 digits. Seeded sample of 40: D computable pasted 13 (rate 0.33, 0.20-0.48; ~240 sites), R datum typed not imported 16 (~300), L legitimate 11. CODATA 2018 alpha^-1 typed in 62 files. Audit docs/audits/2026-12-15-pasted-decimal-literals/. Done-when of the measuring step met; the drain itself is a separate, owner-visible task.
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.

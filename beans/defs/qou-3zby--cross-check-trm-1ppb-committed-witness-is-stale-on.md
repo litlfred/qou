@@ -2,13 +2,13 @@
 # qou-3zby
 $schema: bean/1.0.0
 title: cross-check-trM-1ppb committed witness is stale on main — C/D straddle across its four methods
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:23:15Z
-updated_at: 2026-11-29T10:24:14Z
+updated_at: 2026-12-15T12:03:56Z
 parent: qou-2002
 ---
 
@@ -338,3 +338,6 @@ regeneration is the `qou-iayk` item. Status left `todo` for that reason.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15: completed (milestone drain, round 2)
+Same evidence as qou-dau6: `cross_check_trM_1ppb.py --strict` on main 12921188384 certifies all 6 atoms at 1 ppQ with 0 divergent across its methods, so the C/D straddle across chi, peel and Habiro is gone.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-14T02:13:47Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-10v9
 ---
 
@@ -19,3 +19,6 @@ parent: qou-10v9
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8309, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+`QOU/QBeta/GSWZModuleHarnessAndKerovMomentStructuresBrick.lean` was never merged (its batch PR closed), so it is not on main; the claim above does not hold for main. The invariant is still unstated in Lean.

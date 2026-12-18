@@ -1,7 +1,7 @@
 ---
 # qou-udpt
 $schema: bean/1.0.0
-title: Cite 9308100v1 (1).pdf at rem:information-paradox-incompleteness
+title: 'Cite 9308100v1 (1).pdf at rem:information-paradox-incompleteness'
 status: completed
 type: task
 priority: normal

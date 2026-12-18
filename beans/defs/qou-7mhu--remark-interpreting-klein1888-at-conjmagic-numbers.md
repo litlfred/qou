@@ -1,7 +1,7 @@
 ---
 # qou-7mhu
 $schema: bean/1.0.0
-title: Remark interpreting [klein1888] at conj:magic-numbers-bring
+title: 'Remark interpreting [klein1888] at conj:magic-numbers-bring'
 status: completed
 type: task
 priority: normal

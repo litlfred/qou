@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: '2026-12-11 coordinator handover: two merge windows (42 landed), exact bond angles, nuclear arms C1–C3 refuted, drain stack and draft queue'
 status: todo
 type: task
+parent: qou-swrm
 priority: high
 tags:
     - handover
     - swarm
 created_at: 2026-12-11T14:05:00Z
-updated_at: 2026-12-11T21:45:00Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-n72n, qou-0wma, qou-dn2m, qou-9t44, qou-w1dk]
 ---
 
@@ -249,3 +250,117 @@ Carl asked at 21:36Z: *"start prepping for handover. do site pdf rebuild"*. Ever
 - **Site and PDF:** rebuild requested by Carl at 21:36Z; thread "Rebuild the site and paper PDF" owns it.
 - **Per-thread notes:** `/mnt/project-files/handover-2026-12-11/<slug>.md` (format `_TEMPLATE.md`, index `README.md`, regenerate with `python3 -I _tools/gen_index.py <dir>`). Threads were asked at ~21:45Z to refresh their notes and push all local branches.
 - **Fresh session:** read this bean, then the index README, then the note of the thread you resume.
+
+## Coordinator: late refresh (2026-12-11 ~23:10Z)
+
+Carl at 23:06Z: *"update hadover"*. Newer than the 21:45Z section where they differ.
+
+- **Landed 21:40Z–23:10Z (35 PRs).** Highlights:
+  - **Main paper PDF unblocked:** #13683 (5 missing bib entries) and #13697 (unclosed widom1963 entry broke every paper's bibliography).
+  - **ρ₄, ρ₅ exact:** #13696 computes the staircase ρ₂..ρ₅ spectra exactly; ρ₄ and ρ₅ by block split (qou-s53q).
+  - **Fill in Lean, first PRs:** #13687, #13688, #13689. Owner picks #13686 (gb-spectral-sequence, jet-prolongation-C, qu-to-qou). Shell-term Richardson h→0 extrapolation #13685 (owner card).
+  - **Seminormal-over-a-ring stack landed:** #13537, #13545, #13555, #13560, #13574, #13581, #13597.
+  - Also #13620 (exact LP certificate over Q(q)), #13664 (vertex-operator dispersion rows), #13666 (Rydberg balance, named hypothesis), #13670–#13680 queue batch, #13682 (MassTheory batch 4b), #13548, #13224, #13051, #12543, #13668, #13681 (the 21:45Z refresh).
+- **H₂ adopted as Conditional (Carl's tap 22:13Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQM68b29k1uANA276Bn3E9f5n, "Yes, as Conditional").** R28, the two-electron H₂/D₂ Born–Oppenheimer ladder from the operator balance, is Conditional on the named hypothesis PressureGreenCoulomb and replaces R22 as the ladder for zf1e/zf1f. Preregistered tests: ν₁ +0.078 %, ωx −0.73 %, D₀ −0.026 % (H₂); D₂ all under 0.05 %; R_e 1.4011 a₀; Morse Δ 2.077. Beans qou-zf3e and qou-zf3g closed as Conditional on beans PR #13578; qou-zf3f left open. Code: PR #13600 (commit 51d6d5775), not merged yet.
+- **Open: PR #13699**, "B7 bridge: Hecke blocks have scalar centres (Wedderburn split → tower-graph hypothesis)", base main.
+- **Fill in Lean for the drain beans (thread "Fill in Lean for the Vol drain beans"):** of 42 beans, 15 fully proved, 12 partly proved (proved part split out, rest stays a conjecture), 15 open. PRs #13690–#13695 and beans #13698 are with the merge thread; #13691 goes in after #13509. Wave 3 running (Carl: "Keep going"): qou-wsqv, qou-qy9v, qou-ifuw/o6n0, qou-55ub, qou-aguv/w8z3.
+- **Seven beans need Carl's definitions before any Lean:**
+  - qou-e7uk: the residue integral on Bring's surface;
+  - qou-qkev: the peel weight w(A);
+  - qou-j9b5: the photon threading;
+  - qou-e9sy: the CMB datum of an aeon;
+  - qou-mgbh: the multiplicative integral;
+  - qou-eflf and qou-0744: the Q_β c_k ladder at the canonical z.
+  These are core definitions, so they need Carl's own wording. Agents must not pick one.
+- **Still waiting on Carl:** the degree-6 pentagon card in "Build rational associator tower forms" (each row needs more than 13.5 GB).
+- **Open PRs at 23:10Z:** 91.
+- **Per-thread notes:** 58 threads were asked (47 at 21:45Z, 11 at 22:42Z). The index `/mnt/project-files/handover-2026-12-11/README.md` was regenerated at 23:10Z.
+- **23:25Z check:** no further merges since 23:07Z; 93 open PRs. Index regenerated (73 notes, 36 refreshed tonight). Pushed straight to the beans branch on Carl's "update handover doc and push" (23:26Z), because PR #13700 sat unmerged in the queue.
+
+## Update 2026-12-12 01:10Z (handoff-bean thread took over upkeep at the coordinator's request)
+
+- **Merged since this bean was written:** #13404, #13406, #13407, #13409, #13410, #13413, #13415, #13418, #13428, #13429. (Reported by a sibling thread; not independently verified here. #13404 was a held draft in section 3 above.)
+- **Still open:** the drain stack #13403 to #13419; dN=2 shell mixing (qou-dn2m) now has draft #13543.
+- **Beans completed:** qou-ysqm (3 linprog producers), qou-zxm2 (32 numpy producers), qou-zl0p (atlas finite-difference Jacobians). The references.bib bean already exists as qou-rbib (issue #13427).
+- **Merge delegation is NOT currently active** (a card is pending with the owner).
+
+### Gap, owner, live table (owner threads started 2026-12-12; thread links to be filled in by the coordinator, because this thread has not seen their ids)
+
+| Gap | Beans / PRs | Owner thread | Live? |
+|---|---|---|---|
+| Drain stack review | #13403 to #13419 (open) | [drain stack review](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2Exsgz3xmxTsRnyAfeSrav) | live |
+| Vol I to VI result-completeness drain | #13646 (round two) | [Vol I-VI drain](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3yX7RRv2otZiMDKNopR9R6) | live |
+| Exact bond-angle minima | qou-0wma, qou-7k0l | [exact bond-angle minima](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHGGM8jUTLFhEE96eW5iBrh) | live |
+| dN=2 shell mixing | qou-dn2m, draft #13543 | [dN=2 shell mixing (also Wigner review, qou-w1dk)](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6QQSAjxeTZHN55qhVJzyi9) | live |
+| Lean citation formalisation | qou-pcit, qou-mr0u, qou-rbib | [Lean citations](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPRbro5ePMBhemG8j8Zq6zk) | live |
+| Q_beta 1.023 | (no bean named) | [Q_beta 1.023](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7g2gVm1ifydsnUipBafu3o) | live |
+| g_A / V_ud / moments weight | (no bean named) | [g_A/V_ud/moments](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUiFMKpXETKA5GFaMneDpfs) | live |
+| Muon pin | (no bean named) | [muon pin](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJ6Mp37oYY4a2K2buhbn3i1) | live |
+| Producers to exact solutions | qou-n72n; qou-ysqm, zxm2, zl0p completed | producers sibling | partly done |
+
+"Live" means a thread was started for it per the coordinator at 01:06Z; it is not a check of thread state.
+
+Other owner threads named by the coordinator (01:06Z): N-table thread [N-table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx); SM [SM](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7qdJFVroLnUB1XzxVSxNZC); eightfold [eightfold](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5dTtqJNoFefYfnCaa8Edz7); accuracy table [accuracy table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQR6UL8k5PGPweEBh2bcXNF); census [census](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWvnY6FVwRjL4u587j7jKXx); merge steward [merge steward](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2).
+
+### Update 2026-12-12 01:40Z: new owner threads and bean statuses
+
+| Gap | Beans / PRs | Owner thread | Live? |
+|---|---|---|---|
+| SU(4) Casimir cusp | (no bean named) | [SU(4) Casimir cusp](#cmsg_011bkBLBMGfXd4kzKFRJBWKu9s2hCwShaAte92bYaApiUW) | live |
+| Two-coupling scale g | (no bean named) | [two-coupling scale g](#cmsg_011bkBLBMGfXd4kzKFRJBWKu99VSbz6u3RbyyobTupPZUr) | live |
+| Generations S3 | (no bean named) | [generations S3](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUCRGCjfXrcC8FjM1af2GTx) | live |
+| Kaon / alpha_EM | (no bean named) | [kaon/alpha_EM](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKrFZTUDiuTug7VqYJjrzE2) | live |
+
+- **qou-0wma** completed (global minimum proved on main; Lean build not re-confirmed). **qou-dn2m** status recorded: draft #13543 ran stages 1 to 6, nothing promoted, production stays arm_4. **qou-w1dk**: route 2 negative (draft #13716), route 1 (odd-L channels) next, still open.
+
+## Swarm (2026-12-12 02:45Z, after the owner's "continue, keep draining, all milestones, close derivations and improve accuracy")
+
+Merge delegation is not active (card pending with the owner); the merge steward lands ready PRs only on the owner's tap.
+
+| Owner thread | Gap handed to it | Beans / PRs |
+|---|---|---|
+| [drain stack review](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2Exsgz3xmxTsRnyAfeSrav) | review the drain stack | #13403 to #13419 (open) |
+| [Vol I-VI drain](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3yX7RRv2otZiMDKNopR9R6) | Vol I to VI result-completeness drain | #13646 |
+| [exact bond-angle minima](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHGGM8jUTLFhEE96eW5iBrh) | exact bond-angle minima; qou-0wma done, qou-7k0l open | qou-0wma, qou-7k0l |
+| [dN=2 shell mixing](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6QQSAjxeTZHN55qhVJzyi9) | dN=2 shell mixing; Wigner review; qou-w1dk (route 2 negative #13716, route 1 odd-L next) | qou-dn2m (#13543), qou-w1dk |
+| [Lean citations](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPRbro5ePMBhemG8j8Zq6zk) | Lean citation formalisation | qou-pcit, qou-mr0u, qou-rbib |
+| [Q_beta 1.023](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7g2gVm1ifydsnUipBafu3o) | Q_beta 1.023 | none named |
+| [g_A/V_ud/moments](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUiFMKpXETKA5GFaMneDpfs) | g_A / V_ud / moments weight | none named |
+| [muon pin](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJ6Mp37oYY4a2K2buhbn3i1) | muon pin | none named |
+| [SU(4) Casimir cusp](#cmsg_011bkBLBMGfXd4kzKFRJBWKu9s2hCwShaAte92bYaApiUW) | SU(4) Casimir cusp | none named |
+| [two-coupling scale g](#cmsg_011bkBLBMGfXd4kzKFRJBWKu99VSbz6u3RbyyobTupPZUr) | two-coupling scale g | none named |
+| [generations S3](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUCRGCjfXrcC8FjM1af2GTx) | generations S3 | none named |
+| [kaon/alpha_EM](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKrFZTUDiuTug7VqYJjrzE2) | kaon / alpha_EM | none named |
+| [N-table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx) | N-table | none named |
+| [SM](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7qdJFVroLnUB1XzxVSxNZC) | SM | none named |
+| [eightfold](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5dTtqJNoFefYfnCaa8Edz7) | eightfold | none named |
+| [accuracy table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQR6UL8k5PGPweEBh2bcXNF) | accuracy table | none named |
+| [census](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWvnY6FVwRjL4u587j7jKXx) | census | none named |
+| [merge steward](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) | merge steward | ready PRs, on owner tap |
+
+"Live" is not checked here; these are the threads the coordinator named. Gaps for the unnamed-bean rows are taken from the thread titles only.
+
+## Update 2026-12-12 11:00Z: merge delegation and new threads
+
+**Merge delegation is ACTIVE until 2026-12-13 ~10:43Z** (coordinator, 10:54Z); this supersedes the 'not active' lines above. Merge steward: [merge steward](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2). qou-sdx15 completed (PR 13790 merged). Open card: A>=5 bond rule premises; answered: S1 period, Gamma(8Be).
+
+| Owner thread | Gap | Started | Live? |
+|---|---|---|---|
+| [Lean sorry paydown](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPx4GnvJkM91JMxEPAyMSoE) | Lean sorry paydown | started 2026-12-12 | live |
+| [strangler umbrella shards](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6pJfQeBkVvQK33Z7PEtQEg) | strangler umbrella shards | started 2026-12-12 | live |
+| [exact-forms tail](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSPbbpcqfgV1EmJUNkPPFnt) | exact-forms tail | started 2026-12-12 | live |
+| [accuracy gaps](#cmsg_011bkBLBMGfXd4kzKFRJBWKuV9hd6hLa9SxMG3AHKejoJQ) | accuracy gaps | started 2026-12-12 | live |
+| [compute speedups](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVaMCtQsnKt4JsHwXgbTrLQ) | compute speedups | started 2026-12-12 | live |
+| [transcendental strangler](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6465qMqftBhcQMjveF7qTg) | transcendental strangler | started 2026-12-12 | live |
+| [Bruhat](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHNGGcr3xConHi2cWX3qCeE) | Bruhat | started 2026-12-12 | live |
+| [spectra coordinator](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFoNG36BjZkhH93Km3y2Jt2) | spectra coordinator | started 2026-12-12 | live |
+| [hydrogen lines](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSjfQ2GQqPDPYMZNzpRZ6A5) | hydrogen lines | started 2026-12-12 | live |
+| [diatomic constants](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYC3ssdSNoSD6aseXF6Ftim) | diatomic constants | started 2026-12-12 | live |
+| [colours](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6vsGL4GEixVqWHQYwZ7zRx) | colours | started 2026-12-12 | live |
+| [arXiv light ingest](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYCirSjAHkUKTnkdTx3xTtL) | arXiv light ingest | started 2026-12-12 | live |
+
+Gaps are taken from thread titles only; "Live" means started per the coordinator, not a state check.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-swrm (Swarm management (a coordinator handover record)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

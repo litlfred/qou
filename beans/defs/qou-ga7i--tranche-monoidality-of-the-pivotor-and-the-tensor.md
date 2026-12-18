@@ -2,13 +2,13 @@
 # qou-ga7i
 $schema: bean/1.0.0
 title: 'TRANCHE: monoidality of the pivotor — and the tensor-dual pairing Mathlib lacks'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T18:00:27Z
-updated_at: 2026-11-29T10:23:33Z
+updated_at: 2026-12-14T23:45:45Z
 parent: qou-o9ge
 ---
 
@@ -28,3 +28,7 @@ Only evidence is open batch PR #8382 (module not on main).
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-14 — reconciled: completed (milestone drain wave 2, batch B, qou-sfms)
+Verified on main @ bef0c2941dd. Session https://claude.ai/code/session_01Qmmkt5rgZTGsBSSqJSYpHA.
+Done on main: PR #12952 (`MathlibExt/PivotalDuality.lean`, 0 sorry) adds the duality compatibility; its body says "qou-ga7i: closable after merge. The tensor-dual pairing (`MathlibExt.RigidTensorDual`) and pivotor monoidality (`pivotalOfRibbon`, `MathlibExt/PivotalCategory.lean`) were already on main." All three files are on main.

@@ -2,14 +2,14 @@
 # qou-pa2f
 $schema: bean/1.0.0
 title: 'Assess: is the QCD claim SU(3) gauge theory or a 3-label colour index'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - 8f-decide
     - reorg-2026-10-04
 created_at: 2026-09-14T18:08:47Z
-updated_at: 2026-11-29T10:25:06Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -29,3 +29,14 @@ Was in-progress with no bean update since 2026-09-14 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: Assess: is the QCD claim SU(3) gauge theory or a 3-label colour index. Status todo; last recorded section before today: "2026-11-29 — claim released (owner card: reset claims quiet > 3 h)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+## 2026-12-16 — Closed in PR #15273 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15273` under owner Option-1 approval.

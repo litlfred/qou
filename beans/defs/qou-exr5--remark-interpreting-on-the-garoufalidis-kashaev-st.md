@@ -1,7 +1,7 @@
 ---
 # qou-exr5
 $schema: bean/1.0.0
-title: Remark interpreting On the Garoufalidis-Kashaev State-Integral Invariant.pdf at rem:q-dilogarithm…
+title: 'Remark interpreting On the Garoufalidis-Kashaev State-Integral Invariant.pdf at rem:q-dilogarithm…'
 status: completed
 type: task
 priority: normal

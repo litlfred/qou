@@ -10,7 +10,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-11-29T10:23:34Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -247,3 +247,10 @@ From qou-x3iv Part 18 (six certified blocks of the (-2,3,7) pretzel). Meridian e
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 - 2026-12-05T09:17:55Z: (−2,3,7) block orthogonality found (qou-x3iv Part 19): Hankel, unimodular in ℤ[χ], χ = x+1/x. Branch claude/pretzel-237-orthogonality-2026-12-05.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: structural carriers and constructions (card G2).
+
+## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.

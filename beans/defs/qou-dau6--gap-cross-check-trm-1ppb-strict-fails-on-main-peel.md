@@ -2,13 +2,13 @@
 # qou-dau6
 $schema: bean/1.0.0
 title: 'GAP: cross_check_trM_1ppb --strict fails on main — peel witness computed at proton q0 but gate expects the muon pin'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T12:34:43Z
-updated_at: 2026-11-29T10:25:25Z
+updated_at: 2026-12-15T12:03:56Z
 parent: qou-2002
 ---
 
@@ -52,3 +52,6 @@ Fix for this half: regenerate `habiro-coefficients-extended` under
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15: completed (milestone drain, round 2)
+`python3 computations/cross_check_trM_1ppb.py --strict` passes on main 12921188384: 6 atoms compared, 6 certified at 1 ppQ, 0 uncertified, 0 divergent (the chi-engine anchor matches the closed form on 6/6, worst |Δ| = 5.9e-50). The pin mismatch and the C/D straddle no longer show.

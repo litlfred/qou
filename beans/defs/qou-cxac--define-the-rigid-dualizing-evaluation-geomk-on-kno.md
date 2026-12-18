@@ -1,14 +1,20 @@
 ---
 # qou-cxac
 $schema: bean/1.0.0
-title: Define the rigid dualizing evaluation Geom(K) on knot complements for conj:geom-yekutieli-alignment
+title: 'Define the rigid dualizing evaluation Geom(K) on knot complements for conj:geom-yekutieli-alignment'
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - mass-theory
 created_at: 2026-12-11T20:47:32Z
-updated_at: 2026-12-11T20:47:32Z
+updated_at: 2026-12-15T12:45:00Z
+parent: b9cj
 ---
 
 Owner card 2026-12-11 ("Apply all"). The placeholder class GeomYekutieliAlignmentContext (fields assumed the conclusion, namespace mismatch QOU.BraidKnot in QOU/BraidsAndKnots) was retired to fsh-guts; the block has no Lean ref and reads as a conjecture with a heuristic argument. Missing: the pairing <omega_A, S^3 \ K>_Frob, the algebraic Vol_q and CS_q of a braid, and a derivation of Geom = Vol_q/hbar^2 + CS_q hbar^2. Done when these are defined and the identity is proved or refuted.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: structural carriers and constructions (card G2).

@@ -3,13 +3,12 @@
 $schema: bean/1.0.0
 title: 'PINNED: the normaliser convention is delta = [2]_q, forced by the identity sqrt(b_pp.b_nn) = 1/[2]_q at every q — qou-59j5/qou-78pt family span 1.33x collapses to one member'
 status: todo
-pr: 8197
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T05:47:43Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-14T23:53:07Z
 parent: qou-v2om
 ---
 
@@ -90,3 +89,8 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8197, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-05: "qou-xf14: normaliser convention pinned to delta = [2]_q by an identity in q; qou-ib3g closed (#6709)"). The work may be partly or fully done. Read the bean before you close it.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, That word is now ruled: the bond letter stays V(2)³ (owner-rulings.md 2026-12-03, cards 'Keep V(2)3, search 9-10 first' and 'Record the negative'), so this bean is NOT blocked; its redo can run on V(2)³. (A blocked-by link added earlier the same day was removed.)

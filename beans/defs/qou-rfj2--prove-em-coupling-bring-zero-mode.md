@@ -9,7 +9,8 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:42:54Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-14T23:39:07Z
+parent: qou-0uga
 ---
 
 Restated from prop:em-coupling-bring-zero-mode under the result-completeness standing rule (1) (owner 2026-12-11): the statement had no proof that derives it and it rests on conj:photon-ir-zero-mode-bring. Argument kept as rem:em-coupling-bring-zero-mode-argument. Dependents (prop:em-coupling-fixed-point, alpha-em-specht-exclusion-and-two-loop-monotone) carry 2026-12-11 notes that they use it only for context.

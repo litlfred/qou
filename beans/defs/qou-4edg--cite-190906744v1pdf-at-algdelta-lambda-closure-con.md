@@ -1,7 +1,7 @@
 ---
 # qou-4edg
 $schema: bean/1.0.0
-title: Cite 1909.06744v1.pdf at alg:delta-lambda-closure (folio/quantum-observable-universe/appendix-m…
+title: 'Cite 1909.06744v1.pdf at alg:delta-lambda-closure (folio/quantum-observable-universe/appendix-m…'
 status: completed
 type: task
 priority: normal

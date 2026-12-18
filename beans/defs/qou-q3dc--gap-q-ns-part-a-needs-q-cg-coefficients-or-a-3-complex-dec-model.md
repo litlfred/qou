@@ -147,3 +147,6 @@ Parent `qou-pa7n` -> `qou-a3n3`. The old parent `qou-pa7n` is a task; walking up
 2026-12-04: PR #11378 audit. Blocking lemma for the eigenvalue-cut gain rule: h(p_k p_m p_n) >= 0 (nonnegative linearisation of zeta-monic little q-Legendre). Exact-rational check: 0/146 negative zeta-monic (55/146 negative x-monic); corpus jacobiPoly is positive multiple of zeta-monic for q^2>1. Askey criterion fails (negative diagonal coeffs). Proof route = q-CG tensor decomposition (Koornwinder), not in corpus. Part A OPEN.
 
 2026-12-05: Carl's tap (card cmsg_01CLiYvjTLE97k3bqmy2GDQMXjBQcQJrJoT1VgmehzErSi): Part A uses Temam skew form B̃ beside corpus B (def unchanged). PR #11727 q_ns_skew_advection.lean sorry-free: B̃ conserves energy at every q, = B when B skew, modal couplings pairwise skew (feeds ofTransportSkew). Next: C̃ on Peter–Weyl modes. Part A OPEN.
+
+## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.

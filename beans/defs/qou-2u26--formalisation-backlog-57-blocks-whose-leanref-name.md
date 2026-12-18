@@ -2,13 +2,13 @@
 # qou-2u26
 $schema: bean/1.0.0
 title: 'Formalisation backlog: 57 blocks whose lean.ref names a declaration that exists nowhere'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T23:25:59Z
-updated_at: 2026-11-29T10:26:06Z
+updated_at: 2026-12-15T12:02:50Z
 parent: qou-6qbv
 ---
 
@@ -487,3 +487,8 @@ for whoever does:
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — reconciled against main 129211883 (milestone drain round 2, lean-foundations batch)
+All 57 targets checked with a namespace-aware declaration index of every tracked .lean file on main (138,961 declarations). 58 of the 59 listed block paths (the list carries two duplicates) now carry a lean.ref that resolves to an existing declaration; 9 resolve after a re-point (e.g. spin-labels → QOU.SpinLabels.spin_labels, su2-emergence → QOU.su2_emergence_of_rankNaturality), 49 to the originally named declaration. The one without a ref, categorical-reeb-exists, was restated as conj:categorical-reeb-exists under the owner card "Narrow now, then strengthen Lean" (2026-12-08, issue #13207, commit cfc1c8ecbf), which dropped the ref: that is the author decision the done-when allows. Closed as completed. Whether each resolving declaration is non-vacuous is the vacuity ledger's job, not this bean's.

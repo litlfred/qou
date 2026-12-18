@@ -2,14 +2,14 @@
 # qou-b84o
 $schema: bean/1.0.0
 title: 'GAP (D): Vol(5_2) is blocked on a missing DEFINITION of hyperbolic volume'
-status: draft
+status: completed
 type: task
 priority: normal
 tags:
     - parked
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-07T18:10:00Z
+updated_at: 2026-12-15T17:40:00Z
 parent: qou-rtxm
 ---
 
@@ -126,3 +126,9 @@ Branch `claude/rtxm-hypvol2-20261207`, head e527b53f21b1c1b555d53b4612da5796c150
 * `QOU/Transcendental/MassTheory/KnotComplementPoincare.lean`: `D41_conditions`, `D52_conditions` fully proved (angle sums 2π incl. `fiveTwo_two_alpha_three_beta`, holonomy 1 in SL(2,ℂ), cusp, connectivity, consistency); `D41_pairGroup`, `D52_pairGroup` (pairings generate Riley's image); instances `figureEightFundamentalDomain_of_poincare`, `fiveTwoFundamentalDomain_of_poincare` (root u₀ = 1 − y₁). Round-1 classes kept.
 
 Still named: only `IdealPoincarePolyhedron` (needs the developing map / completeness → covering for H³; not in Mathlib or the corpus). Goal 3 (a special case proved) not reached. Narrative change proposed in the PR body only.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Vol(5_2) is now an unconditional theorem: `quotientVolume_fiveTwo_proved : quotientVolume (rileyGroup₅₂ hu₀) = ofReal VOL_5_2` (PR #14934, with P4h #14921). The defined object is `quotientVolume` (#13013). Close at merge.
+
+## 2026-12-15 — completed (P4h #14921, P5 #14934 merged; main f4fe6a9e6e)
+`IdealPoincarePolyhedron` has an instance; `quotientVolume_figureEight_proved` and `quotientVolume_fiveTwo_proved` are unconditional. Closed by the library thread because close-merged-pr-beans cannot run here (gh pr view needs GraphQL).

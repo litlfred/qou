@@ -2,13 +2,13 @@
 # qou-1c4y
 $schema: bean/1.0.0
 title: 'MIGRATION: move the ~840 muon-q0 computations/ witnesses to the experimental (proton) anchor'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:35:43Z
-updated_at: 2026-11-29T10:24:48Z
+updated_at: 2026-12-15T12:35:00Z
 parent: qou-2002
 ---
 
@@ -1621,3 +1621,22 @@ physics-names-knot-operations:17, mass-tower-coefficient-stratification-proof:26
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+## 2026-12-15 12:30Z — claimed (thread "Migrate muon-q0 records to the proton anchor", https://claude.ai/code/session_01Qmmkt5vqqmWeRdcQDLSHfQ)
+Owner tapped "Everything, including migrations" on drain card R. Re-measured on main 088284e8f with `q0_provenance_audit.py` (whole tree): 206 witnesses carry a muon-valued anchor key (179 under computations/, 1 of them _deprecated; 25 docs/, 2 qou-mass/); 121 of them also carry proton. Manifest: ideal_muon 6, physical_proton 1803. Plan: classify each (comparison E1 / ideal E2 / anchor-defining / migrate), then one PR per directory (probes/, qbeta/, top level, …), regenerated from producers only.
+
+
+## 2026-12-15 14:00Z — four tranches handed to the merge steward
+PRs #14700 (9 producers: inline CAL-2 solve), #14742 (6: direct read of q-pinning-50-digit / muon literals), #14744 (6 in substrate/: retired pin A literal), #14754 (6 more pin-A literals). Each reads q_at()/q_str() through q_parameter; witnesses regenerated from producers; allPassed unchanged everywhere; moves ≤ 2e-6 relative. Findings: habiro_exact_mass_endomorphism's 3.6e-6 f64 gap was the pin gap (9.7e-16 at one pin); metallic_q_n4_character_sweep falsely declared q0-independence; hydrogen-qshuffle-compound was stale (m_H 6.7088 → 5.8190, reproduced by main's producer); two lever1-trB witnesses were stamped proton over pin A.
+Census on main: of 206 muon-valued witnesses, 81 of 85 cross-anchor ones are labelled comparison blocks (keep), 36 stamped comparison, 9 *-muon variants (the switch), 5 ideal_muon + 2 anchor-defining. Next: mech-5 producers "silent on the pin" (mech5_pin_bind_taint_audit: 32).
+Cannot run on main (reported, not patched): delta_n2_placeholder_audit (dead by design, qou-s1yn), qbeta_closed_form_wiring_n4_to_n10 (refuses), build_six_term_substrate_model_b (missing upstream), garside-irrep-qvalues (mpf format TypeError), habiro_ladder_bridge (sympy float TypeError), qbeta_dladder_jackson_qborel (NoneType pow); >10 min: term5_aK_audit, qbeta_h4_route_a_gate. Stale-not-pin: habiro-coefficients-extended (symbolic coefficients move). float64 producers left: chi_lambda_multi_block_first_measurement, two_quark_active_set_mahler_sweep. Orphan muon witnesses with no producer: keystone-habiro-wrt-s3-2i, keystone-schurweyl-dual-sides, keystone-wrt-color-schurweyl, keystone-wrt-schurweyl-plancherel-4count, hecke-core-symbolic-migration, rho-k-leading-order-verification (retire to fsh-guts needs owner consent).
+
+## 2026-12-15 14:45Z — tranches 5 and 6; what is left
+Merged: #14700, #14742, #14744. With the steward: #14754, #14771 (8 top-level direct readers of q-pinning-50-digit), #14777 (4 qbeta/ direct readers). Census on main e318402e0 (3 tranches merged): 206 → 184 muon-valued witnesses; the rest are labelled two-pin comparison blocks (81), stamped comparisons (36), *-muon variants (9), ideal_muon/anchor-defining (7), docs/audits records (25).
+Left, each needing a different kind of work:
+- float64 producers that read the muon pin (port to mpmath before any re-pin): nuclide_braid_pipeline, run_jones_markov_atlas_all_atoms, pyhecke_jones_markov_atlas, pyhecke_n_generic, gram_matrix_seminormal_n, per_atom_audit_witnesses, chi_lambda_multi_block_first_measurement, two_quark_active_set_mahler_sweep, mass_sweep_wiring_status.
+- fail on main: lr_hecke_character_probe (wrong path to chi-proton-h3 witness), habiro_ladder_bridge, garside-irrep-qvalues, build_six_term_substrate_model_b, qbeta_dladder_jackson_qborel, qbeta_closed_form_wiring_n4_to_n10 (refuses by design), delta_n2_placeholder_audit (dead, qou-s1yn).
+- named muon on purpose (E1/E2, keep): two-pin probes ksel*/borel/r2core/rep_tightness/c3_is_extraction, qbeta_c3_boost (S at muon), qbeta_5two_gk_bilinear_pairing, qbeta_d_frame_z (states why), qbeta_trm_crosscheck_convention_pin_split, meson_mass_from_hecke, alpha_em_pslq_uniqueness (CAL-2 at 1000 dps), peel_anchor_identification, wedderburn_beta3_provenance, muon_pin_three_values.
+
+- 2026-12-15T14:25Z (claude, thread "Migrate muon-q0 records to the proton anchor"): all six migration PRs merged (#14700, #14742, #14744, #14754, #14771, #14777). Census on main: 183 witnesses still hold a muon-valued anchor (206 at start). Remaining: labelled comparison/E1-E2 records, *-muon switch variants, ideal/anchor-defining records, docs/audits; producers failing on main and 6 orphan witnesses reported; float64 producers tracked in issue #14781 (owner card pending).
+
+- 2026-12-15T15:40Z (claude, thread "Migrate muon-q0 records to the proton anchor"): owner said "fix" on the remaining-work card. PRs to the steward: #14813 (4 producers that failed on main: habiro_ladder_bridge, qbeta jackson probe, lr_hecke_character_probe, garside-irrep-qvalues), #14823 (closes #14781: 6 production float64 producers ported to exact arithmetic at the proton pin; the Jones-Markov atlas now uses the closed-form convention-D y_lambda, agreeing with tr_m_atomic_mpfr to 1e-69; 2 exploratory producers tiered), #14831 (muon duplicate of hecke-core-symbolic-migration to fsh-guts). Still blocked: build_six_term_substrate_model_b (qou-imkb), delta_n2_placeholder_audit (qou-s1yn), keystone plancherel-4count (qou-tekx, missing #2603 witness).

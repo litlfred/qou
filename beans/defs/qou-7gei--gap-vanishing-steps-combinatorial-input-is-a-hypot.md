@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T16:48:48Z
-updated_at: 2026-11-29T10:24:33Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-0cyu
 ---
 
@@ -399,3 +399,14 @@ vacuity-audit skill exists to catch.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Drain note 2026-12-15
+
+Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-checked 2026-12-15 and handed to the Lean foundations work, rank 2 of 6 (owner card "Re-check, hand to Lean foundations"). Status and next step: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.
+
+## 2026-12-15: re-check (Lean-gaps drain, thread "Strengthen seven QOU-chapter Lean proofs")
+Unchanged. Items 1-5 are done on main. Item 6 (y = Markov-trace Wedderburn weights) is still blocked on the Hecke layer, by design.

@@ -2,11 +2,11 @@
 # qou-styr
 $schema: bean/1.0.0
 title: 'GAP: strict growth of twH at generic h -- twH_lt_succ is char-zero-field + NotRootOfUnity only; a generic-h separator must be non-commutative'
-status: todo
+status: completed
 type: task
 priority: low
 created_at: 2026-12-04T18:31:35Z
-updated_at: 2026-12-04T18:55:19Z
+updated_at: 2026-12-14T23:45:45Z
 parent: qou-rtxm
 ---
 
@@ -111,3 +111,7 @@ diagnosis: `twH_lt_succ` is sorry-free, but its conclusion is about
 baseline it is measured against (`twH`, `twH_mono`, `twH_zero_lt_one`) lives
 over `{R : Type*} [CommRing R]` with `h : R` **free**. The generic statement is
 not what landed, so this bean is a real gap, not a bookkeeping artefact.
+
+## 2026-12-14 — reconciled: completed (milestone drain wave 2, batch B, qou-sfms)
+Verified on main @ bef0c2941dd. Session https://claude.ai/code/session_01Qmmkt5rgZTGsBSSqJSYpHA.
+Done on main: `HeckeTemperleyLieb/HeckeTowerGenericStrict.lean` (PR #11496) proves `twH_lt_succ_generic` over every nontrivial commutative ring R and every h : R, using the non-commutative coset representation on ℕ →₀ R[z]/(z² − hz − 1); 0 sorry. Also `not_isFaithful_generic`.

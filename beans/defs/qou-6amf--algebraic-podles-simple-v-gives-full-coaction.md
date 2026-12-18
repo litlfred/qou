@@ -1,0 +1,19 @@
+---
+# qou-6amf
+$schema: bean/1.0.0
+title: 'Algebraic Podleś: V simple implies End(V⊗V) = R×R for Hopf quotients of O_q(SL2)'
+status: in-progress
+type: task
+priority: medium
+parent: qou-xp08
+created_at: 2026-12-14T21:25:00Z
+updated_at: 2026-12-14T21:25:00Z
+---
+
+Tracks conj:fusion-from-simple-fundamental-object (PR #14406). Prove in Lean, ring-first, over a
+field with q² ≠ 1 (or q not a root of unity): for a Hopf quotient H of O_q(SL2) with End_H(V) = k,
+End_H(V⊗V) = span{id, e}. Owner card 2026-12-14 "Algebraic lemma we need".
+
+Plan and partial results: docs/audits/2026-12-14-algebraic-podles.md (reduction to End_H(W) = k;
+Borel check; q-normaliser collapse at q² ≠ 1; semi-invariant case set up, general P open).
+No published algebraic classification exists (arXiv:1912.03113 §8.1 lists it as open).

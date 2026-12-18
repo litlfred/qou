@@ -1,7 +1,7 @@
 ---
 # qou-wmcj
 $schema: bean/1.0.0
-title: Open conjecture conj:categorical-fourier-unique — uniqueness of the categorical Fourier transform up to monoidal isomorphism
+title: 'Open conjecture conj:categorical-fourier-unique — uniqueness of the categorical Fourier transform up to monoidal isomorphism'
 status: todo
 type: task
 tags:

@@ -80,3 +80,8 @@ Proved, sorry-free: `extDeriv_pullback` (naturality d∘φ* = φ*∘d for C² ma
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — tranche 3 (PR #14681, head ce00cdb20)
+- `MathlibExt/MultilinearBundleCore.lean`: `VectorBundleCore.multilinear` (the k-tensor bundle core) with `IsContMDiffCoordChanges`.
+- `QOU/Transcendental/MathlibExt/ManifoldFormBundle.lean`: `formCore`, `ManifoldForm.toTensor`, `IsContMDiffForm`, `toSection`, submodule `smoothForms`; theorem `IsSmoothForm.isContMDiffForm` (chartwise C^n ⇒ C^n section, boundaryless). Axioms clean, sorry-free.
+- Still open: the converse (section ⇒ chartwise), and the alternating sub-bundle (currently the full multilinear bundle).

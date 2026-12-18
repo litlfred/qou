@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Formalise the Halverson–Ram branching rule for the Hoefsmit module (blockwise action hypotheses h₁, h₂)'
 status: todo
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -26,3 +27,7 @@ Lean instantiates h₁, h₂ for the Hoefsmit module at generic q; the citation 
 ## Fill-lean 2026-12-11 (qou PR #13694, branch claude/fill-lean-F1-2026-12-11)
 
 Instantiating h1, h2 for general (n, m) needs a Hecke LR branching basis (in the seminormal basis H_m acts on skew tableaux); only m = 1 is reachable now (compress_seminormalRep_heckeIncl). Dead-class retirement done in #13565.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

@@ -21,3 +21,6 @@ Lean proves, for lists of distinct naturals (or Equiv.Perm (Fin n)), that every 
 ## Fill-lean 2026-12-11 (qou PR #13691, branch claude/fill-lean-D1-2026-12-11)
 
 Proved: inversionCount_isLeast_adjSwaps, inversionCount_adjSwap_of_nodup (BraidKnotOctonion/sorting_color_energy.lean); lean.ref of prop:sorting-color-energy is sorting_color_energy_full_statement.
+
+- 2026-12-15: Lean done in PR #14837 (issue #14836): QOU.BraidKnot.inversionCount_eq_min_swaps; with merge steward. Complete when merged.
+- 2026-12-15: PR merged; completed.

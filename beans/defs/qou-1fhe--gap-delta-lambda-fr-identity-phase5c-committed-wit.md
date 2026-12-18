@@ -2,13 +2,13 @@
 # qou-1fhe
 $schema: bean/1.0.0
 title: 'GAP: delta-lambda-fr-identity-phase5c committed witness disagrees with a fresh run by ~3.85x and the cause is NOT y_lambda'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T18:15:05Z
-updated_at: 2026-11-29T10:25:47Z
+updated_at: 2026-12-15T12:52:39Z
 parent: qou-9nnz
 ---
 
@@ -68,3 +68,6 @@ PR #7104 commits the **fresh** values, because they are what the current produce
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 re-run (PR #14665, issue #14664)
+Re-ran `delta_lambda_fr_identity_phase5c.py` (1089 s) on main 868dba75ae. Every value reproduces; only scriptHash (2549f6b0416a → 70a1f0fcc8f2), env and computedAt change. The 3.85x discrepancy no longer exists. Completed once PR #14665 merges.

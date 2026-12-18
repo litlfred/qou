@@ -2,14 +2,14 @@
 # qou-1gkf
 $schema: bean/1.0.0
 title: 'qou-dw20 convergence (B): (2π/N)log S_{n*,k*} → 4·clausen(π/2) at saddle n*≈N/2,k*≈N/4 — Riemann-sum→integral, adapt FigureEightVolumeSaddle E5c to the shifted+doubled integrand 2log sin(π(k+j)/N)−log sin(πj/N) (uses landed integral_le_sum_log_sin/_falling). MULTI-SESSION.'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - close-candidate
 created_at: 2026-08-02T08:33:15Z
-updated_at: 2026-11-22T21:33:04Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-n4nr
 ---
 
@@ -39,3 +39,19 @@ Re-scope, no status change. The analytic content is on `main` and unconditional:
 ## 2026-11-22 — applicability review (owner instruction, thread "Work the volume conjecture beans")
 
 **Verdict: APPLIES.** Formal mathematics (volume conjecture, Lean hyperbolic/AJ infrastructure, Mathlib gaps). Checked its premises against owner-rulings.md on main: it uses none of the retired ones (σ₀σ₁ photon, trefoil electron, convention C, z = 1 Q_β base, census selection, absolute mass, muon pin A, substrate-q₀ derivation, virtual photons, SM quark charges). Today's rulings (strand colour states, b = −qX on colour singlets with flavour trace values unchanged, convention D on the baryon sector, photon kept with fixed constant 1) do not reach knot-complement geometry. Its batch-PR notes (Nov 16–18 Round PRs) are all still open and unmerged as of 2026-11-22.
+
+## Drain note 2026-12-15
+
+Grouped on theme card A (figure-eight volume and the volume conjecture) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-check 2026-12-15: whitehead_vc_innerSum_half is proved (floor(N/2)); left: port to the (N-1)/2 class, or retarget it (plan P1 in /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/fig8-volume-plan.md).
+
+## Lean PR 2026-12-15
+
+PR #14787 (issue #14786), owner card "Do P1 and P2 as one Lean PR"; compiles with lean-direct, KG pass, strangler clean; handed to the merge steward. Completes on merge.
+
+## Summary of Changes
+
+PR #14787 merged 2026-12-15T14:31Z (owner card "Do P1 and P2 as one Lean PR").

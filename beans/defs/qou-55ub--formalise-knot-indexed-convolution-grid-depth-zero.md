@@ -9,7 +9,8 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:31:46Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-14T23:39:05Z
+parent: qou-rtxm
 ---
 
 Demoted from prop:knot-indexed-convolution-grid by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1; the brief: a vacuous Lean cannot back a proved result). The lean.ref placement_depth is a def (:= 0 on an enum) and the only theorem is rfl on that lookup table. The narrative proof (values stay in Q(q) because each operation uses only field operations with constants in Q(q): z for the trace, Hoefsmit rescaled seminormal entries for the pairing, the Hecke relations for the coupling) appears sound and rests on jones1987 and hoefsmit1974.

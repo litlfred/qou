@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T16:03:25Z
-updated_at: 2026-11-22T21:54:20Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-10v9
 ---
 
@@ -60,3 +60,6 @@ sidecar).
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+Small cases only: `QOU/StandardModel/WardFiltrationCounting.lean` has `no_two_row_self_conjugate_ge_five` and `scPart_vs_bondCount_small`. The general identity is neither proved nor refuted. Stays open.

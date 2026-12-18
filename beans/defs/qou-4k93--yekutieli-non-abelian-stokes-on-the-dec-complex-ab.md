@@ -15,3 +15,6 @@ Owner 2026-11-25: 'is the discrete Stokes, discrete na-Stokes per yektieli? do w
 2026-11-25T16:55Z DONE (1)(2)(3) in DECYekutieliStokes.lean, PR #9434, sorry-free: faceHolonomy_abelian, faceHolonomy_eq_vort (general->paper). Velocity 1-form needs only abelian; non-abelian needed only for connection-valued vorticity (SU_q(2) gauge-covariant diffusion, braid/Hecke transports). REMAINING: global non-abelian Stokes on Bring (ordered conjugated kite product of 24 faces = product of 8 commutators) — needs spanning tree + face order of Bring map in Lean; content block.
 
 2026-11-25T17:05Z owner Q 'non-commutative vorticity, gap?': TwistedHarmonicBound.lean (sorry-free): any flat rank-r twist on Bring keeps dim H1 >= 6r (chi=-6), scope (b). Curved connection could gap sections but breaks d1d0=0; not formalised.
+
+## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.

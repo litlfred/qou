@@ -70,3 +70,6 @@ it is taken, it must be taken with that stated, and the derivation owed.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). Open. Related diagnostic: PR #14459 (lattice stiffness probe) shows the per-nucleon cap Sum(3-min(3,deg)) is identically 0 on clusters A=150..238, so saturation as a bond total carries no surface term. Grouped under Theme B (bond saturation, surface and cluster binding).

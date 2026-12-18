@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Formalise (I) dagger-invariance and (P) twisted-form positivity of the Markov trace on H_n(q) in Lean'
 status: todo
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:20:00Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -22,3 +23,7 @@ Lean proves (I) and (P) for H_n(q) over an ordered commutative ring at the Marko
 ## Fill-lean 2026-12-11 (qou PR #13694, branch claude/fill-lean-F1-2026-12-11)
 
 (I) and (P) for all n are on main (wtrace_dag, wtrace_mul_dag_nonneg) and now cited. The null-cone identification is proved in project files fill-lean-drain-beans-2026-12-11/F1-held-WtraceTwistedNullCone.lean but needs [Field K] (seminormalRep over a field): port to the ring seminormalRepOf before it lands.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

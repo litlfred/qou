@@ -458,3 +458,8 @@ Was in-progress with no bean update since 2026-08-10 and no main commit naming i
 
 ## Progress Update (2026-11-28)
 - Landed `+240` direct `uses[]` edges (`STILL LOST: 525 -> 190`, `0` cycles, `0` forward refs) via PR #10233 (`505619b45889a2a380c9c770e41834537beca13c`).
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

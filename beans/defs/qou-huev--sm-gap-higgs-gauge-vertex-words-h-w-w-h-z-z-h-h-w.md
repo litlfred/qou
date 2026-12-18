@@ -1,0 +1,42 @@
+---
+# qou-huev
+$schema: bean/1.0.0
+title: 'SM gap: Higgs-gauge vertex words H W W, H Z Z, H H W W, H H Z Z and the custodial relation rho = 1'
+status: in-progress
+type: task
+priority: high
+tags:
+    - sm-closure
+    - forces-table
+created_at: 2026-12-13T12:23:43Z
+updated_at: 2026-12-13T12:59:12Z
+parent: qou-4iop
+blocking:
+    - qou-bukc
+---
+
+## Gap
+Covariant kinetic term of the Higgs (row 21); rho = 1 is stated as a W(A3) symmetry, not a vertex.
+
+## Lean class / file
+ElectroweakVevFixedPointDecomposition.lean, ElectroweakConditionalDischarge.lean
+
+## What would discharge it
+Build the covariant-derivative words and prove rho = 1 from them. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.
+
+## Owner thread
+[Build Yukawa and covariant-derivative vertex words](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu1b7RxmhGk2K32kMAbr1frf)
+
+## Source
+PR 14062 §1c, §3c. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-13 claimed (thread Build Yukawa and covariant-derivative vertex words)
+Done when also: dim-6 classes H^4D^2 and psi^2H^2D (PR 14068 gaps) have a candidate realisation with exact h-order.
+Candidate D word = Jucys-Murphy element of the tower step (owner idea: tower map where the braid passes through): J2 = s1 s0^2 s1 = 1 + h(s1 + s1 s0 s1) exactly (also J3 on H4), classical shadow of (J-1)/h is the classical JM element (KZ / Drinfeld-Kohno infinitesimal). rho = 1 NOT addressed yet.
+
+PR #14082, issue #14080 (2026-12-13).
+
+2026-12-13: owner card 'Y3 sandwich + JM element'. Conditional class YukawaCovariantReading (f6d178ed32). Conditional->Derived routes (2a83c10994): D forced by covariance + classical vanishing up to a central coefficient (centraliser cited, dim checked exactly); Yukawa = grading-odd part (Chamseddine-Connes 2007). Rows stay Conditional; Derived needs the covariance and grading premises from the corpus.
+
+2026-12-13 (9b5658ca45): tower premises in Lean: Δ3²=Δ2²J2 + centrality (covariance derived), OV centraliser count H2⊂H3 (basis hypothesis), chirality split = unique crossing idempotents. Open: general k; Higgs word and vertex counts; identification stays an ansatz.

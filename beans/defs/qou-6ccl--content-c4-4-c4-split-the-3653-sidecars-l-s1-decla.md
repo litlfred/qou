@@ -2,7 +2,7 @@
 # qou-6ccl
 $schema: bean/1.0.0
 title: '[CONTENT C4] Split the 3,653 sidecars'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - content
     - needs-owner
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-10-04T16:36:30Z
+updated_at: 2026-12-15T04:00:00Z
 parent: qou-5lsb
 ---
 
@@ -46,3 +46,14 @@ question, so the evidence lands here instead of a duplicate.
    hand-adding a few.
 Recommendation (judgement): 1, and in the meantime tell agents to stop committing new
 in-tree `.qa.json` files.
+
+## 2026-12-15 — part 1 in PR #14509 (issue #14507), owner card M
+
+Owner tapped "Move files, keep :val, re-scope rest" (card M, 2026-12-15 00:17Z).
+`qa:attestations:migrate` copied 107,148 judgements into the store; `--check` now
+129,847/129,847 held; store total 132,577 entries, 122 with no reviewer.kind (owner).
+Part 2 still open: rewire the 25 readers of in-tree `.qa.json` to the store, then
+retire the 3,884 sidecars to fsh-guts, byte-checked.
+
+## 2026-12-15 — completed (milestone drain, batch D)
+PR https://github.com/litlfred/qou/pull/14527 merged (d2d49eb4bf 2026-12-15T02:02:25Z). Done-when met by that PR; see its body for the checks.

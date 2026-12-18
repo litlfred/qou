@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T03:43:16Z
-updated_at: 2026-11-29T10:24:29Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -63,3 +63,11 @@ do not, the corpus has been silently serving whichever ran last.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-15 — guard prototype measured, not landed (milestone drain batch D, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Tried step 3 as a static audit: AST-scan every `computations/**/*.py` for witness-filename literals assigned to output-named variables (`out`, `out_path`, `WITNESS`, ...), turn f-strings into globs, and flag globs from different scripts that can match the same name. It finds this collision (`chi_via_rust_lossless.py` and `chi_4he_via_rust_lossless.py` vs `chi_at_q0_via_matrix_m_mpfr.py`), but it also gives about 1,250 pairs, mostly read paths whose variable is called `WITNESS` and catch-all `*.witness.json` globs. Telling a read from a write needs write-site analysis, so this is not usable as a check. `tool-defs/producers.json` doesn't help: it lists 17 witnesses claimed by more than one script, from block manifests, and none of them is this collision. The chi caches are written by hand-rolled `_save_partial` and not by `WitnessBuilder.save`, so a write-time guard in WitnessBuilder would miss this case too. The workable route is a write-time check in the two chi cache writers (refuse to overwrite a cache whose recorded producer differs), together with the step 2 rename. Both touch the chi caches and their six or more readers, so they are left to the chi owners.

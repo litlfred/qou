@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T08:40:07Z
-updated_at: 2026-11-27T14:18:44Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-9nnz
 ---
 
@@ -150,3 +150,20 @@ description above; the exact test is ~40 lines.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-15 — re-measured (milestone drain qou-sfms, round 2, batch compute-binding)
+The detector recommended above is on main: computations/audits/short_decimal_padding_audit.py (exact reconstruction, no baseline, not wired into precision-gates.sh). Run on main 088284e8f4: 4,517 witnesses scanned, 729 CONFIRMED fields in 116 witnesses (was 734 in 94). CAL-1 m_e still published as 0.51099895069000…0565…. Remaining work is the disposition (options 1–3 above), which is the owner's call; not a chore. Status unchanged.
+
+
+
+## 2026-12-15 — owner chose option 3 'Fix at the record, plus a ratchet' (card 13:09Z); tooling merged
+https://github.com/litlfred/qou/pull/14735 merged: fmt_datum(value, sig_digits) in qou_substrate.precision; short_decimal_padding_audit.py --strict/--rebaseline (baseline 729 fields / 116 witnesses) wired into precision-gates.sh; owner-rulings row. This bean now tracks the drain: switch input-constant fields to fmt_datum as producers are touched, then --rebaseline.
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.

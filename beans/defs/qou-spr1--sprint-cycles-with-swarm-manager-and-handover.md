@@ -6,7 +6,7 @@ status: todo
 type: feature
 priority: high
 created_at: 2026-11-29T19:40:00Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-nu9d
 related: [qou-s028]
 ---
@@ -32,3 +32,7 @@ A sprint-cycle process (BPMN or skill) exists with the four phases above, names 
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `(none)` -> `qou-nu9d`. It was an orphan; sprint cycles, merge train and handover are agent operations (`qou-nu9d`). Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

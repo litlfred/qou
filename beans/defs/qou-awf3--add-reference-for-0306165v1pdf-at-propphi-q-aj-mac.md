@@ -1,7 +1,7 @@
 ---
 # qou-awf3
 $schema: bean/1.0.0
-title: Add reference for 0306165v1.pdf at prop:phi-q-aj-machinery-identification
+title: 'Add reference for 0306165v1.pdf at prop:phi-q-aj-machinery-identification'
 status: completed
 type: task
 priority: normal

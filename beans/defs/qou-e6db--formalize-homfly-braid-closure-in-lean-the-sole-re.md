@@ -778,3 +778,15 @@ Was in-progress with no bean update since 2026-08-29 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8385, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-29: "chore(beans): qou-m7nj block-factorisation join; qou-e6db cycleLen_inv closed"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-15 — claimed (lane 3, thread "Build knot-theory Lean layer")
+Plan: define HOMFLY of a braid word as the normalised Ocneanu colimit trace (`ocneanuMarkovTraceAt`, every z), prove invariance under conjugation and both stabilisations (Markov moves) with ring-first normalisation hypotheses, and connect `MFWWitness` to it.
+
+## 2026-12-15 — HOMFLY on braid classes (PR #14656, issue #14655)
+`BraidKnotOctonion/HomflyMarkovClass.lean`, sorry-free, axioms propext/Classical.choice/Quot.sound. Step 3 of this bean (HOMFLY itself, with invariance under both Markov moves) is now proved for any braided Markov trace and instantiated at the Ocneanu trace at every z; non-vacuity: unknot, unlink, Hopf link in three distinct Markov classes over Q. Still open for this bean: connecting `MFWSkeinInduction`/`MFWWitness` to `homflyTot` (the v-degree window of an actual braid), i.e. step 4. Status stays in-progress until the PR merges.
+
+## 2026-12-15 — step 4 scoped (not started)
+`MFWWitness` needs mindeg_v / maxdeg_v of HOMFLY in Z[v^±, z^±]. `homflyTot` (PR #14656) is valued in any comm ring R with UNITS c, d solving c d z = 1, d z' = c; at c = v the unlink factor d = (v^-1 - v)/z is not a unit of Z[v^±, z^±], and the corpus Ocneanu trace exists only over a field (generic q). So step 4 needs either (a) a Markov trace over the Laurent ring with a non-unit unlink factor (normalise by d^level with d not inverted: adapt `IsScaledMarkov.normalise_isMarkovInvariant` to the d-multiplicative form, stabilisation multiplies by d, no inverse needed) plus existence of the Ocneanu trace over Z[q^±, z] (skein-theoretic or via the field trace on a fraction field + integrality), or (b) take degrees in a valued field. (a) is the honest route; sized at a multi-session build.
+
+## 2026-12-15 13:05Z — PR #14656 merged; claim released
+HOMFLY on braid classes is on main. Remaining: step 4 (MFW window on actual braids), scoped above. Status in-progress -> todo.

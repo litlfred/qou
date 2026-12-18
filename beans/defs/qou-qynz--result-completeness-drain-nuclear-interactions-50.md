@@ -2,13 +2,13 @@
 # qou-qynz
 $schema: bean/1.0.0
 title: 'Result-completeness drain: nuclear-interactions (50 items)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - result-completeness
 created_at: 2026-12-07T23:42:31Z
-updated_at: 2026-12-07T23:42:31Z
+updated_at: 2026-12-12T16:10:00Z
 parent: qou-uisz
 ---
 
@@ -66,3 +66,7 @@ Claimed by project thread 'Drain nuclear-interactions proofs' (session https://c
 - [ ] agreement nuclear-interactions/tritium-qvalue-symbolic
 
 Agreement verdicts come from independent reviewer agents, never from the agent that writes or changes the proof. Any math change goes to the owner on a decision card before a PR.
+
+## Outcome (2026-12-12)
+
+Verdicts landed in #13217; easy bundles in #13251 (consolidated via #13261). The real Lean for the vacuous blocks was finished by the Slice E and vol56 drains (acd1119ac6, d21152884a, b472a0bc48) with independent reviews; on main 993ab3fdb the nuclear-interactions chapter has 0 result-completeness findings.

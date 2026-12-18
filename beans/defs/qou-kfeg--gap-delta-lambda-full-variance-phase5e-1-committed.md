@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T09:10:24Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-9nnz
 ---
 
@@ -159,3 +159,13 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8357, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15 re-run (PR #14665, issue #14664)
+Re-ran `delta_lambda_full_variance_phase5e_1.py` on main 868dba75ae. Values move: baseline variance 1.5621 → 1.5778; best full-formula variance 1.3219 → 4.9549. The witness now FAILS its own "FR full formula lowers variance" assertion (allPassed false); full-formula ³He B goes negative (−1.287 MeV). Recorded as found, not tuned. **Finding for the owner**: the FR full formula no longer lowers the variance on the current producer stack. Bean stays open for the owner's call.
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.

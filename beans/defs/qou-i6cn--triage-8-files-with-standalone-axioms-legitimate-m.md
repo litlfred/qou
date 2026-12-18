@@ -2,13 +2,13 @@
 # qou-i6cn
 $schema: bean/1.0.0
 title: 'TRIAGE: 29 library files carry 59 standalone axioms — Mathlib-gap or laundering?'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T14:57:07Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:14:58Z
 parent: qou-6qbv
 ---
 
@@ -454,3 +454,5 @@ Was in-progress with no bean update since 2026-09-05 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8455, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+2026-12-15 re-measure on main 088284e8f4 (milestone drain round 2, card 3 option A; session https://claude.ai/code/session_01Qmmkt88rCRVW6cTqNPcmjv). Comment-stripped scan of every .lean under folio/quantum-observable-universe (excluding .lake): 0 axiom declarations and 0 sorry tokens, against 78,269 theorem declarations. The 59 standalone axioms in 29 library files are all gone; the library has none.

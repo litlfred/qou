@@ -1,16 +1,17 @@
 ---
 # qou-sq2r
 $schema: bean/1.0.0
-title: Review cor:spectral-decomposition-qvalue text after the second-row readout moved the six Q_bare values
+title: 'Review cor:spectral-decomposition-qvalue text after the second-row readout moved the six Q_bare values'
 status: todo
 type: task
+parent: qou-lpep
 priority: normal
 tags:
     - needs-owner
     - compute-accuracy
     - second-row-readout
 created_at: 2026-12-11T19:30:00Z
-updated_at: 2026-12-11T20:25:00Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 Owner's tap 2026-12-11 19:27Z ("PR + flag block for review").
@@ -46,3 +47,7 @@ Derivation trace: a_kin_k2 = ε_F/3 at sphere density r0 = λ_π (8.02 MeV), wit
 whereas the bulk branch uses 2a_kin_fcc/(1+κ_ss A^(−1/3)). The light bond polynomial already weights like bonds by
 w_like/pn = 0.788, i.e. it carries a potential symmetry part. No record found of why both are added in the light branch.
 Same shape of issue as qou-8d6i §3j–3n (kinetic scale / density, sector-share double count). Any change needs owner's tap.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-lpep (Exposition & paper) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

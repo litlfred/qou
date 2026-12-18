@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T12:02:29Z
-updated_at: 2026-11-29T10:25:54Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-3l2l
 ---
 
@@ -38,3 +38,18 @@ Was in-progress with no bean update since 2026-07-25 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-13 — isogeny-degree set tested (scope-(a))
+Route-C ratio under the four entry-[j,j]=1 normalisations: 24.9997 (j=0), 25.0875, 25.1769, 25.2676; only j=0 is within 1e-4 of 25=5^2. All four sit near 8 pi=25.13 because the r_i spread is ~1%. Near-match is normalisation-specific; discrete set {5^m} stays support only. Prereg + result: docs/audits/2026-12-13-alpha-em-b2-isogeny-degree-set-prereg.md. Not closed.
+
+
+## 2026-12-13 — true Neron normalisation done (scope-(a))
+Minimal models E0=[1,0,1,-1,-2] (j=-25/2), E2=[1,0,1,-76,298] (j=-121945/32), 5-isogenous. Covolume ratio V2/V0 = 1/5 to 2.8e-136: Neron Hodge diagonal ratio is exactly 5 (the (1,5,5,5) gate), not 25. So 25=5^2 is not Neron-natural; route-C near-match stays an unexplained normalisation-specific observation. Probe computations/alpha_em_b2_neron_period_probe.py; audit docs/audits/2026-12-13-alpha-em-b2-neron-normalisation-prereg.md. Not closed.
+
+## Round-3 note 2026-12-15
+
+Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-B routing 2026-12-15
+Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.

@@ -9,7 +9,7 @@ tags:
     - voice-audit
     - fourth-wall-lean
 created_at: 2026-11-20T17:30:00Z
-updated_at: 2026-11-20T17:30:00Z
+updated_at: 2026-12-14T23:48:59Z
 parent: qou-d4kh
 ---
 
@@ -20,3 +20,10 @@ How (house style, set by PRs #8577, #8584, #8588): restate every "the Lean sibli
 Counts (W14b stack; re-measure on W14 #8566/#8569 once merged, which already cover part of this) are failing hits of `voice-leak-audit.ts` measured 2026-11-20 on branch `claude/voice-leak-wave-mass-theory-2026-11-20` (main 423c7a0a7 + step-1 link-text fix + mass-theory waves A/B); re-measure before starting.
 
 Created by W14b (https://claude.ai/code/session_01VQDpPc68uEsyxoN3soj6Ws).
+
+Status 2026-12-14 (milestone drain qou-sfms, batch C): bun folio/pipeline/voice-leak-audit.ts on main @ba19585 (2026-12-14). Remaining L1-L3 in this wave's chapters: notation L1 1; every other appendix is at zero. Left todo until those reach zero.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: exposition. Verdict: open; card E (prose changes are owner-gated). Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

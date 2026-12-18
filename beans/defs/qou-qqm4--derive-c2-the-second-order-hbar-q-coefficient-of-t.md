@@ -2,13 +2,13 @@
 # qou-qqm4
 $schema: bean/1.0.0
 title: 'DERIVE c2: the second-order hbar_q coefficient of the trace difference -- and why the pairwise chain is nearly additive at that order'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-11-29T10:26:01Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
 ---
 
@@ -2042,3 +2042,18 @@ OPEN: why c₂ = 0 on split words (no Lean model of the H₆ Markov trace); A > 
 
 
 2026-12-03 (later): Lean formalisation is in PR #11006 (after the merged #10976). GammaGammaBondTraceDifference.trace_diff_bond is exact and holds for generic R. GammaGammaSplitWordShadow.shadow_c2_split: the q=1 c2 shadow is 0 on all 36 two-nucleon permutations; cross-letter words give 3, -3, 3/2. Cited, not formalised: the q->1 Markov trace tr1 = z^(n-cyc). The bean stays open.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, but this bean has newer work (December 2026) on the gamma-gamma word, so it is not recorded as blocked.
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-A handoff 2026-12-15
+Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+## 2026-12-15 — c2 = 0 for every A, Z, N on gamma-gamma bonds (addendum C)
+Thread "Derive the alpha-step shell term from the trace". Branch claude/qqm4-c2-all-a-2026-12-15 (head 3c9c7b88cf8). Preregistered (7fa52f3e414) then run: computations/probes/qqm4_gg_c2/results-all-A.md. For split nucleon words and any set of bonds g V(s)^3 g^-1 joining different nucleons, c2 = 4 sum_b (tr1(Y c_b^-1) - tr1(Y c_b)) = 0, because #cycles(Y c) = #cycles(Y c^-1) for Y in S3^A and a 3-cycle meeting two or more nucleons; untouched nucleons cancel, so A <= 3 exhaustive checks prove it for all A. Closed form in (Z,N): c2 == 0. Open: the leading nonzero order (eps^4 / eps^5 at A = 2); Markov trace at q = 1 cited, not formalised. PR waits on an owner card.

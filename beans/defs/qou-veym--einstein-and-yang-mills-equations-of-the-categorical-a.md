@@ -10,7 +10,8 @@ tags:
     - tracking
     - quantum-observable-universes
 created_at: 2026-12-11T01:30:57Z
-updated_at: 2026-12-11T01:30:57Z
+updated_at: 2026-12-14T23:39:04Z
+parent: qou-0uga
 ---
 
 Owner standing rule 2026-12-11 (verbatim: "Yes, standing rule (Recommended)"): partly broken → narrow + conjecture the rest.

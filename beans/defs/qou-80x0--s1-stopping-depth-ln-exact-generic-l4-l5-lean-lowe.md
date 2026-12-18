@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T15:36:29Z
-updated_at: 2026-12-07T23:30:03Z
+updated_at: 2026-12-15T13:47:15Z
 parent: qou-y2o9
 ---
 
@@ -25,3 +25,15 @@ ROUTE: research child; final heads to merge manager session_01EucfRm2khmNLbMgiuT
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 2026-12-07: named as tracking bean of conj:photon-stopping-depth (result-completeness conjecture-untracked) by claude/bring-surface-drain-2026-12-07.
+
+2026-12-15: L(5)=6 exact over Q(q) (dim F_5 = 116; obstruction = T_w-coefficients of 53412, 53421, 54312, 54321) and the upper bound F_1^floor(n^2/4) = H_n proved in Lean on presentation C (photonSpace_pow_eq_top). PR #14693 / issue #14692. Remaining for the conjecture: the general lower bound. Complete the upper-bound/L(5) part on merge.
+
+2026-12-15: PR #14693 merged: L(5)=6 exact over Q(q), upper bound for every n in Lean, conjecture restated on presentation C. Open: the general lower bound F_1^k != H_n for k < floor(n^2/4); the coordinate obstruction (T_w-coefficients of 53412, 53421, 54312, 54321 at n=5) is a lead. Claim released.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: S1: stopping depth L(n) — exact generic L(4), L(5); Lean lower bound abstract + model checks. Status todo; last recorded section before today: "2026-11-29 — claim released (owner card: reset claims quiet > 3 h)". Research or derivation, with no chore part; it stays open until a thread claims it.

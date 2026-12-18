@@ -2,13 +2,13 @@
 # qou-o0lc
 $schema: bean/1.0.0
 title: 'Figure: regular ideal tetrahedron for the figure-eight shape parameter'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - figures
 created_at: 2026-11-29T01:18:21Z
-updated_at: 2026-11-29T01:18:21Z
+updated_at: 2026-12-15T01:40:00Z
 parent: qou-ftm4
 ---
 

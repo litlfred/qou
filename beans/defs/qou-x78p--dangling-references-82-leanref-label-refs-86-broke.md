@@ -4,11 +4,12 @@ $schema: bean/1.0.0
 title: 'Dangling references: 82 lean.ref / label refs, 86 broken relative links, 12 missing computation scripts, 4 missing citation keys'
 status: todo
 type: task
+priority: normal
 tags:
     - reorg-2026-10-04
     - orphan-census
 created_at: 2026-10-04T15:31:23Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-15T12:09:35Z
 parent: qou-hqo3
 ---
 
@@ -25,3 +26,15 @@ Re-measured 2026-11-21: 22 broken relative links. 13 retargeted (unique-basename
 Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.
 
 Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.
+
+Progress 2026-12-15 (milestone drain qou-sfms, batch C): re-measured on main @ba19585. 20 broken relative links remained in folio/quantum-observable-universe/**/*.md, all to moved blocks; fixed in PR #14489 (issue #14488), head 8bf7e0ea1b61. Still open: cite keys with no folio/references entry: constantin1993 (2), beiraodaveiga2002 (4), enciso2017 (2), ebin-marsden1970 (1), wigner1939 (1).
+
+2026-12-15: PR #14489 merged (the 20 link fixes). Remaining: the five missing cite keys.
+
+
+2026-12-15 round 2: PR #14603 repoints 3 lean.ref values and 11 single-target MISREF source paths (head 08169ea8). Remaining: 7 two-target MISREF, 33 ROT, 61 RECORD (scripts/dead-lean-pointer-audit.py), 3 unresolved refs (a class field, two glossary.json entries).
+
+2026-12-15 13:35Z thread "File and reconcile unfiled and exposition beans": PR #14603 merged (issue #14601): the dangling lean.ref part. Three refs repointed and 11 MISREF path comments fixed; unresolved Lean refs 6 → 3 (BraidKnot.GBResidueSpectralSum.spectral_decomposition, CyclotomicPrincipalPart, SortingColorEnergyGap). Broken links, missing scripts and cite keys not re-measured, so the bean stays open.
+
+- 2026-12-15 15:47Z (round 3 slice 04, carriers thread, relayed by manager):
+- qou-x78p: There are still no sources for constantin1993, beiraodaveiga2002, enciso2017 and ebin-marsden1970.

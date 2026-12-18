@@ -2,11 +2,11 @@
 # qou-dsmi
 $schema: bean/1.0.0
 title: 'What is τ: lepton word via linking-number generation grading'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T14:13:24Z
-updated_at: 2026-11-29T14:37:00Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -49,3 +49,13 @@ K5 and K7 are the same oriented link T(2,6) and the same Markov class (scope b).
 
 ## 2026-11-29 ruling (owner tapped 'Yes, rule it and apply edits')
 τ = the T(2,6) Markov class, one particle: σ₀⁶σ₁⁻¹ and σ₀⁵σ₁σ₀ are stabilisations of σ₀⁶ ∈ B₂; mass M = (q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸. Applied on PR #10328 commit 29512c3b092: rem:lepton-word-gauge-ledger (A), scope note on antiparticle item 3 (D, scoped not deleted since Lean-proved), EW triplet scope note (E(ii)), Higgs field/boson wording. Still open: neutrino flavour (F); the identification remains a conjecture, so this bean stays open.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: What is τ: lepton word via linking-number generation grading. Status todo; last recorded section before today: "2026-11-29 ruling (owner tapped 'Yes, rule it and apply edits')". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15235` (`origin/main @ 9f251112c28`, owner Option 1 approval).

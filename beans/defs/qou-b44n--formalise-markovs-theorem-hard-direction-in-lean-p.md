@@ -1,15 +1,17 @@
 ---
 # qou-b44n
 $schema: bean/1.0.0
-title: Formalise Markov's theorem (hard direction) in Lean (prop:markov-theorem, provedIn birman1974)
+title: 'Formalise Markov''s theorem (hard direction) in Lean (prop:markov-theorem, provedIn birman1974)'
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:38Z
-updated_at: 2026-12-11T20:16:38Z
+updated_at: 2026-12-14T23:39:10Z
+parent: qou-pcit
 ---
 
 prop:markov-theorem is case (c): provedIn birman1974 Ch. 2 (statement markov1936). Its lean.ref QOU.LinkCarrier.MarkovTheorem is the statement as a `def … : Prop`; the easy direction (Markov moves preserve the closure, Markov-trace invariants descend) is proved in LinkCarrier.lean, the hard direction is not. Needs a geometric link carrier.

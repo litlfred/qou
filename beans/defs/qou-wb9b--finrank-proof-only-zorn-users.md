@@ -2,14 +2,14 @@
 # qou-wb9b
 $schema: bean/1.0.0
 title: 'Slice B of qou-wb99: clear the finrank uses that sit only inside proofs'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - constructive
     - axioms
 created_at: 2026-11-29T19:40:00Z
-updated_at: 2026-11-29T19:40:00Z
+updated_at: 2026-12-14T23:46:29Z
 parent: qou-wb99
 ---
 
@@ -35,3 +35,6 @@ The proof-only roots above are S2 in an AxiomStrata scan, all affected cone modu
 ## 2026-12-03 progress (session_0151ZZJy1AVkFZ7kVUxgipSw)
 PR #10945, issue #10941, branch claude/project-thread-k2pl0g. Moved from S3 to S2 (AxiomStrata, axioms [propext, Classical.choice, Quot.sound], no sorryAx): `hochschildEulerChar` (Fintype.card of the `curveHochschildBasis` index type, bridge `finrank_curveHochschildSpace_eq_card`), `hochschild_euler_eq_two_sub_two_genus`, and `no_faithful_generator_identification` (`le_of_fin_injective`). The whole import cone of the only importer rebuilds in an overlay (24 modules).
 Left alone because finrank reaches them through the STATEMENT: `snSpectralData` and `SnWedderburnSpectralData.rank` (the structure field `rank` names finrank; it lives in RegularRepBlockTrace.lean, not MajStandardization.lean), `trace_centralC2_regular_rep`, `matrixSplit_centralC2`, `matrixSplit_centralC2_sub_eq_zero`, and `instSnIsotypicSpechtSplit` (whose class field has type `Matrix (Fin (finrank …))`). `imRank` is defined as the finrank of a range, which has no explicit basis. These all need option B. I recorded the Zorn boundary in scripts/lean/axiom-strata/README.md, because the /mnt strata report is not reachable here. Still open: the merge.
+
+## 2026-12-14 — reconciled (milestone drain batch E, thread "Work the strangler and mass-formula beans", session https://claude.ai/code/session_01Qmmkt5DCoqzswwWafzPcYV)
+Done when is met. PR #10945 merged 2026-12-03 (14:06Z): the proof-only roots moved to S2, the importer cone rebuilt, and the Zorn boundary is recorded in scripts/lean/axiom-strata/README.md. The roots left at S3 name finrank in their statement; restating them is option B, which needs its own owner card (not this bean).

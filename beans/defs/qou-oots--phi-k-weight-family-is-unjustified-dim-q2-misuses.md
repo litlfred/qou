@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T05:55:40Z
-updated_at: 2026-12-05T09:30:00Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-3l2l
 ---
 
@@ -945,3 +945,6 @@ ruled that 2026-09-05 (*'molien. do the two arm reporting'*, re-affirmed
 2026-09-08): Molien canonical, `d_q²/D²` a labelled comparison arm. The residue
 here is the α_EM-axis triage only. Per rule 13a the bean stays open while that
 triage is open.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+Research bean; the open scope in the 2026-12-05 note is unchanged. Stays open.

@@ -1,15 +1,17 @@
 ---
 # qou-m9sh
 $schema: bean/1.0.0
-title: Formalise the level-2 Markov-trace weight decomposition tr_M = Σ s_λ(q,q⁻¹)/[2]^n χ^λ in Lean (prop:schur-weyl-mass-decomposition, provedIn wenzl1988)
+title: 'Formalise the level-2 Markov-trace weight decomposition tr_M = Σ s_λ(q,q⁻¹)/[2]^n χ^λ in Lean (prop:schur-weyl-mass-decomposition, provedIn wenzl1988)'
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:43Z
-updated_at: 2026-12-11T20:16:43Z
+updated_at: 2026-12-14T23:39:12Z
+parent: qou-pcit
 ---
 
 prop:schur-weyl-mass-decomposition is case (c): provedIn wenzl1988 §3 Thm 3.4 / Cor 3.6 at r = 2 (with jimbo1986 duality and the hook-content formula, macdonald1995). Its lean.ref QOU.BraidKnot.SchurWeylMassDecomposition is a structure whose decomposition field carries the identity; it is a wrapper and proves nothing. See also qou-qy9v (the Jimbo decomposition itself).

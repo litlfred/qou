@@ -1,0 +1,22 @@
+---
+# qou-d6of
+$schema: bean/1.0.0
+title: 'Formalise in Lean the cited result prop:bn-mtc-action (provedIn kassel1995)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+parent: qou-pcit
+created_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-12T01:15:00Z
+---
+
+Block `prop:bn-mtc-action` (folio/quantum-observable-universe/fluid-dynamics/bn-mtc-action.ts) is provedIn `kassel1995` (Ch. XIII, §XIII.2, Prop. XIII.2.2 (braid-group representation on V^{⊗n} in a braided monoidal category; factors through S_n iff c_{V,V}² = id)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-d6of"]`.
+
+The block's lean.ref today is `qou:QOU.bnAction`; check whether it states the cited result or is a partial model/wrapper.
+
+## Done when
+
+A ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.

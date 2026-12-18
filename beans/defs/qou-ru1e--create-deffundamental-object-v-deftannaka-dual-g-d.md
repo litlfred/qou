@@ -1,7 +1,7 @@
 ---
 # qou-ru1e
 $schema: bean/1.0.0
-title: Create def:fundamental-object (V) + def:tannaka-dual (G) definition blocks + .lean siblings
+title: 'Create def:fundamental-object (V) + def:tannaka-dual (G) definition blocks + .lean siblings'
 status: completed
 type: task
 priority: normal

@@ -1,6 +1,5 @@
 ---
 # qou-3f7a
-$schema: bean/1.0.0
 title: 'Fix the two RED q0 gates: anchor flip + value drift ratchet'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-11-29T10:24:26Z
+updated_at: 2026-12-15T18:52:13Z
 parent: qou-cdx1
 ---
 
@@ -360,3 +359,20 @@ was `qou-m7py` (called satisfied off one grepped line), the second was the
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — re-measured (milestone drain round 2, qou-sfms, batch compute-binding)
+q0_anchor_ratchet.py on main 1292118838: baseline 1462, drained since baseline 99, NEW 18 (exit 0, so it no longer fails red on main). The 18 new unstamped witnesses are all recent probes: probes/averaged_strong_readout{,_budget}/ (5), probes/lamb_*/ (5), probes/port_cap_channel_weighted/ (8). Fix is producer-side: each producer must save q0Anchor (muon/proton/independent) via save(extra=...); not hand-edited. Then regenerate the baseline to bank the 99 drained. Status unchanged.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+
+2026-12-15 (thread Reconcile the compute and accuracy backlog):
+- FOR THE LAMB THREAD: computations/lamb/q_continuum_probe.py stays UNSTAMPED (no q0Anchor). Re-run did not finish in 1500 s; its log shows overflowing values ~1e+3181. Not debugged here (manager ruling). Stamp it producer-side once the lamb thread makes it run.
+- Stamped producer-side: figures 9 (#14948), lamb 5 (#14976). Port cap 8 and averaged_strong_readout 5 in progress; lattice_stiffness_fcc 2 left to the stiffness thread.
+- Strangler false block fixed in #15002 (issue #14996): base tree now includes folio content, so main's own result-completeness findings no longer read as new.
+
+- Path correction: the unstamped producer is computations/probes/lamb_q_continuum/q_continuum_probe.py.

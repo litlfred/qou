@@ -2,11 +2,12 @@
 # ziqb
 $schema: bean/1.0.0
 title: 'Muon type-B block: T0 = diag(q^2, 1) is the Verma M(0) K-matrix value, not any finite-dimensional core'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-10T18:49:54Z
-updated_at: 2026-12-10T18:49:54Z
+updated_at: 2026-12-15T13:25:00Z
+parent: qou-mfx1
 ---
 
 Owner card 2026-12-10, verbatim option: "Yes, open an item (Recommended)".
@@ -21,3 +22,6 @@ Finding (B1 of the BZBJ analysis):
 Task: decide and state the convention in the block, either "T0 is the K-matrix of the Verma core M(0)" or a different, derived normalisation. Check the two Lean files agree (σ0^2 against diag(q^2, 1)). Use no new free parameter (no fitting except CAL-1/2/3). Reader prose must not use the label "Type-B" (SM-36 naming, #13366). Any content change needs an owner card.
 
 Source: /home/claude/coord/bzbj-analysis.md §2 claim 17, §5 B1/B3.
+
+## 2026-12-15 — completed (owner card 12:42Z "Open the PR"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+PR #14670 merged: the block states T0 = diag(q², 1) is q² times the double braiding of V with the Verma core M(0) (twist ratios 1, q⁻²), no new parameter. Both Lean files share typeBSpinorT0.

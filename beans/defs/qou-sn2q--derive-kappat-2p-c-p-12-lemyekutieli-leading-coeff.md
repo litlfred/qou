@@ -1,7 +1,7 @@
 ---
 # qou-sn2q
 $schema: bean/1.0.0
-title: Derive kappa(T_{2,p}) = c_{(p-1)/2} (lem:yekutieli-leading-coefficient)
+title: 'Derive kappa(T_{2,p}) = c_{(p-1)/2} (lem:yekutieli-leading-coefficient)'
 status: todo
 type: task
 tags:

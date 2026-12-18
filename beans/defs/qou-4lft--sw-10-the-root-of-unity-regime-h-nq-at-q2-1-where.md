@@ -121,3 +121,9 @@ Open, in order: (1) Mathas Lemma 3.14 straightening, which discharges spanning (
 
 - 2026-12-07: step 1 (Hecke half of Cor 3.8) pushed as draft PR #13015, issue #13014. Next: tableau/composition Young subgroup bridge on the same branch.
 - 2026-12-07: Mathas Cor 3.8 PROVED on #13015 (d8c700dcf): HeckeCellularSubwordSupport (Thm 1.11 support), HeckeCellularYoungBridge (tableau = composition Young subgroup; d(t) distinguished iff row standard), HeckeCellularCorollary38.corollary_3_8. Next on the chain: Lemma 3.12 algebra half, then 3.14, then discharge basisOfSpanning.
+
+- 2026-12-11: PR #13015 merged by the owner (Thm 1.11 support, Young bridge, Cor 3.8, Garnir-belt probe on main). Next: Lemma 3.12 algebra half per issue #13014.
+
+2026-12-14: Mathas Lemma 3.12 algebra half proved in Lean (PR #14264, theorem
+HeckeCellularLemma312.lemma_3_12, sorry-free). Remaining for 3.14: x_nu into the
+dominating-shape span (3.9 + lex induction), then discharge basisOfSpanning.

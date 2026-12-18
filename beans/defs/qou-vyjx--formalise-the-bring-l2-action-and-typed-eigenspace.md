@@ -9,7 +9,8 @@ tags:
     - lean
     - brings-surface
 created_at: 2026-12-11T21:06:30Z
-updated_at: 2026-12-11T21:06:30Z
+updated_at: 2026-12-14T23:39:25Z
+parent: qou-rtxm
 ---
 
 Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/BringSchurSelection.lean derives the Schur selection rule for any finite group acting on finite-dimensional representations with an invariant trilinear form. Cited, not formalised: S5 x C2 acting on L2(Bring) by measure-preserving isometries (so the triple-product integral is invariant), and the characters of the typed Laplace eigenspaces. Block: brings-surface/bring-spectral-sunset-selection.

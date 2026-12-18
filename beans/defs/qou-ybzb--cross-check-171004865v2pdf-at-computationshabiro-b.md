@@ -2,13 +2,13 @@
 # qou-ybzb
 $schema: bean/1.0.0
 title: Cross-check 1710.04865v2.pdf at computations/habiro_borromean_colored_jones.py
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:52Z
-updated_at: 2026-10-04T15:18:19Z
+updated_at: 2026-12-14T23:48:25Z
 parent: qou-mukd
 ---
 
@@ -25,3 +25,5 @@ STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `refere
   The colored Jones polynomial and Kontsevich-Zagier series for double twist knots
 
 The library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [lovejoy-osburn] as the citation key when you do it.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. The Lovejoy-Osburn cross-check was run: computations/probes/qbeta_double_twist_lovejoy_osburn_probe.py with witness computations/probes/qbeta-double-twist-lovejoy-osburn.witness.json checks the base case C_{K(1,-1),n} = 1 (4_1) and the double-twist family against the corpus's Habiro machinery, citing [lovejoy-osburn].

@@ -1,7 +1,7 @@
 ---
 # qou-y90u
 $schema: bean/1.0.0
-title: Cite [lloyd2000] at prop:information-causality
+title: 'Cite [lloyd2000] at prop:information-causality'
 status: completed
 type: task
 priority: normal

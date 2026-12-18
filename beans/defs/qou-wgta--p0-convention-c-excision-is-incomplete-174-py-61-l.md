@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T12:42:32Z
-updated_at: 2026-11-29T10:25:09Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-cdx1
 ---
 
@@ -685,3 +685,23 @@ scoped rather than silent. What remains is the `z_D` re-derivation of
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — current residue (milestone drain qou-sfms, batch A, theme card 'convC' option A)
+This bean is now the single drain bean for convention-C residue; the other open convention-C beans point here.
+Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+This bean is now the single convention-C drain bean. Today's live residue: Measured on main 088284e8f4 (scripts/convention-c-{producer,value,witness}-audit.py): producer audit 18 actionable z_C sites (11 in 9 probe files, 6 in computations/qbeta blocked on qou-cds1, 1 live producer) + 137 deliberately C-named comparison sites + 1 C-specialised closed form (probes/qbeta_5two_categorical_markov_volume_probe.py:133, registry-measured false positive); value audit 51 C-sqrtvar sites; witness audit 1 symbolic C witness (y-lambda-macdonald-telescope, 14 expressions) + 1 witness with 129 dead-block entries. Literal counts: 1.06530622861316 (C-frame tr_M(p)) in 15 files, 0.92323329718615 (C-frame neutron) in 4. Same numbers as the 2026-12-14 run. Session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+Folded in here (scrapped with a pointer): qou-ju05 (site counts) and qou-46ab (C-value literal counts). The Lean, Rust and package parts of the title were not re-measured by these audits.
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.

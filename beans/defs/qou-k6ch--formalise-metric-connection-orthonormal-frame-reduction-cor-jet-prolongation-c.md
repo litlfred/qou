@@ -9,7 +9,8 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T20:56:29Z
-updated_at: 2026-12-11T20:56:29Z
+updated_at: 2026-12-14T23:39:24Z
+parent: qou-rtxm
 ---
 
 cor:jet-prolongation-C (folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-C.ts). Owner card 2026-12-11, verbatim: "Formalise core, cite Kobayashi–Nomizu" ("Prove metric compatibility of sum and tensor connections in Lean (Leibniz rule) and cite Kobayashi–Nomizu for the frame reduction"). Owner 2026-12-11: "external citation counts as a proof.... but then needs bean to formalize in lean".

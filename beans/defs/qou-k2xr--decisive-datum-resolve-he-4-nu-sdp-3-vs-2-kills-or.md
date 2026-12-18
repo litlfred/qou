@@ -2,13 +2,13 @@
 # qou-k2xr
 $schema: bean/1.0.0
 title: 'DECISIVE datum: resolve He-4 nu_SDP = 3 vs 2 — kills or saves the whole monotone {sc(n)=A-1} family'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T16:03:25Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-14T23:48:11Z
 parent: qou-v2om
 ---
 
@@ -41,3 +41,9 @@ rho_F derivation) is now the sharpened open problem.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8330, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Answered by its own 2026-08-02 RESOLVED entry: He-4 nu_SDP = 2, not 3, so the monotone {sc(n) = A-1} family is refuted. No item after that entry is left open in this bean; the sharpened follow-on (regime-dependent rho_F) is tracked separately in qou-58r5, which stays open.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

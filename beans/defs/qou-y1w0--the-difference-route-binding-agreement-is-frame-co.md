@@ -2,14 +2,13 @@
 # qou-y1w0
 $schema: bean/1.0.0
 title: 'The difference-route binding agreement is frame-conditional: multibond B(2H) goes -6.3% to -75.2% under the canonical ordering, exactly the 3.785x factor'
-status: todo
-pr: 8197
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T08:02:15Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T16:40:00Z
 parent: qou-v2om
 ---
 
@@ -86,3 +85,20 @@ structural grounds. Left as committed and excluded from the drain.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8197, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-15 — re-checked against the V(2)³ bond ruling (milestone drain qou-sfms, batch A, theme card 'bond' option A)
+Still open: this bean is about the single-crossing interface letter that production binding still uses (pn_convention bring_color_weighted). Whether production switches to V(2)³ is undecided, so the question stands; if it switches, re-scope or scrap this bean.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — bond theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+RE-SCOPED, stays open: the ordering (frame) dependence of the multibond difference route is independent of the bond letter. Next: re-measure grouped vs Borromean ordering with the production V(2)³ bond before acting.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.com/litlfred/qou/pull/14511 (V(2)³ isospin gap is order h³); bond-switch check, draft PR https://github.com/litlfred/qou/pull/14588 (production already uses V(2)³; the spin reading made binding worse, median 0.556% → 3.37%, so production keeps its j-parity split; this corrects the 'read on spin' wording of the earlier note). Session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+## 2026-12-15 — completed as a NEGATIVE (owner card tap 16:14Z, "Switch both, record as negatives")
+`binding_multibond_wenzl` now builds the canonical word. B(2H) by the difference route is -75.2 % of AME (it was -6.3 % in the grouped word), and 3H and 3He are -93 % and -92 %. The grouped version is in fsh-guts at retired-compute/2026-12-15-t29k-grouped-word/. PR https://github.com/litlfred/qou/pull/14901, issue #14898.

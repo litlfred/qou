@@ -1,7 +1,7 @@
 ---
 # qou-tcgv
 $schema: bean/1.0.0
-title: Cite [kirillov1995] at def:quantum-bloch-group
+title: 'Cite [kirillov1995] at def:quantum-bloch-group'
 status: completed
 pr: 8404
 type: task

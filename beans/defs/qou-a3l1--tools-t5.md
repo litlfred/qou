@@ -9,7 +9,7 @@ tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:42Z
-updated_at: 2026-11-29T10:19:38Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-k3er
 ---
 
@@ -93,3 +93,11 @@ https://github.com/litlfred/qou/pull/10299
 
 
 Correction: only the regeneration landed. The coverage check (every content-wired producer has a Tool) and the producer-to-witness edge check are still open.
+
+## 2026-12-14 — re-measured, stays open (Stability backlog drain, qou-sfms batch D, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+`tool-defs/producers.json` had drifted again (239 committed vs 311 wired at main bef0c2941d); regenerated in PR #14483 (issue #14478). Still open, as the 2026-11-29 correction says: nothing gates `gen-producer-tools.ts --check`, so it drifts between regenerations, and the producer-to-witness edge check is not written.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

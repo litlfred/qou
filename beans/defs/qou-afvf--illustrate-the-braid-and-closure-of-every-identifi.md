@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T14:06:47Z
-updated_at: 2026-11-29T16:45:02Z
+updated_at: 2026-12-15T12:40:00Z
 parent: qou-ftm4
 ---
 
@@ -25,3 +25,7 @@ Corpus points to raise with the owner, not to edit silently:
 - C2a closes to T(2,6), the same link the dictionary gives the Z boson.
 - The Higgs boson is T(2,8) in table 2 while the Higgs field is 4₁ in table 3.
 - The photon row in table 3 says 1, but the ruled photon is a four-term Hecke element.
+
+## Drain note 2026-12-15
+
+Largely covered by open PR #14287 (particle catalogue as the one source; atlas and ladder inserted). Complete it when #14287 merges. (thread "Draw the nine paper figures".)

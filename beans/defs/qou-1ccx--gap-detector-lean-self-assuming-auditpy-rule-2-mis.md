@@ -2,13 +2,13 @@
 # qou-1ccx
 $schema: bean/1.0.0
 title: 'GAP (detector): lean-self-assuming-audit.py rule 2 misses the ANONYMOUS instance binder - [C X] + ClassName.field. Successor cause to qou-24m2, which fixed the NAMED [ctx : C] case'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T06:44:54Z
-updated_at: 2026-11-29T10:25:16Z
+updated_at: 2026-12-15T11:40:00Z
 parent: qou-5vkl
 ---
 
@@ -85,3 +85,21 @@ Ported the PR #8350 hunk (anonymous binder keyed by class name, depth-aware := s
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — TS audit follow-up in PR #14562 (milestone drain, batch D)
+The Python rule-2 hunk is on main (PR #8919). PR https://github.com/litlfred/qou/pull/14562 (issue #14561) teaches `folio/pipeline/lean-vacuity-axiom-audit.ts` the same anonymous-binder shape: +3 exempt candidates, adjudicated in the review ledger (GaugeTheory `variational_einstein` and `variational_yang_mills` genuine; `tannaka_krein_isomorphism` advisory). Still open after it merges: the 6 needs-agent rows in category `proof-self-assuming-projection-py`, and restating the two genuine GaugeTheory theorems (a math change; card).
+
+## 2026-12-15 — PR #14562 merged
+The TS audit now catches anonymous-binder projections. The bean goes back to todo for what is left: 6 needs-agent ledger rows (proof-self-assuming-projection-py), and restating the two genuine GaugeTheory theorems, which is on batch D card L-A.
+
+## 2026-12-15 batch 1 (owner card "Fix all 30 in batches now")
+
+PR #14575 (issue #14574) removes `variational_einstein`, `variational_yang_mills` and `variational_transport` from Core/GaugeTheory.lean; the equations stay hypotheses of `HasCategoricalEOM`, and `variational_einstein_contracted` rewrites by `HasCategoricalEOM.einstein`. Old file in fsh-guts. The 6 `proof-self-assuming-projection-py` ledger rows (old QuantumObservableUniverse/ path) still need verdicts before this bean closes.
+
+## 2026-12-15 08:40Z ledger verdicts
+
+PR #14586 (issue #14585) gives all six `proof-self-assuming-projection-py` rows a verdict: the three gauge rows and acoustic_horizon_regularity are genuine and resolved (#14575, #14581), tannaka_krein_isomorphism is advisory (an honest conjecture carrier), and qbeta_ck_truncation_canonical_conjecture is absent from the tree. Complete this bean when #14586 merges.
+
+## 2026-12-15 completed
+
+#14586 merged: every proof-self-assuming-projection-py row has a verdict, and the gauge projections were retired in #14575.

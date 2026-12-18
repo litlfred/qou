@@ -1,7 +1,7 @@
 ---
 # qou-wrtk
 $schema: bean/1.0.0
-title: Cite [deturck-gluck2008] at rem:vorticity-lower-bound-argument
+title: 'Cite [deturck-gluck2008] at rem:vorticity-lower-bound-argument'
 status: scrapped
 pr: 8431
 type: task

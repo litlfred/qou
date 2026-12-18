@@ -6,7 +6,8 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-25T16:33:19Z
-updated_at: 2026-12-05T16:10:00Z
+updated_at: 2026-12-14T23:38:44Z
+parent: qou-rtxm
 ---
 
 Owner 2026-11-25: 'make sure process is fomalized in bpmn : ingest paper, extract thms/results to KG, if desired formalize results in lean ... ensure semnatic roundtrip equivsances ... if need to generalize, then lean paper stmt and general stmt and show attributtion/provenances'; 'desired = author request directly or b/c needed in proving a conjecture'; 'make sure reuse subprocesses etc, document needed skills'; 'add QA check when citing an external paper, has the result been formalized'; 'update processes too'. Author: session_01EucfRqJQewHVJR2mVqcuaB, branch claude/formalise-literature-result in folio-assistant-sci (sci has no bean store; filed here by coordinator).

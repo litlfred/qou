@@ -1,7 +1,7 @@
 ---
 # qou-bn8h
 $schema: bean/1.0.0
-title: Cite 0012035v3.pdf at rem:lattice-qcd-from-qou
+title: 'Cite 0012035v3.pdf at rem:lattice-qcd-from-qou'
 status: completed
 type: task
 priority: normal

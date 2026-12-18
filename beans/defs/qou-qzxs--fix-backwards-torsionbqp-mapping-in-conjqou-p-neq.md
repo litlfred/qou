@@ -1,7 +1,7 @@
 ---
 # qou-qzxs
 $schema: bean/1.0.0
-title: Fix backwards torsion↔BQP mapping in conj:qou-p-neq-np; restate w/ JVW+AJL cited landscape; separate chippable kernel
+title: 'Fix backwards torsion↔BQP mapping in conj:qou-p-neq-np; restate w/ JVW+AJL cited landscape; separate chippable kernel'
 status: completed
 type: task
 priority: normal

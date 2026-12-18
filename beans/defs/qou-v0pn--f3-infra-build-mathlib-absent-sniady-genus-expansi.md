@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T17:13:51Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -27,3 +27,7 @@ The Round 78 entry cites PR #8272, which is not merged, and its Lean file (QOU/Q
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: RESCOPE (unchanged from the earlier note today). The kernel route it was built for is eliminated (route #11). Corrected question: build the genus machinery only if qou-k5r5 / qou-h315 (M_1 > 0, which lives inside A) needs it. Owner may scrap; not scrapped here.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).

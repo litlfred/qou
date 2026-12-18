@@ -1,14 +1,14 @@
 ---
 # qou-lyni
 $schema: bean/1.0.0
-title: def:ew-interface-knot is a dangling reference cited by the convolution grid
-status: todo
+title: 'def:ew-interface-knot is a dangling reference cited by the convolution grid'
+status: completed
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T12:16:52Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-15T11:57:53Z
 parent: qou-hqo3
 ---
 
@@ -25,3 +25,6 @@ Label removed from 2 .ts files (Phase 7) but the grid row still names a non-exis
 Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.
 
 Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.
+
+
+2026-12-15 (round-2 reconcile, thread File and reconcile unfiled and exposition beans): the dangling citation is gone on main: no block cites def:ew-interface-knot (only 'broken-ref removed (Phase 7)' comments in block-multiplicativity-v-free.ts and interface-knot-markov-z.ts remain, and bring-hyperbolic-knot-bloch-decomposition.md links the deprecated ew-interface-knot.md at a pinned commit).

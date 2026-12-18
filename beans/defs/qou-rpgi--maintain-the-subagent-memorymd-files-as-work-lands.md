@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T10:24:44Z
-updated_at: 2026-12-03T13:40:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-nu9d
 ---
 
@@ -196,3 +196,7 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-12-03 — caps re-measured (session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 `wc -l .claude/agent-memory/*/MEMORY.md` on main `7d3442341`: compute-precision-auditor **846**, lean-verifier **837**, corpus-grepper **353**, convention-auditor **268**, merge-coordinator **198**. Four of five are over the 200-line convention, two by about 4x (they were 237 and 374 on 2026-09-03). Nothing is injected (AGENTS.md), so nothing is truncated, but an agent told to read MEMORY.md first now reads 800+ lines. Splitting them into sibling files, as `producer-health.md` does, is the next honest step; not done here (it rewrites another arc's records). Stays `todo` (standing obligation).
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

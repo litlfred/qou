@@ -1,7 +1,7 @@
 ---
 # qou-bz6h
 $schema: bean/1.0.0
-title: Cite 1301.4504v4.pdf at rem:p-vs-np-event-horizon
+title: 'Cite 1301.4504v4.pdf at rem:p-vs-np-event-horizon'
 status: completed
 type: task
 priority: normal

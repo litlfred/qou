@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-22T10:47:44Z
-updated_at: 2026-11-27T14:18:46Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-wxhi
 ---
 
@@ -26,3 +26,17 @@ Not started. Related: alpha_EM thread "Settle which alpha_em form is canonical";
 
 
 2026-11-22, from thread 'Settle which alpha_em form is canonical' (PR #8987): under convention D the iota-odd part (iota: sigma -> -sigma^-1) of the Markov trace is exactly (y3/2)*tau with tau = chi_3 - chi_111 the alpha_em functional; tau(w) = q^e - (-q^-1)^e depends only on the writhe e. Sorry-free Lean: QOU/AlphaEM/TauExponentSum.lean. Electron sigma0 sigma1 sigma0: tau = q^3 + q^-3. At q = 1, tau = 1 - (-1)^e (not yet compared with -m_e/720). Consistent with the writhe-phase reading of rem:mass-modulus-em-phase-color-grading; does NOT show mass is the iota-even part.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+
+## 2026-12-15: q = 1 trace definition settled (owner tap 12:17Z, card T1a option A)
+The neutron trace keeps the Markov [2]^3 normalisation and g(1) = 1, so the ×2.236 Q_β gap is not in the trace definition. The open item is now reading step D1 (Q_β = |ε_flavour(V³)|·E₀). Audit §4e, issue #14612. Rejected alternatives at q₀: per-state ÷3 gives Q_β 1.296910 MeV (+65.78 %); g(1) = 1/2 gives 0.699758 MeV (−10.55 %).
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-A handoff 2026-12-15
+Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.

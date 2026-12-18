@@ -1,7 +1,7 @@
 ---
 # qou-abtu
 $schema: bean/1.0.0
-title: Cite [furey2016] at conj:sm-colour-stabilizer-action
+title: 'Cite [furey2016] at conj:sm-colour-stabilizer-action'
 status: completed
 pr: 8209
 type: task

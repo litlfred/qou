@@ -1,7 +1,7 @@
 ---
 # qou-v56q
 $schema: bean/1.0.0
-title: Cite [geck-lambropoulou-2004] at conj:type-b-folding-cpt
+title: 'Cite [geck-lambropoulou-2004] at conj:type-b-folding-cpt'
 status: completed
 pr: 8420
 type: task

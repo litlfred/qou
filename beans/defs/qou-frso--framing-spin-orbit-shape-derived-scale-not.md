@@ -2,7 +2,7 @@
 # qou-frso
 $schema: bean/1.0.0
 title: 'Framing spin-orbit: the 2l+1 shape is derived, the scale is not'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -136,3 +136,12 @@ On the detrended magic +-2 score the full C = -(q0-1) beats no shell term by 6.4
 
 ## 2026-12-07 — Dirac tensor mapping (PR #12953, Lean QOU/Nuclear/ReebTensorSpinOrbitReading.lean, sorry-free)
 Reading f = (q-1) omega (Reeb cross term as a Moshinsky tensor at the well frequency) with c = -f sigma.L gives C = -2(q-1); the corpus C = -(q-1) holds iff f = (q-1) omega / 2. Sign test: 2C is worse than no shell term (12.83 vs 12.61 on magic +-2), C/2 too (13.27), C wins (11.91). The data bracket C; the factor 1/2 in the tensor frequency is the open premise. Stays todo.
+
+## 2026-12-13 - claimed
+Claimed by the kaon-selection thread (session https://claude.ai/code/session_0151ZZJzrha2Ts1fFu2jHdmK) after the N40 backups. Starting from the 12-07 Dirac tensor mapping: preregister a test of the factor 2 (f = (q-1)omega/2) before any run.
+
+## 2026-12-13 - released
+Released by the kaon-selection thread: the memory-migration thread has claimed this bean (collision noted by the coordinator).
+
+## 2026-12-13 - claimed
+Claimed by the memory-migration thread (session https://claude.ai/code/session_0151ZZJyCab2SUpmfe9FPccN), with the kaon thread's release above. First step: literature on the factor 1/2 in f = (q-1)omega/2 (Dirac RMF spin-orbit strength, pseudospin), then a preregistered probe.

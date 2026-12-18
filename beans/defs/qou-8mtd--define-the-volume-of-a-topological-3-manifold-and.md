@@ -2,7 +2,7 @@
 # qou-8mtd
 $schema: bean/1.0.0
 title: Define the volume of a topological 3-manifold and connect it to the triangulation volume
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - open-problem
     - reorg-2026-10-04
 created_at: 2026-08-10T18:00:39Z
-updated_at: 2026-12-07T18:10:00Z
+updated_at: 2026-12-15T17:40:00Z
 parent: b9cj
 ---
 
@@ -240,3 +240,16 @@ Branch `claude/rtxm-hypvol2-20261207`, head e527b53f21b1c1b555d53b4612da5796c150
 * `QOU/Transcendental/MassTheory/KnotComplementPoincare.lean`: `D41_conditions`, `D52_conditions` fully proved (angle sums 2π incl. `fiveTwo_two_alpha_three_beta`, holonomy 1 in SL(2,ℂ), cusp, connectivity, consistency); `D41_pairGroup`, `D52_pairGroup` (pairings generate Riley's image); instances `figureEightFundamentalDomain_of_poincare`, `fiveTwoFundamentalDomain_of_poincare` (root u₀ = 1 − y₁). Round-1 classes kept.
 
 Still named: only `IdealPoincarePolyhedron` (needs the developing map / completeness → covering for H³; not in Mathlib or the corpus). Goal 3 (a special case proved) not reached. Narrative change proposed in the PR body only.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).
+
+## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P5: P4h gives the tetrahedra as a fundamental domain (IsFundamentalDomain), which is how the manifold volume meets the triangulation volume. Close at P5 merge.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P4h (#14921) proves the placed tetrahedra are a fundamental domain (`placed_fundamental_domain`); P5 (#14934) installs the instance, so quotientVolume of the knot groups equals the triangulation volume with no hypothesis. Close at merge.
+
+## 2026-12-15 — completed (P4h #14921, P5 #14934 merged; main f4fe6a9e6e)
+`IdealPoincarePolyhedron` has an instance; `quotientVolume_figureEight_proved` and `quotientVolume_fiveTwo_proved` are unconditional. Closed by the library thread because close-merged-pr-beans cannot run here (gh pr view needs GraphQL).

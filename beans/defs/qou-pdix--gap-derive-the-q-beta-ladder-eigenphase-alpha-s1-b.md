@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-22T15:35:20Z
-updated_at: 2026-12-04T17:58:04Z
+updated_at: 2026-12-15T11:57:38Z
 parent: qou-avtq
 ---
 
@@ -3557,3 +3557,10 @@ Verified directly against `origin/main` after a parallel re-read caught them.
      *physically after* the three 2026-10-10 entries while dated 2026-09-19, so
      scanning the tail meets **"#7441 OPENED … Subscribed"** as the most
      recent-looking PR state in the file. Append-ordering, not just content.
+
+## 2026-12-12 — route A dropped (owner decision card 2026-12-12 (thread "Resolve reopened AVTQ beans"): "Retire to fsh-guts")
+
+The owner's choice on the card includes "pdix drops route A". Route A was the Habiro ring at roots of unity (2026-09-04 (2) list, assets incl. `qbeta_habiro_wenzl_tower_zeta_n.py`). Re-run on main `79412ef50a` today, the tower probe still reports "TOWER VERDICT: FALSIFIED at levels [2, 4]; confirmed at [6]; infeasible at [8]" (exit 1), as on 2026-10-10. Route A is no longer an open route for α. The other routes, and α itself, stay open. Issue litlfred/qou#13899.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

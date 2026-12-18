@@ -16,3 +16,6 @@ Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map
 
 ## Done when
 Shape factor derived or the uniform-sphere Coulomb term retired, with more quartets compared.
+
+## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
+Checked against main 129211883. Status unchanged (todo). Uniform-sphere term still in production; the FCC site sum (branch claude/coulomb-site-sum-radii-2026-12-14) gives the shape on sites with no free coefficient and is the live route. Grouped under Theme C (Coulomb radius and shape).

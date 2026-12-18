@@ -2,7 +2,7 @@
 # qou-mokg
 $schema: bean/1.0.0
 title: BringHyperbolicDecomposition is a renaming sold as a decomposition — identical field to BringZeroModeBlochClass, and its docstring promises three things the field does not encode
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -58,3 +58,12 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-15 — docstring fix pushed (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Branch claude/lean-honesty-slice00-2026-12-15 at 5bf05aae58 takes the second option above: the class docstring now says it is a named alias for the one Bloch–Wigner field it shares with `BringZeroModeBlochClass`, the knots, multiplicities, S₅-equivariance and normalisation are not encoded, and `bring_hyperbolic_decomposition` is a projection. Point 2 (the closed `∃ z, z = 2/(3π)` form) was already fixed on main by the 2026-11-15 restatement. PR waits on the owner's card. Docs only; KG PASS, strangler clean.
+
+## 2026-12-15 — completed
+PR litlfred/qou#14889 merged 16:25Z. Both fixes asked for above are done: the docstring now says the class is a named alias with one field, and the closed `∃ z` form was already gone.

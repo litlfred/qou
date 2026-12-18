@@ -2,13 +2,13 @@
 # qou-hjf4
 $schema: bean/1.0.0
 title: Triage the 11 unread trivially-inhabiting-instance candidates
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:36:01Z
-updated_at: 2026-11-29T10:24:40Z
+updated_at: 2026-12-15T13:48:17Z
 parent: qou-6qbv
 ---
 
@@ -249,3 +249,13 @@ Tracked under carriers M2 and M10 of epic `qou-d8c7` "Mass endomorphism" (issue 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+`trivially-inhabiting-instance-census.py` on main: 13 instances fill a field with constant content, 12 unguarded, 7 actionable (HasHoefsmitData, HasHe4ChannelActiveSet, R5FullWitness, HasFiniteLPDuality, CanonicalMarkovWeightsH3, MostowRigidity, LiftedCrossingLocality). Was 14.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
+Census 7 actionable: 2 demoted to defs (lifted-crossing-locality canonical -> trivialLinkSkeleton; instR5FullWitness_helium3 -> def + local instance), PR #14715. 5 kept with reasons in the PR body (HasHoefsmitData vacuum-only, He4 active set and heckeTwo LP duality certified, CanonicalMarkovWeightsH3 forced, MostowRigidity Unknot degenerate example).

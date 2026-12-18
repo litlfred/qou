@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Prove or refute boundary-data inheritance across adjacent aeons, CCC-2 (conj:aeon-boundary-inheritance)'
 status: todo
 type: task
+parent: b9cj
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T12:00:00Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 Split from prop:qou-is-ccc by the 2026-12-11 result-completeness drain (owner standing rule 1, verbatim "Yes, standing rule (Recommended)"). Claim: for a chain of adjacent aeons in an affine chart of a QOU, the initial boundary datum CMB(S_0^(k+1)) of each aeon equals the terminal degree >= 1 boundary datum of its predecessor on the shared aeon boundary. The proposition now proves only CCC-1 and CCC-3 (QOU.qou_is_ccc_statement); adjacency gives the shared boundary, but no construction of the CMB datum of an aeon from its predecessor exists, in prose or in Lean.
@@ -21,3 +22,7 @@ The CMB-of-aeon construction is defined (beyond the field structure of JetHorizo
 ## Fill-lean 2026-12-11 (qou PR #13691, branch claude/fill-lean-D1-2026-12-11)
 
 RESEARCH: no construction of the CMB datum of an aeon from its predecessor; providing one is a core-definition change (owner card). Route: CMB(S_0^(k+1)) as the degree >= 1 jet restriction of JetHorizon on the shared boundary.
+
+## Filed 2026-12-15
+
+Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

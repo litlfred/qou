@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:21:38Z
-updated_at: 2026-11-29T10:24:59Z
+updated_at: 2026-12-15T12:45:00Z
 parent: qou-k4oq
 ---
 
@@ -1309,3 +1309,19 @@ Mathas' proof, in four bricks:
 4. **Assemble.** `m_λ T_{d(g)} = h − Σ_{t ▷ g} m_λ T_{d(t)}` with `h ∈ H x_ν H = H x_μ H` (`CompositionIdeal`, sorted shape `μ = garnirShape >_lex λ` by `GarnirShape.garnirShape_lexGt`), then `CompositionDoubleCoset.spanDoubleCoset` for the Murphy-form span.
 
 Brick 3 is the one with real mathematical content; 1, 2 and 4 are plumbing over existing lemmas.
+
+- 2026-12-11: PR #13015 merged by the owner (Thm 1.11 support, Young bridge, Cor 3.8, Garnir-belt probe on main). Next: Lemma 3.12 algebra half per issue #13014.
+
+
+- 2026-12-14 23:59Z (batch-B drain): PR #14416 (merged 22:50Z, independent agreement review) proves Mathas 3.14 and the Murphy basis over any commutative ring with q invertible (`BraidKnotOctonion/MurphySpanning.lean`, `MurphyBasis.lean`, prop:murphy-basis). What this bean still tracks: sl₃ faithfulness ker ρ₃ = ⟨Alt₄⟩ over a general ring (#14408 proved the ordered-field case; issue #13014 step 4). Not closed.
+
+2026-12-15 (batch-B drain thread): owner card 'Ring-first via Murphy cell ideal'. Draft PR #14505: step 1 H·x₄·H = spanMurphy(ν₁≥4) and step 2a quotient basis (Murphy elems ν₁≤3), any CommRing, q invertible, sorry-free. Remaining: 2b identify toIwahori∘(σ↦−σ)(altAt m) = xComp (cFirst m) (needs T_w factorization of the S₄ sum, embedded at m+4); 3 Härterich triangularity on V^{⊗n}. Rulings row PR #14500.
+
+2026-12-15 01:2xZ: PR #14505 now has steps 1–2 complete (ker toA2 = Φ⁻¹(H·x₄·H), H/⟨Alt₄⟩ free on Murphy ν₁≤3, any ring). Owner card 00:42Z: keep going to the full proof. Step 3 plan (Härterich via Ryom-Hansen 2105.00099 Thm 18) posted on #14505.
+
+
+
+2026-12-15 (batch-B drain thread): sl₃ faithfulness over any ring is DONE on PR #14505 (head 2f9a40b1fe, handed to merge steward). Sl3FaithfulAnyRing.jHom_eq_zero_iff_toA2 and a2Jimbo_injective hold over any CommRing with q·qi = 1, sorry-free, standard axioms. Route: Jimbo word support/top coefficient (Sl3TensorWord), sorted coset elements strictly shortest (PermColourCoset), easy half of Schensted (SchenstedFirstRow), Mirsky-sorted RSK family (Sl3RSKFamily), unitriangular block + Orzech against quotientBasis. No Specht-module theory needed. Once #14505 merges, this bean's sl₃ item is complete.
+
+## 2026-12-15 — waiting downstream file
+The Lean centre–cocentre splitting of H_{n+1}(q) (qou-oq5r step 4, /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) lands once this stack is over a ring (owner card 12:42Z "Wait for a ring-level Hecke stack"). It then turns the cited Hecke splitting in prop:mass-categorical-descent into a proof.

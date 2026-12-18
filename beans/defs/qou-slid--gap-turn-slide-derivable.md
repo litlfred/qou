@@ -8,7 +8,7 @@ priority: normal
 tags:
     - pl-knots
 created_at: 2026-11-21T22:45:00Z
-updated_at: 2026-11-23T17:32:56Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-rtxm
 ---
 
@@ -110,3 +110,14 @@ Parent set to `qou-rtxm`: no parent (fell into roadmap Miscellaneous). No change
 
 ## 2026-11-23 — WS4 Consolidation Update (PR #9200)
 - Rebased `#9072` Part-A PL knot topology (9 `PL*.lean` modules, merging planar time-slice and hyperplane-slice declarations in `PLSlice.lean`) and added sorry-free Stage-2 single-corner perturbation / elementary `Δ`-equivalence `QOU/MathlibExt/PLDeltaEquiv.lean` (`#9114` / `#8902`, 139 theorems across 10 modules, 0 `sorryAx`) in Ready PR https://github.com/litlfred/qou/pull/9200 (`fed262388bc`). `Move.slide` derivability remains open.
+
+## Drain note 2026-12-15
+
+Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-checked 2026-12-15 and handed to the Lean foundations work, rank 4 of 6 (owner card "Re-check, hand to Lean foundations"). Status and next step: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.
+
+## 2026-12-15: re-check (Lean-gaps drain, thread "Strengthen seven QOU-chapter Lean proofs")
+Unchanged. Research question, no candidate model. Left as is.

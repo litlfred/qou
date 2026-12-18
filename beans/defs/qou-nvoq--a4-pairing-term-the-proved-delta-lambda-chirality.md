@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:37:42Z
-updated_at: 2026-12-05T10:20:00Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-v2om
 ---
 
@@ -24,3 +24,6 @@ Cross-reference, route untested. The pairing thread (PR #11746, bean qou-r6r0) f
 
 ## 2026-12-05 — first check answered by bookkeeping (pairing thread, PR #11746)
 `QOU/Nuclear/T1InterfacePairing.lean` (sorry-free) proves the β⁻ pairing shift is +P (odd-odd parent), −P (even-even), 0 (odd A). That is three values fixed by two bits: A parity (zero vs nonzero) and, at even A, N parity (sign). So a single Z/2 sign cannot carry it alone; a Δ_λ sign could supply the second bit only together with an A-parity factor. The ROAST's worry is confirmed as stated, and this bean's route survives only as "Δ_λ sign × A-parity". The μ₊ route (conj:t1-interface-pairing) is now wired as a Conditional row (median 59.0 %); it is a different object and does not settle this bean. Not claimed by the pairing thread; stays todo.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+`QOU/Nuclear/T1InterfacePairing.lean` compiles lean-direct: 9 theorems, standard axioms, no sorry. As the 2026-12-05 note says, a single Delta_lambda sign cannot carry the pairing term alone (it needs the A-parity bit too). That is a partial negative answer, which needs an owner reading before the bean closes.

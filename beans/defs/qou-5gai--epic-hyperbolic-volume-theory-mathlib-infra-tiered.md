@@ -2,13 +2,13 @@
 # qou-5gai
 $schema: bean/1.0.0
 title: Hyperbolic-volume theory Mathlib infra (tiered H1-H5) — the T2 blocker
-status: todo
+status: completed
 type: feature
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T17:05:00Z
-updated_at: 2026-12-07T18:10:00Z
+updated_at: 2026-12-15T17:40:00Z
 parent: qou-c8p8
 ---
 
@@ -174,3 +174,13 @@ Branch `claude/rtxm-hypvol-20261207`, draft PR https://github.com/litlfred/qou/p
 * `QOU/Transcendental/MassTheory/KnotComplementVolume.lean`: Riley holonomies `rileyHolonomy₄₁`, `rileyHolonomy₅₂` from the presented knot groups; `quotientVolume_figureEight : quotientVolume rileyGroup₄₁ = ofReal VOL_4_1` under class `FigureEightFundamentalDomain`; `quotientVolume_fiveTwo` and `fiveTwoTriangulation_quotientVolume` (FiveTwoTriangulation y₁ vol with vol := the volume of H³/rileyGroup₅₂) under class `FiveTwoFundamentalDomain`. Both classes are Prop-valued, carry no volume, have NO instance.
 
 Still named (not proved): Poincaré polyhedron theorem for the 4₁ domain (and AE-disjointness of T₁,T₂, elementary), the 5₂ fundamental domain, Riley faithfulness, Mostow rigidity.
+
+
+## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P1-P5: the library is this infrastructure (Poincare polyhedron theorem for ideal tetrahedra, discharging IdealPoincarePolyhedron). P1-P2 #14506, P3 #14569, P4 #14576 and #14587 (in progress). Close at P5 merge.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 delivered: `IdealPoincarePolyhedron` has an instance (PR #14934, stacked on P4h #14921). Close at merge of #14921 and #14934.
+
+## 2026-12-15 — completed (P4h #14921, P5 #14934 merged; main f4fe6a9e6e)
+`IdealPoincarePolyhedron` has an instance; `quotientVolume_figureEight_proved` and `quotientVolume_fiveTwo_proved` are unconditional. Closed by the library thread because close-merged-pr-beans cannot run here (gh pr view needs GraphQL).

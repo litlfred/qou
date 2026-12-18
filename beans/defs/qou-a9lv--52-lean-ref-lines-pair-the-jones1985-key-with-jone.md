@@ -2,11 +2,12 @@
 # qou-a9lv
 $schema: bean/1.0.0
 title: '52 Lean -- Ref: lines across 39 files pair the jones1985 KEY with jones1987''s DOI — per-site adjudication, a blanket key-swap is wrong'
-status: todo
+status: completed
 type: task
+parent: qou-lpep
 priority: normal
 created_at: 2026-12-04T16:01:54Z
-updated_at: 2026-12-04T20:20:00Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 Measured on `main` `36dceb9d9b7`, 2026-12-04T16:01:54Z.
@@ -79,3 +80,16 @@ becomes a wrong citation with a confident commit message behind it.
 2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): Option 2 done on PR branch claude/repo-hygiene-batch1: key -> jones1987 at 23 sites whose subject is Hecke / TL / Markov trace on H_n (all 10 HeckeTemperleyLieb/, markov-trace-inductive-limit, two-row-projection, mass-coefficient-shadow-price, wedderburn-weight-canonical, TwoRowStratum, BraidGroupNStrand:270, categorical-chain-convergence x2, q-beta-spectral-bridge, q-beta-cos-resummation x2, chi-v3, chi-v21). 29 left: Jones-polynomial value sites (Hopf/trefoil/Borromean at q=1, T(2,n)) and untagged ladder refs, where either paper fits. Bean stays open for those.
 
 2026-12-04: PR #11422 (the 23-site key fix) merged into main e47663fe1. The bean stays open for the 29 ambiguous sites and for ingesting jones1987, which needs the PDF.
+
+2026-12-13: owner chose "Agent proposes, you review". Proposal PR 14035 (docs/audits/2026-12-13-jones-key-proposals-qou-a9lv.md): 30 sites, 22 proposed jones1987, 8 UNDECIDED. Bean stays open until the owner approves and an edit PR lands.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-lpep (Exposition & paper) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+
+## 2026-12-15 — PR #14854 (round 3 slice 01)
+Re-measured: 30 sites left (from 52). Per-site: 26 cite Jones-polynomial values (Bull AMS 1985), so the key stays and the DOI becomes 10.1090/S0273-0979-1985-15304-2; 4 cite the Hecke-algebra Markov trace or seminormal forms (per-braid-mass-tower, archimedean-remainder, color-spacetime tr_M, HoefsmitBBarInvariant), so the key becomes jones1987. Issue #14853. Complete when the PR merges.
+
+## 2026-12-15 — completed
+PR #14854 merged: no jones1985 + 10.2307/1971403 Ref line remains in any .lean file.

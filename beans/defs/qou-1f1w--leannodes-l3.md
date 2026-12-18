@@ -10,7 +10,7 @@ tags:
     - leannodes
     - needs-owner
 created_at: 2026-10-04T16:35:47Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-ahxm
 ---
 
@@ -37,3 +37,7 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-12-03 — the tooling gap noted above is closed
 Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
 - `grep -c 'content/'` gives 0 in lean-content-sweep.sh, lean-library-sweep.py and lean-restore-gap-oleans.sh. The single hit in lean-shadow-verify.sh is a comment (line 180). The L3 baseline itself still needs a full build, which is a resource-heavy story.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platform-migration story, not started in qou. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

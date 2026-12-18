@@ -2,13 +2,13 @@
 # qou-eptr
 $schema: bean/1.0.0
 title: EP/canonical decomposition as the non-pair-local extensive carrier for b_3 — aim, and the hard blocker at the light end
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T10:56:11Z
-updated_at: 2026-11-22T21:54:17Z
+updated_at: 2026-12-12T17:05:00Z
 parent: qou-10v9
 ---
 
@@ -190,3 +190,11 @@ Was in-progress with no bean update since 2026-09-07 and no main commit naming i
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+## 2026-12-12 — CLOSED on owner card "Close qou-eptr" (2026-12-12 17:03Z)
+Record: https://github.com/litlfred/qou/issues/6941#issuecomment-7656092550
+- The octahedral cell term (#12741, #12776; Lean `QOU.Nuclear.OctahedralCellTerm`) is extensive but `eq_base_of_empty` makes it exactly zero for A ≤ 5, so it adds nothing to b₃ (the A = 3 connected cumulant).
+- Turaev–Viro gives no additive octahedron weight (#13458); the only Pachner-invariant linear counts are χ and boundary faces (#10444).
+- The EP-of-per-atom-closure questions were already ill-posed (2026-09-07: the words are Hecke elements, not braid words).
+- qou-brng closed (#13489): under P1 the bond network supplies no positive many-body term. The remaining ⁴He shortfall belongs to qou-h1e0 / the M1 four-body coupler, not to this bean.
+Issue #6941 stays open for qou-plck and qou-unob.

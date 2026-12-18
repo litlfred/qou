@@ -1,7 +1,7 @@
 ---
 # qou-25nb
 $schema: bean/1.0.0
-title: Remark interpreting 0103325v4.pdf at rem:dictionary-flavor-layer
+title: 'Remark interpreting 0103325v4.pdf at rem:dictionary-flavor-layer'
 status: completed
 type: task
 priority: normal

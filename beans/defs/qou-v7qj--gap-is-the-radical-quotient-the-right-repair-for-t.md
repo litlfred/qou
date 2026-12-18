@@ -2,13 +2,13 @@
 # qou-v7qj
 $schema: bean/1.0.0
 title: 'GAP: is the radical quotient the right repair for the convention-D operator-selection LP?'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T21:23:19Z
-updated_at: 2026-11-29T10:26:22Z
+updated_at: 2026-12-14T23:48:12Z
 parent: qou-cdx1
 ---
 
@@ -184,3 +184,9 @@ Full 41-bean triage table and the method behind it: [`docs/coordination/conventi
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Answered by its 2026-08-25 entry: the selection principle exists in the literature (closed 3-braids, Birman-Menasco, braid index 3; analysis in docs/audits/2026-08-25-closed-3-braid-selection-principle-exists.md). No open item follows that entry.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

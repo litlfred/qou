@@ -2,13 +2,13 @@
 # qou-xbs1
 $schema: bean/1.0.0
 title: 'BIB: references.ts is never typechecked, so a duplicate object key silently clobbered a note'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T22:36:29Z
-updated_at: 2026-10-04T15:16:41Z
+updated_at: 2026-12-15T11:57:53Z
 parent: qou-mub3
 ---
 
@@ -79,3 +79,6 @@ enacted (§ASK THE OWNER):
 Recommendation (judgement, not a finding): **2**. It is the cheap one, it
 lives where bibliography rules already live, and it needs no answer to the
 question option 1 opens.
+
+
+2026-12-15 (round-2 reconcile, thread File and reconcile unfiled and exposition beans): superseded: content/schema/references.ts no longer exists; the bibliography is one JSON file per key under folio/references/, so an object-literal duplicate key in a shared TS file can no longer clobber a note.

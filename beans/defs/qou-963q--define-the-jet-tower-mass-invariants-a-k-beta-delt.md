@@ -1,12 +1,13 @@
 ---
 # qou-963q
 $schema: bean/1.0.0
-title: 'Define the jet-tower mass invariants (a_k(beta), Delta^(n)(rho), the unified knot-mass formula and its coefficients) in Lean'
+title: Define the jet-tower mass invariants (a_k(beta), Delta^(n)(rho), the unified knot-mass formula and its coefficients) in Lean
 status: todo
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-11T20:30:00Z
+updated_at: 2026-12-14T23:39:19Z
+parent: qou-rtxm
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean of these conjectures stored the claimed formula or bound as a structure or class field over free data, so it proved nothing; the empty encodings are in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjectures stay.

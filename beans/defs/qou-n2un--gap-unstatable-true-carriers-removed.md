@@ -9,7 +9,7 @@ tags:
     - lean-foundations
     - devacuify
 created_at: 2026-11-15T14:05:00Z
-updated_at: 2026-12-11T20:49:31Z
+updated_at: 2026-12-15T12:45:08Z
 parent: qou-6qbv
 ---
 
@@ -119,3 +119,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 2026-12-11 (owner card "Apply all", worker R1): braids-and-knots/q-casimir-unique restated as uniqueness of C_q among F*E + rho(phi) with prescribed highest-weight eigenvalues (Lean QOU.QCasimir.unique, generic domain R, sorry-free); the unconstrained refutation kept as QCasimir.not_unique_unconstrained.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+No change: the table is a record of removed markers and open statements, each still open.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

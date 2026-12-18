@@ -2,14 +2,14 @@
 # qou-8pl2
 $schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: Gell-Mann–Okubo from the crossing-energy splitting'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-06T00:00:00Z
-updated_at: 2026-12-04T15:30:00Z
+updated_at: 2026-12-16T11:50:42Z
 parent: qou-8lxd
 ---
 
@@ -103,3 +103,8 @@ In-progress only through an untouched batch PR / no live branch (applicability r
 
 ## 2026-12-04 — operator-level first-order GMO proved (S1, [#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04`)
 `FlavourFundamentalMultiplets.firstOrder_gmo_adjoint`: for the general spurion operator `αA + β{T,A} + γ[T,A]` on `End W` (with `T = diag(t,t,t_s)`), `4m_K = 3m_η + m_π` holds for every coupling, so the `(I,Y)` ansatz is what the operator gives. `secondOrder_gmo_defect`: the term `εTAT` moves the GMO combination by `−2ε(t − t_s)²`, a shape whose sign is the sign of an unfixed `ε`. The ≈6 % deviation stays open and needs a derived `ε`.
+
+### Update (2026-12-16T11:50:42Z)
+Claimed by W3 claude/eightfold-casimir-gmo-fano-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15173 (`CrossingEnergySecondOrderDiscriminator.lean` + 85-dps witness): proved zero-fit `q`-Chebyshev second-order decuplet GMO discriminator (`M_Delta ~ 1230.9 MeV`) and scope-(a) meson `U(1)_A` audit.

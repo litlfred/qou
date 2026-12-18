@@ -1,7 +1,7 @@
 ---
 # qou-0irt
 $schema: bean/1.0.0
-title: Remark interpreting [dappiaggi2024] at rem:cfs-comparison-summary
+title: 'Remark interpreting [dappiaggi2024] at rem:cfs-comparison-summary'
 status: completed
 type: task
 priority: normal

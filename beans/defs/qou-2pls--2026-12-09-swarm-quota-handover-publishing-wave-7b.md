@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-09T16:38:56Z
-updated_at: 2026-12-10T00:32:21Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-5vkl
 ---
 
@@ -111,3 +111,11 @@ Resume in order of highest immediate impact / completion percentage:
 - **Queued Epic Bean:** `qou-8gjf` (*Corpus-Wide Knuth Mathematical Writing QA, Voice Overlay, and Authoring Audit Sweep (post folio-assistant-sci#294)*).
 - **Upstream PR:** `litlfred/folio-assistant-sci#294` (`claude/knuth-mathematical-writing-voice-methodology-qa-20261209`, SHA `5f6cbb9`) — ingests Knuth–Larrabee–Roberts `STAN-CS-88-1193` (`109` JSON-LD KG nodes), `methodologies/knuth-mathematical-writing.{md,prov.jsonld}`, `skills/voices/knuth/` (`16` cited rules `K1`–`K16`), `pipeline/qa-checkers-knuth.ts` (`4` automated checkers), and `5` `authoring-math` skills + W3C PROV logs.
 - **Execution trigger (next quota window, NOT today):** After `folio-assistant-sci#294` merges and `qou` re-pins `folio-assistant-sci`, run `bun run folio-assistant-sci/pipeline/qa-checkers-knuth.ts folio/` and shard the chapter-by-chapter `voice-knuth` + Lamport structured-proof + subscript-economy audit across all existing `qou` content blocks.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## Round-3 note 2026-12-15
+
+Handover record (2026-12-09); kept as a record. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".

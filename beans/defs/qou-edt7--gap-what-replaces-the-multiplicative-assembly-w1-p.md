@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T03:16:24Z
-updated_at: 2026-11-29T10:23:34Z
+updated_at: 2026-12-14T23:53:06Z
 parent: qou-v2om
 ---
 
@@ -1085,3 +1085,16 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
+This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, That word is now ruled: the bond letter stays V(2)³ (owner-rulings.md 2026-12-03, cards 'Keep V(2)3, search 9-10 first' and 'Record the negative'), so this bean is NOT blocked; its redo can run on V(2)³. (A blocked-by link added earlier the same day was removed.)
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — owner card follow-up (thread "Probe lattice stiffness and anisotropy")
+PR #14887 (issue #14886), preregistered: production arm_4 gives b2 = 2.1827, b3 = +1.5100, b4 = +9.9667 MeV (AME2020 2.2246 / +1.4262 / +9.2434). arm_4's light sector (simplicial face/tet/K4) is neither assembly of the trilemma, so production escapes it. Still open here: whether the s10a log-form derivation has an unstated hypothesis (a corpus derivation question, not a production one), and attributing b3 to arm_4's light-sector terms (needs the producer to expose them).

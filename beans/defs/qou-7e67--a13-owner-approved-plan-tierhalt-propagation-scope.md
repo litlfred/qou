@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T11:51:31Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-v2om
 ---
 
@@ -103,3 +103,6 @@ State that limitation wherever a Coulomb number is published.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8292, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+A plan bean, not a Lean declaration; nothing to compile. Stays open.

@@ -397,3 +397,6 @@ whether these are defects depends on WHICH knot they annotate. Do not
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+- 2026-12-15 15:47Z (round 3 slice 04, carriers thread, relayed by manager):
+- qou-zdz5: Re-measured on main. The three blocked sites are now clean: the pslq probe at line 367 and its witness at line 166, and substrate/knot-volumes.witness.json at line 32. Two live wrong forms remained, both comments next to correct values: m_tau_knot_prediction.py:12 and complex_fibre_cross_ratio.py:179-180. Both are fixed in PR #14852 (issue #14845), head 35ef4cb4b. Close the bean when that merges.

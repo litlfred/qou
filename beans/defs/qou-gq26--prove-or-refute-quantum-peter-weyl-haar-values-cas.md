@@ -8,7 +8,7 @@ tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:43Z
-updated_at: 2026-12-08T00:10:43Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -16,3 +16,11 @@ Tracking bean for the restatement of fluid-dynamics/quantum-peter-weyl.ts as a c
 
 ## Done when
 Proved (narrative + agreeing non-vacuous Lean, relabelled back) or refuted, with the block updated.
+
+
+## 2026-12-13 — Haar values computed (PR #13901 open, #14010 merged)
+Scope (a), exact, fixed q, nothing wired. SU(3) census of 28 irreps (a+b<=6): dim_q and 1/dim_q have only even hbar jets; single modular weights have odd jets. SU(2): invariant state unique at degree <=10 (q=2,3/2,7/5); h(a^k d^k)=q^-k/[k+1], Lean in PR #14010 (merged). O_q(SL3): invariant state unique at degree <=7 (11440 unknowns, q=2, modular solve mod 2^61-1); diagonal weights (1,4,16)/21 at q=2, (1,9,81)/91 at q=3; antipode constants verified. Still open: measurability (c1=c2=0), SU(3) Lean (PR #14012 FRT base, open), symbolic-q proofs, higher-block H1, roots of unity. Bean stays open (tracks a conjecture).
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: PR #14010 (merged 2026-12-13) has the Haar values h(α^k δ^k) in Lean; the Casimir eigenvalue and the restatement are still open.
+Theme: q-fluid conjectures (card G2).

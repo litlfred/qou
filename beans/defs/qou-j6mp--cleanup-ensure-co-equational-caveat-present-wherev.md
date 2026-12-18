@@ -9,7 +9,7 @@ tags:
     - alien-habiro
     - reorg-2026-10-04
 created_at: 2026-07-18T17:09:31Z
-updated_at: 2026-11-29T10:26:09Z
+updated_at: 2026-12-15T12:15:49Z
 parent: qou-frzo
 ---
 
@@ -24,3 +24,10 @@ For binding EGF e^{x+x²/2} (entire at q=1) there is NO equational Stokes phenom
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (resurgence lane, swarm qou-sfms)
+
+Checked against origin/main 129211883: not completed, not superseded; stays todo.
+The progress notes citing PR #8240 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
+Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
+Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.

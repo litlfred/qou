@@ -2,13 +2,13 @@
 # qou-hms1
 $schema: bean/1.0.0
 title: 'GENERALISE?: three blocks justified their base field / R codomain by a square root convention D does not have'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T21:10:17Z
-updated_at: 2026-11-29T12:15:16Z
+updated_at: 2026-12-14T23:40:08Z
 parent: qou-cdx1
 ---
 
@@ -95,3 +95,9 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8349, closed o
 ## 2026-11-29 — superseded (q-CLT staleness fixes, issue #10321)
 
 The open row (`hecke-satisfies-blitvic-hypothesis`) targets `HeckeSatisfiesBlitvicHypothesisContext`, its `ℝ` codomain and `pairWeight` / `centredMoment`. That class no longer exists: the Lean file `HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean` now works over a generic field `K` (`HeckeGenTrace`), and on branch `claude/qclt-staleness-fixes-2026-11-29` it proves the centred cube non-zero for every `q > 0` in any ordered field (`centred_cube_conventionD`, `markovTrace_centred_cube_ne_zero_of_pos`; lean-direct exit 0, no `sorryAx`). The block's 2026-08-08/09 notes are marked superseded there. Nothing is left to generalise for this row, so this bean's open question is moot; status left unchanged for the owner or the merging agent to close once that branch lands.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Evidence: the open row's branch claude/qclt-staleness-fixes-2026-11-29 merged as PR #10322 (2026-11-29). hecke-satisfies-blitvic-hypothesis now works over a generic field and main carries markovTrace_centred_cube_ne_zero_of_pos. Nothing left to generalise, as the 2026-11-29 note says.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

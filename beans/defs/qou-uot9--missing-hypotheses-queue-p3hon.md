@@ -2,13 +2,13 @@
 # qou-uot9
 $schema: bean/1.0.0
 title: Missing-hypotheses queue (P3.HON)
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:18:02Z
-updated_at: 2026-11-29T10:25:06Z
+updated_at: 2026-12-15T12:44:51Z
 parent: qou-6qbv
 ---
 
@@ -25,3 +25,9 @@ Groups the machine-generated 'Missing-hypotheses queue' beans for P3.HON (owner 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+All 11 children are now closed (up08, 2imn, ey25, 2c0w, 5h3e closed today on main evidence). Closed as an empty group.
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

@@ -2,7 +2,7 @@
 # qou-ibck
 $schema: bean/1.0.0
 title: 'GAP: Frobenius co-Casimir trace sum_lambda 1/dim_q(lambda) has no formalised closed form for n >= 6 (UnifiedKnotMass.coCasimirTrace unconstrained there)'
-status: todo
+status: completed
 pr: 8183
 type: task
 priority: normal
@@ -13,7 +13,7 @@ tags:
     - gap
     - 8f-open
 created_at: 2026-09-03T09:08:30Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T14:51:53Z
 parent: qou-8lxd
 ---
 
@@ -48,3 +48,4 @@ chapter siblings cannot import each other, so that cross-validation is by eye.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8183, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+- **Closed 2026-12-16T14:51:53Z:** Rebase-merged on `main` via PR `#15189` (`e3fe4f0ceb3`).

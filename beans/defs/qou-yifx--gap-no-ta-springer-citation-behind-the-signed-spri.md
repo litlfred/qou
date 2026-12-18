@@ -2,13 +2,13 @@
 # qou-yifx
 $schema: bean/1.0.0
 title: 'GAP: no T.A. Springer citation behind the ''signed Springer dimension'' (Delta_lambda)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T22:27:03Z
-updated_at: 2026-10-04T15:20:16Z
+updated_at: 2026-12-14T23:50:01Z
 parent: qou-mub3
 ---
 
@@ -84,3 +84,5 @@ Surfaced by the paper-relevance triage of the first 47-document cohort
 (`claude/agent-4775-checkpoint-fmucd2`). Reported to the author alongside a
 claimed missing-Goncharov gap; **that half was stale** — `deligne-goncharov2005`
 (arXiv:math/0302267) is registered. The Springer half was re-verified and holds.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. A T.A. Springer reference is registered (folio/references/springer1976.json) and cited for the Springer-fibre input behind the signed Springer dimension, e.g. in folio/quantum-observable-universe/mass-theory/delta-lambda-dt-index-unification-proof.{md,ts} and the Lean HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean.

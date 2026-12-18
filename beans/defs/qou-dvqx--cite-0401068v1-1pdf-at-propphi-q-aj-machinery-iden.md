@@ -1,7 +1,7 @@
 ---
 # qou-dvqx
 $schema: bean/1.0.0
-title: Cite 0401068v1 (1).pdf at prop:phi-q-aj-machinery-identification
+title: 'Cite 0401068v1 (1).pdf at prop:phi-q-aj-machinery-identification'
 status: completed
 pr: 8347
 type: task

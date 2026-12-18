@@ -9,7 +9,8 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:42:54Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-14T23:39:07Z
+parent: qou-0uga
 ---
 
 Restated from prop:photon-ir-zero-mode-bring under the result-completeness standing rule (1) (owner 2026-12-11): the statement had no proof that derives it (no Lean bundle checking the claimed zero-mode identification; the narrative argument is heuristic). Argument kept as rem:photon-ir-zero-mode-bring-argument. Dependents were renamed to the conj: label and the em-coupling blocks note they use it only conditionally.

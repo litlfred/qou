@@ -1,7 +1,7 @@
 ---
 # qou-l4dc
 $schema: bean/1.0.0
-title: Cite AIF_2000__50_4_1021_0.pdf at prop:c1-theta-zero-locus-and-pole-divisor
+title: 'Cite AIF_2000__50_4_1021_0.pdf at prop:c1-theta-zero-locus-and-pole-divisor'
 status: completed
 type: task
 priority: normal

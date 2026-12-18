@@ -1,7 +1,7 @@
 ---
 # qou-20eh
 $schema: bean/1.0.0
-title: Remark interpreting 2507.13873v1.pdf at rem:lqg-adm-ashtekar-comparison
+title: 'Remark interpreting 2507.13873v1.pdf at rem:lqg-adm-ashtekar-comparison'
 status: completed
 type: task
 priority: normal

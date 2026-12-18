@@ -28,3 +28,7 @@ No change. `mass-theory/kashaev-volume-conjecture.lean` carries the conjecture a
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5-input: The volume target of KVC for 4_1 and 5_2 becomes unconditional at P5; the asymptotic side is out of library scope. Stays open.

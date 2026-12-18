@@ -88,3 +88,5 @@ APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2
 - Consolidated `QOU/RiemannSurface/ChartStep.lean` + `QOU/RiemannSurface/IdentityTheorem.lean` (`#8750` + `#9133`, 14 theorems, 0 `sorryAx`) into Ready PR https://github.com/litlfred/qou/pull/9189 (`b5d39499b04`).
 
 Progress update (post-merge): Constructive Algebra Package D (Slices 2 & 3: P1 Riemann-Roch, global residue-sum-zero, cellular Hodge & Dolbeault decomposition, and 8/8 inhabited RR/Hodge carriers) landed in PR #10737 (2c2ed8f53cbc); remaining M2 contour/Weierstrass/Hadamard slices stay open.
+
+2026-12-15 (thread "Build Riemann-surface and Bring Lean layer", session_01Qmmkt6KbKDCAexMvPyNHc9): step 2 tranche: one-point Riemann–Roch on hyperelliptic curves y² = f, deg f = 2g+1, in MathlibExt/HyperellipticOnePointRiemannRoch.lean (PR #14757, issue #14755): dim L(n∞), ℓ(m∞) − ℓ((2g−2−m)∞) = m+1−g for all m, the ell fields of WeierstrassTheory, gaps 1,3,…,2g−1 and weight g(g−1)/2 at ∞, pole orders add. Not done: L(n∞) is defined by its standard basis, not derived from a function field. General compact-surface Riemann–Roch, Hodge, contour items still open.

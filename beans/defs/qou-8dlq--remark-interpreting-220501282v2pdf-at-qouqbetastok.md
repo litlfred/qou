@@ -2,14 +2,14 @@
 # qou-8dlq
 $schema: bean/1.0.0
 title: Remark interpreting 2205.01282v2.pdf at QOU.QBeta.StokesDTBPSBridge
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:35:19Z
-updated_at: 2026-11-29T10:23:48Z
+updated_at: 2026-12-14T23:48:24Z
 parent: qou-aqfj
 ---
 
@@ -79,3 +79,5 @@ Session: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. folio/quantum-observable-universe/mass-theory/stokes-dt-bps-bridge.md interprets murakami-y2022 (the library entry for arXiv 2205.01282v2): WRT invariants of negative-definite plumbed 3-manifolds as the proved restricted case of the second equality.

@@ -1,7 +1,7 @@
 ---
 # qou-11p0
 $schema: bean/1.0.0
-title: Cite [halverson-1998-markov-weights] at prop:hecke-branching-trace-decomposition
+title: 'Cite [halverson-1998-markov-weights] at prop:hecke-branching-trace-decomposition'
 status: completed
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-baov
 $schema: bean/1.0.0
-title: prop:t-beta-markov-frobenius-collapse-general assumes untwisted positivity tau(X*X) >= 0, which fails on H_n for n >= 3
+title: 'prop:t-beta-markov-frobenius-collapse-general assumes untwisted positivity tau(X*X) >= 0, which fails on H_n for n >= 3'
 status: completed
 type: task
 priority: normal

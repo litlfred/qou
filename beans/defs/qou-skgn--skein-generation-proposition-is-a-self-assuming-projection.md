@@ -1,15 +1,15 @@
 ---
 # qou-skgn
 $schema: bean/1.0.0
-title: prop:skein-generation is a self-assuming projection — the class field IS the conclusion
-status: todo
+title: 'prop:skein-generation is a self-assuming projection — the class field IS the conclusion'
+status: scrapped
 type: task
 priority: medium
 tags:
     - reorg-2026-10-04
     - 8f-decide
 created_at: 2026-08-30T08:20:00Z
-updated_at: 2026-11-29T10:26:04Z
+updated_at: 2026-12-14T23:46:59Z
 parent: qou-8lxd
 ---
 
@@ -201,3 +201,5 @@ corpus's only hadron-restricted statement of the claim.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): scrapped as a duplicate. The self-assuming class field of prop:skein-generation is the same gap qou-r2uk tracks (formalise existence of HOMFLYPT and freeness of Sk(S^3) so the lean.ref states the cited result); the work continues there.

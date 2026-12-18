@@ -1,7 +1,7 @@
 ---
 # qou-w3y6
 $schema: bean/1.0.0
-title: Cite 1910.09966v1.pdf at rem:breit-wheeler-vertex-literature
+title: 'Cite 1910.09966v1.pdf at rem:breit-wheeler-vertex-literature'
 status: completed
 type: task
 priority: normal

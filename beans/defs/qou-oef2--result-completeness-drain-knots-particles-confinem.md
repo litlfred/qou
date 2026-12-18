@@ -2,13 +2,13 @@
 # qou-oef2
 $schema: bean/1.0.0
 title: 'Result-completeness drain: knots-particles-confinement (32 items)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - result-completeness
 created_at: 2026-12-07T23:42:53Z
-updated_at: 2026-12-08T01:06:45Z
+updated_at: 2026-12-12T16:05:00Z
 ---
 
 Claimed by project thread 'Drain knots-particles-confinement proofs' (session https://claude.ai/code/session_01Qmmkt8BNWL6F6U7Bz92CVU), 2026-12-07. Items from scripts/result-completeness-ratchet.py on main dff81ab (32; baseline had 36, 4 already drained):
@@ -53,3 +53,5 @@ Waiting on owner card before any math PR.
 
 
 2026-12-08: all 21 fixed (owner card 'Lean and wording together'), independent re-review R1..R8 all pass; chapter result-completeness 32 -> 0. Math PR #13240 (head ac9e060ba4c8af17983c9a8c58f9b9ca5276fef5) handed to merge steward. Follow-ups not proved (in remarks): H3 Wedderburn decomposition; #e_lambda=e_lambda*; Specht trace identity; T(2,k) distinctness; K -> stability datum (qou-ja3t); Hecke-ratio meson claim; Groebner-Shirshov normal form for hadron-unique.
+
+2026-12-12: merged. #13199 (QA verdicts), #13248 (manifest fix), #13240 (21 fixes; landed via consolidation #13261 on main 64c1332e1ca6).

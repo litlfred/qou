@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-23T22:22:28Z
-updated_at: 2026-11-27T14:18:47Z
+updated_at: 2026-12-15T11:57:41Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -34,3 +34,19 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 **Scope is wider than the bean's 8 artifacts: 16 carriers.** They include the published proof block `q-beta-radius-of-convergence-gate-proof.md` (lines 52, 56, 93, 95) and five doc/scope files not on the list. Suggested order: the proof block and the Lean docstring first.
 
 Checked read-only against qou `main` at `aa914b606a`, mpmath 1.3.0. Full write-up: `qou-review/avtq-reopened-beans-2026-10-10.md` (project files). Status unchanged.
+
+## 2026-12-12 — two carriers retired to fsh-guts (owner decision card 2026-12-12 (thread "Resolve reopened AVTQ beans"): "Retire to fsh-guts")
+
+`conj:q-beta-radius-of-convergence-gate` (block, proof block `q-beta-radius-of-convergence-gate-proof.md`, sibling Lean) moved to `fsh-guts/retired-blocks/mass-theory` on branch `claude/project-thread-97ddf2` (issue litlfred/qou#13899; audit event `ae-2026-12-12-001`). That removes the published proof block and the Lean docstring, the two carriers the 2026-10-10 review put first.
+
+Carriers still on main:
+- `q-beta-direction-sanity-gate-proof.md` Step 1 uses the flat asymptote ≈ 2.1e-13 measured on the window, and calls it the "radius-of-convergence gate computation".
+- The producer `qbeta_radius_of_convergence_gate_probe.py`.
+- `QOU/Nuclear/SilverAnchorGrounding.lean:28` (docstring).
+- `appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.lean` (`u_substrate`, PR #1727).
+- The audits listed above.
+
+Bean stays `todo`.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

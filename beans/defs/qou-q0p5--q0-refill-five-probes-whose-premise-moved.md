@@ -1,13 +1,12 @@
 ---
 # qou-q0p5
-$schema: bean/1.0.0
 title: 'q0-anchor refill: five probes whose premise has moved — re-run as failing record, update, or retire?'
 status: todo
 type: task
 priority: normal
-parent: qou-k3er
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-15T19:35:24Z
+parent: qou-k3er
 ---
 
 Found while draining the q0-anchor refill ratchet (PR #8751, owner request
@@ -42,3 +41,17 @@ these five.
 ## 2026-12-03 — reparented qou-c20n -> qou-k3er (Stability migration sweep)
 Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
 Session epic `qou-c20n` is being closed. This item is an open owner decision on five probes (options 1/2/3; the default no-op is safe), so it moves to the computations/witnesses migration epic unchanged.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## 2026-12-15 check on origin/main 7523c7bfb9 (thread Reconcile the compute and accuracy backlog)
+All five witnesses now carry a top-level q0Anchor and none is in computations/q0-anchor-missing-baseline.json, so the ratchet part of this bean is settled:
+- probes/em-coupling-projection-probe.witness.json: proton, allPassed true
+- probes/q-hecke-seminormal-character-closure-probe.witness.json: proton, allPassed true
+- qbeta/qbeta-zd-rescore-price.witness.json: independent, allPassed false (option 1 in effect)
+- probe-k3-selfnormalized-recheck.witness.json: proton, allPassed false (option 1 in effect)
+- qbeta/d1b-published-41-quiver-confirms-node-count.witness.json: independent, allPassed true
+What remains is only whether the two allPassed-false probes should be updated or retired (options 2/3); the default (keep the failing record) is already what main holds. Suggest closing unless the owner wants 2 or 3. No card posted.

@@ -2,15 +2,16 @@
 # qou-w8z3
 $schema: bean/1.0.0
 title: 'Formalise in Lean the bounding-cycle residue theorem used by prop:sw-period-residue-sum (cited forster1981 Thm 10.21)'
-status: todo
+status: scrapped
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T19:10:00Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -29,3 +30,15 @@ Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 not
 ## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
 
 Circle case circleIntegral_principal_parts (new prop:sw-period-residue-sum-circle) and the branch-locus algebra (QOU/Core/SWBranchLocus.lean). Open: general bounding cycle; 2+4 position of the branch points relative to |z| = 1.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).
+
+
+## 2026-12-15 — scrapped (owner card, round 3 slice 01, tapped "B. Scrap 5 cited, keep 8 gaps")
+The result block already cites its proof from the literature. Under the three-status rule (proved, conjecture with beans, or citation), the citation is a complete status, so a Lean formalisation is optional. Nothing is deleted, and the block and its citation stay as they are. Reopen this bean if a Lean version is wanted later.

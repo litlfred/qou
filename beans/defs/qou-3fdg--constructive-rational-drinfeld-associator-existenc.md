@@ -195,3 +195,8 @@ NOT achieved: GroupLikeKAssociatorTower is not reduced to a pentagon-only tower,
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 2026-12-04: #11293 (GeneralStep) reduces the tower to PentagonLiftVanishes + FurushoGroupStep at d>=6; both proved for d=3,4,5. #11299 (HexagonRigidity, audit §17s): fixed-E hexagon correction rigidity proved; correction: the horizontal-chord Harrison vanishing is Bar-Natan 1997 Conjecture 1 (§6.1), NOT his Thm 5, so the pentagon half is open mathematics, not a formalisation gap. Both PRs await a renewed merge grant.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

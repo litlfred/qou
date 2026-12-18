@@ -1,14 +1,13 @@
 ---
 # qou-oyde
-$schema: bean/1.0.0
 title: 'GAP: 253 producers import inside a truncating with-open(w); one has already destroyed its witness on main'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T04:25:11Z
-updated_at: 2026-12-07T15:55:00Z
+updated_at: 2026-12-15T18:34:00Z
 parent: qou-5vkl
 ---
 
@@ -74,3 +73,10 @@ Re-measured on main 9c4af644b with an AST scan (Import/ImportFrom inside a with-
 
 ## 2026-12-07 — PR #12964 (draft)
 256 of 257 migrated to atomic_write_json; blocking ratchet `computations/audits/truncating_open_import_audit.py` in scripts/precision-gates.sh, baseline 1 (probes/qbeta_exponentiated_per_block_probe.py, held for open PR #12478). Forced-import-failure test: old code 4528 -> 0 bytes, new code leaves 4528. Old-vs-new re-runs: 0 non-provenance leaves differ.
+
+
+## 2026-12-15 — PR #14987 (ready for Merge Steward, issue #14983)
+Migrated the 257th and final `truncating-open-import` site (`computations/probes/qbeta_exponentiated_per_block_probe.py`) onto `qou_substrate.witness.atomic_write_json(..., indent=2, ensure_ascii=True)` with provenance + `apply_q0_comparison` stamped prior to disk I/O (zero numerical or schema changes), and drained `computations/audits/truncating-open-import-baseline.json` from `1 -> 0` files / `1 -> 0` sites (`truncating_open_import_audit.py --strict` exit 0, `--self-test` 11/11). Branch `claude/oyde-final-truncating-open-drain-2026-12-15`, HEAD `ff809ab3f445c049e9190d948afbbe346bb4eb67`.
+
+## 2026-12-15 — PR #14987 (completed, issue #14983)
+Migrated the 257th and final `truncating-open-import` site (`computations/probes/qbeta_exponentiated_per_block_probe.py`) onto `qou_substrate.witness.atomic_write_json(..., indent=2, ensure_ascii=True)` with provenance + `apply_q0_comparison` stamped prior to disk I/O (zero numerical or schema changes), and drained `computations/audits/truncating-open-import-baseline.json` from `1 -> 0` files / `1 -> 0` sites (`truncating_open_import_audit.py --strict` exit 0, `--self-test` 11/11). Branch `claude/oyde-final-truncating-open-drain-2026-12-15`, HEAD `ff809ab3f445c049e9190d948afbbe346bb4eb67`.

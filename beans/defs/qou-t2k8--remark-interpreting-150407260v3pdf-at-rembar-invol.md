@@ -1,7 +1,7 @@
 ---
 # qou-t2k8
 $schema: bean/1.0.0
-title: Remark interpreting 1504.07260v3.pdf at rem:bar-involution-geometric-kac-sunada
+title: 'Remark interpreting 1504.07260v3.pdf at rem:bar-involution-geometric-kac-sunada'
 status: completed
 type: task
 priority: normal

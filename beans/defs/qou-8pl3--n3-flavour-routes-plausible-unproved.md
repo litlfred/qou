@@ -2,14 +2,14 @@
 # qou-8pl3
 $schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: routes to N = 3 for the flavour fundamental'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-06T00:00:00Z
-updated_at: 2026-12-04T15:30:00Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -504,3 +504,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8155, closed o
 
 ## 2026-12-04 — status (S1)
 The owner's 2026-11-27 answer to `qou-j3w6` (option A) postulates `W`, so the eightfold multiplets no longer wait on this bean: they are proved from the datum in [#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04`. This bean now tracks only the framework-native construction of `W`; the live carrier is `qou-y7vg`.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15256` (`origin/main @ 9f251112c28`, owner Option 1 approval).

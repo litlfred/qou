@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T09:03:15Z
-updated_at: 2026-12-03T13:45:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-trd0
 ---
 
@@ -72,3 +72,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8396, closed o
 ## 2026-12-03 — checked whether the "closing word" commit finished it (session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 It did not. On main `7d3442341`, `computations/deltalambda/triton_magnus_omega2_sign_probe.py` never calls `pairing_for_word`; it carries a far-commutativity shortcut ported from the sparse probe (line 278) but still aggregates densely. The 2026-09-13 commit closed the naming half only. Not done here: verifying the swap needs one ~40 min dense run plus a field-by-field witness comparison. Stays `todo`.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

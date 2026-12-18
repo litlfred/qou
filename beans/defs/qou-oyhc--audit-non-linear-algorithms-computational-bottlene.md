@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T01:42:54Z
-updated_at: 2026-11-29T16:45:01Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-qdpz
 ---
 
@@ -52,3 +52,7 @@ Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We shoul
 - The bond rule of N=3 fails from N=4 on. Feasible bond sets at q0: N=4 20/27, N=5 63/81, N=6 196/243; feasibility is k-independent at N=3..6 (exact). The sets are NOT r-local for r < N-1 (only the full-length window closes them), so no adjacent-pair DP.
 - STILL NOT LINEAR (remaining bottleneck): optimisation over the 3^(N-1) bond words, because the feasible set is not window-local. Mitigation proved in Lean (ChainILPOptimum.lean, branch claude/project-thread-z6nvwr): optimum = 10N-4 iff the all-minimal state is feasible, else 10N iff some one-2 state is feasible; so the ILP needs only O(N) state tests when those levels are populated (true at N=4: 36; N=5: 50; N=6: 60).
 - Mirror symmetry is NOT available: at N=4 (1,1,3) is infeasible while (3,1,1) is feasible.
+
+## Round-3 note 2026-12-15
+
+Audit of non-linear algorithms; scope to be set by its owner. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".

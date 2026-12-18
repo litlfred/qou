@@ -6,7 +6,8 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
-updated_at: 2026-12-07T08:30:00Z
+updated_at: 2026-12-14T23:38:54Z
+parent: qou-mfx1
 ---
 
 Pairing degenerate under D (exists_nonzero_wtrace_orthogonal); int_A = eps assumed never built; equality with |tr_M| unformalised; 'modulus = bar-even' sentence false (owner excision 2026-11-15), needs consent. Report C.

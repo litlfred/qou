@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-04T23:25:00Z
+updated_at: 2026-12-15T11:57:38Z
 parent: qou-wxhi
 ---
 
@@ -8964,3 +8964,14 @@ Radius (measured) set by the ε_flavour sign flip q* = 1.5733. Tower 1/(1−ℏ�
 Lean QOU/Nuclear/DFrameCkLadderExact.lean (CommRing, sorry-free). The ladder IS the closed form, so Q_β
 does not move (−55.3 %); a gap-closing ladder on an admissible base still does not exist. Left todo
 for that reading; the "truncated at N = 0" red-team row is answered.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
+Scope: S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved. Status todo; last recorded section before today: "2026-12-04: exact D-frame ladder of the scored row (qou PR #11616)". Research or derivation, with no chore part; it stays open until a thread claims it.

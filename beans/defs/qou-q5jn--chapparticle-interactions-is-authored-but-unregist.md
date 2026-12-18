@@ -1,7 +1,7 @@
 ---
 # qou-q5jn
 $schema: bean/1.0.0
-title: chap:particle-interactions is authored but UNREGISTERED in the paper manifest (5 broken xrefs)
+title: 'chap:particle-interactions is authored but UNREGISTERED in the paper manifest (5 broken xrefs)'
 status: completed
 type: task
 priority: normal

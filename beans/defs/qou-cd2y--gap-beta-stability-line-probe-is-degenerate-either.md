@@ -4,8 +4,9 @@ $schema: bean/1.0.0
 title: 'GAP: beta-stability-line probe is degenerate either way — isobar-flat ruled binding, E_EM alone flips all pairs to β⁺; q0-stamp gate held red'
 status: todo
 type: task
+priority: normal
 created_at: 2026-11-28T22:20:58Z
-updated_at: 2026-11-28T22:20:58Z
+updated_at: 2026-12-15T11:57:51Z
 parent: qou-myts
 ---
 
@@ -25,3 +26,10 @@ Sign agreement of the model Q_β(Z,A→Z+1) with AME β⁻ Q-values over 2240 is
 ## Done when
 
 `beta_stability_line_probe` on main is regenerated through `WitnessBuilder.save()` with a q0Anchor stamp and gives a **two-sided** result (both β⁻ and β⁺ predicted, a stability valley in Z(A)), and that witness is committed so the q0-stamp gate is green — **after** either (a) a derived Z-dependent symmetry/asymmetry term is wired into `mass_table_comprehensive.py`, or (b) the owner rules on whether the conditional E_EM may stand alone in the table. Until then the gate stays red; do not hand-edit or regenerate-and-commit the witness.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T3-binding-decay-residuals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

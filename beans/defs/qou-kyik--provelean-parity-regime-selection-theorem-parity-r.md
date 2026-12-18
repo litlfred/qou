@@ -2,7 +2,7 @@
 # qou-kyik
 $schema: bean/1.0.0
 title: 'PROVE(lean): parity_regime_selection — theorem parity_regime_selection [ctx : ParityRegimeSelectionContext] : ctx.sign_val = (-(1 [cited manuscript]'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - lean
     - cited-sorry
 created_at: 2026-08-01T23:31:07Z
-updated_at: 2026-11-29T10:24:00Z
+updated_at: 2026-12-14T23:46:21Z
 parent: qou-l2vh
 ---
 
@@ -35,3 +35,9 @@ parent: qou-l2vh
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (scrapped) in the milestone-backlog drain (qou-sfms, batch A)
+Superseded by the owner ruling of 2026-11-16 recorded in folio/quantum-observable-universe/lean/QOU/Confinement/parity_regime_selection.lean: the sign identity is proved sorry-free over any strictly ordered commutative ring; the three Q-value regimes were self-assumed class fields and now live in rem:parity-regime-dispatch with no Lean claim. The context statement this bean targeted no longer exists.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

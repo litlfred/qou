@@ -1,7 +1,7 @@
 ---
 # mtxi
 $schema: bean/1.0.0
-title: m_τ Path A → underdetermined; live framing is operator-valued ℓ=3 branching (conj:s5-so3-fiber-action)
+title: 'm_τ Path A → underdetermined; live framing is operator-valued ℓ=3 branching (conj:s5-so3-fiber-action)'
 status: completed
 type: task
 priority: normal

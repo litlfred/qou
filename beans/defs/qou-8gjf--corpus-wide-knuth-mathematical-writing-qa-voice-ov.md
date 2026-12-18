@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-12-10T00:31:49Z
-updated_at: 2026-12-10T06:06:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-5vkl
 ---
 
@@ -34,3 +34,7 @@ Run the full Knuth–Larrabee–Roberts (`STAN-CS-88-1193`, `knuth-mathematical-
    - `mathematical-illustration`: audit multi-morphism quotient/fibration blocks for explicit kernel/coset fiber or commuting diagrams (`trent-mathematical-writing` §6, Fig. 1C–D).
    - `algorithm-and-literate-exposition`: upgrade `algorithm` blocks to bracketed invariant-bearing steps (`A1. [Summary.]`) and psychological exposition order.
    - `mathematical-refereeing-audit`: run 5-gate refereeing pass (boundary cases, Pólya facile-generalization check, citation/novelty boundary, Halmos 4 S's, lexical homonyms).
+
+## Round-3 note 2026-12-15
+
+Content QA epic (Knuth & Trent writing sweep), owner-gated. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".

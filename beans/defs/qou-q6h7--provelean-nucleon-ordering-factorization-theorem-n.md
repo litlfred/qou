@@ -2,7 +2,7 @@
 # qou-q6h7
 $schema: bean/1.0.0
 title: 'PROVE(lean): nucleon_ordering_factorization — theorem nucleon_ordering_factorization [ctx : NucleonOrderingFactorizationContext] : ctx.t [cited jones1987,manuscript]'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -13,7 +13,7 @@ tags:
     - cite-jones1987
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:05Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-14T23:46:41Z
 parent: qou-l2vh
 ---
 
@@ -35,3 +35,9 @@ parent: qou-l2vh
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8348, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-14 — reconciled (scrapped) in the milestone-backlog drain (qou-sfms, batch A)
+Superseded: the context statement is refutable at free data (tr_M = 1, all channels zero gives 1 = 0; recorded as a standing counterexample in folio/quantum-observable-universe/lean/QOU/Confinement/nucleon_ordering_factorization.lean). The decomposition is now a named Prop (nucleon_ordering_factorization_closedForm) and trace_ordering_independent_closedForm is proved from it. No sorry is to be discharged.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

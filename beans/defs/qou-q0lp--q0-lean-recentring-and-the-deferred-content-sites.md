@@ -2,13 +2,13 @@
 # qou-q0lp
 $schema: bean/1.0.0
 title: 'q₀: re-centre the 79 Lean statements, plus 8 content sites deferred from the legibility pass'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:55:00Z
-updated_at: 2026-11-29T10:25:50Z
+updated_at: 2026-12-15T06:20:00Z
 parent: qou-2002
 ---
 
@@ -80,3 +80,10 @@ pin it is. That is what the pass fixed.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — Lean check on main (milestone drain, batch D)
+The Lean part is done. All 14 remaining `1.1097` lines in `.lean` are comments or docstrings; the statements were restated symbolically under the owner's card of 2026-12-11 ("Restate symbolic, retire windows"). The claimed CodataTruncationAndQ0AnchorRecentering.lean never merged, but it is no longer needed. Left: one prose site, `lifting-and-descent/jet-stratified-benchmark.md` (`q = 1.1097`), together with the literal that `folio/pipeline/witness-substitution-audit.ts` keys on. That is on the batch D grouped card (option D).
+
+## 2026-12-15 completed (thread "Drain the stability backlog chores")
+
+The last content site, `q = 1.1097` in the jet-stratified benchmark remark, is re-pointed to q₀ by PR #14573 (issue #14571), merged as 8f823d344f1f35c56e0319b66ffe179ebbf51fe1, owner card "Yes, re-point it". No count in the table moved (q enters only through q − q⁻¹). The 14 remaining `1.1097` lines in Lean are comments; the Lean statements were re-centred earlier.

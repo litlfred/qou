@@ -5,7 +5,7 @@ title: 'Mass-tower binding: piece-local B gives 3H/2H = 2 and 4He/2H = 3 by cons
 status: todo
 type: task
 created_at: 2026-11-30T23:12:34Z
-updated_at: 2026-11-30T23:12:34Z
+updated_at: 2026-12-15T12:20:00Z
 parent: qou-mfx2
 ---
 
@@ -22,3 +22,7 @@ But it is sub-additive: B3/B2 ≈ 1.2–1.5 and B4/B2 ≈ 1.1–1.7 at K = 3–8
 So the web does not escape the bond count. The earlier E_Z web ratios (5.95, 12.2 at K = 6) came from B2 crossing zero.
 They were driven by a proved spectator-dilution artefact (Lean CentreFusionDataProcessing).
 The missing datum is a coupler with positive connected 3- and 4-body parts (u₃ ≈ +1.43, u₄ ≈ +9.24 MeV in AME) that beats the pieces' fusion loss.
+
+## 2026-12-15 — reconciled and narrowed (milestone drain round 2, theme T3 option A, manager call; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Settled on main: Bond-count ratios are by construction (piece-local B, PR #10545, Lean AmeBindingNotPairwise); the closed chain web binds but is sub-additive (PR #11613), with the large E_Z ratios traced to a proved spectator-dilution artefact.
+Still open: A coupler with positive connected 3- and 4-body parts.

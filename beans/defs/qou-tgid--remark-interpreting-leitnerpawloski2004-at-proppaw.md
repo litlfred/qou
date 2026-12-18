@@ -1,7 +1,7 @@
 ---
 # qou-tgid
 $schema: bean/1.0.0
-title: Remark interpreting [leitnerpawloski2004] at prop:pawlowski-leitner-inner-product
+title: 'Remark interpreting [leitnerpawloski2004] at prop:pawlowski-leitner-inner-product'
 status: completed
 type: task
 priority: normal

@@ -2,14 +2,14 @@
 # qou-8tlx
 $schema: bean/1.0.0
 title: '[CONTENT C9] Bibliography and references migration (plan + stories B1-B6)'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - content
 created_at: 2026-10-05T16:00:50Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-12-15T04:00:00Z
 parent: qou-5lsb
 ---
 
@@ -26,3 +26,10 @@ Owner rulings 1,2,4 applied 2026-10-05: references.bib regenerated (check clean)
 ## Claim reset 2026-11-15
 
 Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.
+
+## 2026-12-15 — owner ruled (card R), work in PR
+
+C9: B3 and B4 already landed (test/attestations/bib-human-review, bib-verification); B6 is PR #14534: references.bib kept committed and regenerated, drift reported by lint-gates (owner tap 'Keep it committed, regenerate'). Closes when #14534 merges.
+
+## 2026-12-15 — completed (milestone drain, batch D)
+PR https://github.com/litlfred/qou/pull/14534 merged (1e16f9c21c 2026-12-15T02:12:34Z). Done-when met by that PR; see its body for the checks.

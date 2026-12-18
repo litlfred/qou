@@ -2,13 +2,13 @@
 # qou-t39x
 $schema: bean/1.0.0
 title: Three muon c_3 values are each correct at a different muon anchor; -2.0097 matches none, and four files pair it with three different pins
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:27:01Z
-updated_at: 2026-11-29T10:26:27Z
+updated_at: 2026-12-15T12:33:15Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -209,3 +209,16 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T2-anchors-literals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+
+## 2026-12-15: closed under T2 'One home, route all literals' (owner tap 12:01Z, issue #14596)
+Checked on origin/main 088284e8f4. The pairing rule landed in the producers on 2026-08-29 (#5952) and in the registry, content and AGENTS.md on 2026-08-31. The -2.0097 that remains in compute is a labelled historical comparison or a convention-C record:
+- q0-literal-classification row 88 (kept on purpose)
+- c_3_categorical_derivation_attempt.py (docstring)
+- canonical_mass_status_guard_test.py (comment)
+- habiro_mode_to_ladder_bridge.py:232 and the 'muon_quoted' in qbeta_borromean_cyclotomic_probe.py
+- the table in qbeta_c3_habiro_3rung_crossanchor_rigidity_probe.py
+Under convention D the c_k ladder is exact (DFrameCkLadderExact.lean, #11616), so these c_3 values drive no number. Nothing is left to route.

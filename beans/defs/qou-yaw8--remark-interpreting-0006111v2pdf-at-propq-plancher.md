@@ -1,7 +1,7 @@
 ---
 # qou-yaw8
 $schema: bean/1.0.0
-title: Remark interpreting 0006111v2.pdf at prop:q-plancherel-asymptotic-skeleton
+title: 'Remark interpreting 0006111v2.pdf at prop:q-plancherel-asymptotic-skeleton'
 status: completed
 pr: 8438
 type: task

@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-10-10T08:58:07Z
-updated_at: 2026-11-20T09:30:00Z
+updated_at: 2026-12-15T12:33:24Z
 parent: qou-d8c7
 ---
 
@@ -31,3 +31,21 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)
 
 Claim released. The D redo and its producer landed (#7562, #7618, #7631 merged). Open: no replacement for the Pauli branch (y_(1³) = 0 under D), no D producer for the q-weighted method, and `tbl:qvalue-observation-table-data` still carries C-era rows. The last is a scoping edit and can be done from the witness `spectral-decomposition-qvalue-d.witness.json`. Not done here.
+
+## 2026-12-13 — table rescope check (thread "Run gap backups braid-word and CM theory")
+`observations/qvalue-observation-table-data.ts` on main already carries the convention-C relabel (title "q-weighted method (z = q^{1/2}/(q+1))") and a 2026-11-20 authorNote pointing to spectral-decomposition-qvalue-d.witness.json; the C rows in the .md are kept as labelled records. So item (3) of the 2026-11-20 survey is done; this bean did not record it. Still open and NOT closeable: no Pauli-branch replacement (y_(1^3)=0 under D) and no D producer for the q-weighted stage.
+
+## 2026-12-13 — q-weighted stage in D (scope-(a), PR #13906)
+Probe computations/spectral_qwt_stage_d_probe.py ports Stage 1 at z_D: errors +99%..-98.5% over the six decays (14C -7.4%, 210Bi -22%, 137Cs -27%, 3H +99%, 60Co -98.5%, 90Sr -87%); consistent with the D witness via the hbar_q/ln q factor. Pauli branch: no number attempted (no derived replacement weight; choosing one by Q-fit is forbidden). Audit docs/audits/2026-12-13-qvalue-q-weighted-stage-convention-d-prereg.md. Still open, not closeable.
+
+
+
+## 2026-12-15 — re-measured (milestone drain qou-sfms, batch A, theme card 'convC' option A)
+Measured on main a9aa42ae43 (2026-12-15): scripts/convention-c-producer-audit.py → 18 actionable convention-C Markov-parameter sites (11 sites/9 files exploratory probes, 6 sites/6 files computations/qbeta blocked on qou-cds1, 1 site/1 file live producers; 137 deliberately C-named comparison sites not counted); scripts/convention-c-witness-audit.py → 2 witnesses (ak-lp-dual-face, 129 dead-block entries; y-lambda-macdonald-telescope, 14 half-integer-power expressions); scripts/convention-c-value-audit.py → 51 C-sqrtvar sites.
+The residue is tracked on qou-wgta. This bean's own open items were not verified closed, so its status is unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.

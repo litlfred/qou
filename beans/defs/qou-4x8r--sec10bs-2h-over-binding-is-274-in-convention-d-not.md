@@ -2,14 +2,14 @@
 # qou-4x8r
 $schema: bean/1.0.0
 title: Sec.10b's 2H over-binding is +27.4% in convention D, not the recorded +74.9% (that figure is convention C)
-status: todo
+status: completed
 pr: 8205
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T10:05:43Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T14:30:00Z
 parent: qou-v2om
 ---
 
@@ -60,3 +60,15 @@ the same class of debt.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8205, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Drain note 2026-12-15
+
+Grouped on theme card C (other math) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-measured on main 2026-12-15 with ursell_alternation_sign_identity_probe.py (check_boltzmann_chain): convention D gives mu_pn = 0.5082297894 and B(2H) = 2.833162572 MeV, 1.2736 x AME (+27.4%); convention C reproduces +74.9%. The figure is not in the paper (grep of folio/). Currency note in docs PR #14750 (issue #14749), handed to the merge steward. Completes when it merges; the other §10 tables are still in convention C.
+
+## Summary of Changes
+
+PR #14750 merged 2026-12-15T13:57Z: currency note at §10a of the 2026-08-08 audit (convention D +27.4%, convention C +74.9%). The other §10 tables remain convention C, as the note says.

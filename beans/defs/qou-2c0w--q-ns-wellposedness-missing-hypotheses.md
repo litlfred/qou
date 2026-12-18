@@ -2,13 +2,13 @@
 # qou-2c0w
 $schema: bean/1.0.0
 title: q ns wellposedness missing hypotheses
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T00:00:00Z
-updated_at: 2026-11-29T10:26:24Z
+updated_at: 2026-12-15T12:44:48Z
 parent: qou-uot9
 ---
 
@@ -45,3 +45,9 @@ Removed `pr: 8225` (closed unmerged 2026-11-22). Status unchanged.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')
+`lean/QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean`: the self-assuming `wellposedness_holds` field is gone; the class assumes exactly the open problem (existence, uniqueness, smoothness), the energy inequality is a theorem, and a canonical instance and Nonempty are proved. No detector flags it. Done on main (honest conditional).
+
+Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.

@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - qa-sidecar
 created_at: 2026-08-22T07:30:00Z
-updated_at: 2026-11-29T10:31:03Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
 ---
 
@@ -195,3 +195,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-11-29 — re-measured (Stability drain)
 scripts/qa-duplicate-verdict-check.py now reports 41 slots, not 28. For the original population (e00 23, r01 1, g01 2), the schema rule (most recent reviewed_at at the present field_hash) already picks the noted fail or a later entry, never the un-noted default, so no --resolve is needed for those. The 15 newer slots (sidecar-review-2026-11-15, qa-refresh-2026-11-21, pq_08) don't fit the under-5 s rule. Proposal, not applied: have the checker compute the schema-current verdict and flag only (1) a tie on the max reviewed_at at the present hash, (2) a current un-noted entry within 5 s of a contradicting noted one, and (3, advisory) array order that disagrees with reviewed_at order (seen in frobenius-relation.qa.json).
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

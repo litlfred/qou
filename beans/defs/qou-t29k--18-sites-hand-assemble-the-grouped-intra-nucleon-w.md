@@ -2,14 +2,14 @@
 # qou-t29k
 $schema: bean/1.0.0
 title: '18 sites hand-assemble the grouped intra-nucleon word: a third mechanism, distinct from qou-cgyn and qou-y2o7'
-status: todo
-pr: 8344
+status: completed
+pr: 15054
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T06:35:57Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T20:51:00Z
 parent: qou-v2om
 ---
 
@@ -529,3 +529,17 @@ Was in-progress with no bean update since 2026-09-14 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8344, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-A handoff 2026-12-15
+Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+
+## 2026-12-15 — 3 -> 1 (owner card tap 16:14Z, "Switch both, record as negatives")
+Both escalated sites (qou-u8ji, qou-y1w0) are switched to the canonical word, and their grouped-only agreements are recorded as negatives. Audit baseline 3 -> 1. The one remaining site is `fitted_ideal_low_isotope_calibration:172`, a module paused by the owner ruling of 2026-08-26 and left alone. PR https://github.com/litlfred/qou/pull/14901.
+
+## 2026-12-15 — 1 -> 0 (`intra-ordering-structural-assembly-baseline.json` emptied, PR #15054)
+Replaced `_nucleon_word(g0, g1)` in `computations/fitted_ideal_low_isotope_calibration.py` with explicit `pyhecke.atom.nucleon_word_letters(["u", "u", "d"], intra_order="grouped")` and `nucleon_word_letters(["u", "d", "d"], intra_order="grouped")` calls via the named API (`set_compute_dps(85)`, plus `y[lam] == 0` row-cap guard in `tau_H3_at`), preserving the paused 2026-08-26 diagnostic semantics and `GATE` vs `low-isotopes-binding-sweep.witness.json` (`worst |rel_diff| = 1.186e-16 < 1e-6`, vs `-0.7358` under `"borromean"`). Rebaselined `computations/audits/intra-ordering-structural-assembly-baseline.json` from `1 -> 0` (`"sites": []`). PR https://github.com/litlfred/qou/pull/15054 (Closes #15046).

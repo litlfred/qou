@@ -1,10 +1,11 @@
 ---
 # qou-vaxh
 $schema: bean/1.0.0
-title: Formalise in Lean the cited decomposition of the tensor tower (prop:knot-eigenbasis-complete, provedIn jimbo1986/wenzl1988)
+title: 'Formalise in Lean the cited decomposition of the tensor tower (prop:knot-eigenbasis-complete, provedIn jimbo1986/wenzl1988)'
 status: todo
 type: task
 priority: normal
+parent: qou-pcit
 tags:
     - result-completeness
     - lean-formalisation

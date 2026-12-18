@@ -6,7 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-04T14:05:00Z
-updated_at: 2026-12-04T14:05:00Z
+updated_at: 2026-12-14T23:38:52Z
+parent: qou-10v9
 ---
 
 Owner 2026-12-04: "the S poly table we were supposed to build. For the braids... That might pull out some relations between particles we need."

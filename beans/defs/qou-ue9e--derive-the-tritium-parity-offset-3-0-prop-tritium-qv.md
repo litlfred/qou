@@ -10,7 +10,8 @@ tags:
     - nuclear-interactions
     - tracking
 created_at: 2026-12-10T23:59:06Z
-updated_at: 2026-12-10T23:59:06Z
+updated_at: 2026-12-15T11:57:52Z
+parent: qou-v2om
 ---
 
 Owner card 2026-12-10 on #13103 (verbatim): "Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)".
@@ -30,3 +31,6 @@ assumption is removed from prop:tritium-qvalue-symbolic; or the owner rules the 
 (γγ pair production, two-term Lagrangian trace, rulings 2026-11-20/21) replaces this formula.
 
 Refs: PR #13103; folio/quantum-observable-universe/nuclear-interactions/{tritium-qvalue-symbolic,positron-correction,parity-regime-selection}.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T3-binding-decay-residuals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

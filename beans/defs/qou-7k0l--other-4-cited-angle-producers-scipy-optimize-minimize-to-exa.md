@@ -2,14 +2,14 @@
 # qou-7k0l
 $schema: bean/1.0.0
 title: 'Exact solutions for the 4 other paper-cited angle producers that use scipy.optimize.minimize'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T05:08:17Z
-updated_at: 2026-12-11T05:08:17Z
+updated_at: 2026-12-15T12:10:00Z
 parent: qou-n72n
 ---
 
@@ -25,3 +25,6 @@ Route: reuse `molecular_angle_master_table`'s closed-form routines (`nh3_cubic_c
 ## Done when
 
 None of the four imports numpy/scipy in its value path; the witnesses are re-stamped.
+
+## 2026-12-15 — reconciled, completed (milestone drain round 2, batch massformula-ntable-exact, https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Done on main: 0e8cc5b302 moves the four producers to the master table's closed forms; none of h2o_angle_q2_symmetric_block, molecular_angle_derive_related, molecular_angle_symmetric_block_general, molecular_braid_angle_table imports numpy or scipy on main 1292118838.

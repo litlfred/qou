@@ -2,13 +2,13 @@
 # qou-oyty
 $schema: bean/1.0.0
 title: 'Two Hecke normalisations coexist and give different Ext^1: Z vs Z[i]'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T20:25:30Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:06:41Z
 parent: qou-k4oq
 ---
 
@@ -151,3 +151,8 @@ next occurrence rather than annotating it.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8356, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-24: "QOU: znut resolved as definitional, tpt6 resolved by deletion, oyty/fwah queued"). The work may be partly or fully done. Read the bean before you close it.
+
+
+
+## 2026-12-15 — reconciled against main 129211883 (milestone drain round 2)
+Done on main. HeckeNormalisationExtBridge.lean (commit 9f0849656e) proves span_sq_add_one_eq ((q²+1) = (q+q⁻¹) when q·qi = 1) and splits_A_sq_iff_splits_B: under the isomorphism Q = q², T = q·σ the two normalisations classify the same extensions, so the ℤ vs ℤ[i] split is one of base ring, not of normalisation. phase-transition-boundary.md (line 29) now states the base ring and the answer: over ℤ[q,q⁻¹] the group is ℤ[q,q⁻¹]/([2]_q) ≅ ℤ[i], supported at q² = −1, which no real q meets. That is the bean's option 2 plus the Lean that makes it a theorem.

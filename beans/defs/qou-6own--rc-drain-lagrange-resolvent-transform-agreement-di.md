@@ -2,14 +2,14 @@
 # qou-6own
 $schema: bean/1.0.0
 title: 'RC drain: lagrange-resolvent-transform (agreement disagree)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - rc-disagree
 created_at: 2026-12-07T23:47:44Z
-updated_at: 2026-12-08T00:01:24Z
+updated_at: 2026-12-14T23:45:19Z
 parent: qou-kmab
 ---
 
@@ -20,3 +20,5 @@ The block leaves the result-completeness findings (baseline entry drained), via 
 
 
 Review 2026-12-08: FAIL (disagree), recorded in lagrange-resolvent-transform.qa.json. n=5 quadric and cubic content absent from Lean. Fix: formalise p2, p3 in w-coordinates for n=5, or narrow. Math fix: ask the owner on a card first.
+
+Reconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main. The block's latest FRESH proof-narrative-lean-equiv verdict in folio/quantum-observable-universe/braids-and-knots/lagrange-resolvent-transform.qa.json is: pass agent:independent-review-3-2026-12-11 2026-12-11; scripts/result-completeness-ratchet.py on main @ba19585 reports no agreement or vacuity finding for it.

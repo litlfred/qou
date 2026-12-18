@@ -9,7 +9,8 @@ tags:
     - transcendental
     - strangler
 created_at: 2026-12-11T20:19:06Z
-updated_at: 2026-12-11T20:19:06Z
+updated_at: 2026-12-14T23:39:15Z
+parent: qou-tnz0
 ---
 
 Owner card tap 2026-12-11, verbatim option "Admit, tracked (Recommended)" (docs/coordination/owner-rulings.md, row 2026-12-11 transcendental per-theorem): the per-theorem debt units in QOU/Transcendental/ modules that moved in from origin/main are admitted, tracked by this drain work item; the admitted list only shrinks afterwards.

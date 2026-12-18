@@ -1,7 +1,7 @@
 ---
 # qou-a06k
 $schema: bean/1.0.0
-title: ToroidalHarmonicODE and WeberODE are Prop := True — only an in-body comment discloses it
+title: 'ToroidalHarmonicODE and WeberODE are Prop := True — only an in-body comment discloses it'
 status: completed
 type: bug
 priority: normal

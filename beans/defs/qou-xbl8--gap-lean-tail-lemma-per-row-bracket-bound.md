@@ -2,11 +2,11 @@
 # qou-xbl8
 $schema: bean/1.0.0
 title: 'GAP: derive the tail-lemma per-row bracket bound in Lean (infinite gap-2 lattice cancellation)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-10-11T08:20:00Z
-updated_at: 2026-11-29T10:25:07Z
+updated_at: 2026-12-15T05:30:00Z
 parent: qou-3e6w
 ---
 
@@ -44,3 +44,6 @@ Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
+Done. `QOU/MassTheory/XbotBottomEdgeLemmas.lean` on main now carries (i) the gap-2 lattice cancellation, (ii) `rowGain_le_rowBracket`, and (iii) `rowBracket_antitone`, so `frame_tail_never_helps` and `frame_tail_move_lt_zero` discharge `hrow`. Compiled lean-direct: 40 theorems, all [propext, Classical.choice, Quot.sound], no sorry. The sign `rowBracket … N N < 0` stays a hypothesis by design (the numeric check M7 is never imported into the proof).

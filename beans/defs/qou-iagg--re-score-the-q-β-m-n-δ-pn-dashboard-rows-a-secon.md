@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-12T17:55:54Z
-updated_at: 2026-12-05T10:42:00Z
+updated_at: 2026-12-15T12:19:52Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -69,3 +69,14 @@ Still blocked on qou-cds1. Since the 2026-10-10 check: PR #11616 derived the exa
 ## 2026-12-05 — #11616 ladder is the factorisation of the scored base
 
 #11616 gives the exact convention-D c_k ladder, and it is the factorisation of the scored base: applying its rungs reproduces 0.349879 MeV, so the second re-score cannot move Q_β / m_n / Δ_pn. Do not close yet: the user is being asked.
+
+## 2026-12-12 — `kehn` folded in here (owner decision card 2026-12-12 (thread "Resolve reopened AVTQ beans"): "Retire to fsh-guts")
+
+`kehn` ("Q_β c_k/Habiro keystone — improve m_n (lever 1)") is folded into this bean. Its 1.04 ppb and 139–164× figures are convention-C and retired-base numbers, so do not quote them. Only its lever carries over: m_n moves only if an admissible-base ladder supplies a factor, and this bean already tracks that re-score. Issue litlfred/qou#13899.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+
+## 2026-12-15: q = 1 trace definition settled (owner tap 12:17Z, card T1a option A)
+The neutron trace keeps the Markov [2]^3 normalisation and g(1) = 1, so the ×2.236 Q_β gap is not in the trace definition. The open item is now reading step D1 (Q_β = |ε_flavour(V³)|·E₀). Audit §4e, issue #14612. Rejected alternatives at q₀: per-state ÷3 gives Q_β 1.296910 MeV (+65.78 %); g(1) = 1/2 gives 0.699758 MeV (−10.55 %).

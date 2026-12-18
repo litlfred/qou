@@ -1,7 +1,7 @@
 ---
 # qou-jvt1
 $schema: bean/1.0.0
-title: Prove or refute conj:single-volume-irrationality
+title: 'Prove or refute conj:single-volume-irrationality'
 status: todo
 type: task
 priority: normal

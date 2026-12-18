@@ -2,14 +2,14 @@
 # qou-0wma
 $schema: bean/1.0.0
 title: 'Molecular angles: prove the symmetric critical points are global minima (CH₄, NH₃, H₂O, C₂H₄) and give each angle''s minimal polynomial over ℚ(q)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T05:08:17Z
-updated_at: 2026-12-11T12:28:27Z
+updated_at: 2026-12-12T01:15:00Z
 parent: qou-n72n
 ---
 
@@ -37,3 +37,12 @@ With Q = q⁴, each angle is the unique real root of an explicit cubic over ℚ(
 At the pin, the one-real-root property (Cardano D > 0) and the gradient conditions (≤ 2.9e-101) are asserted in the witness.
 
 Still open, and the reason this bean stays todo: item 1, a PROOF that these symmetric critical points are the global minima of the full problem. The Hessian shows strict local minima (proved); the 96/96 coarse search is exploratory.
+
+## 2026-12-12 — qou-0wma item 1 is already PROVED on main; item 2 irreducibility checked
+
+- Global-minimum proof: certificate (C) in `computations/molecular_angle_master_table.py` plus Lean `folio/quantum-observable-universe/molecular-construction/weighted-repulsion-global-minimum.lean` (`pairEnergy_global_min`, `pairEnergy_eq_imp_dist_eq`; 0 `sorry` by grep, not rebuilt by me). Rank-one certificate w_i w_j/|p0_i - p0_j|^3 = mu v_i v_j, sum v_i p0_i = 0, v_i > 0, gives E(p) >= E(p0) for every configuration, equality only at the isometric copy. No critical-point enumeration needed. The bean text (written 12:28Z 2026-12-11) predates it.
+- Re-ran the producer this session (mpmath + python-flint, 10 s): CH4, NH3, H2O, C2H4 all PASS (A) Hessian, (C) certificate (balance and spread <= 1.4e-101, v > 0), (B) coarse search. Witness unchanged, 7 assertions pass.
+- Item 2: sympy factor_list over Q[q]: the NH3, C2H4 and H2O cubics are irreducible with trivial content, so by Gauss they are the minimal polynomials over Q(q).
+- Left: confirm the Lean file builds (lean-direct) and the .qa.json verdicts are fresh, then complete the bean. Children qou-7k0l, qou-ysqm, qou-zxm2, qou-zl0p untouched.
+
+Closed 2026-12-12 at the coordinator's request (handoff-bean thread). Caveat: the Lean build and .qa.json freshness listed under 'Left' were not re-confirmed by this thread. Children: qou-ysqm, qou-zxm2, qou-zl0p completed; qou-7k0l still open.

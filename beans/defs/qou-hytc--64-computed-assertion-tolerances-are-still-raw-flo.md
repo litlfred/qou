@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T19:42:44Z
-updated_at: 2026-11-29T10:23:49Z
+updated_at: 2026-12-15T12:21:31Z
 parent: qou-9nnz
 ---
 
@@ -67,3 +67,6 @@ Lifted `computations/tau-lepton-nf.py` to full `mpmath.mpf` (`set_compute_dps()`
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15: measured again (milestone drain, round 2)
+On main today: 9 computed (6+ significant-digit) float64 tolerances in 8 witnesses, down from 64. Only 3 producers are fresh by scriptHash. PR (this round) carries those 3 tolerances as mpf via fmt(), which is the honest fix this bean names: qbeta_5two_v3_from_borel_poles_probe (witness regenerated, tolerance only, values unchanged), qbeta_habiro_residual_probe and q_beta_predicted (source only). The habiro re-run moves σ_theory (bean qou-h9rd), and q_beta_predicted cannot run (bean qou-b7wd). The other 5 witnesses are self-stale and are re-run under card R.

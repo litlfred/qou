@@ -1,7 +1,7 @@
 ---
 # qou-cix3
 $schema: bean/1.0.0
-title: Cite 1806.09450v1.pdf at prose:sm-open-problems
+title: 'Cite 1806.09450v1.pdf at prose:sm-open-problems'
 status: completed
 type: task
 priority: normal

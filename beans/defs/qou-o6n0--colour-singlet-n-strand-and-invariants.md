@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Formalise the n-strand colour-singlet line and singlets = U_q-invariants'
 status: todo
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -22,3 +23,7 @@ Lean proves the n-strand statement and the invariant-subspace identification; th
 ## Fill-lean 2026-12-11 (qou PR #13694, branch claude/fill-lean-F1-2026-12-11)
 
 Colour singlets of V^{x3} are exactly the U_q(gl3)-invariants over a comm ring (BraidKnotOctonion/JimboGl3Invariants.lean: invariants_eq_line); new prop:colour-singlet-invariants. Open: n >= 4 (relabelling to the jimboHeckeHom R-matrix and commutation with n-fold coproducts).
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

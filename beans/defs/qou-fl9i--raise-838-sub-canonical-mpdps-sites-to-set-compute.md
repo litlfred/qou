@@ -338,3 +338,20 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+
+## 2026-12-15 — precision drain pass (thread "Probe lattice stiffness and anisotropy")
+Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites in 574 files set mp.dps below 60 (300 at 50, 190 at 40, 76 at 30, 19 lower), down from 838 / 828. New sites are already blocked: the nonexact-compute ratchet in scripts/strangler-ratchet-diff.py flags mp.dps. Draining the rest is mechanical at the source line, but each producer's witness has to be regenerated with it, and many of those producers run for minutes. So it goes in batches by directory, with their witnesses, not as one sweep. Owner card 2026-12-15 ("Drain the mechanical ones now") covers it.
+
+## 2026-12-15 — batch 1 (PR #14920, issue #14919)
+7 scripts 50 → 70 dps (qbeta_interaction_q1/ ×6, allpairs_decay_turnover_exclusion_probe.py), witnesses byte-identical. Method: baseline run must reproduce the committed witness, then raise and re-run. 14 of 15 other tried candidates did not reproduce at baseline (timestamps or stale values), so a later batch needs a numeric-prefix comparison rather than byte identity.
+
+## 2026-12-15 — batch 2 (PR #14968, issue #14967); batch 1 merged (#14920)
+16 more scripts 50 → 70 dps, witnesses regenerated; accepted where every rewritten witness agrees with the committed one to 40 significant digits (metadata and sub-1e-40 residuals excepted). 24 of 40 left out: failures/timeouts, and stale witnesses whose values moved for non-precision reasons (oscillator_ladder, composite_qbeta_error_ablation, quantum_pressure_stability, asymmetry_pairing_residual, gg_binding_mass_chart): those need a separate staleness review before any dps change. Next batches: the same rule on computations/ outside probes/.
+
+## 2026-12-15 — batch 3 (PR #14991, issue #14990)
+19 scripts outside probes/ raised 50 → 70 dps, 7 witnesses regenerated, same 40-digit rule. Across batches 2–3, 34 scripts were refused because a rerun moved real values (stale witnesses, not precision): listed with the first differing field in /mnt/project-files/milestone-drain-2026-12-15/precision-stale-witnesses.txt. Notable: computations/derivation_chain_validator.py now reports passed: False (rc=2), and cross_check_trM_wenzl_lr_1ppb value_a moved 0.575 → 0.152. Those need a staleness review before any dps change.

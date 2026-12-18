@@ -1,7 +1,7 @@
 ---
 # qou-6qbv
 $schema: bean/1.0.0
-title: De-vacuify Lean :True carriers — replace with real statements
+title: 'De-vacuify Lean :True carriers — replace with real statements'
 status: completed
 type: epic
 priority: high

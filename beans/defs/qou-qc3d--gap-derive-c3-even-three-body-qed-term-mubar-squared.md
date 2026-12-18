@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-20T09:05:12Z
-updated_at: 2026-11-20T19:30:00Z
+updated_at: 2026-12-15T12:20:00Z
 parent: qou-7xl8
 ---
 
@@ -34,3 +34,7 @@ Also open: the wide-class classification is measured at q = 2 only.
 ---
 
 **2026-11-20 (PR #8565, commits c965b8d070..405cec8b92). DERIVED within the central-U(1) colouring class, so c3 = 0.** QEDHigherOrderCovariance §U: the U(1)-coloured trace of V³ (per-letter t^{eQaQb}, ribbon twist θ^{Q²w}) equals tr(V³) for every t, θ and integer charge assignment (u1Trace_borromean, sorry-free). V³ is pure and every self-writhe is 0. §K: for an invariant form, a trivalent vertex with a central leg, or with all three legs along one direction, has weight 0, so U(1) charges reach the Kontsevich integral only via struts. §P: with the ruled photon, γ(0,0,qh)γ(0,0,−q⁻¹h) = V³ on the weight space (photon_product_eq_borWord). STILL OPEN: (b) holds only within the class. c3 from a NON-central photon coupling (electroweak-mixed u(2)), which needs mixed-leg structure constants, is not excluded. Status kept todo.
+
+## 2026-12-15 — reconciled and narrowed (milestone drain round 2, theme T3 option A, manager call; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Settled on main: c3 = 0 within the central U(1) colouring class (QEDHigherOrderCovariance §U, PR #8565, sorry-free); the local class's second-order term is 0 on V³ for p and n; no order-α charge weight couples to μ̄₁₂₃.
+Still open: Only c3 outside the U(1) class: the wide-class classification is checked at q = 2 only. Narrowed to: classify wide-class covariant insertions at generic q, or prove none gives c3 ≠ 0.

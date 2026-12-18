@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:09Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T02:32:37Z
 parent: qou-v2om
 ---
 
@@ -16,3 +16,9 @@ parent: qou-v2om
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8308, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-15 — checked against main's Lean (milestone drain qou-sfms, batch A, theme card 'lean' option A)
+QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean has no sorry: the chart evaluation is the hypothesis field chart_eval of TmDivisorChartInputs, and the block is a conjecture (2026-11-21). The analytic input is still open; this stays as its tracking bean. Status unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

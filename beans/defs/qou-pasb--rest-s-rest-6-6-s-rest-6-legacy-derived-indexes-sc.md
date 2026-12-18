@@ -10,7 +10,7 @@ tags:
     - rest
     - needs-owner
 created_at: 2026-10-04T16:36:00Z
-updated_at: 2026-10-04T16:36:34Z
+updated_at: 2026-12-15T02:45:00Z
 parent: qou-5lsb
 ---
 
@@ -19,3 +19,12 @@ From the REST migration analysis (2026-10-04), story S-REST-6. Full report: docs
 6. S-REST-6: Legacy derived indexes. - Scope: proof-objects, glossary, mapping, references.bib and the two `.tex` compilations. - Done when: each of the 106 proof-object labels, 23 glossary terms and every table/definition either resolves in `folio/` or is listed for the owner; only then retire. - Size M.
 
 Owner hard rule: no math or physics content is changed. Done-when must include the content-parity check.
+
+## 2026-12-15 — owner card M re-check (batch D)
+
+Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Not a plain move: live readers main.tex (240 code references), references.bib (26), glossary.json (7). The story's own precondition (106 proof-object labels and 23 glossary terms resolve in folio/ or are listed for the owner) must pass first. Left for a scoped PR.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

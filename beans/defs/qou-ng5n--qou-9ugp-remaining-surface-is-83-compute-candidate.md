@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T04:05:58Z
-updated_at: 2026-12-03T13:45:00Z
+updated_at: 2026-12-15T13:00:00Z
 parent: qou-trd0
 ---
 
@@ -82,3 +82,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed o
 ## 2026-12-03 — re-measured (session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 `python3 computations/audits/retired_pin_live_code_audit.py --selftest` 8/8; then `... computations tools scripts` on main `7d3442341`: 180 files contain the string, **60 in live code: COMPUTE 29, UNCLEAR 2, REFERENCE 29** (was COMPUTE 83 / UNCLEAR 2 / REFERENCE 12). COMPUTE by directory: computations 10, audits 8, substrate 6, habiro 2, hecke 1, markov 1, qou_substrate 1; **qbeta 0** (was 29). UNCLEAR: `markov/markov_identity_symbolic_probe.py`, `qbeta/qbeta_d_n1_factor_bar_midpoint_probe.py`. Not drained here: each site changes the number a producer computes, so it is per-file and not hygiene. Stays `todo`.
+
+## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
+
+Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.

@@ -1,7 +1,7 @@
 ---
 # vta3
 $schema: bean/1.0.0
-title: Derive explicit Frobenius-Hopf kernel K_FH(q) to wire lem:mobius-energy-frobenius-kernel
+title: 'Derive explicit Frobenius-Hopf kernel K_FH(q) to wire lem:mobius-energy-frobenius-kernel'
 status: todo
 type: task
 priority: low
@@ -10,7 +10,7 @@ tags:
     - blocked-domain
     - reorg-2026-10-04
 created_at: 2026-07-06T04:31:27Z
-updated_at: 2026-11-29T10:24:35Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -166,3 +166,10 @@ PR #8491 was closed unmerged on 2026-11-22 as superseded, on the owner's decisio
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: structural carriers and constructions (card G2).
+
+## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.

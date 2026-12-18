@@ -2,13 +2,13 @@
 # qou-j3u0
 $schema: bean/1.0.0
 title: 'GAP: keystone-qdeform-projector-shift witness contradicts its own producer at the SAME pin'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:44:54Z
-updated_at: 2026-11-29T10:26:45Z
+updated_at: 2026-12-14T23:48:12Z
 parent: qou-9nnz
 ---
 
@@ -255,3 +255,9 @@ named ratio; provenance unknown, not chased.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
+Answered by its 2026-08-30 entries: the witness was wrong (a float64 leak), the producer was fixed, and the owner picked all three of Q1/Q2/Q3, which were carried out. One side note (a fourth recorded value 3.68 for y_(3,2)/y_(3,1,1), #2520) is flagged in the body as provenance-unknown and not this bean's subject.
+Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).

@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - reorg-2026-10-04
 created_at: 2026-09-07T14:02:18Z
-updated_at: 2026-11-29T10:26:33Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-4cu3
 ---
 
@@ -267,3 +267,20 @@ Full 41-bean triage table and the method behind it: [`docs/coordination/conventi
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — re-measured and declared (milestone drain qou-sfms, round 2, batch compute-binding)
+On main 088284e8f4: 22 two-argument classical q_int/qint definitions in computations/ (was 30). 18 declare the convention by docstring or name (incl. all five deltalambda/ ones: a4_h12, additive_signchanging, kappa_interface, helium_four_body, mu3_target). 3 were settled by subject but undeclared; PR https://github.com/litlfred/qou/pull/14644 (issue #14643) adds the docstring. 0 defects found. Still open: chirality_avg_content_atomic.py::q_int, whose hook weights [n]!/∏[h] differ from the symmetric-bracket weights by a λ-dependent q power; which one the chiral average wants is a math determination. Complete this bean when that one is settled.
+
+
+
+## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
+https://github.com/litlfred/qou/pull/14644 merged. Only chirality_avg_content_atomic.py::q_int remains (basis determination).
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-C re-measure 2026-12-15
+Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.

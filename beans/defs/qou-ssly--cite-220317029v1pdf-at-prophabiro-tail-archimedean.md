@@ -1,7 +1,7 @@
 ---
 # qou-ssly
 $schema: bean/1.0.0
-title: Cite 2203.17029v1.pdf at prop:habiro-tail-archimedean-action
+title: 'Cite 2203.17029v1.pdf at prop:habiro-tail-archimedean-action'
 status: completed
 pr: 8397
 type: task

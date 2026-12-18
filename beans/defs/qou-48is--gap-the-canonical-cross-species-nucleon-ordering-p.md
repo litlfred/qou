@@ -428,3 +428,11 @@ Was in-progress with no bean update since 2026-09-08 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).
+
+
+## 2026-12-15 — owner card follow-up (thread "Probe lattice stiffness and anisotropy")
+Re-measured: production since 2026-12-10 is arm_4 (lipkin_nogami producer). Its import closure (43 modules, AST walk) contains neither closed_form_tau_M nor binding_canonical, the two places that hardcode ["p"]*Z + ["n"]*N. So production binding numbers carry no ordering dependence. The dependence survives only in mass_table_comprehensive's legacy m_symbolic / tetrahedral-arm column (closed_form_tau_M.py:357, :372). The open question, (a) derive interface-minimality or (b) a derived arrangement average, is math and stays open, but it is no longer a production-number gap.

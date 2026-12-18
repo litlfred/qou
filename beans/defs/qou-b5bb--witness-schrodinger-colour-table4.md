@@ -19,3 +19,7 @@ Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim
 **Gap.** `predicted-spectra/schrodinger-color-falsifiability(-table4-data)` carries 9 literals with no witness, although `schrodinger-color-bujack-q0` exists and is cited elsewhere.
 
 **Done when.** The table cites that witness (or a re-run of its producer) value by value.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

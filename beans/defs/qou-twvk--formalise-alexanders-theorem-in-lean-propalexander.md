@@ -1,15 +1,17 @@
 ---
 # qou-twvk
 $schema: bean/1.0.0
-title: Formalise Alexander's theorem in Lean (prop:alexander-theorem, provedIn alexander1923)
+title: 'Formalise Alexander''s theorem in Lean (prop:alexander-theorem, provedIn alexander1923)'
 status: todo
 type: task
+priority: normal
 tags:
     - result-completeness
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:31Z
-updated_at: 2026-12-11T20:16:31Z
+updated_at: 2026-12-14T23:39:10Z
+parent: qou-pcit
 ---
 
 prop:alexander-theorem is case (c): provedIn alexander1923 (modern account birman1974 Ch. 2). Its lean.ref QOU.LinkCarrier.AlexanderTheorem is the statement as a `def … : Prop` (surjectivity of the closure map of a LinkModel); it is a wrapper and proves nothing. Needs a geometric link carrier (PL links up to isotopy) with a closure map from braids.

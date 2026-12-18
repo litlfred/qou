@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Formalise the hyperbolic right-triangle reading of c_k and uniqueness of the decaying Green function on Z'
 status: completed
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T22:31:31Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -22,3 +23,7 @@ Lean proves both statements (ring-first where possible; any archimedean step in 
 ## Fill-lean 2026-12-11 (qou PR #13695, branch claude/fill-lean-F2-2026-12-11)
 
 Proved: prop:colour-ladder-green-function-unique (green_unique, bounded hypothesis) and prop:colour-ladder-hyperbolic-right-triangle (hyperboloid model, one T3 step).
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

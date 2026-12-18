@@ -1,7 +1,7 @@
 ---
 # qou-hj1v
 $schema: bean/1.0.0
-title: Add reference for bn.pdf at conj:gauge-hecke-realization
+title: 'Add reference for bn.pdf at conj:gauge-hecke-realization'
 status: completed
 type: task
 priority: normal

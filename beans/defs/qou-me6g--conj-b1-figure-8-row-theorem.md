@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-08T00:45:00Z
+updated_at: 2026-12-15T14:00:00Z
 parent: qou-vwtg
 ---
 
@@ -18,3 +18,19 @@ The claim rests on three inputs that this paper does not prove: (1) conj:depth-2
 
 ## Done when
 Either a Lean proof states and proves the generation statement (with only cited external theorems -- Bloch, Suslin, Borel, Thurston, Murakami--Murakami -- as class hypotheses, and the trace evaluation either proved or named as the conjecture's hypothesis), after which the block is restored to prop: with an agreement review; or a counter-example to the trace evaluation is recorded and the conjecture is refuted.
+
+## Drain note 2026-12-15
+
+Grouped on theme card B (Lean de-vacuification and gaps) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Re-checked 2026-12-15 and handed to the Lean foundations work, rank 5 of 6 (owner card "Re-check, hand to Lean foundations"). Status and next step: /mnt/project-files/milestone-drain-2026-12-15/batch-figures-followup/lean-gaps-handoff.md.
+
+## 2026-12-15: re-check (Lean-gaps drain, thread "Strengthen seven QOU-chapter Lean proofs")
+Unchanged. Still blocked on qou-d61q, which is todo.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: math. Verdict: open; card M. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

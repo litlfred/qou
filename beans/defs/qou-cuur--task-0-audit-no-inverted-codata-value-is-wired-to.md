@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:40:48Z
-updated_at: 2026-11-29T10:24:45Z
+updated_at: 2026-12-15T14:03:35Z
 parent: qou-2002
 ---
 
@@ -80,3 +80,17 @@ exactly that class and were findable only because the audit trail named them.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — item (b) done in PR (milestone drain round 2, qou-sfms, batch compute-binding)
+Item (b): inherited Class-A audit-only banner added to computations/delta_lambda_two_factor_phase2.py in https://github.com/litlfred/qou/pull/14611 (issue #14610), handed to the merge steward. Items (a) (λ_A 'CODATA-implied FIT' wording, needs owner ruling) and (c) (make auditOnly enforceable) stay open. Leave this bean open after the merge for (a) and (c).
+
+
+
+## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
+https://github.com/litlfred/qou/pull/14611 merged: item (b) done. Items (a) and (c) remain.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

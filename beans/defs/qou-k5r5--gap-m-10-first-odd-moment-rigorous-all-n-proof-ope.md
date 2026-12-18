@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:10:21Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
 ---
 
@@ -1872,3 +1872,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8294, closed o
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: APPLIES for its own question (M_1 > 0, pure Plancherel). One stale premise in a cross-citation: the 2026-09-11 note cites the A=4 Magnus sign P_total = +34.126 (sign map -,+,+). That figure is doubly superseded: (1) it is the quantum-Plancherel arm, refused by the 2026-09-13 ruling ADOPT WENZL (qou-za3q; Wenzl gives -,-,-), and (2) every Magnus sign map computed from atom_braid_word_3A is a record of a superseded word (docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md line 17). Nothing in this bean's own argument rests on it.
+
+## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
+Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
