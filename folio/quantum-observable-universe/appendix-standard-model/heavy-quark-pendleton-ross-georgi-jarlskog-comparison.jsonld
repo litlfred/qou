@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
     "papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant",
-    "papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry"
+    "papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
   "cites": [
@@ -27,7 +28,26 @@
     "references/fritzsch1979",
     "references/koide1983plb",
     "references/sirlin1980",
-    "references/pdg2024"
+    "references/pdg2024",
+    "references/zimmermann1985",
+    "references/kubo-sibold-zimmermann1985",
+    "references/kubo-mondragon-zoupanos1994-gyu",
+    "references/heinemeyer-mondragon-tracas-zoupanos2019",
+    "references/burdman-nomura2003",
+    "references/gogoladze-mimura-nandi2003",
+    "references/scrucca-serone-silvestrini2003",
+    "references/hosotani-oda-ohnuma-sakamura2008",
+    "references/hosotani-yamatsu2015",
+    "references/lim-maru2009",
+    "references/lanzagorta-ross1995",
+    "references/chanowitz-ellis-gaillard1977",
+    "references/buras-ellis-gaillard-nanopoulos1978",
+    "references/antusch-spinrath2009",
+    "references/antusch-king-spinrath2013",
+    "references/ross-serna2008",
+    "references/gavrilik1997",
+    "references/novichkov-penedo-petcov2021",
+    "references/buttazzo-etal2013"
   ],
   "tags": [
     "appendix",

@@ -31,7 +31,10 @@
     "references/kaplan-manohar1986",
     "references/edge1978",
     "references/codata2022",
-    "references/pdg2024"
+    "references/pdg2024",
+    "references/leutwyler1996-ratios",
+    "references/osipov2024-cubic",
+    "references/basak-milc2019-em"
   ],
   "tags": [
     "appendix",

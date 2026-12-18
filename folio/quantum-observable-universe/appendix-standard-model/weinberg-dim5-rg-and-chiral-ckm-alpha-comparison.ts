@@ -23,6 +23,9 @@ export default remark({
     "edge1978",
     "codata2022",
     "pdg2024",
+    "leutwyler1996-ratios",
+    "osipov2024-cubic",
+    "basak-milc2019-em",
   ],
   computation: {
     engine: "mpmath",

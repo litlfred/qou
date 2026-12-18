@@ -10,6 +10,7 @@ export default remark({
     "prop:even-strand-generation",
     "prop:quark-word-mass-determinant",
     "prop:quark-top-row-from-weight-symmetry",
+    "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
   ],
   cites: [
     "pendleton-ross1981",
@@ -19,6 +20,25 @@ export default remark({
     "koide1983plb",
     "sirlin1980",
     "pdg2024",
+    "zimmermann1985",
+    "kubo-sibold-zimmermann1985",
+    "kubo-mondragon-zoupanos1994-gyu",
+    "heinemeyer-mondragon-tracas-zoupanos2019",
+    "burdman-nomura2003",
+    "gogoladze-mimura-nandi2003",
+    "scrucca-serone-silvestrini2003",
+    "hosotani-oda-ohnuma-sakamura2008",
+    "hosotani-yamatsu2015",
+    "lim-maru2009",
+    "lanzagorta-ross1995",
+    "chanowitz-ellis-gaillard1977",
+    "buras-ellis-gaillard-nanopoulos1978",
+    "antusch-spinrath2009",
+    "antusch-king-spinrath2013",
+    "ross-serna2008",
+    "gavrilik1997",
+    "novichkov-penedo-petcov2021",
+    "buttazzo-etal2013",
   ],
   computation: {
     engine: "mpmath",
@@ -43,6 +63,12 @@ export default remark({
       date: "2026-12-09",
       body:
         "85-dps proton-pinned zero-fit empirical comparison witness (`computations/standard_model/heavy-quark-unification-rg.witness.json`, `QOU_WITNESS_STRICT_FLOAT64=1`, `0` float64, `0` non-exact compute hits, `selected = 'none'`) for Wave-6B bean `qou-w6s4`: evaluates closed-form Bernoulli-Hill hypergeometric top focusing (`m_t^(pole)(q_0) = 172.5135 GeV`, `-0.033%`, `-0.19 sigma` vs PDG 2024 `172.57(29) GeV` at `y_t(M_R) = g_U(q_0)`) and simultaneous 3-loop Chetyrkin-RunDec downward running of `(m_b(m_b), m_c(m_c), m_s(2 GeV), m_d(2 GeV))` across the integer 3-hop (`k = 6`), geometric half-step (`k = 7`, `sqrt(M_Z M_R)`), and integer 4-hop (`k = 8`) Pati-Salam Sweedler thresholds alongside desert baselines (`M_R` `k = 14` and `Lambda_EWB`) with zero fitted parameters.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card 2026-12-18 (\"Fixes, citations and restatements\"): premises P1-P7 stated before the comparison; b-tau equality restated at the unification scale M_U = Lambda_EWB (no SU(4)_C stage below M_R); k_R a free named integer (F2) and the k in [6, 8] window (F19) shown as a bracket with `selected = none`; Georgi-Jarlskog Clebsch restated as the q-Clebsch g = -q^{+-4}[3]_q (premise, -3 at q = 1); the PDG-closeness checks no longer gate the witness's allPassed. Audit: docs/audits/2026-12-18-quark-mass-premise-attacks.md.",
     },
   ],
 });
