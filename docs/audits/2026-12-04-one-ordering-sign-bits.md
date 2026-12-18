@@ -155,3 +155,13 @@ read through the fixed dictionary, is χ-even as well.
 Complete as a sign row: GMO > 0 ⇔ χ = σ (forward), and the Λ–Σ⁰ order is locked to it
 (`MurphyOctetQDeformedGmo.signs_of_orientation`). What qou-4065 still has open is the size
 (about 4× and 2× short in S1's scoring), not the sign.
+
+## One bit, not two (2026-12-18)
+
+Owner, 21:11Z, *"do it"* on the card "Rewrite the sign-bit ledger as one bit (N5) instead of two?" (option *"One bit, plus Lean PR"*). This supersedes the count in the 2026-12-04 ruling "Two bits, record both, adopt none". No sign is adopted. Lean: `QOU/StandardModel/SignBitsAreConventions.lean` (sorry-free; axioms propext, Classical.choice, Quot.sound).
+
+**C is the N37 convention.** On a state label (T₃, Y, γ): C = (t, −y, −g), register row N37 (complementation) = (−t, −y, −g), and the weak Weyl reflection w = (−t, y, g). Then C = N37 ∘ w (`cBit_eq_n37_comp_weyl`). The reflection w is conjugation by [[0, −1], [1, 0]], determinant 1, sending 2T₃ to −2T₃ (`weyl_is_inner`), so it only re-chooses which doublet member is called T₃ = +½. N37 negates 2Q = 2T₃ + Y (`charge_n37`) and is a convention that is not counted. A quantity that ignores the Cartan orientation is C-odd exactly when it is N37-odd (`c_odd_iff_n37_odd`). So every C row above (chirality, Bring orientation, Stokes ±i, sign of Y) has its value fixed relative to N37 by the relative sign already derived. The CKM phase row has not been checked against this decomposition.
+
+**χ is the deck bit, and it is one bit.** With 𝔪(β̄)(q) = 𝔪(β)(q⁻¹), reading the words at q⁻¹ in the mirror orientation is the same reading as at q unmirrored (`read_bar`, `read_flip_eq_root_flip`). For 0 < u ≠ 1 exactly one of u, u⁻¹ exceeds 1 (`unique_root_gt_one`). So "q₀ > 1" names one representative, and what is left is the orientation of the words relative to that root: N5's positive-versus-mirror bit. This is the q ↦ q⁻¹ deck bit that N32 states once for N5, N32 and N66 (PR 15634, `MathlibExt/DeckInvolution.lean`). The owner tied it to β⁻ decay on 2026-12-11. The χ rows above (GMO ε, Λ–Σ⁰ order, Gm orientation, crossing) are stated at fixed real q₀ > 1, so they are rows of this one bit.
+
+**Count.** One open bit (the deck bit, tied to an observation) and the N37 convention. The unit-circle reading of 2026-12-04 (where χ = C) is no longer needed.
