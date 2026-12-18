@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T16:22:53.164Z",
+  "generated": "2026-12-18T16:29:37.534Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -5257,6 +5257,15 @@
       "block": "def:triton",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.triton"
+    },
+    {
+      "slug": "truncated-action",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "The action on the jet tower",
+      "block": "def:truncated-action",
+      "kind": "definition",
+      "lean": "qou:QOU.TruncatedAction"
     },
     {
       "slug": "two-q-adic-valuation",
