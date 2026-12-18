@@ -1,10 +1,30 @@
 import BraidKnotOctonion.QuantumSl2BeltEnd
+import Mathlib.RingTheory.FiniteType
+import Mathlib.RingTheory.OrzechProperty
+import Mathlib.LinearAlgebra.Trace
 
 /-!
 # The string decomposition of `V ⊗ V`, over a commutative ring
 
 Stage G3 of the ring-first redo of van der Veen's Lemma 1. For `j ≤ m` let `N_j = 2(m−j)`; the
 vectors `Δ(F)^i w_j`, `i ≤ N_j`, are the string of the summand `V_{N_j+1}` of `V ⊗ V`.
+
+* `Δ(E) Δ(F)^{n+1} w_j = [n+1][N_j − n] Δ(F)^n w_j` (`dE_str`), from Kassel's commutator in
+  `RepIn`, and the string ends: `Δ(F)^{N_j+1} w_j = 0` (`str_top`), because there is no
+  highest-weight vector above grade `m` (`hw_zero_above`).
+* The flip-reverse map `σ(v_p ⊗ v_r) = v_{m−r} ⊗ v_{m−p}` swaps `Δ(E)` and `Δ(F)`
+  (`sig_dE`, `sig_dF`) and reverses each string (`sig_str`).
+* **Spanning**: grades `g ≤ m` by induction with `Δ(E)` and `hw_unique` (`span_low`); grades
+  `g ≥ m` by `σ` (`span_high`).
+* **Basis**: the `(m+1)²` string vectors span a free module of rank `(m+1)²`, so they form a basis
+  over any commutative ring, since a surjective endomorphism of a finite module is injective
+  (`strBasis`, Orzech's theorem).
+* **Trace**: an operator acting by `ζ_j` on the `j`-th string has
+  `tr(K ⊗ K · Z) = Σ_j ζ_j [2(m−j)+1]` (`trace_kK_of_string`).
+
+## Base ring (§7c)
+
+`[CommRing R]`, `q * qi = 1`, `q − qi` and `[1], …, [2m]` units. No field, no dimension count.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII
 -/
@@ -599,5 +619,158 @@ theorem span_high (g : ℕ) (hg : m ≤ g) (hg2 : g ≤ 2 * m) (y : V R m ⊗[R]
   rw [LinearMap.map_smul, hμ j (by have := Finset.mem_range.mp hj; omega), smul_smul]
 
 end Span
+
+/-! ### The string basis and the trace formula -/
+
+section Basis
+
+variable {q qi : R} (hqi : q * qi = 1) (hu : IsUnit (q - qi)) (m : ℕ)
+  (hint : ∀ k, 1 ≤ k → k ≤ 2 * m → IsUnit (qintOf q qi k))
+
+/-- The string labels `(j, i)`, `j ≤ m`, `i ≤ N_j = 2(m − j)`. -/
+abbrev StrIdx (m : ℕ) := Σ j : Fin (m + 1), Fin (2 * (m - j) + 1)
+
+/-- The string vectors, indexed by `StrIdx`. -/
+noncomputable def strF (q qi : R) (m : ℕ) (x : StrIdx m) : V R m ⊗[R] V R m :=
+  str q qi m x.1 x.2
+
+theorem sum_odd (n : ℕ) : ∑ k ∈ Finset.range n, (2 * k + 1) = n * n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [Finset.sum_range_succ, ih]; ring
+
+theorem card_strIdx : Fintype.card (StrIdx m) = Fintype.card (Fin (m + 1) × Fin (m + 1)) := by
+  rw [Fintype.card_sigma, Fintype.card_prod, Fintype.card_fin]
+  simp only [Fintype.card_fin]
+  rw [Fin.sum_univ_eq_sum_range (fun j => 2 * (m - j) + 1), ← sum_odd (m + 1),
+    ← Finset.sum_range_reflect]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have := Finset.mem_range.mp hj
+  congr 2; omega
+
+include hqi hu hint
+
+theorem mem_span_strF_of_low {g : ℕ} (hg : g ≤ m) (a : ℕ → R) :
+    ∑ j ∈ Finset.range (g + 1), a j • str q qi m j (g - j)
+      ∈ Submodule.span R (Set.range (strF q qi m)) :=
+  Submodule.sum_mem _ fun j hj => by
+    have := Finset.mem_range.mp hj
+    exact Submodule.smul_mem _ _
+      (Submodule.subset_span ⟨⟨⟨j, by omega⟩, ⟨g - j, by simp only; omega⟩⟩, rfl⟩)
+
+theorem mem_span_strF_of_high {g : ℕ} (hg : m ≤ g) (hg2 : g ≤ 2 * m) (a : ℕ → R) :
+    ∑ j ∈ Finset.range (2 * m - g + 1), a j • str q qi m j (g - j)
+      ∈ Submodule.span R (Set.range (strF q qi m)) :=
+  Submodule.sum_mem _ fun j hj => by
+    have := Finset.mem_range.mp hj
+    exact Submodule.smul_mem _ _
+      (Submodule.subset_span ⟨⟨⟨j, by omega⟩, ⟨g - j, by simp only; omega⟩⟩, rfl⟩)
+
+/-- **The strings span `V ⊗ V`.** -/
+theorem span_strF : ⊤ ≤ Submodule.span R (Set.range (strF q qi m)) := by
+  rw [← (tbasis m m).span_eq, Submodule.span_le]
+  rintro _ ⟨⟨p, r⟩, rfl⟩
+  have hp := Nat.lt_succ_iff.mp p.isLt
+  have hr := Nat.lt_succ_iff.mp r.isLt
+  rw [tbasis_apply]
+  have e : (vb m p ⊗ₜ vb m r : V R m ⊗[R] V R m) = vbN m p ⊗ₜ vbN m r := by
+    rw [vbN_of_le m hp, vbN_of_le m hr]
+  have hy : InG m ((p : ℕ) + r) (vb m p ⊗ₜ vb m r : V R m ⊗[R] V R m) := e ▸ InG_tmul m p r
+  rcases le_total ((p : ℕ) + r) m with h | h
+  · obtain ⟨a, ha⟩ := span_low hqi hu m hint _ h _ hy
+    rw [ha]; exact mem_span_strF_of_low hqi hu m hint h a
+  · obtain ⟨a, ha⟩ := span_high hqi hu m hint _ h (by omega) _ hy
+    rw [ha]; exact mem_span_strF_of_high hqi hu m hint h (by omega) a
+
+/-- **The strings are linearly independent**: a spanning family of `(m+1)²` vectors in a free
+module of rank `(m+1)²` over a commutative ring (a surjective endomorphism is injective). -/
+theorem linearIndependent_strF : LinearIndependent R (strF q qi m) := by
+  have hsurj : Function.Surjective (Fintype.linearCombination R (strF q qi m)) := by
+    rw [← LinearMap.range_eq_top, Fintype.range_linearCombination]
+    exact eq_top_iff.mpr (span_strF hqi hu m hint)
+  set e1 : (StrIdx m → R) ≃ₗ[R] (Fin (m + 1) × Fin (m + 1) → R) :=
+    LinearEquiv.funCongrLeft R R (Fintype.equivOfCardEq (card_strIdx m)).symm
+  set e2 := (tbasis (R := R) m m).equivFun
+  set g := e2.toLinearMap ∘ₗ Fintype.linearCombination R (strF q qi m) ∘ₗ e1.symm.toLinearMap
+  have hg : Function.Surjective g :=
+    e2.surjective.comp (hsurj.comp e1.symm.surjective)
+  have hgi := OrzechProperty.injective_of_surjective_endomorphism g hg
+  rw [linearIndependent_iff_injective_fintypeLinearCombination]
+  intro x y hxy
+  have : g (e1 x) = g (e1 y) := by
+    simp only [g, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hxy]
+  exact e1.injective (hgi this)
+
+/-- **The string basis** `Δ(F)^i w_j` of `V ⊗ V`. -/
+noncomputable def strBasis : Module.Basis (StrIdx m) R (V R m ⊗[R] V R m) :=
+  Module.Basis.mk (linearIndependent_strF hqi hu m hint) (span_strF hqi hu m hint)
+
+theorem strBasis_apply (x : StrIdx m) : strBasis hqi hu m hint x = strF q qi m x := by
+  rw [strBasis, Module.Basis.coe_mk]
+
+end Basis
+
+/-! ### The quantum trace of an operator that is scalar on each string -/
+
+section Trace
+
+omit [CommRing R] in
+/-- An operator commuting with `Δ(F)` that scales `w_j` scales its whole string. -/
+theorem str_eig_of_comm {R : Type*} [CommRing R] (q qi : R) (m : ℕ)
+    (Z : Module.End R (V R m ⊗[R] V R m)) (hZ : Z * dF q qi m = dF q qi m * Z) (ζ : ℕ → R)
+    (j i : ℕ) (hw : Z (hwV q qi m j) = ζ j • hwV q qi m j) :
+    Z (str q qi m j i) = ζ j • str q qi m j i := by
+  rw [str, ← Module.End.mul_apply, (Commute.pow_right hZ i).eq, Module.End.mul_apply, hw,
+    LinearMap.map_smul]
+
+theorem trace_of_basis_eig {ι M : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup M] [Module R M]
+    (b : Module.Basis ι R M) (f : M →ₗ[R] M) (c : ι → R) (hf : ∀ x, f (b x) = c x • b x) :
+    LinearMap.trace R M f = ∑ x, c x := by
+  rw [LinearMap.trace_eq_matrix_trace R b f]
+  change ∑ x, LinearMap.toMatrix b b f x x = _
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [LinearMap.toMatrix_apply, hf, LinearEquiv.map_smul, b.repr_self, Finsupp.smul_apply,
+    Finsupp.single_eq_same, smul_eq_mul, mul_one]
+
+variable {q qi : R} (hqi : q * qi = 1) (hu : IsUnit (q - qi)) (m : ℕ)
+  (hint : ∀ k, 1 ≤ k → k ≤ 2 * m → IsUnit (qintOf q qi k))
+
+include hqi in
+/-- `Σ_{i ≤ N_j} q^{2m−j−i} qi^{j+i} = [N_j + 1]`: the quantum dimension of a string. -/
+theorem sum_kK_string (j : ℕ) (hj : j ≤ m) :
+    ∑ i ∈ Finset.range (2 * (m - j) + 1), kK q qi m (j + i) = qintOf q qi (2 * (m - j) + 1) := by
+  set N := 2 * (m - j)
+  have e : q ^ j * qi ^ j = 1 := by rw [← mul_pow, hqi, one_pow]
+  rw [qintOf, ← Finset.sum_range_reflect]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have := Finset.mem_range.mp hi
+  unfold kK
+  rw [show N + 1 - 1 - i = N - i by omega, show 2 * m - (j + (N - i)) = i + j by omega,
+    show j + (N - i) = (N - i) + j by omega, pow_add, pow_add]
+  linear_combination (q ^ i * qi ^ (N - i)) * e
+
+include hqi hu hint
+
+/-- **The quantum trace** `tr(K ⊗ K · Z)` of an operator acting by `ζ_j` on the `j`-th string is
+`Σ_j ζ_j [2(m−j)+1]`. -/
+theorem trace_kK_of_string (Z : Module.End R (V R m ⊗[R] V R m)) (ζ : ℕ → R)
+    (hZ : ∀ j i, j ≤ m → i ≤ 2 * (m - j) → Z (str q qi m j i) = ζ j • str q qi m j i) :
+    LinearMap.trace R _ (emb m m (irrepKp q qi m ⊗ₜ irrepKp q qi m) * Z)
+      = ∑ j ∈ Finset.range (m + 1), ζ j * qintOf q qi (2 * (m - j) + 1) := by
+  rw [trace_of_basis_eig (strBasis hqi hu m hint) _ (fun x => ζ x.1 * kK q qi m (x.1 + x.2))]
+  · rw [Fintype.sum_sigma, Fin.sum_univ_eq_sum_range (fun j => ∑ i : Fin (2 * (m - j) + 1),
+      ζ j * kK q qi m (j + i))]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have := Finset.mem_range.mp hj
+    rw [Fin.sum_univ_eq_sum_range (fun i => ζ j * kK q qi m (j + i)), ← Finset.mul_sum,
+      sum_kK_string hqi m j (by omega)]
+  · intro x
+    have hx2 := Nat.lt_succ_iff.mp x.2.isLt
+    rw [strBasis_apply, Module.End.mul_apply, strF, hZ _ _ (Nat.lt_succ_iff.mp x.1.isLt) hx2,
+      LinearMap.map_smul]
+    obtain ⟨c, hc⟩ := InG_str (q := q) (qi := qi) m x.1 x.2
+    rw [hc, kK_gv, smul_smul]
+
+end Trace
 
 end QOU.Mass.QuantumSl2.Alg
