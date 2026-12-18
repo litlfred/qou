@@ -44,7 +44,7 @@ P5  Gauss-Bonnet balance for the flat metric |omega| of a differential with zero
     balanced (all turnings 0): order(piece) = -chi(piece), i.e. order 1 in A (k=2),
     2 in B (k=3), 3 in C (k=4): ord + 1 = k.
 
-Run log: (first run below; see witness)
+Run log: first run 2026-12-18, all of P1-P5 PASS, no deviation from the expectations above.
 """
 import itertools
 import json
