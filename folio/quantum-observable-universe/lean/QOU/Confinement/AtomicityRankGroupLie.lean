@@ -29,9 +29,9 @@ This file proves it for every `SLₙ` and every `Sp₂ₗ`, so in particular for
 `Matrix.symplecticGroup l F`, whose `AlgebraicGroupRank` datum is the dimension of the Lie
 algebra of the diagonal torus. Corollaries `sl3_groupRank_eq_two`, `sp4_groupRank_eq_two`.
 
-What stays a definition, not a theorem here: that the diagonal torus is a maximal torus of
-`SLₙ` and `Sp₂ₗ` (standard: it is its own centralizer; Milne, *Algebraic Groups*, §17, §21).
-The Lean does show its Lie algebra contains the Engel subalgebra of a regular element
+Maximality of the diagonal torus is proved in `DiagonalTorusMaximal` (char 0): it contains a
+regular element, so any commuting set of group elements containing it is diagonal. The Lean
+here also shows its Lie algebra contains the Engel subalgebra of a regular element
 (`finrank_engel_diagonal_le`, `finrank_engel_spDiag_le`), i.e. it is a Cartan subalgebra by
 dimension. Field-bound for the dimension statements only; the tangent computations are over a
 commutative ring.

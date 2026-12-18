@@ -799,6 +799,7 @@ import QOU.Confinement.AtomicityFormInvariance
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.AtomicityRankGroupLie
 import QOU.Confinement.CommutantDimension
+import QOU.Confinement.DiagonalTorusMaximal
 import QOU.Confinement.LieRankSl
 import QOU.Confinement.LieRankSp
 import QOU.Confinement.AtomicityFromSelfDuality
