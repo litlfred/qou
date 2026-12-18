@@ -100,8 +100,10 @@ theorem sum_normSq_character (V : FDRep ℂ G) [CategoryTheory.Simple V] :
   have horth := FDRep.char_orthonormal V V
   rw [if_pos ⟨CategoryTheory.Iso.refl V⟩] at horth
   have hsum : (∑ g, V.character g * V.character g⁻¹) = (Fintype.card G : ℂ) := by
-    have := congrArg (fun z => (Fintype.card G : ℂ) • z) horth
-    simpa only [smul_eq_mul, ← mul_assoc, mul_invOf_self, one_mul, mul_one] using this
+    have hc : (Nat.card G : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
+    have := congrArg (fun z => (Nat.card G : ℂ) * z) horth
+    simp only [← mul_assoc, mul_inv_cancel₀ hc, one_mul, mul_one] at this
+    rw [this, Nat.card_eq_fintype_card]
   have : ((∑ g, Complex.normSq (V.character g) : ℝ) : ℂ) = ((Fintype.card G : ℝ) : ℂ) := by
     rw [Complex.ofReal_sum]
     simp only [← Complex.mul_conj, ← Complex.star_def, ← character_inv_eq_conj]
