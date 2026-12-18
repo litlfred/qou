@@ -98,9 +98,31 @@ relative signs s₀ below are derived; the values of χ and C stay unadopted (ow
 | Witt factor orientations (Y vs colour, colour vs isospin) | none | **+1, forced** by the glue | `witt_relative_bits_derived` (`glue_orientations_iff`, PR #11752) |
 | common Witt orientation of the glue | χ·C | flipped by each bit, fixed by the product | `witt_common_orientation_sign`, `conj_zpow_eq_inv` |
 | sign of Y as seen by the glue | none | invisible in both orientations | `witt_blind_to_Y_sign` |
+| CKM CP phase (sign of the Jarlskog invariant) | C (not χ, not χ·C), conditional on `conj:ckm-hodge-dual-coupling` | flips with C; same character as Y, so sign(J_CKM)·sign(Y) is a C-invariant | PR #15461 R9 `holomorphic_definite_cp_parity`, `real_spurions_no_cp` |
 
 **Answer to the Witt-class lead (PR #11752):** the two relative orientation bits of the
 hypercharge glue are **not** χ and C. They are not free at all: the glue forces them to +1. The one
 orientation left (the common one) lives on twists, which sit on the unit circle, where
 conjugation is inversion, so χ and C act on it the same way: it reads the product χ·C. The sign
 of Y is not seen by the glue; its bit is C relative to the T₃ order.
+
+## CKM CP phase (2026-12-18, hub request from the CKM front, PR #15461)
+
+On the Hodge-dual route (#15461 R9) the down→up coupling map is `S₅`-equivariant and
+holomorphic, so it is a scalar or a multiple of the Hodge `J` on the multiplicity plane of
+`H¹(Bring; ℝ)`. The scalar case gives real couplings and a zero plaquette
+(`cp_even_map_gives_no_cp`, `real_spurions_no_cp`), so all CP violation comes from the `J` part.
+The real structure `σ` (complex conjugation, the bit **C**) anticommutes with `J`, so reversing
+C sends the coupling `a·J ↦ −a·J` and the Jarlskog plaquette to its negative: the CKM CP phase
+is the row **s₀·C**.
+
+The time bit χ (`σ ↦ σ⁻¹`, `q ↦ q⁻¹`) does not act on it: the texture lives in `H¹(Bring)` and
+carries no `q`, and at real `q₀` conjugation and inversion are independent
+(`BringConjGm.conj_not_inversion_at_real`). So it is neither `χ` nor `χ·C`.
+
+Consequence: the CKM CP phase and the hypercharge sign carry the same character C. Their
+product is C-invariant, so on this route "the sign of J_CKM is tied to the sign of Y" is a
+derived relative sign, not a second choice. The value of C stays unadopted (owner ruling
+2026-12-04). Conditional on the named conjecture `conj:ckm-hodge-dual-coupling` (bean
+`qou-jyhx`); if CP violation came from a `q`-dependent source instead, this row would need
+re-checking against χ.
