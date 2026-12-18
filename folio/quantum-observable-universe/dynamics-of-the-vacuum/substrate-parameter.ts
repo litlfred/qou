@@ -15,10 +15,14 @@ export default definition({
     "cor:vacuum-ring",
     "def:categorical-trace",
     "ex:universal-temperley-lieb-vacuum-ring",
-    "thm:su2-emergence",
   ],
   examples: ["ex:aether-parameter-su2"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "Moved to the new chapter Dynamics of the Vacuum, before observability (owner taps 2026-12-18, \"go. implement\" on the Vol I vacuum plan; this supersedes the Dec 16 placement right after SU(2) emergence, Chapter I.1 stays q-free). The SU(2)-emergence citation is now a forward pointer in the text, not a use: the definition needs only (k, delta).",
+    },
     {
       kind: "note",
       date: "2026-12-16",
