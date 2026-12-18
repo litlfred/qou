@@ -77,6 +77,9 @@ So the sign of the n–p trace splitting is exactly the side of 1 on which q lie
   - q < 1 if mass increases with the trace (ε = 1).
 - **Model assumption, stated.** The field `decays` reads sign(m_n − m_p) as ε·sign(Δtr_M). That assumes the nucleon masses depend on the trace alone, through a strictly monotone f, with no electromagnetic or other separate term. Under that assumption, β decay (m_n − m_p > m_e > 0) implies 0 < ε·N(s); it is an implication, not an equivalence.
 - No number enters. The bit becomes "the neutron decays: yes or no", once the direction of f is derived. That derivation is open.
+- **Electromagnetic term (added 2026-12-18).** The "no separate term" assumption can be relaxed in one direction. `neutronBetaDecays_of_split_with_em`: if m_n − m_p = c·(ε·N(s)) + e with c > 0 and e ≤ 0, a positive split still gives 0 < ε·N(s). The neutron–proton Coulomb difference is non-positive (`neutron_minus_proton_coulomb_charge_splits_negative` in PR #15383), so it is such an e.
+
+**Since 2026-12-17: the direction is a named premise, not yet derived.** PR #15383 (`QOU/StandardModel/NeutronProtonTraceToMassSignLockN5N26.lean`) works with a different trace: the channel fidelities X_uud, X_udd at the two-row Markov parameter z = q³/(1+q²), with 4(q+q⁻¹)²(X_uud − X_udd) = (q − q⁻¹)((q² + 1 + q⁻²)² + 1). It has the same sign pattern as N(s) here: neutron minus proton is negative exactly when q > 1. Its direction comes from vacuum passivity (N18 + N24: excitation energy strictly decreasing in fidelity). That is the ε = −1 case here. Together with the non-positive Coulomb term, β decay then selects q > 1. That premise sits in the class `N5TraceOnlyNucleonMassPremise`, which has no global instance. So the direction of f is now isolated as one named premise, the same in both traces, but it is still a premise. The N5 row of the named-choices table still lists it as pending.
 
 ## 4. Other rows that a yes/no process outcome could tie
 

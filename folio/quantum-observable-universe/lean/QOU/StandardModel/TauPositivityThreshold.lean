@@ -236,6 +236,19 @@ theorem side_of_one_of_decay {s ε : K} (hs : 0 < s) (h : NeutronBetaDecays s ε
       have := h.decays; rw [he, one_mul] at this; exact this
     have := (deltaNum_pos_iff hs).1 hpos; nlinarith
 
+/-- **A separate electromagnetic term of known sign does not change the conclusion.** Write
+the mass split as `m_n − m_p = c·(ε·N(s)) + e` with a positive scale `c` and an
+electromagnetic part `e ≤ 0` (the neutron–proton Coulomb difference is non-positive: the
+charge differences of `udd` minus `uud` are all negative). If the split is positive, the
+trace part alone is positive, so the named hypothesis holds. -/
+theorem neutronBetaDecays_of_split_with_em {s ε c e : K} (hε : ε = 1 ∨ ε = -1)
+    (hc : 0 < c) (he : e ≤ 0) (h : 0 < c * (ε * deltaNum s) + e) :
+    NeutronBetaDecays s ε := by
+  refine ⟨hε, ?_⟩
+  by_contra hn
+  push_neg at hn
+  nlinarith [mul_nonpos_of_nonneg_of_nonpos hc.le hn]
+
 end BetaDecay
 
 end QOU.StandardModel.TauPositivityThreshold
