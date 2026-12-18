@@ -61,6 +61,9 @@ Proved here (Part 1, over any commutative ring `K`):
 -- Ref: [dubois-violette-todorov2018] Dubois-Violette & Todorov (2018), Exceptional quantum geometry and particle physics II, Nucl. Phys. B 938, 751–761 — 1 ⊕ 3 decomposition of O under su(3) = ker(ev_e)
 -/
 
+-- Lean v4.35 port: `LieRing.ofAssociativeRing` is no longer a global instance.
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 namespace QOU.StandardModel
 
 open QOU.IwahoriHecke.TensorEmbedGL QOU.IwahoriHecke.JimboClassicalLimit Matrix
@@ -107,9 +110,10 @@ theorem smul_lie_eq_zero_of_primDelta_commute {K : Type*} [CommRing K] {g : Type
     (hΦ : ∀ x, rCheckN q qi * primDelta (Φ x) = primDelta (Φ x) * rCheckN q qi) (x y : g) :
     (q - 1) • ⁅x, y⁆ = 0 := by
   apply hinj
-  rw [LieHom.map_smul, LieHom.map_lie, LieHom.map_zero, Ring.lie_def]
+  rw [map_smul, LieHom.map_lie, map_zero, Ring.lie_def]
   ext a b
-  simp only [smul_apply, sub_apply, mul_apply, zero_apply, smul_eq_mul, mul_sub]
+  rw [smul_apply (A := _), sub_apply (A := _), mul_apply, mul_apply, zero_apply (m := _), smul_eq_mul,
+    mul_sub]
   exact sub_eq_zero.mpr (smul_commutator_entry_eq_of_offdiag _ _ _
     (fun a b hab => (offdiag_of_primDelta_commute_rCheckN q qi _ (hΦ x) a b hab).1)
     (fun a b hab => (offdiag_of_primDelta_commute_rCheckN q qi _ (hΦ y) a b hab).1) a b)
@@ -122,7 +126,7 @@ theorem q_eq_one_of_primDelta_commute {K : Type*} [CommRing K] {g : Type*} [LieR
     (hinj : Function.Injective Φ)
     (hΦ : ∀ x, rCheckN q qi * primDelta (Φ x) = primDelta (Φ x) * rCheckN q qi)
     {x y : g} (hxy : ⁅x, y⁆ ≠ 0) : q = 1 :=
-  sub_eq_zero.mp ((smul_eq_zero.mp
+  sub_eq_zero.mp ((NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero
     (smul_lie_eq_zero_of_primDelta_commute q qi Φ hinj hΦ x y)).resolve_right hxy)
 
 end QOU.StandardModel
@@ -894,18 +898,18 @@ theorem lie3End_commutes_of_mem_slEnd {x : Module.End R (Fin 3 → R)} (hx : x �
       add_mem' := by
         rintro a b ⟨ha1, ha2⟩ ⟨hb1, hb2⟩
         show _ ∧ _
-        rw [LieHom.map_add, LinearMap.comp_add, LinearMap.add_comp, LinearMap.comp_add,
+        rw [map_add, LinearMap.comp_add, LinearMap.add_comp, LinearMap.comp_add,
           LinearMap.add_comp, ha1, hb1, ha2, hb2]
         exact ⟨rfl, rfl⟩
       zero_mem' := by
         show _ ∧ _
-        rw [LieHom.map_zero]
+        rw [map_zero]
         exact ⟨by rw [LinearMap.comp_zero, LinearMap.zero_comp],
           by rw [LinearMap.comp_zero, LinearMap.zero_comp]⟩
       smul_mem' := by
         rintro c a ⟨ha1, ha2⟩
         show _ ∧ _
-        rw [LieHom.map_smul, LinearMap.comp_smul, LinearMap.smul_comp, LinearMap.comp_smul,
+        rw [map_smul, LinearMap.comp_smul, LinearMap.smul_comp, LinearMap.comp_smul,
           LinearMap.smul_comp, ha1, ha2]
         exact ⟨rfl, rfl⟩
       lie_mem' := by
