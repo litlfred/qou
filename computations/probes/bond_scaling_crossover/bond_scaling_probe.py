@@ -19,12 +19,6 @@ R = sp.Rational
 def N60(x): return sp.N(x, 60)
 def nstr(x, k): return mp.nstr(mp.mpf(str(N60(x))), k)
 def le(a, b): return bool(N60(b - a) >= 0)
-def argmin(xs, f):
-    best, bv = None, None
-    for x in xs:
-        v = N60(f(x))
-        if bv is None or v < bv: best, bv = x, v
-    return best
 
 # Comparison data (not measured; corpus tables), exact decimal strings:
 #   C_y, c_fcc: Coulomb effective-radius constants c_eff(A), point-charge arm P, and its FCC limit,
@@ -116,10 +110,10 @@ def cost(A, y, k):
 ks = [R(i, 50) for i in range(-100, 2001)]  # -2 .. 40
 per = {}
 for n, (A, y) in series.items():
-    bk = argmin(ks, lambda k: sse(n, k))
+    bk = min(ks, key=lambda k: N60(sse(n, k)))
     c, mr, am = cost(A, y, bk); per[n] = {"k": nstr(bk, 5), "max_rel_resid": nstr(mr, 4), "a": nstr(am, 5)}
     # sensible only where 1+k x > 0 across points
-bks = argmin(ks, lambda k: sp.Add(*[sse(n, k) for n in series]))
+bks = min(ks, key=lambda k: N60(sp.Add(*[sse(n, k) for n in series])))
 shared = {n: nstr(cost(A, y, bks)[1], 4) for n, (A, y) in series.items()}
 out["P4"] = {"per_series": per, "shared_k": nstr(bks, 5), "shared_k_max_rel_resid": shared}
 kv = [R(per[n]["k"]) for n in per]
