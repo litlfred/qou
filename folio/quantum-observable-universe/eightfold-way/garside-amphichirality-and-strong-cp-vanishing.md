@@ -9,7 +9,7 @@ $$
   \qquad (\forall\,k \in \mathbb{Z}).
 $$
 
-2. *Universal level-$N$ Ocneanu Markov bar-equivariance and vanishing bar-odd trace.* For every Schur--Weyl level $N \ge 1$ ([color framing](#prop:sl-n-color-framing)), the level-$N$ Ocneanu Markov parameter $z_N(q) = q^N / [N]_q$ \cite{jones1987} satisfies $[N]_q = [N]_{q^{-1}}$ and the cleared bar-step identity $q^N - q^{-N} = (q - q^{-1})\,[N]_q$. Under the Kazhdan--Lusztig mirror algebra isomorphism $H_3(R, q^{-1}) \xrightarrow{\sim} H_3(R, q)$ sending $T_i(q^{-1}) \mapsto T_i(q)^{-1}$ \cite{kazhdan-lusztig1979}, the $[N]_q^2$-cleared level-$N$ Ocneanu trace $\mathrm{tr}_M^{(N),\mathrm{cl}}(q, q^{-1}; -)$ on the six-dimensional free $R$-module $H_3(R, q)$ is conjugation-invariant and bar-equivariant, forcing exact bar-evenness on every integer power $g(q)^k := \bigl(T_0(q)T_1(q)^{-1}\bigr)^k$:
+2. *Universal level-$N$ Ocneanu Markov bar-equivariance and vanishing bar-odd trace.* For every Schur--Weyl level $N \ge 1$ ([color framing](#prop:sl-n-color-framing)), the level-$N$ Ocneanu Markov parameter $z_N(q) = q^N / [N]_q$ \cite{jones1987} satisfies $[N]_q = [N]_{q^{-1}}$ and the cleared bar-step identity $q^N - q^{-N} = (q - q^{-1})\,[N]_q$. Under the Kazhdan--Lusztig mirror algebra isomorphism $\Phi_h \colon H_3(R, q^{-1}) \xrightarrow{\sim} H_3(R, q)$ sending $T_i(q^{-1}) \mapsto T_i(q)^{-1}$ (its inverse is the same construction $\Phi_{-h}$ with $q$ and $q^{-1}$ exchanged) \cite{kazhdan-lusztig1979}, the $[N]_q^2$-cleared level-$N$ Ocneanu trace $\mathrm{tr}_M^{(N),\mathrm{cl}}(q, q^{-1}; -)$ on the six-dimensional free $R$-module $H_3(R, q)$ is conjugation-invariant and bar-equivariant, forcing exact bar-evenness on every integer power $g(q)^k := \bigl(T_0(q)T_1(q)^{-1}\bigr)^k$:
 
 $$
   \mathrm{tr}_M^{(N),\mathrm{cl}}\!\bigl(q, q^{-1};\,g(q)^k\bigr)
@@ -22,8 +22,8 @@ $$
 3. *Cubic annihilator and $(q, q^{-1})$-symmetric Chebyshev closed forms at levels $2$ and $3$.* In $H_3(R, q)$, both $g$ and $g^{-1}$ are annihilated by $(X - 1)\bigl(X^2 - (1 - q^2 - q^{-2})X + 1\bigr) = 0$. Defining the two-variable Chebyshev sequence $c_0(u) := 2$, $c_1(u) := u$, $c_{n+2}(u) := u\,c_{n+1}(u) - c_n(u)$ in $R$ at $u := 1 - q^2 - q^{-2}$, the cleared level-$2$ and level-$3$ traces take manifestly $(q \leftrightarrow q^{-1})$-invariant forms for all $k \in \mathbb{Z}$:
 
 $$
-  [2]_q\,\mathrm{tr}_M^{(2),\mathrm{cl}}\!\bigl(q, q^{-1};\,g^k\bigr)
-    \;=\; [2]_q\,\bigl((q^2 + q^{-2}) + c_{|k|}(1 - q^2 - q^{-2})\bigr),
+  \mathrm{tr}_M^{(2),\mathrm{cl}}\!\bigl(q, q^{-1};\,g^k\bigr)
+    \;=\; (q^2 + q^{-2}) + c_{|k|}(1 - q^2 - q^{-2}),
 $$
 
 $$
@@ -43,4 +43,4 @@ $$
     \;=\; (q^{13} - q^{-13}) + 2(q^{11} - q^{-11}) + 3(q^9 - q^{-9}) + 2(q^7 - q^{-7}) + (q^5 - q^{-5}) \;>\; 0,
 $$
 
-whereas the mirror-paired singlet sum $T_0^9 + \mathrm{mirror}(T_0^9)$ and every balanced chiral/anti-chiral flux-tube configuration have zero total writhe and zero bar-odd Ocneanu trace at every level $N \in \mathbb{N}$.
+where $\Delta_{\mathrm{bar}}\,\mathrm{tr}_M^{(N),\mathrm{cl}}(x) := \mathrm{tr}_M^{(N),\mathrm{cl}}\bigl(q, q^{-1};\,x(q)\bigr) - \mathrm{tr}_M^{(N),\mathrm{cl}}\bigl(q^{-1}, q;\,x(q^{-1})\bigr)$; both formulas hold over every commutative ring, and the positivity uses $q > 1$. By contrast, balanced mirror pairs have no bar-odd part: over every commutative ring, for arbitrary $x \in H_3(R, q)$ and $y \in H_3(R, q^{-1})$, the pair $x + \Phi_h(y) \in H_3(R, q)$ and its $(q \leftrightarrow q^{-1})$ swap image $y + \Phi_{-h}(x) \in H_3(R, q^{-1})$ have equal cleared level-$N$ traces for every $N \in \mathbb{N}$, with $\Phi_{\pm h}$ the mirror isomorphisms of item 2. In particular the mirror-paired singlet sum $T_0^9 + \mathrm{mirror}(T_0^9)$ (writhes $+9$ and $-9$) has zero bar-odd Ocneanu trace at every level $N \in \mathbb{N}$.
