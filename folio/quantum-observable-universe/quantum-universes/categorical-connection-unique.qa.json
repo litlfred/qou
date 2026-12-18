@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "592a17278d37",
+          "ts": "d49f5f02a91c",
+          "lean": "fe4d7ba1fadd",
+          "lean_statement": "1f9abff77922"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:18:37.779Z",
+        "reviewed_sha": "09b2f4ff5a67accbe1459cf7d78ee63a714171bb",
+        "evidence": "lean.ref UniversalCalculus.derivation_affine (categorical-connection-exists-braided.lean:313, compiled, axioms propext only): for a monoid object A of a preadditive monoidal category and any bimodule object M (here A otimes Omega^1(A)), two Leibniz morphisms differ by exactly one Leibniz morphism (ExistsUnique omega, IsDerivation omega and delta2 = delta1 + omega) = the displayed 'nabla2 - nabla1 in Der' and the free-transitive part of the affine structure. Connections are by def:categorical-connection homogeneous Leibniz maps, so this is the statement. Nonemptiness rests on prop:categorical-connection-exists / -braided as the proof says. R-module structure on Der and the Ad(A) identification are stated as not formalised (author note; the .md reads the Ad(A) form conditionally). Nit, not blocking: closure under adding a derivation is not a separate conjunct of derivation_affine (it is in the element-level affine_over_derivations, categorical-connection-unique.lean:91, from main #15340); one-line addition would make it explicit."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T14:18:37.779Z"
+}

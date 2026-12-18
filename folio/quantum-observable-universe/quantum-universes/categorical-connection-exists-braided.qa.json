@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b9f5e3666f12",
+          "ts": "f30f917f5aaa",
+          "lean": "0954579cdae8",
+          "lean_statement": "e047b668b810"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:18:37.730Z",
+        "reviewed_sha": "09b2f4ff5a67accbe1459cf7d78ee63a714171bb",
+        "evidence": "categorical-connection-exists-braided.lean:301 universal_calculus (compiled in private overlay, axioms propext/Classical.choice/Quot.sound). Hypotheses Mon C in a Preadditive MonoidalPreadditive monoidal category + HasKernel mu = the .md's 'preadditive, otimes additive in each variable, mu has a kernel'; no braiding used, as the .md says. Item 1 = omegaBimod (Bimod structure on ker mu, actions corestricted outer multiplications); item 2 = isDerivation_d (IsDerivation is the bimodule Leibniz triangle mu>>d = (A◁d)>>actL + (d▷A)>>actR); item 3 = exists_universal (ExistsUnique bimodule morphism phi with d>>phi = delta); item 4 = d_eq_zero_iff (stronger: iff). Conclusion not assumed; IsDerivation is a Prop def, not a class field. Trace tau of the QU not used (not needed)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T14:18:37.730Z"
+}
