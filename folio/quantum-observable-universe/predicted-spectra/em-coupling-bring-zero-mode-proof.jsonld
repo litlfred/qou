@@ -25,6 +25,7 @@
     "references/ratcliffe"
   ],
   "leanRef": "qou:QOU.Archimedean.bring_zero_mode_additive_form",
+  "proofSketch": true,
   "text": "em-coupling-bring-zero-mode-proof.md",
   "provenance": "authored"
 }

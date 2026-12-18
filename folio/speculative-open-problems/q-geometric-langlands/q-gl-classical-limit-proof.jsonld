@@ -17,6 +17,7 @@
     "geometric-langlands",
     "proof-sketch"
   ],
+  "proofSketch": true,
   "text": "q-gl-classical-limit-proof.md",
   "provenance": "authored"
 }
