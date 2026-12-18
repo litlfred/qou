@@ -20,9 +20,8 @@ On the `Module.End` chain (`QuantumSl2IrrepEnd`, unbalanced weight basis
   modules of the same finite rank is injective) makes `cgMap` an isomorphism (`cgEquiv`), with
   `cgInv` its two-sided inverse (`cgInv_cgMap`).
 
-The case `n = 0` is `V_2 ⊗ V_2 ≅ V_3 ⊕ V_1`. This replaces the field `Matrix` files
-`QuantumSl2Irreps` and `QuantumSl2CGGeneral`: the only hypotheses are `q · qi = 1` and, for the
-inverse, that `[n+2]` is a unit.
+The case `n = 0` is `V_2 ⊗ V_2 ≅ V_3 ⊕ V_1`. No field is needed: the only hypotheses are
+`q · qi = 1` and, for the inverse, that `[n+2]` is a unit.
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", VII.7 (Clebsch–Gordan for `U_q(sl₂)`)
 -/
