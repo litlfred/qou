@@ -8,7 +8,7 @@ export default proposition({
     validation: "leanok",
   },
   tags: ["coend", "co-ribbon", "reconstruction", "twist", "framing", "post-transcription"],
-  uses: ["def:quantum-universe", "prop:full-twist-twists", "prop:self-dual-loop-sign"],
+  uses: ["def:quantum-universe", "def:quantum-universe-model", "prop:full-twist-twists", "prop:self-dual-loop-sign"],
   cites: ["majid1995", "lyubashenko1995", "kassel1995"],
   provedIn: { cite: "majid1995", locator: "Ch. 9 (Representation theory, pp. 436-526: reconstruction of a dual-quasitriangular Hopf algebra from a braided fibre functor); Ch. 10 (braided groups, the coend in the category itself). Section numbers unverified." },
   authorNotes: [
