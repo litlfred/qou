@@ -698,8 +698,7 @@
    "field-tactic": 2
   },
   "BraidKnotOctonion/SchurWeylTrace.lean": {
-   "field-class": 2,
-   "field-tactic": 14
+   "field-class": 2
   },
   "BraidKnotOctonion/SecondMomentKernelVanishes.lean": {
    "field-tactic": 1
