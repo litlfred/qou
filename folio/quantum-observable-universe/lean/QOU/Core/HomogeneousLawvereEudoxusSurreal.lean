@@ -7,6 +7,7 @@ import Mathlib.Data.PNat.Basic
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Data.Rat.Floor
 
+
 /-!
 # QOU.Core.HomogeneousLawvereEudoxusSurreal — division-free Lawvere cuts, Eudoxus slopes, Stern–Brocot paths, and Conway-graded surreal jets
 
@@ -1466,7 +1467,7 @@ noncomputable instance : LinearOrder (ConwayLaurent R) where
       have hba : a - b = -(b - a) := by ring
       exact Or.inr (hba ▸ hneg)
   toDecidableLE a b :=
-    decidable_of_iff (¬ (b - a).toLaurent.support.Nonempty ∨ 0 < leadCoeff (b - a))
+    decidable_of_iff (¬ (b - a).toLaurent.coeff.support.Nonempty ∨ 0 < leadCoeff (b - a))
       (by rw [le_def, Pos, support_nonempty_iff, not_ne_iff, sub_eq_zero, eq_comm])
 
 instance : IsOrderedAddMonoid (ConwayLaurent R) where

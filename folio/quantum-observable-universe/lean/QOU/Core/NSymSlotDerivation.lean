@@ -5,6 +5,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
+
 /-!
 # QOU.QuantumObservableUniverses.NSymSlotDerivation
 
@@ -218,7 +219,7 @@ theorem qtr_S_div_qtr_one (hq2 : IsUnit (q ^ 2 + 1)) :
     have hfac : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by
       linear_combination -q * e
     rw [hfac]
-    exact hq2.mul (isUnit_ring_inverse.mpr hq)
+    exact hq2.mul (isUnit_ringInverse.mpr hq)
   have es := Ring.mul_inverse_cancel _ hs
   rw [qtr_S q hq, qtr_one q hq, ← Ring.inverse_pow]
   generalize Ring.inverse (q + Ring.inverse q) = T at *

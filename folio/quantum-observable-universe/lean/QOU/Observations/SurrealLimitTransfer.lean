@@ -1,6 +1,7 @@
 import QOU.Observations.StandardPart
 import QOU.Core.CutLimit
 
+
 /-!
 # QOU.AppendixSurreals.SurrealLimitTransfer — limits as surreal equalities
 
@@ -161,11 +162,11 @@ yet, so at `𝐍𝐨` the statement stays a conjecture. -/
 
 /-- The six transfer properties of one ω-evaluation map `ev`. -/
 def IsLimitTransfer (ev : (ℕ → ℝ) → K) : Prop :=
-  (∀ r : ℝ, ev (fun _ => r) = ofReal r) ∧
+  (∀ r : ℝ, ev (fun _ => r) = ofReal (K := K) r) ∧
   (∀ a b : ℕ → ℝ, ev (fun n => a n + b n) = ev a + ev b) ∧
   (∀ a b : ℕ → ℝ, ev (fun n => a n * b n) = ev a * ev b) ∧
   (∀ a b : ℕ → ℝ, EventuallyLE a b → ev a ≤ ev b) ∧
-  (∀ (a : ℕ → ℝ) (L : ℝ), TendstoReal a L → IsClose (ev a) (ofReal L))
+  (∀ (a : ℕ → ℝ) (L : ℝ), TendstoReal a L → IsClose (ev a) (ofReal (K := K) L))
 
 /-- **Conjecture (surreal limit transfer), typed.** Some ω-evaluation of
     real sequences into `K` has the transfer properties. -/

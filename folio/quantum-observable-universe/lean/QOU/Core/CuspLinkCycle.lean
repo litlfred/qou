@@ -2,6 +2,7 @@
 import QOU.Core.CuspWalkHolonomy
 import QOU.Core.IdealGluingCycles
 
+
 /-!
 # QOU.Core.CuspLinkCycle — walking round a vertex of the cusp link
 
@@ -73,7 +74,7 @@ theorem cuspReach_edgeCorner (hwf : G.WellFormed) {pair : Fin n → Fin 4 → SL
     CuspReach G pair c₀ (edgeCorner G φ m s)
       (h * cycleHol G (fun x => pair x.1 x.2) φ s) := by
   induction s with
-  | zero => simpa [cycleHol_zero] using hr
+  | zero => simpa [cycleHol_zero, edgeCorner] using hr
   | succ s ih =>
     have hne := (edgeCorner_ne hwf φ m hk hl s).1
     have hst := CuspReach.step (G := G) (pair := pair) (G.next^[s] φ).2.1 hne.symm ih
