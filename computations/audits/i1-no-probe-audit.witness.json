@@ -1345,12 +1345,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/fluid-dynamics/helicity-conservation.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.ts",
         "label": "prop:helicity-conservation",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean",
+        "lean_path": "content/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 0,
@@ -1358,12 +1358,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.ts",
         "label": "prop:kelvin-dispersion-derivation",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.lean",
+        "lean_path": "content/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 0,
@@ -1553,7 +1553,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/fluid-dynamics/two-vortex-channel-algebra.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/two-vortex-channel-algebra.ts",
         "label": "prop:two-vortex-channel-algebra",
         "kind": "proposition",
         "sibling_lean_exists": false,

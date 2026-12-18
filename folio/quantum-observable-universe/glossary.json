@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T19:47:10.529Z",
+  "generated": "2026-12-18T20:45:28.568Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -1038,6 +1038,15 @@
       "lean": "qou:QOU.Confinement.colour_factor_nucleon_blind"
     },
     {
+      "slug": "colour-vacuum-ring",
+      "chapter": "eightfold-way",
+      "chapterTitle": "The Eightfold Way and Flavor Structure",
+      "section": "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet",
+      "block": "def:flavoured-quantum-observable-universe",
+      "kind": "definition",
+      "lean": "qou:QOU.FlavouredQuantumObservableUniverse"
+    },
+    {
       "slug": "colour-weak-kron-schur-coupling",
       "chapter": "appendix-standard-model",
       "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
@@ -1198,6 +1207,15 @@
       "block": "def:covalent-bond-types",
       "kind": "definition",
       "lean": "qou:QOU.Organic.CovalentBond"
+    },
+    {
+      "slug": "covariant-q-laplacian",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "Covariance on the quantum plane",
+      "block": "def:covariant-q-laplacian",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumGroup.CovariantQLaplacian.casimir"
     },
     {
       "slug": "covering-map",
@@ -3964,9 +3982,9 @@
     },
     {
       "slug": "q-navier-stokes",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "The $q$-Navier--Stokes system and two-vortex scattering channels",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "q-Navier--Stokes and vortices",
       "block": "def:q-navier-stokes",
       "kind": "definition",
       "lean": "qou:QNavierStokes"
@@ -4045,9 +4063,9 @@
     },
     {
       "slug": "qns-unit-layers",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "q-Navier--Stokes and vortices",
       "block": "def:qns-unit-layers",
       "kind": "definition",
       "lean": "qou:QOU.FluidDynamics.qns_unit_layers"
@@ -4134,10 +4152,28 @@
       "lean": "qou:QOU.quantumPlanckConstant"
     },
     {
+      "slug": "quantum-plane",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "Covariance on the quantum plane",
+      "block": "def:quantum-plane-covariant-action",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumGroup.QuantumPlaneCovariant.planeRep"
+    },
+    {
+      "slug": "quantum-plane-covariant-action",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "Covariance on the quantum plane",
+      "block": "def:quantum-plane-covariant-action",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumGroup.QuantumPlaneCovariant.planeRep"
+    },
+    {
       "slug": "quantum-pressure",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "$q$-deformed hydrodynamics and simplicial quantum pressure",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Quantum pressure",
       "block": "def:quantum-pressure",
       "kind": "definition",
       "lean": "qou:QOU.Information.QuantumPressureWellFormed.partitionZ"
@@ -4198,9 +4234,9 @@
     },
     {
       "slug": "quantum-volume",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "$q$-deformed hydrodynamics and simplicial quantum pressure",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Quantum pressure",
       "block": "def:quantum-volume",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumVolume"
@@ -5358,6 +5394,15 @@
       "lean": null
     },
     {
+      "slug": "vacuum-ring",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
+      "block": "def:fundamental-object",
+      "kind": "definition",
+      "lean": "qou:QOU.FundamentalObject"
+    },
+    {
       "slug": "valuation",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -5573,6 +5618,10 @@
     "row-tau-n-outer": [
       "prose:accuracy-dashboard",
       "prose:accuracy-dashboard"
+    ],
+    "vacuum-ring": [
+      "rem:glossary-vacuum-monoid",
+      "def:fundamental-object"
     ]
   }
 }
