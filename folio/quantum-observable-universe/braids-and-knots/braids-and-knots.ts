@@ -350,7 +350,6 @@ export default chapter({
         "colour-relabel-remark",
         "braid-base-field",
         "braid-lifting-compatibility",
-        "eigenbasis-structural-lemmas",
         "jones-markov-trace-stabilisation",
         "markov-disambiguation",
         "trace-locality-product-factorisation-check",

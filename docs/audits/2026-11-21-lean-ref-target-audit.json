@@ -1240,9 +1240,9 @@
    "lean_ref": "QOU.Braiding.skein_crossing_asymmetry",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.ts"
   },
   {
    "label": "prop:y-lambda-cyclotomic-factorization",
@@ -1492,7 +1492,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Eightfold/Sym2AdjointSpinTwo.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/quantum-observable-universes/sym2-adjoint-traceless-spin-two.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/sym2-adjoint-traceless-spin-two.ts"
   },
   {
    "label": "prop:demand-stability",
@@ -3840,9 +3840,9 @@
    "lean_ref": "QOU.Braiding.coulomb_strong_ratio_q_rational",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.ts"
   },
   {
    "label": "prop:categorical-reeb-unique",
@@ -6650,9 +6650,9 @@
    "lean_ref": "QOU.BraidKnot.ConfinementLocalConstancy",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.ts"
   },
   {
    "label": "prop:cs-evaluation-faithfulness",

@@ -2659,7 +2659,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/brings-surface/c-from-color-flavor-swap.ts",
+        "path": "folio/quantum-observable-universe/nuclear-interactions/c-from-color-flavor-swap.ts",
         "ref": "qou:QOU.BraidsAndKnots.CFromColorFlavorSwap",
         "kind": "conjecture",
         "pkg": "qou",
@@ -3044,7 +3044,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/inter-nucleon-channel-color-tube.ts",
         "ref": "qou:QOU.BraidsAndKnots.InterNucleonChannelColorTube",
         "kind": "conjecture",
         "pkg": "qou",
@@ -3465,7 +3465,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.ts",
         "ref": "qou:QOU.BraidKnot.ConfinementLocalConstancy",
         "kind": "proposition",
         "pkg": "qou",
@@ -3476,7 +3476,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -3484,7 +3484,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.ts",
         "ref": "qou:QOU.Braiding.coulomb_strong_ratio_q_rational",
         "kind": "proposition",
         "pkg": "qou",
@@ -3495,7 +3495,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -3890,7 +3890,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.ts",
         "ref": "qou:QOU.Braiding.skein_crossing_asymmetry",
         "kind": "proposition",
         "pkg": "qou",
@@ -3901,7 +3901,7 @@
         "lake_root_declares": true,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+          "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
           "folio/quantum-observable-universe/lean/QOU/Braiding/skein_crossing_asymmetry.lean"
         ],
         "grep_hit": true,
@@ -4369,7 +4369,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.ts",
         "ref": "qou:QOU.FluidDynamics.ns_kummer_specialisation",
         "kind": "proposition",
         "pkg": "qou",
@@ -4388,7 +4388,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction-computation.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-computation.ts",
         "ref": "qou:QOU.FluidDynamics.ns_obstruction_computation",
         "kind": "proposition",
         "pkg": "qou",
@@ -4407,7 +4407,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction-tower.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.ts",
         "ref": "qou:QOU.FluidDynamics.ns_obstruction_tower",
         "kind": "proposition",
         "pkg": "qou",
@@ -4426,7 +4426,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts",
         "ref": "qou:QOU.FluidDynamics.NSObstruction",
         "kind": "definition",
         "pkg": "qou",
@@ -4437,7 +4437,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.lean"
+          "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -4445,7 +4445,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.ts",
         "ref": "qou:QOU.GaugeFieldFluidDynamics.BoundaryObservability",
         "kind": "definition",
         "pkg": "qou",
@@ -4464,7 +4464,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/ns-singularity-descartes.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-singularity-descartes.ts",
         "ref": "qou:QOU.FluidDynamics.descartes_kummer_root_levels",
         "kind": "theorem",
         "pkg": "qou",
@@ -4521,7 +4521,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts",
         "ref": "qou:QOU.FluidDynamics.p1_nonlinear_uniqueness",
         "kind": "proposition",
         "pkg": "qou",
@@ -4540,7 +4540,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.ts",
         "ref": "qou:QOU.FluidDynamics.p1_spectral_sobolev",
         "kind": "proposition",
         "pkg": "qou",
@@ -4642,7 +4642,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/q-bkm-criterion.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-bkm-criterion.ts",
         "ref": "qou:QOU.FluidDynamics.q_bkm_criterion",
         "kind": "theorem",
         "pkg": "qou",
@@ -4680,7 +4680,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-wellposedness.ts",
         "ref": "qou:QOU.FluidDynamics.q_ns_wellposedness",
         "kind": "theorem",
         "pkg": "qou",
@@ -4756,7 +4756,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-peter-weyl.ts",
         "ref": "qou:QOU.FluidDynamics.quantum_peter_weyl",
         "kind": "theorem",
         "pkg": "qou",
@@ -4775,7 +4775,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/fluid-dynamics/reeb-beltrami-regular-flow.ts",
+        "path": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-beltrami-regular-flow.ts",
         "ref": "qou:QOU.FluidDynamics.BeltramiSteadyEuler.L3.deformation_V",
         "kind": "proposition",
         "pkg": "qou",
@@ -8434,7 +8434,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.ts",
         "ref": "qou:QOU.ShellCondensation.HomologicalConjecture",
         "kind": "conjecture",
         "pkg": "qou",
@@ -8445,7 +8445,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean"
+          "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -21567,7 +21567,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/quantum-observable-universes/archimedean-realisation-volume-compatibility.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/archimedean-realisation-volume-compatibility.ts",
         "ref": "qou:QOU.Archimedean.RealisationVolumeCompatibility.realisation_volume_compatibility",
         "kind": "conjecture",
         "pkg": "qou",
@@ -24192,7 +24192,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/quantum-observable-universes/sym2-adjoint-traceless-spin-two.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/sym2-adjoint-traceless-spin-two.ts",
         "ref": "qou:QOU.Eightfold.Sym2AdjointSpinTwo.adjoint_sym2_traceless_is_spin_two",
         "kind": "proposition",
         "pkg": "qou",

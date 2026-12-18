@@ -1985,7 +1985,7 @@
   "QOUBlocks:ClimaxVolumeMass.ConfinementLocalConstancy": {
    "library": "QOUBlocks",
    "module": "ClimaxVolumeMass.ConfinementLocalConstancy",
-   "source": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -1996,7 +1996,7 @@
   "QOUBlocks:ClimaxVolumeMass.CoulombStrongRatioQRational": {
    "library": "QOUBlocks",
    "module": "ClimaxVolumeMass.CoulombStrongRatioQRational",
-   "source": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2161,7 +2161,7 @@
   "QOUBlocks:ClimaxVolumeMass.SkeinCrossingAsymmetryProp": {
    "library": "QOUBlocks",
    "module": "ClimaxVolumeMass.SkeinCrossingAsymmetryProp",
-   "source": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2304,7 +2304,7 @@
   "QOUBlocks:FluidDynamics.NsObstruction": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.NsObstruction",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2315,7 +2315,7 @@
   "QOUBlocks:FluidDynamics.NsRegularQou": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.NsRegularQou",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4233,7 +4233,7 @@
   "QOUBlocks:MassEndomorphism.HomologicalShellCondensation": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.HomologicalShellCondensation",
-   "source": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8208,7 +8208,7 @@
   "QOUBlocks:Observations.TerminalResolutionProof": {
    "library": "QOUBlocks",
    "module": "Observations.TerminalResolutionProof",
-   "source": "folio/quantum-observable-universe/observations/terminal-resolution-proof.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/terminal-resolution-proof.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
