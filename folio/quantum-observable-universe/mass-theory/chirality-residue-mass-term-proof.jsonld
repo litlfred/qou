@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term"
   ],
+  "proofSketch": true,
   "text": "chirality-residue-mass-term-proof.md",
   "provenance": "authored"
 }
