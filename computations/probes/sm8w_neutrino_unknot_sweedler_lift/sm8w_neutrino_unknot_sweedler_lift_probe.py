@@ -63,10 +63,9 @@ def solve_ew_nv(qv: mpf, dps: int = 80) -> mpf:
     q8 = q_int_at(8, q=qv, dps=dps)
     t_ew = qv * (q2 / mpf(2)) * q4 * q6 * q8 + mpf(1) / mp.pi
     h_norm = q2 / (mpf(8) * mp.pi)
-    alpha_v = mp.findroot(
-        lambda a: mpf(1) / a - (t_ew - a * h_norm * (mpf(1) - hbar_sq * a)),
-        mpf(1) / t_ew,
-    )
+    from exact_algebraic import schwinger_branch
+    alpha_v = schwinger_branch(t_ew, h_norm, hbar_sq, s=-1, dps=dps)
+    assert abs(mpf(1) / alpha_v - (t_ew - alpha_v * h_norm * (mpf(1) - hbar_sq * alpha_v))) < mpf("1e-65")
     return mpf(1) / alpha_v
 
 
@@ -79,10 +78,10 @@ def solve_alpha_em(qv: mpf, dps: int = 80) -> mpf:
     q10 = q_int_at(10, q=qv, dps=dps)
     t_em = qv * q9 * q10 + mpf(2) / (mpf(3) * mp.pi)
     h_norm = q2 / (mpf(8) * mp.pi)
-    return mp.findroot(
-        lambda a: mpf(1) / a - (t_em + a * h_norm * (mpf(1) - hbar_sq * a)),
-        mpf(1) / t_em,
-    )
+    from exact_algebraic import schwinger_branch
+    alpha_em = schwinger_branch(t_em, h_norm, hbar_sq, s=1, dps=dps)
+    assert abs(mpf(1) / alpha_em - (t_em + alpha_em * h_norm * (mpf(1) - hbar_sq * alpha_em))) < mpf("1e-65")
+    return alpha_em
 
 
 def weak_vertex_t35_trace(qv: mpf) -> mpf:

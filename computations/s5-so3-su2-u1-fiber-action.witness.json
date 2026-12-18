@@ -1,19 +1,17 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-07T13:42:08.374243+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 173,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T07:30:56.898876+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 185,
   "computation": "s5-so3-su2-u1-fiber-action",
   "scriptFile": "s5_so3_su2_u1_fiber_action.py",
-  "scriptHash": "ebf04365abfd",
-  "scriptCommitSha": "d27b00274555af33d374d2929cab883aa273ee9d",
+  "scriptHash": "8dc79a6cb295",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -21,8 +19,17 @@
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/s5_so3_su2_u1_fiber_action.py"
+    ],
+    "reproduce": "python3 -u computations/s5_so3_su2_u1_fiber_action.py"
   },
   "description": "Icosahedral I=A5 in SO(3) branching of V_l (l<=6), Borromean Markov-trace h-coefficients, SU(2) binary-icosahedral double cover facts, and U(1) writhe/framing phase. RAW, audit-only. No tuning to h4=-3/4, m_n-m_p, spin, or hypercharge.",
   "auditOnly": "docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md",

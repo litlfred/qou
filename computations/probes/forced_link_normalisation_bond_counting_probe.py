@@ -136,7 +136,7 @@ def main() -> int:
     ratios_light = []
     for name, Z, N in ct.NUCLEI:
         A = Z + N
-        ta, tf, _, _ = tr_m_atom_zn(Z, N)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, max_rows=2)
         B_log = E0 * mp.log(tf / ta)
         B_norm = (A - 1) * EPS_BOND
         B_ame = ame_binding_mev(Z, A)

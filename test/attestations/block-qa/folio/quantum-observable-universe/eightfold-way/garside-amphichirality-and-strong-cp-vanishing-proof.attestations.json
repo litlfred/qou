@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/garside-amphichirality-and-strong-cp-vanishing-proof",
+    "path": "folio/quantum-observable-universe/eightfold-way/garside-amphichirality-and-strong-cp-vanishing-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7596cc29092b",
+          "ts": "0d33d1a54ede"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.194792Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "garside-amphichirality-and-strong-cp-vanishing-proof.md:19 item 3 negative k now follows the Lean (GarsideAmphichiralityAndTreeLevelStrongCpVanishing.lean:1199-1258 htr2_neg/htr3_neg: three_step_seq_eq on gluonUnitInv with hcubGi and base cases hgi1/hgi2). g^-1=T1T0-hT1 matches hgi1; cubic is self-reciprocal so annihilates g^-1; Delta3 g^-1 Delta3^-1=g checked. Level-3 form: [3]^3-2[2][4]=(q^2+q^-2)[5]+1 (sympy), consistent with Lean :1151-1153. Compiled, no sorry."
+      }
+    ]
+  }
+}

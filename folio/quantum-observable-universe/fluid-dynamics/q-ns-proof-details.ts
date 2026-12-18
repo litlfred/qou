@@ -6,7 +6,8 @@ export default remark({
   title: "Proof details: nonlinear estimates, enstrophy evolution, and uniqueness",
   uses: [
     "conj:q-ns-nonlinear-uniqueness",
-    "conj:quantum-peter-weyl",
+    "prop:quantum-peter-weyl",
+    "conj:quantum-peter-weyl-casimir",
   ],
   tags: ["proof", "enstrophy", "ladyzhenskaya", "gronwall", "uniqueness"],
 });

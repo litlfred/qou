@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure
 
 /-!
 # QOU.Conjectures.ShellTransitionKnot — magic numbers from shell transitions
@@ -72,6 +73,37 @@ class BorromeanQuark where
   crossingNumber : ℕ
   /-- The Borromean link has exactly three crossings. -/
   crossingNumber_eq : crossingNumber = 3
+
+/-! ### The `BorromeanQuark` field, typed over the corpus Borromean link
+
+The field above is a free `ℕ` with the axiom `crossingNumber = 3`, so
+`⟨3, rfl⟩` inhabits the class and it says nothing about any link. The corpus
+Borromean link is
+`HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure.borromeanClosedBraid`, the
+closure of `(σ₀σ₁⁻¹)³` on three strands. Stated over that object, the
+three-crossing reading is **false**: its diagram has six crossings. What equals
+three is its number of strands, which is its number of components, since the
+braid is pure (`borromean_isPureBraid`). Which of the two the shell threshold
+is meant to count is an author decision; neither reading is changed here. -/
+
+open HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure in
+/-- **Typed statement of the `BorromeanQuark` field**: the corpus Borromean
+    closed-braid diagram has exactly three crossings. -/
+def BorromeanThreeCrossingStatement : Prop :=
+  borromeanClosedBraid.word.length = 3
+
+open HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure in
+/-- The corpus Borromean diagram `(σ₀σ₁⁻¹)³` has six crossings. -/
+theorem borromeanClosedBraid_crossings : borromeanClosedBraid.word.length = 6 := rfl
+
+/-- **Refuted** over the corpus object: six crossings, not three. -/
+theorem borromeanThreeCrossingStatement_refuted : ¬ BorromeanThreeCrossingStatement := by
+  unfold BorromeanThreeCrossingStatement
+  rw [borromeanClosedBraid_crossings]; decide
+
+open HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure in
+/-- The count that is three: the strands (= components, the braid being pure). -/
+theorem borromeanClosedBraid_strands : borromeanClosedBraid.strands = 3 := rfl
 
 /-- **Conjecture class** (`conj:shell-transition-knot`), conditional on
     `[BorromeanQuark]`.

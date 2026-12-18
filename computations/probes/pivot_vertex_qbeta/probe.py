@@ -32,9 +32,10 @@ from derived_masses import q_beta_scored_mev  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 
-Q_BETA_CODATA = mpf("0.78233355931")   # comparison only
-DM_NP_CODATA = mpf("1.29333236")       # comparison only
-M_E = mpf("0.51099895069")
+with mp.workdps(max(80, mp.dps)):
+    Q_BETA_CODATA = mpf("0.78233355931")   # comparison only
+    DM_NP_CODATA = mpf("1.29333236")       # comparison only
+    M_E = mpf("0.51099895069")
 
 
 def main() -> int:

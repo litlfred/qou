@@ -23,8 +23,13 @@ msgstr "Проекторы сборки из симметрии"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
-msgid "Electron shells and bonding capacity"
-msgstr "Электронные оболочки и валентная ёмкость"
+msgid "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling"
+msgstr "Электронные оболочки, ёмкость самоквадрата $2n^2$ и $\\Phi_1$-заполнение оболочек"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Quotient-atom Hecke normal forms and Bruhat palindromicity"
+msgstr "Нормальные формы Гекке факторатомов и палиндромность Брюа"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
@@ -48,8 +53,13 @@ msgstr "Метан: тетраэдрическая связь из оптими�
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
-msgid "Water: $C_{2v}$ from the assembly projector"
-msgstr "Вода: $C_{2v}$ из проектора сборки"
+msgid "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions"
+msgstr "Вода: изогнутая геометрия $C_{2v}$ и тетраэдральные направления водородных связей"
+
+#: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
+msgctxt "title"
+msgid "Domain-weighted VSEPR angles, Kutzelnigg rehybridization, and Pauling ice entropy"
+msgstr "Взвешенные по доменам углы ОЭПВО, регибридизация Кутцельнигга и энтропия льда Полинга"
 
 #: folio/quantum-observable-universe/molecular-construction/molecular-construction.ts
 msgctxt "title"
@@ -60,3 +70,11 @@ msgstr "Бензол: делокализация из продетых заце�
 msgctxt "title"
 msgid "Iterated confinement layers and toric chemical stoichiometry"
 msgstr "Итерированные слои конфайнмента и торическая химическая стехиометрия"
+
+#~ msgctxt "title"
+#~ msgid "Electron shells and bonding capacity"
+#~ msgstr "Электронные оболочки и валентная ёмкость"
+
+#~ msgctxt "title"
+#~ msgid "Water: $C_{2v}$ from the assembly projector"
+#~ msgstr "Вода: $C_{2v}$ из проектора сборки"

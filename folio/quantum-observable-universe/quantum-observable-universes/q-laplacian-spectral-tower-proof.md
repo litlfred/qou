@@ -1,6 +1,6 @@
 The proof has two halves. The tower comes from the fact that the symmetric $q$-derivative acts on monomials by $q$-integers, so its square acts by squares of $q$-integers. The truncation comes from a periodicity of the $q$-integers at a root of unity, which leaves only finitely many distinct values.
 
-*The tower.* The statement concerns $\Delta_q$ in its monomial realisation $\Delta_q = -(zD_q)^2$, the one in which it is also computed in the [Kelvin dispersion derivation](#prop:kelvin-dispersion-derivation). On a monomial,
+*The tower.* The statement concerns $\Delta_q$ in its monomial realisation $\Delta_q = -(zD_q)^2$. On a monomial,
 $$
   zD_q\,z^k = \frac{q^k - q^{-k}}{q - q^{-1}}\,z^k = [k]_q\,z^k ,
 $$

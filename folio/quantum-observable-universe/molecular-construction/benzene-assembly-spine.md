@@ -2,7 +2,7 @@
 
 *The molecular layer is parameter-free. Each :refterm[covalent bond]{#covalent-bond-types} order is the cardinality of the saturated orthogonal-channel set — the [bond order $=$ LP active set](#prop:co-lp-dual-binding) identity. The fractional $\pi$ of an aromatic ring is the lateral-$\pi$ overlap of the [embeddable knot operator](#def:embeddable-knot-operator), delocalised by the [assembly projector](#def:molecular-assembly-projector).*
 
-### Validated predictions
+**Validated predictions**
 
 *Running the spine end-to-end (witness `benzene-assembly-spine`) reproduces the observed structural bond orders with no fitted constant:*
 

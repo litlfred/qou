@@ -1,4 +1,4 @@
-**Conjecture.** Each nucleus has one density: a uniform core of radius $R_0 = c_{\mathrm{fcc}}\,\bar\lambda_\pi A^{1/3}$, with $c_{\mathrm{fcc}} = \bigl(3/(4\pi\sqrt2)\bigr)^{1/3}\cdot\tfrac32$ the face-centred-cubic Wigner–Seitz coefficient, folded with the unit Yukawa kernel of range $a = \bar\lambda_\pi/2$. Every term of the binding energy that reads a nuclear radius reads this one density:
+Each nucleus has one density: a uniform core of radius $R_0 = c_{\mathrm{fcc}}\,\bar\lambda_\pi A^{1/3}$, with $c_{\mathrm{fcc}} = \bigl(3/(4\pi\sqrt2)\bigr)^{1/3}\cdot\tfrac32$ the face-centred-cubic Wigner–Seitz coefficient, folded with the unit Yukawa kernel of range $a = \bar\lambda_\pi/2$. Every term of the binding energy that reads a nuclear radius reads this one density:
 
 - the Coulomb energy is its electrostatic self-energy (or, on the sites of the same core, the site sum of [the site-packed charge](site-packed-charge.md));
 - the shell term's well is its profile, with depth the Fermi energy of the core density;

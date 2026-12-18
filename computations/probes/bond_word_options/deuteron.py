@@ -1,3 +1,10 @@
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys, json; sys.path.insert(0,'.')
 from hecke_exact import *
 from sympy import factor, symbols, series, log, nsimplify, Poly
@@ -44,4 +51,4 @@ for name,b in letters.items():
             if val<0: neg.append((m,(m-rr,rr),mp.nstr(val,12),str(factor(c.as_expr()))))
     print(name,'\n  r2 =',re,'\n  r2(1) =',r1,' L(q0)=',mp.nstr(L0,20),' mirror-invariant:',rm==r,'\n  reading3 negatives:',neg)
     out[name]=dict(r2=str(re),r2_at_1=str(r1),L_q0=mp.nstr(L0,40),mirror_invariant=(rm==r),neg=neg)
-json.dump(out,open('deuteron.json','w'),indent=1)
+atomic_write_json('deuteron.json', out, indent=1, ensure_ascii=True)

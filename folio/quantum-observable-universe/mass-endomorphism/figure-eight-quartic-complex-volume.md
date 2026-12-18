@@ -25,11 +25,11 @@ $$
 arithmetic, and the imaginary part follows from
 [the leading form](#prop:figure-eight-leading-complex-volume) by adding $a_4u^4$. $\square$
 
-The term-wise integration is elementary and is not formalised; the formalisation checks the
+The term-wise integration is elementary; what is proved are the
 resulting relations $a_2 = -\tau/4$ and $a_4 = -v_3/8$ between the defined constants, and the
 imaginary-part formula. The inputs $\tau$ and $v_3$ are recognised in
 $\mathbb{Q}(\sqrt{-3})$ from the $A$-polynomial by computation and enter as definitions; they
-are not derived in the formalisation. The lemma stops at order $u^4$ and claims no closed form for
+are inputs to the lemma. The lemma stops at order $u^4$ and claims no closed form for
 the series. The closed form $-\tfrac{\sqrt3}{2}\,i\log\cos u$, which agrees through $u^4$, predicts
-$a_6 = i\sqrt3/90$; the numerically computed sixth coefficient (about $0.01844\,i$, against $\sqrt3/90 \approx 0.01925$; not formalised) differs from it, so that closed form is not the
+$a_6 = i\sqrt3/90$; the numerically computed sixth coefficient (about $0.01844\,i$, against $\sqrt3/90 \approx 0.01925$; a numerical value) differs from it, so that closed form is not the
 series. The Neumann–Zagier expansion itself is \cite{neumann-zagier1985}.

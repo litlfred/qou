@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-front-matter.1",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-front-matter.md",
+  "printed": "Introduction Division and Cliﬀord algebras were introduced in 19th century with an eye for applications in geometry and physics (for a historical survey see the last chapter of [L]). Pascual Jordan introduced and studied his algebras in the 1930’s in order to describe observables in quantum mechanics (for \"a taste of Jordan algebras\" see [McC] along with the original paper [JvNW]). Yet, the ﬁrst serious applications of these somewhat exotic structures appeared (in mid-twentieth century) in pure mathematics: in the theory of exceptional Lie groups and symmetric spaces (cf. [F] as well as the later surveys [A, K, BS, R08]), in topology [ABS].",
+  "issued": {
+    "date-parts": [
+      [
+        1930
+      ]
+    ]
+  }
+}

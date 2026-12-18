@@ -1,9 +1,9 @@
-# Ground-state ordering: the eigenvalue heuristic and what the sweep found
+**Ground-state ordering: the eigenvalue heuristic and what the sweep found**
 
 This remark records the eigenvalue argument that originally motivated
 the interleaving rule, and the exhaustive search that refuted it.
 
-## Transfer matrix eigenvalues
+**Transfer matrix eigenvalues**
 
 The three transfer matrices
 ([transfer matrix](#prop:beta-decay-transfer-matrix)) have
@@ -20,7 +20,7 @@ $\lambda_\pm(T_{nn}) = \lambda_\mp(T_{pp})$.  The mixed matrix
 $T_{pn}$ has **zero trace** and equal-magnitude eigenvalues
 $\pm\sqrt{1 + h^2/4} \approx \pm 1.005$.
 
-## The heuristic
+**The heuristic**
 
 Each $T_{pp}$ contributes dominant eigenvalue $+q \approx 1.110$
 (growth).  Each $T_{nn}$ contributes $+q^{-1} \approx 0.901$
@@ -34,7 +34,7 @@ binding $T_{nn}$ and anti-binding $T_{pp}$ contributions.
 
 **The exhaustive sweep below refutes this heuristic.**
 
-## What the exhaustive sweep found
+**What the exhaustive sweep found**
 
 $\Phi_q$ was evaluated over **every** $\binom{A}{Z}$ arrangement for
 each $(Z, N)$ with $Z \leq N$ and $A \leq 16$, at the experimental
@@ -50,7 +50,7 @@ arrangement head-pack rather than tail-pack.  Full tallies and the
 proved counterexample are in
 [the proposition](#prop:ground-state-ordering).
 
-## Why the heuristic failed
+**Why the heuristic failed**
 
 The transfer factors are $T(d) = S + d\,\mathbf{1}$ for a single fixed
 matrix $S$, so they all **commute**: the chain product at a position
@@ -66,7 +66,7 @@ This also explains an exact degeneracy the heuristic cannot account for:
 at $A = 3$, $Z = 2$ the arrangements $ppn$ and $pnp$ have *identical*
 $\Phi_q$ on the bare chain.
 
-## Connection to the Gram matrix
+**Connection to the Gram matrix**
 
 The transfer matrix eigenvalues are the Gram matrix entries
 in disguise: $\lambda_+(T_{pp}) = q$ and $\lambda_+(T_{nn}) = q^{-1}$
@@ -75,7 +75,7 @@ $(T - q)(T + q^{-1}) = 0$.  That identification is unaffected by the
 refutation; only the claim that a particular arrangement extremises
 $\Phi_q$ does not apply.
 
-## Scalability
+**Scalability**
 
 For $A > 16$ exhaustive search over $\binom{A}{Z}$ arrangements was not
 attempted, and no closed-form rule for the minimiser is available.  The

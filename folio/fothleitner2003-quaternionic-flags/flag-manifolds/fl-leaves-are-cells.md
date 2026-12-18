@@ -1,0 +1,1 @@
+**Theorem 5.7.** *The tetraplectic leaf decomposition of the quaternionic flag manifold $F_n\simeq\mathcal{B}\backslash\mathrm{GL}_n(\mathbb{H})$ arising from the Bruhat quatrisson structure coincides with the Bruhat cell decomposition.*

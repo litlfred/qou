@@ -15,9 +15,9 @@
   "title": "Comparison of the flavor-split formula with CODATA",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-flavor-split-aether",
-    "papers/quantum-observable-universe/blocks/conj-flavor-split-aether-mass"
+    "papers/quantum-observable-universe/blocks/ident-flavor-split-aether-mass"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-flavor-split-aether-mass",
+  "interprets": "papers/quantum-observable-universe/blocks/ident-flavor-split-aether-mass",
   "tags": [
     "flavor-split",
     "codata-comparison",

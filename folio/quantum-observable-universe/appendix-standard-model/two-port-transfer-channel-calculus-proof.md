@@ -6,4 +6,4 @@
 
 *Item 4.* The skew of $p M - u\,v^{\mathsf T}$ is $(p b - u_1 v_2) - (p c - u_2 v_1) = p(b - c) + (u_2 v_1 - u_1 v_2)$. When $v = u$ the added term is $u_2 u_1 - u_1 u_2 = 0$, so a reciprocal $M$ stays reciprocal; otherwise the elimination contributes exactly $u_2 v_1 - u_1 v_2$ to the gyrator channel.
 
-Each step is a polynomial identity in the entries, verified in the Lean module by ring normalisation, with Item 2 and Item 3 using the Kirchhoff relations as linear combinations.
+Each step is a polynomial identity in the entries, verified by ring normalisation, with Item 2 and Item 3 using the Kirchhoff relations as linear combinations.

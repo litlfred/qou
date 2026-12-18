@@ -16,4 +16,7 @@ export default lemma({
   },
   uses: ["prop:figure-eight-leading-complex-volume"],
   cites: ["neumann-zagier1985"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "The term-wise integration is not formalised; tau and v_3 enter the Lean as definitions; the a_6 numerics are not formalised (moved from prose, lines 28-34)." },
+  ],
 });

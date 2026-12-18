@@ -19,7 +19,7 @@ constant was defined as the deformation gap $(q-1)/q$ that measures how far the
 :refterm[aether]{#aether} sits from the classical point $q = 1$. Neither definition mentions the
 other.
 
-## What the identification says
+**What the identification says**
 
 The quantum Planck constant is a *weight*, not a length. It is the share of a single
 application of $D_\nabla$ that flows along the Reeb direction, and the complementary

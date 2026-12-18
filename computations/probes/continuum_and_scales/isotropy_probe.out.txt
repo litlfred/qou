@@ -1,0 +1,6 @@
+T7a closed form: True
+T7a series to k^10: True
+T7b Z3; 6 vectors; k^2: isotropic; k^4: ANISOTROPIC; k^6: ANISOTROPIC
+T7b Z4; 8 vectors; k^2: isotropic; k^4: ANISOTROPIC; k^6: ANISOTROPIC
+T7b A3; 12 vectors; k^2: isotropic; k^4: ANISOTROPIC; k^6: ANISOTROPIC
+T7b D4; 24 vectors; k^2: isotropic; k^4: isotropic; k^6: ANISOTROPIC

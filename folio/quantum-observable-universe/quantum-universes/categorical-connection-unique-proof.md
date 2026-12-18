@@ -1,4 +1,4 @@
-**Proof.** The Leibniz rule is additive in $\nabla$, so the difference of two connections is again a derivation, and adding a derivation to a connection gives a connection. This is all the affine structure needs.
+The Leibniz rule is additive in $\nabla$, so the difference of two connections is again a derivation, and adding a derivation to a connection gives a connection. This is all the affine structure needs.
 
 *The difference is a derivation.* Let $\nabla_1, \nabla_2$ be [categorical connections](#def:categorical-connection) and put $\omega = \nabla_2 - \nabla_1$, a morphism $A \to A \otimes \Omega^1(A)$; forming it uses the $R$-linear structure on hom-sets. Both connections satisfy the same Leibniz rule, and the rule is additive in $\nabla$, so subtracting the two instances gives
 $$

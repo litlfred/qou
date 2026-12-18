@@ -62,9 +62,14 @@ noncomputable def productFormCollapse
     · (S.map localFactor).prod`, so factorisation closes by `simp`.
     Encodes none of the KZ-flatness / Kohno–Drinfeld content but
     uses the canonical multiplicative-identity local factor rather
-    than `0`. -/
+    than `0`.
+
+    A `def`, not a global `instance` (2026-12-15, owner card 3a): as an
+    instance it filled every `[LiftedCrossingLocality K C]` binder with the
+    zero-mass trivial link, so the conjecture class read as inhabited for
+    every configuration. It stays available as an explicit example. -/
 -- Ref: [leitner2026] particle-interactions/lifted-crossing-locality §"Skeleton"
-instance canonical {K C : Type*} : LiftedCrossingLocality K C where
+def trivialLinkSkeleton {K C : Type*} : LiftedCrossingLocality K C where
   crossings := fun _ => []
   massGB := fun _ => 0
   massGBSubset := fun _ _ => 0

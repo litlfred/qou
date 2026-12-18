@@ -23,7 +23,7 @@ Define
     T_2(β) := Σ_i z · Vol_q^({i})(β)
     T_3(β) := z² · Σ_{i<j} Vol_q^({i, j})(β)
 
-per `conj:mass-endomorphism-tower §Algebraic form`.
+per `ident:mass-endomorphism-tower §Algebraic form`.
 
 Then:
 
