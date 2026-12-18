@@ -109,13 +109,18 @@ import pyhecke_native as ph
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "computations"))
+import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps  # noqa: E402
 
-DPS = 50
-mp.mp.dps = DPS
-Q0S = "1.1099785827513808075916690956107688798744991218736"
-Q0 = mp.mpf(Q0S)
-M_E_MEV = mp.mpf("0.51099895069")
-B_AME_DEUTERON = mp.mpf("2.224566")
+DPS = 80
+set_compute_dps(DPS)
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, M_E_MEV as _M_E_MEV  # noqa: E402
+from q_parameter import q_at, q_str  # noqa: E402
+
+Q0 = q_at(DPS)
+Q0S = q_str(DPS)
+M_E_MEV = +_M_E_MEV
+B_AME_DEUTERON = +AME_B_DEUTERON_MEV_VALIDATION
 N_STRANDS = 6
 COMMITTED_CEILING_D = mp.mpf("0.5661")     # l1_ceiling_d_frame_remeasure.py
 

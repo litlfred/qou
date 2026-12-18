@@ -50,6 +50,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 def real_root(c):
@@ -78,7 +79,7 @@ def Eprime(t):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     N = 400
     gates = []
 
@@ -199,6 +200,21 @@ def main() -> int:
     phi0 = findroot(d_of, mpf("2.4"))
     t0 = real_root(cos(phi0))
     c0 = cos(phi0)
+    _r36_doc = json.loads(
+        (
+            pathlib.Path(__file__).resolve().parents[1]
+            / "qbeta-5two-route36-vside-nonvacuity.witness.json"
+        ).read_text(encoding="utf-8")
+    )
+    _c_star_r36 = mpf(
+        str(
+            next(
+                g["c_star_the_only_transition_in_[-1,1]"]
+                for g in _r36_doc["gates"]
+                if g["gate"] == "G5"
+            )
+        )
+    )
     gates.append({
         "gate": "G6",
         "claim": "the crossing, located by bisecting pairDisc rather than by scanning: phi_0 with "
@@ -212,7 +228,7 @@ def main() -> int:
         "E_at_t0": nstr(E(t0), 12),
         "t0_above_golden": bool(t0 > golden),
         "pass": bool(fabs(E(t0)) < mpf(10) ** -25 and t0 > golden
-                     and fabs(c0 + mpf("0.7422176658829284376")) < mpf(10) ** -15),
+                     and fabs(c0 - _c_star_r36) < mpf(10) ** -15),
     })
 
     out = {
@@ -251,7 +267,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:80]}")
     print(f"\nwitness -> {dest}")

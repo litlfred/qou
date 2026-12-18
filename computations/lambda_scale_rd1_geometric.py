@@ -22,6 +22,32 @@ TEST: compute Σ_geom = (5/3)·h² + O(h⁴) (the candidate) and check if
 matches λ_p_target to better than 5.6 ppm.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json, sys
 from pathlib import Path
@@ -127,7 +153,7 @@ def main() -> int:
     w.add_data("Sigma_geom_minus_3_4_minus_G", mp.nstr(sigma_h2_coeff - mp.mpf(3)/4 - G, 25))
     w.add_caveat("R&D probe — Σ_geom structural origin is still open.")
 
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"\nWitness emitted: {out.name}")
     return 0
 

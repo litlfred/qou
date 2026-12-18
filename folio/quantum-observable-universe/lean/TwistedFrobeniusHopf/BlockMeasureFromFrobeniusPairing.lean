@@ -114,16 +114,16 @@ noncomputable def entangledSupp (a b : A) : Finset Λ :=
 /-- If no block separates `a` from `b`, their Markov traces agree. -/
 theorem trM_eq_of_entangledSupp_empty {a b : A} (h : D.entangledSupp a b = ∅) :
     D.trM a = D.trM b := by
-  classical
   rw [D.pairing, D.pairing]
   refine sum_congr rfl fun l _ => ?_
-  have hl : D.χ l a = D.χ l b := by
-    by_contra hne
+  if hχ : D.χ l a = D.χ l b then
+    rw [hχ]
+  else
+    exfalso
     have hmem : l ∈ D.entangledSupp a b := by
-      simp [entangledSupp, hne]
+      simp [entangledSupp, hχ]
     rw [h] at hmem
-    simp at hmem
-  rw [hl]
+    exact Finset.notMem_empty l hmem
 
 /-- Character support of `x`: the blocks on which its character is nonzero.
 A lower bound for the block support (a nonzero traceless block is invisible). -/

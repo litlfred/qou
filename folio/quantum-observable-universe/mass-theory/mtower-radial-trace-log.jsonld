@@ -23,7 +23,8 @@
     "q-dilogarithm",
     "jackson-integral"
   ],
-  "leanRef": "qou:QOU.MTowerF10.towerSum_symm_qdiff",
+  "leanRef": "qou:QOU.MTowerF10.RadialTraceLog.mtower_radial_trace_log",
   "text": "mtower-radial-trace-log.md",
+  "leanSource": "mtower-radial-trace-log.lean",
   "provenance": "authored"
 }

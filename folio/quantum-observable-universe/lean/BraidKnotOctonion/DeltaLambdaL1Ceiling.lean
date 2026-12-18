@@ -24,20 +24,20 @@
   corollary.  It is the magnitude-side mirror of the PROBE-4 KL-positivity
   prune (signs ↛ magnitude, here; magnitude ↛ sign, there).
 
-  Base ring: generic `[Field R] [LinearOrder R] [IsStrictOrderedRing R]`
+  Base ring: generic `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
   (§7c — the bound is purely algebraic; the archimedean evaluation at q₀
   instantiates `R := ℝ` in the witness, downstream of this file).
 
   -- Ref: [leitner2026] docs/audits/2026-06-28-delta-lambda-l1-ceiling-sign-only-prune.md
 -/
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Abs
 
 namespace QOU.BraidsAndKnots
 
 open Finset
 
-variable {ι : Type*} {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {ι : Type*} {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **ℓ¹ ceiling.**  For per-block magnitude carriers `a : ι → R` and any
     per-block weight `s : ι → R` bounded by `1` in absolute value (in

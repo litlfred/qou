@@ -39,11 +39,19 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+_REPO = Path(__file__).resolve().parent.parent
+if str(_REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
+
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
 import mpmath as mp
 
 from phase5_n8_dim_q_table import hook_lengths, partitions_of  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-COMPUTE_DPS = 70   # guard digits over the serialized precision (witness precisionMetadata)
+COMPUTE_DPS = 85   # guard digits over the serialized precision (witness precisionMetadata)
 DPS = 50           # serialized output digits
 WITNESS_IN = Path(__file__).with_name("binding-bar-even-odd-probe.witness.json")
 ISOTOPES = {"2H": 2, "3H": 3, "3He": 3, "4He": 4}  # iso -> A
@@ -78,7 +86,7 @@ def channel_energies(n: int, q0: mp.mpf, e0: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
 
 def main() -> int:
     start = time.monotonic()
-    mp.mp.dps = COMPUTE_DPS
+    set_compute_dps(COMPUTE_DPS)
     src = json.loads(WITNESS_IN.read_text())
     q0 = mp.mpf(src["constants"]["q_0"])
     e0 = mp.mpf(src["constants"]["E0_MeV"])
@@ -112,7 +120,7 @@ def main() -> int:
     # ratio within a factor 2 across all four isotopes)?
     def tracks(key: str) -> bool:
         ratios = [mp.mpf(rows[i][key]) for i in rows if rows[i][key] is not None]
-        return bool(ratios and all(mp.mpf("0.5") <= r <= mp.mpf(2) for r in ratios))
+        return bool(ratios and all(mp.mpf(1) / mp.mpf(2) <= r <= mp.mpf(2) for r in ratios))
 
     v_info = tracks("ratio_info_over_raw")
     v_cas = tracks("ratio_cas_over_raw")
@@ -141,10 +149,18 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     from witness_base import WitnessBuilder  # noqa: E402
-    out = WitnessBuilder.wrap_legacy(
+    _payload = WitnessBuilder.wrap_legacy(
         "zero-point-channel-energy-probe", witness,
         script_path=__file__, engine="mpmath", start_time=start,
-    ).save()
+    ).build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    out = atomic_write_json(
+        Path(__file__).with_name("zero-point-channel-energy-probe.witness.json"),
+        _payload,
+    )
     print(f"\n  Witness: {out}")
     return 0
 

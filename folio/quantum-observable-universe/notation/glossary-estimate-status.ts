@@ -8,6 +8,7 @@ export default remark({
     "estimate-status-calibration",
     "estimate-status-derived",
     "estimate-status-conditional",
+    "estimate-status-identification",
     "estimate-status-selected",
     "estimate-status-unclassified",
     "estimate-status-by-construction",

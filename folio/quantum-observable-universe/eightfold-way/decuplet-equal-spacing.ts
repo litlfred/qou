@@ -40,6 +40,15 @@ export default remark({
     "rem:meson-mass-splitting",
   ],
   cites: ["gellmann1962"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_casimir_gmo_second_order_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-casimir-gmo-second-order.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): This is a\ntheorem, machine-checked in\n`QOU/EightfoldWay/DecupletEqualSpacing.lean`: the three\n\n(`octet_casimir_not_function_of_hypercharge`, derived from the octet weight\ndata rather than asserted)" },
   ],

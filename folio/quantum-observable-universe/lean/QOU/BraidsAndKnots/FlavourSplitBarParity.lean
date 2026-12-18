@@ -3,7 +3,7 @@
 
 ## What this file establishes
 
-`conj:flavor-split-habiro-derivation`'s baseline is
+`ident:flavor-split-habiro-derivation`'s baseline is
 
     X_baseline(q) = (q-1)²(1 - q⁻⁴)/3 = ℏ_q²·(q² - q⁻²)/3,   ℏ_q = 1 - q⁻¹
 

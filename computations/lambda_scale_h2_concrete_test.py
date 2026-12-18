@@ -190,7 +190,7 @@ def main() -> int:
         "h⁴ categorical derivation. Informs whether Path C (Bring color-tube) "
         "IS the resummed Path B (additive Yekutieli) at leading order."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_parameter("expansion_variable", "h = q − q^{-1} around h = 0")
     w.add_parameter("q_of_h_substitution", "q = (h + √(h²+4))/2")

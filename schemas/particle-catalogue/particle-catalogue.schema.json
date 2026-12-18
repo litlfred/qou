@@ -1,0 +1,145 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/litlfred/qou/schemas/particle-catalogue/particle-catalogue.schema.json",
+ "title": "qou particle catalogue",
+ "description": "The index of the one source of particle data: it links to one file per particle (particle.schema.json) so it stays small (owner card 2026-12-14, \"Catalogue, with a JSON Schema\"): every particle, nucleus, atom and molecule definition with the structural data its Lean definition fixes, plus the knot-particle dictionary fields the figures, the Lean dictionary checks and the simulators read. Generators: scripts/gen-particle-catalogue.py (Rust, Python, JS) and computations/figures/particle_dictionary/ (figures, DictionaryChecks.lean, simulator presets). Measured values appear only as data-refs under 'comparison'.",
+ "type": "object",
+ "required": [
+  "$comment",
+  "particles",
+  "families",
+  "elementSymbols",
+  "lightNuclei"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "$comment": {
+   "type": "string"
+  },
+  "particles": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^particles/[a-z0-9-]+\\.json$"
+   },
+   "uniqueItems": true
+  },
+  "families": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "kind"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "label": {
+      "$ref": "particle.schema.json#/$defs/label"
+     },
+     "kind": {
+      "$ref": "particle.schema.json#/$defs/kind"
+     }
+    }
+   }
+  },
+  "elementSymbols": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 119,
+   "maxItems": 119
+  },
+  "lightNuclei": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "dictionaryRows": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^particles/[a-z0-9-]+\\.json$"
+   },
+   "uniqueItems": true,
+   "description": "Links to dictionary rows that have no catalogue block yet."
+  },
+  "bringGenerators": {
+   "type": "object",
+   "required": [
+    "ruling",
+    "rows"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "ruling": {
+     "$ref": "particle.schema.json#/$defs/ruling"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "name",
+       "word",
+       "closure",
+       "components",
+       "idStatus"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "word": {
+        "$ref": "particle.schema.json#/$defs/word"
+       },
+       "closure": {
+        "$ref": "particle.schema.json#/$defs/closure"
+       },
+       "components": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "idStatus": {
+        "$ref": "particle.schema.json#/$defs/idStatus"
+       }
+      }
+     }
+    }
+   }
+  },
+  "dictionaryConventions": {
+   "type": "object",
+   "required": [
+    "closureNames",
+    "antiparticle",
+    "idStatus"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "closureNames": {
+     "type": "string"
+    },
+    "antiparticle": {
+     "type": "string"
+    },
+    "idStatus": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

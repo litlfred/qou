@@ -29,8 +29,7 @@
   "defines": [
     "down-quark"
   ],
-  "leanRef": "qou:QOU.Archimedean.DownQuark",
+  "leanRef": "qou:QOU.StandardModel.Particles.downQuark",
   "text": "down-quark.md",
-  "leanSource": "down-quark.lean",
   "provenance": "authored"
 }

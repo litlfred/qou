@@ -1,0 +1,4 @@
+path sigma1 sigma2 (tree, e=2) raw 0.375386630862 framed 0.247297886748
+triangle sigma1 sigma2 sigma1 (cycle, e=3) raw 0.691166478358 framed 0.369568606358
+tree prediction 1/[2]^2 = 0.247297886748
+triangle framed / tree prediction = 1.49442686801

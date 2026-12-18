@@ -42,7 +42,7 @@ export default proposition({
         "distinct object: the electroweak-slot link T(2,8) = the A₊ (bar-even, " +
         "scalar) part of the Hoefsmit slot σ₅⁸ (its A₋ bar-odd part being the " +
         "U(1)_Y gauge boson B) — see " +
-        "`conj:electroweak-higgs-torus-link-triplet` + " +
+        "`ident:electroweak-higgs-torus-link-triplet` + " +
         "`thm:ew-triplet-charge-spin-from-involution`. Do not conflate the " +
         "self-dual mass-mechanism 4₁ with the EW-slot Higgs boson T(2,8).",
     },

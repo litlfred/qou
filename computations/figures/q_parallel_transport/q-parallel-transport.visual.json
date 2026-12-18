@@ -1,0 +1,46 @@
+{
+ "$schema": "figure-visual/draft (cat-harness-tools#2566)",
+ "figure": "fig:q-parallel-transport",
+ "need": {
+  "audience": "a reader meeting the q-connection",
+  "purpose": "see holonomy as a frame failing to return after transport round a loop",
+  "point": "Transported round the regular geodesic triangle whose exterior angle is θ(q), a frame comes back turned by the area 3θ(q) − 2π, which vanishes only at q = 1.",
+  "placement": "information-theory/golden-ratio-transport (or quantum-observable-universes/q-connection)",
+  "medium": [
+   "web",
+   "print"
+  ],
+  "kind": "math"
+ },
+ "spec": {
+  "sources": [
+   "q-triangle reading (Fig 2 of q-triangle-visuals-2026-11-29)",
+   "ex:q-connection"
+  ],
+  "parameters": {
+   "q": "illustrative 1, 6/5, 4/3, 3/2",
+   "triangle": "regular hyperbolic triangle with angle π − θ(q), K = −1, Poincaré disk"
+  },
+  "mustShow": [
+   "M1 A frame drawn at each corner and edge midpoint along the loop.",
+   "M2 The start frame and the returned frame overlaid, the angle between them marked 3θ − 2π.",
+   "M3 The enclosed area shaded and equal to that angle (Gauss–Bonnet).",
+   "M4 'Construction' label: this is the Levi-Civita transport of the hyperbolic reading, not the paper's A_q itself."
+  ],
+  "claims": [
+   {
+    "text": "holonomy angle = area = 3θ − 2π",
+    "status": "cited",
+    "ref": "Gauss–Bonnet for a geodesic triangle in H²"
+   }
+  ],
+  "invariants": [
+   "I1 cos α = (1 + h²)/2",
+   "I2 cosh(edge) = (1 + h²)/(1 − h²)",
+   "I3 Klein radius² = 4h²/(3 + h²)",
+   "I4 numerical transported turn = 3θ − 2π to 1e-6 rad"
+  ]
+ },
+ "rule": "Owner 2026-11-29: snapshots of live simulations; any q is illustrative and labelled, never q0; exact arithmetic (BigInt rationals in the page, sympy/mpmath mirror).",
+ "decision": "Owner card 2026-12-15: 'Hyperbolic triangle of V orbit'."
+}

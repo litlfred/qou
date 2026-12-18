@@ -12,7 +12,7 @@
   ],
   "label": "prop:mtower-nucleon-colour-recurrence-and-jtp",
   "kind": "proposition",
-  "title": "Symbolic nucleon coloured Jones polynomials, $q$-Askey degree-span obstructions, and $q$-holonomic recurrence bounds",
+  "title": "Colour-tower recurrences and the $q$-Askey degree-span obstruction for the nucleon coloured Jones polynomials",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder",
     "papers/quantum-observable-universe/blocks/thm-mtower-jacobi-triple-product-rothe",
@@ -33,7 +33,8 @@
     "q-bessel",
     "little-q-jacobi"
   ],
-  "leanRef": "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_not_qAskey_or_torus_span",
+  "leanRef": "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_recurrence_items",
   "text": "mtower-nucleon-colour-recurrence-and-jtp.md",
+  "leanSource": "mtower-nucleon-colour-recurrence-and-jtp.lean",
   "provenance": "authored"
 }

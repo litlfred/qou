@@ -38,6 +38,26 @@ msgstr "تنبؤات الكتلة: المنهجية والتحقّق"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
+msgid "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry"
+msgstr "فرضيات مشروطة: سلّم طيّات باولي وهندسة كولوم المكعّبة متمركزة الوجوه (FCC)"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles"
+msgstr "فرضيات مشروطة: النقاط الثابتة الكهروضعيفة وسروج التخليق النووي الابتدائي (BBN) تساعية الخيوط"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations"
+msgstr "فرضيات مشروطة: ميزانيات المنافذ، والدالّيات الضعيفة $\\beta$، وعلاقات اللبتونات"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts"
+msgstr "فرضيات مشروطة: انشطار اللفّ النظائري للنوكليون، وروابط الديوترون، والإزاحات الإشعاعية"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
 msgid "Mass predictions vs Feynman amplitudes"
 msgstr "تنبؤات الكتلة مقابل سعات فاينمان"
 
@@ -83,8 +103,13 @@ msgstr "الاستقرار النووي"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Strangelet Stability and Deconfinement"
-msgstr "استقرار الغريبات وانفكاك الحبس"
+msgid "Strangelet crossing energy and Hopf-diquark deconfinement"
+msgstr "طاقة التقاطع للغريبات الصغيرة وفكّ حصر ثنائي الكوارك لهوبف"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Colour-flavour-locked equation of state and neutron-star signatures"
+msgstr "معادلة الحالة مقفلة اللون–النكهة وبصمات النجوم النيوترونية"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
@@ -113,15 +138,27 @@ msgstr "التعقيد والتفسير"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
-msgstr "الاحتمالات غير الإبدالية، وq-CLT، والنهاية الماكروسكوبية الأرخميدية"
+msgid "Markov-trace GNS subfactor and centred Hecke variance"
+msgstr "العامل الجزئي لـ GNS لأثر ماركوف وتباين هيكه المتمركز"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Transcendence Falsifiability Signatures"
-msgstr "بصمات قابلية الدحض للتسامي"
+msgid "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures"
+msgstr "الطمس الغاوسي العياني، واضمحلال برج الأغشية، وبصمات التسامي"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
 msgid "Interactive Simulations"
 msgstr "المحاكاة التفاعلية"
+
+#~ msgctxt "title"
+#~ msgid "Strangelet Stability and Deconfinement"
+#~ msgstr "استقرار الغريبات وانفكاك الحبس"
+
+#~ msgctxt "title"
+#~ msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
+#~ msgstr "الاحتمالات غير الإبدالية، وq-CLT، والنهاية الماكروسكوبية الأرخميدية"
+
+#~ msgctxt "title"
+#~ msgid "Transcendence Falsifiability Signatures"
+#~ msgstr "بصمات قابلية الدحض للتسامي"

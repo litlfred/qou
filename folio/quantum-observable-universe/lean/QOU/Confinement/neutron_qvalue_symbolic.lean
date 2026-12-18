@@ -7,6 +7,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import HeckeTemperleyLieb.MarkovTraceOnHecke
 
 /-!
 # QOU.ParticleInteractions.neutron_qvalue_symbolic
@@ -245,5 +246,71 @@ theorem neutron_qvalue_symbolic {R A : Type*} [CommRing R] [LinearOrder R]
   linear_combination this
 
 end ZD
+
+/-! ### `def:borromean-quark` inputs (i)–(ii) as a typed statement over `H₃(q)`
+
+The class `BorromeanQuark` above takes the single-wrap NF nets `net_p`, `net_n`
+as free real fields with the defining equations as class axioms, so any `q > 1`
+inhabits it. This section states inputs (i) and (ii) over the corpus objects
+instead: the NF free module of `H₃(q)`, its product `QOU.Machinery.H3.mulNF`,
+and the Markov trace `QOU.Machinery.H3.trM` at `z = 1` (Form A). The
+statement holds, by ring algebra, whenever `2t = 1`; so the two "conjectural
+inputs" are derived, and the conjectural content left in the class is the
+energy-scale ansatz `qvalue_ansatz` alone. Ring form (§7c): `1/2` is `t`. -/
+
+section NetH3
+
+open QOU.Machinery.H3
+
+variable {R : Type*} [CommRing R]
+
+/-- The identity `γ` of `H₃(q)` on the NF basis `[γ, σ₀, σ₁, L₊, L₋, e⁻]`. -/
+def nfOne : Fin 6 → R := ![1, 0, 0, 0, 0, 0]
+
+/-- The generator `σ₀` on the NF basis. -/
+def nfσ₀ : Fin 6 → R := ![0, 1, 0, 0, 0, 0]
+
+/-- The generator `σ₁` on the NF basis. -/
+def nfσ₁ : Fin 6 → R := ![0, 0, 1, 0, 0, 0]
+
+/-- Proton single-wrap element `NF(p) = σ₀ (σ₁ − (h/2))`, with `1/2 = t`. -/
+def nfProton (h t : R) : Fin 6 → R := mulNF h nfσ₀ (nfσ₁ - (t * h) • nfOne)
+
+/-- Neutron single-wrap element `NF(n) = (σ₀ − h/2)(σ₁ − h)`, with `1/2 = t`. -/
+def nfNeutron (h t : R) : Fin 6 → R :=
+  mulNF h (nfσ₀ - (t * h) • nfOne) (nfσ₁ - h • nfOne)
+
+/-- **Typed inputs (i)–(ii) of `def:borromean-quark`.** The Form A nets of the
+    proton and neutron single-wrap elements, read with the corpus Markov trace
+    of `H₃(q)` at `z = 1`, are `1 − h/2` and `1 − 3h/2 + h²/2`. -/
+def BorromeanNetStatement (h t : R) : Prop :=
+  trM 1 h (nfProton h t) = 1 - t * h ∧
+    trM 1 h (nfNeutron h t) = 1 - 3 * t * h + t * h ^ 2
+
+/-- The statement holds for every `h` once `2t = 1`: inputs (i)–(ii) are
+    derived from `H₃(q)`, not assumed. -/
+theorem borromeanNetStatement_holds (h t : R) (ht : 2 * t = 1) :
+    BorromeanNetStatement h t := by
+  refine ⟨?_, ?_⟩ <;>
+    simp [trM, nfProton, nfNeutron, mulNF, mulσ₀, mulσ₁, TRM, nfOne, nfσ₀, nfσ₁,
+      Fin.sum_univ_six, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  · ring
+  · linear_combination h * ht
+
+/-- **Non-vacuity.** Without `2t = 1` the statement can fail: at `h = 1`,
+    `t = 0` over `ℚ` the neutron net is `0`, not `1`. -/
+theorem not_borromeanNetStatement_one_zero : ¬ BorromeanNetStatement (1 : ℚ) 0 := by
+  rintro ⟨-, hn⟩
+  simp [trM, nfNeutron, mulNF, mulσ₀, mulσ₁, TRM, nfOne, nfσ₀, nfσ₁,
+    Fin.sum_univ_six] at hn
+
+/-- The derived difference matches `neutron_delta_net`:
+    `net(n) − net(p) = t (h² − 2h)`. -/
+theorem borromeanNet_delta (h t : R) (ht : 2 * t = 1) :
+    trM 1 h (nfNeutron h t) - trM 1 h (nfProton h t) = t * (h ^ 2 - 2 * h) := by
+  obtain ⟨hp, hn⟩ := borromeanNetStatement_holds h t ht
+  rw [hp, hn]; ring
+
+end NetH3
 
 end QOU.ParticleInteractions

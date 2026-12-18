@@ -12,11 +12,13 @@
   ],
   "label": "conj:crystal-graph-realization",
   "kind": "conjecture",
-  "title": "Hecke normal forms realise crystal highest-weight vectors",
+  "title": "The Gröbner–Shirshov order realises the crystal labelling of simple Hecke modules",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
   "cites": [
+    "references/ariki2007finite",
+    "references/grojnowski1999",
     "references/brundankleshchev2009",
     "references/kashiwara1991",
     "references/lecouvey2007"
@@ -30,7 +32,6 @@
     "computational-shortcut",
     "audit-flag-13a"
   ],
-  "leanRef": "qou:BraidKnotOctonion.CrystalGraphRealization",
   "text": "crystal-graph-realization.md",
   "provenance": "authored"
 }

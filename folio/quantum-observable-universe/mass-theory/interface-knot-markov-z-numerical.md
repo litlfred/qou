@@ -1,6 +1,6 @@
 The values below evaluate [the interface-knot factorisation](#prop:interface-knot-markov-z) at $q = q_0$; they illustrate the identity and are not part of its proof.
 
-### Evaluation of the full trace at $z = q^3/(q^2+1)$ (four atoms)
+**Evaluation of the full trace at $z = q^3/(q^2+1)$ (four atoms)**
 
 The Markov trace $\mathrm{tr}_M$ is evaluated as $\sum_\lambda y_\lambda\,\chi_\lambda$ with the
 two-row weights at $z = q^3/(q^2+1)$ and Hoefsmit characters evaluated to fifty
@@ -22,7 +22,7 @@ $0.12568415$, again equal to the predicted product to $\le 5\times10^{-50}$ (and
 likewise for the colour-blind $\sigma_g - h/2$). So the identity ($\star$) is
 reproduced at $z = q^3/(q^2+1)$ on each of these words to within $10^{-50}$.
 
-### Constit-side companion identity (conjectural)
+**Constit-side companion identity (conjectural)**
 
 The factorisation $(\star)$ isolates the **interface** contribution
 to the $\mathrm{tr}_M$ ratio.  The complementary **constit** factor —

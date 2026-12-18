@@ -17,6 +17,32 @@ probes/photon_chiral/photon_chiral_ports_probe.py, section B (results.md there).
 Usage:
     cd computations && python3 gram-matrix-dual.py
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import numpy as np
@@ -170,12 +196,27 @@ for i in range(6):
         line += f" | {G[i, j]:>10.6f}"
     print(line)
 
-print(f"\n  det(G) = {np.linalg.det(G):.10f}")
-# G is symmetric, so use the symmetric solver: eigvalsh returns real eigenvalues
-# in ascending order. The general eigvals returned them unsorted, and the order
-# moved between numpy builds (owner ruling 2026-11-24, decision 1 on #9395).
-print(f"  G is {'positive definite' if np.all(np.linalg.eigvalsh(G) > 0) else 'NOT positive definite'}")
-print(f"  Eigenvalues: {np.linalg.eigvalsh(G)}")
+# Exact over Q(q) (bean qou-vhbw): G, its spectrum and its quotient inverse
+# are rational functions of q (computations/exact_gram_h3.py). The float64 G
+# built above is kept only as a cross-check of the NF reduction (agreement
+# asserted to 1e-12); every value written below comes from the exact forms,
+# evaluated at the pin's exact decimal q.
+import exact_gram_h3 as _xg  # noqa: E402
+_G_qq = _xg.gram()
+_spec = _xg.spectrum()
+_Ginv_qq = _xg.quotient_inverse()
+_G_at = [[_xg.at_pin(_G_qq[i, j]) for j in range(6)] for i in range(6)]
+_xcheck = max(abs(float(_G_at[i][j]) - G[i, j]) for i in range(6) for j in range(6))
+assert _xcheck < 1e-12, f"float NF Gram disagrees with the exact Gram: {_xcheck}"
+G = np.array([[float(v) for v in row] for row in _G_at])
+_eig_at = sorted([(_xg.at_pin(lam), str(lam), m) for lam, m in _spec],
+                 key=lambda t: t[0])
+_eigs_sorted = [e for e, _, m in _eig_at for _ in range(m)]
+print(f"\n  det(G) = 0 exactly (radical = sign vector)")
+print(f"  G is NOT positive definite: one eigenvalue is −(q⁴+q²+1)/(q²+1)² < 0")
+print("  Eigenvalues (exact in Q(q), × multiplicity):")
+for e, lam, m in _eig_at:
+    print(f"    {lam:>40s}  ×{m}  = {mp.nstr(e, 15)}")
 
 # ══════════════════════════════════════════════════════════════
 #  2. INVERSE GRAM MATRIX  G⁻¹
@@ -202,7 +243,8 @@ print("=" * 72)
 # Markov trace cannot see.
 from pyhecke.gram import G_PINV as _G_PINV, RADICAL as _RADICAL  # noqa: E402
 from _precision import fmt as _fmt  # noqa: E402
-G_inv = _G_PINV
+G_inv = np.array([[float(_xg.at_pin(_Ginv_qq[i, j])) for j in range(6)]
+                  for i in range(6)])
 _rad_hat = _RADICAL / np.linalg.norm(_RADICAL)
 
 # The radical in CLOSED FORM at full working precision. `pyhecke.RADICAL`
@@ -524,8 +566,16 @@ witness = {
     # closed form is exactly the move AGENTS.md forbids.
     "gram_radical": _radical_exact,
     "radical_is_sign_representation": True,
-    "gram_determinant": float(np.linalg.det(G)),
-    "gram_eigenvalues": np.linalg.eigvalsh(G).tolist(),
+    "gram_determinant": 0.0,
+    "gram_determinant_exact": "0",
+    "gram_eigenvalues": [float(e) for e in _eigs_sorted],
+    "gram_eigenvalues_str": [_fmt(e) for e in _eigs_sorted],
+    "gram_spectrum_exact": [{"eigenvalue": lam, "multiplicity": m}
+                            for _, lam, m in _eig_at],
+    "gram_matrix_exact": [[str(_G_qq[i, j]) for j in range(6)] for i in range(6)],
+    "gram_quotient_inverse_exact": [[str(_Ginv_qq[i, j]) for j in range(6)]
+                                    for i in range(6)],
+    "gram_method": "exact over Q(q) (computations/exact_gram_h3.py); values at the pin's exact decimal q",
     "particles": {
         "e_plus": {"nf": eplus_vec, "dual": frobenius_dual(eplus_vec).tolist()},
         "d_quark": {"nf": d_quark_vec, "dual": frobenius_dual(d_quark_vec).tolist()},
@@ -536,10 +586,10 @@ witness = {
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-out_path = WitnessBuilder.wrap_legacy(
+out_path = _save_silent_witness(WitnessBuilder.wrap_legacy(
     "gram-matrix-dual", json.loads(json.dumps(witness, default=float)),
     script_path=__file__, engine="numpy",
-).save()
+))
 print(f"\n  Witness written to {out_path.name}")
 
 

@@ -1,6 +1,58 @@
-The closed form comes from rewriting the Jones polynomial in the symmetric variable $u = q^2 + q^{-2}$ and dividing by the closure normalisation $[2]_q^2 = u + 2$; substituting $u = h^2 + 2$ then makes the evenness in $h$ and the vanishing $h^2$ term visible. The second half explains that vanishing through the Frobenius decomposition of the trace.
+The trace is computed directly in $H_3(q)$: multiply the braid word out with the Hecke relation, apply the Markov trace to the resulting normal form, and then impose the Markov parameter. Everything is a polynomial identity until the very last step, where the relation defining $z$ turns $(h^2 + 4)\,z(z - h)$ into $1$.
 
-The Jones polynomial of the Borromean rings is
+**Multiplying out the braid**
+
+In $H_3(q)$ the generators satisfy $\sigma_i^2 = h\,\sigma_i + 1$ with $h = q - q^{-1}$, so $\sigma_i^{-1} = \sigma_i - h$, and $\mathrm{tr}_M$ is the Markov trace with $\mathrm{tr}_M(1) = 1$ and $\mathrm{tr}_M(x\sigma_2) = z\,\mathrm{tr}_M(x)$ for $x \in H_2(q)$. Write elements in the normal-form basis $1, \sigma_1, \sigma_2, \sigma_2\sigma_1, \sigma_1\sigma_2, \sigma_1\sigma_2\sigma_1$, on which the trace takes the values $1, z, z, z^2, z^2, hz^2 + z$.
+
+One factor $\sigma_1^{-1}\sigma_2 = \sigma_1\sigma_2 - h\sigma_2$ is already in normal form. Multiplying by a second factor and reducing every $\sigma_i^2$ with the Hecke relation gives
+
+$$
+  (\sigma_1^{-1}\sigma_2)^2 = h^2 - h\,\sigma_1 + h^3\sigma_2 + \sigma_2\sigma_1 - h^2 \sigma_1\sigma_2,
+$$
+
+and a third factor gives
+
+$$
+  \beta_{\mathrm{Bor}} = (\sigma_1^{-1}\sigma_2)^3
+  = (1 - h^4) + h^3\sigma_1 - (h^5 + h^3)\sigma_2 - h^2\,\sigma_2\sigma_1 + (h^4 + h^2)\,\sigma_1\sigma_2 .
+$$
+
+The longest word $\sigma_1\sigma_2\sigma_1$ does not occur: the cube of $\sigma_1^{-1}\sigma_2$ reduces entirely into words of length at most two.
+
+**Evaluating the trace**
+
+Applying the trace coefficient by coefficient,
+
+$$
+  \mathrm{tr}_M(\beta_{\mathrm{Bor}})
+  = (1 - h^4) + h^3 z - (h^5 + h^3) z - h^2 z^2 + (h^4 + h^2) z^2
+  = 1 - h^4 - h^5 z + h^4 z^2 ,
+$$
+
+for every value of the Markov parameter $z$. In particular $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) - 1 = h^4\,(z^2 - hz - 1)$: there is no correction below order $h^4$, whatever $z$ is.
+
+**Imposing the Markov parameter**
+
+At the Markov parameter $z = q^3/(q^2 + 1)$, put $s = q + q^{-1}$, so that $s^2 = h^2 + 4$. Then $s z = q^2$ and $s(z - h) = q^2 - (q + q^{-1})(q - q^{-1}) = q^{-2}$, and multiplying the two,
+
+$$
+  (h^2 + 4)\, z (z - h) = s z \cdot s(z - h) = q^2 q^{-2} = 1 .
+$$
+
+Multiplying the trace by $h^2 + 4$ and using this,
+
+$$
+  (h^2 + 4)\,\mathrm{tr}_M(\beta_{\mathrm{Bor}})
+  = (h^2 + 4)(1 - h^4) + h^4 \cdot (h^2 + 4) z (z - h)
+  = (h^2 + 4)(1 - h^4) + h^4
+  = 4 + h^2 - 3h^4 - h^6 ,
+$$
+
+which is the closed form. $\square$
+
+**Remarks (not used in the proof)**
+
+**Cross-check with the Jones polynomial.** The Jones polynomial of the Borromean rings is
 \cite{murasugi1996}:
 
 $$
@@ -33,7 +85,7 @@ $$
   = \frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.
 $$
 
-## The $h$-expansion (purely even)
+**The $h$-expansion.**
 
 Taylor-expanding around $h = 0$:
 
@@ -52,7 +104,7 @@ The series is **purely even** in $h$ (the numerator and denominator
 are both even polynomials in $h$). The higher-order coefficients
 follow a geometric tail from the remainder term $16/(h^2 + 4)$.
 
-## The $h^2$ coefficient is exactly zero
+**The $h^2$ coefficient.**
 
 The numerator has an $h^2$ coefficient $+1$, and the denominator's
 $h^2$ coefficient, also $+1$, cancels it exactly:
@@ -67,7 +119,7 @@ The first non-trivial correction appears at $h^4$ with coefficient
 $-3/4$. This is the lowest-order term in which the trace of
 $\mathcal{B}_3$ differs from that of the 3-component unlink, whose trace is $1$.
 
-## Per-representation decomposition and exact $h^2$ budget
+**Per-representation reading.**
 
 The three irreps of $S_3$ / $H_3(q)$ contribute distinctly to the
 Frobenius expansion $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda$.
@@ -108,7 +160,7 @@ $$
   \;=\; 0.
 $$
 
-## Vanishing of $h^2$: universal identity + Borromean symmetry
+**Vanishing of $h^2$ through the characters.**
 
 The cancellation follows from one universal fact and two facts about this braid:
 
@@ -147,7 +199,7 @@ Facts 1 and 2. In the second sum the one-dimensional characters are
 constant, so only $y_{(2,1)}|_{h=0} \cdot [h^2]\chi^{(2,1)}$ survives,
 and it vanishes by Fact 3.
 
-## Generalization: conditions for $h^2 = 0$
+**Conditions for $h^2 = 0$ in general.**
 
 The argument needs three conditions on $\beta \in B_n$:
 
@@ -162,4 +214,4 @@ The argument needs three conditions on $\beta \in B_n$:
 Conditions 1 and 2 alone do not suffice, even at $H_3$. The pure,
 writhe-zero braid $\sigma_1^2 \sigma_2^{-2}$ has
 $\chi^{(2,1)} = 2 + 3h^2 + h^4$ and
-$\mathrm{tr}_M = 1 + \tfrac34 h^2 + O(h^4)$ at $z = q^{3}/(q^{2}+1)$. $\square$
+$\mathrm{tr}_M = 1 + \tfrac34 h^2 + O(h^4)$ at $z = q^{3}/(q^{2}+1)$.

@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 
 /-!
 # Catalan's constant `G = ∑ (−1)^k/(2k+1)²` (hyperbolic-volume copy) as a located cut

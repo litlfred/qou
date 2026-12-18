@@ -91,7 +91,6 @@ lemma param_local (i : Fin (Q.n + 1)) {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) 
 theorem IsSimple.exists_param_lower (hQ : Q.IsSimple) :
     ∃ c > 0, ∀ s t : ℝ, 0 ≤ s → s ≤ 1 → 0 ≤ t → t ≤ 1 →
       c * min |s - t| (1 - |s - t|) ≤ ‖Q.param s - Q.param t‖ := by
-  classical
   have hN : (0 : ℝ) < Q.n + 1 := by positivity
   set d : Fin (Q.n + 1) → E := fun i => Q.v (Q.next i) - Q.v i
   -- edge lengths

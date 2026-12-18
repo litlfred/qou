@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-five-two-bloch-class",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-five-two-bloch-class"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c47773ea4819",
+          "ts": "cafa9a0f8444"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14989",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:53:46.862Z",
+        "reviewed_sha": "599e0864ac08cc935eddac0a8ce570e41a03bdf4",
+        "evidence": "Statement matches QOU.Archimedean.FiveTwoShapeBloch.five_two_bloch_class_statement at 599e0864: nontrivial commutative ring ([CommRing F] [Nontrivial F] [DecidableEq F]; DecidableEq is a formal artefact); y^3-2y^2+3y-1=0, eps=y^2-y+1. Item 1: eps^3=y, eps^2=1-y, cls y in BlochGroup (= ker delta, so delta[y]=0 in Lambda^2_Z F^x). Item 2: fiveTwoClass y (= shapeClass ![y,y,y] = 3[y]) = 6 cls eps and in B(F). Item 3: for all z, w with z, 1-z, w, 1-w units and the two rows, shapeClass ![z,z,w,w] (= 2[z]+2[w]) in B(F); the rows hold at z=-(eps+eps^2), w=eps (now a conjunct, layered_rows); layeredClass eps in B(F). Archimedean remark matches regulator_fiveTwoClass (D(3[y]) = VOL_5_2) and VOL_5_2_eq_six_blochD, stated as outside the proved statement. Reviewer rebuilt the cone: lean exit 0 on all three files, sorry-free, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "First review at d44f7ea4 found (A) \"commutative ring\" vs [Nontrivial F] and (B) the row identities missing from the bundle; both fixed at 599e0864."
+      }
+    ]
+  }
+}

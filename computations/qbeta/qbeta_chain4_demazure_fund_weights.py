@@ -52,11 +52,12 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from q0_stamp import pin_value_for_anchor  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+set_compute_dps(85)
 
 RESIDUE_A = mp.mpf("1.804e-15")
-Q_PROTON_50 = mp.mpf("1.10997858275138080759166909561")
+Q_PROTON_50 = q_at(85)
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
