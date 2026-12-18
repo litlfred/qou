@@ -38,6 +38,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "460383e45ca8",
+          "ts": "af1060c4624a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:42:21.199398Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Structural findings no-narrative-proof + cites-but-no-provedIn confirmed. The statement's main content (L(chi-bar,n) = eps_n/G(chi)·sum chi(a)Cl_n(2 pi a/K) for prime K, nontrivial chi of parity (-1)^{n+1}, and the orthogonality inversion with the (K^{1-n}-1)zeta(n) term) has only a one-sentence sketch in the .md (checked by hand: correct via sum_a chi(a)zeta^{am} = chi-bar(m)G(chi)); no prf: block, no provedIn. lean.ref beta_3_from_jonquiere (lean/BraidKnotOctonion/CyclotomicLValueDecomposition.lean:28, compiles, standard axioms) only proves the rational arithmetic (4-1)(4-2)pi3/(3·4^3) = pi3/32 for a symbol pi3 (MathlibExt/Polylogarithm.lean:43) - it does not touch Clausen functions, Gauss sums or L-values, so it is vacuous for the statement. The beta(3)=pi^3/32 corollary rests on prop:jonquiere-cyclotomic-tate-rationality (not checked here). Needs: provedIn for the classical decomposition (e.g. washington1997 / lewin1981 are in folio/references) + Lean bean, or a prf: block, and lean.ref honest about scope."
       }
     ],
     "proof-statement-integrity": [
