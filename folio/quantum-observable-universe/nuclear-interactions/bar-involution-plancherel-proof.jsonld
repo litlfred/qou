@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bar-involution-plancherel",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bar-involution-plancherel",
+  "kind": "proof",
+  "title": "Bar and transpose invariance of the Plancherel weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bar-involution-plancherel"
+  ],
+  "text": "bar-involution-plancherel-proof.md",
+  "provenance": "authored"
+}

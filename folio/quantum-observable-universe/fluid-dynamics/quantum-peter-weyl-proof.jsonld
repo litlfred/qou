@@ -14,13 +14,13 @@
   "kind": "proof",
   "title": "Quantum Peter--Weyl theorem for $\\mathrm{SU}_q(2)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-quantum-peter-weyl"
+    "papers/quantum-observable-universe/blocks/prop-quantum-peter-weyl",
+    "papers/quantum-observable-universe/blocks/conj-quantum-peter-weyl-casimir"
   ],
   "cites": [
     "references/woronowicz1987",
     "references/klimyk-schmudgen1997"
   ],
-  "proofSketch": true,
   "text": "quantum-peter-weyl-proof.md",
   "provenance": "authored"
 }
