@@ -40,7 +40,9 @@ a scalar `b_x^{±1}`.
 The slot reading itself: that `T₃` is carried by a tensor-factor line rather than
 by a weight *state* of `V` (a state label is not a tensor factor, and then the
 trace need not factorise). This is a modelling choice about the dictionary, not
-an axiom change; it matches the colour thread's slot model. The word parts
+an axiom change; it matches the colour thread's slot model. The corpus definitions
+(`def:quark`, `def:labelled-mass-trace`) give the other reading, a weight state of `V`;
+on that reading the sign fails at `q = 2` (`QuarkWeightStateReading.lean`). The word parts
 `m k` (that is, `μ_u`, `μ_d`) stay open inputs; nothing is fitted.
 
 ## Literature

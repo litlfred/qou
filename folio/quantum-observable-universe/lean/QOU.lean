@@ -2770,6 +2770,7 @@ import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
+import QOU.StandardModel.QuarkWeightStateReading
 import QOU.StandardModel.QuarkWordMassDeterminant
 import QOU.StandardModel.QuaternionicElectroweak
 import QOU.StandardModel.QuaternionicSpectralResolvents
