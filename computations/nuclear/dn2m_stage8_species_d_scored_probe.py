@@ -383,7 +383,8 @@ def main() -> int:
     # ── 3. Zero-Fit Microscopic Lipkin-Nogami Solver on Lean-Proved `(1, C_K(q_0), 11/500)` Nilsson Spectrum ──
     hw_bm_pref = (five / four) * ((hbar_c_mev_fm ** 2) / (m_p_pred * (r0_fcc_fm ** 2))) * ((three / two) ** (one / three))
     c_kenyon_unit = rho_q1 * ((q0 - one) / two)
-    d_nilsson_unit = mp.mpf(11) / mp.mpf(500)
+    # Main #15352: production arm_4 uses D_Thomas(q0) = (q0-1)/(4 q0^2); the base follows main.
+    d_nilsson_unit = (q0 - one) / (four * (q0 ** 2))
 
     # Precompute dimensionless spherical centroids & trace-zero Nilsson quadrupole splittings for all 98 Kramers doublets:
     unit_doublets_98: list[tuple[mp.mpf, mp.mpf, int, int]] = []
@@ -1106,7 +1107,7 @@ def main() -> int:
     bin_tab = json.loads(tab_path.read_text(encoding="utf-8")) if tab_path.exists() else {"bins": [], "rows": []}
     if phase != "prep":
         assert tab_path.exists(), "bin D table missing"
-    d_sets = {"d11_500": d_f, "thomas": float(mp.nstr(d_thomas, 20))}
+    d_sets = {"d11_500": float(mp.nstr(mp.mpf(11) / mp.mpf(500), 20)), "thomas": float(mp.nstr(d_thomas, 20))}
     bins = [tuple(b_) for b_ in bin_tab["bins"]]
     for row_b in bin_tab["rows"]:
         d_sets[f"well_{row_b['bin'][0]}_{row_b['species']}"] = float(row_b["D_F"])
@@ -1123,6 +1124,9 @@ def main() -> int:
     trunc_sets: dict[str, mp.mpf] = {}
     resid_sets: dict[str, float] = {}
     bound_sets: dict[str, float] = {}
+    only_keys = os.environ.get("DN2M_S8_SCORE_ONLY")
+    if only_keys:
+        d_sets = {k_: v_ for k_, v_ in d_sets.items() if k_ in only_keys.split(",")}
     for key in d_sets:
         sd = json.loads((s8_dir / f"set-{key}.json").read_text(encoding="utf-8"))
         assert abs(sd["D"] - d_sets[key]) == 0.0, key
@@ -1201,7 +1205,7 @@ def main() -> int:
             }
         return per
 
-    arms = ("d11_500", "thomas", "well")
+    arms = tuple(a_ for a_ in ("d11_500", "thomas", "well") if a_ in d_sets or (a_ == "well" and any(k_.startswith("well_") for k_ in d_sets)))
     per_arm = {arm: minimise(arm) for arm in arms}
 
     def binding_c1(zi: int, ni: int, mode: str) -> mp.mpf:
@@ -1296,7 +1300,7 @@ def main() -> int:
             edef_bands[arm][f"{lo_b}_{hi_b}"] = fmt(_median(e_v))
     set_compute_dps(OUT_DPS)
     duration_ms = int((time.monotonic_ns() - t0_ns) // 1_000_000)
-    wb = WitnessBuilder("dn2m-stage8-species-d-scored", engine="mpmath", output_dir=HERE)
+    wb = WitnessBuilder("dn2m-stage8-species-d-scored" + ("-thomas-rescore" if only_keys else ""), engine="mpmath", output_dir=HERE)
     wb.set_description(
         "dn2m stage 8 (qou-dn2m), preregistered in PREREGISTRATION_dn2m_stage8_species_d_scored.md: c1bP (stage 4) with "
         "the l^2 strength D = 11/500, D_Thomas = (q0-1)/(4 q0^2) (#15352), or D_p, D_n from the corpus well per A bin. "
@@ -1327,14 +1331,15 @@ def main() -> int:
         "arm4_reference_reproduces_production_witness",
         1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0, source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
     )
-    w_raw = raws["well"]
-    dfm_w, onb_w = bcounts["well"]
-    wb.add_data("preregistered_outcome", {
-        "refutation_i_well_qalpha_1051_above_arm4": bool(w_raw["qa"] > arm4_raw["qa"]),
-        "refutation_ii_well_binding_2548_above_arm4": bool(w_raw["b"] > arm4_raw["b"]),
-        "refutation_iii_well_boundary_more_than_half": bool(dfm_w > 0 and 2 * onb_w > dfm_w),
-        "void_iv_any_set_certificate_ge_1_keV": bool(any(v_ >= one for v_ in trunc_kev.values())),
-    })
+    if "well" in raws:
+        w_raw = raws["well"]
+        dfm_w, onb_w = bcounts["well"]
+        wb.add_data("preregistered_outcome", {
+            "refutation_i_well_qalpha_1051_above_arm4": bool(w_raw["qa"] > arm4_raw["qa"]),
+            "refutation_ii_well_binding_2548_above_arm4": bool(w_raw["b"] > arm4_raw["b"]),
+            "refutation_iii_well_boundary_more_than_half": bool(dfm_w > 0 and 2 * onb_w > dfm_w),
+            "void_iv_any_set_certificate_ge_1_keV": bool(any(v_ >= one for v_ in trunc_kev.values())),
+        })
     out_path = wb.save({"q0Anchor": "proton"})
     print(f"witness -> {out_path} ({duration_ms} ms)")
     for nm, d in (("arm4", arm4_out), *((a_, outs[a_]) for a_ in arms)):

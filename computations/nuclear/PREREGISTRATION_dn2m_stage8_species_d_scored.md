@@ -22,3 +22,10 @@
 - **(iv)** The convergence certificate, max |δe(26) − δe(25)| over S_full's particle numbers at ħω(A_min), is ≥ 1 keV in any D set. That voids the run rather than refuting it.
 
 The three arms are reported side by side, and none is chosen by its miss. The bin D values, and the medians per band as in stage 4, are all reported.
+
+## Amendment A1 (2026-12-18 ~16:50Z, before any scoring run)
+
+- **Why:** main merged #15352, so production `arm_4` now uses D_Thomas = (q₀ − 1)/(4q₀²) in its spherical shell table (it was 11/500). Carl's "wire in compute" (16:39Z, relayed) asks for c1bP rescored on current main before any Conditional row.
+- **Change:** the producer's base (the `arm_4` table that c1bP edits) now uses D_Thomas, the same line as main's producer, and the `arm_4` reference must reproduce main's witness (Q_α 1,051 median 17.93 %, binding 2,548 median 0.557 %). Refutations (i) and (ii) compare with those main values, not 18.44 % / 0.556 %.
+- **Arms unchanged:** c1bP-11/500, c1bP-Thomas and c1bP-well keep their own deformed-oscillator D. The Thomas arm can be scored first on its own (witness `dn2m-stage8-species-d-scored-thomas-rescore`); the full witness follows when the twelve well sets finish.
+- **Same-scale rule for wiring (Carl, Dec 4):** a Conditional row is wired only if binding improves and Q_α stays on the same error scale; this is reported, not chosen by miss.
