@@ -31,7 +31,7 @@ there and not formalised here. This file proves the three group-theoretic steps.
 No empirical input.
 -/
 
-namespace QOU.MathlibExt.EquivariantReducibleImages
+namespace MonoidHom
 
 section Triangle
 
@@ -113,6 +113,10 @@ theorem commute_of_conj_zpow (e : G →* Multiplicative ℤ) {p b : G} {k : ℤ}
 
 end ExponentSum
 
+end MonoidHom
+
+namespace Subgroup
+
 section Induced
 
 variable {D B : Type*} [Group D] [Group B] (H K : Subgroup D) [K.Normal] (hKH : K ≤ H)
@@ -154,4 +158,4 @@ theorem induced_equivariant (d : D) (k : K) (c : D ⧸ H) :
 
 end Induced
 
-end QOU.MathlibExt.EquivariantReducibleImages
+end Subgroup
