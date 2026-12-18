@@ -18,8 +18,12 @@ Prediction 2 (A > 150 median within ±3 %): **hit** (−2.51 %), but the mean er
 Prediction 3 (all mean below 2.01 %): **missed** (3.23 %).
 
 Interpretation (fixed in the preregistration, case "1 holds, 2 or 3 fails"): the ladder at ħω(A) has the right size in
-the light band, where the like weight carries little, and double-counts in the bulk, where production's like weight
-already carries 0.72·D²/A. Cost at ²⁰⁸Pb 70.2 MeV. Its smooth part is analytic: with K filled layers per label
-holding C(K+2,3) states and 3·C(K+2,4) quanta, E(n) ≈ (6n)^{4/3}/8 per label, so the bulk cost is
+the light band and double-counts in the bulk. Cost at ²⁰⁸Pb 70.2 MeV. Its smooth part is analytic: with K filled
+layers per label holding C(K+2,3) states and 3·C(K+2,4) quanta, E(n) ≈ (6n)^{4/3}/8 per label, so the bulk cost is
 ħω·(D²/4)(3A/2)^{−2/3} ≈ 5.7·D²/A MeV (²⁰⁸Pb 52.7 MeV smooth, the rest the closed-layer jumps).
-Nothing is adopted. Next: derive which of the two (ladder or like weight) carries the bulk D²/A; no scaling of either.
+
+Correction to the preregistration's disclosed risk: the like weight carries only 0.724·D²/A (6.7 MeV at ²⁰⁸Pb;
+docs/audits/2026-12-18-like-weight-symmetry-content.md), too little to be the double count. The candidate is the
+quartet cell's Wigner term, linear in |N − Z|: w₄/4 = 1.588 MeV per unit, 69.9 MeV at ²⁰⁸Pb, the same size as the
+ladder's 70.2 MeV there. That audit already flagged an unidentified heavy-band compensation; this is it, to be derived.
+Nothing is adopted. Next: derive whether the quartet Wigner term and the ladder count the same Pauli cost; no scaling.
