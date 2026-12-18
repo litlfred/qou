@@ -18,6 +18,7 @@
     "papers/unital-groebner-bases/blocks/def-groebner-basis",
     "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition"
   ],
+  "leanVerified": true,
   "text": "buchberger-proof.md",
   "provenance": "authored"
 }

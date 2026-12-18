@@ -23,6 +23,7 @@
     "references/lickorish1997"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.KnotClosureDetection.exists_odd_powers_ne_zero",
+  "leanVerified": true,
   "text": "knot-eigenbasis-detection-proof.md",
   "provenance": "authored"
 }
