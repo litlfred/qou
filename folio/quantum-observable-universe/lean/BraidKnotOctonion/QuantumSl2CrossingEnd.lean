@@ -461,6 +461,13 @@ theorem cupA_rev' (i : Fin (m + 1)) :
 theorem neg_one_pow_sq : ((-1 : R) ^ m) ^ 2 = 1 := by
   rw [← pow_mul, mul_comm, pow_mul, neg_one_sq, one_pow]
 
+theorem zpowOf_wt_rev (a : Fin (m + 1)) :
+    zpowOf s si hsi (2 * wt m a.rev) = zpowOf s si hsi (-(2 * wt m a)) := by
+  congr 1; unfold wt; rw [val_rev_eq]; push_cast [Nat.cast_sub (show (a : ℕ) ≤ m by omega)]; ring
+
+theorem zpowOf_mul_neg (n : ℤ) : zpowOf s si hsi n * zpowOf s si hsi (-n) = 1 := by
+  rw [← zpowOf_add, add_neg_cancel]; simp [zpowOf]
+
 /-- The cap `V ⊗ V → R`, `v_x ⊗ v_β ↦ b_x [x + β = m]`. -/
 noncomputable def capL : V R m ⊗[R] V R m →ₗ[R] R :=
   (tbasis m m).constr R fun x => if (x.1 : ℕ) + x.2 = m then capB hsi m x.1 else 0
@@ -765,6 +772,57 @@ theorem rCheck_r2anti (a b c e : Fin (m + 1)) :
     apply h
     simp only [Prod.mk.injEq, Fin.rev_inj] at h'
     exact ⟨h'.1.symm, h'.2⟩
+
+/-- **Antiparallel R2, negative bigon**, in coefficients. -/
+theorem rCheck_r2anti' (a b c e : Fin (m + 1)) :
+    ∑ i, ∑ k, ent (Ring.inverse Ř) (k, a) (i, e) * zpowOf s si hsi (-(2 * wt m i))
+        * ent Ř (i, c) (k, b)
+      = if a = b ∧ c = e then zpowOf s si hsi (-(2 * wt m a)) else 0 := by
+  have key : ∀ i k : Fin (m + 1),
+      ent (Ring.inverse Ř) (k, a) (i, e) * zpowOf s si hsi (-(2 * wt m i)) * ent Ř (i, c) (k, b)
+        = ((-1) ^ m * cupA hsi m a.rev * capB hsi m b.rev)
+          * (ent (Ring.inverse Ř) (c, b.rev) (i.rev, k) * ent Ř (i.rev, k) (e, a.rev)) := by
+    intro i k
+    have h2 := ent_rCheckInv hsi m hu hfact c b.rev i.rev k
+    rw [Fin.rev_rev, Fin.rev_rev] at h2
+    rw [ent_rCheckInv hsi m hu hfact k a i e, h2]
+    have hA := cupA_rev' hsi m i
+    have hB1 := cupA_rev_capB hsi m hu hfact i
+    have hB2 := cupA_capB_rev hsi m hu hfact i
+    have hB3 := cupA_capB_rev hsi m hu hfact b
+    have hZ := zpowOf_mul_neg hsi (2 * wt m i)
+    have hbZ : capB hsi m i * zpowOf s si hsi (-(2 * wt m i)) = (-1) ^ m * capB hsi m i.rev := by
+      linear_combination (capB hsi m i.rev * capB hsi m i * zpowOf s si hsi (-(2 * wt m i))) * hA
+        - (capB hsi m i * zpowOf s si hsi (-(2 * wt m i))) * hB2
+        + ((-1) ^ m * cupA hsi m i.rev * capB hsi m i * capB hsi m i.rev) * hZ
+        + ((-1) ^ m * capB hsi m i.rev) * hB1
+    linear_combination (cupA hsi m a.rev * ent Ř (i.rev, k) (e, a.rev) * ent Ř (i, c) (k, b)) * hbZ
+      - ((-1) ^ m * cupA hsi m a.rev * capB hsi m i.rev * ent Ř (i, c) (k, b)
+          * ent Ř (i.rev, k) (e, a.rev)) * hB3
+  simp only [key, ← Finset.mul_sum]
+  have hsum : ∑ i : Fin (m + 1), ∑ k : Fin (m + 1),
+      ent (Ring.inverse Ř) (c, b.rev) (i.rev, k) * ent Ř (i.rev, k) (e, a.rev)
+        = if (c, b.rev) = (e, a.rev) then 1 else 0 := by
+    rw [← rCheck_r2par' hsi m, Fintype.sum_prod_type]
+    exact Equiv.sum_comp Fin.revPerm (fun i => ∑ k : Fin (m + 1),
+      ent (Ring.inverse Ř) (c, b.rev) (i, k) * ent Ř (i, k) (e, a.rev))
+  rw [hsum]
+  by_cases h : a = b ∧ c = e
+  · obtain ⟨rfl, rfl⟩ := h
+    rw [if_pos rfl, if_pos ⟨rfl, rfl⟩, mul_one]
+    have hA := cupA_rev' hsi m a.rev
+    rw [Fin.rev_rev] at hA
+    have hB := cupA_capB_rev hsi m hu hfact a
+    have hZr := zpowOf_wt_rev hsi m a
+    linear_combination ((-1) ^ m * capB hsi m a.rev) * hA
+      + (zpowOf s si hsi (2 * wt m a.rev) * cupA hsi m a * capB hsi m a.rev)
+        * neg_one_pow_sq (R := R) m
+      + zpowOf s si hsi (2 * wt m a.rev) * hB + hZr
+  · rw [if_neg, if_neg h, mul_zero]
+    intro h'
+    apply h
+    simp only [Prod.mk.injEq, Fin.rev_inj] at h'
+    exact ⟨h'.2.symm, h'.1⟩
 
 end Crossing
 
