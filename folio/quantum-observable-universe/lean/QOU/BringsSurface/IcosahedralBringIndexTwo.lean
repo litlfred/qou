@@ -471,17 +471,20 @@ def ty (p q r : ℕ) : Tri p q r := PresentedGroup.of 1
 theorem tx_pow (p q r : ℕ) : tx p q r ^ p = 1 := by
   have h := PresentedGroup.one_of_mem (rels := triRels p q r) (x := FreeGroup.of 0 ^ p)
     (by simp [triRels])
-  simpa [tx] using h
+  simp only [map_pow, map_mul] at h
+  exact h
 
 theorem ty_pow (p q r : ℕ) : ty p q r ^ q = 1 := by
   have h := PresentedGroup.one_of_mem (rels := triRels p q r) (x := FreeGroup.of 1 ^ q)
     (by simp [triRels])
-  simpa [ty] using h
+  simp only [map_pow, map_mul] at h
+  exact h
 
 theorem txy_pow (p q r : ℕ) : (tx p q r * ty p q r) ^ r = 1 := by
   have h := PresentedGroup.one_of_mem (rels := triRels p q r)
     (x := (FreeGroup.of 0 * FreeGroup.of 1) ^ r) (by simp [triRels])
-  simpa [tx, ty] using h
+  simp only [map_pow, map_mul] at h
+  exact h
 
 theorem tri_closure (p q r : ℕ) :
     Subgroup.closure ({tx p q r, ty p q r} : Set (Tri p q r)) = ⊤ := by

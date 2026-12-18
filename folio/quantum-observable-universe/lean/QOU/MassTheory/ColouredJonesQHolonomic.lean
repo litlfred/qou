@@ -602,17 +602,14 @@ theorem trefoil_homogenised_lead_ne_zero :
         qLaurent ^ 14 - qLaurent ^ 8 - qLaurent ^ 8 + qLaurent ^ 2 := by
     ring
   rw [hexp, hpow 14, hpow 8, hpow 2] at hev
-  have h14 := congrArg (fun f : LaurentZ => Finsupp.toFun f 14) hev
-  change ((LaurentPolynomial.T 14 : LaurentZ).toFun 14 -
-      (LaurentPolynomial.T 8 : LaurentZ).toFun 14 -
-      (LaurentPolynomial.T 8 : LaurentZ).toFun 14 +
-      (LaurentPolynomial.T 2 : LaurentZ).toFun 14) = 0 at h14
-  have hT : ∀ k : ℤ, (LaurentPolynomial.T k : LaurentZ).toFun 14 = if k = 14 then 1 else 0 := by
+  have h14 := congrArg (fun f : LaurentZ => f.coeff 14) hev
+  simp only [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_zero,
+    Finsupp.add_apply, Finsupp.sub_apply, Finsupp.coe_zero, Pi.zero_apply, Int.cast_ofNat] at h14
+  have hT : ∀ k : ℤ, (LaurentPolynomial.T k : LaurentZ).coeff 14 = if k = 14 then 1 else 0 := by
     intro k
-    change (Finsupp.single k (1 : ℤ)) 14 = if k = 14 then 1 else 0
-    rw [Finsupp.single_apply]
-  rw [hT 14, hT 8, hT 2] at h14
-  omega
+    rw [LaurentPolynomial.T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  simp only [hT] at h14
+  norm_num at h14
 
 /-- **The coloured Jones function of the trefoil $3_1$ is $q$-holonomic over $\mathbb{Z}[q^{\pm 1}]$:**
 `colouredJonesTrefoil qLaurent : ℕ → ℤ[q^{±1}]` is annihilated by a nontrivial order-2 homogeneous
