@@ -15,12 +15,11 @@ export default chapter({
   label: "chap:stochastic-mechanics",
   sections: [
     section({
-      title: "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule",
+      title: "Stochastic Markov kernels and the logarithmic-mean chain rule",
       label: "sec:pilot-wave-scope",
       renamedFrom: ["sec:stochastic-mechanics-intro"],
       blocks: [
         "stochastic-mechanics-intro",
-        "pilot-wave-scope",
         "log-mean-chain-rule",
       ],
     }),

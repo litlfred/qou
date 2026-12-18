@@ -178,6 +178,8 @@ export default chapter({
         "em-spectral-completeness",
         "em-spectral-completeness-proof",
         "rem-em-spectral-singlet-unit-object",
+        "gauge-coupling-uniqueness",
+        "gauge-coupling-uniqueness-proof",
         "trace-flavour-no-go",
       ],
     }),
