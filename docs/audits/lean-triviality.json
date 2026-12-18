@@ -3375,12 +3375,12 @@
     },
     "QOU.FluidDynamics.helicity_conservation": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean",
       "checked_at": "2026-11-21T20:09:45.845Z"
     },
     "QOU.FluidDynamics.kelvin_dispersion_derivation": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.lean",
       "checked_at": "2026-11-21T20:10:29.599Z"
     },
     "QOU.FluidDynamics.LerayProfile.DSSLerayProfile": {
@@ -3467,12 +3467,12 @@
     },
     "QOU.FluidDynamics.QNavierStokes": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean",
       "checked_at": "2026-11-21T21:09:46.362Z"
     },
     "QOU.FluidDynamics.qns_unit_layers": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/qns-unit-layers.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/qns-unit-layers.lean",
       "checked_at": "2026-11-21T21:10:22.096Z"
     },
     "QOU.FluidDynamics.quantum_peter_weyl": {

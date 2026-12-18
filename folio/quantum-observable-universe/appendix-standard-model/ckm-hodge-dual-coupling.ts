@@ -2,16 +2,17 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:ckm-hodge-dual-coupling",
-  tracking: ["qou-jyhx"],
-  title: "Hodge-dual coupling: the up/down flip on Bring's cohomology is orientation-odd",
+  tracking: ["qou-jyhx", "qou-cfkj", "qou-89sw"],
+  title: "Hodge-dual coupling: the up/down flip carries the vacuum algebra onto its orientation reversal",
   lean: {
-    ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.OrientationOddFlipPremise",
+    ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise",
   },
   uses: [
     "thm:complex-skew-cayley-full-ckm-jarlskog",
     "prop:strand-charges-are-holomorphic-differentials",
     "prop:bring-harmonic-types",
     "prop:hypercharge-sign-is-bring-orientation",
+    "prop:transcription-fibre-rank-two",
   ],
   cites: [
     "farkas-kra1992",
@@ -30,6 +31,11 @@ export default conjecture({
     "hodge",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "Restated on owner card 2026-12-18 20:56:57Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMPNPUr9rhiJxgipmn4ugEPF), verbatim option \"Restate over the vacuum ring\": the premise is that the down-to-up coupling is a holomorphic map of the rank-two fibre tau(V) carrying the vacuum algebra Vac(V) (owner naming ruling 2026-12-18 19:15Z) onto its orientation reversal, X^T E_s X = mu E_s^T, for q != ±1. Lean: zero-instance class `VacuumMirrorCouplingPremise`; `vacuumMirrorCoupling_gives_orientationOddFlip` (implies the 19:52Z premise `OrientationOddFlipPremise`, via `holomorphic_vacuum_morphism_dichotomy`), converse `orientationOddFlip_gives_vacuumMirrorCoupling`, `vacuum_mirror_coupling_gives_phase_shape`, witness `vacuumMirrorCouplingPremise_consistent_int`. The real structure sigma is an explicit field; identifying tau(V) with the H^1 multiplicity plane is a stated interpretation step (bridge 2, bean qou-89sw); the map from Bring isometries to maps of tau(V) is bridge 1 (bean qou-cfkj). Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-orientation-odd-2026-12-18 (2c0010fa45). Same day: kappa = sign(J_CKM)*sign(Y) is C-invariant; value open (it depends on the coupling magnitudes; correction from siblings S4/S7, PR #15493, ledger fix PR #15627).",
+    },
     {
       kind: "status",
       date: "2026-12-18",

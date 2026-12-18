@@ -18,7 +18,7 @@ At $q_0 \approx 1.110$, $E_0 \approx 4.186$ MeV.
 
 This form is not derived from $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$. In a linear energy chart calibrated by $\mathrm{Cal}_e$, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline.
 
-**Convention U-1.** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its class mass splits into a rewrite part and a free part,
+**Convention U-1.** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its framing-corrected form splits into a rewrite part and a free part,
 
 $$
   \frac{[4]}{q^3} = \frac{q^4-1}{q^4} + \frac{(q^2+1)^2}{q^6},
@@ -27,7 +27,7 @@ $$
   \quad u(q) = \frac{q(q+1)}{q^4+1},
 $$
 
-where $f$ is the rewrite share of the electron's mass, a link invariant that is even in $q$, and $u(1) = 1$. U-1 takes the unit to be the scale whose rewrite share is $m_e$, namely $m_e/f$. The form $E_0 = m_e/(q(q-1))$ is its truncation $u \to 1$ and is kept as the documented backup. The truncation is also what breaks the symmetry $q \mapsto -q$ of the Hecke algebra: $f$ respects it and $q(q-1)$ does not. U-1 is a convention, chosen by structure; the electron's open word $\sigma_0\sigma_1\sigma_0$ is reduced, and the rewrite comes from closing it.
+where $f$ is the rewrite share of the electron's mass, a link invariant that is even in $q$, and $u(1) = 1$. U-1 takes the unit to be the scale whose rewrite share is $m_e$, namely $m_e/f$. The form $E_0 = m_e/(q(q-1))$ is its truncation $u \to 1$ and is kept as the documented backup. The truncation is also what breaks the symmetry $q \mapsto -q$ of the Hecke algebra: $f$ respects it and $q(q-1)$ does not. The mass itself is this form divided by $[2]^2$, one vacuum loop per component; both parts are divided alike, so the share $f$ and the unit $m_e/f$ do not change. U-1 is a convention, chosen by structure; the electron's open word $\sigma_0\sigma_1\sigma_0$ is reduced, and the rewrite comes from closing it.
 
 **What the pole does**
 
