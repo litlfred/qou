@@ -21,8 +21,8 @@ channels. This file states the two-channel alternative and proves what it gives,
   It is applied to the diagonal braid `σ_i ↦ σ_i^V ⊗ σ_i^W` by pulling both traces back to the
   braid monoid, which needs no Hecke relation for the diagonal crossing.
 * `blockWeight_mul`: block weights factorise, `Σ_λ Σ_μ (y_λ y'_μ) χ_λ χ'_μ`.
-* `product_weight_eq_zero_of_three_rows`: the product weight vanishes on every weak shape with three
-  or more rows, so the weak truncation of convention D is kept on the two-channel strand.
+* `product_weight_eq_zero_of_three_rows`: over any commutative ring with `q²+1` a unit, the product
+  weight vanishes on every weak shape with three or more rows, so the weak truncation of convention D is kept on the two-channel strand.
 
 Nothing here is wired into production. The colour-singlet positivity at `z₃` is the probe output
 of PR 13837 (scope (a)), not a theorem here.
@@ -105,12 +105,20 @@ theorem blockWeight_mul {ι₁ ι₂ : Type*} (s₁ : Finset ι₁) (s₂ : Fins
   rw [sum_mul_sum]
   refine sum_congr rfl (fun a _ => sum_congr rfl (fun b _ => by ring))
 
-/-- **The weak truncation survives on the two-channel strand.** At convention D the product weight
-of a weak shape with three or more rows is zero, whatever the colour shape. -/
-theorem product_weight_eq_zero_of_three_rows {F : Type*} [Field F] (q zc : F)
-    (hq : q ^ 2 + 1 ≠ 0) (lam mu : YoungDiagram) (h : 0 < lam.rowLen 2) :
-    QOU.SchurWeyl.ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) lam
+/-- **The weak truncation survives on the two-channel strand.** At convention D, `z₂ = q³ d₂` with
+`d₂ (q²+1) = 1`, the product weight of a weak shape with three or more rows is zero, whatever the
+colour shape. Ring-first: the third row contains the cell `(2,0)`, whose numerator factor is
+`cellFactor q z₂ 2 = 0` (`cellFactor_weak`). -/
+theorem product_weight_eq_zero_of_three_rows (q d2 zc : R) (hd : d2 * (q ^ 2 + 1) = 1)
+    (lam mu : YoungDiagram) (h : 0 < lam.rowLen 2) :
+    QOU.SchurWeyl.ocneanuWeight q (q ^ 3 * d2) lam
       * QOU.SchurWeyl.ocneanuWeight q zc mu = 0 := by
-  rw [QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows q hq lam h, zero_mul]
+  have hmem : (2, 0) ∈ lam.cells := by
+    rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_rowLen]
+    exact h
+  have hzero : ∏ c ∈ lam.cells,
+      (q ^ (2 * c.1) * (q ^ 2 - 1 - q * (q ^ 3 * d2)) + q ^ (2 * c.2 + 1) * (q ^ 3 * d2)) = 0 :=
+    prod_eq_zero hmem (by simpa [cellFactor] using cellFactor_weak q d2 hd)
+  rw [QOU.SchurWeyl.ocneanuWeight, hzero, zero_mul, zero_mul]
 
 end QOU.MassTheory.TwoChannelStrandTrace
