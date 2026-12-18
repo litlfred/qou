@@ -2833,8 +2833,7 @@
    "field-tactic": 3
   },
   "QOU/MassTheory/RossoJonesH4.lean": {
-   "field-class": 3,
-   "field-tactic": 8
+   "field-class": 1
   },
   "QOU/MassTheory/RossoJonesLinks.lean": {
    "field-class": 1
@@ -2958,8 +2957,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/rj_canonical_inner_product.lean": {
-   "field-class": 1,
-   "field-tactic": 17
+   "field-class": 1
   },
   "QOU/MassTheory/shell_structure_eigenvalues.lean": {
    "field-tactic": 1
