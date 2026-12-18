@@ -1038,7 +1038,8 @@ theorem universal_character_modular_commutation_and_point {R : Type*} [CommRing 
     have hUEtU : opNMul (opNMul (opNTrans U) (opNTrans E)) U = opNTrans E := by
       have ht := congrArg opNTrans hUEU
       rw [opNTrans_mul, opNTrans_mul] at ht
-      simpa [opNMul_assoc] using ht
+      have htt : opNTrans (opNTrans U) = U := rfl
+      simpa [opNMul_assoc, htt] using ht
     have hU_Einv_Ut : opNMul (opNMul U E_inv) (opNTrans U) = E_inv := by
       have h1 : opNMul (opNMul E_inv (opNTrans U)) E = U_inv := by
         calc opNMul (opNMul E_inv (opNTrans U)) E
@@ -1122,7 +1123,8 @@ theorem op3_character_commutes_with_modular_unconditional {R : Type*} [CommRing 
   have hUEU_N : opNMul (opNMul (opNTrans U) E) U = E := by rw [← heqN, ← heqN]; exact hUEU
   have hcomm :=
     (universal_character_modular_commutation_and_point E E_inv hL_N hR_N).2.2.2 U U_rinv hUR hUEU_N
-  simpa only [heqN] using hcomm
+  simp only [heqN]
+  exact hcomm
 
 /-- **KMS–Hecke Thermal Alignment Theorem (`Option 5`, Part C):**
 For any `n ∈ ℕ` and any `[CommRing R]`, if a modular operator `M` and its inverse `M_inv` satisfy
@@ -1360,7 +1362,8 @@ theorem universal_rank3_kms_clock_cubic_and_degree5_tensor_collapse {R : Type*} 
       have hL_N : opNMul E_inv E = opNId 3 := by rw [← heqN]; exact hL
       have hR_N : opNMul E E_inv = opNId 3 := by rw [← heqN]; exact hR
       have hm := (universal_character_modular_commutation_and_point E E_inv hL_N hR_N).1
-      simpa only [U_star, heqN] using hm
+      simp only [U_star, heqN]
+      exact hm
     calc adj3 U_star
         = opNMul (opNId 3) (adj3 U_star) := (opNId_mul _).symm
       _ = opNMul (op3Mul (op3Mul E_inv (op3Trans E)) U_star) (adj3 U_star) := by

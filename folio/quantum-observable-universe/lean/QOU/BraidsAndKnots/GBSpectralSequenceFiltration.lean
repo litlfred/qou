@@ -130,14 +130,14 @@ def InFiltration (L : ℤ → AddSubgroup A) (p : ℤ) {k : ℕ} (f : (Fin k →
 theorem sum_faceWith_add {k : ℕ} (i : Fin k) (a : Fin (k + 1) → ℤ) :
     (∑ j, faceWith (· + ·) i a j) = ∑ j, a j := by
   set g := Function.update a i.castSucc (a i.castSucc + a i.succ) with hg
-  have hne : i.succ ≠ i.castSucc := (Fin.castSucc_lt_succ i).ne'
+  have hne : i.succ ≠ i.castSucc := (Fin.castSucc_lt_succ (i := i)).ne'
   have h1 : (∑ j, g j) = g i.succ + ∑ j : Fin k, g (i.succ.succAbove j) :=
     Fin.sum_univ_succAbove g i.succ
   have h2 : g i.succ = a i.succ := by rw [hg, Function.update_of_ne hne]
   have h3 : (∑ j, g j) = (a i.castSucc + a i.succ) + ∑ j ∈ Finset.univ \ {i.castSucc}, a j :=
     Finset.sum_update_of_mem (Finset.mem_univ _) _ _
   have h4 : (∑ j, a j) = a i.castSucc + ∑ j ∈ Finset.univ \ {i.castSucc}, a j :=
-    Finset.sum_eq_add_sum_diff_singleton (Finset.mem_univ _) _
+    Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_univ _) _
   have h5 : (∑ j, faceWith (· + ·) i a j) = ∑ j : Fin k, g (i.succ.succAbove j) := rfl
   rw [h5]
   linarith
