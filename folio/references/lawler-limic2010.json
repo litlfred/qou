@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lawler-limic2010",
+  "type": "book",
+  "title": "Random Walk: A Modern Introduction",
+  "author": [
+    {
+      "family": "Lawler",
+      "given": "Gregory F."
+    },
+    {
+      "family": "Limic",
+      "given": "Vlada"
+    }
+  ],
+  "collection-title": "Cambridge Studies in Advanced Mathematics",
+  "volume": "123",
+  "publisher": "Cambridge University Press",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1017/CBO9780511750854",
+  "note": "Local central limit theorem for discrete- and continuous-time random walks on Z^d (Ch. 2); cited for t^{d/2} K_{Z^d}(t;0,0) -> (4 pi)^{-d/2}."
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cp-character-ratio-writhe",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cp-character-ratio-writhe",
+  "kind": "proof",
+  "title": "Proof that the alternating-to-symmetric character ratio depends only on length and writhe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cp-character-ratio-writhe"
+  ],
+  "text": "cp-violation-spectral-form-proof.md",
+  "provenance": "authored"
+}

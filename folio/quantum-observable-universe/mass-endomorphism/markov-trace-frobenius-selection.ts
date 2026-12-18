@@ -61,5 +61,6 @@ export default proposition({
       date: "2026-05-29",
       body: "The degenerate Schur–Weyl candidate τ_SW was purged per owner decision A' (PR #1422). An earlier 2026-05-11 escalation framed the from-scratch result as a τ_M / τ_SW conflation; it is read instead as a different braid's τ_M.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formalisation of the three cited facts is open (moved from prose)." },
   ],
 });

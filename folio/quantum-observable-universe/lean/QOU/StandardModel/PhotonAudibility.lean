@@ -5,7 +5,7 @@
      (`responses_determine_mod_radical`). If products of photons span the algebra and two
      states `x, x'` give the same response `t(y·x) = t(y·x')` for every product `y` of photons,
      then `x − x'` lies in the radical `{u : ∀ y, t(y·u) = 0}`. This corrects the earlier claim
-     (audit §3, `conj:bring-isospectrality-question` item 3) that responses factor through the
+     (audit §3, `rem:bring-isospectrality-question` item 3) that responses factor through the
      cocenter `H/[H,H]`. That is true of the zero-photon response `t(x)` only.
   2. **Under convention D the sign direction is inaudible** (`sign_inaudible_D`). In the
      concrete model of `H₃(q)`, the element `e = Σ_w (−q⁻¹)^{ℓ(w)} T_w` satisfies

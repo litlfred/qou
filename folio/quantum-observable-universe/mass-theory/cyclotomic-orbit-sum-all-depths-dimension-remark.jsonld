@@ -12,7 +12,7 @@
   ],
   "label": "rem:cyclotomic-orbit-sum-all-depths-dimension",
   "kind": "remark",
-  "title": "What the orbit sum says about the dimension count at prime $K$",
+  "title": "The orbit sum and the dimension count at prime $K$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-orbit-sum-all-depths",
     "papers/quantum-observable-universe/blocks/conj-cyclotomic-dimension-synthesis-all-depths"

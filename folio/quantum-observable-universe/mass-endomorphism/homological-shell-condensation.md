@@ -1,4 +1,4 @@
-## Setup
+**Setup**
 
 Fix a level $n \in \mathbb{N}$ in the brane tower, with associated
 :refterm[descent]{#descent}-graded jet algebra $A_n = A_{n-1} \otimes \Omega^1(A_{n-1})$
@@ -27,7 +27,7 @@ non-trivial cohomology supported above the $E_2$-collapse line.
 Operationally, it measures the obstruction to reading the :refterm[descent]{#descent}-graded trace
 purely from the diagonal.
 
-## Statement
+**Statement**
 
 **Conjecture (homological shell condensation).**
 *For every $n \in \mathfrak{M} = \{2, 8, 20, 28, 50, 82, 126\}$, the

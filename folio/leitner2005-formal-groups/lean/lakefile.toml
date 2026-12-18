@@ -9,7 +9,8 @@ profiler = true
 name = "Leitner2005"
 srcDir = "."
 # The umbrella and every module under Leitner2005/ (RingTheory/, Algebra/, Thesis/).
-globs = ["Leitner2005.*"]
+# `Leitner2005.*` alone was submodules only: Lake never built the umbrella (2026-12-14).
+globs = ["Leitner2005", "Leitner2005.+"]
 
 [[require]]
 name = "mathlib"

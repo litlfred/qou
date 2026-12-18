@@ -24,7 +24,7 @@ $1.003$, $1.014$), the infimum approached and never attained; $\oint\tau\, ds$
 and $\mathrm{Wr}$ both move across the family; and $\mathrm{Wr} +
 \mathrm{Tw}_F$ is an integer at every $r$ -- but not the* same *integer.*
 
-## The jump
+**The jump**
 
 At $t = \pi/q$ one has $\cos qt = -1$, $\sin qt = 0$, and with $\rho = 1-r$,
 $c = \cos(2\pi/q)$, $s = \sin(2\pi/q)$,
@@ -44,7 +44,7 @@ families. The factorisation is exact, and the algebra (the cross product of
 velocity and acceleration, the inflection criterion, the three inflection
 radii, the inflection parameters and their injectivity) is proved.
 
-## What this closes
+**What this closes**
 
 Even the integer half of Călugăreanu is a property of the *curve*: the Frenet
 framing is a framing of the embedding, discontinuous across an inflection, not
@@ -57,7 +57,7 @@ the honest closure of the "missing half" question inside this thread: the
 half the geometry supplies invariantly is exactly the half already in hand,
 the curvature floor, and it is not the one the binding gap needs.
 
-## Scope
+**Scope**
 
 Per component, on one convenient embedding; no canonical embedding is chosen
 and no torsion number is compared with the aether's hull-exit window,

@@ -1,15 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1114",
-  "status": "raised",
+  "status": "closed",
   "kind": "named-choice",
   "milestone": "qou-nt00",
-  "title": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in the Lipkin–Nogami shared-core conjecture",
+  "title": "N52: Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared…",
   "decides": "Can named choice N52 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in the Lipkin–Nogami shared-core conjecture. From $100$ to $200$ the compared medians move by under $0.3\\,\\%$ of their values.",
+  "statement": "N52: Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared medians move by under $0.3\\,\\%$. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice (as for N40).",
   "topics": [
     "named-choices",
-    "production-nuclear-arm"
+    "retired"
   ],
   "participants": [
     {
@@ -28,8 +28,12 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L19",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L19"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L54",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L54"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
     }
   ],
   "history": [
@@ -43,28 +47,28 @@
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 14,
+    "order": 49,
     "groupCell": "",
-    "group": "Production nuclear arm (selected constants)",
+    "group": "Retired",
     "idCell": ":defterm[N52]{#named-choice-n52}",
-    "statementCell": "The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in the [Lipkin–Nogami shared-core conjecture](#conj:lipkin-nogami-shared-core-qbeta-qalpha). From $100$ to $200$ the compared medians move by under $0.3\\,\\%$ of their values.",
-    "restsOnCell": ":refterm[N50]{#named-choice-n50}",
+    "statementCell": "Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared medians move by under $0.3\\,\\%$. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice (as for :refterm[N40]{#named-choice-n40}).",
+    "restsOnCell": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
     "ids": [
       "N52"
     ],
-    "counted": true,
-    "epic": "qou-nt14",
-    "blockedBy": [
-      "qou-nq50"
-    ]
+    "counted": false,
+    "epic": "qou-nt00"
   },
-  "context": "Rests on or refers to N50.",
+  "outcome": "relabelled",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N40, N43, N47.",
   "workItem": "qou-nq52",
-  "summary": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in the Lipkin–Nogami shared-core conjecture",
+  "summary": "N52: Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L19",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L54",
   "tags": {
     "roles": [
       "adjudicator",

@@ -2,4 +2,4 @@ Integrating the contact volume form transverse to the Reeb foliation on a link c
 
 At the purely algebraic level, any semisimple associative algebra splits as $A = Z(A) \oplus [A, A]$, projecting every trace functional orthogonally onto the cocentre $A/[A, A]$ while annihilating commutators.
 
-Applying cocentre descent to the Hecke mass element ensures that the descended scalar contribution is counted exactly once at jet level zero, whereas all higher-jet transient terms remain traceless modulo commutator cancellation.
+Applying cocentre descent to the :refterm[Hecke mass element]{#hecke-mass-element} ensures that the descended scalar contribution is counted exactly once at jet level zero, whereas all higher-jet transient terms remain traceless modulo commutator cancellation.

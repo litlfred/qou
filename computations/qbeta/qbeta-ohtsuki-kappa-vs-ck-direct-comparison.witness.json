@@ -3,12 +3,12 @@
   "description": "Direct \u03ba_n (4\u2081 Ohtsuki/CS saddle) vs c_k (Q_\u03b2 ladder) comparison: independent \u03ba\u2081,\u03ba\u2082 reproduction + four obstructions (sign, no-rescale, field, convergence) + Deliverable-1 SP1 smoothness wall on Route A's 4.075. Honest negative: c_k is NOT the figure-eight CS series.",
   "audit_only": true,
   "tier": "numerical-exact (closed-form \u03ba + structural obstructions)",
-  "computedAt": "2026-12-06T04:48:53.297688+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-16T04:02:26.013886+00:00",
+  "commitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_ohtsuki_kappa_vs_ck_direct_comparison.py",
-  "scriptHash": "52ec0ff1ebbb",
+  "scriptHash": "5b2628ccf458",
   "assertions": [
     {
       "name": "kappa1_reproduced_geometrically",
@@ -82,7 +82,7 @@
     "route_a": "docs/audits/2026-08-01-bring-embedding-magnitude.md (4.075 = anchor-offset ratio, SP1 smoothness wall)",
     "anti_fit": "\u03ba_n never tuned to c_k or 4.075; no c_k wired; SDeformedVolumeChannel + u(q\u2080) stay OPEN"
   },
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptCommitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

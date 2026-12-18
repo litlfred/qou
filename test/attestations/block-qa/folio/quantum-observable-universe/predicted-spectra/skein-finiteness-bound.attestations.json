@@ -1,0 +1,990 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound",
+    "path": "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Both flagged items are gone: the \"§7c\" tag was dropped and \"This block sits on the archimedean side\" was rewritten to \"What follows sits on the archimedean side of the substrate wall.\"",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19",
+          "lean": "59aebaf5035f",
+          "lean_statement": "8bbbff55216f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:55:59.699Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Ref resolves to library `QOU/Archimedean/skein_finiteness_bound.lean:91` (not in the sibling): P = ∏V̂ᵢ (definitional), (∀i, V̂ᵢ>0) → P>0, and `{c : Z+N ≤ Amax}` is finite (trivial box count, no P involved). The boxed [A−1]_q! > [2]_q^{A−1} bound is not in the ref; the sibling carries it as unconditional axioms restricted to 1<q<2 (`q_factorial_exceeds_at_5` :71, `q_factorial_bounded_below_5` :76) though it is provable, plus axioms on an `opaque A_max_approx := 0`. Narrative is self-contradictory: it defines P = ∏ᵢ V̂ᵢ (md:21, prf:6) and then says \"although each V̂ᵢ > 0 … the product P can flip sign through Yang–Baxter cross-terms\" (md:23) and \"at A = 6 the product becomes negative (P = −0.0053) even though individual volumes remain positive\" (prf:56). A product of positive reals is positive; the library Lean proves exactly that (`skeinPoly_pos`). The bound itself checks by hand: with x = [2]_q ≥ 2, [3]_q[4]_q > [2]_q³ ⇔ x⁴−4x²+2 > 0 ⇔ x² > 2+√2, true for all q ≥ 1; [3]_q < [2]_q² always. Proof uses z = 1/[2]_q (prf:60), a convention-C Markov weight. \"Physical nuclear chart extends to A ∼ 300\" (md:33, prf:91) is an empirical claim"
+      },
+      {
+        "field_hash": {
+          "md": "7e4ddb0e0eef",
+          "ts": "3b68c371499d",
+          "lean": "336b3209cf54",
+          "lean_statement": "935bbe0b82a0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:33.781Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The proved content is now formal in the sibling .lean (verified exit 0, sorry-free): q_factorial_exceeds_iff ([A-1]_q! > [2]_q^{A-1} iff A >= 5, for q > 1, A >= 2) via qInt_lt_succ (monotonicity), q_factorial_exceeds_at_5, q_factorial_bounded_below_5 and qFactorial_succ; positivity of P from positive factors is the library skeinPoly_pos. The heuristic link to the trace sign change is not claimed as a theorem in either. lean.ref (QOU.MassTheory.skein_finiteness_bound, does not resolve) should point to q_factorial_exceeds_iff."
+      },
+      {
+        "field_hash": {
+          "md": "8a617c733b96",
+          "ts": "5e725e499388",
+          "lean": "336b3209cf54",
+          "lean_statement": "935bbe0b82a0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:35.440Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref qou:QOU.Archimedean.skein_finiteness_bound resolves to lean/QOU/MassTheory/skein_finiteness_bound.lean:91: P = prod V (rfl), (forall i, 0<V i) -> 0<P (Finset.prod_pos), and {c : Z+N <= Amax} is finite (a box count that never mentions P or q). The statement's main formal claim (md:25-32: [A-1]_q! > [2]_q^(A-1) holds exactly when A>=5, for every q>1) is not in that declaration; it is proved sorry-free in the sibling skein-finiteness-bound.lean:229 q_factorial_exceeds_iff (verified exit 0), which lean.ref does not name. The finiteness conjunct claims nothing the statement says, and the md never asserts the box-finiteness. Narrative proof (skein-finiteness-bound-proof.md) argues exactly q_factorial_exceeds_iff plus product positivity and keeps the A=6 trace sign change as observation, which agrees with the sibling Lean.",
+        "notes": "Point lean.ref at a bundled theorem: skeinPoly_pos together with q_factorial_exceeds_iff; drop boundedConfigs_finite from the referenced declaration (it is unrelated to P). The authorNote caveat (.ts) describing the referenced Lean then needs the same update."
+      },
+      {
+        "field_hash": {
+          "md": "8a617c733b96",
+          "ts": "095f10fecb49",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:36.885Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "evidence": "skein_finiteness_bound_statement (skein-finiteness-bound.lean:255; lean-verify exit 0, sorry-free; axioms propext, Classical.choice, Quot.sound). For q>1, A>=2: P=prod V_i for every V:Fin(A-1)->R; all V_i>0 => P>0; [A-1]_q! > [2]_q^(A-1) iff A>=5 (q_factorial_exceeds_iff :230). These are the statement's formal claims (md:3-32); V_i is taken arbitrary, a generalisation of c+ lam+^k + c- lam-^k. The A=6 trace sign change is correctly kept out as observation. Narrative proof argues product positivity and the case-by-case/induction proof of the iff.",
+        "notes": "Minor: 'positivity is sufficient but not necessary' (md:20) is not formalised (trivial counterexample, two negative factors). Unrelated leftovers in the file: opaque skeinPolynomial := 0 and IsStable are not used by the statement. The .ts authorNote still describes the old ref (box finiteness) and should be updated (a .ts note, not a statement change)."
+      },
+      {
+        "field_hash": {
+          "md": "613e689b06cc",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:29:57.537Z",
+        "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
+        "evidence": "Only change: readout md:20 now z M21+M22, consistent with prop:skein-polynomial-transfer-matrix. Lean skein_finiteness_bound_statement (skein-finiteness-bound.lean:255) = P=prod V, all V>0 => P>0, [A-1]_q! > [2]_q^(A-1) iff A>=5; does not depend on the readout. Compiled, standard axioms. Notes (pre-existing, not blocking): Table 1 nn eigenvalues q^3,-q^-1 do not match T_nn=[[0,1],[1,-h]] (eigenvalues q^-1,-q); Table 2 sign data predate the readout change; c+ lambda+^k + c- lambda-^k form needs equal T_j."
+      },
+      {
+        "field_hash": {
+          "md": "613e689b06cc",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:03:45.597Z",
+        "reviewed_sha": "2427dddc14dca24948c9add79a7ae402ebbf7094",
+        "evidence": "Lean skein_finiteness_bound_statement (.lean:255) = P=prod V_i, all V_i>0 => P>0, boxed inequality iff A>=5; matches statement and proof. Recomputed (sympy, exact): Table 1 T_pp eigen q,-1/q; T_nn=[[0,1],[1,-h]] eigen 1/q,-q ratio q^-2; T_mix eigen +-(q+1/q)/2 ratio 1. Table 2: second-row readout, filling p,n,p,n,... A=1..6: every V_i has numerator and denominator with nonneg coefficients in q-1, so V_i>0 for q>1 and P>0; A=2 V_0=(q^4+1)/(2q(q^2+1)) as in proof. Compiled, axioms propext Classical.choice Quot.sound. Note: with neutron-first filling V_0 at A=6 is -(q^2+1)(q^6-q^4-q^2-1)/(8q^5), negative for large q; table should say proton first."
+      },
+      {
+        "field_hash": {
+          "md": "0852122f0c00",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r4-vol3left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:26:58.068Z",
+        "reviewed_sha": "a6bcf15db406a966307d53340be9ac4df40af402",
+        "evidence": "Lean skein_finiteness_bound_statement (skein-finiteness-bound.lean:255-259) compiled, axioms propext/Classical.choice/Quot.sound: P=prod V_i, all V_i>0 -> P>0, boxed [A-1]_q! > [2]_q^(A-1) iff A>=5 for q>1; matches .md:3-29. Fix round 3 only restricts the two-eigenvalue form c+ l+^k + c- l-^k to one-crossing-type chains (M^(i)=T^k_i) and states positivity as V_i>0; correct (mixed chains are products of different T, no such form), not in the Lean and not claimed by it. det T<0 for d in {0,-h,-h/2} rechecked. Proof (-proof.md:7) says proton-first alternating filling, consistent with Table 2. Table 2 .ts title had \\mathfrak/\\dots single-escaped (rendered 'mathfrak'); fixed by reviewer in tbl block only."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote prose blocks to adhere to Milnor standards. Improved economy, preserved all math.",
+        "reviewed_at": "2026-07-07T14:26:56.310759Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.310759Z"
+        },
+        "field_hash": {
+          "md": "757b8541c4ba",
+          "ts": "148396442a19",
+          "lean": "be8b33592bf9"
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-07T23:33:29.067070+00:00",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T23:33:29.067070+00:00"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "757b8541c4ba",
+          "ts": "148396442a19",
+          "lean": "be8b33592bf9"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "757b8541c4ba",
+          "ts": "148396442a19",
+          "lean": "be8b33592bf9"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8a617c733b96",
+          "ts": "5e725e499388",
+          "lean": "336b3209cf54",
+          "lean_statement": "935bbe0b82a0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:35.462Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "lean/QOU/MassTheory/skein_finiteness_bound.lean:91 (lean.ref): conjunct (i) is rfl on the definition skeinPoly := prod V, conjunct (iii) boundedConfigs_finite is a box count independent of P, q and stability, though its docstring calls it 'finiteness of stable configurations'. Only (ii) (prod_pos) carries content, and it is one Mathlib lemma.",
+        "notes": "Retarget lean.ref to q_factorial_exceeds_iff (sibling :229), which is substantive."
+      },
+      {
+        "field_hash": {
+          "md": "8a617c733b96",
+          "ts": "095f10fecb49",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:36.908Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "evidence": "skein_finiteness_bound_statement now carries q_factorial_exceeds_iff (skein-finiteness-bound.lean:230), a genuine two-direction proof over q>1 (Clebsch-Gordan cases A=2..5 and monotone induction). The rfl/prod_pos conjuncts remain light but no longer carry the block; the unrelated box-finiteness conjunct is gone."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "warn",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        },
+        "evidence": "Block is quite long, consider breaking it up for clarity."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:57:28.000Z",
+        "reviewed_sha": "6a617d821de3072f2e8f793f0040f6b30e70e192",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.520Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.560Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.599Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.639Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.678Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.717Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.758Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.798Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.836Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "b46b113f4caa",
+          "ts": "148396442a19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:24.875Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proposition, ~1.8kB). Boxed bound [A-1]_q! > [2]_q^(A-1) first satisfied at A=5 - verified for all q>1, not merely at q0. Magic-number list {2,8,20,28,50,82,126} correct. Closing paragraph is the standard 132-file Archimedean-specialisation banner (template, not flagged)."
+      }
+    ]
+  }
+}

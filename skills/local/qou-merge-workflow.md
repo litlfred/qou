@@ -66,6 +66,35 @@ workflow WAY TOO SLOW"*). Recorded in
   listed checks pre-merge. Those checks still run; they run after.
 - **KG node:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#never-self-merge`.
 
+### Merge-Steward Queue Discovery & Fast-Lane Finisher Hardening (`2026-12-16` — STRICT)
+
+1. **Paginated `READY_FOR_REVIEW_EVENT` sweep for owner-clicked Ready PRs (`first: 40`, omit `statusCheckRollup`):**
+   Label-only queue queries (`merge:watch --queue`, which filters on `ready-to-merge` / `needs-repin`) miss PRs where the owner (`litlfred`) clicked **Ready for review** directly in the GitHub UI without adding `ready-to-merge`. On every merge-steward sweep (on local/steward hosts with GraphQL access), paginate open non-draft PRs in pages of **`first: 40`** (NEVER `first: 100` and **NEVER request `statusCheckRollup`**, which triggers GitHub GraphQL `HTTP 502` timeouts on large PR queues) and inspect `timelineItems(last: 5, itemTypes: [READY_FOR_REVIEW_EVENT])`:
+   ```graphql
+   query($cursor: String) {
+     repository(owner: "litlfred", name: "qou") {
+       pullRequests(states: OPEN, first: 40, after: $cursor, orderBy: {field: UPDATED_AT, direction: DESC}) {
+         pageInfo { hasNextPage endCursor }
+         nodes {
+           number isDraft headRefOid headRefName
+           labels(first: 10) { nodes { name } }
+           timelineItems(last: 5, itemTypes: [READY_FOR_REVIEW_EVENT]) {
+             nodes { ... on ReadyForReviewEvent { createdAt actor { login } } }
+           }
+         }
+       }
+     }
+   }
+   ```
+   (In cloud sessions where GraphQL is `403`-blocked per rule 8a below, query REST `GET /repos/litlfred/qou/pulls?state=open&sort=updated&direction=desc&per_page=40` and check `GET /repos/litlfred/qou/issues/<n>/timeline` for `event == "ready_for_review"`.) Any non-draft PR with a `ReadyForReviewEvent` by `litlfred` (`ready_for_review@litlfred`) and no `needs-merge-human` hold enters the steward's verification & promotion lane even if `ready-to-merge` was not yet applied.
+
+2. **Fast-lane independent finisher check (`#never-self-merge`) for owner-approved net-new Stage-`T2` math PR batches:**
+   When the owner approves a batch of sibling math Draft PRs that touch **only net-new files** (`0` modified existing files or baselines), an independent finisher / merge-steward lane (distinct from the PR's authoring session, preserving Check 2 `#never-self-merge`) can verify each PR in seconds without extracting redundant `~587 MB` full-tree merge-base archives per PR:
+   - Verify `git diff --name-status origin/main...HEAD` has **only `A` (Added) rows** (`0` `M`/`D`/`R` rows on existing files, `ACCURACY.md`, or `*-baseline.json`, and `0` `qou-v0t8` contended audit witnesses);
+   - Verify each added Stage-`T2` `.lean` file compiles exit `0` under single-threaded `scripts/lean-direct-env.sh` (`LEAN_NUM_THREADS=1 nice -n 15 lean -j 1` into a `< 50 MB` `/tmp/lean-ovl-*` deleted immediately), passes `#print axioms` (`0` `sorryAx`, `0` custom axioms), and carries `0` Stage-`T2` strangler tokens (`Matrix`, `Module`, `Classical`/`classical`, `[Field`, `DivisionRing`, `field_simp`, `ℝ`/`ℂ`, `LinearOrderedCommRing`);
+   - Verify each added `.witness.json` satisfies `allPassed == true`, `scriptCommitSha == git log -n 1 --format=%H -- <probe.py>` (`0` `SELF-stale`), explicit `q0Anchor`, and `selected == "none"` (`fitted_parameters == 0`);
+   - Run `bash scripts/kg-update-check.sh --check` (`KG-UPDATE: PASS`) and one shared `strangler-ratchet-diff.py` pass on the combined batch train head before landing.
+
 ## 🟥 REBUILD THE SITE AFTER EVERY MERGE TO MAIN (owner directive 2026-11-23) — STRICT
 
 Verbatim: *"agents should rebuild when merge to main if github actions not

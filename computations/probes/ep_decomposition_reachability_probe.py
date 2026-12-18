@@ -13,7 +13,7 @@ selection against the target), and bounded-degree.
 
 An Epstein–Penner decomposition exists only for a COMPLETE FINITE-VOLUME
 HYPERBOLIC manifold. Before any construction is built on the route, this probe
-measures whether it reaches anything: for every atom in the live per-atom knot
+measures whether it reaches anything: for every atom in the live per-atom word
 dictionary, is the assigned complement hyperbolic, and — the question that
 actually decides the route — HOW MANY DISTINCT MANIFOLDS does the dictionary
 use?

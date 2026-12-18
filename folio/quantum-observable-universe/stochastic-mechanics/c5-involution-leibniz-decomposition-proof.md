@@ -14,4 +14,4 @@ $$
 
 Since $[2]_q^2 = h^2 + 4$ with $h = q - q^{-1}$, the closed form is also $-\tfrac32 + 1/(h^2 + 4)$: an even function of $h$, so unchanged by the bar involution $h \mapsto -h$, lying in $(-\tfrac32, -\tfrac54]$ for real $h$ with its maximum at $h = 0$.
 
-Nothing here identifies $c_5^{\mathrm{dec}}$ with the ladder coefficient $c_5$; the statement does not claim it. In Lean, Step 1 is `hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared` and Step 2 is `c5_decomposition_via_quantum_two` in `QOU.BraidKnot`; the silver-ratio values are `b_squared_at_silver_ratio` and `c5_at_silver_ratio_is_minus_11_over_8`.
+Nothing here identifies $c_5^{\mathrm{dec}}$ with the ladder coefficient $c_5$; the statement does not claim it.
