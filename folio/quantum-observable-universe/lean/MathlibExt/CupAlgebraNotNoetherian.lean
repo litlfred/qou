@@ -35,11 +35,12 @@ The mirror conditions `αᵀEα = 0`, `αᵀEβ = 0` give the same for right ide
 
 **Where `n ≥ 3` enters.** The hypotheses hold for the coordinate vectors exactly when
 `E₀₀ = E₁₀ = 0` (`not_isNoetherianRing_of_entries`). For invertible `E` this cannot happen at
-`n = 2` (the first column would vanish), and at `n = 2` the quantum plane is Noetherian. Over a
-field in which the cup form has an isotropic vector `α` (every algebraically closed field), the
-left kernel of `w ↦ wᵀEα` has dimension `≥ n − 1`, so at `n ≥ 3` it contains a `β` independent
-of `α`, and a dual pair exists. That step, the only one that needs a field, is in
-`MathlibExt.CupAlgebraNotNoetherianField`.
+`n = 2` (the first column would vanish), and at `n = 2` the quantum plane is Noetherian. The
+general step is base change (section `BaseChange`): the representation may live over any domain
+`L` that is an `R`-algebra, as long as the dual pair `u, v` has entries in `R`
+(`not_isNoetherianRing_of_flag`, `not_isNoetherianRing_op_of_flag`). Such a flag exists for every
+`E` once `n ≥ 3`, over the algebraic closure of `Frac(R ⧸ P)`, with `0/1` dual vectors; that is
+`MathlibExt.CupAlgebraNotNoetherianAll`.
 
 Ring-first: `R` is any nontrivial commutative ring and `E : Fin n → Fin n → R` any coefficient
 array (it need not be invertible). Mathlib-generic:
@@ -286,5 +287,123 @@ theorem det_eq_zero_of_entries (E : Fin 2 → Fin 2 → R) (h00 : E 0 0 = 0) (h1
     E 0 0 * E 1 1 - E 0 1 * E 1 0 = 0 := by
   simp [h00, h10]
 
+
+/-! ## Representations over an `R`-algebra `L`
+
+The flag need not live over `R`: any commutative `R`-algebra `L` that is a domain will do, as
+long as the two elements `x = Σ uᵢ xᵢ`, `y = Σ vᵢ xᵢ` of the chain have coefficients in `R`. This
+is what makes the theorem hold over every commutative ring (`CupAlgebraNotNoetherianAll`). -/
+
+section BaseChange
+
+variable {L : Type*} [CommRing L] [Algebra R L]
+
+/-- The coefficients of `E` read in `L`. -/
+def baseChange (E : Fin n → Fin n → R) : Fin n → Fin n → L := fun i j => algebraMap R L (E i j)
+
+/-- The `R`-algebra map `A_E(R) → A_E(L)`, `xᵢ ↦ xᵢ`. -/
+noncomputable def toBase : CupAlg E →ₐ[R] CupAlg (baseChange (L := L) E) :=
+  RingQuot.liftAlgHom R ⟨FreeAlgebra.lift R (gen (baseChange (L := L) E)), by
+    rintro _ _ ⟨⟩
+    have h := RingQuot.mkAlgHom_rel L
+      (CupRel.cup : CupRel (baseChange (L := L) E) (cup (baseChange (L := L) E)) 0)
+    rw [map_zero] at h
+    rw [map_zero, ← h]
+    simp only [cup, map_sum, map_smul, map_mul, FreeAlgebra.lift_ι_apply, gen]
+    simp only [baseChange, algebraMap_smul]⟩
+
+theorem toBase_lin (w : Fin n → R) :
+    toBase (L := L) (E := E) (lin E w) = lin (baseChange (L := L) E) (fun i => algebraMap R L (w i)) := by
+  simp only [lin, map_sum, map_smul, toBase, gen, RingQuot.liftAlgHom_mkAlgHom_apply,
+    FreeAlgebra.lift_ι_apply, algebraMap_smul]
+
+theorem opX_fst (m : Carrier L) : (opX L m).1 = mapDomain Nat.succ m.1 := rfl
+
+theorem opY_fst (N : ℕ) (m : Carrier L) : (opY L N m).1 = 0 := rfl
+
+theorem opY_snd (N : ℕ) (m : Carrier L) : (opY L N m).2 = m.1 (N + 1) := rfl
+
+theorem pow_origin_fst (a b : L) (N k : ℕ) :
+    (((a • opX L + b • opY L N) ^ k) (single 0 1, 0)).1 = single k (a ^ k) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply,
+      LinearMap.smul_apply, Prod.fst_add, Prod.smul_fst, Prod.smul_fst, opX_fst, opY_fst, ih,
+      mapDomain_single, smul_zero, add_zero, smul_single, smul_eq_mul, pow_succ']
+
+theorem chain_apply (a b d : L) (N k : ℕ) :
+    ((d • opY L N) * (a • opX L + b • opY L N) ^ k) (single 0 1, 0) =
+      (0, d * if k = N + 1 then a ^ k else 0) := by
+  rw [Module.End.mul_apply]
+  ext
+  · simp [opY_fst]
+  · rw [LinearMap.smul_apply, Prod.smul_snd, opY_snd, pow_origin_fst, single_apply, smul_eq_mul]
+
+/-- **Left criterion over an `R`-algebra.** If a domain `L` over `R` carries an isotropic flag
+`α, β` for `E`, and `u, v ∈ Rⁿ` satisfy `⟨v, α⟩ = 0`, `⟨u, α⟩ ≠ 0`, `⟨v, β⟩ ≠ 0`, then the cup
+algebra over `R` is not left Noetherian. -/
+theorem not_isNoetherianRing_of_flag [IsDomain L] (α β : Fin n → L) (u v : Fin n → R)
+    (hα : ∑ i, ∑ j, baseChange E i j * α i * α j = 0)
+    (hβ : ∑ i, ∑ j, baseChange E i j * β i * α j = 0)
+    (hvα : ∑ i, algebraMap R L (v i) * α i = 0) (hu : ∑ i, algebraMap R L (u i) * α i ≠ 0)
+    (hv : ∑ i, algebraMap R L (v i) * β i ≠ 0) : ¬ IsNoetherianRing (CupAlg E) := by
+  set a := ∑ i, algebraMap R L (u i) * α i
+  set b := ∑ i, algebraMap R L (u i) * β i
+  set d := ∑ i, algebraMap R L (v i) * β i
+  let ρ : ℕ → CupAlg E →+* Module.End L (Carrier L) := fun N =>
+    (cupRep α β hα hβ N).toRingHom.comp (toBase (L := L) (E := E)).toRingHom
+  have hx : ∀ N, ρ N (lin E u) = a • opX L + b • opY L N := fun N => by
+    simp only [ρ, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, toBase_lin,
+      cupRep_lin, a, b]
+  have hy : ∀ N, ρ N (lin E v) = d • opY L N := fun N => by
+    simp only [ρ, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, toBase_lin,
+      cupRep_lin, hvα, zero_smul, zero_add, d]
+  have key : ∀ N k, ρ N (lin E v * lin E u ^ k) (single 0 1, 0) =
+      (0, d * if k = N + 1 then a ^ k else 0) := fun N k => by
+    rw [map_mul, map_pow, hx, hy, chain_apply]
+  refine not_isNoetherianRing_of_reps (lin E u) (lin E v) ρ (fun _ => (single 0 1, 0)) ?_ ?_
+  · intro N k hk
+    rw [key, if_neg (by omega), mul_zero]
+    rfl
+  · intro N h
+    rw [key, if_pos rfl] at h
+    exact mul_ne_zero hv (pow_ne_zero _ hu) (congrArg Prod.snd h)
+
+/-- **Right criterion over an `R`-algebra.** The mirror of `not_isNoetherianRing_of_flag`, with
+`αᵀEβ = 0` in place of `βᵀEα = 0`. -/
+theorem not_isNoetherianRing_op_of_flag [IsDomain L] (α β : Fin n → L) (u v : Fin n → R)
+    (hα : ∑ i, ∑ j, baseChange E i j * α i * α j = 0)
+    (hβ : ∑ i, ∑ j, baseChange E i j * α i * β j = 0)
+    (hvα : ∑ i, algebraMap R L (v i) * α i = 0) (hu : ∑ i, algebraMap R L (u i) * α i ≠ 0)
+    (hv : ∑ i, algebraMap R L (v i) * β i ≠ 0) : ¬ IsNoetherianRing (CupAlg E)ᵐᵒᵖ := by
+  set a := ∑ i, algebraMap R L (u i) * α i
+  set b := ∑ i, algebraMap R L (u i) * β i
+  set d := ∑ i, algebraMap R L (v i) * β i
+  let σ : ℕ → CupAlg E →+* (Module.End L (Carrier L))ᵐᵒᵖ := fun N =>
+    (cupRepOp α β hα hβ N).toRingHom.comp (toBase (L := L) (E := E)).toRingHom
+  let ρ : ℕ → (CupAlg E)ᵐᵒᵖ →+* Module.End L (Carrier L) :=
+    fun N => (RingEquiv.opOp (Module.End L (Carrier L))).symm.toRingHom.comp (σ N).op
+  have hρ : ∀ N z, ρ N (MulOpposite.op z) = MulOpposite.unop (σ N z) := fun _ _ => rfl
+  have hx : ∀ N, MulOpposite.unop (σ N (lin E u)) = a • opX L + b • opY L N := fun N => by
+    simp only [σ, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, toBase_lin,
+      cupRepOp_lin, a, b]
+  have hy : ∀ N, MulOpposite.unop (σ N (lin E v)) = d • opY L N := fun N => by
+    simp only [σ, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, toBase_lin,
+      cupRepOp_lin, hvα, zero_smul, zero_add, d]
+  have key : ∀ N k, ρ N (MulOpposite.op (lin E v) * MulOpposite.op (lin E u) ^ k)
+      (single 0 1, 0) = (0, d * if k = N + 1 then a ^ k else 0) := fun N k => by
+    rw [← MulOpposite.op_pow, ← MulOpposite.op_mul, hρ, map_mul, map_pow,
+      MulOpposite.unop_mul, MulOpposite.unop_pow, hx, hy, chain_apply]
+  refine not_isNoetherianRing_of_reps (MulOpposite.op (lin E u)) (MulOpposite.op (lin E v)) ρ
+    (fun _ => (single 0 1, 0)) ?_ ?_
+  · intro N k hk
+    rw [key, if_neg (by omega), mul_zero]
+    rfl
+  · intro N h
+    rw [key, if_pos rfl] at h
+    exact mul_ne_zero hv (pow_ne_zero _ hu) (congrArg Prod.snd h)
+
+end BaseChange
 
 end CupAlgebra

@@ -147,6 +147,7 @@ export default chapter({
         "categorical-lagrangian",
         "categorical-lagrangian-exists",
         "categorical-lagrangian-exists-proof",
+        "lagrangian-degree-split",
       ],
     }),
 

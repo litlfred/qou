@@ -23,8 +23,8 @@ At `n = 2` the hypothesis has an instance: the quantum plane has the PBW basis `
 degree-`k` piece is free of rank `k + 1` (`QOU.BraidsAndKnots.QuantumPlaneCupHilbert.cupHilbert`,
 with the basis in `MathlibExt.QuantumPlanePBW`).
 Zhang's direction, that the cup algebra is not Noetherian for `n ≥ 3`, is proved in
-`MathlibExt.CupAlgebraNotNoetherian` (left and right, over any algebraically closed
-field, and ring-first whenever the cup form has an isotropic flag). That `n = 2` algebras are
+`MathlibExt.CupAlgebraNotNoetherianAll` (left and right, for every `E` over every nontrivial
+commutative ring), from the module-witness criterion in `MathlibExt.CupAlgebraNotNoetherian`. That `n = 2` algebras are
 Noetherian is cited, not formalised.
 
 Ring-first: everything is over `ℤ` and `ℕ`; no `q`, no field, no real numbers.
