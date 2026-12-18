@@ -13,7 +13,7 @@ export default proposition({
       kind: "status",
       date: "2026-12-18",
       body:
-        "Braid interactions plan, research R3 (owner tap 2026-12-18 \"Yes, H5(q) replaces S5\"). Lean, sorry-free, ring-first (no field; the inverse of x_i - x_{i+1} lives in the localisation away from the discriminant): `QOU/BringsSurface/DemazureLusztigBring.lean` — item 1 `DL_poly`, `T_add`, `DL_esymm_mul`; item 2 `T_quadratic`, `T_braid`, `T_far_comm`; item 3 `T_bringIdeal`; item 4 `T_classical`. Abstract relations `dl_quadratic`, `dl_braid` (closed by `grind`), `dl_far_comm`.",
+        "Braid interactions plan, research R3 (owner tap 2026-12-18 \"Yes, H5(q) replaces S5\"). Lean, sorry-free, ring-first (no field; the inverse of x_i - x_{i+1} lives in the localisation away from the discriminant): `QOU/BringsSurface/DemazureLusztigBring.lean` — item 1 `DL_poly`, `T_add`, `T_esymm_mul`; item 2 `T_quadratic`, `T_braid`, `T_far_comm`; item 3 `T_bringIdeal`; item 4 `T_classical`. Abstract relations `dl_quadratic`, `dl_braid` (closed by `grind`), `dl_far_comm`.",
     },
   ],
 });
