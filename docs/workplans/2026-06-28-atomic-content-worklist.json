@@ -690,7 +690,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -835,7 +835,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -5279,7 +5279,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/hamilton-jacobi-phase.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/hamilton-jacobi-phase.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -5387,7 +5387,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/madelung-fluid.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/madelung-fluid.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -5495,7 +5495,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/braid-fluid.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/braid-fluid.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -5900,7 +5900,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/geodesic-vortices.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/geodesic-vortices.md",
   "chapter": "fluid-dynamics"
  },
  {

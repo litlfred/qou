@@ -3,28 +3,16 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure"
+    "id": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Both the \"(§7c)\" tag and \"This block\" are gone from the archimedean boilerplate, which now opens \"What follows sits on the archimedean side of the substrate wall\".",
-        "reviewed_at": "2026-08-08T12:00:00Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-rereview",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -40,9 +28,9 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -58,27 +46,27 @@
     "fit-section-chapter": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z",
+          "agent_date": "2026-07-07T14:26:56.248485Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "The block content is well-aligned with the chapter scope."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -89,9 +77,9 @@
       },
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -107,19 +95,19 @@
     "wall-side-statement": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z",
+          "agent_date": "2026-07-07T14:26:56.248485Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Statement respects the chapter's base-ring regime."
       }
@@ -127,28 +115,28 @@
     "da-false-claim": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The claim in 'Quantum pressure' is unverified due to Lean compilation failures in sibling file.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean:1"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The claim in '$q$-deformed Navier--Stokes equation' is unverified due to Lean compilation failures in sibling file.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean:1",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -161,27 +149,27 @@
     "da-vacuous": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The block 'Quantum pressure' presents substantial mathematical content: Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with quantum temper...",
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The block '$q$-deformed Navier--Stokes equation' presents substantial mathematical content: The [quantum Euler equation](#rem:madelung-fluid) describes inviscid flow in the...",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -194,28 +182,28 @@
     "da-circular": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "No circular reasoning or self-assuming definitions detected in 'Quantum pressure'.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.ts:1"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "No circular reasoning or self-assuming definitions detected in '$q$-deformed Navier--Stokes equation'.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.ts:1",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -228,28 +216,28 @@
     "da-overclaim": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The prose presents 'Quantum pressure' as verified, but the sibling Lean file fails to compile.",
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The prose presents '$q$-deformed Navier--Stokes equation' as verified, but the sibling Lean file fails to compile.",
         "severity": "minor",
-        "evidence": "The prose presents 'Quantum pressure' as verified, but the sibling Lean file fails to compile."
+        "evidence": "The prose presents '$q$-deformed Navier--Stokes equation' as verified, but the sibling Lean file fails to compile."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -262,28 +250,28 @@
     "da-hidden-dof": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Quantum pressure'.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.ts:1"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in '$q$-deformed Navier--Stokes equation'.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.ts:1",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -296,28 +284,28 @@
     "da-non-sequitur": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean:1"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean:1",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -330,28 +318,28 @@
     "da-lean-narrative-divergence": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean sibling folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean fails compilation, causing divergence from the narrative.",
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean fails compilation, causing divergence from the narrative."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -364,28 +352,28 @@
     "da-citation-misuse": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "No citations are present in 'Quantum pressure', hence no citation misuse is possible.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.ts:1"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "No citations are present in '$q$-deformed Navier--Stokes equation', hence no citation misuse is possible.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.ts:1",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -398,28 +386,28 @@
     "da-definitional-ambiguity": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Key terms and symbols in 'Quantum pressure' are mathematically defined and unambiguous.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.ts:1"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Key terms and symbols in '$q$-deformed Navier--Stokes equation' are mathematically defined and unambiguous.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.ts:1",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -432,28 +420,28 @@
     "da-empirical-fragility": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The algebraic and logical relations in 'Quantum pressure' are independent of empirical tuning parameters.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.ts:1"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The algebraic and logical relations in '$q$-deformed Navier--Stokes equation' are independent of empirical tuning parameters.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.ts:1",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -466,28 +454,28 @@
     "da-physical-implausibility": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The physical concepts described in 'Quantum pressure' are consistent with quantum observable mechanics.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.ts:1"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The physical concepts described in '$q$-deformed Navier--Stokes equation' are consistent with quantum observable mechanics.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.ts:1",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -500,28 +488,28 @@
     "da-reproducibility": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean sibling folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean fails compilation, indicating a reproducibility failure.",
-        "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean:1 — /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean:24:13: error: unexpected token 'section'; expected 'lemma'"
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean fails compilation, indicating a reproducibility failure.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean:1 — /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean:18:24: error: failed to synthesize",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -534,30 +522,30 @@
     "da-referee-verdict": [
       {
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
-        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean:24:13: error: unexpected token 'section'; expected 'lemma'",
-        "severity": "critical",
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
+        "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean:18:24: error: failed to synthesize",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean contains compilation errors: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean:24:13: error: unexpected token 'section'; expected 'lemma', invalidating the claimed formalization.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/fluid-dynamics/quantum-pressure.lean:24:13: error: unexpected token 'section'; expected 'lemma'"
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean contains compilation errors: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean:18:24: error: failed to synthesize, invalidating the claimed formalization.",
+        "severity": "critical",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean:18:24: error: failed to synthesize"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -570,19 +558,19 @@
     "milnor-amalgamated-flow": [
       {
         "result": "pass",
-        "notes": "Streamlined stat-mech derivations. Compressed disjoint numbered lists in hydrogen section. Aligned physical derivations with concise declaratory statements. Preserved critical SUPERSEDED warning. Maintained all file markers.",
-        "reviewed_at": "2026-07-07T14:26:55.635889Z",
+        "notes": "Rewrote fluid-dynamics_seq0.md. Replaced passives with strong action verbs. Used present tense consistently. Emphasized linearity and succinctness.",
+        "reviewed_at": "2026-07-07T14:26:56.248485Z",
         "reviewer": {
           "kind": "agent",
           "id": "milnor-editor",
           "version": "v1",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.635889Z"
+          "agent_date": "2026-07-07T14:26:56.248485Z"
         },
         "field_hash": {
-          "md": "01221d56a6f6",
-          "ts": "676d62712265",
-          "lean": "5fee94b50215"
+          "md": "dbf3f1fa510b",
+          "ts": "28bcbe21a31d",
+          "lean": "917004351dfa"
         }
       }
     ],
@@ -763,9 +751,9 @@
     "milnor-brevity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound exact derivation smoothly translating global thermodynamic pressure strictly onto trace anomaly boundaries.",
-        "reviewed_at": "2026-07-08T13:40:32.000Z",
-        "reviewed_sha": "a0e3bc94e381cc0c680c38c81e55cb9992d30f15",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound system definition fully incorporating both q-pressure and exact categorical stress directly into Navier-Stokes.",
+        "reviewed_at": "2026-07-08T13:28:33.000Z",
+        "reviewed_sha": "1f9485bc38003b8216aae723765a78ea32a45162",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -775,174 +763,187 @@
         }
       }
     ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Clean. No branch/audit working labels, bean ids, PR or branch names, AGENTS.md / skill-file or audit-memo pointers, dated status notes, or first-person work narration found in the .md body or the published .ts title.",
+        "reviewed_at": "2026-08-08T00:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.623Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no negation-contrast (assert-by-denial) construction found"
+        "reviewed_at": "2026-08-15T11:10:26.831Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "'it is an induced parameter, not an independent physical constant' - the derived-vs-postulated status of nu_q is the point being defined.",
+        "notes": "Substantive contrast; kept."
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.662Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no rhetorical pivot (setup-then-reframe) construction found"
+        "reviewed_at": "2026-08-15T11:10:26.873Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no rhetorical-pivot constructions found."
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.701Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no load-bearing em-dash construction found"
+        "reviewed_at": "2026-08-15T11:10:26.922Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no em-dash constructions found."
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.740Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no compulsive triple construction found"
+        "reviewed_at": "2026-08-15T11:10:26.961Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no triples constructions found."
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.779Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no closing aphorism construction found"
+        "reviewed_at": "2026-08-15T11:10:27.017Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no closing-aphorism constructions found."
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.819Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no meta-commentary (narrated emphasis) construction found"
+        "reviewed_at": "2026-08-15T11:10:27.062Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no meta-commentary constructions found."
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.860Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no thesis restatement closer construction found"
+        "reviewed_at": "2026-08-15T11:10:27.116Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no thesis-restatement constructions found."
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.901Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no performed warmth construction found"
+        "reviewed_at": "2026-08-15T11:10:27.169Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no performed-warmth constructions found."
       }
     ],
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.941Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no superlative inflation construction found"
+        "reviewed_at": "2026-08-15T11:10:27.234Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no superlative constructions found."
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "493b8e906ced",
-          "ts": "676d62712265"
+          "md": "0da341932b94",
+          "ts": "25ce27395f60"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b4",
+          "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:28.982Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "evidence": "full-text read; no non-speakable syntax construction found"
+        "reviewed_at": "2026-08-15T11:10:27.279Z",
+        "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
+        "evidence": "Full block read in context; no nonspeakable constructions found."
       }
     ]
   }

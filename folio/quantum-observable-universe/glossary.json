@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T21:56:14.848Z",
+  "generated": "2026-12-18T22:21:42.054Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -3982,9 +3982,9 @@
     },
     {
       "slug": "q-navier-stokes",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "The $q$-Navier--Stokes system and two-vortex scattering channels",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "q-Navier--Stokes and vortices",
       "block": "def:q-navier-stokes",
       "kind": "definition",
       "lean": "qou:QNavierStokes"
@@ -4063,9 +4063,9 @@
     },
     {
       "slug": "qns-unit-layers",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "q-Navier--Stokes and vortices",
       "block": "def:qns-unit-layers",
       "kind": "definition",
       "lean": "qou:QOU.FluidDynamics.qns_unit_layers"
@@ -4171,9 +4171,9 @@
     },
     {
       "slug": "quantum-pressure",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "$q$-deformed hydrodynamics and simplicial quantum pressure",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Quantum pressure",
       "block": "def:quantum-pressure",
       "kind": "definition",
       "lean": "qou:QOU.Information.QuantumPressureWellFormed.partitionZ"
@@ -4234,9 +4234,9 @@
     },
     {
       "slug": "quantum-volume",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "$q$-deformed hydrodynamics and simplicial quantum pressure",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Quantum pressure",
       "block": "def:quantum-volume",
       "kind": "definition",
       "lean": "qou:QOU.Information.quantumVolume"
