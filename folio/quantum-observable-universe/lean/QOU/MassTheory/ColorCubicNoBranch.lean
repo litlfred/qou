@@ -29,7 +29,7 @@ namespace QOU.Mass.ColorCubicNoBranch
 
 open Polynomial
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- **An irreducible polynomial of degree > 1 over a field has no root.** A root `a` gives
 `(X − C a) ∣ p`; since `X − C a` is not a unit and `p` is irreducible, `p` is associate to

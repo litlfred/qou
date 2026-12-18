@@ -95,8 +95,36 @@ theorem wholeTrace_eq_trM (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
   have hden : (q - q⁻¹) ^ 2 + 4 = (q ^ 2 + 1) ^ 2 / q ^ 2 := by field_simp; ring
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   rw [hden, e2]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q ^ 2 + 1)⁻¹^2*(q^14*q⁻¹^6*(q ^ 2 + 1)⁻¹ - 6*q^13*q⁻¹^7*(q ^ 2
+      + 1)⁻¹ + 15*q^12*q⁻¹^8*(q ^ 2 + 1)⁻¹ - 3*q^12*q⁻¹^6*(q ^ 2
+      + 1)⁻¹ - q^12*q⁻¹^6 - 20*q^11*q⁻¹^9*(q ^ 2 + 1)⁻¹ - 3*q^11*q⁻¹^7*(q ^ 2 + 1)⁻¹
+      + 6*q^11*q⁻¹^7 - q^11*q⁻¹^5 + 15*q^10*q⁻¹^10*(q ^ 2 + 1)⁻¹ + 13*q^10*q⁻¹^8*(q ^ 2
+      + 1)⁻¹ - 15*q^10*q⁻¹^8 + 2*q^10*q⁻¹^6*(q ^ 2 + 1)⁻¹
+      + 3*q^10*q⁻¹^6 - q^10*q⁻¹^4 - 6*q^9*q⁻¹^11*(q ^ 2 + 1)⁻¹ - 17*q^9*q⁻¹^9*(q ^ 2 + 1)⁻¹
+      + 20*q^9*q⁻¹^9 + 3*q^9*q⁻¹^7*(q ^ 2 + 1)⁻¹ - 3*q^9*q⁻¹^7 - q^9*q⁻¹^5*(q ^ 2 + 1)⁻¹
+      + 3*q^9*q⁻¹^5 - q^9*q⁻¹^3 + q^8*q⁻¹^12*(q ^ 2 + 1)⁻¹ + 12*q^8*q⁻¹^10*(q ^ 2
+      + 1)⁻¹ - 15*q^8*q⁻¹^10 + 2*q^8*q⁻¹^8 - 5*q^8*q⁻¹^6*(q ^ 2
+      + 1)⁻¹ - 2*q^8*q⁻¹^6 - q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹
+      + 3*q^8*q⁻¹^4 - q^8*q⁻¹^2 - 5*q^7*q⁻¹^11*(q ^ 2 + 1)⁻¹ + 6*q^7*q⁻¹^11 - 3*q^7*q⁻¹^9
+      + 2*q^7*q⁻¹^7*(q ^ 2 + 1)⁻¹ - 2*q^7*q⁻¹^5 - q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹ + 3*q^7*q⁻¹^3 - q^7*q⁻¹
+      + q^6*q⁻¹^12*(q ^ 2 + 1)⁻¹ - q^6*q⁻¹^12 - 2*q^6*q⁻¹^10*(q ^ 2 + 1)⁻¹
+      + 3*q^6*q⁻¹^10 - q^6*q⁻¹^8*(q ^ 2 + 1)⁻¹ - 2*q^6*q⁻¹^8 + 3*q^6*q⁻¹^6*(q ^ 2 + 1)⁻¹
+      + 4*q^6*q⁻¹^6 - 2*q^6*q⁻¹^4 - q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹ + 3*q^6*q⁻¹^2 - q^6
+      + q^5*q⁻¹^11*(q ^ 2 + 1)⁻¹ - q^5*q⁻¹^11 - 2*q^5*q⁻¹^9*(q ^ 2 + 1)⁻¹
+      + 3*q^5*q⁻¹^9 - q^5*q⁻¹^7*(q ^ 2 + 1)⁻¹ - 2*q^5*q⁻¹^7
+      + 4*q^5*q⁻¹^5 - 2*q^5*q⁻¹^3 - q^5*q⁻¹*(q ^ 2 + 1)⁻¹ + 3*q^5*q⁻¹ + q^4*q⁻¹^10*(q ^ 2
+      + 1)⁻¹ - q^4*q⁻¹^10 - 2*q^4*q⁻¹^8*(q ^ 2 + 1)⁻¹ + 3*q^4*q⁻¹^8 - 4*q^4*q⁻¹^6*(q ^ 2
+      + 1)⁻¹ - 2*q^4*q⁻¹^6 + 4*q^4*q⁻¹^4 - 2*q^4*q⁻¹^2 - q^4*(q ^ 2 + 1)⁻¹ - 3*q^4
+      + q^3*q⁻¹^9*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^9 - 2*q^3*q⁻¹^7*(q ^ 2 + 1)⁻¹
+      + 3*q^3*q⁻¹^7 - q^3*q⁻¹^5*(q ^ 2 + 1)⁻¹ - 2*q^3*q⁻¹^5 + 4*q^3*q⁻¹^3 + 13*q^3*q⁻¹
+      + q^2*q⁻¹^8*(q ^ 2 + 1)⁻¹ - q^2*q⁻¹^8 + q^2*q⁻¹^6*(q ^ 2 + 1)⁻¹
+      + 3*q^2*q⁻¹^6 - q^2*q⁻¹^4*(q ^ 2 + 1)⁻¹ - 2*q^2*q⁻¹^4 - 16*q^2*q⁻¹^2 + q^2 + q*q⁻¹^7*(q ^ 2
+      + 1)⁻¹ - q*q⁻¹^7 + 3*q*q⁻¹^5 - q*q⁻¹^3*(q ^ 2 + 1)⁻¹ + 13*q*q⁻¹^3
+      + 2*q*q⁻¹ - q⁻¹^6 - 3*q⁻¹^4 + q⁻¹^2 + 4)) * (mul_inv_cancel₀ hq) + (-q^9*q⁻¹^7*(q ^ 2
+      + 1)⁻¹^2*(q^6 - 6*q^5*q⁻¹ + 15*q^4*q⁻¹^2 + 3*q^4 - 20*q^3*q⁻¹^3 - 12*q^3*q⁻¹ + 15*q^2*q⁻¹^4
+      + 18*q^2*q⁻¹^2 - q^2 - 6*q*q⁻¹^5 - 12*q*q⁻¹^3 + 2*q*q⁻¹ + q⁻¹^6
+      + 3*q⁻¹^4 - q⁻¹^2 - 4)) * (mul_inv_cancel₀ hq2)
 
 /-- **Item 2.** Weight reflection `K ↦ K⁻¹` (`u ↔ d`) leaves the whole-space trace of `V³`
 unchanged. -/
@@ -143,7 +171,9 @@ theorem sector_ratio (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
   rw [trace_borromeanV3A q hq.isUnit, trace_borromeanV3B q hq.isUnit]
   have e2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   rw [e2]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^3*q⁻¹*(q ^ 2 + 1)⁻¹^3*Ring.inverse q^6*(q^12 - 3*q^10 + 3*q^8 - 5*q^6
+      + 3*q^4 - 3*q^2 + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **Conjecture N1** (sector-resolved): the leading term scales with the nucleon's own `T³`
 component, so the neutron's `F` is `q⁻² F_Bor`. -/

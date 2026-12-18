@@ -4,13 +4,16 @@ from fractions import Fraction
 import itertools, json
 from pathlib import Path
 import sympy as sp
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate")); import codata_constants as _cc  # canonical AME2020 accessor
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[2]
 q = sp.symbols("q", positive=True); d = q + 1/q
 O = json.loads((HERE / "cycle_term.out.json").read_text())
 R = {(m, v): sp.sympify(O[f"R_{m}_{v}"], locals={"q": q}) for m in "vpn" for v in ("over", "under")}
 W = json.loads((REPO / "computations" / "gg-hadron-datum-table.witness.json").read_text())["data"]["q0_summary"]
 q0 = sp.Float(W["q0"], 50); E0 = sp.Float(W["e0_tower_mev"], 50)
-AME = {"3H": Fraction("8.481796284"), "3He": Fraction("7.718041308")}  # AME2020, comparison only
+AME = {"3H": Fraction(str(_cc.AME_B_TRITIUM_MEV_VALIDATION)), "3He": Fraction(str(_cc.AME_B_HE3_MEV_VALIDATION))}  # AME2020, comparison only
 REF = {"3H": "pnn", "3He": "ppn"}
 def inv(p): return sum(1 for i in range(3) for j in range(i+1, 3) if p[i] > p[j])
 out = {}
@@ -30,4 +33,4 @@ bare = sp.N(-E0*sp.log((1/d**3).subs(q, q0)), 12); print("P0 bare:", bare, "MeV 
 for var in ("over","under"):
     print(f"P2 {var}: B(3He) - B(3H) = {out[f'3He_{var}_primary']-out[f'3H_{var}_primary']:+.4f} MeV (primary)")
     print(f"P1 {var}: primary vs uniform 3H {100*(out[f'3H_{var}_primary']/out[f'3H_{var}_uniform']-1):+.3f} %, 3He {100*(out[f'3He_{var}_primary']/out[f'3He_{var}_uniform']-1):+.3f} %")
-(HERE / "k3_relabel_average.out.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "k3_relabel_average.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

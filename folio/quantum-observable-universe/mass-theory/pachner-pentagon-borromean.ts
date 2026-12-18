@@ -6,15 +6,15 @@ export default conjecture({
     "Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition",
   lean: {
     ref: "qou:BraidKnotOctonion.PachnerPentagonBorromean",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "conj:pentagon-uv-commutation",
-    "conj:q-rogers-pentagon-archimedean",
+    "prop:q-rogers-pentagon-archimedean",
     "conj:quantum-dilogarithm-stratified",
     "def:quantum-dilogarithm-disambiguation",
     "def:borromean-baryon",
-    "prop:atom-knot-exists",
+    "prop:atom-word-exists",
     "conj:reeb-bundle-complement-equals-volume",
   ],
   cites: [

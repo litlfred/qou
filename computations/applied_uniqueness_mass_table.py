@@ -219,7 +219,7 @@ def main() -> int:
         "with the Path A 50-dps derivation, expected to tighten "
         "predictions by ~5 orders of magnitude.  AUDIT-ONLY scaffolding."
     )
-    w.set_content_block("prop:atom-knot-mass-derivation")
+    w.set_content_block("prop:atom-word-mass-derivation")
 
     # Load canonical tr_M values from derivation_chain.TR_M_AT_Q0
     # (the single source of truth) + per-atom assembly metadata.

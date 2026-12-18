@@ -70,10 +70,18 @@ VOL_5_2 = mp.mpf("2.8281220883307831627638988092766349427709813173006")
 
 
 def roots_cubic():
-    """ξ roots of x³−2x²+3x−1 (geometric ξ₁ = 0.78492+1.30714i) and the GZ
-    generator z = ξ/(ξ−1) (root of z³−z²+1)."""
-    xi = mp.findroot(lambda x: x**3 - 2 * x**2 + 3 * x - 1,
-                     mp.mpc("0.78492", "1.30714"))
+    """Exact Cardano root ξ₁ (Im > 0) of x³−2x²+3x−1 = 0 and the GZ
+    generator z = ξ/(ξ−1) (root of z³−z²+1 = 0)."""
+    wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(wdps + 20):
+        third = mp.mpf(1) / 3
+        s69 = mp.sqrt(mp.mpf(69)) / 18
+        u_plus = (-mp.mpf(11) / 54 + s69) ** third
+        u_minus = -((mp.mpf(11) / 54 + s69) ** third)
+        omega = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        xi_raw = mp.mpf(2) * third + omega * u_plus + mp.conj(omega) * u_minus
+        assert abs(xi_raw ** 3 - 2 * xi_raw ** 2 + 3 * xi_raw - 1) < mp.mpf("1e-70")
+    xi = +mp.mpc(mp.re(xi_raw), mp.im(xi_raw))
     z = xi / (xi - 1)
     return xi, z
 

@@ -49,6 +49,7 @@ No `q`, no Markov parameter, no anchor, no numeral outside the witness.
 Bean `qou-2ss0`, under `qou-q8vl`.
 -/
 import Mathlib.Order.Monotone.Basic
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic
 
 namespace QOU.MassTheory.InterfaceMonotone
@@ -82,7 +83,7 @@ end OrderCore
 
 section CorpusApplication
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- A strict convex combination, as in `PnBetweennessBlocksSignMixed`. -/
 def combo (w a b : R) : R := w * a + (1 - w) * b
@@ -120,7 +121,7 @@ end CorpusApplication
 
 section Sharpness
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- A non-monotone interface law: the downward parabola `f d = 1 − (d − 1)²`,
 peaking at the midpoint of `[0, 2]`.
@@ -167,48 +168,43 @@ end Sharpness
 
 section AveragingIsTight
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-!
-### The third escape is NOT loose — measured, then proved
+private theorem unit_inv_pos {u : Rˣ} (hu : 0 < (u : R)) : 0 < (↑u⁻¹ : R) := by
+  by_contra hle
+  push_neg at hle
+  have h1 : (u : R) * (↑u⁻¹ : R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu.le hle
+  rw [u.mul_inv] at h1
+  linarith [zero_lt_one (α := R)]
 
-Two of `qou-q8vl`'s hypotheses turned out stronger than needed: aggregator
-**convexity** weakens to a two-point secant condition (`qou-2ss0`), and interface
-**affineness** weakens to monotonicity (above). It is tempting to expect the
-third — that the pn letter is a strict convex **combination** — to weaken to mere
-**betweenness** in the same way.
-
-**It does not.** Over an ordered field the two are the same condition, so the
-averaging hypothesis is already tight and there is no third gain to take.
-
-Recorded because the pattern-match was made and the arithmetic refused it. A
-negative that stops a search is worth the lines.
--/
-
-/-- **Betweenness gives a weight.** Any value strictly between two others is a
-strict convex combination of them, with the weight read off explicitly. -/
-theorem combo_of_between {a b c : R} (hab : a < b) (hac : a < c) (hcb : c < b) :
+/-- **Betweenness gives a weight** over `[CommRing R]` when `b - a` is a unit `(u : Rˣ)`. -/
+theorem combo_of_between {a b c : R} {u : Rˣ} (hu : (u : R) = b - a)
+    (_hab : a < b) (hac : a < c) (hcb : c < b) :
     ∃ w : R, 0 < w ∧ w < 1 ∧ combo w a b = c := by
-  refine ⟨(b - c) / (b - a), ?_, ?_, ?_⟩
-  · exact div_pos (by linarith) (by linarith)
-  · rw [div_lt_one (by linarith)]; linarith
-  · have hba : b - a ≠ 0 := ne_of_gt (sub_pos.mpr hab)
+  have hu_pos : 0 < (u : R) := by rw [hu]; linarith
+  have hu_inv : 0 < (↑u⁻¹ : R) := unit_inv_pos hu_pos
+  refine ⟨(b - c) * (↑u⁻¹ : R), ?_, ?_, ?_⟩
+  · exact mul_pos (by linarith) hu_inv
+  · calc (b - c) * (↑u⁻¹ : R) < (b - a) * (↑u⁻¹ : R) :=
+          mul_lt_mul_of_pos_right (by linarith) hu_inv
+      _ = 1 := by rw [← hu, u.mul_inv]
+  · have hab_u : a - b = -(u : R) := by rw [hu]; ring
     unfold combo
-    field_simp
-    linarith
+    calc ((b - c) * (↑u⁻¹ : R)) * a + (1 - (b - c) * (↑u⁻¹ : R)) * b
+        = b + (b - c) * (a - b) * (↑u⁻¹ : R) := by ring
+      _ = b - (b - c) * ((u : R) * (↑u⁻¹ : R)) := by rw [hab_u]; ring
+      _ = c := by rw [u.mul_inv]; ring
 
 /-- **And a weight gives betweenness**, so the two hypotheses coincide. -/
 theorem between_of_combo {a b w : R} (hab : a < b) (hw0 : 0 < w) (hw1 : w < 1) :
     a < combo w a b ∧ combo w a b < b := by
   constructor <;> unfold combo <;> nlinarith [hab, hw0, hw1]
 
-/-- **The averaging hypothesis is exactly betweenness.** No weaker condition is
-hiding inside it, so unlike convexity and affineness this one admits no
-sharpening — `qou-q8vl`'s first escape is stated at full strength already. -/
-theorem between_iff_combo {a b c : R} (hab : a < b) :
+/-- **The averaging hypothesis is exactly betweenness** when `b - a` is a unit `u : Rˣ`. -/
+theorem between_iff_combo {a b c : R} {u : Rˣ} (hu : (u : R) = b - a) (hab : a < b) :
     (a < c ∧ c < b) ↔ ∃ w : R, 0 < w ∧ w < 1 ∧ combo w a b = c := by
   constructor
-  · rintro ⟨h1, h2⟩; exact combo_of_between hab h1 h2
+  · rintro ⟨h1, h2⟩; exact combo_of_between hu hab h1 h2
   · rintro ⟨w, hw0, hw1, rfl⟩; exact between_of_combo hab hw0 hw1
 
 end AveragingIsTight
@@ -256,7 +252,7 @@ Nothing here is numerical: no `q`, no Markov parameter, no anchor.  The `σ^m`
 measurement is cited, not recomputed, and no value from it enters any statement.
 -/
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The antitone half of the pn exclusion, which `pn_not_strict_max_of_monotone`
 does not cover: a *decreasing* interface law blocks the pattern just as a

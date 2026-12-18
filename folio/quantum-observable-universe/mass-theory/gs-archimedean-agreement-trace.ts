@@ -7,10 +7,10 @@ export default conjecture({
   lean: {
     ref:
       "qou:QCalculus.HabiroResidueSumEquivalence.archimedean_agreement",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
-    "conj:habiro-residue-sum-equivalence",
+    "prop:habiro-residue-sum-equivalence",
     "def:archimedean-realization-functor",
     "conj:gs-spectral-decomposition-existence",
   ],

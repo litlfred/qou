@@ -12,13 +12,13 @@
   ],
   "label": "rem:electron-period-base-cohomology",
   "kind": "remark",
-  "title": "Cohomological role of CAL-1: $m_e$ as the $h^0$ scale of the $W$-Hodge plane",
+  "title": "Cohomological role of $\\mathrm{Cal}_e$: $m_e$ as the $h^0$ scale of the $W$-Hodge plane",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-electron-period-base"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-electron-period-base",
   "tags": [
-    "cal-1",
+    "cal-e",
     "electron-period",
     "cohomology",
     "w-hodge-plane",

@@ -1,0 +1,4 @@
+{
+  "_comment": "Block .lean files with no .ts sibling, accepted as of this baseline (bean qou-tzeg). It may only shrink.",
+  "orphans": []
+}

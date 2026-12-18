@@ -82,9 +82,16 @@ def source_fraction(value):
     return SOURCE_DECIMALS.get(key) if key is not None else None
 
 
+#: Fixed parse width (bean qou-sdx15). The binary value of a decimal literal depends on
+#: the width it is rounded at, so parsing at `max(50, ambient dps)` made `M_E_MEV` and every
+#: constant parsed by `codata_constants` differ at ~1e-51 relative with import order. One
+#: fixed width, above any compute width (COMPUTE_DPS = 70), makes each constant a single value.
+PARSE_DPS = 100
+
+
 def _load_mpf(literal: str) -> _mp.mpf:
-    """Parse a decimal literal at ≥50 dps regardless of caller state."""
-    with _mp.workdps(max(50, _mp.mp.dps)):
+    """Parse a decimal literal at the fixed PARSE_DPS, regardless of caller state."""
+    with _mp.workdps(PARSE_DPS):
         return register_source(+_mp.mpf(literal), literal)
 
 
@@ -189,9 +196,10 @@ Present so the triple this module documents can be checked without the caller
 having to reach into two packages. It is a re-export, **not** a second copy.
 """
 
-M_P_MEV_RATIO_CONSISTENT = (
-    M_E_MEV * MASS_RATIO_P_E if MASS_RATIO_P_E is not None else None
-)
+with _mp.workdps(PARSE_DPS):
+    M_P_MEV_RATIO_CONSISTENT = (
+        +(M_E_MEV * MASS_RATIO_P_E) if MASS_RATIO_P_E is not None else None
+    )
 """Proton mass · c² (MeV) — **DERIVED, not vendored.**
 
 `M_E_MEV × (m_p/m_e)`, i.e. the proton implied by this module's 2022
@@ -330,7 +338,7 @@ Q_BETA_MEV_AME_ERR = _load_mpf("0.00000061")
 # Subtract at ≥50 dps (exemption 1, 2026-11-20): at import time mp.dps is
 # the default 15, so this difference across a cancellation came out as a
 # binary53 value (0.78233355930999992633… instead of 0.78233355931).
-with _mp.workdps(max(50, _mp.mp.dps)):
+with _mp.workdps(PARSE_DPS):
     Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT = +(
         M_N_MEV_CODATA_DIRECT - M_P_MEV - M_E_MEV
     )
@@ -353,7 +361,7 @@ code below never carried them.)
 # Subtract at ≥50 dps (exemption 1, 2026-11-20): at import time mp.dps is
 # the default 15, so this difference across a cancellation came out as a
 # binary53 value (0.78233355930999992633… instead of 0.78233355931).
-with _mp.workdps(max(50, _mp.mp.dps)):
+with _mp.workdps(PARSE_DPS):
     Q_BETA_MEV_DERIVED_FROM_AME = +(
         M_N_MEV_AME_DERIVED - M_P_MEV - M_E_MEV
     )
@@ -507,7 +515,7 @@ def cal3_q_beta_dataset_diagnostics() -> dict:
     Option 2 (CODATA-2022 registry): ``M_N_MINUS_P_MEV - M_E_MEV = 0.78233355931(38)`` MeV,
     identical to ``Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT = M_N_MEV_CODATA_DIRECT - M_P_MEV - M_E_MEV``.
     """
-    with _mp.workdps(max(50, _mp.mp.dps)):
+    with _mp.workdps(PARSE_DPS):
         from_mn_mp_diff = M_N_MINUS_P_MEV - M_E_MEV
         codata_internal_resid = Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT - from_mn_mp_diff
         dataset_diff_MeV = Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT - Q_BETA_MEV_AME

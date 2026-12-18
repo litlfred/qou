@@ -1,4 +1,4 @@
-## The finiteness inequality
+**The finiteness inequality**
 
 *The Skein polynomial of a nuclear configuration $\mathcal{N}(p, n)$ is positive,*
 

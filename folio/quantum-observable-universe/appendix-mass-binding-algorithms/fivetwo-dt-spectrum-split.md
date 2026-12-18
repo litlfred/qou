@@ -22,7 +22,7 @@ $$
 so the DT spectrum $\{3,4\}$ is **split across chirality**: the $4$ lives in
 $S^{+}$, the $3$ in $S^{-}$, and the bar-odd part of the pair is $1 \neq 0$.
 
-## Why $4_1$ cannot show this
+**Why $4_1$ cannot show this**
 
 For the figure-eight the Stokes block is $2 \times 2$, with $q \to 0$ form
 
@@ -50,7 +50,7 @@ for $4_1$ — does not occur.
 > the other is the conflation that produced a retracted claim elsewhere in this
 > lane.
 
-## What the exclusion is worth
+**What the exclusion is worth**
 
 The statement is universally quantified over $g$, so it is a **structural
 exclusion**, not a failed search: it is not that no symmetric scalar has been
@@ -64,7 +64,7 @@ and bar-odd parts; the $5_2$ pair has nonzero bar-odd part, and that part is
 precisely what a symmetric reading discards. "No scalar serves the datum" and
 "the bar-odd part is nonzero" are the same statement.
 
-## Scope
+**Scope**
 
 The matrices above are the $q \to 0$ coefficient matrices, so every assertion
 here is a finite decidable identity about concrete integer matrices — there is

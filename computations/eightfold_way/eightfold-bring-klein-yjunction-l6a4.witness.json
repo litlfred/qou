@@ -1,0 +1,159 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:13:28.417258+00:00",
+  "commitSha": "fef0db7df9f857281f393fc3bfa669a345e7fde5",
+  "assertions": [
+    {
+      "name": "qou_8pl1_bring_klein_gcd24_fermat_pencil_and_a4_marked_pair_exclusion",
+      "computed": "24",
+      "expected": "24",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.BringKleinDegenerationYJunctionAndL6a4Sym2.a4_no_projective_fixed_point_on_canonical_P2"
+    },
+    {
+      "name": "qou_886m_gluon_retaining_yjunction_curvature_and_casimir_balance",
+      "computed": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "QOU.EightfoldWay.BringKleinDegenerationYJunctionAndL6a4Sym2.gluon_retaining_yjunction_curvature_and_casimir"
+    },
+    {
+      "name": "qou_29s2_l6a4_class1_cm_conjugation_pgl3_and_sym2_gate",
+      "computed": "2.886392248950868544021833471406036572256247881064721018562749260292960196942675827633e-93",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "QOU.EightfoldWay.BringKleinDegenerationYJunctionAndL6a4Sym2.pgl3_projective_selfduality_invariant_and_z3_class1"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 21,
+  "computation": "eightfold-bring-klein-yjunction-l6a4",
+  "scriptFile": "eightfold_bring_klein_yjunction_l6a4_probe.py",
+  "scriptHash": "00d809778411",
+  "scriptCommitSha": "fef0db7df9f857281f393fc3bfa669a345e7fde5",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_bring_klein_yjunction_l6a4_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_bring_klein_yjunction_l6a4_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Eightfold Way derivation-gap beans qou-8pl1 (Bring g=4 S_5 vs Klein g=3 PSL(2,7) gcd(120,168)=24=S_4 obstruction, S_4-invariant quartic pencil including Fermat |Aut|=96, and A_4 projective marked-pair exclusion), qou-886m (gluon-retaining H_3/H_4 Y-junction non-abelian commutator and Jucys-Murphy curvature across locally varying patches q(x) > 1 vs H_2 commutative collapse, plus 6-cleared SU(3)_c Casimir balance 34 + 2*(-17) = 0), and qou-29s2 (Borromean L6a4 class-1 CM field Q(sqrt(5), sqrt(-3)) closed-form 95-dps radical roots, canonical CM complex conjugation sigma_b, PGL(3) scale-invariant self-duality test, and Adams Sym^2/Lambda^2 gate).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "substrate_field_and_anchor_scope": {
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "substrate_semantics": "q(x) > 1 varies locally across cosmic patches, gravitational cusps (q(x) > q_0), and horizon boundaries (q(x) -> 1+); q_0 is solely our local ambient patch benchmark.",
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_8pl1_bring_klein_degeneration_obstructions": {
+      "aut_bring_s5": 120,
+      "aut_klein_psl27": 168,
+      "aut_fermat_quartic": 96,
+      "gcd_bring_klein_eq_24": 24,
+      "seven_not_div_120_and_five_not_div_168": true,
+      "hurwitz_g3_eq_168_and_g4_eq_252": true,
+      "nodal_arithmetic_genus_3_plus_1_eq_4": true,
+      "s4_invariant_quartic_pencil_verified": true,
+      "a4_3d_irreducible_no_orbit_le_2_on_P2": true
+    },
+    "qou_886m_gluon_retaining_yjunction_vs_h2_collapse": {
+      "h2_commutative_collapse_exact": true,
+      "h3_hook_commutator_and_jm_identities_exact": true,
+      "h4_four_strand_hook31_nonabelian_exact": true,
+      "patch_curvature_and_jm_strictly_monotone": true,
+      "yjunction_su3_casimir_ward_balance_exact": true,
+      "six_cleared_three_arm_self_casimir": 34,
+      "six_cleared_pairwise_singlet_sum": -17,
+      "max_95dps_hook_identity_residual": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+      "varying_patch_yjunction_curvature_85dps": {
+        "near_horizon_38_over_37": {
+          "q_patch_85dps": "1.027027027027027027027027027027027027027027027027027027027027027027027027027027027027",
+          "hook_commutator_curvature_neg_tr_C12_sq_85dps": "6.330207490178271770674984699820346277614356504057015379148322902888279075276883896314",
+          "jucys_murphy_gap_tr_qL2_minus_2q_85dps": "0.0007304601899196493791088385682980277574872169466764061358655953250547845142439737034332"
+        },
+        "sub_ambient_41_over_37": {
+          "q_patch_85dps": "1.108108108108108108108108108108108108108108108108108108108108108108108108108108108108",
+          "hook_commutator_curvature_neg_tr_C12_sq_85dps": "7.393323199020788502161767318816259648984265492665784849860817720569364104791424002527",
+          "jucys_murphy_gap_tr_qL2_minus_2q_85dps": "0.01168736303871439006574141709276844411979547114682249817384952520087655222790357925493"
+        },
+        "local_ambient_q0": {
+          "q_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "hook_commutator_curvature_neg_tr_C12_sq_85dps": "7.419165747739059853656395278111532130870556131126692828324017280905825074624613829917",
+          "jucys_murphy_gap_tr_qL2_minus_2q_85dps": "0.01209528866400231608646632231409842510068317916984232933765844580368610238182700605967"
+        },
+        "moderate_cusp_8_over_7": {
+          "q_patch_85dps": "1.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+          "hook_commutator_curvature_neg_tr_C12_sq_85dps": "7.883381924198250728862973760932944606413994169096209912536443148688046647230320699708",
+          "jucys_murphy_gap_tr_qL2_minus_2q_85dps": "0.02040816326530612244897959183673469387755102040816326530612244897959183673469387755102"
+        },
+        "deep_cusp_9_over_7": {
+          "q_patch_85dps": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "hook_commutator_curvature_neg_tr_C12_sq_85dps": "10.12827988338192419825072886297376093294460641399416909620991253644314868804664723032",
+          "jucys_murphy_gap_tr_qL2_minus_2q_85dps": "0.08163265306122448979591836734693877551020408163265306122448979591836734693877551020408"
+        }
+      }
+    },
+    "qou_29s2_l6a4_class1_cm_field_and_sym2_gate": {
+      "ptolemy_cm_field": "Q(sqrt(5), sqrt(-3))",
+      "sigma_b_galois_involution_exact": true,
+      "adams_sym2_ext2_symbolic_exact": true,
+      "pgl3_cross_invariant_scale_covariant_exact": true,
+      "z3_nontrivial_class_negation_distinct": true,
+      "max_95dps_radical_root_rel_residual": "3.727229827134588473084094148898842865817078429615459823396158144623731942546943766511e-96",
+      "max_95dps_cm_conjugation_vs_sigma_b_residual": "2.886392248950868544021833471406036572256247881064721018562749260292960196942675827633e-93",
+      "four_cm_embeddings_85dps": {
+        "embedding_1_s1_-1_s2_-1": {
+          "re_t_85dps": "135.2584554980690554568449646259982095433722823847218962683038061481091211241377645149",
+          "im_t_85dps": "-778.9128001363675580145343400042948099885265408578534261898040114959179079444094329077",
+          "cm_conj_minus_sigma_b_abs_95dps": "2.886392248950868544021833471406036572256247881064721018562749260292960196942675827633e-93"
+        },
+        "embedding_2_s1_-1_s2_1": {
+          "re_t_85dps": "135.2584554980690554568449646259982095433722823847218962683038061481091211241377645149",
+          "im_t_85dps": "778.9128001363675580145343400042948099885265408578534261898040114959179079444094329077",
+          "cm_conj_minus_sigma_b_abs_95dps": "2.886392248950868544021833471406036572256247881064721018562749260292960196942675827633e-93"
+        },
+        "embedding_3_s1_1_s2_-1": {
+          "re_t_85dps": "606.9290445019309445431550353740017904566277176152781037316961938518908788758622354851",
+          "im_t_85dps": "-506.5936586061585582753672415820948373518367334545384461953652310660636280425905946134",
+          "cm_conj_minus_sigma_b_abs_95dps": "1.438210976161443326102276939937385442277895169677573114778774155425909742594252692322e-93"
+        },
+        "embedding_4_s1_1_s2_1": {
+          "re_t_85dps": "606.9290445019309445431550353740017904566277176152781037316961938518908788758622354851",
+          "im_t_85dps": "506.5936586061585582753672415820948373518367334545384461953652310660636280425905946134",
+          "cm_conj_minus_sigma_b_abs_95dps": "1.438210976161443326102276939937385442277895169677573114778774155425909742594252692322e-93"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

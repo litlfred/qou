@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-transparency-does-not-give-restriction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:transparency-does-not-give-restriction",
+  "kind": "remark",
+  "title": "Transparency does not supply restriction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vacuum-restriction-braided",
+    "papers/quantum-observable-universe/blocks/rem-glossary-symmetric-monoidal-category"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-vacuum-restriction-braided",
+  "cites": [
+    "references/mueger2012-modular-categories",
+    "references/cartier-foata1969",
+    "references/diekert1990"
+  ],
+  "tags": [
+    "muger-centre",
+    "transparency",
+    "restriction",
+    "no-go",
+    "trace-monoid"
+  ],
+  "text": "transparency-does-not-give-restriction.md",
+  "provenance": "authored"
+}

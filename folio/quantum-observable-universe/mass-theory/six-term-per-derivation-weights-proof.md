@@ -22,7 +22,7 @@ the per-derivation reading above:
   where $\alpha = m_e \cdot 8G$ is the
   [Borromean–Catalan binding scale](#conj:binding-scale-catalan) (itself a conjecture)
   and $G \approx 0.9160$ is Catalan's constant.  Per
-  [the mass-endomorphism tower](#conj:mass-endomorphism-tower),
+  [the mass-endomorphism tower](#ident:mass-endomorphism-tower),
   $\alpha\,\ln\lvert V \rvert$ is the leading-order expansion of
   $-\alpha\,\mathrm{Li}_2^q(-\lvert V \rvert)$, so the same $\alpha$
   scale governs both the leading-order and the corrected
@@ -42,7 +42,7 @@ the per-derivation reading above:
   scale, the binding contribution is
   $E_{0,\beta} \cdot (a_K - 1) \cdot T_1^{\rm atom}$.
 - *$T_6$ binding (cyclotomic tail):* per
-  [full pole structure](#conj:full-pole-structure-mass-trace),
+  [full pole structure](#prop:full-pole-structure-mass-trace),
   $T_6$ comes pre-converted to MeV via the canonical Habiro
   residue evaluation.  No additional scaling needed.
 

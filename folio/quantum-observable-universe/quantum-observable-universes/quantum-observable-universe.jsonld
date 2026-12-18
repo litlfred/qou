@@ -15,6 +15,7 @@
   "title": "Quantum Observable Universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category",
     "papers/quantum-observable-universe/blocks/def-snake-identity",
     "papers/unital-groebner-bases/blocks/def-admissible-system"

@@ -85,7 +85,7 @@ def ensure_binary():
 
 def run_batch(jobs, prec=192):
     """One tl-cable-mpfr subprocess per batch (engines cached inside)."""
-    payload = json.dumps({"prec": prec, "jobs": jobs})
+    payload = json.dumps({"prec": prec, "jobs": jobs}, default=str)
     proc = subprocess.Popen([str(BIN)], stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             text=True)

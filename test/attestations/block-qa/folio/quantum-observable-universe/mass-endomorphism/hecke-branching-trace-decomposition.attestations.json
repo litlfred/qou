@@ -64,6 +64,95 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "cbe55c2a0df6",
+          "ts": "3ad0548abfc7",
+          "lean": "95499630c960",
+          "lean_statement": "b7e3eb1242f1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:55:58.345Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Lean (sibling) class field H3 *defines* `blockTrace` (named tr(A^λ_{μν}(I)·(ρ_μ(β₁)⊗ρ_ν(β₂)))) as the block-diagonal sum of the branched matrix, so `branch_trace` is just `Fintype.sum_sigma` (trace = sum of diagonal blocks). The content (that each diagonal block's trace equals tr(A(I)·(ρ_μ⊗ρ_ν))) is assumed; A, ρ_μ, ρ_ν, the LR multiplicities do not appear. Proof: the identity is true (β₁, β₂ ∈ H_n⊗H_m act block-diagonally, so tr of the (p,p) block of β₁Iβ₂ = tr(I_pp·(ρ_μ(β₁)⊗ρ_ν(β₂))) by cyclicity), but the proof's \"the action … on the (μ,ν) component factors as A(I)·(ρ_μ⊗ρ_ν)\" is wrong as stated: I is not block-diagonal; only the diagonal block, after cyclic rearrangement, has that form. Corollary's Pythagorean formula divides by d_μd_ν where the block has dimension c^λ_{μν}·d_μd_ν"
+      },
+      {
+        "field_hash": {
+          "md": "62d0c31595f1",
+          "ts": "3ad0548abfc7",
+          "lean": "95499630c960",
+          "lean_statement": "b7e3eb1242f1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:04:22.915Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a label ref became its title. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean (sibling) class field H3 *defines* `blockTrace` (named tr(A^λ_{μν}(I)·(ρ_μ(β₁)⊗ρ_ν(β₂)))) as the block-diagonal sum of the branched matrix, so `branch_trace` is just `Fintype.sum_sigma` (trace = sum of diagonal blocks). The content (that each diagonal block's trace equals tr(A(I)·(ρ_μ⊗ρ_ν))) is assumed; A, ρ_μ, ρ_ν, the LR multiplicities do not appear. Proof: the identity is true (β₁, β₂ ∈ H_n⊗H_m act block-diagonally, so tr of the (p,p) block of β₁Iβ₂ = tr(I_pp·(ρ_μ(β₁)⊗ρ_ν(β₂))) by cyclicity), but the proof's \"the action … on the (μ,ν) component factors as A(I)·(ρ_μ⊗ρ_ν)\" is wrong as stated: I is not block-diagonal; only the diagonal block, after cyclic rearrangement, has that form. Corollary's Pythagorean formula divides by d_μd_ν where the block has dimension c^λ_{μν}·d_μd_ν"
+      },
+      {
+        "field_hash": {
+          "md": "d036671c06fe",
+          "ts": "36497789c14c",
+          "lean": "765ca2ecba65",
+          "lean_statement": "9843b0e7b8a4"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-hecke-markov-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:49.314Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "severity": "minor",
+        "evidence": "lean.ref branch_trace_of_branching (generic CommRing) derives tr(M₁ M_I M₂) = Σ_p tr(blockDiag' M_I p · (ρ_μ ⊗ ρ_ν)) from the branching rule as hypotheses h₁, h₂ (ρ_λ(β₁) = ⊕ ρ_μ(β₁)⊗1, ρ_λ(β₂) = ⊕ 1⊗ρ_ν(β₂) in the branched basis; cited halverson_ram_1998 Thm 2.4, already cited by the statement). This is the narrative's cyclicity argument. Not formalised: existence of the branched basis/LR multiplicities for H_n(q), and the corollary's Frobenius-norm identity.",
+        "notes": "Conditional on the cited branching rule only. Sorry-free, axioms propext/Classical.choice/Quot.sound. The narrative's 'the action factors as A(I)·(ρ_μ⊗ρ_ν)' is now stated correctly in the proof (only diagonal blocks contribute)."
+      },
+      {
+        "field_hash": {
+          "md": "943579c34cc6",
+          "ts": "cabff2aefea6",
+          "lean": "e7c57842900c",
+          "lean_statement": "4404434b122a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:11:42.006Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "lean.ref hecke_branching_trace_decomposition (hecke-branching-trace-decomposition.lean:216-229), any CommRing R: hypotheses h1,h2 are exactly the statement's branched-basis bullets (blockDiagonal' of rho_mu p kron 1 and 1 kron rho_nu p on index Sigma p, Tmu p x Tnu p); conclusion 1 is tr(M1 M_I M2) = sum_p tr(blockDiag' M_I p * (rho_mu p kron rho_nu p)), conclusion 2 the beta1=beta2=1 corollary. Hypotheses do not contain the conclusion; the content is cyclicity + mixed-product + trace_mul_blockDiagonal' (:172-184). Narrative Steps 1-4 follow branch_trace_of_branching (:194-207: trace_mul_cycle, hcomm via mul_kronecker_mul, trace_mul_comm, trace_mul_blockDiagonal') and the corollary via blockDiagonal'_one. The cited Halverson-Ram branching existence sits outside the italic statement, correctly marked. Minor: the old class HeckeBranchingTraceDecomposition (:76-142, q : R, Wenzl-regime docstring) is dead weight in the same file."
+      },
+      {
+        "field_hash": {
+          "md": "943579c34cc6",
+          "ts": "23502ab57d78",
+          "lean": "f7543248e456",
+          "lean_statement": "f52326dbf0e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol-i-ii-follow-ups-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T18:36:29.091Z",
+        "reviewed_sha": "47b430a65224a41cbd04141eea4de7edda13a3e0",
+        "evidence": "Re-reviewed after the dead class HeckeBranchingTraceDecomposition (q : R) and branch_trace / branch_trace_character were removed (archived in fsh-guts). lean.ref hecke_branching_trace_decomposition is unchanged, over any CommRing R: h1, h2 are the statement's two branched-basis bullets (blockDiagonal' of rho_mu p kron 1 and 1 kron rho_nu p on Sigma p, Tmu p x Tnu p); conclusion 1 is tr(M1 M_I M2) = sum_p tr(blockDiag' M_I p * (rho_mu p kron rho_nu p)), conclusion 2 the beta1 = beta2 = 1 corollary tr M_I = sum_p tr A_p(I). Proof: trace cyclicity, mixed-product rule, trace_mul_blockDiagonal'. lean-verify exit 0, sorry-free. The Halverson-Ram existence of the branched basis is outside the italic statement and cited (bean qou-ihyq)."
       }
     ],
     "proof-statement-integrity": [

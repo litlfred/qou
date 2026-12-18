@@ -354,7 +354,7 @@ if __name__ == "__main__":
         "|tr_M(T(2,5))|/|tr_M(T(2,3))| misses CODATA m_mu/m_e by ~10^3x raw "
         "(reported). The PRODUCTION lepton-mass map is the Skein/Kashaev-volume "
         "identity Vol(4_1)/hbar_q^2, which is CALIBRATED to CODATA via CAL-2 "
-        "(conj:lepton-mass-tower-canonical, Phase 3 finding) -- it is a "
+        "(ident:lepton-mass-tower-canonical, Phase 3 finding) -- it is a "
         "Kashaev q->1 LIMIT identity, NOT a q0 operator ratio. This script does "
         "NOT reproduce or wire that calibrated path; it reports the RAW direct "
         "ratio so the ~10^3x gap is visible as the catch (a coupling chosen to "

@@ -53,7 +53,7 @@ for _p in (str(_HERE), str(_HERE / "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+set_compute_dps(85)
 import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -164,6 +164,7 @@ def main():
             f"(counit + vortex is the lead). A fitted c to close would be the barred "
             f"7th fit-based ansatz."
         ),
+        "weight_family": "markov_y_lambda_convention_D",
         "per_lambda": rows,
     }
 

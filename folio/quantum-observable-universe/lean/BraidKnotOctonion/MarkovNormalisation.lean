@@ -52,7 +52,7 @@ LaTeX label: `thm:markov-normalisation`
 
 namespace QOU.SchurWeyl
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 open QOU.Mathlib YoungDiagram
 
@@ -60,34 +60,34 @@ variable {m k : ℕ}
 
 /-- **Weight branching, for every diagram.**  The weights of the diagrams obtained by adding one
 addable cell sum to the weight of the diagram itself. -/
-theorem ocneanuWeight_addable_sum (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (ν : YoungDiagram) :
+theorem ocneanuWeight_addable_sum_ring (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i)) (ν : YoungDiagram) :
     ∑ s : {s : ℕ × ℕ // IsAddableCell ν s},
-        ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (addCell ν s.1 s.2)
-      = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν := by
+        ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (addCell ν s.1 s.2)
+      = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν := by
   classical
   rcases Nat.eq_zero_or_pos (ν.rowLen 2) with h2 | h2
   · obtain ⟨M, K, hMK, rfl⟩ : ∃ M K, ∃ hMK : K ≤ M, ν = twoRow M K hMK :=
       ⟨ν.rowLen 0, ν.rowLen 1, YoungDiagram.rowLen_anti ν 0 1 (by omega),
         eq_twoRow_of_rowLen_two_eq_zero ν h2⟩
     have hcell : ∑ s : {s : ℕ × ℕ // IsAddableCell (twoRow M K hMK) s},
-        ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (addCell (twoRow M K hMK) s.1 s.2)
+        ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (addCell (twoRow M K hMK) s.1 s.2)
         = ∑ s : {s : ℕ × ℕ // IsAddableCell (twoRow M K hMK) s},
-            (fun c => ocneanuWeight q (q ^ 3 / (q ^ 2 + 1))
+            (fun c => ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1))
               (addCellOrSelf (twoRow M K hMK) c)) s.1 :=
       Finset.sum_congr rfl fun s _ => by rw [← addCellOrSelf_of s.2]
-    rw [hcell, sum_addable_twoRow hMK (fun c => ocneanuWeight q (q ^ 3 / (q ^ 2 + 1))
+    rw [hcell, sum_addable_twoRow hMK (fun c => ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1))
         (addCellOrSelf (twoRow M K hMK) c)), sum_addableTwoRow_expand]
     have h0 : addCellOrSelf (twoRow M K hMK) (0, M) = twoRow (M + 1) K (by omega) := by
       rw [addCellOrSelf_of ((isAddableCell_twoRow_iff hMK (0, M)).mpr (Or.inl rfl)),
         addCell_twoRow_row0]
     have hzero2 : ∀ hk0 : 0 < K,
-        ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (addCellOrSelf (twoRow M K hMK) (2, 0)) = 0 := by
+        ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (addCellOrSelf (twoRow M K hMK) (2, 0)) = 0 := by
       intro hk0
       have hadd : IsAddableCell (twoRow M K hMK) (2, 0) :=
         (isAddableCell_twoRow_iff hMK (2, 0)).mpr (Or.inr (Or.inr ⟨rfl, hk0⟩))
       rw [addCellOrSelf_of hadd]
-      exact ocneanuWeight_conventionD_eq_zero_of_three_rows q hq21 _
+      exact ocneanuWeight_conventionD_eq_zero_of_three_rows_ring q hq21 _
         (rowLen_two_addCell_row2 hMK hadd)
     rw [h0]
     rcases Nat.lt_or_ge K M with hkm | hkm
@@ -97,35 +97,35 @@ theorem ocneanuWeight_addable_sum (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0
       rw [if_pos hkm, h1]
       split_ifs with hk0
       · rw [hzero2 hk0, add_zero]
-        exact (ocneanuWeight_twoRow_branching q hq hq21 hgen hkm).symm
+        exact (ocneanuWeight_twoRow_branching_ring q hq hq21 hgen hkm).symm
       · rw [add_zero]
-        exact (ocneanuWeight_twoRow_branching q hq hq21 hgen hkm).symm
+        exact (ocneanuWeight_twoRow_branching_ring q hq hq21 hgen hkm).symm
     · have hkeq : K = M := by omega
       subst hkeq
       rw [if_neg (by omega), add_zero]
       split_ifs with hk0
       · rw [hzero2 hk0, add_zero]
-        exact (ocneanuWeight_twoRow_branching_diag q hq hq21 hgen K).symm
+        exact (ocneanuWeight_twoRow_branching_diag_ring q hq hq21 hgen K).symm
       · rw [add_zero]
-        exact (ocneanuWeight_twoRow_branching_diag q hq hq21 hgen K).symm
-  · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows q hq21 ν h2]
+        exact (ocneanuWeight_twoRow_branching_diag_ring q hq hq21 hgen K).symm
+  · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows_ring q hq21 ν h2]
     refine Finset.sum_eq_zero fun s _ => ?_
-    exact ocneanuWeight_conventionD_eq_zero_of_three_rows q hq21 _
+    exact ocneanuWeight_conventionD_eq_zero_of_three_rows_ring q hq21 _
       (rowLen_two_pos_addCell s.2 h2)
 
 /-- **The weighted dimension sum does not depend on `n`.** -/
-theorem sum_dim_weight_succ (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (n : ℕ) :
+theorem sum_dim_weight_succ_ring (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i)) (n : ℕ) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
-        (numStandardYoungTableaux L.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) L.1
+        (numStandardYoungTableaux L.1 : K) * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) L.1
       = ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
-          (numStandardYoungTableaux ν.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1 := by
+          (numStandardYoungTableaux ν.1 : K) * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν.1 := by
   classical
   set F : {ν : YoungDiagram // ν.cells.card = n} → (ℕ × ℕ) → K :=
     fun ν c => (numStandardYoungTableaux ν.1 : K)
-      * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (addCellOrSelf ν.1 c) with hF
+      * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (addCellOrSelf ν.1 c) with hF
   have step : ∀ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
-      (numStandardYoungTableaux L.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) L.1
+      (numStandardYoungTableaux L.1 : K) * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) L.1
         = ∑ c : {c : ℕ × ℕ // IsCornerCell L.1 c},
             F ⟨eraseCorner L.1 c.1 c.2, by
               have := card_eraseCorner L.1 c.1 c.2
@@ -140,7 +140,7 @@ theorem sum_dim_weight_succ (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
       rw [addCellOrSelf_of (isAddableCell_eraseCorner c.1 c.2), addCell_eraseCorner]
     simp only [hadd]
   calc ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
-        (numStandardYoungTableaux L.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) L.1
+        (numStandardYoungTableaux L.1 : K) * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) L.1
       = ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
           ∑ c : {c : ℕ × ℕ // IsCornerCell L.1 c},
             F ⟨eraseCorner L.1 c.1 c.2, by
@@ -151,11 +151,11 @@ theorem sum_dim_weight_succ (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
           ∑ s : {s : ℕ × ℕ // IsAddableCell ν.1 s}, F ν s.1 :=
         sum_corner_eq_sum_addable n F
     _ = ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
-          (numStandardYoungTableaux ν.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1 := by
+          (numStandardYoungTableaux ν.1 : K) * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν.1 := by
         refine Finset.sum_congr rfl fun ν _ => ?_
         rw [hF]
         simp only
-        rw [← Finset.mul_sum, ← ocneanuWeight_addable_sum q hq hq21 hgen ν.1]
+        rw [← Finset.mul_sum, ← ocneanuWeight_addable_sum_ring q hq hq21 hgen ν.1]
         congr 1
         exact Finset.sum_congr rfl fun s _ => by rw [addCellOrSelf_of s.2]
 
@@ -178,12 +178,47 @@ theorem sum_dim_weight_zero (q z : K) :
   norm_num
 
 /-- **The normalisation, at every `n`.** -/
+theorem sum_dim_weight_eq_one_ring (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i)) (n : ℕ) :
+    ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
+        (numStandardYoungTableaux ν.1 : K) * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν.1 = 1 := by
+  induction n with
+  | zero => exact sum_dim_weight_zero q _
+  | succ n ih => rw [sum_dim_weight_succ_ring q hq hq21 hgen n]; exact ih
+
+/-! ### Over a field: the statements at `z_D = q³/(q²+1)` -/
+
+section Field
+
+variable {K : Type*} [Field K]
+
+theorem ocneanuWeight_addable_sum (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
+    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (ν : YoungDiagram) :
+    ∑ s : {s : ℕ × ℕ // IsAddableCell ν s},
+        ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (addCell ν s.1 s.2)
+      = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν := by
+  have h := ocneanuWeight_addable_sum_ring q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq21)
+    (fun i hi => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (hgen i hi).symm)) ν
+  simpa only [Ring.inverse_eq_inv, ← div_eq_mul_inv] using h
+
+theorem sum_dim_weight_succ (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
+    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (n : ℕ) :
+    ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
+        (numStandardYoungTableaux L.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) L.1
+      = ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
+          (numStandardYoungTableaux ν.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1 := by
+  have h := sum_dim_weight_succ_ring q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq21)
+    (fun i hi => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (hgen i hi).symm)) n
+  simpa only [Ring.inverse_eq_inv, ← div_eq_mul_inv] using h
+
 theorem sum_dim_weight_eq_one (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (n : ℕ) :
     ∑ ν : {ν : YoungDiagram // ν.cells.card = n},
         (numStandardYoungTableaux ν.1 : K) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1 = 1 := by
-  induction n with
-  | zero => exact sum_dim_weight_zero q _
-  | succ n ih => rw [sum_dim_weight_succ q hq hq21 hgen n]; exact ih
+  have h := sum_dim_weight_eq_one_ring q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq21)
+    (fun i hi => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (hgen i hi).symm)) n
+  simpa only [Ring.inverse_eq_inv, ← div_eq_mul_inv] using h
+
+end Field
 
 end QOU.SchurWeyl

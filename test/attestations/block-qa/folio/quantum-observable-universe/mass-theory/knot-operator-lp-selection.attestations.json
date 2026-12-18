@@ -159,6 +159,23 @@
         "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
         "severity": "major",
         "evidence": "The .md (:1-8) asserts 'By strong duality and complementary slackness' that the dual variables supply shadow prices and the active set, unconditionally; the Lean knot_operator_lp_selection takes the equal-objective certificate heq as a hypothesis and proves strong duality nowhere. Minimisation, G⁺S constraint, x ≥ 0 and the dual now match. The .md should name the certificate hypothesis (or cite strong duality for LPs over ordered fields as an external theorem)."
+      },
+      {
+        "field_hash": {
+          "md": "54d108844adc",
+          "ts": "59c5351fe5e1",
+          "lean": "585ea10a4053",
+          "lean_statement": "e1fa181baabb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:18:14.778Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "Full review 2026-11-21. Both md and Lean were rewritten and every point of the earlier fail is addressed. (1) Direction: md:15-19 minimises sum t_o x_o s.t. x >= 0, G+ S x >= n_T; Lean KnotOperatorLP.Optimal is now minimisation and M = gramPinv * supply (knot-operator-lp-selection.lean, def M, Feasible, Optimal). (2) No self-assuming class: knot_operator_lp_selection takes feasibility of x and y and the equal-objective certificate heq as hypotheses (strong duality 'assumed here', md:21) and derives primal and dual optimality and both complementary-slackness families from gap_eq / gap_terms_nonneg / weak_duality / optimal_of_objectives_eq / complementary_slackness, all proved over an ordered comm ring. (3) The Gram factor is restored as a Moore-Penrose pseudo-inverse (IsMoorePenrose field), with gramPinv_eq_inv_of_isUnit_det for the non-degenerate case, so the convention-D radical (G^{-1} absent) no longer contradicts the block. (4) demandVector / demandVector_eq_zero_iff / feasible_zero_of_no_demand encode n_T^i = max(0,-c_i) and the n_T = 0 empty-selection claim; the old uninhabitable class is kept and proved empty (KnotOperatorLPSelectionLegacy.isEmpty). What remains: gram, supply and cost are free structure fields, so G_ij = tr_M(b_i b_j) and S_{i,o} = [b_i] NF(beta(o)) are not tied to toH or to a trace in Lean (md:10-11 presents them as definitions), and the paper's instance (operator family, torus braids, t = (m-1) m' q; md:27-35) is not formalised; the md says the theorem holds for every choice of these data, which is what the Lean proves. No ruling conflict: the .ts note correctly records that the closure of s0 s1 s0 in B3 is the Hopf link."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -46,7 +46,7 @@ two cited lemmas of Tran are hypotheses. No property of the knot or of `t` is as
 
 namespace QOU.BraidsAndKnots.NguyenTran
 
-variable {T C V : Type*} [Ring T] [CommRing C] [AddCommGroup V] [Module T V]
+variable {T C V : Type*} [Ring T] [CommRing C] [AddCommGroup V] [DistribMulAction T V]
 
 /-- The `σ`-fixed part of the recurrence ideal, `𝒜^σ_K = {Q | Q J_K = 0, σ(Q) = Q}`. -/
 def recFixed (σ : T →+* T) (J : V) : Set T := {Q | Q • J = 0 ∧ σ Q = Q}

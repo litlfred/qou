@@ -1,11 +1,21 @@
 import { chapter, section } from "../../schema/builders";
 
 export default chapter({
-  title: "Cross-Problem Speculative Tables and Analogies",
+  title: "The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone)",
   label: "chap:cross-problem-unification",
   sections: [
     section({
-      title: "Surreal monomial tables, Kummer evaluations, and length-filtered systems",
+      title: "The six-rung relational obstruction poset and the $q$-Navier--Stokes continuum bridge",
+      label: "sec:relational-obstruction-hierarchy",
+      blocks: [
+        "relational-hierarchy-intro",
+        "six-rung-obstruction-hierarchy",
+        "six-rung-hierarchy-diagram",
+        "navier-stokes-continuum-and-tower-bridge",
+      ],
+    }),
+    section({
+      title: "Why naive flat tables fail: surreal monomial squeezes, $HH^2$ spoke collapse, and lacunary $q$-series",
       label: "sec:cross-problem-unification",
       blocks: [
         "millennium-bounds-via-surreals-intro",

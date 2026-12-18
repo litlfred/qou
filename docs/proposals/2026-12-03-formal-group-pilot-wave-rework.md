@@ -20,7 +20,7 @@ Place it in `models-of-qous` after the axioms, or at the head of `lifting-and-de
 1. **The object.** Take the base ring `R[[h]]`, with `h = q − q⁻¹` a formal deformation
    parameter, and the completed unit group `Ĝ_n = H_n(R[[h]], q)^×`. Specialising to a
    number `q₀` comes later, at the archimedean wall.
-2. **The photon is a tangent vector.** `W₁ = span{σ₀, σ₁, σ₀σ₁⁻¹}` and the photon chart is
+2. **The photon is a tangent vector.** *Superseded (2026-12-14, issue #14247): the tangent space of `Ĝ_n` at `1` is all of `H_n`, not `W₁`; `W₁` is tangent only to the photon slice `1 + W₁`, which is not a subgroup and is not conjugation-stable. See `prop:photon-gauge-blind-readout` and the sibling proposal `2026-12-03-exposition-rework-formal-groups-pilot-wave.md`, Move 1.* Original text: `W₁ = span{σ₀, σ₁, σ₀σ₁⁻¹}` and the photon chart is
    `γ = 1 + w` with `w ∈ W₁`. The weights `(φ₀, φ₁, φ₀₁)` are the three 1-jet coordinates
    (`m/m² = W₁*`). The k-photon filtration `F_k` is dual to the jets `J^k = O(Ĝ)/m^{k+1}`
    (Demazure–Gabriel distributions). *Status: framework. The duality map still has to be

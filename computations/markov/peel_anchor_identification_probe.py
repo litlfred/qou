@@ -87,7 +87,6 @@ Run:
 """
 from __future__ import annotations
 
-import json
 import pathlib
 import sys
 import time
@@ -95,8 +94,9 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 for _p in ("computations", "computations/markov", "computations/hecke",
-           "computations/substrate"):
+           "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(REPO / _p))
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
@@ -224,7 +224,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(
         witness, script_path=__file__, engine="sympy")
     out = REPO / "computations" / "peel-anchor-identification.witness.json"
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\n  allPassed = {witness['allPassed']}   -> {out.relative_to(REPO)}")
     return 0 if witness["allPassed"] else 1
 

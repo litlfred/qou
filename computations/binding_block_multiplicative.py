@@ -69,7 +69,7 @@ CAVEATS:
     (Z protons followed by N neutrons); other orderings should give
     same result by S_n invariance of the unsigned Wedderburn average
 
-Ref: conj:mass-endomorphism-tower
+Ref: ident:mass-endomorphism-tower
 Ref: def:ew-interface-knot
 Ref: prop:atomic-mass-gb-nf
 Ref: _precision.py (COMPUTE_DPS / OUTPUT_DPS / PRECISION_GUARD)
@@ -78,6 +78,7 @@ Ref: _precision.py (COMPUTE_DPS / OUTPUT_DPS / PRECISION_GUARD)
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import json
 import sys
@@ -89,7 +90,8 @@ sys.path.insert(0, str(HERE))
 
 import mpmath as mp
 
-from _precision import set_compute_dps, OUTPUT_DPS, fmt
+from _precision import set_compute_dps, OUTPUT_DPS, fmt, fmt_datum
+set_compute_dps(85)
 from witness_base import WitnessBuilder, record_upstream
 
 # Upstream hash records captured before the WitnessBuilder exists;
@@ -112,7 +114,7 @@ from _li_2_q_util import load_q_50dps, li_2_q
 # time mp.dps is still mpmath's default 15 (~binary64), and a literal rounded
 # there cannot be recovered by raising dps afterwards. Idempotent; the call at
 # the top of main() stays. Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
 B_AME = {
     "D":   AME_B_DEUTERON_MEV_VALIDATION,
@@ -132,14 +134,13 @@ B_AME = {
     "40Ca": mp.mpf("342.052"),
     "56Fe": mp.mpf("492.254"),
 }
-
-ZN = {
-    "D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2),
-    "6Li": (3, 3), "7Li": (3, 4), "9Be": (4, 5), "10B": (5, 5),
-    "12C": (6, 6), "14N": (7, 7), "16O": (8, 8),
-    "20Ne": (10, 10), "24Mg": (12, 12), "28Si": (14, 14),
-    "40Ca": (20, 20), "56Fe": (26, 30),
+AME_SIG = {
+    "D": 8, "T": 8, "3He": 9, "4He": 9, "6Li": 9,
+    "7Li": 6, "9Be": 5, "10B": 6, "12C": 7, "14N": 5,
+    "16O": 7, "20Ne": 7, "24Mg": 7, "28Si": 7, "40Ca": 6, "56Fe": 6,
 }
+
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He", "6Li", "7Li", "9Be", "10B", "12C", "14N", "16O", "20Ne", "24Mg", "28Si", "40Ca", "56Fe")}
 
 
 def _letter_kind(c, d, h) -> str:
@@ -442,7 +443,7 @@ def predict_binding(Z: int, N: int, factors: dict, q: mp.mpf,
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("binding-block-multiplicative")
     builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
@@ -452,12 +453,12 @@ def main() -> int:
         "(D, T, ³He). Scales to all atoms in microseconds; no "
         "H_{3A} character sum required beyond H_6 (calibration only)."
     )
-    builder.add_parameter("Q_beta_CAL3_MeV", str(E_0_CALIBRATION_MEV))
-    builder.add_parameter("m_e_CAL1_MeV", str(M_E_MEV))
+    builder.add_parameter("Q_beta_CAL3_MeV", fmt_datum(mp.mpf(str(E_0_CALIBRATION_MEV)), 11))
+    builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
 
     q, q_inv, z = load_q_50dps()
-    builder.add_parameter("q0_50dps", str(q))
-    builder.add_parameter("z_markov_50dps", str(z))
+    builder.add_parameter("q0_50dps", fmt(q))
+    builder.add_parameter("z_markov_50dps", fmt(z))
 
     factors = load_block_factors_from_witness()
     builder.add_data("block_factors", {
@@ -504,7 +505,7 @@ def main() -> int:
         results[atom] = {
             **r_t3,
             "B_MeV_first_order_T1T2": fmt(B_first_order),
-            "B_AME_MeV": fmt(B_AME_val),
+            "B_AME_MeV": fmt_datum(B_AME_val, AME_SIG[atom]),
             "ratio_pred_over_AME_T3": fmt(ratio_t3),
             "ratio_pred_over_AME_first_order": fmt(ratio_no),
         }
@@ -554,24 +555,24 @@ def main() -> int:
     builder.add_data("all_signs_correct_first_order", signs_correct)
 
     if mom < 1.05 and signs_correct:
-        verdict = (f"PASS — max/min^(1) = {mom:.3f} across {len(valid)} "
+        verdict = (f"PASS — max/min^(1) = {float(mom):.3f} across {len(valid)} "
                    "atoms; first-order block-multiplicative tower "
                    "closes the variance for ALL atoms.")
     elif mom < 1.5 and signs_correct:
-        verdict = (f"STRONG — max/min^(1) = {mom:.3f} across {len(valid)}"
+        verdict = (f"STRONG — max/min^(1) = {float(mom):.3f} across {len(valid)}"
                    " atoms, all signs correct.")
     elif signs_correct:
-        verdict = (f"PARTIAL — max/min^(1) = {mom:.3f}, signs correct. "
+        verdict = (f"PARTIAL — max/min^(1) = {float(mom):.3f}, signs correct. "
                    "T3 pair-term closure pending for finer agreement.")
     else:
         verdict = (f"signs_correct = {signs_correct}, "
-                   f"max/min^(1) = {mom:.3f}.")
+                   f"max/min^(1) = {float(mom):.3f}.")
     builder.add_data("verdict", verdict)
     print(f"\n  Variance summary across {len(valid)} atoms (D → ⁵⁶Fe):")
-    print(f"    T1+T2 only:                  max/min = {mom_fo:.3f}")
-    print(f"    T1+T2+T3 full-pairs:         max/min = {mom:.3f}  (A²-growth)")
-    print(f"    T1+T2+T3 full, light A≤4:    max/min = {mom_light:.3f}")
-    print(f"    T1+T2+T3 full, medium 6≤A≤14: max/min = {mom_med:.3f}")
+    print(f"    T1+T2 only:                  max/min = {float(mom_fo):.3f}")
+    print(f"    T1+T2+T3 full-pairs:         max/min = {float(mom):.3f}  (A²-growth)")
+    print(f"    T1+T2+T3 full, light A≤4:    max/min = {float(mom_light):.3f}")
+    print(f"    T1+T2+T3 full, medium 6≤A≤14: max/min = {float(mom_med):.3f}")
     print(f"  All signs +: {signs_correct}")
     print(f"  Verdict: {verdict}")
 
@@ -588,20 +589,20 @@ def main() -> int:
     nN = x**7 - 3*x**6 + 4*x**5 - 4*x**4 + 5*x**3 - 4*x**2 + 3*x - 1
     trP = (q**4 + 1) * mP / (4 * q**9 * (q**2 + 1)**2)
     trN = (q**4 + 1) * nN / (4 * q**9)
-    tol = mp.mpf(10) ** -40
+    tol = "1e-40"
     builder.add_assertion(
         "block_trace_p_equals_lean_trP",
-        computed=factors["v_p"], expected=trP, tolerance=tol,
+        computed=fmt(factors["v_p"]), expected=fmt(trP), tolerance=tol,
         unit="convention-D trace", source="QOU/MassTheory/GammaGammaDeuteronUnbinds.lean trP",
     )
     builder.add_assertion(
         "block_trace_n_equals_lean_trN",
-        computed=factors["v_n"], expected=trN, tolerance=tol,
+        computed=fmt(factors["v_n"]), expected=fmt(trN), tolerance=tol,
         unit="convention-D trace", source="QOU/MassTheory/GammaGammaDeuteronUnbinds.lean trN",
     )
     builder.add_assertion(
         "free_deuteron_trace_is_block_product",
-        computed=free_deuteron_trace(q), expected=factors["v_p"] * factors["v_n"],
+        computed=fmt(free_deuteron_trace(q)), expected=fmt(factors["v_p"] * factors["v_n"]),
         tolerance=tol, unit="convention-D trace",
         source="BraidedBlockShiftTrace.tr_blockProd_pn at Z = N = 1",
     )

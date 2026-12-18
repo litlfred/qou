@@ -48,13 +48,14 @@ from codata_constants import (
     M_E_MEV  # noqa: E402,
 )
 
-q0 = mp.mpf(str(Q0)); q0f = float(Q0)
-E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps()
+
+q0 = mp.mpf(str(Q0)); q0f = float(Q0)
+E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 
 B2 = AME_B_DEUTERON_MEV_VALIDATION
 AME_4HE = AME_B_HE4_MEV_VALIDATION

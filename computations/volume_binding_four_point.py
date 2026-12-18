@@ -64,7 +64,10 @@ sys.path.insert(0, str(HERE))
 
 from mpmath import mpf, nstr  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder  # noqa: E402
 from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -75,7 +78,7 @@ from codata_constants import (  # noqa: E402
     AME_B_HE4_MEV_VALIDATION,
 )
 
-set_compute_dps()
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 # ---------------------------------------------------------------------------
 # The four L2 binding targets and their Reading-2 (SDP registry) links.
@@ -83,11 +86,11 @@ set_compute_dps()
 # ---------------------------------------------------------------------------
 
 TARGETS = [
-    # name,  A,  B_AME,                              link,        Vol,        usable
-    ("D",    2, mpf(str(AME_B_DEUTERON_MEV_VALIDATION)), "Hopf L2a1", mpf(0), False),
-    ("T",    3, mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),  "8_11",      VOL_8_11_MPF, True),
-    ("3He",  3, mpf(str(AME_B_HE3_MEV_VALIDATION)),      "L6a4=Borr", VOL_BORROMEAN_MPF, True),
-    ("4He",  4, mpf(str(AME_B_HE4_MEV_VALIDATION)),      "(none)",    None, False),
+    # name,  A,  B_AME,                                          link,        Vol,               usable
+    ("D",    2, mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)), "Hopf L2a1", mpf(0),            False),
+    ("T",    3, mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),  "8_11",      VOL_8_11_MPF,      True),
+    ("3He",  3, mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),      "L6a4=Borr", VOL_BORROMEAN_MPF, True),
+    ("4He",  4, mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),      "(none)",    None,              False),
 ]
 
 EXCLUSION = {
@@ -145,7 +148,7 @@ def main() -> None:
     # ---- the implied bond-count constant, per point -----------------------
     print("\nImplied constant in  B = c * m_e * Vol(K)  (NOT a prediction --")
     print("this is the law inverted at each point; spread is the diagnostic):")
-    me = mpf(str(M_E_MEV))
+    me = mpf(fmt_datum(M_E_MEV, 11))
     cs = []
     for name, _A, B, V in usable:
         c = B / (me * V)
@@ -176,16 +179,17 @@ def main() -> None:
                     source="Reproduces the 2026-08-07 ledger's scratch-float64 "
                            "2.90% at 70 dps.")
     w.add_data("targets", [
-        {"name": n, "A": A, "B_AME_MeV": str(B), "link": l,
-         "volume": (None if v is None else str(v)), "usable": u}
+        {"name": n, "A": A, "B_AME_MeV": fmt_datum(B, AME_SIG[n]), "link": l,
+         "volume": (None if v is None else ("0.0" if v == 0 else (fmt_datum(v, 16) if n == "T" else fmt(v)))),
+         "usable": u}
         for n, A, B, l, v, u in TARGETS])
     w.add_data("exclusions", EXCLUSION)
     w.add_data("mirror_pair", {
-        "B_ratio": str(r_B), "Vol_ratio": str(r_V),
-        "ratio_of_ratios": str(ratio_of_ratios),
-        "miss_percent": str(miss_pct)})
+        "B_ratio": fmt(r_B), "Vol_ratio": fmt(r_V),
+        "ratio_of_ratios": fmt(ratio_of_ratios),
+        "miss_percent": fmt(miss_pct)})
     w.add_data("implied_bondcount_constants",
-               {n: str(c) for (n, *_), c in zip(usable, cs)})
+               {n: fmt(c) for (n, *_), c in zip(usable, cs)})
     w.add_data("verdict", (
         "scope-(a). The four-point falsification the 2026-08-07 ledger set as "
         "its next task cannot be run: Reading 1 supplies zero hyperbolic points "
