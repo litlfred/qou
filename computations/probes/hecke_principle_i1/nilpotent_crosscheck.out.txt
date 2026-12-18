@@ -1,0 +1,3 @@
+after naturality, free entries: [r02, r03, r12, r13, r22, r23, r32, r33]
+Matrix([[r12, r13, r02, r03], [0, 0, r12, r13], [r32, r33, r22, r23], [0, 0, r32, r33]])
+Groebner (with det invertible): [1]
