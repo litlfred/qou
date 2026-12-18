@@ -159,6 +159,13 @@ theorem IsCont.abs_le {n : ℕ} {v : ℕ → ℤ} (hv : IsCont n v) : ∀ k < n,
     rw [_root_.abs_le] at this ⊢
     constructor <;> rcases hvi with h | h <;> omega
 
+/-- Neighbouring entries of a content vector differ. -/
+theorem IsCont.adj_ne {n : ℕ} {v : ℕ → ℤ} (hv : IsCont n v) {k : ℕ} (hk : k + 1 < n) :
+    v k ≠ v (k + 1) := by
+  intro h
+  obtain ⟨⟨j, hj1, hj2, -⟩, -⟩ := hv.2.2 k (k + 1) (by omega) hk h
+  omega
+
 /-- **Addable contents are never adjacent.** A content vector cannot be extended both by `c`
 and by `c + 1`. -/
 theorem not_adjacent_nodes {n : ℕ} {v w : ℕ → ℤ} (hvw : ∀ i < n, v i = w i) {c : ℤ}

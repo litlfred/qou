@@ -1922,6 +1922,7 @@ import QOU.MassTheory.MTower.CableH4Shape31
 import QOU.MassTheory.MTower.CableIntertwinerUnits
 import QOU.MassTheory.MTower.CableJMBranching
 import QOU.MassTheory.MTower.CableJMHecke
+import QOU.MassTheory.MTower.CableJMPrimitive
 import QOU.MassTheory.MTower.CableJMSpectrum
 import QOU.MassTheory.MTower.CableJMSpectrumStep
 import QOU.MassTheory.MTower.CableOctetCut
