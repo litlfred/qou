@@ -77,6 +77,22 @@
         "reviewed_at": "2026-12-11T15:36:56.148Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "Independent re-check of the author's self-attestation: the only .md change is the two context link anchors (#prop: -> #conj: for em-coupling-bring-zero-mode, photon-ir-zero-mode-bring) in the preamble; items 1-4 and the proof .md never use those blocks (grep), so the 2026-12-08 independent equivalence review still applies. lean.ref alpha_em_specht_exclusion_and_two_loop_monotone_statement (alpha-em-specht-exclusion-and-two-loop-monotone.lean:93) recompiled; lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "04bd487db6df",
+          "ts": "9409568dd05d",
+          "lean": "32a67f87423d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:27.750035Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: 'substrate unit' -> 'aether unit' (1dcbf0c1248). Sibling .lean compiles (EXIT 0); alpha_em_specht_exclusion_and_two_loop_monotone_statement axioms propext/Classical.choice/Quot.sound. Its conjuncts follow the statement clause by clause: Part 1 (partition enumeration, p(9)=30, p(10)=42, Plancherel sums, f^lambda != 90 for lambda|-9, =90 iff (6,4)/(2^4,1^2) for lambda|-10, equal quantum hook products, cleared defect identity, strict positivity over strict ordered rings for p>1, no partition realises the identity over all rings, parabolic/bigon identities); Part 2 (nine-chord expansion, D_q>=90 for q>=1, 748/843/844 bounds, secant); Part 3 (chord identity, 128<q[9][10]<146, dF/dA>=10124, uniqueness, strict implicit monotonicity); Part 4 (two-loop iff, rational envelope dichotomy, vertexPair=-h^2, connected-cumulant). Hook dimension f^lambda is the defined spechtDim (hook formula), as the statement defines it. Proof .md explains each item (factorisations, chord positivity, cubic monotonicity). Note: uses[] lists two conj: blocks only as context links; the proved content does not depend on them."
       }
     ]
   }

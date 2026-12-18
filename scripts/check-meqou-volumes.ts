@@ -1,6 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Check the MEQOU volume map against the paper (owner ruling 2026-11-28).
+ * Check the volume map against the paper (owner rulings 2026-11-28 and
+ * 2026-12-18: front matter, then Volumes I Mechanics, II Elements, III
+ * Empirical Comparisons).
  *
  *   bun scripts/check-meqou-volumes.ts            # report
  *   bun scripts/check-meqou-volumes.ts --strict   # also fail on forward edges
@@ -12,7 +14,8 @@
  *    block whose `uses[]` names a block in a LATER volume. These are what stop
  *    a volume from being built on its own.
  * 3. Comparison quarantine (report; blocking with --strict): a block outside a
- *    comparison chapter whose `uses[]` names a block inside one.
+ *    comparison chapter whose `uses[]` names a block inside one. Since
+ *    2026-12-18 every chapter of Volume III is a comparison chapter.
  *
  * Labels and `uses[]` are read from each block's `.ts` manifest by regex, the
  * same way the platform's readme-toc reads chapter lists. Annex chapters are
@@ -95,6 +98,9 @@ let quarantine = 0;
 const provable = /^(def|thm|prop|lem|cor):/;
 for (const [label, uses] of usesOf) {
   const from = chapterOf.get(label)!;
+  // Front matter (volume "0") summarises every volume; its citations are not
+  // forward dependencies (owner ruling 2026-12-18).
+  if (meqouVolumes[volIndex.get(from)!].number === "0") continue;
   for (const dep of uses) {
     const to = chapterOf.get(dep);
     if (!to) continue;

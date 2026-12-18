@@ -116,6 +116,26 @@
         "reviewed_at": "2026-12-11T15:34:09.234Z",
         "reviewed_sha": "51955dbf0c73e5d987b56e22501174a8d663541e",
         "evidence": "Items 1-4 (operator-selection-lp.md:23-30) = the four conjuncts of lean/QOU/MassTheory/Backing/OperatorSelectionLp.lean operator_selection_lp_partial (ordered comm ring, hrow: G 0 j = t j = 'b_1 = 1', Feasible/DualFeasible match the primal/dual constraints incl. box); compiled, axioms standard. Proof explains identity-row certificate, weak duality term by term, item 4 via items 1-2. Zero-optimum existence, vertex count, strong duality moved to rem:operator-selection-lp-degeneracy."
+      },
+      {
+        "field_hash": {
+          "md": "3e9e1c240f8f",
+          "ts": "366652b7265e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:rc-independent-review-rv-vol4a-2026-12-11 at 2026-12-11T15:34:09.234Z (md hash 54b92d802a42) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:rc-independent-review-rv-vol4a-2026-12-11",
+          "reviewed_at": "2026-12-11T15:34:09.234Z",
+          "md": "54b92d802a42"
+        }
       }
     ],
     "proof-statement-integrity": [

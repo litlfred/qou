@@ -73,6 +73,26 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: 1 − q^k = (1 − u^k)(1 + u^k) for u² = q, so Σ a_m(q;q)_m / Σ a_m(u;u)_m = ⟨Π_{k≤m}(1 + u^k)⟩_Hab, with the Habiro average defined as the a_m(u;u)_m-weighted mean. Lean HabiroPochhammerBridge (u in any commutative ring): Π_{j<m}(1 − (u²)^{j+1}) = Π(1 − u^{j+1})·Π(1 + u^{j+1}); substituting termwise in the numerator gives the ratio identity by the definition of ⟨·⟩_Hab. The numerical table below the statement is an illustration, not part of the proof.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "39393754748b",
+          "ts": "80b75d4baa40"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:ah-drain-review-2026-12-07 at 2026-12-07T23:38:45.370Z (md hash 9ca648baba03) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:ah-drain-review-2026-12-07",
+          "reviewed_at": "2026-12-07T23:38:45.370Z",
+          "md": "9ca648baba03"
+        }
       }
     ],
     "proof-statement-integrity": [
