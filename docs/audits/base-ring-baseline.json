@@ -1992,16 +1992,10 @@
    "field-tactic": 1
   },
   "QOU/BraidsAndKnots/WeakVertexCouplingNormalisation.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
-  "QOU/BraidsAndKnots/WeakVertexJonesMarkov.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/WeakVertexSubstitutionScale.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/WeakVertexT35TraceClosedForm.lean": {
    "field-class": 1
