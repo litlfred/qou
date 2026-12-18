@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T16:14:45.151Z",
+  "generated": "2026-12-18T16:18:18.961Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -3901,9 +3901,9 @@
     },
     {
       "slug": "q-exponential",
-      "chapter": "quantum-observable-universes",
-      "chapterTitle": "Quantum Observable Universes",
-      "section": "Linear $q$-transforms: heat, Laplace, Fourier",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "The $q$-exponential and the $q$-logarithm",
       "block": "def:q-exponential",
       "kind": "definition",
       "lean": "qou:QOU.QExponential"
@@ -3946,9 +3946,9 @@
     },
     {
       "slug": "q-logarithm",
-      "chapter": "quantum-observable-universes",
-      "chapterTitle": "Quantum Observable Universes",
-      "section": "$q$-Exponential and $q$-logarithm",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "The $q$-exponential and the $q$-logarithm",
       "block": "def:q-logarithm",
       "kind": "definition",
       "lean": "qou:QOU.QLogarithm.inverse"
