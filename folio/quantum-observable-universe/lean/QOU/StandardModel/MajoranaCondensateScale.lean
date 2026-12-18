@@ -158,4 +158,33 @@ theorem seesaw_scale_exponent_free {R : Type*} [CommRing R] (q ri MZ MZi mD : R)
   · linear_combination MZ * hk
   · linear_combination mD ^ 2 * MZ * MZi * hk + mD ^ 2 * hZ
 
+/-! ## §3. Fibre rank two fixes the trace normalisation, not the scale
+
+With fibre rank `n = 2` the Markov trace is the rank-two (Temperley–Lieb, Jones) trace: the
+weights of the two `H₂` channels are the quantum dimensions `[3]` and `1` over `[2]²`, with
+`[2] = q + q⁻¹`, `[3] = q² + 1 + q⁻²`. The corpus trace parameter `z (q² + 1) = q³` is exactly
+that trace (`rank_two_trace_parameter`), and the full-twist pairing is the quantum-dimension
+average of the twist eigenvalues `q²`, `q⁻²` (`rank_two_pairing_decomposition`). So rank two
+removes any freedom in the pairing's normalisation; it adds nothing that fixes `k`
+(`seesaw_scale_exponent_free` holds for every `q`). -/
+
+/-- The corpus trace parameter is the rank-two one: `[2]² z = q [3] - q⁻¹`. -/
+theorem rank_two_trace_parameter {R : Type*} [CommRing R] (q qi z : R) (hq : q * qi = 1)
+    (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    (q + qi) ^ 2 * z = q * (q ^ 2 + 1 + qi ^ 2) - qi := by
+  have hd : q + qi = (q ^ 2 + 1) * qi := by linear_combination (-q) * hq
+  rw [hd]
+  linear_combination ((q ^ 2 + 1) * qi ^ 2) * hz
+    + (q ^ 3 * (q * qi + 1) + q * (q * qi + 1) - qi) * hq
+
+/-- The traced full-twist pairing is the quantum-dimension average of the twist eigenvalues:
+`[2]² τ(Δ²) = [3] q² + 1 · q⁻²`. -/
+theorem rank_two_pairing_decomposition {R : Type*} [CommRing R] (q qi z : R) (hq : q * qi = 1)
+    (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    let gg := hecke2Mul (q - qi) (0, 1) (0, 1)
+    (q + qi) ^ 2 * (gg.1 + gg.2 * z) = (q ^ 2 + 1 + qi ^ 2) * q ^ 2 + qi ^ 2 := by
+  have ht := rank_two_trace_parameter q qi z hq hz
+  simp only [hecke2Mul]
+  linear_combination (q - qi) * ht + (-qi ^ 2 - q ^ 2) * hq
+
 end QOU.StandardModel.MajoranaCondensateScale
