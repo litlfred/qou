@@ -13,3 +13,5 @@ Owner rule 2026-12-11: an external citation counts as a proof but needs a bean t
 Steps: (1) integrated identity in QOU/Transcendental/StandardModel via FTC; (2) inversion: y = 1+u/r gives y − ln y = 1 + C/r, and y > 1 selects W₋₁ (if Mathlib lacks Lambert W, state the implicit equation and branch condition).
 
 Found by an independent proof-narrative-lean-equiv review on PR #15487 (2026-12-18).
+
+Also in scope (item 2, cited to chetyrkin-kniehl-steinhauser1997): the MS-bar decoupling relation at μ = m̄_Q(m̄_Q) — the one-loop threshold jump vanishes and the two-loop coefficient is 11/72 (α_s^(N_f) = α_s^(N_f−1)(1 + (11/72)(α_s^(N_f−1)/π)²)). Lean currently takes this as hypothesis `hmatch` in `cks_two_loop_upward_matching_diff` and only rearranges it.
