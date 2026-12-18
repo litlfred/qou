@@ -2095,6 +2095,7 @@ import QOU.Nuclear.BondCountExtensivity
 import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.BondLetterPositiveBasisNoGo
 import QOU.Nuclear.BondWordOptions
+import QOU.Nuclear.BondWordReadingsTrace
 import QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit
 import QOU.Nuclear.BorromeanFlavourPivotalUnification
 import QOU.Nuclear.BringEllipticCurveJInvariant
