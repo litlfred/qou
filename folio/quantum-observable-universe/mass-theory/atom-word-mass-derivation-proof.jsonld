@@ -26,7 +26,6 @@
     "references/thurston1978",
     "references/ame2020"
   ],
-  "proofSketch": true,
   "text": "atom-word-mass-derivation-proof.md",
   "leanSource": "atom-word-mass-derivation-proof.lean",
   "provenance": "authored"
