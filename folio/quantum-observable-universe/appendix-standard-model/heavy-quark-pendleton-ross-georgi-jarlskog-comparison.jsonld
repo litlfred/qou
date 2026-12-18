@@ -18,7 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
     "papers/quantum-observable-universe/blocks/prop-quark-word-mass-determinant",
     "papers/quantum-observable-universe/blocks/prop-quark-top-row-from-weight-symmetry",
-    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha",
+    "papers/quantum-observable-universe/blocks/conj-bar-even-vertex-conjugate-mass",
+    "papers/quantum-observable-universe/blocks/prop-charm-lock-coefficient-from-bar-even-mass"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
   "cites": [

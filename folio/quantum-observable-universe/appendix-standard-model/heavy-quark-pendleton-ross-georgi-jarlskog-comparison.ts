@@ -11,6 +11,8 @@ export default remark({
     "prop:quark-word-mass-determinant",
     "prop:quark-top-row-from-weight-symmetry",
     "thm:weinberg-dim5-rg-and-chiral-ckm-alpha",
+    "conj:bar-even-vertex-conjugate-mass",
+    "prop:charm-lock-coefficient-from-bar-even-mass",
   ],
   cites: [
     "pendleton-ross1981",
@@ -69,6 +71,12 @@ export default remark({
       date: "2026-12-18",
       body:
         "Owner card 2026-12-18 (\"Fixes, citations and restatements\"): premises P1-P7 stated before the comparison; b-tau equality restated at the unification scale M_U = Lambda_EWB (no SU(4)_C stage below M_R); k_R a free named integer (F2) and the k in [6, 8] window (F19) shown as a bracket with `selected = none`; Georgi-Jarlskog Clebsch restated as the q-Clebsch g = -q^{+-4}[3]_q (premise, -3 at q = 1); the PDG-closeness checks no longer gate the witness's allPassed. Audit: docs/audits/2026-12-18-quark-mass-premise-attacks.md.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMYC4wdzs8kvnK8yzyuSXFK2 (15:43Z 2026-12-18), verbatim \"Adopt as named hypothesis\": P4 restated so that c10 = [3]_q^2 is derived from premise B (conj:bar-even-vertex-conjugate-mass; prop:charm-lock-coefficient-from-bar-even-mass; Lean QOU.StandardModel.BarEvenVertexConjugateMass.c10_eq_three_sq), not chosen; named factor F11 retired. The class HeavyQuarkYukawaBoundaryLocks of PR #15446 (field charm_lock: yb^2 yc = g^2 ys^2 yt) is not on this branch; under B its g^2 is replaced by the norm g * gbar = [3]_q^2. No number in the comparison changes.",
     },
   ],
 });

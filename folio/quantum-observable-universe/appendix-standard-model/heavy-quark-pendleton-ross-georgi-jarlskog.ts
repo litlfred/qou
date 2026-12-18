@@ -57,5 +57,11 @@ export default proposition({
       body:
         "Owner card 2026-12-18 (\"Fixes, citations and restatements\"): item 2's cleared electroweak balance corrected to the sixfold-cleared frozen-electroweak one-loop form 6(9Y_t) = 6(2G_3) + 3(9G_2) + 17G_Y <=> 54Y_t = 12G_3 + 27G_2 + 17G_Y (the former 108Y_t form halved the electroweak weights), in the .md, the proof, the block .lean and `pendleton_ross_electroweak_fixed_point_cleared`; item 3 marked as the q = 1 case of the q-Clebsch premise. Lean not rebuilt in the authoring container (no toolchain); the change is a ring rearrangement closed by `ring` / `linear_combination`.",
     },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMYC4wdzs8kvnK8yzyuSXFK2 (15:43Z 2026-12-18), verbatim \"Adopt as named hypothesis\": closing sentence notes that c10 = [3]_q^2 in item 4 is derived from premise B (prop:charm-lock-coefficient-from-bar-even-mass), not chosen. Item 4 itself keeps a general c10; no Lean change.",
+    },
   ],
 });

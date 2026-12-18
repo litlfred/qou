@@ -58,6 +58,8 @@ export default table({
     "thm:higgs-plancherel-and-spectral-quartic",
     "rem:sm-params-higgs-mass",
     "prop:heavy-quark-pendleton-ross-georgi-jarlskog",
+    "conj:bar-even-vertex-conjugate-mass",
+    "prop:charm-lock-coefficient-from-bar-even-mass",
     "thm:complex-skew-cayley-full-ckm-jarlskog",
     "conj:common-scale-skew-cayley-ckm-texture",
     "thm:electroweak-unitarity-triangle-and-weinberg-rg",
@@ -87,4 +89,12 @@ export default table({
     "antusch-drees-kersten-lindner-ratz2001",
   ],
   tags: ["introduction", "standard-model", "lagrangian", "parameters", "summary-table"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMYC4wdzs8kvnK8yzyuSXFK2 (15:43Z 2026-12-18), verbatim \"Adopt as named hypothesis\": rows 25 and 26 say that c10 = [3]_q^2 is derived from premise B (conj:bar-even-vertex-conjugate-mass, prop:charm-lock-coefficient-from-bar-even-mass), the norm g * gbar of the q-Clebsch, not g^2; named factor F11 retired.",
+    },
+  ],
 });
