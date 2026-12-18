@@ -7,6 +7,13 @@ Basis-free form of `QuantumSl2CrossingSymmetry` (matrix-to-end strangler, Layer 
 
 * `eq_zero_of_dF_comm`: an endomorphism of `V ⊗ V` commuting with `Δ(F) = K⁻¹ ⊗ F + F ⊗ 1`
   that kills every `v_0 ⊗ v_k` is zero, when the q-integers `[1], …, [m]` are units.
+* `rotL_rCheck_eq_inv`, `ent_rCheckInv`: crossing symmetry `rot Ř = Ř⁻¹`, in coefficients.
+* `rCheck_r2anti`, `rCheck_r2anti'`: antiparallel R2 for both bigons.
+* `trR`, `trL`: the partial quantum traces; they are intertwiners (`trR_hom`, `trL_hom`).
+* `eq_zero_of_FK_comm`: Schur's lemma on `V` (an endomorphism commuting with `F`, `K⁻¹` that
+  kills one `v_j` is zero).
+* `rCheck_kink_right`, `rCheck_kink_left`, `rCheckInv_kink_right`, `rCheckInv_kink_left`:
+  the four R1 (twist) identities `Σ_i Ř^{±1}_{…} K_i^{±1} = θ^{±1} δ`, `θ = s^{m(m+2)}`.
 
 ## Base ring (§7c)
 
@@ -991,5 +998,199 @@ theorem rCheck_r2anti' (a b c e : Fin (m + 1)) :
     exact ⟨h'.2.symm, h'.1⟩
 
 end Crossing
+
+/-! ### Columns of `Ř` at the highest weight -/
+
+section Columns
+
+variable {s si : R} (hsi : s * si = 1) (m : ℕ)
+
+local notation "Ř" => rCheck s si hsi m
+
+/-- **The column of `Ř` at `v_k ⊗ v_m`**: `Ř (v_k ⊗ v_m) = s^{wt k · wt m} v_m ⊗ v_k`. -/
+theorem rCheck_vbLast (k : Fin (m + 1)) :
+    Ř (vb m k ⊗ₜ vb m (Fin.last m))
+      = zpowOf s si hsi (wt m k * wt m (Fin.last m)) • (vb m (Fin.last m) ⊗ₜ vb m k) := by
+  have hS : emb m m (rSum s si (irrepE (s ^ 2) (si ^ 2) m) (irrepF (s ^ 2) (si ^ 2) m) m)
+      (vb m k ⊗ₜ vb m (Fin.last m)) = vb m k ⊗ₜ vb m (Fin.last m) := by
+    unfold rSum
+    rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply, Finset.sum_eq_single 0]
+    · rw [rcoefOf_zero, one_smul, pow_zero, pow_zero, emb_tmul_apply, Module.End.one_apply,
+        Module.End.one_apply]
+    · intro n _ hn
+      rw [map_smul, LinearMap.smul_apply, emb_tmul_apply,
+        irrepF_pow_vb m n (Fin.last m) (by simp; omega), TensorProduct.tmul_zero, smul_zero]
+    · simp
+  rw [rCheck, Module.End.mul_apply, rMat_eq hsi m, Module.End.mul_apply, hS, cartanTheta_tb,
+    LinearMap.map_smul]
+  rfl
+
+theorem rCheck_inv_apply_of {v w : V R m ⊗[R] V R m} {n : ℤ} (h : Ř v = zpowOf s si hsi n • w) :
+    Ring.inverse Ř w = zpowOf s si hsi (-n) • v := by
+  have hR := isUnit_rCheck s si hsi m
+  have h1 : Ring.inverse Ř (Ř v) = v := by
+    rw [← Module.End.mul_apply, Ring.inverse_mul_cancel _ hR, Module.End.one_apply]
+  rw [h, LinearMap.map_smul] at h1
+  rw [← h1, smul_smul, mul_comm, zpowOf_mul_neg, one_smul]
+
+theorem ent_of_apply {Z : Module.End R (V R m ⊗[R] V R m)} {j k : Fin (m + 1) × Fin (m + 1)}
+    {c : R} (h : Z (vb m j.1 ⊗ₜ vb m j.2) = c • (vb m k.1 ⊗ₜ vb m k.2))
+    (y : Fin (m + 1) × Fin (m + 1)) : ent Z y j = if y = k then c else 0 := by
+  unfold ent
+  rw [tbasis_apply, h, LinearEquiv.map_smul, ← tbasis_apply m m k,
+    (tbasis m m).repr_self, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+  by_cases hy : y = k
+  · rw [if_pos hy.symm, if_pos hy, mul_one]
+  · rw [if_neg (Ne.symm hy), if_neg hy, mul_zero]
+
+end Columns
+
+/-! ### The twist (R1) -/
+
+section Twist
+
+variable {s si : R} (hsi : s * si = 1) (m : ℕ)
+
+local notation "Ř" => rCheck s si hsi m
+
+include hsi in
+/-- From one eigenvector to all: a trace intertwiner is a scalar. -/
+theorem apply_vb_of_hom (hu : IsUnit (s ^ 2 - si ^ 2))
+    (hF : ∀ i < m, IsUnit (qintOf (s ^ 2) (si ^ 2) (i + 1))) {f : V R m →ₗ[R] V R m}
+    (hf : FK.Hom (fkV s si m) (fkV s si m) f) (j : Fin (m + 1)) (c : R)
+    (hj : ∀ x, f (vb m j) x = c * if x = j then 1 else 0) (x y : Fin (m + 1)) :
+    f (vb m y) x = c * if x = y then 1 else 0 := by
+  have hqq : s ^ 2 * si ^ 2 = 1 := by rw [← mul_pow, hsi, one_pow]
+  have h1 : f ∘ₗ irrepF (s ^ 2) (si ^ 2) m = irrepF (s ^ 2) (si ^ 2) m ∘ₗ f := hf.1
+  have h2 : f ∘ₗ irrepKm (s ^ 2) (si ^ 2) m = irrepKm (s ^ 2) (si ^ 2) m ∘ₗ f := hf.2
+  have h0 := eq_zero_of_FK_comm m hqq hu hF (g := f - c • LinearMap.id)
+    (by rw [LinearMap.sub_comp, LinearMap.comp_sub, h1]; ext; simp)
+    (by rw [LinearMap.sub_comp, LinearMap.comp_sub, h2]; ext; simp) j
+    (by funext x; simp [hj, vb_apply])
+  have := congrArg (fun g : V R m →ₗ[R] V R m => g (vb m y) x) h0
+  simp only [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, Pi.sub_apply,
+    Pi.smul_apply, smul_eq_mul, LinearMap.zero_apply, Pi.zero_apply, sub_eq_zero, vb_apply] at this
+  exact this
+
+end Twist
+
+section TwistCases
+
+variable {s si : R} (hsi : s * si = 1) (m : ℕ)
+
+local notation "Ř" => rCheck s si hsi m
+
+variable (hu : IsUnit (s ^ 2 - si ^ 2)) (hfact : IsUnit (qfactOf (s ^ 2) (si ^ 2) (2 * m)))
+include hu hfact
+
+theorem cupA_mul_capB (i : Fin (m + 1)) :
+    cupA hsi m i * capB hsi m i = (-1) ^ m * zpowOf s si hsi (2 * wt m i) := by
+  rw [cupA_rev' hsi m i, mul_assoc, cupA_rev_capB hsi m hu hfact, mul_one]
+
+/-- The right trace in coefficients: `a_p b_p = (−1)^m K_p`. -/
+theorem trR_vb' (Z : Module.End R (V R m ⊗[R] V R m)) (y x : Fin (m + 1)) :
+    trR hsi m Z (vb m y) x
+      = (-1) ^ m * ∑ i, ent Z (x, i) (y, i) * zpowOf s si hsi (2 * wt m i) := by
+  rw [trR_vb, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [cupA_mul_capB hsi m hu hfact]; ring
+
+/-- The left trace in coefficients: `a_{m−i} b_{m−i} = (−1)^m K_i⁻¹`. -/
+theorem trL_vb' (Z : Module.End R (V R m ⊗[R] V R m)) (y x : Fin (m + 1)) :
+    trL hsi m Z (vb m y) x
+      = (-1) ^ m * ∑ i, ent Z (i, x) (i, y) * zpowOf s si hsi (-(2 * wt m i)) := by
+  rw [trL_vb, Finset.mul_sum, ← Equiv.sum_comp Fin.revPerm]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [Fin.revPerm_apply, Fin.rev_rev]
+  rw [cupA_mul_capB hsi m hu hfact, zpowOf_wt_rev]; ring
+
+theorem sum_eq_of_neg_one_pow {S T d : R} (h : (-1) ^ m * S = ((-1) ^ m * T) * d) :
+    S = T * d := by
+  have hsq := neg_one_pow_sq (R := R) m
+  linear_combination (-1) ^ m * h + (T * d - S) * hsq
+
+theorem isUnit_twist_hom :
+    FK.Hom (fkVV s si m) (fkVV s si m) Ř ∧ FK.Hom (fkVV s si m) (fkVV s si m) (Ring.inverse Ř) := by
+  have hR := rCheck_hom m hsi hu (hint_of_hfact m hu hfact)
+  refine ⟨hR, ?_⟩
+  rw [← rotL_rCheck_eq_inv hsi m hu hfact]
+  exact rotL_hom hsi m (hm_of_hfact m hu hfact) hR
+
+/-- **R1, `Ř` with the loop on the right**: `Σ_i Ř_{(x,i),(y,i)} K_i = θ δ_{xy}`. -/
+theorem rCheck_kink_right (x y : Fin (m + 1)) :
+    ∑ i, ent Ř (x, i) (y, i) * zpowOf s si hsi (2 * wt m i)
+      = zpowOf s si hsi ((m : ℤ) * (m + 2)) * if x = y then 1 else 0 := by
+  have hP := trR_hom hsi m (hm_of_hfact m hu hfact) (isUnit_twist_hom hsi m hu hfact).1
+  refine sum_eq_of_neg_one_pow m hu hfact ?_
+  rw [← trR_vb' hsi m hu hfact]
+  refine apply_vb_of_hom hsi m hu (hF_of_hfact m hu hfact) hP 0 _ (fun x => ?_) x y
+  rw [trR_vb' hsi m hu hfact, Fintype.sum_eq_single 0 (fun i hi => by
+    rw [ent_of_apply m (j := (0, i)) (k := (i, 0)) (rCheck_vb0 hsi m i)]
+    simp only [Prod.mk.injEq, hi, and_false, if_false, zero_mul])]
+  rw [ent_of_apply m (j := (0, 0)) (k := (0, 0)) (rCheck_vb0 hsi m 0)]
+  by_cases hx : x = 0
+  · subst hx
+    simp only [if_true, mul_one, ← zpowOf_add]
+    congr 2; unfold wt; simp; ring
+  · simp [hx]
+
+/-- **R1, `Ř⁻¹` with the loop on the left**: `Σ_i Ř⁻¹_{(i,x),(i,y)} K_i⁻¹ = θ⁻¹ δ_{xy}`. -/
+theorem rCheckInv_kink_left (x y : Fin (m + 1)) :
+    ∑ i, ent (Ring.inverse Ř) (i, x) (i, y) * zpowOf s si hsi (-(2 * wt m i))
+      = zpowOf s si hsi (-((m : ℤ) * (m + 2))) * if x = y then 1 else 0 := by
+  have hP := trL_hom hsi m (hm_of_hfact m hu hfact) (isUnit_twist_hom hsi m hu hfact).2
+  refine sum_eq_of_neg_one_pow m hu hfact ?_
+  rw [← trL_vb' hsi m hu hfact]
+  refine apply_vb_of_hom hsi m hu (hF_of_hfact m hu hfact) hP 0 _ (fun x => ?_) x y
+  rw [trL_vb' hsi m hu hfact, Fintype.sum_eq_single 0 (fun i hi => by
+    rw [ent_of_apply m (j := (i, 0)) (k := (0, i)) (rCheck_inv_apply_of hsi m (rCheck_vb0 hsi m i))]
+    simp only [Prod.mk.injEq, hi, false_and, if_false, zero_mul])]
+  rw [ent_of_apply m (j := (0, 0)) (k := (0, 0)) (rCheck_inv_apply_of hsi m (rCheck_vb0 hsi m 0))]
+  by_cases hx : x = 0
+  · subst hx
+    simp only [if_true, mul_one, ← zpowOf_add]
+    congr 2; unfold wt; simp; ring
+  · simp [hx]
+
+/-- **R1, `Ř` with the loop on the left**: `Σ_i Ř_{(i,x),(i,y)} K_i⁻¹ = θ δ_{xy}`. -/
+theorem rCheck_kink_left (x y : Fin (m + 1)) :
+    ∑ i, ent Ř (i, x) (i, y) * zpowOf s si hsi (-(2 * wt m i))
+      = zpowOf s si hsi ((m : ℤ) * (m + 2)) * if x = y then 1 else 0 := by
+  have hP := trL_hom hsi m (hm_of_hfact m hu hfact) (isUnit_twist_hom hsi m hu hfact).1
+  refine sum_eq_of_neg_one_pow m hu hfact ?_
+  rw [← trL_vb' hsi m hu hfact]
+  refine apply_vb_of_hom hsi m hu (hF_of_hfact m hu hfact) hP (Fin.last m) _ (fun x => ?_) x y
+  rw [trL_vb' hsi m hu hfact, Fintype.sum_eq_single (Fin.last m) (fun i hi => by
+    rw [ent_of_apply m (j := (i, Fin.last m)) (k := (Fin.last m, i)) (rCheck_vbLast hsi m i)]
+    simp only [Prod.mk.injEq, hi, false_and, if_false, zero_mul])]
+  rw [ent_of_apply m (j := (Fin.last m, Fin.last m)) (k := (Fin.last m, Fin.last m))
+    (rCheck_vbLast hsi m (Fin.last m))]
+  by_cases hx : x = Fin.last m
+  · subst hx
+    simp only [Prod.mk.injEq, and_self, if_true, mul_one, ← zpowOf_add]
+    congr 2; unfold wt; simp; ring
+  · simp [hx]
+
+/-- **R1, `Ř⁻¹` with the loop on the right**: `Σ_i Ř⁻¹_{(x,i),(y,i)} K_i = θ⁻¹ δ_{xy}`. -/
+theorem rCheckInv_kink_right (x y : Fin (m + 1)) :
+    ∑ i, ent (Ring.inverse Ř) (x, i) (y, i) * zpowOf s si hsi (2 * wt m i)
+      = zpowOf s si hsi (-((m : ℤ) * (m + 2))) * if x = y then 1 else 0 := by
+  have hP := trR_hom hsi m (hm_of_hfact m hu hfact) (isUnit_twist_hom hsi m hu hfact).2
+  refine sum_eq_of_neg_one_pow m hu hfact ?_
+  rw [← trR_vb' hsi m hu hfact]
+  refine apply_vb_of_hom hsi m hu (hF_of_hfact m hu hfact) hP (Fin.last m) _ (fun x => ?_) x y
+  rw [trR_vb' hsi m hu hfact, Fintype.sum_eq_single (Fin.last m) (fun i hi => by
+    rw [ent_of_apply m (j := (Fin.last m, i)) (k := (i, Fin.last m))
+      (rCheck_inv_apply_of hsi m (rCheck_vbLast hsi m i))]
+    simp only [Prod.mk.injEq, hi, and_false, if_false, zero_mul])]
+  rw [ent_of_apply m (j := (Fin.last m, Fin.last m)) (k := (Fin.last m, Fin.last m))
+    (rCheck_inv_apply_of hsi m (rCheck_vbLast hsi m (Fin.last m)))]
+  by_cases hx : x = Fin.last m
+  · subst hx
+    simp only [Prod.mk.injEq, and_self, if_true, mul_one, ← zpowOf_add]
+    congr 2; unfold wt; simp; ring
+  · simp [hx]
+
+end TwistCases
 
 end QOU.Mass.QuantumSl2.Alg
