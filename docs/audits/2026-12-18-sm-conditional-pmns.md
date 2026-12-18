@@ -189,3 +189,38 @@ The answer depends on which algebra carries the neutrino word ν = σ₁ ∈ B�
 3. **Arm C3 and the "reciprocal GJ" wording.** It is King's TBC (θ₁₂ᵉ ≈ θ_C), not Georgi–Jarlskog (θ_C/3). Demote C3 from the headline to one arm among four, and cite King 2012 and Antusch–Maurer 2011?
 4. **Approve A7** (modular A₅ at Bring's modulus) as the next front for this conditional?
 5. **A math PR** for the new audit Lean file plus the bibliography additions above (offer on a card; nothing opened).
+
+## 8. Step 6: the M_R-scale premise after the Hecke ruling (owner card 2026-12-18 18:36Z, "Hecke H2, keep Majorana")
+
+**What changed in the paper.** Clause 1 of `ident:bring-a4-seesaw-pmns-weinberg-lock` now says: lepton number is read in H₂, not ℤ[B₂]; the B−L condensate is the full twist Δ² = σ₁² (it carries ν̄ to ν; traced pairing (q²+1)τ(σ₁σ₁) = q⁴+1, against τ(σ₁⁻¹σ₁) = 1); the scale of M_R is the named premise `conj:majorana-condensate-scale` (bean `qou-mrsc`, Lean class `MajoranaCondensateScalePremise`, no instance). "Without independent scale tuning" is withdrawn. The comparison remark labels k = 14 as a fit. Old wording: fsh-guts `retired-wording/2026-12-18-pmns-clause1-hecke-majorana/`.
+
+**Literature first** (WebSearch 2026-12-18).
+- Full twist on Hecke irreducibles: Elias–Hogancamp, *Categorical diagonalization of full twists*, arXiv:1801.00191. FT_n is central and acts on S^λ by v^{2x(λ)}, x(λ) the total content (journal not verified). The corpus already proves the categorical form, `prop:full-twist-twists`.
+- Hecke/Temperley–Lieb seesaw readings: Arrieta-Diaz, arXiv:2609.31406 (2026 preprint), with heavy Majorana masses from an A₂ Iwahori–Hecke/TL mass operator plus type-I seesaw. The absolute heavy scale M₀ is a Dirac-Yukawa normalisation choice, and the light scale is calibrated to the two splittings. It is prior art for exactly our situation: the scale is not derived there either.
+- Braids and Majorana: Kauffman–Lomonaco, arXiv:1710.04650 (Majorana *operators* give braid representations; no mass scale). Bilson-Thompson, hep-ph/0503213 (`bilson-thompson2005`): neutrinos are untwisted helon triples, lepton number is braid counting, and there is no Majorana or seesaw discussion.
+- Weinberg operator in braid or skein language: no prior art found. The standard tree-level realisations (type I/II/III) all carry a free heavy scale.
+
+**Attempted derivation, and the no-go** (Lean `QOU/StandardModel/MajoranaCondensateScale.lean`; axioms ⊆ {propext, Quot.sound}; no sorry; ring-first; no measured values).
+
+| Theorem | Content |
+|---|---|
+| `full_twist_coords` | Δ² = g² = 1 + h g in H₂ |
+| `full_twist_eigen_plus`, `full_twist_eigen_minus` | Δ² acts by q² on g + q⁻¹ and by q⁻² on g − q |
+| `full_twist_pow_eigen_plus`, `full_twist_pow_eigen_minus` | Δ^{2m} acts by q^{±2m} |
+| `twist_eigen_majorana_no_hierarchy` | if M_R = (twist eigenvalue)·m_D, the seesaw gives q^{±2} m_ν = m_D: no hierarchy from the twist |
+| `seesaw_scale_exponent_free` | for units q²−1 and M_Z, every k solves the premise plus the cleared seesaw, so no ring identity selects k |
+| `seesaw_under_scale_premise` | under the premise, M_Z m_ν = m_D² (q²−1)^k |
+| `rank_two_trace_parameter` | the corpus z(q²+1) = q³ is the rank-two (TL/Jones) trace: [2]² z = q[3] − q⁻¹ |
+| `rank_two_pairing_decomposition` | [2]² τ(Δ²) = [3]q² + q⁻² (quantum-dimension average of the twist eigenvalues) |
+
+**Outcome: a sharp no-go relative to H₂, not an absolute one.**
+- In H₂ the condensate's only intrinsic numbers are its eigenvalues q^{±2} and the pairing (q⁴+1)/(q²+1). Both are O(1), so the twist cannot generate the seesaw hierarchy.
+- Nothing in the ring, the trace or the seesaw relation picks the exponent k.
+- A derivation needs extra structure that fixes k. Candidates:
+  - (i) the strand count of a ruled condensate word in B_n, since the full twist acts on two-row S^λ by q^{2c(λ)};
+  - (ii) the two-stage Weinberg threshold (`ident:two-stage-weinberg-chiral-threshold-rg`), with k fixed before any comparison.
+- Labelled comparison, outside any proof: at q₀ ≈ 1.1097, (q₀²−1)^{−14} ≈ 7.9·10⁸ = q₀^{196.8}. The single-row full-twist exponent is n(n−1), and 196.8 sits between 14·13 = 182 and 15·14 = 210, so no strand count reproduces the fitted k = 14 through route (i).
+
+**Fibre rank 2** (coordinator relay of the owner ruling 2026-12-18 18:47Z: sixth, observability axiom ⇔ fibre rank n = 2; to be cited once on main). For two strands H₂ ≅ TL₂ already, so rank 2 imposes no new relation on H₂. It does fix the trace: the corpus Markov trace parameter is exactly the rank-two Jones/TL trace (`rank_two_trace_parameter`). The pairing value (q⁴+1)/(q²+1) = ([3]q² + q⁻²)/[2]² is therefore forced, with no normalisation freedom left. Rank 2 adds nothing that fixes k: `seesaw_scale_exponent_free` holds for every q. On m strands, rank 2 restricts the full-twist eigenvalues to two-row λ, with |c(λ)| ≤ m(m−1)/2, which is still unbounded in m. So the premise stays open.
+
+**Decision for Carl after step 6.** Should the next front for the premise be (i) the strand count of a ruled condensate word (B−L = 2 as a word in B_n), or (ii) fixing k from the two-stage Weinberg threshold before comparison, or should the premise stay as it is? Recommendation: (ii). The threshold structure already exists in the corpus. Route (i) is ruled out at k = 14 by the comparison above.
