@@ -210,3 +210,35 @@ Dipper–James, *Representations of Hecke algebras of general linear groups*
 symmetric group* (1999), Ch. 3 (Jucys–Murphy elements; full twist on `S^λ`
 is `q^{2c(λ)}`). Kazhdan–Wenzl, *Reconstructing monoidal categories*, Adv. Soviet Math. 16 (1993). Kirillov–Reshetikhin (1989) for the `U_q(sl₂)` braiding eigenvalues. Jones (1987), Ocneanu (HOMFLY 1985) for Markov traces at `z_N`; Deligne, *La catégorie des représentations du groupe symétrique S_t* (2007) and Etingof–Gelaki–Nikshych–Ostrik, *Tensor Categories* (2015), §8.23 (de-equivariantisation by a boson). Strong CP background: 't Hooft (1976); Peccei–Quinn (1977);
 Ellis–Gaillard (1979) for the CKM-induced radiative `θ̄`.
+
+## 5. Follow-on, 2026-12-18 (branch `claude/colour-w-level3-condensation-2026-12-18`)
+
+**Input (i), level 3, is now derived from two named requirements**
+(`QOU/StandardModel/ColourCondensationInputs.lean`, 0 sorry, ring-first).
+At Markov level `N`, `dim_q Λᵏ` is a Gaussian binomial `G(N, k)` (cited).
+Colour antisymmetry needs `Λ³ ≠ 0`; condensing `Λ³W` needs it invertible,
+which forces `Λ⁴ = 0` (since `Λ³W ⊗ W ⊇ S^{(2,1,1)} ⊕ Λ⁴`). `level_three_unique`:
+at `q > 0` both hold iff `N = 3`, and `G(3,3) = 1` (`gauss_self`).
+
+**Input (ii), condensation: its hypotheses are now pinned.** Condensing `Λ³W`
+to `𝟙` as a *braided* category needs a transparent boson. The full twist on
+`S^{(2,1,1)}` is `q⁻⁴` (`fullTwist_211`, Temperley–Lieb certificate, polynomial
+form `(T₁T₂T₃)⁴ = q⁸`), so the monodromy of `Λ³W` around `W` is `κ⁶q²`.
+`transparent_boson_pins`: monodromy `1`, braiding `1`, twist `1` give
+`κ³q = 1`, `t³ = q⁸` (the `SU(3)` values, `su3_values`). The
+de-equivariantisation itself is cited (Müger 2000; Bruguières 2000; EGNO §8.23).
+What stays the named hypothesis: that the physical colour sector *is* the
+condensed one.
+
+**`θ̄`: the word × weight factorisation is derived on the slot reading**
+(`QOU/StandardModel/QuarkMassWeightFactorisation.lean`). If the `T₃` weight is
+an invertible line `L_x` tensored onto the word strand (the strand-slot model of
+§3b and `colour-on-strand-slots.md`), the mass trace factorises by the Kronecker
+mixed-product rule (`mass_factorises`). The line's self-braiding is a function of
+the quadratic form, so it is the same for `T₃ = ±½` (`line_scalar_even`); with
+dual quantum dimensions `w₊w₋ = s²` (`weight_product_square`), so
+`det M_u det M_d ≥ 0` without assuming `w₊w₋ = 1`
+(`det_product_nonneg_of_slot`). The generation-3 up-type row is on main
+(`QuarkTopRowFromWeightSymmetry.lean`, PR #11730). **Remaining assumption:**
+`T₃` is a tensor-factor line, not a weight state of `V`; on a state label the
+trace need not factorise.
