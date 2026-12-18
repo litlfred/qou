@@ -33,3 +33,7 @@ Placement found while building: every library entry already has a page (en/cat-h
 - litlfred/cat-harness-tools#2688: schema `overview` + entry-page view (status bar, filterable results table, citing places).
 - litlfred/qou#15155: site-step passes --overview (no-op until re-pin).
 Next: merge the two platform PRs, re-pin qou through the merge steward, staging preview URL to the owner.
+
+## 2026-12-18: merged; publish blocked
+
+Owner chose "Add it to each library page" (card 12:43Z) and "Merge both and re-pin" (12:46Z). Merged folio-assistant-sci#316, cat-harness-tools#2688, qou#15155 (eeaff40e), qou#15440 re-pin (0348316c). Built main locally: 633 overview files, the Bring's-curve library page draws the overview (screenshot /mnt/project-files/lean-overview-2026-12-18/bring-library-page.png). The gh-pages push from the cloud session was refused: assets/js/search/cat-harness.idx.json is 103 MB (GitHub limit 100 MB), not this bean's change. Also arxiv.org is blocked from cloud sessions, so a cloud build crops 0 statement snapshots (gh-pages has 13); publish from a host that reaches arXiv. Done when the site is republished and the owner has looked.
