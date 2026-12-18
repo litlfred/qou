@@ -1845,10 +1845,6 @@
    "field-class": 3,
    "field-tactic": 1
   },
-  "QOU/BraidsAndKnots/FlavourSplitBarParity.lean": {
-   "field-class": 1,
-   "field-tactic": 8
-  },
   "QOU/BraidsAndKnots/FuchsianFormal.lean": {
    "field-class": 4
   },
@@ -1932,10 +1928,6 @@
   "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
    "field-class": 1,
    "field-tactic": 6
-  },
-  "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 8
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1,
