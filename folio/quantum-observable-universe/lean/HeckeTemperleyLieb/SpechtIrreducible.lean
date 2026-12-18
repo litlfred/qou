@@ -866,7 +866,7 @@ tabloid basis together with `a * a ≥ 0`.
 /-- **The form is positive definite over an ordered field.**  In the tabloid
 basis `⟨x, x⟩ = Σ_d (x d)^2` is a sum of squares, so it vanishes exactly at
 `x = 0`.  No Specht theory enters — this is a statement about `M^μ`. -/
-theorem bilinM_self_eq_zero_iff {k : Type} [Field k] [LinearOrder k]
+theorem bilinM_self_eq_zero_iff {k : Type} [CommRing k] [LinearOrder k]
     [IsStrictOrderedRing k] (μ : YoungDiagram) (x : Mtab (k := k) μ) :
     bilinM (k := k) μ x x = 0 ↔ x = 0 := by
   constructor
@@ -891,7 +891,7 @@ the intersection is orthogonal to itself, hence zero.
 Note this needs **no** `μ.card ≠ 0` hypothesis and no standard-basis or Gram
 input, so on the fields it covers it is strictly stronger than the `CharZero`
 statement below. -/
-theorem specht_form_nondegenerate_ordered {k : Type} [Field k] [LinearOrder k]
+theorem specht_form_nondegenerate_ordered {k : Type} [CommRing k] [LinearOrder k]
     [IsStrictOrderedRing k] (μ : YoungDiagram) :
     SpechtSubmodule (k := k) μ ⊓ spechtPerp (k := k) μ = ⊥ := by
   rw [eq_bot_iff]
@@ -1010,7 +1010,7 @@ applied to the radical `R = S^μ ⊓ (S^μ)ᗮ`.  As the section note above expl
 the surviving branch is vacuous, so this is *not* a route to
 `specht_form_nondegenerate` — it is the honest statement of how much the
 diagonal Gram entry buys on its own. -/
-theorem specht_not_le_perp {k : Type} [Field k] [CharZero k] (μ : YoungDiagram)
+theorem specht_not_le_perp {k : Type} [CommRing k] [CharZero k] (μ : YoungDiagram)
     (t : Tableau μ) :
     ¬ (SpechtSubmodule (k := k) μ ≤ spechtPerp (k := k) μ) := by
   intro hle
@@ -1208,7 +1208,7 @@ theorem isCompl_specht_perp {k : Type} [Field k] [CharZero k] (μ : YoungDiagram
 by `isCompl_specht_perp` is a complement **of representations**, not merely of
 `k`-modules.  This is the half that makes the extension in Sagan §2.4.4 a
 homomorphism of `k[S_n]`-modules. -/
-theorem spechtPerp_stable {k : Type} [Field k] (μ : YoungDiagram)
+theorem spechtPerp_stable {k : Type} [CommRing k] (μ : YoungDiagram)
     (σ : Equiv.Perm (Fin (nOf μ))) {x : Mtab (k := k) μ}
     (hx : x ∈ spechtPerp (k := k) μ) :
     Mtab.rep μ σ x ∈ spechtPerp (k := k) μ := by
