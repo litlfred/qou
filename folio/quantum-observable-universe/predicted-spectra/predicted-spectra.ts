@@ -29,7 +29,7 @@ export default chapter({
     section({
       title: "Reading the model over the real numbers",
       label: "sec:vol-iii-real-numbers",
-      blocks: ["vol-iii-real-numbers-intro"],
+      blocks: ["vol-iii-real-numbers-intro", "predicted-spectra-chapter-thread"],
     }),
     section({
       title: "Fundamental fermions",
