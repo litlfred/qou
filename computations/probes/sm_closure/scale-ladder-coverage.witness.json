@@ -2,10 +2,10 @@
  "description": "Scale-ladder coverage: discriminating power of the Sweedler threshold menus behind the conditional neutrino seesaw and heavy-quark comparisons (scope-(a)).",
  "preregistration": "docs/preregistrations/2026-12-13-scale-ladder-coverage.md",
  "scriptFile": "computations/probes/sm_closure/scale_ladder_coverage_probe.py",
- "scriptHash": "c683ba67e28a",
+ "scriptHash": "c3630136cfca",
  "inputs": {
-  "weinberg-two-stage-chiral-threshold.witness.json": "a2348c8f34ce",
-  "seesaw-pmns-weinberg-lock.witness.json": "d15425c67ce4"
+  "weinberg-two-stage-chiral-threshold.witness.json": "8edc05ff4608",
+  "seesaw-pmns-weinberg-lock.witness.json": "9b2df735166c"
  },
  "ladder": {
   "single_step_ratio": "4.3093704981088130808",

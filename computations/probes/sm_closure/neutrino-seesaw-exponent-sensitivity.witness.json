@@ -2,9 +2,9 @@
  "description": "Neutrino seesaw exponent sensitivity: how much of the conditional seesaw scale rides on the discrete hop exponent k and the integer c in c*h0^2 (scope-(a)).",
  "preregistration": "docs/preregistrations/2026-12-13-neutrino-seesaw-exponent-sensitivity.md",
  "scriptFile": "computations/probes/sm_closure/neutrino_seesaw_exponent_sensitivity_probe.py",
- "scriptHash": "d35dbf9fd607",
+ "scriptHash": "78d4f6604216",
  "inputs": {
-  "seesaw-pmns-weinberg-lock.witness.json": "d15425c67ce4"
+  "seesaw-pmns-weinberg-lock.witness.json": "9b2df735166c"
  },
  "h0": "0.209060298796",
  "adjacent_even_k_factor": "18.570674",
