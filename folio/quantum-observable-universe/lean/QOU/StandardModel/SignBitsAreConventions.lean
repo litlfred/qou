@@ -2,12 +2,10 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.Order.Field.Basic
+import MathlibExt.UnitGtOneDichotomy
+import Mathlib.Algebra.Ring.Prod
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FinCases
 
 /-!
 # The two open sign bits reduce to conventions and one relative bit
@@ -29,7 +27,7 @@ On a state label `(T₃, Y, γ)`:
 * `weyl`  : `(t, y, g) ↦ (−t, y, g)`, the Weyl reflection of the weak `SU(2)`.
 
 `cBit_eq_n37_comp_weyl`: `C = N37 ∘ w`. `weyl_is_inner`: `w` is conjugation by
-`!![0, −1; 1, 0]`, which has determinant `1`: an `SU(2)_L` gauge element. It moves the vev to the
+`[[0, −1], [1, 0]]`, which has determinant `1`: an `SU(2)_L` gauge element. It moves the vev to the
 other slot together with the charge formula (`2Q = −2T₃ + Y`) and the `H`/`H̃` assignment, so it
 changes no physical quantity. (At a frozen formula `2Q = 2T₃ + Y` it would be the `u ↔ d`
 relabelling, which is not a convention.)
@@ -55,7 +53,7 @@ A *reading* is a root `u` and an orientation `o ∈ {id, mir}`; it reads `w ↦ 
   which the owner tied to `β⁻` decay (ruling 2026-12-11). It is the deck bit `q ↦ q⁻¹` that N32
   states once (`MathlibExt/DeckInvolution.lean`).
 
-Integer and ordered-field algebra only. No empirical value enters. No sign is adopted here.
+Commutative-ring and ordered-ring algebra only. No empirical value enters. No sign is adopted here.
 -/
 
 namespace QOU.StandardModel.SignBitsAreConventions
@@ -96,25 +94,36 @@ def twoQ (x : R × R × R) : R := 2 * x.1 + x.2.1
 theorem charge_n37 (x : R × R × R) : twoQ (n37 x) = -twoQ x := by
   simp [twoQ, n37]; ring
 
-/-- The Weyl element. -/
-def wMat : Matrix (Fin 2) (Fin 2) R := !![0, -1; 1, 0]
+/-- A `2 × 2` array over `R`, as a function `Fin 2 → Fin 2 → R`. -/
+abbrev Sq2 (R : Type*) := Fin 2 → Fin 2 → R
 
-/-- Its inverse. -/
-def wMatInv : Matrix (Fin 2) (Fin 2) R := !![0, 1; -1, 0]
+/-- Product of `2 × 2` arrays. -/
+def mul2 (A B : Sq2 R) : Sq2 R := fun i k => A i 0 * B 0 k + A i 1 * B 1 k
+
+/-- Determinant of a `2 × 2` array. -/
+def det2 (A : Sq2 R) : R := A 0 0 * A 1 1 - A 0 1 * A 1 0
+
+/-- The identity array. -/
+def one2 : Sq2 R := fun i k => if i = k then 1 else 0
+
+/-- The Weyl element `[[0, −1], [1, 0]]`. -/
+def wMat : Sq2 R := fun i k => if i = 0 ∧ k = 1 then -1 else if i = 1 ∧ k = 0 then 1 else 0
+
+/-- Its inverse `[[0, 1], [−1, 0]]`. -/
+def wMatInv : Sq2 R := fun i k => if i = 0 ∧ k = 1 then 1 else if i = 1 ∧ k = 0 then -1 else 0
 
 /-- The Cartan generator `2T₃ = diag(1, −1)` on the doublet. -/
-def h2 : Matrix (Fin 2) (Fin 2) R := !![1, 0; 0, -1]
+def h2 : Sq2 R := fun i k => if i = k then (if i = 0 then 1 else -1) else 0
 
-/-- **The Weyl reflection is inner.** `w ∈ SL₂` and conjugation by `w` sends `2T₃` to `−2T₃`. -/
+/-- **The Weyl reflection is an `SU(2)_L` element.** `det w = 1`, `w w⁻¹ = 1`, and
+conjugation by `w` sends `2T₃` to `−2T₃`. -/
 theorem weyl_is_inner :
-    (wMat : Matrix (Fin 2) (Fin 2) R).det = 1 ∧
-      wMat * wMatInv = (1 : Matrix (Fin 2) (Fin 2) R) ∧
-      wMat * h2 * wMatInv = -(h2 : Matrix (Fin 2) (Fin 2) R) := by
+    det2 (wMat : Sq2 R) = 1 ∧ mul2 wMat wMatInv = (one2 : Sq2 R) ∧
+      mul2 (mul2 wMat h2) wMatInv = fun i k => -(h2 : Sq2 R) i k := by
   refine ⟨?_, ?_, ?_⟩
-  · simp [wMat, Matrix.det_fin_two_of]
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [wMat, wMatInv, Matrix.mul_apply, Fin.sum_univ_two]
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [wMat, wMatInv, h2, Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [det2, wMat]
+  · funext i k; fin_cases i <;> fin_cases k <;> simp [mul2, wMat, wMatInv, one2]
+  · funext i k; fin_cases i <;> fin_cases k <;> simp [mul2, wMat, wMatInv, h2]
 
 /-- Hence a sign that is flipped by `C` and blind to the Cartan orientation (`weyl`) is flipped by
 N37: a `C`-odd quantity is N37-odd, so its value is fixed once N37 is. -/
@@ -123,8 +132,9 @@ theorem c_odd_iff_n37_odd (s : R × R × R → R) (hw : ∀ x, s (weyl x) = s x)
   rw [cBit_eq_n37_comp_weyl, ← hw (n37 (weyl x))]
   simp [n37, weyl]
 
-/-- The neutral left-handed lepton `(T₃, Y, γ) = (½, −1, −1)` moves under `C` as under `N37 ∘ w`. -/
-example : cBit ((1 : ℚ) / 2, -1, -1) = n37 (weyl ((1 : ℚ) / 2, -1, -1)) :=
+/-- The neutral left-handed lepton, `(2T₃, Y, γ) = (1, −1, −1)` over `ℤ`, moves under `C` as
+under `N37 ∘ w`. -/
+example : cBit ((1 : ℤ), -1, -1) = n37 (weyl ((1 : ℤ), -1, -1)) :=
   cBit_eq_n37_comp_weyl _
 
 end PartA
@@ -159,20 +169,13 @@ end PartB
 
 section RootNaming
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **The naming convention picks one representative.** For `0 < u`, `u ≠ 1`, exactly one of
-`u` and `u⁻¹` exceeds `1`. -/
-theorem unique_root_gt_one {u : K} (hu : 0 < u) (h1 : u ≠ 1) :
-    (1 < u ∧ ¬ 1 < u⁻¹) ∨ (1 < u⁻¹ ∧ ¬ 1 < u) := by
-  rcases lt_or_gt_of_ne h1 with h | h
-  · right
-    refine ⟨?_, not_lt.mpr h.le⟩
-    exact (one_lt_inv₀ hu).mpr h
-  · left
-    refine ⟨h, ?_⟩
-    rw [not_lt]
-    exact (inv_le_one₀ hu).mpr h.le
+/-- **The naming convention picks one representative.** For a positive unit `u ≠ 1` with inverse
+`ui`, exactly one of `u` and `ui` exceeds `1` (ring-first; `MathlibExt.UnitGtOneDichotomy`). -/
+theorem unique_root_gt_one {u ui : K} (h : u * ui = 1) (hu : 0 < u) (h1 : u ≠ 1) :
+    (1 < u ∧ ¬ 1 < ui) ∨ (1 < ui ∧ ¬ 1 < u) :=
+  UnitGtOneDichotomy.exactly_one_gt_one h hu h1
 
 end RootNaming
 
