@@ -14,8 +14,8 @@
   "kind": "prose",
   "title": "Symmetry groups and charges",
   "cites": [
-    "references/klute2020-mit-8701",
-    "references/tong-sm-lectures"
+    "references/tong-sm-lectures",
+    "references/klute2020-mit-8701"
   ],
   "text": "sm-fc-groups.md",
   "provenance": "authored"

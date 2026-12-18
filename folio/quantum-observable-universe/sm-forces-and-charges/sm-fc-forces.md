@@ -6,4 +6,4 @@
 
 Gravity is not part of the Standard Model. A Feynman diagram is a picture of such an exchange: lines for particles, vertices where a carrier is emitted or absorbed. The range of a force is set by the mass of its carrier, roughly the inverse of that mass in natural units.
 
-*Further reading:* \cite[Lectures 1.1--1.3]{klute2020-mit-8701} ([Chapter 1: Fermions, Bosons, and Fields](https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-1--fermions-bosons-and-fields/)); \cite[Ch.~0]{tong-sm-lectures} ([chapter PDF](https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf)).
+*Further reading:* \cite[Ch.~1]{klute2020-mit-8701} ([Chapter 1: Fermions, Bosons, and Fields](https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-1--fermions-bosons-and-fields/)); \cite[Ch.~1]{tong-sm-lectures} ([chapter PDF](https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf)).

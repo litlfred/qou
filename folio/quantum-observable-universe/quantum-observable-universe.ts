@@ -118,8 +118,11 @@ export default paper({
       dir: "particles-defined",
       partTitle: "Elements",
     }), // The Particles, Defined: every particle definition with a plain-words paragraph (owner tap 2026-12-18)
-    chapterRef({ dir: "sm-forces-and-charges" }), // SM tutorial 1: forces, carriers, gauge groups, charges (owner tap 2026-12-18)
-    chapterRef({ dir: "sm-one-generation" }), // SM tutorial 2: sixteen states, hypercharge, anomalies (owner tap 2026-12-18)
+    chapterRef({ dir: "sm-forces-and-charges" }), // SM guide 1: forces, gauge groups, charges, handedness (owner 2026-12-18)
+    chapterRef({ dir: "sm-qed" }), // SM guide 2: light and charge, QED
+    chapterRef({ dir: "sm-qcd" }), // SM guide 3: colour, gluons, confinement, QCD
+    chapterRef({ dir: "sm-weak-force" }), // SM guide 4: W, Z, handedness, Higgs mechanism
+    chapterRef({ dir: "sm-one-generation" }), // SM guide 5: sixteen states, hypercharge, charges balance
     chapterRef({ dir: "knots-particles-confinement" }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }), // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
     chapterRef({ dir: "mass-theory" }), // Mass Analysis: geometric face, archimedean face, elementary particle, gauge, and nuclear mass pipeline

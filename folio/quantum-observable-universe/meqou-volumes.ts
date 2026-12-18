@@ -98,6 +98,9 @@ export const meqouVolumes: MeqouVolume[] = [
     chapters: [
       "particles-defined",
       "sm-forces-and-charges",
+      "sm-qed",
+      "sm-qcd",
+      "sm-weak-force",
       "sm-one-generation",
       "knots-particles-confinement",
       "eightfold-way",

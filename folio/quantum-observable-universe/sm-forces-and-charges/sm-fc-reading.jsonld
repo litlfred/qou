@@ -12,12 +12,12 @@
   ],
   "label": "prose:sm-fc-reading",
   "kind": "prose",
-  "title": "Further reading on forces and charges",
+  "title": "Further reading",
   "cites": [
+    "references/tong-sm-lectures",
     "references/klute2020-mit-8701",
     "references/quevedo-schachner2024",
-    "references/susskind2010-sm-lectures",
-    "references/tong-sm-lectures"
+    "references/susskind2010-sm-lectures"
   ],
   "text": "sm-fc-reading.md",
   "provenance": "authored"

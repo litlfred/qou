@@ -12,10 +12,10 @@
   ],
   "label": "prose:sm-og-hypercharge",
   "kind": "prose",
-  "title": "Hypercharge and anomalies",
+  "title": "Hypercharge and electric charge",
   "cites": [
-    "references/klute2020-mit-8701",
-    "references/tong-sm-lectures"
+    "references/tong-sm-lectures",
+    "references/klute2020-mit-8701"
   ],
   "text": "sm-og-hypercharge.md",
   "provenance": "authored"

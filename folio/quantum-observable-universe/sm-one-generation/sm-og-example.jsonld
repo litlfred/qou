@@ -12,10 +12,7 @@
   ],
   "label": "prose:sm-og-example",
   "kind": "prose",
-  "title": "Worked example: the anomaly sums",
-  "cites": [
-    "references/tong-sm-lectures"
-  ],
+  "title": "Worked example: the charges balance",
   "text": "sm-og-example.md",
   "provenance": "authored"
 }

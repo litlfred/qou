@@ -14,8 +14,8 @@
   "kind": "prose",
   "title": "Forces and their carriers",
   "cites": [
-    "references/klute2020-mit-8701",
-    "references/tong-sm-lectures"
+    "references/tong-sm-lectures",
+    "references/klute2020-mit-8701"
   ],
   "text": "sm-fc-forces.md",
   "provenance": "authored"

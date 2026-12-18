@@ -12,11 +12,11 @@
   ],
   "label": "prose:sm-og-reading",
   "kind": "prose",
-  "title": "Further reading on one generation",
+  "title": "Further reading",
   "cites": [
+    "references/tong-sm-lectures",
     "references/klute2020-mit-8701",
-    "references/quevedo-schachner2024",
-    "references/tong-sm-lectures"
+    "references/quevedo-schachner2024"
   ],
   "text": "sm-og-reading.md",
   "provenance": "authored"

@@ -1,12 +1,12 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Chapter: One Generation of Matter. Volume II Standard Model tutorial.
+ * Chapter: One Generation of Matter. Volume II Standard Model conceptual guide (guide 5).
  *
  * Owner, 2026-12-18: Volume II explains the Standard Model for a reader with
- * only a passing acquaintance, as a self-contained tutorial in outline form
- * that summarises free courseware, each item with a deep link (card tap
- * "Yes, both chapters"; "A + sketch of C"; "prvenance w/ deep links").
+ * only a passing acquaintance, as a tutorial in outline form that summarises
+ * free courseware as a guide, not a rule, each item with a deep link
+ *  (owner 2026-12-18: card tap "Yes, both chapters"; "the existing courseware is only a GUIDE, not a RULE ... conceptual guides around particles, forces, QED, QCD").
  * Prose only: no statement block is added or changed.
  */
 export default chapter({
@@ -24,7 +24,7 @@ export default chapter({
       blocks: ["sm-og-states"],
     }),
     section({
-      title: "Hypercharge and anomalies",
+      title: "Hypercharge and electric charge",
       label: "sec:sm-og-hypercharge",
       blocks: ["sm-og-hypercharge", "sm-og-example"],
     }),

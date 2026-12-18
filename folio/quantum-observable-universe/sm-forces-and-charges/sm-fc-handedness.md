@@ -1,0 +1,3 @@
+**Left and right.** A massless particle of spin $\tfrac12$ spins either clockwise or anticlockwise about its direction of motion: it is *left-handed* or *right-handed*. Mathematically these are the two inequivalent two-dimensional spinor representations of the Lorentz group, and a mirror swaps them. The weak force sees only the left-handed particles, so nature is not mirror symmetric. This is why the Standard Model lists left- and right-handed states separately, and why the count of states in one generation (chapter *One Generation of Matter*) is sixteen and not eight.
+
+*Further reading:* \cite[Ch.~1]{tong-sm-lectures} ([chapter PDF](https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf)).

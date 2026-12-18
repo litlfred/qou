@@ -1,0 +1,1 @@
+The weak force is the one that changes what a particle is: it turns a down quark into an up quark, and so a neutron into a proton. It is the force behind beta decay and the burning of the Sun. This guide gives the ideas; the MIT lectures on weak interactions and the Higgs \cite{klute2020-mit-8701} give the details.
