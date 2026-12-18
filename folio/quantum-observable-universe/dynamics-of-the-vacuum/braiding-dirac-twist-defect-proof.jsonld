@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2OddDirac.braiding_dirac_twist_defect",
+  "leanVerified": true,
   "text": "braiding-dirac-twist-defect-proof.md",
   "provenance": "authored"
 }

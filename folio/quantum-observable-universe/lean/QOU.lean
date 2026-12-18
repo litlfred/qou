@@ -438,6 +438,7 @@ import MathlibExt.PosSemidefDiagZero
 import MathlibExt.QBesselContiguityRecurrence
 import MathlibExt.QCharacter
 import MathlibExt.QuadraticIrrationalBadlyApproximable
+import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
@@ -1071,6 +1072,7 @@ import QOU.Core.FlavourLabelCarrier
 import QOU.Core.FlavourVolumeForcesDimThree
 import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FloorRemainderFromDerivedShapeFields
+import QOU.Core.FourOneEpsJet
 import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.FreeEnergyReadingIsSignedAlgebra
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
@@ -2028,6 +2030,7 @@ import QOU.MassTheory.PnOffsetBarOddClass
 import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.MappingTorusLetterPowers
+import QOU.MassTheory.HadronTetrahedronVacuum
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.ProtonTwelveYukawaTraceless
@@ -2498,6 +2501,10 @@ import QOU.Nuclear.UndeclaredChoicesD2cu
 import QOU.Nuclear.UnifiedHamiltonianDifferenceLaws
 import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
+import QOU.Nuclear.SpinIsospinEdgeChannelSplit
+import QOU.Nuclear.WignerCoefficientFromChannelSplit
+import QOU.Nuclear.QHaarChannelSplit
+import QOU.Nuclear.PauliKineticSymmetryShape
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
@@ -2711,10 +2718,18 @@ import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
 import QOU.StandardModel.HiggsSplitLinkBond
+import QOU.StandardModel.HiggsCPSymmetryTypes
+import QOU.StandardModel.HiggsCPReadings
+import QOU.StandardModel.EWBringDifferentialsExact
+import QOU.StandardModel.EWQuotientFibreTilingN12
+import QOU.StandardModel.EWGenusBudgetCandidates
+import QOU.StandardModel.ElectroweakSectorCanonicalCriteriaN12
+import QOU.StandardModel.InvolutionBridgeN12
 import QOU.StandardModel.HopfFramingAndHirzebruchDefect
 import QOU.StandardModel.HurwitzOmegaCyclesImaginaryUnits
 import QOU.StandardModel.HyperchargeBatteryReduction
 import QOU.StandardModel.HyperchargeClassInstances
+import QOU.StandardModel.HyperchargeCkmOneOrientationBit
 import QOU.StandardModel.HyperchargeFermatCubic
 import QOU.StandardModel.HyperchargeScaleNotAnomalyFixed
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
@@ -2739,6 +2754,7 @@ import QOU.StandardModel.LeptonNumberCarrierChirality
 import QOU.StandardModel.LeptonNumberGradingObstruction
 import QOU.StandardModel.LeptonPhotonResponse
 import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
+import QOU.StandardModel.MagneticCupTraceWeight
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
@@ -2752,6 +2768,7 @@ import QOU.StandardModel.NeutralLineRibbonTwist
 import QOU.StandardModel.NeutralLineWindingCentreBlind
 import QOU.StandardModel.NeutralVLineCoev
 import QOU.StandardModel.NeutralVLineSearch
+import QOU.StandardModel.NeutrinoKnotWordRingMass
 import QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
 import QOU.StandardModel.NeutronInnerCharges
 import QOU.StandardModel.NilssonScalingBringBlochAndBorromeanStability
@@ -2796,6 +2813,7 @@ import QOU.StandardModel.RealStructureCannotPickSignL
 import QOU.StandardModel.Resurgence
 import QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range
 import QOU.StandardModel.S3CirculantKoideTraceIdentity
+import QOU.StandardModel.ScaleLadderCoverage
 import QOU.StandardModel.SchurWeylCommutantJimbo
 import QOU.StandardModel.SchurWeylCommutantQ
 import QOU.StandardModel.SchurWeylCommutantRing
@@ -2834,6 +2852,7 @@ import QOU.StandardModel.TwoPhotonIndependence
 import QOU.StandardModel.TwoStageWeinbergThresholdRG
 import QOU.StandardModel.TypeBFoldingChiralityObstruction
 import QOU.StandardModel.TypeBMuonEquipartitionDischarge
+import QOU.StandardModel.VacuumMagneticVertex
 import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
@@ -2842,6 +2861,7 @@ import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
+import QOU.StandardModel.WeinbergPeriodFamilyReduction
 import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
 import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
@@ -2896,6 +2916,9 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevBeyondWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.AbsKashaevDivLeadSubLe
+import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.EpsConjDivEpsLead
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut.TendstoCutCentre
 import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
@@ -3417,6 +3440,7 @@ import QOU.Transcendental.MassTheory.GroundStateOrderingRefutationReal
 import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse
 import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
+import QOU.Transcendental.MassTheory.KoideCentralEntropy
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
 import QOU.Transcendental.MassTheory.HeckePairTracesReal

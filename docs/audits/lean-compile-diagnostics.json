@@ -652,7 +652,7 @@
       "lean_sha": "1277c50bc568",
       "checked_at": "2026-06-13T03:15:38.236Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean": {
       "errors": [],
       "lean_sha": "7097346a1187",
       "checked_at": "2026-06-13T03:15:38.237Z"
@@ -662,7 +662,7 @@
       "lean_sha": "fa6c1cf6a7b6",
       "checked_at": "2026-06-13T03:15:38.240Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.lean": {
       "errors": [],
       "lean_sha": "a20bed965170",
       "checked_at": "2026-06-13T03:15:38.241Z"
@@ -752,7 +752,7 @@
       "lean_sha": "e6d444bc9d4e",
       "checked_at": "2026-06-13T03:15:38.257Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/q-navier-stokes.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean": {
       "errors": [],
       "lean_sha": "a2a33df3f718",
       "checked_at": "2026-06-13T03:15:38.258Z"
@@ -1817,7 +1817,7 @@
       "lean_sha": "e02c9a2b74c5",
       "checked_at": "2026-06-13T03:15:39.447Z"
     },
-    "content/quantum-observable-universe/observations/terminal-resolution-proof.lean": {
+    "content/quantum-observable-universe/mass-theory/terminal-resolution-proof.lean": {
       "errors": [],
       "lean_sha": "ef0b58f90242",
       "checked_at": "2026-06-13T03:15:39.450Z"

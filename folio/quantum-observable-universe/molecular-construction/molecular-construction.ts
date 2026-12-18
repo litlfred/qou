@@ -181,7 +181,6 @@ export default chapter({
         "h2s-angle-s3-braid-holonomy",
         "kutzelnigg-hybridization-and-zero-fit-lvap",
         "kutzelnigg-hybridization-and-zero-fit-lvap-proof",
-        "kutzelnigg-hybridization-and-zero-fit-lvap-comparison",
         "ice-pauling-residual",
         "ice-pauling-residual-proof",
       ],
