@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:q-bkm",
   renamedFrom: ["thm:q-bkm"],
-  lean: { ref: "qou:QOU.FluidDynamics.q_bkm_criterion", validation: "not_checked" },
+  lean: { ref: "qou:QOU.FluidDynamics.q_bkm_criterion", validation: "leanok" },
   title: "$q$-deformed Beale--Kato--Majda criterion",
   uses: ["conj:q-ns-nonlinear-uniqueness"],
   tags: ["BKM", "blowup-criterion", "vorticity", "regularity"],

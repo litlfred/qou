@@ -12,7 +12,7 @@ export default remark({
   tags: ["hoefsmit", "electroweak", "torus-link", "plancherel"],
   uses: [
     "thm:hoefsmit-ew-cell-content",
-    "conj:electroweak-higgs-torus-link-triplet",
+    "ident:electroweak-higgs-torus-link-triplet",
     "conj:categorical-higgs-mechanism",
     "prop:weak-spectral-completeness",
   ],

@@ -9,7 +9,7 @@ by its compatibility with the Frobenius-Hopf :refterm[aether]{#aether} axioms ac
 every sub-tensor-factor of $A^{\otimes n}$, not by an additive
 combination of local pieces.
 
-## Necessity of dropping locality
+**Necessity of dropping locality**
 
 A local explanation of shell closure, "screening", would have
 something local at each vortex trivialise the full-twist action.
@@ -35,7 +35,7 @@ This forms precisely the
 statement. It provides the structural reason a non-trivial action
 cannot coexist with finite mass at saturated $n$.
 
-## The categorical-functor view
+**The categorical-functor view**
 
 In the language of monoidal functors, $\Phi_n$ is
 
@@ -58,7 +58,7 @@ section, rather than a colimit of local pieces, enforces the
 aether-level constraint that the central action vanishes at
 saturated $n$.
 
-## Implications for the conjecture
+**Implications for the conjecture**
 
 [Mass endomorphism conjecture](#conj:mass-endomorphism) (the open
 problem of finding a closed-form NF for $\Phi_{\mathrm{mass}}$) takes

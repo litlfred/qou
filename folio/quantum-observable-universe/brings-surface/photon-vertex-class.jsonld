@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-vertex-class",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-vertex-class",
+  "kind": "proposition",
+  "title": "The five neutral vertex words are one braid class, but the vertex written in a photon is not a conjugation gauge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-gauge-blind-readout"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-photon-vertex-class"
+  ],
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "photon",
+    "hecke-algebra",
+    "braid-group",
+    "conjugation",
+    "vertex"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PhotonClass.photon_not_isConj_mirror",
+  "text": "photon-vertex-class.md",
+  "provenance": "authored"
+}

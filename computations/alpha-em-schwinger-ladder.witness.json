@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-13T12:33:22.883035+00:00",
-  "commitSha": "a789dc6114998f1c5231542849bd6954cc21990b",
+  "computedAt": "2026-12-18T21:06:18.023958+00:00",
+  "commitSha": "71baf2a1e6872f5d6103bc02aab727d907e56c24",
   "assertions": [
     {
       "name": "schwinger_brings_alpha_within_3sigma",
@@ -30,22 +30,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 12,
   "computation": "alpha-em-schwinger-ladder",
   "scriptFile": "alpha_em_schwinger_ladder_probe.py",
-  "scriptHash": "f1e75c22c431",
-  "scriptCommitSha": "f51745148bed2d782779781ae38f6976357575b7",
+  "scriptHash": "39b787550624",
+  "scriptCommitSha": "03bd4899a2ee03cce546bcf342156e8e9ce8d162",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

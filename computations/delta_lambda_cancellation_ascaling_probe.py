@@ -44,20 +44,48 @@ Inputs READ from canonical pinned witnesses (mpmath 50 dps) — env-skew-immune.
 Producer for: computations/delta-lambda-cancellation-ascaling-probe.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 import json, math, os, hashlib, datetime
 from mpmath import mp, mpf
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt_datum, set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV,
 )
 
-set_compute_dps()
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -122,16 +150,17 @@ CONVENTIONS = {
     "fake_degree": lambda p, q: q**n_lambda(p) * _dim_from(p, q, qunbal),
 }
 
-M_E_MEV = mpf("0.51099895069")
 ISOTOPES = {
     "D":   ("atom-chi-rust-d.witness.json",   "6",  AME_B_DEUTERON_MEV_VALIDATION, 2),
     "T":   ("atom-chi-rust-t.witness.json",   "9",  AME_B_TRITIUM_MEV_VALIDATION, 3),
     "3He": ("atom-chi-rust-3he.witness.json", "9",  AME_B_HE3_MEV_VALIDATION, 3),
     "4He": ("atom-chi-rust-4he.witness.json", "12", AME_B_HE4_MEV_VALIDATION, 4),
 }
+_AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 
 def main():
+    set_compute_dps(85)
     ywit = os.path.join(HERE, "y-lambda-at-q0.witness.json")
     ydat = json.load(open(ywit))["data"]["by_n"]
     q0 = mpf(json.load(open(ywit))["parameters"]["q_0"])
@@ -148,7 +177,8 @@ def main():
                 p = tuple(e["partition"])
                 net += yl[p] * mpf(e["chi_lambda"]) * sgn_w0_young(conj(list(p))) * fn(list(p), q0)
             netrat[cname] = float(net / target)
-        rows.append({"atom": name, "A": A, "B_AME_MeV": B,
+        rows.append({"atom": name, "A": A,
+                     "B_AME_MeV": fmt_datum(B, _AME_SIG[name]),
                      "net_over_target": netrat})
 
     # per-convention isotope spread (max/min of net/target across the 4 isotopes)
@@ -186,15 +216,14 @@ def main():
             "per_convention_isotope_spread": spreads,
             "any_convention_closes_all_four": any_closes,
         },
-        "allPassed": True,
     }
     import sys as _sys  # noqa: E402
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "delta-lambda-cancellation-ascaling-probe", witness,
         script_path=__file__, engine="python", start_time=_T0,
-    ).save()
+    ))
 
     cols = list(CONVENTIONS)
     print("net/target (closure ⇒ +1.000)")

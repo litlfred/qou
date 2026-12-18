@@ -21,7 +21,7 @@ is the **:defterm[bi-filtration]{#hq-bi-filtration}**: a horizontal axis of iter
 depth $n$ (Goncharov side) and a vertical axis of knot/braid class
 $K$ (Hecke cell side).*
 
-### Axes and refinements
+**Axes and refinements**
 
 **Depth axis $n$ (horizontal).**
 $G^{(0)}$ contains $\exp_q$ and scalars; $G^{(n)}$ adjoins the
@@ -37,7 +37,7 @@ $\lambda_K$. Two natural sub-axes inside the $K$-axis:
 2. **Genus.** $g(K) \leq 4$ for Bring-embeddable
    ([Bring-embeddable knots: genus-bounded table and per-knot witness targets for the depth correspondence](#rem:bring-embeddable-knots)).
 
-### Compatibility with the Hopf and braid structures
+**Compatibility with the Hopf and braid structures**
 
 The bi-filtration interacts with the existing structures on $\mathcal{H}_q$:
 
@@ -49,7 +49,7 @@ The bi-filtration interacts with the existing structures on $\mathcal{H}_q$:
 | Markov trace $\mathrm{tr}_M$ | $\mathrm{tr}_M \colon \mathcal{H}_q^{(n, K)} \to \mathcal{P}_n / \mathcal{P}_{n-1}$ — depth-preserving, knot-evaluating |
 | Braid action of $\beta \in B_{n_K}$ | $\beta \cdot \mathcal{H}_q^{(n, K)} \subseteq \mathcal{H}_q^{(n, \beta \cdot K)}$ where $\beta \cdot K$ is the conjugate braid closure |
 
-### The grid: low-$(n, K)$ examples
+**The grid: low-$(n, K)$ examples**
 
 | $K$ | $\lambda_K$ | Bar-class | $\mathcal{H}_q^{(0, K)}$ | $\mathcal{H}_q^{(2, K)}$ | $\mathcal{H}_q^{(3, K)}$ |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@ The bi-filtration interacts with the existing structures on $\mathcal{H}_q$:
 | figure-8 $4_1$ | $(2,2)$ | **self-conj** | $e_{(2,2)}$ | $2\,\mathrm{Cl}_2(\pi/3)$ (confirmed) | depth-3 partner (open) |
 | Bring trilog input | abstract / virtual | (lifted from $\zeta_5$) | scalars | weight-2 extension | $\mathrm{Li}_3(\zeta_5)$ (confirmed) |
 
-### The bi-filtration as a tooling unification
+**The bi-filtration as a tooling unification**
 
 This is the **definition layer** for the framework the
 depth correspondence implies but does not name.

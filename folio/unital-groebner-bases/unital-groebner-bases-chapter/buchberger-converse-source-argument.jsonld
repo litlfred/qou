@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/rem-buchberger-converse-source-argument",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:buchberger-converse-source-argument",
+  "kind": "remark",
+  "title": "Remark (the source's argument for the converse of Theorem 8)",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/conj-buchberger-converse",
+    "papers/unital-groebner-bases/blocks/def-groebner-basis",
+    "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition"
+  ],
+  "interprets": "papers/unital-groebner-bases/blocks/conj-buchberger-converse",
+  "cites": [
+    "references/leitnerpawloski2004"
+  ],
+  "tags": [
+    "groebner-basis",
+    "buchberger",
+    "s-polynomial"
+  ],
+  "text": "buchberger-converse-source-argument.md",
+  "meta": {
+    "paperLocation": "§2, pp. 8–9"
+  },
+  "provenance": "authored"
+}

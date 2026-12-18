@@ -32,14 +32,14 @@ section
 
 variable {R : Type*} [Ring R] [Algebra ℚ R]
 
-/-- Polynomials that are associators over the subspace `S`, for the hexagon exponential `E`. -/
-def AssocSet (S : Submodule ℚ R) (E : FreeAlgebra ℚ (Fin 2)) : Set (FreeAlgebra ℚ (Fin 2)) :=
+/-- Polynomials that are associators over the subset `S`, for the hexagon exponential `E`. -/
+def AssocSet (S : Set R) (E : FreeAlgebra ℚ (Fin 2)) : Set (FreeAlgebra ℚ (Fin 2)) :=
   {φ | (∀ t12 t13 t14 t23 t24 t34 : R, t12 ∈ S → t13 ∈ S → t14 ∈ S → t23 ∈ S → t24 ∈ S →
         t34 ∈ S → DK4 t12 t13 t14 t23 t24 t34 → Pentagon φ t12 t13 t23 t24 t34) ∧
       (∀ t12 t13 t23 : R, t12 ∈ S → t13 ∈ S → t23 ∈ S → DK3 t12 t13 t23 →
         Hexagon φ E t12 t13 t23)}
 
-theorem AssocSet.mono {S S' : Submodule ℚ R} (h : S ≤ S') (E : FreeAlgebra ℚ (Fin 2)) :
+theorem AssocSet.mono {S S' : Set R} (h : S ≤ S') (E : FreeAlgebra ℚ (Fin 2)) :
     AssocSet S' E ⊆ AssocSet S E := fun _ hφ =>
   ⟨fun a b c d e f ha hb hc hd he hf hk => hφ.1 a b c d e f (h ha) (h hb) (h hc) (h hd) (h he)
       (h hf) hk,
@@ -80,8 +80,8 @@ theorem DK4.map (f : R →ₐ[ℚ] R') {a b c d e g : R} (h : DK4 a b c d e g) :
 
 /-- **Injective base change.** Along an injective algebra map `f` with `f(S) ⊆ S'`, an associator
 over `S'` is an associator over `S`. -/
-theorem AssocSet.of_map (f : R →ₐ[ℚ] R') (hf : Function.Injective f) {S : Submodule ℚ R}
-    {S' : Submodule ℚ R'} (hS : ∀ x ∈ S, f x ∈ S') (E : FreeAlgebra ℚ (Fin 2))
+theorem AssocSet.of_map (f : R →ₐ[ℚ] R') (hf : Function.Injective f) {S : Set R}
+    {S' : Set R'} (hS : ∀ x ∈ S, f x ∈ S') (E : FreeAlgebra ℚ (Fin 2))
     {φ : FreeAlgebra ℚ (Fin 2)} (hφ : φ ∈ AssocSet S' E) : φ ∈ AssocSet S E := by
   refine ⟨fun a b c d e g ha hb hc hd he hg hk => ?_, fun a b c ha hb hc hk => ?_⟩
   · have := hφ.1 (f a) (f b) (f c) (f d) (f e) (f g) (hS _ ha) (hS _ hb) (hS _ hc) (hS _ hd)
@@ -96,7 +96,7 @@ end Map
 
 /-- **The associator torsor claim, as a hypothesis class.** A group `G` (for example `GRT₁(R)`)
 acting on the associators over `S` with the hexagon `E` makes them a torsor. Not an instance. -/
-abbrev AssocTorsorOver {R : Type*} [Ring R] [Algebra ℚ R] (S : Submodule ℚ R)
+abbrev AssocTorsorOver {R : Type*} [Ring R] [Algebra ℚ R] (S : Set R)
     (E : FreeAlgebra ℚ (Fin 2)) (G : Type*) [Group G] [MulAction G (AssocSet S E)] : Prop :=
   IsSolutionTorsor G (AssocSet S E)
 

@@ -1,4 +1,4 @@
-**Conjecture.** Each completed like pair (two protons or two neutrons coupled to $J = 0$) forms one isospin-triplet two-nucleon interface and adds one pair bonus $P$, the same in every nucleus. The binding missing from the nuclear bond network then includes
+Each completed like pair (two protons or two neutrons coupled to $J = 0$) forms one isospin-triplet two-nucleon interface and adds one pair bonus $P$, the same in every nucleus. The binding missing from the nuclear bond network then includes
 $$\Delta B(N, Z) = P\,\bigl(\lfloor N/2\rfloor + \lfloor Z/2\rfloor\bigr) + r(A),$$
 where $r$ depends on the mass number $A$ alone. The bonus is read from the triplet interface scalar of [the isospin singlet binds more proposition](../nuclear-interactions/isospin-singlet-binds-more.md), $\mu_+ = (z + q^{-1})/(q + q^{-1})$ with $z = q^3/(q^2+1)$, through the energy unit U-1 $= m_e/f$, $f = q^2(q^2-1)/(q^4+1)$, of [the decay energy scale conjecture](decay-energy-scale.md):
 $$P = -\,\mathrm{U}_1 \ln \mu_+(q_0) \approx 1.2785\ \mathrm{MeV}.$$

@@ -13,15 +13,18 @@ msgstr "القياس والرصد"
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "مقدمة"
-
-#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
-msgctxt "title"
-msgid "Bundle Structure and Observation"
-msgstr "بنية الحزمة والرصد"
+msgid "State-bundle initial conditions and projective observation"
+msgstr "الشروط الابتدائية لحزمة الحالات والرصد الإسقاطي"
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
 msgid "Intention and the Energetic Cost of Observation"
 msgstr "القصد والكلفة الطاقية للرصد"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "مقدمة"
+
+#~ msgctxt "title"
+#~ msgid "Bundle Structure and Observation"
+#~ msgstr "بنية الحزمة والرصد"

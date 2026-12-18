@@ -52,7 +52,7 @@
     "reproduce": "python3 -u computations/yekutieli_mi_h2_extraction.py"
   },
   "description": "Yekutieli MI h² extraction: 6-step categorical derivation of the linking weight's h² coefficient from the CBH expansion of Riemann products on the Borromean surface's ideal-octahedral tessellation.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 50
   },

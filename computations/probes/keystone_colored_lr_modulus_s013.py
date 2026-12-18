@@ -71,18 +71,18 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 import sympy as sp  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
 # anything. Owner ruling 2026-08-24, bean `qou/ftuv`.
-Q0 = Q_MP           # substrate q₀ (s013 / mckay convention)
+Q0 = q_at(85)       # substrate q₀ (s013 / mckay convention)
 P3 = 5                                     # order of the coloured exceptional fibre
 
 
@@ -99,19 +99,24 @@ def qdim_root(alpha, k):
     return sp.simplify(num / den)
 
 
+def _sp_to_mpf(expr) -> mpf:
+    return mpf(str(sp.N(expr, 90)))
+
+
 def run():
-    out = {"q0": float(Q0), "p3_fibre_order": P3}
+    out = {"q0": fmt(Q0), "p3_fibre_order": P3}
 
     # ── McKay value-map target at real q₀ (the 4 classes, marks 1,4,5,6) ──────
     marks = [1, 4, 5, 6]
     dq_target = {1: qint_q0(1), 4: qint_q0(4), 5: qint_q0(5),
                  6: qint_q0(5) + 1}          # split node = [5]_q0 + 1, NOT [6]
     D = mp.sqrt(mp.fsum(v * v for v in dq_target.values()))
-    out["target_dq_q0"] = {str(m): float(dq_target[m]) for m in marks}
-    out["target_bwS0"] = {str(m): float(dq_target[m] / D) for m in marks}
-    out["target_ratios_over_mark1"] = [float(dq_target[m] / dq_target[1]) for m in marks]
+    ratios_mp = [dq_target[m] / dq_target[1] for m in marks]
+    out["target_dq_q0"] = {str(m): fmt(dq_target[m]) for m in marks}
+    out["target_bwS0"] = {str(m): fmt(dq_target[m] / D) for m in marks}
+    out["target_ratios_over_mark1"] = [fmt(x) for x in ratios_mp]
     out["split_node_is_qint5_plus_1_not_qint6"] = {
-        "qint5_plus_1": float(qint_q0(5) + 1), "qint6": float(qint_q0(6)),
+        "qint5_plus_1": fmt(qint_q0(5) + 1), "qint6": fmt(qint_q0(6)),
         "distinct": bool(abs((qint_q0(5) + 1) - qint_q0(6)) > mpf("1e-6"))}
 
     # ── (K1)+(K2) colored fifth-root quantum dims, EXACT, both flats ──────────
@@ -120,8 +125,8 @@ def run():
         colored[k] = {a: qdim_root(a, k) for a in (1, 2, 3, 4)}
     out["colored_qdim_flat1_exact"] = {str(a): str(colored[1][a]) for a in (1, 2, 3, 4)}
     out["colored_qdim_flat2_exact"] = {str(a): str(colored[2][a]) for a in (1, 2, 3, 4)}
-    out["colored_qdim_flat1_float"] = {str(a): float(colored[1][a]) for a in (1, 2, 3, 4)}
-    out["colored_qdim_flat2_float"] = {str(a): float(colored[2][a]) for a in (1, 2, 3, 4)}
+    out["colored_qdim_flat1_float"] = {str(a): fmt(_sp_to_mpf(colored[1][a])) for a in (1, 2, 3, 4)}
+    out["colored_qdim_flat2_float"] = {str(a): fmt(_sp_to_mpf(colored[2][a])) for a in (1, 2, 3, 4)}
 
     # (K1) α=1 anchor: [1]_k = 1 at both flats
     anchor_ok = all(sp.simplify(colored[k][1] - 1) == 0 for k in (1, 2))
@@ -142,23 +147,23 @@ def run():
     out["K2_D2_collapse_confirmed"] = bool(refl1 and refl2 and indep1 <= 2 and indep2 <= 2)
 
     # (K3) bounded-root vs growing-q₀: max fifth-root |[α]_k| = 1/sin(π/5)
-    bound = sp.simplify(1 / sp.sin(sp.pi / P3))
-    out["K3_root_qdim_bound_1_over_sin_pi5"] = float(bound)
-    max_target_ratio = max(out["target_ratios_over_mark1"])
-    out["K3_max_target_ratio"] = max_target_ratio
-    out["K3_target_exceeds_root_bound"] = bool(max_target_ratio > float(bound))
+    bound_mp = _sp_to_mpf(sp.simplify(1 / sp.sin(sp.pi / P3)))
+    out["K3_root_qdim_bound_1_over_sin_pi5"] = fmt(bound_mp)
+    max_target_ratio = max(ratios_mp)
+    out["K3_max_target_ratio"] = fmt(max_target_ratio)
+    out["K3_target_exceeds_root_bound"] = bool(max_target_ratio > bound_mp)
 
     # (K4) mark-6 split node: 6 > fibre order 5 ⇒ not a single p₃=5 colour;
     #      the 3⊕3′ two-block insertion 2·[3]_k vs target [5]_q0+1
-    two_block1 = float(2 * colored[1][3])       # 2·[3] at flat 1
-    two_block2 = float(2 * colored[2][3])
+    two_block1 = _sp_to_mpf(2 * colored[1][3])       # 2·[3] at flat 1
+    two_block2 = _sp_to_mpf(2 * colored[2][3])
     out["K4_mark6_exceeds_fibre_order"] = bool(6 > P3)
-    out["K4_two_block_2x_qdim3_flat1"] = two_block1
-    out["K4_two_block_2x_qdim3_flat2"] = two_block2
-    out["K4_target_split_value"] = float(dq_target[6])
+    out["K4_two_block_2x_qdim3_flat1"] = fmt(two_block1)
+    out["K4_two_block_2x_qdim3_flat2"] = fmt(two_block2)
+    out["K4_target_split_value"] = fmt(dq_target[6])
     out["K4_two_block_reproduces_split"] = bool(
-        abs(two_block1 - float(dq_target[6])) < 1e-6 or
-        abs(two_block2 - float(dq_target[6])) < 1e-6)
+        abs(two_block1 - dq_target[6]) < mpf("1e-6") or
+        abs(two_block2 - dq_target[6]) < mpf("1e-6"))
 
     # overall verdict
     out["verdict_colored_lr_carries_valuemap"] = bool(
@@ -173,17 +178,17 @@ def report(res):
     print("# s013 Front-2 — colored Lawrence–Rozansky modulus vs McKay value map\n")
     print("## Target (McKay value map at real q₀, marks 1,4,5,6)\n")
     print(f"- d_q₀ on marks: {res['target_dq_q0']}")
-    print(f"- ratios over mark 1: {[round(x,4) for x in res['target_ratios_over_mark1']]}")
-    print(f"- split node (3,1,1): [5]_q₀+1 = {res['split_node_is_qint5_plus_1_not_qint6']['qint5_plus_1']:.4f}"
-          f"  ≠ [6]_q₀ = {res['split_node_is_qint5_plus_1_not_qint6']['qint6']:.4f}: "
+    print(f"- ratios over mark 1: {[mp.nstr(mpf(x), 5) for x in res['target_ratios_over_mark1']]}")
+    print(f"- split node (3,1,1): [5]_q₀+1 = {mp.nstr(mpf(res['split_node_is_qint5_plus_1_not_qint6']['qint5_plus_1']), 5)}"
+          f"  ≠ [6]_q₀ = {mp.nstr(mpf(res['split_node_is_qint5_plus_1_not_qint6']['qint6']), 5)}: "
           f"**{res['split_node_is_qint5_plus_1_not_qint6']['distinct']}**\n")
 
     print("## (K1) α=1 anchor: bare vacuum row recovered\n")
     print(f"- [1]_k = 1 at both flats: **{res['K1_alpha1_anchor_is_unit_both_flats']}**\n")
 
     print("## (K2) D=2 collapse — colouring the p₃=5 fibre does NOT escape it\n")
-    print(f"- colored [α] at flat 1 (ζ=e^{{iπ/5}}): {[round(v,4) for v in res['colored_qdim_flat1_float'].values()]}")
-    print(f"- colored [α] at flat 2 (ζ=e^{{2iπ/5}}): {[round(v,4) for v in res['colored_qdim_flat2_float'].values()]}")
+    print(f"- colored [α] at flat 1 (ζ=e^{{iπ/5}}): {[mp.nstr(mpf(v), 5) for v in res['colored_qdim_flat1_float'].values()]}")
+    print(f"- colored [α] at flat 2 (ζ=e^{{2iπ/5}}): {[mp.nstr(mpf(v), 5) for v in res['colored_qdim_flat2_float'].values()]}")
     print(f"- reflection collapse α=4≡1, α=3≡2 (|·|): flat1 **{res['K2_reflection_collapse_flat1']}**, "
           f"flat2 **{res['K2_reflection_collapse_flat2']}**")
     print(f"- independent moduli: flat1 = {res['K2_independent_moduli_flat1']}, "
@@ -191,16 +196,16 @@ def report(res):
           f"**{res['K2_D2_collapse_confirmed']}**\n")
 
     print("## (K3) bounded fifth-root vs growing real-q₀\n")
-    print(f"- max |[α]_k| at fifth root = 1/sin(π/5) = {res['K3_root_qdim_bound_1_over_sin_pi5']:.4f}")
-    print(f"- max target ratio = {res['K3_max_target_ratio']:.4f} "
+    print(f"- max |[α]_k| at fifth root = 1/sin(π/5) = {mp.nstr(mpf(res['K3_root_qdim_bound_1_over_sin_pi5']), 5)}")
+    print(f"- max target ratio = {mp.nstr(mpf(res['K3_max_target_ratio']), 5)} "
           f"(> root bound: **{res['K3_target_exceeds_root_bound']}**)")
     print("  ⇒ the target ratio-vector is a REAL-q₀ (growing) object; the root modulus cannot reach it.\n")
 
     print("## (K4) split node / mark-6 obstruction\n")
     print(f"- mark 6 > fibre order 5 ⇒ not a single p₃=5 Wilson colour: **{res['K4_mark6_exceeds_fibre_order']}**")
-    print(f"- 3⊕3′ two-block 2·[3]_k = {res['K4_two_block_2x_qdim3_flat1']:.4f} (flat1), "
-          f"{res['K4_two_block_2x_qdim3_flat2']:.4f} (flat2) vs target [5]_q₀+1 = "
-          f"{res['K4_target_split_value']:.4f}: reproduces = **{res['K4_two_block_reproduces_split']}**\n")
+    print(f"- 3⊕3′ two-block 2·[3]_k = {mp.nstr(mpf(res['K4_two_block_2x_qdim3_flat1']), 5)} (flat1), "
+          f"{mp.nstr(mpf(res['K4_two_block_2x_qdim3_flat2']), 5)} (flat2) vs target [5]_q₀+1 = "
+          f"{mp.nstr(mpf(res['K4_target_split_value']), 5)}: reproduces = **{res['K4_two_block_reproduces_split']}**\n")
 
     print("## VERDICT\n")
     print(f"- colored-LR-at-Σ(2,3,5)-root carries the value map: "

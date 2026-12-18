@@ -29,8 +29,8 @@ export default proposition({
     "discrete-time",
     "information-theory",
   ],
+  proofs: ["prf:reeb-operations-per-planck"],
   uses: [
     "def:planck-time",
-    "rem:discrete-planck-step",
   ],
 });

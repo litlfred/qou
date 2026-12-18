@@ -157,7 +157,7 @@ def categorical_comparison(ame):
     E0 = me / (q0 * (q0 - 1))
     L = {}
     for key, (Z, N) in (("pp", (2, 0)), ("pn", (1, 1)), ("nn", (0, 2))):
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         L[key] = mp.log(mp.mpf(str(tf)) / mp.mpf(str(ta)))
     print(f"\n[categorical] E0={mp.nstr(E0, 5)} MeV; bond L: pp={mp.nstr(L['pp'], 4)} "
           f"pn={mp.nstr(L['pn'], 4)} nn={mp.nstr(L['nn'], 4)}  (live tr_m_atom_zn at q0, 50 dps)")

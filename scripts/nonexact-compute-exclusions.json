@@ -10,6 +10,9 @@
   "computations/float64_entry_tracer.py": {
    "*": "QA tool that traces float64 entry points; names the pattern"
   },
+  "computations/probes/sodium_qe_chain/resistivity_from_a2f.py": {
+   "precision": "Material-side probe: evaluates rho(T) from numerical DFT alpha^2F tables (Quantum ESPRESSO/EPW output), so it cannot be exact; no paper or Lean use. Owner card tap 2026-12-14 10:15Z \"Admit it (Strangler-admit line)\", PR #14135."
+  },
   "computations/witness_raw_float64_audit.py": {
    "*": "QA tool auditing raw float64 witnesses; names the pattern"
   },
@@ -70,6 +73,15 @@
   "computations/probes/shell_coulomb_attribution/frdm_refit_probe.py": {
    "fit": "regression diagnostic explicitly not a derivation (docstring: 'labelled diagnostic ... Nothing is wired'); lstsq refits a smooth baseline to residuals vs AME"
   },
+  "computations/probes/shell_well_depth_gap2/shell_well_depth_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side D1 detrend of the binding residual against AME2020 (heavy/light RMS arm); scores a frozen shell well, enters no rule and no proof; owner card tap 2026-12-14 23:32Z \"Admit all three\", PR #14440"
+  },
+  "computations/probes/shell_well_depth_gap2/shell_well_depth_cfcc_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side D1 detrend of the binding residual against AME2020 (heavy/light RMS arm); scores a frozen shell well, enters no rule and no proof; owner card tap 2026-12-14 23:32Z \"Admit all three\", PR #14440"
+  },
+  "computations/probes/shell_well_depth_gap2/shell_well_depth_joint_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side D1 detrend of the binding residual against AME2020 (heavy/light RMS arm); scores a frozen shell well, enters no rule and no proof; owner card tap 2026-12-14 23:32Z \"Admit all three\", PR #14440"
+  },
   "computations/probes/shell_coulomb_attribution/redetrend_shell_probe.py": {
    "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic only; no coefficient enters the compute ... Nothing is wired')"
   },
@@ -87,6 +99,12 @@
   },
   "computations/probes/beta_isospin_step/score.py": {
    "literal": "DNP_M typed 0.8364328794247058 differs from the producing witness (0.836432879424691707) by 1.4e-14; swapping it would move this probe's output, so it is kept until the owner decides which value governs"
+  },
+  "computations/probes/lamb_bethe_log_exact/bethe_log_exact.py": {
+   "quadrature": "the hydrogen continuum dipole density carries the Sommerfeld factor |Gamma(1 + i/k)|^2 e^{pi/k}; ln k0 has no closed form, so the quadrature is the computation (same class as neutron_phase_space_factor_probe.py); reproduces the literature value, nothing wired"
+  },
+  "computations/probes/lamb_q_continuum/q_continuum_probe.py": {
+   "quadrature": "negative probe: shows the q-Gamma-weighted continuum moments diverge at every q > 1 (the integrand grows like e^{pi/k}); the divergence, not a value, is the result; nothing wired"
   },
   "computations/probes/neutron_phase_space_factor_probe.py": {
    "quadrature": "the integrand carries the relativistic Fermi function (complex Gamma function); no closed form exists, so the quadrature is the computation"
@@ -173,6 +191,66 @@
   },
   "computations/audits/truncating_open_import_audit.py": {
    "*": "QA tool that audits truncating open() calls; names the pattern, computes nothing"
+  },
+  "computations/probes/continuum_and_scales/kl_mue_probe.py": {
+   "*": "comparison-only estimate of BR(K_L -> mu e) against the measured E871 limit; the measured-inverse root find computes no value used in the paper (owner card 2026-12-13, 'Exclude it, comparison only')"
+  },
+  "computations/probes/twist_exponent_ilp/twist_exponent_ilp_probe.py": {
+   "precision": "Exploratory preregistered probe (computations/probes/twist_exponent_ilp/PREREGISTRATION.md): mpmath at 40 digits for Hecke block characters at the corpus q pin; no paper or Lean use. Owner card tap 2026-12-14 20:34Z \"Admit it (exclusion line)\" (thread \"Update the shape-of-a-drum work for the vacuum ring\").",
+   "fit": "No fitting routine is called: 'argmin' is a local variable holding the discrete minimum over a finite feasible set of ILP states."
+  },
+  "computations/probes/twist_exponent_ilp/twist_exponent_two_particle_probe.py": {
+   "precision": "Exploratory preregistered probe (computations/probes/twist_exponent_ilp/PREREGISTRATION.md): mpmath at 40 digits for Hecke block characters at the corpus q pin; no paper or Lean use. Owner card tap 2026-12-14 20:34Z \"Admit it (exclusion line)\" (thread \"Update the shape-of-a-drum work for the vacuum ring\").",
+   "fit": "No fitting routine is called: 'argmin' is a local variable holding the discrete minimum over a finite feasible set of ILP states."
+  },
+  "computations/probes/twist_exponent_ilp/why_bond_power_two.py": {
+   "precision": "Exploratory preregistered probe (computations/probes/twist_exponent_ilp/PREREGISTRATION.md): mpmath at 40 digits for Hecke block characters at the corpus q pin; no paper or Lean use. Owner card tap 2026-12-14 20:34Z \"Admit it (exclusion line)\" (thread \"Update the shape-of-a-drum work for the vacuum ring\")."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/probe.py": {
+   "precision": "sets mpmath precision for a float diagnostic of arm_4. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t10_bulk_vertex.py": {
+   "fit": "least-squares regression of bulk residual shares. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t11_321_shape.py": {
+   "fit": "least-squares shape regression of [3,2,1] channel residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t14_q_oscillator.py": {
+   "precision": "mpmath precision for q-oscillator spectrum at q0 (diagnostic magic-number comparison). Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t15_q_bessel_well.py": {
+   "rootfind": "numerical zeros of Hahn-Exton q-Bessel J3 (diagnostic shell spectrum). Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257.",
+   "precision": "mpmath precision for the q-Bessel zeros. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t17_q_spin_orbit.py": {
+   "precision": "mpmath precision for q-deformed spin-orbit spectrum (diagnostic). Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t4_isobar.py": {
+   "fit": "within-isobar Z-slope regression of residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t5_coulomb_arms.py": {
+   "fit": "regression of residuals across Coulomb-radius arms. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t8_symmetry_intercepts.py": {
+   "fit": "symmetry-term intercept regression of residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/heavy_overbinding_macroscopic/t9_linear_d.py": {
+   "fit": "linear-in-D regression of residuals. Diagnostic probe of the float production arm (arm_4) against AME/NUBASE residuals; no paper block or Lean uses it. Owner card tap 2026-12-14 21:30Z \"Admit them (exclusion lines)\", PR #14257."
+  },
+  "computations/probes/fcc_site_sum_ball_limit/ce_limit.py": {
+   "*": "Checks the proved limit c_E(A) -> c_fcc of prop:fcc-site-sum-ball-limit (Lean fccSiteSumBall_limit) by direct float64 lattice sums; no paper or Lean use of its numbers."
+  },
+  "computations/probes/fcc_site_sum_ball_limit/madelung_coefficient.py": {
+   "*": "Numerical support for the conjectured A^(-2/3) coefficient (FCC Wigner-lattice Madelung constant, cited) in prop:fcc-site-sum-ball-limit; float64 lattice sums, no paper or Lean use of its numbers beyond the quoted table."
+  },
+  "computations/probes/fcc_wulff_stiffness/continuum_check.py": {
+   "*": "Checks the proved closed form of prop:fcc-missing-bond-quadrupole-stiffness (Lean stiffness_closed_form) by float64 surface quadrature; preregistered C1, no paper or Lean use of its numbers."
+  },
+  "computations/probes/fcc_wulff_stiffness/lattice_check.py": {
+   "*": "Checks the proved large-A limit of prop:fcc-missing-bond-quadrupole-stiffness by integer missing-bond counts on an offset grid (preregistered C2); no paper or Lean use of its numbers."
+  },
+  "computations/probes/fcc_wulff_stiffness/probe_window_fit.py": {
+   "*": "Reproduces PR 14459's own quadratic+cubic least-squares window on the proved continuum curve, to compare like with like; diagnostic, no paper or Lean use of its numbers."
   }
  },
  "rust": {

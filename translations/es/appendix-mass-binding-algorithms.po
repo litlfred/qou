@@ -38,5 +38,14 @@ msgstr "Ejemplos de estructura de capas y de matrices de transferencia de átomo
 
 #: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
-msgid "Exact $5_2$ trace-field and Habiro star identities"
-msgstr "Identidades exactas del cuerpo de trazas de $5_2$ y de la estrella de Habiro"
+msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+msgstr "Cuerpo de trazas exacto de $5_2$, regla de suma de silla y espectro de quiralidad"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
+msgstr "Matrices de Stokes unimodulares, transporte de nivel siete y certificados de altura de colisión"
+
+#~ msgctxt "title"
+#~ msgid "Exact $5_2$ trace-field and Habiro star identities"
+#~ msgstr "Identidades exactas del cuerpo de trazas de $5_2$ y de la estrella de Habiro"

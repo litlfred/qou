@@ -55,9 +55,10 @@ theorem periods_linearIndependent (b : ℂ) (hb : b ≠ 0) (himb2 : (b ^ 2).im �
     exact (mul_eq_zero.mp this).resolve_left hI
   -- multiply by b (≠0): s*b² + t = 0.
   have e2 : (s : ℂ) * b ^ 2 + (t : ℂ) = 0 := by
-    have := congrArg (· * b) e1
-    field_simp at this
-    linear_combination this
+    calc (s : ℂ) * b ^ 2 + (t : ℂ)
+        = ((s : ℂ) * b) * b + ((t : ℂ) / b) * b := by rw [div_mul_cancel₀ _ hb]; ring
+      _ = ((s : ℂ) * b + (t : ℂ) / b) * b := by ring
+      _ = 0 := by rw [e1, zero_mul]
   -- take imaginary parts: s*Im(b²) = 0 ⇒ s = 0.
   have him : (s : ℝ) * (b ^ 2).im = 0 := by
     have h := congrArg Complex.im e2

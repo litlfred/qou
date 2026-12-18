@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:lepton-tower-h-n-plus-1-branching",
+export default identification({
+  label: "ident:lepton-tower-h-n-plus-1-branching",
   lean: {
     ref: "qou:QOU.BraidKnot.LeptonTowerHnPlus1.lepton_xi",
     validation: "not_checked",

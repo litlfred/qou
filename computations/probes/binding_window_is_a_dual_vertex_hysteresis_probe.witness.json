@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T04:44:48.324603+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T00:59:34.336121+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "A1_three_fold_tie_is_an_identity_in_q",
@@ -34,7 +34,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "proton 0.477184741892 vs 0.477184741892 (4.1e-15); neutron 0.569840334438 vs 0.569840290564 (4.4e-08)"
+      "source": "proton 0.477184741892 vs 0.477184741892 (4.5e-15); neutron 0.569840334438 vs 0.569840290564 (4.4e-08)"
     },
     {
       "name": "A5_gap_iff_vertices_differ",
@@ -54,26 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 29,
+  "durationMs": 27,
   "computation": "binding_window_is_a_dual_vertex_hysteresis_probe",
   "scriptFile": "binding_window_is_a_dual_vertex_hysteresis_probe.py",
-  "scriptHash": "b3a02b120ff5",
-  "scriptCommitSha": "e284e262f79ba2fc079f5a32d70b7c092087cd98",
+  "scriptHash": "5c905a9f423b",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

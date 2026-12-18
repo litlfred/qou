@@ -96,6 +96,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from witness_base import WitnessBuilder  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 
@@ -111,7 +112,7 @@ mubar = _mubar_mod.mubar
 
 # The same four isotopes and the same position sampling as the probe being corrected,
 # so the all-positive arm is a like-for-like reproduction rather than a new experiment.
-ISOTOPES = [(2, 2, "4He"), (3, 3, "6Li"), (4, 4, "8Be"), (5, 5, "10B")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("4He", "6Li", "8Be", "10B")]
 POSITION_SAMPLES = 8
 SIGN_PATTERNS = list(itertools.product([1, -1], repeat=4))
 ALL_POSITIVE = (1, 1, 1, 1)

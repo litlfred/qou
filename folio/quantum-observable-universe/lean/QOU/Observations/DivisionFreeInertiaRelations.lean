@@ -19,9 +19,9 @@ theorem lagrange_split (m₁ m₂ a b : R) :
     (m₁ + m₂) * (m₁ * a ^ 2 + m₂ * b ^ 2) = m₁ * m₂ * (a + b) ^ 2 + (m₁ * a - m₂ * b) ^ 2 := by
   ring
 
-/-- Series law `1/μ = 1/m₁ + 1/m₂` as the relation `m₁ m₂ = μ (m₁ + m₂)`: no inverse of anything. -/
-theorem series_relation (m₁ m₂ μ : R) (h : μ * (m₁ + m₂) = m₁ * m₂) :
-    μ * (m₁ + m₂) = m₁ * m₂ := h
+-- `series_relation` restated the hypothesis `h` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch2/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `h`.
 
 /-- Chain dispersion: `s = (ω − ω₀)(ω + ω₀)`: no inverse of `ω + ω₀`. -/
 theorem omega_sq_sub (ω ω₀ g s : R) (h0 : ω₀ ^ 2 = g) (h : ω ^ 2 = g + s) :

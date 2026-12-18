@@ -88,8 +88,13 @@ author-facing: `one-voice-style-guide.md` → "The Milnor exposition standard"):
 `12 ≤ T ≤ 15` → **warn**; `T ≤ 11` → **fail**. Perfection is the bar.
 
 Also flag the deterministic narrative defects (independent of the score):
-- **proof-sketch-vs-kind** — a provable-kind block presenting "Proof
-  (sketch)"/an incompleteness admission.
+- **proof-sketch-vs-kind** — a proof block whose Markdown is only a sketch
+  (or admits it is incomplete) but is not marked `sketch: true`. Owner,
+  2026-12-18: a sketch is a proof block with `sketch: true`, rendered
+  "Proof (sketch)" and warned by QA (`proof-sketch`); the QA rule
+  `proof-sketch-candidate` lists unmarked proofs that read like sketches.
+  Mark it (or set `sketch: false` once reviewed as a full proof); do not
+  demote it to a remark.
 - **proof-no-lean-mention-in-prose** — prose naming the Lean/sorry/Mathlib
   apparatus.
 - **proof-cross-block-duplication** — a proof authored twice across
@@ -117,8 +122,9 @@ Resolve agents edit `.md` prose only. They **must not**:
 - change any mathematical statement, definition, equation, hypothesis, or
   proof step;
 - invent mathematics or fake a proof;
-- convert a "Proof (sketch)" to "Proof" unless the complete argument is
-  **already present** (else leave it and set `needs_owner`).
+- clear `sketch: true` (turning "Proof (sketch)" into "Proof") unless the
+  complete argument is **already present** (else leave it and set
+  `needs_owner`).
 
 **DO-NOT-TOUCH-DERIVATIONS rule (STRICT, added 2026-07-04 after a live
 incident).** A resolve agent must **not edit the prose of a derivation,

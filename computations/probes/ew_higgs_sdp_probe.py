@@ -54,7 +54,7 @@ import mpmath as mp
 from _precision import set_compute_dps, fmt
 from qou_substrate.constants import Q_50_DIGIT_STR
 
-# Ref: [leitner2026] conj:electroweak-higgs-torus-link-triplet
+# Ref: [leitner2026] ident:electroweak-higgs-torus-link-triplet
 set_compute_dps()
 Q_PROTON = mp.mpf(Q_50_DIGIT_STR)  # proton pin (package layer)
 

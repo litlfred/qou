@@ -30,9 +30,11 @@ variable {R : Type*} [CommRing R]
 def IsBT {μ : YoungDiagram} {M : ℕ} (T : Cell μ → Fin M) : Prop :=
   IsRSSYT (fun c => (T c : ℕ))
 
+private instance decIsBT {μ : YoungDiagram} {M : ℕ} (T : Cell μ → Fin M) : Decidable (IsBT T) := by
+  unfold IsBT IsRSSYT; infer_instance
+
 /-- The weighted sum over reverse semistandard tableaux with entries below `M`. -/
 noncomputable def bsum (μ : YoungDiagram) (M : ℕ) (x : Fin M → R) : R := by
-  classical
   exact ∑ T ∈ univ.filter (fun T : Cell μ → Fin M => IsBT T), ∏ c, x (T c)
 
 /-- Row lengths of `μ`, smallest first, padded to length `N`. -/
@@ -82,7 +84,6 @@ section Strip
 
 variable {μ : YoungDiagram} {N : ℕ}
 
-open Classical in
 /-- The entry of `T` at `(r, col)`, read as a natural number, and `0` off the diagram. -/
 def tv (T : Cell μ → Fin (N + 1)) (r col : ℕ) : ℕ :=
   if h : (r, col) ∈ μ.cells then T ⟨(r, col), h⟩ else 0
@@ -105,12 +106,10 @@ theorem tv_pos_left (T : Cell μ → Fin (N + 1)) (hT : IsBT T) (r col : ℕ)
 
 /-- The number of nonzero entries in row `r`. -/
 def cnt (T : Cell μ → Fin (N + 1)) (r : ℕ) : ℕ := by
-  classical
   exact ((range (μ.rowLen r)).filter (fun col => 1 ≤ tv T r col)).card
 
 theorem lt_cnt_iff (T : Cell μ → Fin (N + 1)) (hT : IsBT T) (r col : ℕ)
     (hc : col < μ.rowLen r) : col < cnt T r ↔ 1 ≤ tv T r col := by
-  classical
   have h := filter_range_eq_range (p := fun col => 1 ≤ tv T r col)
     (fun c hc => tv_pos_left T hT r c hc) (μ.rowLen r)
   have hmem : col ∈ (range (μ.rowLen r)).filter (fun col => 1 ≤ tv T r col)
@@ -122,7 +121,6 @@ theorem lt_cnt_iff (T : Cell μ → Fin (N + 1)) (hT : IsBT T) (r col : ℕ)
   · intro h1; exact hmem.mp ⟨hc, h1⟩
 
 theorem cnt_le (T : Cell μ → Fin (N + 1)) (r : ℕ) : cnt T r ≤ μ.rowLen r := by
-  classical
   unfold cnt
   exact (card_filter_le _ _).trans (card_range _).le
 
@@ -256,6 +254,9 @@ theorem Lk_rev (k : KIdx μ N) (j : Fin N) : Lk k (N - 1 - j) = μ.rowLen (N - j
 def P (k : KIdx μ N) (T : Cell μ → Fin (N + 1)) : Prop :=
   ∀ c : Cell μ, (1 ≤ (T c : ℕ) ↔ c.1.2 < Lk k c.1.1)
 
+private instance decP (k : KIdx μ N) (T : Cell μ → Fin (N + 1)) : Decidable (P k T) := by
+  unfold P; infer_instance
+
 /-- The strip index of a tableau: row `N − 1 − j` keeps `cnt` nonzero entries. -/
 def kOf (T : Cell μ → Fin (N + 1)) (hT : IsBT T) : KIdx μ N := fun j =>
   ⟨cnt T (N - 1 - j) - μ.rowLen (N - j), by
@@ -325,7 +326,6 @@ def res (k : KIdx μ N) (T : Cell μ → Fin (N + 1)) : Cell (dk k) → Fin N :=
     have := (T (incl k c)).2
     omega⟩
 
-open Classical in
 /-- Raise every entry by one and fill the strip with zeros. -/
 def ext (k : KIdx μ N) (T : Cell (dk k) → Fin N) : Cell μ → Fin (N + 1) := fun c =>
   if h : c.1 ∈ (dk k).cells then (T ⟨c.1, h⟩).succ else 0
@@ -397,12 +397,10 @@ theorem ext_isBT (k : KIdx μ N) (hμ : μ.colLen 0 ≤ N + 1) {T : Cell (dk k) 
       · intro h; exact absurd h (by omega)
       · intro h; exact absurd ((mem_dk k c.1).mpr ⟨c.2, h⟩) hc
 
-open Classical in
 /-- The number of zeros a tableau in the fibre of `k` carries. -/
 def Zc (k : KIdx μ N) : ℕ :=
   (univ.filter fun c : Cell μ => c.1 ∉ (dk k).cells).card
 
-open Classical in
 theorem sum_fiber (k : KIdx μ N) (hμ : μ.colLen 0 ≤ N + 1) (x : Fin (N + 1) → R) :
     ∑ T ∈ univ.filter (fun T : Cell μ → Fin (N + 1) => IsBT T ∧ P k T), ∏ c, x (T c)
       = x 0 ^ Zc k * bsum (dk k) N (Fin.tail x) := by
@@ -458,7 +456,6 @@ theorem sum_fiber (k : KIdx μ N) (hμ : μ.colLen 0 ≤ N + 1) (x : Fin (N + 1)
       simp only [res, incl, Fin.val_succ, Subtype.coe_eta]
       omega
 
-open Classical in
 /-- **Strip decomposition.** -/
 theorem bsum_succ (hμ : μ.colLen 0 ≤ N + 1) (x : Fin (N + 1) → R) :
     bsum μ (N + 1) x = ∑ k : KIdx μ N, x 0 ^ Zc k * bsum (dk k) N (Fin.tail x) := by
@@ -480,7 +477,6 @@ theorem bsum_succ (hμ : μ.colLen 0 ≤ N + 1) (x : Fin (N + 1) → R) :
   refine sum_congr rfl fun T _ => ?_
   by_cases h : IsBT T <;> by_cases h' : P k T <;> simp [h, h']
 
-open Classical in
 theorem Zc_eq_sum (k : KIdx μ N) (hμ : μ.colLen 0 ≤ N + 1) :
     Zc k = ∑ r ∈ range (N + 1), (μ.rowLen r - Lk k r) := by
   have hset : (univ.filter fun c : Cell μ => c.1 ∉ (dk k).cells).map (Function.Embedding.subtype _)
@@ -533,7 +529,6 @@ end Strip
 /-- **Reverse tableaux with entries below `N` are counted by the Schur polynomial.** -/
 theorem bsum_eq_schur (N : ℕ) (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ N) (x : Fin N → R) :
     bsum μ N x = schur N (seq N μ) x := by
-  classical
   induction N generalizing μ with
   | zero =>
     have hempty : μ.cells = ∅ := by

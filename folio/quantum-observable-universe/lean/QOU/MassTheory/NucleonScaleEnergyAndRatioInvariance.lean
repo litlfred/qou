@@ -39,7 +39,8 @@ theorem scaleDenomProduct_eq_scaleDenomTick (me q0 : ℝ) (hq0 : q0 ≠ 0) :
       me / scaleDenomProduct q0 = me / scaleDenomTick q0 := by
   unfold scaleDenomProduct scaleDenomTick
   have h_denom : q0 * (q0 - 1) = q0 ^ 2 * (1 - 1 / q0) := by
-    field_simp [hq0]
+    have hq : 1 / q0 * q0 = 1 := one_div_mul_cancel hq0
+    linear_combination q0 * hq
   refine ⟨h_denom, ?_⟩
   rw [h_denom]
 
@@ -56,8 +57,8 @@ theorem reciprocalSumParam_le_half (x : ℝ) (hx : 0 < x) :
   unfold reciprocalSumParam
   have hx_ne : x ≠ 0 := ne_of_gt hx
   have h_sq_id : (x + 1 / x) - 2 = (x - 1) ^ 2 / x := by
-    field_simp [hx_ne]
-    ring
+    rw [eq_div_iff hx_ne]
+    linear_combination one_div_mul_cancel hx_ne
   have h_nonneg : 0 ≤ (x - 1) ^ 2 / x :=
     div_nonneg (sq_nonneg (x - 1)) (le_of_lt hx)
   have h_ge2 : 2 ≤ x + 1 / x := by

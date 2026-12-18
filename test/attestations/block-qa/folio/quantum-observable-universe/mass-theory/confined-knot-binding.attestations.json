@@ -51,6 +51,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "98daf1efbb59",
+          "ts": "5dc96ecb45fd",
+          "lean": "710f811a8926",
+          "lean_statement": "c388993fa749"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b3-indep-review-2026-12-08b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:42:48.084Z",
+        "reviewed_sha": "35eb0d41207fa709f03d1481d057ed36c5b518fe",
+        "evidence": "QOU.BraidKnot.confined_knot_binding over CommRing R with Invertible 2, q unit: (i) Wsym=Walt -> crossingVolume at (1,-H_A/2) = Wstd*(z - H_A/2); (ii) if (q^2+1)/(2q) is a unit, Wsym*chiSym+Walt*chiAlt=0 iff Wsym=Walt (via extremal_channels_symmetric_crossing = (Wsym-Walt)(q^2+1)/(2q)); supporting chiSym/chiAlt_symmetric_crossing, confined_knot_extremal_cancellation. lean exit 0, axioms propext/Classical.choice/Quot.sound only",
+        "notes": "Narrative now derives the (Wsym-Walt)(q^2+1)/(2q) combination and the unequal-weight failure, matching part (ii); y_(1,1,1)=0≠y_(3) taken as input from the Markov weights"
+      },
+      {
+        "field_hash": {
+          "md": "a1ec10f6b57f",
+          "ts": "9d950cc41c7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:ah-b3-indep-review-2026-12-08b at 2026-12-08T01:42:48.084Z (md hash 98daf1efbb59) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:ah-b3-indep-review-2026-12-08b",
+          "reviewed_at": "2026-12-08T01:42:48.084Z",
+          "md": "98daf1efbb59"
+        }
       }
     ],
     "proof-statement-integrity": [
