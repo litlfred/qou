@@ -16,12 +16,6 @@ export default proposition({
   cites: [
     "caswell1974",
     "chetyrkin-kniehl-steinhauser1997",
-    "gross-wilczek1973",
-    "politzer1973",
-    "jones1974",
-    "gardi-grunberg-karliner1998",
-    "vanritbergen-vermaseren-larin1997",
-    "czakon2005",
   ],
   tags: [
     "appendix",
