@@ -1929,10 +1929,6 @@
   "QOU/BraidsAndKnots/NonResonantInt.lean": {
    "field-tactic": 1
   },
-  "QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
-   "field-class": 1,
-   "field-tactic": 6
-  },
   "QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
    "field-class": 1,
    "field-tactic": 8
