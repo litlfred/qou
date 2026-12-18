@@ -61,7 +61,7 @@ theorem rCheckMat_deltaE (m m' : ℕ) (hint : ∀ k < rOrder m m', qint (s ^ 2) 
     submatrix_mul _ _ _ Prod.swap _ Prod.swap_bijective]
   congr 1
   ext x y
-  simp only [submatrix_apply, Prod.swap, add_apply, kroneckerMap_apply, one_apply]
+  simp only [submatrix_apply, Prod.swap, add_apply (A := _), kroneckerMap_apply, one_apply]
   ring
 
 /-- **The monodromy commutes with `Δ(K)`.** -/
@@ -99,7 +99,7 @@ theorem deltaE_cupCol (q : 𝕜) (hq : q ≠ 0) (m : ℕ) (hint : ∀ p < m, qin
   ext x u
   have := congrFun h x
   simp only [mulVec, dotProduct] at this
-  simp only [mul_apply, cupCol, of_apply, zero_apply]
+  simp only [mul_apply, cupCol, of_apply, zero_apply (i := _)]
   exact this
 
 theorem deltaK_cupCol (q : 𝕜) (hq : q ≠ 0) (m : ℕ) :
@@ -118,7 +118,7 @@ theorem capRow_deltaE (q : 𝕜) (hq : q ≠ 0) (m : ℕ)
   ext u x
   have := congrFun h x
   simp only [vecMul, dotProduct] at this
-  simp only [mul_apply, capRow, of_apply, zero_apply]
+  simp only [mul_apply, capRow, of_apply, zero_apply (i := _)]
   exact this
 
 /-! ### The four-fold tensor -/
@@ -153,7 +153,7 @@ theorem delta4E_regroup (q : 𝕜) (m : ℕ) :
   unfold delta4E delta4E'
   rw [h1]
   ext ⟨⟨c, d⟩, ⟨p, g⟩⟩ ⟨⟨c', d'⟩, ⟨p', g'⟩⟩
-  simp only [regroup, Equiv.coe_fn_mk, submatrix_apply, deltaE, deltaK, add_apply,
+  simp only [regroup, Equiv.coe_fn_mk, submatrix_apply, deltaE, deltaK, add_apply (A := _),
     kroneckerMap_apply]
   ring
 

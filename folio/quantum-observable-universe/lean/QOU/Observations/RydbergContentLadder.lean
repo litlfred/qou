@@ -226,7 +226,7 @@ representation by the scalar `q^{2 c}`, and its integer exponent `c` satisfies
 is the dimension of the `sl₂` irrep, and every `n ≥ 1` occurs. -/
 theorem murphyProd_twoRow_pauli {F : Type*} [Field F] (q : F) (hq0 : q ≠ 0)
     (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (a b n : ℕ) (hab : b ≤ a)
-    (hN : (YoungDiagram.ofRowLens [a, b] (by simpa using hab)).cells.card = n + 1) :
+    (hN : (YoungDiagram.ofRowLens [a, b] (List.sortedGE_iff_pairwise.mpr (by simpa using hab))).cells.card = n + 1) :
     QOU.SchurWeyl.SeminormalRep.seminormalRep q hq0 hq2 n hN
         (QOU.SchurWeyl.murphyProd F q q⁻¹ n n)
       = (q ^ (2 * contentSum a b)) • (1 : Matrix _ _ F)

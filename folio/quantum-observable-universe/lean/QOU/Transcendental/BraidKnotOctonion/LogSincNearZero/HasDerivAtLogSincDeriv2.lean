@@ -22,6 +22,7 @@ theorem hasDerivAt_logSinc_deriv2 {x : ℝ} (hx : 0 < x) (hxpi : x < π) :
   have h1 : HasDerivAt (fun y : ℝ => 1 / y ^ 2) (-(2 / x ^ 3)) x := by
     have hx2 : HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
       have h := (hasDerivAt_id x).pow 2; norm_num at h; convert h using 1
+      all_goals try (funext _; rfl)
     have h := hx2.inv (by positivity)
     simp only [one_div]
     convert h using 1
@@ -33,6 +34,7 @@ theorem hasDerivAt_logSinc_deriv2 {x : ℝ} (hx : 0 < x) (hxpi : x < π) :
       have h := (Real.hasDerivAt_sin x).pow 2
       norm_num at h
       convert h using 1
+      all_goals try (funext _; rfl)
     have h := hs2.inv (by positivity)
     simp only [one_div]
     convert h using 1

@@ -201,6 +201,11 @@ theorem i2K_one : i2K K 1 = 1 := by
 theorem copK_one : copK K 1 = 1 := by
   rw [Algebra.TensorProduct.one_def, copK_tmul, map_one]; rfl
 
+/-- Lean v4.35 port: inside the search for `RightDistribClass (K ⊗ (F2 ⊗ F2))` instance
+resolution caches a failure for `Semiring (F2 ⊗ F2)`; naming the (inferred) instance locally
+lets the search find it first. -/
+noncomputable local instance instSemiringF2F2 : Semiring (F2 ⊗[ℚ] F2) := inferInstance
+
 variable (K) in
 /-- `K ⊗ FF2 m`: the span of `k ⊗ (u ⊗ v)`, `u, v` words with `|u| + |v| ≥ m`. -/
 def FF2K (m : ℕ) : Submodule ℚ (K ⊗[ℚ] (F2 ⊗[ℚ] F2)) :=
@@ -435,6 +440,10 @@ end OverK
 
 /-! ## Group-likeness of the rational exponential (piece 2, rational half) -/
 
+/-- Lean v4.35 port: see `instSemiringF2F2` in section `OverK`; this copy covers the rest of
+the file. -/
+noncomputable local instance instSemiringF2F2' : Semiring (F2 ⊗[ℚ] F2) := inferInstance
+
 section ExpGroupLike
 
 theorem dY_primitive {y : F2} (hy : IsPrimitive y) (i : Fin 2) : IsPrimitive (dY y i) := by
@@ -542,6 +551,7 @@ section Subst
 
 variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Two `K`-algebra maps out of `K ⊗ ℚ⟨X, Y⟩` congruent modulo `FF2K m` on `X` and `Y` are
 congruent modulo `FF2K m` everywhere. -/
 theorem sub_mem_FF2K_of_gen {m : ℕ} (f g : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2))
@@ -555,7 +565,7 @@ theorem sub_mem_FF2K_of_gen {m : ℕ} (f g : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] 
         rw [Algebra.algebraMap_eq_smul_one, tmul_smul, Algebra.TensorProduct.one_def]
       have h1 : f 1 = g 1 := by
         rw [← (algebraMap K (K ⊗[ℚ] F2)).map_one, f.commutes, g.commutes]
-      rw [e, map_rat_smul, map_rat_smul, h1, sub_self]
+      rw [e, ← algebraMap_smul K r (1 : K ⊗[ℚ] F2), map_smul, map_smul, h1, sub_self]
       exact zero_mem _
     | grade1 i => fin_cases i; exacts [hX, hY]
     | mul p q hp hq =>
@@ -585,7 +595,7 @@ def substK (a b : F2) : K ⊗[ℚ] F2 →ₐ[K] K ⊗[ℚ] F2 :=
 
 variable (K) in
 /-- The same substitution in both tensor factors of `K ⊗ (ℚ⟨X, Y⟩ ⊗ ℚ⟨X, Y⟩)`. -/
-def substK2 (a b : F2) :
+noncomputable def substK2 (a b : F2) :
     K ⊗[ℚ] (F2 ⊗[ℚ] F2) →ₐ[K] K ⊗[ℚ] (F2 ⊗[ℚ] F2) :=
   Algebra.TensorProduct.map (AlgHom.id K K) (Algebra.TensorProduct.map (eval a b) (eval a b))
 

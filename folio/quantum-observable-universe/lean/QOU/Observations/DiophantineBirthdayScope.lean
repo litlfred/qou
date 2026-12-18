@@ -82,13 +82,13 @@ it has to fit inside `[0, ω]` for *both* classes of number. -/
 Directly the `birthday_ofReal_le_omega` axiom, named here because it is the constraint the
 conjecture has to live inside. -/
 theorem birthday_ofReal_le_omega' (r : ℝ) :
-    birthday (ofReal r : K) ≤ Ordinal.omega0 :=
+    birthday (ofReal (K := K) r) ≤ Ordinal.omega0 :=
   birthday_ofReal_le_omega r
 
 /-- Both classes of real are confined to the same interval; the axioms distinguish
 nothing. -/
 theorem birthday_ofReal_mem_Iic (r : ℝ) :
-    birthday (ofReal r : K) ∈ Set.Iic Ordinal.omega0 :=
+    birthday (ofReal (K := K) r) ∈ Set.Iic Ordinal.omega0 :=
   birthday_ofReal_le_omega' r
 
 /-! ## §2 — equal birthdays are indistinguishable by any birthday-only criterion
@@ -106,17 +106,17 @@ Combined with Conway's `birthday(√2) = ω = birthday(π)` (cited in the header
 derivable from these axioms), this is why `conj:diophantine-birthday` cannot be a
 statement about `birthday ∘ ofReal`. -/
 theorem no_birthday_only_separation {a b : ℝ}
-    (h : birthday (ofReal a : K) = birthday (ofReal b : K)) :
-    ∀ P : Ordinal → Prop, P (birthday (ofReal a : K)) ↔ P (birthday (ofReal b : K)) := by
+    (h : birthday (ofReal (K := K) a) = birthday (ofReal (K := K) b)) :
+    ∀ P : Ordinal → Prop, P (birthday (ofReal (K := K) a)) ↔ P (birthday (ofReal (K := K) b)) := by
   intro P
   rw [h]
 
 /-- The same statement in the form the conjecture would need to contradict: there is **no**
 predicate on ordinals witnessing a separation between two reals of equal birthday. -/
 theorem not_exists_birthday_separator {a b : ℝ}
-    (h : birthday (ofReal a : K) = birthday (ofReal b : K)) :
+    (h : birthday (ofReal (K := K) a) = birthday (ofReal (K := K) b)) :
     ¬ ∃ P : Ordinal → Prop,
-        P (birthday (ofReal a : K)) ∧ ¬ P (birthday (ofReal b : K)) := by
+        P (birthday (ofReal (K := K) a)) ∧ ¬ P (birthday (ofReal (K := K) b)) := by
   rintro ⟨P, hPa, hPb⟩
   exact hPb ((no_birthday_only_separation (K := K) h P).mp hPa)
 

@@ -171,7 +171,7 @@ theorem dyBirthday_of_not {x : ℝ*} (h : ¬ StdDyadic x) : dyBirthday x = Ordin
 
 theorem dyBirthday_le_omega (x : ℝ*) : dyBirthday x ≤ Ordinal.omega0 := by
   by_cases h : StdDyadic x
-  · rw [dyBirthday, dif_pos h]; exact (Ordinal.nat_lt_omega0 _).le
+  · rw [dyBirthday, dif_pos h]; exact (Ordinal.natCast_lt_omega0 _).le
   · rw [dyBirthday_of_not h]
 
 /-- Natural sum of two finite days is their sum. -/
@@ -259,7 +259,7 @@ noncomputable def birthdayFaithfulDyadic :
 
 /-- A standard real is below `ω` and below `ω + 1`. -/
 theorem coe_lt_omega (r : ℝ) : (r : ℝ*) < Hyperreal.omega :=
-  Hyperreal.infinitePos_omega r
+  Hyperreal.coe_lt_omega r
 
 /-- `ω` is not a standard dyadic (it is not standard at all). -/
 theorem not_stdDyadic_omega : ¬ StdDyadic Hyperreal.omega := by
@@ -317,7 +317,7 @@ the `δ`-form of Mathlib's former `Hyperreal.IsSt x r` (`∀ δ > 0, |x - r| < �
 v4.35 replaced `IsSt` by standard-part convergence, see
 `HyperrealTransfer.isClose_iff_isSt`). -/
 theorem isClose_iff_isSt_dyadic (x : ℝ*) (r : ℝ) :
-    IsClose x (SurrealField.ofReal r) ↔ ∀ δ : ℝ, 0 < δ → |x - (r : ℝ*)| < (δ : ℝ*) :=
+    IsClose x (SurrealField.ofReal (K := ℝ*) r) ↔ ∀ δ : ℝ, 0 < δ → |x - (r : ℝ*)| < (δ : ℝ*) :=
   Iff.rfl
 
 /-- **`SurrealLimitTransfer ℝ*` on the `BirthdayFaithful` dyadic structure (`hypr`).**
