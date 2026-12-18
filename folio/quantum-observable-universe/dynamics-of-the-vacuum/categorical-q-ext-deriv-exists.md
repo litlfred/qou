@@ -9,9 +9,9 @@ satisfies:
 1. $\pi_H \circ d_q = q^{-1}\, \pi_H \circ d$: the horizontal part of $d_q$ is the horizontal part of $d$, rescaled by $q^{-1}$;
 2. $\pi_V \circ d_q = \pi_V \circ d$: the vertical part of $d_q$ is the vertical part of $d$.
 
-In particular, for a [quantum observable universe](#def:quantum-observable-universe) $(\mathbf{C}, A, \tau)$ with
+In particular, for a [quantum universe](#def:quantum-universe) $(\mathbf{C}, A)$ with
 :refterm[aether parameter]{#aether-parameter} $q$, whenever $\iota_\xi$ is a graded derivation with $\iota_\xi^2 = 0$ and $\varTheta_A(\xi) = 1$, the
-:refterm[contact projection]{#contact-projection} $\pi_V = \varTheta_A \wedge \iota_\xi$ is idempotent, and the
+contact projection $\pi_V = \varTheta_A \wedge \iota_\xi$ is idempotent, and the
 [$q$-deformed exterior derivative](#def:categorical-q-ext-deriv)
 $d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)$ rescales the horizontal part of the de Rham differential by $q^{-1}$ and
 leaves its vertical part unchanged.

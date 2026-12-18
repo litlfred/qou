@@ -9,8 +9,8 @@ export default definition({
     validation: "leanok",
   },
   uses: [
+    "def:quantum-universe",
     "def:categorical-connection",
-    "def:categorical-reeb",
     "def:aether-parameter",
     "prop:positive-definite-dagger",
   ],

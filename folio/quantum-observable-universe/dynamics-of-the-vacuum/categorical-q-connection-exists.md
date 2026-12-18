@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe}, with $\mathbf{C}$ linear over the Laurent ring $R_q$, and let $q \in R_q$ have inverse $q^{-1}$. Given morphisms
+Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe), with $\mathbf{C}$ linear over the Laurent ring $R_q$, and let $q \in R_q$ have inverse $q^{-1}$. Given morphisms
 
 $$
   \nabla \colon A \to A \otimes \Omega^1, \qquad

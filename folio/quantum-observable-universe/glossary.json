@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T16:19:14.913Z",
+  "generated": "2026-12-18T16:20:30.146Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -688,18 +688,18 @@
     },
     {
       "slug": "categorical-q-connection",
-      "chapter": "quantum-observable-universes",
-      "chapterTitle": "Quantum Observable Universes",
-      "section": "Non-vanishing of $d_q^2$ and jet prolongation",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "Calculus on the aether",
       "block": "def:categorical-q-connection",
       "kind": "definition",
       "lean": "qou:QOU.CategoricalQConnection"
     },
     {
       "slug": "categorical-q-ext-deriv",
-      "chapter": "quantum-observable-universes",
-      "chapterTitle": "Quantum Observable Universes",
-      "section": "Harmonic particle states and categorical points",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "Calculus on the aether",
       "block": "def:categorical-q-ext-deriv",
       "kind": "definition",
       "lean": "qou:QOU.CategoricalQExtDeriv"

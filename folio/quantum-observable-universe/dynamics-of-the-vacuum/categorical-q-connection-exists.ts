@@ -6,8 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.CategoricalQConnection.exists",
     validation: "not_checked",
   },
-  uses: [
-    "def:categorical-q-connection",
+  uses: ["def:quantum-universe", "def:categorical-q-connection",
     "prop:categorical-connection-exists",
     "def:aether-parameter",
   ],
