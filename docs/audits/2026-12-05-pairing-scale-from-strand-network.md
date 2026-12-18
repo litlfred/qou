@@ -237,3 +237,15 @@ P54 (t = 1 spread < 25 %) failed; P55 (t = 1 median r in [0.67, 1.5]) failed; P5
 - Next on this route, if wanted: t = 3 and more through the Richardson–Gaudin equations, which are algebraic, so a certified polynomial root isolation would replace the dimension cap without a numeric solver.
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
+
+## Addendum 19 — the unit eps (prereg 19, scope (a))
+
+Prereg [PREREGISTRATION_EPS.md](../../computations/probes/pairing_strand_scale/PREREGISTRATION_EPS.md) before [eps_probe.py](../../computations/probes/pairing_strand_scale/eps_probe.py). eps = b_pair*w_like/4 with b_pair = 2.27828 MeV, w_like = 0.78810 (evaluator values). Window for dim_q(27)*eps = 29.4297*eps: [12.80, 13.92] MeV (AME-band need, comparison only).
+
+| trial | eps (MeV) | dim_q(27)*eps | in window |
+|---|---|---|---|
+| E1 b_pair w_like/4 (as used) | 0.44888 | 13.210 | yes |
+| E2 b_pair w_like y_(1,1) (quantum 1/[2]^2) | 0.44403 | 13.068 | yes |
+| E3 b_pair y_(1,1) (no like weight) | 0.56341 | 16.581 | no |
+
+Result: the prediction held. The 1/4 versus quantum 1/[2]^2 choice is a 1.1 % difference that the window cannot decide (both inside; the window is 8 % wide), so the closeness of either is not evidence; the quantum form is preferred only on the consistency argument stated before the run (the level already uses dim_q). The like-pair weight w_like is needed (E3 fails by 19 %). What stays underived: why the unit is the edge energy times w_like divided by a doublet-pair count at all (b_pair and w_like are evaluator quantities owned by the binding threads), and whether the count is 4, [2]^2, or another. Nothing wired; no Lean class (PairClosure27 already takes eps as an input).
