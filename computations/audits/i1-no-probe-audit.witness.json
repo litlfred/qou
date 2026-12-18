@@ -7638,7 +7638,7 @@
         "result": "wired"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/force-carrier-bring-uniqueness.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/force-carrier-bring-uniqueness.ts",
         "label": "prop:force-carrier-bring-uniqueness",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -7677,12 +7677,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.ts",
+        "path": "content/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.ts",
         "label": "cor:gauge-coupling-uniqueness",
         "kind": "corollary",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 1,
@@ -8032,7 +8032,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/torus-knot-genus-four-unique.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/torus-knot-genus-four-unique.ts",
         "label": "prop:torus-knot-genus-four-unique",
         "kind": "proposition",
         "sibling_lean_exists": false,

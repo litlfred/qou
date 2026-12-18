@@ -1548,7 +1548,7 @@
    "name": "QOU.Archimedean.BetaMinusDecay",
    "short": "BetaMinusDecay",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean",
+   "file": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean",
    "line": 103,
    "prop_fields": 4,
    "fields": 8,
@@ -1561,7 +1561,7 @@
    "name": "QOU.Archimedean.BetaPlusDecay",
    "short": "BetaPlusDecay",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean",
+   "file": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean",
    "line": 132,
    "prop_fields": 4,
    "fields": 7,
@@ -2228,7 +2228,7 @@
    "name": "QOU.Archimedean.GaugeCouplingUniquenessData",
    "short": "GaugeCouplingUniquenessData",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean",
    "line": 60,
    "prop_fields": 2,
    "fields": 5,
@@ -2617,7 +2617,7 @@
    "name": "QOU.Archimedean.NuclearLink",
    "short": "NuclearLink",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean",
+   "file": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean",
    "line": 78,
    "prop_fields": 1,
    "fields": 4,
@@ -3672,7 +3672,7 @@
    "name": "QOU.Archimedean.WeakVertex",
    "short": "WeakVertex",
    "kind": "structure",
-   "file": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean",
+   "file": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean",
    "line": 43,
    "prop_fields": 5,
    "fields": 5,
@@ -3680,7 +3680,7 @@
    "consumers": 0,
    "status": "inhabited",
    "evidence": [
-    "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean:57"
+    "folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean:57"
    ]
   },
   {
@@ -16793,7 +16793,7 @@
    "name": "QOU.Observations.NVBringAction",
    "short": "NVBringAction",
    "kind": "class",
-   "file": "folio/quantum-observable-universe/observations/n-v-bring-action.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean",
    "line": 120,
    "prop_fields": 1,
    "fields": 1,

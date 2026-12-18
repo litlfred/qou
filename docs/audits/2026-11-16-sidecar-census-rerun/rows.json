@@ -9560,11 +9560,11 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.md",
+  "block": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.md",
   "chapter": "predicted-spectra",
   "kind": "corollary",
   "label": "cor:gauge-coupling-uniqueness",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9627,7 +9627,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:gauge-coupling-uniqueness",
@@ -9776,7 +9776,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/force-carrier-bring-uniqueness-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/force-carrier-bring-uniqueness-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:force-carrier-bring-uniqueness",
@@ -9832,7 +9832,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/force-carrier-bring-uniqueness.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/force-carrier-bring-uniqueness.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:force-carrier-bring-uniqueness",
@@ -10014,7 +10014,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/torus-knot-genus-four-unique-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-genus-four-unique-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:torus-knot-genus-four-unique",
@@ -10317,7 +10317,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/torus-knot-genus-four-unique.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-genus-four-unique.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:torus-knot-genus-four-unique",

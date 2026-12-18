@@ -19171,7 +19171,7 @@
         "resolved_via": "grep_under_lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/observations/n-v-bring-action.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.ts",
         "ref": "qou:QOU.Observations.NVBringAction",
         "kind": "conjecture",
         "pkg": "qou",
@@ -19182,7 +19182,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/observations/n-v-bring-action.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19748,7 +19748,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.ts",
         "ref": "qou:QOU.Archimedean.BetaDecaySkein",
         "kind": "definition",
         "pkg": "qou",
@@ -19759,7 +19759,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean"
+          "folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20159,7 +20159,7 @@
         "resolved_via": "grep_under_lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/force-carrier-bring-uniqueness.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/force-carrier-bring-uniqueness.ts",
         "ref": "qou:QOU.Archimedean.force_carrier_bring_uniqueness",
         "kind": "proposition",
         "pkg": "qou",
@@ -20216,7 +20216,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.ts",
         "ref": "qou:QOU.Archimedean.gauge_coupling_uniqueness",
         "kind": "corollary",
         "pkg": "qou",
@@ -20227,7 +20227,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean"
+          "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20600,7 +20600,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/positron-knot.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/positron-knot.ts",
         "ref": "qou:QOU.Archimedean.Positron",
         "kind": "definition",
         "pkg": "qou",
@@ -20988,7 +20988,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/torus-knot-genus-four-unique.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-genus-four-unique.ts",
         "ref": "qou:QOU.Archimedean.torus_knot_genus_four_unique",
         "kind": "proposition",
         "pkg": "qou",

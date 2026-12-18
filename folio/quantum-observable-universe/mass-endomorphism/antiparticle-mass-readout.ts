@@ -10,7 +10,6 @@ export default definition({
     "def:mass-identity",
     "def:antiparticle",
     "def:positron-knot",
-    "rem:time-reversal-energy-barrier",
     "sec:introduction-named-choices",
   ],
   authorNotes: [

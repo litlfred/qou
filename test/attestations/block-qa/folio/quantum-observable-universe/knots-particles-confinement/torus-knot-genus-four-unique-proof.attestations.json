@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/force-carrier-bring-uniqueness-proof",
-    "path": "folio/quantum-observable-universe/predicted-spectra/force-carrier-bring-uniqueness-proof"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-genus-four-unique-proof",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-genus-four-unique-proof"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -22,8 +22,8 @@
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -39,8 +39,8 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -171,34 +171,19 @@
       },
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
-        "result": "fail",
+        "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "agent:sidecar-review-2026-11-15",
           "version": "v1"
         },
-        "reviewed_at": "2026-11-15T21:56:03.778Z",
+        "reviewed_at": "2026-11-15T21:56:04.034Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "severity": "major",
-        "evidence": "The proof (prf:1) only cites the genus-4 classification, which is correct. The premise \"a torus knot embeds as a saturating generator of H₁(Σ₄) only if g(K) = 4\" (md:1) is undefined and unproved. \"Symplectic homology\" is the wrong name for H₁ with its intersection form. The corollary (prf:3-12) *assigns* dim_q T₂,₉ = [9]_q and dim_q T₃,₅ = [10]_q without proof."
-      },
-      {
-        "field_hash": {
-          "md": "5d7618fb148a",
-          "ts": "a18895d52acf"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:proof-qa-rerun-2026-12-07",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T18:33:10Z",
-        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
-        "notes": "Objection addressed: the statement now defines 'saturating' as g(K)=g(Sigma_4)=4 and the proof takes it as that definition; 'symplectic homology' is gone; the classification solves (m-1)(n-1)=8. Fixes: crossing-number formula corrected to min(m(n-1), n(m-1)) = n(m-1) for m<=n (the old m(n-1) gave 16 for T_{2,9}); the unproved dim_q = [9]_q, [10]_q corollary removed (not part of the statement)."
+        "severity": "minor",
+        "evidence": "The proof is correct: 8 = 1·8 = 2·4, and both solutions are coprime. The statement table header has the wrong crossing-number formula, \"c = m(n−1)\" (md:3). For m ≤ n the crossing number is n(m−1). With m(n−1) one gets (2,9) → 16 and (3,5) → 12. The listed values 9 and 10 are right only under n(m−1)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -339,187 +324,171 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.118Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:36.691Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.181Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:36.730Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.243Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:36.768Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.301Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:36.808Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.357Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:36.847Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.403Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:36.886Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.450Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
-      },
-      {
-        "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:e02",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-22T01:32:37.742Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "No restatement closer.",
-        "notes": "STRUCTURAL, reported not fixed (block-kind, outside the trap categories): this proof( ) block carries a full '**Corollary (categorical complexity of the force-carrier sector).**' with its own italic statement and display. Per the content-object type system a corollary is its own block kind with label prefix cor: and an expected Lean sibling; embedding it in a proof block hides it from every per-kind checker and from the uses[] graph. Proposed fix: split into corollary({label: 'cor:force-carrier-categorical-complexity', uses: ['prop:force-carrier-bring-uniqueness']}) with its own .ts/.md/.lean triple, leaving only the two-sentence proof here."
+        "reviewed_at": "2026-08-22T06:33:36.926Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.525Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:36.965Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.585Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:37.003Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "77ba53f2faee",
-          "ts": "bcefd67a02dc"
+          "md": "fcb01bba7653",
+          "ts": "7fd8245eb1c6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:e02",
+          "id": "agent:pq_06",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-22T01:32:37.649Z",
-        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
-        "evidence": "Full read (two-sentence proof plus an embedded corollary with one display). Clean formal prose: none of the ten constructions is present; the proof ends on the QED box and the corollary on its display. Math verified: g(T(2,9))=(2-1)(9-1)/2=4 and g(T(3,5))=(3-1)(5-1)/2=4, both matching the ambient genus; crossing numbers 9 and 10 are correct by Murasugi min(p(q-1),q(p-1)); [9]_q and [10]_q are Laurent polynomials so the product does lie in R."
+        "reviewed_at": "2026-08-22T06:33:37.041Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~0.45kB). The Diophantine enumeration is correct and complete: (m-1)(n-1) = 8 with m <= n gives only (2,9) and (3,5), both coprime. One terminology slip: T_{m,n} = T_{n,m} is the transpose equivalence, not mirror symmetry (the mirror is T_{m,-n}) - reported as a minor anomaly."
       }
     ]
   }

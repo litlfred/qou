@@ -1732,7 +1732,7 @@
       "lean_sha": "5c53974060f8",
       "checked_at": "2026-06-13T03:15:39.421Z"
     },
-    "content/quantum-observable-universe/observations/n-v-bring-action.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean": {
       "errors": [],
       "lean_sha": "4aee694740ed",
       "checked_at": "2026-06-13T03:15:39.427Z"
@@ -2367,7 +2367,7 @@
       "lean_sha": "639c06c47761",
       "checked_at": "2026-06-13T03:15:39.687Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean": {
+    "content/quantum-observable-universe/particles-defined/beta-decay-skein.lean": {
       "errors": [],
       "lean_sha": "00b1cfd07547",
       "checked_at": "2026-06-13T03:15:39.693Z"
@@ -2452,7 +2452,7 @@
       "lean_sha": "df60262904f3",
       "checked_at": "2026-06-13T03:15:39.745Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean": {
+    "content/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean": {
       "errors": [],
       "lean_sha": "f6ffeb7586b6",
       "checked_at": "2026-06-13T03:15:39.755Z"
@@ -2537,7 +2537,7 @@
       "lean_sha": "bb2dbdee56ac",
       "checked_at": "2026-06-13T03:15:39.776Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/positron-knot.lean": {
+    "content/quantum-observable-universe/particles-defined/positron-knot.lean": {
       "errors": [],
       "lean_sha": "e74b6edf3cb4",
       "checked_at": "2026-06-13T03:15:39.777Z"

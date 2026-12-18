@@ -312,7 +312,6 @@ export default chapter({
         "beta-decay-mechanism-hadron-half-life-intro",
         "hadron-half-life-verification-table7-data",
         "hadron-half-life-regimes",
-        "n-v-bring-action",
         "n-v-tower-depth-ninety",
         "n-v-leading-order-derivation",
         "half-life-shell-worked",

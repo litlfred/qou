@@ -8,7 +8,7 @@ export default definition({
   lean: { ref: "qou:QOU.StandardModel.Particles.positronWord",
     validation: "not_checked",
   },
-  uses: ["rem:chirality-trefoil-electron-positron", "def:antiparticle", "def:up-quark", "def:antiparticle-mass-readout"],
+  uses: ["def:antiparticle", "def:up-quark", "def:antiparticle-mass-readout"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Mass at $q^{-1}$: `QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`; ratio $q^6$: `electron_cp_ratio`." },
     { kind: "note", date: "2026-12-14", body: "Lean now points at `QOU.StandardModel.Particles.positronWord` (owner card 2026-12-14, verbatim \"StandardModel.Particles only\"). The former target `QOU.Archimedean.Positron` and this block's sibling `.lean` are in fsh-guts at `retired-lean/particle-knots/2026-12-14/`." },

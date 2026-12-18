@@ -139,7 +139,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.329716Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean theorem statement in folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.md.",
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/particles-defined/beta-decay-skein.md.",
         "severity": "minor",
         "evidence": "beta-decay-skein.lean:1 — Lean file exists"
       },
@@ -193,7 +193,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.329716Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The mathematical claims in 'Beta decay as a Skein crossing change on the Gröbner normal form' are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean:153:31: error: failed to synthesize.",
+        "notes": "The mathematical claims in 'Beta decay as a Skein crossing change on the Gröbner normal form' are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean:153:31: error: failed to synthesize.",
         "severity": "minor",
         "evidence": "beta-decay-skein.lean:1"
       },
@@ -368,7 +368,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.329716Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean.",
         "severity": "minor",
         "evidence": "beta-decay-skein.lean:1"
       },
@@ -403,9 +403,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.329716Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean fails compilation, causing divergence from the narrative."
       },
       {
         "result": "pass",
@@ -578,9 +578,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.329716Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "beta-decay-skein.lean:1 — folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean:153:31: error: failed to synthesize"
+        "evidence": "beta-decay-skein.lean:1 — folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean:153:31: error: failed to synthesize"
       },
       {
         "result": "pass",
@@ -613,11 +613,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.329716Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean fails compilation: folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean:153:31: error: failed to synthesize",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean fails compilation: folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean:153:31: error: failed to synthesize",
         "severity": "critical",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean contains compilation errors: folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean:153:31: error: failed to synthesize, invalidating the claimed formalization.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean fails compilation: folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean:153:31: error: failed to synthesize"
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean contains compilation errors: folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean:153:31: error: failed to synthesize, invalidating the claimed formalization.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean fails compilation: folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean:153:31: error: failed to synthesize"
       },
       {
         "result": "pass",
