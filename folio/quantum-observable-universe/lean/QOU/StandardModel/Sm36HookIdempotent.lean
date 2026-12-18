@@ -3,8 +3,8 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.LinearAlgebra.Prod
 
 /-!
 # SM-36 rows 28-29: the (2,1)-hook idempotent of `H₃(q)`
@@ -19,8 +19,9 @@ antisymmetriser `Alt = Σ_w (−qi)^{ℓ(w)} s_w` satisfy `a·Sym = q·Sym` and 
 two-dimensional block. Nothing here is measured or assumed beyond the relations.
 
 Also proved: `K` commutes with both generators (central in `H₃(q)`), and `K ≠ 0`, exhibited on
-the 2-dimensional representation `a = [[q,1],[0,−qi]]`, `b = [[−qi,0],[1,q]]` (`rep2`, a
-representation for generic `q`), at `q = 2` over `ℚ`.
+the 2-dimensional representation on `S × S` given by the linear endomorphisms
+`a (x, y) = (q x + y, −qi y)`, `b (x, y) = (−qi x, x + q y)` (`rep2`, a representation for
+generic `q`, stated in `Module.End S (S × S)`), at `q = 2` over `ℚ`.
 
 Scope: this is an element of `H₃(q)` only. Rows 28-29 (`higgsHook21 isMix`) are assigned the same
 `K`: the table distinguishes them only by the operator built on the hook (second-Higgs kinetic and
@@ -215,33 +216,62 @@ section TwoDim
 
 variable (q qi : S) (hinv : qi * q = 1)
 
-/-- The two-dimensional representation: `a = [[q,1],[0,-qi]]`, `b = [[-qi,0],[1,q]]`. -/
-def rep2 : H3Data S (Matrix (Fin 2) (Fin 2) S) where
+/-- The generator `a (x, y) = (q x + y, −qi y)` on `S × S`. -/
+def endA : Module.End S (S × S) :=
+  (q • LinearMap.fst S S S + LinearMap.snd S S S).prod ((-qi) • LinearMap.snd S S S)
+
+/-- The generator `b (x, y) = (−qi x, x + q y)` on `S × S`. -/
+def endB : Module.End S (S × S) :=
+  ((-qi) • LinearMap.fst S S S).prod (LinearMap.fst S S S + q • LinearMap.snd S S S)
+
+@[simp] theorem endA_apply (v : S × S) : endA q qi v = (q * v.1 + v.2, -qi * v.2) := rfl
+@[simp] theorem endB_apply (v : S × S) : endB q qi v = (-qi * v.1, v.1 + q * v.2) := rfl
+
+/-- The two-dimensional representation of `H₃(q)` on `S × S`, as linear endomorphisms:
+`a (x, y) = (q x + y, −qi y)`, `b (x, y) = (−qi x, x + q y)`. -/
+def rep2 : H3Data S (Module.End S (S × S)) where
   q := q
   qi := qi
-  a := !![q, 1; 0, -qi]
-  b := !![-qi, 0; 1, q]
+  a := endA q qi
+  b := endB q qi
   inv := hinv
   rela := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
-      first | ring1 | linear_combination hinv | linear_combination (-1 : S) * hinv | linear_combination (2 : S) * hinv | linear_combination (-2 : S) * hinv
+    refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;>
+      simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply,
+        Module.End.one_apply, endA_apply, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, smul_eq_mul] <;>
+      first
+        | linear_combination v.1 * hinv
+        | linear_combination v.2 * hinv
+        | linear_combination (-v.1) * hinv
+        | linear_combination (-v.2) * hinv
   relb := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
-      first | ring1 | linear_combination hinv | linear_combination (-1 : S) * hinv | linear_combination (2 : S) * hinv | linear_combination (-2 : S) * hinv
+    refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;>
+      simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply,
+        Module.End.one_apply, endB_apply, Prod.fst_add, Prod.snd_add, Prod.smul_fst,
+        Prod.smul_snd, smul_eq_mul] <;>
+      first
+        | linear_combination v.1 * hinv
+        | linear_combination v.2 * hinv
+        | linear_combination (-v.1) * hinv
+        | linear_combination (-v.2) * hinv
   braid := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination hinv | linear_combination (-1 : S) * hinv | linear_combination (q + qi) * hinv | linear_combination (-(q + qi)) * hinv
-
+    refine LinearMap.ext fun v => Prod.ext ?_ ?_ <;>
+      simp only [Module.End.mul_apply, endA_apply, endB_apply] <;>
+      first
+        | linear_combination (-(q * v.1 + qi * v.1 + v.2)) * hinv
+        | linear_combination (q * v.1 + qi * v.1 + v.2) * hinv
+        | linear_combination (v.1 + (q + qi) * v.2) * hinv
+        | linear_combination (-(v.1 + (q + qi) * v.2)) * hinv
 
 /-- In the 2-dimensional representation at `q = 2`, `qi = 1/2` over `ℚ`, `Sym` and `Alt` vanish
 and the hook element is the nonzero scalar `(105 · 105/64) · 1`: `K ≠ 0`. -/
 theorem hook_two_dim_ne_zero :
     hook (rep2 (2 : ℚ) (1 / 2) (by norm_num)) ≠ 0 := by
   intro h
-  have h00 := congrFun (congrFun h 0) 0
-  simp [hook, sym, alt, H3Data.swap, pSym, pAlt, rep2, Matrix.mul_apply, Fin.sum_univ_two] at h00
+  have h00 := congrArg (fun f : Module.End ℚ (ℚ × ℚ) => (f (1, 0)).1) h
+  simp [hook, sym, alt, H3Data.swap, pSym, pAlt, rep2, LinearMap.sub_apply,
+    LinearMap.smul_apply, Module.End.mul_apply] at h00
   norm_num at h00
 
 end TwoDim
