@@ -26,7 +26,7 @@ export default proposition({
     "diagonal-insertion",
     "jet-truncation",
     "hecke-algebra",
-    "convention-d",
+    "two-row-markov-trace",
   ],
   authorNotes: [
     {

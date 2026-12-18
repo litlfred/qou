@@ -25,7 +25,7 @@ $$
   \qquad\text{for every } q > 0 \text{ and every } \delta \in (0,2).
 $$
 
-## Why it matters at $A = 2$
+**Why it matters at $A = 2$**
 
 At two nucleons there is one bond, one word, and no ordering or arrangement
 convention to choose, so nothing mediates between the bond constants and the
@@ -46,7 +46,7 @@ Nothing here is tunable. $\delta = (q-1)^2(1-q^{-4})/3$ equals $0.00138$ at
 $q_0$, and would have to reach $2$ — at $q \approx 3.458$ against
 $q_0 = 1.10998$ — before the convexity even breaks.
 
-## The caveat, before the conclusion
+**The caveat, before the conclusion**
 
 This arc's $L$ carries no spin, and the real distinction *is* a spin one: the
 deuteron binds in the $^3S_1$ triplet channel, and every $^1S_0$ two-body
@@ -57,7 +57,7 @@ about lacking a spin channel requires the unbound $nn$ system to be ranked
 above the bound $pn$ one. That ranking comes from the averaging convention,
 and would survive into a spin-resolved theory that kept the same letter.
 
-## Not a contradiction with the $np$-pairing channel
+**Not a contradiction with the $np$-pairing channel**
 
 The corpus's $np$ preference does not live in the bond constants. It lives in
 the self-conjugate $(2,2) \vdash 4$ partition, as the categorical Wigner energy
@@ -70,7 +70,7 @@ two-body ordering with nothing to rescue it.
 The ordering result above constrains $L$, which is a free-energy difference;
 whether $B = \alpha L$ is a binding energy at all is the separate open claim.
 
-## What would have to change
+**What would have to change**
 
 One of these, none of them settled here: the $pn$ interface stops being an
 average over crossing sign, so that its letter falls outside the segment
@@ -80,7 +80,7 @@ the framework declares the bond constant channel-averaged and says explicitly
 what it averages over, since at $A = 2$ the $^1S_0$ / $^3S_1$ split is the
 entire content.
 
-## What is proved
+**What is proved**
 
 The convex-combination identity, the strict betweenness of the offsets
 for $0 < \delta < 2$, its transport through the affine

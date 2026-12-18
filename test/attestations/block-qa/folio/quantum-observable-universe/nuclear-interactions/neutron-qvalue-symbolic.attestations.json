@@ -272,6 +272,53 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fed7508b11d2",
+          "ts": "00151f2488a1",
+          "lean": "b738532620b8",
+          "lean_statement": "f9319127ca86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:25.879Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201 neutron_qvalue_symbolic proves, over an ordered comm ring with explicit inputs NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear tr with tr1=1, tr s_i=z, z(q^2+1)=q^3, E0*q(q-1)(1-hbar^2)=m_e, that |tr(NF(n)-NF(p))|*E0*2q(q^2+1)(2q-1) = m_e(q+1)(q^4+1): exactly proof steps 1-4. Finding: statement .md:48,:55 carries measured inputs/comparisons (m_e ~ 0.511 MeV, CODATA 0.7823 MeV, percentages) inside the proposition block; Form A/Form B O(h^2) relation unformalised."
+      },
+      {
+        "field_hash": {
+          "md": "4959b8da0d24",
+          "ts": "8f65c691470d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:10.824Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) removed parenthetical Lean names from the comparison paragraphs (neutron-qvalue-symbolic.md:75, :82, :94, :100): DecayFunctionalIsWeightTrace / sectorDecay_isWeightTrace, isWeightTrace_iff_eq_epsIso, epsFlavourV3_eq_neg_h_trace, pivot_conj_lower / bar_lower_eq_raise_coeff, pivot_trace_three, lower_kms, all now in .ts author notes; each still exists (DecayConjectures.lean:127, FlavourDecayIsospinCommutator.lean:122 and :152, PivotVertexCommutation.lean:46, :56, :64, :91). The mathematical claims they backed (C1 a theorem, the isospin-commutator form, the KMS factor q^-2, the pivotal trace [2]_q^3) are stated unchanged, and the conditionality on C2 and C3 is kept. The headline statement and neutron_qvalue_symbolic (lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201) are untouched, so the agreement recorded by reviewer-nuclear-b1 stands."
+      },
+      {
+        "field_hash": {
+          "md": "10ffdedace33",
+          "ts": "8f65c691470d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:07.290398Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: 'convention-D trace' renamed 'pivotal quantum trace' in the comparison section (335b8a7db81), no math change. lean/QOU/Confinement/neutron_qvalue_symbolic.lean compiles (EXIT 0); neutron_qvalue_symbolic :202 axioms propext/Classical.choice/Quot.sound. Lean takes exactly the inputs the proof names as conditional (typed-crossing NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear trace with tr1=1, tr s_i=z, z(q^2+1)=q^3, decay functional |tr Delta|·E0 with E0·q(q-1)(1-hbar^2)=m_e) and proves Q_beta·2q(q^2+1)(2q-1)=m_e(q+1)(q^4+1) for q>1 over an ordered CommRing - the closed form of proof Step 4 and of the md 'Q-value from two inputs' section; Delta and sign of tr Delta (Steps 2-3) are the intermediate lemmas. Proof .md explains each step and names its two conditional inputs. Numerical/CODATA comparison is outside the proof. Note: the italic statement is prose ('derived symbolically'); the formula is given only in the following section, and the md writes the unit as gamma (= bare photon), the proof as 1."
       }
     ],
     "proof-rater-strategy-clarity": [

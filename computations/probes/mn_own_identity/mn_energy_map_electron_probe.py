@@ -1,6 +1,13 @@
 """Pre-registered in PREREGISTRATION-energy-map-electron-calibration.md (f3df20ab89a).
 Exact sympy; pin evaluation with mpmath at 60 dps. No float64.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, sympy as sp, mpmath as mp
 from qou_substrate import constants as C
 
@@ -53,5 +60,5 @@ for name, (Tp_, Tn_, Te_) in arms.items():
     }
 res["m_e_MeV"] = mp.nstr(me, 15)
 res["comparison_printed_after"] = "CODATA m_n - m_p = 1.29333 MeV (context only; nothing selected)"
-s = json.dumps(res, indent=2); print(s)
+s = json.dumps(res, indent=2, default=_mpf_strict_json_default); print(s)
 open(__file__.replace('.py', '.out.json'), 'w').write(s + "\n")

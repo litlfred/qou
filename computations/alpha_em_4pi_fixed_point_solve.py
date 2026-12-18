@@ -44,7 +44,7 @@ import time
 from pathlib import Path
 
 import mpmath as mp
-from mpmath import mpf, pi, polyroots
+from mpmath import mpf, pi
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))

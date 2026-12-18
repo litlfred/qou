@@ -14,7 +14,7 @@ export default remark({
     validation: "leanok",
   },
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/categorical-transport-0.svg", blockIndex: 0, hash: "0d2b87d744cb" },
-    { mime: "image/svg+xml", url: "rendered/categorical-transport-1.svg", blockIndex: 1, hash: "7e120dce8f91" },
+    { mime: "image/svg+xml", url: "rendered/glossary-categorical-transport-0.svg", blockIndex: 0, hash: "ac5214d41dae" },
+    { mime: "image/svg+xml", url: "rendered/glossary-categorical-transport-1.svg", blockIndex: 1, hash: "64f2738a4159" },
   ],
 });

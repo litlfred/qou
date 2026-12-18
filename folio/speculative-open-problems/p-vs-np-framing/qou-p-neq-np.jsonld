@@ -15,6 +15,9 @@
   "title": "Speculative obstruction-residue formulation of $\\mathrm{P} \\neq \\mathrm{NP}$ at non-torsion $q$",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
+    "papers/speculative-open-problems/blocks/rem-pnp-hochschild-two-axis-split",
+    "papers/speculative-open-problems/blocks/rem-pnp-toda-valiant-counting-barriers",
+    "papers/speculative-open-problems/blocks/ident-pnp-cost-model-identification",
     "papers/quantum-observable-universe/blocks/conj-wigner-axiom",
     "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
     "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"

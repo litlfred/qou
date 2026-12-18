@@ -522,6 +522,23 @@
         "reviewed_at": "2026-11-21T20:15:00.000Z",
         "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
         "evidence": "Re-read at 85c994b (.md unchanged). The 2026-11-21 status note now says the two moved claims went to rem:lp-dual-stability-confinement-reading, 'which records that neither is currently checked'. The 2026-08-08 §7c note is rewritten for the current Lean (LP over R, order x >= 0, in-repo LP duality over R) and says the t_norm / kappa_G record is gone. The Lean module docstring now opens 'Until 2026-11-21 the block claimed four things'. lean-direct -DautoImplicit=false -s 65536 on lp_dual_stability.lean: exit 0; #print axioms for lp_dual_stability, stable_of_feasible, count_of_feasible, primalObj_opSelCost, dualObj_opSelRhs: propext, Classical.choice, Quot.sound. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "1a83ce37bd82",
+          "ts": "682e3852a5d3",
+          "lean": "61496f60ec99",
+          "lean_statement": "d519863cf107"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:16.559Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Confinement/lp_dual_stability.lean:126 lp_dual_stability: at PrimalOptimal of the standard-form LP, G x >= 0 per channel, sum x = n, and exists DualOptimal l with t.x = n*l_last, via sorry-free lp_strong_duality_uncond (Farkas instance discharged); kernel clause is lpStable_radical_invariant :47. Generality k >= 6 channels; n_target is Nat in Lean (minor)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -7,7 +7,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 - **$\mathfrak{E}$** bare = the energy $\mathfrak{m}\,c_q^2$ of a braid class ([rest energy of a braid class](#cor:braid-rest-energy)). Every other energy carries a subscript: $\mathfrak{E}_{\mathrm{cross}}$ (crossing energy, which is a different quantity), $\mathfrak{E}_0$, $\mathfrak{E}_{\mathrm{bind}}$, $\mathfrak{E}_{\gamma}$, $\mathfrak{E}_{\mathrm{pole}}$. The Euler–Lagrange operator is $\mathrm{EL}$.
 - **$\beta_q$ vs $\beta = \ln q$** — two inverse temperatures that measure energy in different units. $\beta_q = 1/T_q = t_P = q/(q-1)$ ([quantum temperature](#def:quantum-temperature)) multiplies an action such as $\mathfrak{S}_q(K)$ in the partition function of the [quantum pressure](#def:quantum-pressure). $\beta = \ln q$ ([dictionary](#prop:beta-eq-ln-q-dictionary)) multiplies a $q$-exponent $E_\lambda = -\log_q y_\lambda$, so $e^{-\beta E_\lambda} = q^{-E_\lambda}$. They are not interchangeable and not reciprocal: $\ln q \cdot t_P = -\ln(1-\hbar_q)/\hbar_q = \sum_{k \ge 0} \hbar_q^k/(k+1) = 1 + \hbar_q/2 + O(\hbar_q^2)$, which exceeds $1$ for every $q > 1$. Bare $\beta$ with no subscript means the dictionary's $\ln q$ only inside that block.
 - **$\mathfrak{E}_0$ vs $Q_\beta(n)$** — two distinct hadronic-sector scalars that must not be conflated. They are not interchangeable:
-    - $\mathfrak{E}_0$ = hadronic energy scale. Under Convention U-1 ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)), the order-zero candidate backup form is $\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186$ MeV (built from $m_e$ and $q_0$ with no fourth empirical input, backup to the class unit $m_e/f$; not derived from CAL-1/2/3 alone). The tower-summed backup form is $\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2) \approx 4.228$ MeV. It sets the MeV-per-dimensionless-trace-unit conversion in that convention.
+    - $\mathfrak{E}_0$ = hadronic energy scale. Under Convention U-1 ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)), the order-zero candidate backup form is $\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186$ MeV (built from $m_e$ and $q_0$ with no fourth empirical input, backup to the class unit $m_e/f$; not derived from $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$ alone). The tower-summed backup form is $\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2) \approx 4.228$ MeV. It sets the MeV-per-dimensionless-trace-unit conversion in that convention.
     - $Q_\beta(n) = 0.78233356\,\text{MeV}$ = the free-neutron $\beta$-decay Q-value. One relates this to the bar-skew $\beta$-channel ($P_{\mathrm{skew}}^{\beta}$). One uses it as the binding-energy-scale multiplier in [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md)'s explicit binding formula $B = Q_\beta(n) \cdot (|\mathrm{tr}_M(W_{\text{free}})| - |\mathrm{tr}_M(W_{\text{atom}})|)$.
   The ratio is $\mathfrak{E}_0/Q_\beta(n) = 1/|\Delta(\mathrm{net})| \approx 5.31$ (the dimensionless Hecke NF reduction). Using $\mathfrak{E}_0$ for a $Q_\beta$-valued binding-scale quantity is a registered notation violation.
 - **$\gamma$** = three reserved meanings, all standard, disambiguated by context: (i) the :refterm[photon]{#photon} (default reading in particle / QED contexts: pair production $\gamma\gamma \to e^+ e^-$, photonic channels, Breit–Wheeler vertices); (ii) the Euler–Mascheroni constant (only inside zeta-value identities, e.g. $\zeta'(0) = -\tfrac{1}{2}\log(2\pi)$, $\gamma = \lim(H_n - \log n)$); (iii) Dirac matrices $\gamma^\mu$ (always with an explicit Lorentz index). One never uses $\gamma$ for a vortex or closed cycle — the vortex morphism is $\varrho$.
@@ -48,7 +48,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
     - **transcendence depth** $n$ — the iterated-integral index of $\mathcal{H}_q^{(n,K)}$, where $G^{(n)}$ adjoins $\mathrm{Li}_n^q$ and $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$. This is the sense moved *additively* by the $q$-shuffle ($\mathcal{H}^{(n_1)} \ast_q \mathcal{H}^{(n_2)} \subseteq \bigoplus \mathcal{H}^{(n_1+n_2)}$), and the sense the $K$-theory period rosetta indexes.
     - **cell** $\lambda_K \vdash n_K$ — the Hecke/knot partition cell of an atom's braid. A partition, not an integer; write the partition, never "the depth of $K$".
     - **:refterm[curvature-rank]{#curvature-rank}** $k$ — the combinatorial partition-hook index, $k = \mathrm{depth}(\lambda) - 1$ with $\mathrm{depth}(\lambda)$ the *partition* depth (max hook length; [unified curvature-rank mass formula](#conj:unified-curvature-rank-mass-formula), a conjecture). **Scope note**: all three candidate readings of an underlying algebra filtration $J^\bullet$ fail — the image of the $\ell$-th power of the presentation ideal vanishes identically for every $\ell \ge 1$, the Coxeter-length span fails the centre dimension count for every $n \ge 2$, and the rewrite-step count is not well defined on normal forms — so this index is not yet attached to a well-defined filtration. Renaming it does not supply one.
-    - **cascade depth** $N_{\mathrm{eff}} = \lfloor \log_q(\mathrm{Re}_q^{3/4}) \rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above.
+    - **cascade depth** $N_{\mathrm{eff}} = \lfloor \log_q(\mathrm{Re}(N)^{3/4}) \rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above.
     - **Kummer divisibility level** $n$ — the torsion/monodromy divisibility index of $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X)$ ([Kummer filtration on $q$-local systems](speculative-open-problems:conj:q-gl-kummer-filtration), [the Kummer tower](#rem:kummer-tower)), ordered by the multiplicative divisibility poset $(\mathbb{N}_+, \mid)$ rather than the linear order $(\mathbb{N}, \le)$: $m \mid n$ implies $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X) \subseteq \mathrm{LocSys}_{\check{G}_q}^{(m)}(X)$, whereas non-dividing levels $m < n$ need not nest.
     - **triangulation size** $n$ — the number of ideal tetrahedra in a hyperbolic
       triangulation of the $\Phi_q$-piece $K_S$. This is the sense the
@@ -71,7 +71,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 
     - **tower depth** $N$ — the brane-tower truncation index, as in $\mathfrak{E}_0^{(N)}$ and $N_v = 120\,q_0^{90}$. This is the one sense the register already carried, inside the energy row of the fraktur table, where nothing marked it as a claim on the word.
 
-  Two further names are *identified* with senses above by propositions rather than by definition, and are therefore one object or two according to those propositions' status: **NF support depth** (asserted equal to tower depth by [Brane-tower truncation depth = NF support depth](#conj:phi-q-categorical-truncation); with GB-depth fixed as the $a$-function, [Cell-depth truncation of a trace](#prop:cell-depth-truncation) shows the two agree by definition and both equal $\binom n2$ on $T_w$, while the level-wise $\Phi_q$ identification is false) and **slicing depth** (given as the Coxeter length $\ell(w)$ in the atom-knot mass derivation's dictionary). Cite the proposition when using either as a synonym. **"cyclotomic depth"** and **"Bring-natural depth"** read as transcendence depth under a different adjective — recorded as probably synonymous, not measured to be.
+  Two further names are *identified* with senses above by propositions rather than by definition, and are therefore one object or two according to those propositions' status: **NF support depth** (asserted equal to tower depth by [Brane-tower truncation depth = NF support depth](#conj:phi-q-categorical-truncation); with GB-depth fixed as the $a$-function, [Cell-depth truncation of a trace](#prop:cell-depth-truncation) shows the two agree by definition and both equal $\binom n2$ on $T_w$, while the level-wise $\Phi_q$ identification is false) and **slicing depth** (given as the Coxeter length $\ell(w)$ in the atom-word mass derivation's dictionary). Cite the proposition when using either as a synonym. **"cyclotomic depth"** and **"Bring-natural depth"** read as transcendence depth under a different adjective — recorded as probably synonymous, not measured to be.
 
 - **Three partition-weight families** — Markov $y_\lambda$, q-deformed Wedderburn $w_\lambda(q)$, classical Plancherel $w_\lambda(1)$ — are distinct at $q \neq 1$ and must not be conflated. They coincide at $q = 1$. Specifically:
     - $y_\lambda$ = Jones–Markov central coefficient ($\mathrm{tr}_M = \sum y_\lambda \chi_\lambda$, Wenzl hook–content closed form);
@@ -95,7 +95,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
   The $y_\lambda$ vector $(1/2, 1/4, 0)$ is not uniform and $y_{(1^3)} = 0$ identically (Temperley–Lieb quotient — Jones factors through TL). The Wenzl-bridge $y_\lambda = w_\lambda(q)$ fails at $\lambda = (2,1)$ here ($1/4 \neq 2/3$) because the bridge identity uses a different (non-Jones, Schur-element) normalisation of $y_\lambda$. They coincide on the self-conjugate stratum after matching normalisation conventions. When in doubt, one cites the source proposition.
 - **$\check{q}$** (q-háček, meaning "little hook" in Czech) = spinor information rate, $\check{q} = q^{1/2}$, $\check{q}^2 = q$. This is the eigenvalue of the elementary half-twist on the spin-½ fundamental rep of $\mathrm{SU}_q(2)$. One reserves it exclusively for this purpose. The háček diacritic encodes the relation $\check{q}^2 = q$ in the glyph, making every occurrence self-documenting. The relation to $q$ is exactly analogous to $i$ vs $-1$. The spinor rate $\check{q}$ opens up the 2-D spinor (spin-½) representation from the 1-D adjoint (spin-1) representation. Older text writes $r$ for this; one reserves $r$ for radius / generic-real contexts. One never uses $r$ or $t$ for $q^{1/2}$ ($t$ clashes with the $V_K(t)$ knot variable and with time-like usage). One reserves $\iota$ for involution / inclusion.
 - **$u$** = LP shadow-price $u_\lambda, u_0$ (Schrijver convention for operator-selection LP dual variables, see Table 3 row 15) or the $Q_\beta$ precision-ladder step variable $u_{\text{ladder}} = b\,\hbar_q^2$ with $Q_\beta = Q_{\text{base}} \prod_k (1 + c_k\,u_{\text{ladder}}^k)$, $b$ the Hoefsmit coupling and $\hbar_q = (q-1)/q$. At $q_0$, $u_{\text{ladder}} \approx 0.00852$. The Habiro convention $u = q^{1/2}$ is not used. The Habiro-ring expansion is written as $\mathrm{tr}_M = \sum_m a_m(\check{q})\,(\check{q};\check{q})_m / D(\check{q})$ with $\check{q}$ the spinor rate above. When a computation uses both the ladder step and either the LP shadow-price $u_\lambda$ or the older Habiro $u$, the ladder variable is written $u_{\text{ladder}}$ to keep contexts unambiguous.
-- **"Borel"** = three unrelated senses, never to be cross-linked: (i) the Lie-theoretic **Borel subalgebra** (Armand Borel) of the $q$-oper chapter ([$q$-Oper](../../speculative-open-problems/q-geometric-langlands/q-oper.md)); (ii) the K-theoretic **Borel regulator** (Armand Borel, 1977) of [Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions](../appendix-surreals/borel-partial-resolution.md) and [Rational linear independence of QOU hyperbolic volumes (Borel--Zagier)](../predicted-spectra/borel-zagier-qou-volumes.md); (iii) **Écalle–Borel resummation** (Émile Borel) — the Borel transform $\mathcal{B}$, lateral/median Laplace–Borel sums, alien derivatives $\Delta_\omega$ ([Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums](../appendix-surreals/ecalle-borel-resummation.md)). Resummation statements bear neither on regulator transcendence (ℚ-linear independence of volumes) nor on flag/oper data; conflating the senses is a notation violation.
+- **"Borel"** = three unrelated senses, never to be cross-linked: (i) the Lie-theoretic **Borel subalgebra** (Armand Borel) of the $q$-oper chapter ([$q$-Oper](speculative-open-problems:def:q-oper)); (ii) the K-theoretic **Borel regulator** (Armand Borel, 1977) of [Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions](../appendix-surreals/borel-partial-resolution.md) and [Rational linear independence of QOU hyperbolic volumes (Borel--Zagier)](../predicted-spectra/borel-zagier-qou-volumes.md); (iii) **Écalle–Borel resummation** (Émile Borel) — the Borel transform $\mathcal{B}$, lateral/median Laplace–Borel sums, alien derivatives $\Delta_\omega$ ([Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums](../appendix-surreals/ecalle-borel-resummation.md)). Resummation statements bear neither on regulator transcendence (ℚ-linear independence of volumes) nor on flag/oper data; conflating the senses is a notation violation.
 - **$\ell$** = Wenzl principal-specialisation length (number of points in $s_\lambda(1, q^2, \ldots, q^{2(\ell-1)})$). Older text writes $r_W$ for this quantity.
 - **$\mathcal{A}$ vs $\mathcal{B}_K$ — two different braids, historically both called "the atomic braid" and both written $\mathcal{A}$.** $\mathcal{A} \in H_{A+Z}(q)$ is the **neutral atom**: $Z$ protons, $N$ neutrons and $Z$ **electrons** on $A + Z$ strands, with the six crossing types of [Atomic braid $H_{A+Z}(q)$](../knots-particles-confinement/atomic-braid.md) including the three electronic ones ($\mathfrak{p}e$, $\mathfrak{n}e$, $ee$). $\mathcal{B}_K \in H_{3A}(q)$ is the **electron-free nuclear core** — three quark strands per nucleon, no :refterm[electron]{#electron-knot} content — and keeps the entry it already has in Table 3. They are not two conventions for one object: $H_{A+Z}$ cannot hold the $3A$ word at any $A$ (the proton's word needs $3$ strands and $A+Z$ gives it $2$), and $A+Z < 3A$ strictly for every $Z \geq 1$. **Convention: $\mathcal{A}$ denotes the $A+Z$ neutral-atom braid; a $3A$ nuclear-core element is written $\mathcal{B}_K$ and never $\mathcal{A}$.** On the recorded $\Phi_3$ column of the $Z=1$–$20$ mass table, the $A+Z$ strand count reproduces all $19$ rows parameter-free whereas the nucleon-only, $3A$, and $3A+Z$ counts reproduce none. **Note on $3A+Z$:** [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](../mass-endomorphism/atomic-mass-gb-nf.md) had written $\mathcal{B}_K \in B_{3A+Z}$ while citing the [atomic braid $H_{A+Z}(q)$](#def:atomic-braid). It now states $\mathcal{B}_K$ on $3A$ strands, the count used in its evaluation, and names $\mathcal{A}$ only as the object $\mathcal{B}_K$ is the core of.
 - One does not use numerical $q \approx 1.110$ (or any specific value of the aether parameter) outside the introduction, [Information-Theoretic Perspectives](#chap:info-theory) (for falsifiability computations), and [Physical Observations](#chap:observations). Geometry chapters use symbolic $q$.
@@ -105,6 +105,8 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 **Hecke–Skein convention.** The Hecke algebra generator is $\sigma_i$ (never $T$, never $t$ or $A$ for the Jones polynomial variable). The Iwahori–Hecke algebra $H_n(q)$ is presented as a quotient of the :refterm[braid group]{#braid-group} algebra of $B_n$. One uses the same symbol $\sigma_i$ to denote both the braid-group generator and its image in $H_n(q)$. Context disambiguates. The Jones polynomial is always $J_K(q)$, not $V_K(t)$. The letter $J$ is shared with the Hahn–Exton q-Bessel function $J_\nu^{(3)}(x;q)$ (aether harmonic analysis, the $\mathrm{SU}_q(2)\to E_q(2)$ contraction) and the ordinary Bessel weights $J_n(x)$ of the Jacobi–Anger expansion. One disambiguates these by their subscript. One uses a knot/link $K$ for the Jones polynomial, and an order $\nu$/$n$ (always with an argument $x$, and the $(3)$ superscript for Hahn–Exton) for Bessel. One never writes bare $J$.
 
 **Categories vs CPT operators.** One typesets categories in bold, $\mathbf{C}$, $\mathbf{Rep}$, etc. One reserves the calligraphic $\mathcal{C}$ for the charge-conjugation operator in CPT discussions (parity $\mathcal{P}$, time-reversal $\mathcal{T}$, combined $\mathcal{CP}$, $\mathcal{CPT}$). Calligraphic $\mathcal{C}$ never denotes a category in this paper. Readers should parse a calligraphic $\mathcal{C}$ in context as a discrete symmetry operator. The $\mathcal{P}$ / $\mathcal{T}$ / $\mathcal{CP}$ companions are likewise CPT operators. They do not collide with any categorical or geometric reservation.
+
+**Composition and tensoring with identities.** Composition of morphisms is written $g \circ f$ (first $f$, then $g$) throughout; the paper uses no diagrammatic composition symbol. A morphism tensored with an identity is always written out as $f \otimes \mathrm{id}_X$ or $\mathrm{id}_X \otimes f$, never abbreviated by writing the object $X$ in place of $\mathrm{id}_X$ or by triangle-action shorthand. The Haar-dual convolution action morphism is written $\mathrm{act}_X \colon A \otimes X \to X$ (never with a subscripted prefix triangle). The binary infix symbols $\triangleright$ and $\triangleleft$ are kept only for genuine infix binary relations: the Hopf adjoint action $h \triangleright a$, a quandle operation $a \triangleleft b$, and an ideal $I \triangleleft R$.
 
 **Dirac bra–ket $\lvert \psi \rangle$ / $\langle \phi \vert \psi \rangle$ — default mathematical notation with typed physical-context exception.** Across this monograph, standard mathematical notation is favored by default: states and basis elements in algebraic, categorical, Frobenius-algebra, and Hecke-module Gram-matrix contexts ($H_n(R, q)$, Young seminormal bases $v_T \in S_\lambda$, channel vectors $v_c$, and bilinear forms highlighting explicit left/right adjoint placement $\langle u, \Phi v\rangle_F$ versus $\langle \Phi^* u, v\rangle_F$) are written as module or algebra elements paired in comma form $\langle x, y \rangle_F$. :refterm[Categorical bra–ket notation]{#categorical-bra-ket} ($\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)$, $\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})$, $\langle\phi \mid f \mid \psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}) \cong R$, and $\lvert\psi\rangle\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(Y, X)$) and the curried slot operators of [the physics-to-mathematics notation translation table](#prose:intro-physics-notation-translation) are formally adopted as a **typed exception in appropriate physical contexts** — two-state site fibres $\lvert 0\rangle, \lvert 1\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V)$ and product register kets $\lvert 01\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V \otimes V)$, the vertex-operator vacuum $\lvert 0\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, A_0)$, multi-particle spin--isospin Slater kets $\lvert {}^3\mathrm{H}\uparrow\rangle$, quantum-circuit registers, and standard quantum-mechanical amplitude comparisons — provided context explicitly specifies the carrier object $X \in \mathrm{Ob}(\mathbf{C})$ (or its fibre $\tau(X)$) and whether the costate $\langle x\rvert$ is $R$-bilinear Frobenius-curried (for which $\langle x, f y \rangle_F = \langle x \mid f \mid y \rangle_F$ identically in $\operatorname{End}_{\mathbf{C}}(\mathbf{1})$) or $\bar{q}$-semilinear bar-dagger transposed.
 
@@ -161,7 +163,7 @@ These are genuine functors (they act on morphisms). What is **not** a functor is
 $$ B_{\mathrm{sym}} / B_{\mathrm{lin}} \;\approx\; q_0^{\,5(2A-1)}, $$
 i.e. the $\Delta_\lambda = B_{\mathrm{AME}}/B_{\mathrm{lin}}$ residual. One always subscripts $B$. A bare $B$ in prose denotes the production $B_{\mathrm{lin}}$.
 
-## Mass: endomorphism $\mathcal{M}$ vs element $\Phi_{\mathrm{mass}}$ vs functional $\mathfrak{m}$
+**Mass: endomorphism $\mathcal{M}$ vs element $\Phi_{\mathrm{mass}}$ vs functional $\mathfrak{m}$**
 
 The phrase "mass endomorphism" names **three** distinct objects across the mass
 chapter. They must not be conflated: only the first is an endomorphism, only the
@@ -213,7 +215,7 @@ Convention: reserve $\mathcal{M}$ (calligraphic operator) for the **endomorphism
 > case rather than by a blanket substitution; some earlier text still uses
 > $\mathcal{M}$ in the functional sense.
 
-## Quantum dilogarithm: $\Phi_q$ (compact) vs $\Phi_b$ (Faddeev non-compact)
+**Quantum dilogarithm: $\Phi_q$ (compact) vs $\Phi_b$ (Faddeev non-compact)**
 
 Two distinct functions were historically both called "Faddeev $\Phi_q$",
 which is **forbidden**:
@@ -236,7 +238,7 @@ which is **forbidden**:
   meant. That collision is unresolved: no distinct glyph is reserved for it
   here, so disambiguate from the surrounding prose.
 
-## Photon $\gamma$ vs the unknot $0_1$
+**Photon $\gamma$ vs the unknot $0_1$**
 
 The photon and the unknot are **different objects** and must never be
 identified:
@@ -251,14 +253,12 @@ $H_n(R, q)$, with no closed strand at all. The unknot $0_1$ is a **closed
 strand** and represents the neutrino. The closure of the photon's identity
 word on $n$ strands is $n$ disjoint unknots; describing that *closure* as
 disjoint unknots is correct, but assigning the single unknot $0_1$ to the
-photon as its knot identity is a canon violation. Authoritative statements:
-[Two photons hitting a heavy nucleus](../nuclear-interactions/two-photon-pair-production.md)
-("the photon $\gamma$ is the empty knot $\varnothing$ … distinct from the
-unknot $0_1$ representing the neutrino") and the atlas registry
-([Atlas registry](../appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md):
+photon as its knot identity is a canon violation. Authoritative statement:
+the atlas registry
+([Atlas registry](../appendix-knot-periodic-table/recursive-atom-atlas-registry.md):
 "the bare photon (identity $\mathbf{1}$, not the unknot)").
 
-## Bar-even / bar-odd: always the coefficient half
+**Bar-even / bar-odd: always the coefficient half**
 
 The words **bar-even** and **bar-odd** label four different gradings in this
 paper. They are not four involutions. All four descend from the single
@@ -323,10 +323,10 @@ require distinguishing coefficient and diagram halves, the $V_\lambda
 not fix the Markov parameter $z$ because its bar-partner is $z - h$, not $z$
 (since M3 contains $\sigma_n$; the Markov parameter $z = q^3/(q^2+1)$ is fixed
 independently by the Temperley--Lieb loop weight — see
-[Primitive Markov-trace axioms](../braids-and-knots/markov-axioms-primitive.md)).
+[Primitive Markov-trace axioms](../quantum-observable-universes/markov-axioms-primitive.md)).
 When the object being graded lies in the algebra, use both halves.
 
-## QCD vocabulary: five words that mean something else here
+**QCD vocabulary: five words that mean something else here**
 
 Every collision above is **internal** — two objects inside this framework
 wearing one glyph. This section records a different hazard: five terms that
@@ -357,7 +357,7 @@ families in
 the same discipline — resolve a name to its definition before reasoning about
 what it denotes.
 
-## "One-dimensional": four senses, and the spatial one is the rarest
+**"One-dimensional": four senses, and the spatial one is the rarest**
 
 Four unrelated senses share the phrase *one-dimensional*:
 
@@ -378,7 +378,7 @@ it explicitly as $\dim M_k = 1$ or qualify it in words as *spatially
 one-dimensional* / *one spatial dimension*; a bare *one-dimensional* without
 spatial qualification denotes algebraic or representation dimension.
 
-## Demand magnitude: always $|\mathrm{dem}|$, never $|\mathrm{def}|$
+**Demand magnitude: always $|\mathrm{dem}|$, never $|\mathrm{def}|$**
 
 [Demand profile of a derived atom](#def:demand-profile) defines, for a derived atom in
 normal form $\mathcal{A}(Z,N) = \sum_w c_w \cdot w$,
@@ -395,3 +395,16 @@ symbol: $|\mathrm{dem}|$.** In prose, *deficit-free*, *deficit closure*, and
 (as in [Li-6: post-magic operator transition](#ex:li6-derived-nf) and
 [O-16: doubly magic at $Z = N = 8$](#ex:o16-derived-nf)), whereas the mathematical
 symbol is always $|\mathrm{dem}|$ and never $|\mathrm{def}|$.
+
+**Translation generators $P_\mu$ and the mass-shell quadric $P^2$**
+
+The four-momentum of a free field is written $P_\mu$ and called the
+*translation generators*; in light-cone coordinates
+$P_{\alpha\dot\alpha}$ has entries $P_0, P_1, P_2, P_3$. The wave operator is the
+mass-shell quadric
+$P^2 = \det P_{\alpha\dot\alpha} = P_0P_3 - P_1P_2$, never $\square$.
+
+| Symbol | Paper use | Avoided use | Resolution |
+|--------|-----------|-------------|------------|
+| $\square$ | **Young-diagram cell** ($d_\square$, $c(\square)$, $h(\square)$) | d'Alembertian | Write the wave operator as $P^2$ |
+| $P_\mu$ | **Translation generators** (four-momentum of a free field) | — | Distinct from the braid q-momentum $p_q(\beta)$ of [the q-momentum](#def:q-momentum), which is a braid exponent sum |

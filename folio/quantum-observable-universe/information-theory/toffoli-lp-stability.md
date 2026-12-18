@@ -35,7 +35,7 @@ $$
   (G\vec{t})_5(q) \;=\; \frac{q^{10}+q^{6}-q^{4}+q^{2}-1}{(q^2+1)^2}.
 $$
 
-Its numerator is strictly increasing on $q > 0$, and the channel is strictly positive for every $q \geq 9/10$, in particular on the whole substrate side $q > 1$.
+Its numerator is strictly increasing on $q > 0$, and the channel is strictly positive for every $q \geq 9/10$, in particular on the whole aether side $q > 1$.
 
 Comparing zero sets and sign factors separates $(G\vec{t})_5(q)$ from any monomial product of $P_{7,7}(q) W_{\mathrm{std}}(q)$ with $P_{7,6}(q)$:
 - Since $\hbar_\times = (q-1)(q+1)/q$, the forward flip amplitude factors as

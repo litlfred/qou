@@ -1,6 +1,6 @@
 The **Breit-Wheeler process** ($\gamma\gamma \to e^-e^+$) creates an electron-positron pair from two real photons. The QOU encodes this vertex entirely within the Iwahori-Hecke algebra $H_n(R, q)$ acting on the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$.
 
-## Polarisation states as Hecke generators
+**Polarisation states as Hecke generators**
 
 The homogeneous coordinates $[v_1 : v_2]$ of $\mathcal{S}_p$ parametrise the two independent polarisation directions of a spin-1 field at $p$. The Reeb bundle holonomy $e^{2\pi i/[2]_q}$ provides the phase acquired by a photon completing one full rotation in the polarisation sphere.
 
@@ -15,7 +15,7 @@ The labels *horizontal* and *vertical* are model names for the two generators. T
 
 The Hecke relation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ constitutes the photon helicity equation. Its roots $+q$ and $-q^{-1}$ are the left and right circular polarisation eigenvalues. A linearly polarised photon is a superposition of these eigenstates.
 
-## The pair-creation vertex
+**The pair-creation vertex**
 
 The two-photon state $\gamma_1 \otimes \gamma_2$ is a word in $H_n(R, q)$. Two primary polarisation cases arise:
 
@@ -35,7 +35,7 @@ $$
 $$
 The positron $e^+$ is the mirror word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with dual strand weights ([antiparticle](#def:antiparticle)), so the Hecke computation must supply both $\sigma_0\sigma_1\sigma_0$ and its mirror. It supplies both with one amplitude: in the full product $\gamma(\varphi)\cdot\gamma(\psi)$ of two [photons](#def:photon) $\gamma(\varphi) = \mathbf 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1}$, the coefficient of $\sigma_0\sigma_1\sigma_0$ in the standard basis and the coefficient of $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ in the mirror basis are both $\varphi_{01}\psi_0 + \varphi_1\psi_{01}$, because the mirror basis is unitriangular over the standard basis \cite{kazhdan-lusztig1979}. The weights, which the Hecke algebra does not carry, decide the charges. The complete vertex pairs orthogonal photons to produce the $e^\pm$ channels.
 
-## Polarisation selection rule (model statement)
+**Polarisation selection rule (model statement)**
 
 In the model, the vertex vanishes unless the photons occupy distinct polarisation patches of $\mathbb{P}^1(\mathbb{C})$. Evaluating the Frobenius pairing $\langle \cdot, \cdot \rangle_F$:
 

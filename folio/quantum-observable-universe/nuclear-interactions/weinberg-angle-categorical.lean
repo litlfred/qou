@@ -33,6 +33,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Abel
 
 namespace QOU.BraidsAndKnots
 
@@ -170,5 +171,76 @@ theorem cosSqWeinberg_mul_cotSq_add_one
     exact mul_ne_zero h (pow_ne_zero 2 hB)
   rw [div_mul_eq_mul_div, div_eq_iff hden]
   ring
+
+/-! ## The braid side collapses: `tr_B = q⁴ · tr_W`
+
+The definition of `θ_W` reads two traces. On the symmetric channel each braid generator acts
+by its eigenvalue `q`, so the powers `σ₁⁴`, `σ₅⁸` only contribute `q⁴`, `q⁸`; and the Markov
+property gives both symmetric projectors the same trace. So `tr_B = q⁴ · tr_W` for every `q`,
+and the identification `cot θ_W · tr_B = tr_W` holds with `cot θ_W = q⁻⁴`. This needs the
+reading that `e_W⁺`, `e_B⁺` are the symmetric projectors `c·(σ + q⁻¹)` of the single generators
+`σ₁`, `σ₅` (`collapse_of_sym`); the class `WeinbergAngleCategorical` does not itself tie `eW`
+to `σ₁`, so these theorems do not decide its instances. What is left beyond the braid side is
+the reading "θ_W *is* this scalar". -/
+
+section Collapse
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+/-- An element `e` with `e σ = q e` absorbs powers of `σ` as powers of `q`. -/
+theorem eigen_mul_pow (q : R) (e σ : A) (h : e * σ = algebraMap R A q * e) (k : ℕ) :
+    e * σ ^ k = algebraMap R A (q ^ k) * e := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, ← mul_assoc, ih, mul_assoc, h, ← mul_assoc, ← map_mul, ← pow_succ]
+
+/-- The (unnormalised) symmetric projector `σ + q⁻¹` is a right `q`-eigenvector of `σ`,
+from the Hecke relation `σ² = (q − q⁻¹) σ + 1` alone (ring-first: `qi` is `q⁻¹`, `q qi = 1`). -/
+theorem sym_mul_sigma (q qi : R) (hq : q * qi = 1) (σ : A)
+    (hσ : σ ^ 2 = algebraMap R A (q - qi) * σ + 1) :
+    (σ + algebraMap R A qi) * σ = algebraMap R A q * (σ + algebraMap R A qi) := by
+  rw [add_mul, ← pow_two, hσ, mul_add, ← map_mul, hq, map_one, map_sub, sub_mul]
+  abel
+
+/-- **Collapse.** If `e_W σ₁ = q e_W`, `e_B σ₅ = q e_B` and `tr(e_W) = tr(e_B)` (Markov), then
+`tr(e_B σ₅⁸) = q⁴ · tr(e_W σ₁⁴)`. -/
+theorem trB_eq_q4_trW (q : R) (d : EWHoefsmitData R A)
+    (hW : d.eW * d.σ₁ = algebraMap R A q * d.eW)
+    (hB : d.eB * d.σ₅ = algebraMap R A q * d.eB)
+    (htr : d.trM d.eW = d.trM d.eB) :
+    d.trB = q ^ 4 * d.trW := by
+  unfold EWHoefsmitData.trB EWHoefsmitData.trW
+  rw [eigen_mul_pow q _ _ hB, eigen_mul_pow q _ _ hW, ← Algebra.smul_def, ← Algebra.smul_def,
+    LinearMap.map_smul, LinearMap.map_smul, htr, smul_eq_mul, smul_eq_mul]
+  ring
+
+/-- So the class's identification is automatic, with `cot θ_W = q⁻⁴` (`qi = q⁻¹`). -/
+theorem cot_identification_of_collapse (q qi : R) (hq : q * qi = 1) (d : EWHoefsmitData R A)
+    (hW : d.eW * d.σ₁ = algebraMap R A q * d.eW)
+    (hB : d.eB * d.σ₅ = algebraMap R A q * d.eB)
+    (htr : d.trM d.eW = d.trM d.eB) :
+    qi ^ 4 * d.trB = d.trW := by
+  rw [trB_eq_q4_trW q d hW hB htr, ← mul_assoc, ← mul_pow, mul_comm qi q, hq, one_pow, one_mul]
+
+/-- **Collapse for symmetric projectors of single generators.** If `e_W = c (σ₁ + q⁻¹)`,
+`e_B = c (σ₅ + q⁻¹)`, both generators satisfy the Hecke relation and `τ σ₁ = τ σ₅` (Markov),
+then `q⁻⁴ · tr_B = tr_W`. -/
+theorem collapse_of_sym (q qi c : R) (hq : q * qi = 1) (d : EWHoefsmitData R A)
+    (h1 : d.σ₁ ^ 2 = algebraMap R A (q - qi) * d.σ₁ + 1)
+    (h5 : d.σ₅ ^ 2 = algebraMap R A (q - qi) * d.σ₅ + 1)
+    (heW : d.eW = algebraMap R A c * (d.σ₁ + algebraMap R A qi))
+    (heB : d.eB = algebraMap R A c * (d.σ₅ + algebraMap R A qi))
+    (hz : d.trM d.σ₁ = d.trM d.σ₅) :
+    qi ^ 4 * d.trB = d.trW := by
+  refine cot_identification_of_collapse q qi hq d ?_ ?_ ?_
+  · rw [heW, mul_assoc, sym_mul_sigma q qi hq _ h1, ← mul_assoc, ← mul_assoc,
+      ← map_mul, ← map_mul, mul_comm]
+  · rw [heB, mul_assoc, sym_mul_sigma q qi hq _ h5, ← mul_assoc, ← mul_assoc,
+      ← map_mul, ← map_mul, mul_comm]
+  · rw [heW, heB, ← Algebra.smul_def, ← Algebra.smul_def, LinearMap.map_smul,
+      LinearMap.map_smul, map_add, map_add, hz]
+
+end Collapse
 
 end QOU.BraidsAndKnots

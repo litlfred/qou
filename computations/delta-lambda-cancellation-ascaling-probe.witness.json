@@ -1,30 +1,29 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-05T18:02:45.038092+00:00",
-  "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 910,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T07:30:37.364623+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 293,
   "computation": "delta-lambda-cancellation-ascaling-probe",
   "scriptFile": "delta_lambda_cancellation_ascaling_probe.py",
-  "scriptHash": "89b4fe492d09",
-  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
+  "scriptHash": "342808dfd1a2",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -43,68 +42,68 @@
       {
         "atom": "D",
         "A": 2,
-        "B_AME_MeV": "2.224566199999999999999999999999999999999999999999997340954056611765576",
+        "B_AME_MeV": "2.2245662",
         "net_over_target": {
-          "classic": 0.16480240400782553,
-          "balanced": 0.17243814100943353,
-          "unbalanced": 0.2032053285619768,
-          "fake_degree": 0.22958172085611378
+          "classic": -0.1221078658286278,
+          "balanced": -0.12605100837300737,
+          "unbalanced": -0.14465964260562378,
+          "fake_degree": -0.15688399449909546
         }
       },
       {
         "atom": "T",
         "A": 3,
-        "B_AME_MeV": "8.481796200000000000000000000000000000000000000000009585209925309324894",
+        "B_AME_MeV": "8.4817962",
         "net_over_target": {
-          "classic": 0.14911866135932236,
-          "balanced": 0.19139155536712285,
-          "unbalanced": 0.3422272007867011,
-          "fake_degree": 0.45811589109437306
+          "classic": 0.037829520620404636,
+          "balanced": 0.052238448774126825,
+          "unbalanced": 0.10229662734837841,
+          "fake_degree": 0.1502392322853944
         }
       },
       {
         "atom": "3He",
         "A": 3,
-        "B_AME_MeV": "7.718041319999999999999999999999999999999999999999995711041411183331376",
+        "B_AME_MeV": "7.71804132",
         "net_over_target": {
-          "classic": 0.20385499623538372,
-          "balanced": 0.26363370674670095,
-          "unbalanced": 0.4791584323591682,
-          "fake_degree": 0.6473877537624839
+          "classic": 0.05211125796037126,
+          "balanced": 0.07200667939961816,
+          "unbalanced": 0.14117932040545092,
+          "fake_degree": 0.20766849647777302
         }
       },
       {
         "atom": "4He",
         "A": 4,
-        "B_AME_MeV": "28.2956623999999999999999999999999999999999999999999915823563342238137",
+        "B_AME_MeV": "28.2956624",
         "net_over_target": {
-          "classic": 0.0034481963539546964,
-          "balanced": -0.0024206395023314963,
-          "unbalanced": -0.0378831708033131,
-          "fake_degree": -0.06600831315926961
+          "classic": 0.034724272804786384,
+          "balanced": 0.06216906686652039,
+          "unbalanced": 0.16038099110902143,
+          "fake_degree": 0.22990452588971813
         }
       }
     ],
     "per_convention_isotope_spread": {
       "classic": {
-        "min": 0.0034481963539546964,
-        "max": 0.20385499623538372,
-        "ratio": 59.11931204311634
+        "min": -0.1221078658286278,
+        "max": 0.05211125796037126,
+        "ratio": -0.42676413682888187
       },
       "balanced": {
-        "min": -0.0024206395023314963,
-        "max": 0.26363370674670095,
-        "ratio": -108.91076779205491
+        "min": -0.12605100837300737,
+        "max": 0.07200667939961816,
+        "ratio": -0.5712503242063529
       },
       "unbalanced": {
-        "min": -0.0378831708033131,
-        "max": 0.4791584323591682,
-        "ratio": -12.648319087304674
+        "min": -0.14465964260562378,
+        "max": 0.16038099110902143,
+        "ratio": -1.1086781926197464
       },
       "fake_degree": {
-        "min": -0.06600831315926961,
-        "max": 0.6473877537624839,
-        "ratio": -9.8076700157512
+        "min": -0.15688399449909546,
+        "max": 0.22990452588971813,
+        "ratio": -1.4654428364331562
       }
     },
     "any_convention_closes_all_four": false

@@ -10,6 +10,8 @@
 > applied mechanically to the 45 documents in this arc that reference the ladder;
 > it asserts dependence on the ladder, not that any particular conclusion changes
 > under D.
+>
+> **Re-checked under convention D (2026-12-15, `qou-3qla`): superseded in both frames.** The object here, the bar-odd D-ladder, was shown convergent in C on 2026-08-09. Under D the scored Q_β row is a rational function of `q` (Lean `scored_ratio_in_hbar`), so its ladder converges (radius set by the nearest zero or pole of the row) and there is no Borel singularity, Stokes constant or alien derivative to find. Per-document verdict: [`2026-12-15-resurgence-arc-convention-d-recheck.md`](2026-12-15-resurgence-arc-convention-d-recheck.md).
 
 
 > **🛑 PREMISE CORRECTED 2026-08-09 — the D-ladder is CONVERGENT; there is no

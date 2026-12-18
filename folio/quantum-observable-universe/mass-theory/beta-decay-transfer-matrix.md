@@ -1,6 +1,6 @@
 :refterm[Beta decay]{#beta-decay-skein} is mediated by the $T_{3,5}$ torus knot with $10$ crossings. The $T_{3,5}$ insertion at the converting quark produces a universal 2$\times$2 matrix-valued polynomial $\Delta_\beta(q)$ that governs every beta transition in every :refterm[nucleus]{#stable-nucleus}. The :refterm[transfer matrix]{#transfer-matrix-operator} captures the effect of the $10$-crossing weak vertex on each nucleon pair.
 
-## The three crossing transfer matrices
+**The three crossing transfer matrices**
 
 Each nucleon pair $(i, j)$ contributes a transfer matrix
 $T(q) \in \mathrm{M}_2(\mathbb{Z}[\tfrac{1}{2}][q^{\pm 1}])$:
@@ -50,7 +50,7 @@ Hecke eigenvalues $q \cdot (-q^{-1}) = -1$).  The mixed weight
 $\frac{1}{2}(\sigma + \sigma^{-1})$ is the trace average of one crossing
 $\sigma^{\pm 1}$, not itself a group element, so $\det T_{\mathrm{mix}} \neq -1$.
 
-## The universal beta decay matrix
+**The universal beta decay matrix**
 
 *The two elementary decay matrices $\Delta_\beta^{nn \to \mathrm{mix}}$
 and $\Delta_\beta^{\mathrm{mix} \to pp}$ are identical:*

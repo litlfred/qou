@@ -205,17 +205,17 @@ theorem flavour_split (q qi : R) (hq : q * qi = 1) (x : FreeAlgebra R (Fin 2)) :
 
 /-! ### Agreement with `NucleonWeightSpaceTraces` -/
 
-theorem B₁_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.B₁ q = A₂ q q⁻¹ := by
-  simp only [NucleonWeightSpaceTraces.B₁, Ring.inverse_eq_inv']; rfl
-theorem B₂_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.B₂ q = A₁ q q⁻¹ := by
-  simp only [NucleonWeightSpaceTraces.B₂, Ring.inverse_eq_inv']; rfl
-theorem A₁_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.A₁ q = A₁ q q⁻¹ := by
-  simp only [NucleonWeightSpaceTraces.A₁, Ring.inverse_eq_inv']; rfl
-theorem A₂_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.A₂ q = A₂ q q⁻¹ := by
-  simp only [NucleonWeightSpaceTraces.A₂, Ring.inverse_eq_inv']; rfl
+theorem B₁_eq (q : Rˣ) :
+    NucleonWeightSpaceTraces.B₁ (q : R) = A₂ (q : R) (↑q⁻¹ : R) := by
+  simp only [NucleonWeightSpaceTraces.B₁, Ring.inverse_unit]; rfl
+theorem B₂_eq (q : Rˣ) :
+    NucleonWeightSpaceTraces.B₂ (q : R) = A₁ (q : R) (↑q⁻¹ : R) := by
+  simp only [NucleonWeightSpaceTraces.B₂, Ring.inverse_unit]; rfl
+theorem A₁_eq (q : Rˣ) :
+    NucleonWeightSpaceTraces.A₁ (q : R) = A₁ (q : R) (↑q⁻¹ : R) := by
+  simp only [NucleonWeightSpaceTraces.A₁, Ring.inverse_unit]; rfl
+theorem A₂_eq (q : Rˣ) :
+    NucleonWeightSpaceTraces.A₂ (q : R) = A₂ (q : R) (↑q⁻¹ : R) := by
+  simp only [NucleonWeightSpaceTraces.A₂, Ring.inverse_unit]; rfl
 
 end QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry

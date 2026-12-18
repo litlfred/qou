@@ -1,8 +1,10 @@
 import Leitner2005.Algebra.Lie.OrderedSymbol
 import Leitner2005.Algebra.Lie.SkewedPoisson
+import Leitner2005.RingTheory.FormalGroup.CartierDuality
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
 import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
+import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.Thesis.Basic

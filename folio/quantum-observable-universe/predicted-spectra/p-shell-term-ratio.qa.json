@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "99a0b62b97cf",
+          "ts": "1c817c9550c7",
+          "lean": "0093f6e07b60",
+          "lean_statement": "0b2bc39a9c04"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-pshell-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T15:57:57.747Z",
+        "reviewed_sha": "53d0735604ff6e6fdd2adbc10eb9ee42648b6b37",
+        "evidence": "Read p-shell-term-ratio.md L1-7, -proof.md L1-5, .ts (lean.ref = p_shell_term_ratio_statement), PShellTermRatio.lean L1-117. Compile: lean -DautoImplicit=false -s 65536 QOU/Observations/PShellTermRatio.lean rc=0, no output; no sorry/axiom/admit/True/trivial in file. #print axioms (scratch copy + appended prints, rc=0): p_shell_term_ratio_statement, carbon_det_shift, fock_pole_chordal, chordal_to_pole, one_config_ratio_shift -> [propext, Classical.choice, Quot.sound]; carbon_D_eq_shift, carbon_trace_shift -> [propext]. Item 1 (md L3): one_config_ratio_shift (L43-45) is exactly the cleared identity for all F0,F2,c in a CommRing R, same hypotheses; matches; also bundled as conjunct 1 of the statement theorem. Item 2 (md L5): carbonP (L80) = <54788395,-492075,59394815> and carbonD (L83) = <55142689,492075,59749109> match the md entries; SymBlock stores the 3 entries of a symmetric [[a,b],[b,d]] and flipShift c M = <a+c,-b,d+c> (L66) is exactly J M J + c*1 for J=diag(1,-1), so carbon_D_eq_shift (L86, decide) faithfully states H(1D) = J H(3P) J + 2*3^11*1; non-vacuous (flipShift with c=2*3^11 differs from carbonP, checked by decide). Encoding faithful. Item 3 first sentence (md L7): fock_pole_chordal (L99-101) same hypotheses s=P^2+k^2, u4*s=P^2-k^2, conclusion s*(2*(1-u4))=4k^2; matches and is conjunct 3 of the statement. Item 3 second sentence ('If moreover u1^2+..+u4^2=1, the squared chordal distance to e4 is 2(1-u4)'): proved by chordal_to_pole (L104-106) with the same hypothesis, BUT it is NOT included in p_shell_term_ratio_statement (L109-115), which is the block's lean.ref and whose docstring claims 'all three parts together'. So the referenced statement theorem states less than item 3 of the md. FAIL on this point only. Fix: add the chordal_to_pole conjunct (forall u1 u2 u3 u4 : R, u1^2+u2^2+u3^2+u4^2=1 -> u1^2+u2^2+u3^2+(u4-1)^2 = 2*(1-u4)) to p_shell_term_ratio_statement. Narrative (-proof.md): opens with the mechanism (F0 and c cancel, ratio fixed by angular coefficients -5,1,10), item 2 explains entrywise check and why the scalar shift preserves the 3P-1D gap (trace/det shift), item 3 derives 2s-2u4 s = 4k^2 matching linear_combination 2*hs - 2*hu and |u-e4|^2 = 2(1-u4) on the sphere; Fock eigenvalue 2pi^2/n cited (fock1935), not claimed proved. All Lean names cited (one_config_ratio_shift, carbon_D_eq_shift, carbon_trace_shift, carbon_det_shift, fock_pole_chordal, chordal_to_pole) exist. Narrative is explanatory and passes on its own; eigenvalue-gap remark (6F^2/25, F^2=45/512) is narrative commentary, not a statement item. Verdict fail solely because the lean.ref bundle omits half of item 3."
+      },
+      {
+        "field_hash": {
+          "md": "99a0b62b97cf",
+          "ts": "1c817c9550c7",
+          "lean": "2f024b3580b1",
+          "lean_statement": "55956a86bae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-pshell-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T15:59:10.481Z",
+        "reviewed_sha": "53d0735604ff6e6fdd2adbc10eb9ee42648b6b37",
+        "evidence": "Re-review after the fix (supersedes the earlier fail). Read p-shell-term-ratio.md L1-7, -proof.md L1-5, .ts (lean.ref = p_shell_term_ratio_statement), PShellTermRatio.lean in full. Compile: lean -DautoImplicit=false -s 65536 QOU/Observations/PShellTermRatio.lean rc=0, no output; no sorry/axiom/admit/True/trivial in file. #print axioms (scratch copy, rc=0): p_shell_term_ratio_statement, one_config_ratio_shift, carbon_det_shift, fock_pole_chordal, chordal_to_pole -> [propext, Classical.choice, Quot.sound]; carbon_D_eq_shift, carbon_trace_shift -> [propext]; no sorryAx. p_shell_term_ratio_statement now has 4 conjuncts covering every item. Item 1 (md L3): conjunct 1 = one_config_ratio_shift, the cleared identity for all F0,F2,c in a CommRing R, same hypotheses. Item 2 (md L5): conjunct 2 = carbon_D_eq_shift (decide); carbonP=<54788395,-492075,59394815>, carbonD=<55142689,492075,59749109> match md entries; SymBlock records symmetric [[a,b],[b,d]] by its 3 entries and flipShift c M = <a+c,-b,d+c> is exactly J M J + c*1 with J=diag(1,-1), so the encoding faithfully states H(1D) = J H(3P) J + 2*3^11*1; non-vacuous (flipShift (2*3^11) carbonP != carbonP by decide); arithmetic 54788395+354294=55142689, 59394815+354294=59749109. Item 3 sentence 1 (md L7): conjunct 3 = fock_pole_chordal, hypotheses s=P^2+k^2 and u4*s=P^2-k^2, conclusion s*(2*(1-u4))=4k^2; same as md. Item 3 sentence 2: conjunct 4 = chordal_to_pole, hypothesis u1^2+u2^2+u3^2+u4^2=1, conclusion u1^2+u2^2+u3^2+(u4-1)^2 = 2*(1-u4); same as md. No extra or missing hypotheses. Narrative (-proof.md) is explanatory: it opens with the mechanism (F0 and c cancel; the ratio is fixed by the angular coefficients -5,1,10); item 2 explains the entrywise check and why the scalar shift keeps the 3P-1D gap (trace/det shift, carbon_trace_shift/carbon_det_shift); item 3 derives 2s-2u4 s=4k^2, matching linear_combination 2*hs-2*hu, and |u-e4|^2=2(1-u4) on the sphere; Fock eigenvalue 2pi^2/n is cited (fock1935), not claimed proved. All cited Lean names exist. The eigenvalue-gap remark (6F^2/25 with F^2=45/512, = 354294/16796160) is consistent narrative commentary, not a statement item."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T15:59:10.481Z"
+}

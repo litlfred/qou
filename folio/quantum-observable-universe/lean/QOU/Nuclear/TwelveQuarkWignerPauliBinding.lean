@@ -527,8 +527,8 @@ theorem pauli_interface_d3_identity {F : Type*} [Field F] (q : F)
     1 - (q2 * q4) / q3 ^ 2 = 1 / q3 ^ 2 := by
   dsimp only
   have hpoly : (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 2 - (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) = 1 := by
-    field_simp [hq]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(q - q⁻¹)^2) * (mul_inv_cancel₀ hq)
   refine ⟨hpoly, ?_⟩
   have hq3sq : (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 2 ≠ 0 := pow_ne_zero 2 hq3
   apply mul_right_cancel₀ hq3sq
@@ -589,7 +589,9 @@ theorem pauli_collective_schur_superradiance
     unfold collectiveSchurShift
     have hd2_ne : Δ₀ - c2 ≠ 0 := ne_of_gt hden2
     have hd4_ne : Δ₀ - c4 ≠ 0 := ne_of_gt hden4
-    field_simp [hd2_ne, hd4_ne]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-6*v2Sq*(Δ₀ - c4)⁻¹^2*(Δ₀ - c4)) * (mul_inv_cancel₀ hd2_ne)
+        + (-6*v2Sq*(Δ₀ - c4)⁻¹*(c2*(Δ₀ - c2)⁻¹ - Δ₀*(Δ₀ - c2)⁻¹ + 1)) * (mul_inv_cancel₀ hd4_ne)
   refine ⟨hneg2, hgt_bh2, hneg4, hrat_eq, ?_⟩
   have hgt1 : 1 < (Δ₀ - c2) / (Δ₀ - c4) := (one_lt_div hden4).mpr (by linarith)
   have hb2_pos : 0 < -collectiveSchurShift v2Sq Δ₀ c2 := by linarith

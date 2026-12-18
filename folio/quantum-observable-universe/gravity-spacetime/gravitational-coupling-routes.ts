@@ -30,6 +30,7 @@ export default remark({
     "meissner2004",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): its Lean sibling proves existence and uniqueness | of the entropy-pole Lean sibling | whose Lean sibling proves the scaling and first-variation algebra. Lean also proves the pseudo-conformal weight count of Route 1 ... It also proves the facts about $G_q$" },
     {
       kind: "note",
       date: "2026-11-29",
