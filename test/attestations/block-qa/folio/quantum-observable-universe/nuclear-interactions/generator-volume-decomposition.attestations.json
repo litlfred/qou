@@ -339,6 +339,26 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "generator-volume-decomposition.lean generator_volume_decomposition_complete conjoins 2x2 Hecke transfer reduction, CommRing ordered Markov-trace factorisation, logarithmic volume sum, non-ordered tr_M(sigma_0 sigma_1 sigma_0) = h z^2 + z != z^3 at z_D (q > 0), and total step count sum_{i<A}(A-1-i) = choose A 2 (0 sorry).",
         "notes": "Added non_ordered_sigma010_trace, non_ordered_sigma010_ne_cube_at_zD, total_crossing_steps_eq_choose_two, wired proofs[], and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "972524bdf687",
+          "ts": "8cbf6900a5c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:w9p5-slice-e-drain at 2026-12-10T06:01:02.801Z (md hash 2d2c4acdde5c) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:w9p5-slice-e-drain",
+          "reviewed_at": "2026-12-10T06:01:02.801Z",
+          "md": "2d2c4acdde5c"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

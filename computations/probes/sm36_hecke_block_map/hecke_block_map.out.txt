@@ -1,0 +1,18 @@
+2d=8 total=7
+   nF=0 n3=0 n3bar=0 : 1
+   nF=2 n3=0 n3bar=0 : 2
+   nF=2 n3=1 n3bar=1 : 4
+   M1 excluded (any coloured field): 4 of 7 ; M2 excluded (|n3-n3b|=3): 0 of 7
+2d=10 total=2
+   nF=2 n3=0 n3bar=0 : 2
+   M1 excluded (any coloured field): 0 of 2 ; M2 excluded (|n3-n3b|=3): 0 of 2
+2d=12 total=45
+   nF=0 n3=0 n3bar=0 : 1
+   nF=2 n3=0 n3bar=0 : 2
+   nF=2 n3=1 n3bar=1 : 4
+   nF=4 n3=0 n3bar=0 : 3
+   nF=4 n3=0 n3bar=3 : 4
+   nF=4 n3=1 n3bar=1 : 13
+   nF=4 n3=2 n3bar=2 : 14
+   nF=4 n3=3 n3bar=0 : 4
+   M1 excluded (any coloured field): 39 of 45 ; M2 excluded (|n3-n3b|=3): 8 of 45

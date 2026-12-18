@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/generation-twist-trace",
+    "path": "folio/quantum-observable-universe/observations/generation-twist-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "17d3f4ad410f",
+          "ts": "ae1e1acf149b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.381530Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on QOU/MassTheory/GenerationTwistTrace.lean; #print axioms trace_twist_step/twist_eigen/twist_step_trace_det = [propext, Classical.choice, Quot.sound] (no sorryAx). Items 1-3 of .md match hecke_char_factor + twist_eigen (CommRing), trace_step/trace_twist_step (tr : A →+ K with K-linearity hyp htr, s*s = algebraMap h * s + 1), twist_step_trace_det (trace h^2+2 = q^2+q^-2, det 1 with q*qi=1). No hidden hypotheses. Proof md explains each step (scalar centrality, recurrence at k=0,1) and explicitly marks the closing limit/Burau remarks as outside the Lean statement with a standard-recurrence justification."
+      }
+    ]
+  }
+}

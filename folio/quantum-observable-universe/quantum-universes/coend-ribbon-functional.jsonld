@@ -15,6 +15,7 @@
   "title": "The ribbon twist as a cocentral functional on the coend",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/prop-full-twist-twists",
     "papers/quantum-observable-universe/blocks/prop-self-dual-loop-sign"
   ],
