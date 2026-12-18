@@ -52,6 +52,25 @@ the cited division-algebra step and the base field. Over ℝ the division algebr
 excluding that needs one more input (for example a real eigenvector, or working over the
 algebraic closure).
 
+## Result 1c (Lean, 2026-12-18): the real-field gap closed
+
+[`HeckeSelfBraidingIndecomposable.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeSelfBraidingIndecomposable.lean)
+`tensor_self_eq_sq_tensor_id`: under H with unit `s`, **every** endomorphism satisfies
+`f ⊗ f = (f ≫ f) ⊗ 𝟙` (axioms: propext, Quot.sound). Proof as in 1b with `P = f ⊗ 𝟙`, `Q = 𝟙 ⊗ f`:
+`Pβ²P = β²P²` by naturality, and the Hecke relation turns this into `s·β(f ⊗ f) = s·β(f² ⊗ 𝟙)`.
+The idempotent and nilpotent lemmas of 1 and 1b are its special cases.
+
+[`TensorSquareScalar.lean`](../../folio/quantum-observable-universe/lean/MathlibExt/TensorSquareScalar.lean)
+`eq_smul_one_of_tensor_self`: over any reduced commutative ring (ℝ included), an endomorphism of a
+finite free module with `f ⊗ f = f² ⊗ 1` is `c • 1` (axioms: propext, Classical.choice,
+Quot.sound). Off-diagonal entries square to zero; diagonal entries satisfy `(aᵢᵢ − aₖₖ)² = 0`.
+
+Glue (stated, not formalised): a faithful linear monoidal fibre functor `τ` into finite free
+`R`-modules carries `f ⊗ f = f² ⊗ 𝟙` to `τf ⊗ τf = (τf)² ⊗ 1`, so `τf = c·1 = τ(c·𝟙)` and `f = c·𝟙`
+by faithfulness. Hence **H gives `End(X) = R·𝟙` over any reduced base, ℝ included**, with no
+algebraic closure, no Wedderburn step and no separate no-zero-divisor hypothesis. The only inputs
+beyond H are the unit parameter and the faithful fibre, which every corpus reading has (axiom 4).
+
 ## Result 2 (exact probe): H does not give I1 beyond two levels
 
 [`computations/probes/hecke_principle_i1/`](../../computations/probes/hecke_principle_i1/),
@@ -65,7 +84,7 @@ preregistered (commit 1fd623bd1) before the run. Summary in its `RESULTS.md`:
 
 ## Verdict
 
-H is a single principle that would derive N68 (Result 1b), and exclusion on the rank-two
+H is a single principle that derives N68 over the real base (Results 1b, 1c), and exclusion on the rank-two
 object V. It does not merge N68 and N20: the slot's exclusion on many levels needs, beyond H, that
 every `v_m ⊗ v_m` is a braiding eigenvector, which is I1 itself. No register change is proposed.
 Whether to adopt H in place of N68's idempotent clause is an owner decision.
