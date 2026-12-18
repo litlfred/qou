@@ -1103,6 +1103,7 @@ export default chapter({
         "rho-k-h3a-refinement",
         "rho-k-h3a-refinement-proof",
         "sigma-shell-from-beta-chain-derivation",
+        "sigma-shell-from-beta-chain-derivation-table-data",
         "knot-operator-transition",
         "knot-operator-transition-proof",
         "knot-operator-transition-closures",

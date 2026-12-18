@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/electroweak-higgs-torus-link-triplet-table2-data",
-    "path": "folio/quantum-observable-universe/observations/electroweak-higgs-torus-link-triplet-table2-data"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table2-data",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet-table2-data"
   },
   "criteria": {
     "trap-negation-contrast": [

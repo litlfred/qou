@@ -3081,7 +3081,7 @@
         "computations/sigma-shell-from-beta-chain.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/sigma-shell-from-beta-chain-derivation-table-data.ts",
+        "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation-table-data.ts",
         "folio/quantum-observable-universe/mass-theory/sigma-shell-from-beta-chain-derivation.ts"
       ],
       "scriptExists": true
