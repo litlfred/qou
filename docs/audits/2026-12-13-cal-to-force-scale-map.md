@@ -187,7 +187,9 @@ identification of F_pi/m_p = hbar_q, and a framework l4bar.
 
 ## 10. Two-loop running and the Λ invariant (Lean, 2026-12-13)
 
-File: `QOU/StandardModel/TwoLoopRunningInvariant.lean` (lean-direct exit 0, axioms
+Files: `QOU/StandardModel/TwoLoopRunningInvariant.lean` (`F_straightens`, over a commutative
+ring) and `QOU/Transcendental/StandardModel/TwoLoopRunningInvariant/{HasDerivAtF,LambdaInvariant}.lean`
+(one archimedean step each) and `QOU/StandardModel/TwoLoopRunningInvariant/FOneLoop.lean` (lean-direct exit 0, axioms
 `propext, Classical.choice, Quot.sound`). With `u = α⁻¹`, `t = ln μ`, and running
 `du/dt = b₀ + b₁/u`:
 
@@ -332,7 +334,7 @@ little q-Jacobi polynomials to the Hahn–Exton q-Bessel function. At `q₀ > 1`
 `p = q₀⁻¹ ∈ (0, 1)`.
 
 **Lean.** [`QOU/SpecialFunctions/QMehlerHeineTerm.lean`](../../folio/quantum-observable-universe/lean/QOU/SpecialFunctions/QMehlerHeineTerm.lean)
-proves, over any field, the exact termwise identity on which the proof rests. For `k ≤ n`:
+proves, over any commutative ring with `q` a unit, the exact termwise identity on which the proof rests. For `k ≤ n`:
 `(q⁻ⁿ;q)ₖ (qⁿ⁺¹ab;q)ₖ (qⁿx)ᵏ = (-1)ᵏ q^{k(k-1)/2} xᵏ ∏_{j<k}(1 − q^{n−j})(1 − q^{n+1+j}ab)`. It also
 proves that the `₂φ₁` term vanishes for `k > n`. The theorems are `term_identity`, `qPoch_inv_pow_mul`
 and `qPoch_inv_pow_eq_zero`. Lean-direct exits 0, with axioms `propext, Classical.choice, Quot.sound`
@@ -429,7 +431,9 @@ children, conductances `p_{μλ} ≥ 0` and pivots `Δ_{μλ}`. The map is
 
 `s_μ = ∑_{λ ∈ ch μ} p_{μλ} (Δ_{μλ} − s_λ)⁻¹`.
 
-- `selfEnergy`: the map, defined over any field (step 1).
+- `selfEnergy`: the map, defined over any commutative ring with `Ring.inverse` (step 1); the
+  limit statement `iterate_tendsto` is in
+  `QOU/Transcendental/QuantumObservableUniverses/TowerGapEquation/IterateTendsto.lean`.
 - `exists_least_fixedPoint`: suppose the conductances out of each vertex sum to at most 1 and every pivot is at least 2. Then the map has a fixed point in `[0,1]^V`, and it is the least fixed point there. The proof is Knaster–Tarski on the complete lattice `V → [0,1]`. For the Markov weights `p = y_λ/y_μ`, the sum is exactly 1, because `y_μ = ∑_λ y_λ`.
 - `fixedPoint_unique` and `iterate_tendsto`: suppose every pivot is at least some `D > 2`. Then the box contains exactly one fixed point. The map contracts sup-distances by `(D − 1)⁻²`, so the `k`-th iterate from any start in the box is within `((D − 1)⁻²)^k` of the fixed point. Cutting the tower at depth `k` with zero boundary is one such start. **So the cut depth disappears in the limit, and the free-integer hazard of §12d does not arise for this construction.**
 - Lean-direct exits 0. The axioms are `propext, Classical.choice, Quot.sound`. There is no `sorry`. Existence uses the completeness of ℝ, while the map itself is algebraic.

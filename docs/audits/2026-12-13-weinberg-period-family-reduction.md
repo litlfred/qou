@@ -101,12 +101,14 @@ The re-sweep listed F5 as the premise that settles the Sweedler candidate S: "th
 finite classical limit as q → 1". That premise is replaced here by a weaker, named one, and the
 rest is proved.
 
-File: `QOU/StandardModel/WeinbergPeriodFiniteLimit.lean` (lean-direct exit 0, axioms
+Files: `QOU/StandardModel/WeinbergPeriodFiniteLimit.lean` (algebraic step) and, behind the
+transcendental boundary, `QOU/Transcendental/StandardModel/WeinbergPeriodFiniteLimit/{SweedlerUnbounded,SweedlerExcludedOnFamily}.lean`
+(one archimedean step each) (lean-direct exit 0, axioms
 `propext, Classical.choice, Quot.sound`, no `sorryAx`).
 
 | theorem | what it proves |
 |---|---|
-| `sin2_neg_of_period_large` | over any ordered field, `24·A·s = 9·A − 109·t` with `A > 0` and `9·A < 109·t` gives `s < 0` |
+| `sin2_neg_of_period_large` | over any ordered commutative ring, `24·A·s = 9·A − 109·t` with `A > 0` and `9·A < 109·t` gives `s < 0` |
 | `sweedler_unbounded` | `t_S(Q) = 2·log(1/(Q−1))/π` exceeds every bound on every interval `(1, Q₀)` |
 | `sweedler_excluded_on_family` | if the one-loop form holds on all of `(1, Q₀)` with `0 < α⁻¹ ≤ B`, the Sweedler period gives `sin²θ_W < 0` somewhere on the family |
 
