@@ -121,7 +121,7 @@
         "reviewed_at": "2026-12-07T18:40:29.018Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "severity": "major",
-        "evidence": "Part 2 (eigenvalue on a JM weight vector) is backed: library QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight gives the summand (a-b)(qa - q^-1 b) for L_k acting by a^2, and the new QOU.reeb_weight_summand_eq_symInt in information-theory/q-heat-kernel-peter-weyl.lean (verified exit 0, sorry-free) identifies it with (q-q^-1)^2[c][c+1]. Not equivalent overall: lean.ref names the def qHeatKernelPeterWeyl : Prop (the heat-series summability, unproved), and statement part 1 is proved by neither the narrative (which says so) nor Lean. Needs the owner to move part 1 out of the proposition and repoint lean.ref to the part-2 theorems."
+        "evidence": "Part 2 (eigenvalue on a JM weight vector) is backed: library QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight gives the summand (a-b)(qa - q^-1 b) for L_k acting by a^2, and the new QOU.reeb_weight_summand_eq_symInt in mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean (verified exit 0, sorry-free) identifies it with (q-q^-1)^2[c][c+1]. Not equivalent overall: lean.ref names the def qHeatKernelPeterWeyl : Prop (the heat-series summability, unproved), and statement part 1 is proved by neither the narrative (which says so) nor Lean. Needs the owner to move part 1 out of the proposition and repoint lean.ref to the part-2 theorems."
       },
       {
         "field_hash": {

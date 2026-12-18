@@ -133,9 +133,9 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean theorem statement in folio/quantum-observable-universe/information-theory/operational-entropy.lean matches the mathematical statement in folio/quantum-observable-universe/information-theory/operational-entropy.md.",
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean matches the mathematical statement in folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.md.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.lean:1 — Lean file exists"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean:1 — Lean file exists"
       },
       {
         "field_hash": {
@@ -171,7 +171,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The claim in 'Operational entropy of the Reeb dynamics' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.lean:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean:1"
       },
       {
         "field_hash": {
@@ -268,7 +268,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Operational entropy of the Reeb dynamics'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.ts:1"
       },
       {
         "field_hash": {
@@ -369,7 +369,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Operational entropy of the Reeb dynamics'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.ts:1"
       },
       {
         "field_hash": {
@@ -416,9 +416,9 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/information-theory/operational-entropy.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.lean:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean:1"
       },
       {
         "field_hash": {
@@ -465,9 +465,9 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean sibling folio/quantum-observable-universe/information-theory/operational-entropy.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/information-theory/operational-entropy.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean fails compilation, causing divergence from the narrative."
       },
       {
         "field_hash": {
@@ -516,7 +516,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No citations are present in 'Operational entropy of the Reeb dynamics', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.ts:1"
       },
       {
         "field_hash": {
@@ -565,7 +565,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "Key terms and symbols in 'Operational entropy of the Reeb dynamics' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.ts:1"
       },
       {
         "field_hash": {
@@ -614,7 +614,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The algebraic and logical relations in 'Operational entropy of the Reeb dynamics' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.ts:1"
       },
       {
         "field_hash": {
@@ -663,7 +663,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The physical concepts described in 'Operational entropy of the Reeb dynamics' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.ts:1"
       },
       {
         "field_hash": {
@@ -710,9 +710,9 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean sibling folio/quantum-observable-universe/information-theory/operational-entropy.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/operational-entropy.lean:1 — /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/operational-entropy.lean:41:3: error: unknown tactic"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean:1 — /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean:41:3: error: unknown tactic"
       },
       {
         "field_hash": {
@@ -759,11 +759,11 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/information-theory/operational-entropy.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/operational-entropy.lean:41:3: error: unknown tactic",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean:41:3: error: unknown tactic",
         "severity": "critical",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/information-theory/operational-entropy.lean contains compilation errors: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/operational-entropy.lean:41:3: error: unknown tactic, invalidating the claimed formalization.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/information-theory/operational-entropy.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/operational-entropy.lean:41:3: error: unknown tactic"
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean contains compilation errors: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean:41:3: error: unknown tactic, invalidating the claimed formalization.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean:41:3: error: unknown tactic"
       },
       {
         "field_hash": {

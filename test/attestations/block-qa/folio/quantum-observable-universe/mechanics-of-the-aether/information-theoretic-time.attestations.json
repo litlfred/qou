@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/information-theory/planck-time",
-    "path": "folio/quantum-observable-universe/information-theory/planck-time"
+    "id": "folio/quantum-observable-universe/information-theory/information-theoretic-time",
+    "path": "folio/quantum-observable-universe/information-theory/information-theoretic-time"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -22,9 +22,9 @@
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -40,9 +40,9 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -58,27 +58,27 @@
     "fit-section-chapter": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z",
-          "agent_skill": "local/qa-agent-drain"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
-        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
-        "notes": "The block content is well-aligned with the chapter scope."
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "Block placement and kind 'definition' match validated structurally for 'Information-Theoretic Time'.",
+        "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -89,9 +89,9 @@
       },
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -107,48 +107,49 @@
     "wall-side-statement": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z",
-          "agent_skill": "local/qa-agent-drain"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
-        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
-        "notes": "Statement respects the chapter's base-ring regime."
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
+        "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean matches the mathematical statement in folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.md.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean:1 — Lean file exists"
       }
     ],
     "da-false-claim": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The claim in 'Planck Time' is unverified due to Lean compilation failures in sibling file.",
+        "notes": "The claim in 'Information-Theoretic Time' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.lean:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean:1"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -161,27 +162,27 @@
     "da-vacuous": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The block 'Planck Time' presents substantial mathematical content: Let $q \\in k^\\times \\setminus \\{1\\}$ be the substrate parameter ([substrate para...",
+        "notes": "The block 'Information-Theoretic Time' presents substantial mathematical content: Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with braiding-induc...",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -194,28 +195,28 @@
     "da-circular": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "No circular reasoning or self-assuming definitions detected in 'Planck Time'.",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Information-Theoretic Time'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.ts:1"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -228,28 +229,28 @@
     "da-overclaim": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The prose presents 'Planck Time' as verified, but the sibling Lean file fails to compile.",
+        "notes": "The prose presents 'Information-Theoretic Time' as verified, but the sibling Lean file fails to compile.",
         "severity": "minor",
-        "evidence": "The prose presents 'Planck Time' as verified, but the sibling Lean file fails to compile."
+        "evidence": "The prose presents 'Information-Theoretic Time' as verified, but the sibling Lean file fails to compile."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -262,28 +263,28 @@
     "da-hidden-dof": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Planck Time'.",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Information-Theoretic Time'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.ts:1"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -296,28 +297,28 @@
     "da-non-sequitur": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "warn",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/information-theory/planck-time.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.lean:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean:1"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -330,28 +331,28 @@
     "da-lean-narrative-divergence": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean sibling folio/quantum-observable-universe/information-theory/planck-time.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/information-theory/planck-time.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean fails compilation, causing divergence from the narrative."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -364,28 +365,28 @@
     "da-citation-misuse": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "No citations are present in 'Planck Time', hence no citation misuse is possible.",
+        "notes": "No citations are present in 'Information-Theoretic Time', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.ts:1"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -398,28 +399,28 @@
     "da-definitional-ambiguity": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Key terms and symbols in 'Planck Time' are mathematically defined and unambiguous.",
+        "notes": "Key terms and symbols in 'Information-Theoretic Time' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.ts:1"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -432,28 +433,28 @@
     "da-empirical-fragility": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The algebraic and logical relations in 'Planck Time' are independent of empirical tuning parameters.",
+        "notes": "The algebraic and logical relations in 'Information-Theoretic Time' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.ts:1"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -466,28 +467,28 @@
     "da-physical-implausibility": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The physical concepts described in 'Planck Time' are consistent with quantum observable mechanics.",
+        "notes": "The physical concepts described in 'Information-Theoretic Time' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.ts:1"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -500,28 +501,28 @@
     "da-reproducibility": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean sibling folio/quantum-observable-universe/information-theory/planck-time.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/planck-time.lean:1 — /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/planck-time.lean:25:3: error: unknown tactic"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean:1 — /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean:48:8: error(lean.unknownIdentifier): Unknown identifier `inv_lt_one_iff_of_pos`"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -534,30 +535,30 @@
     "da-referee-verdict": [
       {
         "field_hash": {
-          "md": "fd277739fcb1",
-          "ts": "c6bd7a4f634e",
-          "lean": "ba0c1ceefff8"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86",
+          "lean": "fe0cc85722bf"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:55.620463Z"
+          "agent_date": "2026-07-07T14:26:55.619211Z"
         },
-        "reviewed_at": "2026-07-07T14:26:55.620463Z",
+        "reviewed_at": "2026-07-07T14:26:55.619211Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/information-theory/planck-time.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/planck-time.lean:25:3: error: unknown tactic",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean:48:8: error(lean.unknownIdentifier): Unknown identifier `inv_lt_one_iff_of_pos`",
         "severity": "critical",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/information-theory/planck-time.lean contains compilation errors: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/planck-time.lean:25:3: error: unknown tactic, invalidating the claimed formalization.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/information-theory/planck-time.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/planck-time.lean:25:3: error: unknown tactic"
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean contains compilation errors: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean:48:8: error(lean.unknownIdentifier): Unknown identifier `inv_lt_one_iff_of_pos`, invalidating the claimed formalization.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean:48:8: error(lean.unknownIdentifier): Unknown identifier `inv_lt_one_iff_of_pos`"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -744,9 +745,9 @@
     "milnor-brevity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical definition actively mapping Reeb period flows directly onto explicit algebraic ratios.",
-        "reviewed_at": "2026-07-08T13:44:30.000Z",
-        "reviewed_sha": "df4e0bb7f1d772ab17999e9f252b0cb32601f81e",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound physical deduction explicitly grounding temporal measure uniformly against step generation limits.",
+        "reviewed_at": "2026-07-08T13:41:20.000Z",
+        "reviewed_sha": "e77d07d02025cc77ebdc2dd63a3d5393df18621f",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -759,181 +760,171 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.576Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "major",
-        "evidence": "read full block in context; no negation-contrast construction present"
+        "reviewed_at": "2026-08-15T11:37:30.411Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no negation-contrast construction present."
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.617Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "major",
-        "evidence": "read full block in context; no rhetorical-pivot construction present"
+        "reviewed_at": "2026-08-15T11:37:30.473Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no rhetorical-pivot construction present."
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.665Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "minor",
-        "evidence": "read full block in context; no em-dash construction present"
+        "reviewed_at": "2026-08-15T11:37:30.509Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no em-dash construction present."
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.704Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "minor",
-        "evidence": "read full block in context; no triples construction present"
+        "reviewed_at": "2026-08-15T11:37:30.554Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no triples construction present."
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.753Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "major",
-        "evidence": "read full block in context; no closing-aphorism construction present"
+        "reviewed_at": "2026-08-15T11:37:30.595Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no closing-aphorism construction present."
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.802Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "major",
-        "evidence": "read full block in context; no meta-commentary construction present"
+        "reviewed_at": "2026-08-15T11:37:30.641Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no meta-commentary construction present."
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.850Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "major",
-        "evidence": "read full block in context; no thesis-restatement construction present"
+        "reviewed_at": "2026-08-15T11:37:30.683Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no thesis-restatement construction present."
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.891Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "minor",
-        "evidence": "read full block in context; no performed-warmth construction present"
+        "reviewed_at": "2026-08-15T11:37:30.719Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no performed-warmth construction present."
       }
     ],
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.931Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "minor",
-        "evidence": "read full block in context; no superlative construction present"
+        "reviewed_at": "2026-08-15T11:37:30.769Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no superlative construction present."
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "349cd70666b2",
-          "ts": "4a061dd68e4e"
+          "md": "bdcd1dbd9419",
+          "ts": "b15fba3dab86"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:it-b3",
+          "id": "agent:it-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T12:03:37.972Z",
-        "reviewed_sha": "7b4352e6f233f2c02d70ac7698086c0d9855d71c",
-        "severity": "minor",
-        "evidence": "read full block in context; no nonspeakable construction present"
+        "reviewed_at": "2026-08-15T11:37:30.821Z",
+        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
+        "evidence": "Full-text agent read (agent:it-b2); no nonspeakable construction present."
       }
     ]
   }

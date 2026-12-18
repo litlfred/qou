@@ -431,7 +431,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The claim in 'Boltzmann constant is unity in QOU natural units' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.lean:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean:1"
       },
       {
         "field_hash": {
@@ -528,7 +528,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Boltzmann constant is unity in QOU natural units'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.ts:1"
       },
       {
         "field_hash": {
@@ -626,7 +626,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Boltzmann constant is unity in QOU natural units'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.ts:1"
       },
       {
         "field_hash": {
@@ -673,9 +673,9 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/information-theory/boltzmann-constant.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.lean:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean:1"
       },
       {
         "field_hash": {
@@ -722,9 +722,9 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean sibling folio/quantum-observable-universe/information-theory/boltzmann-constant.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/information-theory/boltzmann-constant.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean fails compilation, causing divergence from the narrative."
       },
       {
         "field_hash": {
@@ -773,7 +773,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No citations are present in 'Boltzmann constant is unity in QOU natural units', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.ts:1"
       },
       {
         "field_hash": {
@@ -822,7 +822,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "Key terms and symbols in 'Boltzmann constant is unity in QOU natural units' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.ts:1"
       },
       {
         "field_hash": {
@@ -871,7 +871,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The algebraic and logical relations in 'Boltzmann constant is unity in QOU natural units' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.ts:1"
       },
       {
         "field_hash": {
@@ -920,7 +920,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The physical concepts described in 'Boltzmann constant is unity in QOU natural units' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.ts:1"
       },
       {
         "field_hash": {
@@ -970,9 +970,9 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The Lean sibling folio/quantum-observable-universe/information-theory/boltzmann-constant.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/boltzmann-constant.lean:1 — /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/boltzmann-constant.lean:26:13: error: unexpected token 'section'; expected 'lemma'"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean:1 — /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean:26:13: error: unexpected token 'section'; expected 'lemma'"
       },
       {
         "field_hash": {
@@ -1019,11 +1019,11 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/information-theory/boltzmann-constant.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/boltzmann-constant.lean:26:13: error: unexpected token 'section'; expected 'lemma'",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean:26:13: error: unexpected token 'section'; expected 'lemma'",
         "severity": "critical",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/information-theory/boltzmann-constant.lean contains compilation errors: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/boltzmann-constant.lean:26:13: error: unexpected token 'section'; expected 'lemma', invalidating the claimed formalization.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/information-theory/boltzmann-constant.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/information-theory/boltzmann-constant.lean:26:13: error: unexpected token 'section'; expected 'lemma'"
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean contains compilation errors: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean:26:13: error: unexpected token 'section'; expected 'lemma', invalidating the claimed formalization.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean fails compilation: /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean:26:13: error: unexpected token 'section'; expected 'lemma'"
       },
       {
         "field_hash": {

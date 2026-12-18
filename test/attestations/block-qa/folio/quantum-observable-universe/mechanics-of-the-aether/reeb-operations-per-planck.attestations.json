@@ -436,7 +436,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No false claims identified in 'Discrete iterations per Reeb circuit': mathematical reasoning is consistent.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -529,7 +529,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Discrete iterations per Reeb circuit'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -622,7 +622,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Discrete iterations per Reeb circuit'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -669,7 +669,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The argument flow in 'Discrete iterations per Reeb circuit' is logically sound, mapping onto the cited dependencies.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -714,9 +714,9 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "The referenced Lean file folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.lean is missing, leading to complete divergence.",
+        "notes": "The referenced Lean file folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.lean is missing, leading to complete divergence.",
         "severity": "minor",
-        "evidence": "The referenced Lean file folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.lean is missing, leading to complete divergence."
+        "evidence": "The referenced Lean file folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.lean is missing, leading to complete divergence."
       },
       {
         "field_hash": {
@@ -763,7 +763,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "No citations are present in 'Discrete iterations per Reeb circuit', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -810,7 +810,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "Key terms and symbols in 'Discrete iterations per Reeb circuit' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -857,7 +857,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The algebraic and logical relations in 'Discrete iterations per Reeb circuit' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -904,7 +904,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The physical concepts described in 'Discrete iterations per Reeb circuit' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -954,7 +954,7 @@
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
         "notes": "The derivation steps and formal definitions in 'Discrete iterations per Reeb circuit' are reproducible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts:1"
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts:1"
       },
       {
         "field_hash": {
@@ -999,11 +999,11 @@
         },
         "reviewed_at": "2026-06-28T10:51:03.753Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.lean is missing.",
+        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.lean is missing.",
         "severity": "critical",
         "verdict": "open-objection",
-        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.lean is missing, preventing formal verification of the claims in 'Discrete iterations per Reeb circuit'.",
-        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.lean is missing."
+        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.lean is missing, preventing formal verification of the claims in 'Discrete iterations per Reeb circuit'.",
+        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.lean is missing."
       },
       {
         "field_hash": {
