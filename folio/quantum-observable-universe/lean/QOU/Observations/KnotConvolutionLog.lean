@@ -22,7 +22,8 @@ it holds for every knot's coloured Jones expansion is not proved here.
   addition.
 
 The operators are central (`act_mul_left`, `act_mul_right`), so no Baker–Campbell–Hausdorff
-correction appears. Pure algebra over a field of characteristic `0`. No measured values.
+correction appears. Pure algebra over a commutative `ℚ`-algebra `K` (the `1/n` and `1/n!` of `log` and `exp`
+are scalars from `ℚ`). No measured values.
 -/
 
 namespace QOU.Observations.KnotConvolutionOperator
@@ -31,7 +32,7 @@ open PowerSeries FormalGroups.GmLog
 
 noncomputable section
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 /-- A convolution operator with scalars in `K⟦ℏ⟧` equal to `1` at `ℏ = 0`. -/
 def IsUnipotent (z : ConvOp K⟦X⟧) : Prop := ∀ N, constantCoeff (z.c N) = 1
@@ -54,7 +55,7 @@ theorem isTangent_logOp (z : ConvOp K⟦X⟧) : IsTangent (logOp z) :=
 theorem isUnipotent_expOp (a : ConvOp K⟦X⟧) : IsUnipotent (expOp a) :=
   fun _ => constantCoeff_gmExp _
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem isUnipotent_comp {z w : ConvOp K⟦X⟧} (hz : IsUnipotent z) (hw : IsUnipotent w) :
     IsUnipotent (ConvOp.comp z w) := fun N => by
   simp [ConvOp.comp, map_mul, hz N, hw N]
