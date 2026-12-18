@@ -5244,6 +5244,15 @@
       "status": "authored"
     },
     {
+      "id": "truncated-action",
+      "prefLabel": "truncated action",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category is preadditive with biadditive $\\otimes$, with $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, and let $A_{\\le 0} \\subseteq A_{\\le 1} \\subseteq \\cdots$ be its symmetric Frobenius truncations, each carrying an evaluation and coevaluation with the [snake identities](#def:snake-identity). Let $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ preserve the truncations: for each $J$ there is $\\Phi_J \\in \\mathrm{End}_{\\mathbf{C}}(A_{\\le J})$ with $\\Phi \\circ \\iota_J = \\iota_J \\circ \\Phi_J$, where $\\iota_J \\colon A_{\\le J} \\to A$ is the inclusion. The **truncated action** of $\\Phi$ at jet order $J$ is the categorical trace",
+      "notation": "truncated-action",
+      "scopeNote": "Defined at def:truncated-action (definition) in \"Dynamics of the Vacuum\", section \"The action on the jet tower\"; Lean: qou:QOU.TruncatedAction.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/truncated-action.md#def:truncated-action",
+      "status": "authored"
+    },
+    {
       "id": "two-q-adic-valuation",
       "prefLabel": "adic valuation",
       "definition": "For an element $P \\in \\mathcal{S}(q) \\cong \\mathbb{Z}[q^{\\pm 1}]$ of the Skein module, define the $[2]_q$-**adic valuation**:",
