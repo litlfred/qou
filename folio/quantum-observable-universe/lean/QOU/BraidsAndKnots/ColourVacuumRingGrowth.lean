@@ -267,6 +267,62 @@ theorem eq_three_of_koszul {n : ℕ} {a : ℕ → ℕ} (E : KoszulEuler3 n a)
 
 end Koszul
 
+/-! ### Hecke symmetries: the Koszul identity from the braided exterior algebra
+
+For a Hecke symmetry `c` on `τ(W)` (`(c − q)(c + 1) = 0`), the braided
+symmetric and exterior algebras `S_c` and `Λ_c` are Koszul dual, so
+`H_S(t) · P_Λ(−t) = 1` (Gurevich; Hai, *Poincaré series of quantum spaces
+associated to Hecke operators*, Acta Math. Vietnam. 24 (1999)). `c` is *even of
+rank r* when `Λ_c` stops at degree `r` with `Λ_c^r` of rank one: for the colour
+object that is the volume form `Λ³W ≅ 𝟙`. Dung–Hai (*On the Poincaré series of
+quadratic algebras associated to Hecke symmetries*, IMRN 2003, Theorem 3.1)
+prove `P_Λ` is reciprocal, so at rank three `P_Λ(t) = 1 + n t + n t² + t³` with
+`n = rank τ(W)`. The Koszul identity is then `KoszulEuler3`, so `S_c` has the
+colour Hilbert series and, if Noetherian, `n = 3`. By Hai (*On matrix quantum
+groups of type Aₙ*, Theorem 3.2.1) the comodules of an even Hecke symmetry of
+rank `r` form, as a braided category, the representations of `GL_q(r)`. At rank
+two the same identity is `1/(1 − n t + t²)`, the cup algebras of condition 3(b)
+(Gurevich's even rank-two Hecke symmetries exist in every dimension `n ≥ 2`). -/
+
+section Hecke
+
+/-- The Koszul identity `H_S(t) · P_Λ(−t) = 1` for `P_Λ = 1 + n t + m t² + t³`. -/
+def HeckeKoszul3 (n m : ℤ) (a : ℕ → ℤ) : Prop :=
+  a 0 = 1 ∧ a 1 - n * a 0 = 0 ∧ a 2 - n * a 1 + m * a 0 = 0 ∧
+    ∀ k, a (k + 3) - n * a (k + 2) + m * a (k + 1) - a k = 0
+
+/-- **Reciprocity gives the colour Hilbert series.** With `m = n`
+(Dung–Hai reciprocity at rank three) the Koszul identity is `CubicHilbert`. -/
+theorem cubicHilbert_of_heckeKoszul3 {n : ℤ} {a : ℕ → ℤ} (h : HeckeKoszul3 n n a) :
+    CubicHilbert n a := by
+  obtain ⟨h0, h1, h2, h3⟩ := h
+  refine ⟨h0, ?_, ?_, fun k => ?_⟩
+  · rw [h0] at h1; linarith
+  · rw [h0] at h1 h2
+    have : a 1 = n := by linarith
+    rw [this] at h2; nlinarith
+  · have := h3 k; linarith
+
+/-- **Even Hecke symmetry of rank three, Noetherian, generated in degree one:
+the colour rank is three.** -/
+theorem eq_three_of_hecke {n : ℤ} {a : ℕ → ℤ} (h : HeckeKoszul3 n n a) (hd : ∀ k, 0 ≤ a k)
+    (hg : GeneratedInDegreeOne a) (hsub : NotTwoPowGrowth a) : n = 3 :=
+  (subexp_iff_eq_three (cubicHilbert_of_heckeKoszul3 h) hd hg).1 hsub
+
+/-- The rank-two Koszul identity for `P_Λ = 1 + n t + t²`. -/
+def HeckeKoszul2 (n : ℤ) (a : ℕ → ℤ) : Prop :=
+  a 0 = 1 ∧ a 1 - n * a 0 = 0 ∧ ∀ k, a (k + 2) - n * a (k + 1) + a k = 0
+
+/-- **At rank two the Hecke identity is the cup recurrence** of condition 3(b). -/
+theorem fibreRanks_of_heckeKoszul2 {n : ℤ} {a : ℕ → ℤ} (h : HeckeKoszul2 n a) :
+    FibreRanks n a := by
+  obtain ⟨h0, h1, h2⟩ := h
+  refine ⟨h0, ?_, fun k => ?_⟩
+  · rw [h0] at h1; linarith
+  · have := h2 k; linarith
+
+end Hecke
+
 /-! ### Rank `≥ 4` is excluded without Koszulity
 
 In any quadratic algebra `A = T(E)/(R)` with `dim E = n` and `dim R = r`,
