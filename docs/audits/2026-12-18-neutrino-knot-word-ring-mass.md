@@ -23,5 +23,20 @@ ring with `q * qi = 1`). No definition change, no new named choice, no measured 
 ## Literature
 - V. F. R. Jones, Hecke algebra representations of braid groups and link polynomials,
   Ann. of Math. 126 (1987) 335–388 (the `(1−t)(1−t³)` factor).
-- Jones polynomial and closed 3-braids: J. S. Birman, Invent. Math. 81 (1985) 287–294;
-  A. Stoimenow, arXiv:math/0606435 (to verify the unknot-detection statement used in the notes).
+- A. Stoimenow, Properties of closed 3-braids, arXiv:math/0606435: after Theorem 4.2 (span bound
+  for V of non-split 3-braid links), "theorem 4.2 easily implies that no non-trivial 3-braid link has
+  trivial (i.e. unlink) polynomial". So on three strands the reduced mass is `1` only for the unknot
+  (and unlinks). Checked Dec 18 2026.
+- J. S. Birman and X.-S. Lin, Knot polynomials and Vassiliev's invariants, Invent. Math. 111 (1993)
+  225–270: the `h`-jet coefficients of the Jones polynomial at `q = e^h` are finite-type invariants.
+
+## Order of the first energy term (sympy, reduced reading)
+| word | first term of Ũ |
+|---|---|
+| link with lk ≠ 0 | `3·lk` (order `h⁰`) |
+| knot | `24·a₂·h` |
+| Whitehead link (lk = 0), mirror | `∓36 h²` |
+| Borromean rings | `48 h³` |
+A second-order (Weinberg-type, two clasps of opposite sign) word starts at `h²`. At q₀ (display,
+`h₀ = 0.104`) `36 h₀² = 0.39` against `U_e(1) = 3`: the `h`-order alone gives suppression by powers
+of `0.1`, not the `10⁻⁷` of the measured neutrino scale, so a seesaw scale stays a separate input.
