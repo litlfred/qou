@@ -1988,6 +1988,7 @@ import QOU.MassTheory.PnBalancePointSpectralGap
 import QOU.MassTheory.PnBetweennessBlocksSignMixed
 import QOU.MassTheory.PnInterfaceBarStructure
 import QOU.MassTheory.PnOffsetBarOddClass
+import QOU.MassTheory.PretzelBlochClass
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveOrigin
