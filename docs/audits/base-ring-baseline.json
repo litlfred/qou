@@ -1878,8 +1878,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/IsospinMurphyOctetThreeStrand.lean": {
-   "field-class": 4,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/IsospinTwistFromBalancing.lean": {
    "field-class": 1
@@ -3475,8 +3474,7 @@
    "field-class": 3
   },
   "QOU/StandardModel/T35TenLinchpinFromH3.lean": {
-   "field-class": 1,
-   "field-tactic": 8
+   "field-class": 1
   },
   "QOU/StandardModel/ThetaQcdFramingCp.lean": {
    "field-class": 1
