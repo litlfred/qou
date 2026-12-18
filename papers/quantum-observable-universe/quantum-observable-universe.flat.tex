@@ -339,7 +339,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/6efb83a6313f5b82e7b71cf5e746df8c2d5f2e87}{\texttt{6efb83a63}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/6efb83a6313f5b82e7b71cf5e746df8c2d5f2e87}{\texttt{6efb83a63}})}
 \end{center}
 
 \vspace{0.8em}
@@ -6552,32 +6552,23 @@ A \refterm{quantum-observable-universe}{quantum observable universe} is \textbf{
 On the \refterm{exceptional-divisor}{exceptional divisor} $\mathcal{S}_p$, restricting observables to those equivariant under the $\mathrm{U}(1)$ polar rotation yields the orbit space $\mathcal{S}_p / \mathrm{U}(1) \cong\allowbreak{} [0, \pi]$. Over the interior, this simplifies the observable algebra to a free $\mathrm{U}(1)$-bundle parameterized by a single phase.
 \end{proposition}
 
-\begin{proof}[{Proof (sketch): Proof of $\mathrm{U}(1)$-equivariant reduction of the exceptional divisor}]
+\begin{proof}[{Proof of $\mathrm{U}(1)$-equivariant reduction of the exceptional divisor}]
   \label{prf:u1-equivariant-reduction}
   \blockannot[drafted]{prf:u1-equivariant-reduction}{}{quantum-observable-universe/quantum-observable-universes/u1-equivariant-reduction-proof.md}
   \uses{prop:u1-equivariant-reduction}
-Using the spherical parametrisation of the
-\hyperref[def:exceptional-divisor]{exceptional divisor}, the
-$\mathrm{U}(1)$ action is $\psi \mapsto \psi + \alpha$, leaving $\phi$
-fixed.  Quotienting by $\psi$ identifies orbits with $\phi \in [0,\pi]$;
-the two fixed points $\phi = 0, \pi$ (the poles) collapse the $\psi$
-fibre to a point, while over $\phi \in (0, \pi)$ the fibre is
-isomorphic to $S^1$ with phase coordinate $\psi$.
-$\mathrm{U}(1)$-equivariant observables therefore descend to sections
-of the associated phase-$S^1$ bundle over $(0, \pi)$, which in the
-commutative limit is trivialisable to give a single global phase
-coordinate $\varphi \in S^1$.
+Identify the \hyperref[def:exceptional-divisor]{exceptional divisor} $\mathcal{S}_p\cong\allowbreak{}\mathbb{P}^1(\mathbb{C})$ with the round sphere $S^2=\allowbreak{}\{(w,z)\in\mathbb{C}\times\mathbb{R}:\vert w\vert ^2+\allowbreak{}z^2=\allowbreak{}1\}$, so that the polar rotation by $u\in\mathrm{U}(1)$ is $(w,z)\mapsto(uw,z)$. In the spherical parametrisation, $z=\cos\phi$ and $w=\sin\phi\,e^{i\psi}$, and the rotation is $\psi\mapsto\psi+\alpha$ for $u=e^{i\alpha}$.
 
-\textbf{Scope of the claim.}  The statement does \emph{not} say the geometric
-fibre $\mathcal{S}_p$ itself collapses --- it remains
-$\mathbb{P}^1(\mathbb{C}) \cong S^2$.  What collapses is the
-observable algebra: the $\mathrm{U}(1)$-invariant observables reduce to
-functions on the orbit space $[0, \pi]$, and the equivariant observables
-of non-zero weight reduce, over the interior $(0, \pi)$, to sections of
-the free $\mathrm{U}(1)$-bundle whose fibre is the phase circle $S^1$
-(these vanish at the two polar fixed points).  The physical
-interpretation of this phase circle as the single $\mathrm{U}(1)$ phase
-tube is taken up in the chapter on nuclear interactions and binding. $\square$
+\emph{Step 1: the height is a complete orbit invariant.} The rotation does not change $z$. Conversely, if $(w,z)$ and $(w',z)$ lie on $S^2$ then $\vert w\vert =\allowbreak{}\vert w'\vert =\allowbreak{}\sqrt{1-z^{2}}$; if $w\ne0$ put $u=w'/w$, which has $\vert u\vert =1$ and $uw=w'$, and if $w=0$ then $w'=0$ and $u=1$ works. So two points lie in one orbit if and only if they have the same height.
+
+\emph{Step 2: the orbit space.} The height map $S^2\to\mathbb{R}$ has image $[-1,1]$: every $z$ with $\vert z\vert \le1$ is the height of $(\sqrt{1-z^2},z)$. By Step 1 it induces a bijection $S^2/\mathrm{U}(1)\to[-1,1]$, which is continuous because the height is. A continuous bijection from a compact space ($S^2/\mathrm{U}(1)$ is the image of the compact $S^2$) to a Hausdorff space is a homeomorphism. Composing with $z=\cos\phi$, a homeomorphism $[0,\pi]\to[-1,1]$, gives $\mathcal{S}_p/\mathrm{U}(1)\cong\allowbreak{}[0,\pi]$.
+
+\emph{Step 3: fixed points and freeness.} The point $(w,z)$ is fixed by every $u$ if and only if $uw=w$ for all $u$, that is, $w=0$, that is, $z=\pm1$: the two poles $\phi=0,\pi$. Over the interior $\vert z\vert <1$ we have $w\ne0$, and $uw=w$ forces $u=1$, so the action there is free.
+
+\emph{Step 4: the interior is a trivial circle bundle with one phase.} On $S^2\setminus\{\text{poles}\}$ the map $(w,z)\mapsto\allowbreak{}\bigl(w/\vert w\vert ,\,z\bigr)$ is a homeomorphism onto $S^1\times(-1,1)$, with inverse $(e^{i\psi},z)\mapsto\allowbreak{}(\sqrt{1-z^{2}}\,e^{i\psi},z)$, and it intertwines the rotation with $u\cdot(e^{i\psi},z)=(ue^{i\psi},z)$. So over $(0,\pi)$ the orbit map is the product bundle with fibre the phase circle, and the single phase $\varphi=\psi=\arg w$ is a global coordinate on the fibre.
+
+\emph{Step 5: the observables.} A continuous $\mathrm{U}(1)$-invariant function is constant on orbits, so by Step 2 it is a continuous function of $\phi\in[0,\pi]$. A continuous function of weight $k\ne0$, $f(uw,z)=u^kf(w,z)$, vanishes at a pole, since there $f=u^kf$ for every $u$. Over the interior, Step 4 gives $f(w,z)=e^{ik\psi}g(z)$ with $g(z)=f(\sqrt{1-z^2},z)$, a section of the trivial phase bundle. So the equivariant observable algebra reduces to functions on the orbit space $[0,\pi]$ together with, in each weight, sections of the free $\mathrm{U}(1)$-bundle over $(0,\pi)$ in the one phase $\varphi$.
+
+\textbf{Scope of the claim.} The geometric fibre $\mathcal{S}_p$ itself does not collapse; it remains $\mathbb{P}^1(\mathbb{C})\cong S^2$. What collapses is the observable algebra, as in Step 5. Steps 1 to 3 are the Lean theorem \texttt{QOU.\allowbreak{}U1\allowbreak{}Reduction.\allowbreak{}u1\allowbreak{}Equivariant\allowbreak{}Reduction} (orbits are the level sets of the height, the image is $[-1,1]$, the fixed points are the poles, the action is free over the interior). The physical interpretation of the phase circle as the single $\mathrm{U}(1)$ phase tube is taken up in the chapter on nuclear interactions and binding. $\square$
 \end{proof}
 
 \begin{definition}[{Categorical Reeb derivation}]
@@ -30191,7 +30182,7 @@ $\mathrm{T}$ = ${}^3\mathrm{He}_{\mathrm{Coulomb-corr}}$ & 3 & $\approx 3.477$ &
 \phantomsection\label{rem:branch-phase-mass-tower-witness}\phantomsection\label{rem:skein-crossing-asymmetry}\phantomsection\label{rem:lagrange-resolvents}\phantomsection\label{rem:q-momentum-remark}\phantomsection\label{rem:q-angular-momentum-interpretation}\phantomsection\label{rem:q-energy-terms-and-limits}\phantomsection\label{rem:noether-theorem-callout}\phantomsection\label{rem:knot-operator-energy-vanishing}\phantomsection\label{rem:knot-operator-energy-consumers}\phantomsection\label{rem:skein-archimedean-shadow}\phantomsection\label{rem:t211-ideal-annihilation}%
  \part{Elements}
 \clearpage
-\chapter{The Particles, Defined}
+\chapter{Particles}
 \label{chap:particles-defined}
 
 \chapterannot{quantum-observable-universe/particles-defined}{chap:particles-defined}
@@ -30268,6 +30259,20 @@ Three consequences of the definition fix how the word is used elsewhere:
   \item $L_- = \sigma_1\sigma_0$ and $e^- = \sigma_0\sigma_1\sigma_0$ are not in the normal-form support of $\gamma(\varphi)$.
 \end{enumerate}
 \end{definition}
+
+\section{Pilot waves}
+\label{sec:particles-defined-pilot-waves}
+\sectionannot{sec:particles-defined-pilot-waves}
+\phantomsection\label{sec:pilot-wave-scope-prose}
+Readers who know de Broglie–Bohm theory will recognise a two-layer structure here, and it is worth saying exactly how far the resemblance goes.
+
+\textbf{What matches.} In a pilot-wave theory, a guiding layer carries the dynamics and the observed quantities are read off from it. In QOU the guiding layer is the Aether: the Frobenius–Hopf object $A$ together with the \hyperref[def:aether-parameter]{aether parameter} $q$. The observed quantities are trace functionals of algebra elements, and the zero-photon response of a braid is the Jones–Markov trace of its closure. The guiding layer is algebraic, not a wave on configuration space. In the classical limit $q \to 1$ the transition kernel of the Markov trace reduces to Brownian motion. At $q = q_0$ it carries the Nelson-type stochastic mechanics of the introduction, with an osmotic and a current velocity.
+
+\textbf{Where each layer lives.} The two layers ask for different structure. The guiding layer is a pivotal structure: for the $U_q(\mathfrak{sl}_2)$ carrier, the stationary measure of the exclusion process is the pivotal trace divided by the quantum dimension (\hyperref[rem:stationary-measure-is-pivotal-trace]{stationary measure}), and closing a diagram lands in the vacuum ring. The excitations, among them the \hyperref[def:photon]{photon}, are elements of $\mathrm{End}(V^{\otimes 3})$ and need only a linear braiding (\hyperref[prop:hecke-relations-from-braiding]{Hecke relations}). The two meet in one proved way: a trace readout is blind to the conjugation gauge of a photon, although conjugation moves the photon off its tangent plane $1 + W$ (\hyperref[prop:photon-gauge-blind-readout]{gauge-blind readout}).
+
+\textbf{A discrete identity.} When densities live on the vertices of a mesh and velocities on its edges, the osmotic term $\rho\, d\log\rho$ must be evaluated on an edge. With the logarithmic mean it is exact; see the discrete chain rule. This is a property of the discretisation, not of $H_n(q)$.
+
+\textbf{What is not claimed.} QOU supplies no commutative configuration space carrying a probability measure, so it is not a hidden-variable theory in Bell's sense. Nothing in this chapter implies a violation of a Bell inequality: such a statement needs two commuting observable algebras and a state, and $H_n(q)$ is not given that structure here. Nor does anything here supply a collapse mechanism or a statement about regularity of the Navier–Stokes equations. Whether the Markov trace is a positive functional, and so a state, at $q_0$ is an open question. The stochastic reading itself covers only words in the positive generators: $\sigma_i^{-1}$ has a negative diagonal entry that no diagonal rescaling removes (\hyperref[rem:stationary-measure-is-pivotal-trace]{stationary measure}). The photon's vertex $\sigma_0\sigma_1^{-1}$ contains $\sigma_1^{-1}$, so its vertex term is not a stochastic update; only the crossing terms $\sigma_0, \sigma_1$ are.
 
 \section{Leptons}
 \label{sec:particles-defined-leptons}
@@ -30736,6 +30741,316 @@ A \textbf{\refterm{stable-atom}{stable atom}} appends $Z$ electrons $e^-$ (\hype
   \;\text{coordinatewise.}
 \]
 \end{definition}
+ \clearpage
+\chapter{Forces and Charges}
+\label{chap:sm-forces-and-charges}
+
+\chapterannot{quantum-observable-universe/sm-forces-and-charges}{chap:sm-forces-and-charges}
+\section{Reading guide}
+\label{sec:sm-fc-reading-guide}
+\sectionannot{sec:sm-fc-reading-guide}
+\phantomsection\label{prose:sm-fc-intro}
+This is the first of five short conceptual guides to the Standard Model: forces and charges, light and charge (QED), colour (QCD), the weak force, and one generation of matter. They are guides, not a textbook. Each gives enough to understand the idea, keyed to free courses where the details are \cite{tong-sm-lectures,klute2020-mit-8701}; the courses are a guide to the subject, not a rule for this paper. The section \emph{In this paper} in each chapter says where the same structure sits in Volume I, which is less incomplete than the Standard Model: it derives structure that the Standard Model takes as input.
+
+This chapter covers what physicists mean by a force, a charge and a gauge symmetry.
+
+\section{Carriers}
+\label{sec:sm-fc-forces}
+\sectionannot{sec:sm-fc-forces}
+\phantomsection\label{prose:sm-fc-forces}
+\textbf{Forces and their carriers.} In particle physics a force is carried by a particle. Two electrons repel because they exchange photons; quarks attract because they exchange gluons; a neutron turns into a proton because a down quark emits a $W$ boson. There are three such forces in the Standard Model, each with its carriers:
+
+\begin{itemize}
+  \item the electromagnetic force, carried by the photon, which is massless, so the force reaches arbitrarily far;
+  \item the weak force, carried by the $W^\pm$ and $Z$ bosons, which are heavy, so the force acts only at very short range;
+  \item the strong force, carried by eight gluons, which binds quarks into protons, neutrons and the other hadrons.
+\end{itemize}
+
+Gravity is not part of the Standard Model. A Feynman diagram is a picture of such an exchange: lines for particles, vertices where a carrier is emitted or absorbed. The range of a force is set by the mass of its carrier, roughly the inverse of that mass in natural units.
+
+\emph{Further reading:} \cite[Ch.~1]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-1--fermions-bosons-and-fields/}{Chapter 1: Fermions, Bosons, and Fields}); \cite[Ch.~1]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf}{chapter PDF}).
+
+\section{Charges}
+\label{sec:sm-fc-groups}
+\sectionannot{sec:sm-fc-groups}
+\phantomsection\label{prose:sm-fc-groups}
+\textbf{Symmetry groups and charges.} Each force comes with a group of symmetries, and a particle's charges say how it transforms under that group.
+
+\begin{itemize}
+  \item \emph{Electromagnetism, $\mathrm{U}(1)$.} The group of phases $e^{i\alpha}$. A particle of electric charge $Q$ picks up the phase $e^{iQ\alpha}$. The charge is a single number.
+  \item \emph{Weak force, $\mathrm{SU}(2)$.} The group of $2 \times 2$ unitary matrices of determinant one. Particles that feel the weak force come in \emph{doublets}: two states rotated into each other, like the spin-up and spin-down states of an electron. The label telling the two apart is the weak isospin $T_3 = \pm\tfrac12$.
+  \item \emph{Strong force, $\mathrm{SU}(3)$.} The $3 \times 3$ analogue. Quarks come in \emph{triplets}, the three states called colours (red, green and blue by convention, with no relation to visible colour). Particles that feel no strong force are colour \emph{singlets}.
+\end{itemize}
+
+In the language of representation theory, a charge is a label of an irreducible representation of the group: a rational number for $\mathrm{U}(1)$, the dimension (doublet, triplet) for $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$. The carriers themselves sit in the \emph{adjoint} representation, of dimension $1$ for $\mathrm{U}(1)$ (the photon), $3$ for $\mathrm{SU}(2)$ and $8$ for $\mathrm{SU}(3)$ (the gluon octet). A theory whose forces come from such a group acting at every point of space separately is a \emph{gauge theory}, and the group is its gauge group; the Standard Model's is $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$.
+
+\emph{Further reading:} \cite[Ch.~1]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf}{chapter PDF}); \cite[Ch.~2]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-2--symmetries/}{Chapter 2: Symmetries}).
+
+\phantomsection\label{prose:sm-fc-example}
+\textbf{Worked example: two doublets.} The electron and its neutrino, when left-handed, form one weak doublet $(\nu_e, e^-)$ with $T_3 = (+\tfrac12, -\tfrac12)$; the up and down quarks form another, $(u, d)$. A $W$ boson turns one member of a doublet into the other. In beta decay a neutron ($udd$) becomes a proton ($uud$): one down quark becomes an up quark by emitting a $W^-$, which then becomes an electron and an antineutrino. Electric charge is conserved at every step: $-\tfrac13 = \tfrac23 + (-1)$ at the quark vertex, $-1 = -1 + 0$ at the lepton vertex.
+
+\emph{Further reading:} \cite[Ch.~6]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/}{Chapter 6: Weak Interactions}); \cite[Ch.~5]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf}{chapter PDF}).
+
+\section{Left and right}
+\label{sec:sm-fc-handedness}
+\sectionannot{sec:sm-fc-handedness}
+\phantomsection\label{prose:sm-fc-handedness}
+\textbf{Left and right.} A massless particle of spin $\tfrac12$ spins either clockwise or anticlockwise about its direction of motion: it is \emph{left-handed} or \emph{right-handed}. Mathematically these are the two inequivalent two-dimensional spinor representations of the Lorentz group, and a mirror swaps them. The weak force sees only the left-handed particles, so nature is not mirror symmetric. This is why the Standard Model lists left- and right-handed states separately, and why the count of states in one generation (chapter \emph{One Generation}) is sixteen and not eight.
+
+\emph{Further reading:} \cite[Ch.~1]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf}{chapter PDF}).
+
+\section{In this paper}
+\label{sec:sm-fc-this-paper}
+\sectionannot{sec:sm-fc-this-paper}
+\phantomsection\label{prose:sm-fc-this-paper}
+\textbf{In this paper.} The groups above are not assumed. A quantum universe is a braided category with an aether object, and the groups appear only after the transcription functor $\tau$ writes processes down as modules (Volume I). The two-dimensional fibre $V$ is the weak doublet; the \hyperref[def:quantum-gauge-group]{quantum gauge group} $\mathrm{SU}_q(2)$ is reconstructed from $\tau$; the three-strand colour block carries the $\mathrm{SU}(3)$ triplet. The carriers are particle words of \hyperref[chap:particles-defined]{Particles}: the \hyperref[def:photon]{photon}, the \hyperref[def:w-boson]{W} and \hyperref[def:z-boson]{Z} bosons, and the \hyperref[def:gluon]{gluons}.
+
+\textbf{Derived or conditional.} The rank-two fibre, and with it $\dim \mathfrak{su}(2) = 3$, is derived; the identification of the $W$ and $Z$ words with the weak bosons is conditional on the electroweak torus-link identification. The status of each Standard Model term is recorded row by row in the Standard Model parameter ledger of the introduction.
+
+\section{Further reading}
+\label{sec:sm-fc-further-reading}
+\sectionannot{sec:sm-fc-further-reading}
+\phantomsection\label{prose:sm-fc-reading}
+\textbf{Further reading.} All free:
+
+\begin{itemize}
+  \item David Tong, \emph{The Standard Model}, Cambridge lecture notes \cite{tong-sm-lectures}: \href{https://www.damtp.cam.ac.uk/user/tong/standardmodel.html}{contents and chapter PDFs}; \href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf}{Symmetries}.
+  \item Markus Klute, MIT 8.701 video lectures \cite{klute2020-mit-8701}: \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/}{course page}; \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-1--fermions-bosons-and-fields/}{Fermions, Bosons, and Fields}, \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-2--symmetries/}{Symmetries}.
+  \item Fernando Quevedo and Andreas Schachner, \emph{Cambridge Lectures on the Standard Model} \cite{quevedo-schachner2024}: \href{https://arxiv.org/abs/2409.09211}{arXiv.09211}.
+  \item Leonard Susskind, \emph{New Revolutions in Particle Physics: The Standard Model} \cite{susskind2010-sm-lectures}: \href{https://cosmolearning.org/courses/particle-physics-the-standard-model-416/video-lectures}{video lectures}, with little mathematics beyond algebra.
+\end{itemize}
+ \clearpage
+\chapter{QED}
+\label{chap:sm-qed}
+
+\chapterannot{quantum-observable-universe/sm-qed}{chap:sm-qed}
+\section{Reading guide}
+\label{sec:sm-qed-reading-guide}
+\sectionannot{sec:sm-qed-reading-guide}
+\phantomsection\label{prose:sm-qed-intro}
+Quantum electrodynamics (QED) is the quantum theory of light and electric charge. It is the simplest of the three forces and the model for the other two. This guide gives the ideas; the MIT 8.701 lectures on QED \cite{klute2020-mit-8701} give the calculations.
+
+\section{The photon}
+\label{sec:sm-qed-exchange}
+\sectionannot{sec:sm-qed-exchange}
+\phantomsection\label{prose:sm-qed-exchange}
+\textbf{Charge, phase and the photon.} A charged particle's quantum state carries a phase, and electric charge measures how fast that phase turns under the $\mathrm{U}(1)$ symmetry. Asking that the phase may be chosen independently at every point of space forces a new field to exist, to compare phases between neighbouring points. That field is the electromagnetic field, and its quantum is the photon. This is the basic pattern of a gauge theory: a local symmetry demands a carrier.
+
+Charged particles interact by emitting and absorbing photons. The photon has no charge itself, so photons do not interact with each other directly, and the photon has no mass, so the force reaches arbitrarily far and falls off as the inverse square of distance.
+
+\emph{Further reading:} \cite[Ch.~4]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-4--qed/}{Chapter 4: QED}); \cite[Ch.~1]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf}{chapter PDF}).
+
+\section{One vertex}
+\label{sec:sm-qed-vertex}
+\sectionannot{sec:sm-qed-vertex}
+\phantomsection\label{prose:sm-qed-vertex}
+\textbf{One vertex.} Every process in QED is built from a single vertex: a charged line comes in, a charged line goes out, and a photon line is attached. Its strength is the electric charge, and its square, the fine-structure constant, is a small number, so diagrams with more vertices contribute less. Electron scattering is two vertices joined by a photon; a photon turning into an electron and a positron is the same vertex turned on its side. Turning a diagram on its side exchanges a particle going forward for its antiparticle going backward, which is why every charged particle has an antiparticle of opposite charge.
+
+\emph{Further reading:} \cite[Ch.~3]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-3--feynman-calculus/}{Chapter 3: Feynman Calculus}); \cite[Ch.~4]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-4--qed/}{Chapter 4: QED}).
+
+\phantomsection\label{prose:sm-qed-example}
+\textbf{Worked example: the hydrogen atom.} A proton and an electron bound by exchanging photons form a hydrogen atom. To a first approximation the exchanges add up to the Coulomb attraction, an inverse-square force, and the allowed energies are the Bohr levels, proportional to $-1/n^2$ for $n = 1, 2, 3, \ldots$. Light emitted when the electron drops from level $n$ to level $m$ carries the difference. Diagrams with more vertices shift these levels very slightly; measuring the shifts was the first precision test of QED.
+
+\section{In this paper}
+\label{sec:sm-qed-this-paper}
+\sectionannot{sec:sm-qed-this-paper}
+\phantomsection\label{prose:sm-qed-this-paper}
+\textbf{In this paper.} The \hyperref[def:photon]{photon} and the \hyperref[def:electron-knot]{electron} are braid words, and an \hyperref[def:antiparticle]{antiparticle} is the mirror word. Electric charge is read from crossings: the \hyperref[def:coulomb-charge]{Coulomb charge} of a braid word is half its writhe, the count of positive crossings minus negative ones, so charge comes from how strands wind, not from a phase put in by hand.
+
+\textbf{Derived or conditional.} The charge reading and the photon word are definitions in Volume I and Chapter \emph{Particles}; the numerical value of the fine-structure constant is a comparison with experiment and lives in Volume III.
+
+\section{Further reading}
+\label{sec:sm-qed-further-reading}
+\sectionannot{sec:sm-qed-further-reading}
+\phantomsection\label{prose:sm-qed-reading}
+\textbf{Further reading.} All free:
+
+\begin{itemize}
+  \item Markus Klute, MIT 8.701 \cite{klute2020-mit-8701}: \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-3--feynman-calculus/}{Feynman Calculus}, \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-4--qed/}{QED}.
+  \item Leonard Susskind, \emph{The Standard Model} \cite{susskind2010-sm-lectures}: \href{https://cosmolearning.org/courses/particle-physics-the-standard-model-416/video-lectures}{video lectures}, the early lectures on quantum fields and electrodynamics.
+\end{itemize}
+ \clearpage
+\chapter{QCD}
+\label{chap:sm-qcd}
+
+\chapterannot{quantum-observable-universe/sm-qcd}{chap:sm-qcd}
+\section{Reading guide}
+\label{sec:sm-qcd-reading-guide}
+\sectionannot{sec:sm-qcd-reading-guide}
+\phantomsection\label{prose:sm-qcd-intro}
+Quantum chromodynamics (QCD) is the theory of the strong force, which holds quarks together inside protons, neutrons and the other hadrons. It has the same pattern as QED, with three differences: three colours instead of one charge, eight carriers instead of one, and carriers that carry colour themselves. This guide gives the ideas; the MIT lectures on QCD and Tong's chapter on the strong force \cite{klute2020-mit-8701,tong-sm-lectures} give the details.
+
+\section{Colour}
+\label{sec:sm-qcd-colour}
+\sectionannot{sec:sm-qcd-colour}
+\phantomsection\label{prose:sm-qcd-colour}
+\textbf{Colour and gluons.} Each quark comes in three colours. The symmetry that rotates the three colours into each other is $\mathrm{SU}(3)$, and making it local, as in QED, forces carriers to exist: the gluons. There are eight, one for each independent way to change or compare colours ($3 \times 3 = 9$, less the one colourless combination). Unlike the photon, a gluon carries colour, so gluons attract each other and three gluons can meet at a vertex.
+
+\emph{Further reading:} \cite[Ch.~5]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-5--qcd/}{Chapter 5: QCD}); \cite[Ch.~3]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel3.pdf}{chapter PDF}).
+
+\section{Confinement}
+\label{sec:sm-qcd-confinement}
+\sectionannot{sec:sm-qcd-confinement}
+\phantomsection\label{prose:sm-qcd-confinement}
+\textbf{Confinement.} Because gluons attract each other, the field between two quarks does not spread out like the electric field; it forms a narrow tube whose energy grows with length. Pulling two quarks apart costs ever more energy, until the tube snaps and a new quark–antiquark pair forms at the break. So quarks are never seen alone. Only colourless combinations are free particles:
+
+\begin{itemize}
+  \item a quark and an antiquark of the opposite colour: a \emph{meson}, such as the pion;
+  \item three quarks, one of each colour: a \emph{baryon}, such as the proton ($uud$) and the neutron ($udd$).
+\end{itemize}
+
+At very short distances the opposite happens: the force weakens, and quarks inside a proton behave almost as free particles. This is \emph{asymptotic freedom}.
+
+\emph{Further reading:} \cite[Ch.~5]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-5--qcd/}{Chapter 5: QCD}); \cite[Ch.~3]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel3.pdf}{chapter PDF}).
+
+\phantomsection\label{prose:sm-qcd-example}
+\textbf{Worked example: colourless combinations.} Label the colours $r, g, b$ and the anticolours $\bar r, \bar g, \bar b$. A meson $q\bar q$ is colourless in the combination $r\bar r + g\bar g + b\bar b$, the one combination left unchanged by every colour rotation. A baryon $qqq$ is colourless in the fully antisymmetric combination $rgb - rbg + gbr - grb + brg - bgr$, which an $\mathrm{SU}(3)$ rotation multiplies by its determinant, $1$. Two quarks have no colourless combination at all, so there are no two-quark particles.
+
+\section{In this paper}
+\label{sec:sm-qcd-this-paper}
+\sectionannot{sec:sm-qcd-this-paper}
+\phantomsection\label{prose:sm-qcd-this-paper}
+\textbf{In this paper.} A \hyperref[def:quark]{quark} is a strand of the three-strand colour block, and a \hyperref[def:gluon]{gluon} is a traceless endomorphism of that block, read off from the Jucys–Murphy eigenvalues. Hadrons are closed braids: a \hyperref[def:categorical-meson]{meson} is the Hopf link of a quark and an antiquark, and a \hyperref[def:borromean-baryon]{Borromean baryon} joins three strands so that no two are linked but the three cannot be separated, the braid picture of confinement. Building larger objects from smaller ones (quarks into nucleons, nucleons into nuclei) is organised by levels in the \hyperref[def:confinement-category]{confinement category}, with each object a \hyperref[def:confined-particle]{confined particle}.
+
+\textbf{Derived or conditional.} The colour block, the gluon count and the hadron words are definitions and results of Volume I and Chapter \emph{Particles}; the strength of the strong coupling at a given energy is conditional.
+
+\section{Further reading}
+\label{sec:sm-qcd-further-reading}
+\sectionannot{sec:sm-qcd-further-reading}
+\phantomsection\label{prose:sm-qcd-reading}
+\textbf{Further reading.} All free:
+
+\begin{itemize}
+  \item Markus Klute, MIT 8.701 \cite{klute2020-mit-8701}: \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-5--qcd/}{QCD}.
+  \item David Tong, \emph{The Standard Model} \cite{tong-sm-lectures}: \href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel3.pdf}{The Strong Force}.
+  \item Particle Data Group, \emph{Quark Model} review \cite{pdg2026-quark-model}: \href{https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-quark-model.pdf}{review PDF}, for the catalogue of mesons and baryons and the eightfold way.
+\end{itemize}
+ \clearpage
+\chapter{The Weak Force}
+\label{chap:sm-weak-force}
+
+\chapterannot{quantum-observable-universe/sm-weak-force}{chap:sm-weak-force}
+\section{Reading guide}
+\label{sec:sm-wk-reading-guide}
+\sectionannot{sec:sm-wk-reading-guide}
+\phantomsection\label{prose:sm-wk-intro}
+The weak force is the one that changes what a particle is: it turns a down quark into an up quark, and so a neutron into a proton. It is the force behind beta decay and the burning of the Sun. This guide gives the ideas; the MIT lectures on weak interactions and the Higgs \cite{klute2020-mit-8701} give the details.
+
+\section{W and Z}
+\label{sec:sm-wk-carriers}
+\sectionannot{sec:sm-wk-carriers}
+\phantomsection\label{prose:sm-wk-carriers}
+\textbf{W and Z.} The weak force has three carriers: the charged $W^+$ and $W^-$, and the neutral $Z$. A $W$ changes a particle into its partner in a weak doublet, an electron into its neutrino or a down quark into an up quark, and carries off the difference in charge. The $Z$ leaves particles as they are, like a heavy photon. All three are heavy, so the force reaches only about a thousandth of the size of a proton, and is weak at everyday distances for that reason, not because its coupling is small.
+
+\emph{Further reading:} \cite[Ch.~6]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/}{Chapter 6: Weak Interactions}); \cite[Ch.~5]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf}{chapter PDF}).
+
+\section{Handedness}
+\label{sec:sm-wk-handedness}
+\sectionannot{sec:sm-wk-handedness}
+\phantomsection\label{prose:sm-wk-handedness}
+\textbf{Only the left.} The $W$ couples only to left-handed particles and right-handed antiparticles. A mirror image of a weak decay is therefore not a possible weak decay: the weak force distinguishes left from right. This was first seen in the beta decay of cobalt nuclei, whose electrons come out preferentially opposite to the nuclear spin.
+
+\emph{Further reading:} \cite[Ch.~6]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/}{Chapter 6: Weak Interactions}).
+
+\section{Mass}
+\label{sec:sm-wk-higgs}
+\sectionannot{sec:sm-wk-higgs}
+\phantomsection\label{prose:sm-wk-higgs}
+\textbf{Where the mass comes from.} A gauge symmetry on its own demands massless carriers, like the photon. The $W$ and $Z$ are massive because the vacuum itself is not symmetric: a field, the Higgs field, takes a nonzero value everywhere, and the carriers that feel it acquire mass by moving through it. The photon is the one combination that does not feel it, and stays massless. The same field gives mass to the quarks and charged leptons. Its quantum, the Higgs boson, was found in 2012.
+
+\emph{Further reading:} \cite[Ch.~7]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-7--higgs-physics/}{Chapter 7: Higgs Physics}); \cite[Ch.~2]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel2.pdf}{chapter PDF}).
+
+\section{In this paper}
+\label{sec:sm-wk-this-paper}
+\sectionannot{sec:sm-wk-this-paper}
+\phantomsection\label{prose:sm-wk-this-paper}
+\textbf{In this paper.} The weak doublet is the two-dimensional fibre $V$ of Volume I. The \hyperref[def:w-boson]{W} and \hyperref[def:z-boson]{Z} bosons, the \hyperref[def:higgs-field]{Higgs field} and the \hyperref[def:higgs-boson]{Higgs boson} are words of Chapter \emph{Particles}. Handedness is a property of how strands cross, so a mirror image is the mirror braid word.
+
+\textbf{Derived or conditional.} The rank of the fibre is derived; the identification of the $W$ and $Z$ words with the weak bosons, and the masses they carry, are conditional, as recorded in the Standard Model ledger of the introduction.
+
+\section{Further reading}
+\label{sec:sm-wk-further-reading}
+\sectionannot{sec:sm-wk-further-reading}
+\phantomsection\label{prose:sm-wk-reading}
+\textbf{Further reading.} All free:
+
+\begin{itemize}
+  \item Markus Klute, MIT 8.701 \cite{klute2020-mit-8701}: \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/}{Weak Interactions}, \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-7--higgs-physics/}{Higgs Physics}.
+  \item David Tong, \emph{The Standard Model} \cite{tong-sm-lectures}: \href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel2.pdf}{Broken Symmetries}, \href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf}{Electroweak Interactions}.
+\end{itemize}
+ \clearpage
+\chapter{One Generation}
+\label{chap:sm-one-generation}
+
+\chapterannot{quantum-observable-universe/sm-one-generation}{chap:sm-one-generation}
+\section{Reading guide}
+\label{sec:sm-og-reading-guide}
+\sectionannot{sec:sm-og-reading-guide}
+\phantomsection\label{prose:sm-og-intro}
+This guide lists the sixteen particle states that make up one generation of matter, and their charges. The pattern repeats three times in nature, as the three generations. It closes with a check that the charges balance, a fact the Standard Model needs but does not explain, and which this paper derives.
+
+\section{Sixteen states}
+\label{sec:sm-og-states}
+\sectionannot{sec:sm-og-states}
+\phantomsection\label{prose:sm-og-states}
+\textbf{Sixteen states.} One generation of matter consists of the up and down quarks, each in three colours, the electron, and the electron neutrino, each in a left-handed and a right-handed version. The weak force acts only on the left-handed ones, so they form doublets while the right-handed ones are singlets. Counting:
+
+\begin{itemize}
+  \item left-handed quarks $Q = (u_L, d_L)$: a colour triplet of weak doublets, $3 \times 2 = 6$ states;
+  \item right-handed up and down quarks $u_R$, $d_R$: $3 + 3 = 6$ states;
+  \item left-handed leptons $L = (\nu_L, e_L)$: one doublet, $2$ states;
+  \item right-handed electron $e_R$ and right-handed neutrino $\nu_R$: $1 + 1$ states.
+\end{itemize}
+
+That is $6 + 6 + 2 + 2 = 16$. The right-handed neutrino feels none of the three forces; it is often left out, giving $15$.
+
+\emph{Further reading:} \cite[Ch.~5]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf}{chapter PDF}).
+
+\section{Hypercharge}
+\label{sec:sm-og-hypercharge}
+\sectionannot{sec:sm-og-hypercharge}
+\phantomsection\label{prose:sm-og-hypercharge}
+\textbf{Hypercharge and electric charge.} Besides colour and weak isospin, each state carries a $\mathrm{U}(1)$ charge called \emph{hypercharge} $Y$. Electric charge is not a separate input: it is
+
+\[
+  Q = T_3 + Y
+\]
+in the normalisation used in this paper (some texts write $Q = T_3 + Y/2$ and double every $Y$). The values are $Y_Q = \tfrac16$, $Y_{u_R} = \tfrac23$, $Y_{d_R} = -\tfrac13$, $Y_L = -\tfrac12$, $Y_{e_R} = -1$, $Y_{\nu_R} = 0$. For example the up quark in $Q$ has $Q = \tfrac12 + \tfrac16 = \tfrac23$, and the electron in $L$ has $Q = -\tfrac12 - \tfrac12 = -1$.
+
+\emph{Further reading:} \cite[Ch.~5]{tong-sm-lectures} (\href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf}{chapter PDF}); \cite[Ch.~6]{klute2020-mit-8701} (\href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/}{Chapter 6: Weak Interactions}).
+
+\phantomsection\label{prose:sm-og-example}
+\textbf{Worked example: the charges balance.} Write every state as left-handed, so the right-handed quarks and leptons enter as their conjugates with opposite hypercharge: $u^c$ with $-\tfrac23$, $d^c$ with $\tfrac13$, $e^c$ with $1$, $\nu^c$ with $0$. Weighting each by its number of states,
+
+\[
+  \sum Y = 6\cdot\tfrac16 + 3\cdot\left(-\tfrac23\right) + 3\cdot\tfrac13 + 2\cdot\left(-\tfrac12\right) + 1 = 1 - 2 + 1 - 1 + 1 = 0 ,
+\]
+
+\[
+  \sum Y^3 = \tfrac{6}{216} - \tfrac{24}{27} + \tfrac{3}{27} - \tfrac{2}{8} + 1 = \tfrac{1 - 32 + 4 - 9 + 36}{36} = 0 .
+\]
+
+Both sums vanish, and changing any one value, say $Y_{e_R}$, breaks the second. The Standard Model needs these balances for consistency but takes the charges as input. This is also why the proton and electron charges cancel exactly, so that atoms are neutral.
+
+\section{In this paper}
+\label{sec:sm-og-this-paper}
+\sectionannot{sec:sm-og-this-paper}
+\phantomsection\label{prose:sm-og-this-paper}
+\textbf{In this paper.} The sixteen states are the even part of the exterior algebra on five strands, $\Lambda^0 \oplus\allowbreak{} \Lambda^2 \oplus\allowbreak{} \Lambda^4$ of $5 = W \oplus V$ (three colour strands and the two-dimensional fibre), with $1 + 10 + 5$ states (\hyperref[prop:even-strand-generation]{even-strand generation}). The hypercharges are not inputs: the balance conditions reduce to a Fermat cubic whose rational solutions are exactly the values above and the vector-like ones (\hyperref[prop:hypercharge-fermat-cubic]{Fermat cubic}), and the neutral right-handed neutrino fixes the scale (\hyperref[prop:neutral-lepton-fixes-charges]{neutral lepton fixes charges}).
+
+\textbf{Derived or conditional.} The sixteen states and all six hypercharges are derived over any commutative ring, on the named choices recorded in the N-table of the introduction. The value of the coupling $g_1$ is conditional.
+
+\section{Further reading}
+\label{sec:sm-og-further-reading}
+\sectionannot{sec:sm-og-further-reading}
+\phantomsection\label{prose:sm-og-reading}
+\textbf{Further reading.} All free:
+
+\begin{itemize}
+  \item David Tong, \emph{The Standard Model} \cite{tong-sm-lectures}: \href{https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf}{Electroweak Interactions}.
+  \item Markus Klute, MIT 8.701 \cite{klute2020-mit-8701}: \href{https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/}{Weak Interactions}.
+  \item Fernando Quevedo and Andreas Schachner \cite{quevedo-schachner2024}: \href{https://arxiv.org/abs/2409.09211}{arXiv.09211}.
+\end{itemize}
  \clearpage
 \chapter{Knots, Particles, and Confinement}
 \label{chap:knots-particles-confinement}
@@ -57883,86 +58198,39 @@ so $s(q) =\allowbreak{} \tfrac13\,\hbar_q^2\, h_q\, [2]_q\,\kappa^{-1}$, the sec
 The bound is on the difference rather than the individual masses, which isolates the aether-derivable quantity from the CODATA-anchored \cite{codata2022} mean.
 \end{theorem}
 
-\begin{proof}[{Proof (sketch): Proof of Two-sided aether bound on the dressed-quark splitting}]
+\begin{proof}[{Proof of Two-sided aether bound on the dressed-quark splitting}]
   \label{prf:flavor-mass-splitting-bound}
   \blockannot[drafted]{prf:flavor-mass-splitting-bound}{}{quantum-observable-universe/mass-theory/flavor-mass-splitting-bound-proof.md}
-  \uses{thm:flavor-mass-splitting-bound}
-The upper bound is proved below from the closed form, but the strict lower bound is not: it treats the splitting as $M_N$ times the positive aether factor up to a correction of order $(\Delta m/M_N)^2$, and no bound on that correction is given showing it cannot cancel the leading term.
+  \uses{thm:flavor-mass-splitting-bound, prop:flavor-dressed-mass-from-aether-split, lem:pair-skein-mass-formula, ident:flavor-split-aether-mass, prop:terminal-resolution}
+\textbf{Scope.} The theorem is conditional on \hyperref[ident:flavor-split-aether-mass]{the aether flavor split identification}, read, as in the \hyperref[prop:flavor-dressed-mass-from-aether-split]{derivation of the splitting}, at leading order as the exact equality $m_{\mathfrak{n}}-\allowbreak{}m_{\mathfrak{p}}=\allowbreak{}M_N(q-\allowbreak{}1)^2(1-\allowbreak{}q^{-4})/3$. Under that reading the $O\bigl((\Delta m/M_N)^2\bigr)$ term is absent and the proof below is complete. No value of $q$ and no measured mass is used; only $q>1$.
 
-Two ingredients:
-
-\begin{enumerate}
-  \item \textbf{Positivity} (lower bound). By \refterm{aether} construction,
-$q > 1$ implies $(q-1)^2 > 0$ and $1 - q^{-4} > 0$. Their
-product is positive; division by $3$ preserves the sign. By
-\href{flavor-dressed-mass-from-substrate-split.md}{Aether-pure derivation of the dressed-quark mass splitting}
-the splitting $\mu_{\mathfrak{d}} -\allowbreak{} \mu_{\mathfrak{u}}$ is
-$M_N$ times this positive aether factor (modulo
-$O((\Delta m / M_N)^2)$, which is below the leading term), so
-the difference is strictly positive.
-  \item \textbf{Upper bound.} The aether factor satisfies
-\end{enumerate}
+\textbf{Step 1: the closed form.} By the \hyperref[prop:flavor-dressed-mass-from-aether-split]{derivation of the splitting}, under the identification,
 
 \[
-    \frac{(q - 1)^2 (1 - q^{-4})}{3}
-    \;<\;
-    \hbar_q^2 \cdot h_q \cdot [2]_q
-    \;=\;
-    \frac{(q-1)^2}{q^2} \cdot (q - q^{-1}) \cdot (q + q^{-1})
-    \;=\;
-    \frac{(q-1)^2 (q^4 - 1)}{q^4}.
+\mu_{\mathfrak{d}}-\mu_{\mathfrak{u}}=M_N\,s(q),\qquad s(q)=\frac{(q-1)^2(1-q^{-4})}{3}\cdot\frac{1}{\kappa},\qquad \kappa=\frac{q^4+1}{q(q^2+1)} .
 \]
 
-Both expressions share the numerator $(q-1)^2$; their ratio is
+\textbf{Step 2: $M_N>0$.} By the \hyperref[lem:pair-skein-mass-formula]{pair Skein mass formula} a pair mass is $\mathcal{S}_{ab}=\mu_az+\mu_b(z-h)$ with $z=q^3/(q^2+1)$ and $h=q-q^{-1}$. Here $z>0$ and $z-\allowbreak{}h=\allowbreak{}\dfrac{q^4-(q^4-1)}{q(q^2+1)}=\allowbreak{}\dfrac{1}{q(q^2+1)}>\allowbreak{}0$, and the dressed masses $\mu_a$ are positive, so every pair mass is positive. By the \hyperref[prop:terminal-resolution]{nucleon map} the nucleon masses are sums of pair masses, so $M_N=\allowbreak{}(m_{\mathfrak{p}}+\allowbreak{}m_{\mathfrak{n}})/2>\allowbreak{}0$.
+
+\textbf{Step 3: lower bound.} For $q>1$: $(q-1)^2>0$, $1-q^{-4}>0$ because $q^4>1$, and $\kappa>0$. So $s(q)>0$ and, with Step 2, $\mu_{\mathfrak{d}}-\allowbreak{}\mu_{\mathfrak{u}}=\allowbreak{}M_N s(q)>\allowbreak{}0$.
+
+\textbf{Step 4: the bound factor.} With $\hbar_q=(q-1)/q$, $h_q=q-q^{-1}$ and $[2]_q=q+q^{-1}$,
 
 \[
-    \frac{(1 - q^{-4}) / 3}{(q^4 - 1)/q^4}
-    \;=\;
-    \frac{(q^4 - 1)/(3 q^4)}{(q^4 - 1)/q^4}
-    \;=\;
-    \frac{1}{3},
+\hbar_q^2\,h_q\,[2]_q=\frac{(q-1)^2}{q^2}\,(q^2-q^{-2})=(q-1)^2(1-q^{-4}),
 \]
+so $s(q)=\allowbreak{}\tfrac13\,\hbar_q^2h_q[2]_q\cdot\kappa^{-1}$.
 
-The aether factor of the proposition equals $1/3$ of the
-bound expression times the two-row Markov Skein factor
-$q(q^2+1)/(q^4+1)$. That factor is at most $1$ for $q > 0$,
-because
+\textbf{Step 5: upper bounds.} For $q>0$,
 
 \[
-    q^4 + 1 - q(q^2 + 1) = (q - 1)(q^3 - 1) \;\ge\; 0 .
+(q^4+1)-q(q^2+1)=(q-1)(q^3-1)=(q-1)^2(q^2+q+1)\ge0,
 \]
+so $\kappa^{-1}=q(q^2+1)/(q^4+1)\le1$. Multiplying by the positive number $\tfrac13M_N\hbar_q^2h_q[2]_q$ (positive by Steps 2 and 3) gives $\mu_{\mathfrak{d}}-\allowbreak{}\mu_{\mathfrak{u}}\le\allowbreak{}\tfrac13M_N\hbar_q^2h_q[2]_q$, and $\tfrac13X<X$ for $X>0$ gives the last strict inequality. $\square$
 
-So the splitting is at most $\tfrac13 M_N \hbar_q^2 h_q [2]_q$,
-which is strictly below $M_N \hbar_q^2 h_q [2]_q$.
+\textbf{Tightness.} At $q>1$ the middle inequality is strict, since $(q-1)^2(q^2+q+1)>0$: the splitting is exactly $\kappa^{-1}<1$ times the middle bound. The factor $\tfrac13$ separating the middle and right bounds comes from the aether formula of \href{flavor-split-substrate.md}{the aether flavor split}; tightening the right bound would need either a finer aether factor that absorbs the $\tfrac13$, or a different categorical bound, for instance \href{hecke-convergence-bound.md}{the Hecke convergence bound} applied to the splitting word.
 
-\textbf{Tightness}
-
-The bound is \textbf{not} tight: the slack-ratio identity above shows
-that the realised splitting is exactly $(1/3) \cdot
-q(q^2+1)/(q^4+1)$ of the bound (plus a small higher-order
-correction). The sharper bound
-factor $q(q^2+1)/(q^4+1)$ equals $1$ only at $q = 1$. The dominant factor is the explicit $1/3$ baked
-into the aether formula of
-\href{flavor-split-substrate.md}{Aether-pure derivation of the $u$--$d$ flavor split}.
-Tightening would require either:
-
-\begin{itemize}
-  \item A finer aether factor that absorbs the $1/3$ directly into
-the categorical derivation (rather than as an artefact of the
-closed-form algebra).
-  \item A different categorical bound source (e.g.
-\href{hecke-convergence-bound.md}{Hecke convergence bound: $\mathrm{MAE}(H_k) \leq\allowbreak{} C \cdot r^{-(k-3)}$}
-applied to the splitting word), which would need a separate
-argument.
-\end{itemize}
-
-\textbf{Per-flavor bounds (out of scope)}
-
-This theorem does not assert per-flavor bounds
-$0 < \mu_q < c \cdot M_N$. Such bounds require additional
-non-aether inputs (the nucleon-baryon sum rule for the average
-$\bar\mu$); see
-\href{../observations/dressed-quark-numerology-at-q0.md}{Dressed-quark numerology at $q_0$}. $\square$
+\textbf{Lean.} \texttt{QOU.\allowbreak{}Flavor\allowbreak{}Dressing.\allowbreak{}flavor\_\allowbreak{}mass\_\allowbreak{}splitting\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}split} proves Steps 3 to 5 from the closed form of Step 1 (hypothesis \texttt{h\_\allowbreak{}derive}) and $M_N>0$. \texttt{flavor\_\allowbreak{}mass\_\allowbreak{}splitting\_\allowbreak{}bound} is the conditional statement: the identification is the instance \texttt{Flavor\allowbreak{}Split\allowbreak{}Substrate\allowbreak{}Mass}, Step 1 is \texttt{dressed\_\allowbreak{}mass\_\allowbreak{}from\_\allowbreak{}substrate\_\allowbreak{}split}, and $M_N>0$ is taken from the instance field \texttt{M\_\allowbreak{}N\_\allowbreak{}pos} rather than derived as in Step 2.
 \end{proof}
 
 \begin{proposition}[{The Jones--Markov weights $y_\lambda$ are unique at generic $q$}]
@@ -72731,73 +72999,25 @@ the weight depending on the row index $m$, and the sign of the exponent being fi
 \emph{(b) Completeness at generic $q$.} The matrix coefficients of all $V_j$ span a dense subalgebra of the Hilbert completion $L^2(A) = \overline{A}^{\int_A}$, and the rescaled coefficients $[2j+\allowbreak{}1]_q^{1/2}\,(F_j^{\mp 1})_{mm}^{-1/2} D^j_{mn}$ form an orthonormal basis \cite{woronowicz1987, klimyk-schmudgen1997}. This uses every spin $j \in \tfrac12\mathbb{Z}_{\ge 0}$, so it is a statement about the generic-$q$ category, which has infinitely many simple objects and is not a finite modular category. At a root of unity only finitely many $j$ occur and no such infinite decomposition holds.
 \end{proposition}
 
-\begin{proof}[{Proof (sketch): Quantum Peter--Weyl theorem for $\mathrm{SU}_q(2)$}]
+\begin{proof}[{Quantum Peter--Weyl theorem for $\mathrm{SU}_q(2)$}]
   \label{prf:quantum-peter-weyl-sketch}
   \blockannot[drafted]{prf:quantum-peter-weyl-sketch}{}{quantum-observable-universe/fluid-dynamics/quantum-peter-weyl-proof.md}
-  \uses{prop:quantum-peter-weyl}
-\emph{Argument sketch.} Orthogonality comes from Schur's lemma applied to the Haar state, completeness from Tannaka--Krein reconstruction of $A$ as the span of matrix coefficients, and the eigenvalue from Schur's lemma applied to the equivariant operator $\Delta_q$. What the sketch does not supply is a construction of $\Delta_q$ on $A$ whose equivariance and Casimir value are checked, which is why the statement is a conjecture.
+  \uses{prop:quantum-peter-weyl, conj:quantum-peter-weyl-casimir}
+The proposition is a cited result \cite[Thm. 5.7]{woronowicz1987}. The proof below shows how it applies to $\mathrm{SU}_q(2)$ and checks the twist at $j=\tfrac12$ directly. Part (c) of earlier editions, the $\Delta_q$-eigendecomposition, is now \hyperref[conj:quantum-peter-weyl-casimir]{a separate conjecture} and is not proved here.
 
-\emph{Step 1: Orthogonality (a).}
-The Frobenius form $\int_A$ induces, via the
-\hyperref[def:frobenius-pairing]{snake identities}
-, a categorical
-trace $\mathrm{tr}_A(f) = \int_A \circ f$.  The matrix
-coefficient $D^j_{mn}$ is the $(m,n)$ entry of the
-representation morphism $\rho_j \colon A \to\allowbreak{} \mathrm{End}(V_j)$.
+\emph{Step 1: the setting of the cited theorem.} For generic real $q>0$, $A$ is the Hopf $*$-algebra of the compact matrix quantum group $\mathrm{SU}_q(2)$, generated by the entries of the fundamental unitary $D^{1/2}=\allowbreak{}\begin{pmatrix}a&-qc^{*}\\ c&a^{*}\end{pmatrix}$ \cite{woronowicz1987}. Its finite-dimensional irreducible unitary corepresentations are, up to equivalence, exactly one $D^j$ for each $j\in\tfrac12\mathbb{Z}_{\ge0}$, of dimension $2j+1$; these are the matrix coefficients of the simple objects $V_j$ under the fibre functor, as in the statement \cite[Ch. 4]{klimyk-schmudgen1997}. $A$ carries a unique invariant state, the Haar state $\int_A$, which is faithful on $A$ \cite{woronowicz1987}.
 
-By Schur's lemma in $\mathbf{C}$ (which holds because the
-$V_j$ are simple objects):
-$\mathrm{Hom}_{\mathbf{C}}(V_j, V_{j'}) =\allowbreak{} 0$ for $j \neq j'$.
-The Haar state $\int_A$ is not a trace for $q \ne 1$: it satisfies $\int_A ab = \int_A b\,\sigma(a)$ with the modular automorphism $\sigma$ given on matrix coefficients by conjugation with the pivotal matrix $F_j$. Schur orthogonality for such a twisted trace gives
+\emph{Step 2: twisted orthogonality (a).} Woronowicz's theorem \cite[Thm. 5.7]{woronowicz1987} holds for any compact matrix quantum group and any two irreducible unitary corepresentations $u^\alpha,u^\beta$. It gives a positive invertible intertwiner $F_\alpha$ (the pivotal matrix), normalised so that $\mathrm{tr}\,F_\alpha=\allowbreak{}\mathrm{tr}\,F_\alpha^{-1}$, with
 
 \[
-  \int_A (D^j_{mn})^\dagger \cdot D^{j'}_{m'n'}
-  = \delta_{jj'}\delta_{mm'}\delta_{nn'}\,\frac{(F_j^{\mp1})_{nn}}{\mathrm{tr}\,F_j},
-\]
-with $\mathrm{tr}\,F_j = [2j+1]_q$ the quantum dimension \cite{woronowicz1987, klimyk-schmudgen1997}. The twist cannot be dropped: at $j = \tfrac12$ the two diagonal values are $q^{\pm1}/[2]_q$.
-
-\emph{Step 2: Completeness (b).}
-The argument uses the \textbf{Tannaka--Krein
-reconstruction}.  The fibre functor
-$\tau \colon \mathbf{C} \to\allowbreak{} R\text{-Mod}$ is faithful and exact
-(axiom of QOU).  By the Tannaka--Krein theorem, $A$ is
-recovered as the algebra of matrix coefficients:
-
-\[
-  A  \cong  \bigoplus_{j \geq 0}
-  \mathrm{End}(\tau(V_j))
-   \cong 
-  \bigoplus_{j \geq 0}
-  \mathrm{span}\{D^j_{mn} : -j \leq m,n \leq j\}.
+\int_A(u^\alpha_{mn})^*\,u^\beta_{m'n'}=\delta_{\alpha\beta}\,\delta_{nn'}\,\frac{(F_\alpha^{-1})_{m'm}}{\mathrm{tr}\,F_\alpha}.
 \]
 
-The isomorphism is algebraic — the matrix coefficients span $A$
-as a vector space.  Since $A$ is dense in $L^2(A)$ (by
-definition of the Hilbert completion), the matrix coefficients
-are total in $L^2(A)$.  Combined with orthogonality (a), they
-form a complete orthonormal system.
+The proof there is short: for each matrix $X$, the averaged operator $(\mathrm{id}\otimes\int_A)\bigl((u^\alpha)^*Xu^\beta\bigr)$ intertwines $u^\beta$ with $u^\alpha$, so by Schur's lemma it is $0$ for $\alpha\ne\beta$ and a scalar for $\alpha=\beta$; the scalar is read off by a trace that is twisted by $F_\alpha$ because $\int_A$ is not tracial. For $\mathrm{SU}_q(2)$ and $u^\alpha=D^j$, $F_j$ is diagonal in the weight basis with entries $q^{\pm2n}$, so $\mathrm{tr}\,F_j=\allowbreak{}\mathrm{tr}\,F_j^{-1}=\allowbreak{}\sum_{n=-j}^{j}q^{2n}=\allowbreak{}[2j+\allowbreak{}1]_q$, and the off-diagonal entries of $F_j^{-1}$ vanish, which turns $(F_j^{-1})_{m'm}$ into $\delta_{mm'}(F_j^{-1})_{mm}$. The formula becomes $\delta_{jj'}\delta_{mm'}\delta_{nn'}(F_j^{\mp1})_{mm}/[2j+\allowbreak{}1]_q$, the weight indexed by the row $m$. Which sign appears depends on whether the Woronowicz parameter is taken to be $q$ or $q^{-1}$.
 
-The argument uses the Tannaka--Krein theorem, which
-is part of the \hyperref[def:quantum-observable-universe]{QOU axioms}
-(the existence of $\tau$).
+\emph{Step 3: the check at $j=\tfrac12$.} For the Woronowicz parameter $\mu=q^{-1}<1$, Woronowicz's formula for the Haar state on the commutative subalgebra generated by $c^*c$ gives $\int_A(c^*c)^k=\allowbreak{}\frac{1-\mu^{2}}{1-\mu^{2k+2}}$ \cite{woronowicz1987}. At $k=1$ this is $\frac{1}{1+\mu^{2}}=\allowbreak{}\frac{q^{2}}{q^{2}+1}=\allowbreak{}\frac{q}{[2]_{q}}$. Unitarity of $D^{1/2}$ gives $a^*a+c^*c=1$, so $\int_A a^*a=\allowbreak{}1-\allowbreak{}\frac{q}{[2]_{q}}=\allowbreak{}\frac{q^{-1}}{[2]_{q}}$. The two values are the two diagonal entries $q^{\pm1}$ of $F_{1/2}^{\mp1}$ divided by $[2]_q$, as in Step 2. They differ for $q\ne1$, which is why the untwisted value $1/[2]_q$ is false. With parameter $\mu=q$ the two values exchange.
 
-\emph{Step 3: Eigendecomposition (c).}
-The $q$-Laplacian $\Delta_q =\allowbreak{} d_q\delta_q +\allowbreak{} \delta_q d_q$
-commutes with the $\mathrm{SU}_q(2)$ action (because $d_q$ is
-equivariant and $\delta_q$ is its adjoint).  By Schur's lemma,
-$\Delta_q$ acts as a scalar on each isotypic component
-$\mathrm{End}(V_j)$.  The scalar is the $q$-Casimir eigenvalue
-$[j]_q[j+1]_q$, which is computed from the
-\hyperref[def:q-angular-momentum]{q-angular momentum} structure:
-
-\[
-  \Delta_q|_{V_j} = C_q(j) \cdot \mathrm{id}_{V_j},
-  \qquad
-  C_q(j) = [j]_q[j+1]_q.
-\]
-
-The eigenvalue identity follows from equivariance of $d_q$, Schur's
-lemma, and the Casimir computation.
+\emph{Step 4: completeness (b).} By the algebraic Peter--Weyl theorem for compact matrix quantum groups \cite{woronowicz1987}, \cite[Ch. 11]{klimyk-schmudgen1997}, the matrix coefficients of all the irreducible unitary corepresentations span $A$. For $\mathrm{SU}_q(2)$ these are the $D^j_{mn}$, $j\in\tfrac12\mathbb{Z}_{\ge0}$. $L^2(A)$ is the completion of $A$ for the inner product $\langle x,y\rangle=\int_A x^*y$, which is positive definite because the Haar state is faithful on $A$. So the span of the $D^j_{mn}$ is dense. By Step 2 the $D^j_{mn}$ are pairwise orthogonal, with $\langle D^j_{mn},D^j_{mn}\rangle=\allowbreak{}(F_j^{\mp1})_{mm}/[2j+\allowbreak{}1]_q>\allowbreak{}0$. So dividing each by its norm gives an orthonormal family; these are the rescaled coefficients of the statement. An orthonormal family with dense span is an orthonormal basis. $\square$
 \end{proof}
 
 \begin{conjecture}[{The $SU_q(2)$ matrix coefficients are $\Delta_q$-eigenfunctions with the $q$-Casimir eigenvalue}]
@@ -73833,24 +74053,13 @@ The next chapter (\hyperref[chap:stochastic-mechanics]{\emph{Stochastic Mechanic
 \label{chap:stochastic-mechanics}
 
 \chapterannot{quantum-observable-universe/stochastic-mechanics}{chap:stochastic-mechanics}
-\section{Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule}
+\section{Stochastic Markov kernels and the logarithmic-mean chain rule}
 \label{sec:pilot-wave-scope}
 \sectionannot{sec:pilot-wave-scope}
 \phantomsection\label{sec:stochastic-mechanics-prose-intro}
 This chapter develops the stochastic-mechanics interpretation of the QOU framework. The \refterm{markov-trace}{Markov trace} $\mathrm{tr}_M$ packages braid-word combinatorics into a class function and produces the Jones polynomial in the \refterm{hecke-algebra}{Hecke} quotient. It admits an interpretation as a transition kernel of a stochastic dynamics on the categorical state space.
 
 In the \refterm{classical-limit-functor}{classical limit} $q \to 1$, this dynamics recovers Brownian motion on the \refterm{brane}. At $q = q_0$, it produces the Nelson-style stochastic mechanics underlying the wave-particle duality and the Madelung representation of the brane fluid.
-
-\phantomsection\label{sec:pilot-wave-scope-prose}
-Readers who know de Broglie–Bohm theory will recognise a two-layer structure here, and it is worth saying exactly how far the resemblance goes.
-
-\textbf{What matches.} In a pilot-wave theory, a guiding layer carries the dynamics and the observed quantities are read off from it. In QOU the guiding layer is the Aether: the Frobenius–Hopf object $A$ together with the \hyperref[def:aether-parameter]{aether parameter} $q$. The observed quantities are trace functionals of algebra elements, and the zero-photon response of a braid is the Jones–Markov trace of its closure. The guiding layer is algebraic, not a wave on configuration space. In the classical limit $q \to 1$ the transition kernel of the Markov trace reduces to Brownian motion. At $q = q_0$ it carries the Nelson-type stochastic mechanics of the introduction, with an osmotic and a current velocity.
-
-\textbf{Where each layer lives.} The two layers ask for different structure. The guiding layer is a pivotal structure: for the $U_q(\mathfrak{sl}_2)$ carrier, the stationary measure of the exclusion process is the pivotal trace divided by the quantum dimension (\hyperref[rem:stationary-measure-is-pivotal-trace]{stationary measure}), and closing a diagram lands in the vacuum ring. The excitations, among them the \hyperref[def:photon]{photon}, are elements of $\mathrm{End}(V^{\otimes 3})$ and need only a linear braiding (\hyperref[prop:hecke-relations-from-braiding]{Hecke relations}). The two meet in one proved way: a trace readout is blind to the conjugation gauge of a photon, although conjugation moves the photon off its tangent plane $1 + W$ (\hyperref[prop:photon-gauge-blind-readout]{gauge-blind readout}).
-
-\textbf{A discrete identity.} When densities live on the vertices of a mesh and velocities on its edges, the osmotic term $\rho\, d\log\rho$ must be evaluated on an edge. With the logarithmic mean it is exact; see the discrete chain rule. This is a property of the discretisation, not of $H_n(q)$.
-
-\textbf{What is not claimed.} QOU supplies no commutative configuration space carrying a probability measure, so it is not a hidden-variable theory in Bell's sense. Nothing in this chapter implies a violation of a Bell inequality: such a statement needs two commuting observable algebras and a state, and $H_n(q)$ is not given that structure here. Nor does anything here supply a collapse mechanism or a statement about regularity of the Navier–Stokes equations. Whether the Markov trace is a positive functional, and so a state, at $q_0$ is an open question. The stochastic reading itself covers only words in the positive generators: $\sigma_i^{-1}$ has a negative diagonal entry that no diagonal rescaling removes (\hyperref[rem:stationary-measure-is-pivotal-trace]{stationary measure}). The photon's vertex $\sigma_0\sigma_1^{-1}$ contains $\sigma_1^{-1}$, so its vertex term is not a stochastic update; only the crossing terms $\sigma_0, \sigma_1$ are.
 
 \begin{lemma}[{The logarithmic mean makes the discrete chain rule exact}]
   \label{lem:log-mean-chain-rule}
@@ -91699,7 +91908,7 @@ This is the observation of Lohitsiri and Tong \cite{lohitsiri-tong2020-hyperchar
   \label{prop:exact-two-loop-qcd-upward-compression}
   \blockannot[compiled]{prop:exact-two-loop-qcd-upward-compression}{QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master}{quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md}
   \uses{def:aether-parameter, def:gauge-action-groupoid}
-Let $R$ be a commutative ring, and for $N_c = 3$ define the cleared one-loop and two-loop $\mathrm{SU}(3)_c$ beta-function polynomials \cite{caswell1974}
+Let $R$ be a commutative ring, and for $N_c = 3$ define the cleared one-loop and two-loop $\mathrm{SU}(3)_c$ beta-function polynomials \cite{gross-wilczek1973} \cite{politzer1973} \cite{caswell1974} \cite{jones1974}
 
 \[
   b_0^{\mathrm{cl}}(N_f) := 33 - 2 N_f,
@@ -91721,7 +91930,7 @@ separating the bulk five-flavour span $23 (L_Z - L_{\mathrm{IR}})$ from the inte
 \[
   \Phi_{N_f}(u) := u - r \ln\!\left(1 + \frac{u}{r}\right)
 \]
-has exact derivative $\Phi_{N_f}'(u) = u / (u + r)$, so $\Phi_{N_f}(u_2) -\allowbreak{} \Phi_{N_f}(u_1) =\allowbreak{} 2\beta_0(N_f)\ln(\mu_2/\mu_1)$ integrates the two-loop equation without asymptotic $\ln(t)/t$ truncation and inverts analytically on $u > 0$ through the $-1$ real branch of the Lambert $W$ function as $u =\allowbreak{} -r\bigl(1 +\allowbreak{} W_{-1}(-e^{-1 - C/r})\bigr)$.
+has exact derivative $\Phi_{N_f}'(u) = u / (u + r)$, so $\Phi_{N_f}(u_2) -\allowbreak{} \Phi_{N_f}(u_1) =\allowbreak{} 2\beta_0(N_f)\ln(\mu_2/\mu_1)$ integrates the two-loop equation without asymptotic $\ln(t)/t$ truncation and inverts analytically on $u > 0$ through the $-1$ real branch of the Lambert $W$ function as $u =\allowbreak{} -r\bigl(1 +\allowbreak{} W_{-1}(-e^{-1 - C/r})\bigr)$ \cite{gardi-grunberg-karliner1998}.
   \item \textbf{Baryon $[3]_q$ colour-junction cell and boundary-reflection cancellation.} For every $m_p \in R$ and $q q^{-1} = 1$,
 \[
   1 - q^{-2} = q^{-1}(q - q^{-1}),
@@ -91733,7 +91942,7 @@ has exact derivative $\Phi_{N_f}'(u) = u / (u + r)$, so $\Phi_{N_f}(u_2) -\allow
 so dressing the bare three-colour junction scale $\mu_{\mathrm{cell}}(q) :=\allowbreak{} m_p / [3]_q$ by the boundary gluon-reflection factor $1 + (1 - q^{-2})/[3]_q$ yields $\Lambda_{\overline{\mathrm{MS}}}^{(3)}(q) =\allowbreak{} (q^2 +\allowbreak{} 2)\,m_p / [3]_q^2$.
 \end{enumerate}
 
-\emph{Empirical comparison.} At the calibrated parameter $q_0$ fixed by the electron and proton masses (zero additional fitted constants), $[3]_{q_0} = 3.043706$ gives the bare colour-junction cell $\mu_{\mathrm{cell}}(q_0) =\allowbreak{} 308.266\;\mathrm{MeV}$ and the reflection-dressed three-flavour scale $\Lambda_{\overline{\mathrm{MS}}}^{(3)}(q_0) =\allowbreak{} 327.342\;\mathrm{MeV}$ (comparing with the lattice three-flavour average $332 \pm 17\;\mathrm{MeV}$ at $-0.27\sigma$). Propagating both scales upward across $N_f = 3 \to 4 \to 5$ to the derived electroweak boson scale $M_Z(q_0)$ and tau scale $m_\tau(q_0)$ compresses infrared scale variations by $6.99\times$ in the five-flavour asymptotic-freedom slope ($4.83\times$ across the full three-threshold chord): the reflection-dressed scale gives $\alpha_s(M_Z(q_0)) = 0.11730$ at two loops ($-0.78\sigma$ against the world average $0.1180 \pm 0.0009$) and $0.11859$ at four loops ($+0.66\sigma$, bracketing $0.1180$ with two-to-four-loop midpoint $0.11795$) alongside $\alpha_s^{(4)}(m_\tau(q_0)) =\allowbreak{} 0.3075$ at two loops and $0.3250$ at four loops (world average $0.325 \pm 0.015$), while the undressed bare cell $\mu_{\mathrm{cell}}(q_0)$ gives $\alpha_s(M_Z(q_0)) = 0.11582$ at two loops and $0.11719$ at four loops.
+\emph{Empirical comparison.} At the calibrated parameter $q_0$ fixed by the electron and proton masses (zero additional fitted constants), $[3]_{q_0} = 3.043706$ gives the bare colour-junction cell $\mu_{\mathrm{cell}}(q_0) =\allowbreak{} 308.266\;\mathrm{MeV}$ and the reflection-dressed three-flavour scale $\Lambda_{\overline{\mathrm{MS}}}^{(3)}(q_0) =\allowbreak{} 327.342\;\mathrm{MeV}$ (comparing with the lattice three-flavour average $332 \pm 17\;\mathrm{MeV}$ at $-0.27\sigma$). Propagating both scales upward across $N_f = 3 \to 4 \to 5$ to the derived electroweak boson scale $M_Z(q_0)$ and tau scale $m_\tau(q_0)$ compresses infrared scale variations: in the exact convention below, the two-loop sensitivity of $\alpha_s(M_Z)$ to $\Lambda^{(3)}$ across all three thresholds is compressed by $5.52\times$, and in the PDG convention the one-loop five-flavour asymptotic factor is $6.99\times$ and the two-loop three-threshold chord $4.83\times$. Two two-loop conventions for the infrared scale give different values, and both are reported. In the exact convention of item 3, $\Lambda$ is the integration constant of the Lambert-$W_{-1}$ solution, and the reflection-dressed scale gives $\alpha_s(M_Z(q_0)) = 0.11628$ ($-1.92\sigma$ against the world average $0.1180 \pm 0.0009$) and $\alpha_s^{(4)}(m_\tau(q_0)) =\allowbreak{} 0.3000$, while the bare cell gives $0.11502$ ($-3.31\sigma$) and $0.2912$. In the PDG convention, the coupling at $m_c$ is read from the truncated two-loop $\Lambda$ formula and then run exactly, and the reflection-dressed scale gives $\alpha_s(M_Z(q_0)) = 0.11730$ at two loops ($-0.78\sigma$) and $0.11859$ at four loops \cite{vanritbergen-vermaseren-larin1997} \cite{czakon2005} ($+0.66\sigma$, bracketing $0.1180$ with two-to-four-loop midpoint $0.11795$) alongside $\alpha_s^{(4)}(m_\tau(q_0)) =\allowbreak{} 0.3075$ at two loops and $0.3250$ at four loops (world average $0.325 \pm 0.015$), while the undressed bare cell $\mu_{\mathrm{cell}}(q_0)$ gives $\alpha_s(M_Z(q_0)) = 0.11582$ at two loops in this convention and $0.11719$ at four loops. Neither convention is selected; the spread between them is part of the loop-order and scheme uncertainty of the comparison.
 \end{proposition}
 
 \begin{proof}[{Proof of the two-loop colour beta cascade, exact inverse-coupling potential, and upward asymptotic-freedom compression}]
@@ -91762,7 +91971,7 @@ For item 3, over a strictly ordered commutative ring $R$ with $\Delta L > 0$ and
 
 Substituting $u = 1/\alpha_s$ gives $d\Phi_{N_f}(1/\alpha_s) =\allowbreak{} \frac{1/\alpha_{s}}{1/\alpha_{s} + r}\left(-\frac{d\alpha_{s}}{\alpha_{s}^{2}}\right) =\allowbreak{} -\frac{d\alpha_{s}}{\alpha_{s}^{2}(1 + r\alpha_{s})} =\allowbreak{} \beta_0(N_f)\,d(\ln\mu^2) =\allowbreak{} 2\beta_0(N_f)\,d(\ln\mu)$. Rearranging $u - r\ln(1 + u/r) = C$ as $-(1 +\allowbreak{} u/r)e^{-(1 + u/r)} =\allowbreak{} -e^{-1 - C/r}$ with $-(1 + u/r) < -1$ selects the $-1$ real branch $W_{-1}$, giving $u =\allowbreak{} -r\bigl(1 +\allowbreak{} W_{-1}(-e^{-1 - C/r})\bigr)$.
 
-For item 4, using $q q^{-1} = 1$ in $R$, one has $q^{-1}(q -\allowbreak{} q^{-1}) =\allowbreak{} q q^{-1} -\allowbreak{} q^{-2} =\allowbreak{} 1 -\allowbreak{} q^{-2}$, and adding $[3]_q = q^2 + 1 + q^{-2}$ cancels $q^{-2}$ identically to give $[3]_q + (1 - q^{-2}) = q^2 + 2$, whence $[3]_q m_p +\allowbreak{} (1 -\allowbreak{} q^{-2}) m_p =\allowbreak{} (q^2 +\allowbreak{} 2) m_p$.
+For item 4, using $q q^{-1} = 1$ in $R$, one has $q^{-1}(q -\allowbreak{} q^{-1}) =\allowbreak{} q q^{-1} -\allowbreak{} q^{-2} =\allowbreak{} 1 -\allowbreak{} q^{-2}$, and adding $[3]_q = q^2 + 1 + q^{-2}$ cancels $q^{-2}$ identically to give $[3]_q + (1 - q^{-2}) = q^2 + 2$, whence $[3]_q m_p +\allowbreak{} (1 -\allowbreak{} q^{-2}) m_p =\allowbreak{} (q^2 +\allowbreak{} 2) m_p$. With $\mu_{\mathrm{cell}}[3]_q = m_p$ and $\Lambda^{(3)}[3]_q =\allowbreak{} \mu_{\mathrm{cell}}\bigl([3]_q +\allowbreak{} (1 -\allowbreak{} q^{-2})\bigr)$, multiplying the second by $[3]_q$ and substituting the first gives $\Lambda^{(3)}[3]_q^2 =\allowbreak{} \bigl([3]_q +\allowbreak{} (1 -\allowbreak{} q^{-2})\bigr) m_p =\allowbreak{} (q^2 +\allowbreak{} 2)\, m_p$, which is the quotient form wherever $[3]_q$ is invertible (for $q > 0$, $[3]_q \ge 3$).
 \end{proof}
 
 \section{Archimedean truncation, Fermi sign channel, and five-strand Bring count}
@@ -102137,7 +102346,7 @@ Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ & \hyperref[rem:
 \end{adjustbox}
 
 \phantomsection\label{prose:volume-index-ii}
-This volume covers \hyperref[chap:particles-defined]{The Particles, Defined}, \hyperref[chap:knots-particles-confinement]{Knots, Particles, and Confinement}, \hyperref[chap:eightfold-way]{The Eightfold Way and Flavor Structure}, \hyperref[chap:mass-theory]{Mass Analysis}, \hyperref[chap:nuclear-interactions]{Nuclear Interactions and Binding}, \hyperref[chap:molecular-construction]{Molecular Construction from Nucleon Braids}, \hyperref[chap:organic-chemistry]{Organic Chemistry from Hopf Chains}, \hyperref[chap:gravity-spacetime-emergence]{Gravity and Spacetime Emergence}, \hyperref[chap:fluid-dynamics]{Fluid Dynamics of the Brane}, \hyperref[chap:stochastic-mechanics]{Stochastic Mechanics}, \hyperref[chap:info-theory]{Information-Theoretic Perspectives}, \hyperref[chap:measurement-observation]{Measurement and Observation}, \hyperref[app:knot-periodic-table]{Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas}, \hyperref[app:mass-binding-algorithms]{Computational, Dual-Certificate, and Transfer-Matrix Algorithms}, \hyperref[app:standard-model]{Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger}. It has 161 definitions and 4 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
+This volume covers \hyperref[chap:particles-defined]{Particles}, \hyperref[chap:sm-forces-and-charges]{Forces and Charges}, \hyperref[chap:sm-qed]{QED}, \hyperref[chap:sm-qcd]{QCD}, \hyperref[chap:sm-weak-force]{The Weak Force}, \hyperref[chap:sm-one-generation]{One Generation}, \hyperref[chap:knots-particles-confinement]{Knots, Particles, and Confinement}, \hyperref[chap:eightfold-way]{The Eightfold Way and Flavor Structure}, \hyperref[chap:mass-theory]{Mass Analysis}, \hyperref[chap:nuclear-interactions]{Nuclear Interactions and Binding}, \hyperref[chap:molecular-construction]{Molecular Construction from Nucleon Braids}, \hyperref[chap:organic-chemistry]{Organic Chemistry from Hopf Chains}, \hyperref[chap:gravity-spacetime-emergence]{Gravity and Spacetime Emergence}, \hyperref[chap:fluid-dynamics]{Fluid Dynamics of the Brane}, \hyperref[chap:stochastic-mechanics]{Stochastic Mechanics}, \hyperref[chap:info-theory]{Information-Theoretic Perspectives}, \hyperref[chap:measurement-observation]{Measurement and Observation}, \hyperref[app:knot-periodic-table]{Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas}, \hyperref[app:mass-binding-algorithms]{Computational, Dual-Certificate, and Transfer-Matrix Algorithms}, \hyperref[app:standard-model]{Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger}. It has 161 definitions and 4 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
 
 \subparagraph{Definitions}\mbox{}\par
 
@@ -102156,15 +102365,15 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:aeon-adjacency]{def} & Aeon adjacency & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.AeonAdjacency/QOU.aeonAdjacent}{\texttt{QOU.\allowbreak{}aeon\allowbreak{}Adjacent}} \\
 \hyperref[def:algebraic-primality]{def} & Algebraic primality of a strand count & Nuclear Interactions and Binding & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.AlgebraicPrimality/QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}Algebraic\allowbreak{}Primality.\allowbreak{}Is\allowbreak{}Algebraically\allowbreak{}Prime}} \\
 \hyperref[def:alpha-particle]{def} & Alpha particle & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.alphaParticle}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}alpha\allowbreak{}Particle}} \\
-\hyperref[def:antineutrino-knot]{def} & Antineutrino as mirror unknot $T_{1,0}^{\sigma}$ & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.antineutrinoWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}antineutrino\allowbreak{}Word}} \\
-\hyperref[def:antiparticle]{def} & Antiparticle & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.antiparticleCP}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}antiparticle\allowbreak{}CP}} \\
+\hyperref[def:antineutrino-knot]{def} & Antineutrino as mirror unknot $T_{1,0}^{\sigma}$ & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.antineutrinoWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}antineutrino\allowbreak{}Word}} \\
+\hyperref[def:antiparticle]{def} & Antiparticle & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.antiparticleCP}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}antiparticle\allowbreak{}CP}} \\
 \hyperref[def:archimedean-realization-functor]{def} & Archimedean realization functor $\mathcal{R}_{\mathrm{top}}$ & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.MotivesArchimedean/QOU.BraidsKnots.ArchimedeanRealizationFunctor}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}Knots.\allowbreak{}Archimedean\allowbreak{}Realization\allowbreak{}Functor}} \\
-\hyperref[def:atom-word]{def} & Atom word via Gröbner normal form, and its branch links & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.AtomWord/QOU.BraidKnot.AtomWord}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Atom\allowbreak{}Word}} \\
+\hyperref[def:atom-word]{def} & Atom word via Gröbner normal form, and its branch links & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.AtomWord/QOU.BraidKnot.AtomWord}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Atom\allowbreak{}Word}} \\
 \hyperref[def:atomic-braid]{def} & Atomic braid $H_{A+Z}(q)$ & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.AtomicBraid/NeutralAtom}{\texttt{Neutral\allowbreak{}Atom}} \\
 \hyperref[def:benzene-molecular-braid]{def} & Benzene $C_6H_6$ as a molecular braid & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.BenzeneMolecularBraid/QOU.Molecular.BenzeneBraid}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Benzene\allowbreak{}Braid}} \\
 \hyperref[def:big-bang-state]{def} & Big bang state (degree-$0$ trivial configuration) & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.BigBangState}{\texttt{QOU.\allowbreak{}Big\allowbreak{}Bang\allowbreak{}State}} \\
 \hyperref[def:boltzmann-constant]{def} & Boltzmann constant in QOU natural units & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.BoltzmannConstant/QOU.Information.thermalEnergy}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}thermal\allowbreak{}Energy}} \\
-\hyperref[def:borromean-baryon]{def} & Borromean baryon & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BorromeanQuark/QOU.Archimedean.BorromeanBaryon}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Borromean\allowbreak{}Baryon}} \\
+\hyperref[def:borromean-baryon]{def} & Borromean baryon & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BorromeanQuark/QOU.Archimedean.BorromeanBaryon}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Borromean\allowbreak{}Baryon}} \\
 \hyperref[def:aeon-boundary]{def} & Boundary of an aeon & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.AeonBoundary/QOU.aeonBoundary}{\texttt{QOU.\allowbreak{}aeon\allowbreak{}Boundary}} \\
 \hyperref[def:bundle-initial-conditions]{def} & Bundle initial conditions & Measurement and Observation & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MeasurementObservation.BundleInitialConditions/QOU.BundleInitialConditions}{\texttt{QOU.\allowbreak{}Bundle\allowbreak{}Initial\allowbreak{}Conditions}} \\
 \hyperref[def:canonical-braid-interface-composition]{def} & Canonical-braid interface composition $(n_{pp}, n_{pn}, n_{nn})$ for atom $(Z, N)$ in pppnnn ordering & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.InterfaceComposition}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Interface\allowbreak{}Composition}} \\
@@ -102193,9 +102402,9 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:derived-atom]{def} & Derived atom $\mathcal{A}(Z, N)$ from pair production & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.DerivedAtom}{\texttt{QOU.\allowbreak{}Confinement.\allowbreak{}Derived\allowbreak{}Atom}} \\
 \hyperref[def:derived-mass-formula-light-isotopes]{def} & Derived-only mass formula for the light isotopes & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.DerivedMassFormulaLightIsotopes/QOU.WedderburnMass.derivedLightIsotopeFormula}{\texttt{QOU.\allowbreak{}Wedderburn\allowbreak{}Mass.\allowbreak{}derived\allowbreak{}Light\allowbreak{}Isotope\allowbreak{}Formula}} \\
 \hyperref[def:deuteron]{def} & Deuteron & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.deuteron}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}deuteron}} \\
-\hyperref[def:down-quark]{def} & Down quark & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.downQuark}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}down\allowbreak{}Quark}} \\
+\hyperref[def:down-quark]{def} & Down quark & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.downQuark}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}down\allowbreak{}Quark}} \\
 \hyperref[def:dressed-particle]{def} & Dressed particle via shell-attachment morphism & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.DressedParticle}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Dressed\allowbreak{}Particle}} \\
-\hyperref[def:electron-knot]{def} & Electron & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.electronWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}electron\allowbreak{}Word}} \\
+\hyperref[def:electron-knot]{def} & Electron & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.electronWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}electron\allowbreak{}Word}} \\
 \hyperref[def:electron-shell-braid-capacity]{def} & Electron shell as braid bonding capacity & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.ElectronShellBraidCapacity/QOU.Molecular.ElectronShell}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Electron\allowbreak{}Shell}} \\
 \hyperref[def:equivariant-polarised-hodge-datum]{def} & Equivariant polarised weight-one Hodge datum on two copies of the standard representation & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.HodgeTheory.EquivariantPolarisedPlane/HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum}{\texttt{Hodge\allowbreak{}Theory.\allowbreak{}Equivariant\allowbreak{}Polarised\allowbreak{}Plane.\allowbreak{}Polarised\allowbreak{}Hodge\allowbreak{}Datum}} \\
 \hyperref[def:hadron-fibre-embedding]{def} & Fibre-compatible hadron embedding & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.HadronFibreEmbedding/QOU.HadronFibreEmbedding}{\texttt{QOU.\allowbreak{}Hadron\allowbreak{}Fibre\allowbreak{}Embedding}} \\
@@ -102204,31 +102413,31 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:flavoured-quantum-observable-universe]{def} & Flavoured quantum observable universe & The Eightfold Way and Flavor Structure & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.FlavouredQuantumObservableUniverse/QOU.FlavouredQuantumObservableUniverse}{\texttt{QOU.\allowbreak{}Flavoured\allowbreak{}Quantum\allowbreak{}Observable\allowbreak{}Universe}} \\
 \hyperref[def:fusion-process]{def} & Fusion process & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.FusionProcess/QOU.Interactions.FusionProcessBlock.Process.isRearrangement}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}Fusion\allowbreak{}Process\allowbreak{}Block.\allowbreak{}Process.\allowbreak{}is\allowbreak{}Rearrangement}} \\
 \hyperref[def:lepton-meson-torus-knot-dictionary]{def} & Generation dictionary: leptons vs mesons at $H_3$ & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.LeptonMesonTorusKnotDictionary/QOU.ParticleInteractions.lepton_meson_crossing_match}{\texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}lepton\_\allowbreak{}meson\_\allowbreak{}crossing\_\allowbreak{}match}} \\
-\hyperref[def:gluon]{def} & Gluon & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Gluon/QOU.StandardModel.Particles.IsGluon}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Is\allowbreak{}Gluon}} \\
+\hyperref[def:gluon]{def} & Gluon & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Gluon/QOU.StandardModel.Particles.IsGluon}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Is\allowbreak{}Gluon}} \\
 \hyperref[def:gravitational-constant]{def} & Gravitational constant from information geometry & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.MathConstants/QOU.Information.gravitationalConstant}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}gravitational\allowbreak{}Constant}} \\
 \hyperref[def:graviton]{def} & Graviton (conjectural) & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Graviton/QOU.StandardModel.Particles.IsGraviton}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Is\allowbreak{}Graviton}} \\
-\hyperref[def:hadron]{def} & Hadron (stable knot composite) & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.HadronDisplay/QOU.Hadron}{\texttt{QOU.\allowbreak{}Hadron}} \\
+\hyperref[def:hadron]{def} & Hadron (stable knot composite) & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.HadronDisplay/QOU.Hadron}{\texttt{QOU.\allowbreak{}Hadron}} \\
 \hyperref[def:hecke-mass-element]{def} & Hecke mass element & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.HeckeMassElement/QOU.Braiding.HeckeMassElement}{\texttt{QOU.\allowbreak{}Braiding.\allowbreak{}Hecke\allowbreak{}Mass\allowbreak{}Element}} \\
 \hyperref[def:helion]{def} & Helion & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.helion}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}helion}} \\
-\hyperref[def:higgs-boson]{def} & Higgs boson & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.higgsBosonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}higgs\allowbreak{}Boson\allowbreak{}Word}} \\
-\hyperref[def:higgs-field]{def} & Higgs field & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.higgsFieldWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}higgs\allowbreak{}Field\allowbreak{}Word}} \\
+\hyperref[def:higgs-boson]{def} & Higgs boson & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.higgsBosonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}higgs\allowbreak{}Boson\allowbreak{}Word}} \\
+\hyperref[def:higgs-field]{def} & Higgs field & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.higgsFieldWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}higgs\allowbreak{}Field\allowbreak{}Word}} \\
 \hyperref[def:horizon-functor]{def} & Horizon functor & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.HorizonFunctor}{\texttt{QOU.\allowbreak{}Information\allowbreak{}Theory.\allowbreak{}Horizon\allowbreak{}Functor}} \\
 \hyperref[def:h2-molecular-braid]{def} & Hydrogen molecule $H_2$ as a braid in $H_4(q)$ & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.H2MolecularBraid/QOU.Molecular.H2Braid}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}H2\allowbreak{}Braid}} \\
 \hyperref[def:information-bandwidth]{def} & Information bandwidth per Planck time & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.InformationBandwidth/QOU.Information.informationBandwidth}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}information\allowbreak{}Bandwidth}} \\
 \hyperref[def:information-theoretic-time]{def} & Information-Theoretic Time & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.InformationTheoreticTime/QOU.informationTheoreticTime}{\texttt{QOU.\allowbreak{}information\allowbreak{}Theoretic\allowbreak{}Time}} \\
 \hyperref[def:interaction-sector-taxonomy]{def} & Interaction-sector taxonomy & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.PairReadoutTensorReduction/QOU.QBeta.PairReadoutTensorReduction.Sector}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Pair\allowbreak{}Readout\allowbreak{}Tensor\allowbreak{}Reduction.\allowbreak{}Sector}} \\
-\hyperref[def:isotope-word]{def} & Isotopes: atom words with a fixed proton block & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.IsotopeWord}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Isotope\allowbreak{}Word}} \\
+\hyperref[def:isotope-word]{def} & Isotopes: atom words with a fixed proton block & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.IsotopeWord}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Isotope\allowbreak{}Word}} \\
 \hyperref[def:bundle-isotopy-equivalence]{def} & Isotopy equivalence of bundle initial conditions & Measurement and Observation & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MeasurementObservation.BundleIsotopyEquivalence/QOU.BundleIsotopyEquiv}{\texttt{QOU.\allowbreak{}Bundle\allowbreak{}Isotopy\allowbreak{}Equiv}} \\
 \hyperref[def:jet-horizon]{def} & Jet horizon (degree-$0$ vanishing locus) & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon}{\texttt{QOU.\allowbreak{}Information\allowbreak{}Theory.\allowbreak{}Jet\allowbreak{}Horizon}} \\
-\hyperref[def:kaon]{def} & Kaon & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.kaonPlus}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}kaon\allowbreak{}Plus}} \\
+\hyperref[def:kaon]{def} & Kaon & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.kaonPlus}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}kaon\allowbreak{}Plus}} \\
 \hyperref[def:hq-bi-filtration]{def} & Knot-indexed bi-filtration $\mathcal{H}_q^{(n, K)}$ on the aether convolution algebra & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.HqBiFiltration.BiFiltration}{\texttt{QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Hq\allowbreak{}Bi\allowbreak{}Filtration.\allowbreak{}Bi\allowbreak{}Filtration}} \\
 \hyperref[def:knot-particle-generation]{def} & Knot-particle generation from $T_{m,n}$ torus knot generators & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.KnotParticleGeneration}{\texttt{QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Knot\allowbreak{}Particle\allowbreak{}Generation}} \\
-\hyperref[def:lepton]{def} & Lepton & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.Lepton}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Lepton}} \\
+\hyperref[def:lepton]{def} & Lepton & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.Lepton}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Lepton}} \\
 \hyperref[def:localized-hadron]{def} & Localized hadron & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.LocalizedHadron/QOU.LocalizedHadron}{\texttt{QOU.\allowbreak{}Localized\allowbreak{}Hadron}} \\
 \hyperref[def:lp-confined]{def} & LP-confined element of $H_3(q)$ & Nuclear Interactions and Binding & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.LpConfined/QOU.ParticleInteractions.LPConfined}{\texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}LPConfined}} \\
 \hyperref[def:lp-stable]{def} & LP-stable element of $H_3(q)$ & Nuclear Interactions and Binding & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.LpConfined/QOU.ParticleInteractions.LPStable}{\texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}LPStable}} \\
 \hyperref[def:markov-axiom-recursive-ascent]{def} & Markov-axiom recursive ascent for atomic $\mathrm{tr}_M$ & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.MarkovPeel/QOU.Interactions.markov_peel}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}markov\_\allowbreak{}peel}} \\
-\hyperref[def:categorical-meson]{def} & Meson (categorical) & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.CategoricalMeson/QOU.Torsion.CategoricalMeson}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Categorical\allowbreak{}Meson}} \\
+\hyperref[def:categorical-meson]{def} & Meson (categorical) & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.CategoricalMeson/QOU.Torsion.CategoricalMeson}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Categorical\allowbreak{}Meson}} \\
 \hyperref[def:ch4-molecular-braid]{def} & Methane $CH_4$ as a molecular braid & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.Ch4MolecularBraid/QOU.Molecular.CH4Braid}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}CH4\allowbreak{}Braid}} \\
 \hyperref[def:molecular-assembly-projector]{def} & Molecular assembly projector $e_{\lambda,\mu}$ & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.MolecularAssemblyProjector/QOU.Molecular.AssemblyProjector}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Assembly\allowbreak{}Projector}} \\
 \hyperref[def:molecular-braid]{def} & Molecular braid $H_{N_{\mathrm{mol}}}(q)$ & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.MolecularBraid/QOU.Molecular.MolecularBraid}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Molecular\allowbreak{}Braid}} \\
@@ -102236,9 +102445,9 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:molecular-hopf-ring]{def} & Molecular Hopf ring (closed) & Organic Chemistry from Hopf Chains & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/OrganicChemistry.MolecularHopfRing/QOU.Organic.MolecularHopfRing}{\texttt{QOU.\allowbreak{}Organic.\allowbreak{}Molecular\allowbreak{}Hopf\allowbreak{}Ring}} \\
 \hyperref[def:molecular-strand-partition]{def} & Molecular strand-partition $\lambda$ of $N$ strands & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.MolecularStrandPartition/QOU.Molecular.StrandPartition}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Strand\allowbreak{}Partition}} \\
 \hyperref[def:motivic-mass-measure]{def} & Motivic mass measure $\mu$ on the brane arc space & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.MotivesArchimedean/QOU.BraidsKnots.MotivicMassMeasure}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}Knots.\allowbreak{}Motivic\allowbreak{}Mass\allowbreak{}Measure}} \\
-\hyperref[def:muon]{def} & Muon & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.muonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}muon\allowbreak{}Word}} \\
-\hyperref[def:neutrino-knot]{def} & Neutrino & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.neutrinoWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}neutrino\allowbreak{}Word}} \\
-\hyperref[def:categorical-neutron]{def} & Neutron (categorical) & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.neutronContent}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}neutron\allowbreak{}Content}} \\
+\hyperref[def:muon]{def} & Muon & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.muonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}muon\allowbreak{}Word}} \\
+\hyperref[def:neutrino-knot]{def} & Neutrino & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.neutrinoWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}neutrino\allowbreak{}Word}} \\
+\hyperref[def:categorical-neutron]{def} & Neutron (categorical) & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.neutronContent}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}neutron\allowbreak{}Content}} \\
 \hyperref[def:ns-obstruction]{def} & NS obstruction class $\mathrm{NS}(A)$ & Fluid Dynamics of the Brane & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.NsObstruction/NSObstruction}{\texttt{NSObstruction}} \\
 \hyperref[def:ns-regular-qou]{def} & NS-regular quantum observable universe & Fluid Dynamics of the Brane & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.GaugeFieldFluidDynamics/QOU.GaugeFieldFluidDynamics.BoundaryObservability}{\texttt{QOU.\allowbreak{}Gauge\allowbreak{}Field\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}Boundary\allowbreak{}Observability}} \\
 \hyperref[def:nucleon-hecke-element]{def} & Nucleon Hecke element & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.NucleonHeckeElement/NucleonHeckeElement}{\texttt{Nucleon\allowbreak{}Hecke\allowbreak{}Element}} \\
@@ -102254,18 +102463,18 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:per-nucleon-channel-decomposition]{def} & Per-nucleon channel decomposition via $S_3^A$ branching & Nuclear Interactions and Binding & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.PerNucleonChannelDecomposition}{\texttt{QOU.\allowbreak{}Confinement.\allowbreak{}Per\allowbreak{}Nucleon\allowbreak{}Channel\allowbreak{}Decomposition}} \\
 \hyperref[def:strand-twist-datum]{def} & Per-strand framing (twist) datum & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixStandardModel.StrandTwistDatum/QOU.StandardModel.TwistDatum}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Twist\allowbreak{}Datum}} \\
 \hyperref[def:phase-transition-boundary]{def} & Phase transitions as $S^3$ boundary actions & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.PhaseTransitionBoundary/QOU.Information.gasLiquidCriticalTemp}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}gas\allowbreak{}Liquid\allowbreak{}Critical\allowbreak{}Temp}} \\
-\hyperref[def:photon]{def} & Photon (braid class of a four-term Hecke element with chiral vertex) & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PhotonClass/QOU.StandardModel.PhotonClass.photonClass}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Photon\allowbreak{}Class.\allowbreak{}photon\allowbreak{}Class}} \\
+\hyperref[def:photon]{def} & Photon (braid class of a four-term Hecke element with chiral vertex) & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PhotonClass/QOU.StandardModel.PhotonClass.photonClass}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Photon\allowbreak{}Class.\allowbreak{}photon\allowbreak{}Class}} \\
 \hyperref[def:photon-pair-transfer]{def} & Photon-pair coefficient triple and transfer matrix & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.PhotonPairPolygon/QOU.Confinement.PhotonPairPolygon.photonTransfer}{\texttt{QOU.\allowbreak{}Confinement.\allowbreak{}Photon\allowbreak{}Pair\allowbreak{}Polygon.\allowbreak{}photon\allowbreak{}Transfer}} \\
-\hyperref[def:pion]{def} & Pion & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.pionPlus}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}pion\allowbreak{}Plus}} \\
+\hyperref[def:pion]{def} & Pion & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.pionPlus}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}pion\allowbreak{}Plus}} \\
 \hyperref[def:planck-time]{def} & Planck Time & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.PlanckTime/QOU.planckTime}{\texttt{QOU.\allowbreak{}planck\allowbreak{}Time}} \\
 \hyperref[def:polynomial-observable-subcategory]{def} & Polynomial observable subcategory of a resolution tree & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.PolynomialObservableSubcategory/QOU.PvsNPBoundary.polynomialObservableSubcategory}{\texttt{QOU.\allowbreak{}Pvs\allowbreak{}NPBoundary.\allowbreak{}polynomial\allowbreak{}Observable\allowbreak{}Subcategory}} \\
-\hyperref[def:categorical-proton]{def} & Proton (categorical) & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.protonContent}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}proton\allowbreak{}Content}} \\
+\hyperref[def:categorical-proton]{def} & Proton (categorical) & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.protonContent}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}proton\allowbreak{}Content}} \\
 \hyperref[def:quantum-dilogarithm-disambiguation]{def} & Quantum dilogarithm disambiguation & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QCalculus.BraidKnot.QuantumDilogarithm}{\texttt{QCalculus.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Quantum\allowbreak{}Dilogarithm}} \\
 \hyperref[def:quantum-entropy]{def} & Quantum entropy & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Information.QuantumEntropyThermo/QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}Ideal\allowbreak{}Gas\allowbreak{}Site\allowbreak{}Counting.\allowbreak{}has\allowbreak{}Deriv\allowbreak{}At\_\allowbreak{}free\allowbreak{}Energy\_\allowbreak{}temp}} \\
 \hyperref[def:quantum-pressure]{def} & Quantum pressure & Fluid Dynamics of the Brane & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Information.QuantumPressureWellFormed/QOU.Information.QuantumPressureWellFormed.partitionZ}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}Quantum\allowbreak{}Pressure\allowbreak{}Well\allowbreak{}Formed.\allowbreak{}partition\allowbreak{}Z}} \\
 \hyperref[def:quantum-temperature]{def} & Quantum temperature & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.QuantumIdealGasLaw/QOU.Information.quantumTemperature}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}quantum\allowbreak{}Temperature}} \\
 \hyperref[def:quantum-volume]{def} & Quantum volume & Fluid Dynamics of the Brane & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.QuantumVolume/QOU.Information.quantumVolume}{\texttt{QOU.\allowbreak{}Information.\allowbreak{}quantum\allowbreak{}Volume}} \\
-\hyperref[def:quark]{def} & Quark & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.Quark}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Quark}} \\
+\hyperref[def:quark]{def} & Quark & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.Quark}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Quark}} \\
 \hyperref[def:quark-antiquark-production]{def} & Quark--antiquark production from pair creation & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.QuarkAntiquarkProduction}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Quark\allowbreak{}Antiquark\allowbreak{}Production}} \\
 \hyperref[def:borromean-quark]{def} & Quarks as Borromean-linked unknots in the exceptional divisor & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.neutron_qvalue_symbolic/QOU.ParticleInteractions.BorromeanQuark}{\texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}Borromean\allowbreak{}Quark}} \\
 \hyperref[def:recursive-atom-atlas]{def} & Recursive atom-word atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures & Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixKnotPeriodicTable.RecursiveAtomAtlas/QOU.BraidsAndKnots.atomAtlas}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}atom\allowbreak{}Atlas}} \\
@@ -102275,12 +102484,12 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:sorting-color-energy-gap]{def} & Sorting energy per crossing as the R-matrix eigenvalue gap & Measurement and Observation & \texttt{QOU.\allowbreak{}Sorting\allowbreak{}Color\allowbreak{}Energy\allowbreak{}Gap} \\
 \hyperref[def:spectator-normalization]{def} & Spectator normalization factor & Nuclear Interactions and Binding & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.SpectatorNormalization}{\texttt{QOU.\allowbreak{}Confinement.\allowbreak{}Spectator\allowbreak{}Normalization}} \\
 \hyperref[def:spin-involution]{def} & Spin involution on a Frobenius $*$-algebra & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.SpinInvolution/QOU.BraidKnot.SpinInvolution}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Spin\allowbreak{}Involution}} \\
-\hyperref[def:stable-atom]{def} & Stable atom (Frobenius positivity of the normal form) & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.StableAtom/QOU.BraidKnot.StableAtom}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Stable\allowbreak{}Atom}} \\
-\hyperref[def:stable-nucleus]{def} & Stable nucleus (Skein energy minimum) & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.StableNucleus/QOU.Torsion.StableNucleus}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Stable\allowbreak{}Nucleus}} \\
+\hyperref[def:stable-atom]{def} & Stable atom (Frobenius positivity of the normal form) & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.StableAtom/QOU.BraidKnot.StableAtom}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Stable\allowbreak{}Atom}} \\
+\hyperref[def:stable-nucleus]{def} & Stable nucleus (Skein energy minimum) & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.StableNucleus/QOU.Torsion.StableNucleus}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Stable\allowbreak{}Nucleus}} \\
 \hyperref[def:staircase-partition]{def} & Staircase partition $\rho_k = (k, k-1, \ldots, 1)$ & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.Staircase/QOU.Hecke.staircasePartition}{\texttt{QOU.\allowbreak{}Hecke.\allowbreak{}staircase\allowbreak{}Partition}} \\
-\hyperref[def:strange-quark]{def} & Strange quark & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.strangeQuark}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}strange\allowbreak{}Quark}} \\
+\hyperref[def:strange-quark]{def} & Strange quark & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.strangeQuark}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}strange\allowbreak{}Quark}} \\
 \hyperref[def:weak-symmetric-normalization]{def} & Symmetric-channel polynomial $\mathcal{N}_{\rm sym}(q)$ & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WeakSymmetricNormalization/QOU.BraidsAndKnots.weak_symmetric_normalization}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}weak\_\allowbreak{}symmetric\_\allowbreak{}normalization}} \\
-\hyperref[def:tau-lepton]{def} & Tau lepton & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.tauWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}tau\allowbreak{}Word}} \\
+\hyperref[def:tau-lepton]{def} & Tau lepton & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.tauWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}tau\allowbreak{}Word}} \\
 \hyperref[def:confinement-category]{def} & The confinement category $\mathbf{Conf}$ & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinementCategory}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Confinement\allowbreak{}Category}} \\
 \hyperref[def:magic-shell-coupling-kappa]{def} & The expression $\kappa_{\mathrm{closed}} =\allowbreak{} -E_0 \log(1/h) / [3]_q!$ & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.MagicShellCouplingKappa}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Magic\allowbreak{}Shell\allowbreak{}Coupling\allowbreak{}Kappa}} \\
 \hyperref[def:van-der-waals-hopf-channel]{def} & The Hopf symmetric block $e_+$ — retained cosh carrier (not van der Waals) & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.VanDerWaalsHopfChannel/QOU.VanDerWaals.vdwSymmetricBlock}{\texttt{QOU.\allowbreak{}Van\allowbreak{}Der\allowbreak{}Waals.\allowbreak{}vdw\allowbreak{}Symmetric\allowbreak{}Block}} \\
@@ -102301,12 +102510,12 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:typed-garside-element]{def} & Typed Garside element of the nuclear braid & Nuclear Interactions and Binding & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.TypedGarsideElement}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Typed\allowbreak{}Garside\allowbreak{}Element}} \\
 \hyperref[def:qns-unit-layers]{def} & Unit layers of the $q$-NS classical limit & Fluid Dynamics of the Brane & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.QnsUnitLayers/QOU.FluidDynamics.qns_unit_layers}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}qns\_\allowbreak{}unit\_\allowbreak{}layers}} \\
 \hyperref[def:unstable-atom]{def} & Unstable atom (failure of normal-form positivity) & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.UnstableAtom/QOU.BraidKnot.UnstableAtom}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Unstable\allowbreak{}Atom}} \\
-\hyperref[def:up-quark]{def} & Up quark & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.upQuark}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}up\allowbreak{}Quark}} \\
+\hyperref[def:up-quark]{def} & Up quark & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Composites/QOU.StandardModel.Particles.upQuark}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}up\allowbreak{}Quark}} \\
 \hyperref[def:atomic-valence-open-sites]{def} & Valence and lone pairs as open bonding sites & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.AtomicValenceOpenSites/QOU.Molecular.atomicValence}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}atomic\allowbreak{}Valence}} \\
-\hyperref[def:w-boson]{def} & W boson & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.wBosonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}w\allowbreak{}Boson\allowbreak{}Word}} \\
+\hyperref[def:w-boson]{def} & W boson & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.wBosonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}w\allowbreak{}Boson\allowbreak{}Word}} \\
 \hyperref[def:h2o-molecular-braid]{def} & Water $H_2O$ as a molecular braid & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.H2oMolecularBraid/QOU.Molecular.waterParts}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}water\allowbreak{}Parts}} \\
 \hyperref[def:wenzl-A-operator]{def} & Wenzl A-operator $A^\lambda_{\mu\nu}(I)$: the $(\mu, \nu)$-block of an interface generator & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.OperatorValuedCombiner/QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Operator\allowbreak{}Valued\allowbreak{}Combiner.\allowbreak{}Wenzl\allowbreak{}AOperator}} \\
-\hyperref[def:z-boson]{def} & Z boson & The Particles, Defined & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.zBosonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}z\allowbreak{}Boson\allowbreak{}Word}} \\
+\hyperref[def:z-boson]{def} & Z boson & Particles & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.Words/QOU.StandardModel.Particles.zBosonWord}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}z\allowbreak{}Boson\allowbreak{}Word}} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -102499,6 +102708,12 @@ Ugo Amaldi, Wim de~Boer, and Hermann F{\"u}rstenau.
 \newblock {Comparison of grand unified theories with electroweak and strong
   coupling constants measured at LEP}.
 \newblock {\em Physics Letters B}, 260(3-4):447--455, 1991.
+
+\bibitem{pdg2026-quark-model}
+C.~Amsler, V.~Crede, and T.~DeGrand.
+\newblock {Quark Model}.
+\newblock In {\em Review of Particle Physics (F. Takahashi et al., Particle
+  Data Group), Int. J. Mod. Phys. A 41, 2630011}. 2026.
 
 \bibitem{andersen1992}
 Henning~Haahr Andersen.
@@ -103363,6 +103578,11 @@ Louis~Chopin Cusachs.
 \newblock {Semiempirical Molecular Orbitals for General Polyatomic Molecules.
   II. One-Electron Model Prediction of the H–O–H Angle}.
 \newblock {\em The Journal of Chemical Physics}, 43(10):S157--S159, 1965.
+
+\bibitem{czakon2005}
+M.~Czakon.
+\newblock {The Four-Loop QCD Beta-Function and Anomalous Dimensions}.
+\newblock {\em Nuclear Physics B}, 710:485--498, 2005.
 
 \bibitem{dandrea-martinetti2010}
 Francesco D'Andrea and Pierre Martinetti.
@@ -104274,6 +104494,11 @@ Mikhail Gromov.
 \newblock {\em Publications math{\'{e}}matiques de l'IH{\'{E}}S}, 56:5--99,
   1982.
 
+\bibitem{gross-wilczek1973}
+David~J. Gross and Frank Wilczek.
+\newblock {Ultraviolet Behavior of Non-Abelian Gauge Theories}.
+\newblock {\em Physical Review Letters}, 30:1343--1346, 1973.
+
 \bibitem{gross-tucker1987}
 Jonathan~L. Gross and Thomas~W. Tucker.
 \newblock {\em {Topological Graph Theory}}.
@@ -104612,6 +104837,11 @@ Naihuan Jing and Ning Liu.
 \newblock {On irreducible characters of the Iwahori-Hecke algebra in type A}.
 \newblock {\em arXiv preprint}, 2021.
 
+\bibitem{jones1974}
+D.~R.~T. Jones.
+\newblock {Two-loop diagrams in Yang-Mills theory}.
+\newblock {\em Nuclear Physics B}, 75:531--538, 1974.
+
 \bibitem{jones1985}
 V.~F.~R. Jones.
 \newblock {A polynomial invariant for knots via von Neumann algebras}.
@@ -104875,6 +105105,11 @@ Felix Klein.
 Anatoli Klimyk and Konrad Schm{\"u}dgen.
 \newblock {\em {Quantum Groups and Their Representations}}.
 \newblock Springer, 1997.
+
+\bibitem{klute2020-mit-8701}
+Markus Klute.
+\newblock {8.701 Introduction to Nuclear and Particle Physics, Fall 2020 (video
+  lectures)}, 2020.
 
 \bibitem{kobayashi-maskawa1973}
 M.~Kobayashi and T.~Maskawa.
@@ -105790,6 +106025,11 @@ Piotr Podleś.
   quantum $\mathrm{SU}(2)$ and $\mathrm{SO}(3)$ groups}.
 \newblock {\em Communications in Mathematical Physics}, 170(1):1--20, 1995.
 
+\bibitem{politzer1973}
+H.~David Politzer.
+\newblock {Reliable Perturbative Results for Strong Interactions?}
+\newblock {\em Physical Review Letters}, 30:1346--1349, 1973.
+
 \bibitem{prasad1973}
 Gopal Prasad.
 \newblock {Strong rigidity of $\mathbb{Q}$-rank 1 lattices}.
@@ -105810,6 +106050,11 @@ Fabrizio Pugliese, Giovanni Sparano, and Luca Vitagliano.
 Wies{\l}aw Pusz and Stanis{\l}aw~Lech Woronowicz.
 \newblock {Passive states and KMS states for general quantum systems}.
 \newblock {\em Communications in Mathematical Physics}, 58(3):273--290, 1978.
+
+\bibitem{quevedo-schachner2024}
+Fernando Quevedo and Andreas Schachner.
+\newblock {Cambridge Lectures on The Standard Model}.
+\newblock 2024.
 
 \bibitem{quillen1985}
 Daniel Quillen.
@@ -106148,6 +106393,11 @@ A.~A. Suslin.
 \newblock {\em Proceedings of the Steklov Institute of Mathematics},
   183:217--239, 1991.
 
+\bibitem{susskind2010-sm-lectures}
+Leonard Susskind.
+\newblock {New Revolutions in Particle Physics: The Standard Model (video
+  lectures)}, 2010.
+
 \bibitem{sweedler1969}
 Moss~E. Sweedler.
 \newblock {\em {Hopf Algebras}}.
@@ -106262,6 +106512,10 @@ T.~Toffoli.
 \newblock In {\em Automata, Languages and Programming}, volume~85 of {\em
   Lecture Notes in Computer Science}, pages 632--644. Springer, 1980.
 
+\bibitem{tong-sm-lectures}
+David Tong.
+\newblock {The Standard Model}.
+
 \bibitem{tong2017}
 David Tong.
 \newblock {Line operators in the Standard Model}.
@@ -106357,6 +106611,11 @@ Marius van~der Put and Marc Reversat.
 Roland van~der Veen.
 \newblock {Proof of the volume conjecture for Whitehead chains}.
 \newblock {\em Algebraic \& Geometric Topology}, 8:603--624, 2008.
+
+\bibitem{vanritbergen-vermaseren-larin1997}
+T.~van Ritbergen, J.~A.~M. Vermaseren, and S.~A. Larin.
+\newblock {The four-loop beta-function in Quantum Chromodynamics}.
+\newblock {\em Physics Letters B}, 400:379--384, 1997.
 
 \bibitem{vanrietvelde-hohn-giroud-castro-ruiz2020}
 Augustin Vanrietvelde, Philipp~A. H{\"o}hn, Flaminia Giacomini, and Esteban

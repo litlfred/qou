@@ -303,7 +303,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth, Frederick Leitner}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/6efb83a6313f5b82e7b71cf5e746df8c2d5f2e87}{\texttt{6efb83a63}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -322,7 +322,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth, Frederick Leitner}\\[0.4em]
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/1fd664b498f28a1adb338fc2ca283803e9e76cf4}{\texttt{1fd664b49}})}
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/6efb83a6313f5b82e7b71cf5e746df8c2d5f2e87}{\texttt{6efb83a63}})}
 \end{center}
 
 \vspace{0.8em}
@@ -776,14 +776,31 @@ We sometimes say that the actions is multiplicative with respect to the direct s
 
 \begin{lemma}[{Lemma 5.3 ($\kappa$ is multiplicative)}]
   \label{lem:fl-kappa-multiplicative}
-  \blockannot[drafted]{lem:fl-kappa-multiplicative}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-kappa-multiplicative.md}
+  \blockannot[compiled]{lem:fl-kappa-multiplicative}{FothLeitner2003.lemma_5_3}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-kappa-multiplicative.md}
   \uses{fl-flag-lambda}
 We notice the following fact (cf. \cite{luweinstein1990}, \cite{korogodskisoibelman1998}):
 
 \textbf{Lemma 5.3.} \emph{The $4$-vector field $\kappa$ on $\mathrm{Sp}(n)$ is multiplicative.}
 
-The paper gives no proof; it refers to \cite{luweinstein1990} and \cite{korogodskisoibelman1998} for the Poisson analogue.
+The paper gives no proof; it refers to \cite{luweinstein1990} and \cite{korogodskisoibelman1998} for the Poisson analogue. A proof is supplied below (erratum E5.1).
 \end{lemma}
+
+\begin{proof}[{Proof (Lean verified): Proof of Lemma 5.3 (this edition)}]
+  \label{prf:fl-kappa-multiplicative}
+  \blockannot[drafted]{prf:fl-kappa-multiplicative}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-kappa-multiplicative-proof.md}
+  \uses{lem:fl-kappa-multiplicative, fl-flag-lambda}
+\textbf{Proof (this edition, erratum E5.1).} Multiplicative means $\kappa(gh)=\allowbreak{}L_{g*}\kappa(h)+\allowbreak{}R_{h*}\kappa(g)$ for all $g,h$. Write $\Lambda^\ell(x):=L_{x*}\Lambda$ and $\Lambda^r(x):=R_{x*}\Lambda$, so that $\kappa=\pm(\Lambda^\ell-\Lambda^r)$ (the sign depends on which of the two the paper calls $\Lambda^L$; the identity is linear, so the sign does not matter). Since $L_{gh}=L_g\circ L_h$, $R_{gh}=R_h\circ R_g$, and left and right translations commute,
+
+\[
+L_{g*}\bigl(\Lambda^\ell(h)-\Lambda^r(h)\bigr)+R_{h*}\bigl(\Lambda^\ell(g)-\Lambda^r(g)\bigr)
+=L_{g*}L_{h*}\Lambda-L_{g*}R_{h*}\Lambda+R_{h*}L_{g*}\Lambda-R_{h*}R_{g*}\Lambda
+=L_{gh*}\Lambda-R_{gh*}\Lambda .
+\]
+
+The right side is $\Lambda^\ell(gh)-\Lambda^r(gh)$. No property of $\Lambda$ is used: every field of the form $\Lambda^\ell-\Lambda^r$ is multiplicative. $\square$
+
+Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}3} proves this identity for an abstract monoid with two commuting families of additive translation maps. That is exactly the structure the argument uses.
+\end{proof}
 
 \begin{proposition}[{Proposition 5.4 (The action on $F_n$ is multiplicative)}]
   \label{prop:fl-action-multiplicative}
@@ -798,11 +815,31 @@ The paper gives no proof; it refers to \cite{luweinstein1990} and \cite{korogods
 \emph{is multiplicative with respect to the four-vector field $\kappa\oplus\aleph$ on $\mathrm{Sp}(n)\times(\Sigma\backslash\mathrm{Sp}(n))$.}
 \end{proposition}
 
-\begin{proof}[{Proof (sketch): Proof of Proposition 5.4}]
+\begin{proof}[{Proof of Proposition 5.4}]
   \label{prf:fl-action-multiplicative}
   \blockannot[drafted]{prf:fl-action-multiplicative}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative-proof.md}
-  \uses{prop:fl-action-multiplicative}
+  \uses{prop:fl-action-multiplicative, prop:fl-bruhat-quatrisson-flag, lem:fl-kappa-multiplicative, def:fl-mult-act}
 Straightforward. $\square$
+
+\begin{quote}
+\textbf{Erratum E5.1.} Gap: the proof is left as "straightforward". Also, $\mathrm{Sp}(n)$ cannot act on the left on the left coset space $\Sigma\backslash\mathrm{Sp}(n)$; the action meant is right multiplication, $\Sigma h\cdot g := \Sigma hg$, and Definition 5.2 is read for a right action: $\aleph(y\cdot g)=\allowbreak{}\beta_{g*}\aleph(y)+\allowbreak{}\beta_{y*}\kappa(g)$ with $\beta_g(y)=y\cdot g$ and $\beta_y(g)=y\cdot g$. The proof below supplies the argument.
+\end{quote}
+
+\textbf{Proof (this edition, erratum E5.1).} Write $p\colon\mathrm{Sp}(n)\to\allowbreak{}\Sigma\backslash\mathrm{Sp}(n)$, $h\mapsto\Sigma h$, and $L_g$, $R_g$ for left and right translation by $g$. By \hyperref[prop:fl-bruhat-quatrisson-flag]{Proposition 5.1}, $\aleph$ is the descent of $\kappa$: $\aleph(p(h))=p_*\kappa(h)$ for every $h\in\mathrm{Sp}(n)$, and the right side depends only on $p(h)$.
+
+Fix $y=p(h)$ and $g\in\mathrm{Sp}(n)$. Since $p(h'g)=p(h')\cdot g$ and $p(hg')=y\cdot g'$ for all $h',g'$, the two translation maps of the action factor through $p$:
+
+\[
+\beta_g\circ p=p\circ R_g,\qquad \beta_y=p\circ L_h .
+\]
+
+By \hyperref[lem:fl-kappa-multiplicative]{Lemma 5.3}, $\kappa(hg)=\allowbreak{}L_{h*}\kappa(g)+\allowbreak{}R_{g*}\kappa(h)$. Apply $p_*$:
+
+\[
+\aleph(y\cdot g)=\aleph(p(hg))=p_*\kappa(hg)=(p\circ L_h)_*\kappa(g)+(p\circ R_g)_*\kappa(h)=\beta_{y*}\kappa(g)+\beta_{g*}\bigl(p_*\kappa(h)\bigr)=\beta_{y*}\kappa(g)+\beta_{g*}\aleph(y).
+\]
+
+This is the multiplicativity identity of Definition 5.2 for the action, with respect to $\kappa\oplus\aleph$. $\square$
 \end{proof}
 
 \phantomsection\label{fl-embeddings}
@@ -830,6 +867,25 @@ with $a$ in the $r$-th row.
   \blockannot[drafted]{prf:fl-embeddings-respect}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-embeddings-respect-proof.md}
   \uses{lem:fl-embeddings-respect}
 Straightforward. $\square$
+
+\begin{quote}
+\textbf{Erratum E5.2} \emph{(proposed)}. False for $n\ge3$ in the reading "$f=f_{r,r+1}$ is a map of $4$-vector fields", $f_*\kappa_{\mathrm{Sp}(2)}(A)=\allowbreak{}\kappa_{\mathrm{Sp}(n)}(f(A))$, which is the reading \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} needs for $F_w$ to be a tetraplectomorphism. The check below finds the obstruction.
+\end{quote}
+
+\textbf{Check (this edition, erratum E5.2).} Write $\kappa(x)=\allowbreak{}R_{x*}(\mathrm{Ad}_x\Lambda-\allowbreak{}\Lambda)$, which is $L_{x*}\Lambda-R_{x*}\Lambda$. Since $f$ is a group homomorphism, $f\circ R_A=R_{f(A)}\circ f$ and $f_*\mathrm{Ad}_A=\allowbreak{}\mathrm{Ad}_{f(A)}f_*$, so with $g=f(A)$ and $\Lambda'=\Lambda_n-f_*\Lambda_2$ (the sum over the positive roots $(p,q)\ne(r,r+1)$):
+
+\[
+\kappa_{\mathrm{Sp}(n)}(g)-f_*\kappa_{\mathrm{Sp}(2)}(A)=R_{g*}\bigl(\mathrm{Ad}_g\Lambda'-\Lambda'\bigr).
+\]
+
+So the lemma holds at $A$ exactly when $\mathrm{Ad}_g\Lambda'=\Lambda'$.
+
+For each pair $p<q$ let $V_{pq}\subset\mathfrak{sp}_n$ be the matrices with entry $u\in\mathbb{H}$ at $(p,q)$, $-\bar u$ at $(q,p)$ and $0$ elsewhere; then $E^{p,q},S^{p,q}_i,S^{p,q}_j,S^{p,q}_k$ is the basis $u=1,i,j,k$ of $V_{pq}$ and its term of $\Lambda$ is the volume element $\omega_{pq}$ of $V_{pq}\cong\mathbb{H}$. Take $n=3$, $r=1$, so $\Lambda'=\omega_{13}+\omega_{23}$, and $A=\allowbreak{}\begin{pmatrix}c&-s\\ s&c\end{pmatrix}$ with $c=\cos\theta$, $s=\sin\theta$, which lies in $\mathrm{Sp}(2)$. Then $\mathrm{Ad}_g$ preserves $W=V_{13}\oplus V_{23}$ and acts on the third-column entries $(u,v)$ by $(u,v)\mapsto(cu-sv,\,su+cv)$. Identify $W=\mathbb{H}\otimes\mathbb{R}^2$ with basis $x\otimes e_a$. The coefficient of $1\otimes e_1\wedge i\otimes e_1\wedge j\otimes e_1\wedge k\otimes e_2$ in $\mathrm{Ad}_g(\omega_{13}+\allowbreak{}\omega_{23})$ is $c^3s$ from $\omega_{13}$ and $(-s)^3c$ from $\omega_{23}$, and it is $0$ in $\omega_{13}+\omega_{23}$. So
+
+\[
+\mathrm{Ad}_g\Lambda'-\Lambda'\ne0\quad\text{whenever}\quad c^3s-s^3c=\tfrac14\sin4\theta\ne0,
+\]
+for example at $\theta=\pi/7$. Hence $f_*\kappa_{\mathrm{Sp}(2)}\ne\kappa_{\mathrm{Sp}(3)}\circ f$. The same block $V_{p r}\oplus V_{p,r+1}$ or $V_{r q}\oplus V_{r+1,q}$ exists for every $n\ge3$ and every $r$, so the lemma fails for all $n\ge3$. The cause: in the Poisson case of \cite{lu1999} the corresponding term is the symplectic form $\omega_1+\omega_2$ on $\mathbb{C}^2$, which is $\mathrm{U}(2)$-invariant, while the sum of the two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant (it is not even invariant under the real rotations). The identity does hold for $A$ in the normaliser of the diagonal subgroup, $\Sigma_2$ and the Weyl element, since those permute the $V_{pq}$ and act on each with determinant $1$. A numerical check of the coordinates of $\mathrm{Ad}_g\Lambda'-\Lambda'$ in a basis of $\mathfrak{sp}_3$ gives the same non-zero answer.
 \end{proof}
 
 \section{Tetraplectic leaves and Bruhat cells}
@@ -853,6 +909,10 @@ F_w\colon L_{\tau_1}\times\dots\times L_{\tau_m}\to L_w,\qquad (l_1,\dots,l_m)\m
   \blockannot[drafted]{prf:fl-leaves-in-cells}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-in-cells-proof.md}
   \uses{prop:fl-leaves-in-cells}
 (cf. \cite{lu1999}, \cite{soibelman1991}.) Immediately follows from the discussion above. $\square$
+
+\begin{quote}
+\textbf{Status (this edition).} Still a sketch. The factorisation $F_w$ being a tetraplectomorphism rests on \hyperref[lem:fl-embeddings-respect]{Lemma 5.5}, which erratum E5.2 (proposed) finds false for $n\ge3$. The first claim (every leaf lies in a single cell) and the last ($\Sigma$-translates of leaves) need a separate argument, which is not yet written.
+\end{quote}
 \end{proof}
 
 \phantomsection\label{fl-leaves-as-orbits}
@@ -1015,6 +1075,12 @@ E3.1 \emph{(settled)}. \hyperref[rem:rank-divisible-by-four-withdrawn]{Lemma 3.6
 E4.1. \hyperref[sp2-commutator-table]{The commutator relations of $\mathfrak{sp}_2$}: $[S_x,E]=-2H_x$ (printed $2H_x$) and $[S_x,H_x]=2E$ (printed $-2E$). Proposition 4.1 is unaffected.
 
 E4.2 \emph{(settled)}. \hyperref[hp1-radial-factor]{The radial factor}: the sentence before Proposition 4.2 gives $g(\rho)=\allowbreak{}\frac{1+3\rho^{4}}{(1+\rho^{2})^{3}}$, which is $\aleph/\chi$; Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$. \textbf{Settled 2026-12-04 by the author:} Proposition 4.2 is right; the sentence before it is corrected.
+
+\textbf{Quatrisson structures on flag manifolds}
+
+E5.1. \hyperref[lem:fl-kappa-multiplicative]{Lemma 5.3} has no proof and \hyperref[prf:fl-action-multiplicative]{Proposition 5.4} is "straightforward": both proofs are supplied. Proposition 5.4 is read with the right action $\Sigma h\cdot g=\Sigma hg$, since $\mathrm{Sp}(n)$ does not act on the left on $\Sigma\backslash\mathrm{Sp}(n)$.
+
+E5.2 \emph{(proposed)}. \hyperref[prf:fl-embeddings-respect]{Lemma 5.5}: false for $n\ge3$. For $A$ a real rotation by $\theta$ in $\mathrm{Sp}(2)$, $\kappa(f_{r,r+1}(A))-\allowbreak{}f_{r,r+1*}\kappa(A)$ has a coefficient $\tfrac14\sin4\theta$. The sum of two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant, unlike the symplectic form in the Poisson case. \hyperref[prf:fl-leaves-in-cells]{Proposition 5.6} and Theorem 5.7 rely on the lemma and stay unproved here.
 
 \textbf{References}
 
