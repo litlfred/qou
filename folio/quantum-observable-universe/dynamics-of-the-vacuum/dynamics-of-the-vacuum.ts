@@ -131,5 +131,15 @@ export default chapter({
         "categorical-lagrangian-exists-proof",
       ],
     }),
+
+    section({
+      title: "The action on the jet tower",
+      label: "sec:vacuum-action",
+      blocks: [
+        "vacuum-action-intro",
+        "truncated-action",
+        "categorical-action-jet-sequence",
+      ],
+    }),
   ],
 });
