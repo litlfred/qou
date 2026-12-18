@@ -1157,7 +1157,7 @@ rows. -/
 theorem descartesWtraceSummand_one_ne_zero_iff (D : DescartesData) (m : ℕ)
     (ν : {ν : YoungDiagram // ν.cells.card = m + 1}) :
     descartesWtraceSummand D m ν 1 ≠ 0 ↔ ν.1.colLen 0 ≤ 2 := by
-  rw [descartesWtraceSummand, map_one, Matrix.trace_one, Ne, mul_eq_zero, not_or,
+  rw [descartesWtraceSummand, map_one, Ne, mul_eq_zero, not_or,
     ocneanuWeight_conventionD_eq_zero_iff D.q D.q_ne_zero (descartes_sq_add_one_ne_zero D)
       (descartes_sq_zpow_ne_one D)]
   have : (Fintype.card (StandardYoungTableau ν.1) : ℝ) ≠ 0 := by

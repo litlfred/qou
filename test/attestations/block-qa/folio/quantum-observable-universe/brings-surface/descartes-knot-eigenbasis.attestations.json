@@ -286,6 +286,23 @@
         "reviewed_at": "2026-12-11T16:27:11.565Z",
         "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
         "evidence": "round 2 (f8b689380): case (c); placeholder lean field dropped from descartes-knot-eigenbasis.ts (the previous fail's reason), so no Lean claims more or less than the statement; provedIn jimbo1986 with locator, Lean bean qou-qy9v exists on cat/cat-harness/beans; steps argued in the proof are named in the locator; sibling .lean kept as a partial model, not referenced"
+      },
+      {
+        "field_hash": {
+          "md": "e0734f137df4",
+          "ts": "e07a284a2853",
+          "lean": "775bd6f11b04",
+          "lean_statement": "56fad7901855"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:18.160Z",
+        "reviewed_sha": "6b7ff8cb98e0ecb804a1d538a9fd958c95f159e4",
+        "evidence": "Lean descartes-knot-eigenbasis.lean:1181 descartes_knot_eigenbasis_schurWeyl compiles on the merged tree (R9 overlay), axioms propext/Classical.choice/Quot.sound; its 8 items do cover decomposition, l(lambda)<=2, detection at the identity braid and direct-limit spanning, and the dimension lambda1-lambda2+1 is NOT claimed (good). Mismatch 1: the statement assumes only 'q not a root of unity' in a Descartes universe over any base ring R (def:archimedean-condition: any R with 6 a unit); the Lean is over R=real numbers with DescartesData (q:ℝ, 0<q, q≠1; lean:154-165), and items 3-4 use uqImage_eq_centralizer_ordered (ordered field); the proof .md itself says 'This step uses the order on ℝ'. The non-real case is in neither the Lean nor the narrative. Mismatch 2: with C=Rep(SU_q(2)), V_lambda reads as the simple U_q(sl2)-module; the Lean proves simplicity over the U_q(gl2) image (uqImage 2) only, and the gl2/sl2 image equality plus the identification M_lambda = V_lambda by the graded character are prose-only (the .ts authorNote says so). Fix (owner/author, not done by reviewer): restrict the hypothesis to the archimedean realisation q>0, q≠1 (or prove the field case), and either define V_lambda as the multiplicity space simple over U_q(gl2) or formalise the sl2 step. Nit: Lean covers n=m+1>=1. (R9 also dropped one Matrix.trace_one from descartesWtraceSummand_one_ne_zero_iff, lean:1160, to clear the new matrix-use ratchet; proof only, statement unchanged, recompiled.)"
       }
     ],
     "proof-rater-strategy-clarity": [
