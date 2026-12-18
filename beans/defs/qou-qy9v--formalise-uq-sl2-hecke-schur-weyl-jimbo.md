@@ -31,3 +31,7 @@ Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 not
 ## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
 
 RESEARCH: pieces exist (JimboGLWeyl.qtr_jimbo_blockIdempotent, WenzlWeightVanishing.schurPrincipal_eq_zero_iff, Hecke Wedderburn map). Missing: rank form of multiplicities, the H_n-module isomorphism, detection and direct-limit spanning. Est. 3-5 days.
+
+## Fill-lean 2026-12-18 (qou PR #15527, branch claude/fill-lean-W2-2026-12-11)
+
+The real case (q>0, q!=1, U_q(gl2) image) is proved: descartes_knot_eigenbasis_schurWeyl, cor:descartes-knot-eigenbasis (R11 pass). Remaining: the general field with q not a root of unity, and gl2 image = sl2 image (conj:descartes-knot-eigenbasis-general-q, Jimbo 1986). Also lem:feynman-eigenbasis-decomposition, which needs dim M_lambda = lambda1-lambda2+1.

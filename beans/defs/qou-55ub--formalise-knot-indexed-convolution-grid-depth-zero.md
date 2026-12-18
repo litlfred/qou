@@ -2,7 +2,7 @@
 # qou-55ub
 $schema: bean/1.0.0
 title: 'Formalise in Lean that the Markov trace, the Hoefsmit pairing and the electroweak coupling have placement depth 0 (conj:knot-indexed-convolution-grid)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,7 @@ Lean: H_m(q) over Q(q) (or Z[q^{+-1}]) with its Markov trace at z = q^3/(q^2+1) 
 ## Fill-lean 2026-12-11 (qou PR #13687, branch claude/fill-lean-A-2026-12-11)
 
 Trace and coupling items proved (knot_indexed_convolution_grid_depth_zero); block is prop:knot-indexed-convolution-grid again. Remaining: new conj:knot-indexed-convolution-grid-hoefsmit (chi_lambda(x) in Q(q)), which needs the rational seminormal entries in Lean.
+
+## Fill-lean 2026-12-18 (qou PR #15481, branch claude/fill-lean-W4-2026-12-11)
+
+The Hoefsmit placement (chi_lambda(x) in Q(q)) is proved as item 3 of prop:knot-indexed-convolution-grid. Main's prop:knot-indexed-convolution-grid-hoefsmit stays beside it; folding one into the other is an open choice. R8 pass. Completed when #15481 merges.

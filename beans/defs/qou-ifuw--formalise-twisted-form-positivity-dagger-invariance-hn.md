@@ -2,7 +2,7 @@
 # qou-ifuw
 $schema: bean/1.0.0
 title: 'Formalise (I) dagger-invariance and (P) twisted-form positivity of the Markov trace on H_n(q) in Lean'
-status: todo
+status: completed
 type: task
 parent: qou-rtxm
 priority: normal
@@ -27,3 +27,7 @@ Lean proves (I) and (P) for H_n(q) over an ordered commutative ring at the Marko
 ## Filed 2026-12-15
 
 Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## Fill-lean 2026-12-18 (qou PR #15528, branch claude/fill-lean-W3-2026-12-11)
+
+Null-cone collapse proved in Convention D: prop:t-beta-markov-frobenius-collapse-convention-d, Lean t_beta_collapse_conventionD. Reviews R9 and R11 pass. Completed when #15528 merges.

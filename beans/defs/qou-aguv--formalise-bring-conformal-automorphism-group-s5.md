@@ -37,3 +37,7 @@ Status unchanged. Math or content, not a chore. Lean-formalisation group: card "
 
 ## 2026-12-15 — scrapped (owner card, round 3 slice 01, tapped "B. Scrap 5 cited, keep 8 gaps")
 The result block already cites its proof from the literature. Under the three-status rule (proved, conjecture with beans, or citation), the citation is a complete status, so a Lean formalisation is optional. Nothing is deleted, and the block and its citation stay as they are. Reopen this bean if a Lean version is wanted later.
+
+## Note 2026-12-18 (qou PR #15482)
+
+Bean stays scrapped per the 2026-12-15 owner card. Optional Lean that was already written before the scrap: s5_aut_inner (Out(S5) = 1) in descartes.lean, in PR #15482; merging it is optional.
