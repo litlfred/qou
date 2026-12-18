@@ -85,7 +85,7 @@ def main() -> int:
     rows = []
     for name, Z, N, B_ame in ATOMS:
         A = Z + N
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=DPS)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=DPS, max_rows=2)
         dtr = mp.mpf(tf) - mp.mpf(ta)
         B_ame = mp.mpf(str(B_ame))
         c0 = E0 * dtr

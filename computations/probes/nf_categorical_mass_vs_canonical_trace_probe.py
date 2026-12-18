@@ -61,7 +61,7 @@ def main() -> int:
         t0 = time.monotonic()
         cs = compound_shift(Z, N, atom, dps=DPS)
         cat = mpf(getattr(cs, "nf_trace_pairing", getattr(cs, "categorical_mass", None)))
-        tr_atom, _tr_free, _chi, _wall = tr_m_atom_zn(Z, N, dps=DPS)
+        tr_atom, _tr_free, _chi, _wall = tr_m_atom_zn(Z, N, dps=DPS, max_rows=2)
         tr_atom = mpf(tr_atom)
         delta = cat - tr_atom
         rel = abs(delta) / abs(tr_atom) if tr_atom != 0 else mpf("nan")

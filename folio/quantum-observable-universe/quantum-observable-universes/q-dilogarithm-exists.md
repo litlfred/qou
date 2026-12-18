@@ -12,4 +12,6 @@ zero solution is exactly what its rigidity hypothesis has to exclude.
 
 A zero in $H$ is needed: over a carrier with an addition but no
 distinguished element the structure can be empty, since it must supply a
-level-1 primitive $\log_q \in H$.
+level-1 element $\log_q \in H$. The structure places no condition on
+this element; in particular it does not ask for the defining relation
+$\mathcal{E}_q(\log_q) = \exp_q$ of the [$q$-logarithm](#def:q-logarithm).

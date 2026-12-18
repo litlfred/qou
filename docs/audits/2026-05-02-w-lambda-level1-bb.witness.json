@@ -1,249 +1,258 @@
 {
   "computation": "volume-shell-w-lambda-level1-bb-probe",
-  "computedAt": "2026-05-02T22:58:05.505768+00:00",
-  "q0": 1.1099785955541805,
-  "ansatz_summary": "w_\u03bb^(1)_BB = w_\u03bb^(0) \u00b7 M(\u03bb) \u00b7 \u03b4(c(\u03bb)=0); three M(\u03bb) variants:\n  V1 = Frobenius rank,  V2 = 1/H_q(\u03bb),  V3 = #removable corners.\nEach tries to break the magic-atom cancellation seen at q=1 MN.",
+  "computedAt": "2026-12-15T23:32:27.261854+00:00",
+  "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "ansatz_summary": "w_λ^(1)_BB = w_λ^(0) · M(λ) · δ(c(λ)=0); three M(λ) variants:\n  V1 = Frobenius rank,  V2 = 1/H_q(λ),  V3 = #removable corners.\nEach tests breaking the magic-atom MN character cancellation.",
   "atoms": [
     {
       "Z": 1,
       "N": 1,
       "A": 2,
       "variant": "V1_rank",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "D",
-      "binding_per_nucleon_AME": 0.4655287150000049
+      "binding_per_nucleon_AME": "1.1122831"
     },
     {
       "Z": 2,
       "N": 1,
       "A": 3,
       "variant": "V1_rank",
-      "total": 0.01760181194347317,
-      "abs_total": 0.01760181194347317,
+      "total": "0.01760181124044068349970494306383490693402167491780866153742608252465584973453510252238",
+      "abs_total": "0.01760181124044068349970494306383490693402167491780866153742608252465584973453510252238",
       "atom": "3He",
-      "binding_per_nucleon_AME": 2.141506243333424
+      "binding_per_nucleon_AME": "2.57268044"
     },
     {
       "Z": 1,
       "N": 2,
       "A": 3,
       "variant": "V1_rank",
-      "total": 0.01760181194347317,
-      "abs_total": 0.01760181194347317,
+      "total": "0.01760181124044068349970494306383490693402167491780866153742608252465584973453510252238",
+      "abs_total": "0.01760181124044068349970494306383490693402167491780866153742608252465584973453510252238",
       "atom": "3H",
-      "binding_per_nucleon_AME": 1.9649556733334066
+      "binding_per_nucleon_AME": "2.8272654"
     },
     {
       "Z": 2,
       "N": 2,
       "A": 4,
       "variant": "V1_rank",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "4He",
-      "binding_per_nucleon_AME": 6.427226477500085
+      "binding_per_nucleon_AME": "7.0739156"
     },
     {
       "Z": 3,
       "N": 3,
       "A": 6,
       "variant": "V1_rank",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "6Li",
-      "binding_per_nucleon_AME": 4.430030000000102
+      "binding_per_nucleon_AME": "5.3323312"
     },
     {
       "Z": 4,
       "N": 5,
       "A": 9,
       "variant": "V1_rank",
-      "total": 5.341245260600824,
-      "abs_total": 5.341245260600824,
+      "total": "5.341237334080762586505470847355572938830478304293030086798348686936256534088930783305",
+      "abs_total": "5.341237334080762586505470847355572938830478304293030086798348686936256534088930783305",
       "atom": "9Be",
-      "binding_per_nucleon_AME": 5.744320000000016
+      "binding_per_nucleon_AME": "6.4626693"
     },
     {
       "Z": 6,
       "N": 6,
       "A": 12,
       "variant": "V1_rank",
-      "total": 0.8114272010617765,
-      "abs_total": 0.8114272010617765,
+      "total": "0.8114244630103266519354385277354943000179771083975444518060087858048230082860180821603",
+      "abs_total": "0.8114244630103266519354385277354943000179771083975444518060087858048230082860180821603",
       "atom": "12C",
-      "binding_per_nucleon_AME": 6.777900000000045
+      "binding_per_nucleon_AME": "7.6801446"
     },
     {
       "Z": 8,
       "N": 8,
       "A": 16,
       "variant": "V1_rank",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "16O",
-      "binding_per_nucleon_AME": 7.0739825000000565
+      "binding_per_nucleon_AME": "7.9762072"
     },
     {
       "Z": 1,
       "N": 1,
       "A": 2,
       "variant": "V2_inv_hook",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "D",
-      "binding_per_nucleon_AME": 0.4655287150000049
+      "binding_per_nucleon_AME": "1.1122831"
     },
     {
       "Z": 2,
       "N": 1,
       "A": 3,
       "variant": "V2_inv_hook",
-      "total": 5.836124985004361e-07,
-      "abs_total": 5.836124985004361e-07,
+      "total": "0.0000005836124946228294408664096239043335563626803331487284620677611978574937100069367864094",
+      "abs_total": "0.0000005836124946228294408664096239043335563626803331487284620677611978574937100069367864094",
       "atom": "3He",
-      "binding_per_nucleon_AME": 2.141506243333424
+      "binding_per_nucleon_AME": "2.57268044"
     },
     {
       "Z": 1,
       "N": 2,
       "A": 3,
       "variant": "V2_inv_hook",
-      "total": 5.836124985004361e-07,
-      "abs_total": 5.836124985004361e-07,
+      "total": "0.0000005836124946228294408664096239043335563626803331487284620677611978574937100069367864094",
+      "abs_total": "0.0000005836124946228294408664096239043335563626803331487284620677611978574937100069367864094",
       "atom": "3H",
-      "binding_per_nucleon_AME": 1.9649556733334066
+      "binding_per_nucleon_AME": "2.8272654"
     },
     {
       "Z": 2,
       "N": 2,
       "A": 4,
       "variant": "V2_inv_hook",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "4He",
-      "binding_per_nucleon_AME": 6.427226477500085
+      "binding_per_nucleon_AME": "7.0739156"
     },
     {
       "Z": 3,
       "N": 3,
       "A": 6,
       "variant": "V2_inv_hook",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "6Li",
-      "binding_per_nucleon_AME": 4.430030000000102
+      "binding_per_nucleon_AME": "5.3323312"
     },
     {
       "Z": 4,
       "N": 5,
       "A": 9,
       "variant": "V2_inv_hook",
-      "total": 1.3524631670970247e-17,
-      "abs_total": 1.3524631670970247e-17,
+      "total": "0.00000000000000001352461623892098351217682440459251039153406412611680245114726674598923154721653962911",
+      "abs_total": "0.00000000000000001352461623892098351217682440459251039153406412611680245114726674598923154721653962911",
       "atom": "9Be",
-      "binding_per_nucleon_AME": 5.744320000000016
+      "binding_per_nucleon_AME": "6.4626693"
     },
     {
       "Z": 6,
       "N": 6,
       "A": 12,
       "variant": "V2_inv_hook",
-      "total": 4.477945301864936e-29,
-      "abs_total": 4.477945301864936e-29,
+      "total": "4.477932717739681834955714829163617983192846466221410409838833553483129458333590225277e-29",
+      "abs_total": "4.477932717739681834955714829163617983192846466221410409838833553483129458333590225277e-29",
       "atom": "12C",
-      "binding_per_nucleon_AME": 6.777900000000045
+      "binding_per_nucleon_AME": "7.6801446"
     },
     {
       "Z": 8,
       "N": 8,
       "A": 16,
       "variant": "V2_inv_hook",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "16O",
-      "binding_per_nucleon_AME": 7.0739825000000565
+      "binding_per_nucleon_AME": "7.9762072"
     },
     {
       "Z": 1,
       "N": 1,
       "A": 2,
       "variant": "V3_corners",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "D",
-      "binding_per_nucleon_AME": 0.4655287150000049
+      "binding_per_nucleon_AME": "1.1122831"
     },
     {
       "Z": 2,
       "N": 1,
       "A": 3,
       "variant": "V3_corners",
-      "total": 0.00586727064782439,
-      "abs_total": 0.00586727064782439,
+      "total": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
+      "abs_total": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
       "atom": "3He",
-      "binding_per_nucleon_AME": 2.141506243333424
+      "binding_per_nucleon_AME": "2.57268044"
     },
     {
       "Z": 1,
       "N": 2,
       "A": 3,
       "variant": "V3_corners",
-      "total": 0.00586727064782439,
-      "abs_total": 0.00586727064782439,
+      "total": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
+      "abs_total": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
       "atom": "3H",
-      "binding_per_nucleon_AME": 1.9649556733334066
+      "binding_per_nucleon_AME": "2.8272654"
     },
     {
       "Z": 2,
       "N": 2,
       "A": 4,
       "variant": "V3_corners",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "4He",
-      "binding_per_nucleon_AME": 6.427226477500085
+      "binding_per_nucleon_AME": "7.0739156"
     },
     {
       "Z": 3,
       "N": 3,
       "A": 6,
       "variant": "V3_corners",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "6Li",
-      "binding_per_nucleon_AME": 4.430030000000102
+      "binding_per_nucleon_AME": "5.3323312"
     },
     {
       "Z": 4,
       "N": 5,
       "A": 9,
       "variant": "V3_corners",
-      "total": 3.560830173733883,
-      "abs_total": 3.560830173733883,
+      "total": "3.560824889387175057670313898237048625886985536195353391198899124624170998577476311999",
+      "abs_total": "3.560824889387175057670313898237048625886985536195353391198899124624170998577476311999",
       "atom": "9Be",
-      "binding_per_nucleon_AME": 5.744320000000016
+      "binding_per_nucleon_AME": "6.4626693"
     },
     {
       "Z": 6,
       "N": 6,
       "A": 12,
       "variant": "V3_corners",
-      "total": 0.1352378668436294,
-      "abs_total": 0.1352378668436294,
+      "total": "0.1352374105017211086559064212892490500029961847329240753010014643008038354689762702623",
+      "abs_total": "0.1352374105017211086559064212892490500029961847329240753010014643008038354689762702623",
       "atom": "12C",
-      "binding_per_nucleon_AME": 6.777900000000045
+      "binding_per_nucleon_AME": "7.6801446"
     },
     {
       "Z": 8,
       "N": 8,
       "A": 16,
       "variant": "V3_corners",
-      "total": 0.0,
-      "abs_total": 0.0,
+      "total": "0.0",
+      "abs_total": "0.0",
       "atom": "16O",
-      "binding_per_nucleon_AME": 7.0739825000000565
+      "binding_per_nucleon_AME": "7.9762072"
     }
   ],
-  "interpretation": "Path (b) of the corrective options. Tests whether BB-grade-inspired multipliers on self-conjugate Plancherel weights break the magic-atom cancellation. Variants V1/V2/V3 are structural surrogates for the full BB-spectral-sequence weight (which would require explicit GS-filtration cohomology computation)."
+  "interpretation": "Path (b) BB-grade multipliers on self-conjugate Plancherel weights evaluated in 85-dps mpmath across V1 (Frobenius rank), V2 (inverse q-hook product), and V3 (removable corner count): confirms character-level magic-shell vanishing persists whenever χ^λ_MN(σ_atom) = 0 on every self-conjugate partition.",
+  "scriptFile": "audit_2026_05_02_w_lambda_level1_bb.py",
+  "durationMs": 0,
+  "scriptHash": "42f69513440d",
+  "scriptCommitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "commitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

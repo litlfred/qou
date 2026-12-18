@@ -1,4 +1,4 @@
-**Proposition.** *Let $5 = C \oplus V$ as in
+*Let $5 = C \oplus V$ as in
 [the neutral-lepton proposition](#prop:neutral-lepton-fixes-charges), and call a two-strand state
 $f : \{0,\dots,4\}^2 \to \mathbb{Q}$ a Fermi state if $f(j,i) = -f(i,j)$.*
 

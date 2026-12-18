@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:two-stage-weinberg-chiral-threshold-rg",
+export default identification({
+  label: "ident:two-stage-weinberg-chiral-threshold-rg",
   title:
     "Two-stage Left--Right braided parity threshold identification $(M_R(q_0), M_U(q_0))$ and fixed-$\\mathcal{F}t$ bottle-vs-beam free-neutron lifetime $\\tau_n^\\star(q_0)$ assignment",
   lean: {
@@ -10,7 +10,7 @@ export default conjecture({
   uses: [
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "conj:alpha-em-two-loop-bloch-schwinger",
-    "conj:electroweak-vev-fixed-point",
+    "ident:electroweak-vev-fixed-point",
   ],
   cites: [
     "amaldi-deboer-furstenau1991",

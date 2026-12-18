@@ -1,5 +1,3 @@
-*Proof.*
-
 **(i)** Direct computation from $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$.
 Since $\sigma_i$ satisfies a quadratic with distinct roots $q$ and
 $-q^{-1}$, the spectral projectors are
@@ -54,7 +52,7 @@ If a generator repeats, the remaining word is no longer in
 $H_{m-1}(q)$ and the Markov property does not apply; the step fails
 (for $\sigma_1\sigma_2\sigma_1$ one gets $h z^2 + z \neq z^3$).
 
-## Limiting behaviour
+**Limiting behaviour**
 
 At $q = 1$ (classical limit), $p_+ = p_- = 1/2$ and the chain is
 a fair random walk on $S_n$.  As $q \to \infty$ (deep-quantum

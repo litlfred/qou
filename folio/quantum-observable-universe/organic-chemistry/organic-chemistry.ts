@@ -20,6 +20,7 @@ export default chapter({
       label: "sec:covalent-bonding",
       blocks: [
         "covalent-bonding-intro",
+        "metallic-character-knot",
         "covalent-bond-types",
         "covalent-bond-types-remark",
         "carbon-valence",
@@ -48,7 +49,7 @@ export default chapter({
 
     // ── §3. Linear C₆, benzene, and the cyclisation barrier ──────────
     section({
-      title: "Linear $\mathrm{C}_6$, benzene, and the cyclisation barrier",
+      title: "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier",
       label: "sec:carbon-chains-benzene",
       blocks: [
         "carbon-chains-benzene-intro",

@@ -48,6 +48,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
@@ -109,12 +110,6 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_md_2gev_unc_mev": "0.07",
     "nufit60_dm31_sq_no_ev2": "0.002513",
     "nufit60_dm31_sq_no_unc_ev2": "0.000021",
-    "nubase2020_210Po_t_half_s": "11955712.32",
-    "nubase2020_212Po_t_half_s": "2.944e-7",
-    "nubase2020_214Po_t_half_s": "0.0001636",
-    "nubase2020_222Rn_t_half_s": "330177.6",
-    "nubase2020_226Ra_t_half_s": "50492160000.0",
-    "nubase2020_238U_t_half_s": "1.409993568e17",
 }
 
 
@@ -1153,12 +1148,12 @@ def _evaluate_neutral_atomic_comparison_boundary(q0: mp.mpf) -> dict[str, Any]:
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_specs = [
-        ("210Po", 84, 126, mp.mpf(COMPARISON_BOUNDARY["nubase2020_210Po_t_half_s"])),
-        ("212Po", 84, 128, mp.mpf(COMPARISON_BOUNDARY["nubase2020_212Po_t_half_s"])),
-        ("214Po", 84, 130, mp.mpf(COMPARISON_BOUNDARY["nubase2020_214Po_t_half_s"])),
-        ("222Rn", 86, 136, mp.mpf(COMPARISON_BOUNDARY["nubase2020_222Rn_t_half_s"])),
-        ("226Ra", 88, 138, mp.mpf(COMPARISON_BOUNDARY["nubase2020_226Ra_t_half_s"])),
-        ("238U", 92, 146, mp.mpf(COMPARISON_BOUNDARY["nubase2020_238U_t_half_s"])),
+        ("210Po", 84, 126, _nubase_t_half(210, 84)),
+        ("212Po", 84, 128, _nubase_t_half(212, 84)),
+        ("214Po", 84, 130, _nubase_t_half(214, 84)),
+        ("222Rn", 86, 136, _nubase_t_half(222, 86)),
+        ("226Ra", 88, 138, _nubase_t_half(226, 88)),
+        ("238U", 92, 146, _nubase_t_half(238, 92)),
     ]
     canon6_meta: dict[str, dict[str, Any]] = {}
     for nm, zp, np_, t_exp_s in canon6_specs:

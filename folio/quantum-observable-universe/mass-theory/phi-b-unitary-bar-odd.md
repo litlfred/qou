@@ -1,4 +1,4 @@
-# Unitary phases are bar-odd: the fibre-saddle rigidity
+**Unitary phases are bar-odd: the fibre-saddle rigidity**
 
 *Let $R$ be a commutative ring with a ring involution
 $\sigma$, and call $u \in R$ **$\sigma$-unitary** when*
@@ -17,7 +17,7 @@ $$
    $\sigma(u) \neq u$ — every genuine phase carries a nontrivial bar-odd
    part.*
 
-## Interpretation
+**Interpretation**
 
 On the fibre saddle — real $b$, so $q = e^{2\pi i b^2}$ is a root of unity —
 the Faddeev quantum dilogarithm is **unimodular**: $|\Phi_b(z)| = 1$ for

@@ -4,13 +4,8 @@ export default lemma({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "The $U_q(\\mathfrak{sl}_2)$–$H_n(q)$ Schur–Weyl decomposition of $V^{\\otimes n}$ over two-row partitions $\\lambda \\vdash n$ ($\\ell(\\lambda) \\le 2$, giving $\\lfloor n/2 \\rfloor + 1$ summands) is cited (`provedIn`) to Jimbo (1986) at $N = 2$.",
-    },
-    {
-      kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration eigenbasis_decomposition returns the bound $\\#\\{\\lambda\\} \\leq \\lfloor n/2 \\rfloor + 1$ as a field of its input; the Schur--Weyl decomposition of $V^{\\otimes n}$ and the braid action on each $S_\\lambda$ are not formalised.",
+      date: "2026-12-14",
+      body: "Proved for every $n$ over any commutative ring (Lean `decomposition_proved_part`, built on `QOU.BraidsAndKnots.QuantumSchurWeylSl2`): the $R$-operator $\\check R$ on slots $i, i{+}1$ satisfies the quadratic, braid and far-commutation relations that present the Hecke algebra (`σop_quadratic`, `σop_braid`, `σop_comm`); every word in the $\\sigma_i$ commutes with $K$, $E$, $F$ acting through the coproduct $\\Delta K = K \\otimes K$, $\\Delta E = E \\otimes K + 1 \\otimes E$, $\\Delta F = F \\otimes 1 + K^{-1} \\otimes F$ (`σword_comm_Uq`), and linear combinations of words follow by linearity; each $\\sigma_i$ preserves every weight space $W_k$, of dimension $\\binom{n}{k}$; and there are $\\lfloor n/2 \\rfloor + 1$ two-row partitions of $n$. Cited (`provedIn` Jimbo 1986, tracking qou-4r7w): that for $q$ not a root of unity each image is the full centraliser of the other, and the resulting decomposition $V^{\\otimes n} \\cong \\bigoplus V_\\lambda \\otimes S_\\lambda$ with its irreducible summands.",
     },
     {
       kind: "note",
@@ -29,7 +24,7 @@ export default lemma({
     },
   ],
   label: "lem:feynman-eigenbasis-decomposition",
-  lean: { ref: "qou:QOU.FeynmanPathIntegrals.eigenbasis_decomposition",
+  lean: { ref: "qou:QOU.FeynmanEigenbasis.decomposition_proved_part",
     validation: "not_checked",
   },
   title: "Eigenbasis decomposition for the Feynman amplitude",
@@ -39,7 +34,8 @@ export default lemma({
   provedIn: {
     cite: "jimbo1986",
     locator:
-      "main theorem specialised to N = 2: U_q(sl_2) and H_n(q) double-centralise on V^{⊗n} (dim V = 2), decomposing V^{⊗n} over two-row partitions λ ⊢ n (ℓ(λ) ≤ 2)",
+      "the paper's q-analogue of Schur–Weyl reciprocity (no theorem number verified): the R-operator gives an action of H_n(q) on V^{⊗n} commuting with U_q(gl(N+1)), each image the full centraliser of the other for q not a root of unity; specialised to N + 1 = 2 (dim V = 2), so the summands are indexed by λ ⊢ n with ℓ(λ) ≤ 2. Cited for the double-centraliser property and the decomposition only; the Hecke action on V^{⊗n}, its commutation with U_q(sl₂), the weight spaces and the count ⌊n/2⌋ + 1 are proved in the Lean sibling.",
   },
+  tracking: ["qou-4r7w"],
   proofs: ["prf:feynman-eigenbasis-decomposition"],
 });

@@ -12,4 +12,3 @@ So $\overline p = p$ exactly when $a_n = -a_n$, that is $2a_n = 0$, for every od
 
 **Step 4. The bar-symmetric subring.** An element of $R[X^2]$ has $a_n = 0$ for every odd $n$, so it is bar-symmetric by Step 3. If $2$ is not a zero divisor in $R$, then $2a_n = 0$ forces $a_n = 0$, so every bar-symmetric polynomial has only even powers and lies in $R[X^2]$. Over $\mathbb{F}_2$ the condition $2a_n = 0$ is empty: $-1 = 1$, so $\overline X = X$ is bar-symmetric while $X \notin \mathbb{F}_2[X^2]$, and the inclusion is strict. $\square$
 
-In Lean, `QOU.BraidKnot.PolynomialBarInvolution` defines the bar as `p.comp (-X)`. Step 1 is `barPoly_add`, `barPoly_mul`, `barPoly_one`, `barPoly_C` and `barPoly_involutive`; Step 2 is `barPoly_X`, `barPoly_X_pow`, `barPoly_X_pow_even` and `barPoly_X_pow_odd`; Step 3 is `coeff_barPoly`; Step 4 is `barPoly_fixed_iff` together with the counterexample `zmod2_X_bar_fixed`.

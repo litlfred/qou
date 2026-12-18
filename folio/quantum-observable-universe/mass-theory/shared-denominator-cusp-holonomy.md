@@ -30,7 +30,7 @@ $$
 *where $z_k$ is the shape parameter of the ideal tetrahedron at
 cusp $k$ and $\mu_k, \lambda_k$ are its meridian and longitude.*
 
-## Algebraic poles as geometric addresses
+**Algebraic poles as geometric addresses**
 
 The conjecture says the **algebraic denominator zeros are the
 addresses of the geometric cusps**: a zero in the algebraic state
@@ -52,7 +52,7 @@ polynomial $(x; q_0)_n$ controls the algebraic singularities, the
 classical $\mathrm{Li}_2$ branch structure, and the Thurston cusp
 equations.
 
-## Proof sketch (modulo the upstream conjectures)
+**Proof sketch (modulo the upstream conjectures)**
 
 Assume
 ([algebraic-geometric dilog equivalence](#conj:algebraic-geometric-dilog-equivalence))
@@ -84,7 +84,7 @@ and
    $\Phi_n$ with the singularity of $\mathrm{Li}_2$ at $z_k$ — which
    by Step 3 is the cusp-completeness condition. $\square$
 
-## Implication for the Newton–Raphson solver
+**Implication for the Newton–Raphson solver**
 
 The conjecture has a **direct computational consequence**: the zeros
 $\{q_0^{-k}\}$ of the algebraic denominator are the **exact initial
@@ -115,7 +115,7 @@ converges at depths $n = 1, 2, 3$ to a complex critical
 point with residual $\lesssim 10^{-13}$ in 9–11 iterations,
 empirically supporting the $O(1)$ claim.
 
-## Relation to existing PL/JSJ infrastructure
+**Relation to existing PL/JSJ infrastructure**
 
 This conjecture is the **shared-denominator** statement that the
 existing
@@ -130,7 +130,7 @@ regulates archimedeanly to the volume of the matched JSJ piece, with
 the regulator's domain of definition pinned by the shared-denominator
 locus.
 
-## Discussion
+**Discussion**
 
 Stated conditional on
 ([algebraic-geometric dilog equivalence](#conj:algebraic-geometric-dilog-equivalence))
@@ -153,7 +153,7 @@ matched shape has $\mathrm{Im}\, z_k > 0$, so $z_k$ is not real and in
 particular is not the bare algebraic seed $q_0^{-k}$. The SnapPy evaluation
 below reaches the same conclusion numerically.
 
-### Empirical scope of the seeding pipeline
+**Empirical scope of the seeding pipeline**
 
 Two numerical evaluations bracket the conjecture's strong form:
 
@@ -178,7 +178,7 @@ content (algebraic poles label the ideal tetrahedra) while bounding its
 *canonical* form (the bare $q_0^{-k}$ are not literally the shape
 parameters).
 
-### No function of the seed can carry the index
+**No function of the seed can carry the index**
 
 The identity $q_0^{-k} = z_k$ is excluded twice over, and neither
 exclusion needs the distances above.

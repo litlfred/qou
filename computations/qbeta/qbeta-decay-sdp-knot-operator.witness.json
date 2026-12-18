@@ -1,39 +1,40 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T21:12:16.304069+00:00",
-  "commitSha": "f5d4719062c39ae4b263acfa9c5aee47fe0d2e85",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T00:13:34.482047+00:00",
+  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
   "assertions": [
     {
       "name": "tau_M_T_beta_matches_target_at_q0",
-      "computed": 1.485099840674492e-16,
+      "computed": "1.17534715439344795957125702843977776368742620936892185933693e-80",
       "expected": 0,
       "passed": true,
-      "tolerance": "1e-10",
+      "tolerance": "1e-60",
       "source": "min-L2-norm SDP exactly reproduces τ_M(T_β) = Q_β/E_0 at q_0"
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 79,
   "computation": "qbeta-decay-sdp-knot-operator",
   "scriptFile": "qbeta_decay_sdp_solver.py",
-  "scriptHash": "08c7f27f56fb",
-  "scriptCommitSha": "2c68d7f34a6aafce97a57e9a345c86f4e1a88ca9",
+  "scriptHash": "992958d59886",
+  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -43,33 +44,35 @@
   },
   "description": "β-decay knot operator T_β identified as the min-L2-norm element of H_3(q)'s NF basis satisfying τ_M(T_β) = Q_β/E_0 at q_0. Provides the symbolic τ_M(T_β)(q) function and its Taylor expansion around q=1. The Taylor coefficients are the data from which the c_k precision-ladder coefficients can be extracted (after subtracting Q_A and cos contributions).",
   "parameters": {
-    "q_0": "1.1099785827513808",
-    "Q_beta_codata": "0.78233341",
-    "E_0": "4.1859813632944745",
-    "n_target": "0.18689366772151217"
+    "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "Q_beta_codata": "0.78233355931",
+    "E_0": "4.18598136329447589694506215875900841014348689087960498278367",
+    "n_target": "0.186893703390567223856194295249651196227354900425021710256631"
   },
   "data": {
     "T_beta_nf_coefficients": {
-      "γ": 0.07445029684383929,
-      "σ₀": 0.045614806238223574,
-      "σ₁": 0.045614806238223574,
-      "L₊": 0.027947646098913537,
-      "L₋": 0.027947646098913537,
-      "e⁻": 0.05145754948229722
+      "γ": "0.0744503110528372084977819937918997550867304635892913324945065",
+      "σ₀": "0.0456148149439066160948073633404140930496200447634349678708055",
+      "σ₁": "0.0456148149439066160948073633404140930496200447634349678708055",
+      "L₊": "0.0279476514327813950736966317670159246128721464730241547373918",
+      "L₋": "0.0279476514327813950736966317670159246128721464730241547373918",
+      "e⁻": "0.0514575593030802717716482106460850696917654684337108940808453"
     },
-    "tau_M_at_q0": 0.1868936677215122,
-    "tau_M_at_q_1": 0.15976770087266823,
+    "tau_M_at_q0": "0.186893703390567223856194295249651196227354900425021710256631",
+    "tau_M_at_q_1": "0.159767731364674658015261778338864345288669315806093824774431",
     "tau_M_taylor_coefficients": {
-      "a_0": 0.15976770087266823,
-      "a_1": 0.22431122889772004,
-      "a_2": 0.19559161733099006,
-      "a_3": 0.0683527441537908,
-      "a_4": 0.00036861643302208563,
-      "a_5": -0.012309669531133074,
-      "a_6": 0.01065599235316055,
-      "a_7": -0.0012850607449504375
+      "a_0": "0.159767731364674658015261778338864345288669315806093824774431",
+      "a_1": "0.224311271707996429994480306183987639862632585123484586337663",
+      "a_2": "0.195591654660067339274941682379916997440521325431699658940573",
+      "a_3": "0.0683527571990577971469169501824285203192742535053609345545611",
+      "a_4": "0.000368616503373316074097472311479204090830603199432507016937162",
+      "a_5": "-0.012309671880459753145943921050527919981194014044385546595969",
+      "a_6": "0.0106559943868794153152732112148464963683478798221263718785346",
+      "a_7": "-0.00128506099020702175657323752420221952201553102282666770049726"
     },
-    "Q_A_at_q0": 0.7836458273746212,
+    "Q_A_at_q0": "0.78364582737462121307493975134139689052573644103029401015647",
     "structural_finding": "T_β is identified as a 6-coefficient NF expansion (min-L2-norm). Its τ_M(q) is a sum of z(q)^k contributions for k=0..3. The c_k extraction requires comparing τ_M(T_β)(q) to Q_A(q)·cos(...) term-by-term in (q-1) — a finite algebraic exercise."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,4 +1,4 @@
-**Conjecture.** In the monotone transfer-matrix $\beta^-$ energy functional $Q_{\mathrm{bare}} = c\,\lvert\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})\rvert$, where multiplicative additivity along independent transfer steps fixes the logarithmic dependence up to an overall energy constant $c > 0$, the step scale $c$ satisfies the three-valence-quark Habiro partition
+In the monotone transfer-matrix $\beta^-$ energy functional $Q_{\mathrm{bare}} = c\,\lvert\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})\rvert$, where multiplicative additivity along independent transfer steps fixes the logarithmic dependence up to an overall energy constant $c > 0$, the step scale $c$ satisfies the three-valence-quark Habiro partition
 $$
 3c = \hbar_q\,m_e = (1 - q^{-1})\,m_e,
 $$

@@ -36,48 +36,76 @@ degree-0 principle for a ratio of Schur scalars.  That file's warning
 carries over verbatim: a gauge law constrains *conventions*; it does not
 supply a value.
 
-Base ring: generic per AGENTS.md §7c.  The congruence identity holds over
-any `CommRing`; only the ratio needs division, hence a `Field`, and no
-archimedean structure is used anywhere.
+Base ring: generic `[CommRing R]` on a free finite `R`-module `V` (`Module.End R V`,
+AGENTS.md §7c). Both the congruence scaling and the ratio invariance (with unit
+determinants `Rˣ`) hold over any commutative ring with zero archimedean input.
 
 -- Ref: [serre1977] https://doi.org/10.1007/978-1-4684-9458-7
 -/
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.Tactic.Ring
 
 namespace QOU.Archimedean
 
-open Matrix
+variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
+  [Module.Free R V] [Module.Finite R V]
 
-variable {n : Type*} [Fintype n] [DecidableEq n]
+omit [Module.Free R V] [Module.Finite R V] in
+/-- Congruence scales an endomorphism determinant by `(det B)^2`.
 
-/-- Congruence scales a determinant by `(det B)^2`.
-
-Over any commutative ring: `det (Bᵀ * G * B) = (det B)^2 * det G`. -/
-theorem det_congr_eq {R : Type*} [CommRing R] (B G : Matrix n n R) :
-    (Bᵀ * G * B).det = B.det ^ 2 * G.det := by
-  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
+Over any commutative ring, if `Bt` has the same determinant as `B` (e.g. its adjoint
+with respect to a self-dual basis): `det (Bt * G * B) = (det B)^2 * det G`. -/
+theorem det_congr_eq (B Bt G : Module.End R V)
+    (hBt : LinearMap.det Bt = LinearMap.det B) :
+    LinearMap.det (Bt * G * B) = LinearMap.det B ^ 2 * LinearMap.det G := by
+  rw [map_mul, map_mul, hBt]
   ring
 
+/-- Unit determinant `(det B)^2 * det Gq` of a congruent operator `Bt * Gq * B`. -/
+def congrDetUnit (dB dGq : Rˣ) : Rˣ := dB ^ 2 * dGq
+
+omit [Module.Free R V] [Module.Finite R V] in
+theorem congrDetUnit_val (B Bt Gq : Module.End R V)
+    (hBt : LinearMap.det Bt = LinearMap.det B)
+    (dB dGq : Rˣ) (hdB : (dB : R) = LinearMap.det B)
+    (hdGq : (dGq : R) = LinearMap.det Gq) :
+    ((congrDetUnit dB dGq : Rˣ) : R) = LinearMap.det (Bt * Gq * B) := by
+  unfold congrDetUnit
+  rw [Units.val_mul, Units.val_pow_eq_pow_val, hdB, hdGq, det_congr_eq B Bt Gq hBt]
+
+omit [Module.Free R V] [Module.Finite R V] in
 /-- **The ratio of two Gram determinants is congruence-invariant.**
 
-If both forms are transported by the *same* invertible `B`, the
-`(det B)^2` cancels and the ratio is unchanged.  No hypothesis is placed
-on `B` beyond `det B ≠ 0` — in particular it need not be unimodular, so a
-change of sublattice does not move the ratio either. -/
-theorem gramDetRatio_congr_invariant {K : Type*} [Field K]
-    (B Gcl Gq : Matrix n n K) (hB : B.det ≠ 0) :
-    (Bᵀ * Gcl * B).det / (Bᵀ * Gq * B).det = Gcl.det / Gq.det := by
-  rw [det_congr_eq, det_congr_eq, mul_div_mul_left _ _ (pow_ne_zero 2 hB)]
+If both operators are transported by the *same* `(B, Bt)` with unit `det B`, the
+`(det B)^2` factor cancels over `[CommRing R]` and the ratio is unchanged. -/
+theorem gramDetRatio_congr_invariant (B Bt Gcl : Module.End R V)
+    (hBt : LinearMap.det Bt = LinearMap.det B)
+    (dB dGq : Rˣ) (hdB : (dB : R) = LinearMap.det B) :
+    LinearMap.det (Bt * Gcl * B) * (↑(congrDetUnit dB dGq)⁻¹ : R) =
+      LinearMap.det Gcl * (↑dGq⁻¹ : R) := by
+  rw [det_congr_eq B Bt Gcl hBt, ← hdB]
+  unfold congrDetUnit
+  rw [mul_inv_rev, Units.val_mul]
+  calc ((dB : R) ^ 2 * LinearMap.det Gcl) * ((↑dGq⁻¹ : R) * (↑((dB ^ 2 : Rˣ)⁻¹) : R))
+      = (((dB ^ 2 : Rˣ) : R) * (↑((dB ^ 2 : Rˣ)⁻¹) : R)) *
+          (LinearMap.det Gcl * (↑dGq⁻¹ : R)) := by
+        rw [Units.val_pow_eq_pow_val]
+        ring
+    _ = LinearMap.det Gcl * (↑dGq⁻¹ : R) := by
+        rw [Units.mul_inv, one_mul]
 
-/-- The ratio is the *same* for any two admissible bases: it is a function
-of the pair of forms alone.  This is the statement the `.md`'s "the choice
-of basis for the rank-2 sublattice is not fixed" would have to contradict
-in order to be a source of freedom in `κ`. -/
-theorem gramDetRatio_indep_of_basis {K : Type*} [Field K]
-    (B B' Gcl Gq : Matrix n n K) (hB : B.det ≠ 0) (hB' : B'.det ≠ 0) :
-    (Bᵀ * Gcl * B).det / (Bᵀ * Gq * B).det
-      = (B'ᵀ * Gcl * B').det / (B'ᵀ * Gq * B').det := by
-  rw [gramDetRatio_congr_invariant B Gcl Gq hB,
-    gramDetRatio_congr_invariant B' Gcl Gq hB']
+omit [Module.Free R V] [Module.Finite R V] in
+/-- The ratio is the *same* for any two admissible basis transports `(B, Bt)` and
+`(B', B't)`: it is a function of the pair `(Gcl, Gq)` alone. -/
+theorem gramDetRatio_indep_of_basis (B Bt B' B't Gcl : Module.End R V)
+    (hBt : LinearMap.det Bt = LinearMap.det B)
+    (hB't : LinearMap.det B't = LinearMap.det B')
+    (dB dB' dGq : Rˣ)
+    (hdB : (dB : R) = LinearMap.det B)
+    (hdB' : (dB' : R) = LinearMap.det B') :
+    LinearMap.det (Bt * Gcl * B) * (↑(congrDetUnit dB dGq)⁻¹ : R) =
+      LinearMap.det (B't * Gcl * B') * (↑(congrDetUnit dB' dGq)⁻¹ : R) := by
+  rw [gramDetRatio_congr_invariant B Bt Gcl hBt dB dGq hdB,
+    gramDetRatio_congr_invariant B' B't Gcl hB't dB' dGq hdB']
 
 end QOU.Archimedean

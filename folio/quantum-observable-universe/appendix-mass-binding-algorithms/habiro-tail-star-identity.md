@@ -12,7 +12,7 @@ $$
 
 This is the *Habiro-tail star identity*.
 
-## What the identity does
+**What the identity does**
 
 The left-hand side is the Masbaum cyclotomic datum in its native variable
 $a$, carrying a quadratic exponent in both $n$ and the summation index $k$.
@@ -45,7 +45,7 @@ This absorbs the residual $(\bar q)^{-n(n+1)}$ prefactor. Squaring is what
 makes the statement clean: the unsquared inversion carries a sign $(-1)^n$
 and the half-exponent $n(n+1)/2$, and both disappear on squaring.
 
-## Consequences
+**Consequences**
 
 Write $\hat T_n(q) = (\,q;q)_n^{2}\sum_{k=0}^{n} q^{k(n+1)}[n,k]_q$ for the
 right-hand side up to sign, so that the identity reads
@@ -72,7 +72,7 @@ the archimedean evaluation and are not part of this proposition. What the
 proposition supplies is their algebraic skeleton: the recursion and the
 $q^{n+1}$ transient factor of which those limits are taken.
 
-## Algebraic scope
+**Algebraic scope**
 
 The identity is proved at every order $n$, over a
 generic field with no archimedean construct (the statement is pre-wall).

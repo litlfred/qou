@@ -42,12 +42,23 @@ Audit: docs/audits/2026-08-26-cluster-substructure-verdict.md
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from itertools import combinations
 from pathlib import Path
 
 import mpmath as mp
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -92,14 +103,7 @@ def derived_constants():
 # ------------------------------------------------------- isotopes + schemes
 
 # (name, Z, N) -- FIXED in the pre-registration, six nuclides. No additions.
-ISOTOPES = [
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("6Li", 3, 3),
-    ("7Li", 3, 4),
-]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li")]
 
 # Cluster schemes -- TWO, fixed in the pre-registration. Each maps (Z,N) to a
 # list of clusters, a cluster being a (z, n) pair.
@@ -487,7 +491,7 @@ def main():
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=None)
-    wp.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(wp, out, indent=2, ensure_ascii=True)
     print(f"\nwitness -> {wp}")
 
 

@@ -1,0 +1,51 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/brunnian-binding-channel",
+    "path": "folio/quantum-observable-universe/mass-theory/brunnian-binding-channel"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e5d94729e541",
+          "ts": "4384aad064de",
+          "lean": "9f43030980c9",
+          "lean_statement": "33bc3e2189fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:12:11.835Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.BrunnianBindingChannel.brunnian_binding_channel bundles the channel decomposition, Brunnian vanishing of the signed channel (energy = count channel = m(q - 1/q)), positivity and growth for q > 1, the multiplicity agreement criterion with Hopf/minimal-bond/cluster cases, and bar-parity: count channel bar-odd, q-integers bar-even, and a nonzero count channel equals no bar-even function. The statement's Scope paragraph (mass-deficit, tau = log) goes beyond what the proof claims and is not covered."
+      },
+      {
+        "field_hash": {
+          "md": "bf5892c8a099",
+          "ts": "4384aad064de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:12:11.835Z (md hash e5d94729e541) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:12:11.835Z",
+          "md": "e5d94729e541"
+        }
+      }
+    ]
+  }
+}

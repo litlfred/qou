@@ -14,6 +14,13 @@ values at each conjugate are then evaluated from the exact rational coordinates 
 mp.dps = 80 (an exact algebraic number evaluated numerically; margins recorded).
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, sys
 from fractions import Fraction
 from math import comb, gcd, isqrt
@@ -122,8 +129,10 @@ def main():
                 rec[f"m{m}"] = {"a": mp.nstr(a.real, 20), "U": mp.nstr(U.real, 20), "E": mp.nstr((a - U).real, 20),
                                 "imag_max": mp.nstr(max(abs(a.imag), abs(U.imag)), 3)}
             row["conjugates"].append(rec)
-        print(json.dumps(row), flush=True); res["rows"].append(row)
-    (HERE / f"unit-eigen-part-N{sys.argv[1]}-{sys.argv[2]}.result.json").write_text(json.dumps(res, indent=1))
+        print(json.dumps(row, default=_mpf_strict_json_default), flush=True); res["rows"].append(row)
+    res["q0Anchor"] = "independent"
+    res["q0AnchorReason"] = "root-of-unity transfer-matrix unit-eigenvalue part; no real substrate q_0"
+    atomic_write_json(HERE / f"unit-eigen-part-N{sys.argv[1]}-{sys.argv[2]}.result.json", res, indent=1, ensure_ascii=True)
 
 if __name__ == "__main__":
     main()

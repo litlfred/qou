@@ -1,4 +1,4 @@
-**Scope.** The additivity of the channel shifts in the number of insertions is a hypothesis of the statement and is used as such. What is not derived here is the identification of a covalent bond with inserted inverse trefoils, and the per-channel shifts as functions of the braid.
+**Scope.** The additivity of the channel shifts in the number of insertions is a hypothesis of the statement and is used as such. What is pending is the identification of a covalent bond with inserted inverse trefoils, and the per-channel shifts as functions of the braid.
 
 **Idea.** The bond energy is linear in the vector of channel shifts $(\Delta\Phi_{\mathrm{sym}}, \Delta\Phi_{\mathrm{std}}, \Delta\Phi_{\mathrm{alt}})$, with the weights and the energy scale held fixed. Anything that multiplies all three shifts by a common factor multiplies the energy by the same factor, so the bond-order ratios are inherited directly from the number of inserted trefoils.
 

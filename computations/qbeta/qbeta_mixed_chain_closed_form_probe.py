@@ -85,11 +85,13 @@ sys.path.insert(0, str(ROOT / "computations"))
 # at the end of main(); without it the script died on its last line and its
 # witness could never be regenerated (bean qou-4383).
 import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
-DPS = 40
-mp.mp.dps = DPS
-Q0S = "1.1099785827513808075916690956107688798744991218736"
-Q0 = mp.mpf(Q0S)
+DPS = 85
+set_compute_dps(DPS)
+Q0 = q_at(DPS)
+Q0S = mp.nstr(Q0, 50)
 Z_MARKOV = Q0**3 / (Q0**2 + 1)                     # convention D
 
 # ── FRAME MISMATCH, VERIFIED 2026-09-07 (bean qou-4383) ────────────────
@@ -118,8 +120,8 @@ Z_MARKOV = Q0**3 / (Q0**2 + 1)                     # convention D
 # witnesses should be read in the grouped frame instead, is a call for whoever
 # owns that derivation. Flagged rather than changed.
 T_P = mp.mpf("1.1457596924573008697")
-T_N = mp.mpf(json.loads((Path(__file__).resolve().parents[1] / "cross-check-trM-wenzl-lr-1ppb.witness.json").read_text())["rows"][7]["value_a"])
-R_HOMOG = mp.mpf("0.7019932570132013577923154")    # derived symbolically earlier
+T_N = mp.mpf(json.loads((Path(__file__).resolve().parents[1] / "cross-check-trM-wenzl-lr-1ppb.witness.json").read_text(encoding="utf-8"))["rows"][7]["value_a"])
+R_HOMOG = mp.mpf(str(json.loads((HERE / "qbeta-chain-closed-form.witness.json").read_text(encoding="utf-8"))["parameters"]["r_at_q0"]))  # derived symbolically earlier
 
 PURE_P = {2: "0.804315578262543954", 3: "0.56462411245097933",
           4: "0.396362319687651834"}

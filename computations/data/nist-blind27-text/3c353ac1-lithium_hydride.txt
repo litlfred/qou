@@ -1,0 +1,257 @@
+12/12/26, 3:00 PM                                                         lithium hydride
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                        NIST Chemistry WebBook, SRD 69
+
+
+
+     lithium hydride
+               Formula: HLi
+               Molecular weight: 7.949
+               IUPAC Standard InChI: InChI=1S/Li.H
+
+               IUPAC Standard InChIKey: SIAPCJWMELPYOE-UHFFFAOYSA-N
+               CAS Registry Number: 7580-67-8
+               Chemical structure:
+
+               This structure is also available as a 2d Mol file or as a computed 3d SD file
+               View 3d structure (requires JavaScript / HTML 5)
+               Isotopologues:
+                    lithium (2H)hydride
+               Permanent link for this species. Use this link for bookmarking this species for future reference.
+               Information on this page:
+                    Constants of diatomic molecules
+                    References
+                    Notes
+               Other data available:
+                    Gas phase thermochemistry data
+                    Condensed phase thermochemistry data
+                    Reaction thermochemistry data
+                   Gas phase ion energetics data
+               Data at other public NIST sites:
+                   Microwave spectra (on physics lab web site)
+                   Gas Phase Kinetics Database
+               Options:
+                    Switch to calorie-based units
+
+
+
+     Constants of diatomic molecules
+          Go To: Top, References, Notes
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7580678&Mask=1000&Units=SI                                              1/6
+12/12/26, 3:00 PM                                                                lithium hydride
+
+          Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+          Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through January, 1977
+
+                               Symbols used in the table of constants
+         Symbol                                       Meaning
+         State           electronic state and / or symmetry symbol
+         Te              minimum electronic energy (cm-1)
+         ωe              vibrational constant – first term (cm-1)
+         ω ex e          vibrational constant – second term (cm-1)
+         ω ey e          vibrational constant – third term (cm-1)
+         Be              rotational constant in equilibrium position (cm-1)
+         αe              rotational constant – first term (cm-1)
+         γe              rotation-vibration interaction constant (cm-1)
+         De              centrifugal distortion constant (cm-1)
+         βe              rotational constant – first term, centrifugal force (cm-1)
+         re              internuclear distance (Å)
+         Trans.          observed transition(s) corresponding to electronic state
+         ν00             position of 0-0 band (units noted in table)
+
+                                                           Diatomic constants for 7LiH
+      State         Te          ωe    ωe x e ωe y e       Be         αe     γe            De           βe     re    Trans.          ν00
+      For ab initio calculations of X 1Σ, A 1Σ, B 1Π, a 3Σ, b 3Π (lowest stable triplet state at ~1700 cm-1 below B 1Π
+      see Docken and Hinze, 1972. Excitation energies and oscillator strengths for higher-lying states have been
+      computed by Stewart, Watson, et al., 1975. The most recent ground state studies are those of Meyer and
+      Rosmus, 1975 and Yardley and Balint-Kurti, 1976, the latter including other low-lying 1Σ+ states.
+                           [130.73]                   3.383 2                        [2.6E-3]                                   34312.26
+               34912                  1                          0.986 -0.045                               2.378 B ← X R
+      B 1Π                 Z                          3                              4                                          Z
+               ↳missing citation
+                           [280.96]                   [2.8536]                       [1.187E-                                   25943.13
+               26516                                                                                        2.605 A ↔ X 6 7 R
+      A 1 Σ+               5Z                         53                             3] 5                                       Z
+               ↳Crawford and Jorgensen, 1935
+      X 1 Σ+               1405.65                    7.5131 0.2132                  0.8617E- -0.0160E- 1.5957
+               0                      23.20 0.163                         0.00075
+                           Z                          3          8                   39            3        10
+               ↳Klemperer, 1955; Norris and Klemperer, 1958; James, Norris, et al., 1960
+               Mol. beam electric 11
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7580678&Mask=1000&Units=SI                                                                     2/6
+12/12/26, 3:00 PM                                                       lithium hydride
+
+              ↳Wharton, Gold, et al., 1960; Rothstein, 1969; Freeman, Jacobson, et al., 1975
+              and magn. Reson.
+              ↳Lawrence, Anderson, et al., 1963
+
+
+     Notes
+     1 ΔG(3/2) = 45.9.
+     2 Predissociation by rotation; breaking off above J'= 8,5,2 in v' = 0,1,2, respectively; see also Way and
+        Stwalley, 1973. Dissociation limit at 34492.5 cm-1 above X 1Σ, v"=0, J"=0.
+     3 RKR potential curves Fallon, Vanderslice, et al., 1960; Singh and Jain, 1962[A state]; Way and Stwalley,
+        1973 [B state combination with long-range tail and exponential inner wall].
+     4 D1 = 4.8E-3; H0 = -1.7E-5, H1 = -5.6E-5.
+     5 ΔG(v+1/2), Bv, Dv, Hv have been determined up to v=14. The ΔG and Bv curve have maxima for v=9 and 3,
+        respectively; ωe ~ 235, ωexe ~ -28, ωeye ~ -4; Be ~ 2.819, αe ~ -0.078, γe ~ -0.026 and higher order
+        constants.
+     6 Radiative lifetimes τ(v',J'): τ(2,3) = 29.4 ns, τ(5,3) = 30.5 ns, τ(7,12) ~ 36.9 ns Dagdigian, 1976; τ(5,5-15) =
+       31 ns Wine and Melton, 1976.
+     7 Intensity distribution in the v'-0 bands Fernandez-Florez and Velasco, 1969; RKR Franck-Condon factors
+        Halmann and Laulicht, 1967. The A-X system of 6LiH was analyzed by Velasco and Rivero, 1974.
+     8 All rotational constants are from v = 0,1,2 only.
+     9 See 8. Hv = 11.4E-8 - ...
+     1
+       Rot.-vibr. sp.
+     0
+     1 μel(v=0,1,2) = 5.8820, 5.9905, 6.098 D Wharton, Gold, et al., 1960, Rothstein, 1969. Hyperfine structure
+     1 constants Wharton, Gold, et al., 1960, Rothstein, 1969, Freeman, Jacobson, et al., 1975. Zeeman
+       spectrum Freeman, Jacobson, et al., 1975, gJ(v=0,J=1) = -0.65842 Freeman, Jacobson, et al., 1975 in
+        agreement with an earlier less precise value obtained by Lawrence, Anderson, et al., 1963, using the
+        magnetic resonance method. For a combination of both theoretical Docken and Hinze, 1972, and
+        experimental results see Docken and Freeman, 1974.
+     1 From the predissociation in B 1Π; the evaluation by Way and Stwalley, 1973 takes into account the long-
+     2 range potential of this state.
+
+
+
+     References
+          Go To: Top, Constants of diatomic molecules, Notes
+
+
+          Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Docken and Hinze, 1972
+     Docken, K.K.; Hinze, J., LiH potential curves and wavefunctions for X1Σ+, A1Σ+, B1Π, 3Σ+, and 3Π, J. Chem.
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7580678&Mask=1000&Units=SI                                                     3/6
+12/12/26, 3:00 PM                                                       lithium hydride
+
+     Phys., 1972, 57, 4928. [all data]
+
+     Stewart, Watson, et al., 1975
+     Stewart, R.F.; Watson, D.K.; Dalgarno, A., Variational time-dependent Hartree-Fock calculations. I.
+     Applications to four-electron atomic and molecular systems, J. Chem. Phys., 1975, 63, 3222. [all data]
+
+     Meyer and Rosmus, 1975
+     Meyer, W.; Rosmus, P., PNO-Cl and CEPA studies of electron correlation effects. III. Spectroscopic constants
+     and dipole moment functions for the ground states of the first-row and second-row diatomic hydrides, J.
+     Chem. Phys., 1975, 63, 2356. [all data]
+
+     Yardley and Balint-Kurti, 1976
+     Yardley, R.N.; Balint-Kurti, G.G., Ab initio valence-bond calculations on HF, LiH, LiH+ and LiF, Mol. Phys.,
+     1976, 31, 921. [all data]
+
+     Crawford and Jorgensen, 1935
+     Crawford, F.H.; Jorgensen, T., Jr., The band spectra of the hydrides of lithium, Phys. Rev., 1935, 47, 932. [all
+     data]
+
+     Klemperer, 1955
+     Klemperer, W., Infrared spectrum of LiH, J. Chem. Phys., 1955, 23, 2452. [all data]
+
+     Norris and Klemperer, 1958
+     Norris, W.G.; Klemperer, W., Dipole derivative of lithium hydride, J. Chem. Phys., 1958, 28, 749. [all data]
+
+     James, Norris, et al., 1960
+     James, T.C.; Norris, W.G.; Klemperer, W., Infrared spectrum and dipole moment function of lithium hydride,
+     J. Chem. Phys., 1960, 32, 728. [all data]
+
+     Wharton, Gold, et al., 1960
+     Wharton, L.; Gold, L.P.; Klemperer, W., Dipole moment of lithium hydride, J. Chem. Phys., 1960, 33, 1255.
+     [all data]
+
+     Rothstein, 1969
+     Rothstein, E., Molecular constants of lithium hydrides by the molecular-beam electric resonance method, J.
+     Chem. Phys., 1969, 50, 1899. [all data]
+
+     Freeman, Jacobson, et al., 1975
+     Freeman, R.R.; Jacobson, A.R.; Johnson, D.W.; Ramsey, N.F., The molecular Zeeman and hyperfine spectra
+     of LiH and LiD by molecular beam high resolution electric resonance, J. Chem. Phys., 1975, 63, 2597. [all
+     data]
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7580678&Mask=1000&Units=SI                                                   4/6
+12/12/26, 3:00 PM                                                       lithium hydride
+
+     Lawrence, Anderson, et al., 1963
+     Lawrence, T.R.; Anderson, C.H.; Ramsey, N.F., Rotational magnetic moments of lithium hydride and
+     deuteride, Phys. Rev., 1963, 130, 1865. [all data]
+
+     Way and Stwalley, 1973
+     Way, K.R.; Stwalley, W.C., Accurate dissociation energies from rotational predissociation and long-range
+     forces: B1Π LiH, J. Chem. Phys., 1973, 59, 5298. [all data]
+
+     Fallon, Vanderslice, et al., 1960
+     Fallon, R.J.; Vanderslice, J.T.; Mason, E.A., Erratum: Potential curves for HF and LiH, J. Chem. Phys., 1960,
+     33, 944. [all data]
+
+     Singh and Jain, 1962
+     Singh, N.L.; Jain, D.C., The Rydberg-Klein-Rees method of constructing the true potential energy curves of
+     diatomic molecules, Proc. Phys. Soc. London, 1962, 79, 274. [all data]
+
+     Dagdigian, 1976
+     Dagdigian, P.J., Detection of LiH and NaH molecular beams by laser fluorescence and measurement of
+     radiative lifetimes of the A1Σ+ state, J. Chem. Phys., 1976, 64, 2609. [all data]
+
+     Wine and Melton, 1976
+     Wine, P.H.; Melton, L.A., Radiative lifetime of LiH A1Σ+, J. Chem. Phys., 1976, 64, 2692. [all data]
+
+     Fernandez-Florez and Velasco, 1969
+     Fernandez-Florez, I.; Velasco, R., Contribucion al estudio de la molecula LiH: distribucion de intensidades en
+     el sistema A-X, Opt. Pura Apl., 1969, 2, 123. [all data]
+
+     Halmann and Laulicht, 1967
+     Halmann, M.; Laulicht, I., Isotope effects on Franck-Condon factors. VII. Vibrational intensity distribution in
+     the H2 Lyman, H2 Werner, O2 Schumann-Runge, N2 first positive, N2 Vegard-Kaplan, and LiH (A-X) systems
+     based on PKR potentials, J. Chem. Phys., 1967, 46, 2684. [all data]
+
+     Velasco and Rivero, 1974
+     Velasco, R.; Rivero, F., Espectro de absorcion de la molecula 6LiH, Opt. Pura Apl., 1974, 7, 45. [all data]
+
+     Docken and Freeman, 1974
+     Docken, K.K.; Freeman, R.R., Some molecular properties of LiH and LiD, J. Chem. Phys., 1974, 61, 4217. [all
+     data]
+
+
+
+     Notes
+          Go To: Top, Constants of diatomic molecules, References
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7580678&Mask=1000&Units=SI                                                  5/6
+12/12/26, 3:00 PM                                                       lithium hydride
+
+               Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+               The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high
+               quality copy of the Database and to verify that the data contained therein have been selected on
+               the basis of sound scientific judgment. However, NIST makes no warranties to that effect, and
+               NIST shall not be liable for any damage that may result from errors or omissions in the Database.
+               Customer support for NIST Standard Reference Data products.
+
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+         Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+             Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                   Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C7580678&Mask=1000&Units=SI                                               6/6
+
