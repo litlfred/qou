@@ -1,6 +1,5 @@
 ---
 # qou-ftuv
-$schema: bean/1.0.0
 title: LP-dual witnesses carry raw float64 by construction — draining needs the shared contract changed
 status: todo
 type: task
@@ -10,7 +9,7 @@ tags:
     - needs-owner
     - compute-accuracy
 created_at: 2026-08-10T09:13:32Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T03:55:23Z
 parent: qou-9nnz
 ---
 
@@ -2340,3 +2339,8 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+rho-k-h3a-lp-dual and onepb-status-dashboard at 0 raw float64. Only habiro-correction-shadow-price-test (59) left, and re-running it moves values (y_star 46.27 -> 0.0046), so it is not a mechanical drain.

@@ -1,6 +1,5 @@
 ---
 # qou-tfe7
-$schema: bean/1.0.0
 title: Drain Remaining 51 CODATA-2018 137.035999084, 7 Muon 137.035944, and 17 pyhecke Float64 Constants Across Compute Scripts
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-19T07:31:23Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T03:55:24Z
 parent: qou-3l2l
 ---
 
@@ -23,3 +22,8 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Re-measured on main (*.py under computations, tools, scripts): CODATA-2018 137.035999084 in 26 files (was 51), muon 137.035944 in 5 files (was 7). Not closed.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+Muon 137.035944 literals now only in comments. 137.035999084 (CODATA 2018 Cs recoil) is a declared deliberate choice in experimental_constants.py:280; changing it is an owner call.
