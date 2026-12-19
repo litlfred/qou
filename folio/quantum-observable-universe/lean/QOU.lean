@@ -1336,6 +1336,7 @@ import QOU.Core.RileyIdealTriangulations
 import QOU.Core.RileyKnotGroups
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
+import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyPoincareWords
 import QOU.Core.RingInverse
 import QOU.Core.RingMassLinkingThreeStrand
