@@ -193,3 +193,40 @@ Findings (scope a, nothing fitted, nothing wired):
 - Does not test the level dim_q(27), the A 100–150 bump or the bin swing, and no derivation shows G is the pairing coupling.
 
 Read with §15 (FCC cluster, ratio 1.365 for G·A) and §15c (Bratteli tower, ratio 2.45): three networks, three failures of "G ∝ 1/A". What is left untested is the jet / GS-filtration weighting of the Tait edges and the relabelling and cable averages.
+
+## 16. Re-audit against main (2026-12-19, main `7ee443f056`; branch merged with main, both overlapping Lean files recompiled `ok`)
+
+Request: re-run the SM-36 audit after the SM-36 row PRs, CKM, V_ud/g_A, PMNS, α_s, EW vev and Furey/Higgs landed. Read from the merged files and audit docs only; nothing re-derived, no probe re-run, no number changes. Coordination: the thread "Wire SM-36 rows to real operators" owns the row ledger; this section only maps results to my operator × gap matrix (§5) and does not edit a ledger.
+
+### 16a. Rows that gained a real operator or definition since Dec 12
+
+| Rows | Landed (PR, file) | What exists now | What is still a label |
+|---|---|---|---|
+| 1 | 14094, `Sm36YangMillsU1` | discrete field strength `F`, Yang-Mills functional on oriented triangles; d∘d = 0, gauge invariance, non-negativity | rows 3-4 theta (no 4-cochain wedge) |
+| 2-3 | 14100, `Sm36YangMillsNonAbelian` | `Fna` with the Lie bracket; abelian sector = row 1 | gauge covariance and non-abelian Bianchi not proved |
+| 5-10 | 14096, `Sm36FermionMultiplets` | multiplet ↔ row bijection, dimensions C(3,p)C(2,r), Vandermonde count of Λ^even K⁵ | no kinetic operator (16-fold doubling) |
+| 21-23 | `Sm36HiggsChainOrder` (7342e910c8, dce6fd32e8) | row 21 Conditional via covariant derivative Reading; rows 22-23 h-order of the σ⁸ chain | coefficients and couplings (premises) |
+| 24-27 | `Sm36YukawaVertex` | Conditional sandwich word Π_L σ⁸ Π_R; chirality flip divisible by h | all four are a Reading, no instance |
+| 32 | 14104, `Sm36MobiusCumulant` | cumulant of a set function, recursion, equals `mobiusThreeBodyCumulant` at three points | link to the Brunnian/Milnor invariant |
+| 33-35 | `Sm36RealOperators` | `jetOp` = Euler^n, all `jetDifferential` rows | other multi-indices return none |
+| second doublet | `Sm36SecondDoublet` | 8 missing term types as Markov-trace weights, w₃ + w₂₁ = 1 | derivative and fermion decorations |
+
+Overlap with my Dec 12 Lean (not removed; both compile): row 32 `SmRowsMobiusCumulant` (card-3 form, bridge, vanishing on additive energies) duplicates `Sm36MobiusCumulant` on the same object, and `SmRowsEulerBridge` (rows 34-35, `euler` of the h-monomials and of ħ) overlaps `Sm36RealOperators`. Mine adds the vanishing statements and the ħ computation; upstream is the general-n and Euler^n version. If the ledger thread wants one file per row, mine are the ones to retire to fsh-guts (never delete).
+
+### 16b. Which physics results change a cell of the §5 matrix
+
+| Result | Cell(s) changed | Effect |
+|---|---|---|
+| V_ud/g_A (15464): g_A⁰ = (5/3) tr_M(f₂), Cabibbo clause no-go (ratio of Markov traces vanishes at q = 1), sum rule 5/\|V_ud\|² = 48 g_A⁰ − 55 | G8 × H(2,1) (rows 28-29), G8 × K[2] | G8 K[2] "w" becomes **N**: the Cabibbo weights cannot be Markov-trace or quantum-dimension ratios. The axial clause is tr(f₂) = 1 − tr(e₁), the Temperley-Lieb relation I proved on the (2,1) representation (`SmRowsHookIdempotent`: E² = [2]E). It is a restatement, not a derivation; it stays a selection. |
+| PMNS (15465): seesaw relation invariant under M_R → λ M_R, m → λ⁻¹ m; M_R-free content m₃d₂² = m₂d₃²; A₄ gives only TM₂ | K[2] rows 30-31 × seesaw | My `kronSchur2 mNu mD mD MR = 0 ↔ MR·mNu = mD²` is exactly that rescaling-invariant content: the Schur complement cannot fix M_R. New **N**, and the audit's reason is structural (scale invariance), not numerical. |
+| CKM (15461, 15636): nearest-neighbour Cayley texture from a Z/5 selection rule, equivalent restatement over the vacuum algebra | Y rows 24-27 × G8, G15 | Yukawa rows gain a conditional texture (J ≠ 0). The 15464 audit proves the Cabibbo-class conjecture forces J = 0, so the two conditionals conflict; that is a cell conflict, not a gain. |
+| α_s (15487, 15565): relabel Selected; two-loop β cascade, 33 − 2N_f and 153 − 19N_f, Lean gap closed | rows 1-4 × α_s; rows 28-29 beta-slope cells | The cleared slopes I flagged as literals in C:363-366 (SM-literature slope arithmetic) now have a theorem (`StrongCouplingBetaCascade`) with the inputs tracked. The flag stays for the C-file literals themselves. No change to a G-cell. |
+| EW vev (15721): the doublet loop has two closures, −[2] (ε) vs +[2] (pivotal); β⁻ does not fix χ | H(3) rows 21-23, rows 28-29 | New obstruction on the sign of the loop; no row becomes derived. Relates to my row-30 "loop = Schur complement" lead (G11): the sign question applies to it too, so that lead is **w**, not P. |
+| Furey/Higgs (15749): SM in tri(ℍ) ⊕ tri(𝕆), Landau-Yang, Cayley-Dickson as iterated aether extension; N12 no reduction | rows 21-23, 36 | Gives a division-algebra route to the Higgs bidoublet; 𝕆 stays outside the Drinfeld-associator tower. No gap cell closes. Row 36 (Z[ker G_SM]) is untouched. |
+
+### 16c. Net effect on the ranked untried cells (§6)
+
+- Rank 1 (K[2] × y3) stays closed negative (§12). Rank 2 (K[2] × Lamb) is now weaker (vev loop sign, above). Ranks 3-4 (pairing, n-p ×2) are unchanged: three networks fail "G ∝ 1/A" (§15, §15c, §15d).
+- New negatives added: G8 × K[2] and K[2] × seesaw scale. New conflict recorded: CKM conditional B vs the V_ud/g_A Cabibbo-class conditional (J ≠ 0 vs J = 0).
+- Still untested and the only stateable leads: Tait-edge weights from jet / GS-filtration orders and the relabelling and cable averages on the pairing cell; rows 4, 5-10 kinetic operators (need a doubler-free premise); row 36.
+- The matrix cells mark what these merged audits say; I did not reopen each PR's proof. Scope (a), nothing wired, no Conditional row proposed.
