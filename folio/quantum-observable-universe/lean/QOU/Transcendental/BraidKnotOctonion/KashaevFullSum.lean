@@ -28,6 +28,7 @@ Archimedean step: T2 abs_kashaev_sub_model_le (the full Kashaev sum against its 
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevBeyondWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowSum
+import MathlibExt.RangeEqIco
 
 namespace QOU.Knot.FigureEightVolume
 
@@ -60,7 +61,7 @@ theorem kashaev_split {N W w : ℕ} (hwW : w ≤ 5 * N / 6 - W)
     omega
   rw [e4] at e3
   rw [kashaev_eq_sum]
-  rw [Finset.range_eq_Ico, ← e1, ← e2, ← e3, ← Finset.range_eq_Ico]
+  rw [Finset.range_eq_Ico_fun, ← e1, ← e2, ← e3, ← Finset.range_eq_Ico_fun]
   ring
 
 /-- **The whole invariant against the closed form.**

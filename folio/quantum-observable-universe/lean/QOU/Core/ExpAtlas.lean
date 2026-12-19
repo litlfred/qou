@@ -1,5 +1,6 @@
 import QOU.Core.CutAtlas
 import QOU.Core.ExpStep
+import MathlibExt.RangeEqIco
 
 /-!
 # QOU.Core.ExpAtlas — `exp` as an entire cut atlas, with its functional equation
@@ -73,7 +74,7 @@ theorem sum_absTerm_le (x : ℚ) {s : Finset ℕ} {m : ℕ} (hs : s ⊆ range m)
     ∑ k ∈ s, absTerm x k ≤ expRate x 0 := by
   calc ∑ k ∈ s, absTerm x k ≤ ∑ k ∈ range m, absTerm x k :=
         Finset.sum_le_sum_of_subset_of_nonneg hs (fun k _ _ => absTerm_nonneg x k)
-    _ = ∑ k ∈ Ico 0 m, absTerm x k := by rw [Finset.range_eq_Ico]
+    _ = ∑ k ∈ Ico 0 m, absTerm x k := by rw [Finset.range_eq_Ico_fun]
     _ ≤ expRate x 0 := sum_Ico_absTerm_le x (Nat.zero_le m)
 
 /-- Beyond the halving index the absolute terms decrease. -/

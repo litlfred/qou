@@ -305,11 +305,12 @@ noncomputable def pathHom' (x y : Word) (m : FreeMonoid Step) : obj E F x ⟶ ob
 
 /-- **The interpretation** of the path algebra in `𝒞`, between the words `x` and `y`. -/
 noncomputable def interp (x y : Word) : PA R →ₗ[R] (obj E F x ⟶ obj E F y) :=
-  Finsupp.linearCombination R (pathHom' E F D x y)
+  Finsupp.linearCombination R (pathHom' E F D x y) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 /-- `interp` on a basis element. -/
 theorem interp_single (x y : Word) (m : FreeMonoid Step) (r : R) :
-    interp D x y (Finsupp.single m r) = r • pathHom' E F D x y m :=
+    interp D x y (MonoidAlgebra.single m r) = r • pathHom' E F D x y m :=
   Finsupp.linearCombination_single R _ _
 
 /-- `interp` of a valid string of layers is its path. -/
@@ -319,7 +320,7 @@ theorem interp_pth {x y : Word} {π : List Step} (h : Valid x π y) :
 
 /-- `interp` vanishes on a basis element that is not valid from `x` to `y`. -/
 theorem interp_single_of_not_valid {x y : Word} {m : FreeMonoid Step} (h : ¬ Valid x m.toList y)
-    (r : R) : interp D x y (Finsupp.single m r) = 0 := by
+    (r : R) : interp D x y (MonoidAlgebra.single m r) = 0 := by
   simp [interp_single, pathHom', h]
 
 /-- `interp` preserves identities. -/
@@ -329,12 +330,13 @@ theorem interp_one (x : Word) : interp D x x 1 = 𝟙 _ := by
 /-- Induction principle for `supp R x y`. -/
 theorem supp_induction_single {x y : Word} {P : PA R → Prop} (h0 : P 0)
     (hadd : ∀ f g, P f → P g → P (f + g))
-    (hs : ∀ m r, Valid x (FreeMonoid.toList m) y → P (Finsupp.single m r))
+    (hs : ∀ m r, Valid x (FreeMonoid.toList m) y → P (MonoidAlgebra.single m r))
     {f : PA R} (hf : f ∈ supp R x y) : P f := by
-  rw [← Finsupp.sum_single f]
+  rw [← MonoidAlgebra.ofCoeff_coeff f, ← Finsupp.sum_single f.coeff, Finsupp.sum,
+    MonoidAlgebra.ofCoeff_sum]
   apply Finset.sum_induction _ P hadd h0
   intro m hm
-  exact hs m _ ((Finsupp.mem_supported R f).1 hf hm)
+  exact hs m _ ((MonoidAlgebra.mem_supported (R := R)).1 hf hm)
 
 /-- `interp` preserves composition on the hom-modules `supp R x y`. -/
 theorem interp_mul {x y z : Word} {f g : PA R} (hf : f ∈ supp R x y) (hg : g ∈ supp R y z) :

@@ -1,4 +1,5 @@
 import BraidKnotOctonion.HookSumRegisterBridge
+import MathlibExt.RangeEqIco
 
 /-!
 # The M₁ edge calculus: Fact A and the 1-Lipschitz diagonal lemma
@@ -366,13 +367,13 @@ theorem diagLen_area_bound (a : ℕ) :
       (∑ c ∈ Finset.Ico 0 a, diagLen μ c) + (∑ c ∈ Finset.Ico a (a + diagLen μ a), diagLen μ c)
         = ∑ c ∈ Finset.Ico 0 (a + diagLen μ a), diagLen μ c :=
     Finset.sum_Ico_consecutive _ (Nat.zero_le a) (Nat.le_add_right a _)
-  rw [← Finset.range_eq_Ico] at hsplit
+  rw [← Finset.range_eq_Ico_fun] at hsplit
   have h1 := mul_diagLen_le_sum μ a
   have h2 := triangle_le_sum_Ico μ a
   have h3 : ∑ c ∈ Finset.range (a + diagLen μ a), diagLen μ c
       = (∑ c ∈ Finset.range a, diagLen μ c)
         + ∑ c ∈ Finset.Ico a (a + diagLen μ a), diagLen μ c := by
-    rw [← hsplit, Finset.range_eq_Ico]
+    rw [← hsplit, Finset.range_eq_Ico_fun]
   omega
 
 /-- The diagonals are disjoint and sit inside the diagram, so any initial run of
@@ -616,7 +617,7 @@ theorem kappa_uniform_dot (D : ℕ → ℤ) (T : ℕ) (c : ℚ) :
       = c * ((D 0 - D T : ℤ) : ℚ) := by
   rw [← Finset.mul_sum]
   congr 1
-  rw [Finset.range_eq_Ico, ← sum_drop_eq D (Nat.zero_le T)]
+  rw [Finset.range_eq_Ico_fun, ← sum_drop_eq D (Nat.zero_le T)]
   push_cast
   rfl
 
@@ -639,7 +640,7 @@ identity, not an estimate. -/
 theorem sum_drop_diagLen :
     ∑ t ∈ Finset.range (μ.rowLen 0), ((diagLen μ t : ℤ) - (diagLen μ (t + 1) : ℤ))
       = (diagLen μ 0 : ℤ) := by
-  rw [Finset.range_eq_Ico, sum_drop_eq _ (Nat.zero_le _), diagLen_rowLen_zero]
+  rw [Finset.range_eq_Ico_fun, sum_drop_eq _ (Nat.zero_le _), diagLen_rowLen_zero]
   simp
 
 /-! ## The diagonal decomposition — the area constraint as an EQUALITY
@@ -749,7 +750,7 @@ theorem sum_diagLen_add_transpose {T T' : ℕ} (hT : μ.rowLen 0 ≤ T) (hT' : �
   classical
   have hsplit : ∑ r ∈ Finset.range T', diagLen μ.transpose r
       = diagLen μ.transpose 0 + ∑ r ∈ Finset.Ico 1 T', diagLen μ.transpose r := by
-    rw [Finset.range_eq_Ico]
+    rw [Finset.range_eq_Ico_fun]
     exact Finset.sum_eq_sum_Ico_succ_bot (by omega) _
   rw [hsplit, diagLen_transpose_zero,
     card_eq_sum_diagLen_add μ hT (le_of_lt hT')]
@@ -779,7 +780,7 @@ theorem areaUpper_add_areaLower_add_diagLen_zero :
         have := diagLen_le_rowLen_zero_sub μ 0
         omega
       simp [areaUpper, h, h0]
-    · rw [Finset.range_eq_Ico]
+    · rw [Finset.range_eq_Ico_fun]
       exact Finset.sum_eq_sum_Ico_succ_bot h _
   have := card_eq_sum_diagLen_add μ (T := μ.rowLen 0) (T' := μ.colLen 0)
     (le_refl _) (le_refl _)

@@ -5,6 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+import MathlibExt.RangeEqIco
 
 /-!
 # Masbaum's twist coefficients `c_{n,p}` (Masbaum 2003, Theorem 3.2)
@@ -124,7 +125,7 @@ theorem newton_eval {x : ℕ → K} (hx : Function.Injective x) (f : ℕ → K) 
     ∑ n ∈ range (m + 1), dividedDiff x f n * newtonP x n (x m) = f m := by
   unfold dividedDiff
   simp_rw [sum_mul]
-  simp only [range_eq_Ico]
+  simp only [range_eq_Ico_fun]
   rw [← sum_Ico_Ico_comm 0 (m + 1)]
   have h : ∀ i ∈ Ico 0 (m + 1), ∑ j ∈ Ico i (m + 1), f i / nodeQ x j i * newtonP x j (x m) =
       if i = m then f i else 0 := by

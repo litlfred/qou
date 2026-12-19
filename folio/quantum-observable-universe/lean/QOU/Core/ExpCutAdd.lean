@@ -1,4 +1,5 @@
 import QOU.Core.TrigStep
+import MathlibExt.RangeEqIco
 
 /-!
 # QOU.Core.ExpCutAdd — `exp (x + y) = exp x · exp y` on cuts, from divided powers
@@ -70,7 +71,7 @@ theorem expPartial_mul_sub (m : ℕ) (x y : ℚ) :
 
 /-- Partial sums of the absolute terms are bounded by the rate at `0`. -/
 theorem sum_range_absTerm_le (x : ℚ) (m : ℕ) : ∑ k ∈ range m, absTerm x k ≤ expRate x 0 := by
-  rw [range_eq_Ico]
+  rw [range_eq_Ico_fun]
   exact sum_Ico_absTerm_le x (Nat.zero_le m)
 
 /-- The defect bound in terms of absolute-term sums. -/

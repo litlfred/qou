@@ -14,6 +14,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import MathlibExt.RangeEqIco
 
 /-!
 # Spectral-Transform & `q`-Averaged Activated-Eigenvalue Bridge for Persistent Loop Current `I²`
@@ -207,7 +208,7 @@ theorem activated_spectral_q_average {K : Type*} [CommRing K]
       (Δ ^ 2 * Ring.inverse Γ0) * casimirGeneratingTrunc x N := by
   refine ⟨?_, ?_⟩
   · unfold fullSpectralSum activatedSpectralResolvent
-    rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos N)]
+    rw [Finset.range_eq_Ico_fun, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos N)]
     have hIco : Finset.Ico 1 (N + 1) = Finset.Icc 1 N := rfl
     rw [hIco]
     simp

@@ -1,4 +1,5 @@
 import QOU.Core.OddModulus
+import MathlibExt.RangeEqIco
 
 /-!
 # QOU.Core.TrigStep — cos and sin at rationals on cuts, with modulus and monotonicity
@@ -178,7 +179,7 @@ theorem abs_T_sub_le (e : ℕ) {x y X : ℚ} (hx : |x| ≤ X) (hy : |y| ≤ X) (
         rw [← mul_sub, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
     _ ≤ ∑ j ∈ range (2 * n + e + 1), Δ j := by
         have := sum_parity_le Δ (fun j => abs_nonneg _) e (n := 0) (m := n)
-        simp only [mul_zero, zero_add, ← range_eq_Ico] at this
+        simp only [mul_zero, zero_add, ← range_eq_Ico_fun] at this
         refine this.trans (sum_le_sum_of_subset_of_nonneg ?_ (fun j _ _ => abs_nonneg _))
         intro j hj; simp only [mem_range, mem_Ico] at hj ⊢; omega
     _ = ∑ j ∈ range (2 * n + e), Δ (j + 1) := by rw [sum_range_succ', hΔ0, add_zero]
@@ -186,7 +187,7 @@ theorem abs_T_sub_le (e : ℕ) {x y X : ℚ} (hx : |x| ≤ X) (hy : |y| ≤ X) (
         refine sum_le_sum fun j _ => ?_
         rw [absTerm, abs_of_nonneg hX]
         exact abs_dpow_succ_sub_le hx hy j
-    _ = (∑ j ∈ Ico 0 (2 * n + e), absTerm X j) * |y - x| := by rw [sum_mul, range_eq_Ico]
+    _ = (∑ j ∈ Ico 0 (2 * n + e), absTerm X j) * |y - x| := by rw [sum_mul, range_eq_Ico_fun]
     _ ≤ expRate X 0 * |y - x| :=
         mul_le_mul_of_nonneg_right (sum_Ico_absTerm_le X (Nat.zero_le _)) (abs_nonneg _)
 

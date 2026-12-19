@@ -248,7 +248,7 @@ which is invisible to a determinant being non-zero. -/
 section Bridge
 
 /-- Differentiating shifts the coefficient index and multiplies by the exponent. -/
-theorem coeff_pderiv [DecidableEq σ] (j : σ) (γ : σ →₀ ℕ) (g : MvPolynomial σ R) :
+theorem coeff_pderiv_shift [DecidableEq σ] (j : σ) (γ : σ →₀ ℕ) (g : MvPolynomial σ R) :
     coeff γ (pderiv j g) = ((γ j : R) + 1) * coeff (γ + Finsupp.single j 1) g := by
   induction g using MvPolynomial.induction_on' with
   | monomial s a =>
@@ -281,7 +281,7 @@ theorem coeff_pderiv_of_pos [DecidableEq σ] {j : σ} {s : σ →₀ ℕ} (hs : 
     coeff (s - Finsupp.single j 1) (pderiv j p) = (s j : R) * coeff s p := by
   have hle : Finsupp.single j 1 ≤ s := by rw [Finsupp.single_le_iff]; omega
   have hback : s - Finsupp.single j 1 + Finsupp.single j 1 = s := tsub_add_cancel_of_le hle
-  rw [coeff_pderiv, hback]
+  rw [coeff_pderiv_shift, hback]
   congr 1
   have hj : ((s - Finsupp.single j 1 : σ →₀ ℕ)) j = s j - 1 := by
     simp [Finsupp.tsub_apply, Finsupp.single_eq_same]
@@ -291,7 +291,7 @@ theorem coeff_pderiv_of_pos [DecidableEq σ] {j : σ} {s : σ →₀ ℕ} (hs : 
 
 /-- **A height bound for a partial derivative:** `H(∂ⱼ g) ≤ degⱼ(g) · H(g)` over `ℤ`.
 
-Immediate from `coeff_pderiv`, which is an *identity*: the coefficient of `γ` in `∂ⱼ g` is
+Immediate from `coeff_pderiv_shift`, which is an *identity*: the coefficient of `γ` in `∂ⱼ g` is
 `(γⱼ + 1)` times the coefficient of `γ + eⱼ` in `g`.  The factor `γⱼ + 1` is unbounded in
 `γ`, but it only ever multiplies a coefficient at exponent `γⱼ + 1` in the `j`-th variable —
 so beyond `degⱼ(g)` that coefficient is zero and the product vanishes.  The two cases in the
@@ -305,7 +305,7 @@ theorem abs_coeff_pderiv_le {g : MvPolynomial σ ℤ} {B : ℤ} (hg : ∀ m, |co
     |coeff γ (pderiv j g)| ≤ (degreeOf j g : ℤ) * B := by
   classical
   have hB : (0 : ℤ) ≤ B := le_trans (abs_nonneg _) (hg 0)
-  rw [coeff_pderiv, abs_mul]
+  rw [coeff_pderiv_shift, abs_mul]
   rcases eq_or_ne (coeff (γ + Finsupp.single j 1) g) 0 with h0 | hne
   · -- Past the degree in `xⱼ`: the shifted coefficient is zero, so the factor cannot matter.
     rw [h0, abs_zero, mul_zero]
@@ -325,7 +325,7 @@ theorem abs_coeff_pderiv_le {g : MvPolynomial σ ℤ} {B : ℤ} (hg : ∀ m, |co
 /-- **Differentiating does not enlarge the support:** `#supp(∂ⱼ g) ≤ #supp(g)`.
 
 The support-size half of what `MvPolynomial.abs_coeff_det_le` needs, alongside the height half
-above.  Same source, `coeff_pderiv`: it makes `γ ↦ γ + eⱼ` a map from `supp(∂ⱼ g)` into
+above.  Same source, `coeff_pderiv_shift`: it makes `γ ↦ γ + eⱼ` a map from `supp(∂ⱼ g)` into
 `supp(g)`, and that map is injective because addition cancels. -/
 theorem card_support_pderiv_le [DecidableEq σ] (j : σ) (g : MvPolynomial σ R) :
     (pderiv j g).support.card ≤ g.support.card := by
@@ -333,7 +333,7 @@ theorem card_support_pderiv_le [DecidableEq σ] (j : σ) (g : MvPolynomial σ R)
   · intro γ hγ
     simp only [Finset.mem_coe, mem_support_iff] at hγ ⊢
     intro h0
-    rw [coeff_pderiv, h0, mul_zero] at hγ
+    rw [coeff_pderiv_shift, h0, mul_zero] at hγ
     exact hγ rfl
   · intro a _ b _ hab
     have hab' : a + Finsupp.single j 1 = b + Finsupp.single j 1 := hab
@@ -371,7 +371,7 @@ theorem degreeOf_pderiv_lt [DecidableEq σ] {j : σ} {p : MvPolynomial σ R}
     degreeOf j (pderiv j p) < degreeOf j p := by
   have hstep : ∀ t ∈ (pderiv j p).support, t j + 1 ≤ degreeOf j p := by
     intro t ht
-    rw [mem_support_iff, coeff_pderiv] at ht
+    rw [mem_support_iff, coeff_pderiv_shift] at ht
     have hne : coeff (t + Finsupp.single j 1) p ≠ 0 := fun h => ht (by rw [h, mul_zero])
     have hmem : t + Finsupp.single j 1 ∈ p.support := mem_support_iff.mpr hne
     have hle := monomial_le_degreeOf j hmem
@@ -388,7 +388,7 @@ theorem degreeOf_pderiv_le [DecidableEq σ] (i j : σ) (p : MvPolynomial σ R) :
     degreeOf i (pderiv j p) ≤ degreeOf i p := by
   rw [degreeOf_le_iff]
   intro t ht
-  rw [mem_support_iff, coeff_pderiv] at ht
+  rw [mem_support_iff, coeff_pderiv_shift] at ht
   have hne : coeff (t + Finsupp.single j 1) p ≠ 0 := fun h0 => ht (by rw [h0, mul_zero])
   have hle := monomial_le_degreeOf i (mem_support_iff.mpr hne)
   simp only [Finsupp.add_apply] at hle
@@ -531,7 +531,7 @@ theorem exists_multiIndexOf_eq (α : σ →₀ ℕ) : ∃ l : List σ, multiInde
     obtain ⟨l, hl⟩ := ih
     exact ⟨List.replicate b a ++ l, by rw [multiIndexOf_append, multiIndexOf_replicate, hl]⟩
 
-/-- **Iterating `coeff_pderiv` along a list.**
+/-- **Iterating `coeff_pderiv_shift` along a list.**
 
 ⚠ The constant depends only on `γ` and `l`, **never on `g`** — the quantifier order matters,
 because the whole point is to pull a single factor out of an entire matrix row. -/
@@ -544,7 +544,7 @@ theorem exists_coeff_pderivList [DecidableEq σ] (l : List σ) (γ : σ →₀ �
     obtain ⟨c', hc', hstep⟩ := ih (γ + Finsupp.single j 1)
     refine ⟨(γ j + 1) * c', by positivity, fun g => ?_⟩
     have hcons : pderivList (j :: l') g = pderiv j (pderivList l' g) := rfl
-    rw [hcons, coeff_pderiv, hstep]
+    rw [hcons, coeff_pderiv_shift, hstep]
     have hidx : γ + Finsupp.single j 1 + multiIndexOf l' = γ + multiIndexOf (j :: l') := by
       rw [multiIndexOf_cons]; abel
     rw [hidx]
@@ -567,7 +567,7 @@ variables to get the operator family; then `constantCoeff` is a ring hom, so it 
 with the determinant, and the resulting scalar matrix is `diagonal c * coeffMatrix α f`.
 
 ⚠ **Where characteristic zero enters, and why it cannot be avoided here.** The `c i` are
-positive integers — products of exponents thrown off by `coeff_pderiv`. Their product must
+positive integers — products of exponents thrown off by `coeff_pderiv_shift`. Their product must
 be non-zero *in `K`*, which is exactly `CharZero`. Over `𝔽ₚ` the same construction can
 produce a genuinely zero determinant from an independent family, which is the multivariate
 face of the failure that makes the univariate converse false in characteristic `p`. -/

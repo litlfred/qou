@@ -5,6 +5,7 @@ import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import MathlibExt.RangeEqIco
 
 /-!
 # Ballot numbers `m_j(n) = C(n,j) − C(n,j−1)`
@@ -392,7 +393,7 @@ theorem ballot_sq_sum_fold (n : ℕ) :
       + (∑ k ∈ Finset.Ico (h + 1) (n + 2), (ballot n k) ^ 2)
       = ∑ k ∈ Finset.Ico 0 (n + 2), (ballot n k) ^ 2 :=
     Finset.sum_Ico_consecutive _ (Nat.zero_le _) (by omega)
-  rw [← Finset.range_eq_Ico] at hsplit
+  rw [← Finset.range_eq_Ico_fun] at hsplit
   have htail : ∑ k ∈ Finset.Ico (h + 1) (n + 2), (ballot n k) ^ 2
       = ∑ j ∈ Finset.range (n + 1 - h), (ballot n j) ^ 2 := by
     rw [Finset.sum_Ico_eq_sum_range]

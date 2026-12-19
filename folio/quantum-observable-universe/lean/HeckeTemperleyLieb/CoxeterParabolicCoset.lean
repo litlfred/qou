@@ -148,7 +148,7 @@ theorem isReduced_of_isReduced_concat {p : List B} {c : B}
     (h : cs.IsReduced (p ++ [c])) : cs.IsReduced p := by
   have h1 : ℓ (π (p ++ [c])) = p.length + 1 := by
     have := h
-    unfold IsReduced at this
+    unfold CoxeterSystem.IsReduced at this
     simpa using this
   have h2 : π (p ++ [c]) = π p * σ c := by
     rw [wordProd_append]
@@ -159,7 +159,7 @@ theorem isReduced_of_isReduced_concat {p : List B} {c : B}
     _ ≤ ℓ (π p) + ℓ (σ c) := cs.length_mul_le _ _
     _ = ℓ (π p) + 1 := by rw [cs.length_simple]
   have hle : ℓ (π p) ≤ p.length := cs.length_wordProd_le p
-  unfold IsReduced
+  unfold CoxeterSystem.IsReduced
   omega
 
 /-- **THE LIFTING LEMMA** (Bourbaki Lie IV §1 / BB Prop 2.4.4, core form),
@@ -195,10 +195,8 @@ theorem length_minRep_mul_wordProd (hexch : RightExchangeProp cs)
       have hπcat : π (ωu ++ p') = u * π p' := by
         rw [wordProd_append, ← hωeq]
       have hcat_red : cs.IsReduced (ωu ++ p') := by
-        unfold IsReduced
-        rw [hπcat, IH]
-        simp
-        omega
+        unfold CoxeterSystem.IsReduced
+        rw [hπcat, IH, length_append, ← hωlen, ← hωeq]
       have hdesc : cs.IsRightDescent (π (ωu ++ p')) c := by
         show ℓ (π (ωu ++ p') * σ c) < ℓ (π (ωu ++ p'))
         rw [hπcat]
@@ -229,6 +227,7 @@ theorem length_minRep_mul_wordProd (hexch : RightExchangeProp cs)
             cs.length_wordProd_le _
           have hc2 : (ωu.eraseIdx r).length + 1 = ωu.length :=
             List.length_eraseIdx_add_one hrlt
+          have hul : ℓ u = ωu.length := by rw [hωeq]; exact hωlen
           omega
         exact absurd (hu u'' hcoset) (not_le.mpr hlt)
       · -- deletion in the p'-part: contradicts reducedness of p' ++ [c]
@@ -239,7 +238,7 @@ theorem length_minRep_mul_wordProd (hexch : RightExchangeProp cs)
         have hLlen : ℓ (π p' * σ c) = p'.length + 1 := by
           rw [← hsplit]
           have h6 := hred
-          unfold IsReduced at h6
+          unfold CoxeterSystem.IsReduced at h6
           simpa using h6
         have hRlen : ℓ (π (p'.eraseIdx (r - ωu.length))) ≤ p'.length :=
           (cs.length_wordProd_le _).trans

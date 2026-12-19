@@ -3,6 +3,7 @@ import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Tactic
+import MathlibExt.RangeEqIco
 
 /-!
 # Negative-index polylogarithms as rational functions, and `ζ(−k)` without analytic continuation
@@ -418,7 +419,7 @@ theorem distSum_zero (N : ℕ) (ζ : K) (hN : 0 < N) (hζ : IsPrimitiveRoot ζ N
     have := hPa 0; simp only [pow_zero, twistExp, map_one, one_mul] at this
     rw [mul_comm]; exact this
   have hsplit : ∑ a ∈ Finset.range N, P a = P 0 + ∑ a ∈ Finset.Ico 1 N, P a := by
-    rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot hN]
+    rw [Finset.range_eq_Ico_fun, Finset.sum_eq_sum_Ico_succ_bot hN]
   have hS : (1 - E ^ N) * ∑ a ∈ Finset.Ico 1 N, twistLi K (ζ ^ a) 0 =
       ∑ a ∈ Finset.Ico 1 N, P a - ((N : K⟦X⟧) - 1) * (1 - E ^ N) := by
     rw [Finset.mul_sum, Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, Finset.sum_const,

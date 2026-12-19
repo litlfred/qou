@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.SYTHookFormulaBeta
 import MathlibExt.ListSorted
+import MathlibExt.RangeEqIco
 
 /-!
 # QOU.Mathlib.SYTHookFormulaBetaMonoid — the per-row FRT identity in any commutative monoid
@@ -88,9 +89,9 @@ theorem rowHookProdF_cons_mul (f : ℕ → M) (a c : ℕ) (r : List ℕ) (hca : 
   unfold rowHookProdF
   simp_rw [hLfac]
   have hsplit : Finset.range a = Finset.range c ∪ Finset.Ico c a := by
-    rw [Finset.range_eq_Ico, Finset.Ico_union_Ico_eq_Ico (Nat.zero_le c) hca]
+    rw [Finset.range_eq_Ico_fun, Finset.Ico_union_Ico_eq_Ico (Nat.zero_le c) hca]
   have hdisj : Disjoint (Finset.range c) (Finset.Ico c a) := by
-    rw [Finset.range_eq_Ico]; exact Finset.Ico_disjoint_Ico_consecutive 0 c a
+    rw [Finset.range_eq_Ico_fun]; exact Finset.Ico_disjoint_Ico_consecutive 0 c a
   rw [hsplit, Finset.prod_union hdisj]
   have hpre : ∏ j ∈ Finset.range c, f ((a - j) + (if j < c then 1 else 0) + cnt r j)
       = ∏ j ∈ Finset.range c, f ((a + 1 - j) + cnt r j) := by
@@ -126,7 +127,7 @@ theorem rowHookProdF_cons_mul (f : ℕ → M) (a c : ℕ) (r : List ℕ) (hca : 
       simp only [Finset.mem_range, Finset.mem_union, Finset.mem_Ico]
       omega
     have hdj : Disjoint (Finset.range (c + 1)) (Finset.Ico (c + 1) (a + 1)) := by
-      rw [Finset.range_eq_Ico]
+      rw [Finset.range_eq_Ico_fun]
       exact Finset.Ico_disjoint_Ico_consecutive 0 (c + 1) (a + 1)
     rw [hu, Finset.prod_union hdj]
   rw [hsplit2, Finset.prod_range_succ, hgc]

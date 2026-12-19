@@ -1,6 +1,7 @@
 import BraidKnotOctonion.CyclotomicCl3OrbitSum
 import Mathlib.NumberTheory.ZetaValues
 import MathlibExt.Polylogarithm
+import MathlibExt.RangeEqIco
 
 /-!
 # Archimedean `tsum` / `Real.cos` Specialisation of `CyclotomicCl3OrbitSum`
@@ -98,7 +99,7 @@ theorem cl3_orbit_sum_real (N : ℕ) (hN : 1 ≤ N) :
     intro m
     rw [← Finset.sum_div]
     have h := sum_cos_roots_real N m hN
-    rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega)] at h
+    rw [Finset.range_eq_Ico_fun, Finset.sum_eq_sum_Ico_succ_bot (by omega)] at h
     simp only [Nat.cast_zero, mul_zero, zero_mul, zero_div, Real.cos_zero] at h
     have h' : ∑ k ∈ Finset.Ico 1 N, Real.cos (2 * Real.pi * k * m / N)
         = (if N ∣ m then (N : ℝ) else 0) - 1 := by
