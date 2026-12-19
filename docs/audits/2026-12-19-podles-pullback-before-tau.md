@@ -110,7 +110,7 @@ is `ι ≫ φ` (`coeff_coact_comp`). Stage T0, `lean`-direct exit 0, sorry-free;
 `Classical.choice`, `Quot.sound` only.
 
 The tensor-product form (`δ_{X⊗Y}` through `δ_X ⊗ δ_Y` and the braided product of `L`), which
-needs a braiding, is §3a. Still open in route B: the same form on `End_M(m)`.
+needs a braiding, is §3a. The same form on `End_M(m)` is §3b.
 
 ### 3a. Preregistered 2026-12-19 16:35Z, before any proof: the tensor-product form
 
@@ -169,6 +169,19 @@ and its counit; its two zigzag identities are proved, not assumed.
   module category.
 * **If it fails:** record the failing step. If a compatibility condition on the action turns out
   to be needed after all, state it, and do not add it silently.
+
+**Result (2026-12-19, after the preregistration was pushed in 58b86df86c).** The prediction holds:
+`mul_coact` and `one_coact` in `QOU/PreTranscription/T0InternalEndComodule.lean`, with the claims
+and hypotheses as preregistered. The action appears only through `I.mul` and `I.one`, and no
+compatibility between the action and the braiding was used; `one_coact` does not use the braiding
+at all. The pairing `(ᘁE ⊗ ᘁE, E ⊗ E)` is `tensorExactPairing`, whose two zigzags
+(`unit₂_zigzag_right`, `unit₂_zigzag_left`) are proved. With it the Mathlib `coact` of `E ⊗ E` is
+`coact₂` by `rfl`, so `mul_coact` is `coact_natural` followed by §3a. `coact_unit` writes the
+coaction of `𝟙` as the unit `λ⁻¹ ≫ ι₀` of `L` followed by `ρ⁻¹`. Stage T0, `lean`-direct exit 0,
+sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound` only.
+
+With this, route B of lead 9 is formalised at T0: the internal end is a monoid (§3) and an
+`L`-comodule monoid. What stays after `τ` is the identification of `E` with `S²_{q,c}`.
 
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
