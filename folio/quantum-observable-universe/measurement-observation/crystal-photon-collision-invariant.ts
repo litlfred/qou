@@ -11,7 +11,6 @@ export default proposition({
   uses: [
     "def:observation",
     "def:photon",
-    "rem:lattice-layout",
   ],
   authorNotes: [
     {

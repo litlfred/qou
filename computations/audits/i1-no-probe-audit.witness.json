@@ -7526,12 +7526,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.ts",
+        "path": "content/quantum-observable-universe/particles-defined/categorical-neutron-unique.ts",
         "label": "prop:categorical-neutron-unique",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean",
+        "lean_path": "content/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 0,
@@ -7552,12 +7552,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/categorical-proton-unique.ts",
+        "path": "content/quantum-observable-universe/particles-defined/categorical-proton-unique.ts",
         "label": "prop:categorical-proton-unique",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+        "lean_path": "content/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 0,
@@ -7848,12 +7848,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/predicted-spectra/parity-violation-skein.ts",
+        "path": "content/quantum-observable-universe/particles-defined/parity-violation-skein.ts",
         "label": "prop:parity-violation-skein",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
+        "lean_path": "content/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,

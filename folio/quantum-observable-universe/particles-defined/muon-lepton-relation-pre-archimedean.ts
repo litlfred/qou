@@ -5,7 +5,6 @@ export default proposition({
   title: "The lepton relation for the muon before the archimedean step",
   lean: { ref: "qou:QOU.MassTheory.MuonRelation.MuonBlochRelation.toLeptonRelation" },
   uses: [
-    "conj:muon-lepton-relation",
     "prop:pre-archimedean-figure-eight-bloch-class",
     "rem:vol41-from-connector",
   ],

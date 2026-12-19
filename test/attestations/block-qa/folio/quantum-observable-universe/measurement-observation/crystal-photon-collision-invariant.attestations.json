@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/crystal-photon-collision-invariant",
-    "path": "folio/quantum-observable-universe/observations/crystal-photon-collision-invariant"
+    "id": "folio/quantum-observable-universe/measurement-observation/crystal-photon-collision-invariant",
+    "path": "folio/quantum-observable-universe/measurement-observation/crystal-photon-collision-invariant"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

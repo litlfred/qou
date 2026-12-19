@@ -259,6 +259,10 @@ export default chapter({
         "fcc-missing-bond-quadrupole-stiffness",
         "fcc-missing-bond-quadrupole-stiffness-proof",
         "inter-shell-operator",
+        "bond-factor-tree-vs-cycle",
+        "bond-factor-tree-vs-cycle-proof",
+        "fcc-site-sum-ball-limit",
+        "fcc-site-sum-ball-limit-proof",
       ],
     }),
 

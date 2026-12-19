@@ -8461,7 +8461,7 @@
   "QOUBlocks:PredictedSpectra.CategoricalNeutronUnique": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.CategoricalNeutronUnique",
-   "source": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8483,7 +8483,7 @@
   "QOUBlocks:PredictedSpectra.CategoricalProtonUnique": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.CategoricalProtonUnique",
-   "source": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8769,7 +8769,7 @@
   "QOUBlocks:PredictedSpectra.ParityViolationSkein": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.ParityViolationSkein",
-   "source": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8835,7 +8835,7 @@
   "QOUBlocks:PredictedSpectra.SchwingerMeasureUnit": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.SchwingerMeasureUnit",
-   "source": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.lean",
+   "source": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

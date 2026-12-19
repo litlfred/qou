@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/generation-twist-trace",
-    "path": "folio/quantum-observable-universe/observations/generation-twist-trace"
+    "id": "folio/quantum-observable-universe/particles-defined/generation-twist-trace",
+    "path": "folio/quantum-observable-universe/particles-defined/generation-twist-trace"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

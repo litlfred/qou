@@ -9890,7 +9890,7 @@
         "QOU.Torsion.CategoricalNeutron"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean",
       "lean_sha": "4a52c276d5e3",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9908,7 +9908,7 @@
         "QOU.Torsion.CategoricalProton"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
       "lean_sha": "d74e499c346d",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9940,7 +9940,7 @@
     "QOU.Archimedean.parity_violation_skein": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
       "lean_sha": "0896f1918ed9",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -10050,7 +10050,7 @@
     "QOU.Archimedean.SchwingerMeasureUnit.density": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.lean",
+      "lean_path": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.lean",
       "lean_sha": "9439692767ad",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"

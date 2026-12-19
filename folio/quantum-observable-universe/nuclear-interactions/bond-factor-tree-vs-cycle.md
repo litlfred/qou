@@ -14,4 +14,4 @@ For real $q > 0$ both conditions hold, so there the defect in (2) is nonzero.
 $$\mathrm{tr}(P\,C) - z\,\mathrm{tr}(P) = -\,\bar z^{\,t}\,(z - q)(z + q^{-1}).$$
 *Relative to the tree value $z\,\mathrm{tr}(P) = z^{t+2}$, each extra edge multiplies the defect by $\bar z/z$, and at the corpus parameter $\bar z/z = q^{-4}$.*
 
-So on the trace, the [bond-share conjecture](bond-share-is-contact-count.md)'s degree independence holds on every bond network that is a forest and fails as soon as a bond closes a cycle, most strongly for the shortest cycles when $q > 1$.
+So on the trace, the [bond-share conjecture](../observations/bond-share-is-contact-count.md)'s degree independence holds on every bond network that is a forest and fails as soon as a bond closes a cycle, most strongly for the shortest cycles when $q > 1$.

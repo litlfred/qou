@@ -1690,9 +1690,9 @@
    "lean_ref": "QOU.CategoricalNeutron.unique_up_to_isotopy",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean",
+   "file": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.ts"
+   "stmt_ts": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.ts"
   },
   {
    "label": "prop:q-hecke-eigenvalue",
@@ -2942,7 +2942,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Archimedean/parity_violation_skein.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.ts"
+   "stmt_ts": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.ts"
   },
   {
    "label": "prop:alpha-em-habiro-bar-involution",
@@ -5240,9 +5240,9 @@
    "lean_ref": "QOU.CategoricalProton.unique_up_to_isotopy",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+   "file": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.ts"
+   "stmt_ts": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.ts"
   },
   {
    "label": "prop:zeta8-witness-level2-su2",

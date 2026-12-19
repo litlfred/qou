@@ -204,6 +204,8 @@ export default chapter({
         "proton-normaliser-colour-closure",
         "cp-violation-spectral-form",
         "cp-violation-spectral-form-proof",
+        "proton-borromean-assembly-pre-archimedean",
+        "proton-borromean-assembly-pre-archimedean-proof",
       ],
     }),
 
@@ -447,6 +449,8 @@ export default chapter({
         "torus-link-t2n-genus-proof",
         "torus-hopf-stability",
         "torus-hopf-stability-proof",
+        "two-component-seifert-orbital-and-spin-stats",
+        "two-component-seifert-orbital-and-spin-stats-proof",
       ],
     }),
     section({

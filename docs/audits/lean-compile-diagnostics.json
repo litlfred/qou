@@ -2402,7 +2402,7 @@
       "lean_sha": "3d4829755e87",
       "checked_at": "2026-06-13T03:15:39.709Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean": {
+    "content/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean": {
       "errors": [],
       "lean_sha": "82267127a6e8",
       "checked_at": "2026-06-13T03:15:39.711Z"
@@ -2412,7 +2412,7 @@
       "lean_sha": "eea0a1ad4abb",
       "checked_at": "2026-06-13T03:15:39.712Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean": {
+    "content/quantum-observable-universe/particles-defined/categorical-proton-unique.lean": {
       "errors": [],
       "lean_sha": "364ab9d8b28a",
       "checked_at": "2026-06-13T03:15:39.715Z"
@@ -2532,7 +2532,7 @@
       "lean_sha": "de1b586729a3",
       "checked_at": "2026-06-13T03:15:39.774Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean": {
+    "content/quantum-observable-universe/particles-defined/parity-violation-skein.lean": {
       "errors": [],
       "lean_sha": "bb2dbdee56ac",
       "checked_at": "2026-06-13T03:15:39.776Z"

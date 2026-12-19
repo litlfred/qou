@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats",
-    "path": "folio/quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

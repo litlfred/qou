@@ -6290,7 +6290,7 @@
         "grep_hits": [
           "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean",
           "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean",
-          "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean"
+          "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -6310,7 +6310,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean",
-          "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+          "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
           "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean"
         ],
         "grep_hit": true,
@@ -19889,7 +19889,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.ts",
         "ref": "qou:QOU.CategoricalNeutron.unique_up_to_isotopy",
         "kind": "proposition",
         "pkg": "qou",
@@ -19900,7 +19900,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean"
+          "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19931,7 +19931,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.ts",
         "ref": "qou:QOU.CategoricalProton.unique_up_to_isotopy",
         "kind": "proposition",
         "pkg": "qou",
@@ -19942,7 +19942,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean"
+          "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -20561,7 +20561,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.ts",
+        "path": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.ts",
         "ref": "qou:QOU.Archimedean.parity_violation_skein",
         "kind": "proposition",
         "pkg": "qou",
@@ -20573,7 +20573,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/lean/QOU/Archimedean/parity_violation_skein.lean",
-          "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean"
+          "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -20719,7 +20719,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.ts",
+        "path": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.ts",
         "ref": "qou:QOU.Archimedean.SchwingerMeasureUnit.density",
         "kind": "definition",
         "pkg": "qou",
@@ -20732,7 +20732,7 @@
         "grep_hits": [
           ".lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/Density.lean",
           "folio/quantum-observable-universe/lean/QOU/Torsion/MassTraceIdentity.lean",
-          "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.lean"
+          "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,

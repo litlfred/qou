@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:fcc-site-sum-ball-limit",
   title: "The FCC site-sum Coulomb energy has the uniform-ball limit $c_{\\mathrm{fcc}}$",
   lean: { ref: "qou:QOU.Nuclear.FccBallCoulombLimit.fccSiteSumBall_limit" },
-  uses: ["conj:site-packed-charge", "conj:uniform-sphere-fcc-charge"],
+  uses: ["conj:site-packed-charge"],
   cites: ["lieb-narnhofer1975", "petrache-serfaty2017", "coldwell-horsfall-maradudin1960"],
   proofs: ["prf:fcc-site-sum-ball-limit"],
   tags: ["coulomb", "nuclear-radius", "fcc", "lattice-sum"],

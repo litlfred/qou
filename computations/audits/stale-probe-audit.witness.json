@@ -2524,7 +2524,7 @@
         "witness": "computations/probes/alpha-em-specht-and-form-b-c-monotone-probe.witness.json",
         "label": "prop:alpha-em-specht-exclusion-and-two-loop-monotone",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.md",
+        "md": "folio/quantum-observable-universe/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"

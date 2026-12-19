@@ -452,7 +452,7 @@
     "QOU.CategoricalNeutron.unique_up_to_isotopy": {
       "skipped": "decl-not-found",
       "ref_decl": "unique_up_to_isotopy",
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean"
+      "lean_path": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean"
     },
     "QOU.CategoricalProton.exists": {
       "skipped": "decl-not-found",
@@ -462,7 +462,7 @@
     "QOU.CategoricalProton.unique_up_to_isotopy": {
       "skipped": "decl-not-found",
       "ref_decl": "unique_up_to_isotopy",
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean"
+      "lean_path": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean"
     },
     "QOU.CategoricalQConnection.exists": {
       "skipped": "decl-not-found",
@@ -1435,7 +1435,7 @@
     },
     "QOU.Archimedean.parity_violation_skein": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
       "checked_at": "2026-11-21T22:22:03.309Z"
     },
     "QOU.Archimedean.PartialClosures.partial_closures_at_boundary": {
@@ -1499,7 +1499,7 @@
     },
     "QOU.Archimedean.SchwingerMeasureUnit.density": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.lean",
+      "lean_path": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.lean",
       "checked_at": "2026-11-21T22:06:31.446Z"
     },
     "QOU.Archimedean.sequential_build_always_normal_form": {

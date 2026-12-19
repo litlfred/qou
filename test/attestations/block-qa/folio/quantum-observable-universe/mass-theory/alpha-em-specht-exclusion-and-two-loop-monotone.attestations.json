@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone",
-    "path": "folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone"
+    "id": "folio/quantum-observable-universe/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone",
+    "path": "folio/quantum-observable-universe/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

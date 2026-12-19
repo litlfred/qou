@@ -26,7 +26,6 @@ export default definition({
     validation: "not_checked",
   },
   uses: [
-    "conj:schwinger-measure-computational-time",
     "prop:horizon-conformal-invariance",
     "def:boltzmann-constant",
   ],

@@ -32,9 +32,6 @@ export default theorem({
     "def:electron-knot",
     "prop:fermion-boson-knot-link",
     "prop:torus-hopf-stability",
-    "rem:electron-shells-hopf",
-    "conj:hydrogen-shell-writhe",
-    "rem:hydrogen-orbitals",
   ],
   cites: [
     "kassel2008",

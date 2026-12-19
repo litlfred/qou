@@ -6,7 +6,6 @@ export default proposition({
   lean: { ref: "qou:QOU.MassTheory.MuonRelation.coneBlochMass_relation" },
   uses: [
     "prop:muon-lepton-relation-pre-archimedean",
-    "rem:hbar-square-cone-jackson",
     "rem:vol41-from-connector",
   ],
   tags: ["muon", "cal-q", "bloch-group", "pre-archimedean", "ring-first", "punctured-torus-bundle"],

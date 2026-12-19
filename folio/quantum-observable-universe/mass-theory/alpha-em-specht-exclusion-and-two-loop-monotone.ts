@@ -12,8 +12,6 @@ export default proposition({
     "def:quantum-observable-universe",
     "def:aether-parameter",
     "prop:em-coupling-projection",
-    "conj:em-coupling-bring-zero-mode",
-    "conj:photon-ir-zero-mode-bring",
   ],
   cites: [
     "dipper-james1986",
