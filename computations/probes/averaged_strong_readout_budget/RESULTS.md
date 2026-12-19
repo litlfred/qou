@@ -325,3 +325,25 @@ rerun); the rerun reproduces S_G to 4.8e-9 MeV.
   b_pair). A single factor s moves the level and the stiffness together. After the kinetic term, the level wants
   roughly s = 1.06 to 1.11 (heavy to light), and the stiffness wants s = 18.62/10.48 = 1.78. So a uniform bond-factor
   change cannot close both. Reported only; the colour thread decides the factor.
+
+## Addendum 13 result (2026-12-19): corpus chiral-OPE tensor stiffness — PARTLY CLOSES
+
+Probe `tensor_stiffness_readout_probe.py`, witness `tensor-stiffness-readout.witness.json`. B13 = B9 - a_T (N-Z)^2/A,
+a_T^U = 2.933721743892 MeV (corpus, zero-fit, Lean `ChiralOpeFccTensorSymmetryStiffness`).
+
+| arm | asym. coeff. B9 | asym. coeff. B13 | P1 shift | verdict |
+|---|---|---|---|---|
+| G (primary) | -8.143 | **-5.209** | +2.934 (pass) | PARTLY CLOSES |
+| P | -14.590 | -11.657 | +2.934 (pass) | DOES NOT CLOSE |
+
+kappa (Coulomb slope) unchanged, -0.785 (G). Band errors (rescore sample, all signed negative), B9 -> B13:
+A 17-56 10.82 -> 11.68 %; A 57-150 8.91 -> 9.72 %; A 151+ 6.28 -> 7.78 %. The level gets worse because every
+added term is a cost; the level shortfall is the overall-size gap, worked in the unbonded-contact thread.
+
+Diagnostic, not scored: reading D (5.867 MeV) gives -2.275 on the G arm.
+
+Reading of the result. Of the isovector stiffness the readout needs, the corpus now derives: the cells
+(10.5 MeV, Addendum 10), the Pauli kinetic term (11.7 MeV, Addendum 9) and the OPE tensor term (2.9 MeV here).
+About 5.2 MeV (N-Z)^2/A is still missing on the G arm. Which of the two tensor readings (U, D) is right is an
+open corpus question, not decided here; the difference between them (2.9 MeV) is about half the remaining gap,
+so deciding it is now the highest-value step. Scope (a). Nothing is wired.
