@@ -29,7 +29,7 @@
     "young-tableaux",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.BraidKnot.MurphyBasisCanonical.murphyBasisT_isBasis",
+  "leanRef": "qou:QOU.BraidKnot.MurphyBasisCanonical.murphy_elements_isBasis",
   "text": "murphy-basis.md",
   "provenance": "authored"
 }

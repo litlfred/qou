@@ -73,4 +73,22 @@ theorem murphyBasisT_isBasis (q : K) [Invertible q] :
       Submodule.span K (Set.range (murphyBasisT (n := n) K q)) = ⊤ :=
   ⟨(murphyBasisT K q).linearIndependent, (murphyBasisT K q).span_eq⟩
 
+/-- **The Murphy elements, named, form a basis** of the canonical T-form: the family
+`x ↦ m_{s t}` (the Iwahori-side `mStar`, carried by the presentation isomorphism) is linearly
+independent and spans. Unlike the projection of `Module.Basis` fields, the family here is the
+explicit Murphy family, not the basis built from it. -/
+theorem murphy_elements_isBasis (q : K) [Invertible q] :
+    LinearIndependent K (fun x : MurphyIndex (n + 1) =>
+        (QOU.BraidKnot.Hecke.algEquiv K q n).symm
+          (QOU.BraidKnot.MurphyBasis.murphyStarFamily (n := n) K q x)) ∧
+      Submodule.span K (Set.range (fun x : MurphyIndex (n + 1) =>
+        (QOU.BraidKnot.Hecke.algEquiv K q n).symm
+          (QOU.BraidKnot.MurphyBasis.murphyStarFamily (n := n) K q x))) = ⊤ := by
+  have h : (fun x : MurphyIndex (n + 1) =>
+      (QOU.BraidKnot.Hecke.algEquiv K q n).symm
+        (QOU.BraidKnot.MurphyBasis.murphyStarFamily (n := n) K q x)) = murphyBasisT (n := n) K q := by
+    funext x; rw [murphyBasisT_apply, QOU.BraidKnot.MurphyBasis.murphyBasis_apply]
+  rw [h]
+  exact murphyBasisT_isBasis K q
+
 end QOU.BraidKnot.MurphyBasisCanonical

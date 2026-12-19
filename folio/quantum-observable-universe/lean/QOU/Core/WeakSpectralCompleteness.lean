@@ -352,4 +352,28 @@ instance carrierAlgebra_weakSpectralCompleteness {R : Type*} [CommRing R]
     WeakSpectralCompleteness R A s₁ s₃ s₅ (carrierAlgebra R s₁ s₃ s₅) :=
   ⟨carrierAlgebra_le_adjoin s₁ s₃ s₅⟩
 
+section FullStatement
+
+variable {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
+
+/-- **`prop:weak-spectral-completeness`, items 1–3 in one statement.** For commuting Hecke
+generators `σ₁, σ₃, σ₅` with the three unit hypotheses: the carrier algebra equals
+`R⟨σ₁, σ₃, σ₅⟩`, every joint projector lies in it, and the eight joint projectors are
+idempotent, pairwise orthogonal and sum to `1`. -/
+theorem weak_spectral_completeness_full (h : HeckeScalars R) {s₁ s₃ s₅ : A}
+    (h₁ : IsHeckeGen h s₁) (h₃ : IsHeckeGen h s₃) (h₅ : IsHeckeGen h s₅)
+    (u₂ : IsUnit (h.q ^ 4 - h.qi ^ 4)) (u₃ : IsUnit (h.q ^ 6 - h.qi ^ 6))
+    (u₄ : IsUnit (h.q ^ 8 - h.qi ^ 8)) :
+    (carrierAlgebra R s₁ s₃ s₅ = Algebra.adjoin R {s₁, s₃, s₅} ∧
+      ∀ p, joint h s₁ s₃ s₅ p ∈ carrierAlgebra R s₁ s₃ s₅) ∧
+    (∀ p, joint h s₁ s₃ s₅ p * joint h s₁ s₃ s₅ p = joint h s₁ s₃ s₅ p) ∧
+    (∀ p p', p ≠ p' → joint h s₁ s₃ s₅ p * joint h s₁ s₃ s₅ p' = 0) ∧
+    ∑ p : Bool × Bool × Bool, joint h s₁ s₃ s₅ p = 1 :=
+  ⟨weak_spectral_completeness h h₁ h₃ h₅ u₂ u₃ u₄,
+   joint_idempotent h h₁ h₃ h₅,
+   fun _ _ hne => joint_orthogonal h h₁ h₃ h₅ hne,
+   joint_sum_eq_one h s₁ s₃ s₅⟩
+
+end FullStatement
+
 end QOU.Conjectures
