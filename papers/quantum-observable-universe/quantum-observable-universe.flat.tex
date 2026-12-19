@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/26f05be49395afd0b55047eb489ef27e72ad8ec8}{\texttt{26f05be49}})}
+\date{2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/07510cc4c61e6a1f41e487552cb925ecaced5fff}{\texttt{07510cc4c}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/26f05be49395afd0b55047eb489ef27e72ad8ec8}{\texttt{26f05be49}})}
+{\large 2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/07510cc4c61e6a1f41e487552cb925ecaced5fff}{\texttt{07510cc4c}})}
 \end{center}
 
 \vspace{0.8em}
@@ -883,6 +883,8 @@ Row & Key & Status & Depends on rows \\
 \defterm{row-m-n-borromean-quadrupole}{neutron mass, Borromean diquark-quadrupole split} & \texttt{m\_\allowbreak{}n\_\allowbreak{}borromean\_\allowbreak{}quadrupole} & Conditional & \refterm{row-m-p}{proton-to-electron mass ratio} (neutron mass is proton mass plus the Borromean diquark-quadrupole split); \refterm{row-delta-m-np-borromean-quadrupole}{neutron-proton mass difference, Borromean diquark-quadrupole split} (adds the Borromean diquark-quadrupole nucleon mass split) \\
 \defterm{row-delta-m-np-borromean-quadrupole}{neutron-proton mass difference, Borromean diquark-quadrupole split} & \texttt{delta\_\allowbreak{}m\_\allowbreak{}np\_\allowbreak{}borromean\_\allowbreak{}quadrupole} & Conditional & \refterm{row-m-p}{proton-to-electron mass ratio} (proton calibration fixes q0 and sets the hadronic rest-mass scale) \\
 \defterm{row-delta-m-np-borromean-quadrupole}{neutron-proton mass difference, Borromean diquark-quadrupole split} & \texttt{delta\_\allowbreak{}m\_\allowbreak{}np\_\allowbreak{}borromean\_\allowbreak{}quadrupole} & Conditional & \refterm{row-m-p}{proton-to-electron mass ratio} (proton calibration fixes q0 and sets the hadronic rest-mass scale) \\
+\defterm{row-q-alpha-deformed-level-pairing}{alpha-decay Q-values with pairing on deformed levels} & \texttt{q\_\allowbreak{}alpha\_\allowbreak{}deformed\_\allowbreak{}level\_\allowbreak{}pairing} & Selected & \refterm{row-binding-deformed-level-pairing}{binding with pairing on deformed levels} (Q\_alpha computed on the deformed-level pairing binding) \\
+\defterm{row-binding-deformed-level-pairing}{binding with pairing on deformed levels} & \texttt{binding\_\allowbreak{}deformed\_\allowbreak{}level\_\allowbreak{}pairing} & Selected & no other row \\
 \defterm{row-binding-pauli-ladder}{binding with Pauli ladder} & \texttt{binding\_\allowbreak{}pauli\_\allowbreak{}ladder} & Conditional & \refterm{row-tetrahedral-3d-simplicial}{3D tetrahedral production binding} (production binding minus the ladder energy) \\
 \defterm{row-tetrahedral-3d-simplicial}{3D tetrahedral production binding} & \texttt{tetrahedral\_\allowbreak{}3d\_\allowbreak{}simplicial} & Conditional & no other row \\
 \defterm{row-binding-pauli-ladder-edge-share}{binding with Pauli ladder and edge share} & \texttt{binding\_\allowbreak{}pauli\_\allowbreak{}ladder\_\allowbreak{}edge\_\allowbreak{}share} & Conditional & \refterm{row-tetrahedral-3d-simplicial}{3D tetrahedral production binding} (production binding with bond share Markov parameter to the power n\_t/n\_e and minus the ladder energy) \\
@@ -73161,6 +73163,19 @@ At the proton-anchored modulus $q_0 > 1$, electron rest-energy scale $m_e$, Form
 \end{enumerate}
 
 The algebraic number-variance positivity, single-shell Racah recovery, sub-critical Lipkin--Nogami stabilization, species-resolved four-parity differences, shared-$A$-core quadratic shape-relaxation identities, and Pauli blocking sign laws are proved in \hyperref[thm:lipkin-nogami-shared-core-qbeta-qalpha]{the Lipkin--Nogami number-projection, shared-core shape-relaxation, and Pauli pair-core blocking theorem}; no unconditional identification of these physical scale parameters is assumed.
+\end{conjecture}
+
+\begin{conjecture}[{Shell and pairing energy on the $\Delta N \le 2$ deformed oscillator levels}]
+  \label{conj:deformed-level-pairing-shell}
+  \blockannot[spec]{conj:deformed-level-pairing-shell}{QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShell}{quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.md}
+  \uses{conj:lipkin-nogami-shared-core-qbeta-qalpha, def:q-angular-momentum}
+For $A \ge 100$ the shell and pairing part of the production binding is better described on the levels of a deformed oscillator than on spherical subshells. The levels diagonalise
+$H =\allowbreak{} s\,H_{\mathrm{osc}}(f) -\allowbreak{} 2C_K\,\boldsymbol\ell\cdot\mathbf{s} -\allowbreak{} D\bigl(\ell^2 -\allowbreak{} \tfrac12 N(N+\allowbreak{}3)\bigr),$
+with quadrupole and hexadecapole deformation, the hexadecapole operator $r^2 Y_{40}$ kept only between oscillator shells with $\vert \Delta N\vert  \le 2$, $C_K = \rho(q_0)\,(q_0-1)/2$ and $D =\allowbreak{} D_{\mathrm{Thomas}} =\allowbreak{} (q_0-\allowbreak{}1)/(4q_0^2)$, both those of production. On these levels the shell energy is Strutinsky's (order 6, width $1.2\,\hbar\omega$) and the pairing correction is Lipkin–Nogami's measured from a uniform ladder, $\delta P =\allowbreak{} -(E_{\mathrm{corr}} -\allowbreak{} E_{\mathrm{corr}}^{\mathrm{ladder}})$, with production's pairing gap $3w_{\mathrm{tet}}/\sqrt A$; an odd particle number takes the mean of its two even neighbours. The binding is the production core minus $\hbar\omega$ times this shell-plus-pairing at the deformation that minimises it together with the liquid-drop surface and Coulomb cost, over a finite grid that contains the sphere.
+
+What is proved, without any measured value, over an ordered commutative ring: truncating to $\vert \Delta N\vert  \le 2$ keeps the operator symmetric and leaves $r^2$ itself whole, while widths add under products, so the cut only removes the $\vert \Delta N\vert  = 4$ tail; the pairing correction vanishes on the uniform ladder; the minimum over the grid is attained and never positive, because the sphere costs nothing; hence deforming can only add binding, and with one level scheme for both species the term is symmetric under $Z \leftrightarrow N$. The Thomas strength lies inside the magic-number window $0.02014 < D < 0.02556$. The spin–orbit term is the classical $\ell\cdot s$, whose doublet splitting $j_+(j_++1) - j_-(j_-+1) = 2\ell + 1$ is the exponent of the ribbon-twist ratio $q^{2\ell+1}$; with the $q$-Casimir $J_q^2(j) = [j]_q[j+1]_q$ (\hyperref[def:q-angular-momentum]{$q$-angular momentum}) in its place the splitting becomes the quantum dimension, $[j_+\allowbreak{}]_q[j_+\allowbreak{}+1]_q -\allowbreak{} [j_-\allowbreak{}]_q[j_-\allowbreak{}+1]_q =\allowbreak{} [2\ell+\allowbreak{}1]_q$ for $j_\pm = \ell \pm \tfrac12$, proved over any commutative ring in the variable $a$ with $q = a^2$, for $a$ a unit. The two agree to first order in $\log q$ and differ only in their $\ell$-dependence.
+
+What is assumed is the shape of the energy: one deformed mean field per nucleus, the $\vert \Delta N\vert  \le 2$ cut, the Strutinsky average and the ladder reference for pairing. These are model premises with physical inputs ($\hbar\omega$, the liquid-drop surface energy), so the conjecture cannot be proved inside the corpus. The levels are computed in floating point; the truncation at $N_{\max} = 26$ is certified against $N_{\max} = 25$ to below $1$ keV.
 \end{conjecture}
 
 \section{Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\alpha$ Tunneling}
