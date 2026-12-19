@@ -312,7 +312,6 @@ export default chapter({
         "qbeta-counit-closed-form",
         "qbeta-counit-closed-form-proof",
         "qbeta-counit-descending-comparison",
-        "qbeta-counit-transition",
         "qbeta-trace-counit-convergence",
         "delta-pre-archimedean",
         "delta-pre-archimedean-proof",

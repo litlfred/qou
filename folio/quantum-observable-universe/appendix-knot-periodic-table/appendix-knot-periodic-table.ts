@@ -51,7 +51,6 @@ export default chapter({
         "particle-nf-table-table-data",
         "gg-hadron-datum-table",
         "gg-hadron-datum-table-data",
-        "gluon-model-comparison",
       ],
     }),
     section({

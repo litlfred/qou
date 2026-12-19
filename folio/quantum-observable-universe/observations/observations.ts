@@ -502,7 +502,6 @@ export default chapter({
       blocks: [
         "breit-wheeler-pair-creation-intro",
         "pair-creation-energy",
-        "breit-wheeler-observation",
       ],
     }),
 
