@@ -185,8 +185,13 @@
    "1.247": "X + 1/X"
   }
  },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure knot-invariant algebra; no q0-dependent field",
  "computation": "aomega-m3-pretzel-stokes-x-exact",
  "scriptFile": "aomega_m3_pretzel_stokes_x_exact_probe.py",
- "q0Anchor": "independent",
- "q0AnchorReason": "pure knot-invariant algebra; no q0-dependent field"
+ "scriptHash": "a81ec6895025",
+ "scriptCommitSha": "84acc5b4a145738f560a7f87d4e3b97b0a8a2aa1",
+ "commitSha": "c8987eabca67062b9b72d6d34eef051108bfbc46",
+ "computedAt": "2026-12-19T04:55:16.535365+00:00",
+ "durationMs": 0
 }

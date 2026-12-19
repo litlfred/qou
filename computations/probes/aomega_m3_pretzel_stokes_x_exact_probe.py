@@ -101,5 +101,10 @@ out = {'name': 'aomega-m3-pretzel-stokes-x-exact', 'engine': 'python+sympy', 'au
        'assertions': assertions, 'data': {'S_I_to_II_offdiag': rows, 'GZ_M_c_from_real': {r: str(M_c_from_real[r]) for r in REAL}}}
 for a in assertions: print(a['label'], a['passed'])
 if '--write' in sys.argv:
+    from qou_substrate.witness import WitnessBuilder, q0_stamped
+    out = q0_stamped(out, "independent", "pure knot-invariant algebra; no q0-dependent field")
+    out.setdefault('computation', 'aomega-m3-pretzel-stokes-x-exact')
+    WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python+sympy", q0_anchor="independent",
+                                            q0_anchor_reason=out['q0AnchorReason'])
     json.dump(out, open(sys.argv[sys.argv.index('--write') + 1], 'w'), indent=1)
 sys.exit(0 if all(a['passed'] for a in assertions) else 1)
