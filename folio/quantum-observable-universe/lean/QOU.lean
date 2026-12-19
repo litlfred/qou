@@ -2980,6 +2980,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevRatioQuartic
 import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticAt
 import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticSaddle
 import QOU.Transcendental.BraidKnotOctonion.FourOneModelWindow
+import QOU.Transcendental.BraidKnotOctonion.KashaevWindowTermModel
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour.HasDerivAtInvSinSq
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour.HasDerivAtNegTwoCosDivSinCube
@@ -3932,6 +3933,7 @@ import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.IsCompactSQ
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.SetIntegralSQEq
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.ZagierCOde
 import QOU.Transcendental.MassTheory.eos_borromean_cfl
+import QOU.Transcendental.MathlibExt.AbsExpSecondOrderLe
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple
