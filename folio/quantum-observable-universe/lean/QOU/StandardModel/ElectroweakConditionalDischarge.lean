@@ -84,7 +84,7 @@ The `ℝ`-valued reductions that used to follow (the minimal bridge class
 `QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal` (names unchanged). In
 those reductions the electroweak loop sign is **not** discharged: the `SU(2)_L` content of the
 loop is the premise `sector_group` of `EwVevReducedHypotheses`, which they build into their
-statement and close by `rfl`.
+statement and close by `rfl`. The sign premise is the named premise `EwLoopClosedThroughEps` (`QOU.StandardModel.EwLoopClosedThroughEps`): the vev loop is closed through ε, which gives `σ = -1` (`ewLoopClosedThroughEps_signs`).
 
 -- Ref: [leitner2026] QOU Standard Model electroweak VEV conditional discharge, bean qou-vhm1
 -- Ref: [edge1978] Edge, Bring's curve, J. London Math. Soc. 1978

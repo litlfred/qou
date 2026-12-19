@@ -34,7 +34,10 @@ class EwVevReducedHypotheses (q Nv treeTerm zeroMode s c αloop b0 : ℝ) (k : �
   dressing_exponent : k = 1
   /-- Uniform per-carrier zero-mode rule, three carriers on `Σ₄`. -/
   zero_mode : zeroMode = perCarrierZeroMode 3 4
-  /-- Sector assignment: the loop dressing the vev sector is the SM `SU(2)_L` loop. -/
+  /-- Sector assignment: the loop dressing the vev sector is the SM `SU(2)_L` loop. With
+  `sign_rule` it carries the vev loop sign `s = -1`, whose named premise is
+  `EwLoopClosedThroughEps` (`QOU.StandardModel.EwLoopClosedThroughEps`): the vev loop is closed
+  through ε. -/
   sector_group : b0 = oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)
   /-- Sign rule `s = sgn b₀` (`signRule`; `b₀ < 0` anti-screening gives `s = −1`). -/
   sign_rule : s = signRule b0

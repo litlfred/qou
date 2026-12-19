@@ -2939,6 +2939,7 @@ import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.VevDoubletLoopClosure
+import QOU.StandardModel.EwLoopClosedThroughEps
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel

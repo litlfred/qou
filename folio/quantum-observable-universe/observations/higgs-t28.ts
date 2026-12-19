@@ -26,6 +26,7 @@ export default conjecture({
     "genus-3",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-19", body: "Owner card answer (Carl, 01:09:55Z 2026-12-19, card cmsg_01CLiYvjTLE97k3bqmy2GDQMPNsXFZMGQmAxzBHsMcZV6Q), verbatim \"Label D1 fitted, add D4 derived\": the Higgs dressing H/W = D¹ (H/Z = D⁻¹), D = [2]_q/2, stays and is labelled as matched to measured masses (fitted); beside it the derived H/W = D⁴, H/Z = D² from the one sewing rule D^{−χ} with T(2,8) of Seifert genus 3, and the parity lemma (two-component H gives an even exponent). No computed value changed. Lean: `sewing_exponent_ratios`, `two_component_chi_even` in this block's .lean. Evidence: /mnt/project-files/ew-vev-attack-2026-12-18/N12T/result.md." },
     { kind: "status", date: "2026-12-15", body: "The plain knot facts are proved in prop:torus-link-t2n-genus: T(2,8) is a two-component link with Conway polynomial z⁷ + 6z⁵ + 10z³ + 4z and Seifert genus 3 (χ = 2 − 8, μ = 2), and T(2,2k) has genus k − 1, the Genus column of the table. The Divisors-spanned column, the spin-0 reading and the mass formula stay conjectural; the block is not relabelled. Braid-pullback series, brief I (owner \"work newly tractable\", 2026-12-15)." },
     {
       kind: "caveat",
