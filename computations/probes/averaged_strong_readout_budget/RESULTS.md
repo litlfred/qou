@@ -82,3 +82,15 @@ Witness: `ground-state-readout.witness.json`.
   local maximum reached from a seed is mirror symmetric only because the seed is chosen at min(Z, N),
   which is the current convention, not the theorem. Wiring the theorem-backed readout needs either the
   exact maximum or a proof that the ascent reaches it.
+
+## Addendum 4 result (exact maximum by integer program): PARTIAL, run stopped
+
+The HiGHS run (exact_maximum_ip.py, preregistered as Addendum 4) stopped when the session went idle
+on 2026-12-14 about 11:38Z, after 17 of the 28 sampled A > 16 nuclides; no witness was written. The
+raw log is kept as exact-maximum-ip-partial.log. What it shows, for the nuclides it reached:
+- The swap search of Addendum 3 is NOT the maximum: the integer program finds strong parts larger by
+  0.9 to 21 MeV (e.g. Z=26 N=34 +10.4, Z=50 N=70 +18.0, Z=67 N=93 +21.2 MeV).
+- Only Z=22 N=28 was proved optimal; from Z=50 up HiGHS hit its 300 s limit with a dual gap of up to
+  35 MeV, so those values are still lower bounds.
+- Consequence: the Addendum-3 ground-state table understates the ground-state readout, so its
+  errors (which were already below production for A > 16) are not final. Not rescored here.
