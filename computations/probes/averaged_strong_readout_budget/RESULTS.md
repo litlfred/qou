@@ -214,3 +214,35 @@ Script `isobar_coulomb_probe.py`, witness `isobar-coulomb.witness.json`. 79 nucl
   model over-binds asymmetric nuclei by roughly the whole classical symmetry energy (SEMF a_A is about
   23 MeV). This is diagnostic, not part of the verdict. It agrees with the earlier finding that the
   beta-decay log-coordinate error was mostly missing symmetry energy.
+
+## Addendum 9 result: the corpus kinetic Pauli term supplies about 60 % of the missing asymmetry
+
+Probe `pauli_ladder_readout_probe.py`, witness `pauli-ladder-readout.witness.json`. The term is the corpus
+`ladder_shift` (pauli_ladder_conditional.py), eps_F = 35.0231 MeV, a_kin = eps_F/3 = 11.6744 MeV; nothing
+chosen or fitted.
+
+Isobar asymmetry coefficient of dB = B_AME - B (mean over the 7 isobars A = 160 to 280, MeV x (N-Z)^2/A):
+
+| arm | before | after | shift | P1 (shift = 11.7 +/- 2) | verdict |
+|---|---|---|---|---|---|
+| G (swap ground state) | -19.84 | **-8.14** | +11.70 | pass | PARTLY CLOSES |
+| P (production placement) | -26.29 | -14.59 | +11.70 | pass | PARTLY CLOSES |
+
+G arm after, per isobar: -6.2, -11.4, -4.2, -9.6, -9.4, -10.5, -5.8 (all still negative). The E_C
+coefficient kappa does not move (-0.787 -> -0.785), so the Coulomb-shaped part of the Addendum-8 signal
+is separate from the asymmetry.
+
+Band errors on the 28 nuclides (IP-best placement), mean |B - AME|/AME, signed in brackets:
+
+| band | before | after |
+|---|---|---|
+| 17-56 (4) | 7.14 % (-7.14) | 10.82 % (-10.82) |
+| 57-150 (10) | 5.68 % (-5.68) | 8.91 % (-8.91) |
+| 151+ (14) | 1.59 % (-0.29) | 6.28 % (-6.28) |
+
+Reading. The corpus kinetic term enters exactly as stated (P1) and removes about 11.7 of the roughly
+20 MeV missing asymmetry; about 8 MeV remains, which is the size the corpus assigns to its other half,
+labelled Reading (virial), not added here. But every band now under-binds: before the term, the strong
+readout's missing asymmetry was hiding a level shortfall. So the strong part is short twice over: a
+remaining asymmetry of about -8 MeV x (N-Z)^2/A, and a volume-level shortfall of about 6 % at A > 150
+(about 9 % mid, 11 % light) once the kinetic term is in. Scope (a): one corpus term on one readout.
