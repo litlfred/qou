@@ -52,3 +52,7 @@ Stays `todo`: the 17 `open`-status beans and the items above.
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Claimed by session https://claude.ai/code/session_0151ZZJvwiZvJiZySWT1zSBP (thread "Shrink generated bean and doc pages", follow-on work). Measured on the beans branch at 1d15ec43420 (7,747 files): `scripts/check-beans.sh` 14 problems (8 beans with `id:` in place of the `# <id>` line, one duplicate id `qou-pcit`); 8 beans with `status: open` (`qou-cj01..07`, `qou-cj90`, under the held meta-epic `b9cj`); 0 dangling parents; 47 open non-milestone beans with no parent.
+
+Done in this pass (beans branch ebaee5fa0c6): 10 malformed id lines fixed; duplicate `qou-pcit` merged (second file re-issued as `qou-pci2`, scrapped, body kept); 16 orphans re-parented, each with a dated note. `check-beans.sh` 14 -> 4, and all 4 are `beans/defs/README.md`, a generated folder README the checker reads as a bean (checker should skip it; a qou script change, not made here).
+
+Left, and why: 31 open orphans are mathematics or research beans (e.g. `qou-jpyb`, `qou-t3of`, `qou-mrir`, `qou-kbr1`, `qou-jsjv`, `qou-tpcm`, `qou-pylz`, `qou-377n`, `qou-joo1`, `qou-i9et`, `qou-8t9i`, `qou-t3bo`, `qou-k4lp`, `qou-ijqk`, `qou-4dm5`, `qou-nm1o`, `qou-u7cl`, `qou-5m3c`, `qou-zjf8`, `qou-nqnx`) whose epic is a topical call for their owning threads. The 8 `status: open` beans (`qou-cj01..07`, `qou-cj90`) are still under the held meta-epic and untouched. Duplicate per-block children under `qou-pcit` go to qou-bstl.
