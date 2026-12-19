@@ -16,6 +16,7 @@
     "papers/quantum-observable-universe/blocks/lem-coaction-defect-composition"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2CoactionDefect.coaction_defect_composition",
+  "leanVerified": true,
   "text": "coaction-defect-composition-proof.md",
   "provenance": "authored"
 }

@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-dq-square-varying-parameter"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2DqVaryingParameter.q_dirac_weitzenbock",
+  "leanVerified": true,
   "text": "q-dirac-weitzenbock-proof.md",
   "provenance": "authored"
 }

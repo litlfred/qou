@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/lem-coaction-defect-composition"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2CoactionDefect.connection_jet_of_coaction",
+  "leanVerified": true,
   "text": "connection-jet-of-coaction-proof.md",
   "provenance": "authored"
 }

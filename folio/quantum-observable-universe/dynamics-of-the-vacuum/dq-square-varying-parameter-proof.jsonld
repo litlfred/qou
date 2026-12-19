@@ -16,6 +16,7 @@
     "papers/quantum-observable-universe/blocks/prop-dq-square-varying-parameter"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2DqVaryingParameter.dq_square_varying_parameter",
+  "leanVerified": true,
   "text": "dq-square-varying-parameter-proof.md",
   "provenance": "authored"
 }
