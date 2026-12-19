@@ -157,3 +157,4 @@ Still open (the whole of what remains): no `ModularCategory` notion exists in Ma
   (a) generic MathlibExt: dimR (X ⊗ Y) = dimR X * dimR Y and dimR additive on biproduct retracts; then the JW fusion [n]⊗[0] ≅ JW_{n+1} ⊕ JW_{n-1} (MvN corners, TLTensorCorner) gives dimR JW_n = [n+1] by recursion;
   (b) level-wise: trR (gl φ) on inclG [n] = τ_n(φ)·δ^{n+1}·𝟙 via vpowIso and nested cups.
   (a) reuses existing corner isos and keeps the hard work generic; prefer it. Then S_ij = trR of the double braiding on JW_i ⊗ JW_j via TLCableLoop.cable_row_eq_sMatrix.
+- 2026-12-19: reuse candidates for step 2b (from main review): QuantumSl2 quantum trace and Clebsch–Gordan over a ring (#15644, #15687, #15690); open #15926 (dim Hom(1,V^{⊗2k}) = Catalan), #15956 (TL Wedderburn blocks), #16012 (Markov trace = Ocneanu trace). Check these before building the fusion route.
