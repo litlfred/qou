@@ -1050,3 +1050,13 @@ Was in-progress with no bean update since 2026-09-13 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-19T17:55Z — state check (thread "Finish mixing and electroweak PRs"); claim not kept
+The body above stops at 2026-11-29. The December work that bears on E_EM is all on main, but none of it is linked here:
+- #10962 (merged 12-03): n−p Coulomb pair term on the shared H-cell. Ratio −3^{1/3}/3, about −0.37 MeV at c = q0² (owner ruling; Conditional on CellFibreSteps).
+- np_em_cell_and_strand (#11082, 12-12): a 2×3 grid of nucleon cell (N0 H-cell, N1 FCC contact ball) by strand charge (S0 point, S1 nucleon cloud, S2 contact balls). The ratios are c-free, from −0.481 to −0.938 × the AME 3He−3H split. Three cells land in the literature band, but **no cell is derived**: N1 and S2 rest on a touching-ball hypothesis the corpus does not force, and picking a cell by the band would be a fit.
+- np_em_unit_magnetic (#11053): EM unit reduced to α·m_π. The magnetic term has the opposite sign to Coulomb (Lean NucleonEMMagneticSign.magnetic_opposes_coulomb); its size under a reading is +0.010 MeV.
+- docs/audits/2026-12-17-sm-wall4-cottingham-jm-hyperfine.md: the intra-nucleon EM scale premise is un-instantiated (owner default Option 1), behind the string tension qou-1jqd.
+- qou-qcov / PR 16001 (12-19): charge-only covariant insertions are scalar (b = 0). The spin route reproduces DGG at q = 1, but c_em is not derived (same contact-density gap).
+
+Net: the unit (α·m_π) and the c-free ratio form are settled. The open object is the nucleon's charge geometry (cell N × strand S). A derivation must fix it from the model, not from the band. Stays todo; released, because this check found no step that can be done without a new geometric premise.
