@@ -1559,6 +1559,7 @@ import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
 import QOU.EightfoldWay.StrangeDownRatioSumOfWords
 import QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift
 import QOU.EightfoldWay.Su3ColourK0K4LevelThreeChannelAndStrongCpFraming
+import QOU.EightfoldWay.ColourTransportSignTwist
 import QOU.EightfoldWay.SubgroupExtensionObstruction
 import QOU.EightfoldWay.Sym2AdjointSpinTwo
 import QOU.EightfoldWay.Sym2GateComplexType
