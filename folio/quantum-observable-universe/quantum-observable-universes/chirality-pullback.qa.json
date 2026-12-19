@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e03a7625f474",
+          "ts": "106645a5db80",
+          "lean": "6323ca4d0915",
+          "lean_statement": "c7b7ac8ed070"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T23:23:45.829Z",
+        "reviewed_sha": "175428e04193e76d90a09d2b4b3951fbc9d3938e",
+        "evidence": "(1) MonoidPresheaf.units, units_res_inv; (2) units_binaryGluing glues x and its inverse and shows yy'=1=y'y by eq_of_res, same argument as the narrative; (3) toMonoidPresheaf_toPresheaf; (4) rootUnit, rootUnit_partner (inverse -u-delta), rootUnit_injective, rootUnit_res; (5) descent_both_levels. Declarations live in T0ChiralityPullback.lean under namespace T2CausalChiralitySheaf.VacuumPresheaf. No sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-13T23:23:45.829Z"
+}

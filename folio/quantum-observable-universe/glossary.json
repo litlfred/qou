@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T21:38:39.911Z",
+  "generated": "2026-12-19T01:35:29.144Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -148,9 +148,9 @@
     },
     {
       "slug": "annular-particle-label",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:annular-particle-label",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AnnularParticleLabel"
@@ -175,9 +175,9 @@
     },
     {
       "slug": "antiparticle-mass-readout",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:antiparticle-mass-readout",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout"
@@ -463,9 +463,9 @@
     },
     {
       "slug": "breit-wheeler-pair-production",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Pair production and knot-operator selection",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Notes et remarques: quarks, hadrons and binding knots",
       "block": "def:breit-wheeler-pair-production",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.BreitWheelerPairProduction"
@@ -1302,7 +1302,7 @@
       "slug": "delta-q-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:delta-q-decoration",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.delta_q"
@@ -2416,9 +2416,9 @@
     },
     {
       "slug": "labelled-mass-trace",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:labelled-mass-trace",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.LabelledMassTrace.labelledMass"
@@ -2452,9 +2452,9 @@
     },
     {
       "slug": "lepton-number-categorical",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Beta-decay skein surgery and the lepton continuant tower",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Categorical neutron and meson",
       "block": "def:lepton-number-categorical",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.LeptonNumber"
@@ -3903,7 +3903,7 @@
       "slug": "q-dimension-layer",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:q-dimension-layer",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.qDimensionLayer"
@@ -4045,9 +4045,9 @@
     },
     {
       "slug": "q-value",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Pair production and knot-operator selection",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability",
       "block": "def:Q-value-transition",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.QqValue.value"
@@ -4099,9 +4099,9 @@
     },
     {
       "slug": "quantum-dilogarithm-volume",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Atomic shell eigenvalues, Rydberg scaling, and quantum dilogarithm volume",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Knot-Indexed Bi-Filtration and the Adelic Base Ring",
       "block": "def:quantum-dilogarithm-volume",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.quantumDilogarithmVolume"
@@ -4909,9 +4909,9 @@
     },
     {
       "slug": "sector-labelled-mass",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:sector-labelled-mass",
       "kind": "definition",
       "lean": "qou:QOU.QBeta.FlavourC1LabelledTrace.refinedLabelledMass"
@@ -5224,9 +5224,9 @@
     },
     {
       "slug": "three-calibration-discipline",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "The Aether Consistency Window",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Magic shells and the $\\\\kappa$ coupling",
       "block": "def:three-calibration-discipline",
       "kind": "definition",
       "lean": "qou:QOU.Observations.CalibrationTriple"
@@ -5271,7 +5271,7 @@
       "slug": "torus-knot-top-channel-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:torus-knot-top-channel-decoration",
       "kind": "definition",
       "lean": "qou:QOU.TorusKnotTopChannel.topChannelDecoration"
@@ -5509,6 +5509,24 @@
       "block": "def:wenzl-A-operator",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator"
+    },
+    {
+      "slug": "wess-zumino-derivatives",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "Covariance on the quantum plane",
+      "block": "def:wess-zumino-derivatives",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumGroup.QuantumPlaneWZ.du"
+    },
+    {
+      "slug": "wess-zumino-dilatation",
+      "chapter": "dynamics-of-the-vacuum",
+      "chapterTitle": "Dynamics of the Vacuum",
+      "section": "Covariance on the quantum plane",
+      "block": "def:wess-zumino-derivatives",
+      "kind": "definition",
+      "lean": "qou:QOU.QuantumGroup.QuantumPlaneWZ.du"
     },
     {
       "slug": "width-length",

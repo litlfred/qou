@@ -1,0 +1,114 @@
+{
+ "description": "Neutrino seesaw exponent sensitivity: how much of the conditional seesaw scale rides on the discrete hop exponent k and the integer c in c*h0^2 (scope-(a)).",
+ "preregistration": "docs/preregistrations/2026-12-13-neutrino-seesaw-exponent-sensitivity.md",
+ "scriptFile": "computations/probes/sm_closure/neutrino_seesaw_exponent_sensitivity_probe.py",
+ "scriptHash": "54df3f40adb6",
+ "inputs": {
+  "seesaw-pmns-weinberg-lock.witness.json": "9b2df735166c"
+ },
+ "h0": "0.209060298796",
+ "adjacent_even_k_factor": "18.570674",
+ "k_within_factor_3": [
+  14
+ ],
+ "c_within_5pct": [
+  4
+ ],
+ "P1_holds": true,
+ "P2_holds": true,
+ "rows_k": [
+  {
+   "k": 6,
+   "M_R_GeV": "583168.63",
+   "m_nu3_eV": "6010.08",
+   "ratio_to_measured": "119890.0"
+  },
+  {
+   "k": 8,
+   "M_R_GeV": "10829835.0",
+   "m_nu3_eV": "323.633",
+   "ratio_to_measured": "6455.89"
+  },
+  {
+   "k": 10,
+   "M_R_GeV": "2.0111733e+8",
+   "m_nu3_eV": "17.4271",
+   "ratio_to_measured": "347.639"
+  },
+  {
+   "k": 12,
+   "M_R_GeV": "3.7348844e+9",
+   "m_nu3_eV": "0.93842",
+   "ratio_to_measured": "18.7198"
+  },
+  {
+   "k": 14,
+   "M_R_GeV": "6.9359321e+10",
+   "m_nu3_eV": "0.0505324",
+   "ratio_to_measured": "1.00803"
+  },
+  {
+   "k": 16,
+   "M_R_GeV": "1.2880493e+12",
+   "m_nu3_eV": "0.00272108",
+   "ratio_to_measured": "0.0542807"
+  },
+  {
+   "k": 18,
+   "M_R_GeV": "2.3919944e+13",
+   "m_nu3_eV": "0.000146526",
+   "ratio_to_measured": "0.00292293"
+  },
+  {
+   "k": 20,
+   "M_R_GeV": "4.4420949e+14",
+   "m_nu3_eV": "7.89018e-6",
+   "ratio_to_measured": "0.000157395"
+  }
+ ],
+ "rows_c": [
+  {
+   "c": 1,
+   "c_h0_sq": "0.043706209",
+   "rel_to_measured": "-0.746838"
+  },
+  {
+   "c": 2,
+   "c_h0_sq": "0.087412417",
+   "rel_to_measured": "-0.493676"
+  },
+  {
+   "c": 3,
+   "c_h0_sq": "0.13111863",
+   "rel_to_measured": "-0.240514"
+  },
+  {
+   "c": 4,
+   "c_h0_sq": "0.17482483",
+   "rel_to_measured": "0.0126479"
+  },
+  {
+   "c": 5,
+   "c_h0_sq": "0.21853104",
+   "rel_to_measured": "0.26581"
+  },
+  {
+   "c": 6,
+   "c_h0_sq": "0.26223725",
+   "rel_to_measured": "0.518972"
+  },
+  {
+   "c": 7,
+   "c_h0_sq": "0.30594346",
+   "rel_to_measured": "0.772134"
+  },
+  {
+   "c": 8,
+   "c_h0_sq": "0.34964967",
+   "rel_to_measured": "1.0253"
+  }
+ ],
+ "note": "comparison columns only; scope-(a); nothing wired",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
