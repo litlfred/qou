@@ -22,3 +22,10 @@ Drain, once the other PRs have landed:
 - Move `laurent_unitZeros_finite`, `principalMinor_unitZeros_finite` and `principalMinor_zeros_gt_one_finite` to a Core module over a domain.
 - State the minors through the End or Gram route. Case 4 of the matrix-to-end skill may keep Matrix; if it does, ask the owner.
 - Run `--shrink` on both baselines.
+
+## 2026-12-19 16:00Z — partly drained (PR 15844, head 5cce558965)
+
+- `laurent_unitZeros_finite` moved to `QOU/Confinement/PhaseBoundaryMinorZeros.lean`, over `[CommRing R] [IsDomain R]`.
+- The per-theorem admit is down from 3 to 2. The two principal-minor theorems stay in the Transcendental module, now stated over a generic domain.
+- A first attempt (c4185b2bfb) moved them to Core too. The pre-transcription ratchet then flagged the module as new post-transcription T4 (0 -> 4), so it was reverted.
+- What is left: debt 2 and matrix-use type 2. Clearing either needs a Matrix-free statement of the minors, or an owner ruling that T4 Gram-minor modules may sit outside the boundary.
