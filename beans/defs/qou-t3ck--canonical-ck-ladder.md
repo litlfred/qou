@@ -2,13 +2,13 @@
 # qou-t3ck
 $schema: bean/1.0.0
 title: Define the Q_beta c_k ladder at the canonical Markov parameter and recompute it exactly
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - braid-pullback-t3
 created_at: 2026-12-15T21:10:00Z
-updated_at: 2026-12-15T21:10:00Z
+updated_at: 2026-12-19T11:45:00Z
 ---
 
 Owner card 20 chose "Define canonical ladder": define the c_k expansion at z = q^3/(q^2+1) (expansion variable and base point fixed first, from the series itself, with no matching to measured values) and recompute the coefficients in exact arithmetic. The closed forms c_4..c_7 of conj:qbeta-c-k-closed-forms were matched to extracted values at the auxiliary parameter z_aux = sqrt(q)/(q+1) and may not survive.
@@ -34,3 +34,6 @@ Still to do (content; owner card raised in the CKM thread):
 1. A definition block "Q_β product ladder at the canonical Markov parameter", fixing the functional, x = ℏ_q, base point q = 1 and the product form, with lean.ref `QOU.QBeta.DFrameCkLadder.ladder_six_rungs`.
 2. An authorNote on conj:qbeta-c-k-closed-forms recording that the closed forms do not hold at the canonical parameter (with the table above). Its scope sentence already limits it to z_aux.
 Then this bean can complete. Note that the ladder inherits the conditional status of the scored row (C2–C3 of QOU.QBeta.DecayConjectures).
+
+## 2026-12-19 11:45Z: completed
+Owner card answer "Add both". Done on PR #15808, head 92128730ad. It adds a new block, def:qbeta-d-frame-ck-ladder, in mass-endomorphism. Its lean.ref is QOU.QBeta.DFrameCkLadder.sixRungs, and c1..c8 were re-checked with sympy. It also adds a dated caveat on conj:qbeta-c-k-closed-forms and an owner-rulings row. One item is left for the owner: the conjecture's prose Scope sentence says there is no ladder at z_D, which is now stale.
