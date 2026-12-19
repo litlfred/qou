@@ -49,3 +49,15 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: the blind round-trip passes still cover offsets 0-14 and 40-59 only; 15-39 and 60-407 are not done. No new pass on main since 2026-11-23.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-19 pass 4 (thread E8a3oG, coordinator option 1)
+5 blocks at --offset 15 on main 3368248bd4; the population is now 849 (pass 3 had 408), so offsets are not comparable.
+Four blind legs (one agent per leg), plus my non-blind adjudication. Findings only.
+- P01 collision-gap-threshold agrees.
+- P02 loop-parameter-lift agrees.
+- P03 mobius-energy-frobenius-kernel is Class A (class-field projection; trivial instances).
+- P04 golden-quartet-galois has text defects ("over ℚ", an unsupported Bring aside).
+- P05 alpha-em-shift chain: values by rfl, chain T, numerology risk.
+Two sampler defects (statement split across fields; docstring/import context).
+Doc: docs/audits/2026-12-19-roundtrip-blind-audit-pass4.md, local commit 767a024509 (branch
+local/rt2-pass4), copy in /mnt/project-files/rt2-pass4/. Its PR waits for #14119 to merge. Next cursor: offset 20.
