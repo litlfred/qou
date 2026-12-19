@@ -50,7 +50,6 @@ theorem zeros_le {n : ℕ} (a : Fin n → Fin 2) : zeros a ≤ n :=
 /-- `∏_s c(a_s) = c₀^{#zeros} · c₁^{n − #zeros}`. -/
 theorem prod_fin_two {n : ℕ} (c : Fin 2 → K) (a : Fin n → Fin 2) :
     ∏ s, c (a s) = c 0 ^ zeros a * c 1 ^ (n - zeros a) := by
-  classical
   have h : ∀ s, c (a s) = if a s = 0 then c 0 else c 1 := by
     intro s
     rcases (show ∀ x : Fin 2, x = 0 ∨ x = 1 by decide) (a s) with hs | hs <;> simp [hs]
@@ -92,7 +91,6 @@ the distinct eigenvalues `ε_0, …, ε_n`). -/
 theorem cartanFun_mem_adjoin (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     {n : ℕ} (c : Fin 2 → K) :
     cartanFun (n := n) c ∈ Algebra.adjoin K {cartanFun (n := n) ![q, q⁻¹]} := by
-  classical
   set h := cartanFun (n := n) ![q, q⁻¹]
   let lag : ℕ → ℕ → QuantumGLRing.Tensor K 2 n := fun k t =>
     ((eps q n k - eps q n t)⁻¹ : K) •

@@ -1564,5 +1564,10 @@
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
- "schema": "base-ring-exceptions/v1"
+ "schema": "base-ring-exceptions/v1",
+ "BraidKnotOctonion/QuantumSl2Image.lean": {
+  "field-class": 1,
+  "pr": "branch claude/sl2-image-equals-gl2-image-2026-12-19 (bean qou-qy9v, owner card pending)",
+  "reason": "Field instantiation layer only, like QuantumGLIsotypic.lean, whose uqImage, mult and rho it consumes and which is defined over a field. The new step is Lagrange interpolation on the eigenvalues eps_z = q^(2z-n): it divides by eps_k - eps_t, which is a unit for q not a root of unity in a field but not in Z[q,q^-1]."
+ }
 }
