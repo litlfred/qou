@@ -81,3 +81,9 @@ traces keep `+[2]`. Lean-direct exit 0, no sorry.
 
 The owner then chose σ = +1 (card, 2026-12-19 12:16Z), which uses the untwisted pivotal `K` everywhere; this pass
 confirms that choice is consistent with one pivotal structure on either reading of the N13 strand.
+
+**Rings that are not nice (owner, 12:24Z: "We have Alt and Sym and thats usually enough on free R module for nice R.
+But what about when not?").** The summand step needs `2`, `6` (or `[3]_q!`) invertible; otherwise `Sym ⊕ Alt` is only a
+filtration and `H` is a subquotient of `Q^⊗3`. The argument does not need a summand: `higgs_twist_eq_quark_cube_of_map`
+takes any `R`-linear `f : Q^⊗3 → H` (the division-free `ε` and determinant contractions) and one regular value of `f`,
+and gives `c_H = c_Q³` over any commutative `R`. Lean-direct exit 0.
