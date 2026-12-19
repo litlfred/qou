@@ -65,3 +65,19 @@ the Higgs doublet (the hypercharge-blind content the 2026-12-19 DBL agent alread
 
 Whether the corpus traces that use `+[2]` (N13, the Hecke e-loop) and the vev loop can share one pivotal
 structure. If they must, either σ = +1 or the N13 normalisation flips sign on odd-strand closures.
+
+## The quark strand `Q = V ⊗ W` (third pass, owner question 2026-12-19 12:18Z)
+
+Owner: "Make sure we are using correct pivotal structures. Is it a pivotal structure on V⊗W?"
+
+A pivotal structure is a monoidal natural isomorphism, so on `V ⊗ W` it is `K_V ⊗ K_W` and any twist acts there by
+`c_V · c_W`; it is not a separate choice on the tensor. If the N13 strand is the quark `Q = V ⊗ W` rather than bare
+`V`, the scope-(b) result above still holds. The Higgs is a summand of `Q ⊗ Q ⊗ Q` (doublet part `V^⊗3 ⊇ V`, colour
+part `Λ³W = 1`, hypercharge `y_H = 3 y_Q` from N12), so naturality and monoidality give `c_H = c_Q³`
+(`higgs_twist_eq_quark_cube`, `higgs_twist_one_of_quark_one`). For an explicit central element `(a, ω, t)` with
+`a² = 1`, `ω³ = 1` the same identity holds and the colour centre drops out
+(`central_element_higgs_eq_quark_cube`). So no pivotal structure gives the vev loop `−[2]` while quark-strand
+traces keep `+[2]`. Lean-direct exit 0, no sorry.
+
+The owner then chose σ = +1 (card, 2026-12-19 12:16Z), which uses the untwisted pivotal `K` everywhere; this pass
+confirms that choice is consistent with one pivotal structure on either reading of the N13 strand.

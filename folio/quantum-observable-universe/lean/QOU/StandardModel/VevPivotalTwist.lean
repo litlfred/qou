@@ -166,4 +166,32 @@ theorem corpus_yH_eq_yV (yV yW yH : R) (hanom : 2 * yV + 3 * yW = 0)
     (hH : yH = 3 * (yV + yW)) : yH = yV := by
   linear_combination hH + hanom
 
+
+/-! ## The quark strand `Q = V ⊗ W`
+
+A pivotal twist is monoidal, so on `V ⊗ W` it acts by `c_V · c_W` and cannot be chosen separately on
+the tensor. The Higgs is a summand of `Q ⊗ Q ⊗ Q` (doublet part from `V^⊗3 ⊇ V`, colour part from
+`Λ³W = 1`, hypercharge `y_H = 3 y_Q`, N12), so naturality gives it the scalar of `Q ⊗ Q ⊗ Q`. -/
+
+/-- **Monoidality plus naturality: `c_H = c_Q ^ 3`.** If the twist is monoidal on `Q ⊗ Q ⊗ Q` and
+the Higgs is a summand of it, the Higgs gets the cube of the quark scalar. -/
+theorem higgs_twist_eq_quark_cube (cQ cQQQ cH : R) (hmon : cQQQ = cQ * cQ * cQ)
+    (hsummand : cH = cQQQ) : cH = cQ ^ 3 := by
+  rw [hsummand, hmon]; ring
+
+/-- **No twist separates the Higgs from the quark strand.** If the quark strand `Q = V ⊗ W` keeps
+its `+` sign, so does the Higgs loop. So the vev loop cannot be `-[2]` while quark-strand traces
+stay `+[2]`. -/
+theorem higgs_twist_one_of_quark_one (cQ cH : R) (h : cH = cQ ^ 3) (hQ : cQ = 1) : cH = 1 := by
+  rw [h, hQ]; ring
+
+/-- **The same, for an explicit central element** `(a, ω, t)` of doublet centre, colour centre and
+hypercharge phase per `y_Q`: it acts on `H` (doublet, colour singlet, hypercharge `3 y_Q`) by
+`a · t³` and on `Q` by `a · ω · t`. With `a² = 1` and `ω³ = 1` these satisfy `c_H = c_Q³`; the
+colour centre drops out. -/
+theorem central_element_higgs_eq_quark_cube (a ω t : R) (ha : a ^ 2 = 1) (hω : ω ^ 3 = 1) :
+    a * t ^ 3 = (a * ω * t) ^ 3 := by
+  have : (a * ω * t) ^ 3 = (a ^ 2) * a * ω ^ 3 * t ^ 3 := by ring
+  rw [this, ha, hω]; ring
+
 end QOU.StandardModel.VevPivotalTwist
