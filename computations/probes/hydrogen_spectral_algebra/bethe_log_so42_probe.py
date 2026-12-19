@@ -91,7 +91,7 @@ def lnk0(N, D):
                 sub += -mp.sinh(p0t) * mp.exp(p0t) * series_Q(N, p0t, N)[k] / (phi - p0t)
             v = F(N, phi) - 2 * N - sub
         return +v
-    Phi = M(40)
+    Phi = M(40) if D <= 15 else (D + 8) * mp.log(10)   # F - 2N ~ 8 N^2 e^{-phi}: the tail past Phi is below 10^-D
     bps = sorted(set([M(0)] + [p for p, _, _ in Gs] + [M(1), M(3), M(6), M(10), M(20), Phi]))
     I = mp.quad(g, bps) + mp.fsum(G * mp.log((Phi - p0) / p0) for p0, G, _ in Gs)
     return -I / N - 2 * mp.log(N)

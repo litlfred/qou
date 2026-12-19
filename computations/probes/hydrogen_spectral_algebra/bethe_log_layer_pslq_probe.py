@@ -6,8 +6,10 @@ Scope (a). mpmath only. Inputs are the so(4,2) values of bethe_log_so42_probe.py
 A relation counts only if its residual falls by the full precision gain at the next step."""
 import json, os
 import mpmath as mp
-L1S = "2.984128555765497576772943047681091745137944184356054420450262746294582"
-L2S = "2.8117698931205634472460747012762347236581168815862"
+L1S = "2.98412855576549761075977709001379796997518056617002000481592613924065766230675532868606"
+# ^ series value (bethe_log_series_probe.py at dps 95, Levin); the old so(4,2) value was cut at phi = 40
+#   and wrong from the 17th digit, which invalidated the first L1-L3 run (see findings doc).
+L2S = "2.81176989312056351521974278594163615072535298"   # so(4,2), cutoff fixed, dps 50
 
 def dilog_basis():
     l2, l3 = mp.log(2), mp.log(3)
@@ -50,8 +52,10 @@ def search(xstr, basis_fn, dps, H, extra=()):
         return out
 
 res = {"L1_dilog_1S": search(L1S, dilog_basis, 62, 10**4),
+       "L1_dilog_1S_H1e6": search(L1S, dilog_basis, 80, 10**6),
        "L2_gamma_1S": search(L1S, gamma_basis, 62, 10**4),
-       "L3a_dilog_2S": search(L2S, dilog_basis, 43, 10**3, extra=[("lnk0_1S", L1S)]),
-       "L3b_gamma_2S": search(L2S, gamma_basis, 43, 10**3, extra=[("lnk0_1S", L1S)])}
+       "L2_gamma_1S_H1e6": search(L1S, gamma_basis, 80, 10**6),
+       "L3a_dilog_2S": search(L2S, dilog_basis, 37, 10**2, extra=[("lnk0_1S", L1S)]),
+       "L3b_gamma_2S": search(L2S, gamma_basis, 37, 10**2, extra=[("lnk0_1S", L1S)])}
 json.dump(res, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1, default=str)
 print(json.dumps(res, indent=1, default=str))

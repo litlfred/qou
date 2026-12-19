@@ -2,6 +2,8 @@
 
 Date 2026-12-19. Preregistration: `2026-12-19-all-four-attacks-preregistration.md` (items A2, A2b, A3, A4, B1; the addendum was committed before these runs). Scope (a) for every number. Nothing is wired, and no measured value enters a proof. mpmath only.
 
+> **Correction (2026-12-19, same day).** The so(4,2) probe cut the φ-integral at φ = 40. Because F − 2N ≈ 8N² e^{−φ}, every value was short by about 8N² e^{−40} ≈ 3.4e-17·N². The 55- and 75-digit 1S runs agreed to 43 digits because both carried the same cutoff. That is not accuracy. As first computed, every so(4,2) value below is good to about 17 digits (n = 1) or 15 digits (n = 12). A2 and A3 are unaffected (both need 1e-8). The first A2b and L1–L3 runs used digits past that point and are **void**. Section L1–L3 now reports the rerun on the corrected value. The cutoff is now (D + 8)·ln 10. The corrected 1S value comes from two routes that agree to 32 digits; see "Series of logarithms" below.
+
 ## A2. ln k₀(nS) from the so(4,2) double integral (held)
 
 Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_so42_probe.py`. The route is Maclay 2023 (arXiv 2305.18229, eqs. 297–302) and Alber 2026 (arXiv 2604.06806, eqs. 25–32), in the dipole approximation.
@@ -11,8 +13,8 @@ Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_so42_probe.py`. 
 
 | n | so(4,2), this probe | CODATA 2022 Table V | rel. dev |
 |---|---|---|---|
-| 1 | 2.98412855576549757677294304768109174513794418… (75-digit run; the 55-digit run agrees to 43 digits) | 2.984128556 | 1e-10 (table rounding) |
-| 2 | 2.81176989312056344724607470127623472365… | 2.811769893 | < 1e-10 |
+| 1 | 2.98412855576549761075977709001379796997518056617… (series, 90 digits; the corrected so(4,2) run agrees to 32 digits) | 2.984128556 | 1e-10 (table rounding) |
+| 2 | 2.81176989312056351521974278594163615072535298 (corrected cutoff, dps 50; old value off at 1e-16) | 2.811769893 | < 1e-10 |
 | 3 | 2.7676636124918210913 | 2.767663612 | < 1e-10 |
 | 4 | 2.7498118404540572854 | 2.749811840 | < 1e-10 |
 | 5 | 2.7408237278545718387 | 2.740823727 (as recalled; rounds to …728) | 3e-10 |
@@ -20,8 +22,11 @@ Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_so42_probe.py`. 
 | 7 | 2.7324291291870921646 | 2.732429129 | < 1e-10 |
 | 8 | 2.7302672606905891824 | 2.730267261 | < 1e-10 |
 | 9 | 2.7287511660386136088 | not compared (beyond the n ≤ 8 table used here) | — |
+| 10 | 2.7276469386594659823 | not compared | — |
+| 11 | 2.7268177825271572934 | not compared | — |
+| 12 | 2.7261793406354806197 | not compared | — |
 
-The prediction was agreement better than 1e-8 at n = 1, 2, 3, 4, 6, 8. It held at all eight n. The n = 9 value extends the table; n = 10, 11 and 12 are running and will be added with the run that produced them.
+The prediction was agreement better than 1e-8 at n = 1, 2, 3, 4, 6, 8. It held at all eight n. The n = 9 value extends the table; n = 9..12 extend the table (dps 25, old cutoff, so good to about 15 digits).
 
 **The numerical point that mattered.**
 - The first n = 3 run gave 2.79694 instead of 2.76766.
@@ -33,7 +38,9 @@ The prediction was agreement better than 1e-8 at n = 1, 2, 3, 4, 6, 8. It held a
 
 **What A2 shows.** ln k₀(nS) is fixed by the SU(1,1) ⊂ so(4,2) representation (the Sturmian weights) and the integer ladder, with no further input. A2 does not show that the so(4,2) dipole algebra comes from QOU. That stays the open gap.
 
-## A2b. Integer relations for ln k₀(1S), the owner's "Bloch for k₀?" (no relation; prediction held)
+## A2b. Integer relations (VOID, see the correction; superseded by L1–L3)
+
+### Original text for ln k₀(1S), the owner's "Bloch for k₀?" (no relation; prediction held)
 
 The basis was {1, ln 2, ln 3, π², π ln 2, ζ(3), Li₂(1/4), Cl₂(π/3), ln² 2}, as preregistered.
 - **At 45 digits with bound 1e4** (the preregistered run), PSLQ returned a 10-term relation with coefficients near 4e3. At 50 digits its residual is 5e-34, so the relation is spurious. Ten numbers of height 1e4 need about 43 digits before a relation means anything, so the 45-digit run sat at the pigeonhole limit.
@@ -70,15 +77,17 @@ Literature: Kontsevich–Zagier 2001 (`kontsevich-zagier2001`); Commelin–Habeg
 
 Probe: `bethe_log_slope_probe.py`. The model slope with the so(4,2) S-state values is −2.991015. The measured slope is −2.99111, a difference of 9.5e-5. The prediction band was ±0.0005, so A3 held. The table values give the same slope, because the two sets agree to 1e-9. See the probe output for which n used so(4,2) values.
 
-## L1–L3. Dilog (Bloch–Wigner) layer vs Γ/γ layer (all held: no relation)
+## L1–L3. Dilog (Bloch–Wigner) layer vs Γ/γ layer (rerun on corrected values: no relation)
 
-Preregistration: `2026-12-19-bloch-and-layer-preregistration.md`. Probe: `bethe_log_layer_pslq_probe.py`.
+Preregistration: `2026-12-19-bloch-and-layer-preregistration.md`. Probe: `bethe_log_layer_pslq_probe.py`. Inputs: 1S is the series value to 90 digits; 2S is the corrected so(4,2) value to 45 digits.
 
-| test | basis | digits | result |
+| test | basis | digits, bound | result |
 |---|---|---|---|
-| L1, 1S | dilog: logs, π², log products, Li₂(1/3), Cl₂(π/3), Catalan, ζ(3) | 62, 66 | no stable relation. The 62-digit hit has residual 5e-48 and is gone at 66, so it is spurious. |
-| L2, 1S | Γ/γ: γ, ln 2, ln 3, ln π, γ ln 2, γ², ζ(3), ζ′(2)/π², ln Γ(1/3), ln Γ(1/4) | 62, 66 | none |
-| L3, 2S (with ln k₀(1S) in the basis) | both | 43, 47 | hits change between steps, with residuals near 1e-33 against working precision 1e-43, so both are spurious |
+| L1, 1S | dilog: logs, π², log products, Li₂(1/3), Cl₂(π/3), Catalan, ζ(3) | 62/66 at 1e4; 80/84 at 1e6 | no stable relation (hits have residuals ~1e-48 and ~1e-60, far above working precision, and change between steps) |
+| L2, 1S | Γ/γ: γ, ln 2, ln 3, ln π, γ ln 2, γ², ζ(3), ζ′(2)/π², ln Γ(1/3), ln Γ(1/4) | same | no stable relation |
+| L3, 2S (with ln k₀(1S) in the basis) | both | 37/41 at 1e2 | none |
+
+The 2S bound was lowered from the preregistered 1e3 to 1e2. With 14 terms, 1e3 needs about 46 digits and the corrected 2S value has 45. This is recorded as a deviation.
 
 **Deviation from the preregistration, recorded.** The preregistered dilog basis was degenerate. PSLQ found the classical identity
 
@@ -87,3 +96,17 @@ Preregistration: `2026-12-19-bloch-and-layer-preregistration.md`. Probe: `bethe_
 with coefficient 0 on ln k₀. It is stable at both precisions and is a known two-term dilog relation, which also confirms the search works. The probe now records any such basis-internal identity, drops Li₂(1/4), and reruns. Only relations involving ln k₀ count.
 
 Reading: ln k₀(1S) is not a small-height combination of weight-2 dilog values at these points, and it is not in the first Γ/γ layer tested. This is scope (a). It does not decide whether ln k₀ is a classical or an exponential period. It does narrow where a closed form could live.
+
+## Series of logarithms for ln k₀(1S) (found, then checked; not proved)
+
+Probe: `bethe_log_series_probe.py`. In x = e^{−s} and y = e^{−φ} the so(4,2) integrand is rational. For N = 1,
+
+Q = 4y²(1 − x)² / (x(1 − y)² − (1 + y)²)²,  R_k(y) = −32 y³ (y − 1)^{2k−4} (y² − 2ky + 1)/(y + 1)^{2k+4}  (k ≥ 1),
+
+and F(y) = Σ_k f_k(y), with f_k = (1 − y²)/(2y²) · k R_k/(y − k). So every I_k = ∫₀¹ f_k(y) dy/y is the integral of a rational function. It lies in ℚ + ℚ ln 2 + ℚ ln(k/(k − 1)): I₁ = 15/4, I₂ = 64 ln2/729 + 1166/1215, I₃ = 3 ln3/256 + 1483/2240, and so on (exact by partial fractions; quadrature matches to 60 digits). The sum Σ I_k diverges like 2 ln K, which is the same shape as γ = lim(H_K − ln K). The finding is
+
+**ln k₀(1S) = 2 + 4 ln 2 + Σ_{k≥1} (2/k − I_k)**, with terms ≈ −1/(4k³).
+
+How it was found: the constant 2 + 4 ln 2 was read off the partial sums at 4 digits, as 2 + 2γ + 4 ln 2 against −Σ I_k + 2 ln K. The γ cancels once the series is written with 2/k. The check is independent: the so(4,2) double integral with the corrected cutoff agrees to 32 digits (7.3e-33). Status: a conjectural identity, verified numerically. The regularisation that produces 2 + 4 ln 2 is not derived, and nothing is in Lean yet.
+
+**What this says about periods.** ln k₀(1S) is a convergent series of classical periods (rationals and logs of rationals). It has the same structure as Euler's γ, which Lagarias's survey gives as Σ (1/k − ln(1 + 1/k)). Commelin–Habegger–Huber prove γ is an exponential period. Whether ln k₀(1S) is one is the same kind of question. The series is the presentation in which it could be attacked. This answers "write the so(4,2) integral in exponential-period form" in a narrowed way. In (x, y) the integrand is x^{−Ny}·(rational), so the exponent is y·ln x, not algebraic. That is why the direct CHH form ∫ e^{f}·(algebraic) is not immediate. Expanding in x first turns it into the γ-type series above.
