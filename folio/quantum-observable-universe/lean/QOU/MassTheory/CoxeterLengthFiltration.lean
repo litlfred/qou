@@ -17,6 +17,7 @@ here asserts that it is the right one.
 import Mathlib.GroupTheory.Coxeter.Length
 import Mathlib.Algebra.MonoidAlgebra.Support
 import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import Mathlib.Tactic.Abel
 
 namespace QOU.MassTheory.CoxeterLengthFiltration
 
@@ -80,5 +81,98 @@ theorem mem_lengthFiltration_zero {f : MonoidAlgebra R W} :
     f ∈ lengthFiltration cs R 0 ↔ ∀ w ∈ f.support, w = 1 := by
   rw [mem_lengthFiltration]
   simp [cs.length_eq_zero_iff]
+
+variable (cs R) in
+/-- The length-`k` stratum: elements supported on group elements of length exactly `k`. -/
+noncomputable def lengthStratum (k : ℕ) : Submodule R (MonoidAlgebra R W) :=
+  Finsupp.supported R R {w | cs.length w = k}
+
+/-- **The graded pieces are the length strata.** `F_(k+1) = F_k ⊕ S_(k+1)`: the
+filtration grows at step `k + 1` by exactly the span of the basis elements of
+length `k + 1`, and the two summands meet only in `0`. This is the statement of
+`curvature-rank-gb-stratification` with `J^•` read as the length filtration,
+at `q = 1`. -/
+theorem lengthFiltration_succ (k : ℕ) :
+    lengthFiltration cs R (k + 1) = lengthFiltration cs R k ⊔ lengthStratum cs R (k + 1) := by
+  rw [lengthFiltration, lengthFiltration, lengthStratum, ← Finsupp.supported_union]
+  congr 1
+  ext w
+  simp only [Set.mem_setOf_eq, Set.mem_union]
+  omega
+
+theorem disjoint_lengthFiltration_stratum (k : ℕ) :
+    Disjoint (lengthFiltration cs R k) (lengthStratum cs R (k + 1)) := by
+  rw [lengthFiltration, lengthStratum]
+  apply Finsupp.disjoint_supported_supported
+  rw [Set.disjoint_left]
+  intro w h1 h2
+  simp only [Set.mem_setOf_eq] at h1 h2
+  omega
+
+/-- Each length stratum is nonzero as soon as some element has that length; in
+particular the filtration does not collapse above degree `0`, unlike the
+ideal-power reading. -/
+theorem single_mem_lengthStratum (w : W) (r : R) :
+    single w r ∈ lengthStratum cs R (cs.length w) := by
+  classical
+  rw [lengthStratum, Finsupp.mem_supported]
+  intro v hv
+  rw [Finset.mem_coe] at hv
+  rw [Finset.mem_singleton.mp (Finsupp.support_single_subset hv)]
+  rfl
+
+section RankOne
+
+variable {K : Type*} [Field K]
+
+/-- The two idempotents `(1 ± s)/2` of a simple reflection `s`. -/
+noncomputable def reflIdem (s : W) (ε : K) : MonoidAlgebra K W :=
+  (2 : K)⁻¹ • (1 + single s ε)
+
+/-- `(1 ± s)/2` is idempotent when `s² = 1`, `ε² = 1` and `2 ≠ 0`. -/
+theorem reflIdem_mul_self (s : W) (hs : s * s = 1) (ε : K) (hε : ε * ε = 1)
+    (h2 : (2 : K) ≠ 0) : reflIdem s ε * reflIdem s ε = reflIdem s ε := by
+  have hx : (single s ε : MonoidAlgebra K W) * single s ε = 1 := by
+    rw [MonoidAlgebra.single_mul_single, hs, hε, MonoidAlgebra.one_def]
+  have hsq : ((1 : MonoidAlgebra K W) + single s ε) * (1 + single s ε) =
+      (2 : K) • (1 + single s ε) := by
+    rw [add_mul, mul_add, mul_add, hx, two_smul]
+    simp only [one_mul, mul_one]
+    abel
+  rw [reflIdem, smul_mul_smul_comm, hsq, smul_smul, mul_assoc,
+    inv_mul_cancel₀ h2, mul_one]
+
+/-- **Depth does not separate the two blocks in rank one.** For a simple
+reflection, both central idempotents `(1 + s)/2` and `(1 − s)/2` of `K[⟨s⟩]`
+have length-filtration depth exactly `1`: they lie in `F_1` and not in `F_0`.
+So "the depth of `e_λ`", read through the length filtration, is not an
+injective label of the blocks. -/
+theorem reflIdem_depth (i : B) (ε : K) (hε : ε ≠ 0) (h2 : (2 : K) ≠ 0) :
+    reflIdem (cs.simple i) ε ∈ lengthFiltration cs K 1 ∧
+      reflIdem (cs.simple i) ε ∉ lengthFiltration cs K 0 := by
+  classical
+  have hs1 : cs.length (cs.simple i) = 1 := cs.length_simple i
+  have hne : cs.simple i ≠ (1 : W) := fun h => by
+    have := cs.length_simple i
+    rw [h, cs.length_one] at this
+    exact absurd this (by decide)
+  constructor
+  · apply Submodule.smul_mem
+    apply Submodule.add_mem
+    · exact lengthFiltration_mono (Nat.zero_le 1) one_mem_lengthFiltration_zero
+    · have := single_mem_lengthFiltration (cs := cs) (cs.simple i) ε
+      rwa [hs1] at this
+  · intro h
+    rw [mem_lengthFiltration] at h
+    have hcoef : (reflIdem (cs.simple i) ε : MonoidAlgebra K W) (cs.simple i) =
+        (2 : K)⁻¹ * ε := by
+      simp [reflIdem, MonoidAlgebra.one_def, hne.symm]
+    have hmem : cs.simple i ∈ (reflIdem (cs.simple i) ε).support := by
+      rw [Finsupp.mem_support_iff, hcoef]
+      exact mul_ne_zero (inv_ne_zero h2) hε
+    have := h _ hmem
+    omega
+
+end RankOne
 
 end QOU.MassTheory.CoxeterLengthFiltration
