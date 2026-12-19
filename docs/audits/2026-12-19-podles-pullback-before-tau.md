@@ -252,6 +252,46 @@ arithmetic over `ℚ(q, c)` if done at all. P4 stays a citation.
 
 So the identification after τ is: `E` is `B_c` for the free module `B_c` in `Mod_C(B_c)`. Only the choice of `B_c` needs τ.
 
+### 3d. Preregistered 2026-12-19 17:20Z, before any computation: each integer spin once in `O(S²_{q,c})`
+
+**Literature (read first).**
+
+* **Podleś 1987** (`podles1987`), Eq. (7a). The algebra is presented this way in
+  Dąbrowski–D'Andrea–Landi–Wagner, *Dirac operators on all Podleś quantum spheres*,
+  arXiv:math/0606480, §2. I read the source on 2026-12-19.
+  * The generators are `A`, `B` and `B*`.
+  * The relations are `AB = q⁻²BA`, `AB* = q²B*A`, `B*B = A − A² + c` and
+    `BB* = q²A − q⁴A² + c`.
+  * In the same paper, `U_q(su₂)` acts on `x₋₁, x₀, x₁` as on the spin-1 basis `v¹₋₁, v¹₀, v¹₁`.
+    Here `A` is affine in `x₀`, `B ∝ x₋₁` and `B* ∝ x₁`.
+  * So `K` has weight 0 on `A`, weight −1 on `B` and weight +1 on `B*`, and `span{1, A, B, B*}` is
+    `V₀ ⊕ V₁`.
+* **Bergman 1978**, *The diamond lemma for ring theory*. If every overlap ambiguity of a reduction
+  system resolves, then the irreducible words form a basis.
+
+**Route (ring-first).** Write `p = q²`. Orient the relations as
+`BA → p·AB`, `AB* → p·B*A`, `B*B → A − A² + c` and `BB* → p·A − p²·A² + c`. Every coefficient is
+in `ℤ[p, c]`, with no inverses and no fractions. Order words by length, then lexicographically
+with `B* < A < B`. Each rule then lowers its word, and the irreducible words are `B*ᵏAⁱ` and `AⁱBʲ`.
+
+**Predictions.**
+
+* **P5 (exact, over `ℤ[p, c]`).** The five overlap ambiguities `BAB*`, `AB*B`, `B*BA`, `B*BB*` and
+  `BB*B` all resolve. So `{B*ᵏAⁱ, AⁱBʲ}` is a basis, for every `p` and `c`.
+* **P6 (counting).** Let `F_n` be the span of products of at most `n` generators. It is a
+  `U_q`-submodule, because the action makes the algebra a module algebra and the generators span
+  `V₀ ⊕ V₁`. Its basis words with `K`-weight `m` number `n − |m| + 1` for `|m| ≤ n`. That is the
+  character of `V₀ ⊕ V₁ ⊕ … ⊕ V_n`.
+* **P3 (follows from P5 and P6).** At `q` not a root of unity, the category is semisimple and a
+  finite-dimensional type-1 module is determined by its character (cited, not proved here). So
+  `F_n/F_{n−1} ≅ V_n`, and `O(S²_{q,c}) ≅ ⊕_{l≥0} V_l` with each integer spin once.
+  * In §3c's highest-weight labelling this reads `V_{2l}`: even highest weight, multiplicity one.
+  * Falsifier: an overlap that does not resolve, or a weight count that differs.
+
+**Scope.** This is the algebra side. The step "character determines the module" is cited, as is
+semisimplicity at generic `q`. P5 is checked by exact symbolic computation over `ℤ[p, c]`. The
+weight count in P6 is elementary, and is put in Lean if that is cheap.
+
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
 
