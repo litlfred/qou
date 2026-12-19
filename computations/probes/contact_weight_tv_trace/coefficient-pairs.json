@@ -1,0 +1,41 @@
+{
+ "nmax_strands": 4,
+ "kmax": 2,
+ "n_K": 75,
+ "n_Kprime": 291,
+ "n_in_unit_all_q_gt_1": 117,
+ "n_ordered_pairs": 2,
+ "n_unordered_pairs": 1,
+ "pairs": [
+  {
+   "T": "(q**4 + 1)/(q**2*(q**2 + 1))",
+   "O": "q*(q**2 + 1)/(q**4 + 1)",
+   "T_as": [
+    "q^1*y(3)/tau(sigma)",
+    "q^-1*y(3)/tau(e)"
+   ],
+   "O_as": [
+    "q^-2*tau(sigma)/y(3)",
+    "q^2*tau(sigma^-1)/y(3)"
+   ],
+   "kappa": "(q**4 + 1)**2/(q**3*(q**2 + 1)**2)",
+   "kappa_at_2": "289/200",
+   "s11_check": "0"
+  },
+  {
+   "T": "q*(q**2 + 1)/(q**4 + 1)",
+   "O": "(q**4 + 1)/(q**2*(q**2 + 1))",
+   "T_as": [
+    "q^-2*tau(sigma)/y(3)",
+    "q^2*tau(sigma^-1)/y(3)"
+   ],
+   "O_as": [
+    "q^1*y(3)/tau(sigma)",
+    "q^-1*y(3)/tau(e)"
+   ],
+   "kappa": "q**3*(q**2 + 1)**2/(q**4 + 1)**2",
+   "kappa_at_2": "200/289",
+   "s11_check": "0"
+  }
+ ]
+}

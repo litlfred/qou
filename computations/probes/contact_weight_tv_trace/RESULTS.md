@@ -58,3 +58,26 @@ does not apply to it. N44's own balanced share `s₁₁ = q/[2]` (fixed by cell 
 a trace. So the result says the cell factors are not ratios of coefficient-free trace weights; it
 does not exclude traces of elements with odd powers of `q` as coefficients. That wider class is not
 tested here.
+
+## T4 (preregistered addendum): trace weights with a q-power coefficient
+
+| test | prediction | result |
+|---|---|---|
+| T4 admissible pairs in `K′ = {q^k r : r ∈ K, |k| ≤ 2}` (291 elements) | more than one pair up to swapping, so no selection | **failed: exactly one pair up to swapping** (`coefficient-pairs.json`) |
+
+The pair is `{[2]²/[4], [4]/(q[2]²)} = {q(q²+1)/(q⁴+1), (q⁴+1)/(q²(q²+1))}`, about `{0.984, 0.916}`
+at `q₀`. In Turaev–Viro terms the first is `d_{1/2}²/d_{3/2}` and the second is
+`d_{3/2}/(q d_{1/2}²)`. As traces: `q⁻²·τ(σ)/y₍₃₎` and `q·y₍₃₎/τ(σ)`. Lean:
+`coefficient_pair_product` (`q·T·O = 1`) and `coefficient_pair_below_one` (both below 1 for every
+`q > 1`). Equal factors stay impossible.
+
+Robustness (NOT preregistered, run after the result): the same single pair, and no other, for up
+to 5 and 6 strands and for `|k| ≤ 4` (`coefficient-pairs-n6-k4.json`: 1283 elements, 469 in `(0,1)`
+on all `q > 1`).
+
+What it does and does not settle. Inside this class the cell factors are forced up to one binary
+choice: which factor is the tetrahedron's. The two orientations give the splits
+`κ = (q⁴+1)²/(q³(q²+1)²)` or its reciprocal (about 0.932 or 1.073 at `q₀`). Link-locality `κ = 1`
+is not among them. This is a selection within a class chosen in advance, not a derivation: why the
+cell factors should be single trace weights of this form is not shown, and the orientation is still
+a choice. No energy, AME value or error was used, and no spin was matched to a number.

@@ -42,6 +42,15 @@ The factor `q` in `q·T·O = 1` needs a half power of `q`, as link-locality `T =
 Scope: coefficient-free traces only. `τ(q·e) = q/[2]`, which is N44's own balanced share `s₁₁`, has
 bar-grade 2, so traces with odd Laurent coefficients are outside the argument and untested.
 
+## Result 4 (positive within a preregistered class): one pair once coefficients are allowed
+Preregistered as T4, with the prediction that several pairs would survive. That prediction failed.
+With a coefficient `q^k` (`|k| ≤ 2`, then `|k| ≤ 4` and up to six strands as an unregistered
+robustness check), exactly one unordered pair satisfies `q·T·O = 1` and `0 < T, O < 1` on all
+`q > 1`: `{[2]²/[4], [4]/(q[2]²)}`, that is `{d_{1/2}²/d_{3/2}, d_{3/2}/(q d_{1/2}²)}`
+(`coefficient_pair_product`, `coefficient_pair_below_one`). Which factor is the tetrahedron's is not
+decided, so N44 shrinks from one real number to a binary choice inside this class, `κ ≈ 0.932` or
+`1.073` at `q₀`, and link-locality is excluded from it. The class itself is an assumption.
+
 ## What is not derived
-The energy reading (binding proportional to a trace weight). Which κ N44 takes. A Turaev–Viro cell
+The energy reading (binding proportional to a trace weight). Why the cell factors should be single trace weights; which of the two T4 orientations N44 takes. A Turaev–Viro cell
 amplitude with mixed bonded and unbonded labels. Nothing is wired; no measured value is used.

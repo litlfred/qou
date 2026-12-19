@@ -287,4 +287,40 @@ theorem cell_factors_not_bar_graded (bar : K →+* K) {q qi T O : K} (hq1 : 1 < 
 
 end GradingOrder
 
+section CoefficientPair
+
+/-! ### The one pair once trace weights may carry a power of `q`
+
+With a coefficient `q^k` allowed (`|k| ≤ 4`, up to six strands), the exact search in
+`computations/probes/contact_weight_tv_trace/coefficient_pairs_probe.py` finds exactly one
+unordered pair `{T, O}` with `q·T·O = 1` and `0 < T, O < 1` for every `q > 1`:
+`[2]²/[4] = q(q²+1)/(q⁴+1)` and `[4]/(q[2]²) = (q⁴+1)/(q²(q²+1))`. Which factor belongs to the
+tetrahedron is not decided by the search. Stated division-free with `F = q⁴+1`, `G = q(q²+1)`. -/
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- With `F · fi = 1` and `G · gi = 1`, the pair `G · fi` and `F · qi · gi` multiplies with `q`
+to `1`: `q · (F qi gi) · (G fi) = 1`. -/
+theorem coefficient_pair_product {q qi fi gi : K} (hq : q * qi = 1)
+    (hf : (q ^ 4 + 1) * fi = 1) (hg : q * (q ^ 2 + 1) * gi = 1) :
+    q * ((q ^ 4 + 1) * qi * gi) * (q * (q ^ 2 + 1) * fi) = 1 := by
+  linear_combination (q * (q ^ 2 + 1) * gi * (q ^ 4 + 1) * fi) * hq
+    + (q * (q ^ 2 + 1) * gi) * hf + hg
+
+/-- **Both factors of the pair lie strictly below `1` for `q > 1`:** `G < F` (that is
+`[2]²/[4] < 1`) and `F < q · G` (that is `[4]/(q[2]²) < 1`). -/
+theorem coefficient_pair_below_one {q : K} (hq : 1 < q) :
+    q * (q ^ 2 + 1) < q ^ 4 + 1 ∧ q ^ 4 + 1 < q * (q * (q ^ 2 + 1)) := by
+  have h0 : 0 < q - 1 := by linarith
+  have h1 : 0 < q ^ 3 - 1 := by
+    have h2 : 0 < q ^ 2 + q + 1 := by positivity
+    have : q ^ 3 - 1 = (q - 1) * (q ^ 2 + q + 1) := by ring
+    rw [this]; exact mul_pos h0 h2
+  constructor
+  · nlinarith [mul_pos h0 h1]
+  · nlinarith [mul_pos h0 (by linarith : (0 : K) < q + 1)]
+
+end CoefficientPair
+
 end QOU.Nuclear.ContactWeightWenzlTrace
