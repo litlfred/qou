@@ -377,6 +377,129 @@ theorem ψ_injective (hm : 3 ≤ m) : Function.Injective (ψ m) := by
   subst hss
   exact Complex.ext_norm_arg hr (Complex.arg_coe_angle_eq_iff.1 (hz.trans hw.symm))
 
+theorem ψ_surj (hm : 3 ≤ m) {x : Option (Fin m) → ℝ}
+    (hx : x ∈ realization (faces m (by omega))) : ∃ z : ℂ, ‖z‖ ≤ 1 ∧ ψ m z = x := by
+  have hm0 : 0 < m := by omega
+  simp only [realization, Set.mem_iUnion] at hx
+  obtain ⟨t, ht, hxt⟩ := hx
+  obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 ht
+  rw [mem_simplex_iff] at hxt
+  obtain ⟨hnn, hout, hsum⟩ := hxt
+  have hsk := succ_ne_self (m := m) (by omega) k
+  have hother : ∀ v, v ≠ k → v ≠ succ hm0 k → x (some v) = 0 := fun v h1 h2 =>
+    hout _ (by simp [face, h1, h2])
+  have hsum' : x none + x (some k) + x (some (succ hm0 k)) = 1 := by
+    rw [Fintype.sum_option, Finset.sum_eq_add k (succ hm0 k) hsk.symm
+      (fun v _ hv => hother v hv.1 hv.2) (by simp) (by simp)] at hsum
+    linarith
+  have hb := hnn (some k)
+  have hc := hnn (some (succ hm0 k))
+  have ha := hnn none
+  by_cases hρ : x (some k) + x (some (succ hm0 k)) = 0
+  · have hb0 : x (some k) = 0 := by linarith
+    have hc0 : x (some (succ hm0 k)) = 0 := by linarith
+    refine ⟨0, by simp, funext fun o => ?_⟩
+    cases o with
+    | none => rw [ψ_none, norm_zero]; linarith
+    | some v =>
+      show ‖(0 : ℂ)‖ * _ = _
+      rw [norm_zero, zero_mul]
+      by_cases hvk : v = k
+      · rw [hvk, hb0]
+      · by_cases hvs : v = succ hm0 k
+        · rw [hvs, hc0]
+        · rw [hother v hvk hvs]
+  · set ρ := x (some k) + x (some (succ hm0 k)) with hρdef
+    have hρpos : 0 < ρ := lt_of_le_of_ne (by linarith) (Ne.symm hρ)
+    set s := x (some (succ hm0 k)) / ρ with hsdef
+    have hs0 : 0 ≤ s := div_nonneg hc hρpos.le
+    have hs1 : s ≤ 1 := by rw [hsdef, div_le_one hρpos]; linarith
+    set θ : ℝ := ((k : ℕ) + s) * α m
+    set z : ℂ := (ρ : ℂ) * Complex.exp (θ * Complex.I)
+    have hnorm : ‖z‖ = ρ := by
+      simp only [z, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
+        Real.norm_eq_abs, abs_of_pos hρpos]
+    have harg : (Complex.arg z : Real.Angle) = (θ : Real.Angle) := by
+      simp only [z]
+      rw [Complex.arg_real_mul _ hρpos, Complex.arg_exp_mul_I, Real.Angle.coe_toIocMod]
+    refine ⟨z, by rw [hnorm]; linarith, funext fun o => ?_⟩
+    cases o with
+    | none => rw [ψ_none, hnorm]; linarith
+    | some v =>
+      rw [ψ_some hm hs0 hs1 harg, hnorm]
+      by_cases hvk : v = k
+      · subst hvk
+        rw [if_pos rfl, if_neg hsk.symm, add_zero, hsdef]
+        field_simp
+        ring
+      · by_cases hvs : v = succ hm0 k
+        · subst hvs
+          rw [if_neg hvk, if_pos rfl, zero_add, hsdef]
+          field_simp
+        · rw [if_neg hvk, if_neg hvs, hother v hvk hvs]; ring
+
+/-- The fan coordinates as a homeomorphism from the closed unit disc onto the fan. -/
+noncomputable def discHomeo (hm : 3 ≤ m) :
+    Metric.closedBall (0 : ℂ) 1 ≃ₜ realization (faces m (by omega)) :=
+  haveI : CompactSpace (Metric.closedBall (0 : ℂ) 1) :=
+    isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
+  let f : Metric.closedBall (0 : ℂ) 1 → realization (faces m (by omega)) := fun z =>
+    ⟨ψ m z, ψ_mapsTo hm (mem_closedBall_zero_iff.1 z.2)⟩
+  have hf : Function.Bijective f := by
+    refine ⟨fun z w h => Subtype.ext (ψ_injective hm (congrArg Subtype.val h)), fun x => ?_⟩
+    obtain ⟨z, hz, hzx⟩ := ψ_surj hm x.2
+    exact ⟨⟨z, by simpa using hz⟩, Subtype.ext hzx⟩
+  Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hf)
+    (by
+      apply Continuous.subtype_mk
+      exact continuous_ψ.comp continuous_subtype_val)
+
+theorem discHomeo_apply (hm : 3 ≤ m) (z : Metric.closedBall (0 : ℂ) 1) :
+    (discHomeo hm z : Option (Fin m) → ℝ) = ψ m z := rfl
+
+/-- The centre of the disc goes to the centre vertex. -/
+theorem ψ_zero : ψ m 0 = vertexVec none := by
+  funext o
+  cases o with
+  | none => simp [ψ_none, vertexVec]
+  | some v => simp [ψ, vertexVec]
+
+/-- The boundary point at angle `k` sectors goes to the boundary vertex `k`. -/
+theorem ψ_vertex (hm : 3 ≤ m) (k : Fin m) :
+    ψ m (Complex.exp ((((k : ℕ) : ℝ) * α m : ℝ) * Complex.I)) = vertexVec (some k) := by
+  have harg : (Complex.arg (Complex.exp ((((k : ℕ) : ℝ) * α m : ℝ) * Complex.I)) :
+      Real.Angle) = ((((k : ℕ) + 0) * α m : ℝ) : Real.Angle) := by
+    rw [Complex.arg_exp_mul_I, Real.Angle.coe_toIocMod, add_zero]
+  funext o
+  cases o with
+  | none => rw [ψ_none, Complex.norm_exp_ofReal_mul_I]; simp [vertexVec]
+  | some v =>
+    rw [ψ_some hm le_rfl zero_le_one harg, Complex.norm_exp_ofReal_mul_I, one_mul]
+    by_cases hv : v = k
+    · subst hv
+      rw [if_pos rfl, if_neg (succ_ne_self (m := m) (by omega) v).symm]
+      simp [vertexVec]
+    · rw [if_neg hv]
+      simp [vertexVec, hv]
+
+/-- The fan triangulation of the closed unit disc, with `m ≥ 3` boundary vertices. -/
+noncomputable def discTriangulation (hm : 3 ≤ m) :
+    FiniteTriangulation (Metric.closedBall (0 : ℂ) 1) where
+  V := Option (Fin m)
+  faces := faces m (by omega)
+  card_face t ht := by
+    obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 ht
+    have hsk := succ_ne_self (m := m) (by omega) k
+    rw [face, Finset.card_insert_of_notMem (by simp), Finset.card_pair (by simpa using hsk.symm)]
+  vertex_mem v := by
+    have hm0 : 0 < m := by omega
+    cases v with
+    | none => exact ⟨face m hm0 ⟨0, hm0⟩, Finset.mem_image_of_mem _ (Finset.mem_univ _),
+        by simp [face]⟩
+    | some k => exact ⟨face m hm0 k, Finset.mem_image_of_mem _ (Finset.mem_univ _),
+        by simp [face]⟩
+  homeo := (discHomeo hm).symm
+
 end Fan
 
 end MathlibExt.Rado
