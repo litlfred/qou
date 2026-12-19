@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-12-15T15:51:18Z
+updated_at: 2026-12-19T16:18:40Z
 parent: qou-3l2l
 ---
 
@@ -151,3 +151,6 @@ For the owner of PR 14088.
 - L3: the no-second-order-germ obstruction survives at every fixed spacing. The log(1/x) coefficient is n_z × continuum, and κ-independent for the gapped root hopping. So H-resum is needed on the lattice too.
 - Corpus root-weighted hopping: gaps the 4 corners but keeps them. At fixed s it is not Δ_B₃; as q → 1 it tends to 4×.
 - Consequence: "exact Li₃ needs the continuum plane" is really two requirements: the continuum limit AND a single species.
+
+## 2026-12-19 16:3x UTC: amendment A2 result (N28 thread)
+Naive row extended to s = 64, 128, 256 (prereg A2, commit 7ae737f5f, before the run). Ratio to the continuum at s = 256 is within 1.5e-4 of 4 at every grid x, and the deviation falls as s^-2 (local exponents 2.013, 2.003, 2.0008). The preregistered L1 rule is still NOT met: it asked for monotone approach over the whole grid, and the s = 2 -> 4 step moves away from 4 at every x. Monotone from s = 4 on. Per A2 no further grid is added. Reading for PR 14088: the naive line counts four species (zero count of sin, Nielsen-Ninomiya); a single species needs Wilson, which conflicts with jet order 1. Patches: /mnt/project-files/qou-l4t2-lattice-zero-mode/patches/ (0001-0005). PR follows once 15911 merges.
