@@ -568,6 +568,15 @@ GATES=(
   # --strict exits 1 at 52 from repo root, and 0 is reachable — the count moved
   # 55 -> 52 under the drain, so the detector demonstrably tracks the tree.
   "witness provenance completeness (advisory)|computations/audits/witness_provenance_audit.py|--strict|no|no"
+  # The BLOCKING half of the line above (bean qou-7aum, 2026-12-19). --strict
+  # stays advisory because it is red while any backlog exists; --ratchet
+  # tolerates computations/audits/provenance-missing-baseline.json and fails
+  # only on a PROV_MISSING witness NOT in it, so it is green at its own
+  # baseline and can only fire on a new gap. The baseline drains, never grows
+  # (--rebaseline refuses an addition). It writes no witness. To clear a red:
+  # route the named producer through WitnessBuilder and re-run it; do NOT add
+  # the witness to the baseline.
+  "witness provenance completeness ratchet|computations/audits/witness_provenance_audit.py|--ratchet|yes|yes"
 
   # NOT a precision gate — a SEMANTICS one, in the same idiom as "hardcoded
   # braid word" and "witness shape guard" above. AGENTS.md forbids conflating

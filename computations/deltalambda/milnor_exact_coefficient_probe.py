@@ -296,7 +296,7 @@ def main():
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/milnor_exact_coefficient_probe.py",
+        "scriptFile": "computations/deltalambda/milnor_exact_coefficient_probe.py",
         "computation": "milnor-exact-coefficient",
         "description": (
             "Route C of #4480: A=3..6 iterated-commutator Brunnian trace-deficit "
