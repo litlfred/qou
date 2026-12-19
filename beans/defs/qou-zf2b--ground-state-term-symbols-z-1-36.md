@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T12:16:33Z
+updated_at: 2026-12-19T12:20:00Z
 parent: qou-zfe2
 ---
 
@@ -30,3 +30,8 @@ Cr: +5 same-spin exchange pairs for 3d5 4s1 over 3d4 4s2, so the miss is one ine
 ## L, J, parity run 2026-12-19 (commit 50ab92d667, prereg 86ddc10be9)
 
 Route M+H1+H2+H3: H2 is a Selected input; H3 is Conditional on H-zeta (zeta_nl > 0). Scored: L 34/36, J 34/36, parity 36/36, full level 34/36 (misses Cr, Cu = the configuration misses). Unscored, on the NIST configuration: 36/36. zeta_LS/zeta comes out exactly +-1/(2S), so the inverted-multiplet sign is derived given zeta > 0. RESULT_ground_terms_LJ_zf2b.md. Stays open: H2 has no route, H-zeta is not derived, and the Phi_1 comparisons are untouched.
+
+
+## Hund 2 and zeta probe 2026-12-19 (commit d6217bb998, prereg 82a9e32218)
+
+computations/probes/hund2_zeta_sign/RESULT.md. Hund 2 is DERIVED for p and d shells at first order in one configuration with the 1/r12 kernel, for any radial function: E(P)-E(F) = (15/49)F^2-(25/147)F^4 > 0 iff F^4 < (9/5)F^2, and the kernel forces F^4 <= F^2 (worst case 20/147 F^2; hydrogenic 3d gives F^4/F^2 = 15/23). H-zeta is narrowed to 'the spin-orbit term is the Pauli term' (dV/dr = Q_enc/r^2 > 0 by Gauss); not derived. Paper promotion awaits an owner card. Stays open.
