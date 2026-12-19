@@ -183,8 +183,8 @@ msgid "(Rigidity) Every object $W \\in \\mathrm{Ob}(\\mathcal{D}_R)$ has left an
 msgstr "（刚性）每个对象 $W \\in \\mathrm{Ob}(\\mathcal{D}_R)$ 都有左对偶与右对偶 $W^{\\vee}$，其求值 $\\mathrm{ev}_W \\colon W \\otimes W^{\\vee} \\to \\mathbf{1}_R$ 与余求值 $\\mathrm{coev}_W \\colon \\mathbf{1}_R \\to W^{\\vee} \\otimes W$ 满足<a0>蛇形恒等式</a0>。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md:7
-msgid "(sum over perfect matchings $\\pi$ of $[2n]$) diverges super-exponentially. It is nevertheless a positive-definite moment sequence: its Jacobi coefficients are $[k]_{q_0} = 1 + q_0 + \\cdots + q_0^{k-1} > 0$, so its Hankel determinants $\\prod_{k=1}^{n-1} [k]_{q_0}^{\\,n-k}$ are positive and probability measures with these moments exist. None of them arises from the $q$-Fock construction, and none has a finite moment-generating function."
-msgstr "（对 $[2n]$ 的完美匹配 $\\pi$ 求和）超指数地发散。尽管如此，它是一个正定矩序列：其 Jacobi 系数为 $[k]_{q_0} = 1 + q_0 + \\cdots + q_0^{k-1} > 0$，因此其 Hankel 行列式 $\\prod_{k=1}^{n-1} [k]_{q_0}^{\\,n-k}$ 为正，并且存在具有这些矩的概率测度。它们中没有一个来自 $q$-Fock 构造，也没有一个具有有限的矩母函数。"
+msgid "(sum over perfect matchings $\\pi$ of $[2n]$) diverges super-exponentially. It is nevertheless a positive-definite moment sequence: its Jacobi coefficients are $[k]_{q} = 1 + q + \\cdots + q^{k-1} > 0$, so its Hankel determinants $\\prod_{k=1}^{n-1} [k]_{q}^{\\,n-k}$ are positive and probability measures with these moments exist. None of them arises from the $q$-Fock construction, and none has a finite moment-generating function."
+msgstr "（对 $[2n]$ 的完美匹配 $\\pi$ 求和）超指数地发散。尽管如此，它是一个正定矩序列：其 Jacobi 系数为 $[k]_{q} = 1 + q + \\cdots + q^{k-1} > 0$，因此其 Hankel 行列式 $\\prod_{k=1}^{n-1} [k]_{q}^{\\,n-k}$ 为正，并且存在具有这些矩的概率测度。它们中没有一个来自 $q$-Fock 构造，也没有一个具有有限的矩母函数。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/su2-emergence.md:5
 msgid "(volume) the volume form is non-degenerate in the strong sense $\\Lambda^2 V \\cong \\mathbb{1}$, equivalently $\\dim \\Lambda^2 V = 1$;"
@@ -735,8 +735,8 @@ msgid "Archimedean commutative limit"
 msgstr "阿基米德交换极限"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md:11
-msgid "Archimedean specialisation. What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$."
-msgstr "阿基米德特化。以下内容位于代数→阿基米德壁垒的阿基米德一侧。它在一个抽象系数环上应用 $q$-形变恒等式，并在 $q_0$ 处将其特化为实值可观测量。"
+msgid "Archimedean specialisation. What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real $q > 1$."
+msgstr "阿基米德特化。以下内容位于代数→阿基米德壁垒的阿基米德一侧。它在一个抽象系数环上应用 $q$-形变恒等式，并将其特化到实数 $q > 1$。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/observability-q-independent-proof.md:1
 msgid "Argument sketch. The point is that a section $q$ touches only the differential layer, while observability is a condition on a morphism space of $\\mathbf{C}$ that the differential never enters; so the condition cannot see which section is chosen."
@@ -815,8 +815,8 @@ msgid "At parameter one the conjecture fails exactly for the binary dihedral gro
 msgstr "在参数为一时，该猜想恰对二元二面体群不成立。一旦参数的平方不等于一，它们的量子类比就坍缩为环面。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md:1
-msgid "At the :refterm[aether parameter]{#aether-parameter} $q_0 \\approx 1.10998 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction) does not exist. The sequence of even moments"
-msgstr "在:refterm[以太参数]{#aether-parameter} $q_0 \\approx 1.10998 > 1$ 处，Bożejko-Speicher 非交换 $q$-Gauss 分布（即 $q$-Fock 空间构造）不存在。偶数阶矩的序列"
+msgid "For every real $q > 1$, in particular at the :refterm[aether parameter]{#aether-parameter} $q_0 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction) does not exist. The sequence of even moments"
+msgstr "对每个实数 $q > 1$，特别是在:refterm[以太参数]{#aether-parameter} $q_0 > 1$ 处，Bożejko-Speicher 非交换 $q$-Gauss 分布（即 $q$-Fock 空间构造）不存在。偶数阶矩的序列"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/woronowicz-3d-kostant-quillen-bismut-spinor-proof.md:25
 msgid "At the $q$-Kostant parameters $\\alpha_+ = \\alpha_- = 1$, $\\beta_+ = -2 q_2$, and $\\beta_- = 2 q_2^{-1}$, using $q_2 q_2^{-1} = 1$ gives $1 + 1 + q_2^{-1}(-2 q_2) = 0$ and $q_2^{-2}(-2 q_2) + 2 q_2^{-1} = 0$, so both off-diagonal drift blocks vanish identically. Next, $2 D_{q,\\mathrm{LC}}^{3\\mathrm{D}} - 1 = 2 D_{q,\\mathrm{Kostant}}^{3\\mathrm{D}}$ squares directly to $4 (D_{q,\\mathrm{Kostant}}^{3\\mathrm{D}})^2$. At $q_2 = 1$, expanding in $R$ gives"
@@ -987,8 +987,8 @@ msgid "Braid relation. The same recursion pushes the relation for an adjacent pa
 msgstr "辫关系。同样的递归将相邻对 $\\sigma_i, \\sigma_{i+1}$ 的关系下推到 $\\sigma_{i+1}$ 为最新生成元的情形。此时两个生成元仅作用于最后三个因子，记为 $X \\otimes V \\otimes V \\otimes V$，其中 $X = V^{\\otimes (n-3)}$；单个结构同构（仅含结合子）将它们带到 $X \\otimes V^{\\otimes 3}$ 上的 $\\mathrm{id}_X \\otimes (c \\otimes \\mathrm{id})$ 与 $\\mathrm{id}_X \\otimes (\\mathrm{id} \\otimes c)$。由 Mac Lane 相干定理，相同因子的每种加括号方式都由唯一一个典范同构等同，因此这一重新加括号不改变任何东西。剩下的是 $\\mathrm{id}_X$ 与 Yang--Baxter 方程的张量积"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.md:9
-msgid "Braid-word fluctuations at $q_0$ cannot be modeled by the Bożejko-Speicher $q$-Gaussian. The valid substitutes are the inner Perron-Frobenius dominant eigenvalue and the outer Féray-Méliot $q$-Plancherel CLT."
-msgstr "$q_0$ 处的辫字涨落不能由 Bożejko-Speicher $q$-Gauss 分布建模。有效的替代是内部的 Perron-Frobenius 主特征值与外部的 Féray-Méliot $q$-Plancherel 中心极限定理。"
+msgid "Braid-word fluctuations at any $q > 1$, $q_0$ included, cannot be modeled by the Bożejko-Speicher $q$-Gaussian. Possible substitutes, not established here, are the inner Perron-Frobenius dominant eigenvalue and the outer Féray-Méliot $q$-Plancherel CLT."
+msgstr "在任意 $q > 1$（包括 $q_0$）处的辫字涨落不能由 Bożejko-Speicher $q$-Gauss 分布建模。可能的替代（此处未确立）是内部的 Perron-Frobenius 主特征值与外部的 Féray-Méliot $q$-Plancherel 中心极限定理。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.md:3
 msgid "Braiding-naturality Schur simplicity and classical $q = 1$ sharpness. For an endomorphism $M = \\bigl(\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}\\bigr) \\in \\mathrm{End}_R(V)$, naturality $c_q \\circ (M \\otimes \\mathrm{id}_V) = (\\mathrm{id}_V \\otimes M) \\circ c_q$ holds over $R$ if and only if"
@@ -1049,8 +1049,8 @@ msgid "Categorical Chern classes are defined through the fibre functor, $c_i(X) 
 msgstr "范畴陈类经由纤维函子定义，$c_i(X) := c_i(\\tau(X))$。假设伴随对象的阿基米德实现同构于经典主丛的伴随丛，$\\tau(\\mathrm{Ad}(A)) \\cong \\mathrm{Ad}(P)$。则"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/categorical-action-notation-su2.md:3
-msgid "Categorical trace: $\\mathrm{tr}(T) = \\sum_m \\langle j,m \\mid T \\mid j,m \\rangle$ is the usual matrix trace."
-msgstr "范畴迹：$\\mathrm{tr}(T) = \\sum_m \\langle j,m \\mid T \\mid j,m \\rangle$ 是通常的矩阵迹。"
+msgid "Categorical trace: $\\mathrm{tr}(T) = \\sum_m e_m^{\\vee}(T e_m)$, the sum of the diagonal matrix coefficients of $T$ in the weight basis $\\{e_m\\}$ of $V_j$ with dual basis $\\{e_m^{\\vee}\\}$, is the usual matrix trace."
+msgstr "范畴迹：$\\mathrm{tr}(T) = \\sum_m e_m^{\\vee}(T e_m)$，即 $T$ 在 $V_j$ 的权基 $\\{e_m\\}$（对偶基为 $\\{e_m^{\\vee}\\}$）中对角矩阵系数之和，是通常的矩阵迹。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/qou-axioms-physical-reading.md:13
 msgid "Categorical volume constraint. Fixing a volume form on the :refterm[fundamental object]{#fundamental-object} forces every symmetry to preserve it, cutting the gauge group from $\\mathrm{GL}(2)$ to $\\mathrm{SL}(2)$. Physically it fixes a unit: the universe has a definite quantum of phase-space volume rather than a freely chosen scale. This is the condition that makes the reconstructed gauge group $\\mathrm{SU}(2)$ and not something larger."
@@ -3850,8 +3850,8 @@ msgid "Simple fundamental object (former named choice N68). The fundamental obje
 msgstr "单基本对象（原具名选择 N68）。基本对象是单的：它仅有的自同态是标量，"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:14
-msgid "since $\\ln q_0 > 0$. The exponent is quadratic in $n$, so $T_n(q_0)$ outgrows $c^{\\,n}$ for every constant $c$ — super-exponential divergence."
-msgstr "因为 $\\ln q_0 > 0$。指数关于 $n$ 是二次的，因此对每个常数 $c$，$T_n(q_0)$ 的增长都超过 $c^{\\,n}$——即超指数发散。"
+msgid "since $\\ln q > 0$. The exponent is quadratic in $n$, so $T_n(q)$ outgrows $c^{\\,n}$ for every constant $c$ — super-exponential divergence."
+msgstr "因为 $\\ln q > 0$。指数关于 $n$ 是二次的，因此对每个常数 $c$，$T_n(q)$ 的增长都超过 $c^{\\,n}$——即超指数发散。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator-proof.md:1
 msgid "Since $\\pi_V \\circ \\pi_V = \\pi_V$ and $\\pi_H = \\mathrm{id}_Y - \\pi_V$, one has $\\pi_H \\circ \\pi_V = (\\mathrm{id}_Y - \\pi_V) \\circ \\pi_V = 0$ and $\\pi_V \\circ (\\mathrm{id}_Y - \\pi_V) = 0$. Composing $d_q = q^{-1}d + (1 - q^{-1})(\\pi_V \\circ d)$ on the left with $\\pi_H$ kills the second summand and leaves $\\pi_H \\circ d_q = q^{-1}(\\pi_H \\circ d)$, while composing with $\\pi_V$ gives $q^{-1}(\\pi_V \\circ d) + (1 - q^{-1})(\\pi_V \\circ d) = \\pi_V \\circ d$. Conversely, any morphism $D \\colon X \\to Y$ splits as $D = (\\pi_H + \\pi_V) \\circ D = \\pi_H \\circ D + \\pi_V \\circ D$; if $\\pi_H \\circ D = q^{-1}(\\pi_H \\circ d)$ and $\\pi_V \\circ D = \\pi_V \\circ d$, then $D = q^{-1}(\\mathrm{id}_Y - \\pi_V) \\circ d + \\pi_V \\circ d = d_q$, establishing (1)."
@@ -4094,8 +4094,8 @@ msgid "Step 1. The global order is well defined. Fix an adelic observable $f = (
 msgstr "第 1 步。整体阶是良定义的。固定一个 adele 可观测量 $f = (f_v)_v$，并设 $S$ 为满足 $\\ordw_v(f_v) \\neq 0$ 的位 $v$ 所成的有限集。$S$ 之外的每个位都贡献 $0$，因此 $\\sum_v \\ordw_v(f_v)$ 是 $\\Gamma$ 中的有限和 $\\sum_{v \\in S} \\ordw_v(f_v)$。用阶为零的位扩大 $S$ 不改变该和，因此对两个可观测量，可以使用一个同时包含二者活跃位的公共有限集。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:7
-msgid "Step 2 — super-exponential lower bound. Each summand $q_0^{\\mathrm{cr}(\\pi)}$ is positive, so retaining only the $M^\\star$ term,"
-msgstr "第 2 步——超指数下界。每个求和项 $q_0^{\\mathrm{cr}(\\pi)}$ 均为正，因此只保留 $M^\\star$ 项，"
+msgid "Step 2 — super-exponential lower bound. Each summand $q^{\\mathrm{cr}(\\pi)}$ is positive, so retaining only the $M^\\star$ term,"
+msgstr "第 2 步——超指数下界。每个求和项 $q^{\\mathrm{cr}(\\pi)}$ 均为正，因此只保留 $M^\\star$ 项，"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity.md:34
 msgid "Step 2 (the converse: integration to a $q$-hypergeometric product). Assume $D_j := \\bigl(1 - q^{j+1}\\bigr)\\bigl(1 - a q^{j+1}\\bigr) \\neq 0$ for every $j \\ge 0$. Dividing $(\\star_1)$ and $(\\star_2)$ by $D_k$ writes each relation in the first-order linear form $c_{k+1} = r_k\\,c_k$ with"
@@ -4126,8 +4126,8 @@ msgid "Step 2. Additivity over places. Let $a = (a_v)$ and $b = (b_v)$ be two fa
 msgstr "第 2 步。在各位上的可加性。设 $a = (a_v)$ 与 $b = (b_v)$ 为两族局部阶，二者在一个公共有限集 $S$ 之外均为零。它们的逐项和 $a + b$ 仍是这样一族，且由于 $\\Gamma$ 是阿贝尔群，有限和可以逐项拆分："
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:17
-msgid "Step 3 — no $q$-Fock realisation. By Bożejko–Speicher \\cite{bozejko-speicher1991}, the $q$-deformed commutation relations $a_i a_j^{\\dagger} - q\\, a_j^{\\dagger} a_i = \\delta_{ij}$ admit a positive (Fock-space) representation iff $-1 \\le q \\le 1$. At $q_0 > 1$ the associated Gram form fails to be positive semi-definite, so no $q$-Gaussian state on the $q$-Fock space exists."
-msgstr "第 3 步——不存在 $q$-Fock 实现。由 Bożejko–Speicher \\cite{bozejko-speicher1991}，$q$-形变对易关系 $a_i a_j^{\\dagger} - q\\, a_j^{\\dagger} a_i = \\delta_{ij}$ 容许正（Fock 空间）表示，当且仅当 $-1 \\le q \\le 1$。在 $q_0 > 1$ 处，相应的 Gram 形式不是半正定的，因此 $q$-Fock 空间上不存在 $q$-Gauss 态。"
+msgid "Step 3 — no $q$-Fock realisation. By Bożejko–Speicher \\cite{bozejko-speicher1991}, the $q$-deformed commutation relations $a_i a_j^{\\dagger} - q\\, a_j^{\\dagger} a_i = \\delta_{ij}$ admit a positive (Fock-space) representation iff $-1 \\le q \\le 1$. At $q > 1$ the associated Gram form fails to be positive semi-definite, so no $q$-Gaussian state on the $q$-Fock space exists."
+msgstr "第 3 步——不存在 $q$-Fock 实现。由 Bożejko–Speicher \\cite{bozejko-speicher1991}，$q$-形变对易关系 $a_i a_j^{\\dagger} - q\\, a_j^{\\dagger} a_i = \\delta_{ij}$ 容许正（Fock 空间）表示，当且仅当 $-1 \\le q \\le 1$。在 $q > 1$ 处，相应的 Gram 形式不是半正定的，因此 $q$-Fock 空间上不存在 $q$-Gauss 态。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-brings.md:7
 msgid "Step 3: Compute the Nakayama automorphism. The Nakayama automorphism is determined by the modular element of the Haar state. On the generators:"
@@ -4154,8 +4154,8 @@ msgid "Step 3. Squeeze coherence. Here squeeze coherence means: if $\\ordw_v(g_v
 msgstr "第 3 步。挤压相容性。此处挤压相容性是指：若在每个位上都有 $\\ordw_v(g_v) \\le \\ordw_v(f_v)$，且在某一个位 $v_0$ 处不等式严格成立，则 $\\ordw_{\\mathbb{A}}(g) < \\ordw_{\\mathbb{A}}(f)$。在有序阿贝尔群中，不等式相加得到不等式，且若相加的不等式中有一个是严格的，则和也是严格的，因为 $x < y$ 与 $x' \\le y'$ 给出 $x + x' < y + x' \\le y + y'$。在 $S$ 上逐项应用这一点，便得到严格的整体不等式。因此在每个位上分别证明的挤压传递到 adele 阶。$\\square$"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0-proof.md:23
-msgid "Step 4 — a measure still exists. The moments $T_n$ are those of the three-term recurrence $x\\,p_k = p_{k+1} + [k]_{q}\\, p_{k-1}$ with $[k]_q = 1 + q + \\cdots + q^{k-1}$ (the Touchard–Riordan expansion of the $q$-Hermite moments). For $q_0 > 1$ every coefficient $[k]_{q_0}$ is positive, so the Hankel determinants equal $\\prod_{k=1}^{n-1}[k]_{q_0}^{\\,n-k} > 0$ and, by Favard's theorem (equivalently, the solvability of the Hamburger moment problem for a positive-definite sequence \\cite{simon1998}), probability measures with moments $T_n(q_0)$ exist (for example $\\det H_3 = 1 + q_0$). None of them has a finite moment-generating function: if $\\mathbb{E}\\,e^{t|x|} < \\infty$ for some $t > 0$, then $T_n = \\mathbb{E}\\,x^{2n} \\le (2n)!\\,t^{-2n}\\,\\mathbb{E}\\,e^{t|x|} = \\exp(O(n \\ln n))$, contradicting the quadratic exponent of Step 2. The obstruction is therefore to the Fock-space construction, not to the existence of a measure. $\\square$"
-msgstr "第 4 步——测度仍然存在。矩 $T_n$ 是三项递推 $x\\,p_k = p_{k+1} + [k]_{q}\\, p_{k-1}$ 的矩，其中 $[k]_q = 1 + q + \\cdots + q^{k-1}$（$q$-Hermite 矩的 Touchard–Riordan 展开）。当 $q_0 > 1$ 时，每个系数 $[k]_{q_0}$ 均为正，因此 Hankel 行列式等于 $\\prod_{k=1}^{n-1}[k]_{q_0}^{\\,n-k} > 0$，并由 Favard 定理（等价地，正定序列的 Hamburger 矩问题的可解性 \\cite{simon1998}），存在以 $T_n(q_0)$ 为矩的概率测度（例如 $\\det H_3 = 1 + q_0$）。它们之中没有一个具有有限的矩母函数：若对某个 $t > 0$ 有 $\\mathbb{E}\\,e^{t|x|} < \\infty$，则 $T_n = \\mathbb{E}\\,x^{2n} \\le (2n)!\\,t^{-2n}\\,\\mathbb{E}\\,e^{t|x|} = \\exp(O(n \\ln n))$，与第 2 步的二次指数矛盾。因此，障碍在于 Fock 空间构造，而不在于测度的存在性。$\\square$"
+msgid "Step 4 — a measure still exists. The moments $T_n$ are those of the three-term recurrence $x\\,p_k = p_{k+1} + [k]_{q}\\, p_{k-1}$ with $[k]_q = 1 + q + \\cdots + q^{k-1}$ (the Touchard–Riordan expansion of the $q$-Hermite moments). For $q > 1$ every coefficient $[k]_{q}$ is positive, so the Hankel determinants equal $\\prod_{k=1}^{n-1}[k]_{q}^{\\,n-k} > 0$ by the Heilermann (Flajolet–Viennot) formula for a Jacobi recurrence, and, by Favard's theorem (equivalently, the solvability of the Hamburger moment problem for a positive-definite sequence \\cite{simon1998}), probability measures with moments $T_n(q)$ exist (for example $\\det H_3 = 1 + q$). None of them has a finite moment-generating function: if $\\mathbb{E}\\,e^{t|x|} < \\infty$ for some $t > 0$, then $T_n = \\mathbb{E}\\,x^{2n} \\le (2n)!\\,t^{-2n}\\,\\mathbb{E}\\,e^{t|x|} = \\exp(O(n \\ln n))$, contradicting the quadratic exponent of Step 2 (this step is argued here and not formalised). The obstruction is therefore to the Fock-space construction, not to the existence of a measure. $\\square$"
+msgstr "第 4 步——测度仍然存在。矩 $T_n$ 是三项递推 $x\\,p_k = p_{k+1} + [k]_{q}\\, p_{k-1}$ 的矩，其中 $[k]_q = 1 + q + \\cdots + q^{k-1}$（$q$-Hermite 矩的 Touchard–Riordan 展开）。当 $q > 1$ 时，每个系数 $[k]_{q}$ 均为正，因此 Hankel 行列式等于 $\\prod_{k=1}^{n-1}[k]_{q}^{\\,n-k} > 0$（由 Jacobi 递推的 Heilermann（Flajolet–Viennot）公式），并由 Favard 定理（等价地，正定序列的 Hamburger 矩问题的可解性 \\cite{simon1998}），存在以 $T_n(q)$ 为矩的概率测度（例如 $\\det H_3 = 1 + q$）。它们之中没有一个具有有限的矩母函数：若对某个 $t > 0$ 有 $\\mathbb{E}\\,e^{t|x|} < \\infty$，则 $T_n = \\mathbb{E}\\,x^{2n} \\le (2n)!\\,t^{-2n}\\,\\mathbb{E}\\,e^{t|x|} = \\exp(O(n \\ln n))$，与第 2 步的二次指数矛盾（此步在此论证，未形式化）。因此，障碍在于 Fock 空间构造，而不在于测度的存在性。$\\square$"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists-proof.md:9
 msgid "Step 4: the archimedean clause. Replacing the braiding $c$ by its inverse $c^{-1}$, which is also a braiding, inverts both eigenvalues; after Hecke normalisation of $c^{-1}$ the new parameter is $q^{-1}$. A positive element $q \\neq 1$ of an ordered field satisfies exactly one of $q > 1$ and $q^{-1} > 1$, so one of the two braidings gives $q > 1$. The inequality is therefore a choice of braiding and not a consequence of the braided structure. The further identification of this $q$ with the interpolation parameter of $d_q$ is not part of the theorem."
@@ -4314,8 +4314,8 @@ msgid "The :defterm[thermal circle]{#reeb-thermal-circle} of the Reeb grading is
 msgstr "Reeb 分次的:defterm[热圆]{#reeb-thermal-circle}是由热步生成的步族"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.md:3
-msgid "The :defterm[vertex operator algebra]{#vertex-operator} at $p$ is the triple $(V, Y, |0\\rangle)$, with the vacuum state written in :refterm[categorical bra–ket notation]{#categorical-bra-ket} on the weight-zero level $V_0 \\subseteq V$. The $\\mathbb{Z}_{\\geq 0}$-graded state space is the Hecke tower on which the modes below act:"
-msgstr "$p$ 处的:defterm[顶点算子代数]{#vertex-operator}是三元组 $(V, Y, |0\\rangle)$，其中真空态以:refterm[范畴 bra–ket 记号]{#categorical-bra-ket}写在权为零的层 $V_0 \\subseteq V$ 上。$\\mathbb{Z}_{\\geq 0}$-分次态空间是 Hecke 塔，下列模式在其上作用："
+msgid "The :defterm[vertex operator algebra]{#vertex-operator} at $p$ is the triple $(V, Y, v_{\\mathrm{vac}})$, with the vacuum vector $v_{\\mathrm{vac}}$ in the weight-zero level $V_0 \\subseteq V$. The $\\mathbb{Z}_{\\geq 0}$-graded state space is the Hecke tower on which the modes below act:"
+msgstr "$p$ 处的:defterm[顶点算子代数]{#vertex-operator}是三元组 $(V, Y, v_{\\mathrm{vac}})$，其中真空向量 $v_{\\mathrm{vac}}$ 位于权为零的层 $V_0 \\subseteq V$ 中。$\\mathbb{Z}_{\\geq 0}$-分次态空间是 Hecke 塔，下列模式在其上作用："
 
 #: folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-planck.md:1
 msgid "The :refterm[aether parameter]{#aether-parameter} $q \\in \\mathbb{C}^*$ is the deformation parameter of the Frobenius--Hopf algebra $A$. The :defterm[aether Planck constant]{#aether-parameter-planck} associated to $q$ is the :refterm[quantum Planck constant]{#quantum-planck-constant}"
@@ -5801,8 +5801,8 @@ msgid "The universal family. The universal aether differential $\\mathbf{d}$ is 
 msgstr "通用族。通用以太微分 $\\mathbf{d}$ 是 $\\mathbb{Z}[q, q^{-1}]$-模的态射。给定执行 $q \\mapsto q_0$ 的环同态 $\\iota \\colon \\mathbb{Z}[q, q^{-1}] \\to k$，目标基变换 $\\mathbf{d} \\otimes_\\iota k$ 恰好恢复张成特化 $q_0$ 的微分 $d_{q_0}$。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.md:25
-msgid "The vacuum is the unknot unit ket $|0\\rangle \\in \\operatorname{Hom}_{\\mathbf{C}}(\\mathbf{1}, V_0)$, transporting under the fibre functor to $1 \\in H_0$. The translation operator $T = L_{-1} = \\iota \\colon V_n \\to V_{n+1}$ advances one level in the tower."
-msgstr "真空是平凡结单位右矢 $|0\\rangle \\in \\operatorname{Hom}_{\\mathbf{C}}(\\mathbf{1}, V_0)$，在纤维函子下输运为 $1 \\in H_0$。平移算子 $T = L_{-1} = \\iota \\colon V_n \\to V_{n+1}$ 在塔中前进一层。"
+msgid "The vacuum vector is the unknot unit $v_{\\mathrm{vac}} \\in \\operatorname{Hom}_{\\mathbf{C}}(\\mathbf{1}, V_0)$, transporting under the fibre functor to $1 \\in H_0$. The translation operator $T = L_{-1} = \\iota \\colon V_n \\to V_{n+1}$ advances one level in the tower."
+msgstr "真空向量是平凡结单位 $v_{\\mathrm{vac}} \\in \\operatorname{Hom}_{\\mathbf{C}}(\\mathbf{1}, V_0)$，在纤维函子下输运为 $1 \\in H_0$。平移算子 $T = L_{-1} = \\iota \\colon V_n \\to V_{n+1}$ 在塔中前进一层。"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/dirac-power-expansion-action-terms.md:9
 msgid "The variational equations are unchanged by this remark. It records that, with the action as the trace of the Lagrangian, a Yang--Mills-type term quadratic in curvature and a gravity term built from $\\int_A$ both lie outside $\\mathrm{tr}(\\mathcal{D}_\\nabla^{2})$."

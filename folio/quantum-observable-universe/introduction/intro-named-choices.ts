@@ -13,6 +13,12 @@ export default introduction({
     { kind: "status", date: "2026-12-18", body: "One root choice (owner card tap 21:07Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMSmVSMMww6Mgga3JGTNMXCN, option \"PR and reword the three rows\"): N32 states the deck bit q ↦ q⁻¹ once; N5's positive-versus-mirror bit and N66's root sign cite it. Lean MathlibExt/DeckInvolution.lean (ring-first, std axioms): DeckInvolution.IsHecke.mir / IsHecke.deck (T⁻¹ = T − h is Hecke at q⁻¹), mir_mir, jones_param_deck (sl₂ Markov parameter q²/[2] ↦ q⁻²/[2]), sym_deck (S(q⁻¹,z) = −S(q,z⁻¹)), hq_sq (h² = |Q|(|Q|+4), quantum pressure), sym_mul_sym and sym_mul_sym_deck (deck-invariant dispersion). Not covered: colour sl₃ trace; N28's ζ is a centre twist, not the deck. Count unchanged (14). Audit docs/audits/2026-12-18-deck-involution-one-bit.md." },
     {
       kind: "status",
+      date: "2026-12-19",
+      body:
+        "Owner card tap 2026-12-19 00:05Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM1BHLi7MrcWDKz8Ja1QFxoS, \"Lean PR, reword N28 N26 N20\"): N28 real form derived from the compact form O(SU_q(2)) (signature (1,3), theta timelike; QOU.PreTranscription.T2CentralMetricRealForm), soldering remains; N26 gains the Heisenberg/Milnor sentence and length >= 6 bound (T2BorromeanHeisenbergMilnor); N20 stated on the exterior Koszul side (T2SlotExteriorKoszul). N12 and N44 attacks negative (T2N12BarParitySpin, T2N44LinkLocalCandidates). Count unchanged. Audit docs/audits/2026-12-19-ntable-attacks-n28-n26-n20.md.",
+    },
+    {
+      kind: "status",
       date: "2026-12-18",
       body:
         "Owner card tap 2026-12-18 23:22Z (\"Both, in a new PR\"): N28 narrowed to the soldering (curvature of the Heckenberger-Schmudgen Levi-Civita connection on Gamma_1(u)) plus the real form; bimodule metric ratio beta = -q^4 alpha and the Ricci lift derived; no bicovariant strict QLC (Lean T2BimoduleMetricRatio, T2NoBicovariantQLC). N44 narrowed to one number, the tetrahedral/octahedral factor split; open share z_2 and bulk 1/[2]_q ends corrected; K4 unit share is the port-cap override (Lean T2N44CellGluingLayers). Audit docs/audits/2026-12-18-n28-n44-sibling-narrowing.md. Count unchanged at 14.",
