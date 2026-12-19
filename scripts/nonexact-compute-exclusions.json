@@ -295,6 +295,15 @@
   },
   "computations/probes/sodium_like_third_order/score_sodium_third_order.py": {
    "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Scorer, same code as score_lithium_third_order.py; seventh file of the same class, added after the card was posted. Owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783."
+  },
+  "computations/probes/fourth_order_1overz/brute_fourth_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Brute-force cross-check of fourth_order.py. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card."
+  },
+  "computations/probes/fourth_order_1overz/fourth_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Fourth-order term, second-order wavefunction including triples. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card."
+  },
+  "computations/probes/fourth_order_1overz/score_fourth_order.py": {
+   "precision": "Research probe for 1/Z perturbation coefficients of atomic ionisation energies; no closed form is known, so radial integrals are exact rationals but the Channel eigensolves and sums use ball/mpmath arithmetic at stated precision; no paper or Lean use. Scorer: extrapolates the partial-wave tail with Hurwitz zeta and compares with NIST. Same class as the six probes admitted by owner card tap 2026-12-19 11:41Z \"Admit the six probes with reason\", PR #15783; added after the card."
   }
  },
  "rust": {
