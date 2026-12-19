@@ -332,7 +332,7 @@ theorem neutral_lepton_iff (h6 : IsUnit (6 : K)) (c : Charges K) (hc : IsChiralS
   unfold HasNeutralLepton charge
   constructor
   · rintro ⟨i, hi⟩
-    fin_cases i <;> simp only [twoT3, hyp, hL] at hi
+    fin_cases i <;> simp only [twoT3, hyp, hL, Fin.zero_eta, Fin.mk_one, Fin.isValue] at hi
     · left
       linear_combination -2 * Ring.inverse (6 : K) * hi + Ring.inverse (6 : K) * e2 - c.yQ * e6
     · right

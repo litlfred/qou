@@ -140,7 +140,7 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
     (hV : Q.vertexTimes ⊆ S) {σ : ℝ} (hσ : σ ∉ S) (hσ0 : 0 ≤ σ) (hσ1 : σ < 1) :
     Refines (Q.sampleVerts S) (Q.sampleVerts (insert σ S)) := by
   set l := S.sort (· ≤ ·) with hl
-  have hlt : l.Sorted (· < ·) := Finset.sort_sorted_lt S
+  have hlt : l.Sorted (· < ·) := (Finset.sort_sorted_lt S).pairwise
   set l₁ := l.filter (fun x => decide (x < σ))
   set l₂ := l.filter (fun x => decide (σ < x))
   have hmem1 : ∀ x, x ∈ l₁ ↔ x ∈ S ∧ x < σ := fun x => by simp [l₁, l]
@@ -173,7 +173,7 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
       rcases List.mem_cons.mp hb with rfl | hb
       · exact ((hmem1 a).mp ha).2
       · exact hcross a ha b hb
-    apply List.eq_of_perm_of_sorted (r := (· < ·)) _ (Finset.sort_sorted_lt _) hsorted
+    apply List.eq_of_perm_of_sorted (r := (· < ·)) _ (Finset.sort_sorted_lt _).pairwise hsorted
     rw [List.perm_ext_iff_of_nodup (Finset.sort_nodup _ _) hsorted.nodup]
     intro x
     rw [Finset.mem_sort, Finset.mem_insert, List.mem_append, List.mem_cons, hmem1, hmem2]
@@ -352,7 +352,7 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
   have hz1 : φ 0 < z + 1 := Int.lt_floor_add_one _
   set p : ℝ → Bool := fun s => decide (φ s < z + 1)
   set l := S.sort (· ≤ ·) with hl
-  have hlt : l.Sorted (· < ·) := Finset.sort_sorted_lt S
+  have hlt : l.Sorted (· < ·) := (Finset.sort_sorted_lt S).pairwise
   have hlS : ∀ s ∈ l, s ∈ S := fun s hs => (Finset.mem_sort _).mp hs
   have hfa : ∀ s ∈ S, p s = true → f s = φ s - z := by
     intro s hs hp
@@ -403,7 +403,7 @@ theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {
       have := hrange a (hlS a ha'.1)
       have := hrange b (hlS b hb'.1)
       linarith
-    apply List.eq_of_perm_of_sorted (r := (· < ·)) _ (Finset.sort_sorted_lt _) hsorted
+    apply List.eq_of_perm_of_sorted (r := (· < ·)) _ (Finset.sort_sorted_lt _).pairwise hsorted
     rw [List.perm_ext_iff_of_nodup (Finset.sort_nodup _ _) hsorted.nodup]
     intro x
     rw [Finset.mem_sort, Finset.mem_image, List.perm_append_comm.mem_iff, ← List.map_append,

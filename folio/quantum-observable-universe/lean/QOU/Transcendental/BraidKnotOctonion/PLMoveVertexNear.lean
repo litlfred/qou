@@ -169,14 +169,14 @@ variable {N : ℕ} (V : Fin (N + 3) → E)
 
 lemma polyOf_next_iA : (polyOf V).next (iA N) = Fin.last (N + 2) := by
   have := (polyOf V).next_castSucc_lt (Fin.last (N + 1))
-  simpa [iA] using this
+  exact this
 
 lemma polyOf_next_last : (polyOf V).next (Fin.last (N + 2)) = 0 := (polyOf V).next_last
 
 lemma polyOf_next_core (k : Fin (N + 1)) :
     (polyOf V).next k.castSucc.castSucc = k.succ.castSucc := by
   have := (polyOf V).next_castSucc_lt k.castSucc
-  rw [this, Fin.succ_castSucc]
+  exact this.trans (Fin.succ_castSucc k)
 
 lemma polyOf_edge_iA : (polyOf V).edge (iA N) = segment ℝ (V (iA N)) (V (Fin.last (N + 2))) := by
   simp only [Polygon.edge, polyOf_next_iA]; rfl
@@ -216,7 +216,7 @@ lemma corner_adj_zero (hP : (polyOf V).IsSimple) :
   rw [polyOf_next_last, polyOf_edge_last] at this
   have h0 := polyOf_edge_core V 0
   simp only [Fin.castSucc_zero, Fin.succ_zero_eq_one, Fin.castSucc_one] at h0
-  rwa [h0] at this
+  rw [← h0]; exact this
 
 /-- The last core edge meets `[a, v]` only at `a`. -/
 lemma corner_adj_core (hP : (polyOf V).IsSimple) :
@@ -232,8 +232,10 @@ lemma corner_disj_iA (hP : (polyOf V).IsSimple) {k : Fin (N + 1)} (hk : k ≠ Fi
   rw [← polyOf_edge_core, ← polyOf_edge_iA]
   refine hP.disj (core_ne_iA k) ?_ ?_
   · rw [polyOf_next_core]
-    simp [iA, Fin.ext_iff]
-    intro h; exact hk (Fin.ext (by simp; omega))
+    intro h; apply hk
+    have := congrArg Fin.val h
+    simp only [iA, Fin.coe_castSucc, Fin.val_succ, Fin.val_last] at this
+    exact Fin.ext (by simp only [Fin.val_last]; omega)
   · rw [polyOf_next_iA]; exact core_ne_last k
 
 lemma corner_disj_last (hP : (polyOf V).IsSimple) {k : Fin (N + 1)} (hk : k ≠ 0) :
@@ -241,7 +243,11 @@ lemma corner_disj_last (hP : (polyOf V).IsSimple) {k : Fin (N + 1)} (hk : k ≠ 
       (segment ℝ (V (Fin.last (N + 2))) (V 0)) := by
   rw [← polyOf_edge_core, ← polyOf_edge_last]
   refine hP.disj (core_ne_last k) ?_ ?_
-  · rw [polyOf_next_core]; simp [Fin.ext_iff]; omega
+  · rw [polyOf_next_core]
+    intro h
+    have := congrArg Fin.val h
+    simp only [Fin.coe_castSucc, Fin.val_succ, Fin.val_last] at this
+    have := k.isLt; omega
   · rw [polyOf_next_last]
     intro h; exact hk (Fin.ext (by have := congrArg Fin.val h; simpa using this))
 
@@ -251,7 +257,10 @@ lemma corner_v_notMem_core (hP : (polyOf V).IsSimple) (k : Fin (N + 1)) :
   intro h
   rcases hP.eq_or_next_eq_of_v_mem_edge (P := polyOf V) h with h | h
   · exact core_ne_last k h
-  · rw [polyOf_next_core] at h; simp [Fin.ext_iff] at h; omega
+  · rw [polyOf_next_core] at h
+    have := congrArg Fin.val h
+    simp only [Fin.coe_castSucc, Fin.val_succ, Fin.val_last] at this
+    have := k.isLt; omega
 
 lemma corner_ne (hP : (polyOf V).IsSimple) {i j : Fin (N + 3)} (h : i ≠ j) : V i ≠ V j :=
   fun e => h (hP.1 e)
