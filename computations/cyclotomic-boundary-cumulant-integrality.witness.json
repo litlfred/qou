@@ -1,5 +1,5 @@
 {
- "producer": "cyclotomic_boundary_cumulant_integrality.py",
+ "scriptFile": "cyclotomic_boundary_cumulant_integrality.py",
  "block": "conj:cyclotomic-boundary-at-keystone",
  "source": "Billey-Swanson arXiv:2305.07620 Cor. 43",
  "q0Anchor": "independent",

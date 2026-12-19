@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/a3_connected_channel/a3_pauli_allowed_sign_scan.py",
+ "scriptFile": "computations/probes/a3_connected_channel/a3_pauli_allowed_sign_scan.py",
  "audit_only": true,
  "free_parameters": 0,
  "q0Anchor": "proton",
