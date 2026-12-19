@@ -2,7 +2,7 @@
 # qou-mlun
 $schema: bean/1.0.0
 title: 'GAP: mass = |tr_M| needs Frobenius-Hopf structure on H_n/rad'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
@@ -23,3 +23,6 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 ## 2026-12-07 — Wenzl-weight audit (thread "Write the Markov trace as weighted characters", branch claude/project-thread-b83pp0)
 The Markov trace as a Wenzl-weighted character sum is proved on main at every z: `SeminormalRep.ocneanuMarkovTraceEveryZ` (tr = wtraceW (ocneanuWeight q z)), uniqueness `eq_ocneanuWtrace_of_markov`, Wenzl lattice `ocneanuWeight_wenzlZ`, gl_d case `JimboGL.jimboTrace_eq_wenzl`. New on the branch (sorry-free, standard axioms, preregistered in docs/audits/2026-12-07-markov-row-weight-prereg.md): `RowColumnWeight.ocneanuWeight_row` [k]!·w_(k) = Π_{j<k}(1+zq[j]_{q²}), `ocneanuWeight_col` (z ↦ h−z), `wenzlWeight_row` (level d), and `CableSymmetriser.tr_symL_eq_rowWeight` tr(SymL 0 k) = [k+1]!·w_(k+1) on H_∞ at every z.
 Weights are explicit at every z (above), but the gap here is the Frobenius–Hopf structure and why mass is |tr|; the Wenzl weights do not address it. Keep open.
+
+## Claim 2026-12-19 15:10Z (thread "Finish flavour mass PRs")
+Claimed as backup after qou-694w. First step: re-measure which OPEN items are still open on main (MassAmplitudeCharacterisation, MarkovQuotientCounit, rho(beta) onto the Hecke carrier), then pick one item.
