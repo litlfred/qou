@@ -1534,3 +1534,16 @@ Branch claude/project-thread-847z3v, PR https://github.com/litlfred/qou/pull/157
 - Add the Z-squared scaling paragraph to prop:rydberg-scale-balance? Card cmsg_011bkBLBMGfXd4kzKFRJBWKuXDnRcv1LWCm2Vmaf6Qq543 in this thread. Recommended: add. Default if unanswered: nothing changes, derivation stays in docs/audits/2026-12-19-zf2a-z-scaling-from-charge-additivity.md.
 
 - (thread Run zero-fit benchmarks) Open a math PR adding the sorry-free Lean file QOU/Observations/RydbergNuclearCharge.lean (Z-squared from charge additivity)? Card cmsg_011bkBLBMGfXd4kzKFRJBWKu45mggXt3hN9FmuCGBBn5dv. Recommended: open. Default: file stays at /mnt/project-files/zfm0/.
+
+## 2026-12-19 second swarm manager
+
+**2026-12-19 12:00Z, owner (msg cmsg_011bkBLBMGfXd4kzKFRJBWKu8VVy1QN83NwfroRujX4o3f), verbatim:** *"Later today, another swarm manager starting in a few hours.  You have the merge manager"*. What this means:
+- A second swarm manager starts later today. It must create its own work item under milestone qou-swrm and push it at least every 30 minutes.
+- The merge thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) stays the merge manager for both swarms. The second swarm hands it ready heads and does not merge on its own.
+- Merge delegation is renewed to about 23:10Z on 2026-12-19, per the coordinator.
+
+Live state is in qou-ho13 (under qou-swrm).
+
+**2026-12-19 12:01Z, owner (msg cmsg_011bkBLBMGfXd4kzKFRJBWKu37ZxWthXY3JreNqCeE6o7g), verbatim:** *"All new mathlib infra is auto merge. What requires approval from your swarm or other swarm is stuff that changes axioms/compute"*. Applies to both swarms:
+- New Mathlib infrastructure PRs merge automatically once they are green.
+- PRs that change axioms or compute need approval from either swarm before they merge.
