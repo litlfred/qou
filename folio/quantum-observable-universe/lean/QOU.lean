@@ -2409,6 +2409,7 @@ import QOU.Nuclear.OhtsukiTowerBarParity
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.OneRadiusLawMoments
 import QOU.Nuclear.OneSidedVertexNormalisation
+import QOU.Nuclear.WeakVertexOnTripletChannel
 import QOU.Nuclear.OneStateBAndQ
 import QOU.Nuclear.OptionELevelAcceptanceTest
 import QOU.Nuclear.OrientationProjector
