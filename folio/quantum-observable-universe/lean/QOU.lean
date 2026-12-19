@@ -4235,6 +4235,7 @@ import QOU.Transcendental.Observations.BetheLogSeries.HasDerivAtT
 import QOU.Transcendental.Observations.BetheLogSeries.HasSumDecomp
 import QOU.Transcendental.Observations.BetheLogSeries.HasSumTail
 import QOU.Transcendental.Observations.BetheLogSeries.I1SClosed
+import QOU.Transcendental.Observations.BetheLogSeries.I1SLogForm
 import QOU.Transcendental.Observations.BetheLogSeries.IkIntegral
 import QOU.Transcendental.Observations.BetheLogSeries.IntegralPsi
 import QOU.Transcendental.Observations.BetheLogSeries.OneSSeriesIdentity
@@ -4247,6 +4248,8 @@ import QOU.Transcendental.Observations.BetheLogSeries.SeriesSummable
 import QOU.Transcendental.Observations.BetheLogSeries.SumIntegralLe
 import QOU.Transcendental.Observations.BetheLogSeries.TailEq
 import QOU.Transcendental.Observations.BetheLogSeries.TermwiseOnEps
+import QOU.Transcendental.Observations.BetheLogSeries.TruncationLogPartPos
+import QOU.Transcendental.Observations.BetheLogSeries.TruncationTranscendental
 import QOU.Transcendental.Observations.BetheLogSpectralChart
 import QOU.Transcendental.Observations.BraneTowerResolvent
 import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal

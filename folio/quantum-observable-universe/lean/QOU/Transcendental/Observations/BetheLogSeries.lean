@@ -8,6 +8,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.RingTheory.Algebraic.Defs
 
 /-!
 # 1S / nS Bethe-log series: the definitions
@@ -63,5 +64,38 @@ noncomputable def qq (y : ℝ) : ℝ := ((1 - y) / (1 + y)) ^ 2
 /-- The 1S term `g_k(y) = 16 q^k k (1 + y² − 2ky)/((1 − y²)³ (k − y))`. -/
 noncomputable def gq (k : ℕ) (y : ℝ) : ℝ :=
   16 * qq y ^ k * k * (1 + y ^ 2 - 2 * k * y) / ((1 - y ^ 2) ^ 3 * (k - y))
+
+/-! ### Exact terms of each level: rational part and log coefficient
+
+`I1S_closed` puts every `I_k` (`k = n + 2`) in `ℚ + ℚ·ln r_k` with `r_k = (2n+4)/(n+1) = 2k/(k−1)`.
+`aRat n` is the rational part, `bLog n` the coefficient of `ln r_k`, both read off `I1S_closed` and `J`. -/
+
+/-- `α_n = (n+1)/(n+3)`, the shift in `I1S_closed`. -/
+def alphaQ (n : ℕ) : ℚ := (n + 1) / (n + 3)
+
+/-- The log argument `r_k = (2n+4)/(n+1) = (1 + α_n)/α_n`. -/
+def rArg (n : ℕ) : ℚ := (2 * n + 4) / (n + 1)
+
+/-- The coefficient of `ln r_k` in `I_k`. -/
+def bLog (n : ℕ) : ℚ :=
+  (n + 2) * ∑ j ∈ Finset.range 4, (Nat.choose 3 j : ℚ) *
+    (alphaQ n * (alphaQ n - 1) * (-alphaQ n) ^ (2 * n + 1 + j))
+
+/-- The rational part of `I_k`. -/
+def aRat (n : ℕ) : ℚ :=
+  (n + 2) * ∑ j ∈ Finset.range 4, (Nat.choose 3 j : ℚ) *
+    (1 / ((2 * n + 1 + j : ℕ) + 2 : ℚ) - alphaQ n / ((2 * n + 1 + j : ℕ) + 1 : ℚ)
+      + alphaQ n * (alphaQ n - 1) * ∑ i ∈ Finset.range (2 * n + 1 + j),
+          (-alphaQ n) ^ (2 * n + 1 + j - 1 - i) / (i + 1))
+
+/-- **Baker's theorem, rational-coefficient case** (A. Baker, *Linear forms in the logarithms of
+algebraic numbers I*, Mathematika 13 (1966) 204–216), as a class: a rational number plus a
+nonzero `ℚ`-linear combination of logarithms of positive rationals is transcendental. Not in
+Mathlib; no instance is given here. For positive rational arguments the combination equals
+`(1/D)·ln R` with `R` rational, so Hermite–Lindemann already implies this case. -/
+class BakerRationalLogs : Prop where
+  transcendental : ∀ (b0 : ℚ) (s : Finset ℕ) (b α : ℕ → ℚ), (∀ i ∈ s, 0 < α i) →
+    (∑ i ∈ s, (b i : ℝ) * Real.log (α i)) ≠ 0 →
+    Transcendental ℚ ((b0 : ℝ) + ∑ i ∈ s, (b i : ℝ) * Real.log (α i))
 
 end QOU.Observations.BetheLogSeries
