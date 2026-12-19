@@ -72,3 +72,39 @@ does not separate them.
 The ratio DeltaE3/DeltaE2 is 0.49 (3s) against 0.10 for lithium 2s: over a
 ten-electron core the 1/Z series converges slowly, as N5 predicted, and the
 neutral and near-neutral rows (Na I, Mg II) stay far off at third order.
+
+## Why Na I and Mg II stay off (diagnostic, added after scoring)
+
+This section uses the observed residual, so it is a diagnostic, not a
+prediction. Compare the residual left after third order, IP_obs - IP_third,
+with the size of the last term computed, -DeltaE3/Z:
+
+| Z | 3s residual | 3s last term | ratio | 3p residual | 3p last term | ratio |
+|---|---|---|---|---|---|---|
+| 11 (Na I) | 0.142 | 0.120 | 1.18 | 0.167 | 0.156 | 1.07 |
+| 12 (Mg II) | 0.103 | 0.110 | 0.94 | 0.120 | 0.143 | 0.84 |
+| 13 (Al III) | 0.081 | 0.102 | 0.79 | 0.092 | 0.132 | 0.70 |
+| 16 (S VI) | 0.052 | 0.083 | 0.63 | 0.052 | 0.107 | 0.48 |
+| 20 (Ca X) | 0.057 | 0.066 | 0.87 | 0.037 | 0.086 | 0.43 |
+
+At Na I the part still missing is larger than the last term computed, so at
+Z = 11 the terms of the 1/Z series have not started to shrink by third order,
+and no truncation at this order can be trusted there. The series coefficients
+grow: DeltaE3/DeltaE2 is about 0.5, while the 3p column of Z^2 x residual is
+flat at 13.1 to 13.7 for Z = 15 to 19. That flat value estimates the
+fourth-order coefficient (with any relativistic part mixed in) at about 13,
+roughly 8 times DeltaE3.
+
+Adding a fourth-order term of 13/Z^2 (the estimate above, not a derived value)
+would give:
+
+| | 3s now | 3s with 13/Z^2 | 3p now | 3p with 13/Z^2 |
+|---|---|---|---|---|
+| Na I | -75 % | -18 % | -150 % | -53 % |
+| Mg II | -19 % | -2.3 % | -31 % | -7.7 % |
+
+So computing the fourth-order coefficient would bring Mg II to a few per cent,
+and Na I would still miss by 18 % (3s) and 53 % (3p). The neutral atom needs
+the series summed, or a start that already screens the valence electron, rather
+than more fixed orders. The 3s column rises again from Z = 17, the direction of
+relativity, which this estimate does not separate.
