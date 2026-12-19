@@ -41,7 +41,30 @@ matrix algebra of the repeated `S 1`. The two statements concern different cable
 conflict. The parenthesis in `CableOctetCut.lean` that read "sl₂ cables only carry one-row pieces"
 is reworded to say this.
 
+## 4. Census of the three untraced sites (read-only, 2026-12-19)
+
+The 2026-12-17 census left three sites untraced. None cuts a trace through a `(2,1)` cable with a
+non-scalar piece.
+
+| Site | What it uses | Verdict |
+|---|---|---|
+| Eightfold octet baryon masses (`eightfold-way/baryon-octet-decomposition.md`, Gell-Mann–Okubo, decuplet spacing) | functions of the weight `(2I₃, Y)` | no cable cut; no N18 mixed-cable use |
+| Hyperfine (`eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine.md`) | the central sums `J₂ + J₃`, `J₂J₃` | act on the hook as `(q² + q⁻²) I₂` and `I₂`: scalar, so zero defect (`central_piece_balanced`, `hook_commutant_scalar`) |
+| Lepton generation rows (`three-generations-even-ladder.md`, `T(2,2g)`) | two-strand words | no three-strand hook |
+| T1/T2 (`2026-12-01-mtower-f17w-tractability.md`, κ_k) | colour-`k` slots through the projector `P_k` | one-row projector cable, scalar |
+
+This is "not found with these reads", not a proof of absence. The mixed-cable clause of N18 still
+has no consumer.
+
+## 5. Translation files
+
+`translations/introduction.pot` still carries the 2026-12-17 N18 row (the mixed-cable sentence),
+not the current 2026-12-19 one-slot-premise wording. That is not specific to N18: by an exact
+cell-versus-`msgid` comparison, 85 of the 253 table cells of `intro-named-choices.md` have no
+matching `msgid`, from several sibling edits on 2026-12-18/19. The refresh is a chapter-wide
+extraction and retranslation into five languages, so it is left to one translation pass rather than
+patched row by row here.
+
 ## Still open on `qou-n18r`
 
-- Census gaps: eightfold octet baryon masses, lepton generation rows, T1/T2 coupler brief.
-- `translations/introduction.pot/.po` not refreshed for the N18 row.
+- Chapter-wide `introduction.pot/.po` refresh (section 5).
