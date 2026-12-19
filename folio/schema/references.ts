@@ -4058,6 +4058,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
   { id: "kraehmer2004" },
   { id: "heckenberger-schmudgen1997" },
+  { id: "bhowmick-mukhopadhyay2019" },
   { id: "heckenberger-schmudgen1998" },
   { id: "heckenberger-kolb2003" },
   { id: "kustermans-murphy-tuset2001" },
