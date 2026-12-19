@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:50:38Z
-updated_at: 2026-12-19T16:30:00Z
+updated_at: 2026-12-19T17:45:00Z
 parent: qou-trd0
 ---
 
@@ -116,3 +116,10 @@ The 20, by class:
   - `folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.lean`
 
 Measurement only, no source changed. Status stays todo: the 11 source errors are the live list; the 9 unverifiable need the sweep to build content-block libraries (MassEndomorphism.+) and the UGB package first.
+
+## 2026-12-19 (later): the 9 unverifiable are green; sweep fixed
+
+- The 11 source errors are fixed in PR #16036.
+- The 9 unverifiable files all compile clean once their imports are built. None has a source defect.
+- PR #16050 teaches `scripts/lean-shadow-verify.sh` to rebuild content-block modules (MassEndomorphism.+) and UGB modules into the shadow. Run on the 9 files, the sweep reports `swept 9, RED 0`.
+- Once both PRs merge, nothing on this list is left red. The remaining step is to close this bean after a full re-sweep on main.
