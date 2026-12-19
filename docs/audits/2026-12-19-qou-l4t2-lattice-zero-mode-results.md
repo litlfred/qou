@@ -124,3 +124,26 @@ What stands regardless of (i) and (ii): the no-germ obstruction holds on every l
 ## Bean
 
 qou-l4t2 stays open. This answers the lattice item of the Form C audit and adds the single-species requirement to it. It does not touch H-rate/H-fact or Bose statistics.
+
+## A2: the naive row at s up to 256
+
+Preregistered as amendment A2 (commit 7ae737f5f) before this run. Script `computations/probes/formc_lattice_zero_mode/a2_naive_extension.py`, witness `lattice-zero-mode-a2.witness.json`, 13 s wall.
+
+Ratio S_naive(x; s) / S_c(x):
+
+| s | x = 1 | x = x₀ | x = 1/64 |
+|---|---|---|---|
+| 2 | 4.4958 | 4.4876 | 4.4640 |
+| 4 | 4.7088 | 4.6372 | 4.5836 |
+| 8 | 4.1968 | 4.1760 | 4.1609 |
+| 16 | 4.0403 | 4.0362 | 4.0331 |
+| 32 | 4.00967 | 4.00868 | 4.00795 |
+| 64 | 4.00240 | 4.00215 | 4.00197 |
+| 128 | 4.000598 | 4.000537 | 4.000491 |
+| 256 | 4.000149 | 4.000134 | 4.000123 |
+
+- **Band:** at s = 256 every grid x is within 10⁻³ of 4 (largest deviation 1.5 × 10⁻⁴).
+- **Rate:** the local exponent from successive doublings is 2.013, 2.003, 2.0008 at every x, so the deviation falls as s⁻².
+- **Monotonicity:** fails, at one step only. The ratio moves away from 4 between s = 2 and s = 4 at every x, and moves towards 4 at every step from s = 4 on.
+
+**L1 verdict by the preregistered rule: not met**, because the rule asked for monotone approach over the whole grid {2, …, 256} and the s = 2 → 4 step goes the wrong way. Per A2 no further grid is added. What the run does show, outside the rule: from s = 4 on the approach to 4 is monotone at rate s⁻², and at s = 256 the ratio is within 1.5 × 10⁻⁴ of 4. Read as a scope-(a) statement, the naive line counts four species. The invariant behind the 4 is the zero count of sin on the torus (Nielsen–Ninomiya), which is a structural (b) reason for the limit; the rule failure is about the coarsest lattice, not about the limit.
