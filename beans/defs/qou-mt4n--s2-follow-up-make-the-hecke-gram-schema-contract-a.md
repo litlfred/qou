@@ -1,6 +1,5 @@
 ---
 # qou-mt4n
-$schema: bean/1.0.0
 title: 'S2 follow-up: make the hecke-gram schema contract actually execute'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:39:42Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T06:30:44Z
 parent: qou-5vkl
 ---
 
@@ -94,3 +93,9 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## 2026-12-19 (thread Run zero-fit benchmarks, PR 15791 commit 3d532e7b45)
+- Items 1-2 are on main: test_rust_gram.py already has 3 unconditional schema/struct/Python-mirror contract tests (3 pass with no binary).
+- Built hecke-gram/hecke (cargo, 2m14s) and the pyhecke_native wheel (maturin) here and ran all three modules for the first time: 46/47 passed. The failure was test_native_build_atom_nf_matches_python[20-20]: absolute 1e-12 bound on f64 entries ~4e15 (diff 12.0, relative ~3e-15). Not a Rust/Python divergence. Bound made relative; 47/47 pass.
+- Item 3 (make a structural skip visible) is still open: without the wheel, 44 tests still skip silently. Needs PYTHONPATH including computations/ for the hecke_core cross-checks.
