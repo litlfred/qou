@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T04:30:00Z
 parent: qou-j79y
 ---
 
@@ -19,3 +19,7 @@ Missing: that tr_lambda(x^k) on the two-row Specht module S^lambda equals that s
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math: Lean backing gap. Verdict: open; math, goes on theme card L. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 drain (thread "Close Lean backing gaps and formalise gists")
+
+Partly settled on main: the braid-letter eigenvalue item is already proved, by `PhotonPairPolygon.s0_quad` / `s1_quad` (positive letters satisfy sigma^2 = h sigma + 1, i.e. (sigma - q)(sigma + q^-1) = 0) and `p21Letter_inv`. A separate `p21Letter_hecke` lemma was written and dropped: it adds a Matrix-typed theorem, which the matrix-use ratchet blocks, and says nothing beyond s0_quad/s1_quad. Still open: that the block trace is the trace of x^k on the Specht module S^lambda (Gelfand-Tsetlin splitting and the Schur-Weyl identification). Stays todo.

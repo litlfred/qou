@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T04:30:00Z
 parent: qou-j79y
 ---
 
@@ -23,3 +23,7 @@ Category: math: Lean backing gap. Verdict: open; math, goes on theme card L. Che
 ## Round-3 note 2026-12-15
 
 Lean backing gap for prop:fermion-boson-knot-link. Belongs to the Lean foundations work. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+## 2026-12-19 drain (thread "Close Lean backing gaps and formalise gists")
+
+No change. The topological half is on main (t2_knot_iff_odd_link_iff_even); the weight identification now lives in conj:fermion-boson-weight, an open conjecture, so per the 2026-09-06 directive this bean stays open until that conjecture closes.

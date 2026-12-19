@@ -10,7 +10,7 @@ tags:
     - alpha-em
     - lean
 created_at: 2026-12-08T14:04:42Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T04:30:00Z
 parent: qou-o9iw
 ---
 
@@ -19,3 +19,7 @@ From Gist `35e9fe5c41880fc549b66e553a6bc00b` §3.2. (1) Prove over `[CommRing R]
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math: gist formalisation. Verdict: open; math, goes on theme card G. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 drain (thread "Close Lean backing gaps and formalise gists")
+
+Part (1) is already on main: `QOU.StandardModel.AlphaEmParabolicCosetDim.two_mul_qWedge2Dim q 9` proves [2]_q * qWedge2Dim q 10 = [9]_q [10]_q over any CommRing (qWedge2Dim q 10 = [10 choose 2]_q), and `quantum_schur_weyl_nine_ten` bundles it. Part (2), Kuperberg sl_3 spider reduction and 6-cycle irreducibility, is not started. Stays todo.
