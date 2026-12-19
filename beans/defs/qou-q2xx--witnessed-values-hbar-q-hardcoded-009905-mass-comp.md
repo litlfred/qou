@@ -31,3 +31,6 @@ Re-measured on main: hbar_q 0.09905 still hardcoded in computations/knot-volumes
 
 ## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
 Fixed the knot-volumes hbar_q literal (0.09905, matched neither pin) and the table row 206.7682830 -> 206.7682827 in PR #15771. Wave-2 systemic stale pins (1.1097 literals, the 1.109978595554181 string x43) are still open.
+
+## 2026-12-19 (thread Finish mixing and electroweak PRs, PR #15846)
+Wave-2 re-measured on main c8987eabca: the `1.1097` prose literals are gone from folio/**/*.md. There are 47 files with `1.109978595554181`, and all of them are labelled historical records (retired-pin author notes, dated audits, attestations, drain docstrings) except two live sites, which PR #15846 fixes. The first is `computations/q_parameter.sage`, which was labelled CODATA 2022 but held the 2018 ratio and is now 206.7682827. The second is the stale 2026-08-08 note in atomic-lp-stability.ts. Once #15846 merges, nothing live is left; I suggest completing the bean then.
