@@ -271,7 +271,7 @@ theorem ninv_mul_adjT_of_lt {n : ℕ} (w : Perm (Fin (n + 1))) (i : Fin n)
     (h : w i.castSucc < w i.succ) : ninv (w * adjT i) = ninv w + 1 := by
   set a := i.castSucc
   set b := i.succ
-  have hab : a < b := Fin.castSucc_lt_succ i
+  have hab : a < b := Fin.castSucc_lt_succ (i := i)
   have hsa : adjT i a = b := swap_apply_left _ _
   have hsb : adjT i b = a := swap_apply_right _ _
   have hiff : ∀ p : Fin (n + 1) × Fin (n + 1),
@@ -315,7 +315,7 @@ theorem ninv_mul_adjT_of_lt {n : ℕ} (w : Perm (Fin (n + 1))) (i : Fin n)
 /-- `ninv (v s_i) ≤ ninv v + 1`. -/
 theorem ninv_mul_adjT_le {n : ℕ} (v : Perm (Fin (n + 1))) (i : Fin n) :
     ninv (v * adjT i) ≤ ninv v + 1 := by
-  rcases lt_or_gt_of_ne (v.injective.ne (Fin.castSucc_lt_succ i).ne) with h | h
+  rcases lt_or_gt_of_ne (v.injective.ne (Fin.castSucc_lt_succ (i := i)).ne) with h | h
   · exact (ninv_mul_adjT_of_lt v i h).le
   · have h' : (v * adjT i) i.castSucc < (v * adjT i) i.succ := by
       simpa [adjT, Perm.mul_apply, swap_apply_left, swap_apply_right] using h

@@ -57,7 +57,7 @@ def put (τ : Spin n) (i : Fin n) (a b : Fin 2) : Spin n :=
   Function.update (Function.update τ i.castSucc a) i.succ b
 
 theorem castSucc_ne_succ (i : Fin n) : i.castSucc ≠ i.succ :=
-  (Fin.castSucc_lt_succ i).ne
+  (Fin.castSucc_lt_succ (i := i)).ne
 
 @[simp] theorem put_castSucc (τ : Spin n) (i : Fin n) (a b : Fin 2) :
     put τ i a b i.castSucc = a := by
@@ -146,7 +146,7 @@ theorem put_j_eq (τ : Spin n) (p q : Fin 2) :
 
 theorem succ_eq : i.succ = j.castSucc := by ext; simp; omega
 
-theorem neq_ab : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+theorem neq_ab : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
 theorem neq_ac : i.castSucc ≠ j.succ := by intro h; rw [Fin.ext_iff] at h; simp at h; omega
 theorem neq_bc : i.succ ≠ j.succ := by intro h; rw [Fin.ext_iff] at h; simp at h; omega
 
