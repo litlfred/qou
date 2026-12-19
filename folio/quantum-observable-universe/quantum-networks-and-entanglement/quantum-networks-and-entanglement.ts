@@ -78,8 +78,6 @@ export default chapter({
         "spectral-loop-current-scale-bridge-proof",
         "high-energy-impact-folding-rebound",
         "high-energy-impact-folding-rebound-proof",
-        "tetrahedral-simplicial-network-saturation",
-        "tetrahedral-simplicial-network-saturation-proof",
         "q-cell-fcc-deficit-closed-form",
         "q-cell-fcc-deficit-closed-form-proof",
         "tetrahedron-plaquette-hinge-spectral-bridge",
@@ -87,13 +85,11 @@ export default chapter({
       ],
     }),
     section({
-      title: "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata",
+      title: "Continuum Maxwell limit and constructive base-ring strata",
       label: "sec:maxwell-emergence-cartan-hodge",
       renamedFrom: ["sec:constructive-strata-electrical-networks"],
       blocks: [
         "maxwell-emergence-cartan-hodge-intro",
-        "qem-cartan-line-projection",
-        "qem-cartan-line-projection-proof",
         "reeb-hodge-continuum-maxwell-limit",
         "reeb-hodge-continuum-maxwell-limit-proof",
         "electrical-network-constructive-strata",

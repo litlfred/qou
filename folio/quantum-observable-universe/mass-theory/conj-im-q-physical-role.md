@@ -74,7 +74,7 @@ The framework reproduces the $Q$-value to $0.17\,\%$ — that result is untouche
 and $\Gamma_n$ is a width the reciprocal mechanism demonstrably fails to produce.
 
 The coupling and the phase-space integral are, however, **supplied independently**. The rate formula
-of [hadron half-life](../predicted-spectra/hadron-half-life.md) is
+of [hadron half-life](../nuclear-interactions/hadron-half-life.md) is
 
 $$
   \Gamma_\beta
@@ -194,7 +194,7 @@ present; the third is not.
   $\mathrm{Im}\,\mathfrak{Q}_\beta = 0$ is one, supplied by the $\mathrm{Cal}_q$ proxy
   itself.
 - (iii) asked for a categorical formula for decay widths $\Gamma$. That
-  requirement is **met**: [hadron half-life](../predicted-spectra/hadron-half-life.md)
+  requirement is **met**: [hadron half-life](../nuclear-interactions/hadron-half-life.md)
   states one, with a closed-form coupling. What stands in (iii)'s way is the
   opposite of an absence — the rate formula is manifestly real at real $q$, so
   it exhibits a width needing no $\mathrm{Im}\,q$. Separately, the reciprocal

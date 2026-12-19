@@ -37,6 +37,10 @@ export default chapter({
         "decay-energy-scale",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
+        "fold-level-ladder-scaling",
+        "fold-level-ladder-scaling-proof",
+        "brane-tower-q-laplacian-decay",
+        "brane-tower-q-laplacian-decay-proof",
       ],
     }),
 
