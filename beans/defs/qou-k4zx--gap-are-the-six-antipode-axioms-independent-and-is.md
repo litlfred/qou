@@ -139,3 +139,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 - On paper over finite modules: {1,4}⇒2, {1,4}⇒3, duals {2,3}⇒1,4. Not yet in Lean.
 - STILL OPEN (do not close): Lean for the paper derivations; independence of laws 1–4 in a general braided rigid category; point 2 (braiding over-application) untouched.
 - Audit: docs/audits/2026-12-19-antipode-five-law-independence.md
+
+## 2026-12-19 point 2 result (thread "Prove antipode axiom independence")
+All 26 `[BraidedCategory C]` binders in the six named files tested one at a time, two passes. Removable: QDifferentialGeometry.lean:119, LightningPath.lean:127 (removed, PR #15933 commit b22567eb5a2). The other 24 are needed (JetProlongation / FrobeniusHopfData consumers need the braiding). The bean's "55 occurrences" does not match: 26 found, and RationalAssociator/Descent.lean has 0. The 2026-09-15 commit could not be found (shallow history). Point 2 is done for these six files; it was not checked elsewhere.
