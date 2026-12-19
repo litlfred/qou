@@ -20,24 +20,28 @@ Output: computations/beta-decay-matrix.witness.json
 """
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from mpmath import mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q, Q_INV, HA, S_SKEIN as S
-from q_parameter import Q_MP  # noqa: E402 — mpf pin
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402 — proton pin, mpf
 from closed_form_tau_M import markov_z  # noqa: E402 — canonical convention-D z
 
-# ── Parameters ───────────────────────────────────────────────────
+# ── Parameters (mpmath end to end; float appears only in display) ──
 
-Q_HALF = Q**0.5
-Q_INV_HALF = 1.0 / Q_HALF
-Z = float(markov_z(Q_MP))  # Markov parameter z = q³/(q²+1), convention D
+set_compute_dps(70)
+Q = q_at(70)
+Q_INV = 1 / Q
+HA = Q - Q_INV
+Q_HALF = mp.sqrt(Q)
+Q_INV_HALF = 1 / Q_HALF
+S = Q_HALF - Q_INV_HALF
+Z = markov_z(Q)  # Markov parameter z = q³/(q²+1), convention D
 
-print(f"q = {Q}")
+print(f"q = {mp.nstr(Q, 30)}")
 print(f"q⁻¹ = {Q_INV:.10f}")
 print(f"q½ = {Q_HALF:.10f}")
 print(f"q - q⁻¹ = {HA:.10f}  (Hecke coefficient)")
@@ -98,9 +102,9 @@ def traced_volume(M):
 
 # ── Crossing coefficients ────────────────────────────────────────
 
-c_pp, d_pp = 1.0, 0.0
-c_nn, d_nn = 1.0, -HA
-c_mix, d_mix = 1.0, -0.5 * HA
+c_pp, d_pp = mp.mpf(1), mp.mpf(0)
+c_nn, d_nn = mp.mpf(1), -HA
+c_mix, d_mix = mp.mpf(1), -HA / 2
 
 print("═══ Crossing coefficients (c, d) ═══")
 print(f"  pp:    c = {c_pp:.10f},  d = {d_pp:.10f}")
@@ -304,6 +308,7 @@ witness = {
     "timestamp": datetime.now(timezone.utc).isoformat(),
     "parameters": {
         "q": Q,
+        "q0Anchor": "proton",
         "hecke_coeff": HA,
         "skein_amplitude": S,
         "markov_z": Z,
@@ -335,7 +340,7 @@ witness = {
             "daughter_type": "pp × mix",
             "V_par": V0_par,
             "V_dau": V0_dau,
-            "log_ratio": float(lr0),
+            "log_ratio": lr0,
         },
         "sigma_1": {
             "crossings": 1,
@@ -343,13 +348,13 @@ witness = {
             "daughter_type": "mix",
             "V_par": V1_par,
             "V_dau": V1_dau,
-            "log_ratio": float(lr1),
+            "log_ratio": lr1,
         },
         "P_par": P_par,
         "P_dau": P_dau,
         "ratio": ratio,
-        "ln_ratio": float(mp.log(abs(ratio))),
-        "Q_q_hecke_units": float(Q_q),
+        "ln_ratio": mp.log(abs(ratio)),
+        "Q_q_hecke_units": Q_q,
         "sigma_0_readout_order_free": order_free,
         "closed_forms_match": closed_ok,
         "closed_forms": {
