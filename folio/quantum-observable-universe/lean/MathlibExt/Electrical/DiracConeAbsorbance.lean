@@ -1,5 +1,6 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -22,25 +23,32 @@ from that hypothesis to `A = π α`. No measured value enters.
 ## Results
 
 * `DiracConeKubo`: the hypothesis `σ₀ = e² / (4 ħ)`.
-* `absorbance_eq_pi_alpha`: under `DiracConeKubo`, `σ₀ / (ε₀ c) = π * α`.
+* `absorbance_eq_pi_alpha`: under `DiracConeKubo`, `σ₀ = ε₀ c · π α`, i.e. `σ₀ / (ε₀ c) = π α`.
 -/
 
 namespace MathlibExt.Electrical.Honeycomb
 
-/-- Fine-structure constant `α = e² / (4 π ε₀ ħ c)` with `π` a given constant. -/
-def alphaOf {K : Type*} [Field K] (π e ε₀ ħ c : K) : K := e ^ 2 / (4 * π * ε₀ * ħ * c)
+/-- Fine-structure relation, division-free: `4 π ε₀ ħ c α = e²`. -/
+def IsAlpha {R : Type*} [CommRing R] (π e ε₀ ħ c α : R) : Prop := 4 * π * ε₀ * ħ * c * α = e ^ 2
 
-/-- Conjectural carrier: the Kubo conductivity of the gapless Dirac cone is `e² / (4 ħ)`,
+/-- Conjectural carrier: the Kubo conductivity of the gapless Dirac cone satisfies `4 ħ σ₀ = e²`,
 independent of frequency and of the cone velocity. -/
-class DiracConeKubo {K : Type*} [Field K] (σ₀ e ħ : K) : Prop where
-  universal : σ₀ = e ^ 2 / (4 * ħ)
+class DiracConeKubo {R : Type*} [CommRing R] (σ₀ e ħ : R) : Prop where
+  universal : 4 * ħ * σ₀ = e ^ 2
 
-/-- Conditional on `DiracConeKubo`, the absorbance `σ₀ / (ε₀ c)` equals `π α`. -/
-theorem absorbance_eq_pi_alpha {K : Type*} [Field K] (π e ε₀ ħ c σ₀ : K)
-    [DiracConeKubo σ₀ e ħ] (hπ : π ≠ 0) (hε : ε₀ ≠ 0) (hħ : ħ ≠ 0) (hc : c ≠ 0) :
-    σ₀ / (ε₀ * c) = π * alphaOf π e ε₀ ħ c := by
-  rw [DiracConeKubo.universal (σ₀ := σ₀) (e := e) (ħ := ħ)]
-  unfold alphaOf
-  field_simp
+/-- Conditional on `DiracConeKubo`, the absorbance numerator is `σ₀ = ε₀ c · π α`
+(that is, `σ₀ / (ε₀ c) = π α`), for `ħ` and `4` non-zero-divisors. -/
+theorem absorbance_eq_pi_alpha {R : Type*} [CommRing R] [IsDomain R] (π e ε₀ ħ c σ₀ α : R)
+    [DiracConeKubo σ₀ e ħ] (hα : IsAlpha π e ε₀ ħ c α) (hħ : ħ ≠ 0) (h4ne : (4 : R) ≠ 0) :
+    σ₀ = ε₀ * c * (π * α) := by
+  have h1 := DiracConeKubo.universal (σ₀ := σ₀) (e := e) (ħ := ħ)
+  unfold IsAlpha at hα
+  have : ħ * (4 * σ₀ - 4 * (ε₀ * c * (π * α))) = 0 := by linear_combination h1 - hα
+  have h4 : (4 : R) * (σ₀ - ε₀ * c * (π * α)) = 0 := by
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hħ
+    · linear_combination h
+  have h5 : σ₀ - ε₀ * c * (π * α) = 0 := (mul_eq_zero.mp h4).resolve_left h4ne
+  linear_combination h5
 
 end MathlibExt.Electrical.Honeycomb
