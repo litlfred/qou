@@ -38,3 +38,18 @@ both Coulomb bases.
 
 A T(T+1)/A coefficient that would close the gap is printed as a diagnostic only. It is a number
 read off the data, not a prediction, and is never added to a row.
+
+## Amendment 1 (2026-12-19, after the first run, before this arm was computed)
+
+The first run found no arm closes the gap and named the missing object: the T = 0 pn pair that
+binds ⁶Li. The corpus has its interface scalar: prop:isospin-singlet-binds-more gives
+μ₋ = (q − z)/(q + q⁻¹) beside the triplet μ₊ that conj:t1-interface-pairing turns into the
+like-pair bonus P = −U₁ ln μ₊. One new arm, by direct analogy, and labelled a Reading:
+
+- **L0 + P + P0**: ladder without the odd-odd label, like-pair bonus P per completed like pair,
+  plus a singlet pair bonus P0 = −U₁ ln μ₋ for each odd-odd N = Z nucleus (its unpaired p and n
+  pair in the T = 0 channel). Same U₁ and q₀ as `t1_pair_bonus`; nothing chosen.
+
+While writing this I estimated P0 by hand at about 6 MeV, so the arm is not blind to its rough
+size. Predicted, from that estimate: Q(⁶He → ⁶Li) near 4.4 MeV on the over/primary rows, i.e.
+the arm overshoots by about 1 MeV and fails S4. S1 still holds (no odd-odd N = Z nucleus at A = 3).
