@@ -3850,6 +3850,13 @@ import QOU.Transcendental.MathlibExt.ExponentialGrowthRate
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
+import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussPolyLe
+import QOU.Transcendental.MathlibExt.GaussPoly.AbsPowMulExpLe
+import QOU.Transcendental.MathlibExt.GaussPoly.CompositeGaussPoly
+import QOU.Transcendental.MathlibExt.GaussPoly.HasDerivAtGaussPoly
+import QOU.Transcendental.MathlibExt.GaussPoly.IntegralMulExpNegMulSq
+import QOU.Transcendental.MathlibExt.GaussPoly.IntervalMomentRecursion
+import QOU.Transcendental.MathlibExt.GaussPoly.PowTwoMulMulExpLe
 import QOU.Transcendental.MathlibExt.GaussianShearIntegral
 import QOU.Transcendental.MathlibExt.GaussianSumBound
 import QOU.Transcendental.MathlibExt.GaussianSumBounds

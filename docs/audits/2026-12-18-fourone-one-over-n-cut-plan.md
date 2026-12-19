@@ -19,3 +19,20 @@ Stages:
 4. Assemble: exp(x) = 1 + x + x²/2 + R with |R| ≤ |x|³e^{|x|}/6 on the window; tails by cutT; per-level cut `kashaev_mem_oneOverN_cut`.
 
 Estimate: stage 1 is a few hours; stages 2–4 are a multi-session formalisation (~600–1000 lines). The PR will open after stage 1 compiles and will grow stage by stage.
+
+## Progress
+
+- Stage 1 (Core/FourOneOneOverNModel): done.
+- Stage 2 (MathlibExt/TaylorRemainderFour, BraidKnotOctonion/LobTaylorFour, KashaevRatioQuartic): done.
+- Stage 3, part 1 (MathlibExt/GaussPoly/): done. Route changed from differentiating the theta series to
+  composite Euler–Maclaurin, because every needed moment is a polynomial times a Gaussian:
+  - `hasDerivAt_gaussPoly`: (p e^{−ax²})′ = (gaussD a p) e^{−ax²}, gaussD p = p′ − 2aXp (algebraic tower in ℝ[X]).
+  - `pow_two_mul_mul_exp_le`, `abs_pow_mul_exp_le`, `abs_gaussPoly_le`: |q(x)|e^{−ax²} ≤ Σ|q_i|·gaussPowBound a i,
+    homogeneous of weight a^{−i/2}.
+  - `abs_integral_sub_sum_gaussPoly_le`: window sum vs window integral, error K·M₄/720 plus endpoint terms;
+    for p = X^m this is a^{2−m/2}·K, two orders of a below the moment.
+  - `integral_pow_add_two_mul_exp_neg_mul_sq`, `integral_mul_exp_neg_mul_sq`: exact interval moment recursion.
+  - The m = 0 moment with a linear tilt already has the theta bound (`abs_sum_Icc_tilted_sub_le`).
+- Stage 3, part 2 (next): window moments = (2i−1)!!/(2a)^i · (window ∫ e^{−ax²}) + explicit endpoint brackets;
+  window ∫ vs √(π/a) by the Gaussian tail bound.
+- Stage 4: assembly.
