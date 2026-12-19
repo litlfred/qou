@@ -2,13 +2,13 @@
 # qou-qhcr
 $schema: bean/1.0.0
 title: 'GAP: derive the branch-point count 6 from the five QOU axioms (the ONE missing step in the chi = -6 chain)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T06:16:39Z
-updated_at: 2026-12-15T12:45:08Z
+updated_at: 2026-12-19T14:45:00Z
 parent: qou-6qbv
 ---
 
@@ -600,3 +600,6 @@ S5EuclideanSignatures.lean (sorry-free): S5 has no generating vector of signatur
 Not closed: progress on main (S5GenusFourSignature.lean, S5H1Character.lean, #14236) but the 6 is still not derived from the five axioms.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-19 — claimed (thread "Prove the N26 Borromean rank step", session_0151ZZJwGerTVrgnHNfDw8kT)
+Claimed at a sibling thread's request. Reading the open items (G2 qou-khmu, map extremality, qou-gu23) to pick one that does not depend on an owner-named choice.
