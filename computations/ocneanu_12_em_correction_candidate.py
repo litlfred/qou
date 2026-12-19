@@ -114,11 +114,11 @@ def qfact(k, q):
 
 
 def main() -> int:
-    set_compute_dps(50)
+    set_compute_dps()  # package default (70); was 50, below the 60-digit output (bean qou-ty63)
     q = mp.mpf(Q_50_DIGIT_STR)
 
     print("=" * 78)
-    print("Ocneanu '12' EM-correction candidate (50 dps)")
+    print("Ocneanu '12' EM-correction candidate (package dps)")
     print("=" * 78)
     print(f"\nq_0 = {Q_50_DIGIT_STR}\n")
 
