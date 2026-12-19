@@ -94,10 +94,16 @@ the evaluation, then `δ_X` followed by `ε_L` is the identity. The counit proof
 `toEnd_ofEnd`. Stage T0, `lean`-direct exit 0, sorry-free; axioms `propext`, `Classical.choice`,
 `Quot.sound` only.
 
-Still open in route B: coassociativity of `δ` against a comultiplication on `L`, the
-comodule-algebra form on `End_M(m)` (`δ_{E⊗E}` through `δ_E ⊗ δ_E` and the braided product of
-`L`), and compatibility with `coeff`. All three need the coend's universal property and a
-braiding, which these T0 files do not assume.
+`coact_coassoc` (same file) proves coassociativity: if `Δ : L ⟶ L ⊗ L` restricts along `ι_X`
+to the defining formula of the coend comultiplication (insert a unit between `X` and `ᘁX`, then
+apply `ι_X ⊗ ι_X`), then `δ_X ≫ (Δ ▷ X) ≫ α = δ_X ≫ (L ◁ δ_X)`. The hypothesis is that formula on
+the one component `X`; it does not assume `L` is a coend or that `Δ` is coassociative. Both sides
+are the same string diagram with the caps inserted in a different order, so the proof routes both
+through `η ⊗ η` and `ι ⊗ ι`. Stage T0, `lean`-direct exit 0, sorry-free.
+
+Still open in route B: the comodule-algebra form on `End_M(m)` (`δ_{E⊗E}` through
+`δ_E ⊗ δ_E` and the braided product of `L`), which needs a braiding, and compatibility with
+`coeff`.
 
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).

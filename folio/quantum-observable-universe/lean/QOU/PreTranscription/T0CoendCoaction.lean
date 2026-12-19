@@ -14,9 +14,14 @@ This file proves, with no ground ring, no braiding and no fibre functor:
 * `coact_counit`: if a map `ε_L : L ⟶ 𝟙` restricts along `ι_X` to the evaluation of `X`,
   then `δ_X ≫ (ε_L ▷ X) ≫ λ = 𝟙 X`. This reuses route A's `toEnd_ofEnd`.
 
-Not proved here, and still open: coassociativity of `δ` against a comultiplication on `L`, and
-the comodule-algebra form (`δ_{X ⊗ Y}` through `δ_X`, `δ_Y` and the braided product of `L`).
-Both need the coend's universal property and a braiding, which this T0 file does not assume.
+* `coact_coassoc`: if a map `Δ : L ⟶ L ⊗ L` restricts along `ι_X` to the defining formula of
+  the coend comultiplication (insert a unit between `X` and `ᘁX`, then apply `ι_X ⊗ ι_X`), then
+  `δ_X ≫ (Δ ▷ X) ≫ α = δ_X ≫ (L ◁ δ_X)`. The hypothesis is the formula on one component only;
+  it does not assume `L` is a coend or that `Δ` is coassociative.
+
+Not proved here, and still open: the comodule-algebra form (`δ_{X ⊗ Y}` through `δ_X`, `δ_Y`
+and the braided product of `L`), which needs a braiding, and compatibility with a coefficient
+map `L ⟶ A`. Neither is assumed in this T0 file.
 -/
 
 namespace QOU.PreTranscription.T0CoendCoaction
@@ -64,5 +69,26 @@ theorem coact_counit {L X : C} [HasLeftDual X] (ι : X ⊗ (ᘁX : C) ⟶ L) (ε
     rw [toEnd_eq]; simp [coact]
   have h2 : ε_ (ᘁX : C) X = ofEnd (𝟙 X) := by rw [ofEnd_eq]; simp
   rw [h1, h, h2, toEnd_ofEnd]
+
+/-- Coassociativity of the coaction, conditional only on `Δ` agreeing on the `X`-component with
+the coend comultiplication formula. Both sides are the same string diagram (two caps, at
+positions (2,3) and (4,5)), but they insert the caps and apply `ι` in different orders, so the
+proof passes through the form where both caps come from `η ⊗ η` and both `ι` from `ι ⊗ ι`. -/
+theorem coact_coassoc {L X : C} [HasLeftDual X] (ι : X ⊗ (ᘁX : C) ⟶ L) (Δ : L ⟶ L ⊗ L)
+    (h : ι ≫ Δ = ((ρ_ X).inv ▷ (ᘁX : C)) ≫ ((X ◁ η_ (ᘁX : C) X) ▷ (ᘁX : C)) ≫
+      ((α_ X (ᘁX : C) X).inv ▷ (ᘁX : C)) ≫ (α_ (X ⊗ (ᘁX : C)) X (ᘁX : C)).hom ≫ (ι ⊗ₘ ι)) :
+    coact ι ≫ (Δ ▷ X) ≫ (α_ L L X).hom = coact ι ≫ (L ◁ coact ι) := by
+  unfold coact
+  simp only [Category.assoc]
+  rw [← whisker_exchange, ← comp_whiskerRight_assoc, h]
+  -- Both sides insert two units and apply two copies of `ι`, in different orders. Route both
+  -- through the form with the two units inserted together and the two `ι` applied together.
+  calc _ = (ρ_ X).inv ≫ X ◁ (λ_ (𝟙_ C)).inv ≫ X ◁ (η_ (ᘁX : C) X ⊗ₘ η_ (ᘁX : C) X) ⊗≫
+        ((ι ⊗ₘ ι) ▷ X) ≫ (α_ L L X).hom := by
+          rw [tensorHom_def' (η_ (ᘁX : C) X) (η_ (ᘁX : C) X), tensorHom_def ι ι]
+          monoidal
+    _ = _ := by
+          rw [tensorHom_def (η_ (ᘁX : C) X) (η_ (ᘁX : C) X), tensorHom_def' ι ι]
+          monoidal
 
 end QOU.PreTranscription.T0CoendCoaction
