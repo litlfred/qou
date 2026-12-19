@@ -321,3 +321,25 @@ max |S_G - reference| = 4.78e-9 MeV against the 1e-9 limit. The reference S_G va
 virial-half.witness.json are stored at 12 significant digits, about 1e-9 MeV absolute at S of 1,600 MeV, so the
 limit was tighter than the stored precision. The limit is changed to 1e-8 MeV (the Addendum-10 rule's own
 scale); no result of the first run was computed or seen.
+
+## Addendum 13 (2026-12-19, before running): does the corpus chiral-OPE tensor stiffness close the rest?
+
+After Addendum 9 (readout + corpus Pauli ladder) the G-arm isobar asymmetry coefficient is -8.14 MeV
+(P arm -14.59). Addendum 12 put 92 % of the cells' own stiffness in the mixed-only cells and found the edges
+are a central zero-range force. The S = 1 tensor channel is not in any cell weight. The corpus has a derived,
+zero-fit tensor symmetry stiffness: the delocalized chiral one-pion-exchange tensor term on the FCC lattice,
+Lean `ChiralOpeFccTensorSymmetryStiffness.lean` (sorry-free), value in
+`computations/probes/bulk_coefficients_derived/tensor.json`, field
+`chiral_ope_derived.a_T_chiral_ope_U_R40_midpoint_85dps` = 2.9337217... MeV (reading U; inputs g_A^(0) and
+f_pi from the corpus, no measured binding). It was already used this way in symmetry_isospin_state RESULTS §6.
+
+Test: B13 = B9 - a_T^U (N - Z)^2 / A, read from the stored witnesses (no recomputation of S).
+1. Isobar regression as in Addendum 9 on B13, both arms. P1 arithmetic check: the mean asymmetry coefficient
+   moves by a_T^U within 0.5 MeV.
+2. Verdict on the G arm coefficient c13: CLOSES if |c13| <= 2; PARTLY CLOSES if |c13| <= 6; DOES NOT CLOSE
+   otherwise. Expected before running: about -5.2, PARTLY CLOSES.
+3. Band errors (mean |error| and signed) on the rescore sample, before (B9) and after (B13).
+Diagnostic only, not scored: reading D (5.867 MeV, the other corpus reading). The primary arm is U because it
+is the one the corpus already used; this choice is made before seeing any result.
+Caveat: the tensor term and the central cells are treated as additive; no cell weight is known to contain a
+tensor piece, but that is a reading, not a proof. Scope (a). Nothing is wired.
