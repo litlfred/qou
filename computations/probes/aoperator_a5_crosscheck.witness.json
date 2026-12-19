@@ -1,18 +1,18 @@
 {
   "scriptFile": "computations/probes/aoperator_a5_crosscheck.py",
-  "scriptHash": "62c60121d6f1",
+  "scriptHash": "af4ef52aa5c1",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "numpy/scipy float64 (combiner + diag \u03c1_\u03be); mpmath 50 dps (\u03bd-alignment + fine-Bratteli transfer reference)",
   "engineVersion": "numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:47:43.679344+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "computedAt": "2026-12-19T14:59:46.244075+00:00",
+  "commitSha": "e91955a23896c952e5ba4754e8290a886d56c5d3",
   "description": "A=5 (\u2075He) end-to-end operator-combiner cross-check vs the production fine-Bratteli transfer (contraction-only diag \u03c1_\u03be).",
   "q0": "1.1099785827513808075916690956107688798744991218736",
-  "trM_combiner": 0.06417729318118733,
+  "trM_combiner": 0.0021550789988173955,
   "trM_transfer": 0.0021550789988173925,
   "n_lambda": 176,
-  "combiner_seconds": 1.4781951904296875e-05,
+  "combiner_seconds": 9.225629806518555,
   "assertions": [
     {
       "name": "a4_fast_vs_chi_young",
@@ -32,22 +32,22 @@
     },
     {
       "name": "a5_per_lambda_max_abs_diff",
-      "computed": 189.03765470797757,
+      "computed": 2.8421709430404007e-13,
       "expected": 0.0,
-      "passed": false,
+      "passed": true,
       "tolerance": 2.2761473203377766e-07,
-      "source": "A5 \u2075He: max over all 176 \u03bb\u22a215 of |\u03c7_comb \u2212 \u03c7_transfer| (rel to max|\u03c7| = 8.31e+00) at \u03bb=(6, 3, 3, 2, 1)."
+      "source": "A5 \u2075He: max over all 176 \u03bb\u22a215 of |\u03c7_comb \u2212 \u03c7_transfer| (rel to max|\u03c7| = 1.25e-14) at \u03bb=(4, 4, 4, 1, 1, 1)."
     },
     {
       "name": "a5_trM_combiner_vs_transfer",
-      "computed": 28.77955481743586,
+      "computed": 1.4086565200743453e-15,
       "expected": 0.0,
-      "passed": false,
+      "passed": true,
       "tolerance": "1e-05",
       "source": "A5 \u2075He: relative |\u0394tr_M| between the operator combiner and the fine-Bratteli transfer (tr_M = \u03a3_\u03bb y_\u03bb \u03c7^\u03bb = 0.002155078999)."
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "auditOnly": true,
   "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "durationMs": 0
