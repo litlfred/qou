@@ -1,7 +1,9 @@
 """zf2a: H-like ionization energies, Z=1..20, Dirac+reduced mass vs NIST. Scope (a)."""
-import csv, json
+import csv, json, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
 from mpmath import mp, mpf, sqrt
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 AINV = mpf("137.035999177"); EH = mpf("27.211386245981"); ME_U = mpf("5.485799090441e-4")
 A = [1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35,40,39,40]
 alpha = 1/AINV
