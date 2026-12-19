@@ -1,6 +1,5 @@
 ---
 # prn1
-$schema: bean/1.0.0
 title: two bulk prunes removed 785 dependencies, not redundancies
 status: in-progress
 type: bug
@@ -8,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T04:30:00Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-12-19T15:02:26Z
 parent: qou-hqo3
 ---
 
@@ -469,3 +468,11 @@ Re-measured on main 07510cc4c6: STILL LOST 183 across 90 blocks before the fix b
 **Detector blind spot, again (the bean's own lesson):** 9 of the 90 sources moved to `folio/speculative-open-problems/`, and they still declare their qou targets as qualified refs (`quantum-observable-universe:rem:conway-normal-form`). `buildContentGraph` keeps the qualified string, so `prune-damage-redrive.ts` counted 45 declared edges as lost. With `paper:label` read as the bare label: **STILL LOST 138 across 87 blocks, 4 declaring nothing**. Fix is local commit f-on-branch claude/project-thread-8zx7uz, to be pushed in a PR after PR 15798 merges (this thread has one branch). Nothing restored.
 Open question for later: other consumers of `buildContentGraph().out()` (cycle check, forward-ref gate) may share the qualified-ref blind spot; not measured.
 Next: the 138 carry no textual signal; they need the two-reader standard, tranched by target.
+
+## 2026-12-19 batch (session_0151ZZJyjnZMK9NuavehPVTU, thread "Drain citation and exposition beans")
+Corrected list: scripts/prune-damage-redrive.ts with the paper:label fix (873f923b04, PR 15798) on main 07510cc4c6: 138 still lost across 87 blocks (4 declare nothing).
+Two independent readers (blind to each other): both RESTORE 34, both REJECT 94, split 10. Verdicts: /mnt/project-files/prn1-2026-12-19/ (reader-A/B, agree, disagree).
+Restoring 20: the 34 agreed minus 10 FORWARD (target after source in reading order: surreal-rate-calculus, surreal-squeeze, conway-normal-form, standard-part-functor x3, three infinitesimal conjectures, fermion-boson-knot-link; these need a block move, not an edge), minus 3 settled in docs/audits/uses-edge-rejections.json (q-metric-contact-deformation x2 overview-source; hecke-charge-mass-duality -> vertex-operator), minus prop:level-sufficiency -> def:confinement-category (would close a cycle with the reverse edge).
+hecke-charge-mass-duality -> def:coulomb-charge restored: its ledger entry asked for a decisive further reading; both readers found it. Ledger entry kept with a reversed note.
+Note: adding edges makes 42 existing edges transitively redundant under prune-transitive-deps (2581 -> 2623 on main); not pruned, since bulk pruning is what caused prn1.
+Left: 10 forward (reorg), 10 split verdicts (need a third reading).
