@@ -50,3 +50,16 @@ Still open: general n (the word certificate is checked by decide only for S_3, S
   Σ_{|ν|=n} f^ν w_ν(2, z) = 1 for every n and z (from `sum_dim_ocneanuWeight_eq_one`).
 - `ocneanuQ_zD_three_rows`, `w111`, `w211`, `w1111`: three-row weights vanish at z_D.
 - Standard axioms only. Strangler: still the same two T3 files (owner card pending), nothing new.
+
+## 2026-12-19 — what remains (coordinator asked for an exact list)
+Proved (every n unless stated): basis of H_{n+1}(q) (`nf_eq_iff`); word certificate (`redWord_ok`);
+coordinates from the normal form = seminormal diagonal entries (`toPrim_spec_general`); weights
+sum to 1 (`sum_weights`, q = 2, every z); three-row weights vanish at z_D (any q with q²+1 ≠ 0).
+Still open:
+1. **General q.** The concrete data (`toPrim3/4`, `energy3/4`, `gram3/4`) is at q = 2 over ℚ. A
+   version over ℚ(q) or a generic field needs `ratData` replaced by a seminormal datum at symbolic q.
+2. **Ram citation, not proved.** That the diagonal entry (ρ_μ x)_{T,T} is the coefficient of the
+   primitive idempotent E_T (E_T x E_T = x_{μ,T} E_T) is cited to Ram 1997 §3, not formalised.
+3. **Gram = δ · w_λ.** `gram3/4` are *defined* diagonal with entries w_λ(z_D); that tr_M(E_T E_T') equals
+   this (orthogonality of the E_T plus tr_M = Σ w_λ χ_λ) is stated in the docstring, not proved here.
+Bean stays open until 1–3 are done or the owner rules them out of scope.
