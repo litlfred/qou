@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/7ee443f0561036543fee405331a0b012bb9b1280}{\texttt{7ee443f05}})}
+\date{2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/26f05be49395afd0b55047eb489ef27e72ad8ec8}{\texttt{26f05be49}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/7ee443f0561036543fee405331a0b012bb9b1280}{\texttt{7ee443f05}})}
+{\large 2026-12-19 (commit \href{https://github.com/litlfred/qou/commit/26f05be49395afd0b55047eb489ef27e72ad8ec8}{\texttt{26f05be49}})}
 \end{center}
 
 \vspace{0.8em}
@@ -42103,7 +42103,7 @@ where $k$ is an algebraically closed field containing the fraction field of $R$.
 \phantomsection\label{prose:wedderburn-trace-staircase-catalan-intro}
 The \hyperref[prop:three-parameters-wedderburn]{Wedderburn decomposition} of $H_3(q)$ splits the algebra into blocks, so a mass functional that is to be a knot invariant must be computed blockwise, through the Markov trace weights and the irreducible characters. This section fixes those weights and characters and measures how sensitive the resulting binding energies are to error.
 
-The starting point is the \hyperref[conj:reidemeister-mass-invariance]{Reidemeister invariance} conjecture: mass is a knot invariant, binding an invariant of the embedding. Granting it, mass factors through the Markov trace, and the proved \hyperref[prop:wedderburn-trace-identity]{Markov-trace normalization} $\sum_\lambda d_\lambda\, y_\lambda(q) =\allowbreak{} 1$ shows that the weights $y_\lambda$ partition the unit trace among the irreducibles of $H_n(q)$. The \hyperref[prop:symbolic-character-table]{symbolic character table} supplies the other factor: each single-generator character is $c_\lambda h$ with $h = q - q^{-1}$, proved from Young's seminormal form. The pair and triple characters of the self-conjugate shape $[3,1,1]$ are \hyperref[conj:symbolic-character-table-pairs]{conjectured}, with a supporting argument. For larger $n$ the \hyperref[def:staircase-partition]{staircase partitions} form the natural self-conjugate family, and their \hyperref[lem:staircase-corner-hook]{corner hook} $2k - 1$ is an elementary count.
+The starting point is the \hyperref[conj:reidemeister-mass-invariance]{Reidemeister invariance} conjecture: mass is a knot invariant, binding an invariant of the embedding. Granting it, mass factors through the Markov trace, and the proved \hyperref[prop:wedderburn-trace-identity]{Markov-trace normalization} $\sum_\lambda d_\lambda\, y_\lambda(q) =\allowbreak{} 1$ shows that the weights $y_\lambda$ partition the unit trace among the irreducibles of $H_n(q)$. The \hyperref[prop:symbolic-character-table]{symbolic character table} supplies the other factor: each single-generator character is $c_\lambda h$ with $h = q - q^{-1}$, proved from Young's seminormal form. The pair and triple characters of the self-conjugate shape $[3,1,1]$ are \hyperref[prop:symbolic-character-table-pairs]{proved} the same way. For larger $n$ the \hyperref[def:staircase-partition]{staircase partitions} form the natural self-conjugate family, and their \hyperref[lem:staircase-corner-hook]{corner hook} $2k - 1$ is an elementary count.
 
 The last blocks turn to scale and precision. The \hyperref[conj:binding-scale-catalan]{Catalan binding scale} conjectures that binding enters at $m_e\,\mathrm{Vol}(\mathcal{B}_3) =\allowbreak{} 8G\,m_e$; the volume identity itself is a theorem. \hyperref[prop:binding-error-amplification]{Error amplification} shows that, since binding is a small difference of large masses, a relative error $\delta$ in the bound mass becomes $\delta\,M_{\mathrm{bound}}/B$ in the binding energy. This is why the character weights must be controlled exactly before any numerical evaluation.
 
