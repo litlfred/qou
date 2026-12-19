@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:bond-order-eq-jet-degree",
+  proofs: ["prf:bond-order-eq-jet-degree-sketch"],
   lean: {
     ref: "qou:QOU.Mass.bodyorder_eq_jet_total",
     validation: "validated",

@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "More strands, and the singlet line as the invariant subspace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-colour-singlet-flavour-generator"
+    "papers/quantum-observable-universe/blocks/prop-colour-singlet-flavour-generator",
+    "papers/quantum-observable-universe/blocks/prop-colour-singlet-invariants"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-colour-singlet-flavour-generator",
   "cites": [
