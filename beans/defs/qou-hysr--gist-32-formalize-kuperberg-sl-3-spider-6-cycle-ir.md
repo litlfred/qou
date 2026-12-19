@@ -10,7 +10,7 @@ tags:
     - alpha-em
     - lean
 created_at: 2026-12-08T14:04:42Z
-updated_at: 2026-12-19T04:30:00Z
+updated_at: 2026-12-19T12:10:00Z
 parent: qou-o9iw
 ---
 
@@ -23,3 +23,7 @@ Category: math: gist formalisation. Verdict: open; math, goes on theme card G. C
 ## 2026-12-19 drain (thread "Close Lean backing gaps and formalise gists")
 
 Part (1) is already on main: `QOU.StandardModel.AlphaEmParabolicCosetDim.two_mul_qWedge2Dim q 9` proves [2]_q * qWedge2Dim q 10 = [9]_q [10]_q over any CommRing (qWedge2Dim q 10 = [10 choose 2]_q), and `quantum_schur_weyl_nine_ten` bundles it. Part (2), Kuperberg sl_3 spider reduction and 6-cycle irreducibility, is not started. Stays todo.
+
+## 2026-12-19 part (2) Lean (thread "Finish colour SU(3) and strong CP")
+
+Branch `claude/kuperberg-web-face-count-2026-12-19` (d163e07c0), file `QOU/EightfoldWay/KuperbergWebFaceCount.lean`, sorry-free, axioms propext/Classical.choice/Quot.sound, lean-direct rc 0. Proves the counting behind Kuperberg's elliptic/flat picture with Euler's formula as a hypothesis (Mathlib has no planar Euler formula): sum (6 - d_f) = 6 chi; a closed planar bipartite web has a face with <= 4 sides (circle, bigon or square); on a torus a non-elliptic web is all hexagons (hexagons are the flat faces, no relation applies); a disk web has sum_int (6-d) + sum_bd (4-e) = 6, so a non-elliptic disk web has a boundary face meeting <= 3 edges. Not done: the web embedding itself, the evaluation map, and linear independence of non-elliptic webs (Kuperberg's basis theorem). Math PR waits on an owner card. Stays todo.
