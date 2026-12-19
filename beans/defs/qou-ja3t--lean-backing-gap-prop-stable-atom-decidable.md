@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-19T08:00:00Z
+updated_at: 2026-12-19T09:00:00Z
 parent: qou-j79y
 ---
 
@@ -36,3 +36,8 @@ Not done: (a) the basis property, i.e. linear independence of the T_u, so that n
 On branch `claude/project-thread-byavpu` (not merged): commit 4090e7f49 adds `QOU/Core/HeckeNormalFormBasis.lean`. For every n, over any CommRing: the (n+1)! Jones coset words span the presented H_{n+1}(q) (`span_eq_top`), the rank count plus Orzech's theorem make `ev` a linear isomorphism (`bijective`), so `nf_eq_iff`: two braid words are equal in H_{n+1}(q) iff their computable normal forms agree. Sorry-free. The cited basis step is gone. Strangler flags the file as a new T3 (post-transcription) module; owner card asks admit / restate at T2 / leave unmerged.
 Commit 03fe799f6 wires step 1 into `stable-atom-decidable.lean`: `ofWord` (datum with nf = computable normal form), `ofWord_nf`, `ofWord_congr` (verdict depends only on the Hecke element), H_2(q) #eval examples.
 Still open (why the bean stays open): computing the Wedderburn data `toPrim`, `energy`, `gram` from H_n(q) for general n; they are inputs of the datum.
+
+## 2026-12-19 (same thread): Wedderburn data for n + 1 = 3, 4
+
+Commit 4346b56fe on `claude/project-thread-byavpu`: `QOU/Core/HeckeWedderburnData.lean`. Seminormal representation of the presented H_{n+1}(q) for every shape (from the proved Hoefsmit relations in SeminormalGeneral); certified reduced words for S_3, S_4 (`decide`); `expand` (x = Σ_v x_v T_v); `toPrim_spec`: the coordinates computed from the normal form are the seminormal diagonal entries (ρ_λ T_w)_{T,T}. Energies E(λ,q) = |d_q(λ) − 1|/[k]_q! (q-hook, balanced q-integers) and Gram diag(w_λ(q, z_D)) (Ocneanu weight, convention D) over ℚ at q = 2. `stable-atom-decidable.lean`: `datum3`, `datum4` with `datum3_coeff`, `datum4_coeff`, evaluated examples. Strangler flags the file as new T3, same owner card.
+Still open: general n (the word certificate is checked by decide only for S_3, S_4; a general proof that redWord ascends is the remaining step), and the proof that the E_T are the primitive idempotents with tr_M(E_T) = w_λ is cited (Ram 1997), not formalised here.
