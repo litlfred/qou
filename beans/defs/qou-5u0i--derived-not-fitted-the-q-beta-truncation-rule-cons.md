@@ -35,3 +35,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8448, closed o
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Scrapped as superseded: the 2.07 = log10(1/u) truncation rule is a property of the convention-C ladder. The convention-D ladder is exact with all rungs in ℤ[1/6] and a measured tail (N = 10: 6.9e−8, N = 40: 2.1e−25; qou-cds1, PR #11616 merged), so the C-frame rule has no consumer. Nothing deleted.
+
+## 2026-12-19 — premise check against qou-cds1's measurements (no new compute)
+The O(1) premise on c_k is what makes log10(1/u) = 2.0697 digits per rung a truncation rule. Under convention D the recorded measurements in qou-cds1 say it fails for the ladder as defined: z-swap c_3 = -974.43 / -974.38 (proton / muon), bar-odd projection c_3 = -86.08, implied c_2 = -9.299 / -1.733, N2/N1 residual ratio 0.89 (no convergence). So the rule is a C-frame statement only and nothing in the D frame closes it. Scope (a): this concerns the existing extractor, not a derived D ladder; none exists, and cds1 shows the phase (cos) coordinate is the bad one (square-root branch point 0.062% above q0), so the premise is untestable until a D ladder is derived in the multiplicative coordinate F. Bean stays todo, blocked by qou-cds1.
