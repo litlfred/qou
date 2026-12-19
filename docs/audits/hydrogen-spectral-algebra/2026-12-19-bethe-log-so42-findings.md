@@ -69,3 +69,21 @@ Literature: Kontsevich–Zagier 2001 (`kontsevich-zagier2001`); Commelin–Habeg
 ## A3. Slope of ln L_n, n = 2..12 (held)
 
 Probe: `bethe_log_slope_probe.py`. The model slope with the so(4,2) S-state values is −2.991015. The measured slope is −2.99111, a difference of 9.5e-5. The prediction band was ±0.0005, so A3 held. The table values give the same slope, because the two sets agree to 1e-9. See the probe output for which n used so(4,2) values.
+
+## L1–L3. Dilog (Bloch–Wigner) layer vs Γ/γ layer (all held: no relation)
+
+Preregistration: `2026-12-19-bloch-and-layer-preregistration.md`. Probe: `bethe_log_layer_pslq_probe.py`.
+
+| test | basis | digits | result |
+|---|---|---|---|
+| L1, 1S | dilog: logs, π², log products, Li₂(1/3), Cl₂(π/3), Catalan, ζ(3) | 62, 66 | no stable relation. The 62-digit hit has residual 5e-48 and is gone at 66, so it is spurious. |
+| L2, 1S | Γ/γ: γ, ln 2, ln 3, ln π, γ ln 2, γ², ζ(3), ζ′(2)/π², ln Γ(1/3), ln Γ(1/4) | 62, 66 | none |
+| L3, 2S (with ln k₀(1S) in the basis) | both | 43, 47 | hits change between steps, with residuals near 1e-33 against working precision 1e-43, so both are spurious |
+
+**Deviation from the preregistration, recorded.** The preregistered dilog basis was degenerate. PSLQ found the classical identity
+
+6 Li₂(1/4) + 12 Li₂(1/3) = π² − 12 ln²2 + 12 ln2 ln3 − 6 ln²3,
+
+with coefficient 0 on ln k₀. It is stable at both precisions and is a known two-term dilog relation, which also confirms the search works. The probe now records any such basis-internal identity, drops Li₂(1/4), and reruns. Only relations involving ln k₀ count.
+
+Reading: ln k₀(1S) is not a small-height combination of weight-2 dilog values at these points, and it is not in the first Γ/γ layer tested. This is scope (a). It does not decide whether ln k₀ is a classical or an exponential period. It does narrow where a closed form could live.
