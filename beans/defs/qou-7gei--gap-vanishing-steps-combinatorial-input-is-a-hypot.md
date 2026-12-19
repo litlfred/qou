@@ -410,3 +410,8 @@ Re-checked 2026-12-15 and handed to the Lean foundations work, rank 2 of 6 (owne
 
 ## 2026-12-15: re-check (Lean-gaps drain, thread "Strengthen seven QOU-chapter Lean proofs")
 Unchanged. Items 1-5 are done on main. Item 6 (y = Markov-trace Wedderburn weights) is still blocked on the Hecke layer, by design.
+
+## 2026-12-19 item 6 (Wenzl weights = y_λ, on the T2 Hecke rewrite)
+
+- PR #15917 (issue #15916), branch claude/project-thread-0sld46: QOU/Core/WenzlWeightsAreYLambda.lean, lean-direct cone exit 0, axioms [propext, Classical.choice, Quot.sound], no sorry. `framework_threeRow_vanishing` (ℝ) and `gram_threeRow_vanishing` (T2 `ocneanuQ` over ℚ): y_λ = 0 on every ≥3-row shape at z_D, for all n ≥ 3. Base pin from the n=3 moment equations; dom from branching.
+- CORRECTION to item 4: `yw_nonneg` covers only two-row shapes. Nonnegativity on ≥3-row shapes is NOT derivable cell-wise (the z_D cell factor is negative at (3,0), zero at (2,0)), so it stays the named hypothesis `hpos3` (trace positivity). This bean stays open on that.
