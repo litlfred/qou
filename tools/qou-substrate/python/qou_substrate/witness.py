@@ -68,6 +68,7 @@ from ._witness_io import (  # re-exported, incl. private names that callers read
     _TAKEOVER_OVERRIDE_ENV as _TAKEOVER_OVERRIDE_ENV,
     _check_producer_takeover as _check_producer_takeover,
     _mpf_strict_json_default as _mpf_strict_json_default,
+    _setdefault_provenance as _setdefault_provenance,
     _strip_ephemeral_fields as _strip_ephemeral_fields,
     _top_level_data_keys as _top_level_data_keys,
     _witness_builder_json_default as _witness_builder_json_default,
@@ -1292,6 +1293,7 @@ def q0_stamped(payload, anchor="proton", reason=None):
         out["q0AnchorReason"] = reason
     else:
         raise ValueError(f"unsupported anchor {anchor!r}")
+    _setdefault_provenance(out, sys._getframe(1).f_code.co_filename)
     return out
 
 

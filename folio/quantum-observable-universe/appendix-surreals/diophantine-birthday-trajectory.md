@@ -10,7 +10,7 @@ $$
 
 Two numbers with equal birthday are indistinguishable to every predicate of the birthday, so no criterion phrased in $\mathrm{birthday} \circ \iota$ can separate them, however cleverly chosen.
 
-The conjecture's own wording already said where to look. *Trajectory* is load-bearing: Liouville and Roth are about how fast rationals approximate $\alpha$, which in surreal terms is the shape of the **sign expansion** — the path — not the ordinal at which it terminates.
+The conjecture's own wording already said where to look. The word *trajectory* matters: Liouville and Roth are about how fast rationals approximate $\alpha$, which in surreal terms is the shape of the **sign expansion** — the path — not the ordinal at which it terminates.
 
 **The obstruction does not transfer**
 

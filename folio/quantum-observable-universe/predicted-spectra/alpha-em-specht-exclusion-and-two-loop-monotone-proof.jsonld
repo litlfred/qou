@@ -22,6 +22,7 @@
     "papers/quantum-observable-universe/blocks/conj-photon-ir-zero-mode-bring"
   ],
   "leanRef": "qou:QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop.alpha_em_specht_and_two_loop_monotone_package",
+  "leanVerified": true,
   "text": "alpha-em-specht-exclusion-and-two-loop-monotone-proof.md",
   "leanSource": "alpha-em-specht-exclusion-and-two-loop-monotone-proof.lean",
   "provenance": "authored"

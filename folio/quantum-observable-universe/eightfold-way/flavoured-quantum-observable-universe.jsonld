@@ -19,7 +19,11 @@
     "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "cites": [
-    "references/greenberg1964"
+    "references/zhang1998",
+    "references/greenberg1964",
+    "references/dubois-violette2007-multilinear",
+    "references/stephenson-zhang1997",
+    "references/artin-tate-vandenbergh1991"
   ],
   "tags": [
     "eightfold",
@@ -29,7 +33,8 @@
   ],
   "defines": [
     "flavoured-quantum-observable-universe",
-    "colour-fundamental"
+    "colour-fundamental",
+    "colour-vacuum-ring"
   ],
   "leanRef": "qou:QOU.FlavouredQuantumObservableUniverse",
   "text": "flavoured-quantum-observable-universe.md",

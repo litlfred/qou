@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lu-liu-ding2020-modular-texture-zeros",
+  "type": "article-journal",
+  "title": "Modular symmetry origin of texture zeros and quark lepton unification",
+  "author": [
+    {
+      "family": "Lu",
+      "given": "J.-N."
+    },
+    {
+      "family": "Liu",
+      "given": "X.-G."
+    },
+    {
+      "family": "Ding",
+      "given": "G.-J."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "101",
+  "page": "115020",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.101.115020",
+  "URL": "https://arxiv.org/abs/1912.07573",
+  "note": "Metadata verified 2026-12-18 by web fetch (arXiv 1912.07573 (DOI)). Added as prior art for conj:common-scale-skew-cayley-ckm-texture (docs/audits/2026-12-18-sm-conditional-ckm.md); owner tap 2026-12-18 'Open both PRs'."
+}

@@ -69,12 +69,12 @@
       "foundBy": "agent, folio restoration from the source (scripts/sync-reference-errata.py)",
       "location": {
         "item": "Theorem 1.0.1",
-        "anchor": "thm:main-equivalence",
+        "anchor": "conj:main-equivalence",
         "sourceFile": "folio/leitner2005-formal-groups/errata/errata-list.md"
       },
       "nature": "mathematical",
       "status": "settled",
-      "description": "The thesis gives no separate proof of Theorem 1.0.1. [Commutative Approximation](#chap:commutative-approximation) constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\\pi_<$ in [Proposition 6.2.13](#prop:integration) is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\\mathrm{Dist}(G)$ has the presentation of [Proposition 5.2.2](#prop:dist-presentation), but neither is written. **Settled 2026-11-29 (delegated by the author):** Theorem 1.0.1 is kept as the thesis states it. Its proof is marked incomplete: the two natural isomorphisms are not written, and qou does not count the theorem as proved until they are.",
+      "description": "The thesis gives no separate proof of its Theorem 1.0.1. [Commutative Approximation](#chap:commutative-approximation) constructs a functor in each direction, but it does not show that the two composites are naturally isomorphic to the identities. For FGL1 → SPL1 → FGL1 this needs that the group integrated from $\\pi_<$ in [Proposition 6.2.13](#prop:integration) is the group one started with, together with its coordinates; for SPL1 → FGL1 → SPL1 that the commutator data recovered from the integrated group is the $\\pi_<$ one started with. Both appear plausible from the constructions, since the integration is built so that $\\mathrm{Dist}(G)$ has the presentation of [Proposition 5.2.2](#prop:dist-presentation), but neither is written. **Settled:** the statement is kept as the thesis states it and recorded as a conjecture until the two natural isomorphisms are written.",
       "usedIn": [
         "folio/leitner2005-formal-groups/errata/errata-list.md"
       ],
@@ -1196,7 +1196,7 @@
       },
       "nature": "mathematical",
       "status": "settled",
-      "description": "For [Theorem 1.0.1](#thm:main-equivalence) one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\\mathrm{Dist}(H_i)\\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. **Settled 2026-11-29 (delegated by the author):** Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.",
+      "description": "For [Theorem 1.0.1](#conj:main-equivalence) one also needs that the formal group $G$ realized by $D$ is 1-geometric with generating family the $H_i$ (so that it is an object of FGL1). This is plausible from the proof ($\\mathrm{Dist}(H_i)\\subseteq D$ are sub-bialgebras and $D$ has the ordered-product basis) but is not stated. **Settled 2026-11-29 (delegated by the author):** Proposition 6.2.13 is read as also asserting that $G$ is 1-geometric with generating family the $H_i$, as Theorem 1.0.1 needs. The argument sketched above is taken as its justification.",
       "usedIn": [
         "folio/leitner2005-formal-groups/errata/errata-list.md"
       ],

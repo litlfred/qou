@@ -1,0 +1,9 @@
+Everything is a polynomial identity in $q$ and $q^{-1}$, so the proof uses only the ring operations and the relation $q q^{-1} = 1$.
+
+*Item 1.* The bar involution is a ring map, so it acts on $g = -q^4(q^2 + 1 + q^{-2})$ term by term. It sends $q^4$ to $q^{-4}$ and fixes $[3]_q$, because it only swaps the two outer terms $q^2$ and $q^{-2}$. Hence $\overline{g} = -q^{-4}[3]_q$. The product $g\,\overline{g} = q^4 q^{-4}[3]_q^2$, and $q^4q^{-4} = (qq^{-1})^4 = 1$, so $g\,\overline{g} = [3]_q^2$. This is bar-even because $[3]_q$ is. The squares differ by the powers of $q$ in front: $g^2 = q^8[3]_q^2$ and $\overline{g}^{\,2} = q^{-8}[3]_q^2$, which gives the stated difference.
+
+*Item 2.* Premise B leaves two candidates for the conjugate-block coupling. If $g^{C} = g$, the mass ratio is $N = g^2$. Premise B makes it bar-even, and the bar image of $g^2$ is $\overline{g}^{\,2}$, so $g^2 = \overline{g}^{\,2}$. By item 1 this says $(q^8 - q^{-8})[3]_q^2 = 0$, against the hypothesis. So $g^{C} = \overline{g}$, and $N = g\,\overline{g} = [3]_q^2$ by item 1. The bar-evenness in B is what does the work: the product rule alone would allow both readings.
+
+*Item 3.* By item 2, $g\, g^{C} = [3]_q^2$, so P3 in norm form reads $y_\mu y_\mu' = [3]_q^2\, y_s y_s'$. Multiply by $y_t$ and use P2 in norm form to replace $y_b y_b'$ by $y_\tau y_\tau'$. Each side of the charm lock then matches the corresponding side of the lepton-square lock, so the two equations are the same equation. The norm forms follow from the per-block equations by multiplying them: $y_b y_b' - y_\tau y_\tau' = y_b'(y_b - y_\tau) + y_\tau(y_b' - y_\tau')$, and likewise for $y_\mu y_\mu'$.
+
+The $q^{\pm 4}$ in the two couplings cancel only in the product $g\,\overline{g}$. This is why the coefficient comes out as $[3]_q^2$ and not $q^{\pm 8}[3]_q^2$.

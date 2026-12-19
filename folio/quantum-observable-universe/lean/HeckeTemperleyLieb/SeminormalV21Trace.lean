@@ -53,8 +53,9 @@ def sigma2 (q b : K) : Matrix (Fin 2) (Fin 2) K :=
 theorem d1_add_d2 {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     d1 q + d2 q = q - q⁻¹ := by
   unfold d1 d2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹*(q ^ 2 + 1)⁻¹ + q + q⁻¹*(q ^ 2
+      + 1)⁻¹ - q⁻¹) * (mul_inv_cancel₀ hq) + (q*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ hq2)
 
 /-- **The off-diagonal square is `d₁d₂ + 1`** whenever `HoefsmitCouplingSq q b` holds. -/
 theorem bCoupling_sq {q b : K} (_hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
@@ -62,13 +63,16 @@ theorem bCoupling_sq {q b : K} (_hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     b ^ 2 = d1 q * d2 q + 1 := by
   rw [hb]
   unfold d1 d2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^4*(q ^ 2 + 1)⁻¹^2 - q^2*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 + 1)⁻¹^2
+      + 1) * (mul_inv_cancel₀ _hq) + (q*q⁻¹*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹
+      + 1)) * (mul_inv_cancel₀ hq2)
 
 /-- `det σ₁ = -1`. -/
 theorem det_sigma1 {q : K} (hq : q ≠ 0) : (sigma1 q).det = -1 := by
   simp [sigma1, Matrix.det_fin_two_of]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
 
 /-- `det σ₂ = -1` under `HoefsmitCouplingSq q b`. -/
 theorem det_sigma2 {q b : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
@@ -85,8 +89,8 @@ theorem det_sigma2 {q b : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
 theorem trace_entries_eq {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     q * d2 q + -(q⁻¹ * d1 q) = -1 := by
   unfold d1 d2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-1) * (mul_inv_cancel₀ hq) + (-q*q⁻¹) * (mul_inv_cancel₀ hq2)
 
 /-- The explicit product `σ₁σ₂`. -/
 theorem sigma1_mul_sigma2_eq (q b : K) :
@@ -121,7 +125,8 @@ theorem sigma1_mul_sigma2_forces_constant_phase {q b ζ : K}
   have hsum : ζ + ζ⁻¹ = -1 := hspec.symm
   refine ⟨?_, ?_⟩
   · rw [hsum]
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · have hinv : ζ * ζ⁻¹ - 1 = 0 := sub_eq_zero.mpr (mul_inv_cancel₀ hζ)
     linear_combination ζ * hsum - hinv
 

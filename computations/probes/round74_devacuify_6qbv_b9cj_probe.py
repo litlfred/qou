@@ -179,7 +179,7 @@ def main() -> None:
                           "deficit identity, cluster ordering, truth table, polynomial growth); no "
                           "q appears and q0 is never read",
         "probe": "round74_devacuify_6qbv_b9cj_probe",
-        "scriptPath": script_rel,
+        "scriptFile": script_rel,
         "scriptCommitSha": commit_sha,
         "scriptHash": script_sha256,
         "scriptSha256": script_sha256,

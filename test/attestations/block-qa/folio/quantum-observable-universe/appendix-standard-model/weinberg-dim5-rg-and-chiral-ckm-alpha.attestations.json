@@ -23,6 +23,22 @@
         "reviewed_at": "2026-12-09T12:03:00.000Z",
         "reviewed_sha": "438997c4c352cf4631c15af1994d28d9ecefca4c",
         "notes": "Verified 1-to-1 clause-by-clause correspondence between all 5 items of thm:weinberg-dim5-rg-and-chiral-ckm-alpha / prf:weinberg-dim5-rg-and-chiral-ckm-alpha and weinberg_dim5_rg_and_chiral_quark_ratio_package (plus ordered-ring theorems weinberg_dim5_alpha_and_gamma3_pos and kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain) in QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+      },
+      {
+        "field_hash": {
+          "md": "b46938d7a035",
+          "ts": "4942dd91d0e8",
+          "lean": "2df4ff2c7e0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:31:29.064825Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Only change since last verdict is substrate->aether wording (1dcbf0c1248). lean/QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean compiles (lean-direct, EXIT 0); package :583 and companions :136 alpha_and_gamma3_pos, :190 weinberg_dashen_chiral_quark_extraction (eps=1 reductions), :239 kaplan_manohar_..._strict_chain, :529 skewCayley_vub_..._bring_z5 all propext/Classical.choice/Quot.sound only. Items 1-5 match clause by clause (definitions :87-116 equal the stated alpha_k, gamma_k3, Gamma_20t, Gamma_4tau, Gamma_20c; hypotheses identical). Note: the lean.ref package itself omits the positivity, eps=1, KM-inequality and V_ub specialisation clauses; they are proved by the named companions in the same module (cited in the proof status note). Proof .md explains each cancellation and the det-multiplicativity route for item 5. Over CommRing / strict ordered ring, no measured values, not vacuous."
       }
     ]
   }
