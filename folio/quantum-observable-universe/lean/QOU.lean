@@ -2804,6 +2804,7 @@ import QOU.StandardModel.EWQuotientFibreTilingN12
 import QOU.StandardModel.EWGenusBudgetCandidates
 import QOU.StandardModel.ElectroweakSectorCanonicalCriteriaN12
 import QOU.StandardModel.EmExponentFromBraidParameters
+import QOU.StandardModel.QuarkCrossingMixedChannels
 import QOU.StandardModel.InvolutionBridgeN12
 import QOU.StandardModel.HopfFramingAndHirzebruchDefect
 import QOU.StandardModel.HurwitzOmegaCyclesImaginaryUnits
