@@ -34,3 +34,20 @@ moves, no row reads `a`.
 
 Caveat: this takes the EM factor to be the `Q`-line component of `C` in the `B`-orthogonal splitting, as
 the 2026-12-13 audit does. It assumes each block uses its own Hecke-normalised Jimbo R-matrix.
+
+## Addendum 1 (2026-12-19): option 1, the degenerate quark crossing
+
+Owner chose option 1 (card, 14:06Z). Lean: `QOU.StandardModel.QuarkCrossingMixedChannels`
+(lean-direct exit 0, standard axioms). For positive Hecke parameters `w` (colour) and `u` (weak),
+the crossing `R_W ⊗ R_V` has three distinct eigenvalues iff `w = u`, i.e. `s = 1`, `a = 3/4`. An overall
+scalar on `R_W` (the `sl₃` factor `κ`, `q = t³`) multiplies all four eigenvalues equally, so it does not
+change this condition.
+
+Corpus check: the weak rows already use `u = q₀`, the same Hecke parameter as colour
+(`computations/probes/weak_parameter_gav/`, preregistered; `|V_ud|` passes only at `u = q₀`). So the
+degenerate point is the corpus's existing convention. That probe compares against measured values, so it
+is a consistency fact, not a derivation.
+
+Still open: why the quark crossing should satisfy a cubic relation. Coxeter's finiteness theorem for
+`B_n/⟨⟨σ^k⟩⟩` does not decide it, because a quartic quotient of `B_3` is still finite. Also unsettled:
+whether the `κ` normalisation moves `a`. `a` is read off the Cartan part, where gl and sl differ.
