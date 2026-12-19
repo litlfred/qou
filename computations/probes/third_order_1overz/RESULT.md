@@ -42,8 +42,8 @@ increments fitted to A(L+1/2)^-4 + B(L+1/2)^-5.
 
 | level | N = 6, L <= 7 | N = 8, L <= 6 | value |
 |---|---|---|---|
-| 2s | -0.025344 | -0.025289 | **-0.0253 +/- 0.0001** |
-| 2p | -0.078630 | -0.078580 | **-0.0786 +/- 0.0001** |
+| 2s | -0.025344 | -0.025300 | **-0.0253 +/- 0.0001** |
+| 2p | -0.078630 | -0.078576 | **-0.0786 +/- 0.0001** |
 
 The total He-like E3 in these bases is 0.0083 to 0.0085 (the core is not
 converged in N), but it cancels in the difference to 5e-5. With the literature
