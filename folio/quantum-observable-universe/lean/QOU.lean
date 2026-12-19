@@ -2703,7 +2703,6 @@ import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.BraidingNaturalitySimplicityN68AndEulerPositivityN20
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
 import QOU.StandardModel.ConjugateSectorMass
-import QOU.StandardModel.ConjugateSectorMassAllN
 import QOU.StandardModel.N68ChiralityTranscribedSimplicity
 import QOU.StandardModel.BringA4SeesawPMNS
 import QOU.StandardModel.BringConjugationOnGm
