@@ -50,9 +50,16 @@ procs = int(sys.argv[-1]) if sys.argv[-1].isdigit() else 4
 n, edges = G[g]; over = var == "over"; bonds = pairs(edges, asg == "S2")
 rep = TwoRowSparse(3*n, q0)
 lnd = (q0 + 1/q0).log()
+import json, pathlib
+CACHE = pathlib.Path(os.environ.get("A56_CACHE", "/home/user/qou/computations/probes/cupcap_cycle_a56/cache")); CACHE.mkdir(exist_ok=True)
 def tr(bs):
+    key = f"{g}_{cells}_{var}_{asg}_" + ("free" if not bs else "-".join(f"{a}.{b}" for _, a, b in bs))
+    f = CACHE / (key + ".json")
+    if f.exists():  # resume after a container restart
+        x = arb(json.loads(f.read_text())["value"]); print(f"  cached {key}", flush=True); return x
     t = time.time(); x = rep.trace(word(n, cells, bs, over), chunk=800, processes=procs)
-    print(f"  trace {len(bs)} bonds {time.time()-t:.0f}s value={x}", flush=True); return x
+    f.write_text(json.dumps({"value": x.str(100, radius=True), "seconds": round(time.time()-t)}))
+    print(f"  trace {len(bs)} bonds {time.time()-t:.0f}s", flush=True); return x
 free = tr([])
 def L(bs):
     r = tr(bs) / free
