@@ -2409,6 +2409,7 @@ import QOU.Nuclear.OhtsukiTowerBarParity
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.OneRadiusLawMoments
 import QOU.Nuclear.OneSidedVertexNormalisation
+import QOU.Nuclear.WeakVertexOnTripletChannel
 import QOU.Nuclear.OneStateBAndQ
 import QOU.Nuclear.OptionELevelAcceptanceTest
 import QOU.Nuclear.OrientationProjector
@@ -2420,6 +2421,7 @@ import QOU.Nuclear.PairingSeesCommutator
 import QOU.Nuclear.ParityMapCandidates
 import QOU.Nuclear.ParityModulatedRatio
 import QOU.Nuclear.PauliKineticSymmetryShape
+import QOU.Nuclear.QJucysMurphyContent
 import QOU.Nuclear.PhaseBlockResolution
 import QOU.Nuclear.PhaseFailsLogFunctionalEquation
 import QOU.Nuclear.PhiBSArgumentIdentification
