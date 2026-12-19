@@ -1,4 +1,4 @@
-*Over any [aether algebra](#def:aether-parameter) $R$ (with $q, q^{-1} \in R$ satisfying $q \cdot q^{-1} = 1$), let $s := \hbar_q = 1 - q^{-1}$ be the deformation coordinate given by the [quantum Planck constant](#def:quantum-planck-constant) of the [aether parameter](#def:aether-parameter). On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let*
+*Over any [aether algebra](#def:aether-parameter) $R$ (with $q, q^{-1} \in R$ satisfying $q \cdot q^{-1} = 1$), let $s := \hbar_q = 1 - q^{-1}$ be the deformation coordinate given by the [quantum Planck constant](#def:quantum-planck-constant) of the [aether deformation parameter](#def:aether-parameter). On the two-dimensional $(2, 1)$ irreducible summand of the three-strand Hecke algebra (projecting out the one-dimensional $[3]$ and $[1^3]$ summands), let*
 
 $$
   B_1(q) := \begin{pmatrix} -q & 1 \\ 0 & 1 \end{pmatrix}, \qquad

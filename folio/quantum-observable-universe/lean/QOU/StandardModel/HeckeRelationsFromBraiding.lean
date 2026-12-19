@@ -51,7 +51,7 @@ variable {k : Type*} [CommRing k] (δ : k)
 /-- The quadratic extension `k′ = k[x]/(x² − δx + 1)` of the vacuum ring. -/
 abbrev QuadExt := AdjoinRoot (X ^ 2 - C δ * X + 1 : k[X])
 
-/-- The aether parameter `q`: the class of `x` in `k′`. -/
+/-- The aether deformation parameter `q`: the class of `x` in `k′`. -/
 noncomputable abbrev qRoot : QuadExt δ := AdjoinRoot.root _
 
 theorem qRoot_sq : qRoot δ * qRoot δ = algebraMap k (QuadExt δ) δ * qRoot δ - 1 := by

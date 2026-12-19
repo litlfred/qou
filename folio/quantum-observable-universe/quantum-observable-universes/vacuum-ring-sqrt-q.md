@@ -1,4 +1,4 @@
-Let $k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ be the [vacuum ring](#cor:vacuum-ring), let $\delta \in k$ be the fundamental loop value, and let $k_q = k[x]/(x^2 - \delta x + 1)$ be the [aether ring](#def:aether-parameter) with [aether parameter](#def:aether-parameter) $q = [x] \in k_q^{\times}$. In a ribbon model of a quantum observable universe over an [aether algebra](#def:aether-parameter) $R$ extending $k_q$, $R$ contains a unit $u \in R^{\times}$ satisfying
+Let $k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ be the [vacuum ring](#cor:vacuum-ring), let $\delta \in k$ be the fundamental loop value, and let $k_q = k[x]/(x^2 - \delta x + 1)$ be the [aether ring](#def:aether-parameter) with [aether deformation parameter](#def:aether-parameter) $q = [x] \in k_q^{\times}$. In a ribbon model of a quantum observable universe over an [aether algebra](#def:aether-parameter) $R$ extending $k_q$, $R$ contains a unit $u \in R^{\times}$ satisfying
 
 $$
   u^2 = q, \qquad u^4 - \delta u^2 + 1 = 0.
