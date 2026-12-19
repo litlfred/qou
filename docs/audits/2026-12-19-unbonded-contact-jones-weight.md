@@ -27,3 +27,12 @@ conjecture class for the energy reading and the owner's approval.
 
 ## Not checked
 The z₃ / sl₃ colour trace; the ratio is shown for any SU_q(2) (convention D) trace only.
+
+## Follow-up: where the two gaps sit (owner 15:20Z "Do all followup")
+Preregistered decomposition, `computations/probes/contact_weight_gap_split/` (scope a, diagnostic).
+Light band: 0.675 of J's +28.8 % overbinding is already in production (+19.5 %), so the contact weight adds
+only the last third; the unbonded term is the smallest light-band term (0.49 MeV/A against bonds 2.98, cells
+2.91). Level: the 0.419 MeV a_v deficit sits in an a_v made of bonds 3.11, unbonded contacts 2.30 and cells
+6.99 MeV. The TL relations give the 1/[2]² weight with one adjacent bond as well as two (E₁E₂E₁ = E₁ against
+E₁³ = [2]²E₁), so the weight has no saturation dependence to act on light nuclei. Both gaps move to the cell
+route of qou-h1e0. Bean stays open.
