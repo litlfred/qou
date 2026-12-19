@@ -1,14 +1,13 @@
 ---
 # qou-tfv2
-$schema: bean/1.0.0
 title: 'GAP: ground_state_ordering_argmin_sweep fails its own cross-check at 28% on main'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T11:05:30Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T04:01:37Z
 parent: qou-trd0
 ---
 
@@ -78,3 +77,9 @@ Unchanged since 2026-11-28. `computations/ground-state-ordering-argmin-sweep.wit
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+
+## 2026-12-19 re-measured on main (thread Drain witness hygiene beans)
+The cross-check failure is gone: ground_state_ordering_argmin_sweep.py now runs to completion and its closed form agrees with hecke_core_symbolic._phi1_from_ordering_sym to rel ~1e-55 on every word (pn, ppn, pnpn, ...). That closes this GAP.
+Separate follow-up, NOT done here: the committed witness is stale. A re-run moves phi1 ~27% (e.g. pn -0.9294 -> -0.6770), changes the default max_A 16 -> 14 (cases 62 -> 47), and shifts the A>=4 verdict tally (e.g. prop_interleaved_tailpacked phi_nuc argmin 17 -> 19). That is the probe owner's result to regenerate, so the witness was left as committed.

@@ -2,11 +2,11 @@
 # qou-h59j
 $schema: bean/1.0.0
 title: 'VS-1 (Pipeline): Subdirectory Witness Resolution in liquid-values.ts, :val[...] Markdown Site Rendering, and ValueRegistry Repair'
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-11-19T07:06:02Z
-updated_at: 2026-11-27T19:00:00Z
+updated_at: 2026-12-19T05:00:00Z
 parent: qou-v6so
 ---
 
@@ -49,3 +49,7 @@ Pin-bump chain: qou's .folio-assistant-pin and build.yml `uses:` name a folio-as
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-19 drain
+
+Closed 2026-12-19 (drain thread, qou-5vkl): deliverables 1 and 2 on main (2026-11-27 note). Deliverable 3: rho_q, c_q, eta_q, chi_q, d_H are gone from folio/values/registry.ts; only inv_alpha remains needsReview, tracked by qou-v6so option 2.

@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T05:00:00Z
 parent: qou-xip2
 ---
 
@@ -48,3 +48,7 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 ## Round-3 note 2026-12-15
 
 Four GitHub issues on precision gates and the CODATA-2022 pin; overlaps the proton-anchor migration thread. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+## 2026-12-19 drain
+
+2026-12-19 (drain thread): status of the cluster. #8895 and #9154 closed; qou-iax1 completed; PR #14630 merged; PR #7590 closed unmerged. Still open: #8010 and #9104 (precision-gate ratchets, tracked by qou-rlqb) and #7589 (rem-qstar-decay-sector-q0.md lines 7 and 30 still state 80.3 percent; content change, needs the owner).

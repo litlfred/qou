@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T03:25:34Z
+updated_at: 2026-12-19T03:57:41Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,8 +30,99 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T03:25:34Z
+- none pushed within 30 min as of 2026-12-19T03:57:41Z
 <!-- peers:end -->
+
+## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
+
+> I am going to sleep.  keep siblings active.  have them do follow ons, drain work items.
+>
+> keep a running list of open questions/cards and have siblings work around them as much as possible.  chip away/narrow the question.
+>
+> don't stop working.  keep siblings active.
+>
+> land all green and ready
+
+## 0a. Open owner questions and cards (running list, refreshed every heartbeat)
+
+Siblings: put a `## Owner questions` block in your section file, with one bullet per open question or card that names the PR or bean. Under each bullet add two sub-bullets:
+- `Work-around:` what you are doing meanwhile;
+- `Narrowed:` how the question has shrunk since it was asked.
+
+Until you do, the list below lifts your "Open ..." block as it stands.
+
+<!-- open-questions:begin -->
+_Generated 2026-12-19T03:57:41Z from live section files._
+
+**Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
+- None for the owner. Both cards answered 23:34Z (admit; narrow statements).
+
+**Section: Assess q-order of dimension 6+ operators (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng)) — from `section-dim6-q-order.md`
+- qou-wlkl, qou-7kxf, qou-wk5c.
+- Hecke channels as a balanced category (a Lean instance): the user chose "Not now, leave it open".
+- Whether Yekutieli's surface-ordered correction reduces to the Casimir term: open.
+
+**Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)) — from `section-eightfold-su3-gmo.md` (owner-questions block)
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (and possibly the SO group-side instance too)?
+  - Work-around: the branch is pushed, and I'm continuing on the branch with the group-side RankGroupEqRankLie instance for SO, so either answer finds the work ready.
+  - Narrowed: the question is only about opening the PR. The math is proved, and the ratchet admits (base-ring 2, matrix-use 107, pre-transcription 4) are written in the body.
+
+**Section: Derive presheaf restriction from Haag duality (E2, gap E)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJU4XgP7)) — from `section-haag-duality-e2.md`
+- **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
+
+**Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)** — from `section-length-from-cal-pressure.md` (owner-questions block)
+- The pure number 4 in r_p = 4 hbar/(M_p c) (new PR, Borromean cell invariants; PR 15789 for the volume map)
+  - Work-around: keep it a coincidence; test the neutron, deuteron and He-4 cells held out before any adoption.
+  - Narrowed: the Borromean cusp modulus is 2 (SnapPy), so modulus^2 = 4 is one of several routes to 4; null 0.23 hits per target; no mechanism for squaring.
+- Crossing-to-volume dictionary (PR 15789)
+  - Work-around: use cell data (tetrahedra and shapes), not the crossing number.
+  - Narrowed: neither V nor the tetrahedra count is a function of c (census, SnapPy-verified).
+- Per-cusp weights not a uniform power of q (PR 15787, issue linked there)
+  - Work-around: treat the holonomy route as closed for uniform exponents; use the gap and Casimir routes.
+  - Narrowed: facet counts 4, 6, 8, 16 with exponents 1/3, 1/2, 2/3, 1 all miss 0.8409 fm by at least 3.6%.
+- Which block gap is the radius gap (PR 15778, route 2)
+  - Work-around: the existing isospin and Casimir probes give 2.3 to 4.8 fm; no change.
+  - Narrowed: the radius map needs a gap of about 64 m_e (32.6 MeV); no derived gap in the 32-formula family is near it.
+
+**Metallic conductance draft review (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYZS8sNDrUnxxwS6MMkr76J)) — from `section-metallic-conductance.md`
+- Whether to mark #14144 ready (paper statement change).
+- Optional: Trachenko v_u comparison row; photonic-hall block wording (Hall corrections of order 1−q⁻¹ excluded by QHE plateaux).
+- Optional: retry the EPW step with a pure QE 7.4 chain, to remove deviation 3.
+
+**Finish mixing and electroweak PRs (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuUNWRop9rtGWtRriCV7kNNU)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUNWRop9rtGWtRriCV7kNNU)) — from `section-mixing-electroweak.md` (owner-questions block)
+1. Open the math PR for VevPivotalTwist (card in thread, recommended: Lean + audit only, premise name unchanged)?
+2. σ = −1 for the vev and +[2] for N13 on V cannot share one pivotal structure. Which gives: σ = +1, N13 on odd
+- strands flips sign (Kauffman convention), or the vev loop is not the Higgs doublet? Not yet carded.
+
+**Section: n64-long-wavelength** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)) — from `section-n64-long-wavelength.md`
+- None for the user.
+- Register edit for N64 goes to the thread "Close the N-table choices" (cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx).
+
+**SM operator count by Hilbert series (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp)) — from `section-sm-operator-count.md`
+- Done; waiting on owner merge tap. The Hochster (Cohen–Macaulay) citation is replaced by a Lean proof.
+- Mass-shell quadrics regular, all n: isRegularSeq_pSqSeq (MassShellRegular.lean).
+- Mass shell prime, all n: massShell_isPrime (MassShellPrime.lean).
+- Total momenta regular on mass shell, n >= 3: totalMomentumRegular + instance TotalMomentumRegular K (k+3) (TotalMomentumProof.lean).
+- n = 1, 2 failures proved: not_isRegularSeq_one/two (TotalMomentum.lean).
+- IBP count with no regularity hypothesis for n >= 3: codim_onShell_ibp_of_three_le.
+- All lean-direct exit 0, standard axioms, strangler ratchet unchanged (only owner-admitted ConformalEOMRank entry). Blind QA: pass with minor fixes (applied).
+- None for the owner. Completeness of the SM basis stays a hypothesis class; no Derived row.
+
+**Handoff section: SM-36 real operators and second doublet (thread "Wire SM-36 rows to real operators")** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPvi5qfCvLafU9oXy1Vj3T4)) — from `section-sm36-operators.md`
+1. Wire rows 30-31 (Weinberg Sweedler k=7, Pati-Salam d=6) after 14109 and 14111 merge (owner tapped "Wire after merge"); state each row is a single operator, not its class (38 psi^4 operators, PR 14083).
+2. Report strangler result for 14204; run KG check (needs bash .github/mount-from-lock.sh && bun install).
+3. Open notes: row 34 barEven vs Euler bar-odd mismatch (PRs 14069/14106); BCH 1/2 absorbed into g (14100).
+- 4. Beans not mountable in this container; no bean claimed.
+
+**Section: structural-gaps-synthesis** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFhZ4ucokU6a1HfuGDVeP4n)) — from `section-structural-gaps-synthesis.md`
+- Presheaf on open objects needs a chosen centre (a new named choice); QU models fail Haag there (PR 14220, 731a47c36).
+- N43: owner ruled "leave N43 counted".
+
+**Section: Settle weak carrier and EM exponent** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW)) — from `section-weak-carrier-em-exponent.md`
+- Where the measured weak-mixing angle comes from: the hypercharge normalisation is not derived.
+- Whether a derived source of doublet splitting exists: the target is Δm ≈ 70 GeV.
+- Which component carries the vev is a mirror choice.
+<!-- open-questions:end -->
 
 ## 1. Merge queue (2026-12-13 ~22:50Z)
 
@@ -140,6 +231,22 @@ Updated: 2026-12-19 01:05Z
 #### Next step
 - Done. Thread resolved; the open items above live in the beans.
 
+<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-19 03:51Z) -->
+#### Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)
+
+Updated 2026-12-19 ~03:55Z.
+
+#### State
+- Adopted from the stalled swarm: PR 15614 (T6 + conductor-7, merged main in) and PR 15656 (T4 SL_n, Sp_2l, SO_2l split; stacked on 15614). Both are Lean-verified and handed to the merge steward. Once 15614 lands, retarget 15656 to main.
+- New: rank so(2l+1) = l (T4 type B), sorry-free, on branch claude/project-thread-jd15qb, stacked on 15656. The PR is NOT open yet: auto mode blocks opening a math PR without the owner's approval. The PR body is ready at /mnt/project-files/eightfold-t4b/pr-body.md.
+- Coordinating with thread "Close the eightfold derivations" (it owns E-items: non-trace mass functional, rank-3 generation factor).
+- Beans: qou-atsd-t4, qou-atsd-t6, qou-dm8q.
+
+#### Owner questions
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (and possibly the SO group-side instance too)?
+  - Work-around: the branch is pushed, and I'm continuing on the branch with the group-side RankGroupEqRankLie instance for SO, so either answer finds the work ready.
+  - Narrowed: the question is only about opening the PR. The math is proved, and the ratchet admits (base-ring 2, matrix-use 107, pre-transcription 4) are written in the body.
+
 <!-- file:section-haag-duality-e2.md (modified 2026-12-19 01:10Z) -->
 #### Section: Derive presheaf restriction from Haag duality (E2, gap E)
 
@@ -151,6 +258,34 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 - **Beans:** none opened yet.
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 - **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
+
+<!-- file:section-length-from-cal-pressure.md (modified 2026-12-19 03:55Z) -->
+#### Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)
+Updated 2026-12-19. Scope (a) throughout, nothing Derived or wired. Bean qou-ln7q.
+
+#### Done
+- Dimensional answer: a length is a unit times a pure number; epsilon, pressure, vertex operators, q-numbers and q-roots add no unit (PR 13879, merged). Lean LengthDimensionalAnalysis, HeckeGibbsVolumeFactor.
+- Bound-state, Stokes-area, Haar volume and area-unit routes: negative (PRs 13924, 13945, 13947, merged).
+- Repulsive partner, Pauli kinetic + healing-length range: 0/24 near 2.12 fm (PR 15713).
+- Proton radius from pressure: 0/160 (PR 15774). Pure-number routes 2 gap, 3 holonomy lattice, 4 mass ratio: 0 derived; lambda-bar_pi q^-5 = 0.8391 fm is a lattice coincidence (PR 15778).
+- Facet-count holonomy: Borromean cell 0/8 (PR 15782); octahedral cusp weights 0/16 (PR 15787).
+
+#### Owner questions
+- The pure number 4 in r_p = 4 hbar/(M_p c) (new PR, Borromean cell invariants; PR 15789 for the volume map)
+  - Work-around: keep it a coincidence; test the neutron, deuteron and He-4 cells held out before any adoption.
+  - Narrowed: the Borromean cusp modulus is 2 (SnapPy), so modulus^2 = 4 is one of several routes to 4; null 0.23 hits per target; no mechanism for squaring.
+- Crossing-to-volume dictionary (PR 15789)
+  - Work-around: use cell data (tetrahedra and shapes), not the crossing number.
+  - Narrowed: neither V nor the tetrahedra count is a function of c (census, SnapPy-verified).
+- Per-cusp weights not a uniform power of q (PR 15787, issue linked there)
+  - Work-around: treat the holonomy route as closed for uniform exponents; use the gap and Casimir routes.
+  - Narrowed: facet counts 4, 6, 8, 16 with exponents 1/3, 1/2, 2/3, 1 all miss 0.8409 fm by at least 3.6%.
+- Which block gap is the radius gap (PR 15778, route 2)
+  - Work-around: the existing isospin and Casimir probes give 2.3 to 4.8 fm; no change.
+  - Narrowed: the radius map needs a gap of about 64 m_e (32.6 MeV); no derived gap in the 32-formula family is near it.
+- Derived crossing-to-volume map and repulsive scale (PRs 13945, 15713)
+  - Work-around: report negatives only; nothing wired.
+  - Narrowed: single-channel Haar root k* = N/hbar_q is an identity of any decaying channel; Pauli plus pion range has no minimum.
 
 <!-- file:section-light-nuclei-cluster.md (modified 2026-12-19 01:01Z) -->
 #### Light-nuclei cluster term (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu1T1GPUnPHvMcjU6qY4KPsf)
@@ -191,6 +326,34 @@ Updated: 2026-12-19T01:05Z — PRs 14135 and 14241 merged. EPW 32^3 run died aft
 
 #### Next step
 - Owner approved (23:44Z) retrying EPW. Pure conda QE 7.4 chain crashed at the same EPW step. Now building QE 7.4.1 from source with bounds checking (/tmp/qe-src) to rerun EPW or locate the fault.
+
+<!-- file:section-mixing-electroweak.md (modified 2026-12-19 03:57Z) -->
+#### Finish mixing and electroweak PRs (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuUNWRop9rtGWtRriCV7kNNU)
+
+Updated 2026-12-19 04:05Z.
+
+#### PRs
+- #15733 CKM mirror = deck: main merged, Lean verified, handed to merge steward (head 38b32451a).
+- #15736 EW vev eps premise + Higgs D⁴: main merged, Lean verified, handed to steward (head 4ab778bbf0). Audit §4:
+  derived D⁴/D² gives m_H 127.29 GeV (+1.67 %); every C_loop candidate misses by >= 1.5 %.
+- #15666 N43 split vs Reeb: main merged, two modules registered in QOU.lean, handed to steward (head f87f58b20).
+- Branch `claude/vev-pivotal-twist-2026-12-19` (no PR yet, waits on owner card): Lean `QOU/StandardModel/VevPivotalTwist.lean`
+  + `docs/audits/2026-12-19-vev-pivotal-twist.md`. Lean-direct clean, ratchets clean.
+
+#### Results
+- The vev sign σ = −1 can sit in the pivotal structure (twist by centre −1, Bartlett 1502.02882 §5.2), which is
+  hypercharge invariant, removing the eps/hypercharge tension.
+- But naturality + corpus y_H = y_V (from 2y_V+3y_W=0, y_H=3y_Q) means no pivotal twist gives the vev loop −[2] while
+  the N13 trace on bare V stays +[2]. Scope (b).
+
+#### Owner questions
+1. Open the math PR for VevPivotalTwist (card in thread, recommended: Lean + audit only, premise name unchanged)?
+2. σ = −1 for the vev and +[2] for N13 on V cannot share one pivotal structure. Which gives: σ = +1, N13 on odd
+   strands flips sign (Kauffman convention), or the vev loop is not the Higgs doublet? Not yet carded.
+
+#### Next
+- m_H product: preregistered sewing-rule-only reading gives 106.29 GeV (-15.1 %); 6/5 is load-bearing and not from the sewing rule. Files: /mnt/project-files/mh-sewing-rule/. Audit on #15736 (head 928295ca09).
+- C (CKM CP-phase sign) and D (Weyl kinetic operator) asked of coordinator as sibling threads.
 
 <!-- file:section-n64-long-wavelength.md (modified 2026-12-19 01:03Z) -->
 #### Section: n64-long-wavelength
@@ -258,6 +421,35 @@ Done; waiting on owner merge tap. The Hochster (Cohen–Macaulay) citation is re
 
 #### Next step
 - Owner merge tap on PR 14083 (rebase-merge). Optional follow-up: extend the count beyond massless scalars (fermions, field strengths) on the same pattern.
+
+<!-- file:section-sm36-operators.md (modified 2026-12-19 03:27Z) -->
+#### Handoff section: SM-36 real operators and second doublet (thread "Wire SM-36 rows to real operators")
+Thread id cmsg_011bkBLBMGfXd4kzKFRJBWKuPvi5qfCvLafU9oXy1Vj3T4. Updated 2026-12-13 23:00Z. Issue #14066. Session https://claude.ai/code/session_0151ZZK1EjsxsfvJ5kncY1e4
+
+#### Status
+Rows wired as Conditional Readings (Lean, sorry-free, lean-direct; no instances):
+- 33-35 jets/Euler: PR 14069. Row 1 U(1) YM: 14094. Rows 2-3 non-abelian: 14100 (stacked on 14094). Row 4 theta cup: 14103. Rows 5-10 fermion multiplets: 14096 (no kinetic operator; lattice doubles 16-fold). Row 32 Mobius cumulant: 14104. Group links: 14106 (stacked on 14094).
+- Rows 24-27 Yukawa: 14109 head 0cf3e6dde3cebd65988fa482aaa8e656198a6bdb. Rows 21-23 Higgs: 14111 head 7342e910c82d3f2f0f8c12d1497c322a24e51fcf. Rows 28-29 hook idempotent: 14113 head 6c2ec0cb... (K central, nonzero, K*K=(P*P')K; rows coincide).
+- H2 second doublet: 14204 head e403da4cc7028bdedc47a167c57c0e50a2862cb5 (was 5b14c6d2; fix pushed for a strangler nonexact-compute crossing in weights_probe.py; strangler now CLEAN, 13 ratchets) (branch claude/sm36-h2-selection-2026-12-13).
+14109, 14111, 14204 handed to the merge steward at 22:47Z (strangler/KG not run by me; strangler on 14204 clean at e403da4c; KG check still not run).
+
+#### H2 findings (PR 14204, probes in computations/probes/h2_selection/)
+- Crossing compressions and Markov trace (conv D, q=2) of slot projectors: all nonzero, negative: no Z2 from crossings/trace.
+- Orthogonality of central idempotents e(3), e(2,1): mass mixing and kinetic mixing vanish (Lean mixing_vanishes, exact check); odd quartics survive.
+- Closed-diagram weights: w3=(q^4+1)/(q^2+1)^2, w21=2q^2/(q^2+1)^2, z_D=q^3/(q^2+1); at q0 0.5054 vs 0.4946 (no H2 suppression). "coefficient = trace" is a Reading.
+- H2 Yukawa FCNC: open, needs generation/Yukawa-matrix structure (not in the Y3 word; PMNS thread 14089 gives symmetries only).
+- Owner: NO ruling on H2; all options open (single doublet / H2 rows / sign premise). Table kept separate: tapped "Keep separate" 22:51Z. Furey-Hughes gives ONE doublet; reason for H2 is only the C(x)H analogy.
+
+#### Open / next
+1. Wire rows 30-31 (Weinberg Sweedler k=7, Pati-Salam d=6) after 14109 and 14111 merge (owner tapped "Wire after merge"); state each row is a single operator, not its class (38 psi^4 operators, PR 14083).
+2. Report strangler result for 14204; run KG check (needs bash .github/mount-from-lock.sh && bun install).
+3. Open notes: row 34 barEven vs Euler bar-odd mismatch (PRs 14069/14106); BCH 1/2 absorbed into g (14100).
+4. Beans not mountable in this container; no bean claimed.
+
+#### Update 2026-12-19
+- Merged on main: 14069, 14094, 14096, 14100, 14104, 14109, 14111, 14204.
+- Open: 15714 (rows 30-31, head dba6edb02b, includes ledger refresh docs/audits/2026-12-19-sm-ledger-refresh.md); 14113 (rows 28-29); 14103 (row 4); 14106 (links).
+- Next: confirm 15714 vs merged 15220 has no duplicate declarations; steward to merge on green.
 
 <!-- file:section-structural-gaps-synthesis.md (modified 2026-12-19 01:01Z) -->
 #### Section: structural-gaps-synthesis
@@ -370,7 +562,6 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 | `section-neutron-mass-thread.md` | 2026-12-06 18:56Z |
 | `section-peter-weyl-haar.md` | 2026-12-13 14:07Z |
 | `section-shifted-mass.md` | 2026-12-06 18:43Z |
-| `section-sm36-operators.md` | 2026-12-13 22:56Z |
 | `section-spacing-radius-law.md` | 2026-12-06 22:41Z |
 | `section-strong-cp-colour.md` | 2026-12-13 23:51Z |
 | `section-thin-bean-pages.md` | 2026-12-13 22:56Z |
@@ -440,3 +631,7 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T02:53:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:09:27Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:25:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T03:41:37Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T03:49:40Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T03:51:46Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T03:57:41Z keeper: heartbeat (0 live peer(s) under qou-swrm).

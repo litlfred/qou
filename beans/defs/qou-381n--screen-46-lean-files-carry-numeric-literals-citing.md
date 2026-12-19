@@ -1,6 +1,5 @@
 ---
 # qou-381n
-$schema: bean/1.0.0
 title: 'SCREEN: 46 Lean files carry numeric literals citing a producer whose witness no longer matches its source — 1 confirmed (JetOrderIndependence), 45 unverified'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T20:56:23Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T03:55:24Z
 parent: qou-5vkl
 ---
 
@@ -557,3 +556,8 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+The one confirmed defect (JetOrderIndependence matrix) is already fixed on main (-11/4). The 19 env-blocked candidates can now run in a container with mpmath + pyhecke_native; option-B decision still with owner.

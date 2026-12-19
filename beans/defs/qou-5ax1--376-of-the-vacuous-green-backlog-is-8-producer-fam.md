@@ -1,14 +1,13 @@
 ---
 # qou-5ax1
-$schema: bean/1.0.0
 title: 37.6% of the vacuous-green backlog is 8 producer families, not 423 problems
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:35:45Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T03:55:23Z
 parent: qou-5vkl
 ---
 
@@ -129,3 +128,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+Vacuous-green baseline is down to 22 live entries from 423; the named families are drained. Remaining tail (markov_peel_atomic_witness x2, binding_energy_categorical_deuteron, chi_via_rust_lossless, atomic_tr_m_helium4) is tracked by qou-srvu. Closing this one.

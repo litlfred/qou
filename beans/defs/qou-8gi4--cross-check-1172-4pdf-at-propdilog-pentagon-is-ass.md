@@ -1,15 +1,13 @@
 ---
 # qou-8gi4
-$schema: bean/1.0.0
-title: 'Cross-check 1172-4.pdf at prop:dilog-pentagon-is-associator'
-status: todo
-pr: 8335
+title: Cross-check 1172-4.pdf at prop:dilog-pentagon-is-associator
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:34:46Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-19T03:31:53Z
 parent: qou-mukd
 ---
 
@@ -35,3 +33,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8335, closed o
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+
+## 2026-12-19T03:31:52Z — done, PR https://github.com/litlfred/qou/pull/15767
+The premise 'both documents seeded as faddeev_kashaev1994 are by a different author' is stale: the key now points at hep-th/9310070, Faddeev–Kashaev's own paper. The DOI lines at tm_dilogarithm_evaluation.lean:71/:84 no longer exist (the file was rewritten; no DOI is carried there). Cross-check of [1172-4] (Hikami): §4 eq. (4.10) S23 S12 = S12 S13 S23 and §6 eq. (6.7) the 2-3 tetrahedral reading; verdict SUPPORTING, not load-bearing for the descent. Found on the way: the block attributed 'the shuffle–associator identification' to faddeev_kashaev1994, which that paper does not make (no associator or shuffle in it). Fixed in the PR; descent kept as the open step (conjecture bean qou-61dc stays open).

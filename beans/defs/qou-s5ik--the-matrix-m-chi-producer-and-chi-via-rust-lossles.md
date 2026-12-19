@@ -1,14 +1,13 @@
 ---
 # qou-s5ik
-$schema: bean/1.0.0
 title: the matrix-m chi producer and chi_via_rust_lossless write the SAME witness filename
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T03:43:16Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T03:55:22Z
 parent: qou-5vkl
 ---
 
@@ -71,3 +70,8 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 ## 2026-12-15 — guard prototype measured, not landed (milestone drain batch D, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Tried step 3 as a static audit: AST-scan every `computations/**/*.py` for witness-filename literals assigned to output-named variables (`out`, `out_path`, `WITNESS`, ...), turn f-strings into globs, and flag globs from different scripts that can match the same name. It finds this collision (`chi_via_rust_lossless.py` and `chi_4he_via_rust_lossless.py` vs `chi_at_q0_via_matrix_m_mpfr.py`), but it also gives about 1,250 pairs, mostly read paths whose variable is called `WITNESS` and catch-all `*.witness.json` globs. Telling a read from a write needs write-site analysis, so this is not usable as a check. `tool-defs/producers.json` doesn't help: it lists 17 witnesses claimed by more than one script, from block manifests, and none of them is this collision. The chi caches are written by hand-rolled `_save_partial` and not by `WitnessBuilder.save`, so a write-time guard in WitnessBuilder would miss this case too. The workable route is a write-time check in the two chi cache writers (refuse to overwrite a cache whose recorded producer differs), together with the step 2 rename. Both touch the chi caches and their six or more readers, so they are left to the chi owners.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+Steps 1-2 done in PR #15771: computations/_witness_owner.py makes the two chi producer families refuse each other's witness file (caches are already partitioned by atom, no rename). Step 3 (orphan-audit guard) not done.

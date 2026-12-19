@@ -2,11 +2,11 @@
 # qou-2pls
 $schema: bean/1.0.0
 title: '2026-12-09 Swarm Quota Handover: Publishing, Wave-7B Accuracy Closures, Draft PRs #13318-#13324, Paper Detangle, & Chemistry Toolbox'
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-12-09T16:38:56Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T05:00:00Z
 parent: qou-5vkl
 ---
 
@@ -119,3 +119,7 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 ## Round-3 note 2026-12-15
 
 Handover record (2026-12-09); kept as a record. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+## 2026-12-19 drain
+
+Closed 2026-12-19 (drain thread, qou-5vkl): draft PRs #13318-#13324 are all closed and merged; this was a handover record and nothing is left to do.

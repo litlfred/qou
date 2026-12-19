@@ -102,3 +102,10 @@ Since qou PR #15556 (with folio-assistant-sci #324, cat-harness-tools #2693) a p
 - `folio/leitner2005-formal-groups/commutative-approximation/commutator-lemma-proof.ts`: defers: "analogous"
 - `.../mass-theory/plancherel-term-7-formulation-proof.ts`: title says "Proof sketch" but the argument reads complete (conditional); left for review
 - `.../mass-theory/qbeta-c4-from-c3-c8-product-identity-proof.ts`: title says "Proof sketch" but the argument reads complete (conditional); left for review
+
+## 2026-12-19 takeover (session_0151ZZJxP8ors6daM5XwDawq, project QOU thread "Write proof sketches as full proofs")
+- Old swarm's threads stalled; this thread owns skf0 now.
+- PR #15780 opened: SYT bridge Lean (branch claude/skf0-syt-bridge; owner tapped "Open PR"). lean-direct exit 0, standard axioms only.
+- E5.2 (Foth–Leitner Lemma 5.5 false for n>=3): accepted by owner 2026-12-18 per commit 4882b272b0 on branch claude/skf0-e52-accept (no PR yet).
+- E5.3 (Theorem 5.7 false at n=3): independently re-checked 2026-12-19: rank of Bruhat 4-vector at Σ f12(A), θ=π/7: 12 (n=3), 20 (n=4); 4 at Weyl point; U(3) Poisson control rank 2. Script: /mnt/project-files/proof-sketches-2026-12-19/e53-rank-check/. Owner card posted (options: erratum with Lean pair [rec] / prose only / keep proposed).
+- Remaining 43 `sketch: true` blocks: almost all are conjecture sketches already carrying "not a proof" status notes (PR #15595); none is a quick write-out. Next real items depend on the E5.3 answer (fl-leaves-in-cells, fl-leaves-are-cells, fl-embeddings-respect).

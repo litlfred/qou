@@ -1,6 +1,5 @@
 ---
 # qou-qyef
-$schema: bean/1.0.0
 title: 'GAP: probes reading muon q-pinning-50-digit against proton-pinned inputs — straddle sweep + SDP-witness pin provenance'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:34:15Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T03:55:25Z
 parent: qou-2002
 ---
 
@@ -55,3 +54,8 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+151 .py files mention q-pinning-50-digit; needs a per-file detector sweep, overlaps qou-aj91. Not started.

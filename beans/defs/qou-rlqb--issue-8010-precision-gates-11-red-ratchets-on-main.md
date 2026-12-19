@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-19T04:20:00Z
+updated_at: 2026-12-19T06:00:00Z
 parent: qou-5vkl
 ---
 
@@ -75,3 +75,6 @@ missing. Two of the reds are new work landing without the guard, not old debt:
 Advisory, also growing: vacuous-green witnesses 65 NEW vs baseline 22.
 The witness shape guard red is caused by the run itself (it regenerates the
 audit witnesses it then compares), so it is not evidence about main.
+## 2026-12-19 drain (qou-5vkl thread)
+
+Full `bash scripts/precision-gates.sh` on main (branch 0 behind, deps installed with `pip install mpmath -e tools/qou-substrate -e tools/pyhecke`): EXIT 1, **12 blocking reds** (was 11): q0-anchor flip (0 FLIP, 1 ANCHOR_UNRECOGNISED), q0-anchor refill ratchet (43 NEW), import-time dps, never-raises-dps, module-const precision, raw-float64 (top: probes/cable_cut_rank 30, probes/large-a-trace-network-extension 13, deltalambda/rev-excess-scaling-exponent 11), reference-literal, witness-value copy (65 NEW), witness shape guard (one payload collapsed 3,034 -> 1,942 leaves, a partial write: re-run that producer), mpf json encoder (45 NEW bare json.dump sites, mostly computations/probes/), mixed mpf/f64 serializer, witness scriptFile provenance. Each needs a producer-level fix; not drained in this pass. Audit witnesses reverted with `git checkout -- computations/`.

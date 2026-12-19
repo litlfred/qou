@@ -1,14 +1,13 @@
 ---
 # qou-jncu
-$schema: bean/1.0.0
 title: Cross-check 1101.0956v3.pdf at docs/audits/2026-08-01-em-linking-reads-round1.md
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T16:13:03Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-19T03:31:53Z
 parent: qou-8hur
 ---
 
@@ -36,3 +35,7 @@ Evidence: branch `claude/expo-cite-xcheck-2026-11-21` (issue #8802); findings in
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+
+## 2026-12-19T03:31:52Z — done, PR https://github.com/litlfred/qou/pull/15767
+arXiv:0901.1612 is held (library/arxiv-0901.1612v1, key dgkmsv2009). arXiv:1207.1793 (Part 2, AGT 13 (2013) 2897–2923, DOI 10.2140/agt.2013.13.2897) registered as dgkmnsv2013-part2, light ingest (bib + ACCESS line, owner 2026-12-04 rule), so no full text is uploaded.

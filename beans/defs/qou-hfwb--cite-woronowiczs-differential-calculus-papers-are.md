@@ -1,15 +1,14 @@
 ---
 # qou-hfwb
-$schema: bean/1.0.0
 title: 'CITE: Woronowicz''s differential-calculus papers are not held and the 4D bicovariant classification carries no Ref key — U+C — CalculusDimensionObstruction.lean:89-94, SelfDualityDegree.lean:89-90'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - needs-owner-ok
 created_at: 2026-09-04T09:04:51Z
-updated_at: 2026-11-29T10:26:20Z
+updated_at: 2026-12-19T03:31:52Z
 parent: qou-mub3
 ---
 
@@ -77,3 +76,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+
+## 2026-12-19T03:31:52Z — closed (citation drain, PR #15767 thread)
+All three fixes are on main 0301dad66: `-- Ref:` lines for woronowicz1987-twisted-su2, woronowicz1989, stachura1992 and schmudgen-schuler1995 at CalculusDimensionObstruction.lean:103-106 and SelfDualityDegree.lean:98-101 (now under QOU/Core/); the Schmüdgen–Schüler and Stachura entries are registered with DOIs; woronowicz1987-twisted-su2 is held at library/woronowicz1987-twisted-su2/ (sections + blocks).

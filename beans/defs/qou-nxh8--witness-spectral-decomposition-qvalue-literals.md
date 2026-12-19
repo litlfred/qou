@@ -1,17 +1,16 @@
 ---
 # qou-nxh8
-$schema: bean/1.0.0
-title: 'Witness the spectral-decomposition-qvalue-* literals (26) from spectral_decomposition_qvalue_d.py'
-status: todo
+title: Witness the spectral-decomposition-qvalue-* literals (26) from spectral_decomposition_qvalue_d.py
+status: in-progress
 type: task
 priority: normal
 tags:
     - compute-parity
     - witness
     - unstaffed
-parent: qou-10v9
 created_at: 2026-12-10T20:00:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T03:59:41Z
+parent: qou-10v9
 ---
 
 Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim "Witnesses for paper-only numbers"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.
@@ -28,3 +27,8 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+
+## 2026-12-19 (PR #15771)
+The four number-bearing blocks (table1-data, comparison, interpretation, geometric) now cite computations/spectral-decomposition-qvalue-d.witness.json via computation. The witness is fresh (scriptHash 66e3dcf2441a) and every quoted value matches its keyed field, so nothing disagrees. Still open: the producer runs at 70 dps, not the >=80 this bean asks; the blocks quote 5 significant figures. Complete on merge unless the 80-dps clause stands.

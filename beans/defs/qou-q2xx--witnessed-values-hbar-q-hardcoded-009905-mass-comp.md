@@ -1,14 +1,13 @@
 ---
 # qou-q2xx
-$schema: bean/1.0.0
 title: 'witnessed-values: hbar_q hardcoded 0.09905 (mass-comparison-table) vs 0.09908 (local-substrate-q-proof); q|_U central value 1.1097 vs 1.10998 across observation blocks — pin to witness (trap-drain obs-b4)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T11:28:12Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T03:55:22Z
 parent: qou-9nnz
 ---
 
@@ -27,3 +26,8 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Re-measured on main: hbar_q 0.09905 still hardcoded in computations/knot-volumes.py and observations/knot-volumes-verification-table2-data.md. Not closed.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+Fixed the knot-volumes hbar_q literal (0.09905, matched neither pin) and the table row 206.7682830 -> 206.7682827 in PR #15771. Wave-2 systemic stale pins (1.1097 literals, the 1.109978595554181 string x43) are still open.

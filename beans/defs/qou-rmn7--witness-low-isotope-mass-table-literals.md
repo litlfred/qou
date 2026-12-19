@@ -1,7 +1,6 @@
 ---
 # qou-rmn7
-$schema: bean/1.0.0
-title: 'Witness the recomputed-low-isotope-mass-table table2/3 literals (20) from the tr-m-q-hecke-seminormal producer'
+title: Witness the recomputed-low-isotope-mass-table table2/3 literals (20) from the tr-m-q-hecke-seminormal producer
 status: todo
 type: task
 priority: normal
@@ -9,9 +8,9 @@ tags:
     - compute-parity
     - witness
     - unstaffed
-parent: qou-10v9
 created_at: 2026-12-10T20:00:00Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T04:00:07Z
+parent: qou-10v9
 ---
 
 Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim "Witnesses for paper-only numbers"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.
@@ -28,3 +27,11 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+
+## 2026-12-19 re-measure (thread Drain witness hygiene beans)
+The blocks moved to observations/ (Vol III rename). table1-data already cites tr-m-q-hecke-seminormal; table2/3/4 cite nothing. That witness does NOT carry the table2/3 numbers (its data keys are cross_check_table, jing_liu_2021_cross_check, method), so the producer candidate in this bean is wrong.
+- table2: the LO 'predicted' masses are plain constituent sums of CODATA anchors (D 1877.837509 = m_p + m_n), so the column is arithmetic on inputs, not a prediction; several binding witnesses carry 1877.8375 (binding-K-direct, hecke-channel-binding, deuteron-from-scratch-ledger).
+- table3: values are tr_M * E0 with E0 ~ 4.186 MeV (0.4447/0.10624), the order-zero E0. Main now carries other E0 values (gg-gluon-segment re-runs at 4.545), and cal-3 Q_beta just moved to CODATA 2022 (8bebfd5ad). Witnessing table3 needs the Q_beta/E0 owner to say which E0 the table means.
+Left todo.

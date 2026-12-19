@@ -1,6 +1,5 @@
 ---
 # qou-qbd8
-$schema: bean/1.0.0
 title: 'Sweep: which other corpus claims rest on cited-but-unchecked literature assertions?'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T09:35:00Z
-updated_at: 2026-10-04T15:24:41Z
+updated_at: 2026-12-19T03:31:53Z
 parent: qou-mub3
 ---
 
@@ -43,3 +42,7 @@ used in `qou-qbp5`. So "no PDF tooling" is not a reason to skip a check.
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+
+## 2026-12-19T03:31:52Z — one more instance, fixed
+conj:dilog-pentagon-is-associator attributed 'the shuffle–associator identification' to faddeev_kashaev1994; the held paper proves only the operator pentagon (class: attribution the source does not make). Fixed in PR #15767. Sweep itself still open.

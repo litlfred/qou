@@ -1,14 +1,13 @@
 ---
 # qou-0gqn
-$schema: bean/1.0.0
 title: 'STALE: canonical-with-proper-tower.witness.json does not reproduce -- E_0 collapses 3.59e6x, taking every B_MeV with it'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T20:29:47Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T03:58:02Z
 parent: qou-5vkl
 ---
 
@@ -283,3 +282,13 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+canonical-with-proper-tower witness has no content consumers, only audits. Root cause: Phi_q pole near V_hat. Phi_q vs li2q or retire is an owner design call; card raised in the thread.
+
+
+
+## 2026-12-19 retired
+The witness was retired to fsh-guts (deprecated/witnesses/, bin commit 935b21ab4e) in PR #15771, under the owner ruling of 2026-12-06 ('Retire anything unless it's potentially useful'). The producer canonical_tower.py is kept because it is a live library (imported by ocneanu_weights, kahler_lift, canonical_plus_multibrane and two probes). Possible later probe: move the producer onto Rogers Li2q, which has no pole near V_hat, and record a fresh value. Complete on merge.

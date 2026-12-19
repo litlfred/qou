@@ -1,14 +1,13 @@
 ---
 # qou-3x8x
-$schema: bean/1.0.0
 title: 'GAP: perknot-additive-sk-vs-kA probe is stale against a 31x upstream move, and its verdict prose hardcodes the OLD numbers'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T06:05:43Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T03:55:23Z
 parent: qou-5vkl
 ---
 
@@ -75,3 +74,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
+Witness already reproduced on main; only the description still hardcoded pre-move targets. Fixed in PR #15771 (now 6.068/6.706/4.905/290.0, T 2nd). Complete on merge.
