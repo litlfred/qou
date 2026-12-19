@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
-    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-cup-eigenspace-vacuum-algebra"
