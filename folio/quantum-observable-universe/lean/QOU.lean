@@ -3906,6 +3906,7 @@ import QOU.Transcendental.MathlibExt.GaussPoly.HasDerivAtGaussPoly
 import QOU.Transcendental.MathlibExt.GaussPoly.IntegralMulExpNegMulSq
 import QOU.Transcendental.MathlibExt.GaussPoly.IntervalMomentRecursion
 import QOU.Transcendental.MathlibExt.GaussPoly.PowTwoMulMulExpLe
+import QOU.Transcendental.MathlibExt.GaussPoly.SumIccShiftedGaussLe
 import QOU.Transcendental.MathlibExt.GaussianShearIntegral
 import QOU.Transcendental.MathlibExt.GaussianSumBound
 import QOU.Transcendental.MathlibExt.GaussianSumBounds
