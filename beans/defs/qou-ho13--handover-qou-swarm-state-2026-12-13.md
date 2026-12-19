@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T05:20:30Z
+updated_at: 2026-12-19T05:36:26Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T05:20:30Z
+- none pushed within 30 min as of 2026-12-19T05:36:26Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T05:20:30Z from live section files._
+_Generated 2026-12-19T05:36:26Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -98,6 +98,7 @@ _Generated 2026-12-19T05:20:30Z from live section files._
 - and three-row weights vanish at convention D (`w111`, `w211`, `w1111`). Strangler: same two T3
 - files; owner cards (T3 admit; open PR) still unanswered.
 - 2026-12-19: BoxBallTwoSoliton general phase shift proved (qou-zb3v, branch commit 26858cd02); ja3t remaining-items note written.
+- 2026-12-19: c3c0000de HeckeWedderburnSymbolic (ja3t items 1, 3); third T3 file, same class as card.
 
 **Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)** — from `section-length-from-cal-pressure.md` (owner-questions block)
 - The pure number 4 in r_p = 4 hbar/(M_p c) (new PR, Borromean cell invariants; PR 15789 for the volume map)
@@ -369,7 +370,7 @@ Next: A3 slope test with the computed S values for n = 2..12; findings doc; 70-d
   - Work-around: proved the algebraic parts in Lean (BetheLogSeries.lean); the probes carry the 90-digit value.
   - Narrowed: ln k0(1S) = 2 + 4 ln 2 + sum_k (2/k - I_k), with I_k in closed form in Q(a) + Q(a) ln(2k/(k-1)), a = (k-1)/(k+1). Same shape as gamma. Agrees with the corrected so(4,2) integral to 32 digits. The constant 2 + 4 ln 2 is now derived. The same series holds for every nS, with a derived rational constant r_N = 2, 7, 13, 59/3, 161/6, 172/5, checked for n = 1..4 (commit 715536db8a). Open: justify the termwise interchange in Lean, and whether the sum is an exponential period. Possible shared Sturmian machinery with PR 15815 (polarizability 9/2).
 
-<!-- file:section-lean-backing-gists.md (modified 2026-12-19 05:15Z) -->
+<!-- file:section-lean-backing-gists.md (modified 2026-12-19 05:29Z) -->
 #### Section: Lean backing gaps and gist formalisation (19 beans, triage group E)
 
 Thread: [Close Lean backing gaps and formalise gists](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)
@@ -400,6 +401,7 @@ Updated: 2026-12-19 09:00Z
   and three-row weights vanish at convention D (`w111`, `w211`, `w1111`). Strangler: same two T3
   files; owner cards (T3 admit; open PR) still unanswered.
 - 2026-12-19: BoxBallTwoSoliton general phase shift proved (qou-zb3v, branch commit 26858cd02); ja3t remaining-items note written.
+- 2026-12-19: c3c0000de HeckeWedderburnSymbolic (ja3t items 1, 3); third T3 file, same class as card.
 
 <!-- file:section-lean-verify-helper.md (modified 2026-12-19 04:25Z) -->
 #### Lean verification helper (parallel to merge steward)
@@ -630,7 +632,7 @@ Updated: 2026-12-19T01:03Z
 #### Refresh cadence
 - Nothing has changed for 13 hours, so scheduled refreshes have stopped. PR 14183 is subscribed, so the merge or any review or CI event wakes this thread, and this file is updated then.
 
-<!-- file:section-process-tooling-drain.md (modified 2026-12-19 04:51Z) -->
+<!-- file:section-process-tooling-drain.md (modified 2026-12-19 05:23Z) -->
 #### Section: process and tooling drain (qou-5vkl), rlqb precision gates
 
 Thread: [Drain process and tooling beans](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu2Un4kQU9tmADTJvxVdsmoT)
@@ -640,8 +642,13 @@ Branch: `claude/project-thread-8zx7uz` (litlfred/qou). Bean: `qou-rlqb` (12 red 
 
 - PR 15775 merged: gate-bug fixes (duplicate-verdict check, canonical-mass guard, witness-refresh.yml and run_pipeline exit codes), rem-qstar 79.7 %.
 - PR 15798 open (handed to merge steward): batch 1 (import-time dps, never-raises dps, module-const) and batch 2 (mpf JSON encoder, 79 calls in 45 probes). All three gates plus the encoder gate green.
-- Batch 3 in progress on the same branch: q0-anchor refill ratchet 43 NEW down to 2 (both still re-running), q0 unrecognised anchor fixed at its producer (lepton charge channel), scriptFile provenance NOT_A_PRODUCER 2 → 0.
-- Next: raw-float64, reference-literal, witness-value copy, mixed mpf/f64 serializer.
+- Batch 3 pushed (9873e0f8d3): q0-anchor refill 43 NEW to 1 (the q-continuum witness, producer still re-running), unrecognised anchor fixed, scriptFile provenance NOT_A_PRODUCER 2 to 0.
+- Batch 4 pushed: mixed mpf/f64 serializer 22 to 0 (9d5bc9a252), reference-literal 0 NEW (748937efa2), witness-value copy 14 NEW to 0 (ded22c737b; Hartree and helion were CODATA 2018 literals, now read from the 2022 table), raw-float64 2 NEW to 0 (39ec0ee0df).
+- Next: full precision-gates.sh re-run to confirm, then the q-continuum witness.
+
+#### Findings (not fixed, for whoever owns alpha)
+
+- Two Form-B alpha solvers in the corpus disagree at about 1e-9: `tetrahedral_3d_simplicial_binding.solve_form_b_alpha` gives 1/alpha = 137.03599912695, the inner-gamma probe's closed-form cubic gives 137.0359992713. I avoided the question by reading the upstream witness. Someone should decide which solver is right.
 
 #### Owner questions
 
@@ -692,7 +699,7 @@ Updated: 2026-12-19 04:40Z
   - Work-around: the audit records both facts. No content block is touched.
   - Narrowed: only the choice of the depth notion is open. Under the length reading, the graded-piece statement of curvature-rank-gb-stratification is proved at q = 1.
 
-<!-- file:section-rehome-orphan-beans.md (modified 2026-12-19 05:06Z) -->
+<!-- file:section-rehome-orphan-beans.md (modified 2026-12-19 05:35Z) -->
 #### Section: Re-home orphan beans (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAiZu3NLDBWBmCaPrW59RsC)
 
 Status 2026-12-19 04:40Z
@@ -709,6 +716,15 @@ D: PRs 15764/15767). Group E checked against main: qou-8vil completed (re-kind a
 qou-9y6i kept open (now tracks conj:fermion-boson-weight). The rest of E (3egm, 4b23, ja3t step 1,
 gist formalisations) are real math/Lean work, none done on main.
 - **Should a block that quotes only q0 fail the witness-substitution audit?** (bean qou-a28x, PR https://github.com/litlfred/qou/pull/15828) 133 blocks quote nothing but shared constants such as q0 or 8G, and they fail as "no witness declared". What it means: either (A) keep failing them, so each must declare a witness, which would be the q0-pinning witness, or (B) treat the pinned q0 as a calibration input, sourced by definition, so those blocks pass. Cost: (A) is about 133 mechanical declarations; (B) is a small change to the audit. Risk: (B) could hide a block that quotes a stale q0 value, such as the old muon pin. Default if unanswered: (A), nothing changes. Recommendation: (B), but accept only the live proton and muon pin values, so stale pins still fail.
+
+#### Kept producerless witnesses (owner may confirm or retire), 2026-12-19
+Under "Retire anything unless it's potentially useful" (2026-12-06), PR 15834 retires 4 and keeps these 5 as potentially useful:
+- chi-helium-4-h12: symbolic He-4 characters at H_12, expensive; 27 audit docs cite it.
+- meson-spectral-analysis: exact Hoefsmit V_(2,1) results.
+- weak-isospin-t3-grading: T3 = sign(writhe)/2 finding.
+- cyclotomic-boundary-s1-scan: exact scan for a conjecture live in Lean (CyclotomicA1Coprime).
+- deltalambda/mu3-submodularity-vacuous-deuteron: Lean result record.
+Default if unanswered: they stay.
 
 <!-- file:section-sm-operator-count.md (modified 2026-12-19 01:01Z) -->
 #### SM operator count by Hilbert series (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp
@@ -952,3 +968,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T04:47:35Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T05:03:56Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T05:20:30Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T05:36:26Z keeper: heartbeat (0 live peer(s) under qou-swrm).
