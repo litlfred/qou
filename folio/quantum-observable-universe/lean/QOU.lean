@@ -2698,6 +2698,7 @@ import QOU.StandardModel.AnomalousMomentSumRule
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
 import QOU.StandardModel.AxialVectorCoincidence
+import QOU.StandardModel.BarEvenVertexConjugateMass
 import QOU.StandardModel.BondWordFermiChannel
 import QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26
 import QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12
@@ -2892,6 +2893,7 @@ import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.StrandComponentLedger
 import QOU.StandardModel.StrandCountFromBring
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
+import QOU.StandardModel.StrangeRatioFromKaonPionCore
 import QOU.StandardModel.StrongCPNearestNeighborSU3
 import QOU.StandardModel.StrongCouplingBetaCascade
 import QOU.StandardModel.Su2Generators
