@@ -1,14 +1,13 @@
 ---
 # qou-bimg
-$schema: bean/1.0.0
 title: Dense triton Magnus probe is 87x slower than the sparse route that already reproduces it
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T09:03:15Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T06:15:02Z
 parent: qou-trd0
 ---
 
@@ -76,3 +75,6 @@ It did not. On main `7d3442341`, `computations/deltalambda/triton_magnus_omega2_
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+2026-12-19 (Run zero-fit benchmarks thread): done on PR 15791, commit 8e35e3966. triton_magnus_omega2_sign_probe.py now takes its per-partition rows from he4_magnus_omega2_sign_sparse_probe.pairing_for_word. Pre-swap check: all 30 rows (dim, y_lambda, tr_rho_Omega2, tr_Omega2_ctrl) and P_total / P_total_wenzl byte-identical to the committed witness; ~31 s vs ~40 min. Post-swap re-run: results block identical, only scriptHash/commitSha/computedAt moved. Dense resume cache and pair table retired. Close when PR 15791 merges.
