@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:50Z
-updated_at: 2026-12-16T14:51:53Z
+updated_at: 2026-12-19T09:00:00Z
 parent: qou-4iop
 ---
 
@@ -36,3 +36,6 @@ Owner tapped "Add N54 after 14046 merges" (card cmsg_011bkBLBMGfXd4kzKFRJBWKuXWj
 ## 2026-12-13 12:53Z — number is N62
 The register thread allocated N62 (N55–N58 to PR #14089, N59–N61 to PR #14095). Use N62, not N55.
 - **Closed 2026-12-16T14:51:53Z:** Rebase-merged on `main` via PR `#15185` (`8a915ac474a`).
+
+## 2026-12-19 — N69
+The register thread allocated **N69** (N54 and N62 are used labels). PR #14085 (commit e824bccc88) adds the N69 row, points F12 at it, raises the count 14 → 15 via `named-choices-ratchet.py --update --admit`, places N69 as a root with no dependents, and records the ruling in `docs/coordination/owner-rulings.md`. Close this bean when #14085 merges.
