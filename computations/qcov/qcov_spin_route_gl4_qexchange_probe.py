@@ -63,7 +63,7 @@ def run(q,one,zero,nu):
 for q in [Fr(1),Fr(2),Fr(3,2)]:
     for nu,l in [(2,'p'),(1,'n')]:
         t,d=run(q,Fr(1),Fr(0),nu); print('q=',q,l,'trace',t,'det',d)
-mp.mp.dps=40; q0=mp.mpf('1.10997858275138')
+mp.mp.dps=40; from qou_substrate.constants import q_at; q0=mp.mpf(q_at())
 res={}
 for nu,l in [(2,'p'),(1,'n')]:
     t,d=run(q0,mp.mpf(1),mp.mpf(0),nu); t=mp.mpf(t); d=mp.mpf(d); s=mp.sqrt(t*t-4*d); res[l]=((t-s)/2,(t+s)/2)
