@@ -1,24 +1,24 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-04T04:33:58.883949+00:00",
-  "commitSha": "ca508def881897ebce9db24ddef4933b7bae1c1f",
+  "computedAt": "2026-12-19T12:42:21.627360+00:00",
+  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
   "assertions": [
     {
       "name": "imq_small_and_sign_flipped",
-      "computed": 1.0,
+      "computed": 0.0,
       "expected": 1.0,
-      "passed": true,
+      "passed": false,
       "tolerance": "0.5",
       "source": "required Im(q)=eps from S: small (<10% Re q) AND sign-flipped mu/p — candidate (iii) signature"
     }
   ],
-  "allPassed": true,
-  "durationMs": 5,
+  "allPassed": false,
+  "durationMs": 3,
   "computation": "qbeta-c3-imq-decay-projection",
   "scriptFile": "qbeta_c3_imq_decay_projection_probe.py",
-  "scriptHash": "7a81da1c5796",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "d1f7b9a7d0b6",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -46,14 +47,14 @@
   "data": {
     "epsilon_required": {
       "muon": {
-        "eps": "0.01486788322",
-        "pct_of_re_q": "1.33947",
-        "S": "0.00968298"
+        "eps": "0.4896760169",
+        "pct_of_re_q": "44.1158",
+        "S": "0.31891043"
       },
       "proton": {
-        "eps": "-0.06058849807",
-        "pct_of_re_q": "-5.45853",
-        "S": "-0.03945936"
+        "eps": "0.4136980259",
+        "pct_of_re_q": "37.2708",
+        "S": "0.26942835"
       }
     },
     "derivation": {

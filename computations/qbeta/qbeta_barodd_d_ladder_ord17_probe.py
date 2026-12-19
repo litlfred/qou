@@ -70,7 +70,8 @@ from qbeta_ck_sseries_exact_rational import (  # noqa: E402
 
 mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
-S_TARGET = {"proton": mp.mpf("-0.03945936"), "muon": mp.mpf("0.00968298")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 VALID_TOP = ORD - 1     # O/h is valid only through s^(ORD-1) — see header
 
 

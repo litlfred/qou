@@ -53,7 +53,8 @@ from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
 # dps 70 matches the witness precisionMetadata compute_dps=70 (Gemini review).
 mp.mp.dps = 70
-S_TARGET = {"proton": mp.mpf("-0.03945936"), "muon": mp.mpf("0.00968298")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 
 
 def main() -> int:

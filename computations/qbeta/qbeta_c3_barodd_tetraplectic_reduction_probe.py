@@ -56,7 +56,8 @@ set_compute_dps()
 # Exact c₃ target (committed anchor-blind witness; see the sleak-target audit).
 # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 36 digits, correct to 17 (qou-ckbv)
 VOL_4_1 = 2 * mp.clsin(2, mp.pi / 3)
-S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 
 
 # ----------------------------------------------------------------------------
@@ -230,8 +231,9 @@ def main() -> int:
     for a in ("muon", "proton"):
         print(f"      S({a:6s}) = {mp.nstr(S_TARGET[a], 8):>12}"
               f"   (= c₃ + Vol(4₁);  bar-odd = sinh part of e_k, Subgoal-2)")
-    print(f"      S sign-flips → zero-crossing between anchors; S(p)/S(m)"
-          f" = {mp.nstr(S_TARGET['proton']/S_TARGET['muon'],5)}")
+    _flips = (S_TARGET["proton"] * S_TARGET["muon"]) < 0
+    print(f"      S {'sign-flips → zero-crossing between anchors' if _flips else 'has the same sign at both anchors (no zero-crossing)'};"
+          f" S(p)/S(m) = {mp.nstr(S_TARGET['proton']/S_TARGET['muon'],5)}")
     print("      OPEN handoff: pinning the DERIVED argument z(q₀) (CS phase /")
     print("      complex volume) is the z→c_k evaluation map (PR #3458). This")
     print("      probe does NOT fit it.")
@@ -252,7 +254,7 @@ def main() -> int:
         "arg_phi_b_rows": phase_rows, "note": "corpus-natural point, NOT S-matched"})
     wb.add_data("open_target_S", {
         "muon": mp.nstr(S_TARGET["muon"], 8), "proton": mp.nstr(S_TARGET["proton"], 8),
-        "Vol_4_1": mp.nstr(VOL_4_1, 12), "sign_flips": True,
+        "Vol_4_1": mp.nstr(VOL_4_1, 12), "sign_flips": bool(_flips),
         "handoff": "derived argument z(q0) via z->c_k evaluation map (PR #3458)"})
     wb.add_assertion(
         "frobenius_distinct_odd_eq_self_conjugate",

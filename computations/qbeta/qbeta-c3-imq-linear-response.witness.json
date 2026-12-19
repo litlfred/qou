@@ -1,24 +1,24 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-04T04:33:59.348454+00:00",
-  "commitSha": "ca508def881897ebce9db24ddef4933b7bae1c1f",
+  "computedAt": "2026-12-19T12:42:21.025892+00:00",
+  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
   "assertions": [
     {
       "name": "sign_flip_structural_and_robust",
-      "computed": 1.0,
+      "computed": 0.0,
       "expected": 1.0,
-      "passed": true,
+      "passed": false,
       "tolerance": "0.5",
       "source": "S odd in eps (bar-odd parity) + small sign-flipped eps in both derived proxies"
     }
   ],
-  "allPassed": true,
-  "durationMs": 5,
+  "allPassed": false,
+  "durationMs": 3,
   "computation": "qbeta-c3-imq-linear-response",
   "scriptFile": "qbeta_c3_imq_linear_response_probe.py",
-  "scriptHash": "0ee8e5c5afa9",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "df9442390d21",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -55,25 +56,25 @@
         "anchor": "muon",
         "coeff_geom": "0.6512682306",
         "coeff_op": "1.581193686",
-        "eps_geom": "0.014867883",
-        "eps_op": "0.0061238418",
-        "eps_geom_pct": "1.33947",
-        "eps_op_pct": "0.551708"
+        "eps_geom": "0.48967602",
+        "eps_op": "0.20168967",
+        "eps_geom_pct": "44.1158",
+        "eps_op_pct": "18.1706"
       },
       {
         "anchor": "proton",
         "coeff_geom": "0.6512681657",
         "coeff_op": "1.581193511",
-        "eps_geom": "-0.060588498",
-        "eps_op": "-0.024955427",
-        "eps_geom_pct": "-5.45853",
-        "eps_op_pct": "-2.24828"
+        "eps_geom": "0.41369803",
+        "eps_op": "0.17039556",
+        "eps_geom_pct": "37.2708",
+        "eps_op_pct": "15.3512"
       }
     ],
     "robustness": {
-      "sign_flip_geom": true,
-      "sign_flip_op": true,
-      "both_small": true,
+      "sign_flip_geom": false,
+      "sign_flip_op": false,
+      "both_small": false,
       "residue": "eps(q0) itself = arg(u(q0)); one open real function; Subgoal-2 open"
     }
   }

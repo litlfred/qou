@@ -82,7 +82,8 @@ Q_MUON_LIVE_STR = str(_q_muon_at(50))
 mp.mp.dps = 70
 Q = {"muon": mp.mpf(Q_MUON_LIVE_STR),
      "proton": mp.mpf("1.1099785827513808075916690956107688798744991218736")}
-S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 
 
 def eps_required(q0, S):

@@ -180,7 +180,8 @@ def main() -> int:
 
     # ---- T2: Extract c₃^odd from the Borel sum ----
     print("\n T2 — Derived c₃^odd from substrate Borel sum:")
-    S_TARGET = {"proton": mp.mpf("-0.03945936"), "muon": mp.mpf("0.00968298")}
+    from qbeta_utils import s_leak_targets  # noqa: E402
+    S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
     for tag in results:
         r = results[tag]
         # The bar-odd S from the D-ladder: S_derived = h·D_opt

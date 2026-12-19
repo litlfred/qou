@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-20T15:49:55.750739+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "computedAt": "2026-12-19T12:45:38.488509+00:00",
+  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
   "assertions": [
     {
       "name": "two_variable_form_holds_all_valid_orders",
@@ -24,26 +24,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 12,
   "computation": "qbeta-barodd-d-ladder-ord17",
   "scriptFile": "qbeta_barodd_d_ladder_ord17_probe.py",
-  "scriptHash": "e3dfe30cb3cd",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "4409f7f9550e",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -128,8 +129,8 @@
           "-0.003486062406"
         ],
         "h_D_k9": "-0.00348606240557",
-        "S_target": "-0.03945936",
-        "h_D_over_S": "0.08834564"
+        "S_target": "0.2694283545",
+        "h_D_over_S": "-0.012938736"
       },
       "muon": {
         "u_tilde": "0.00945395004522",
@@ -146,8 +147,8 @@
           "-0.003486063644"
         ],
         "h_D_k9": "-0.00348606364431",
-        "S_target": "0.00968298",
-        "h_D_over_S": "-0.36001971"
+        "S_target": "0.3189104331",
+        "h_D_over_S": "-0.010931168"
       }
     },
     "verdict": "CORRECTION (scope-(a) re-scope; numbers stand, top-row readings were invalid): the two-variable form log R = E(ũ) + h·D(ũ) HOLDS exactly at every valid order through s^18 (9 over-determining odd-order checks, all zero). The corpus's 'order-11 failure' (ai81) and the margin-1 h³-refutation (08ds) sat on the O/h top row, which the shift-padding makes garbage by construction (G[ORD] needs O[ORD+1]); the failing order tracks the truncation top (11→11, 17→17, 19→19). Exact D-ladder extended to d₁..d₉ ∈ ℚ(√3) (d₅ reproduces ai81). Diagnostic h·D(ũ(q₀))|_(k≤9) = -0.00348606240557 (proton) vs S(proton) = −0.03945936 — related through the ladder inversion (measured, not wired). Scope (a); no fit; no c_k wired.",

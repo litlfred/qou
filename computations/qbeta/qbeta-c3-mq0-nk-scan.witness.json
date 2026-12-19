@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T04:05:13.162778+00:00",
-  "commitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
+  "computedAt": "2026-12-19T12:44:03.966975+00:00",
+  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
   "assertions": [
     {
       "name": "v1_complete_recovers_vol_4_1",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 73299,
+  "durationMs": 100488,
   "computation": "qbeta-c3-mq0-nk-scan",
   "scriptFile": "qbeta_c3_mq0_nk_scan.py",
-  "scriptHash": "9f9bc5a4a20e",
-  "scriptCommitSha": "ce6c222255fdf01bc8867548ca683336707748a0",
+  "scriptHash": "262df302330e",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -58,15 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -78,11 +78,11 @@
   "contentBlock": "prop:phi-b-unitary-bar-odd",
   "data": {
     "targets": {
-      "S_muon": "0.00968298",
-      "S_proton": "-0.03945936",
+      "S_muon": "0.3189104331",
+      "S_proton": "0.2694283545",
       "A_prime_G3": "2.37",
       "u_ladder_G3": "0.00852",
-      "g2_floor_proton": "0.21345666",
+      "g2_floor_proton": "0.55777152",
       "Vol_4_1": "2.02988321282",
       "q_star": "1.10997859303152"
     },
@@ -417,7 +417,7 @@
       }
     ],
     "structural_finding": "The memo's 'G2 passed automatically because |u|≥2π≫floor 0.2135' is a MISFRAMING: the G2 floor is the |u| at which the available |Im 𝔙|≈(√3/2)|u|² first REACHES |S|. |u|≈0.21 gives Im 𝔙≈|S|; |u|≥2π gives Im 𝔙≈34–270 — a 40–7000× OVERSHOOT, not a pass. The winding form u=Nt−2πik (|u|≥2π) is therefore INCOMPATIBLE with the small |u|≈0.21 that S's magnitude demands. A viable meridian assignment needs a tiny |u|, but a real tiny |u| gives Im 𝔙=0 (C1-dead); the honest surviving direction is a small-|u| COMPLEX (phase-channel) assignment — NOT the large-|u| winding lattice.",
-    "verdict": "0/8 — no named (N,k) winding candidate instantiates the c₃ bar-odd S. The least-bad candidate (N=120,k=2) still overshoots |S_proton| by ~40× on the more favorable of the two CS estimates; the six large-|Im| candidates overshoot by 1e2–1e4×. All endpoint Bloch–Wigner volumes are negative or ≈0, not the geometric +2.03: the meridian data |u|=|Nt−2πik|≥2π have left the figure-eight geometric component and Murakami's proven neighborhood of 0. Scope-(a) negative (this named winding menu, as-is) — NOT a scope-(b) exclusion of winding per se.",
+    "verdict": "0/8 — no named (N,k) winding candidate instantiates the c₃ bar-odd S. The least-bad candidate (N=120,k=2) still overshoots |S_proton| by ~6× on the more favorable of the two CS estimates; the six large-|Im| candidates overshoot by 1e2–1e4×. All endpoint Bloch–Wigner volumes are negative or ≈0, not the geometric +2.03: the meridian data |u|=|Nt−2πik|≥2π have left the figure-eight geometric component and Murakami's proven neighborhood of 0. Scope-(a) negative (this named winding menu, as-is) — NOT a scope-(b) exclusion of winding per se.",
     "reconciliation_with_merged_resolution": "SUPERSEDED-BY-MERGE: while this (N,k) meridian-winding menu (PR #3660 memo) was being scanned, main landed the DECISIVE resolution of the odd-S origin via the Ohtsuki tower 𝔙_b=𝔙_0+Σκ_n(2πb²)ⁿ at the substrate SMALL IMAGINARY parameter 2πb²=i·t (|·|=t≈0.10): a Lean-proved bar-parity selection rule (even→Vol, odd→S; OhtsukiTowerBarParity.even_rung_real / .odd_rung_imaginary) + Borel–Padé smooth Im 𝔙≈0.055 with action A=Vol(4₁)/π, no Stokes ambiguity (rem:ohtsuki-tower-bar-parity; qbeta_c3_borel_pade_resummation_probe.py). The odd-S sign-flip is the 1/u³ ladder REPRESENTATION of that smooth object — representational / experimental-Q_β-limited, not a physical singularity. This scan is the COMPLEMENTARY NEGATIVE from the meridian side: the large-|u|≥2π winding lattice overshoots by ≥40× and leaves the geometric component, whereas the substrate's ACTUAL deformation is the small imaginary 2πb²=i·t that lands Im 𝔙 at the right O(0.05) — confirming the winding-lattice route was a dead end and closing the memo's open (N,k) proposal.",
     "normalization_caveat": "Absolute Im 𝔙 (CS) at |u|~6–18 is normalization-uncertain: the branch-integral 𝔙=Vol−2πi·f (Φ=∫2v, f=(Φ−uv)/4) and the standard leading-NZ (√3/2)|u|²sin2φ disagree by O(1)–O(100) because |u| is far outside the small-|u| regime where either is controlled. The extended-Bloch flattening that would pin the absolute CS was NOT computed (it does not change the verdict: both estimates overshoot by ≥40×, and the Bloch–Wigner volumes are off-component regardless). What IS validated to full precision: u=0⇒Vol(4₁), the NZ slope 2√−3, gluing residual 1e−20, and Im 𝔙=0 on the real axis."
   }

@@ -57,7 +57,8 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 with mp.workdps(50):
     KAPPA1 = +(11 * mp.sqrt(3) * mp.pi / 108)
-S_TARGET = {"proton": mp.mpf("-0.03945936"), "muon": mp.mpf("0.00968298")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 
 
 def main() -> int:

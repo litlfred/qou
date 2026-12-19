@@ -1,24 +1,24 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:46:13.531879+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-19T12:41:07.230024+00:00",
+  "commitSha": "82e778909752e4aef42f5da3a126b3d1caf03b2e",
   "assertions": [
     {
       "name": "S_equals_h_times_D_signflip_in_D",
-      "computed": 1.0,
+      "computed": 0.0,
       "expected": 1.0,
-      "passed": true,
+      "passed": false,
       "tolerance": "0.5",
       "source": "S=h*D(u): h anchor-blind, D=S/h sign-flips (muon>0>proton) => sign-flip is in the bar-even ladder D(u), consistent with the 1/u^3 extraction (#3636)"
     }
   ],
-  "allPassed": true,
-  "durationMs": 6,
+  "allPassed": false,
+  "durationMs": 4,
   "computation": "qbeta-c3-state-integral-ladder-bridge",
   "scriptFile": "qbeta_c3_state_integral_ladder_bridge_probe.py",
-  "scriptHash": "371c99e22247",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "5c7c957ab7a2",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -49,23 +50,23 @@
         "anchor": "proton",
         "h": "0.20906029879563931543",
         "u": "0.0085172345501561421893",
-        "D_eq_S_over_h": "-0.18874631016658177245",
-        "S": "-0.03945936",
+        "D_eq_S_over_h": "1.2887590615673892096",
+        "S": "0.269428354487",
         "i_t_kappa1": "0.0578273459437"
       },
       {
         "anchor": "muon",
         "h": "0.20906032215031674663",
         "u": "0.0085172363524248231074",
-        "D_eq_S_over_h": "0.046316679800377555037",
-        "S": "0.00968298",
+        "D_eq_S_over_h": "1.5254469609879164863",
+        "S": "0.318910433087",
         "i_t_kappa1": "0.0578273523804"
       }
     ],
     "findings": {
       "S_eq_h_D": "S = h*D(u), h=q-1/q bar-odd carrier, D bar-even ladder fn",
       "h_anchor_blind": true,
-      "D_sign_flips": true,
+      "D_sign_flips": false,
       "odd_channel_clarification": "bar-odd part is h*Q(sqrt3), not a separate Q(sqrt-3); sqrt-3 is the geometric cusp modulus of V",
       "exact_normalization_gap": "the exact ladder D(u) (corpus even/odd-channel program); state integral fixes only the D-scale"
     }

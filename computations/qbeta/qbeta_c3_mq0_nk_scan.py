@@ -88,7 +88,8 @@ Q_MUON_LIVE_STR = str(_q_muon_at(85))
 # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 36 digits, correct to 17 (qou-ckbv)
 VOL_4_1 = 2 * mp.clsin(2, mp.pi / 3)
 Z0 = mp.e ** (mp.mpc(0, 1) * mp.pi / 3)                      # complete shape
-S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 A_PRIME = mp.mpf("2.37")                                     # G3 numerator slope
 U_LAD = mp.mpf("0.00852")                                    # ladder u = b·ℏ_q²
 # substrate anchors (proton; muon; q* the S=0 decay-sector point from upstream witness)
