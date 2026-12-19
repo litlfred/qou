@@ -1374,6 +1374,7 @@ import QOU.Core.UniversalRMatrixPentagonBridge
 import QOU.Core.UniversalityVolumeBlindAlgebra
 import QOU.Core.UqSl2HochschildComplex
 import QOU.Core.VacuumLoopExtension
+import QOU.Core.VacuumNoetherianRankTwo
 import QOU.Core.HeckeTranspose
 import QOU.Core.TLBraidingQuadratic
 import QOU.Core.ComponentChirality
