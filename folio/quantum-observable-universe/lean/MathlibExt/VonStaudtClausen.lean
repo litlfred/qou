@@ -136,7 +136,7 @@ theorem padicNorm_p_mul_bernoulli_le_one (k : ℕ) :
         (Nat.lt_pow_self hp.out.one_lt)
     calc padicNorm p ((p : ℚ) * bernoulli i) * padicNorm p (k.choose i : ℚ) *
           padicNorm p ((p : ℚ) ^ (k - i) / (((k - i : ℕ) : ℚ) + 1)) ≤ 1 * 1 * 1 := by
-          gcongr
+          gcongr <;> try exact padicNorm.nonneg _
       _ = 1 := by norm_num
 
 omit hp in
@@ -161,7 +161,7 @@ theorem padicNorm_p_mul_bernoulli_sub_sum_le (hp3 : 3 ≤ p) (k : ℕ) :
         succ_lt_pow_of_three_le hp3 (m := k - i) (by omega))
   calc padicNorm p ((p : ℚ) * bernoulli i) * padicNorm p (k.choose i : ℚ) *
         padicNorm p ((p : ℚ) ^ (k - i) / (((k - i : ℕ) : ℚ) + 1)) ≤ 1 * 1 * (p : ℚ)⁻¹ := by
-        gcongr
+        gcongr <;> try exact padicNorm.nonneg _
     _ = (p : ℚ)⁻¹ := by ring
 
 /-- **Power sums over `𝔽_p`:** if `(p − 1) ∤ k` then `p ∣ Σ_{a<p} a^k`. -/
@@ -179,8 +179,9 @@ theorem prime_dvd_sum_pow (k : ℕ) (hk : ¬ (p - 1) ∣ k) : p ∣ ∑ a ∈ ra
   let φ : (ZMod p)ˣ ↪ ZMod p := ⟨fun x ↦ x, Units.val_injective⟩
   have hmap : univ.map φ = univ \ {0} := by
     ext x
-    simpa only [mem_map, mem_univ, Function.Embedding.coeFn_mk, true_and, mem_sdiff,
-      mem_singleton, φ] using isUnit_iff_ne_zero
+    simp only [mem_map, mem_univ, Function.Embedding.coeFn_mk, true_and, mem_sdiff,
+      mem_singleton, φ]
+    exact isUnit_iff_ne_zero
   calc ∑ x : ZMod p, x ^ k = ∑ x ∈ univ \ {(0 : ZMod p)}, x ^ k := by
         rw [← sum_sdiff ({0} : Finset (ZMod p)).subset_univ, sum_singleton, zero_pow hk0, add_zero]
     _ = ∑ x : (ZMod p)ˣ, ((x : ZMod p) ^ k) := by simp [φ, ← hmap, univ.sum_map φ]
@@ -388,7 +389,7 @@ theorem padicNorm_p_mul_bernoulli_sub_sum_le_sq (hp5 : 5 ≤ p) (k : ℕ) (hk2 :
       padicNorm_pow_div_succ_le (p := p) (k₀ + 1 - i) 2 (by omega)
         (by simpa [show k₀ + 1 - i + 1 - 2 = k₀ + 1 - i - 1 by omega] using
           succ_lt_pow_pred_of_five_le hp5 (m := k₀ + 1 - i) (by omega))
-    calc _ ≤ 1 * 1 * ((p : ℚ)⁻¹) ^ 2 := by gcongr
+    calc _ ≤ 1 * 1 * ((p : ℚ)⁻¹) ^ 2 := by gcongr <;> try exact padicNorm.nonneg _
       _ = _ := by ring
   · rw [show k₀ + 1 - k₀ = 1 by omega]
     rcases Nat.lt_or_ge k₀ 2 with hk0 | hk0
@@ -398,7 +399,7 @@ theorem padicNorm_p_mul_bernoulli_sub_sum_le_sq (hp5 : 5 ≤ p) (k : ℕ) (hk2 :
       have hB : (p : ℚ) * (-1 / 2) = -((p : ℚ) ^ 1 / ((1 : ℕ) + 1)) := by push_cast; ring
       rw [hB, padicNorm.neg]
       calc _ ≤ ((p : ℚ)⁻¹) ^ 1 * 1 * ((p : ℚ)⁻¹) ^ 1 := by
-            gcongr
+            gcongr <;> try exact padicNorm.nonneg _
             · exact padicNorm.of_nat _
         _ = _ := by ring
     · -- `k ≥ 4`: `B_{k-1} = 0`.
@@ -437,17 +438,19 @@ theorem padicNorm_bernoulli_cross_le (hp5 : 5 ≤ p) (k t : ℕ) (hk2 : 2 ≤ k)
     have hkum := powSum_kummer (p := p) k t (by omega) hk
     rw [← hk'] at hkum
     have := (padicNorm.dvd_iff_norm_le (p := p) (n := 2)).1 (by exact_mod_cast hkum)
-    simpa [zpow_neg, inv_pow] using this
+    simp only [zpow_neg, zpow_natCast] at this
+    rw [inv_pow]
+    exact_mod_cast this
   rw [show (p : ℚ) * ((k : ℚ) * bernoulli k' - (k' : ℚ) * bernoulli k) =
       ((k : ℚ) * ((p : ℚ) * bernoulli k' - ∑ a ∈ range p, (a : ℚ) ^ k') +
         (-((k' : ℚ) * ((p : ℚ) * bernoulli k - ∑ a ∈ range p, (a : ℚ) ^ k)))) +
       (((k : ℤ) * powSum p k' - (k' : ℤ) * powSum p k : ℤ) : ℚ) by push_cast [hS]; ring]
   refine padicNorm.nonarchimedean.trans (max_le (padicNorm.nonarchimedean.trans (max_le ?_ ?_)) hY)
   · rw [padicNorm.mul]
-    calc _ ≤ 1 * ((p : ℚ)⁻¹) ^ 2 := by gcongr; exact padicNorm.of_nat _
+    calc _ ≤ 1 * ((p : ℚ)⁻¹) ^ 2 := by gcongr <;> first | exact padicNorm.nonneg _ | exact padicNorm.of_nat _
       _ = _ := one_mul _
   · rw [padicNorm.neg, padicNorm.mul]
-    calc _ ≤ 1 * ((p : ℚ)⁻¹) ^ 2 := by gcongr; exact padicNorm.of_nat _
+    calc _ ≤ 1 * ((p : ℚ)⁻¹) ^ 2 := by gcongr <;> first | exact padicNorm.nonneg _ | exact padicNorm.of_nat _
       _ = _ := one_mul _
 
 /-- `‖y‖_p ≤ 1` means `p` does not divide the denominator of `y`. -/

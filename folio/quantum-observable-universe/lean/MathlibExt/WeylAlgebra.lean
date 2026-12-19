@@ -100,6 +100,7 @@ lemma FourierLaplace_X : FourierLaplace K (X K) = -(D K) := by
   rw [FreeAlgebra.lift_ι_apply]
   change (RingQuot.mkAlgHom K (weylRel K)) (FourierLaplaceFreeGen K WeylGen.X) = _
   simp [FourierLaplaceFreeGen, map_neg]
+  rfl
 
 /-- FL on the D generator: `FL(∂) = x`. -/
 lemma FourierLaplace_D : FourierLaplace K (D K) = X K := by
