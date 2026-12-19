@@ -177,3 +177,19 @@ and mpmath at `q₀`. The same code with the classical swap reproduces stage 2 (
 The two exchange choices (classical swap, Hecke exchange) give different numbers at `q₀`. Nothing in
 the model picks one of them. Both stay recorded, and choosing between them by comparison with data
 would be a fit. The scale is still open.
+
+## Lean for the q = 1 values: ring-level route (card option 2, started while the card is open)
+
+**Target, stated before writing.** Show in a bare ring that, on states fixed by the full exchange,
+a spin-exchange insertion equals the same insertion with the flavour exchange in its place. This is
+the mechanism that reduces the q = 1 magnetic values to charge arithmetic.
+
+**Result.** `QOU/BraidsAndKnots/SymmetricExchangeTransfer.lean` (sorry-free, library sweep green, no
+`Matrix`):
+- `exchange_transfer`: `PS = PF * σ`, `σ e = e` ⟹ `e D PS e = e D PF e`.
+- `magnetic_transfer`: the same for `2·PS − 1`.
+- `exchange_transfer_scaled`: if `σ e = c e` for a central `c`, the scalar is carried through.
+
+At generic `q` the hypothesis `PS = PF * σ` fails in the gl₄ model, which is why stages 2 and 3
+move away from the classical values. The four numbers themselves stay probe-checked unless the
+coordinate file is admitted.
