@@ -806,6 +806,7 @@ import QOU.Confinement.AtomWord
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
 import QOU.Confinement.AtomicityFormInvariance
 import QOU.Confinement.AtomicityTangentForm
+import QOU.Confinement.LieRankEquiv
 import QOU.Confinement.AtomicityRankGroupLie
 import QOU.Confinement.CommutantDimension
 import QOU.Confinement.DiagonalTorusMaximal
