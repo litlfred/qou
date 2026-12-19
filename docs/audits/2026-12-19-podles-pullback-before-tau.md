@@ -101,9 +101,16 @@ the one component `X`; it does not assume `L` is a coend or that `Δ` is coassoc
 are the same string diagram with the caps inserted in a different order, so the proof routes both
 through `η ⊗ η` and `ι ⊗ ι`. Stage T0, `lean`-direct exit 0, sorry-free.
 
+`QOU/PreTranscription/T0CoendCoactionCoeff.lean` ties the coaction to the 2026-12-18
+matrix-coefficient map. For left-dualisable `X`, `coact` and `coeff` are inverse bijections
+between maps `X ⊗ ᘁX ⟶ A` and coaction components `X ⟶ A ⊗ X` (`coeff_coact`, `coact_coeff`;
+each is one zigzag identity of the pairing `(ᘁX, X)`), and `coeff` is natural in `A`. So pushing
+the universal coaction forward along any `φ : L ⟶ A` gives the coaction whose matrix coefficient
+is `ι ≫ φ` (`coeff_coact_comp`). Stage T0, `lean`-direct exit 0, sorry-free; axioms `propext`,
+`Classical.choice`, `Quot.sound` only.
+
 Still open in route B: the comodule-algebra form on `End_M(m)` (`δ_{E⊗E}` through
-`δ_E ⊗ δ_E` and the braided product of `L`), which needs a braiding, and compatibility with
-`coeff`.
+`δ_E ⊗ δ_E` and the braided product of `L`), which needs a braiding.
 
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
