@@ -14,13 +14,13 @@
   "kind": "remark",
   "title": "The three computations agree, the physical threading picture, and gauge invariance",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-photon-threading-mass",
+    "papers/quantum-observable-universe/blocks/conj-photon-threading-mass",
     "papers/quantum-observable-universe/blocks/ex-mass-identity-su2",
     "papers/quantum-observable-universe/blocks/cor-braid-rest-energy",
     "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy",
     "papers/quantum-observable-universe/blocks/ex-photon-wavefront"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-photon-threading-mass",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-photon-threading-mass",
   "cites": [
     "references/yekutieli2015",
     "references/reshetikhin1991"

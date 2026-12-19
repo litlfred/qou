@@ -1,0 +1,130 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0555",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "E₀ tower factor stays the ruled all-plus 1/(1−ħ_q²); the dissipative readings A = (1+2x)/(1+x) and B = 1/(1+x) are not adopted",
+  "decides": "Which E₀ tower factor should replace the all-plus series?",
+  "statement": "E₀ tower factor stays the ruled all-plus 1/(1−ħ_q²); the dissipative readings A = (1+2x)/(1+x) and B = 1/(1+x) are not adopted.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep the ruled 1/(1−x)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L712",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L712",
+      "quote": "Keep the ruled 1/(1−x) … Keep the other Tower as back up"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11039",
+      "url": "https://github.com/litlfred/qou/pull/11039"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11048",
+      "url": "https://github.com/litlfred/qou/pull/11048"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11050",
+      "url": "https://github.com/litlfred/qou/pull/11050"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-y3bm"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 712"
+    }
+  ],
+  "summary": "E₀ tower factor stays the ruled all-plus 1/(1−ħ_q²); the dissipative readings A = (1+2x)/(1+x) and B = 1/(1+x) are not adopted",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L712",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11039",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11048",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11050",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -46,7 +46,7 @@ open QOU.HeckeTemperleyLieb.TLBraidedModular
 
 section Trace
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 theorem negl_tau {n : ℕ} {x : TLFin K δ n} (h : Negl T n x) : T.τ n x = 0 := by
   simpa using h 1
@@ -78,7 +78,7 @@ end Trace
 
 section Braiding
 
-variable {K : Type*} [Field K] {δ ε A : K} (T : MarkovTower δ ε) (hA : IsUnit A)
+variable {K : Type*} [CommRing K] {δ ε A : K} (T : MarkovTower δ ε) (hA : IsUnit A)
   (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 variable (A) in

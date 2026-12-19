@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0461",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "τ: record the reduction, stay Conditional",
+  "decides": "τ: record the reduction, stay Conditional",
+  "statement": "τ: record the reduction, stay Conditional.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Record reduction, stay Conditional",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L634",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L634",
+      "quote": "Record reduction, stay Conditional"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10572",
+      "url": "https://github.com/litlfred/qou/pull/10572"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 634"
+    }
+  ],
+  "summary": "τ: record the reduction, stay Conditional",
+  "createdAt": "2026-12-01",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L634",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10572",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

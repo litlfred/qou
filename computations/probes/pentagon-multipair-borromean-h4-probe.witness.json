@@ -1,7 +1,7 @@
 {
-  "commitSha": "105774c17e58621f1ddc5181478533454bc1281e",
+  "commitSha": "9b7e8d1a2993fb8b6e6dd327bc89d9854e01106c",
   "compute": "pentagon_multipair_borromean_h4_probe",
-  "computedAt": "2026-08-25T01:18:14.808387+00:00",
+  "computedAt": "2026-12-11T18:25:25.780258+00:00",
   "description": "T2b: multi-pair Pentagon-sum for the Borromean braid h\u2074 coefficient. Single-pair (T2, commit 49839f96) was NEGATIVE; this probe tests 6 weighting schemes \u00d7 4 (u,v) lifts (24 configurations). Matches indicate candidate Pentagon \u2192 -3/4 lifting; none indicates the categorical chain requires deeper machinery.",
   "durationMs": 0,
   "engine": "mpmath",
@@ -228,12 +228,12 @@
       }
     },
     {
-      "abs_diff": 0.7761084175942204,
-      "c_4": 0.02610841759422046,
+      "abs_diff": 0.7761084148018285,
+      "c_4": 0.026108414801828475,
       "lift": "asymmetric_z",
       "matches_within_20pct": false,
       "matches_within_5pct": false,
-      "relative_diff_pct": 103.48112234589605,
+      "relative_diff_pct": 103.48112197357713,
       "scheme": "uniform",
       "target": -0.75,
       "weights": {
@@ -243,12 +243,12 @@
       }
     },
     {
-      "abs_diff": 0.8274590316716945,
-      "c_4": 0.07745903167169449,
+      "abs_diff": 0.8274590232945186,
+      "c_4": 0.07745902329451855,
       "lift": "asymmetric_z",
       "matches_within_20pct": false,
       "matches_within_5pct": false,
-      "relative_diff_pct": 110.32787088955926,
+      "relative_diff_pct": 110.32786977260247,
       "scheme": "generator_weighted",
       "target": -0.75,
       "weights": {
@@ -259,7 +259,7 @@
     },
     {
       "abs_diff": 0.75,
-      "c_4": -5.059038591523303e-65,
+      "c_4": -1.0072085923123667e-64,
       "lift": "asymmetric_z",
       "matches_within_20pct": false,
       "matches_within_5pct": false,
@@ -273,12 +273,12 @@
       }
     },
     {
-      "abs_diff": 0.7759640474090593,
-      "c_4": 0.02596404740905931,
+      "abs_diff": 0.7759640446166673,
+      "c_4": 0.02596404461666733,
       "lift": "asymmetric_z",
       "matches_within_20pct": false,
       "matches_within_5pct": false,
-      "relative_diff_pct": 103.46187298787457,
+      "relative_diff_pct": 103.46187261555565,
       "scheme": "strand_distance",
       "target": -0.75,
       "weights": {
@@ -288,12 +288,12 @@
       }
     },
     {
-      "abs_diff": 0.801350614077474,
-      "c_4": 0.05135061407747404,
+      "abs_diff": 0.80135060849269,
+      "c_4": 0.051350608492690075,
       "lift": "asymmetric_z",
       "matches_within_20pct": false,
       "matches_within_5pct": false,
-      "relative_diff_pct": 106.84674854366321,
+      "relative_diff_pct": 106.84674779902534,
       "scheme": "jones_coefficient",
       "target": -0.75,
       "weights": {
@@ -303,12 +303,12 @@
       }
     },
     {
-      "abs_diff": 0.9820883546447612,
-      "c_4": 0.23208835464476119,
+      "abs_diff": 0.9820883295132333,
+      "c_4": 0.23208832951323335,
       "lift": "asymmetric_z",
       "matches_within_20pct": false,
       "matches_within_5pct": false,
-      "relative_diff_pct": 130.9451139526348,
+      "relative_diff_pct": 130.94511060176444,
       "scheme": "borromean_squared_minus_third",
       "target": -0.75,
       "weights": {
@@ -408,9 +408,9 @@
       }
     }
   ],
-  "scriptCommitSha": "d986e024fd2946cba678be3a93622edf77e5b65f",
+  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
   "scriptFile": "pentagon_multipair_borromean_h4_probe.py",
-  "scriptHash": "3a0e0b4e1952",
+  "scriptHash": "c08277771d39",
   "status": "exploratory",
   "summary": {
     "verdict": "NEGATIVE: no multi-pair sum matches -3/4 within 5%. The categorical Pentagon \u2192 -3/4 chain requires more structure than 3-pair Pentagon residual summation. Candidate next steps: (a) Pachner-coherent state-sum via 8 ideal octahedra; (b) Ding-Iohara-Miki master Pentagon; (c) Habiro cyclotomic expansion of colored Jones J_N(B_3) (see docs/audits/2026-05-24-pentagon-identity-broad-context.md \u00a74 for the four candidate routes)."

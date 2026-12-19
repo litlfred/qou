@@ -35,7 +35,7 @@ import Mathlib.Data.Real.Sqrt
   * `triple_sub_second` — `det(e₁, e₂, e₃) = det(e₁, e₂, e₃ − e₂)`.
   * `depletionKernel_sq_le` — the homogeneous Lipschitz-type bound
     `D² ≤ |e₁|⁴ |e₂|² |e₃|² |e₃ − e₂|²`, all norms Euclidean, written as dot
-    products so that it holds over any ordered field.
+    products so that it holds over any strictly ordered commutative ring.
   * `depletionKernel_sq_le_cross_unit` — the sharp unit-vector form:
     `D² ≤ |e₂ × e₃|² = sin²∠(e₂, e₃)`.
   * `depletionKernel_sq_le_unit_sub` / `_add` — for unit vectors,
@@ -46,8 +46,8 @@ import Mathlib.Data.Real.Sqrt
   Every lemma here is falsifiable. For example, `D(e₁, e₂, e₃) = 0` fails for
   `e₁ = (1,1,1)/√3`, `e₂ = (1,0,0)`, `e₃ = (0,1,0)`, where `D = 1/3`.
 
-  Base ring (§7c): the identities hold over `[CommRing R]` and the bounds over an
-  ordered field. Only the square-root form is stated over `ℝ`.
+  Base ring (§7c): the identities hold over `[CommRing R]` and the bounds over a
+  strictly ordered commutative ring (no field). Only the square-root form is stated over `ℝ`.
 -/
 
 /-!
@@ -109,6 +109,85 @@ theorem cross_dot_self (b c : Fin 3 → R) :
 end Algebra
 
 section Bounds
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+theorem dot_self_nonneg (v : Fin 3 → R) : 0 ≤ v ⬝ᵥ v := by
+  simp only [dotProduct, Fin.sum_univ_three]
+  nlinarith [mul_self_nonneg (v 0), mul_self_nonneg (v 1), mul_self_nonneg (v 2)]
+
+/-- Cauchy–Schwarz for the dot product on `Fin 3 → R`. -/
+theorem dot_sq_le (a b : Fin 3 → R) : (a ⬝ᵥ b) ^ 2 ≤ (a ⬝ᵥ a) * (b ⬝ᵥ b) := by
+  have h := dot_self_nonneg (a ⨯₃ b)
+  rw [cross_dot_self] at h
+  linarith
+
+/-- `det(e₁, e₂, e₃)² ≤ |e₁|² |e₂ × e₃|²`. -/
+theorem triple_sq_le (e₁ e₂ e₃ : Fin 3 → R) :
+    triple e₁ e₂ e₃ ^ 2 ≤ (e₁ ⬝ᵥ e₁) * ((e₂ ⨯₃ e₃) ⬝ᵥ (e₂ ⨯₃ e₃)) :=
+  dot_sq_le _ _
+
+/-- Hadamard in dimension 3, with the depletion shift:
+`det(e₁, e₂, e₃)² ≤ |e₁|² |e₂|² |e₃ - e₂|²`. -/
+theorem triple_sq_le_sub (e₁ e₂ e₃ : Fin 3 → R) :
+    triple e₁ e₂ e₃ ^ 2 ≤ (e₁ ⬝ᵥ e₁) * ((e₂ ⬝ᵥ e₂) * ((e₃ - e₂) ⬝ᵥ (e₃ - e₂))) := by
+  rw [triple_sub_second]
+  refine (triple_sq_le _ _ _).trans ?_
+  apply mul_le_mul_of_nonneg_left _ (dot_self_nonneg e₁)
+  rw [cross_dot_self]
+  nlinarith [sq_nonneg (e₂ ⬝ᵥ (e₃ - e₂))]
+
+/-- Homogeneous Lipschitz-type bound on the depletion kernel:
+`D(e₁, e₂, e₃)² ≤ |e₁|⁴ |e₂|² |e₃|² |e₃ - e₂|²`. -/
+theorem depletionKernel_sq_le (e₁ e₂ e₃ : Fin 3 → R) :
+    depletionKernel e₁ e₂ e₃ ^ 2 ≤
+      (e₁ ⬝ᵥ e₁) * (e₃ ⬝ᵥ e₃) *
+        ((e₁ ⬝ᵥ e₁) * ((e₂ ⬝ᵥ e₂) * ((e₃ - e₂) ⬝ᵥ (e₃ - e₂)))) := by
+  rw [depletionKernel, mul_pow]
+  exact mul_le_mul (dot_sq_le e₁ e₃) (triple_sq_le_sub e₁ e₂ e₃) (sq_nonneg _)
+    (mul_nonneg (dot_self_nonneg _) (dot_self_nonneg _))
+
+/-- Sharp unit form: for unit `e₁, e₃`, `D² ≤ |e₂ × e₃|²`, which for unit `e₂`
+is `sin² ∠(e₂, e₃)`. -/
+theorem depletionKernel_sq_le_cross_unit (e₁ e₂ e₃ : Fin 3 → R)
+    (h₁ : e₁ ⬝ᵥ e₁ = 1) (h₃ : e₃ ⬝ᵥ e₃ = 1) :
+    depletionKernel e₁ e₂ e₃ ^ 2 ≤ (e₂ ⨯₃ e₃) ⬝ᵥ (e₂ ⨯₃ e₃) := by
+  have hc := dot_sq_le e₁ e₃
+  rw [h₁, h₃, one_mul] at hc
+  have ht := triple_sq_le e₁ e₂ e₃
+  rw [h₁, one_mul] at ht
+  rw [depletionKernel, mul_pow]
+  calc (e₁ ⬝ᵥ e₃) ^ 2 * triple e₁ e₂ e₃ ^ 2
+      ≤ 1 * triple e₁ e₂ e₃ ^ 2 := mul_le_mul_of_nonneg_right hc (sq_nonneg _)
+    _ ≤ (e₂ ⨯₃ e₃) ⬝ᵥ (e₂ ⨯₃ e₃) := by rw [one_mul]; exact ht
+
+/-- For unit vectors, `|e₂ × e₃|² ≤ |e₃ - e₂|²`. -/
+theorem cross_sq_le_sub_unit (e₂ e₃ : Fin 3 → R)
+    (h₂ : e₂ ⬝ᵥ e₂ = 1) (h₃ : e₃ ⬝ᵥ e₃ = 1) :
+    (e₂ ⨯₃ e₃) ⬝ᵥ (e₂ ⨯₃ e₃) ≤ (e₃ - e₂) ⬝ᵥ (e₃ - e₂) := by
+  rw [cross_dot_self, h₂, h₃]
+  simp only [dotProduct_sub, sub_dotProduct, h₂, h₃, dotProduct_comm e₃ e₂]
+  nlinarith [sq_nonneg (1 - e₂ ⬝ᵥ e₃)]
+
+/-- For unit vectors, `|e₂ × e₃|² ≤ |e₃ + e₂|²`. -/
+theorem cross_sq_le_add_unit (e₂ e₃ : Fin 3 → R)
+    (h₂ : e₂ ⬝ᵥ e₂ = 1) (h₃ : e₃ ⬝ᵥ e₃ = 1) :
+    (e₂ ⨯₃ e₃) ⬝ᵥ (e₂ ⨯₃ e₃) ≤ (e₃ + e₂) ⬝ᵥ (e₃ + e₂) := by
+  rw [cross_dot_self, h₂, h₃]
+  simp only [dotProduct_add, add_dotProduct, h₂, h₃, dotProduct_comm e₃ e₂]
+  nlinarith [sq_nonneg (1 + e₂ ⬝ᵥ e₃)]
+
+/-- Unit-vector depletion: `D(e₁, e₂, e₃)² ≤ |e₃ - e₂|²`. -/
+theorem depletionKernel_sq_le_unit_sub (e₁ e₂ e₃ : Fin 3 → R)
+    (h₁ : e₁ ⬝ᵥ e₁ = 1) (h₂ : e₂ ⬝ᵥ e₂ = 1) (h₃ : e₃ ⬝ᵥ e₃ = 1) :
+    depletionKernel e₁ e₂ e₃ ^ 2 ≤ (e₃ - e₂) ⬝ᵥ (e₃ - e₂) :=
+  (depletionKernel_sq_le_cross_unit e₁ e₂ e₃ h₁ h₃).trans (cross_sq_le_sub_unit e₂ e₃ h₂ h₃)
+
+/-- Unit-vector depletion, anti-aligned side: `D(e₁, e₂, e₃)² ≤ |e₃ + e₂|²`. -/
+theorem depletionKernel_sq_le_unit_add (e₁ e₂ e₃ : Fin 3 → R)
+    (h₁ : e₁ ⬝ᵥ e₁ = 1) (h₂ : e₂ ⬝ᵥ e₂ = 1) (h₃ : e₃ ⬝ᵥ e₃ = 1) :
+    depletionKernel e₁ e₂ e₃ ^ 2 ≤ (e₃ + e₂) ⬝ᵥ (e₃ + e₂) :=
+  (depletionKernel_sq_le_cross_unit e₁ e₂ e₃ h₁ h₃).trans (cross_sq_le_add_unit e₂ e₃ h₂ h₃)
 
 end Bounds
 

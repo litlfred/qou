@@ -12,7 +12,7 @@ export default corollary({
          "markov-trace", "compute-bridge", "atomic-physics-specialisation"],
   uses: [
     "prop:hecke-branching-trace-decomposition",
-    "prop:wenzl-bridge-applicability-qou",
+    "conj:wenzl-bridge-applicability-qou",
     "def:canonical-braid-interface-composition",
   ],
   cites: ["wenzl1988", "macdonald1995", "geckpfeiffer2000", "ram1991"],
@@ -22,6 +22,7 @@ export default corollary({
       "Ch. 7 and Ch. 9 (parabolic restriction of Iwahori–Hecke characters along H_{n_1} ⊗ ⋯ ⊗ H_{n_k} ↪ H_n and q-invariance of Littlewood–Richardson multiplicities; iterated LR character rule in macdonald1995, Ch. I, §9)",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-11", body: "conj:wenzl-bridge-applicability-qou was a proposition until 2026-12-11 (result-completeness drain). The uses[] edge to it is not load-bearing: neither the statement nor the proof of this block depends on that conjecture." },
     {
       kind: "status",
       date: "2026-12-09",

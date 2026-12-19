@@ -208,7 +208,18 @@ G = build_gram()
 # pyhecke's q, and silently substituting one for the other is the layer
 # straddle AGENTS.md warns about.  They are cross-checked below rather than
 # assumed equal.
-G_inv = np.linalg.pinv(G)
+# Exact over Q(q) (bean qou-vhbw): the quotient (Moore–Penrose) inverse is
+# (G + P)⁻¹ − P with P the radical projector, a rational function of q
+# (computations/exact_gram_h3.py), evaluated at the pin's exact decimal q.
+# The float64 G built above is cross-checked against the exact Gram.
+import exact_gram_h3 as _xg  # noqa: E402
+_G_at = [[_xg.at_pin(_xg.gram()[i, j]) for j in range(6)] for i in range(6)]
+_xcheck = max(abs(float(_G_at[i][j]) - G[i, j]) for i in range(6) for j in range(6))
+assert _xcheck < 1e-12, f"float NF Gram disagrees with the exact Gram: {_xcheck}"
+G = np.array([[float(v) for v in row] for row in _G_at])
+_Ginv_qq = _xg.quotient_inverse()
+G_inv = np.array([[float(_xg.at_pin(_Ginv_qq[i, j])) for j in range(6)]
+                  for i in range(6)])
 
 try:
     from pyhecke.gram import G as _PYHECKE_G  # noqa: E402
@@ -232,7 +243,7 @@ except ImportError:
 P = G @ G_inv
 proj_residual = float(np.max(np.abs(P @ P - P)))
 range_defect = float(np.max(np.abs(P - np.eye(6))))
-print(f"\nGram matrix: det(G) = {np.linalg.det(G):.10f}")
+print("\nGram matrix: det(G) = 0 exactly (radical = sign vector)")
 print(f"Verification: max|P² - P| = {proj_residual:.2e}   (P = G·G⁺ is a projector)")
 print(f"  rank-5 defect: max|P - I| = {range_defect:.2e}   (expected O(1): the form is singular)")
 
@@ -606,7 +617,10 @@ witness = {
     # and which this producer was silently inconsistent with.
     "gram_inverse": G_inv.tolist(),
     "gram_inverse_kind": "moore-penrose-pseudoinverse",
-    "gram_det": float(np.linalg.det(G)),
+    "gram_det": 0.0,
+    "gram_det_exact": "0",
+    "gram_quotient_inverse_exact": [[str(_Ginv_qq[i, j]) for j in range(6)]
+                                    for i in range(6)],
     "candidates": {},
 }
 
@@ -687,9 +701,11 @@ if _lost and os.environ.get("QOU_ALLOW_WITNESS_DOWNGRADE") != "1":
 else:
     if _lost:
         print(f"\n\nWitness DOWNGRADE forced: dropping {', '.join(_lost)}")
-    with open(out_path, 'w') as f:
-        json.dump(witness, f, indent=2)
-        f.write("\n")
+    from qou_substrate.precision import f64_repr_strings  # float64 by construction
+    from qou_substrate.witness import atomic_write_json
+    # Stamp first, then write atomically: the import used to sit inside a
+    # truncating open(), so an import failure left a 0-byte witness.
+    atomic_write_json(out_path, f64_repr_strings(witness), indent=2, ensure_ascii=True)
     print(f"\n\nWitness written to: {out_path.name}")
     print("Done.")
 

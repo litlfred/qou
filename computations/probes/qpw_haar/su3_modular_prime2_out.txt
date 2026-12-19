@@ -1,0 +1,8 @@
+modular rank 5005 of 5005 in 4.0s
+h(u_11 minor) mod p -> 1/21
+h(u_22 minor) mod p -> 4/21
+h(u_33 minor) mod p -> 16/21
+modular rank 2002 of 2002 in 0.5s
+h(u_11 minor) mod p -> 1/91
+h(u_22 minor) mod p -> 9/91
+h(u_33 minor) mod p -> 81/91

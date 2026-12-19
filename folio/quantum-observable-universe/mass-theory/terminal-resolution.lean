@@ -1,6 +1,7 @@
 import QOU.MassTheory.PairSkeinMassConventionD
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.MassTheory.PairSkeinNucleon — nucleon masses under the pair Skein formula
@@ -44,6 +45,8 @@ conventions, with `κ` the sum of the two crossing weights.
 namespace QOU.MassTheory.PairSkeinNucleon
 
 open QOU.MassTheory.PairSkeinD
+
+noncomputable section
 
 variable {K : Type*} [Field K]
 
@@ -147,5 +150,7 @@ theorem terminal_resolution (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
   have hκ := kappaD_ne_zero q hq hq2 hq4
   ⟨neutron_sub_proton q, fun u d u' d' hp hn => injective q u d u' d' hκ h3 hp hn,
    fun P N => surjective q P N hκ h3⟩
+
+end
 
 end QOU.MassTheory.PairSkeinNucleon

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "milnor-stasheff1974",
+  "type": "book",
+  "title": "Characteristic Classes",
+  "author": [
+    {
+      "family": "Milnor",
+      "given": "John W."
+    },
+    {
+      "family": "Stasheff",
+      "given": "James D."
+    }
+  ],
+  "publisher": "Princeton University Press",
+  "publisher-place": "Princeton, NJ",
+  "collection-title": "Annals of Mathematics Studies",
+  "collection-number": "76",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "ISBN": "9780691081229",
+  "DOI": "10.1515/9781400881826",
+  "note": "Added 2026-12-11 for lem:unit-tangent-euler-number (provedIn Cor. 11.12: for a smooth compact oriented manifold M, the Euler number <e(tau_M), mu_M> equals the Euler characteristic chi(M)). Metadata checked 2026-12-11 by reviewer r9: title, authors, publisher, 1974 and the electronic DOI 10.1515/9781400881826 against CrossRef (api.crossref.org/works/10.1515/9781400881826, title \"Characteristic Classes. (AM-76)\"); ISBN 9780691081229 and the series Annals of Mathematics Studies against the Princeton University Press page (press.princeton.edu/node/31497). The Cor. 11.12 locator was not checked against the text (no readable copy of §11 was reachable). Not ingested."
+}

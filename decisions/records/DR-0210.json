@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0210",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Evidence gathering, multi-database KG ingestion, relevancy assessment, and authoring provenance",
+  "decides": "Evidence gathering, multi-database KG ingestion, relevancy assessment, and authoring provenance",
+  "statement": "Evidence gathering, multi-database KG ingestion, relevancy assessment, and authoring provenance.",
+  "topics": [
+    "knowledge-graph",
+    "paper",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L179",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L179",
+      "quote": "research agents need to also use evidence gathering skills and process (may need to add this / update this in KG) when researching a topic... write up topic areas of research, for each, develop a short list of papers, data etc needed, retrieve and ingest into KG, assess for relevancy. also make use of other databases that agent or user may have access to google scholar, DOI, arxiv, pubmed, etc... this should be a part of document authoring. provenance of paper recorded as part of notes in authoring process and linked in paper as relevant"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-crwk"
+    },
+    {
+      "kind": "file",
+      "ref": "`.claude/skills/local/evidence-gathering-and-provenance.md`; `processes/content/evidence-gathering-and-provenance.bpmn`; `AGENTS.md` §User accessibility; `.claude/skills/local/dispatch-agent.md` §0d; bean `qou-crwk`"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 179"
+    }
+  ],
+  "summary": "Evidence gathering, multi-database KG ingestion, relevancy assessment, and authoring provenance",
+  "createdAt": "2026-11-28",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L179",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0834",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "FiveTwo PairSaddle's regime bounds (`abs_argSum_lt_of_*`, six lemmas) retire to fsh-guts; the argSum bound is re-proved in Core over an abstract argument…",
+  "decides": "Retire FiveTwo PairSaddle's four regime bounds in favour of wrap signs?",
+  "statement": "FiveTwo PairSaddle's regime bounds (`abs_argSum_lt_of_*`, six lemmas) retire to fsh-guts; the argSum bound is re-proved in Core over an abstract argument (`CayleyBranchCuts.argSumθ_bound_*`, `ArgLike`), where it is equivalent to the cancellation of three integer wraps, and used through the single archimedean step `arg_argLike`.",
+  "topics": [
+    "decision-cards",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, retire to fsh-guts and rewire",
+      "chosen": true
+    },
+    {
+      "label": "Keep both for now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L897",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L897",
+      "quote": "Yes, retire to fsh-guts and rewire"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCS1g87CqZzfa8xgMV6KwyW"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12710",
+      "url": "https://github.com/litlfred/qou/pull/12710"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Prove the Podleś–Bring Galois connection\"; issue #12710; audit docs/audits/2026-12-07-podles-bring-galois-connection.md §9"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 897"
+    }
+  ],
+  "summary": "FiveTwo PairSaddle's regime bounds (`abs_argSum_lt_of_*`, six lemmas) retire to fsh-guts; the argSum bound is re-proved in Core over an abstract argument…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L897",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12710",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

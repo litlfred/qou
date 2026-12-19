@@ -13,6 +13,15 @@ export default conjecture({
     "centre-stratification",
     "spectral-sequence",
   ],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_colorcharm_boyle_excdiv_qdilog_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-colorcharm-boyle-excdiv-qdilog.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "status", date: "2026-12-07", body: "Open conjecture, tracked by bean qou-reya (result-completeness case (b))." },
     {

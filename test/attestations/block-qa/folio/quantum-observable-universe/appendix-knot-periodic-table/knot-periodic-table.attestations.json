@@ -303,6 +303,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f60933ebae4cd2c93b4ac5af617b31b3737edb2f",
+        "evidence": "Independent QA of #8908 at f60933ebae. 'The nucleon masses from the pair Skein formula' now cites lem:pair-skein-mass-formula, which states m_N = S_12 + S_13 + S_23. This is correct, and the edge is added to uses[]."
       }
     ],
     "da-definitional-ambiguity": [
@@ -504,6 +519,36 @@
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "'QOU uses Jones only for detection, not classification'",
         "notes": "load-bearing scope statement (faithfulness open); kept"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -521,6 +566,36 @@
         "reviewed_at": "2026-08-15T20:34:02.630Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "full-block read; no rhetorical pivot construction present"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-em-dash": [
@@ -539,6 +614,36 @@
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "'— all evaluated in milliseconds'; '— each factor ...'",
         "notes": "two spaced dashes, both factual elaborations on the step-count paragraph; low density; pass"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-triples": [
@@ -556,6 +661,36 @@
         "reviewed_at": "2026-08-15T20:34:02.714Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "full-block read; no triples construction present"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-closing-aphorism": [
@@ -573,6 +708,36 @@
         "reviewed_at": "2026-08-15T20:34:02.755Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "full-block read; no closing aphorism construction present"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-meta-commentary": [
@@ -591,6 +756,36 @@
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "'; each symbol is glossed at first use' + duplicated '⊕ denotes Hopf linking' (pre-fix)",
         "notes": "fixed: removed the self-narrating gloss clause and the duplicate Hopf-linking clause (already stated 3 lines above); fraktur-notation sentence retained"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-thesis-restatement": [
@@ -608,6 +803,36 @@
         "reviewed_at": "2026-08-15T20:34:02.835Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "full-block read; no thesis restatement construction present"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-performed-warmth": [
@@ -625,6 +850,36 @@
         "reviewed_at": "2026-08-15T20:34:02.880Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "full-block read; no performed warmth construction present"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-superlative": [
@@ -642,6 +897,36 @@
         "reviewed_at": "2026-08-15T20:34:02.920Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "full-block read; no superlative construction present"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
       }
     ],
     "trap-nonspeakable": [
@@ -659,6 +944,53 @@
         "reviewed_at": "2026-08-15T20:34:02.962Z",
         "reviewed_sha": "188f950b6931be7386771182aff9b07f82e4a9f0",
         "evidence": "full-block read; no nonspeakable construction present"
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-qa-followups-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:17:40.000Z",
+        "reviewed_sha": "d9481767a920abe26924edf74d797812567da13c",
+        "evidence": "No block change. canonical-script-not-deprecated now passes after the module docstring of computations/codata_masses.py stopped using the word 'deprecated' for a different alias (codata_constants.M_N_MEV); the script itself was never deprecated. No instance."
+      }
+    ],
+    "uses-editorial-completeness": [
+      {
+        "field_hash": {
+          "md": "beb8f3e66b32",
+          "ts": "c1de179e19fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the nucleon-mass sentence: the pair Skein formula is now cited as lem:pair-skein-mass-formula. Added lem:pair-skein-mass-formula to uses[]."
       }
     ]
   }

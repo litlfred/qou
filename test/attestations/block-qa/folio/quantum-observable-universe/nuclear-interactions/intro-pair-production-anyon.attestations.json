@@ -1,0 +1,353 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/intro-pair-production-anyon",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/intro-pair-production-anyon"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.251Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.289Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.329Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. 'particle–antiparticle', 'Kazhdan–Lusztig', 'Breit–Wheeler' are compound en dashes."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.372Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. The roadmap sentence enumerates four section contents; substantive."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.415Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.452Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. 'This section formulates …' is a plain roadmap, not announced emphasis."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.489Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.528Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. No instance."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.567Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. 'proves … and establishes …' describes the section's results; no intensifiers."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "521a30ed3619",
+          "ts": "da134280c0f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:32.605Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read of both paragraphs. Section-intro listing four deliverables; no negation-contrast, pivot, em-dash, aphorism, meta-narration, warmth or superlative. 'Breit-Wheeler' is the correct name for the gamma-gamma -> e+ e- vertex the block describes.",
+        "notes": "Clean on all ten. STRUCTURAL FLAG (not a trap): the .ts is a bare 'export default prose();' with NO label, unlike its sibling section intros (e.g. sec:garside-gram-intro, sec:descent-mirror); an unlabelled block cannot be cross-referenced."
+      },
+      {
+        "field_hash": {
+          "md": "0d3be56315f2",
+          "ts": "6517b101472e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read of the section intro after the migration: photons in the ruled form, conjugate pair σ₀σ₁σ₀ / σ₀⁻¹σ₁⁻¹σ₀⁻¹. The opening sentence, lengthened by the inline photon formula, was split at the fixed point in commit 26aa3b179; both sentences now read aloud."
+      }
+    ]
+  }
+}

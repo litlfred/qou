@@ -1,6 +1,6 @@
 import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut
-
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
 /-!
 # `GaussMassLatticeTheta`, step 1 of 9: `jacobiTheta_I_mul`
 

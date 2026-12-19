@@ -54,14 +54,14 @@ import time  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 
 def _q0():
-    from q_parameter import Q
-    return mp.mpf(str(Q() if callable(Q) else Q))
+    from q_parameter import q_at
+    return q_at(85)
 
 
 def _delta_data():
@@ -161,9 +161,9 @@ def main() -> int:
         "predicts Δ(4He) to ~-3.5%; 3He is the Z-dependent outlier. Extended "
         "α-cluster tower shows decisive b≈2 double-root behavior. Open keystone: "
         "derive 10A-5 from W_free/W_atom crossing-jet bookkeeping on Bring's surface.")
-     .add_parameter("q0", mp.nstr(q0, 12))
-     .add_parameter("b_derived", mp.nstr(b, 12))
-     .add_parameter("geometric_ratio_r", mp.nstr(r, 12))
+     .add_parameter("q0", fmt(q0))
+     .add_parameter("b_derived", fmt(b))
+     .add_parameter("geometric_ratio_r", fmt(r))
      .add_data("pure_law_rows", rows)
      .add_data("chains", chain_out)
      .add_data("two_seed_predictions", pred_out)
@@ -188,9 +188,9 @@ def main() -> int:
                           computed=bool(abs((p4H - D["4He"][1]) / D["4He"][1]) > mp.mpf("0.10")),
                           expected=True, source="proton-rich 3He needs the Z-dependent correction")
     # Extended α-cluster tower has b ≈ 2 (within 5% for most, let's assert max is < 5% error)
-    max_alpha_err = max(abs((float(v["b_emp"]) - 2) / 2) for v in alpha_b_out.values())
+    max_alpha_err = max(abs((mp.mpf(v["b_emp"]) - 2) / 2) for v in alpha_b_out.values())
     builder.add_assertion("alpha_cluster_b_matches_2_within_5pct",
-                          computed=bool(max_alpha_err < 0.05),
+                          computed=bool(max_alpha_err < mp.mpf("0.05")),
                           expected=True, source="extended alpha-cluster tower b ≈ 2")
     out = builder.save()
     print(f"\n  Wrote {out.name}")

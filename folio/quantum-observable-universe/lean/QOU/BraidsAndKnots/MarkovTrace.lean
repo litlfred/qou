@@ -82,7 +82,7 @@ open QOU.HeckeAlgebra QOU.HeckeAlgebra.Hoefsmit QOU.HeckeAlgebra.Wedderburn
     `λ` at parameter `q`.  Axiomatised; concrete Wenzl 1988 §3
     formula is deferred to the next round of Lean port. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 §3 (Jones-Markov coefficients y_λ)
-noncomputable def JonesMarkovCoefficient {K : Type*} [Field K] {n : ℕ}
+noncomputable def JonesMarkovCoefficient {K : Type*} [CommRing K] {n : ℕ}
     (lam : Nat.Partition n) (t : K) : K :=
     QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam t
 
@@ -99,7 +99,7 @@ noncomputable def JonesMarkovCoefficient {K : Type*} [Field K] {n : ℕ}
     `y_λ`. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2
 theorem jonesMarkovCoefficient_eq_wenzlClosedForm
-    {K : Type*} [Field K] {n : ℕ} (lam : Nat.Partition n) (t : K) :
+    {K : Type*} [CommRing K] {n : ℕ} (lam : Nat.Partition n) (t : K) :
     JonesMarkovCoefficient lam t
       = QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam t := rfl
 
@@ -109,7 +109,8 @@ theorem markovZ_eq_markovParameter (r : QSubstrate.SubstrateRoot) :
     QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ r.t = QSubstrate.markovParameter := by
   have h4 : r.t ^ 4 = QSubstrate.q_0 ^ 2 := by rw [← r.sq_eq]; ring
   have h6 : r.t ^ 6 = QSubstrate.q_0 ^ 3 := by rw [← r.sq_eq]; ring
-  simp only [QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ, QSubstrate.markovParameter, h4, h6]
+  simp only [QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ, QSubstrate.markovParameter, h4, h6,
+    Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- The Jones-Markov coefficients `y_λ(q)` are real-valued and
     sum to 1 across partitions: `Σ_{λ ⊢ n} y_λ(q) = 1` (the

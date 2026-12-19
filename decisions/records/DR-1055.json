@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1055",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Base ring hub batch 1: BraidsAndKnots, BraidKnotOctonion, MathlibExt over CommRing",
+  "decides": "Should PR #13481 land: Base ring hub batch 1: BraidsAndKnots, BraidKnotOctonion, MathlibExt over CommRing?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13481",
+      "url": "https://github.com/litlfred/qou/pull/13481"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:26:32Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:26:32Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "Base ring hub batch 1: BraidsAndKnots, BraidKnotOctonion, MathlibExt over CommRing",
+  "createdAt": "2026-12-11T15:26:32Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13481",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13481",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

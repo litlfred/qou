@@ -466,7 +466,8 @@ def verify_operator_decomposition_exact(dps: int = 50) -> dict:
       χ^λ(W·I·β) = Σ_{ξν} Tr[ ρ_λ(W) · (Π_{ξν} ρ_λ(I) Π_{ξν}) · ρ_λ(β) ].
 
     H_6: inner gens σ_1,σ_2 (0-idx 0,1); bridge σ_3 (0-idx 2); block σ_4,σ_5
-    (0-idx 3,4). I_pn = σ_3 - (h/2)·1.
+    (0-idx 3,4). I_pn = σ_3 + d_pn·1, d_pn the canonical colour-weighted offset
+    (`pn_interface_offset_from_h`, owner ruling 2026-08-15 R3).
     """
     if not _HAVE_NATIVE:
         return {"skipped": True, "reason": "pyhecke_native unavailable"}
@@ -517,7 +518,7 @@ def verify_operator_decomposition_exact(dps: int = 50) -> dict:
         C_bl = _class_sum_C2(mats, 3, 4)
         P_in = _lagrange_projectors(C_in, ev, dim)   # keyed by ξ ⊢ 3
         P_bl = _lagrange_projectors(C_bl, ev, dim)   # keyed by ν ⊢ 3
-        # Bridge interface I_pn = σ_3 (0-idx 2) with d = -h/2.
+        # Bridge interface I_pn = σ_3 (0-idx 2) with the canonical colour-weighted d_pn.
         I_iface = mats[2] + _pn_d(h) * mp.eye(dim)
         # Π_{ξν} = P_in[ξ] · P_bl[ν]
         Pi = {(xi, nu): P_in[xi] * P_bl[nu]

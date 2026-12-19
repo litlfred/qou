@@ -1,7 +1,7 @@
-Let $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional divisor]{#exceptional-divisor} at a branch point $z_c$ ([Bring's surface smoothness](#rem:brings-smoothness)). Let $\nabla_A$ be the $\mathrm{SU}(2)$-connection of the :refterm[mass identity]{#mass-identity} restricted to $\mathcal{S}_c$. Then:
+Let $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional divisor]{#exceptional-divisor} at a branch point $z_c$ ([Bring's surface smoothness](#rem:brings-smoothness)). Let $\nabla_A$ be the $\mathrm{SU}(2)$-connection of the :refterm[mass identity]{#mass-identity} restricted to $\mathcal{S}_c$, and suppose the principal $\mathrm{SU}(2)$-bundle is trivial over $\mathcal{S}_c$, with a trivialisation fixed. Then:
 
-1. The principal $\mathrm{SU}(2)$-bundle trivialises over $\mathcal{S}_c$ (because $\pi_1(\mathrm{SU}(2)) = 0$ classifies every $\mathrm{SU}(2)$-bundle over $S^2$). Thus $\nabla_A$ reduces to an $\mathfrak{su}(2)$-valued $1$-form $A|_{\mathcal{S}_c}$.
-2. Under the weight-space decomposition ([weight space decomposition](#rem:weight-space-decomposition)), the restriction splits as
+1. $\nabla_A$ is given by a single $\mathfrak{su}(2)$-valued $1$-form $A|_{\mathcal{S}_c}$ on $\mathcal{S}_c$, determined by the trivialisation up to gauge.
+2. Under the weight-space decomposition ([weight space decomposition](#rem:weight-space-decomposition)), the restriction splits uniquely as
 
    $$
      A\big|_{\mathcal{S}_c}
@@ -10,11 +10,6 @@ Let $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional d
          A^- \otimes E_-,
    $$
 
-   with $H, E_\pm$ the standard generators of $\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}$ (the decomposition uses the complexified form) and $A^0$ a $\mathrm{U}(1)$-valued $1$-form.
-3. Suppose that, in the trivialising gauge of item 1, the off-diagonal components vanish, $A^\pm = 0$, and the Cartan component is given by the Higgs-field eigenvalue $X$ on one chosen sheet of the colour cubic over $\mathcal{S}_c$ (a relation between $\nabla_A$ and the Higgs field, such as a Hitchin-type equation, which this lemma does not derive). Then the Cartan component provides the Seiberg--Witten differential:
+   with $H, E_\pm$ the standard generators of $\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}$ (the decomposition uses the complexified form) and complex-valued $1$-forms $A^0, A^\pm$. Because $A$ takes values in $\mathfrak{su}(2)$, $A^0$ is purely imaginary, a $\mathfrak{u}(1)$-valued $1$-form, and $A^- = -\overline{A^+}$.
 
-   $$
-     A^0 = X\, dz = \lambda_{\mathrm{SW}}.
-   $$
-
-   Here $X$ is the color coordinate cut out as the Higgs-field eigenvalue on the chosen sheet of the spectral curve ([color bundles](#rem:color-bundles)); the cubic has three sheets over $\mathcal{S}_c$, and the choice is part of the hypothesis. The identity holds only in the trivialising gauge of item 1; the Cartan component of a connection form is not gauge-invariant.
+The triviality assumed here holds for every principal $\mathrm{SU}(2)$-bundle over the sphere, and the Seiberg--Witten differential can be the Cartan component only of a complexified, $\mathfrak{sl}_2(\mathbb{C})$-valued connection, under a further hypothesis, since $A^0$ itself is purely imaginary; both are discussed in [the Cartan reduction remark](#rem:mi-sw-cartan-seiberg-witten).

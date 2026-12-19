@@ -1,0 +1,120 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0599",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Murphy mass operator, GMO and Λ–Σ⁰: record both time orientations, adopt neither",
+  "decides": "Which time orientation should the Murphy mass operator use for GMO and Λ–Σ?",
+  "statement": "Murphy mass operator, GMO and Λ–Σ⁰: record both time orientations, adopt neither.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "q0",
+    "accuracy"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Record both, adopt neither",
+      "chosen": true
+    },
+    {
+      "label": "Keep forward σ, record negative",
+      "chosen": false
+    },
+    {
+      "label": "Adopt reversed σ⁻¹",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L145",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L145",
+      "quote": "Record both, adopt neither … Keep forward σ, record negative … Adopt reversed σ⁻¹ … but nothing fixes the sign of ε yet. --> dlex/time?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11307",
+      "url": "https://github.com/litlfred/qou/pull/11307"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-s9zb"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-04-eightfold-flavour-s1-gap-map.md`; bean `qou-s9zb`; PR #11307"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 145"
+    }
+  ],
+  "summary": "Murphy mass operator, GMO and Λ–Σ⁰: record both time orientations, adopt neither",
+  "createdAt": "2026-12-04",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L145",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11307",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

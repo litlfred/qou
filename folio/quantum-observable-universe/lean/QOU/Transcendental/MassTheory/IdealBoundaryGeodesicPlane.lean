@@ -60,6 +60,7 @@ Archimedean (ℝ): coordinates, `Real.sqrt` via `hemisphere` — §7c.
 
 import QOU.Transcendental.MassTheory.GeodesicFaceH3
 import Mathlib.Topology.Compactification.OnePoint.Basic
+import QOU.Core.SignedAreaVerticalPlane
 
 namespace QOU.Archimedean
 
@@ -71,57 +72,16 @@ compactification.  The four ideal vertices of an ideal tetrahedron are four
 `BdryPoint`s. -/
 abbrev BdryPoint := OnePoint (ℝ × ℝ)
 
-/-- **Twice the signed area** of the Euclidean triangle `(u, v, w)` — equivalently
-the 2-D cross product of `v - u` and `w - u`.  It vanishes exactly when `w` lies on
-the line through `u` and `v`, and its sign says which side of that line `w` is on.
-This single scalar carries both the vertical-plane equation (`= 0`) and its oriented
-half-space (sign), so the whole vertical-face story is expressed through it. -/
-def sarea (u v w : ℝ × ℝ) : ℝ :=
-  (v.1 - u.1) * (w.2 - u.2) - (v.2 - u.2) * (w.1 - u.1)
+/-! ### Signed area and vertical planes through `∞`
 
-/-- `sarea` written out as an affine functional of its last argument:
-`sarea u v w = (u.2 − v.2)·w.1 + (v.1 − u.1)·w.2 + (u.1 v.2 − u.2 v.1)`. -/
-theorem sarea_affine (u v w : ℝ × ℝ) :
-    sarea u v w = (u.2 - v.2) * w.1 + (v.1 - u.1) * w.2 + (u.1 * v.2 - u.2 * v.1) := by
-  simp only [sarea]; ring
+`sarea`, `verticalPlaneThrough b c` (the vertical geodesic plane through `∞`, `b`, `c`: a
+point lies on it iff its horizontal projection is on the line `bc`, at any height) and the
+oriented half-space `verticalHalfSpaceThrough b c i` are ring algebra, stated over any
+commutative ring in `QOU.Core.SignedAreaVerticalPlane` and re-exported here under their
+old names. -/
 
-/-- Swapping the two spanning points negates the signed area. -/
-theorem sarea_swap (u v w : ℝ × ℝ) : sarea v u w = - sarea u v w := by
-  simp only [sarea]; ring
-
-/-! ### Vertical planes through `∞` and two finite boundary points -/
-
-/-- **The vertical geodesic plane through `∞`, `b`, `c`** (`b, c` finite): the
-Euclidean vertical plane over the line through `b` and `c` in `∂H³`.  A point of
-`ℝ³` lies on it iff its horizontal projection is on that line, i.e. iff the signed
-area of `(b, c, projection)` vanishes — at ANY height, which is what "vertical"
-means.  (This is `geodesicPlaneThrough ∞ b c`; the geodesic classification above is
-the sole cited input.) -/
-def verticalPlaneThrough (b c : ℝ × ℝ) : Set (Fin 3 → ℝ) :=
-  {p | sarea b c (p 0, p 1) = 0}
-
-/-- **The oriented vertical half-space** cut by `verticalPlaneThrough b c`, on the
-side of the far vertical line over the finite reference point `i`.  A point is in it
-iff its projection lands strictly on the same side of the line `bc` as `i` does —
-detected by the two signed areas having the same (nonzero) sign, i.e. positive
-product.  In an ideal tetrahedron with a face through `∞, b, c`, the interior
-reference `i` is the opposite (fourth) vertex, so this is the half-space "toward the
-interior". -/
-def verticalHalfSpaceThrough (b c i : ℝ × ℝ) : Set (Fin 3 → ℝ) :=
-  {p | 0 < sarea b c i * sarea b c (p 0, p 1)}
-
-/-- The oriented half-space lies on one side of its plane: on the plane the signed
-area is `0`, so the defining strict product cannot be positive.  (A sanity link
-between the half-space and its bounding geodesic plane, both defined from the same
-two vertices.) -/
-theorem verticalHalfSpaceThrough_disjoint_plane (b c i : ℝ × ℝ) :
-    Disjoint (verticalHalfSpaceThrough b c i) (verticalPlaneThrough b c) := by
-  rw [Set.disjoint_left]
-  rintro p hp hpl
-  simp only [verticalHalfSpaceThrough, Set.mem_setOf_eq] at hp
-  simp only [verticalPlaneThrough, Set.mem_setOf_eq] at hpl
-  rw [hpl, mul_zero] at hp
-  exact lt_irrefl 0 hp
+export QOU.Core.SignedAreaVerticalPlane (sarea sarea_affine sarea_swap verticalPlaneThrough
+  verticalHalfSpaceThrough verticalHalfSpaceThrough_disjoint_plane)
 
 /-! ### The geodesic faces used downstream
 

@@ -12,7 +12,7 @@ $$
 
 in which the **body order $n$ is the vertical (jet) degree** of the prolonged
 Seiberg--Witten differential
-([Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation)), the $n$-body term is
+([Abelianisation of the MI integral on exceptional divisors](#conj:mi-sw-abelianisation)), the $n$-body term is
 $m_e$ times the $n$-th prolonged SW period, and that period is the algebraic
 residue sum of [The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum) taken
 over the **hyperbolic** components only (non-hyperbolic components contribute

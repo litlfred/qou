@@ -85,6 +85,7 @@ Anchor: the MUON pin, which is the only convention-free one — the proton pin i
 fixed *through* `F_Bor` and so presupposes what is under test.
 """
 
+import json
 import os
 import subprocess
 import sys
@@ -124,12 +125,22 @@ QB_ERR = mp.mpf(str(C.Q_BETA_MEV_ERR))
 # it is perturbed below. Reconstructing F rather than re-deriving it costs ~1.5e-8
 # absolute on z_decay -- 0.02 sigma against a 0.386 gap, and asserted as a
 # tolerance rather than assumed away.
-F_REQUIRED_TRM = mp.mpf("1.75923699054610623")
+_ADMISSIBLE_BASE_W = json.loads(
+    (HERE / "qbeta-d-frame-admissible-base-correction-search.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+_REQ_MARKOV_W = json.loads(
+    (HERE / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
 
 # Committed values this probe must reproduce before its bars mean anything.
 COMMITTED_Z_CAP = mp.mpf("0.6126880506382724")
 COMMITTED_Z_MASS = mp.mpf("0.6128126508361218")
-COMMITTED_Z_DECAY = mp.mpf("0.998500302563013")
+COMMITTED_Z_DECAY = mp.mpf(str(_REQ_MARKOV_W["data"]["required"]["tr_M base"]["z_required"]))
 K_WALL_PCT = mp.mpf("6.31")          # Step 14: closest parameter-free K correction
 
 

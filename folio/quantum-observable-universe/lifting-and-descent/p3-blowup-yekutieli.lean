@@ -33,7 +33,7 @@ existence of a finite obstruction level `n*` at which lifting first fails.
   archimedean structure is used.
 
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli.md
--- Ref: [yekutieli2010] https://doi.org/10.1007/s00029-010-0029-8
+-- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 -/
 
 namespace QOU.FluidDynamics

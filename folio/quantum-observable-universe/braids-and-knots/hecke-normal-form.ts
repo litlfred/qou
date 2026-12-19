@@ -12,7 +12,7 @@ export default definition({
   label: "def:hecke-normal-form",
   defines: ["hecke-normal-form"],
   title: "Hecke normal form in $H_n(q)$",
-  lean: { ref: "qou:QOU.Braiding.HeckeNormalForm",
+  lean: { ref: "qou:HeckeNormalForm",
     validation: "not_checked",
   },
   uses: ["rem:hecke-algebra-from-braiding"],

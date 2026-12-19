@@ -5,7 +5,7 @@ richer structure: $\varepsilon$ is a **sheaf** of infinitesimals
 across a scheme $X$, with $q(x) = 1 + \varepsilon(x)$ varying
 locally from patch to patch.
 
-## Setup
+**Setup**
 
 Let $X$ be the scheme of quantum observable universes (underlying
 the categorical aether of this paper). Following the
@@ -32,7 +32,7 @@ $$
 sending each surreal-valued point to its classical real shadow
 by stripping infinitesimal fluctuations.
 
-## Conjecture
+**Conjecture**
 
 The aether parameter is not a global constant $q \in \mathbb{R}$
 but a **section of the structure sheaf** valued in $\mathcal{O}$:
@@ -64,7 +64,7 @@ Equivalently, $q(x) = 1 + (q_0 - 1) + \delta(x)$ where $\delta(x)$
 is a strictly-infinitesimal local fluctuation with zero mean and
 birthday-ordered magnitude distribution.
 
-## Significance
+**Significance**
 
 1. **Halo structure**: every classical real point of $X$ is
  surrounded by a *halo* (monad) of infinitesimally-fluctuated
@@ -84,7 +84,7 @@ birthday-ordered magnitude distribution.
  $\ordw(\cdot)$ — which, by locality, can vary in a neighbourhood
  of $x_0$.
 
-## Relation to existing conjectures
+**Relation to existing conjectures**
 
 This conjecture refines Hahn-series
 aether: instead of $q$ being a single
@@ -96,7 +96,7 @@ to the sheaf-theoretic setting: the archimedean QOU is the
 standard-part *sheaf-morphism* of the surreal QOU, not a
 single-point morphism.
 
-## Proof strategy
+**Proof strategy**
 
 **Mathematical layer (existence of local sheaf structure)**:
 

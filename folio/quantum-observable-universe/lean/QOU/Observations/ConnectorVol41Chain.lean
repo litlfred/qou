@@ -28,6 +28,9 @@ The connecting braid is `g = μ e⁻¹`.
 
 The Casson–Rivin volume maximisation (`2·Cl₂(π/3) = Vol(4₁)`) and `PuncturedTorusBundleCitations`
 live in `QOU.Transcendental.Observations.ConnectorVol41ChainReal`.
+(C1), that conjugate monodromies give homeomorphic bundles, is proved in
+`QOU.Observations.MappingTorus` and `QOU.Transcendental.Observations.MappingTorusHomeomorph`;
+the layered triangulation of `RL` is computed in `QOU.Observations.LayeredTriangulation`.
 
 -- Ref: [gueritaud2006] F. Guéritaud, Geom. Topol. 10 (2006) 1239-1284
 -- Ref: [thurston1978] Ch. 4

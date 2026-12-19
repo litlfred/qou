@@ -42,6 +42,7 @@ for _d in ("hecke", "habiro", "substrate"):
     if _p not in _sys.path:
         _sys.path.insert(0, _p)
 import _path_bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
@@ -63,7 +64,7 @@ E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))      # 𝔈₀ ≈ 4.186 MeV (CAL-3)
 
 # Bond types as 2-nucleon (Z,N) sub-braids, all at H_6.
 BOND_ZN = {"pn": (1, 1), "pp": (2, 0), "nn": (0, 2)}
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 AME = {"D": _ame_nstr(AME_B_DEUTERON_MEV_VALIDATION, 30), "T": _ame_nstr(AME_B_TRITIUM_MEV_VALIDATION, 30), "3He": "7.7180", "4He": _ame_nstr(AME_B_HE4_MEV_VALIDATION, 30)}
 
 _ydict = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))

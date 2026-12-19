@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T19:16:47.434361+00:00",
-  "commitSha": "3bcef480089d221f6c005cd40a40b5a95c608df0",
+  "computedAt": "2026-12-19T03:28:54.663953+00:00",
+  "commitSha": "b0eab52525751903f7075eb59996d2b3b335cdc8",
   "assertions": [
     {
       "name": "tr_M^D(e_(1^3)) = 0 (Ocneanu weight of (1^3) vanishes under D)",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "spectral-decomposition-qvalue-d",
   "scriptFile": "spectral_decomposition_qvalue_d.py",
   "scriptHash": "5777c3bd8a9b",
-  "scriptCommitSha": "d41c6670db89b50dde9914d70f862a19a3516495",
+  "scriptCommitSha": "b0eab52525751903f7075eb59996d2b3b335cdc8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

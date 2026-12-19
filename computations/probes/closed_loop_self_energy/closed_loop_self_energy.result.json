@@ -131,7 +131,7 @@
         "grep_pattern": "(^|[^A-Za-z\\\\])(a_q|L_q)\\s*(=|\\\\coloneqq|:=)",
         "hits_total": 3,
         "vortex_core_hits": [
-          "/home/user/qou/folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation-steps.md:29:The arc-length factor $(2\\pi/L)^2$ is a change of unit, not part of the algebraic operator. All units are restored at once by the single factor $\\hbar_q / L_q^2$ below. So $L_q$ is the length in that normalisation: matching $\\hbar_q$ times the arc-length eigenvalue $(2\\pi[k]_q/L)^2$ sets $L_q = L/(2\\pi)$, whereas writing $(2\\pi[k]_q/L_q)^2$ at $L_q = L$ would differ from $\\lambda_k^{(q)}$ below by the factor $4\\pi^2/\\hbar_q$."
+          "/home/user/qou/folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation-steps.md:29:The arc-length factor $(2\\pi/L)^2$ is a change of unit, not part of the algebraic operator. All units are restored at once by the single factor $\\hbar_q / L_q^2$ below. So $L_q$ is the length in that normalisation: matching $\\hbar_q$ times the arc-length eigenvalue $(2\\pi[k]_q/L)^2$ sets $L_q = L/(2\\pi)$, whereas writing $(2\\pi[k]_q/L_q)^2$ at $L_q = L$ would differ from $\\lambda_k^{(q)}$ below by the factor $4\\pi^2/\\hbar_q$."
         ]
       }
     },

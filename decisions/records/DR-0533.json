@@ -1,0 +1,115 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0533",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Item 2 of the Deligne/global-KZ work, the Reeb-invariance input to P2, is closed by regularity at infinity (option A)",
+  "decides": "How should item 2, the Reeb-invariance input, be closed?",
+  "statement": "Item 2 of the Deligne/global-KZ work, the Reeb-invariance input to P2, is closed by regularity at infinity (option A).",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: regularity at infinity",
+      "chosen": true
+    },
+    {
+      "label": "B: bound B's pole order",
+      "chosen": false
+    },
+    {
+      "label": "C: name Reeb as an input",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L141",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L141",
+      "quote": "A: regularity at infinity … B: bound B's pole order … C: name Reeb as an input"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11127",
+      "url": "https://github.com/litlfred/qou/pull/11127"
+    },
+    {
+      "kind": "file",
+      "ref": "thread 'Close Deligne and global KZ blockers'; PR #11127; `docs/audits/2026-12-03-triple-collision-residue-eigenvalue-route.md`"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 141"
+    }
+  ],
+  "summary": "Item 2 of the Deligne/global-KZ work, the Reeb-invariance input to P2, is closed by regularity at infinity (option A)",
+  "createdAt": "2026-12-03",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L141",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11127",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

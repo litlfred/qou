@@ -304,11 +304,11 @@ noncomputable def trivialModel :
     have hpi2 : (2 : ℝ) ≤ Real.pi := Real.two_le_pi
     rw [hq2_val, div_lt_one (by linarith)]
     linarith
-  have ha3_nonneg : 0 ≤ (hbarQ q) ^ 2 * ewHabiroNorm q :=
+  have ha3_nonneg : 0 ≤ ewLoopContraction q * ewHabiroNorm q :=
     mul_nonneg (sq_nonneg _) ha2_nonneg
   have ha1_gt2 : 2 < ewFixedPointConst q := by
     unfold ewFixedPointConst ewDressedTreeComplexity ewBareCrossingComplexity
-    rw [ewBringZeroMode_eq_one_div_pi, hq2_val]
+    rw [ewBringZeroMode_eq_one_div_pi, hq2_val, Ring.inverse_eq_inv']
     have h4 : 2 < qIntBal q 4 := hqbal_gt_two 4 (by omega)
     have h6 : 2 < qIntBal q 6 := hqbal_gt_two 6 (by omega)
     have h8 : 2 < qIntBal q 8 := hqbal_gt_two 8 (by omega)
@@ -319,7 +319,7 @@ noncomputable def trivialModel :
     have hz_pos : 0 < 1 / Real.pi := div_pos zero_lt_one hπ_pos
     linarith
   obtain ⟨α_v, hα_v_pos, hα_v_eq⟩ :=
-    exists_pos_ew_cubic_root ((hbarQ q) ^ 2 * ewHabiroNorm q) (ewHabiroNorm q)
+    exists_pos_ew_cubic_root (ewLoopContraction q * ewHabiroNorm q) (ewHabiroNorm q)
       (ewFixedPointConst q) ha3_nonneg ha2_lt1 ha1_gt2
   have hew_fp : IsElectroweakVevFixedPoint q α_v := by
     rw [ewFixedPoint_iff_cubic q α_v (ne_of_gt hα_v_pos)]

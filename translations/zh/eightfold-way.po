@@ -22,13 +22,8 @@ msgstr "由三股辫结得到的 $A_2$ 根系"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "$q$-Deformation and the hyperbolic weight lattice"
-msgstr "$q$-形变与双曲权格"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "Flavor representations and charge assignments"
-msgstr "味表示与电荷指派"
+msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
+msgstr "$q$-形变权格与味荷指派"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
@@ -37,20 +32,40 @@ msgstr "经由张量分解的介子八重态"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Baryon multiplets and the Borromean decuplet"
-msgstr "重子多重态与博罗梅安十重态"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr "由八元数稳定化得到的色代数"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "The knot–particle–force dictionary"
-msgstr "纽结–粒子–力词典"
+msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
+msgstr "量子 Schur–Weyl 对偶、Borromean 十重态与重子八重态"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Open problems in flavor and gauge structure"
-msgstr "味结构与规范结构中的未决问题"
+msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
+msgstr "组元磁矩、轴矢耦合与环面九重态混合"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
+msgstr "味–力词典、极化率闭合与未决结构问题"
+
+#~ msgctxt "title"
+#~ msgid "$q$-Deformation and the hyperbolic weight lattice"
+#~ msgstr "$q$-形变与双曲权格"
+
+#~ msgctxt "title"
+#~ msgid "Flavor representations and charge assignments"
+#~ msgstr "味表示与电荷指派"
+
+#~ msgctxt "title"
+#~ msgid "Baryon multiplets and the Borromean decuplet"
+#~ msgstr "重子多重态与博罗梅安十重态"
+
+#~ msgctxt "title"
+#~ msgid "The knot–particle–force dictionary"
+#~ msgstr "纽结–粒子–力词典"
+
+#~ msgctxt "title"
+#~ msgid "Open problems in flavor and gauge structure"
+#~ msgstr "味结构与规范结构中的未决问题"

@@ -24,110 +24,192 @@ nothing wired.
 """
 from __future__ import annotations
 
-import json
+import os
 import pathlib
 import sys
 
+import mpmath as mp
+
 HERE = pathlib.Path(__file__).resolve()
 COMP = HERE.parent.parent          # computations
-sys.path.insert(0, str(COMP))
+for _p in (str(COMP), str(COMP / "substrate"), str(COMP / "hecke"),
+           str(COMP.parent / "tools" / "qou-substrate" / "python")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import _path_bridge  # noqa: F401, E402
 
-try:
-    from mass_at_3A_proper import markov_trace_3A
-except Exception as e:  # noqa: BLE001
-    print(f"FATAL: import markov_trace_3A failed: {type(e).__name__}: {e}")
-    sys.exit(2)
+from _precision import fmt, set_compute_dps  # noqa: E402
 
-# proton = (Z=1, N=0), neutron = (Z=0, N=1): single nucleon → 3 strands → H_3,
-# no inter-nucleon interface (include_inter is a no-op at A=1).
-p = markov_trace_3A(1, 0)
-n = markov_trace_3A(0, 1)
-print(f"proton  total tr_M = {p['total']:+.8e}  ({p['n_partitions']} partitions, {p['n_gens']} gens)")
-print(f"neutron total tr_M = {n['total']:+.8e}")
+DPS = 85
+set_compute_dps(DPS)
+
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from hecke_characters import build_seminormal_matrices_mp, partitions_of, young_hooks  # noqa: E402
+from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
+from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric as _yw  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+
+q0 = q_at(DPS)
+
+
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
+def _q_int_mp(k: int, q: mp.mpf) -> mp.mpf:
+    if k == 0:
+        return mp.mpf(0)
+    return (q ** k - q ** (-k)) / (q - mp.mpf(1) / q)
+
+
+def _qfac_mp(n: int, q: mp.mpf) -> mp.mpf:
+    res = mp.mpf(1)
+    for k in range(1, n + 1):
+        res *= _q_int_mp(k, q)
+    return res
+
+
+def _dim_q_mp(shape: tuple[int, ...], q: mp.mpf) -> mp.mpf:
+    num = _qfac_mp(sum(shape), q)
+    den = mp.mpf(1)
+    for hk in young_hooks(shape):
+        den *= _q_int_mp(hk, q)
+    return num / den
+
+
+def _chi_word_mp(sigmas, dim: int, word) -> mp.mpf:
+    I = mp.eye(dim)
+    M = mp.eye(dim)
+    for c, d, g in word:
+        M = M * (mp.mpf(c) * sigmas[g] + mp.mpf(d) * I)
+    return mp.fsum(M[i, i] for i in range(dim))
+
+
+def _markov_trace_3A_mp(Z: int, N: int) -> dict:
+    """85-dps mpmath evaluation of markov_trace_3A at A = Z + N = 1 (H_3)."""
+    n_strands = 3 * (Z + N)
+    n_gens = n_strands - 1
+    word = atom_braid_word_3A(Z, N, q=q0)
+    nfac = _qfac_mp(n_strands, q0)
+    total = mp.mpf(0)
+    per_partition = []
+    for sh_list in partitions_of(n_strands):
+        shape = tuple(sh_list)
+        sigmas, dim, _ = build_seminormal_matrices_mp(shape, q0)
+        if dim == 0:
+            continue
+        dq = _dim_q_mp(shape, q0)
+        w = (dq * dq) / nfac
+        chi = _chi_word_mp(sigmas, dim, word)
+        contrib = w * chi / mp.mpf(dim)
+        total += contrib
+        per_partition.append({
+            "partition": shape, "dim": dim, "w": w,
+            "chi": chi, "contrib": contrib,
+        })
+    return {
+        "total": total,
+        "per_partition": per_partition,
+        "n_partitions": len(per_partition),
+        "n_gens": n_gens,
+    }
+
+
+# proton = (Z=1, N=0), neutron = (Z=0, N=1): single nucleon → 3 strands → H_3.
+p = _markov_trace_3A_mp(1, 0)
+n = _markov_trace_3A_mp(0, 1)
+print(f"proton  total tr_M = {float(p['total']):+.8e}  ({p['n_partitions']} partitions, {p['n_gens']} gens)")
+print(f"neutron total tr_M = {float(n['total']):+.8e}")
 
 pp = {tuple(r["partition"]): r for r in p["per_partition"]}
 nn = {tuple(r["partition"]): r for r in n["per_partition"]}
 shapes = sorted(set(pp) | set(nn), key=lambda s: (len(s), s))
 
 print("\n per-λ  n−p  breakdown:")
-rows = []
-sum_abs = 0.0
+rows_mp = []
+sum_abs = mp.mpf(0)
 for s in shapes:
     rp, rn = pp.get(s, {}), nn.get(s, {})
-    cp, cn = rp.get("contrib", 0.0), rn.get("contrib", 0.0)
-    chi_p, chi_n = rp.get("chi", 0.0), rn.get("chi", 0.0)
+    cp, cn = rp.get("contrib", mp.mpf(0)), rn.get("contrib", mp.mpf(0))
+    chi_p, chi_n = rp.get("chi", mp.mpf(0)), rn.get("chi", mp.mpf(0))
     dim = rp.get("dim", rn.get("dim", 0))
     dc = cn - cp
     sum_abs += abs(dc)
-    rows.append({"partition": list(s), "dim": dim, "chi_p": chi_p, "chi_n": chi_n,
-                 "contrib_p": cp, "contrib_n": cn, "delta_contrib": dc})
-    print(f"  λ={str(s):>14} dim={dim} χ_p={chi_p:+.4e} χ_n={chi_n:+.4e} Δcontrib={dc:+.4e}")
+    rows_mp.append({"partition": list(s), "dim": dim, "chi_p": chi_p, "chi_n": chi_n,
+                    "contrib_p": cp, "contrib_n": cn, "delta_contrib": dc})
+    print(f"  λ={str(s):>14} dim={dim} χ_p={float(chi_p):+.4e} χ_n={float(chi_n):+.4e} Δcontrib={float(dc):+.4e}")
 
 scalar = n["total"] - p["total"]                       # coherent: extract AFTER Σ_λ
-ratio = abs(scalar) / sum_abs if sum_abs else float("nan")
-print(f"\n coherent   |Σ_λ Δcontrib_λ|  = |Δtr_M| = {abs(scalar):.6e}")
-print(f" observe-last  Σ_λ |Δcontrib_λ|        = {sum_abs:.6e}")
-print(f" CANCELLATION RATIO (coherent/incoherent) = {ratio:.4f}"
-      + (f"   ⇒  {1/ratio:.1f}× suppression" if ratio and ratio < 1 else ""))
+ratio = abs(scalar) / sum_abs if sum_abs != 0 else mp.nan
+print(f"\n coherent   |Σ_λ Δcontrib_λ|  = |Δtr_M| = {float(abs(scalar)):.6e}")
+print(f" observe-last  Σ_λ |Δcontrib_λ|        = {float(sum_abs):.6e}")
+print(f" CANCELLATION RATIO (coherent/incoherent) = {float(ratio):.4f}"
+      + (f"   ⇒  {float(1/ratio):.1f}× suppression" if ratio and ratio < 1 else ""))
 print(" Δcontrib sign per λ:",
-      [(r["partition"], "+" if r["delta_contrib"] >= 0 else "−") for r in rows])
+      [(r["partition"], "+" if r["delta_contrib"] >= 0 else "−") for r in rows_mp])
 
 # --- canonical Wenzl y_λ confirmation: could a NEGATIVE y_λ flip the sign? ---
 print("\n canonical Wenzl y_λ re-weighting (rigor check vs Plancherel above):")
-canon = {}
-try:
-    from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric as _yw
-    from q_parameter import Q as _Q0
-    q0 = float(_Q0)
-    ctot = ctot_abs = 0.0
-    for r in rows:
-        s = tuple(r["partition"])
-        dchi = r["chi_n"] - r["chi_p"]
-        y = float(_yw(s, q0))
-        cdc = y * dchi
-        ctot += cdc
-        ctot_abs += abs(cdc)
-        r["y_wenzl"] = y
-        r["delta_contrib_canonical"] = cdc
-        print(f"  λ={str(s):>12} y_λ={y:+.4e} ({'+' if y >= 0 else '−'}) Δcontrib_canon={cdc:+.4e}")
-    canon_ratio = abs(ctot) / ctot_abs if ctot_abs else float("nan")
-    all_pos = all(r.get("y_wenzl", 1.0) > 0 for r in rows)
-    print(f" canonical cancellation ratio = {canon_ratio:.4f}  (all y_λ > 0: {all_pos})")
-    canon = {"q0": q0, "canonical_ratio": canon_ratio, "all_y_lambda_positive": all_pos}
-except Exception as e:  # noqa: BLE001
-    print(f" canonical y_λ check skipped: {type(e).__name__}: {e}")
-    canon = {"error": f"{type(e).__name__}: {e}"}
+ctot = mp.mpf(0)
+ctot_abs = mp.mpf(0)
+for r in rows_mp:
+    s = tuple(r["partition"])
+    dchi = r["chi_n"] - r["chi_p"]
+    y = _yw(s, q0)
+    cdc = y * dchi
+    ctot += cdc
+    ctot_abs += abs(cdc)
+    r["y_wenzl"] = y
+    r["delta_contrib_canonical"] = cdc
+    print(f"  λ={str(s):>12} y_λ={float(y):+.4e} ({'+' if y >= 0 else '−'}) Δcontrib_canon={float(cdc):+.4e}")
+canon_ratio = abs(ctot) / ctot_abs if ctot_abs != 0 else mp.nan
+all_pos = all(r["y_wenzl"] > 0 for r in rows_mp)
+print(f" canonical cancellation ratio = {float(canon_ratio):.4f}  (all y_λ > 0: {all_pos})")
+canon = {
+    "q0": _fmt(q0),
+    "canonical_ratio": _fmt(canon_ratio),
+    "all_y_lambda_positive": bool(all_pos),
+}
 
-canon_ratio = canon.get("canonical_ratio", ratio)
-if ratio < 0.5 or (canon_ratio < 0.5):
+if ratio < mp.mpf("0.5") or (canon_ratio < mp.mpf("0.5")):
     verdict = (f"CANCELLATION CONFIRMED — coherent collapse suppresses the per-λ n-p "
-               f"content (Plancherel ratio {ratio:.3f}); observe-last retains it. Supports S2.")
+               f"content (Plancherel ratio {float(ratio):.3f}); observe-last retains it. Supports S2.")
 else:
-    verdict = (f"S2 REFUTED — NO cancellation (Plancherel ratio {ratio:.3f}, canonical-Wenzl "
-               f"{canon_ratio:.3f}). All per-λ n-p contributions are SAME sign (Δχ^λ<0 every "
+    verdict = (f"S2 REFUTED — NO cancellation (Plancherel ratio {float(ratio):.3f}, canonical-Wenzl "
+               f"{float(canon_ratio):.3f}). All per-λ n-p contributions are SAME sign (Δχ^λ<0 every "
                f"block; all y_λ>0) ⇒ coherent = incoherent; observe-last recovers nothing. The "
                f"c_3 order gap is NOT a collapse artifact ⇒ amplification is the genuine f-map / "
                f"anchor-dependent brane-tower level (consistent with #1887). Owner-confirmed "
                f"collapse-cancellation hypothesis (PR #1895) is the NEGATIVE branch it anticipated.")
 print("\nVERDICT:", verdict)
 
+rows = [
+    {
+        "partition": r["partition"],
+        "dim": r["dim"],
+        "chi_p": _fmt(r["chi_p"]),
+        "chi_n": _fmt(r["chi_n"]),
+        "contrib_p": _fmt(r["contrib_p"]),
+        "contrib_n": _fmt(r["contrib_n"]),
+        "delta_contrib": _fmt(r["delta_contrib"]),
+        "y_wenzl": _fmt(r["y_wenzl"]),
+        "delta_contrib_canonical": _fmt(r["delta_contrib_canonical"]),
+    }
+    for r in rows_mp
+]
+
 witness = {
     "computation": "qbeta_perlambda_collapse_cancellation",
     "description": "S2 core: does the coherent Σ_λ collapse cancel per-λ n-p content? (Q_β residue-A, PR #1895 follow-up)",
     "discipline": "mechanism test at production q₀; canonical χ^λ; Plancherel + canonical-Wenzl weightings; no fit; c_3 cal-anchored; nothing wired",
-    "proton_total": p["total"], "neutron_total": n["total"],
-    "coherent_abs": abs(scalar), "observe_last_sum_abs": sum_abs,
-    "cancellation_ratio_plancherel": ratio, "canonical": canon,
+    "proton_total": _fmt(p["total"]), "neutron_total": _fmt(n["total"]),
+    "coherent_abs": _fmt(abs(scalar)), "observe_last_sum_abs": _fmt(sum_abs),
+    "cancellation_ratio_plancherel": _fmt(ratio), "canonical": canon,
     "per_partition": rows, "verdict": verdict,
 }
 out = HERE.parent / "qbeta-perlambda-collapse-cancellation.witness.json"
-import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-_d = _os.path.dirname(_os.path.abspath(__file__))
-while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-    _d = _os.path.dirname(_d)
-_sys.path.insert(0, _os.path.join(_d, "substrate"))
-from witness_base import WitnessBuilder  # noqa: E402
-WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
-witness["scriptFile"] = _os.path.basename(__file__)
-out.write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
+witness["scriptFile"] = os.path.basename(__file__)
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 print("witness ->", out.name)

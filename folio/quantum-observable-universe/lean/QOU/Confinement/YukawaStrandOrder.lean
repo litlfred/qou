@@ -64,11 +64,27 @@ namespace QOU.QuarkState.YukawaStrandOrder
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+/-- `Ring.inverse a = b` from `a * b = 1`. -/
+theorem inv_of_mul_eq_one {a b : K} (h : a * b = 1) : ri a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc ri a = ri a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
+
+/-- `[2]⁻¹ = q/(q² + 1)` for a unit `q` with `q² + 1` a unit. -/
+theorem inv_qTwo {q : K} (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ri (q + ri q) = q * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  apply inv_of_mul_eq_one
+  · linear_combination ((ri (q ^ 2 + 1))) * e + (1) * e2
 
 /-- The Jimbo crossing on `V ⊗ V`. -/
-def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - q⁻¹, 0; 0, 0, 0, q]
+noncomputable def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  !![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - ri q, 0; 0, 0, 0, q]
 
 /-- The swap of the two tensor factors. -/
 def swap : Matrix (Fin 4) (Fin 4) K := !![1, 0, 0, 0; 0, 0, 1, 0; 0, 1, 0, 0; 0, 0, 0, 1]
@@ -77,12 +93,12 @@ def swap : Matrix (Fin 4) (Fin 4) K := !![1, 0, 0, 0; 0, 0, 1, 0; 0, 1, 0, 0; 0,
 def Cc : Matrix (Fin 4) (Fin 4) K := !![0, 0, 0, 1; 0, 0, 1, 0; 0, 1, 0, 0; 1, 0, 0, 0]
 
 /-- Right-line projector `P_R = [2]⁻¹(q − Ř)` of the corpus crossing. -/
-def PR (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  (q + q⁻¹)⁻¹ • (q • (1 : Matrix (Fin 4) (Fin 4) K) - Rc q)
+noncomputable def PR (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  ri (q + ri q) • (q • (1 : Matrix (Fin 4) (Fin 4) K) - Rc q)
 
 /-- Right-line projector of the strand-flipped crossing `P·Ř·P`. -/
-def PRflip (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  (q + q⁻¹)⁻¹ • (q • (1 : Matrix (Fin 4) (Fin 4) K) - swap * Rc q * swap)
+noncomputable def PRflip (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  ri (q + ri q) • (q • (1 : Matrix (Fin 4) (Fin 4) K) - swap * Rc q * swap)
 
 /-- The singlet of the corpus crossing, `q·ud − du`. -/
 def sing (q : K) : Fin 4 → K := ![0, q, -1, 0]
@@ -92,7 +108,7 @@ def singFlip (q : K) : Fin 4 → K := ![0, -1, q, 0]
 
 local macro "mat4" : tactic =>
   `(tactic| (ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> (try field_simp) <;> (try ring)))
+    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;> (try ring)))
 
 /-! ## 1. Charge conjugation relates the two orders -/
 
@@ -110,37 +126,57 @@ theorem PRflip_eq_conj (q : K) : PRflip q = Cc * PR q * Cc := by
     Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, h1]
 
 /-- The flipped crossing has the flipped singlet as its `−q⁻¹` line. -/
-theorem flip_mulVec_singFlip (q : K) (hq : q ≠ 0) :
-    (swap * Rc q * swap) *ᵥ singFlip q = (-q⁻¹) • singFlip q := by
+theorem flip_mulVec_singFlip (q : K) (hq : IsUnit q) :
+    (swap * Rc q * swap) *ᵥ singFlip q = (-ri q) • singFlip q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i; fin_cases i <;>
-    simp [swap, Rc, singFlip, mulVec, dotProduct, Fin.sum_univ_four, Matrix.mul_apply] <;>
-    field_simp <;> ring
+    simp [swap, Rc, singFlip, mulVec, dotProduct, Fin.sum_univ_four, Matrix.mul_apply]
+  · linear_combination (-1) * e
 
 /-- **The two orders swap the vev entries.** Corpus order: `ud ↦ q²/(q²+1)`, `du ↦ 1/(q²+1)`;
 flipped order: the reverse. -/
-theorem PRflip_diag (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    PR q 1 1 = q ^ 2 / (q ^ 2 + 1) ∧ PR q 2 2 = 1 / (q ^ 2 + 1) ∧
-      PRflip q 1 1 = 1 / (q ^ 2 + 1) ∧ PRflip q 2 2 = q ^ 2 / (q ^ 2 + 1) := by
+theorem PRflip_diag (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    PR q 1 1 = q ^ 2 * ri (q ^ 2 + 1) ∧ PR q 2 2 = 1 * ri (q ^ 2 + 1) ∧
+      PRflip q 1 1 = 1 * ri (q ^ 2 + 1) ∧ PRflip q 2 2 = q ^ 2 * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp [PR, PRflip, Rc, swap, Matrix.one_apply, Matrix.mul_apply, Fin.sum_univ_four] <;>
-    field_simp <;> ring
+    simp [PR, PRflip, Rc, swap, Matrix.one_apply, Matrix.mul_apply, Fin.sum_univ_four, hi]
+  · ring
+  · linear_combination ((ri (q ^ 2 + 1))) * e
+  · linear_combination ((ri (q ^ 2 + 1))) * e
+  · ring
 
 /-- The swap of entries is `q ↦ q⁻¹`. -/
-theorem entry_bar (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    q⁻¹ ^ 2 / (q⁻¹ ^ 2 + 1) = 1 / (q ^ 2 + 1) := by
-  have h4 : q⁻¹ ^ 2 + 1 = (q ^ 2 + 1) / q ^ 2 := by field_simp; ring
-  rw [h4, inv_pow, div_div_eq_mul_div]; field_simp
+theorem entry_bar (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ri q ^ 2 * ri (ri q ^ 2 + 1) = 1 * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have h4 : ri (ri q ^ 2 + 1) = q ^ 2 * ri (q ^ 2 + 1) := by
+    apply inv_of_mul_eq_one
+    · linear_combination ((ri (q ^ 2 + 1))*((ri q)*q + 1)) * e + (1) * e2
+  rw [h4]
+  · linear_combination ((ri (q ^ 2 + 1))*((ri q)*q + 1)) * e
 
 /-! ## 2. The left-handed vertex does not select an order -/
 
 /-- **The weak insertion `−h·(1 − P_R)` kills the singlet in both orders.** -/
-theorem weak_kills_singlet_both (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    (-(q - q⁻¹)) • (1 - PR q) *ᵥ sing q = 0 ∧
-      (-(q - q⁻¹)) • (1 - PRflip q) *ᵥ singFlip q = 0 := by
+theorem weak_kills_singlet_both (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    (-(q - ri q)) • (1 - PR q) *ᵥ sing q = 0 ∧
+      (-(q - ri q)) • (1 - PRflip q) *ᵥ singFlip q = 0 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
   constructor <;> (ext i; fin_cases i <;>
     simp [PR, PRflip, Rc, swap, sing, singFlip, mulVec, dotProduct, Fin.sum_univ_four,
-      Matrix.one_apply, Matrix.sub_apply, Matrix.mul_apply] <;>
-    field_simp <;> (try ring_nf) <;> simp)
+      Matrix.one_apply, Matrix.sub_apply, Matrix.mul_apply, hi])
+  all_goals first
+    | linear_combination (norm := ring1) (ri q - q) * ri (q ^ 2 + 1) * e + (ri q - q) * e2
+    | linear_combination (norm := ring1) (q - ri q) * ri (q ^ 2 + 1) * e + (q - ri q) * e2
+    | skip
+  · linear_combination (-q^2*(ri (q ^ 2 + 1)) - (ri (q ^ 2 + 1)) + 1) * e + ((q - 1)*(q + 1)) * e2
+  · linear_combination (-q^2*(ri (q ^ 2 + 1)) - (ri (q ^ 2 + 1)) + 1) * e + ((q - 1)*(q + 1)) * e2
 
 /-! ## 3. Pivotal partial traces: the order-free reduction does not use the vacuum -/
 
@@ -157,48 +193,59 @@ def ptrL (M : Matrix (Fin 4) (Fin 4) K) (a b : K) : Matrix (Fin 2) (Fin 2) K :=
     b * M ⟨2 + i.val, by omega⟩ ⟨2 + j.val, by omega⟩
 
 /-- **Matter-left reduction:** `diag(b·q²/(q²+1), a/(q²+1))`. -/
-theorem ptrR_PR (q a b : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    ptrR (PR q) a b = !![b * q ^ 2 / (q ^ 2 + 1), 0; 0, a / (q ^ 2 + 1)] := by
+theorem ptrR_PR (q a b : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ptrR (PR q) a b = !![b * q ^ 2 * ri (q ^ 2 + 1), 0; 0, a * ri (q ^ 2 + 1)] := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [ptrR, PR, Rc, Matrix.one_apply] <;> field_simp <;> ring
+    simp [ptrR, PR, Rc, Matrix.one_apply, hi]
+  · ring
+  · linear_combination ((ri (q ^ 2 + 1))*a) * e
 
 /-- **The reduction is a scalar (flavour-blind module map) iff `a = q²·b`.** -/
-theorem ptrR_scalar_iff (q a b : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem ptrR_scalar_iff (q a b : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     ptrR (PR q) a b 0 0 = ptrR (PR q) a b 1 1 ↔ a = q ^ 2 * b := by
   rw [ptrR_PR q a b hq h2]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons]
+  have e2 := Ring.mul_inverse_cancel _ h2
   constructor
-  · intro h; field_simp at h; linear_combination -h
-  · intro h; rw [h]; field_simp
+  · intro h; linear_combination (-(q ^ 2 + 1)) * h + (b * q ^ 2 - a) * e2
+  · intro h; rw [h]; ring
 
 /-- **With the bare pivot `K = diag(q, q⁻¹)` the matter-left reduction is `[2]⁻¹·1`.** -/
-theorem ptrR_PR_K (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    ptrR (PR q) q q⁻¹ = (q + q⁻¹)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  rw [ptrR_PR q q q⁻¹ hq h2]
-  have hq2 : q + q⁻¹ ≠ 0 := by
-    intro h; apply h2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply] <;> field_simp <;> ring
+theorem ptrR_PR_K (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ptrR (PR q) q (ri q) = ri (q + ri q) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  rw [ptrR_PR q q (ri q) hq h2, inv_qTwo hq h2]
+  have e := Ring.mul_inverse_cancel q hq
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
+  · linear_combination (q*(ri (q ^ 2 + 1))) * e
 
 /-- **Higgs-left: the left trace with `K⁻¹ = diag(q⁻¹, q)` on the Higgs strand is `[2]⁻¹·1`.**
 In this order the corpus crossing acts on Higgs ⊗ matter, so its projector is `PR q`. -/
-theorem ptrL_PR_Kinv (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    ptrL (PR q) q⁻¹ q = (q + q⁻¹)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  have hq2 : q + q⁻¹ ≠ 0 := by
-    intro h; apply h2
-    have : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-    rw [← this, h, mul_zero]
+theorem ptrL_PR_Kinv (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ptrL (PR q) (ri q) q = ri (q + ri q) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have hi := inv_qTwo hq h2
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [ptrL, PR, Rc, Matrix.one_apply] <;> field_simp <;> ring
+    simp [ptrL, PR, Rc, Matrix.one_apply, hi]
+  all_goals first
+    | linear_combination (norm := ring1) (ri q - q) * ri (q ^ 2 + 1) * e + (ri q - q) * e2
+    | linear_combination (norm := ring1) (q - ri q) * ri (q ^ 2 + 1) * e + (q - ri q) * e2
+    | linear_combination (norm := ring1) ri (q ^ 2 + 1) * e + e2
+    | linear_combination (norm := ring1) (-ri (q ^ 2 + 1)) * e - e2
+    | skip
+  · linear_combination (q*(ri (q ^ 2 + 1))) * e
+  · linear_combination (q*(ri (q ^ 2 + 1))) * e
 
 /-- **The vacuum breaks the balance.** Restricting the right reduction to the vev slot with the
 owner-ruled weight `1` (`tr e_H = 1`) returns the plain entries: `Φ` (vev `d`) gives the matter
 `u` slot `q²/(q²+1)`, `Φ̃` (vev `u`) gives the matter `d` slot `1/(q²+1)`; they differ unless
 `q² = 1`. -/
-theorem vev_restricted_entries (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    ptrR (PR q) 0 1 0 0 = q ^ 2 / (q ^ 2 + 1) ∧ ptrR (PR q) 1 0 1 1 = 1 / (q ^ 2 + 1) := by
+theorem vev_restricted_entries (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    ptrR (PR q) 0 1 0 0 = q ^ 2 * ri (q ^ 2 + 1) ∧ ptrR (PR q) 1 0 1 1 = 1 * ri (q ^ 2 + 1) := by
   rw [ptrR_PR q 0 1 hq h2, ptrR_PR q 1 0 hq h2]
   simp
 
@@ -209,10 +256,12 @@ def split (yu yd yn ye cPhi cConj : K) : K :=
   yd ^ 2 * cConj + yn ^ 2 * cPhi - yu ^ 2 * cPhi - ye ^ 2 * cConj
 
 /-- Matter-left weights `(c_Φ, c_Φ̃) = (q²/(q²+1), 1/(q²+1))`. -/
-def splitML (q yu yd yn ye : K) : K := split yu yd yn ye (q ^ 2 / (q ^ 2 + 1)) (1 / (q ^ 2 + 1))
+noncomputable def splitML (q yu yd yn ye : K) : K :=
+  split yu yd yn ye (q ^ 2 * ri (q ^ 2 + 1)) (1 * ri (q ^ 2 + 1))
 
 /-- Higgs-left weights `(c_Φ, c_Φ̃) = (1/(q²+1), q²/(q²+1))`. -/
-def splitHL (q yu yd yn ye : K) : K := split yu yd yn ye (1 / (q ^ 2 + 1)) (q ^ 2 / (q ^ 2 + 1))
+noncomputable def splitHL (q yu yd yn ye : K) : K :=
+  split yu yd yn ye (1 * ri (q ^ 2 + 1)) (q ^ 2 * ri (q ^ 2 + 1))
 
 /-- **Flavour-blind strengths give `0`, in either order.** Strengths depending only on the
 doublet slot (`y_u = y_ν = a`, `y_d = y_e = b`) cover every rule through the generation label,
@@ -225,14 +274,14 @@ theorem split_typeOnly (yq yl cPhi cConj : K) :
     split yq yq yl yl cPhi cConj = (yq ^ 2 - yl ^ 2) * (cConj - cPhi) := by
   unfold split; ring
 
-theorem split_typeOnly_matterLeft (q yq yl : K) (h2 : q ^ 2 + 1 ≠ 0) :
-    splitML q yq yq yl yl = -((yq ^ 2 - yl ^ 2) * ((q ^ 2 - 1) / (q ^ 2 + 1))) := by
-  unfold splitML split; field_simp; ring
+theorem split_typeOnly_matterLeft (q yq yl : K) :
+    splitML q yq yq yl yl = -((yq ^ 2 - yl ^ 2) * ((q ^ 2 - 1) * ri (q ^ 2 + 1))) := by
+  unfold splitML split; ring
 
 /-- **The type-only split is odd under the order swap.** -/
-theorem split_typeOnly_order_sum (q yq yl : K) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem split_typeOnly_order_sum (q yq yl : K) :
     splitML q yq yq yl yl + splitHL q yq yq yl yl = 0 := by
-  unfold splitML splitHL split; field_simp; ring
+  unfold splitML splitHL split; ring
 
 /-- **Order-free (balanced) weights:** `(y_d² − y_e² + y_ν² − y_u²)·κ`. -/
 theorem split_balanced (yu yd yn ye κ : K) :
@@ -243,13 +292,13 @@ theorem split_balanced_typeOnly (yq yl κ : K) : split yq yq yl yl κ κ = 0 := 
   unfold split; ring
 
 /-- **Matter-left minus Higgs-left.** -/
-theorem split_order_difference (q yu yd yn ye : K) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem split_order_difference (q yu yd yn ye : K) :
     splitML q yu yd yn ye - splitHL q yu yd yn ye =
-      (yd ^ 2 - ye ^ 2 - yn ^ 2 + yu ^ 2) * ((1 - q ^ 2) / (q ^ 2 + 1)) := by
-  unfold splitML splitHL split; field_simp; ring
+      (yd ^ 2 - ye ^ 2 - yn ^ 2 + yu ^ 2) * ((1 - q ^ 2) * ri (q ^ 2 + 1)) := by
+  unfold splitML splitHL split; ring
 
 /-- At `q = 1` the two orders agree (both weights `½`). -/
-theorem split_order_agree_at_one (yu yd yn ye : K) (h2 : (1 : K) ^ 2 + 1 ≠ 0) :
+theorem split_order_agree_at_one (yu yd yn ye : K) :
     splitML 1 yu yd yn ye = splitHL 1 yu yd yn ye := by
   unfold splitML splitHL split; ring
 
