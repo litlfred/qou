@@ -2417,7 +2417,7 @@
     "QOU.FluidDynamics.acoustic_horizon_conditions": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean",
       "lean_sha": "538105b141aa",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2547,7 +2547,7 @@
     "QOU.Information.gravitationalConstant": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/gravitational-constant.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean",
       "lean_sha": "85e357a49846",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2705,7 +2705,7 @@
       "value_deps": [
         "QOU.BraidKnot.ConfinementLevel.nonempty"
       ],
-      "lean_path": "folio/quantum-observable-universe/information-theory/big-bang-state.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/big-bang-state.lean",
       "lean_sha": "bf776c23f0a7",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
