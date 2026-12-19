@@ -3,6 +3,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
@@ -378,5 +379,84 @@ theorem I1S_closed (n : ℕ) :
       (1 / ((2 * n + 1 + j : ℕ) + 2 : ℝ) - ((n + 1) / (n + 3)) / ((2 * n + 1 + j : ℕ) + 1 : ℝ)
         + ((n + 1) / (n + 3)) * ((n + 1) / (n + 3) - 1) * J (2 * n + 1 + j) ((n + 1) / (n + 3))) := by
   rw [g1S_cov, Ik_integral (2 * n + 1) (by positivity)]
+
+/-! ### The small-`y` Riemann sum in closed form
+
+Near `y = 0` the 1S terms scale as `f_k(y)/y ≈ 16 e^{−4ky}(1 − 2ky)`, whose integral over `[0, ε]` is
+`Gs(kε)/k`. The sum `Σ_k (2 − Gs(kε))/k` is exact: `−2 ln(1 − e^{−4ε}) − 8ε e^{−4ε}/(1 − e^{−4ε})`
+(`riemann_sum_closed`), and it equals `−2 ln(4ε) − 2 + o(1)` (`riemann_sum_limit`). This is where the
+constant `2 + 4 ln 2` of the 1S series comes from. The remaining step, that the true terms differ from
+the scaled ones by a sum that vanishes as `ε → 0`, is not proved here. -/
+
+open Real in
+/-- `G(t) = 2 − 2e^{−4t} + 8t e^{−4t} = ∫₀ᵗ 16 e^{−4s}(1 − 2s) ds`, the scaled small-`y` mass. -/
+noncomputable def Gs (t : ℝ) : ℝ := 2 - 2 * exp (-4 * t) + 8 * t * exp (-4 * t)
+
+open Real in
+theorem riemann_sum_closed {ε : ℝ} (hε : 0 < ε) :
+    HasSum (fun n : ℕ => (2 - Gs ((n + 1) * ε)) / (n + 1))
+      (-2 * log (1 - exp (-4 * ε)) - 8 * ε * (exp (-4 * ε) / (1 - exp (-4 * ε)))) := by
+  set r := exp (-4 * ε) with hr
+  have r0 : 0 ≤ r := (exp_pos _).le
+  have r1 : r < 1 := by
+    have := Real.exp_lt_exp.mpr (show -4 * ε < 0 by linarith); simpa [hr] using this
+  have hlog := (hasSum_pow_div_log_of_abs_lt_one (by rw [abs_of_nonneg r0]; exact r1)).mul_left 2
+  have hgeo := ((hasSum_geometric_of_lt_one r0 r1).mul_left r).mul_left (8 * ε)
+  have := hlog.sub hgeo
+  convert this using 1
+  · funext n
+    have hn : ((n : ℝ) + 1) ≠ 0 := by positivity
+    have e : exp (-4 * ((n + 1) * ε)) = r ^ (n + 1) := by
+      rw [hr, ← exp_nat_mul]; push_cast; ring_nf
+    unfold Gs; rw [e]; field_simp; ring
+  · have : 1 - r ≠ 0 := by linarith
+    field_simp
+
+open Real Filter Topology in
+/-- `(1 − e^{−x})/x → 1` as `x → 0⁺`. -/
+lemma one_sub_exp_div : Tendsto (fun x : ℝ => (1 - exp (-x)) / x) (𝓝[>] 0) (𝓝 1) := by
+  have h : HasDerivAt (fun x : ℝ => exp (-x)) (exp (-0) * -1) 0 := (hasDerivAt_neg 0).exp
+  have h2 := h.tendsto_slope_zero_right
+  simp only [neg_zero, exp_zero, zero_add, one_mul, smul_eq_mul] at h2
+  have h3 := h2.neg
+  simp only [neg_neg] at h3
+  refine h3.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  field_simp; ring
+
+open Real Filter Topology in
+/-- The closed-form Riemann sum behaves like `−2 ln(4ε) − 2` as `ε → 0⁺`. -/
+theorem riemann_sum_limit :
+    Tendsto (fun ε : ℝ => -2 * log (1 - exp (-4 * ε)) - 8 * ε * (exp (-4 * ε) / (1 - exp (-4 * ε)))
+      + 2 * log (4 * ε)) (𝓝[>] 0) (𝓝 (-2)) := by
+  have h4 : Tendsto (fun ε : ℝ => 4 * ε) (𝓝[>] 0) (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · have : Tendsto (fun ε : ℝ => 4 * ε) (𝓝 0) (𝓝 (4 * 0)) := (continuous_mul_left 4).tendsto 0
+      simpa using this.mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin] with ε hε
+      show (0:ℝ) < 4 * ε; exact mul_pos (by norm_num) hε
+  have hu : Tendsto (fun ε : ℝ => (1 - exp (-(4 * ε))) / (4 * ε)) (𝓝[>] 0) (𝓝 1) :=
+    one_sub_exp_div.comp h4
+  have he : Tendsto (fun ε : ℝ => exp (-4 * ε)) (𝓝[>] 0) (𝓝 1) := by
+    have : Tendsto (fun ε : ℝ => exp (-4 * ε)) (𝓝 0) (𝓝 (exp (-4 * 0))) :=
+      (continuous_exp.comp (continuous_mul_left (-4))).tendsto 0
+    simpa using this.mono_left nhdsWithin_le_nhds
+  have hlim : Tendsto (fun ε : ℝ => -2 * log ((1 - exp (-(4 * ε))) / (4 * ε))
+      - 2 * exp (-4 * ε) * ((1 - exp (-(4 * ε))) / (4 * ε))⁻¹) (𝓝[>] 0) (𝓝 (-2)) := by
+    have hl := (Real.continuousAt_log one_ne_zero).tendsto.comp hu
+    have hi := hu.inv₀ one_ne_zero
+    have := ((hl.const_mul (-2)).sub ((he.const_mul 2).mul hi))
+    simpa using this
+  refine hlim.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  have hε' : (0:ℝ) < ε := hε
+  have hpos : 0 < 1 - exp (-(4 * ε)) := by
+    have := Real.exp_lt_exp.mpr (show -(4 * ε) < 0 by linarith); simp at this ⊢; linarith
+  have h4e : (0:ℝ) < 4 * ε := by linarith
+  have hneg : -(4 * ε) = -4 * ε := by ring
+  rw [hneg] at hpos ⊢
+  rw [Real.log_div hpos.ne' h4e.ne']
+  field_simp
+  ring
 
 end QOU.Observations.BetheLogSeries

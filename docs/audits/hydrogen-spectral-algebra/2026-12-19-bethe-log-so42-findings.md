@@ -252,3 +252,14 @@ in Lean.
 an explicit rational plus a rational multiple of ln(2k/(k−1)). Sorry-free. What remains open in Lean
 for the 1S identity is only the ε → 0 limit (the constant 2 + 4 ln 2) and the link from the so(4,2)
 double integral to Σ_k f_k.
+
+**The constant's Riemann sum is exact, and in Lean.** With G(t) = 2 − 2e^{−4t} + 8te^{−4t},
+Σ_{k≥1} (2 − G(kε))/k = −2 ln(1 − e^{−4ε}) − 8ε e^{−4ε}/(1 − e^{−4ε}) exactly (a log series plus
+a geometric series; `riemann_sum_closed`), and this plus 2 ln(4ε) tends to −2 as ε → 0⁺
+(`riemann_sum_limit`). Both sorry-free. This is the source of 2 + 4 ln 2.
+
+Remaining for the 1S identity in Lean: the error lemma
+Σ_k ∫₀^ε |f_k(y)/y − 16e^{−4ky}(1 − 2ky)| dy → 0. Derivation: with q = ((1−y)/(1+y))²,
+f_k/y = 16·(k/(k−y))·q^k·(1+y)^{−3}(1−y)^{−3}·(y² − 2ky + 1)·(1−y²)… and −4y − cy³ ≤ ln q ≤ −4y on
+[0, ½], so each difference is ≤ C·e^{−4ky}(y + ky³)(1 + ky); summing over k gives a bounded
+integrand, so the error is O(ε). The bound on ln q and the bookkeeping are not yet in Lean.
