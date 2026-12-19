@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T04:05:58Z
-updated_at: 2026-12-19T11:21:12Z
+updated_at: 2026-12-19T11:22:20Z
 parent: qou-trd0
 ---
 
@@ -98,3 +98,16 @@ Same tool, same scope (computations tools scripts), --selftest 8/8:
       REFERENCE  28
 
 COMPUTE went 83 -> 29 (earlier note) -> 15. The migration is still draining. Do NOT change any value until each of the 15 has been checked against docs/coordination/owner-rulings.md: the audits/ hits may be deliberate comparisons (E1), and a retired c3 or pin value may be load-bearing for a ruling. Next: a per-site triage table, then ask the owner before editing. Stays todo.
+
+
+## Per-site triage, 2026-12-19 (main 95c4efb43b). Nothing edited.
+
+15 COMPUTE + 2 UNCLEAR, read one at a time:
+
+- **12 detectors** (computations/audits/* x8; codata_truncation_audit, q0_provenance_audit + its test, mpf_import_time_dps_audit, witness_float64_padding_audit): the literal is the search key they look for. They are correct and are audit-tool false positives. Fix at the tool: exempt files whose purpose is detecting the pin. Small, but it is a tool change.
+- **peel_anchor_identification_probe.py:112** identifies which pin a recorded witness used, so the retired value is the right key. Deliberate, not a defect.
+- **markov_identity_symbolic_probe.py:209** (UNCLEAR) is already labelled muon_q0_RETIRED_PIN with a comment. Deliberate.
+- **qbeta_d_n1_factor_bar_midpoint_probe.py:190,200** (UNCLEAR): sample points for a closed-form identity check, where any q works. But line 200 prints it under the label 'muon', which is the retired value. Cosmetic, and touches no number in a witness.
+- **tools/qou-substrate/.../_constants_mp.py:425 Q_MUON_50_DIGIT_STR** is the ONE real site. It still holds the retired frozen value (A), while canonical has been CODATA-2022 (C) since fca08de7d2. It is a package constant, so changing it moves every consumer, and AGENTS.md constraints 1, 2 and 4 (anchor-defining, keep the definition, do not split) govern it. This is an owner/qou-tekx decision, not a drain item.
+
+Net: the drainable surface is about 0 numbers. Open: (a) the owner decision on Q_MUON_50_DIGIT_STR; (b) an optional audit-tool exemption for detectors. Stays todo.
