@@ -54,3 +54,9 @@ Follow-up: put the bound "total content ≤ n(n−1)/2" into Lean.
 **Verdict: scope (a), before any computation.** The local framing anomaly is the twist, so it is bounded as above. The global framing anomaly is a phase that needs a root of unity, which the real `q₀` is not. Neither can carry a hierarchy of order `10⁹`. Under these rulings, `M_R` cannot come from `H₂`, from the five strands of the `V`, `W` sector, from the framing anomaly, or from the second root of the vev equation. The one lead found in the literature that is not excluded is the Dvali–Funcke gravitational θ-term. It is a different mechanism, in which the neutrino mass comes from a topological condensate set by the gravity scale rather than from a type-I seesaw.
 
 No Lean was added for route 2. The identification `θ_λ = q^{c(λ)}` is already in the corpus, and the global factor does not exist at real `q`.
+
+## The Dvali–Funcke lead, read (owner upload 2026-12-19 14:02Z)
+
+The owner uploaded the three papers. Two were new and are now ingested: `library/arxiv-1602.03191v4/` (Dvali–Funcke) and `library/arxiv-2312.14928v1/` (Wang). Witten's CMP 121 paper was already in the library as `library/witten1989-cmp-jones/`.
+
+Dvali–Funcke replace the seesaw rather than fix its scale. Neutrinos stay massless until a late phase transition (`T ∼ meV`). A neutrino vacuum condensate then forms through a gravitational θ-term, and its decay constant is `f_ν ∼ Λ_G`. The paper says plainly that "the scale Λ_G is unknown and will be treated as a parameter" (`sections/page-003.md`). So this lead does not derive a scale either. It moves the open scale from `M_R` (about `10¹⁰–10¹⁴ GeV`) to `Λ_G` (about meV), and it trades the Majorana reading for a condensate reading. Adopting it would change clause 1 of `ident:bring-a4-seesaw-pmns-weinberg-lock`, and only the owner can make that change.
