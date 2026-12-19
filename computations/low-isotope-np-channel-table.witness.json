@@ -1,11 +1,39 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T11:58:08.039563+00:00",
-  "commitSha": "096e331a3f9424f0e018c58e7849c5153091fb9c",
+  "computedAt": "2026-12-19T12:17:58.334201+00:00",
+  "commitSha": "034ebddf98f1e7326ea7bce7c1352683bcf07843",
   "assertions": [
     {
       "name": "net_equals_channel_sum",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    },
+    {
+      "name": "partition_total_equals_net",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    },
+    {
+      "name": "markov_weights_normalised",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    },
+    {
+      "name": "markov_trace_of_generator_is_zD",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    },
+    {
+      "name": "chi_21_of_Delta_vanishes",
       "computed": "0.0",
       "expected": "0",
       "passed": true,
@@ -16,8 +44,8 @@
   "durationMs": 7,
   "computation": "low-isotope-np-channel-table",
   "scriptFile": "low_isotope_np_channel_table.py",
-  "scriptHash": "7c394955bec3",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "2bd250487170",
+  "scriptCommitSha": "ac44870bfce683d53167174a06428cf73eebaa1b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,7 +69,7 @@
     ],
     "reproduce": "python3 -u computations/low_isotope_np_channel_table.py"
   },
-  "description": "Per-basis-channel n-p normal-form differences Delta_i, their Markov trace at z = q0^3/(q0^2+1), and the energies at the order-zero scale E0 = m_e/(q0(q0-1)); Form A (z = 1) column alongside. Witnesses tbl:recomputed-low-isotope-mass-table-table3-data (bean qou-rmn7).",
+  "description": "n-p normal-form difference Delta split two ways (basis channels and H_3 characters), the Markov trace at z = q0^3/(q0^2+1), and the energies at the order-zero scale E0 = m_e/(q0(q0-1)); Form A (z = 1) column alongside. Witnesses tbl:recomputed-low-isotope-mass-table-table3-data (bean qou-rmn7).",
   "contentBlock": "tbl:recomputed-low-isotope-mass-table-table3-data",
   "parameters": {
     "q0": "1.109978582751380807591669095610768879874",
@@ -91,6 +119,33 @@
       "abs_trM_times_E0_MeV": "0.444700408521780409100962213025",
       "formA_Delta": "-0.187207194529378320729836545291",
       "formA_abs_times_E0_MeV": "0.783645827374621213074939751341"
+    },
+    "partition_rows": [
+      {
+        "lambda": "(3)",
+        "y_lambda_zD": "0.50540422650393080318755870324",
+        "chi_lambda_Delta": "-0.210199349900502936568794845697",
+        "y_chi": "-0.106235639848092790892141987161",
+        "y_chi_times_E0_MeV": "-0.444700408521780409100962213025"
+      },
+      {
+        "lambda": "(2,1)",
+        "y_lambda_zD": "0.24729788674803459840622064838",
+        "chi_lambda_Delta": "0.0",
+        "y_chi": "0.0",
+        "y_chi_times_E0_MeV": "0.0"
+      },
+      {
+        "lambda": "(1,1,1)",
+        "y_lambda_zD": "0.0",
+        "chi_lambda_Delta": "0.210199349900502936568794845697",
+        "y_chi": "0.0",
+        "y_chi_times_E0_MeV": "0.0"
+      }
+    ],
+    "partition_total": {
+      "y_chi": "-0.106235639848092790892141987161",
+      "times_E0_MeV": "-0.444700408521780409100962213025"
     }
   },
   "q0Anchor": "proton",
