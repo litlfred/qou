@@ -152,3 +152,6 @@ No producer key in the witness (left): 23
 - qbeta_delta_tau_M_canonical_explicit_instance.py: re-run did not stamp (no recognised q0 in payload, not in manifest)
 - qbeta_c3_boost_factor_normalization_probe.py: exit 1
 Next: the "did not stamp" group needs a producer-side declaration (q0_anchor_manifest entry or save(extra=q0Anchor)); the "moved" group needs its owner to accept the new values.
+
+## 2026-12-19 batch 2 (PR 15771, commit 2d538c3f2b)
+Six producers declare q0Anchor at save(extra): proton (mass-from-q-symbolic, binding_production_route_C_vs_D_probe, binding_sum_C_vs_D_per_isotope_probe), comparison (qbeta_delta_tau_M_canonical_explicit_instance), independent (borromean_chi_independent_crosscheck, derived_chi_catalogue_consumer_demo). No value moved. Baseline 1448 to 1444. Left: delta_lambda_q_sweep_2row_dominance (custom atomic writer, needs a WitnessBuilder route), probe_trace_convention_production_impact (solves the muon pin from the CODATA-2018 ratio 206.7682830, so stamping it muon would mislabel; needs the owner of that probe), q_beta_complex_q_test1_phaseA_v2 (complex-q test, anchor unclear).
