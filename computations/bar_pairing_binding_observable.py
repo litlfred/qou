@@ -66,32 +66,40 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import _path_bridge  # noqa: F401, E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
-from codata_constants import (
-    AME_B_DEUTERON_MEV_VALIDATION,
-    AME_B_HE3_MEV_VALIDATION,
-    AME_B_HE4_MEV_VALIDATION,
-    AME_B_TRITIUM_MEV_VALIDATION,
-    M_E_MEV  # noqa: E402,
-)
-from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
-from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
-from per_irrep_pole_atom import parts_of  # noqa: E402
-
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Idempotent. Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
+
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV,
+)
+from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
+from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
+from per_irrep_pole_atom import parts_of  # noqa: E402
+
+AME_SIG = {
+    "deuteron": 8,
+    "tritium": 8,
+    "helium-3": 9,
+    "helium-4": 9,
+}
 
 # AME 2020 binding energies (MeV), for comparison only.
 AME_B_MEV = {
-    "deuteron": AME_B_DEUTERON_MEV_VALIDATION,
-    "tritium": AME_B_TRITIUM_MEV_VALIDATION,
-    "helium-3": AME_B_HE3_MEV_VALIDATION,
-    "helium-4": AME_B_HE4_MEV_VALIDATION,
+    "deuteron": mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)),
+    "tritium": mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+    "helium-3": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+    "helium-4": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
 }
 
 ISOTOPES = {
@@ -227,7 +235,8 @@ def _load_or_compute_chi(atom: str, n: int, kind: str, q_str: str,
         cached_dps = w.get("dps")
         if (not w.get("partial", False)
                 and cached_q == q_str
-                and cached_dps == dps):
+                and isinstance(cached_dps, int)
+                and cached_dps >= dps):
             return {tuple(e["partition"]): mp.mpf(e["chi_lambda"])
                     for e in w["by_partition"]}, legacy
         # Checked BEFORE the diagnostics below, so the 'recomputing'
@@ -298,7 +307,7 @@ def _load_or_compute_chi(atom: str, n: int, kind: str, q_str: str,
     _prov_payload_1.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         _prov_payload_1, script_path=__file__, engine=None, q0_anchor=None)
-    legacy.write_text(json.dumps(_prov_payload_1, indent=2))
+    atomic_write_json(legacy, _prov_payload_1, indent=2)
     return {tuple(lam): mp.mpf(s) for lam, s in out}, legacy
 
 
@@ -339,11 +348,11 @@ def compute_atom(atom: str) -> dict:
     A = Z + N
     n = 3 * A
     q0_str = Q_50_DIGIT_STR
-    with mp.workdps(60):
+    with mp.workdps(85):
         q0 = mp.mpf(q0_str)
         qi = 1 / q0
         qi_str = mp.nstr(qi, 50, strip_zeros=False)
-        m_e = mp.mpf(str(M_E_MEV))
+        m_e = mp.mpf(fmt_datum(M_E_MEV, 11))
         import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
         E0 = _qbeta_e0.order_zero_scaled(m_e, q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 
@@ -427,7 +436,7 @@ def compute_atom(atom: str) -> dict:
         # Do not read the leak audit's exemption as a licence here.
         "B_arch_MeV": fmt(B_arch),
         "B_bar_MeV": fmt(B_bar),
-        "AME_MeV": fmt(ame),
+        "AME_MeV": fmt_datum(ame, AME_SIG[atom]),
         "err_arch_pct": fmt(err_arch * 100),
         "err_bar_pct": fmt(err_bar * 100),
         "growth_channels_free": n_growth_free,
@@ -440,7 +449,7 @@ def main(argv: list[str]) -> int:
     # can report a sound detector as a no-op -- the qou-7u0d failure, avoided by construction.
     if argv and argv[0] in ("--self-test", "--selftest"):
         return _self_test()
-    set_compute_dps()
+    set_compute_dps(85)
     if argv:
         atoms = argv
     else:
@@ -482,7 +491,7 @@ def main(argv: list[str]) -> int:
     _prov_payload_2.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         _prov_payload_2, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(_prov_payload_2, indent=2))
+    atomic_write_json(out, _prov_payload_2, indent=2)
     print(f"\nWitness: {out.name}", flush=True)
     return 0
 

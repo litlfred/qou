@@ -91,6 +91,13 @@ theorem rzpow_isUnit {q : K} (hq : IsUnit q) (m : ℤ) : IsUnit (rzpow q m) := b
 theorem rzpow_mul_neg {q : K} (hq : IsUnit q) (m : ℤ) : rzpow q m * rzpow q (-m) = 1 := by
   rw [← rzpow_add hq, add_neg_cancel, rzpow_zero]
 
+/-- `rzpow` at the inverse is `rzpow` at the negated exponent. -/
+theorem rzpow_inverse {q : K} (hq : IsUnit q) (m : ℤ) : rzpow (Ring.inverse q) m = rzpow q (-m) := by
+  have hii : Ring.inverse (Ring.inverse q) = q :=
+    inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel q hq)
+  simp only [rzpow, hii, neg_neg]
+  ring
+
 /-- **Generic `q` over a commutative ring**: `1 - q^m` is a unit for every `m ≠ 0`.  The
 ring form of `NotRootOfUnity` (equivalent to it over a field). -/
 def GenericUnits (q : K) : Prop := ∀ m : ℤ, m ≠ 0 → IsUnit (1 - rzpow q m)

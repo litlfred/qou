@@ -1,0 +1,496 @@
+{
+ "$schema": "translation-roundtrip-payloads/v0",
+ "locale": "ru",
+ "official": false,
+ "note": "Refresh 2026-12-16 (Volume 0 Slice B: authors-note, notation, appendix-formalisation-notes, appendix-classical-results; 22 new/changed segments). Agent translations back-translated blind by a separate agent session (target text only, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
+ "payloads": [
+  {
+   "block": "folio/quantum-observable-universe/authors-note/authors-note.ts",
+   "line": 16,
+   "segment": "S01",
+   "locale": "ru",
+   "backTranslation": "Author's note",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/authors-note/authors-note.ts",
+   "line": 20,
+   "segment": "S02",
+   "locale": "ru",
+   "backTranslation": "Status, machine verification, compute stack, and contributions",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/authors-note/authors-note-verification.md",
+   "line": 5,
+   "segment": "S03",
+   "locale": "ru",
+   "backTranslation": "Large language models assisted in preparing the text and in formal verification, necessitated by a physical disability that prevents prolonged typing. This work differs from current practice in which an agent is directed at a hard problem and asked to verify a formal proof. The process was led by the author: the approach, strategy, and ideas belong to the author, while language models were used to formalize them. Because the approach belongs to the author, the result is a proof that a human can follow and understand, rather than merely a formal verification of a statement. Expert human review is not yet complete. Both the mathematical part and the computational infrastructure rely on open mathematics, open science, open-source software, and open-access publishing. The author is deeply grateful for these contributions and apologizes for any omissions when mentioning prior work.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": [
+    "Экспертная проверка человеком literally reads 'expert review by humans' (for 'human adjudication')."
+   ]
+  },
+  {
+   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "line": 89,
+   "segment": "S04",
+   "locale": "ru",
+   "backTranslation": "Glossary of standard terms: rings, ideals, and valuations",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "line": 105,
+   "segment": "S05",
+   "locale": "ru",
+   "backTranslation": "Glossary of standard terms: polynomials, series, and algebras",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "line": 132,
+   "segment": "S06",
+   "locale": "ru",
+   "backTranslation": "Glossary of standard terms: groups, monoids, and actions",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "line": 152,
+   "segment": "S07",
+   "locale": "ru",
+   "backTranslation": "Glossary of standard terms: linear algebra and representations",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "line": 169,
+   "segment": "S08",
+   "locale": "ru",
+   "backTranslation": "Glossary of standard terms: combinatorics and number theory",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "line": 190,
+   "segment": "S09",
+   "locale": "ru",
+   "backTranslation": "Glossary of standard terms: categories and homological algebra",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "line": 215,
+   "segment": "S10",
+   "locale": "ru",
+   "backTranslation": "Glossary of standard terms: topology, geometry, probability, and knots",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/notation/notation.ts",
+   "line": 235,
+   "segment": "S11",
+   "locale": "ru",
+   "backTranslation": "Index of definitions, theorems, and notation indices by volume",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts",
+   "line": 15,
+   "segment": "S12",
+   "locale": "ru",
+   "backTranslation": "Formal verification architecture, MathlibExt, and Reservoir libraries",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts",
+   "line": 61,
+   "segment": "S13",
+   "locale": "ru",
+   "backTranslation": "Bloch group quotients, crystal combinatorics, and categorical subgraphs of MathlibExt",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
+   "line": 11,
+   "segment": "S14",
+   "locale": "ru",
+   "backTranslation": "Classical results used by reference",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
+   "line": 14,
+   "segment": "S15",
+   "locale": "ru",
+   "backTranslation": "Background theorems cited without restatement",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "line": 1,
+   "segment": "S16",
+   "locale": "ru",
+   "backTranslation": "Two kinds of classical mathematical results occur in this work. Results on which a derivation within the framework relies are stated in the main text as propositions and proved where they enter into force. The results collected here belong to the second kind: standard background facts used in passing by the text, re-proving which would only increase length without adding anything to the argument. Each entry states the result itself, a standard source, and where in the work it is applied.",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "line": 3,
+   "segment": "S17",
+   "locale": "ru",
+   "backTranslation": "Hyperbolization and rigidity. A hyperbolic knot complement carries a unique complete hyperbolic structure, so its volume is a topological invariant \\cite{thurston1978, mostow1968, prasad1973}. The paper uses this whenever hyperbolic volume is treated as an invariant of the knot itself rather than of a chosen geometry, for example near the exceptional divisor (<a0>approach to the exceptional divisor</a0>) and in the depth-$\\omega$ obstruction (<a1>perpetual obstruction</a1>).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "line": 5,
+   "segment": "S18",
+   "locale": "ru",
+   "backTranslation": "Kazhdan–Lusztig theory. The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, together with the positivity of its structure constants \\cite{kazhdan-lusztig1979}, are used for the Borromean observable (<a0>Borromean observable</a0>) and in the modular and positivity conjectures (<a1>p-modular Hecke algebra</a1>, <a2>Wenzl positivity</a2>).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": [
+    "<a1>p-модулярная алгебра Гекке</a1> explicitly includes 'algebra' ('p-modular Hecke algebra')."
+   ]
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "line": 7,
+   "segment": "S19",
+   "locale": "ru",
+   "backTranslation": "The Littlewood–Richardson rule. Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities \\cite{macdonald1995}. The fusion process uses the rule in this form (<a0>fusion process</a0>, <a1>doubly magic fusion</a1>).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "line": 9,
+   "segment": "S20",
+   "locale": "ru",
+   "backTranslation": "The Cauchy–Schwarz inequality. For a positive state, $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}. It is used in the GNS embedding (<a0>GNS embedding</a0>) and in the Sobolev estimates of the fluids chapter (<a1>spectral Sobolev</a1>, <a2>proof details</a2>).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "line": 11,
+   "segment": "S21",
+   "locale": "ru",
+   "backTranslation": "The Perron–Frobenius theorem. A nonnegative irreducible matrix has a simple positive eigenvalue of largest modulus with a positive eigenvector \\cite{horn-johnson-2013}. On it are based the numerical fallback for the heat kernel (<a0>computational fallback</a0>), the Gaussian obstruction at $q_0$ (<a1>Gaussian obstruction</a1>), and the fluctuation analysis of the Markov chain (<a2>Markov fluctuations</a2>).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  },
+  {
+   "block": "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+   "line": 13,
+   "segment": "S22",
+   "locale": "ru",
+   "backTranslation": "Kirchhoff's matrix-tree theorem. The number of spanning trees of a graph equals any cofactor of its Laplacian, and the weighted version expresses effective conductances through sums over spanning trees \\cite{biggs1993}. It is used for the electrical network (<a0>electrical network</a0>), the tree-and-cotree decomposition on Bring's surface (<a1>tree and cotree</a1>), and the log-determinant of the color ladder (<a2>ladder log-determinant</a2>).",
+   "backTranslator": {
+    "id": "blind-back-translator",
+    "skill": "translation-roundtrip",
+    "session": "session_686bc1db21da4a978841ca0f0b6aa2f1"
+   },
+   "adjudicator": {
+    "id": "source-vs-back adjudicator",
+    "skill": "translation-roundtrip",
+    "session": "session_61627919c59b4302a5e0f204c5ba1f13"
+   },
+   "verdict": "pass",
+   "severity": null,
+   "findings": [],
+   "reasoning": "Mathematical claims, technical terms, inline math spans, citations, and link tags survive the untainted blind round trip accurately.",
+   "uncertainties": []
+  }
+ ]
+}

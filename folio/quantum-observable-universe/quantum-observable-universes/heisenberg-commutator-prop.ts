@@ -8,5 +8,5 @@ export default proposition({
   lean: { ref: "qou:QOU.ArchimedeanUniverse.qHeisenberg_relation",
     validation: "not_checked",
   },
-  uses: ["def:q-deformed-commutator", "def:quantum-planck-constant"],
+  uses: ["def:aether-parameter", "def:q-deformed-commutator", "def:quantum-planck-constant"],
 });

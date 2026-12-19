@@ -2,7 +2,7 @@ The classical Bethe–Weizsäcker (BW) empirical mass formula decomposes nuclear
 
 Instead of mapping empirical BW coefficients to specific algebraic strata (a numerological exercise), the exact macroscopic mass is governed by the $q$-Central Limit Theorem ($q$-CLT) and the Jaco-Shalen-Johannson (JSJ) volume addition. 
 
-## The Canonical Replacement
+**The Canonical Replacement**
 
 1. **Volume and Surface Limits:** The strong-force binding is *proposed* to be governed by the canonical scale $\alpha = \mathfrak{m}_e / (q_0(q_0-1))$ times the sum of the logarithmic Markov traces. The empirical $a_V \approx 15.6$ MeV and $a_S \approx 17.2$ MeV are **conjectured** to be artifact parameters of fitting a classical drop to a $q$-deformed Markov trace; deriving them from the trace (rather than fitting) is open.
 2. **Coulomb Repulsion:** The electrostatic penalty was *proposed* to arise from the $q$-deformed wedge product over identical-chirality crossings. That reading has no support in the braid: on two nucleon blocks no insertion from the six-strand Hecke algebra and no invariant pair coupling gives a Coulomb pair term (exact over $\mathbb{Q}(q)$ at $n = 6$), and the halved writhe is not the electric charge; see [the Coulomb-charge definition](#def:coulomb-charge). The two factors of the classic $Z(Z-1)/A^{1/3}$ scaling stand differently, and neither is yet derived without an empirical $a_C$:

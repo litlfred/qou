@@ -289,6 +289,21 @@
         "reviewed_at": "2026-12-07T14:15:58.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "The statement no longer claims the order is canonical or supplied by the braiding, and the Lean ref braiding_induced_ordering_holds is now a proved theorem (well-foundedness plus admissibility). The proof derives both parts from length-first comparison and finiteness at fixed length, says explicitly that no braiding relation is used, and makes no arrow-of-time claim."
+      },
+      {
+        "field_hash": {
+          "md": "bec346b6f091",
+          "ts": "23481dc3a98b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:07:44.823Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "[full review 2026-11-21; proof rewritten] Well-foundedness: take the minimum length d in S, then the lex-minimum of the finitely many words of length d in S; it is the minimum of S. Concatenation: length is additive; at equal length, a common prefix and a common suffix do not move the first differing letter. Both steps are correct and use no braiding, as the closing line says. The earlier physical material (arrow of time, CPT) has been removed from the proof."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -712,6 +727,21 @@
         "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof.md:60 'with time reversed — precisely the opposite braiding' is a dramatic em-dash pivot; folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof.md:11 '(n-1)^d such words — a finite set' is a mild aside."
+      },
+      {
+        "field_hash": {
+          "md": "0eeee1cc46ac",
+          "ts": "53e4f385c930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "No em-dash or spaced dash construction remains in the rewritten proof."
       }
     ],
     "trap-triples": [
@@ -809,6 +839,21 @@
         "reviewed_at": "2026-11-21T02:47:22.039Z",
         "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
         "severity": "The closing aphorism was removed; the block now ends on the CPT statement."
+      },
+      {
+        "field_hash": {
+          "md": "0eeee1cc46ac",
+          "ts": "53e4f385c930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "The evaluative closer about a novel contribution is gone; the proof ends with how the Lean theorem encodes words, then the QED box."
       }
     ],
     "trap-meta-commentary": [
@@ -859,6 +904,21 @@
         "reviewed_at": "2026-11-21T02:47:22.061Z",
         "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
         "severity": "None found."
+      },
+      {
+        "field_hash": {
+          "md": "0eeee1cc46ac",
+          "ts": "53e4f385c930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "No sentence assesses the significance of the result; the prose states the argument and the Lean route only."
       }
     ],
     "trap-thesis-restatement": [
@@ -1055,6 +1115,21 @@
         "reviewed_at": "2026-11-21T02:47:22.145Z",
         "reviewed_sha": "3e1f7a5efbebdb61116ff7d6893e8feba6184b47",
         "severity": "Symbols speakable."
+      },
+      {
+        "field_hash": {
+          "md": "0eeee1cc46ac",
+          "ts": "53e4f385c930"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:58.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "The 45-word closing clause is removed; sentences are short and read aloud cleanly."
       }
     ],
     "does_not_default_to_float": [

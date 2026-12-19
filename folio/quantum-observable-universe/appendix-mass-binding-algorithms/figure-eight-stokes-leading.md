@@ -46,7 +46,7 @@ S^{+}(0) = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix},
 S^{-}(0) = \begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}.
 $$
 
-## What the statement does
+**What the statement does**
 
 **Every sum is finite at each order.** The $n$-th term of each $G$ starts at
 order $q^{\,n(n-1)/2}$, so the coefficient of $q^{i}$ involves only finitely
@@ -62,7 +62,7 @@ of [the leading $5_2$ Stokes matrices](#prop:fivetwo-stokes-unimodular).
 **The determinant.** $\det W_{-1}(0) = 2$ is the $q^{0}$ instance of the
 identity $\det W_m(q) = 2$ that the source proves for all $q$.
 
-## The left factor of $S^{+}$
+**The left factor of $S^{+}$**
 
 The source prints the left factor of $S^{+}$ as
 $\begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$. With that factor the constant
@@ -75,7 +75,7 @@ $S^{+}_{11}(q)$ with the rotated $3$d index of $4_1$. That index, computed from
 the tetrahedral index of Dimofte, Gaiotto and Gukov, begins
 $1 - 8q - 9q^{2} + 18q^{3} + \cdots$, with leading coefficient $+1$.
 
-## What is not claimed
+**What is not claimed**
 
 That these $q$-series *are* the Stokes matrices of the resummed perturbative
 series of $4_1$ is a conjecture of the source, and is analytic. Integrality

@@ -1,0 +1,345 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T11:57:54.587030+00:00",
+  "commitSha": "37c6eeb7ac9830533beaab6dc50b47bbe4d5ee42",
+  "assertions": [
+    {
+      "name": "option1_d3_k4_mod8_shells_12_c2v_pocket_and_n48_hcp_exclusion",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ReebBondSpinOrbitD3ProfileN43.d3_k4_mod8_shells_and_hcp_face_cap_exclusion"
+    },
+    {
+      "name": "option2_oh_six_shell_86_neighbour_gradient_cancellation_and_trap2_identity",
+      "computed": "3.74534108375375866172467953108694125593201867103534665306972e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "ReebBondSpinOrbitD3ProfileN43.oh_inversion_shell_gradient_vanishes"
+    },
+    {
+      "name": "option2_hartree_core_reduction_and_arm_l1_additive_crossover_stability",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ReebBondSpinOrbitD3ProfileN43.hartree_spin_paired_core_yukawa_reduction"
+    },
+    {
+      "name": "option3_pauli_dirac_off_diagonal_doubling_forward_gate_and_trap1_separation",
+      "computed": "5.85209544336524790894481176732334571239377917349272914542144e-98",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "ReebBondSpinOrbitD3ProfileN43.pauli_dirac_reeb_forward_projection_and_trap1_separation"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "ntable-wave4c-reeb-bond-d3-profile-n43",
+  "scriptFile": "ntable_wave4c_reeb_bond_d3_profile_n43_probe.py",
+  "scriptHash": "56f8254521c1",
+  "scriptCommitSha": "37c6eeb7ac9830533beaab6dc50b47bbe4d5ee42",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/ntable_wave4c_reeb_bond_d3_profile_n43_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/ntable_wave4c_reeb_bond_d3_profile_n43_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-free-parameter verification of N-Table Wave 4C (Closes #15395, trap-fixed N43 Lean formalization ReebBondSpinOrbitD3ProfileN43.lean): (1) Z^3 K_4-centroid mod-8 shell quantization (k=0: 4 sites at 3/8 d_FCC^2; k=1: 12 C_{2v} sites at 11/8 d_FCC^2 with [1,1,2,3] d_FCC^2 core distances; k=2: 12 sites at 19/8 d_FCC^2), N48 FCC-vs-HCP face-cap exclusion (4/3 not in Z), and Galilean A-body recoil cancellation; (2) O_h vector gradient cancellation across the first 6 D_3 coordination shells (86 neighbours), Hartree spin-paired core reduction to shared D_3 Yukawa gradient, Arm-L1 Reeb + scalar Thomas additivity (+2.20% at 133Sn, R_{5/133}^{tot} = 0.46344 vs Arm-L3 +12.59% overshoot), and TUNL 5He 1.20 vs 1.27 +- 0.05 MeV S-matrix pole Gamow-halo comparison; and (3) 2x2 Pauli-Dirac off-diagonal Reeb doubling + forward (1 + beta)/2 projection keeping kinetic C = -(q - 1) and raw D_Thomas(q) = (q - 1)/(4 q^2) strictly separate.",
+  "auditOnly": "docs/audits/2026-12-17-ntable-wave4c-reeb-bond-d3-profile-n43.md",
+  "data": {
+    "substrate_field_and_calibration_scope": {
+      "q0Anchor": "proton",
+      "calibration_triple": "(Cal_e, Cal_q, Cal_pi)",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across spacetime patches; q_0 is solely our local ambient solar/galactic patch benchmark."
+    },
+    "option1_d3_mod8_pocket_hcp_and_recoil": {
+      "mod8_quantization_8k_plus_3_verified": true,
+      "k0_shell_3_over_8_d_fcc_sq": {
+        "count": 4,
+        "sites": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "pairwise_dist_sq_in_z3": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "r_sq_over_d_fcc_sq": "3/8"
+      },
+      "k1_shell_11_over_8_d_fcc_sq_5He_pocket": {
+        "count": 12,
+        "sites": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ]
+        ],
+        "uniform_sorted_dist_sq_to_k4_in_z3": [
+          2,
+          2,
+          4,
+          6
+        ],
+        "uniform_sorted_dist_sq_over_d_fcc_sq": [
+          "1",
+          "1",
+          "2",
+          "3"
+        ],
+        "point_group_symmetry": "C_{2v} octahedral-pocket edge-bridge",
+        "r_sq_over_d_fcc_sq": "11/8"
+      },
+      "k2_shell_19_over_8_d_fcc_sq": {
+        "count": 12,
+        "uniform_sorted_dist_sq_to_k4_in_z3": [
+          2,
+          6,
+          6,
+          8
+        ],
+        "uniform_sorted_dist_sq_over_d_fcc_sq": [
+          "1",
+          "3",
+          "3",
+          "4"
+        ],
+        "r_sq_over_d_fcc_sq": "19/8"
+      },
+      "k3_shell_27_over_8_d_fcc_sq_count": 16,
+      "n48_fcc_vs_hcp_face_cap_exclusion": {
+        "rational_solutions_touching_3_face_vertices": [
+          "[0, 0, 0] (fourth vertex of K_4 itself)",
+          "[4/3, 4/3, 4/3] (forbidden HCP mirror apex, 3x = 4 insoluble in Z)"
+        ],
+        "forbidden_hcp_r_sq_over_d_fcc_sq": "25/24 (8 * r^2 / d^2 = 25/3 = 8.333 < 11)",
+        "integer_d3_first_available_cap_r_sq_over_d_fcc_sq": "11/8 = 33/24"
+      },
+      "galilean_recoil_identity_verified": true
+    },
+    "option2_oh_cancellation_hartree_and_additive_thomas": {
+      "d3_six_coordination_shells_oh_cancellation": {
+        "shell_counts_m1_to_m6": [
+          12,
+          6,
+          24,
+          12,
+          24,
+          8
+        ],
+        "total_neighbours_across_6_shells": 86,
+        "exact_integer_vector_sums_all_zero": true,
+        "max_85dps_yukawa_gradient_vector_norm": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+        "shells": [
+          {
+            "coordination_shell_m": 1,
+            "rho_sq_over_d_fcc_sq": 1,
+            "neighbour_count": 12,
+            "integer_vector_sum": [
+              0,
+              0,
+              0
+            ],
+            "yukawa_85dps_gradient_norm": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96"
+          },
+          {
+            "coordination_shell_m": 2,
+            "rho_sq_over_d_fcc_sq": 2,
+            "neighbour_count": 6,
+            "integer_vector_sum": [
+              0,
+              0,
+              0
+            ],
+            "yukawa_85dps_gradient_norm": "0.0"
+          },
+          {
+            "coordination_shell_m": 3,
+            "rho_sq_over_d_fcc_sq": 3,
+            "neighbour_count": 24,
+            "integer_vector_sum": [
+              0,
+              0,
+              0
+            ],
+            "yukawa_85dps_gradient_norm": "7.402380274290836241746200646420273757482735180861395484299135164748592433771942769810e-97"
+          },
+          {
+            "coordination_shell_m": 4,
+            "rho_sq_over_d_fcc_sq": 4,
+            "neighbour_count": 12,
+            "integer_vector_sum": [
+              0,
+              0,
+              0
+            ],
+            "yukawa_85dps_gradient_norm": "5.852095443365247908944811767323345712393779173492729145421444317325479095842499561858e-98"
+          },
+          {
+            "coordination_shell_m": 5,
+            "rho_sq_over_d_fcc_sq": 5,
+            "neighbour_count": 24,
+            "integer_vector_sum": [
+              0,
+              0,
+              0
+            ],
+            "yukawa_85dps_gradient_norm": "0.0"
+          },
+          {
+            "coordination_shell_m": 6,
+            "rho_sq_over_d_fcc_sq": 6,
+            "neighbour_count": 8,
+            "integer_vector_sum": [
+              0,
+              0,
+              0
+            ],
+            "yukawa_85dps_gradient_norm": "0.0"
+          }
+        ]
+      },
+      "hartree_3d_spin_time_reversal_quartet_symbolic_reduction": true,
+      "arm_l1_reeb_plus_thomas_additivity_vs_arm_l3_overshoot": {
+        "sn133_reeb_only_kenyon_mev": "6.246958263179245094803828691907721367050807668283676816810728892843267572333689263313",
+        "sn133_reeb_plus_l1_thomas_mev": "6.384318761520439158993297680759923992004315437091781431991945507329230378577676063826",
+        "sn133_l1_thomas_relative_addition_percent": "2.19883809934865",
+        "sn133_arm_l3_double_counted_mev": "7.033439189119558749447957452181842817316989801921615464965438975980111697216021218696",
+        "sn133_arm_l3_overshoot_percent": "12.5898220030696",
+        "sn133_empirical_comparison_mev": "6.20",
+        "he5_reeb_only_hw_pi_mev": "1.327315093921741428907241651922103055224703377277544887146341678352802309635102020583",
+        "he5_reeb_plus_l1_thomas_hw_pi_mev": "1.356500603905298021072233250138634100660203176661251633306927134845771932500056516304",
+        "r_5_over_133_shared_dirac_profile": "0.4634415840347116893628084062020075298333848881290537177094535093141925103974354415553",
+        "r_5_over_133_total_shared_dirac_profile": "0.4634415840347116893628084062020075298333848881290537177094535093141925103974354415553",
+        "delta_r_shared_dirac_profile": "0.0",
+        "r_5_over_133_bare_mn_hartree_profile": "0.4651005315268534510467409889483267048656809052320799273568854845005647533715357207544",
+        "r_5_over_133_total_bare_reeb_plus_meff_thomas": "0.4650648387829986317013525565759461317940628542688758636176477549904520502608147295079",
+        "delta_r_bare_reeb_plus_meff_thomas": "-0.00003569274385481934538843237238057307161805096320406373923772951011270311072099124650126",
+        "trap2_cross_multiplication_identity_residual": "3.821864089600106971784026239645983833167324045188733023438077038292396626313155841790e-99"
+      },
+      "tunl_5he_empirical_boundary_and_gamow_halo_sign": {
+        "conventional_phase_shift_splitting_mev": "1.20",
+        "tilley_2002_extended_rmatrix_smatrix_pole_splitting_mev": "1.27 +- 0.05",
+        "bound_cap_reeb_only_pull_vs_smatrix_pole_sigma": "1.14630187843",
+        "bound_cap_reeb_plus_l1_thomas_pull_vs_smatrix_pole_sigma": "1.73001207811",
+        "unbound_gamow_continuum_halo_dilution_direction": "sign-definite downward (<r^-1 Phi'_{D3}>_Gamow < Phi'_{D3}(r_cap)/r_cap because broad 1p_{1/2} width Gamma = 5.57 MeV extends further into the exponentially decaying exterior r > r_cap than narrow 1p_{3/2} Gamma = 0.648 MeV)"
+      }
+    },
+    "option3_pauli_dirac_reeb_doubling_and_separation": {
+      "noncommutative_pauli_dirac_off_diagonal_commutator_verified": true,
+      "forward_projector_idempotent_algebra_verified": true,
+      "kinetic_C_ls_neg_q0_minus_1_85dps": "-0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "raw_nilsson_D_Thomas_q0_minus_1_over_4q0_sq_85dps": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206618510",
+      "cleared_4q0_sq_D_Thomas_plus_C_ls_residual_85dps": "0.0",
+      "raw_vs_kinetic_conflation_defect_neg_q0m1_sq_q0p1_85dps": "-0.02552080003324044910525042076295593598691697598218933904980630775474655110175477601631",
+      "conflation_defect_polynomial_residual_85dps": "5.852095443365247908944811767323345712393779173492729145421444317325479095842499561858e-98"
+    }
+  },
+  "q0Anchor": "proton",
+  "work_dps": 95,
+  "out_dps": 85,
+  "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

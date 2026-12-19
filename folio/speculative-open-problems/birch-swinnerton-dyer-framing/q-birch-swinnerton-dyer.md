@@ -14,4 +14,4 @@ $$
 
 *collapsing at $r_q = 0$ (with trivial torsion and empty regulator $\mathrm{Reg}_q = 1$) to $L(\mathcal{E}_q, 1) = \Omega_q \cdot |\mathrm{Sha}_q(\mathcal{E}_q)| \cdot \prod_{\mathfrak{m}} c_{\mathfrak{m}}(q)$.*
 
-**Status.** Both clauses are unproved hypotheses carried in an uninstantiated conjecture class. Neither clause is connected by a proved functor to the arithmetic Mordell--Weil group $E(\mathbb{Q})$ or the classical Tate--Shafarevich group $\mathrm{Sha}(E/\mathbb{Q})$.
+**Status.** In the division-free commutative-ring carrier ([commutative-ring rank-zero collapse](#rem:bsd-bring-h1-and-kummer-torsion-wall)), both clauses are formulated with cleared denominators over an arbitrary commutative ring $R$, and their specialisation at $r_q = 0$ collapses algebraically once an instance of the hypothesis class is supplied; the hypothesis class itself remains uninstantiated from the QOU axioms and carries no proved functor to the arithmetic Mordell--Weil group $E(\mathbb{Q})$ or the classical Tate--Shafarevich group $\mathrm{Sha}(E/\mathbb{Q})$.

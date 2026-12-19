@@ -74,7 +74,6 @@ theorem exists_const_dependence_of_forall_wronskian_eq_zero
     {K : Type*} [Field K] [CharZero K] [DecidableEq σ] {f g : MvPolynomial σ K}
     (h : ∀ k : σ, f * pderiv k g - g * pderiv k f = 0) :
     ∃ lam mu : K, (lam ≠ 0 ∨ mu ≠ 0) ∧ C lam * f + C mu * g = 0 := by
-  classical
   by_cases hf : f = 0
   · exact ⟨1, 0, Or.inl one_ne_zero, by simp [hf]⟩
   by_cases hg : g = 0
@@ -121,7 +120,6 @@ polynomials the bounded-order generalized Wronskian criterion holds outright. -/
 theorem exists_bounded_order_mvGenWronskian_two {K : Type*} [Field K] [CharZero K]
     [DecidableEq σ] {f g : MvPolynomial σ K} (h : LinearIndependent K ![f, g]) :
     ∃ k : σ, mvGenWronskian ![[], [k]] ![f, g] ≠ 0 := by
-  classical
   by_contra hcon
   push_neg at hcon
   have hw : ∀ k : σ, f * pderiv k g - g * pderiv k f = 0 := by
@@ -167,7 +165,6 @@ Mirrors `Polynomial.exists_dependence_of_wronskian_eq_zero`. -/
 theorem exists_dependence_of_forall_wronskian_eq_zero {f g : MvPolynomial σ K} (hf : f ≠ 0)
     (h : ∀ k : σ, f * pderiv k g - g * pderiv k f = 0) :
     ∃ lam mu : K, lam ≠ 0 ∧ C lam * g + C mu * f = 0 := by
-  classical
   by_cases hg : g = 0
   · exact ⟨1, 0, one_ne_zero, by simp [hg]⟩
   obtain ⟨lam, mu, hne, hsum⟩ := exists_const_dependence_of_forall_wronskian_eq_zero h
@@ -236,7 +233,6 @@ theorem exists_constant_dependence_of_bounded_wronskians_vanish {m : ℕ}
     (hw : ∀ (j : Fin m) (k : σ), c jl * pderiv k (c j) - c j * pderiv k (c jl) = 0)
     (h0 : ∑ j, c j * f j = 0) :
     ∃ lam : Fin m → K, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
-  classical
   have key : ∀ j, ∃ t : K, c j = C t * c jl := by
     intro j
     obtain ⟨lam, mu, hlam, hsum⟩ := exists_dependence_of_forall_wronskian_eq_zero hl (hw j)
@@ -266,7 +262,6 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero :
     ∀ {m : ℕ}, 0 < m → ∀ f : Fin m → MvPolynomial σ K,
       (∀ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) → mvGenWronskian D f = 0) →
       ∃ lam : Fin m → K, lam ≠ 0 ∧ ∑ j, C (lam j) * f j = 0 := by
-  classical
   intro m
   induction m with
   | zero => intro h; exact absurd h (lt_irrefl 0)
@@ -367,7 +362,6 @@ theorem exists_dependence_of_forall_bounded_mvGenWronskian_eq_zero :
 theorem exists_bounded_order_mvGenWronskian_ne_zero {m : ℕ} (hm : 0 < m)
     (f : Fin m → MvPolynomial σ K) (hf : LinearIndependent K f) :
     ∃ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) ∧ mvGenWronskian D f ≠ 0 := by
-  classical
   by_contra hcon
   push_neg at hcon
   obtain ⟨lam, hlam, hsum⟩ :=
@@ -382,7 +376,6 @@ theorem linearIndependent_iff_exists_bounded_order_mvGenWronskian_ne_zero {m : �
     (f : Fin m → MvPolynomial σ K) :
     LinearIndependent K f
       ↔ ∃ D : Fin m → List σ, (∀ i, (D i).length ≤ (i : ℕ)) ∧ mvGenWronskian D f ≠ 0 := by
-  classical
   refine ⟨exists_bounded_order_mvGenWronskian_ne_zero hm f, ?_⟩
   rintro ⟨D, _, hDne⟩
   rw [Fintype.linearIndependent_iff]

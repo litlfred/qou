@@ -8,7 +8,7 @@ octet and singlet almost oppositely, and no $\mathrm{SU}(3)_{\mathrm{f}}$-symmet
 statement distinguishes them.**  That makes the mixing the first
 eightfold-way quantity whose derivation would carry information.
 
-## The contrast
+**The contrast**
 
 Reported as quark content rather than as a mixing angle: angle conventions
 differ across the literature ($\theta_V \approx 39^\circ$ and
@@ -31,7 +31,7 @@ pseudoscalar $\eta$ but by $\approx 32\%$ for the physical $\omega$.  The
 discrepancy is not a failure of $\mathrm{SU}(3)_{\mathrm{f}}$: it is that the physical
 $\omega$ is not the octet member at all, because the nonet is ideally mixed.
 
-## Why this target is different
+**Why this target is different**
 
 [The GMO relation](#rem:meson-mass-splitting) is an **identity** of the
 first-order octet-breaking ansatz: it holds for every choice of the breaking
@@ -55,7 +55,7 @@ $(x - \lambda_1)(x - \lambda_2)$.  The ansatz therefore constrains the mixing
 $e = 0$ recovers the unmixed states, so the mixing is carried entirely by that
 one parameter --- the parameter on which the two nonets disagree.
 
-## Availability of the nonet in the framework
+**Availability of the nonet in the framework**
 
 **Open, and not currently attemptable.**  The nonet needs the singlet, which is
 unavailable at $\dim V = 2$: the alternating channel vanishes below $N = 3$

@@ -1,4 +1,4 @@
-**Proposition.** *Place each first-generation quark state in one of four slots on
+*Place each first-generation quark state in one of four slots on
 $5 = C \oplus V$: a single colour strand in $\bar 5$, or a strand pair of type
 colour$\wedge e_3$, colour$\wedge e_4$ or colour$\wedge$colour in $\Lambda^2 5$, by the
 Georgi–Glashow assignment

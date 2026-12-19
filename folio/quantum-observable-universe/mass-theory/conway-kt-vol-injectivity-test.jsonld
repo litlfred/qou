@@ -15,7 +15,7 @@
   "title": "Conway--Kinoshita--Terasaka mutant pair: a volume-injectivity check for the depth correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-transcendental-accounting",
-    "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid"
+    "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-transcendental-accounting",
   "cites": [

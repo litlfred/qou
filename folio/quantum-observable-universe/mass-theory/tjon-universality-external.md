@@ -1,6 +1,6 @@
 The many-body magnitude leg of $\Delta_\lambda$ ([Per-partition $\Delta_\lambda$ value versus open super-pairwise many-body binding magnitude](#rem:delta-lambda-value-vs-magnitude)) is scored against an external observable—the empirical correlation between three-body and four-body binding energies, known in nuclear physics as the *Tjon line*. Separating what the effective-field-theory literature establishes from the inclusion--exclusion simplex expansion prevents an analogy from being misread as a derived premise.
 
-## The external results
+**The external results**
 
 Two results are used.
 
@@ -8,7 +8,7 @@ Two results are used.
 
 **A dimensionless four-to-three ratio.** Solving the four-boson Yakubovsky equations with no four-body parameter, **Hans-Werner Hammer** and **Lucas Platter** report that away from threshold the four-body ground state and the deepest three-body state are related by a factor of $5$ \cite{hammer2007fourbody}. The correlation is approximately linear away from threshold for either sign of $a$, with positive curvature for $a > 0$ and negative curvature for $a < 0$; the nonlinearity is confined to the threshold region.
 
-## Limits of the external results
+**Limits of the external results**
 
 Each of the following is a separate statement that the results above do **not** license:
 
@@ -18,7 +18,7 @@ Each of the following is a separate statement that the results above do **not** 
 
 3. **The zero-range limit is not the nuclear regime.** The universal ratio $5$ is a zero-range result, whereas experimental nuclear binding from AME2020 \cite{ame2020} gives $B({}^4\mathrm{He})/B({}^3\mathrm{H}) \approx 3.42$ after Coulomb correction; \cite{platter2005tjon} attributes the shift of its leading-order Tjon line to neglected finite-range effects.
 
-## Inequivalence with the simplex condition
+**Inequivalence with the simplex condition**
 
 Expanding the many-body binding moment in an inclusion--exclusion simplex basis,
 

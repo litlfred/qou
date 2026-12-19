@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The Mittag-Leffler residue sum as a heuristic shadow of the Habiro expansion",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace",
-    "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum"
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
   "text": "full-pole-structure-mass-trace-interpretation.md",
   "provenance": "authored"
 }

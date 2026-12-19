@@ -28,7 +28,7 @@
   "defines": [
     "hyperelliptic-quintic"
   ],
-  "leanRef": "qou:QOU.BringsSurface.zeta5_residue_monodromy.HyperellipticQuintic",
+  "leanRef": "qou:QOU.HyperellipticQuintic",
   "text": "hyperelliptic-quintic.md",
   "leanSource": "hyperelliptic-quintic.lean",
   "provenance": "authored"

@@ -28,4 +28,4 @@ establishes that $\Phi_q$ is a genuine analytic object on $\lvert z\rvert
 < q$, so the $z$-Habiro Cauchy-limit construction has a well-defined
 target.*
 
-The proposition establishes convergence and non-vanishing, not a uniform bound on the values as $\lvert z\rvert \to 1$; that is discussed in [the scope of the convergence result](#rem:quantum-dilog-convergence-scope).
+The proposition establishes convergence and non-vanishing, not a uniform bound on the values as $\lvert z\rvert \to 1$.

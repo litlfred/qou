@@ -1,4 +1,4 @@
-*The [chain form](#prop:canonical-closure-torus-chain) has an algebraic
+*The [chain form](#conj:canonical-closure-torus-chain), conjectured for the resolved word, has an algebraic
 consequence that is stronger than the topological one. Write the canonical
 Hecke word as $\prod_i p_i(\sigma_i)$, one polynomial per generator in Coxeter
 order -- the averaged letters sit inside the power of their own generator, so
@@ -36,7 +36,7 @@ $$
   L_{pn} = -\log(z + d_{pn}).
 $$
 
-## Measured
+**Measured**
 
 At 200 bits, with $q$ from the fifty-digit aether value, the full
 $H_{3A}$ Markov trace of the canonical word against the product of two-strand
@@ -47,7 +47,7 @@ classical branches for $A \le 4$. The three constants $-\log(z+d)$ reproduce
 the binding arc's bond constants -- measured there in $H_6$ -- to all sixty
 digits.
 
-## What it means for the binding gap
+**What it means for the binding gap**
 
 The [linear-chain closed form](#thm:markov-trace-factorization)
 $B_{\mathrm{sym}} = a\,[(Z-1)L_{pp} + L_{pn} + (N-1)L_{nn}]$, which the proof
@@ -79,7 +79,7 @@ that exists. No interface offset can close the gap.
 The quantity $L$ itself is a free-energy difference over the Markov state
 sum; that it is the binding energy is a separate and open claim.
 
-## The stated form assumes the grouped intra ordering; the conclusion does not
+**The stated form assumes the grouped intra ordering; the conclusion does not**
 
 Writing the word as $\prod_i p_i(\sigma_i)$ — one polynomial per generator —
 requires each generator's letters to be **contiguous**. That is a property of
@@ -113,7 +113,7 @@ the "no many-body binding" conclusion holds for either word. What is
 ordering-specific is the stronger per-generator statement.
 
 The same caveat applies one level up, to the [chain
-form](#prop:canonical-closure-torus-chain): "every generator occurs in exactly
+form](#conj:canonical-closure-torus-chain): "every generator occurs in exactly
 one contiguous run", so that the closure is a linear connected sum of $(2,k)$
 torus links, is again a property of the assembly. With the confinement core
 alternating, a nucleon's letters no longer form two runs, so that reading of the
@@ -154,7 +154,7 @@ taken as input. The effect of the reordering on the
 absolute traces, and which word is $\beta_{\mathrm{Bor}}$, are numerical
 measurements.
 
-## What is proved, what is checked, what is cited
+**What is proved, what is checked, what is cited**
 
 The factor algebra is proved: the
 affine law $\mathrm{tr}_2(\sigma + d) = z + d$ from the level-2 Wenzl weights;

@@ -1,6 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -46,17 +46,18 @@ bar-odd `h = q − q⁻¹` via `(q−q⁻¹)² = [2]_q² − 4`; this is the bar
 matches `TauQuantumIntegerForm`. -/
 theorem selection_rule_c3_quantum_integer (q : ℝ) (hq : 0 < q) :
     (3 * q ^ 2 + 4 + 3 * q⁻¹ ^ 2) / 4 = (3 * (q + q⁻¹) ^ 2 - 2) / 4 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  field_simp
-  ring
+  congr 1
+  linear_combination -6 * mul_inv_cancel₀ (ne_of_gt hq)
 
 /-- **The τ assembly from the three `[2]_q` anchors.** With the mean quantum dimensions
 `lw(1) = 1`, `lw(2) = (b + 2)/3`, `lw(3) = (3b² − 2)/4` (here `b = [2]_q`), the kernel trace
 `τ = (lw(1) + lw(3))/lw(2)` equals `3(3b² + 2)/(4(b + 2))` — `TauQuantumIntegerForm`'s closed form.
 Stated for a generic `b` with `b + 2 ≠ 0`. -/
-theorem tau_from_quantum_integer_anchors (b : ℝ) (hb : b + 2 ≠ 0) :
+theorem tau_from_quantum_integer_anchors (b : ℝ) (_hb : b + 2 ≠ 0) :
     (1 + (3 * b ^ 2 - 2) / 4) / ((b + 2) / 3) = 3 * (3 * b ^ 2 + 2) / (4 * (b + 2)) := by
-  field_simp
+  have hnum : (1 : ℝ) + (3 * b ^ 2 - 2) / 4 = (3 * b ^ 2 + 2) / 4 := by ring
+  rw [hnum, div_eq_mul_inv ((3 * b ^ 2 + 2) / 4), inv_div, div_mul_div_comm]
+  congr 1
   ring
 
 /-- **The categorical `[2]_q` derivation, assembled.** Substituting `b = [2]_q = q + q⁻¹` into the
@@ -65,11 +66,7 @@ anchor assembly gives `τ` directly in the quantum integer:
 entirely a function of the Hecke eigenvalue gap `[2]_q`. -/
 theorem tau_anchors_assemble_quantum_integer (q : ℝ) (hq : 0 < q) :
     (1 + (3 * (q + q⁻¹) ^ 2 - 2) / 4) / (((q + q⁻¹) + 2) / 3)
-      = 3 * (3 * (q + q⁻¹) ^ 2 + 2) / (4 * ((q + q⁻¹) + 2)) := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hb : (0 : ℝ) < q + q⁻¹ + 2 := by positivity
-  have hb0 : q + q⁻¹ + 2 ≠ 0 := ne_of_gt hb
-  field_simp
-  ring
+      = 3 * (3 * (q + q⁻¹) ^ 2 + 2) / (4 * ((q + q⁻¹) + 2)) :=
+  tau_from_quantum_integer_anchors (q + q⁻¹) (ne_of_gt (by positivity))
 
 end QOU.Mass

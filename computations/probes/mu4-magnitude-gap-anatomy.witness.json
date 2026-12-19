@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:44:20.080633+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-15T17:54:49.992962+00:00",
+  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
   "assertions": [
     {
       "name": "gap_is_not_single_factor_on_mu4",
@@ -27,8 +27,8 @@
   "durationMs": 14,
   "computation": "mu4-magnitude-gap-anatomy",
   "scriptFile": "mu4_magnitude_gap_anatomy_probe.py",
-  "scriptHash": "96b4e6106386",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "38f412d4024b",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -54,15 +51,15 @@
   "description": "Anatomy of the 9.56x A=4 magnitude gap: it is a PRODUCT of two opposite misses (mu3 too large, mu4 too small), not one factor on mu4; the geometric per-order reading is underdetermined on two points; the gap is a known scope-(a) WALL whose mechanism is surjective onto every target, hence not chaseable by computation; and the live scope-(b) naive-z exclusion is reported by the gate under BOTH conventions, with the verdict unaffected and strengthened under D.",
   "data": {
     "anatomy": {
-      "mu3_measured": "0.858162803864291200000000000000000000000000000000000209858965",
-      "mu3_target": "0.470799999999999999999999999999999999999999999999999853532494",
-      "mu4_measured": "-0.875833221139805800000000000000000000000000000000000210664975",
-      "mu4_target": "-4.59099999999999999999999999999999999999999999999999760520282",
-      "k3_target_over_measured": "0.548613850285745695505183193004219051310421236097382115336327",
-      "k4_target_over_measured": "5.24186556205905415364905904477648305715248493069931605806579",
-      "mu3_too_large_by": "1.82277570914250467289719626168224299065420560747663540568634",
-      "mu4_too_small_by": "5.24186556205905415364905904477648305715248493069931605806579",
-      "ratio_of_ratios": "9.55547653671581173420041337284142376229907712827128141211539",
+      "mu3_measured": "0.858162803864291200000000000000000000000000000000000000000000",
+      "mu3_target": "0.470800000000000000000000000000000000000000000000000000000000",
+      "mu4_measured": "-0.875833221139805800000000000000000000000000000000000000000000",
+      "mu4_target": "-4.59100000000000000000000000000000000000000000000000000000000",
+      "k3_target_over_measured": "0.548613850285745695505183193004219051310421236097382395340095",
+      "k4_target_over_measured": "5.24186556205905415364905904477648305715248493069932445765909",
+      "mu3_too_large_by": "1.82277570914250467289719626168224299065420560747663551401869",
+      "mu4_too_small_by": "5.24186556205905415364905904477648305715248493069932445765909",
+      "ratio_of_ratios": "9.55547653671581173420041337284142376229907712827129287939832",
       "single_factor_on_mu4_suffices": false,
       "geometric_per_order_law": "UNDERDETERMINED — 2 parameters on 2 points; needs a mu2 target from the same simplex to become a test. r deliberately not quoted."
     },
@@ -74,12 +71,12 @@
     },
     "convention_residue": {
       "cited_naive_z": "0.499320334183694452413442680257666303751948164041532416785170",
-      "z_C_excised": "0.499320334183694452413442680257666303751948164041532416785170",
-      "z_D_canonical": "0.612688037146465251595829863945899248026308391545065358856171",
+      "z_C_excised": "0.499320334183694452413442680257666303751948164041532194568092",
+      "z_D_canonical": "0.612688037146465251595829863945899248026308391545064759724287",
       "cited_is_convention_C": true,
-      "ceiling_one_over_sqrt5": "0.447213595499957939281834733746255247088123671922304733722148",
-      "det_IG_at_zC": "-0.185120479863117314893437679735634057743402994317986878732612",
-      "det_IG_at_zD": "-0.547744172023255108070962285180973937495466382429216053927958",
+      "ceiling_one_over_sqrt5": "0.447213595499957939281834733746255247088123671922305144854179",
+      "det_IG_at_zC": "-0.185120479863117314893437679735634057743402994317985778354558",
+      "det_IG_at_zD": "-0.547744172023255108070962285180973937495466382429213910061286",
       "exclusion_survives_under_D": true,
       "exclusion_stronger_under_D": true,
       "action": "Recorded, not silently corrected: the witness is not this branch's to regenerate and the exclusion it supports is live and unaffected."

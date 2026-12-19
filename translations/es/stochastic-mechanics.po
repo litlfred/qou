@@ -13,13 +13,18 @@ msgstr "Mecánica estocástica"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Introducción"
+msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
+msgstr "Núcleos estocásticos de Markov, alcance de onda piloto y regla de la cadena de la media logarítmica"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Markov axioms and braid-link enumeration"
-msgstr "Axiomas de Markov y enumeración de enlaces de trenzas"
+msgid "Markov braid-closure axioms and polynomial bar-involution tables"
+msgstr "Axiomas de cierre de trenzas de Markov y tablas polinómicas de la involución barra"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
+msgstr "Descomposición barra de Leibniz de $c_5$ y paseos de Bratteli de Temperley--Lieb"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
@@ -28,8 +33,18 @@ msgstr "La aplicación de clausura de Markov y la extracción de $c_k$"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical limit: construction"
-msgstr "Límite clásico: construcción"
+msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
+msgstr "El funtor del límite clásico, colapso de la brecha cuántica y torre de deformación de Hochschild"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Wigner obstruction reduction and twisted Hochschild tables"
+msgstr "Reducción de la obstrucción de Wigner y tablas de Hochschild torcidas"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
+msgstr "El infinitesimal de Reeb y conmutación de trenzas de Galois motívica"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
@@ -38,5 +53,21 @@ msgstr "Límite clásico: implicaciones"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical and reverse limits of the $q$-machinery"
-msgstr "Límites clásico e inverso de la maquinaria $q$"
+msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
+msgstr "Base canónica de Lusztig, la correspondencia AJ y el límite inverso"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Introducción"
+
+#~ msgctxt "title"
+#~ msgid "Markov axioms and braid-link enumeration"
+#~ msgstr "Axiomas de Markov y enumeración de enlaces de trenzas"
+
+#~ msgctxt "title"
+#~ msgid "Classical limit: construction"
+#~ msgstr "Límite clásico: construcción"
+
+#~ msgctxt "title"
+#~ msgid "Classical and reverse limits of the $q$-machinery"
+#~ msgstr "Límites clásico e inverso de la maquinaria $q$"

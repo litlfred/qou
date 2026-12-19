@@ -9,7 +9,7 @@ export default definition({
     "degree-zero", "frobenius-pairing",
   ],
   lean: { ref: "qou:QOU.Core.ObservableSubcategory",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "rem:bundle-category",

@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Strutinsky's shell correction as the categorical residue sum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-gb-residue-spectral-sum",
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum",
     "papers/quantum-observable-universe/blocks/rem-bw-mass-decomposition-dictionary",
     "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
   ],

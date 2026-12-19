@@ -38,7 +38,7 @@ theorem hasSum_hasse_tail (k : ℕ) {s : ℂ} (hk : 1 < s.re + k) :
     exact (hp.mul_left _).of_nonneg_of_le (fun _ => norm_nonneg _)
       (norm_tailTerm_le k (by linarith) )
   convert QOU.Transcendental.Core.EulerTransform.hasSum_euler hsum using 2 with j
-  rw [delta, QOU.Core.NewtonDifference.fwdDiff_add]
+  rw [delta_def, QOU.Core.NewtonDifference.fwdDiff_add]
   refine congrArg (fun F : ℕ → ℂ => (1 / 2 : ℂ) ^ (j + 1) * QOU.Core.NewtonDifference.fwdDiff j F)
     (funext fun i => ?_)
   simp only [tailTerm]

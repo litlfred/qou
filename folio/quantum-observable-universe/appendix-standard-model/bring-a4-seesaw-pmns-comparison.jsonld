@@ -12,17 +12,23 @@
   ],
   "label": "rem:bring-a4-seesaw-pmns-comparison",
   "kind": "remark",
-  "title": "Weinberg-locked Type-I seesaw neutrino mass splittings $(\\Delta m_{31}^2, \\Delta m_{21}^2)$ and Georgi--Jarlskog charged-lepton reactor--solar--CP PMNS mixing against NuFIT 6.0 and PDG 2024",
+  "title": "Weinberg-locked Type-I seesaw neutrino mass splittings $(\\Delta m_{31}^2, \\Delta m_{21}^2)$ and charged-lepton Clebsch-arm reactor--solar--CP PMNS mixing against NuFIT 6.0 and PDG 2024",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
-    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger"
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
+    "papers/quantum-observable-universe/blocks/conj-majorana-condensate-scale"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
   "cites": [
     "references/minkowski1977",
     "references/harrison2002",
     "references/altarelli-feruglio2006",
+    "references/albright-rodejohann2009",
+    "references/lam2008-horizontal-symmetry",
+    "references/antusch-king2005-charged-lepton",
+    "references/king2012-tbc",
+    "references/antusch-maurer2011",
     "references/esteban-nufit2024",
     "references/pdg2024"
   ],

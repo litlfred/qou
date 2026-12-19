@@ -2,9 +2,9 @@ The admissible interface scalars fill the interval $[z - h,\, z]$, and the two i
 
 Throughout, $q > 0$, so the common denominator $q + q^{-1}$ of $\mu_\pm$ is positive, and dividing an inequality by it preserves the direction.
 
-**The ceiling.** Since $\mu_+ = (z + q^{-1})/(q + q^{-1})$, the inequality $z < \mu_+$ is equivalent, after multiplying by $q + q^{-1} > 0$, to $z\,(q + q^{-1}) < z + q^{-1}$, which is the second hypothesis. For an admissible $\mu = z + d$ with $d \leq 0$ we have $\mu \leq z$, hence $\mu < \mu_+$.
+**The ceiling.** Since $\mu_+ = (z + q^{-1})/(q + q^{-1})$, the inequality $z < \mu_+$ is equivalent, after multiplying by $q + q^{-1} > 0$, to $z\,(q + q^{-1}) < z + q^{-1}$, which is the second hypothesis. For an admissible $\mu = z + d$ with $d \leq 0$, $\mu \leq z$, hence $\mu < \mu_+$.
 
-**The floor.** Since $\mu_- = (q - z)/(q + q^{-1})$, the inequality $\mu_- < z - h$ is equivalent to $q - z < (z - h)(q + q^{-1})$, which is the first hypothesis. For $d \geq -h$ we have $\mu = z + d \geq z - h$, hence $\mu_- < \mu$.
+**The floor.** Since $\mu_- = (q - z)/(q + q^{-1})$, the inequality $\mu_- < z - h$ is equivalent to $q - z < (z - h)(q + q^{-1})$, which is the first hypothesis. For $d \geq -h$, $\mu = z + d \geq z - h$, hence $\mu_- < \mu$.
 
 Together, $\mu_- < \mu < \mu_+$ for every admissible $\mu$.
 

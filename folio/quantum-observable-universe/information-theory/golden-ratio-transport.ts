@@ -18,4 +18,8 @@ export default remark({
     "def:categorical-q-connection",
     "ex:q-reeb-flow",
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/golden-ratio-transport-0.svg", blockIndex: 0, hash: "6728b366488f" },
+  ],
+
 });
