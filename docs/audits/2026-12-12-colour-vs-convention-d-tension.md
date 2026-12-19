@@ -85,3 +85,20 @@ Reading (scope (a)): which trace governs the inter-nucleon bond is the one place
 It is only a sensitivity. Nothing here says z_3 is right for the bond: choosing the trace because binding improves would be a fit, so the choice must
 come from what the bond channel is (weak/isospin = D, colour = z_3), and that is not derived. The block traces tr(W1), tr(W2) also change with z and
 cancel only in the ratio, so this is the bond-constant part only. The map from the bond factor to MeV is the production's own and was not re-derived.
+
+## Update 2026-12-19 (derivation attempt): which channel is the bond?
+Literature and corpus read first: Reshetikhin-Turaev / Jones (ribbon trace of a rank-N fundamental is z_N = q^N/[N]); N34 on main (each channel uses the
+ribbon trace of its own fundamental; weak channel at z_2, colour channel at z_3; stated Conditional on "the colour-versus-two-row channel reconciliation");
+the cup-cap ruling (bond word e = q - sigma, e/[2] projects onto the -q^-1 channel); port rule P1 (one strand pair per bond, valence rule makes the pair conjugate);
+`ThreeStrandPortCap` (the 3 is the number of quark strands = rank W).
+Derivation, each step with its premise:
+1. (N34, + reading, 5 = W + V) A nucleon's three quark strands are colour strands; the two weak strands are isospin strands. Premise: the + reading, not the x reading.
+2. (P1, valence rule) A bond joins one strand pair of two different nucleons, each a quark (colour) strand. So the bond is a cup-cap on two colour strands.
+3. (N34 own-fundamental rule) The trace of a colour-strand word is the rank-3 ribbon trace z_3, not z_2.
+4. Weight check (exact, checked here for z_N): the cup-cap projector has trace q - z_N = [N-1]/[N], so the bond channel carries dim_q(Lambda^2 W)/dim_q(W)^2 = [N-1]/([2][N]).
+   At N=2 this is 1/[2]^2 (isospin-singlet pair); at N=3 it is 1/[3] (Lambda^2 W = W-bar, the colour channel). The identity q - z_N = [N-1]/[N] is the new fact; it ties D and z_3 to one formula.
+Result (Conditional on the + reading and the own-fundamental premise): the bond is a colour-channel object and would be traced at z_3; D belongs to the weak/isospin strands (Q_beta, isospin g).
+The production binding traces the nucleon word and its bond at z_D, which this derivation says is the wrong channel for the colour strands. Under the x reading
+(strand = W x V) the trace would instead be the product parameter z_2 z_3 (PR 15694 `product_param_deck`), giving yet another bond factor; the corpus keeps both readings open.
+Stuck point: which of + or x governs the nucleon word. It is a reading, not derivable from what is on main, and it decides between z_3 and z_2 z_3 for the bond.
+Nothing here changes a production number; re-scoring at z_3 would contradict ruled convention D for the mass channel and is an owner decision.
