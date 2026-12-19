@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T04:02:28Z
+updated_at: 2026-12-19T05:54:48Z
 parent: qou-zfe1
 ---
 
@@ -23,3 +23,6 @@ Observable, pass bar and the missing input are fixed in computations/benchmarks/
 
 ## Narrowed 2026-12-19
 See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thread-847z3v) for the literature and the narrowed blocker of this bean.
+
+
+2026-12-19: O2 Balmer A ratio PASS. Prediction 10691175744/2041015625 = 5.23816458 (exact, committed 3190287d3 before data), NIST ASD 5.23808393, rel +1.5e-5 vs 5 % bar. Uses PR 15815 dipole table. O1 fine structure still blocked; bean stays open. PR 15791 head 9558573d5.
