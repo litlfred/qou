@@ -114,3 +114,5 @@ Since qou PR #15556 (with folio-assistant-sci #324, cat-harness-tools #2693) a p
 - PR #15801 (branch claude/skf0-e52-accept): erratum E5.3 with its Lean pair (FothLeitner2003/LeavesErratum.lean: theorem_5_7_as_printed with a sorry, theorem_5_7_false proved, rank 12 at c=3/5, s=4/5). It also carries E5.2 accepted and the owner-rulings row. lean-direct exit 0; axioms standard.
 - PR #15780 (SYT bridge): preflight green; ready for the merge steward.
 - Remaining sketch blocks are conjecture sketches with missing-step notes (PR 15595). No quick conversions are left.
+
+- 2026-12-19: PR 15802, narrowing notes for all 40 sketch blocks plus two Lean special cases (Dirac kernel, content-0 not self-conjugate at n=15). Three owner questions are listed in the audit.
