@@ -7,7 +7,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-19T07:31:23Z
-updated_at: 2026-12-19T03:55:24Z
+updated_at: 2026-12-19T11:21:29Z
 parent: qou-3l2l
 ---
 
@@ -27,3 +27,7 @@ Re-measured on main (*.py under computations, tools, scripts): CODATA-2018 137.0
 
 ## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
 Muon 137.035944 literals now only in comments. 137.035999084 (CODATA 2018 Cs recoil) is a declared deliberate choice in experimental_constants.py:280; changing it is an owner call.
+
+
+## 2026-12-19 tokenised re-measure (thread Drain witness hygiene beans)
+Code-level (non-comment) 137.035999084 sites: 15 files. Classified: 1 definition (substrate/experimental_constants.py:280, declared CODATA 2018 Cs recoil, + its generated qou-mass mirror); 7 input-label strings in witness payloads (alpha_em_* producers, alpha_em_4pi_derived_form_probe, crystal_alpha_shift_pole_orders expected with tolerance 1.0); 4 deliberate multi-vintage comparisons (error_attribution_probe, substrate_consistency_window probe, codata_truncation_audit, derived_alpha_em_usage_audit); 2 tooling/tests (drain-literals script, witness-schema test). No mechanical drain is left: every remaining site either is the declared choice or records/compares it. What remains is the owner question whether ALPHA_EM_INV moves from the 2018 Cs-recoil value to CODATA 2022 (137.035999177); default if nobody decides: nothing changes.
