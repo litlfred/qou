@@ -53,7 +53,7 @@ variable {K A}
 theorem isSemisimpleRing_of_regTraceBilin_nondegenerate
     (h : (regTraceBilin K A).Nondegenerate) : IsSemisimpleRing A :=
   isSemisimpleRing_of_regTraceForm_nondegenerate fun x hx =>
-    h x fun y => (regTraceBilin_apply x y).trans (hx y)
+    h.1 x fun y => (regTraceBilin_apply x y).trans (hx y)
 
 /-- **Gram-determinant ⟹ semisimple, explicit-matrix form (sorry-free).**
     For any finite basis `b` of `A`, a nonzero determinant of the regular
@@ -81,6 +81,6 @@ theorem isSemisimpleRing_of_regTraceGram_det_ne_zero
 @[simp] theorem regTraceGram_toMatrix_apply
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K A) (i j : ι) :
     BilinForm.toMatrix b (regTraceBilin K A) i j = regTraceForm K A (b i) (b j) := by
-  rw [BilinForm.toMatrix_apply, regTraceBilin_apply]
+  erw [BilinForm.toMatrix_apply, regTraceBilin_apply]
 
 end MathlibExt

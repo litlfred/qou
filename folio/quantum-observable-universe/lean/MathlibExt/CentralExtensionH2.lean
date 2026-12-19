@@ -108,14 +108,13 @@ def H2.mk (c : cocycles H A) : H2 H A := QuotientGroup.mk c
 theorem H2.mk_eq_one_iff (c : cocycles H A) :
     H2.mk c = 1 ↔ (c : H → H → A) ∈ coboundaries H A := by
   unfold H2.mk
-  rw [QuotientGroup.eq_one_iff, Subgroup.mem_subgroupOf]
+  erw [QuotientGroup.eq_one_iff, Subgroup.mem_subgroupOf]
 
 /-- Two cocycles have the same class iff they differ by a coboundary. -/
 theorem H2.mk_eq_mk_iff (c c' : cocycles H A) :
     H2.mk c = H2.mk c' ↔ (c : H → H → A)⁻¹ * c' ∈ coboundaries H A := by
   unfold H2.mk
-  rw [QuotientGroup.eq, Subgroup.mem_subgroupOf]
-  rfl
+  erw [QuotientGroup.eq, Subgroup.mem_subgroupOf]
 
 end H2
 

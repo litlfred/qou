@@ -33,6 +33,7 @@ Sorry-free, axiom-free, generic over nothing: only `ℕ` and `ℤ`.
 namespace MertensConvolution
 
 open ArithmeticFunction
+open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
 
 
 /-- The Mertens function `M(n) = Σ_{k ∈ [1, n]} μ(k)`. -/

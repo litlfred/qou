@@ -32,7 +32,6 @@ namespace MathlibExt.AlexandrovCone
 
 open CategoryTheory TopologicalSpace Opposite TopCat
 
-attribute [local instance] Types.instFunLike Types.instConcreteCategory
 
 set_option linter.unusedSectionVars false
 
