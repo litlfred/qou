@@ -425,3 +425,7 @@ Unchanged. Items 1-5 are done on main. Item 6 (y = Markov-trace Wedderburn weigh
 ## 2026-12-19 item 3 indexing half DONE (PR #15917, commit 74a14eca92)
 
 `QOU.Core.WenzlWeightsAreYLambda.ocneanuWeight_twoRow_eq_yw`: at z_D, ocneanuWeight of `twoRow m k` = `TemperleyLiebTower.yw q (m+k) (m-k+1)`. So yw_pos / yw_nonneg / yw_branching are now about the framework's own two-row weights. Every weight at z_D is identified: yw on two rows, 0 on three or more. Open: hpos3 as an independent input (see note above).
+
+## 2026-12-19 correction (thread "Show Wenzl weights equal y_λ", PR #15917)
+
+The two-row closed form `[m−k+1]_q / [2]_q^{m+k}` at z_D was NOT new in PR #15917: it was already proved as `QOU.Mass.TwoRowBratteliWeights.twoRow_weight_eq_y` (balanced-bracket `y`, over a ring) and `QOU.BraidsAndKnots.jonesWeightD_eq_ocneanuWeight`. `ocneanuWeight_twoRow_eq_yw` only bridges it to `TemperleyLiebTower.yw`. Item 3's indexing half is done by that bridge; this note corrects the earlier note that called the closed form new. Bean stays todo (hpos3 is still a hypothesis).
