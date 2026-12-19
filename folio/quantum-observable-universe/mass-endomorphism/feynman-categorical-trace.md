@@ -3,7 +3,7 @@ Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-
 *The Feynman transition amplitude evaluated across the two-row Schur--Weyl sector decomposition equals the Jones--Markov trace of the braid representation in the Hecke algebra:*
 
 $$
-  \langle\psi_f|\psi_i\rangle_{\mathrm{eigenbasis}}
+  \mathcal{A}_{\mathrm{eig}}\bigl(\rho(\beta)\bigr)
   =
   \sum_{\substack{\lambda \vdash n \\ \ell(\lambda) \leq 2}}
   w_\lambda \cdot \mathrm{tr}_{S_\lambda}\bigl(\rho_n(\beta)\bigr)
@@ -21,6 +21,6 @@ $$
   \bigl|\mathrm{tr}_M\bigl(\rho(\beta)\bigr)\bigr|
   =
   \bigl|
-  \langle\psi_f|\psi_i\rangle_{\mathrm{eigenbasis}}
+  \mathcal{A}_{\mathrm{eig}}\bigl(\rho(\beta)\bigr)
   \bigr|.
 $$
