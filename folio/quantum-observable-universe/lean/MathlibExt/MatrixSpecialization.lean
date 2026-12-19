@@ -298,14 +298,14 @@ theorem _root_.Module.End.toMatrixAlgEquiv'_mapRing {S : Type*} [CommRing S] (f 
     LinearMap.toMatrixAlgEquiv' (Y.mapRing f) = (LinearMap.toMatrixAlgEquiv' Y).map f :=
   AlgEquiv.apply_symm_apply _ _
 
-theorem finrank_centralizer_range_eq_ker {T : Type*} [Field T] {κ : Type*}
-    (H : κ → Module.End T (n → T)) :
-    finrank T (Subalgebra.centralizer T (Set.range H))
-      = finrank T (LinearMap.ker (commMap T fun i => LinearMap.toMatrixAlgEquiv' (H i))) := by
-  set e := (LinearMap.toMatrixAlgEquiv' : Module.End T (n → T) ≃ₐ[T] _)
-  have hmap : (Subalgebra.toSubmodule (Subalgebra.centralizer T (Set.range H))).map
-      (e.toLinearEquiv : Module.End T (n → T) →ₗ[T] _)
-      = LinearMap.ker (commMap T fun i => e (H i)) := by
+theorem finrank_centralizer_range_eq_ker {κ : Type*}
+    (H : κ → Module.End F (n → F)) :
+    finrank F (Subalgebra.centralizer F (Set.range H))
+      = finrank F (LinearMap.ker (commMap F fun i => LinearMap.toMatrixAlgEquiv' (H i))) := by
+  set e := (LinearMap.toMatrixAlgEquiv' : Module.End F (n → F) ≃ₐ[F] _)
+  have hmap : (Subalgebra.toSubmodule (Subalgebra.centralizer F (Set.range H))).map
+      (e.toLinearEquiv : Module.End F (n → F) →ₗ[F] _)
+      = LinearMap.ker (commMap F fun i => e (H i)) := by
     ext M
     obtain ⟨Y, rfl⟩ := e.surjective M
     rw [Submodule.mem_map_equiv, show e.toLinearEquiv.symm (e Y) = Y from e.symm_apply_apply Y,
@@ -321,14 +321,14 @@ theorem finrank_centralizer_range_eq_ker {T : Type*} [Field T] {κ : Type*}
       exact (h i).symm
   rw [← Subalgebra.finrank_toSubmodule, ← LinearEquiv.finrank_map_eq e.toLinearEquiv, hmap]
 
-theorem finrank_adjoin_image_toMatrix {T : Type*} [Field T] (X : Set (Module.End T (n → T))) :
-    finrank T (Algebra.adjoin T X)
-      = finrank T (Algebra.adjoin T ((LinearMap.toMatrixAlgEquiv' : Module.End T (n → T) ≃ₐ[T] _)
+theorem finrank_adjoin_image_toMatrix (X : Set (Module.End F (n → F))) :
+    finrank F (Algebra.adjoin F X)
+      = finrank F (Algebra.adjoin F ((LinearMap.toMatrixAlgEquiv' : Module.End F (n → F) ≃ₐ[F] _)
           '' X)) := by
-  set e := (LinearMap.toMatrixAlgEquiv' : Module.End T (n → T) ≃ₐ[T] _)
+  set e := (LinearMap.toMatrixAlgEquiv' : Module.End F (n → F) ≃ₐ[F] _)
   rw [show e '' X = e.toAlgHom '' X from rfl, ← AlgHom.map_adjoin]
   exact LinearEquiv.finrank_eq
-    (Subalgebra.equivMapOfInjective (Algebra.adjoin T X) e.toAlgHom e.injective).toLinearEquiv
+    (Subalgebra.equivMapOfInjective (Algebra.adjoin F X) e.toAlgHom e.injective).toLinearEquiv
 
 /-- **Commutants, on operators.** The centraliser of `ι(G)` has dimension at most that of
 `ev(G)`. -/

@@ -122,7 +122,7 @@
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
   "BraidKnotOctonion/QuantumGLGenericField.lean": {
-   "field-class": 9,
+   "field-class": 5,
    "pr": "branch claude/schur-weyl-generic-q-2026-12-07 (owner card 2026-12-07, bean qou-gl34)",
    "reason": "Hand-reviewed 2026-12-07: the statements are about dimensions of matrix algebras and commutants (finrank, the bicommutant of a semisimple module, an ordered field for the dot-product complement); they need a field. The operators themselves are stated over a commutative ring (gensR, strandBraid) and the proof specialises from Q[T, T^-1]."
   },
