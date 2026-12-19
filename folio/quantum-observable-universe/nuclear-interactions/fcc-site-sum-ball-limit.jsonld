@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "The FCC site-sum Coulomb energy has the uniform-ball limit $c_{\\mathrm{fcc}}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-site-packed-charge",
-    "papers/quantum-observable-universe/blocks/conj-uniform-sphere-fcc-charge"
+    "papers/quantum-observable-universe/blocks/conj-site-packed-charge"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-fcc-site-sum-ball-limit"

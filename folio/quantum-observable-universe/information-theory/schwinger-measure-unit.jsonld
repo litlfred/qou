@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "Schwinger proper-time measure and its unit $\\varsigma$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-schwinger-measure-computational-time",
     "papers/quantum-observable-universe/blocks/prop-horizon-conformal-invariance",
     "papers/quantum-observable-universe/blocks/def-boltzmann-constant"
   ],

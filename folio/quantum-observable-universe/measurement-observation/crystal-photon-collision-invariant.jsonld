@@ -15,8 +15,7 @@
   "title": "A photon collision on a three-site crystal preserves a hidden $q$-tower invariant",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-observation",
-    "papers/quantum-observable-universe/blocks/def-photon",
-    "papers/quantum-observable-universe/blocks/rem-lattice-layout"
+    "papers/quantum-observable-universe/blocks/def-photon"
   ],
   "tags": [
     "crystal",

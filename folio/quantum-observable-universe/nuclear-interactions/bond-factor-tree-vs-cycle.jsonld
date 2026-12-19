@@ -13,9 +13,6 @@
   "label": "prop:bond-factor-tree-vs-cycle",
   "kind": "proposition",
   "title": "A bond's trace factor is the same on every tree bond and different on a cycle-closing bond",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-bond-share-is-contact-count"
-  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bond-factor-tree-vs-cycle"
   ],

@@ -4888,7 +4888,7 @@
       "prefLabel": "Schwinger proper-time measure with unit $\\varsigma$",
       "definition": "The **Schwinger proper-time measure with unit $\\varsigma$** is the scale-invariant density on the proper-time half-line,",
       "notation": "schwinger-measure-unit",
-      "scopeNote": "Defined at def:schwinger-measure-unit (definition) in \"Predicted Particle Spectra\", section \"Categorical fine-structure and color falsifiability\"; Lean: qou:QOU.Archimedean.SchwingerMeasureUnit.density.",
+      "scopeNote": "Defined at def:schwinger-measure-unit (definition) in \"Information-Theoretic Perspectives\", section \"Horizon functors and conformal cyclic boundaries\"; Lean: qou:QOU.Archimedean.SchwingerMeasureUnit.density.",
       "source": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.md#def:schwinger-measure-unit",
       "status": "authored"
     },

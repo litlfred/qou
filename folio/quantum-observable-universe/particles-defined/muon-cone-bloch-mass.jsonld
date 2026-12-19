@@ -15,7 +15,6 @@
   "title": "The cone-sum Bloch mass satisfies the pre-archimedean lepton relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-muon-lepton-relation-pre-archimedean",
-    "papers/quantum-observable-universe/blocks/rem-hbar-square-cone-jackson",
     "papers/quantum-observable-universe/blocks/rem-vol41-from-connector"
   ],
   "proofs": [

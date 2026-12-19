@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T04:06:40.347Z",
+  "generated": "2026-12-19T11:54:50.498Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -4900,9 +4900,9 @@
     },
     {
       "slug": "schwinger-measure-unit",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Categorical fine-structure and color falsifiability",
+      "chapter": "information-theory",
+      "chapterTitle": "Information-Theoretic Perspectives",
+      "section": "Horizon functors and conformal cyclic boundaries",
       "block": "def:schwinger-measure-unit",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.SchwingerMeasureUnit.density"
