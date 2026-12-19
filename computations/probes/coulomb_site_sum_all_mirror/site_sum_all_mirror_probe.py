@@ -124,7 +124,8 @@ def main() -> int:
            "spearman_err_vs_A_A11plus": {k: n(v, 12) for k, v in rho.items()},
            "b_fcc_median_signed_A11plus": n(bfcc_med_signed, 12),
            "checks": {k: bool(v) for k, v in checks.items()},
-           "allPassed": True}
+           "allPassed": True,
+           "computedAt": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}
     _awj(_HERE / "site-sum-all-mirror.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=False)
     return 0
 

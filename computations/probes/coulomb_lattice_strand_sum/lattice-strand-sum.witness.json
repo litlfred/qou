@@ -206,10 +206,11 @@
   "S4_smear_heavy_lt5_and_A3_gt10": false,
   "S5_c_eq_falls_A11_39": true
  },
+ "computedAt": "2026-12-19T12:32:36.790998+00:00",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
  "scriptFile": "lattice_strand_sum_probe.py",
- "scriptHash": "b1276c30a6f0",
- "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+ "scriptHash": "845b7427e56f",
+ "commitSha": "26f05be49395afd0b55047eb489ef27e72ad8ec8"
 }

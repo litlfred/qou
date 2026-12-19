@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T04:13:01.036830+00:00",
-  "commitSha": "7f22f3d1ececa106510906e18fe84e14ee339c8c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-19T12:32:08.045200+00:00",
+  "commitSha": "26f05be49395afd0b55047eb489ef27e72ad8ec8",
   "assertions": [
     {
       "name": "n44_closed_tetrahedral_layers_closed_form_edge_dihedral_histogram_exact",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 10,
   "computation": "ntable-tier2-n44-fcc-cluster-n47-f4",
   "scriptFile": "ntable_tier2_n44_fcc_cluster_n47_f4_probe.py",
   "scriptHash": "8e025caf5119",
@@ -82,15 +82,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

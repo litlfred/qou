@@ -129,7 +129,8 @@ def main() -> int:
                      "err": {k: n(v, 12) for k, v in r["err"].items()},
                      "d_need_over_lambda": {k: n(v, 12) for k, v in r["d_need"].items()},
                      "c_eq_D2_a_half": n(r["c_eq_D2"], 12)} for r in rows],
-           "d_need_spread_A11_39": n(spread, 12), "checks": checks}
+           "d_need_spread_A11_39": n(spread, 12), "checks": checks,
+           "computedAt": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()}
     (_HERE / "lattice-strand-sum.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
