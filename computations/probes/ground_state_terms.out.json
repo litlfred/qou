@@ -1,0 +1,297 @@
+{
+ "matches": 34,
+ "misses": [
+  24,
+  29
+ ],
+ "rows": [
+  {
+   "Z": 1,
+   "config": "1s1",
+   "pred": "2S1/2",
+   "nist": "2S",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 2,
+   "config": "1s2",
+   "pred": "1S0",
+   "nist": "1S0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 3,
+   "config": "1s22s1",
+   "pred": "2S1/2",
+   "nist": "2S",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 4,
+   "config": "1s22s2",
+   "pred": "1S0",
+   "nist": "1S0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 5,
+   "config": "1s22s22p1",
+   "pred": "2P1/2",
+   "nist": "2P*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 6,
+   "config": "1s22s22p2",
+   "pred": "3P0",
+   "nist": "3P0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 7,
+   "config": "1s22s22p3",
+   "pred": "4S3/2",
+   "nist": "4S*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 8,
+   "config": "1s22s22p4",
+   "pred": "3P2",
+   "nist": "3P",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 9,
+   "config": "1s22s22p5",
+   "pred": "2P3/2",
+   "nist": "2P*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 10,
+   "config": "1s22s22p6",
+   "pred": "1S0",
+   "nist": "1S0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 11,
+   "config": "1s22s22p63s1",
+   "pred": "2S1/2",
+   "nist": "2S",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 12,
+   "config": "1s22s22p63s2",
+   "pred": "1S0",
+   "nist": "1S0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 13,
+   "config": "1s22s22p63s23p1",
+   "pred": "2P1/2",
+   "nist": "2P*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 14,
+   "config": "1s22s22p63s23p2",
+   "pred": "3P0",
+   "nist": "3P0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 15,
+   "config": "1s22s22p63s23p3",
+   "pred": "4S3/2",
+   "nist": "4S*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 16,
+   "config": "1s22s22p63s23p4",
+   "pred": "3P2",
+   "nist": "3P",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 17,
+   "config": "1s22s22p63s23p5",
+   "pred": "2P3/2",
+   "nist": "2P*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 18,
+   "config": "1s22s22p63s23p6",
+   "pred": "1S0",
+   "nist": "1S0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 19,
+   "config": "1s22s22p63s23p64s1",
+   "pred": "2S1/2",
+   "nist": "2S",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 20,
+   "config": "1s22s22p63s23p64s2",
+   "pred": "1S0",
+   "nist": "1S0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 21,
+   "config": "1s22s22p63s23p64s23d1",
+   "pred": "2D3/2",
+   "nist": "2D",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 22,
+   "config": "1s22s22p63s23p64s23d2",
+   "pred": "3F2",
+   "nist": "3F",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 23,
+   "config": "1s22s22p63s23p64s23d3",
+   "pred": "4F3/2",
+   "nist": "4F",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 24,
+   "config": "1s22s22p63s23p64s23d4",
+   "pred": "5D0",
+   "nist": "7S",
+   "term_match": false,
+   "J_match": true
+  },
+  {
+   "Z": 25,
+   "config": "1s22s22p63s23p64s23d5",
+   "pred": "6S5/2",
+   "nist": "6S",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 26,
+   "config": "1s22s22p63s23p64s23d6",
+   "pred": "5D4",
+   "nist": "5D",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 27,
+   "config": "1s22s22p63s23p64s23d7",
+   "pred": "4F9/2",
+   "nist": "4F",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 28,
+   "config": "1s22s22p63s23p64s23d8",
+   "pred": "3F4",
+   "nist": "3F",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 29,
+   "config": "1s22s22p63s23p64s23d9",
+   "pred": "2D5/2",
+   "nist": "2S",
+   "term_match": false,
+   "J_match": true
+  },
+  {
+   "Z": 30,
+   "config": "1s22s22p63s23p64s23d10",
+   "pred": "1S0",
+   "nist": "1S0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 31,
+   "config": "1s22s22p63s23p64s23d104p1",
+   "pred": "2P1/2",
+   "nist": "2P*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 32,
+   "config": "1s22s22p63s23p64s23d104p2",
+   "pred": "3P0",
+   "nist": "3P0",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 33,
+   "config": "1s22s22p63s23p64s23d104p3",
+   "pred": "4S3/2",
+   "nist": "4S*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 34,
+   "config": "1s22s22p63s23p64s23d104p4",
+   "pred": "3P2",
+   "nist": "3P",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 35,
+   "config": "1s22s22p63s23p64s23d104p5",
+   "pred": "2P3/2",
+   "nist": "2P*",
+   "term_match": true,
+   "J_match": true
+  },
+  {
+   "Z": 36,
+   "config": "1s22s22p63s23p64s23d104p6",
+   "pred": "1S0",
+   "nist": "1S0",
+   "term_match": true,
+   "J_match": true
+  }
+ ]
+}
