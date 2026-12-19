@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T03:25:34Z
+updated_at: 2026-12-19T03:41:37Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T03:25:34Z
+- none pushed within 30 min as of 2026-12-19T03:41:37Z
 <!-- peers:end -->
 
 ## 1. Merge queue (2026-12-13 ~22:50Z)
@@ -259,6 +259,35 @@ Done; waiting on owner merge tap. The Hochster (Cohen–Macaulay) citation is re
 #### Next step
 - Owner merge tap on PR 14083 (rebase-merge). Optional follow-up: extend the count beyond massless scalars (fermions, field strengths) on the same pattern.
 
+<!-- file:section-sm36-operators.md (modified 2026-12-19 03:27Z) -->
+#### Handoff section: SM-36 real operators and second doublet (thread "Wire SM-36 rows to real operators")
+Thread id cmsg_011bkBLBMGfXd4kzKFRJBWKuPvi5qfCvLafU9oXy1Vj3T4. Updated 2026-12-13 23:00Z. Issue #14066. Session https://claude.ai/code/session_0151ZZK1EjsxsfvJ5kncY1e4
+
+#### Status
+Rows wired as Conditional Readings (Lean, sorry-free, lean-direct; no instances):
+- 33-35 jets/Euler: PR 14069. Row 1 U(1) YM: 14094. Rows 2-3 non-abelian: 14100 (stacked on 14094). Row 4 theta cup: 14103. Rows 5-10 fermion multiplets: 14096 (no kinetic operator; lattice doubles 16-fold). Row 32 Mobius cumulant: 14104. Group links: 14106 (stacked on 14094).
+- Rows 24-27 Yukawa: 14109 head 0cf3e6dde3cebd65988fa482aaa8e656198a6bdb. Rows 21-23 Higgs: 14111 head 7342e910c82d3f2f0f8c12d1497c322a24e51fcf. Rows 28-29 hook idempotent: 14113 head 6c2ec0cb... (K central, nonzero, K*K=(P*P')K; rows coincide).
+- H2 second doublet: 14204 head e403da4cc7028bdedc47a167c57c0e50a2862cb5 (was 5b14c6d2; fix pushed for a strangler nonexact-compute crossing in weights_probe.py; strangler now CLEAN, 13 ratchets) (branch claude/sm36-h2-selection-2026-12-13).
+14109, 14111, 14204 handed to the merge steward at 22:47Z (strangler/KG not run by me; strangler on 14204 clean at e403da4c; KG check still not run).
+
+#### H2 findings (PR 14204, probes in computations/probes/h2_selection/)
+- Crossing compressions and Markov trace (conv D, q=2) of slot projectors: all nonzero, negative: no Z2 from crossings/trace.
+- Orthogonality of central idempotents e(3), e(2,1): mass mixing and kinetic mixing vanish (Lean mixing_vanishes, exact check); odd quartics survive.
+- Closed-diagram weights: w3=(q^4+1)/(q^2+1)^2, w21=2q^2/(q^2+1)^2, z_D=q^3/(q^2+1); at q0 0.5054 vs 0.4946 (no H2 suppression). "coefficient = trace" is a Reading.
+- H2 Yukawa FCNC: open, needs generation/Yukawa-matrix structure (not in the Y3 word; PMNS thread 14089 gives symmetries only).
+- Owner: NO ruling on H2; all options open (single doublet / H2 rows / sign premise). Table kept separate: tapped "Keep separate" 22:51Z. Furey-Hughes gives ONE doublet; reason for H2 is only the C(x)H analogy.
+
+#### Open / next
+1. Wire rows 30-31 (Weinberg Sweedler k=7, Pati-Salam d=6) after 14109 and 14111 merge (owner tapped "Wire after merge"); state each row is a single operator, not its class (38 psi^4 operators, PR 14083).
+2. Report strangler result for 14204; run KG check (needs bash .github/mount-from-lock.sh && bun install).
+3. Open notes: row 34 barEven vs Euler bar-odd mismatch (PRs 14069/14106); BCH 1/2 absorbed into g (14100).
+4. Beans not mountable in this container; no bean claimed.
+
+#### Update 2026-12-19
+- Merged on main: 14069, 14094, 14096, 14100, 14104, 14109, 14111, 14204.
+- Open: 15714 (rows 30-31, head dba6edb02b, includes ledger refresh docs/audits/2026-12-19-sm-ledger-refresh.md); 14113 (rows 28-29); 14103 (row 4); 14106 (links).
+- Next: confirm 15714 vs merged 15220 has no duplicate declarations; steward to merge on green.
+
 <!-- file:section-structural-gaps-synthesis.md (modified 2026-12-19 01:01Z) -->
 #### Section: structural-gaps-synthesis
 
@@ -370,7 +399,6 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 | `section-neutron-mass-thread.md` | 2026-12-06 18:56Z |
 | `section-peter-weyl-haar.md` | 2026-12-13 14:07Z |
 | `section-shifted-mass.md` | 2026-12-06 18:43Z |
-| `section-sm36-operators.md` | 2026-12-13 22:56Z |
 | `section-spacing-radius-law.md` | 2026-12-06 22:41Z |
 | `section-strong-cp-colour.md` | 2026-12-13 23:51Z |
 | `section-thin-bean-pages.md` | 2026-12-13 22:56Z |
@@ -440,3 +468,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T02:53:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:09:27Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:25:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T03:41:37Z keeper: heartbeat (0 live peer(s) under qou-swrm).
