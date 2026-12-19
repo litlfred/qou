@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T14:21:34Z
+updated_at: 2026-12-19T14:37:42Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T14:21:34Z
+- none pushed within 30 min as of 2026-12-19T14:37:42Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -61,7 +61,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T14:21:34Z from live section files._
+_Generated 2026-12-19T14:37:42Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -849,7 +849,7 @@ None owned by this thread. Related: qou-z4wf (colour sl3, B1 route sent to colou
 #### Next step
 Fold in the vev-sign result when the q-order thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng) lands D2, then D1 (matter content). That goes in a small follow-up PR, since 14200 has merged.
 
-<!-- file:section-thin-bean-pages.md (modified 2026-12-19 14:18Z) -->
+<!-- file:section-thin-bean-pages.md (modified 2026-12-19 14:30Z) -->
 #### Section: thin generated pages (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCDB69Wx6ExhYXK9rfNmQi4)
 updated-at: 2026-12-19 (follow-on started)
 status: working
@@ -861,6 +861,7 @@ open questions: none
 next: when 2697 is green, hand it to the merge thread; then index re-pin + qou pin bump + site rebuild (merge thread) makes both live.
 - cat-harness-tools#2699 open (issue #2698): KG subject pages (kg-export writeSubjectDocuments) link one shared subject-page.css and embed only a JSON-LD stub. cat-harness export 21.75 MB -> 12.58 MB over 2,850 pages. Head f2b4d9f, branch claude/thin-pages-more-1797685686. CI green; handed to merge thread 13:25Z. (updated 2026-12-19 14:25Z)
 - Now on bean qou-w3yy (bean tracker hygiene), backup qou-bstl. (2026-12-19 14:25Z)
+- qou-w3yy pass pushed to beans branch: 10 id lines fixed, duplicate qou-pcit merged (qou-pci2), 16 orphans re-parented; check-beans 14 -> 4 (all the generated README). 31 math orphans left for owning threads. (2026-12-19 14:55Z)
 
 <!-- file:section-weak-carrier-em-exponent.md (modified 2026-12-19 01:03Z) -->
 #### Section: Settle weak carrier and EM exponent
@@ -1058,3 +1059,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T13:42:03Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T14:01:30Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T14:21:34Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T14:37:42Z keeper: heartbeat (0 live peer(s) under qou-swrm).
