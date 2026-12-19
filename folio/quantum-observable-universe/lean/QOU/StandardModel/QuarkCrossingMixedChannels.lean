@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
@@ -12,7 +12,7 @@ Each Hecke-normalised factor has eigenvalues `w, −wi` (colour) and `u, −ui` 
 `w u`, `−w ui`, `−wi u`, `wi ui`.
 
 * `mixed_eq_iff_sq`: the two mixed eigenvalues agree iff `w² = u²` (any commutative ring).
-* `mixed_eq_iff_eq`: for positive parameters in an ordered field, iff `w = u`.
+* `mixed_eq_iff_eq`: for positive parameters in a strictly ordered commutative ring, iff `w = u`.
 * `pure_pos_mixed_neg`: for positive parameters the pure eigenvalues `w u`, `wi ui` are positive and the
   mixed ones negative, so no pure–mixed merge happens; and `w u = wi ui` forces `(w u)² = 1`.
 
@@ -45,7 +45,7 @@ theorem pure_eq_sq (w wi u ui : R) (hw : w * wi = 1) (hu : u * ui = 1)
 end Ring
 
 section Ordered
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- For positive parameters the mixed eigenvalues agree iff `w = u`. -/
 theorem mixed_eq_iff_eq (w wi u ui : K) (hw : w * wi = 1) (hu : u * ui = 1)

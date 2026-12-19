@@ -76,21 +76,23 @@ theorem avg_on_eigen (q qi : R) (σ σinv avg P : A) (hqi : q * qi = 1)
 
 /-- **One vertex.** For any linear functional `τ` and any words `X, Y`, on a `q`-eigenvector
 `P` of `σ`: `2q · τ(X ⋈ P Y) = (q+qi) · τ(X σ P Y)`. The ratio is `1/(1+o)`, exactly. -/
-theorem one_vertex_ratio (q qi : R) (σ σinv avg P X Y : A) (τ : A →ₗ[R] R)
+theorem one_vertex_ratio (q qi : R) (σ σinv avg P X Y : A) (τ : A → R)
+    (hτ : ∀ (r : R) (x : A), τ (r • x) = r * τ x)
     (hqi : q * qi = 1) (hinv : σinv * σ = 1) (havg : (2 : R) • avg = σ + σinv)
     (hP : σ * P = q • P) :
     (2 * q) * τ (X * (avg * P) * Y) = (q + qi) * τ (X * (σ * P) * Y) := by
   have h2 := avg_on_eigen q qi σ σinv avg P hqi hinv havg hP
   have lhs : (2 * q) * τ (X * (avg * P) * Y) = q * τ (X * ((2 : R) • (avg * P)) * Y) := by
-    rw [mul_smul_comm, smul_mul_assoc, map_smul, smul_eq_mul]; ring
-  rw [lhs, h2, hP, mul_smul_comm, smul_mul_assoc, map_smul, smul_eq_mul, mul_smul_comm,
-    smul_mul_assoc, map_smul, smul_eq_mul]
+    rw [mul_smul_comm, smul_mul_assoc, hτ]; ring
+  rw [lhs, h2, hP, mul_smul_comm, smul_mul_assoc, hτ, mul_smul_comm,
+    smul_mul_assoc, hτ]
   ring
 
 /-- The same replacement on the singlet channel (`σ P = −qi P`): `σinv` acts by `−q`, and
 `2·(−qi) · τ(X ⋈ P Y) = (−(q+qi)) · τ(X σ P Y)`, i.e. the factor is `(q+qi)/(2qi)`, the
 left-handed twin `1/(1−o)`. -/
-theorem one_vertex_ratio_singlet (q qi : R) (σ σinv avg P X Y : A) (τ : A →ₗ[R] R)
+theorem one_vertex_ratio_singlet (q qi : R) (σ σinv avg P X Y : A) (τ : A → R)
+    (hτ : ∀ (r : R) (x : A), τ (r • x) = r * τ x)
     (hqi : q * qi = 1) (hinv : σinv * σ = 1) (havg : (2 : R) • avg = σ + σinv)
     (hP : σ * P = (-qi) • P) :
     (2 * qi) * τ (X * (avg * P) * Y) = (q + qi) * τ (X * (σ * P) * Y) := by
@@ -99,16 +101,17 @@ theorem one_vertex_ratio_singlet (q qi : R) (σ σinv avg P X Y : A) (τ : A →
   have h2 : (2 : R) • (avg * P) = (-(q + qi)) • P := by
     rw [← smul_mul_assoc, havg, add_mul, hP, hinvP, ← add_smul]; congr 1; ring
   have lhs : (2 * qi) * τ (X * (avg * P) * Y) = qi * τ (X * ((2 : R) • (avg * P)) * Y) := by
-    rw [mul_smul_comm, smul_mul_assoc, map_smul, smul_eq_mul]; ring
-  rw [lhs, h2, hP, mul_smul_comm, smul_mul_assoc, map_smul, smul_eq_mul, mul_smul_comm,
-    smul_mul_assoc, map_smul, smul_eq_mul]
+    rw [mul_smul_comm, smul_mul_assoc, hτ]; ring
+  rw [lhs, h2, hP, mul_smul_comm, smul_mul_assoc, hτ, mul_smul_comm,
+    smul_mul_assoc, hτ]
   ring
 
 /-- **Two vertices give the class.** If the scored value evaluates two weak vertices as chiral
 crossings on the triplet channel (`P₁, P₂` with `σ P = q P`) and the total replaces each by the
-averaged interface, then `OneSidedVertexNormalised 2` holds, for any linear functional and any
+averaged interface, then `OneSidedVertexNormalised 2` holds, for any `R`-homogeneous functional (`τ (r • x) = r * τ x`) and any
 surrounding words. -/
-theorem twoVertexOneSided_of_triplet (q qi : R) (σ σinv avg P₁ P₂ X Y Z : A) (τ : A →ₗ[R] R)
+theorem twoVertexOneSided_of_triplet (q qi : R) (σ σinv avg P₁ P₂ X Y Z : A) (τ : A → R)
+    (hτ : ∀ (r : R) (x : A), τ (r • x) = r * τ x)
     (hqi : q * qi = 1) (hinv : σinv * σ = 1) (havg : (2 : R) • avg = σ + σinv)
     (h1 : σ * P₁ = q • P₁) (h2 : σ * P₂ = q • P₂) :
     TwoVertexOneSided q qi (τ (X * (avg * P₁) * Y * (avg * P₂) * Z))
@@ -127,8 +130,8 @@ theorem twoVertexOneSided_of_triplet (q qi : R) (σ σinv avg P₁ P₂ X Y Z : 
     rw [h1, h2]; simp only [mul_smul_comm, smul_mul_assoc, smul_smul]
   have hk : (4 : R) * τ (X * (avg * P₁) * Y * (avg * P₂) * Z) =
       ((q + qi) * (q + qi)) * τ (X * P₁ * Y * P₂ * Z) := by
-    rw [← smul_eq_mul, ← map_smul, key, map_smul, smul_eq_mul]
-  rw [hs, map_smul, smul_eq_mul]
+    rw [← hτ, key, hτ]
+  rw [hs, hτ]
   linear_combination (q * q) * hk
 
 end QOU.Nuclear.WeakVertexOnTripletChannel
