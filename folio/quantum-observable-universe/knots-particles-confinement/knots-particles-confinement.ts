@@ -30,6 +30,7 @@ export default chapter({
       label: "sec:interactions-are-pairwise",
       blocks: [
         "knotted-particles-history",
+        "knots-particles-confinement-chapter-thread",
         "interactions-are-pairwise-intro",
         "pairwise-interaction-decomposition",
         "pairwise-interaction-decomposition-proof",
@@ -432,6 +433,7 @@ export default chapter({
       title: "Задачи: Hecke elements and normal form of the proton and neutron",
       label: "sec:kpc-zadachi",
       blocks: [
+        "kpc-zadachi-intro",
         "nucleon-hecke-element-examples",
         "nucleon-hecke-element-normal-form",
         "hadron-proton-example",
@@ -442,6 +444,7 @@ export default chapter({
       title: "Notes et remarques: quarks, hadrons and binding knots",
       label: "sec:kpc-complements",
       blocks: [
+        "kpc-complements-intro",
         "two-particle-sufficiency",
         "up-quark-properties",
         "down-quark-properties",

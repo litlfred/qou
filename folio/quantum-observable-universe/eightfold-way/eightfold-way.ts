@@ -31,6 +31,7 @@ export default chapter({
       label: "sec:a2-root-system",
       blocks: [
         "eightfold-intro",
+        "eightfold-way-chapter-thread",
       ],
     }),
 

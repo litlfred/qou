@@ -22,6 +22,7 @@ export default chapter({
       title: "The molecular Hecke algebra",
       label: "sec:molecular-hecke-algebra",
       blocks: [
+        "molecular-construction-chapter-thread",
         "molecular-hecke-algebra-intro",
         "molecular-braid",
         "molecular-crossing-table",
