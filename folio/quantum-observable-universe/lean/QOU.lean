@@ -1748,6 +1748,7 @@ import QOU.MassTheory.Backing.H3MarkovWenzlWeights
 import QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge
 import QOU.MassTheory.Backing.LambdaScaleSubstrateForm
 import QOU.MassTheory.Backing.MarkovBranchingThreeTerm
+import QOU.MassTheory.Backing.MarkovFamilyConnectorFactor
 import QOU.MassTheory.Backing.MarkovTraceRatioExact
 import QOU.MassTheory.Backing.MassElementNF
 import QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert
