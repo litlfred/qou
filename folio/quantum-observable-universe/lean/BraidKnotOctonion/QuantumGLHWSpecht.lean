@@ -129,6 +129,11 @@ open QOU.Mathlib (StandardYoungTableau partitionShape)
 open QOU.SchurWeyl.SeminormalRep
 
 omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+theorem weightProj_mulVec_apply (μ : Fin d → ℕ) {n : ℕ} (v : (Fin n → Fin d) → L)
+    (a : Fin n → Fin d) : (weightProj μ *ᵥ v) a = if content a = μ then v a else 0 := by
+  rw [weightProj, mulVec_diagonal]; split_ifs <;> simp
+
+omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
 /-- A nonzero highest-weight space has an occurring weight. -/
 theorem mem_occWeights_of_ne_bot {q : L} {m : ℕ} {μ : Fin d → ℕ} (h : hwSpace q m μ ≠ ⊥) :
     μ ∈ occWeights d m := by

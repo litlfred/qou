@@ -17,7 +17,7 @@ Proves both halves of `prop:photon-response-determines-q`, over a commutative ri
 
 No field, no division.
 
--- Ref: [leitner2026] brings-surface/photon-response-determines-q
+-- Ref: [leitner2026] particles-defined/photon-response-determines-q
 -- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9
 -/
 
