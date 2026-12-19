@@ -21,6 +21,7 @@ import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
 set_compute_dps(DPS)
@@ -105,7 +106,7 @@ def run():
            "verdict": {"single_value": len(vals) == 1,
                        "note": "value depends on which Z3 lift is taken; the strand order of the Hecke lift decides it"}}
     with open(_HERE / "pmns-theta13-hecke-deformation.witness.json", "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
+        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     print(json.dumps({k: out[k] for k in ("q0", "distinct_sin2_theta13_at_q0", "verdict")}, indent=1, default=_mpf_strict_json_default))
     for r in rows:

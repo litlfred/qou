@@ -2,22 +2,22 @@
  "C1_ch1_all_Q": {
   "ideal_degree_with_mult": 324,
   "distinct": 174,
-  "sec": 28.1
+  "sec": 139.4
  },
  "C1_ch1_33_Q": {
   "ideal_degree_with_mult": 150,
   "distinct": 150,
-  "sec": 0.5
+  "sec": 25.1
  },
  "C1_ch2_all_modp": {
   "ideal_degree_with_mult": 324,
   "distinct": 174,
-  "sec": 0.0
+  "sec": 18.2
  },
  "C1_ch2_33_modp": {
   "ideal_degree_with_mult": 150,
   "distinct": 150,
-  "sec": 0.0
+  "sec": 21.6
  },
  "C1_ch1_all_Q_factors": {
   "squarefree": true,
@@ -96,5 +96,7 @@
   60
  ],
  "pass": "True",
- "conclusion": "the {1,2,3} canonical divisors of Bring are exactly the 24 C5-eigendifferentials; there are 75 canonical divisors of profile {3,3}"
+ "conclusion": "the {1,2,3} canonical divisors of Bring are exactly the 24 C5-eigendifferentials; there are 75 canonical divisors of profile {3,3}",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0"
 }

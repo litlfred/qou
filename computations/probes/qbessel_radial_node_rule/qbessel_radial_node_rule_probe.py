@@ -19,6 +19,7 @@ from coulomb_shape_factor_qbessel_probe import hahn_exton_on_lattice, shell_f  #
 from coulomb_energy import alpha_em_hbar_c_mev_fm, nuclear_radius_fm  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 set_compute_dps(40)
 
 P = D10.P_STEP
@@ -116,7 +117,7 @@ def main():
            "kappa4_Z20": mp.nstr(k4, 12), "sigma_over_R0": None if sig is None else mp.nstr(sig, 10),
            "sigma_ratio_to_lawH": None if ratio is None else mp.nstr(ratio, 8), "checks": checks}
     (HERE / "qbessel-radial-node-rule.witness.json").write_text(json.dumps(
-        {"id": "qbessel-radial-node-rule", "prereg": "PREREGISTRATION.md", "data": out}, indent=1, default=_mpf_strict_json_default) + "\n")
+        q0_stamped({"id": "qbessel-radial-node-rule", "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

@@ -25,6 +25,7 @@ from mass_table_comprehensive import borromean_mass_prediction  # noqa: E402
 sys.path.insert(0, str(HERE))
 from exact_held import HALF, PRIMARY, SHAPE, ame_B, as_float, held, m_e_mpf, show  # noqa: E402,F401
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 CAP = 6
 
@@ -134,7 +135,7 @@ def main():
            "w_like_ratio": show(held(ev.w_like_ratio), 20), "m_p_pred_MeV": show(held(m_p), 20),
            "rows": rows, "mean_abs_err_pct_primary_with_shell": summary,
            "worse_by_more_than_2pts": worse, "criterion": "PASS" if passed else "FAIL"}
-    (HERE / "saturation-budget.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+    (HERE / "saturation-budget.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

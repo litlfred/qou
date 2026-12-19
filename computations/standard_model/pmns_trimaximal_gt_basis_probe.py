@@ -20,6 +20,7 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pmns_theta13_hecke_deformation_probe import sigma, T_w, reduced_word, order3  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
 set_compute_dps(DPS)
@@ -73,7 +74,7 @@ def run():
            "verdict": {"single_value": len(vals) == 1,
                        "q_dependent": any(r["reactor_q0"] != r["reactor_q_to_1"] for r in rows)}}
     with open(_HERE / "pmns-trimaximal-gt-basis.witness.json", "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
+        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
     print("mult", out["sigma1_multiplicities_q0"], "offdiag", out["sigma1_offdiag_max_q0"])
     print(json.dumps(out["verdict"], default=_mpf_strict_json_default), vals)

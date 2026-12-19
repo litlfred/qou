@@ -20,6 +20,7 @@ from mass_table_comprehensive import borromean_mass_prediction  # noqa: E402
 sys.path.insert(0, str(HERE))
 from exact_held import HALF, PRIMARY, SHAPE, Y2, ame_B, as_float, held, m_e_mpf, num, show  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 SPIKES = ("He4", "B11", "C12", "N14")
 HEAVY = ("Sn120", "Pb208", "U238")
 ARMS = ("prod", "C2", "C2o", "Q6", "C2+Q6", "C2o+Q6", "D")
@@ -127,7 +128,7 @@ def main():
                         "bar": None if bar is None else ("PASS" if bar else "FAIL")}
     print(json.dumps(summ, indent=1, default=_mpf_strict_json_default)); print(json.dumps(verdict, indent=1, default=_mpf_strict_json_default))
     (HERE / "addendum-c.witness.json").write_text(json.dumps(
-        {"prereg": "PREREGISTRATION.md Addendum C", "y2": show(y2, 20), "rows": rows, "summary": summ, "verdict": verdict}, indent=1, default=_mpf_strict_json_default) + "\n")
+        q0_stamped({"prereg": "PREREGISTRATION.md Addendum C", "y2": show(y2, 20), "rows": rows, "summary": summ, "verdict": verdict}, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

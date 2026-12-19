@@ -18,6 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from exact_cuts import dec  # noqa: E402
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 exact = lambda x: Fraction(str(x))  # exact rational from a decimal string
 W = json.loads((HERE.parent / "master-atlas-80dps.witness.json").read_text())
@@ -66,7 +67,7 @@ out = dict(bean="qou-zf1a", preregistration="computations/benchmarks/PREREGISTRA
            witness_commit=W.get("commitSha"), R_inf_eV=nstr(R_inf_eV, 15), R_H_eV=nstr(R_H_eV, 15),
            tolerance_alpha_sq=nstr(tol, 6), dataset="NIST ASD v5.12 H I (Kramida 2010), accessed 2026-12-11",
            rows=rows, all_pass=ok)
-(HERE / "balmer-colour-zf1a.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "balmer-colour-zf1a.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
 for r in rows:
     print(r)
 print("tolerance", out["tolerance_alpha_sq"], "ALL PASS" if ok else "FAIL")

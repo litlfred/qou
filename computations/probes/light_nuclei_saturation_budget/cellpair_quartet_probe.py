@@ -22,6 +22,7 @@ from mass_table_comprehensive import borromean_mass_prediction  # noqa: E402
 sys.path.insert(0, str(HERE))
 from exact_held import HALF, PRIMARY, SHAPE, Y2, ame_B, as_float, held, m_e_mpf, num, show  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 FLAT = lambda A: 17 <= A <= 58
 SPIKES = ("He4", "B11", "C12", "N14")
 HEAVY = ("Sn120", "Pb208", "U238")
@@ -122,7 +123,7 @@ def main():
     out = {"prereg": "PREREGISTRATION.md Addendum A", "y2": show(y2, 20), "rows": rows, "summary": s,
            "C2": "PASS" if c2_pass else "FAIL", "Q6": "PASS" if q6_pass else "FAIL",
            "C2_heavy_worse": heavy_worse("C2"), "Q6_heavy_worse": heavy_worse("Q6")}
-    (HERE / "cellpair-quartet.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+    (HERE / "cellpair-quartet.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

@@ -2,8 +2,8 @@
  "engine": "python",
  "engineVersion": "python 3.13.18",
  "snappyVersion": "3.3.2",
- "computedAt": "2026-12-18T16:49:41.578499+00:00",
- "commitSha": "093d9900c14d7778ad47fa40556a9ff94310305d",
+ "computedAt": "2026-12-19T04:48:10.101301+00:00",
+ "commitSha": "34d04afcb487711c00fbe934b573a2d6d6d33369",
  "word": [
   1,
   1,
@@ -303,5 +303,7 @@
    "regina/tnorm": "install not permitted in this session"
   }
  },
- "allPassed": true
+ "allPassed": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact link topology (snappy/spherogram/sympy); reads no q0"
 }

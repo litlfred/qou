@@ -81,5 +81,7 @@
   ],
   "median_abs_dev": 1.3414788097950112,
   "O1_pass": false,
-  "O2_pass": true
+  "O2_pass": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact sympy Kratzer-potential benchmark; reads no q0"
 }

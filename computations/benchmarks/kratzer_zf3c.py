@@ -11,6 +11,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 # --- derivation: Dunham coefficients of E(s) = K/s^2 - kappa/s about its minimum ---
 x, K, kap = sp.symbols("x K kappa", positive=True)
@@ -61,4 +62,4 @@ out = {"bean": "qou-zf3c", "route": "Kratzer from prop:rydberg-scale-balance",
        "dunham": {"a1": -2, "a2": 3}, "prediction": "omega_e x_e / B_e = 3",
        "source": "NIST Chemistry WebBook SRD 69 (Huber & Herzberg 1979)",
        "rows": rows, "median_abs_dev": float(median), "O1_pass": o1, "O2_pass": o2}
-Path(__file__).with_name("kratzer-zf3c.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+Path(__file__).with_name("kratzer-zf3c.witness.json").write_text(json.dumps(q0_stamped(out, "independent", 'exact sympy Kratzer-potential benchmark; reads no q0'), indent=2) + "\n")

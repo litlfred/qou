@@ -2,6 +2,7 @@
 Diagnostic only. Experimental values are the comparison column, never inputs."""
 import json, sys
 from fractions import Fraction as Fr  # exact rationals; no floating or arbitrary-precision arithmetic
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 def nstr(x, d):
     # decimal rendering of an exact rational, d significant digits (display only)
@@ -48,6 +49,6 @@ print("Rydberg row relative error", mp.nstr(ratio, 4))
 rel_h = rels[("B", 3)]
 p3 = abs(rel_h) < Fr(1, 10**6)
 print("prediction 3 (H-alpha within 1e-6):", p3)
-json.dump({"rows": rows, "rydberg_rel_err": mp.nstr(ratio, 4), "pred3_holds": bool(p3),
-           "status": "diagnostic, scope (a), nothing wired"},
+json.dump(q0_stamped({"rows": rows, "rydberg_rel_err": mp.nstr(ratio, 4), "pred3_holds": bool(p3),
+           "status": "diagnostic, scope (a), nothing wired"}, "proton"),
           open(sys.argv[1] if len(sys.argv) > 1 else "/tmp/hydrogen-lines.witness.json", "w"), indent=1)
