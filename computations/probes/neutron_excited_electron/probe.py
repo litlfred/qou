@@ -71,7 +71,8 @@ from qou_substrate.constants import q_at
 from codata_constants import M_P_MEV_VALIDATION as MP, M_N_MEV_VALIDATION as MN
 q0 = q_at(); P = q0 + 1 / q0 - 2; two = q0 + 1 / q0
 W = json.load(open(ROOT / "computations/m-p-substrate-identity-50dps.witness.json"))["data"]["predictions"]
-Q0 = mp.mpf(W["Q_beta_MeV"]); me = mp.mpf("0.51099895069"); mpv, mnv = mp.mpf(str(MP)), mp.mpf(str(MN))
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+Q0 = mp.mpf(W["Q_beta_MeV"]); me = +_CODATA_M_E; mpv, mnv = mp.mpf(str(MP)), mp.mpf(str(MN))
 Qt = mnv - mpv - me; Fr = Qt / Q0
 variants = {"scored": mp.mpf(1), "q^-2": q0**-2, "q^-2([2]/2)^2 (kappa 1, product)": q0**-2 * (two / 2)**2,
             "q^-2([2]/2)^3 (kappa 3/2)": q0**-2 * (two / 2)**3, "q^-2(q^2+q^-2)/2 (kappa 2, composed)": q0**-2 * (q0**2 + q0**-2) / 2}

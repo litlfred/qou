@@ -45,7 +45,8 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
 
-m_e = mpf("0.51099895069")          # CAL-1, matches the canonical producer
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+m_e = +_CODATA_M_E          # CAL-1, matches the canonical producer
 B_AME_D = mpf("2.22452")            # AME 2020 deuteron binding (MeV)
 N = 6                               # deuteron = H_6 / S_6
 
