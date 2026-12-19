@@ -103,7 +103,7 @@ def main() -> int:
         table.append({"A": A, "minus_ln_r": mp.nstr(m, 20), "B_MeV_tower": mp.nstr(E0 * m, 15),
                       "B_per_A_MeV": mp.nstr(E0 * m / A, 12)})
     out = {
-        "producer": "computations/probes/strand_end_merge_ceiling/strand_end_merge_ceiling_probe.py",
+        "scriptFile": "computations/probes/strand_end_merge_ceiling/strand_end_merge_ceiling_probe.py",
         "q0Anchor": "proton", "q0Value": mp.nstr(Q, 40),
         "q0AnchorReason": "q0 enters through cf.Q (binding_ceiling_q0 helpers, proton pin)",
         "parameters": {"E0_tower_MeV": mp.nstr(E0, 20)},
@@ -121,6 +121,8 @@ def main() -> int:
         "assertions": checks, "allPassed": all(c["passed"] for c in checks),
         "durationMs": int((time.time() - t0) * 1000), "auditOnly": True,
     }
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
     (HERE / "strand-end-merge-ceiling.witness.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out["data"], indent=1))
     return 0 if out["allPassed"] else 1
