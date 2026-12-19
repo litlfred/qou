@@ -9,7 +9,7 @@ tags:
     - structural-gap-audit-2026-12-07
 parent: qou-mfx1
 created_at: 2026-12-07T21:10:00Z
-updated_at: 2026-12-19T15:05:18Z
+updated_at: 2026-12-19T15:29:34Z
 ---
 
 Gaps 3, 6 (structural). One B_pred row uses three densities (Coulomb c=q₀², shell c=1, ladder c_fcc: 0.045/0.085/0.148 fm⁻³); c_fcc² carries π from packing, so no trace identity yields it. m_π/m_e is an independent datum. /mnt/project-files/units-analysis-2026-12-07/report.md F1–F3. Related qou-mbfv, conj:one-nuclear-density.
@@ -30,3 +30,7 @@ Seven preregistered principles for the site spacing from the one density. Only t
 2026-12-19: π² proved irrational in Lean (QOU.Transcendental.PiSqIrrational.irrational_pi_sq, PR 15928 head 110aa6da6). The volume-rule exclusion of P1/P2/P4/P5 is now unconditional at ℝ (ne_three_of_volume_rule_real). Still open: no principle derives d = 3a; it stays a Reading. Status stays todo.
 
 2026-12-19 round 2 (owner "Also d=3a", PR 15928 head 7e1ac7e36): harmonic rest length gives 3a but is the same equation (second Reading); self-consistency f(d)=d has no solution (mean separation always exceeds site distance; d=⟨r⟩₂ is two nucleons about ONE point); entropy-volume cell gives 8.94a. d = 3a still underived. Status todo.
+
+2026-12-19 round 2 (owner "Also d=3a", PR 15928 head 7e1ac7e36): harmonic rest length gives 3a but is the same equation (second Reading); self-consistency f(d)=d has no solution (mean separation always exceeds site distance; d=⟨r⟩₂ is two nucleons about ONE point); entropy-volume cell gives 8.94a. d = 3a still underived. Status todo.
+
+2026-12-19 round 3 (owner "Do all followup", PR 15928 ca4b14324): Lean SpacingRatioFree proves the one-density premises do not fix d/a (mean Reading 3a, mode Reading 2a, no d satisfies both). d = 3a is a chosen functional. Open only for a new premise that selects the functional. Status todo.

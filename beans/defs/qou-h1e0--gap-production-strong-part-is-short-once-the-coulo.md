@@ -7,7 +7,7 @@ type: task
 parent: qou-mfx1
 priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-19T15:29:34Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -62,3 +62,8 @@ docs/audits/2026-12-19-unbonded-contact-jones-weight.md. Open: the level (a_v 3.
 - 2026-12-19 T3 (PR 15958): N44 cell factors T, O are not ratios of coefficient-free trace weights: bar grading q^{4k} makes q·T·O = 1 impossible for q > 1 (Lean cell_factors_not_bar_graded). Open: traces with odd Laurent coefficients (τ(q·e) = s₁₁), and the energy reading.
 - 2026-12-19 T4 (PR 15958): with q-power coefficients exactly one cell-factor pair survives, {[2]²/[4], [4]/(q[2]²)} (robust to 6 strands, |k| ≤ 4). Open: orientation (κ ≈ 0.932 or 1.073 at q₀), why single trace weights, energy reading.
 - 2026-12-19 T5 (PR 15958): q → 1 does not orient the T4 pair ([2]²/[4] is 1 − O((q−1)²), the other 1 − O(q−1)). Still open: orientation, why single trace weights, energy reading.
+
+- Audit docs/audits/2026-12-19-contact-weight-as-trace-weight.md; probe computations/probes/contact_weight_tv_trace/.
+
+## 2026-12-19 gap decomposition (PR 15928 ca4b14324, computations/probes/contact_weight_gap_split/)
+Preregistered, scope (a): 0.675 of the light-band +28.8 % is already in production; unbonded term smallest in the light band (0.49 MeV/A). Level deficit 0.419 MeV with a_v = bonds 3.11 + unbonded 2.30 + cells 6.99 MeV. TL gives 1/[2]² with one adjacent bond too, so no saturation term. Next: the cell route (route average / lift). Still open; do not close.
