@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 551,
+  "tactic": 535,
   "open": 88,
   "constant": 61
  },
@@ -69,12 +69,6 @@
   "lean/BraidKnotOctonion/IdentityBWedderburn.lean": {
    "open": 1
   },
-  "lean/BraidKnotOctonion/JMProjector.lean": {
-   "tactic": 3
-  },
-  "lean/BraidKnotOctonion/JimboActionKernel.lean": {
-   "tactic": 3
-  },
   "lean/BraidKnotOctonion/JimboGL.lean": {
    "tactic": 3
   },
@@ -110,9 +104,6 @@
   },
   "lean/BraidKnotOctonion/OcneanuTraceFaithful.lean": {
    "tactic": 3
-  },
-  "lean/BraidKnotOctonion/OcneanuTraceNotFaithful.lean": {
-   "tactic": 1
   },
   "lean/BraidKnotOctonion/PLConeMap.lean": {
    "open": 1
@@ -191,9 +182,6 @@
   "lean/BraidKnotOctonion/QuantumGLWeights.lean": {
    "tactic": 2
   },
-  "lean/BraidKnotOctonion/QuantumTrace.lean": {
-   "tactic": 4
-  },
   "lean/BraidKnotOctonion/RossoJonesGeneral.lean": {
    "tactic": 6
   },
@@ -246,9 +234,6 @@
    "tactic": 1
   },
   "lean/BraidKnotOctonion/WenzlNormalisation.lean": {
-   "tactic": 1
-  },
-  "lean/BraidKnotOctonion/WtraceRadicalIdeal.lean": {
    "tactic": 1
   },
   "lean/BraidKnotOctonion/WtraceRadicalTwoRowSubset.lean": {
@@ -361,9 +346,6 @@
   },
   "lean/HeckeTemperleyLieb/SeminormalRep.lean": {
    "constant": 1
-  },
-  "lean/HeckeTemperleyLieb/SpechtAbsolutelyIrreducible.lean": {
-   "tactic": 4
   },
   "lean/HeckeTemperleyLieb/SpechtActionInjective.lean": {
    "tactic": 1

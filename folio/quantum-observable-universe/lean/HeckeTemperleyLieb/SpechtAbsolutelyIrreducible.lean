@@ -78,7 +78,6 @@ theorem endo_polytabloid_smul {μ : YoungDiagram} (t : Tableau μ)
       θ (spechtRep (k := k) μ σ x) = spechtRep (k := k) μ σ (θ x)) :
     ∃ c : k, θ ⟨polytabloid (k := k) t, polytabloid_mem_specht t⟩
       = c • (⟨polytabloid (k := k) t, polytabloid_mem_specht t⟩ : SpechtSubmodule (k := k) μ) := by
-  classical
   set y : SpechtSubmodule (k := k) μ :=
     ⟨polytabloid (k := k) t, polytabloid_mem_specht t⟩ with hy
   -- `Θ` is `θ` followed by the inclusion `S^μ ↪ M^μ`; working in `M^μ` lets `map_sum` /
@@ -151,7 +150,6 @@ theorem specht_end_scalar {μ : YoungDiagram}
     (hθ : ∀ (σ : Perm (Fin (nOf μ))) (x : SpechtSubmodule (k := k) μ),
       θ (spechtRep (k := k) μ σ x) = spechtRep (k := k) μ σ (θ x)) :
     ∃ c : k, ∀ x : SpechtSubmodule (k := k) μ, θ x = c • x := by
-  classical
   obtain ⟨t⟩ := nonempty_tableau μ
   obtain ⟨c, hc⟩ := endo_polytabloid_smul (k := k) t θ hθ
   refine ⟨c, ?_⟩
@@ -195,7 +193,6 @@ theorem specht_end_scalar {μ : YoungDiagram}
 polytabloid), so two scalars agreeing on it are equal. -/
 theorem specht_end_scalar_unique {μ : YoungDiagram} {c d : k}
     (h : ∀ x : SpechtSubmodule (k := k) μ, c • x = d • x) : c = d := by
-  classical
   obtain ⟨t⟩ := nonempty_tableau μ
   have hx := h ⟨polytabloid (k := k) t, polytabloid_mem_specht t⟩
   have hcoe : c • polytabloid (k := k) t = d • polytabloid (k := k) t :=
@@ -253,7 +250,6 @@ theorem simple_end_scalar {n : ℕ} {W : Type} [AddCommGroup W] [Module k W]
     (θ : W →ₗ[k] W)
     (hθ : ∀ (g : Perm (Fin n)) (x : W), θ (ρ g x) = ρ g (θ x)) :
     ∃ c : k, ∀ x : W, θ x = c • x := by
-  classical
   obtain ⟨μ, h, hiso⟩ := specht_exhausts_irreducibles (k := k) ρ hsimple
   obtain ⟨e, he⟩ := hiso.exists_intertwiner
   -- `ψ = e ∘ θ ∘ e⁻¹` is an equivariant endomorphism of the Specht model.
