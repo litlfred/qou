@@ -435,7 +435,7 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Hecke elements and normal form of the proton and neutron",
+      title: "Worked problems: Hecke elements and normal form of the proton and neutron",
       label: "sec:kpc-zadachi",
       blocks: [
         "kpc-zadachi-intro",
