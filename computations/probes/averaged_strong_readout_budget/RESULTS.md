@@ -83,14 +83,68 @@ Witness: `ground-state-readout.witness.json`.
   which is the current convention, not the theorem. Wiring the theorem-backed readout needs either the
   exact maximum or a proof that the ascent reaches it.
 
-## Addendum 4 result (exact maximum by integer program): PARTIAL, run stopped
+## Addendum 4 result (exact maximum by integer program), complete
 
-The HiGHS run (exact_maximum_ip.py, preregistered as Addendum 4) stopped when the session went idle
-on 2026-12-14 about 11:38Z, after 17 of the 28 sampled A > 16 nuclides; no witness was written. The
-raw log is kept as exact-maximum-ip-partial.log. What it shows, for the nuclides it reached:
-- The swap search of Addendum 3 is NOT the maximum: the integer program finds strong parts larger by
-  0.9 to 21 MeV (e.g. Z=26 N=34 +10.4, Z=50 N=70 +18.0, Z=67 N=93 +21.2 MeV).
-- Only Z=22 N=28 was proved optimal; from Z=50 up HiGHS hit its 300 s limit with a dual gap of up to
-  35 MeV, so those values are still lower bounds.
-- Consequence: the Addendum-3 ground-state table understates the ground-state readout, so its
-  errors (which were already below production for A > 16) are not final. Not rescored here.
+The first run stopped when the session went idle on 2026-12-14 after 17 of 28 nuclides (log kept as
+exact-maximum-ip-partial.log). The checkpointed rerun of Addendum 5 recomputed all 28 on 2026-12-19
+(container restarted twice; each restart resumed from the checkpoint), and the 15 rows printed in that
+log agree with it. Witness: `ground-state-exact-maximum.witness.json`; rescoring:
+`rescore_exact_maximum.py` -> `ground-state-exact-maximum-rescore.witness.json`.
+
+- HiGHS proved the maximum for the 9 nuclides up to Z=43 N=57. From Z=47 N=63 up it hit its 300 s
+  limit; those values are lower bounds, with a floating dual gap of 17 to 137 MeV.
+- Correction to the partial note: it said only Z=22 N=28 was proved optimal. That was the count of
+  nuclides where the Addendum-3 swap search already found the maximum (1 of 28). The integer program
+  itself proved 9.
+- The swap search is not the maximum. Where the program finished, it is below the maximum by 0 to
+  10.4 MeV (0 at Z=17 and Z=22). Under the time limit the program's incumbent beats the swap search by
+  up to 21.2 MeV, but in 5 heavy nuclides it is below it (by up to 7.6 MeV), so the best known value is
+  max(swap, program).
+
+| Z | N | production S | swap S | best known S | dual bound | proved |
+|---|---|---|---|---|---|---|
+| 8 | 12 | 146.97 | 151.72 | 154.92 | 154.92 | yes |
+| 13 | 17 | 251.91 | 253.27 | 257.23 | 257.23 | yes |
+| 17 | 23 | 346.62 | 350.65 | 350.65 | 350.66 | yes |
+| 22 | 28 | 449.96 | 455.45 | 455.45 | 455.45 | yes |
+| 26 | 34 | 547.32 | 561.66 | 572.07 | 572.11 | yes |
+| 30 | 40 | 673.73 | 676.15 | 677.60 | 677.64 | yes |
+| 34 | 46 | 759.40 | 764.47 | 768.48 | 768.53 | yes |
+| 39 | 51 | 891.11 | 893.13 | 900.39 | 900.44 | yes |
+| 43 | 57 | 986.13 | 990.16 | 998.77 | 998.83 | yes |
+| 47 | 63 | 1102.70 | 1108.72 | 1109.59 | 1126.28 | no |
+| 50 | 70 | 1202.12 | 1212.33 | 1230.37 | 1247.65 | no |
+| 54 | 76 | 1322.50 | 1330.34 | 1331.57 | 1371.98 | no |
+| 58 | 82 | 1412.76 | 1420.37 | 1428.41 | 1460.90 | no |
+| 62 | 88 | 1516.83 | 1537.04 | 1552.42 | 1584.86 | no |
+| 67 | 93 | 1642.88 | 1662.65 | 1683.84 | 1718.63 | no |
+| 71 | 99 | 1775.87 | 1789.53 | 1789.53 | 1847.54 | no |
+| 75 | 105 | 1888.15 | 1890.08 | 1898.42 | 1957.75 | no |
+| 78 | 112 | 1975.32 | 1982.67 | 1996.05 | 2061.23 | no |
+| 81 | 119 | 2078.50 | 2093.27 | 2097.36 | 2160.88 | no |
+| 84 | 126 | 2163.52 | 2189.55 | 2200.71 | 2269.11 | no |
+| 87 | 133 | 2264.43 | 2302.73 | 2318.26 | 2394.72 | no |
+| 90 | 140 | 2390.93 | 2412.19 | 2421.32 | 2513.95 | no |
+| 95 | 145 | 2519.97 | 2538.67 | 2543.16 | 2641.61 | no |
+| 99 | 151 | 2640.93 | 2655.83 | 2655.83 | 2769.42 | no |
+| 103 | 157 | 2752.48 | 2760.57 | 2762.49 | 2885.15 | no |
+| 107 | 163 | 2864.12 | 2865.43 | 2865.43 | 2984.81 | no |
+| 110 | 170 | 2950.23 | 2961.18 | 2963.45 | 3095.76 | no |
+| 114 | 176 | 3089.11 | 3099.11 | 3099.11 | 3235.85 | no |
+
+Mean |B - AME| / AME with shell term (same formula as Addendum 3; signed mean in brackets):
+
+| band | n | proved | production | swap (Addendum 3) | best known |
+|---|---|---|---|---|---|
+| A 17-56 | 4 | 4 | 9.67 % (-9.67 %) | 8.10 % (-8.10 %) | 7.14 % (-7.14 %) |
+| A 57-150 | 10 | 5 | 7.47 % (-7.47 %) | 6.54 % (-6.54 %) | 5.68 % (-5.68 %) |
+| A 151-300 | 14 | 0 | 2.26 % (-1.61 %) | 1.81 % (-0.71 %) | 1.59 % (-0.29 %) |
+
+- Every band moves closer to AME again, and in every band the readout still sits below AME on average.
+  So the ground-state readout reduces the error but does not close it.
+- The light band (A <= 16) is unchanged: it was exact by enumeration in Addendum 3.
+- Above Z=43 the values are lower bounds and may still rise. Since the readout is below AME on average,
+  a higher true maximum would most likely lower the error further, but the shell term is not monotone,
+  so this is not a bound.
+- Scope unchanged: wiring a theorem-backed readout (Lean `sup'_powersetCard_compl_symm`) needs the
+  proved maximum, which the program gives only up to Z=43 in 300 s.
