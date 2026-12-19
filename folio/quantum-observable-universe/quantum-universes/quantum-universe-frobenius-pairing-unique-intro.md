@@ -1,9 +1,3 @@
-Pinning the :refterm[Frobenius pairing]{#frobenius-pairing} on the :refterm[fundamental object]{#fundamental-object} $A$ makes the $\mathrm{SU}(2)$ realisation canonical. The pairing is unique, forcing its explicit $\mathrm{SU}(2)$ form. Every downstream construction inherits this fixed choice.
+The previous section produces a :refterm[Frobenius pairing]{#frobenius-pairing} on the aether object $A$ but says nothing about how many there are. If the pairing could be chosen freely, the $\mathrm{SU}(2)$ model would not be canonical and every construction built on the pairing would depend on the choice. This section removes that freedom. Its central result is the [uniqueness of the Frobenius pairing](#prop:frobenius-pairing-unique): when the transcribed algebra $\tau(A)$ is finitely generated projective and central, any two non-degenerate symmetric Frobenius forms differ by an invertible scalar. A [remark](#rem:frobenius-pairing-unique-hypotheses) shows by examples that neither symmetry nor centrality can be dropped.
 
-This sub-section proves the pairing unique and exhibits the $\mathrm{SU}(2)$ realisation. The arc proceeds through:
-
-1. The uniqueness proof for the pairing on $A$.
-2. The explicit $\mathrm{SU}(2)$ pairing realisation.
-3. The geometric role of the pairing in the aether-flow.
-4. The canonical $\mathrm{SU}(2)$ explication and table data.
-5. The higher-forms identification.
+With the pairing fixed, $\mathrm{SU}(2)$ becomes a canonical model. The [Haar pairing](#ex:frobenius-pairing-su2) on $\mathcal{O}(\mathrm{SU}(2))$ is the pairing, and [$\mathrm{SU}(2)$ satisfies the quantum-universe axioms](#ex:quantum-universe-su2), with its structure maps tabulated. The section then fixes the vocabulary that later sections use on top of this model: the [higher differential forms](#def:higher-forms) $\Omega^k(A)$, the [fundamental object](#def:fundamental-object) $V$ with its volume form, the [Tannaka dual](#def:tannaka-dual) $G = \mathrm{Aut}^{\otimes}(\tau)$ as the emergent gauge group, and the algebraic invariants used for counting: [Hochschild homology](#def:hochschild-homology), the [Grothendieck group](#def:grothendieck-group-of-a-qou) and the [Chern character](#def:chern-character). This second half consists of definitions; it proves nothing new about them.
