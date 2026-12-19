@@ -55,4 +55,28 @@ that read one matrix entry suggested it was, and the full ideal shows it is not.
 - It does not prove the class: those inputs are not formalised, and the class quantifies over
   arbitrary gauge families `Gf, Gc`, where only the intended `U_q(gl₂)`, `U_p(gl₃)` families give
   that commutant. Bean `qou-ijqk` stays open.
-- No Lean yet. A ring-first Lean statement over a domain with the 18-case split is the next step.
+- The block-level argument is in Lean, see the next section.
+
+## Lean
+
+`QOU/StandardModel/RankTwoProductForm.lean`, ring-first over a commutative ring (a domain for
+the main theorem), with no division. It works in the eigenbasis of the first generators: on a
+`(2,1)` block of `H₃(t)` the second generator is the conjugate of the first by
+`V = [[-1, 1], [-(t⁴+t²+1), -t²]]`, and `V V' = (t²+1)²·1` for the partner `V'`, so the braid
+relation is stated without inverses.
+
+- `braidTwo_cases`: on a two-dimensional block, `diag(x₁, x₂)` satisfies the braid relation only
+  if `x₂ = x₁`, `t² x₁ + x₂ = 0` or `t² x₂ + x₁ = 0`. One matrix entry of the relation is
+  `-(x₁ − x₂)(t² x₁ + x₂)(t² x₂ + x₁)`.
+- 18 case lemmas `case_*`: in each non-product pattern the four-dimensional block forces
+  (product of genericity factors) · `s³` = 0. The certificates are exact polynomial identities
+  found with sympy and checked by `linear_combination`.
+- `product_form`: if all four `s_{αβ}` are nonzero, the three two-dimensional blocks and the
+  four-dimensional block satisfy the braid relation, and `q, p, q² − 1, p² − 1, q² + 1, p² + 1,
+  q⁴ + q² + 1, p⁴ + p² + 1` are nonzero, then `s₁₁ s₂₂ = s₁₂ s₂₁` (product form).
+
+The Lean hypotheses are slightly stronger than the probe's: `[3]_q ≠ 0` and `p² ≠ 1` enter
+because the short certificates use them. The probe shows they are not needed for the result.
+The Lean takes the block decomposition (the commutant input) as given: its hypotheses are the
+braid relation on each block, not on `U^{⊗3}`. Compiled with `lean -j 1` (the full file
+needs about 4 minutes and runs out of memory with parallel elaboration).
