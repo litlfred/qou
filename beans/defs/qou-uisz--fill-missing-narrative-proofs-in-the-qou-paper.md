@@ -7,7 +7,7 @@ priority: high
 tags:
     - narrative-proof
 created_at: 2026-11-29T14:51:08Z
-updated_at: 2026-12-19T14:40:06Z
+updated_at: 2026-12-19T14:51:36Z
 parent: qou-lpep
 ---
 
@@ -51,3 +51,7 @@ Excluded: lake build (evicts cache), Lean in batch 2, proof .md in batch 3. Leas
 
 ## Claim 2026-12-19T14:45Z
 Holder: thread "Drain citation and exposition beans" (session_0151ZZJyjnZMK9NuavehPVTU), on swarm-manager assignment. Fresh scan 2026-12-19: 1022 provables, 618 with no proof block (of:) and no Proof marker in the .md (mass-theory 184, quantum-observable-universes 58, mass-endomorphism 56, ...). Working a small chapter batch first; explanatory proofs only, no measured values.
+
+
+## Re-measure 2026-12-19T15:20Z
+Missing-proof gap drained: of 1022 provables, 1021 have a proof block (linked by of:, by uses[], or <name>-proof.ts) or an inline Proof; the 1 left, prop:coend-ribbon-functional, is a cited result (provedIn majid1995), which the three-forms rule allows. Remaining work in this epic is in its open children (skf0 sketches, being worked; GAP/Lean beans).

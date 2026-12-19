@@ -1,12 +1,11 @@
 ---
 # qou-6dtd
-$schema: bean/1.0.0
 title: 'Q2-Rec-3: Draft lecturer-cadence story leads for 149 headless sections + run Milnor H1-H8 exposition-swarm-drain (DO-NOT-TOUCH-DERIVATIONS)'
 status: todo
 type: task
 priority: high
 created_at: 2026-12-09T16:44:57Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T14:51:35Z
 parent: qou-aajn
 ---
 
@@ -15,3 +14,7 @@ Owner-approved Q2 Option 3 (2026-12-09): Add varied lecturer-cadence opening pro
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg or QA drain under its own owner card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## Re-measure 2026-12-19T15:20Z (session_0151ZZJyjnZMK9NuavehPVTU)
+All 502 sections in the 39 QOU chapter manifests now open with a prose (458) or introduction (44) block; 0 headless (origin/main 07510cc4c6; scan: first block of each section() in <chapter>/<chapter>.ts, kind from its builder). 12 of those leads are under 40 words (notation glossary intros, sm-*-reading, appendix-formalisation-notes intros). The story-lead half is drained. Left open: the Milnor H1-H8 exposition-swarm-drain half, which the owner sequenced after the reorg ("A now. once reorg done then B"); not started.
