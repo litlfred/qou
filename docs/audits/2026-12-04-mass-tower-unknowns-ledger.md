@@ -47,7 +47,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z), u = q(q+1)/(q⁴+1) kept; E₀ = m_e/(q(q−1)) (u → 1) is the documented backup (`owner-rulings.md`, 2026-12-04 15:44Z row). Open: the electron weight w_e vs carrier coefficient (`qou-ku91`) | Drive the mass tower formula milestone |
 | C-q0 | q₀ (proton pin) | calibration, separate class | — |
 | U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
-| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | open, core-definition class (§5) | this thread |
+| U-mes | Meson/electron mass coincidence (bean qou-wp3y) | **separated, not adopted (2026-12-19).** The labelled trace def:labelled-mass-trace (named conditional N30) separates all three coincidences: meson/electron by the colour factor (`meson_colour_factor_ne_one`), W/μ and Z/τ by the weak label (`WeakAdjointLabel`, PR 15663). What stays open is core-definition class: no row uses the labelled mass, and making it the mass identity needs the owner's tap (§5, qou-wp3y follow-on) | this thread |
 | U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
