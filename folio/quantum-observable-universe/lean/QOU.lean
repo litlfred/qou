@@ -2864,7 +2864,6 @@ import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
 import QOU.StandardModel.RankTwoColourJunction
 import QOU.StandardModel.RankTwoColourJunction.DeligneFactor
-import QOU.StandardModel.RankTwoColourJunction.BlockBraidCore
 import QOU.StandardModel.RealStructureCannotPickSignL
 import QOU.StandardModel.Resurgence
 import QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range
