@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-19T05:49:03Z
+updated_at: 2026-12-19T07:35:53Z
 ---
 
 ## Which audit (the trap — read first)
@@ -90,3 +90,13 @@ Blocking `--ratchet` gate added to `precision-gates.sh`, with a drain-only basel
 - batch 4: root fix in `qou_substrate.witness.q0_stamped` (setdefault engine, scriptFile, scriptHash, commitSha), 21 drained.
 
 Left: about 19 stale-value witnesses (a re-run moves numbers; for the hygiene owner), about 16 producers that do not write their witness, and raw-JSON producers that use `atomic_write_json` or write in several places. Stays open until the baseline is empty.
+
+## 2026-12-19 batch 5, PR 15859 (stacked on 15831)
+Second root fix: `atomic_write_json` now fills the provenance triple, with `setdefault` on a copy. It does this only for `*.witness.json` written by a `__main__` script under `computations/`. 20 witnesses drained, baseline 126 → 106.
+
+Not drained:
+- Over the 10-minute cap: light-nuclei `binding-scale-tl` and `a3-all-pairs`, Leray Galerkin, `rev-e-infinity-xbot-relaxation`.
+- Producer did not write its witness: `chi-neutron-h3`, `one-loop-c-sigma-percusp`, `sequential-capture-smallness`, `markov-trace-two-row-tower`.
+- Payload moved on re-run: `m1-kappa-n-exact`.
+
+The remaining 106 need per-producer triage: stale values, a producer that does not write its witness, or a slow producer.
