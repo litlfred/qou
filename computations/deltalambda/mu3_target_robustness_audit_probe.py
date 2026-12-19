@@ -103,8 +103,15 @@ def rho_grad3(q, conv):
 rho_strong3_canonical = B_AME["3H"] / B_D                    # triton, "Coulomb-free mirror"
 rho_grad3_canonical = rho_grad3(Q0_MUON, qint_unbalanced)    # unbalanced [3]_q
 mu3_canonical = rho_strong3_canonical - rho_grad3_canonical
-C3_borromean = mp.mpf("0.297")                               # #4364 derived c₃ (H₉ lift)
+import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[1]))  # computations/
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+C3_borromean = mp.mpf(c3_cluster_mev_str())                               # #4364 derived c₃ (H₉ lift)
 r_star_canonical = mu3_canonical / C3_borromean
+# r* figures quoted in the prose below are computed from c3, not typed in (qou-cds5).
+_RS = mp.nstr(r_star_canonical, 4)
+_BAND = (f"[{mp.nstr(mp.mpf('0.445') / C3_borromean, 3)},"
+         f"{mp.nstr(mp.mpf('0.509') / C3_borromean, 3)}]")
 
 # ============================================================================
 # AXIS (a): which A=3 "strong binding" enters ρ_strong(3)?
@@ -236,22 +243,22 @@ results = {
             "(identical to 7 sf; swing 1.0000001x -- and that is measured against the "
             "REAL proton pin, where the superseded 1.10997859 literal gave "
             "1.00000004x); (iv) within the isospin-corrected-strong isotope "
-            "family μ₃ varies only ~±8% (0.445–0.509 ⇒ r* ∈ [1.50,1.71]). What is NOT "
+            f"family μ₃ varies only ~±8% (0.445–0.509 ⇒ r* ∈ {_BAND}). What is NOT "
             "well-posed is the 3-sig-fig VALUE: μ₃ is a condition-number-≈8 residual "
             "(12% of two O(3.4) operands), so the ±8% isospin-correction band is "
             "irreducible and 0.4708 over-states precision — the honest target is "
-            "r* ≈ 1.6 ± ~0.1.",
+            f"r* ≈ {_RS} ± ~8%.",
         "what_IS_robust": "μ₂ = 0 (FORCED, deuteron self-reference, Lean-proved); "
             "sign(μ₃)=+ and sign(μ₄)=− (corpus-proved, raw+corrected); the ≥3-body "
             "purity; the unbalanced graded-dimension convention; order-of-magnitude "
             "μ₃ ≈ 0.47 ± 0.04.",
-        "what_is_soft": "the 3-sig-fig value 0.4708 and hence r*=1.585 to 4 sf — a "
+        "what_is_soft": f"the 3-sig-fig value 0.4708 and hence r*={_RS} to 4 sf — a "
             "condition-number-8 residual with an irreducible ~±8% isospin-correction "
             "band; NOT a high-precision (sub-%) target and never will be.",
         "advice_to_siblings": "The cross-channel hunt IS justified — the target (sign + "
-            "O(1.6) magnitude) is a real structural fact, not an artifact. BUT: score a "
-            "derived c₃ by SIGN and by landing r* within the [1.50,1.71] band (~±8%), "
-            "NOT by matching 1.585 to 3 sig figs. A mechanism tuned to reproduce 1.585 "
+            f"O({_RS}) magnitude) is a real structural fact, not an artifact. BUT: score a "
+            f"derived c₃ by SIGN and by landing r* within the {_BAND} band (~±8%), "
+            f"NOT by matching {_RS} to 3 sig figs. A mechanism tuned to reproduce {_RS} "
             "exactly would be over-fitting the isospin-correction convention inside a "
             "12%-residual — the residual simply cannot carry 3 sig figs of meaning.",
     },
@@ -293,12 +300,12 @@ witness = {
     "schema": "witness/v1",
     "producer": str(this.relative_to(this.parents[2])),
     "description": "RED-TEAM robustness audit of the A=3 magnitude target μ₃≈+0.4708 "
-        "(numerator of r*=μ₃/c₃≈1.585). μ₃ = ρ_strong(3) − ρ_grad(3) = B(³H)/B(²H) − "
+        f"(numerator of r*=μ₃/c₃≈{_RS}, c₃ from its producer). μ₃ = ρ_strong(3) − ρ_grad(3) = B(³H)/B(²H) − "
         "[3]_q is a ~12% residual of two O(3.4) numbers (condition number ≈8), and μ₃ "
         "= M(3) EXACTLY (unit-triangular 3×3 solve, μ₂=0 forced) — NOT a statistical "
         "moment, so there is no raw/Richardson/cumulant method freedom. FINDINGS after "
         "fairness checks: (a) within the isospin-corrected-strong isotope family μ₃ is "
-        "stable ±~8% (0.445–0.509 ⇒ r*∈[1.50,1.71]); it only collapses to 0.127 under "
+        f"stable ±~8% (0.445–0.509 ⇒ r*∈{_BAND}); it only collapses to 0.127 under "
         "the physically-inconsistent raw-³He (no-Coulomb) choice, which is not "
         "defensible. (b) the q-integer convention is PINNED: ρ_grad=[A]_q! is the "
         "coinvariant graded dimension ⇒ Gaussian/unbalanced is forced by Chevalley, so "
@@ -306,11 +313,11 @@ witness = {
         "proton) is not a lever (identical to 7sf, swing 1.0000001x). (c) sign(μ₃)=+/sign(μ₄)=− are "
         "corpus-PROVED robust (#4300 / DampingNonMonotoneWall — holds raw+corrected, "
         "non-monotone ⇒ not a damping). VERDICT scope-(a): μ₃ is NOT a decomposition "
-        "artifact — its sign, ≥3-body purity, and O(1.6) magnitude are well-posed "
+        f"artifact — its sign, ≥3-body purity, and O({_RS}) magnitude are well-posed "
         "structural facts and the cross-channel hunt is JUSTIFIED. What is NOT well-"
-        "posed is the 3-sig-fig VALUE 0.4708 / r*=1.585: a condition-number-8 residual "
-        "with an irreducible ±8% isospin-correction band, honest target r*≈1.6±0.1. "
-        "Siblings should score by sign + landing in [1.50,1.71], NOT by matching 1.585 "
+        f"posed is the 3-sig-fig VALUE 0.4708 / r*={_RS}: a condition-number-8 residual "
+        f"with an irreducible ±8% isospin-correction band, honest target r*≈{_RS}±8%. "
+        f"Siblings should score by sign + landing in {_BAND}, NOT by matching {_RS} "
         "to 3 sf (that would over-fit the isospin convention). Nothing wired.",
     "scriptHash": hashlib.sha256(this.read_bytes()).hexdigest()[:16],
     "results": results,

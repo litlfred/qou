@@ -66,7 +66,10 @@ HBAR_Q = (Q0 - 1.0) / Q0         # ℏ_q = (q-1)/q
 
 # --- The A=3 magnitude targets (from the option-e ledger; NOT recomputed here) ---
 MU3 = 0.4708                     # AME residual 3-body moment (additive-residual simplex, #4320)
-C3_SINGLE = 0.297                # single-trace derived Borromean H₉ cluster deficit (#4364)
+import sys as _c3sys, pathlib as _c3pl  # noqa: E402
+_c3sys.path.insert(0, str(_c3pl.Path(__file__).resolve().parents[0]))  # computations/
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402 -- c3 from its producer, not the retired 0.297 literal (qou-cds5)
+C3_SINGLE = float(c3_cluster_mev_str())                # single-trace derived Borromean H₉ cluster deficit (#4364)
 R_STAR = MU3 / C3_SINGLE         # the missing magnitude factor
 RHO_NEEDED = 1.0 - R_STAR        # t/A that a fit would require:  (A−t)/A = r*  ⟺  t/A = 1 − r*
 
