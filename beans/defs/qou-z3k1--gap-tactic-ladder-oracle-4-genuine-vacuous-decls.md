@@ -301,3 +301,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: the tactic-ladder oracle is not available in this container, so the three decls were not re-run.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+## 2026-12-19 — status-lag triage (qou-y48h), stays open
+Re-measured on main. `QOU/BraidsAndKnots/LevelSufficiency.lean`: `LevelSufficiency` is now a `def` projecting `hi.trace_eq`, and its docstring says the content is assumed. `mass-theory/mass-tower-coefficient-stratification.lean` proves only `stratumDepth term ≤ 4` by `cases term <;> decide`, scoped as well-definedness. Both are honestly labelled; neither is fixed. Status unchanged (todo).

@@ -436,3 +436,7 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — owner card follow-up (thread "Probe lattice stiffness and anisotropy")
 Re-measured: production since 2026-12-10 is arm_4 (lipkin_nogami producer). Its import closure (43 modules, AST walk) contains neither closed_form_tau_M nor binding_canonical, the two places that hardcode ["p"]*Z + ["n"]*N. So production binding numbers carry no ordering dependence. The dependence survives only in mass_table_comprehensive's legacy m_symbolic / tetrahedral-arm column (closed_form_tau_M.py:357, :372). The open question, (a) derive interface-minimality or (b) a derived arrangement average, is math and stays open, but it is no longer a production-number gap.
+
+
+## 2026-12-19 — status-lag triage (qou-y48h), stays open
+The "ANSWERED AND DISCLOSED — closing" heading is superseded by this bean's own later sections: the 2026-09-08 reopen (§13a) and the 2026-12-15 note that the derivation question, (a) derive interface-minimality or (b) a derived arrangement average, is math and stays open. Not a status lag. Status unchanged (todo).

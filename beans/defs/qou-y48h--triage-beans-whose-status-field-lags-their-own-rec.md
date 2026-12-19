@@ -78,3 +78,10 @@ drown the signal, and one misread bean costs minutes, not a session.
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## 2026-12-19 — triage pass (thread "Finish flavour mass PRs")
+Read each bean and its own definition of done; flipped none.
+- Named seven: cmiy scrapped; f7je, n1dj, 8vt2, vhv6 already completed. 58r5 stays open (the ρ_F cap is an open identity; Lean covers small cases only). z3k1 stays open (both items honestly labelled, neither fixed; note added).
+- Wider scan: 2111 open beans, 88 carry a resolution-style heading. Read 48is and 36i2, the two clearest whole-bean "closed" headings: both are superseded by later sections in the same bean that keep it open on purpose (note added to each). The remaining 86 headings mostly close a sub-item, not the bean.
+- Lesson for the next pass: a "CLOSED"/"ANSWERED" heading is not evidence of status lag until the bean's LAST section is read; the §13a reopen sweep (qou-7sin) already reversed several.

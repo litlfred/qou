@@ -236,3 +236,7 @@ class, which is the useful thing to keep open.
 gate** — `grep` finds no reference from `scripts/` or `.github/`. A one-shot
 audit nobody runs is how 28 became invisible in the first place. Wiring it is a
 gate change and also waits.
+
+
+## 2026-12-19 — status-lag triage (qou-y48h), stays open
+The "CLOSED end to end" heading covers the shipped-API defect only. The 2026-09-14 section leaves the bean open on purpose: the '(proton)' label on the grouped test vector waits on the owner, and the ordering detector is wired into no gate. Not a status lag. Status unchanged (todo).
