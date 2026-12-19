@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-strange-ratio-from-kaon-pion-core",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:strange-ratio-from-kaon-pion-core",
+  "kind": "proof",
+  "title": "Proof that leading-order GMOR and the kaon--pion core give $2m_s = (2[3]_q[4]_q - 1)(m_u + m_d)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strange-ratio-from-kaon-pion-core",
+    "papers/quantum-observable-universe/blocks/thm-strange-fusion-pair-selection-and-dashen-shift"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrangeRatioFromKaonPionCore.gmor_n40_strange_law_of_regular",
+  "text": "strange-ratio-from-kaon-pion-core-proof.md",
+  "provenance": "authored"
+}

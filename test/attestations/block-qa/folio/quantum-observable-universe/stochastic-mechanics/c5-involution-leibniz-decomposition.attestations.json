@@ -144,6 +144,24 @@
         "reviewed_at": "2026-12-09T23:25:39.007Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.BraidKnot.c5_decomposition_via_quantum_two, hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared, and b_squared_at_silver_ratio (c5-involution-leibniz-decomposition.lean:65-90,323, sorry-free): b(q)^2 = 1 - 1/[2]_q^2, c5Decomposition(q) = -3/2 + 1/[2]_q^2 for q != 0, and b^2(1+sqrt(2)) = 7/8."
+      },
+      {
+        "field_hash": {
+          "md": "f445bb09a650",
+          "ts": "0154cd56b187",
+          "lean": "b1a7091b1597",
+          "lean_statement": "40cd0f07821c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strangler-hub-worker",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:52:36.787Z",
+        "reviewed_sha": "0644b69d29baeb1c1a5686d98285b8bbd2f720ac",
+        "evidence": "Statement (b^2 = 1 - 1/[2]_q^2, c5dec = -3/2 + 1/[2]_q^2), proof Steps 1-2 and lean.ref QOU.BraidKnot.c5_decomposition_via_quantum_two (with hoefsmit_b_squared_eq_one_minus_inv_quantum_two_squared, c5_as_function_of_skein) state the same identity under q != 0; the edit only replaces a uses-link by inline arithmetic for the silver-ratio value.",
+        "notes": "minor: the silver-ratio evaluation b^2 = 7/8 and q = 1 closing remarks are arithmetic outside the Lean, checked by hand."
       }
     ],
     "proof-statement-integrity": [
