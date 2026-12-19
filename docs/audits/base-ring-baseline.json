@@ -1642,6 +1642,9 @@
   "QOU/BraidsAndKnots/CrossingReversalParity.lean": {
    "field-tactic": 1
   },
+  "QOU/BraidsAndKnots/CupChangeOfGenerators.lean": {
+   "field-class": 1
+  },
   "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": {
    "field-class": 4,
    "field-tactic": 1
