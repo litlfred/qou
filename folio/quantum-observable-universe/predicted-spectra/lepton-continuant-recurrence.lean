@@ -72,25 +72,38 @@ theorem lepton_continuant_recurrence (h s : R) (hs : s ^ 2 = h * s + 1)
           = mvB h m + (mvA h m + h * mvB h m) * s
       linear_combination (mvB h m) * hs
 
-/-- The **net coefficient** `net(T_{2,n}) = a_n + b_n` (sum of all normal
-    form terms). -/
-def mvNet (h : R) (n : ℕ) : R := mvA h n + mvB h n
+/-- **Characters of `T_{2,n}`.** `H_2(q)` has two characters, `χ_(2)(σ₀) = q` and
+    `χ_(1,1)(σ₀) = −q⁻¹`.  Applying them to the normal form gives
+    `χ_(2)(σ₀ⁿ) = a_n + q·b_n = qⁿ`. -/
+theorem mv_character_symmetric (q qi h : R) (hq : q * qi = 1) (hh : h = q - qi)
+    (n : ℕ) : mvA h n + mvB h n * q = q ^ n :=
+  (lepton_continuant_recurrence h q (by rw [hh]; linear_combination hq) n).symm
+
+/-- `χ_(1,1)(σ₀ⁿ) = a_n − q⁻¹·b_n = (−q⁻¹)ⁿ`. -/
+theorem mv_character_antisymmetric (q qi h : R) (hq : q * qi = 1) (hh : h = q - qi)
+    (n : ℕ) : mvA h n + mvB h n * (-qi) = (-qi) ^ n :=
+  (lepton_continuant_recurrence h (-qi)
+    (by rw [hh]; linear_combination hq) n).symm
 
 namespace LeptonContinuant
 
 /-- **Bundled statement of `prop:lepton-continuant-recurrence`** (unambiguous namespace, avoiding
 collision with the recursion-only library stub): for any `h, s` in a commutative ring `R` satisfying
 `s ^ 2 = h * s + 1`, `s ^ n = mvA h n + mvB h n * s` for every `n`, with `mvA h (n + 1) = mvB h n`,
-`mvB h 0 = 0`, `mvB h 1 = 1`, `mvB h (n + 2) = h * mvB h (n + 1) + mvB h n`, and
-`mvNet h n = mvA h n + mvB h n`. -/
-theorem lepton_continuant_recurrence_statement (h s : R) (hs : s ^ 2 = h * s + 1) :
+`mvB h 0 = 0`, `mvB h 1 = 1`, `mvB h (n + 2) = h * mvB h (n + 1) + mvB h n`; and, when
+`h = q − q⁻¹`, the two characters of `H_2(q)` read off the normal form as
+`a_n + q b_n = qⁿ` and `a_n − q⁻¹ b_n = (−q⁻¹)ⁿ`. -/
+theorem lepton_continuant_recurrence_statement (h s q qi : R) (hs : s ^ 2 = h * s + 1)
+    (hq : q * qi = 1) (hh : h = q - qi) :
     (∀ n : ℕ, s ^ n = mvA h n + mvB h n * s) ∧
     mvB h 0 = 0 ∧
     mvB h 1 = 1 ∧
     (∀ n : ℕ, mvA h (n + 1) = mvB h n) ∧
     (∀ n : ℕ, mvB h (n + 2) = h * mvB h (n + 1) + mvB h n) ∧
-    (∀ n : ℕ, mvNet h n = mvA h n + mvB h n) :=
-  ⟨lepton_continuant_recurrence h s hs, rfl, rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+    (∀ n : ℕ, mvA h n + mvB h n * q = q ^ n) ∧
+    (∀ n : ℕ, mvA h n + mvB h n * (-qi) = (-qi) ^ n) :=
+  ⟨lepton_continuant_recurrence h s hs, rfl, rfl, fun _ => rfl, fun _ => rfl,
+    mv_character_symmetric q qi h hq hh, mv_character_antisymmetric q qi h hq hh⟩
 
 end LeptonContinuant
 
