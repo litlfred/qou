@@ -315,7 +315,7 @@ def predict_binding(Z: int, N: int, factors: dict, q: mp.mpf,
       - (N-1) n-n interfaces at gen 3(Z+k)+2 for k=0..N-2
 
     T1_free = v_p^Z · v_n^N
-    T1_atom = 0  (p-n interface has V=0, kills product)
+    T1_atom = T1_free · V_pp^(Z-1) · V_nn^(N-1) · V_pn  (interface slots at their atom factor)
     T2_diff = Σ_{interface} [Li_2^q(1) - Li_2^q(|V^X_inter|)]
     T3_diff = z² · Σ_{pairs (i,j) with at least one interface}
               [Li_2^q(|V_i^free V_j^free|) - Li_2^q(|V_i^atom V_j^atom|)]
@@ -335,7 +335,17 @@ def predict_binding(Z: int, N: int, factors: dict, q: mp.mpf,
     v_n = factors["v_n"]
 
     T1_free = (v_p ** Z) * (v_n ** N)
-    T1_atom = mp.mpf(0)  # structural — interface zeros product
+    # T1_atom is the same block product with every interface slot replaced by
+    # its atom factor (free interface = 1).  It was hard-coded to 0 while the
+    # witness p-n interface factor was 0; under the convention-D interface
+    # scalars V_pn = |z - h(1/2 - delta/4)| != 0, so the product is kept
+    # (bean qou-m45w, owner card 2026-12-19).
+    _n_pp = max(0, Z - 1)
+    _n_nn = max(0, N - 1)
+    _n_pn = 1 if (Z >= 1 and N >= 1) else 0
+    T1_atom = (T1_free * factors["V_pp_inter"] ** _n_pp
+               * factors["V_nn_inter"] ** _n_nn
+               * factors["V_pn_inter"] ** _n_pn)
 
     Li2q_1 = li_2_q(mp.mpf(1), q, q_inv)
     Li2q_pp = li_2_q(factors["V_pp_inter"], q, q_inv)
@@ -460,7 +470,21 @@ def main() -> int:
     builder.add_parameter("q0_50dps", fmt(q))
     builder.add_parameter("z_markov_50dps", fmt(z))
 
-    factors = load_block_factors_from_witness()
+    # T1, T2 and T3 all read the convention-D interleaved factors (bean
+    # qou-m45w; owner card 2026-12-19 "Probe PR plus production switch").
+    # The witness-derived Plancherel factors are kept as a labelled record.
+    superseded = load_block_factors_from_witness()
+    factors = load_interleaved_convention_d_factors(q)
+    factors["v_p_grouped"] = superseded["v_p_grouped"]
+    factors["v_n_grouped"] = superseded["v_n_grouped"]
+    builder.add_data("superseded_plancherel_interface_factors", {
+        "V_pp_inter": fmt(superseded["V_pp_inter"]),
+        "V_nn_inter": fmt(superseded["V_nn_inter"]),
+        "V_pn_inter": fmt(superseded["V_pn_inter"]),
+        "v_p_factors": [fmt(x) for x in superseded["v_p_factors"]],
+        "v_n_factors": [fmt(x) for x in superseded["v_n_factors"]],
+        "source": "binding-via-interface-knot.witness.json (normalized_plancherel per-generator)",
+    })
     builder.add_data("block_factors", {
         "v_p": fmt(factors["v_p"]),
         "v_n": fmt(factors["v_n"]),
@@ -474,7 +498,7 @@ def main() -> int:
         "V_pn_inter": fmt(factors["V_pn_inter"]),
         "v_p_factors": [fmt(x) for x in factors["v_p_factors"]],
         "v_n_factors": [fmt(x) for x in factors["v_n_factors"]],
-        "source": "binding-via-interface-knot.witness.json (H_6 D + H_9 T, 3He)",
+        "source": "load_interleaved_convention_d_factors (convention-D Markov trace, z_D = q^3/(q^2+1)); bean qou-m45w",
         "verification": (
             "Block-multiplicativity verified EXACT to 4 digits across "
             "{D, T, ³He} via independent H_{3A} computation."
