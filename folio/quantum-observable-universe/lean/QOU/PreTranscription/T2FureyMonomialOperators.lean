@@ -142,10 +142,9 @@ theorem act_lin {R : Type*} [CommRing R] (l : Combo n) (r s : R) (v w : Fin (2 ^
   | cons p l ih =>
     rw [act_cons, act_cons, act_cons, ih]; simp only [Mono.act]; ring
 
-theorem act_finsum {R : Type*} [CommRing R] {ι : Type*} (s : Finset ι) (l : Combo n)
+theorem act_finsum {R : Type*} [CommRing R] {ι : Type*} [DecidableEq ι] (s : Finset ι) (l : Combo n)
     (r : ι → R) (f : ι → Fin (2 ^ n) → R) (c : Fin (2 ^ n)) :
     act l (fun d => ∑ i ∈ s, r i * f i d) c = ∑ i ∈ s, r i * act l (f i) c := by
-  classical
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.sum_empty]

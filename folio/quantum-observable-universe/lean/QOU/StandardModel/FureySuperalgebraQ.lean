@@ -1,7 +1,6 @@
 import QOU.PreTranscription.T2FureyRoadmapCore
 import QOU.PreTranscription.T2FureySuperalgebraPeirce
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.Module.Pi
+import Mathlib.Algebra.Group.Hom.End
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Ring.Subring.Basic
@@ -54,28 +53,62 @@ theorem evalLC_scaleLC (c : Int) (a : LC) (x : V R) :
     simp only [scaleLC, List.map_cons, evalLC] at ih ⊢
     rw [ih]; funext j; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Int.cast_mul]; ring
 
-/-- The operator of a combination, as an `R`-linear endomorphism of `R⁶⁴`. -/
-def op (l : LC) : Module.End R (V R) where
+/-- The ring of additive endomorphisms of `R⁶⁴` (composition as product). All operators
+below are moreover `R`-linear (`smulE_comm_op`). -/
+abbrev EndV (R : Type*) [CommRing R] := AddMonoid.End (V R)
+
+/-- The operator of a combination, as an additive endomorphism of `R⁶⁴`. -/
+def op (l : LC) : EndV R where
   toFun := evalLC l
+  map_zero' := by
+    have h1 : (0 : R) • (0 : V R) = 0 := funext fun _ => mul_zero _
+    have h2 : ∀ y : V R, (0 : R) • y = 0 := fun y => funext fun _ => zero_mul _
+    have := evalLC_smul l (0 : R) 0
+    rwa [h1, h2] at this
   map_add' := evalLC_add l
-  map_smul' := evalLC_smul l
 
-theorem op_mulLC (a b : LC) : (op (mulLC a b) : Module.End R (V R)) = op a * op b :=
-  LinearMap.ext fun x => evalLC_mulLC a b x
+/-- Scalar multiplication by `c : R`, as an endomorphism. -/
+def smulE (c : R) : EndV R where
+  toFun := fun x => c • x
+  map_zero' := funext fun _ => mul_zero c
+  map_add' := fun x y => funext fun j => mul_add c (x j) (y j)
 
-theorem op_scaleLC (c : Int) (a : LC) : (op (scaleLC c a) : Module.End R (V R)) = (c : R) • op a :=
-  LinearMap.ext fun x => evalLC_scaleLC c a x
+theorem smulE_mul (a b : R) : (smulE (a * b) : EndV R) = smulE a * smulE b :=
+  AddMonoidHom.ext fun x => funext fun j => mul_assoc a b (x j)
 
-theorem op_append (a b : LC) : (op (a ++ b) : Module.End R (V R)) = op a + op b :=
-  LinearMap.ext fun x => evalLC_append a b x
+theorem smulE_one : (smulE 1 : EndV R) = 1 := AddMonoidHom.ext fun x => funext fun j => one_mul (x j)
 
-theorem op_eq_of_lcEq {a b : LC} (h : lcEq a b = true) : (op a : Module.End R (V R)) = op b :=
-  LinearMap.ext fun x => congrFun (evalLC_eq_of_lcEq h) x
+/-- Every `op l` is `R`-linear: it commutes with the scalar endomorphisms. -/
+theorem smulE_comm_op (c : R) (l : LC) : (smulE c : EndV R) * op l = op l * smulE c :=
+  AddMonoidHom.ext fun x =>
+    show c • evalLC l x = evalLC l (c • x) from (evalLC_smul l c x).symm
 
-theorem op_nil : (op [] : Module.End R (V R)) = 0 := LinearMap.ext fun _ => rfl
+theorem ofNat_eq_smulE (n : ℕ) [n.AtLeastTwo] :
+    (OfNat.ofNat n : EndV R) = smulE (OfNat.ofNat n) :=
+  AddMonoidHom.ext fun x => by
+    rw [show (OfNat.ofNat n : EndV R) = ((OfNat.ofNat n : ℕ) : EndV R) from
+      (Nat.cast_ofNat).symm, AddMonoid.End.natCast_apply]
+    funext j
+    show ((OfNat.ofNat n : ℕ) • x) j = (OfNat.ofNat n : R) * x j
+    simp [nsmul_eq_mul]
 
-theorem op_id (c : Int) : (op [(c, idSP)] : Module.End R (V R)) = (c : R) • 1 :=
-  LinearMap.ext fun x => by
+theorem op_mulLC (a b : LC) : (op (mulLC a b) : EndV R) = op a * op b :=
+  AddMonoidHom.ext fun x => evalLC_mulLC a b x
+
+theorem op_scaleLC (c : Int) (a : LC) : (op (scaleLC c a) : EndV R) = smulE (c : R) * op a :=
+  AddMonoidHom.ext fun x =>
+    show evalLC (scaleLC c a) x = (c : R) • evalLC a x from evalLC_scaleLC c a x
+
+theorem op_append (a b : LC) : (op (a ++ b) : EndV R) = op a + op b :=
+  AddMonoidHom.ext fun x => evalLC_append a b x
+
+theorem op_eq_of_lcEq {a b : LC} (h : lcEq a b = true) : (op a : EndV R) = op b :=
+  AddMonoidHom.ext fun x => congrFun (evalLC_eq_of_lcEq h) x
+
+theorem op_nil : (op [] : EndV R) = 0 := AddMonoidHom.ext fun _ => rfl
+
+theorem op_id (c : Int) : (op [(c, idSP)] : EndV R) = smulE (c : R) :=
+  AddMonoidHom.ext fun x => by
     show evalLC [(c, idSP)] x = _
     simp only [evalLC, act_idSP, add_zero]; rfl
 
@@ -224,33 +257,33 @@ section Concrete
 variable {R : Type*} [CommRing R]
 
 theorem op_single_mul (m n : SP) :
-    (op [(1, m)] : Module.End R (V R)) * op [(1, n)] = op [(1, comp m n)] := by
+    (op [(1, m)] : EndV R) * op [(1, n)] = op [(1, comp m n)] := by
   rw [← op_mulLC]; rfl
 
-theorem op_single_id : (op [(1, idSP)] : Module.End R (V R)) = 1 := by
-  rw [op_id]; simp
+theorem op_single_id : (op [(1, idSP)] : EndV R) = 1 := by
+  rw [op_id, Int.cast_one, smulE_one]
 
 theorem op_onePlus (m : SP) :
-    (op (onePlus m) : Module.End R (V R)) = 1 + op [(1, m)] := by
+    (op (onePlus m) : EndV R) = 1 + op [(1, m)] := by
   rw [show onePlus m = [(1, idSP)] ++ [(1, m)] from rfl, op_append, op_single_id]
 
 theorem op_oneMinus (m : SP) :
-    (op (oneMinus m) : Module.End R (V R)) = 1 - op [(1, m)] := LinearMap.ext fun x => by
+    (op (oneMinus m) : EndV R) = 1 - op [(1, m)] := AddMonoidHom.ext fun x => by
   funext j
   show evalLC (oneMinus m) x j = x j - evalLC [(1, m)] x j
   simp only [oneMinus, evalLC, act_idSP, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
     Pi.zero_apply]
   push_cast; ring
 
-theorem op_two (X : Module.End R (V R)) : ((2 : Int) : R) • X = 2 * X := by
-  rw [Int.cast_ofNat, two_smul, two_mul]
+theorem op_two (X : EndV R) : smulE ((2 : Int) : R) * X = 2 * X := by
+  rw [Int.cast_ofNat, ofNat_eq_smulE]
 
 /-- `u = ιL₇`, `v = ιR₇`, `w = K` as operators. -/
-def uu : Module.End R (V R) := op [(1, iL7)]
-def vv : Module.End R (V R) := op [(1, iR7)]
-def ww : Module.End R (V R) := op [(1, Kop)]
+def uu : EndV R := op [(1, iL7)]
+def vv : EndV R := op [(1, iR7)]
+def ww : EndV R := op [(1, Kop)]
 
-theorem op_Q (a : Fin 5) : (op (Q a) : Module.End R (V R)) = QP uu vv ww a := by
+theorem op_Q (a : Fin 5) : (op (Q a) : EndV R) = QP uu vv ww a := by
   fin_cases a <;>
   simp only [Q, QP, op_scaleLC, op_mulLC, op_onePlus, op_oneMinus, op_two, uu, vv, ww]
 
@@ -273,44 +306,52 @@ end Concrete
 section Grading
 variable {R : Type*} [CommRing R] [Invertible (8 : R)]
 
-/-- Furey's idempotents `s_a = Q_a / 8` as `R`-linear maps. -/
-noncomputable def s (a : Fin 5) : Module.End R (V R) := (⅟8 : R) • op (Q a)
+/-- Furey's idempotents `s_a = Q_a / 8` (`R`-linear: `smulE_comm_op`). -/
+noncomputable def s (a : Fin 5) : EndV R := smulE (⅟8 : R) * op (Q a)
 
 omit [Invertible (8 : R)] in
-theorem eight_smul (X : Module.End R (V R)) : (8 : Module.End R (V R)) * X = (8 : R) • X := by
-  rw [show (8 : Module.End R (V R)) = (8 : R) • 1 by
-    rw [show (8 : R) = ((8 : ℕ) : R) by norm_num, Nat.cast_smul_eq_nsmul]; simp]
-  rw [smul_mul_assoc, one_mul]
+theorem eight_smul (X : EndV R) : (8 : EndV R) * X = smulE (8 : R) * X := by
+  rw [ofNat_eq_smulE]
+
+omit [Invertible (8 : R)] in
+theorem smulE_comm_QP (c : R) (a : Fin 5) :
+    QP (uu (R := R)) vv ww a * smulE c = smulE c * QP uu vv ww a := by
+  rw [← op_Q, smulE_comm_op]
 
 theorem complete_s : Complete (s (R := R)) where
   idem a := by
     unfold s
     have := (QP_concrete (R := R)).1 a a
     rw [if_pos rfl] at this
-    rw [smul_mul_smul_comm, op_Q, this, eight_smul, smul_smul, mul_assoc,
-      invOf_mul_self, mul_one]
+    rw [op_Q, show smulE (⅟8 : R) * QP uu vv ww a * (smulE (⅟8 : R) * QP uu vv ww a)
+        = smulE (⅟8 : R) * ((QP uu vv ww a * smulE (⅟8 : R)) * QP uu vv ww a) by
+          simp only [mul_assoc],
+      smulE_comm_QP, mul_assoc, this, eight_smul, ← mul_assoc, ← mul_assoc, ← smulE_mul,
+      ← smulE_mul, mul_assoc (⅟8 : R), invOf_mul_self, mul_one]
   orth a b h := by
     unfold s
     have := (QP_concrete (R := R)).1 a b
     rw [if_neg h] at this
-    rw [smul_mul_smul_comm, op_Q, op_Q, this, smul_zero]
+    rw [op_Q, op_Q, show smulE (⅟8 : R) * QP uu vv ww a * (smulE (⅟8 : R) * QP uu vv ww b)
+        = smulE (⅟8 : R) * ((QP uu vv ww a * smulE (⅟8 : R)) * QP uu vv ww b) by
+          simp only [mul_assoc],
+      smulE_comm_QP, mul_assoc, this, mul_zero, mul_zero]
   sum_one := by
     rw [Fin.sum_univ_five]
     unfold s
-    rw [← smul_add, ← smul_add, ← smul_add, ← smul_add, op_Q, op_Q, op_Q, op_Q, op_Q,
-      (QP_concrete (R := R)).2, show (8 : Module.End R (V R)) = (8 : Module.End R (V R)) * 1 from
-        (mul_one _).symm, eight_smul, smul_smul, invOf_mul_self, one_smul]
+    rw [← mul_add, ← mul_add, ← mul_add, ← mul_add, op_Q, op_Q, op_Q, op_Q, op_Q,
+      (QP_concrete (R := R)).2, ofNat_eq_smulE, ← smulE_mul, invOf_mul_self, smulE_one]
 
 /-- **The `ℤ₂⁵` grading is respected by the Jordan product** (Furey 2505.07923). -/
-theorem grading_jordan {d d' : Fin 5 → ZMod 2} {x y : Module.End R (V R)}
+theorem grading_jordan {d d' : Fin 5 → ZMod 2} {x y : EndV R}
     (hx : IsHom s d x) (hy : IsHom s d' y) : IsHom s (d + d') (x * y + y * x) :=
   isHom_jordan complete_s hx hy
 
 /-- Every operator is the sum of its `32` homogeneous components. -/
-theorem grading_decomp (x : Module.End R (V R)) : ∑ d, comp s d x = x := sum_comp complete_s x
+theorem grading_decomp (x : EndV R) : ∑ d, comp s d x = x := sum_comp complete_s x
 
 /-- The grading-preserving (degree-`0`) part is the commutant of `s₁,…,s₅`. -/
-theorem grading_zero_iff (x : Module.End R (V R)) :
+theorem grading_zero_iff (x : EndV R) :
     (∀ a, s a * x = x * s a) ↔ IsHom s 0 x := commute_iff_isHom_zero complete_s x
 
 end Grading

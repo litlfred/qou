@@ -20,8 +20,8 @@ Ring-first. The algebra `A = ℂ⊗ℍ⊗𝕆` is realified as `R⁶⁴` (`T2Fur
   over ℝ = complex ranks `(4,12,8,4,4)` on `A` (= two copies of ranks `(2,6,4,2,2)` on the
   16-dimensional module). These live in `FureySuperalgebraQ`.
 * `complete_s`: over any commutative ring with `8` invertible, `s_a = ⅟8 · Q_a` is a
-  complete family of orthogonal idempotents in `End_R(R⁶⁴)`; hence (by
-  `T2FureySuperalgebraPeirce`) `End_R(R⁶⁴)`, and every subalgebra containing the `s_a` —
+  complete family of orthogonal idempotents in the endomorphism ring `EndV R` of `R⁶⁴`; hence (by
+  `T2FureySuperalgebraPeirce`) `EndV R`, and every subalgebra containing the `s_a` —
   in particular the left-multiplication algebra `L_A`, which contains `R₇` by
   `T2FureyRoadmapNetwork.R7_eq22` — carries the `ℤ₂⁵` grading, respected by the
   associative, Jordan and Lie products (`grading_jordan`).
