@@ -2983,6 +2983,8 @@ import QOU.Transcendental.BraidKnotOctonion.FourOneModelWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowModelSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowOneOverN
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNFullSum
+import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticSaddleWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevBelowSharp
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowTermModel
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour
