@@ -921,6 +921,7 @@ import QOU.Core.BondRuleGeneralN
 import QOU.Core.BoostCovarianceRigidity
 import QOU.Core.BoostShareIdentity
 import QOU.Core.BorromeanFidelityAlgebra
+import QOU.Core.BoxBallTwoSoliton
 import QOU.Core.Braid.Eigenpair
 import QOU.Core.Braid.StokesBoundary
 import QOU.Core.BraidHomotopyPositions
@@ -1059,6 +1060,7 @@ import QOU.Core.FigureEightGevreyInduction
 import QOU.Core.FigureEightGevreyMajorants
 import QOU.Core.FigureEightGevreyVertices
 import QOU.Core.FillingContraction
+import QOU.Core.FiniteAutomatonHeckeInterference
 import QOU.Core.FiveTwoArgSector
 import QOU.Core.FiveTwoBranchPinnedB
 import QOU.Core.FiveTwoEnvelopeWiring
@@ -1108,6 +1110,7 @@ import QOU.Core.GrothendieckPeriodDischargeAlgebra
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
 import QOU.Core.GrowthExponentTrichotomy
 import QOU.Core.HabiroPochhammerCountingTower
+import QOU.Core.HabiroPrimeCyclotomicIdeal
 import QOU.Core.HalfTwistPositions
 import QOU.Core.HasseDeltaNegNat
 import QOU.Core.HeatKernelDividedPower
@@ -1123,6 +1126,11 @@ import QOU.Core.HeckeBlockTLHecke51
 import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.HeckeGoldmanIwahori
 import QOU.Core.HeckeGoldmanIwahoriEquiv
+import QOU.Core.HeckeNormalForm
+import QOU.Core.HeckeWordAction
+import QOU.Core.HeckeNormalFormBasis
+import QOU.Core.HeckeWedderburnData
+import QOU.Core.HeckeWedderburnSymbolic
 import QOU.Core.HermFormBoundary
 import QOU.Core.HiggsVacuumResidual
 import QOU.Core.HomogeneousLawvereEudoxusSurreal
@@ -1563,6 +1571,7 @@ import QOU.FluidDynamics.KMOThreeDRGauge
 import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.NuQWhichHalf
+import QOU.FluidDynamics.PolynomialQuantumStress
 import QOU.FluidDynamics.QuantumPressureStability
 import QOU.FluidDynamics.RelationalQuantumPressureGradient
 import QOU.FluidDynamics.SurfaceBraidMarkovCharacter
