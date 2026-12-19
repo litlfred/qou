@@ -812,6 +812,7 @@ import QOU.Confinement.DiagonalTorusMaximal
 import QOU.Confinement.LieRankSl
 import QOU.Confinement.LieRankSp
 import QOU.Confinement.LieRankSoD
+import QOU.Confinement.LieRankSoB
 import QOU.Confinement.AtomicityFromSelfDuality
 import QOU.Confinement.AtomicityGroupRank
 import QOU.Confinement.AtomicityLieChain

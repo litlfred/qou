@@ -14,7 +14,7 @@ skew-adjoint for the split symmetric form `JD = [[0, 1], [1, 0]]`:
 * a regular element can be taken invertible (`diag(1, −1) ∈ 𝔰𝔬₂ₗ` has nonzero determinant);
 * `diag(d, −d)` with `dᵢ = σ(i) + 1` is regular with Engel subalgebra inside the diagonal.
 So `rank 𝔰𝔬₂ₗ = l` in characteristic zero (`rank_soD`). Type `B` (odd dimension) needs a
-different lower bound, since every element of `𝔰𝔬₂ₗ₊₁` is singular.
+different lower bound, since every element of `𝔰𝔬₂ₗ₊₁` is singular; it is in `LieRankSoB`.
 
 -- Ref: [leitner2026] T4 (rank G = rank Lie G); Humphreys §1.2, §8 (type D).
 Tier: proved.
