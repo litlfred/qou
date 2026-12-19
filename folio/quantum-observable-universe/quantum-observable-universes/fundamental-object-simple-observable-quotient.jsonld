@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fundamental-object-simple-observable-quotient",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fundamental-object-simple-observable-quotient",
+  "kind": "proposition",
+  "title": "The transcription of the endomorphisms of the fundamental object is a character, and simplicity is faithfulness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/thm-braiding-naturality-simplicity-and-euler-divided-powers",
+    "papers/quantum-observable-universe/blocks/conj-fundamental-object-simple"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fundamental-object-simple-observable-quotient"
+  ],
+  "cites": [
+    "references/reshetikhin-turaev1990"
+  ],
+  "tags": [
+    "fundamental-object",
+    "braiding",
+    "schur-simplicity",
+    "transcription"
+  ],
+  "leanRef": "qou:QOU.StandardModel.n68_iff_transcription_faithful",
+  "text": "fundamental-object-simple-observable-quotient.md",
+  "provenance": "authored"
+}

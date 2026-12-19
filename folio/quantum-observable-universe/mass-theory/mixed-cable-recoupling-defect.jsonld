@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mixed-cable-recoupling-defect",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mixed-cable-recoupling-defect",
+  "kind": "proposition",
+  "title": "Recoupling through the hook cable: forced weights and the exact defect of the scalar cut",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mixed-cable-recoupling-defect"
+  ],
+  "cites": [
+    "references/kirillov-reshetikhin1989",
+    "references/kauffman-lins1994",
+    "references/temperley-lieb1971"
+  ],
+  "tags": [
+    "mass-tower",
+    "temperley-lieb",
+    "recoupling",
+    "extensivity"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff",
+  "text": "mixed-cable-recoupling-defect.md",
+  "provenance": "authored"
+}

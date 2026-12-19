@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mixed-cable-recoupling-defect",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mixed-cable-recoupling-defect",
+  "kind": "proof",
+  "title": "Temperley–Lieb sandwich, the squared recoupling matrix, and the four transition weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mixed-cable-recoupling-defect"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_defect",
+  "text": "mixed-cable-recoupling-defect-proof.md",
+  "provenance": "authored"
+}

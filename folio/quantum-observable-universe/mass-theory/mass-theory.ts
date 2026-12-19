@@ -696,6 +696,8 @@ export default chapter({
         "mass-tower-colour-fidelity",
         "nucleon-colour-trace-habiro",
         "mtower-assumed-principles",
+        "mixed-cable-recoupling-defect",
+        "mixed-cable-recoupling-defect-proof",
         "mass-tower-su-q2-valued",
         "mass-states-classification",
       ],
