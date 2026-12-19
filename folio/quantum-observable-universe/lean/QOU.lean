@@ -547,6 +547,8 @@ import QOU.BraidsAndKnots.BraidWordOnShellAndMagicReadout
 import QOU.BraidsAndKnots.Brunnian
 import QOU.BraidsAndKnots.BurauB3Faithful
 import QOU.BraidsAndKnots.CFromColorFlavorSwap
+import QOU.BraidsAndKnots.CasimirConnectionFlatness
+import QOU.BraidsAndKnots.CasimirConnectionFlatnessUgl
 import QOU.BraidsAndKnots.ChiralTwistTransfer
 import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
 import QOU.BraidsAndKnots.ColorFlavorIsospinSelection
@@ -811,6 +813,9 @@ import QOU.Confinement.LieRankSlEnd
 import QOU.Confinement.SkewAdjointRankEnd
 import QOU.Confinement.SkewAdjointRankHyperbolic
 import QOU.Confinement.RankGroupLieEnd
+import QOU.Confinement.SkewAdjointRankOdd
+import QOU.Confinement.SkewAdjointRankTypeB
+import QOU.Confinement.RankGroupLieEndOdd
 import QOU.Confinement.CommutantDimension
 import QOU.Confinement.AtomicityFromSelfDuality
 import QOU.Confinement.AtomicityGroupRank
