@@ -213,3 +213,22 @@ y_(2) + y_(1,1) = 1, so the earlier y_(2) weight (the only one within 0.1 %) is 
 of the normalised bond idempotent, i.e. the weight of the sector the cup-cap annihilates. Why a bond's binding sees the
 complement 1 - P0 and not P0 is not derived (the same spin-versus-isospin question, G5). Reading, scope (a); nothing
 wired, rows unchanged. Comparisons belong in Vol III Empirics; no measured value enters Vol I.
+
+## Addendum 12: why the complement 1 - P0? Spin-triplet channel weight (2026-12-19, scope a, Reading)
+
+Literature first. Kauffman-Lins and Jones-Wenzl: for two strands the second Jones-Wenzl projector is
+f_2 = 1 - e/[2] = 1 - P0, projecting onto the spin-1 (symmetric, dimension [3]) summand of V (x) V; P0 projects
+onto the spin-0 summand. Its Markov trace is [3]/[2]^2 (= y_(2)), classically 3/4 = (2S+1)/4. Standard nuclear
+physics (Bethe-Peierls 1935; Wigner SU(4) supermultiplets): the deuteron is the S = 1, T = 0 channel and the S = 0
+channel is unbound.
+
+Reading: the weight is the statistical weight of the channel that can bind. For two strands carrying spin, a random
+pair is in the bound (triplet) channel with weight tr f_2 = [3]/[2]^2, the q-deformation of 3/4; the singlet
+channel (weight tr P0 = 1/[2]^2, classically 1/4) does not bind. That reproduces the 0.7527 factor with no new
+constant, and it is the strand-label-(2) "spin" reading the owner chose first.
+
+What is not derived: (i) the premise that only the triplet channel binds is an experimental fact, not a statement of
+the model, so it cannot enter a proof; (ii) the bond operator e annihilates the triplet (eigenvalue 0 on the sector
+(2), [2] on (1,1)), so the ln[2] bond reading comes from the singlet part while the weight comes from the
+triplet part; combining them needs the premise "bond reading times the weight of the complement channel", which is
+the Reading above and nothing more. Isospin reading (weight tr P0) stays at -67 %. Nothing wired.
