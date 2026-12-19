@@ -10,6 +10,15 @@ Sources (in priority order):
   2. Rust hecke-engine (fast, parallel ground-state search)
   3. Python braid-registry.py (slow, exhaustive for A≤15)
 
+Producer status (measured 2026-12-19, bean qou-jtge): the 270 committed
+entries came from a Rust ground-state search that is no longer reachable.
+`hecke-qvalues` (crates/hecke-engine/src/main.rs) now takes a subcommand
+(`nucleus Z N`, ...) and prints no ordering, so `compute_nucleus` gets
+nothing from it. Without that search the module can only produce the
+sorted pp...nn word. So the committed file is the sole record of those
+orderings: do NOT delete and re-run it. A re-run keeps every existing
+entry (lookups hit first), and the fallback is never written back.
+
 Usage:
     from ordering_cache import get_ordering, warm_cache
 
@@ -58,14 +67,17 @@ def get_ordering(Z: int, N: int) -> Optional[list[int]]:
 
     # Try Rust engine
     ordering = _compute_ordering_rust(Z, N)
-    if ordering is None:
-        ordering = _compute_ordering_python(Z, N)
-
     if ordering is not None:
-        cache[k] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N}
+        cache[k] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N,
+                    "source": "rust-ground-state"}
         _save_cache(cache)
+        return ordering
 
-    return ordering
+    # The fallback is the sorted pp...nn word, not a ground-state search.
+    # Return it (callers rely on that), but never persist it: a cached
+    # fallback would be served later as though it were a searched
+    # ground state (bean qou-jtge).
+    return _compute_ordering_python(Z, N)
 
 
 def _compute_ordering_rust(Z: int, N: int) -> Optional[list[int]]:
@@ -96,15 +108,22 @@ def warm_cache(nuclei: list[tuple[int, int]]):
         return
 
     print(f"Warming ordering cache: {len(missing)} nuclei...")
+    added = 0
     for Z, N in missing:
         ordering = _compute_ordering_rust(Z, N)
         if ordering is None:
-            ordering = _compute_ordering_python(Z, N)
-        if ordering is not None:
-            cache[_key(Z, N)] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N}
+            # No ground-state search available: leave the entry absent
+            # rather than store the sorted fallback (bean qou-jtge).
+            continue
+        cache[_key(Z, N)] = {"ordering": ordering, "Z": Z, "N": N, "A": Z + N,
+                             "source": "rust-ground-state"}
+        added += 1
 
-    _save_cache(cache)
-    print(f"  Cached {len(missing)} orderings → {CACHE_FILE.name}")
+    if added:
+        _save_cache(cache)
+    print(f"  Cached {added} of {len(missing)} orderings → {CACHE_FILE.name}"
+          + ("" if added == len(missing) else
+             "  (the rest skipped: no ground-state search available)"))
 
 
 if __name__ == "__main__":
