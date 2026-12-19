@@ -14,18 +14,19 @@ valence electron over any closed core.
 
 Comparison (boundary only): NIST ASD levels in library/nist-asd-2026-12/levels,
 cm^-1 -> hartree with the CODATA 2022 hartree in library/codata-2022.
-Comparison arithmetic in mpmath at 40 dps.
+Comparison arithmetic is exact too: NIST and CODATA decimals are read as
+Fractions, and the one irrational step (the square root in the quantum defect)
+is an integer-square-root cut with remainder below 10^-30.
 
 Usage: python3 one_valence_route_z.py [--write]
 """
 import csv, json, math, pathlib, re, sys
+from decimal import Decimal, ROUND_HALF_EVEN
 from fractions import Fraction as Fr
 from functools import lru_cache
 
-import mpmath as mpm
 from sympy.physics.wigner import wigner_3j
 
-mpm.mp.dps = 40
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 LEVELS = ROOT / "library" / "nist-asd-2026-12" / "levels"
@@ -149,6 +150,36 @@ def clean(x):
     return x.replace('"', "").replace("=", "").strip()
 
 
+def fmt(x, sig):
+    """Exact Fraction x rounded to sig significant digits (half-even), as text."""
+    x = Fr(x)
+    if x == 0:
+        return "0.0"
+    e = math.floor(math.log10(abs(x.numerator)) - math.log10(x.denominator))
+    for e0 in (e - 1, e, e + 1):  # make 10^e0 <= |x| < 10^(e0+1) exact
+        if Fr(10) ** e0 <= abs(x) < Fr(10) ** (e0 + 1):
+            e = e0
+            break
+    q = Fr(10) ** (e - sig + 1)
+    n = x / q
+    r = round(n)  # Python rounds Fractions half-even, exactly
+    d = Decimal(r).scaleb(e - sig + 1)
+    out = format(d.quantize(Decimal(1).scaleb(e - sig + 1), rounding=ROUND_HALF_EVEN), "f")
+    if e < -4 or e >= sig:  # mpmath nstr switches to e-notation here
+        m = format(Decimal(r).scaleb(1 - sig), "f").rstrip("0").rstrip(".")
+        m = m + ".0" if "." not in m else m
+        return f"{m}e{e:+d}"
+    if "." in out:
+        out = out.rstrip("0")
+    return out + "0" if out.endswith(".") else (out if "." in out else out + ".0")
+
+
+def sqrt_cut(x, d=30):
+    """floor(sqrt(x) * 10^d) / 10^d for Fraction x >= 0: within 10^-d of sqrt(x), below it."""
+    x = Fr(x)
+    return Fr(math.isqrt(x.numerator * 10 ** (2 * d) // x.denominator), 10 ** d)
+
+
 def observed(stem, tag):
     """(limit, {(n,l): centroid}) in cm^-1 as mpf, from the NIST CSV (comparison only)."""
     rows = list(csv.reader(open(LEVELS / f"{stem}.csv")))[1:]
@@ -161,7 +192,7 @@ def observed(stem, tag):
         num = re.sub(r"[^0-9.]", "", lev)
         if term == "Limit":
             if limit is None:
-                limit = mpm.mpf(num)
+                limit = Fr(num)
             continue
         m = pat.match(conf)
         if not m or not num or not J or "," in J:
@@ -170,18 +201,18 @@ def observed(stem, tag):
         if nl[0] > N_MAX:
             continue
         w = 2 * Fr(J) + 1
-        s, ws = acc.get(nl, (mpm.mpf(0), 0))
-        acc[nl] = (s + mpm.mpf(w.numerator) / w.denominator * mpm.mpf(num), ws + w)
-    return limit, {k: s / (mpm.mpf(w.numerator) / w.denominator) for k, (s, w) in acc.items()}
+        s, ws = acc.get(nl, (Fr(0), 0))
+        acc[nl] = (s + w * Fr(num), ws + w)
+    return limit, {k: s / w for k, (s, w) in acc.items()}
 
 
 def main():
-    hartree_cm = mpm.mpf(json.load(open(CODATA))["hartree-inverse-meter-relationship"]["value"]) / 100
+    hartree_cm = Fr(str(json.load(open(CODATA))["hartree-inverse-meter-relationship"]["value"])) / 100
     w = {
         "preregistration": "computations/probes/one_valence_route_z/PREREGISTRATION.md",
         "measured_inputs_in_model": "none",
         "comparison_source": "library/nist-asd-2026-12 (NIST ASD ver. 5.12, fetched 2026-12-19)",
-        "hartree_cm-1": mpm.nstr(hartree_cm, 15),
+        "hartree_cm-1": fmt(hartree_cm, 15),
         "kernel_check": kernel_check(),
         "systems": [],
     }
@@ -192,21 +223,21 @@ def main():
         for (n, l) in sorted(obs, key=lambda x: (obs[x])):
             C = C_coeff(core, (n, l))
             Ev = Fr(-Z * Z, 2 * n * n) + Z * C  # exact, hartree
-            ip_pred = -mpm.mpf(Ev.numerator) / Ev.denominator
+            ip_pred = -Ev
             ip_obs = (limit - obs[(n, l)]) / hartree_cm
-            nstar_obs = zion / mpm.sqrt(2 * ip_obs)
+            nstar_obs = zion / sqrt_cut(2 * ip_obs)
             row = {
                 "level": f"{n}{L_LETTER[l]}",
                 "C_exact": str(C),
                 "E_v_exact_hartree": str(Ev),
-                "IP_pred_hartree": mpm.nstr(ip_pred, 12),
-                "IP_obs_hartree": mpm.nstr(ip_obs, 12),
-                "residual_obs_minus_pred_hartree": mpm.nstr(ip_obs - ip_pred, 8),
-                "rel_error_pct": mpm.nstr(100 * (ip_pred - ip_obs) / ip_obs, 6),
-                "delta_obs": mpm.nstr(n - nstar_obs, 6),
+                "IP_pred_hartree": fmt(ip_pred, 12),
+                "IP_obs_hartree": fmt(ip_obs, 12),
+                "residual_obs_minus_pred_hartree": fmt(ip_obs - ip_pred, 8),
+                "rel_error_pct": fmt(100 * (ip_pred - ip_obs) / ip_obs, 6),
+                "delta_obs": fmt(n - nstar_obs, 6),
             }
             if ip_pred > 0:
-                row["delta_pred"] = mpm.nstr(n - zion / mpm.sqrt(2 * ip_pred), 6)
+                row["delta_pred"] = fmt(n - zion / sqrt_cut(2 * ip_pred), 6)
             else:
                 row["delta_pred"] = "unbound at first order"
             rows.append(row)
@@ -217,7 +248,7 @@ def main():
                 "Z": Z,
                 "core": " ".join(f"{n}{L_LETTER[l]}^{4*l+2}" for n, l in core),
                 "Z_ion": zion,
-                "limit_cm-1": mpm.nstr(limit, 12),
+                "limit_cm-1": fmt(limit, 12),
                 "levels": rows,
                 "observed_order": [r["level"] for r in rows],
                 "predicted_order": [r["level"] for r in order_pred],
