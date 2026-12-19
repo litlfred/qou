@@ -10,7 +10,7 @@ tags:
     - transcendence
     - hydrogen
 created_at: 2026-12-19T15:30:00Z
-updated_at: 2026-12-19T15:30:00Z
+updated_at: 2026-12-19T17:35:00Z
 ---
 
 Open conjecture. Do not complete this bean until the mathematics closes (AGENTS.md 13a).
@@ -30,8 +30,9 @@ Is `ln k0(1S)`, equivalently the series limit `S = Σ_{k≥2} (2/k − I_k)`, tr
 ## Shape of the limit (scope a)
 `Σ_k g_k(y) = 16/(1−y²)³ · [geometric in q + y(1−y²)·q·Φ(q,1,1−y)]`, Φ the Lerch
 transcendent. With `Φ(q,1,1−y) = ∫₀¹ t^(−y)/(1−qt) dt`, S is a double integral of an algebraic
-function times `t^(−y)`: an exponential period (Kontsevich–Zagier sense), not a polylog at
-algebraic points.
+function times `t^(−y)`: NOT shown to be an exponential period (CORRECTED 2026-12-19 17:30Z: the t-exponent
+depends on s, so the integrand is exp(-y(s) ln t)·algebraic, not KZ form). S is a convergent
+series of exponential periods; whether S is itself a period/exponential period is open.
 
 ## Negatives
 PSLQ at 60 digits: no relation with bases 1, ln2, ln3, π², ζ(3), Li₂(1/2), Li₂(1/3) and
@@ -45,3 +46,13 @@ products to weight 3. Scope (a): absence of a small relation, not a proof of irr
 3. Extend PSLQ with Lerch/Hurwitz-zeta derivative bases ψ'(a), Catalan-type constants.
 
 Audit: docs/audits/hydrogen-spectral-algebra/2026-12-19-k0-transcendence-preregistration.md
+
+## 2026-12-19 17:35Z (claimed by thread E8a3oG)
+- Literature search: only numerical evaluations of ln k0 (e.g. quant-ph/0504001); no closed form or
+  transcendence statement found (search, not full reading).
+- Extended PSLQ at 80 digits on L = ln k0 with bases incl. gamma, ln pi, Catalan, psi'(1/3), psi'(1/4),
+  pi*ln2, e^-1,e^-2,e^-4: negative. One returned relation (coeffs ~3.5e5) had residual 1.6e-60 at 85
+  digits, so rejected as spurious.
+- S to 85 digits: -1.788460166474283626909151395818908302326819971271001011666793898732916825572023533737
+- Remaining next steps: G-function / Siegel-Shidlovskii route for the inner sum in q at fixed s;
+  check whether the s-integral of Lerch(s^2,1,-y(s)) reduces (e.g. to Hurwitz-zeta derivatives).
