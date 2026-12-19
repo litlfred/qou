@@ -20,3 +20,8 @@ Library modules in topic `UGB` with no block in the paper: 25 need a block, 16 a
   - confluence -> CompositionLemma.confluence;
   - q-Serre PBW normal forms -> NormalForms.pbw_monomials_are_normal_forms, in braids-and-knots sec:enveloping-algebras.
 - The n=2 s_polynomial_decomposition is superseded by Prop7; it needs an owner call (retire to fsh-guts, or a note).
+
+## 2026-12-19 part B (owner card 18:12Z, "A (no relink) + B in QOU")
+- PR #16064: five QOU blocks in braids-and-knots (gs-diamond-lemma, gs-confluence, gs-normal-form-basis as provedIn Bergman 1978 / Bokut-Chen-Li 2011; remarks gs-composition-diamond-converse, qserre-naive-pbw-not-normal). Theorem 2 not relinked.
+- lean-kg-coverage --topic UGB: DiamondLemma, CompositionLemma, NormalFormBasisProof, Quotient, NormalForms now covered. Left in needs-block: NormalFormsRing, and s_polynomial_decomposition (has a sorry, superseded by Prop. 7; owner call still open).
+- Complete when #16064 merges, except the s_polynomial_decomposition question.
