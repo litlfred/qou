@@ -12,6 +12,7 @@
   ],
   "label": "prf:unified-2548-nuclide-topological-atlas-weld",
   "kind": "proof",
+  "leanVerified": true,
   "text": "unified-2548-nuclide-topological-atlas-weld-proof.md",
   "provenance": "authored"
 }

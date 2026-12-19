@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-degree-two-baryon-weight",
     "papers/quantum-observable-universe/blocks/conj-shell-transition-knot"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hook-weight-derivation-sketch"
+  ],
   "leanRef": "qou:QOU.EightfoldWay.beta4_hook",
   "text": "hook-weight-derivation.md",
   "provenance": "authored"

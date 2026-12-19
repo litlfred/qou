@@ -16,8 +16,6 @@ and the volume limit use the exponential.
 namespace QOU.Knot.FigureEightVolume
 
 open Polynomial Finset
-open QOU.Mass.QuantumSl2
-open QOU.Mass.QuantumSl2.MarkovTrace
 open QOU.IwahoriHecke.BraidGroup (BraidGroupN)
 open QOU.Torsion.MassTraceMarkovClass (artinTower)
 open QOU.MathlibExt.MarkovMoves
@@ -48,7 +46,7 @@ theorem braidJonesRT_eq_laurent {m : ℕ} {p : Tot BraidGroupN}
     (hp : QOU.MathlibExt.MarkovMoves.MarkovEquiv
       QOU.Torsion.MassTraceMarkovClass.artinTower ⟨2, whiteheadWord⟩ p)
     {σ : ℂ} (h : BraidGeneric m σ) :
-    braidJonesRT m p σ = evalL (σ ^ 2) (pow_ne_zero 2 h.1) (whiteheadLaurent (m + 1)) := by
+    braidJonesRT m p σ h = evalL (σ ^ 2) (pow_ne_zero 2 h.1) (whiteheadLaurent (m + 1)) := by
   rw [braidJonesRT_eq_vdv hp h, vdvWhiteheadLinkJones_eq_laurent _ (braidGeneric_root h)]
 
 /-- **At the Kashaev point the Laurent polynomial takes the Kashaev value.** -/
