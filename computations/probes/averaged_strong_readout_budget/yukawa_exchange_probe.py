@@ -18,6 +18,25 @@ C_TOTAL_NEED = mp.mpf("30.296")
 C_L1 = mp.mpf("23.003")
 
 
+def poly_over_quadratic_integral(coeffs, mu, b):
+    """Exact int_0^b P(q)/(q^2 + mu^2) dq, P given by coefficients from the highest degree down.
+
+    Polynomial division P = Q (q^2 + mu^2) + r1 q + r0, then the closed form
+    int Q + (r1/2) ln((b^2 + mu^2)/mu^2) + (r0/mu) atan(b/mu), evaluated without numerical integration.
+    """
+    rem = list(coeffs)
+    quot = [mp.mpf(0)] * max(len(rem) - 2, 0)
+    for i in range(len(rem) - 2):
+        c = rem[i]
+        quot[i] = c
+        rem[i] -= c
+        rem[i + 2] -= c * mu ** 2
+    r1, r0 = rem[-2], rem[-1]
+    deg = len(quot) - 1
+    poly_part = mp.fsum(c * b ** (deg - i + 1) / (deg - i + 1) for i, c in enumerate(quot))
+    return poly_part + r1 / 2 * mp.log((b ** 2 + mu ** 2) / mu ** 2) + r0 / mu * mp.atan(b / mu)
+
+
 class Gas:
     def __init__(self, m_n, eps_f, a_vol, mu):
         self.hc = mp.mpf(HBAR_C_MEV_FM)
@@ -38,7 +57,9 @@ class Gas:
         mu = self.mu
         if mu is None:  # contact limit
             return (4 * mp.pi / 3 * K ** 3) ** 2 / (2 * mp.pi) ** 6
-        i = mp.quad(lambda q: 4 * mp.pi * q ** 2 * self.lens(K, q) / (q ** 2 + mu ** 2), [0, 2 * K])
+        # 4 pi q^2 Vlens(q) = (pi^2/3)(q^5 - 12 K^2 q^3 + 16 K^3 q^2): exact rational integrand
+        coeffs = [mp.pi ** 2 / 3 * c for c in (1, 0, -12 * K ** 2, 16 * K ** 3, 0, 0)]
+        i = poly_over_quadratic_integral(coeffs, mu, 2 * K)
         return mu ** 2 * i / (2 * mp.pi) ** 6
 
     def e_per_a(self, d):
@@ -52,8 +73,15 @@ class Gas:
 
     def u_ex(self, k):
         mu, K = self.mu, self.kf
-        f = lambda kp: (kp / k) * mp.log(((k + kp) ** 2 + mu ** 2) / ((k - kp) ** 2 + mu ** 2))
-        return -self.t0 * mu ** 2 / (4 * mp.pi ** 2) * mp.quad(f, [0, K])
+        # int_0^K k' ln(((k+k')^2+mu^2)/((k-k')^2+mu^2)) dk' in closed form (shift u = k' +- k)
+        def a_(u):  # antiderivative of u ln(u^2 + mu^2)
+            return ((u ** 2 + mu ** 2) * mp.log(u ** 2 + mu ** 2) - u ** 2) / 2
+
+        def b_(u):  # antiderivative of ln(u^2 + mu^2)
+            return u * mp.log(u ** 2 + mu ** 2) - 2 * u + 2 * mu * mp.atan(u / mu)
+        plus = (a_(k + K) - k * b_(k + K)) - (a_(k) - k * b_(k))
+        minus = (a_(K - k) + k * b_(K - k)) - (a_(-k) + k * b_(-k))
+        return -self.t0 * mu ** 2 / (4 * mp.pi ** 2) * (plus - minus) / k
 
     def sym(self):
         return mp.diff(self.e_per_a, 0, 2) / 2
