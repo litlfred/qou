@@ -61,6 +61,26 @@ def y : E := H.f1 * H.v1
 theorem ff_vv (c a : Fin 2) : H.ff c * H.vv a = if c = a then H.y else 0 := by
   fin_cases c <;> fin_cases a <;> simp [ff, vv, y, f1_v2, f2_v1, f2_v2]
 
+/-- The (unnormalised) trivial element `Σ_w T_w`: both generators act by `x²`. -/
+def z : E := 1 + H.g 0 + H.g 1 + H.g 0 * H.g 1 + H.g 1 * H.g 0 + H.g 0 * (H.g 1 * H.g 0)
+
+/-- The (rescaled) sign element: both generators act by `-1`. -/
+def s : E := x ^ 6 • (1 : E) + (-(x ^ 4)) • H.g 0 + (-(x ^ 4)) • H.g 1 + x ^ 2 • (H.g 0 * H.g 1) +
+  x ^ 2 • (H.g 1 * H.g 0) + (-1 : R) • (H.g 0 * (H.g 1 * H.g 0))
+
+theorem g0_z : H.g 0 * H.z = x ^ 2 • H.z := by unfold z; hnf H
+theorem g1_z : H.g 1 * H.z = x ^ 2 • H.z := by unfold z; hnf H
+theorem g0_s : H.g 0 * H.s = -H.s := by unfold s; hnf H
+theorem g1_s : H.g 1 * H.s = -H.s := by unfold s; hnf H
+
+theorem g_z (i : Fin 2) : H.g i * H.z = x ^ 2 • H.z := by
+  fin_cases i
+  exacts [H.g0_z, H.g1_z]
+
+theorem g_s (i : Fin 2) : H.g i * H.s = -H.s := by
+  fin_cases i
+  exacts [H.g0_s, H.g1_s]
+
 end HeckeThree
 
 /-! ### Rescaled idempotents and their action on the Specht pair -/
@@ -80,6 +100,14 @@ theorem HeckeThree.idem_vv {x : R} (H : HeckeThree x E) (α i a : Fin 2) :
   fin_cases α <;> fin_cases i <;> fin_cases a <;>
     simp [idem, eps, HeckeThree.vv, Fin.sum_univ_two, add_mul, sub_mul, smul_mul_assoc,
       H.g0_v1, H.g1_v1, H.g0_v2, H.g1_v2] <;> module
+
+theorem HeckeThree.idem_z {x : R} (H : HeckeThree x E) (α i : Fin 2) :
+    idem x (H.g i) α * H.z = (if α = 0 then x ^ 2 + 1 else 0) • H.z := by
+  fin_cases α <;> simp [idem, add_mul, sub_mul, smul_mul_assoc, H.g_z] <;> module
+
+theorem HeckeThree.idem_s {x : R} (H : HeckeThree x E) (α i : Fin 2) :
+    idem x (H.g i) α * H.s = (if α = 0 then 0 else x ^ 2 + 1) • H.s := by
+  fin_cases α <;> simp [idem, add_mul, sub_mul, smul_mul_assoc, H.g_s] <;> module
 
 /-! ### Coefficient kernels -/
 
@@ -463,5 +491,126 @@ theorem kern_rankOne_core {q p a b c d : K} (hq : q ≠ 0) (hp : p ≠ 0) (hq2 :
     exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_left (by simp [hp, hq]))
 
 end Domain
+
+/-! ### From the braid relation in the algebra to the kernels -/
+
+section Bridge
+
+/-- If two elements act on a family with a dual family and torsion-free common value, the braid
+relation for the elements gives the braid relation for their kernels. -/
+theorem kbraids_of_braid {ι : Type*} [Fintype ι] [DecidableEq ι] {vec φ : ι → E} {Y : E}
+    (hφ : ∀ i j, φ i * vec j = if i = j then Y else 0) (hY : ∀ r : R, r • Y = 0 → r = 0)
+    {A : Fin 2 → E} {κ : Fin 2 → ι → ι → R} (hA : ∀ i j, A i * vec j = ∑ k, κ i k j • vec k)
+    (hb : A 0 * A 1 * A 0 = A 1 * A 0 * A 1) : KBraids κ := by
+  funext c a
+  have hL := act_mul (act_mul (hA 0) (hA 1)) (hA 0)
+  have hR := act_mul (act_mul (hA 1) (hA 0)) (hA 1)
+  have hz := act_sub hL hR a
+  rw [hb, sub_self, zero_mul] at hz
+  exact sub_eq_zero.mp (coeff_eq_zero hφ hY hz.symm c)
+
+theorem idem_comm {x : R} {g X : E} (h : Commute g X) (β : Fin 2) : Commute (idem x g β) X := by
+  fin_cases β
+  · show Commute (g + 1) X
+    exact h.add_left (Commute.one_left X)
+  · show Commute (x ^ 2 • (1 : E) - g) X
+    exact ((Commute.one_left X).smul_left _).sub_left h
+
+namespace HeckePair
+
+variable {q p : R} (P : HeckePair q p E)
+
+theorem commWV (j : Fin 2) : Commute (P.W.g j) P.V.z := by
+  have h := fun i => (P.comm i j).symm
+  simp only [HeckeThree.z]
+  apply_rules [Commute.add_right, Commute.mul_right, Commute.one_right]
+
+theorem commVW (j : Fin 2) (X : E) (hX : X = P.W.z ∨ X = P.W.s) : Commute (P.V.g j) X := by
+  have h := P.comm j
+  rcases hX with rfl | rfl <;> simp only [HeckeThree.z, HeckeThree.s] <;>
+    apply_rules [Commute.add_right, Commute.mul_right, Commute.one_right, Commute.smul_right]
+
+/-- **`(2,1) ⊗ (2,1)`.** -/
+theorem kbraids_21_21 (t : Fin 2 → Fin 2 → R) (hY : ∀ r : R, r • (P.V.y * P.W.y) = 0 → r = 0)
+    (hb : P.cross t 0 * P.cross t 1 * P.cross t 0 = P.cross t 1 * P.cross t 0 * P.cross t 1) :
+    KBraids (fun i => kern q p t i) :=
+  kbraids_of_braid P.dual_vec hY (fun i ab => P.cross_vec t i ab) hb
+
+theorem commffz (d : Fin 2) : Commute (P.W.ff d) P.V.z := by
+  have h := fun i => P.commWV i
+  fin_cases d <;> simp only [HeckeThree.ff, HeckeThree.f1, HeckeThree.f2, Fin.isValue] <;>
+    apply_rules [Commute.add_left, Commute.smul_left, Commute.mul_left, Commute.one_left,
+      Commute.neg_left]
+
+theorem dual_z (d b : Fin 2) :
+    P.W.ff d * (P.V.z * P.W.vv b) = if d = b then P.V.z * P.W.y else 0 := by
+  rw [← mul_assoc, (P.commffz d).eq, mul_assoc, HeckeThree.ff_vv]
+  split_ifs <;> simp
+
+theorem dual_vv_w (c a : Fin 2) (X : E) :
+    P.V.ff c * (P.V.vv a * X) = if c = a then P.V.y * X else 0 := by
+  rw [← mul_assoc, HeckeThree.ff_vv]
+  split_ifs <;> simp
+
+/-- The crossing on `(3) ⊗ (2,1)`. -/
+theorem cross_z_vv (t : Fin 2 → Fin 2 → R) (i b : Fin 2) :
+    P.cross t i * (P.V.z * P.W.vv b) =
+      ∑ d, gker p ((q ^ 2 + 1) * t 0 0) ((q ^ 2 + 1) * t 0 1) i d b • (P.V.z * P.W.vv d) := by
+  have key : ∀ α β, idem q (P.V.g i) α * idem p (P.W.g i) β * (P.V.z * P.W.vv b) =
+      ∑ d, ((if α = 0 then q ^ 2 + 1 else 0) * eps p β i d b) • (P.V.z * P.W.vv d) := by
+    intro α β
+    have : idem q (P.V.g i) α * idem p (P.W.g i) β * (P.V.z * P.W.vv b) =
+        (idem q (P.V.g i) α * P.V.z) * (idem p (P.W.g i) β * P.W.vv b) := by
+      simp only [mul_assoc]
+      rw [← mul_assoc (idem p (P.W.g i) β), (idem_comm (P.commWV i) β).eq, mul_assoc]
+    rw [this, P.V.idem_z, P.W.idem_vv, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    rw [smul_mul_assoc, mul_smul_comm, smul_smul]
+  simp only [cross, Finset.sum_mul]
+  simp only [smul_mul_assoc, key, Finset.smul_sum, smul_smul]
+  simp [Fin.sum_univ_two, gker]
+  module
+
+/-- The crossing on `(2,1) ⊗ X` for `X` the trivial or sign element of the colour algebra. -/
+theorem cross_vv_w (t : Fin 2 → Fin 2 → R) (i a : Fin 2) (X : E) (m : Fin 2 → R)
+    (hc : ∀ j, Commute (P.V.g j) X) (hX : ∀ β, idem p (P.W.g i) β * X = m β • X) :
+    P.cross t i * (P.V.vv a * X) =
+      ∑ c, gker q (m 0 * t 0 0 + m 1 * t 0 1) (m 0 * t 1 0 + m 1 * t 1 1) i c a •
+        (P.V.vv c * X) := by
+  have key : ∀ α β, idem q (P.V.g i) α * idem p (P.W.g i) β * (P.V.vv a * X) =
+      ∑ c, (eps q α i c a * m β) • (P.V.vv c * X) := by
+    intro α β
+    have hcomm : Commute (idem p (P.W.g i) β) (P.V.vv a) := P.comm_idem_v β i a
+    have : idem q (P.V.g i) α * idem p (P.W.g i) β * (P.V.vv a * X) =
+        (idem q (P.V.g i) α * P.V.vv a) * (idem p (P.W.g i) β * X) := by
+      simp only [mul_assoc]
+      rw [← mul_assoc (idem p (P.W.g i) β), hcomm.eq, mul_assoc]
+    rw [this, P.V.idem_vv, hX, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [smul_mul_assoc, mul_smul_comm, smul_smul]
+  simp only [cross, Finset.sum_mul]
+  simp only [smul_mul_assoc, key, Finset.smul_sum, smul_smul]
+  simp only [Fin.sum_univ_two, gker, Fin.isValue]
+  module
+
+/-- **`(3) ⊗ (2,1)`.** -/
+theorem kbraids_3_21 (t : Fin 2 → Fin 2 → R) (hY : ∀ r : R, r • (P.V.z * P.W.y) = 0 → r = 0)
+    (hb : P.cross t 0 * P.cross t 1 * P.cross t 0 = P.cross t 1 * P.cross t 0 * P.cross t 1) :
+    KBraids (gker p ((q ^ 2 + 1) * t 0 0) ((q ^ 2 + 1) * t 0 1)) :=
+  kbraids_of_braid (vec := fun b => P.V.z * P.W.vv b) P.dual_z hY
+    (fun i b => P.cross_z_vv t i b) hb
+
+/-- **`(2,1) ⊗ (3)` and `(2,1) ⊗ (1,1,1)`.** -/
+theorem kbraids_21_w (t : Fin 2 → Fin 2 → R) (X : E) (m : Fin 2 → R)
+    (hc : ∀ j, Commute (P.V.g j) X) (hX : ∀ i β, idem p (P.W.g i) β * X = m β • X)
+    (hY : ∀ r : R, r • (P.V.y * X) = 0 → r = 0)
+    (hb : P.cross t 0 * P.cross t 1 * P.cross t 0 = P.cross t 1 * P.cross t 0 * P.cross t 1) :
+    KBraids (gker q (m 0 * t 0 0 + m 1 * t 0 1) (m 0 * t 1 0 + m 1 * t 1 1)) :=
+  kbraids_of_braid (vec := fun a => P.V.vv a * X) (fun c a => P.dual_vv_w c a X) hY
+    (fun i a => P.cross_vv_w t i a X m hc (hX i)) hb
+
+end HeckePair
+
+end Bridge
 
 end QOU.StandardModel.RankTwoColourJunction.BlockAlgebra
