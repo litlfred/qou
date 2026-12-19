@@ -110,3 +110,20 @@ and F(y) = Σ_k f_k(y), with f_k = (1 − y²)/(2y²) · k R_k/(y − k). So eve
 How it was found: the constant 2 + 4 ln 2 was read off the partial sums at 4 digits, as 2 + 2γ + 4 ln 2 against −Σ I_k + 2 ln K. The γ cancels once the series is written with 2/k. The check is independent: the so(4,2) double integral with the corrected cutoff agrees to 32 digits (7.3e-33). Status: a conjectural identity, verified numerically. The regularisation that produces 2 + 4 ln 2 is not derived, and nothing is in Lean yet.
 
 **What this says about periods.** ln k₀(1S) is a convergent series of classical periods (rationals and logs of rationals). It has the same structure as Euler's γ, which Lagarias's survey gives as Σ (1/k − ln(1 + 1/k)). Commelin–Habegger–Huber prove γ is an exponential period. Whether ln k₀(1S) is one is the same kind of question. The series is the presentation in which it could be attacked. This answers "write the so(4,2) integral in exponential-period form" in a narrowed way. In (x, y) the integrand is x^{−Ny}·(rational), so the exponent is y·ln x, not algebraic. That is why the direct CHH form ∫ e^{f}·(algebraic) is not immediate. Expanding in x first turns it into the γ-type series above.
+
+### Closed form of I_k (derived; algebraic steps in Lean)
+
+Substituting w = (1 − y)/(1 + y), which is the Sturmian variable (T = w²), and setting a = (k − 1)/(k + 1):
+
+I_k = k ∫₀¹ w^{2k−3} (1 + w)³ (w² − a)/(w + a) dw = k Σ_{j=0}^{3} C(3,j) [ 1/(2k−1+j) − a/(2k−2+j) + a(a−1) J_{2k−3+j}(a) ],
+
+J_n(a) = Σ_{i=1}^{n} (−a)^{n−i}/i + (−a)^n ln(2k/(k−1)).
+
+At k = 1 (a = 0) this gives I₁ = ∫(1 + w)³ = 15/4. The closed form matches the quadrature to 1e-91 for k = 1..400, and the series built from it reproduces the 90-digit value in 2 s. The weights (−a)^{2k} = ((k−1)/(k+1))^{2k} → e^{−4} show where e enters.
+
+Lean, `QOU/Observations/BetheLogSeries.lean` (generic field, sorry-free; axioms propext, Classical.choice, Quot.sound):
+- `term_substitution`: the integrand identity under y = (1 − w)/(1 + w), for every n with k = n + 2;
+- `division_step`: (w² − a)/(w + a) = (w − a) + a(a − 1)/(w + a);
+- `power_over_linear`: w^m = (w + a)·Σ_{i<m} w^i(−a)^{m−1−i} + (−a)^m, which makes ∫ w^m/(w + a) a polynomial in a plus (−a)^m ln((1 + a)/a).
+
+Not formalised: the analytic change of variables and the integral evaluation. Not proved at all: the constant 2 + 4 ln 2 and the termwise interchange behind the series identity. Those are the remaining gap.
