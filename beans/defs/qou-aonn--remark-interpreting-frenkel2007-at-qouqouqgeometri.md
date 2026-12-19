@@ -2,13 +2,13 @@
 # qou-aonn
 $schema: bean/1.0.0
 title: 'Remark interpreting [frenkel2007] at qou:QOU.QGeometricLanglands'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:39Z
-updated_at: 2026-12-15T01:37:31Z
+updated_at: 2026-12-19T16:15:00Z
 parent: qou-vva9
 ---
 
@@ -21,3 +21,7 @@ Raised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-v
 
 
 2026-12-15: not fixed in PR #14528; needs the source PDF to verify (arxiv blocked from agent proxy). Left todo.
+
+## 2026-12-19 — locators added (PR #15993)
+
+Sources read from arXiv (now reachable). Complete when #15993 merges. See the PR body for an open question on the madison2000 sentence (Rb only, circulation stated not measured).
