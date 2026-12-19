@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T15:07:50.388716+00:00",
-  "commitSha": "4a2154ef530d7dd73ea15ccf42ec137b871c73f6",
+  "computedAt": "2026-12-19T16:08:02.244749+00:00",
+  "commitSha": "832f57b0dd352bca522d2632d9c8f8ed29c36d63",
   "assertions": [
     {
       "name": "the trace is affine in the weighted crossing's shift",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 85,
   "computation": "colour-weighting-trace-magnitude",
   "scriptFile": "colour_weighting_trace_magnitude_probe.py",
   "scriptHash": "dd8dbd114f13",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptCommitSha": "832f57b0dd352bca522d2632d9c8f8ed29c36d63",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
