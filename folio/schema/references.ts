@@ -2023,6 +2023,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chirvasitu-walton-wang2019" },
 
   // ── Colour vacuum ring (clause 4 of the flavoured universe) ───
+  { id: "acharya-narayanaswamy-1997" },
   { id: "dubois-violette2007-multilinear" },
   { id: "stephenson-zhang1997" },
   { id: "artin-tate-vandenbergh1991" },
@@ -2550,6 +2551,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "sambataro-sandulescu2015-four-body" },
   { id: "xu-et-al2015-po212" },
   { id: "qi2016-alpha-probe" },
+  { id: "bruno2017-qcd-lambda3" },
   { id: "riane-david2017-sierpinski" },
   { id: "yang-et-al2019-alpha-doubly-magic" },
   { id: "qi-liotta-wyss2020-single-particle-unit" },
@@ -4054,6 +4056,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kaad-senior2011" },
   // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
   { id: "kraehmer2004" },
+  { id: "heckenberger-schmudgen1997" },
+  { id: "heckenberger-schmudgen1998" },
   { id: "heckenberger-kolb2003" },
   { id: "kustermans-murphy-tuset2001" },
   { id: "lim2020" },
@@ -4221,6 +4225,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cusachs1965" },
   // 2026-12-09: Two-loop QCD beta function & MS-bar heavy-quark flavor-threshold decoupling (qou-w6s2).
   { id: "caswell1974" },
+  { id: "grosswilczek1973" },
   { id: "chetyrkin-kniehl-steinhauser1997" },
   // 2026-12-18: alpha_s prior art (thread 'Attack the alpha_s conditional').
   { id: "gross-wilczek1973" },
@@ -4357,6 +4362,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  { id: "lam2008-horizontal-symmetry" },
+  { id: "king2012-tbc" },
+  { id: "antusch-maurer2011" },
+  { id: "antusch-king2005-charged-lepton" },
+  { id: "albright-rodejohann2009" },
+  { id: "ma-rajasekaran2001" },
+  { id: "elias-hogancamp-full-twists" },
+  { id: "arrieta-diaz2026-a5cp-hecke-seesaw" },
   { id: "grimus-joshipura-lavoura-tanimoto2004" },
   { id: "branco-emmanuel-costa-simoes2010" },
   { id: "branco-lavoura-mota1989" },
@@ -4371,6 +4384,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "klute2020-mit-8701" },
   { id: "pdg2026-quark-model" },
   { id: "susskind2010-sm-lectures" },
+  { id: "zhang1998" },
+  { id: "wess-zumino1991" },
+  { id: "vakil-foag2023" },
+  { id: "hilbert1890" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
