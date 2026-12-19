@@ -25,7 +25,7 @@ audit gates were restored.
 | `probes/mixed-sign-cyclic-square-does-reopen-milnor` | True → False | word | "Δ = 0 is never reached" now fails: reached in 9 of 3024 cases. **Conclusion flips.** |
 | `meson/satellite-cable-escapes-the-bound` | True → False | word | cable ratio 0.193 against the expected 4.99, so "the cable escapes the bound" **does not hold** on β_Bor. |
 | `binding-perblock-bond-type-a3` | True → False | word | `deuteron_recovers_perblock_bond` fails (0.926 vs 0). |
-| `probes/aoperator_a5_crosscheck` | True → False | word, probably mixed inside the producer | combiner and transfer disagree by a relative 28.8; most likely one code path still builds the grouped word. |
+| `probes/aoperator_a5_crosscheck` | True → True | **stale cache, not the word** | the first re-run read `/tmp` checkpoints keyed only by word length, so it restored grouped-word results. With the cache keyed on word and q (bean `qou-8vvq`, fix by the N26 thread), combiner and transfer agree to 1.4e-15; tr_M = 0.002155079. |
 | `probes/colour-weighting-trace-magnitude` | True → False | word | compared against `atomic-tr-m-mpfr`, which carries the other word. |
 | `kite-tail-reconciliation` | True → False | **not the word** | fails under grouped too in the sweep (`kite_power_drops_under_cancel`, `deuteron_pr545`): drift on `main` since the witness was written. |
 | `gram-transfer-quadratic` | True → True | — | unchanged verdict. |
@@ -64,3 +64,10 @@ their `environment` block. It was rebuilt from `crates/pyhecke-native`
 (`maturin build --release`, 0.9.0) and those 11 producers were re-run. All
 11 gave the same `allPassed` as without it, and the committed witnesses
 record `pyhecke_native 0.9.0` again.
+
+## Stale-cache check
+
+The A=5 producer was the only one of the 19 that keeps a `/tmp` checkpoint
+(`grep` for `/tmp`, `pickle` and `gettempdir` over the 19 producers and their
+two `/tmp`-caching neighbours). Its keying is fixed here and it was re-run
+with the old checkpoints removed. So four conclusions flip on β_Bor, not five.
