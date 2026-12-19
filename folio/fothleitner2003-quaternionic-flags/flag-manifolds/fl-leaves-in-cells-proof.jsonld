@@ -21,6 +21,7 @@
     "references/lu1999",
     "references/soibelman1991"
   ],
+  "proofSketch": true,
   "text": "fl-leaves-in-cells-proof.md",
   "provenance": "authored"
 }

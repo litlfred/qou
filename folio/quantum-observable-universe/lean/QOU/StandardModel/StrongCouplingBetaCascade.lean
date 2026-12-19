@@ -153,29 +153,63 @@ theorem cks_two_loop_upward_matching_diff {R : Type*} [CommRing R]
     72 * pi_sq * (as_hi - as_lo) = 11 * as_lo ^ 3 := by
   linear_combination hmatch
 
+/-- **Cleared Reflection-Dressed Three-Flavour Scale (`[CommRing R]`):**
+If the bare colour-junction scale `μ` satisfies `μ [3]_q = m_p` (cleared form of
+`μ_cell = m_p / [3]_q`) and the dressed scale `Λ` satisfies
+`Λ [3]_q = μ ([3]_q + (1 − qi²))` (cleared form of `Λ = μ (1 + (1 − qi²)/[3]_q)`), then
+`Λ [3]_q² = (q² + 2) m_p`, the cleared form of `Λ^(3) = (q² + 2) m_p / [3]_q²`. -/
+theorem dressed_scale_cleared_quotient {R : Type*} [CommRing R]
+    (q qi mp mu Lam : R)
+    (hmu : mu * qDim3 q qi = mp)
+    (hLam : Lam * qDim3 q qi = mu * (qDim3 q qi + (1 - qi ^ 2))) :
+    Lam * qDim3 q qi ^ 2 = (q ^ 2 + 2) * mp := by
+  unfold qDim3 at *
+  linear_combination (q ^ 2 + 1 + qi ^ 2) * hLam + (q ^ 2 + 1 + qi ^ 2 + (1 - qi ^ 2)) * hmu
+
 /-- **Master Stage-`T2` Theorem for `prop:exact-two-loop-qcd-upward-compression`:**
 Combines (1) simultaneous 1-loop and 2-loop `SU(3)_c` asymptotic freedom `(27, 96)`, `(25, 77)`,
-`(23, 58)` across `N_f = 3, 4, 5`, (2) the cleared 3-step `23 + 2 + 2` upward log-cascade
-decomposition, (3) strict upward relative and quadratic uncertainty compression, and (4) the
-baryon `[3]_q` color-junction cell and Type-B reflection factorization `[3]_q + (1 − q⁻²) = q² + 2`. -/
+`(23, 58)` across `N_f = 3, 4, 5`, positivity of both cleared coefficients for every integer
+`0 ≤ N_f ≤ 8`, and the unit-flavour decrements `2` and `19`; (2) the cleared 3-step `23 + 2 + 2`
+upward log-cascade decomposition and the cleared two-loop CKS threshold step (from the matching
+relation `hmatch`, a cited input); (3) strict upward relative and quadratic uncertainty
+compression; and (4) the baryon `[3]_q` colour-junction cell and Type-B reflection identities
+`1 − qi² = qi (q − qi)`, `[3]_q + (1 − q⁻²) = q² + 2`, the cleared numerator identity, and the
+cleared dressed-scale quotient `Λ [3]_q² = (q² + 2) m_p`.
+
+The Archimedean step of item (3) (`Φ' (u) = u / (u + r)`) is
+`qcdTwoLoopExactPotential_hasDerivAt`; the integrated identity and the Lambert-`W₋₁` inversion
+are cited (Gardi–Grunberg–Karliner 1998), not stated in Lean. -/
 theorem strong_coupling_beta_cascade_master
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q qi mp L_IR L_c L_b L_Z u1 dL du : R)
-    (hq : q * qi = 1) (hdL : 0 < dL) (hdu : 0 < du) :
-    ((qcdBeta0Cleared 3 = 27 ∧ qcdBeta1Cleared 3 = 96) ∧
+    (q qi mp mu Lam L_IR L_c L_b L_Z u1 dL du Nf as_lo as_hi pi_sq : R)
+    (hq : q * qi = 1) (hdL : 0 < dL) (hdu : 0 < du)
+    (hmatch : 72 * pi_sq * as_hi = 72 * pi_sq * as_lo + 11 * as_lo ^ 3)
+    (hmu : mu * qDim3 q qi = mp)
+    (hLam : Lam * qDim3 q qi = mu * (qDim3 q qi + (1 - qi ^ 2))) :
+    (((qcdBeta0Cleared 3 = 27 ∧ qcdBeta1Cleared 3 = 96) ∧
       (qcdBeta0Cleared 4 = 25 ∧ qcdBeta1Cleared 4 = 77) ∧
-      (qcdBeta0Cleared 5 = 23 ∧ qcdBeta1Cleared 5 = 58)) ∧
-    (qcdBeta0ClearedRing (3 : R) * (L_c - L_IR) +
+      (qcdBeta0Cleared 5 = 23 ∧ qcdBeta1Cleared 5 = 58) ∧
+      (∀ n : ℤ, 0 ≤ n → n ≤ 8 → 0 < qcdBeta0Cleared n ∧ 0 < qcdBeta1Cleared n)) ∧
+      (qcdBeta0ClearedRing Nf - qcdBeta0ClearedRing (Nf + 1) = 2 ∧
+        qcdBeta1ClearedRing Nf - qcdBeta1ClearedRing (Nf + 1) = 19)) ∧
+    ((qcdBeta0ClearedRing (3 : R) * (L_c - L_IR) +
       qcdBeta0ClearedRing (4 : R) * (L_b - L_c) +
       qcdBeta0ClearedRing (5 : R) * (L_Z - L_b) =
       23 * (L_Z - L_IR) + 2 * (L_c - L_IR) + 2 * (L_b - L_IR)) ∧
+      72 * pi_sq * (as_hi - as_lo) = 11 * as_lo ^ 3) ∧
     (du * u1 < du * (u1 + dL) ∧ (0 < u1 → du * u1 ^ 2 < du * (u1 + dL) ^ 2)) ∧
     (1 - qi ^ 2 = qi * (q - qi) ∧
-      qDim3 q qi * mp + (1 - qi ^ 2) * mp = (q ^ 2 + 2) * mp) := by
+      qDim3 q qi + (1 - qi ^ 2) = q ^ 2 + 2 ∧
+      qDim3 q qi * mp + (1 - qi ^ 2) * mp = (q ^ 2 + 2) * mp ∧
+      Lam * qDim3 q qi ^ 2 = (q ^ 2 + 2) * mp) := by
   have haf := qcd_asymptotic_freedom_sm_thresholds
+  have hdec := qcd_beta_flavor_step_decrements Nf
   have hlog := qcd_three_step_upward_log_cascade_decomposition L_IR L_c L_b L_Z
+  have hcks := cks_two_loop_upward_matching_diff as_lo as_hi pi_sq hmatch
   have hcomp := upward_rg_compresses_relative_uncertainty u1 dL du hdL hdu
   have hcell := baryon_color_cell_and_typeB_reflection_identities q qi mp hq
-  exact ⟨⟨haf.1, haf.2.1, haf.2.2.1⟩, hlog, hcomp, ⟨hcell.2.2.1, hcell.2.2.2.2⟩⟩
+  have hquot := dressed_scale_cleared_quotient q qi mp mu Lam hmu hLam
+  exact ⟨⟨haf, hdec⟩, ⟨hlog, hcks⟩, hcomp,
+    ⟨hcell.2.2.1, hcell.2.2.2.1, hcell.2.2.2.2, hquot⟩⟩
 
 end QOU.StandardModel.StrongCouplingBetaCascade
