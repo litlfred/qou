@@ -5,9 +5,9 @@
     "butadiene": "217",
     "hexatriene": "258",
     "octatetraene": "290",
-    "beta_carotene": "450"
+    "beta_carotene": "455"
   },
-  "targets_status": "provisional literature, not machine-fetched",
+  "targets_source": "McMurry, Organic Chemistry (OpenStax 2023), secs 14.8-14.9",
   "rows": [
     {
       "obs": "O1_hexatriene/butadiene",
@@ -35,8 +35,8 @@
       "obs": "O3_beta_carotene/butadiene",
       "N": 22,
       "pred": "4.5282249",
-      "target": "2.07373",
-      "rel": "1.184",
+      "target": "2.09677",
+      "rel": "1.160",
       "sign_pass": true,
       "sign_pass_whole_range": true,
       "magnitude_pass": false,

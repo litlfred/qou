@@ -6,9 +6,12 @@ Exact arithmetic: sin(x) = cos(pi/2 - x), bracketed by rational cuts (exact_cuts
 
 Comparison targets (nm), longest-wavelength strong pi -> pi* maximum. NIST WebBook has no usable UV/Vis maximum for these
 four (hexatriene C2235123, octatetraene and beta-carotene C7235407: no UV/Vis; butadiene C106990: one spectrum, of the
-allylic cation in acid, peaking at its 200 nm edge). PROVISIONAL literature values, transcribed from standard tables
-(hydrocarbon solvent), NOT machine-fetched in this session: butadiene 217, hexatriene 258, octatetraene 290,
-beta-carotene 450. The range of reported values is carried in TARGET_RANGE and every verdict is checked across it.
+allylic cation in acid, peaking at its 200 nm edge). Targets therefore come from one cited textbook source, used as found:
+J. McMurry, Organic Chemistry (OpenStax, Houston, 2023, CC BY-NC-SA 4.0), sec. 14.8 (Table 14.2 and text: butadiene 217,
+1,3,5-hexatriene 258, 1,3,5,7-octatetraene 290 nm) and sec. 14.9 (beta-carotene 455 nm); no solvent stated there.
+https://openstax.org/books/organic-chemistry/pages/14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation ,
+https://openstax.org/books/organic-chemistry/pages/14-9-conjugation-color-and-the-chemistry-of-vision , accessed 2026-12-19.
+The range of other reported values is carried in TARGET_RANGE and every sign verdict is checked across it.
 """
 from __future__ import annotations
 import json
@@ -33,9 +36,9 @@ def ratio(N: int):
     return div(sin_pi_over(10), sin_pi_over(2 * (N + 1)))
 
 
-TARGET = {"butadiene": F(217), "hexatriene": F(258), "octatetraene": F(290), "beta_carotene": F(450)}
+TARGET = {"butadiene": F(217), "hexatriene": F(258), "octatetraene": F(290), "beta_carotene": F(455)}
 TARGET_RANGE = {"butadiene": (F(217), F(217)), "hexatriene": (F(251), F(268)), "octatetraene": (F(290), F(304)),
-                "beta_carotene": (F(449), F(452))}
+                "beta_carotene": (F(449), F(455))}
 CASES = [("O1_hexatriene/butadiene", 6, "hexatriene"), ("O2_octatetraene/butadiene", 8, "octatetraene"),
          ("O3_beta_carotene/butadiene", 22, "beta_carotene")]
 rows = []
@@ -50,7 +53,7 @@ for name, N, mol in CASES:
                      magnitude_pass=-F(1, 10) <= r[0] and r[1] <= F(1, 10),
                      magnitude_pass_any_in_range=p[0] / o_hi - 1 <= F(1, 10)))
 out = dict(bean="qou-zf1h", preregistration="computations/benchmarks/PREREGISTRATION_hueckel_zf1h.md",
-           targets_nm={k: str(v) for k, v in TARGET.items()}, targets_status="provisional literature, not machine-fetched",
+           targets_nm={k: str(v) for k, v in TARGET.items()}, targets_source="McMurry, Organic Chemistry (OpenStax 2023), secs 14.8-14.9",
            rows=rows, sign_test_pass=all(r["sign_pass_whole_range"] for r in rows),
            magnitude_all_pass=all(r["magnitude_pass"] for r in rows))
 (HERE / "hueckel-zf1h.witness.json").write_text(json.dumps(out, indent=2) + "\n")
