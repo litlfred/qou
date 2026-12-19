@@ -1,4 +1,1568 @@
 {
+ "Al III": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0.00",
+   "suffix": "",
+   "uncertainty_cm-1": "0",
+   "reference": "L4714"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "53682.93",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "53916.60",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "115956.21",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "115958.50",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "126164.05",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "143633.38",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "143713.50",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "165786.32",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "165787.51",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "167612.75",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "167613.37",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "170637.35",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "178433.43",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "178470.32",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "188877.57",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "188878.22",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "189876.10",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "189876.42",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "189928.49",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "189928.68",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "191484.23",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "195621.72",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "195641.74",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "201375.20",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "201375.56",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "201971.16",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "201971.16",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "202003.58",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "202003.58",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "202009.71",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "202009.71",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "202921.60",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "205375.74",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "205387.77",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "208881.83",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "208881.83",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "209263.25",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "209263.25",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "209284.53",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "209284.53",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "209288.46",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "209288.46",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "209869.89",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "213737.44",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "213737.44",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "213995.48",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "213995.48",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "214010.22",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "214010.22",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "214012.93",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "214012.93",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "217239.31",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "217239.31",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "217250.17",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "217250.17",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "217252.15",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "217252.15",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Al IV (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "229445.71",
+   "suffix": "",
+   "uncertainty_cm-1": "0.2",
+   "reference": "L4714,L277"
+  },
+  {
+   "configuration": "2p5.3s2",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "587850",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s2",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "591470",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4S",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "625260",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4D",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "632453",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "633220",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "634039",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4D",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "634900",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4P",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "637451",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4P",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "638300",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "640200",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "641300",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "2P",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "642000",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "2P",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "642800",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(1D)",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "693650",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(1D)",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "694700",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4P*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "700107",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4D*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "704503",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4D*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "705321",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "4P*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "715941",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "4F*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "716303",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "4D*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "720300",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "2D*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "724080",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "2D*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "724970",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "725530",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "727500",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  }
+ ],
+ "Ar VIII": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0.0",
+   "suffix": "",
+   "uncertainty_cm-1": "1.9",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "140095.",
+   "suffix": "",
+   "uncertainty_cm-1": "2.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "142808.2",
+   "suffix": "",
+   "uncertainty_cm-1": "1.8",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "332609.",
+   "suffix": "",
+   "uncertainty_cm-1": "2.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "332754.",
+   "suffix": "",
+   "uncertainty_cm-1": "2.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "575958.",
+   "suffix": "",
+   "uncertainty_cm-1": "5.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "628241.",
+   "suffix": "",
+   "uncertainty_cm-1": "4.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "629243.",
+   "suffix": "",
+   "uncertainty_cm-1": "4.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "697532.",
+   "suffix": "",
+   "uncertainty_cm-1": "8.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "697621.",
+   "suffix": "",
+   "uncertainty_cm-1": "11.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "716852.",
+   "suffix": "",
+   "uncertainty_cm-1": "15.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "716875.",
+   "suffix": "",
+   "uncertainty_cm-1": "16.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "807306.",
+   "suffix": "",
+   "uncertainty_cm-1": "10.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "832261.",
+   "suffix": "",
+   "uncertainty_cm-1": "6.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "832749.",
+   "suffix": "",
+   "uncertainty_cm-1": "6.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "865274.",
+   "suffix": "",
+   "uncertainty_cm-1": "7.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "865278.",
+   "suffix": "",
+   "uncertainty_cm-1": "7.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "875329.",
+   "suffix": "",
+   "uncertainty_cm-1": "8.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "875349.",
+   "suffix": "",
+   "uncertainty_cm-1": "9.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "876005.",
+   "suffix": "",
+   "uncertainty_cm-1": "14.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "876019.",
+   "suffix": "",
+   "uncertainty_cm-1": "15.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "923471.",
+   "suffix": "",
+   "uncertainty_cm-1": "19.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "937520.",
+   "suffix": "",
+   "uncertainty_cm-1": "11.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "955618",
+   "suffix": "",
+   "uncertainty_cm-1": "55.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "955682",
+   "suffix": "",
+   "uncertainty_cm-1": "20.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "961492.",
+   "suffix": "",
+   "uncertainty_cm-1": "12.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "961923.",
+   "suffix": "",
+   "uncertainty_cm-1": "16.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "961937.",
+   "suffix": "",
+   "uncertainty_cm-1": "17.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "961941.",
+   "suffix": "",
+   "uncertainty_cm-1": "11.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "961963.",
+   "suffix": "",
+   "uncertainty_cm-1": "12.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.7s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "990073.",
+   "suffix": "",
+   "uncertainty_cm-1": "16.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "998465.",
+   "suffix": "",
+   "uncertainty_cm-1": "6.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "998582",
+   "suffix": "",
+   "uncertainty_cm-1": "30.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1009751",
+   "suffix": "",
+   "uncertainty_cm-1": "23.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1009752.",
+   "suffix": "",
+   "uncertainty_cm-1": "5.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1013424.",
+   "suffix": "",
+   "uncertainty_cm-1": "14.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "1013780.",
+   "suffix": "",
+   "uncertainty_cm-1": "13.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "1013780.",
+   "suffix": "",
+   "uncertainty_cm-1": "13.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.8s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1031716.",
+   "suffix": "",
+   "uncertainty_cm-1": "5.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1036968",
+   "suffix": "",
+   "uncertainty_cm-1": "32.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1044625.",
+   "suffix": "",
+   "uncertainty_cm-1": "5.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1044645.1",
+   "suffix": "",
+   "uncertainty_cm-1": "1.1",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1047116.",
+   "suffix": "",
+   "uncertainty_cm-1": "3.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.8i",
+   "term": "2I",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "1047291",
+   "suffix": "",
+   "uncertainty_cm-1": "27.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.8i",
+   "term": "2I",
+   "J": "13/2",
+   "prefix": "",
+   "level_cm-1": "1047304",
+   "suffix": "",
+   "uncertainty_cm-1": "28.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.9s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1059616.",
+   "suffix": "",
+   "uncertainty_cm-1": "5.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1063335.",
+   "suffix": "",
+   "uncertainty_cm-1": "5.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1063412.6",
+   "suffix": "",
+   "uncertainty_cm-1": "1.1",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1068471",
+   "suffix": "",
+   "uncertainty_cm-1": "26.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1068511",
+   "suffix": "",
+   "uncertainty_cm-1": "26.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1070277.",
+   "suffix": "",
+   "uncertainty_cm-1": "3.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.9g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "1070380.",
+   "suffix": "",
+   "uncertainty_cm-1": "10.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.9g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1070380.",
+   "suffix": "",
+   "uncertainty_cm-1": "10.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.10s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1079225",
+   "suffix": "",
+   "uncertainty_cm-1": "26.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.10p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1081761.",
+   "suffix": "",
+   "uncertainty_cm-1": "4.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.10p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1081811.",
+   "suffix": "",
+   "uncertainty_cm-1": "3.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.10d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1085453",
+   "suffix": "",
+   "uncertainty_cm-1": "27.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.10d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1085493",
+   "suffix": "",
+   "uncertainty_cm-1": "27.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1086703.",
+   "suffix": "",
+   "uncertainty_cm-1": "17.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.10g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1086860.",
+   "suffix": "",
+   "uncertainty_cm-1": "10.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.10g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "1086860.",
+   "suffix": "",
+   "uncertainty_cm-1": "10.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.11s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1093214.",
+   "suffix": "",
+   "uncertainty_cm-1": "4.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.11p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1095350",
+   "suffix": "",
+   "uncertainty_cm-1": "36.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.11d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1098073",
+   "suffix": "",
+   "uncertainty_cm-1": "27.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.11f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1099042.",
+   "suffix": "",
+   "uncertainty_cm-1": "4.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.12d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1107445.",
+   "suffix": "",
+   "uncertainty_cm-1": "4.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.12f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1108212.",
+   "suffix": "",
+   "uncertainty_cm-1": "18.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.12g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "1108291.",
+   "suffix": "",
+   "uncertainty_cm-1": "17.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.12h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "1108370.",
+   "suffix": "",
+   "uncertainty_cm-1": "10.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.12h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "1108370.",
+   "suffix": "",
+   "uncertainty_cm-1": "10.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "2p6.13s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1112079.",
+   "suffix": "",
+   "uncertainty_cm-1": "4.",
+   "reference": "L15349"
+  },
+  {
+   "configuration": "Ar IX (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "[",
+   "level_cm-1": "1157056",
+   "suffix": "]",
+   "uncertainty_cm-1": "10",
+   "reference": "L4344"
+  }
+ ],
  "B III": [
   {
    "configuration": "1s2.2s",
@@ -5877,6 +7441,1000 @@
    "reference": ""
   }
  ],
+ "Ca X": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0",
+   "suffix": "",
+   "uncertainty_cm-1": "0",
+   "reference": "L7185"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "174213",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "179287",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "417112",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "417522",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "832790",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "899290",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "901200",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "987300",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "987490",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1016100",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1016150",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1174710",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1206850",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1207760",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1248920",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1249030",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1263690",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1263720",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1348380",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1366360",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1366890",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1389840",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1389870",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1398330",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1398440",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1448710",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1459920",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1459920",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1474040",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1474090",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1479470",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1479540",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1511780",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1519200",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1519200",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1528490",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1528510",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1532290",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1532390",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1559260",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1559260",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1565730",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1565730",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1568390",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1568420",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1592260",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1594230",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1594330",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.11f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1613480",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.11f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1613600",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Ca XI (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "[",
+   "level_cm-1": "1704049",
+   "suffix": "]",
+   "uncertainty_cm-1": "35",
+   "reference": "L11770"
+  }
+ ],
+ "Cl VII": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0",
+   "suffix": "",
+   "uncertainty_cm-1": "0",
+   "reference": "L8473"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "123007.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "124900.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "290172.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "290249.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "464003.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "509197.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "509885.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "569142.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "569182.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "584086.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "584099.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "647677.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "669210.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "669480.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "697598.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "697619.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "705398.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "705409.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "705940.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "705946.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "739700.",
+   "suffix": "+y",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "751260.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "751260.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "766830.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "766830.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "771346.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "771346.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "771669.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "771669.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "771692.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "771692.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "811310.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "811310.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "811330.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "811330.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "13/2",
+   "prefix": "",
+   "level_cm-1": "811340.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "811340.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8i",
+   "term": "2I",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "837010.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8i",
+   "term": "2I",
+   "J": "13/2",
+   "prefix": "",
+   "level_cm-1": "837010.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8k",
+   "term": "2K*",
+   "J": "13/2",
+   "prefix": "",
+   "level_cm-1": "837100.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8k",
+   "term": "2K*",
+   "J": "15/2",
+   "prefix": "",
+   "level_cm-1": "837100.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9k",
+   "term": "2K*",
+   "J": "13/2",
+   "prefix": "",
+   "level_cm-1": "854690.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9k",
+   "term": "2K*",
+   "J": "15/2",
+   "prefix": "",
+   "level_cm-1": "854690.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10l",
+   "term": "2L",
+   "J": "15/2",
+   "prefix": "",
+   "level_cm-1": "867346.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10l",
+   "term": "2L",
+   "J": "17/2",
+   "prefix": "",
+   "level_cm-1": "867346.",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Cl VIII (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "921096",
+   "suffix": "",
+   "uncertainty_cm-1": "5",
+   "reference": "L6356"
+  }
+ ],
  "F VII": [
   {
    "configuration": "1s2.2s",
@@ -9641,6 +12199,428 @@
    "reference": "L12188"
   }
  ],
+ "K IX": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0.0",
+   "suffix": "",
+   "uncertainty_cm-1": "1.2",
+   "reference": "L7185"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "157152.4",
+   "suffix": "",
+   "uncertainty_cm-1": "1.2",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "160913.5",
+   "suffix": "",
+   "uncertainty_cm-1": "1.3",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "374867",
+   "suffix": "",
+   "uncertainty_cm-1": "2",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "375122",
+   "suffix": "",
+   "uncertainty_cm-1": "2",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "698893",
+   "suffix": "",
+   "uncertainty_cm-1": "14",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "758262",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "759685",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "836869",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "837003",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "860849",
+   "suffix": "",
+   "uncertainty_cm-1": "20",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "860889",
+   "suffix": "",
+   "uncertainty_cm-1": "20",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "982977",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1011520",
+   "suffix": "",
+   "uncertainty_cm-1": "50",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1012210",
+   "suffix": "",
+   "uncertainty_cm-1": "50",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1049050",
+   "suffix": "",
+   "uncertainty_cm-1": "40",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1049130",
+   "suffix": "",
+   "uncertainty_cm-1": "40",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1061400",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1061410",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1126510",
+   "suffix": "",
+   "uncertainty_cm-1": "50",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1142410",
+   "suffix": "",
+   "uncertainty_cm-1": "70",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1142750",
+   "suffix": "",
+   "uncertainty_cm-1": "70",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1163250",
+   "suffix": "",
+   "uncertainty_cm-1": "50",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1163310",
+   "suffix": "",
+   "uncertainty_cm-1": "50",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1170430",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1170440",
+   "suffix": "",
+   "uncertainty_cm-1": "30",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.7s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1209140",
+   "suffix": "",
+   "uncertainty_cm-1": "50",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "1/2,3/2",
+   "prefix": "",
+   "level_cm-1": "1218980",
+   "suffix": "",
+   "uncertainty_cm-1": "70",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1231620",
+   "suffix": "",
+   "uncertainty_cm-1": "60",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1231640",
+   "suffix": "",
+   "uncertainty_cm-1": "60",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1236130",
+   "suffix": "",
+   "uncertainty_cm-1": "40",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1236160",
+   "suffix": "",
+   "uncertainty_cm-1": "40",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "1/2,3/2",
+   "prefix": "",
+   "level_cm-1": "1267390",
+   "suffix": "",
+   "uncertainty_cm-1": "80",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1275770",
+   "suffix": "",
+   "uncertainty_cm-1": "60",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1275780",
+   "suffix": "",
+   "uncertainty_cm-1": "60",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "5/2,7/2",
+   "prefix": "",
+   "level_cm-1": "1278860",
+   "suffix": "",
+   "uncertainty_cm-1": "40",
+   "reference": "L3896"
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "1/2,3/2",
+   "prefix": "",
+   "level_cm-1": "1300170",
+   "suffix": "",
+   "uncertainty_cm-1": "80",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1305730",
+   "suffix": "",
+   "uncertainty_cm-1": "70",
+   "reference": "L3896"
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1305800",
+   "suffix": "",
+   "uncertainty_cm-1": "70",
+   "reference": "L3896"
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "5/2,7/2",
+   "prefix": "",
+   "level_cm-1": "1308000",
+   "suffix": "",
+   "uncertainty_cm-1": "40",
+   "reference": "L3851"
+  },
+  {
+   "configuration": "2p6.10d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1327340",
+   "suffix": "",
+   "uncertainty_cm-1": "70",
+   "reference": "L3896"
+  },
+  {
+   "configuration": "K X (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "[",
+   "level_cm-1": "1418063",
+   "suffix": "]",
+   "uncertainty_cm-1": "20",
+   "reference": "L4344"
+  }
+ ],
  "Li I": [
   {
    "configuration": "1s2.2s",
@@ -11460,6 +14440,1498 @@
    "level_cm-1": "544420",
    "suffix": "",
    "uncertainty_cm-1": "100",
+   "reference": ""
+  }
+ ],
+ "Mg II": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0.00",
+   "suffix": "",
+   "uncertainty_cm-1": "0",
+   "reference": "L4995"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "35669.31",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "35760.88",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "69804.95",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "71490.19",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "71491.06",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "80619.50",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "80650.02",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "92790.51",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "93310.59",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "93311.11",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "93799.63",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "93799.75",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "97455.12",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "97468.92",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "103196.75",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "103419.70",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "103420.00",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "103689.86",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "103689.92",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "103705.66",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "103705.66",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "105622.34",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "105629.72",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "108784.33",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "108900.02",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "108900.20",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "109062.32",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "109062.35",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "109072.05",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "109072.05",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "109073.97",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "109073.97",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "110203.58",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "110207.99",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "112129.20",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "112197.05",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "112197.17",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "112301.47",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "112301.47",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "112307.79",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "112307.79",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "112309.06",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "112309.06",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "9/2 or 11/2 or 13/2",
+   "prefix": "",
+   "level_cm-1": "112309.45",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "113030.25",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "113033.09",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "114289.36",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "114332.68",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "114332.74",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "114403.55",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "114403.55",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "114407.88",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "114407.88",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "114408.74",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "114408.74",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8i",
+   "term": "2I",
+   "J": "9/2 or 11/2 or 13/2",
+   "prefix": "",
+   "level_cm-1": "114409.02",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "114896.79",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "114898.72",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "115764.99",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "115794.39",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "115794.44",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "115844.60",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "115844.60",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "115847.67",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "115847.67",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "115848.28",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "115848.28",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9i",
+   "term": "2I",
+   "J": "9/2 or 11/2 or 13/2",
+   "prefix": "",
+   "level_cm-1": "115848.51",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "[",
+   "level_cm-1": "116193.7",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "[",
+   "level_cm-1": "116195.1",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "116838.45",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "116838.48",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "116875.25",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "116875.25",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "116877.54",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "116877.54",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "116878.04",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "116878.04",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10i",
+   "term": "2I",
+   "J": "9/2 or 11/2 or 13/2",
+   "prefix": "",
+   "level_cm-1": "116878.13",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.11g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "117639.51",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.11g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "117639.51",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Mg III (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "121267.64",
+   "suffix": "",
+   "uncertainty_cm-1": "0.05",
+   "reference": "L10635"
+  },
+  {
+   "configuration": "2p5.3s2",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "402590",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s2",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "404510",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4S",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "428957",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4D",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "434090",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "434633",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "435190",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4D",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "435640",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.3p?",
+   "term": "",
+   "J": "",
+   "prefix": "",
+   "level_cm-1": "435200",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4P",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "437570",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "4P",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "438167",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.3p?",
+   "term": "",
+   "J": "",
+   "prefix": "",
+   "level_cm-1": "439300",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "439540",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.3p?",
+   "term": "",
+   "J": "",
+   "prefix": "",
+   "level_cm-1": "440200",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(3P*)",
+   "term": "2P",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "441330",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.3p?",
+   "term": "",
+   "J": "",
+   "prefix": "",
+   "level_cm-1": "445100",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.3p?",
+   "term": "",
+   "J": "",
+   "prefix": "",
+   "level_cm-1": "457300",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.3p?",
+   "term": "",
+   "J": "",
+   "prefix": "",
+   "level_cm-1": "458500",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(1P*)",
+   "term": "2P",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "459800",
+   "suffix": "?",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.3p?",
+   "term": "",
+   "J": "",
+   "prefix": "",
+   "level_cm-1": "460100",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3p.(1P*)",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "464930",
+   "suffix": "?",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(1D)",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "477490",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(1D)",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "478260",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4P*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "483373",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4D*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "486856",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4D*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "488343",
+   "suffix": "",
+   "uncertainty_cm-1": "4",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.4s.(3S)",
+   "term": "4P*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "487205",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "4F*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "489383",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "4P*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "489440",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.4s.(3S)",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "491330",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.4s.(3S)",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "491590",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "492760",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.3d.(3D)",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "493800",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.4s.(1S)",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "494390",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3s.4s.(1S)",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "495050",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "501730",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "505780",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.4d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "516420",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.5s?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "517060",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.4d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "517300",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.4d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "517890",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.5s?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "518560",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.4d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "519350",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.4d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "519750",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.5s?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "521780",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.4d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "522030",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.4d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "522740",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.5d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "528070",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.5d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "528460",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.5d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "529070",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.5d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "529350",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.5d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "530390",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.6d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "533670",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.6d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "534220",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.6d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "535220",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.6d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "536280",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.7d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "537690",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.7d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "538820",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.6d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "539780",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.8d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "541100",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.9d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "541480",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.9d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "542560",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.7d?",
+   "term": "*",
+   "J": "1/2 or 3/2",
+   "prefix": "",
+   "level_cm-1": "543210",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Mg III (2p5.3s 3P*<2>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "546908",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Mg III (2p5.3s 3P*<1>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "548136",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Mg III (2p5.3s 3P*<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "549120",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Mg III (2p5.3s 1P*<1>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "552798",
+   "suffix": "",
+   "uncertainty_cm-1": "",
    "reference": ""
   }
  ],
@@ -20539,6 +25011,2122 @@
    "suffix": "",
    "uncertainty_cm-1": "",
    "reference": "L7288"
+  }
+ ],
+ "P V": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0.00",
+   "suffix": "",
+   "uncertainty_cm-1": "0",
+   "reference": "L7147"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "88651.87",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "89447.25",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "204198.99",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "204206.04",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "272959.27",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "304160.87",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "304445.28",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "345395.62",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "345400.75",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "352594.24",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "352594.24",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "376645.25",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "391118.07",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "391251.91",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "410635.53",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "410638.67",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "414467.73",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "414467.73",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "414686.79",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "414686.79",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "427185.41",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "435048.96",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "435122.44",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "445838.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "445838.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "448090.23",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "448090.23",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "448230.28",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "448230.28",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "448250.34",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "448250.34",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "455602.53",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "460341.6",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "460386.3",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "466936.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "466936.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "468363.51",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "468363.51",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "468456.20",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "468456.20",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "468469.52",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "468469.52",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "468474.79",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "13/2",
+   "prefix": "",
+   "level_cm-1": "468474.79",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "473161.3",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "476234.4",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "476263.9",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "480560.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "480560.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "481519.4",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "481519.4",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "481584.2",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "481584.2",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "484768.2",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "[",
+   "level_cm-1": "486872.1",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "[",
+   "level_cm-1": "486892.2",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "490537.6",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "490537.6",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "490584.7",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "490584.7",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "496987.0",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "496987.0",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.11f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "501758.5",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.11f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "501758.5",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.12f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "[",
+   "level_cm-1": "505386.9",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.12f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "[",
+   "level_cm-1": "505386.9",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "P VI (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "524462.9",
+   "suffix": "",
+   "uncertainty_cm-1": "1.0",
+   "reference": "L7147,L2613"
+  }
+ ],
+ "S VI": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0.0",
+   "suffix": "",
+   "uncertainty_cm-1": "0",
+   "reference": "L7237"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "105873.6",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "107137.7",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "247422.5",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "247455.0",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "362988.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "401169.2",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "401627.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "451796.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "451813.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "462650.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "462650.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "504102.4",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "522029.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "522249.5",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "546047.6",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "546058.6",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "551759.6",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "551759.6",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "552115.0",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "552115.0",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "573737.7",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "583551.3",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "583674.1",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "596853.0",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "596861.3",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "600189.4",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "600189.4",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "600418.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "600418.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "600448.9",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "600448.9",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "613198.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "619142.9",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "619218.4",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "627287",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "627287",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "629390.3",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "629390.3",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "629563.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "629563.8",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "629569.9",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "13/2",
+   "prefix": "",
+   "level_cm-1": "629569.9",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "637709",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "[",
+   "level_cm-1": "641580",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "[",
+   "level_cm-1": "641631",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "646931",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "646931",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "648343.2",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "648343.2",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "[",
+   "level_cm-1": "656641",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "[",
+   "level_cm-1": "656675",
+   "suffix": "]",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "660341",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "660341",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "661327",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.9f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "661327",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "670626",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.10f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "670626",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "S VII (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "710194.7",
+   "suffix": "",
+   "uncertainty_cm-1": "3.0",
+   "reference": "L7237,L4882"
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3p",
+   "term": "4S",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1396900.0",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3p",
+   "term": "4D",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1409630.9",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3p",
+   "term": "4D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1411080.3",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3p",
+   "term": "4D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1413120.3",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3p",
+   "term": "4D",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1415434.8",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3p",
+   "term": "4P",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1419195.4",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3p",
+   "term": "4P",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1420385.2",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3p",
+   "term": "4P",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1422215.9",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4P*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1526781.8",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4D*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4D*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1537612.7",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4D*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1539279.2",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.(2P*).3p2.(3P)",
+   "term": "4D*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1540339.6",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "1567043.3",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1568209.1",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4P*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1570381.8",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4F*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "1572481.4",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1574292.3",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1576284.8",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4F*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "1578524.4",
+   "suffix": "+x",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4D*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1583500",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(3P*).3d",
+   "term": "4D*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1583500",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(1P*).3d",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1591200",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(1P*).3d",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "1591200",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(1P*).3d",
+   "term": "2D*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "1595500",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "S VII (2p5.3s 3P*<2>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "2081979",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(1P*).3p",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(1P*).3p",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p5.3s.(1P*).3p",
+   "term": "2P",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  }
+ ],
+ "Si IV": [
+  {
+   "configuration": "2p6.3s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "0.00",
+   "suffix": "",
+   "uncertainty_cm-1": "0",
+   "reference": "L5815"
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "71287.54",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "71748.64",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "160374.41",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.3d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "160375.60",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "193978.89",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "218266.86",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "218428.67",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "250008.02",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "250008.14",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "254127.08",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.4f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "254129.03",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "265417.95",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "276503.67",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "276579.03",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "291497.50",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "291497.60",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "293718.99",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "293718.99",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "293837.92",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.5g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "293837.92",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "299676.95",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "305641.10",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "305682.27",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "313914.92",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "313914.92",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "315230.27",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "315230.27",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "315305.28",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "315305.28",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "315317.36",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.6h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "315317.36",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "318742.79",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "322312.93",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "322337.83",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "327361.97",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "327361.97",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "328200.04",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "328200.04",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "328249.64",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "328249.64",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "328257.12",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7h",
+   "term": "2H*",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "328257.12",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "11/2",
+   "prefix": "",
+   "level_cm-1": "328260.76",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.7i",
+   "term": "2I",
+   "J": "13/2",
+   "prefix": "",
+   "level_cm-1": "328260.76",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8s",
+   "term": "2S",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "330439.66",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "1/2",
+   "prefix": "",
+   "level_cm-1": "332743.87",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8p",
+   "term": "2P*",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "332759.92",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "336051.55",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8d",
+   "term": "2D",
+   "J": "3/2",
+   "prefix": "",
+   "level_cm-1": "336051.55",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "336616.55",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8f",
+   "term": "2F*",
+   "J": "5/2",
+   "prefix": "",
+   "level_cm-1": "336616.55",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8g",
+   "term": "2G",
+   "J": "7/2",
+   "prefix": "",
+   "level_cm-1": "336650.69",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "2p6.8g",
+   "term": "2G",
+   "J": "9/2",
+   "prefix": "",
+   "level_cm-1": "336650.69",
+   "suffix": "",
+   "uncertainty_cm-1": "",
+   "reference": ""
+  },
+  {
+   "configuration": "Si V (2p6 1S<0>)",
+   "term": "Limit",
+   "J": "---",
+   "prefix": "",
+   "level_cm-1": "364093.1",
+   "suffix": "",
+   "uncertainty_cm-1": "0.6",
+   "reference": "L5815,L6098"
   }
  ]
 }

@@ -4,6 +4,22 @@
   "citation": "Kramida, A., Ralchenko, Yu., Reader, J., and NIST ASD Team (2024). NIST Atomic Spectra Database (ver. 5.12). National Institute of Standards and Technology, Gaithersburg, MD. https://doi.org/10.18434/T4W30F",
   "levels": [
     {
+      "spectrum": "Al III",
+      "file": "levels/Al_III.csv",
+      "sha256": "9abb99866cef7a820ea3d87d61481ab557d8dc5d9a4603ea90946a1d08ea0c09",
+      "rows": 84,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Al+III&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Ar VIII",
+      "file": "levels/Ar_VIII.csv",
+      "sha256": "614af615c3c22cbe3f98f0ebb81a735a6e6cd72aa43c29c871c4cc94d5d604aa",
+      "rows": 72,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Ar+VIII&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
       "spectrum": "B III",
       "file": "levels/B_III.csv",
       "sha256": "73a780136984ccd9113a547f8e2bf7ca46a6b2cf89a7eaf13abfd59a81f2e84d",
@@ -36,6 +52,22 @@
       "retrieved": "2026-12-19"
     },
     {
+      "spectrum": "Ca X",
+      "file": "levels/Ca_X.csv",
+      "sha256": "3ae97e30cdbab37e4cc067eac4f1344295a4828c9111c24bd0c3187d94e6361c",
+      "rows": 52,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Ca+X&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Cl VII",
+      "file": "levels/Cl_VII.csv",
+      "sha256": "00dc86c9f9c06c739daf99b26dd4178e910f92b93952015d75d5f83b915d71be",
+      "rows": 47,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Cl+VII&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
       "spectrum": "F VII",
       "file": "levels/F_VII.csv",
       "sha256": "83807efe8720b8ef2b3b7c1654684e94cc03cfac53cad62c1cb29fb41e148ecd",
@@ -52,11 +84,27 @@
       "retrieved": "2026-12-19"
     },
     {
+      "spectrum": "K IX",
+      "file": "levels/K_IX.csv",
+      "sha256": "e7c98e7f06dd9a9f3050212e7bba5496b206f3834a27e666c3492b87ace6d81e",
+      "rows": 42,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=K+IX&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
       "spectrum": "Li I",
       "file": "levels/Li_I.csv",
       "sha256": "0f2dca5fb4512d6dbaf7a153f1f69d8e8c22fa0f66b8caf99ac3357c1bc1a664",
       "rows": 182,
       "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Li+I&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Mg II",
+      "file": "levels/Mg_II.csv",
+      "sha256": "b2b297b74416738a5f65f3a26030a3148d61de66e959cca0f0c5d6e7bf33bfb3",
+      "rows": 149,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Mg+II&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
       "retrieved": "2026-12-19"
     },
     {
@@ -89,6 +137,30 @@
       "sha256": "eea14b3b740b0bf6cd925de381645d6d94ad28744e6b14222e46e8c8b507caa5",
       "rows": 148,
       "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=O+VI&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "P V",
+      "file": "levels/P_V.csv",
+      "sha256": "90b8419722fbd5cdb10771f8dcf6750a2f3255c1aca91fa5d246dcb887e44eef",
+      "rows": 68,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=P+V&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "S VI",
+      "file": "levels/S_VI.csv",
+      "sha256": "4a777f1e82f6022e24c777c4e45a2436ba7012bbfec8ffb578b5eb1a2660579b",
+      "rows": 88,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=S+VI&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
+      "retrieved": "2026-12-19"
+    },
+    {
+      "spectrum": "Si IV",
+      "file": "levels/Si_IV.csv",
+      "sha256": "3313aef6163a9833ccefbcf5afde4ba65eb04479e0c38f353c591c746db85c74",
+      "rows": 55,
+      "url": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=Si+IV&format=2&units=0&conf_out=on&term_out=on&level_out=on&unc_out=on&j_out=on&biblio=on",
       "retrieved": "2026-12-19"
     }
   ],
