@@ -1,5 +1,5 @@
 {
-  "producer": "computations/probes/strand_end_merge_ceiling/strand_end_merge_ceiling_probe.py",
+  "scriptFile": "computations/probes/strand_end_merge_ceiling/strand_end_merge_ceiling_probe.py",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874",
   "q0AnchorReason": "q0 enters through cf.Q (binding_ceiling_q0 helpers, proton pin)",
@@ -108,6 +108,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 220,
-  "auditOnly": true
+  "durationMs": 0,
+  "auditOnly": true,
+  "scriptHash": "e9f624e17df0",
+  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "commitSha": "95c4efb43bf8d65767f1170ddab2867af06b59d2",
+  "engine": "python",
+  "computedAt": "2026-12-19T11:57:05.913503+00:00"
 }

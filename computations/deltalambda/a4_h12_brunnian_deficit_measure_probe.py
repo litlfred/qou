@@ -406,7 +406,7 @@ def main() -> int:
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/a4_h12_brunnian_deficit_measure_probe.py",
+        "scriptFile": "computations/deltalambda/a4_h12_brunnian_deficit_measure_probe.py",
         "computation": "a4-h12-brunnian-deficit-measure",
         "description": (
             "Task 3: measure the SIGN of the A=4 4-component *Brunnian* level deficit 1−τ_L₄ "

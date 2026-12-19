@@ -6,13 +6,25 @@ The $T_{3,5} = (\sigma_0 \sigma_1)^5$ weak vertex in $H_3(q)$ reduces to 6 norma
 
 See Table 1.
 
+The vertex is a class function of its braid, so it is read off the irreducible characters of $H_3(q)$. The full twist $(\sigma_0\sigma_1)^3$ is central and acts on $V_\lambda$ by $q^{2c(\lambda)}$, with $c(\lambda)$ the content sum, so
+
 $$
-  \mathrm{net}(T_{3,5}) = 2.316,
+  \chi_{(3)}(T_{3,5}) = q^{10},
   \qquad
-  \mathrm{tr}_{\mathrm{Markov}}(T_{3,5}) = 0.968,
+  \chi_{(2,1)}(T_{3,5}) = -1,
   \qquad
-  |\mathcal{W}|^2 = 0.938.
+  \chi_{(1,1,1)}(T_{3,5}) = q^{-10}.
 $$
+
+Under convention D the weights are $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$ and $y_{(1,1,1)} = 0$, and the Markov trace is
+
+$$
+  \mathcal{W}(q) = \mathrm{tr}_M(T_{3,5})
+  = \sum_\lambda y_\lambda\,\chi_\lambda(T_{3,5})
+  = \frac{q^2(q^{12}+q^8-1)}{(q^2+1)^2},
+$$
+
+the weak-vertex form factor. At $q_0$: $\chi_{(3)} \approx 2.839$, $\mathcal{W} \approx 1.1875$ and $|\mathcal{W}|^2 \approx 1.4101$. The factorized ratio below does not depend on $\mathcal{W}$, which is common to both channels and cancels.
 
 **Branching ratio comparison**
 
