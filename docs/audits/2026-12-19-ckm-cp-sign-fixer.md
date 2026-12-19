@@ -65,3 +65,28 @@ outside the hierarchical regime of `jarlskog_strict_max_at_orthogonal_complex_st
   the deck bit. This result puts the CKM sign on `C`, not on `χ`.
 - Open, unchanged: the value of `κ`, which needs a map from isometries of Bring to maps of `τ(V)`
   (open step 1 of the block), and the magnitudes.
+
+## Addendum: narrowing κ (preregistered in `PREREGISTRATION.md`, commit 308c7f6ca)
+
+At the premise's hops (`X = rJ`, `w = (i r c^u₁₂ φ, i r c^u₂₃ φ)`, `z = (y^d₁₂ φ, y^d₂₃ φ)`) the
+plaquette factors exactly, over any commutative ring (`plaquette_at_premise_hops`):
+
+`J ∝ 8 D_u D_d · φ⁴ · r · G`, with `D_u = 1 + |w|²`, `D_d = 1 + |z|²` (both positive) and
+`G = A·B − φ²·S`, `A = c^u₁₂ y^d₂₃ − c^u₂₃ y^d₁₂`, `B = y^d₁₂ y^d₂₃ − r² c^u₁₂ c^u₂₃`,
+`S` an explicit polynomial in `r²`, the Clebsches and `φ²`.
+
+- `G` is even in `r` (`kappaEvenFactor_even`). So `sign J_CKM = sign r · sign G`, and `sign G` does
+  not move under the orientation reversal σ.
+- At leading order `G = A·B` (`kappaEvenFactor_leading`): a sign of the Clebsch data alone.
+- Integer check: at `r = 1, c^u = (1, 1), y^d = (2, 3), φ = 1`, `G = −288` and the plaquette is
+  `8·3·14·(−288) = −96768`, matching `plaquette_witness_int`.
+
+So the prediction holds: `κ = sign(r)·sign(Y) × sign(G)`. The first factor is orientation-free but
+still needs the map from isometries of Bring to maps of `τ(V)`; the second is orientation-even
+Clebsch data (at small `φ`, the signs of `A` and `B`). Fixing `κ` reduces to these two pieces.
+What is not established here: the sign of `A` and `B` on Bring's Clebsches, and how large `φ` may be
+before `φ²S` changes `sign G`.
+
+The electroweak thread's pivotal twist `ζ = −1` (branch `claude/vev-pivotal-twist-2026-12-19`) is
+orientation-even and deck-even, so the vev sign is independent of `κ`; the two are separate
+invariants.

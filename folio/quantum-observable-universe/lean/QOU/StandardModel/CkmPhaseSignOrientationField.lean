@@ -142,4 +142,59 @@ theorem plaquette_witness_int :
     jarlskogPlaquette1122 (ckmTwoSectorNumer (R := ℤ) ⟨0, -1⟩ ⟨0, -1⟩ ⟨2, 0⟩ ⟨3, 0⟩) = 96768 := by
   constructor <;> rfl
 
+/-! ## κ reduction: the plaquette at the premise hops (addendum, preregistered)
+
+At the premise's hops (`X = r J`, so `w = (i r c^u_12 φ, i r c^u_23 φ)` and `z = (y^d_12 φ, y^d_23 φ)`)
+the Jarlskog plaquette is `8 D_u D_d φ⁴ · r · G`, with `D_u, D_d > 0` and `G` even in `r`.
+The leading part of `G` is `A · B`, `A = c^u_12 y^d_23 - c^u_23 y^d_12`,
+`B = y^d_12 y^d_23 - r² c^u_12 c^u_23`; the rest carries a factor `φ²`. So the sign of `J_CKM` is
+`sign r` (the orientation field) times `sign G`, and `sign G` is orientation-even: at small `φ` it is
+`sign (A B)`, a sign of the Clebsch data alone. -/
+
+/-- The orientation-even factor of the plaquette at the premise hops. -/
+def kappaEvenFactor {R : Type*} [CommRing R] (r c12 c23 y12 y23 ph : R) : R :=
+  (c12 * y23 - c23 * y12) * (y12 * y23 - r ^ 2 * c12 * c23) - ph ^ 2 * (-c12^4*c23*r^4*y23
+     - c12^3*c23^2*r^4*y12 + c12^2*c23^3*r^4*y23 - 8*c12^2*c23*r^2*y12^2*y23
+     + c12*c23^4*r^4*y12 + 8*c12*c23^2*r^2*y12*y23^2 - c12*y12^3*y23^2 + c12*y12*y23^4
+     - c23*y12^4*y23 + c23*y12^2*y23^3 + ph^4*(c12^5*r^4*y12^3*y23^2 - c12^5*r^4*y12*y23^4
+     + 2*c12^4*c23*r^4*y12^4*y23 - 7*c12^4*c23*r^4*y12^2*y23^3 + c12^4*c23*r^4*y23^5
+     + c12^3*c23^2*r^4*y12^5 - 12*c12^3*c23^2*r^4*y12^3*y23^2 + 7*c12^3*c23^2*r^4*y12*y23^4
+     - 7*c12^2*c23^3*r^4*y12^4*y23 + 12*c12^2*c23^3*r^4*y12^2*y23^3 - c12^2*c23^3*r^4*y23^5
+     - c12*c23^4*r^4*y12^5 + 7*c12*c23^4*r^4*y12^3*y23^2 - 2*c12*c23^4*r^4*y12*y23^4
+     + c23^5*r^4*y12^4*y23 - c23^5*r^4*y12^2*y23^3) + ph^2*(c12^5*r^4*y12*y23^2
+     + 3*c12^4*c23*r^4*y12^2*y23 - 2*c12^3*c23^2*r^4*y12*y23^2 + 2*c12^2*c23^3*r^4*y12^2*y23
+     + 3*c12^2*c23*r^2*y12^4*y23 + 2*c12^2*c23*r^2*y12^2*y23^3 - c12^2*c23*r^2*y23^5
+     - 3*c12*c23^4*r^4*y12*y23^2 + c12*c23^2*r^2*y12^5 - 2*c12*c23^2*r^2*y12^3*y23^2
+     - 3*c12*c23^2*r^2*y12*y23^4 - c23^5*r^4*y12^2*y23))
+
+/-- **The plaquette at the premise hops factors as `r · G`.** Exact, over any commutative ring. -/
+theorem plaquette_at_premise_hops {R : Type*} [CommRing R] (r c12 c23 y12 y23 ph : R) :
+    jarlskogPlaquette1122 (ckmTwoSectorNumer ⟨0, r * c12 * ph⟩ ⟨0, r * c23 * ph⟩
+      ⟨y12 * ph, 0⟩ ⟨y23 * ph, 0⟩) =
+      8 * (1 + (r * c12 * ph) ^ 2 + (r * c23 * ph) ^ 2) * (1 + (y12 * ph) ^ 2 + (y23 * ph) ^ 2) *
+        ph ^ 4 * r * kappaEvenFactor r c12 c23 y12 y23 ph := by
+  dsimp [kappaEvenFactor, jarlskogPlaquette1122, ckmTwoSectorNumer, cayleySectorNumer,
+    CkmMat3.mul, CkmMat3.sum3, CkmMat3.conjTranspose, CkmGauss.mul, CkmGauss.conj, CkmGauss.add,
+    CkmGauss.ofReal, CkmGauss.scaleReal, CkmGauss.normSq]
+  ring
+
+/-- **`G` is orientation-even**: reversing `r` leaves it unchanged. -/
+theorem kappaEvenFactor_even {R : Type*} [CommRing R] (r c12 c23 y12 y23 ph : R) :
+    kappaEvenFactor (-r) c12 c23 y12 y23 ph = kappaEvenFactor r c12 c23 y12 y23 ph := by
+  unfold kappaEvenFactor
+  ring
+
+/-- **At `φ = 0` order, `G` is `A · B`.** -/
+theorem kappaEvenFactor_leading {R : Type*} [CommRing R] (r c12 c23 y12 y23 : R) :
+    kappaEvenFactor r c12 c23 y12 y23 0 =
+      (c12 * y23 - c23 * y12) * (y12 * y23 - r ^ 2 * c12 * c23) := by
+  unfold kappaEvenFactor
+  ring
+
+/-- Integer check: `r = 1, c = (1, 1), y = (2, 3), φ = 1` is the witness point above. -/
+theorem kappaEvenFactor_witness_int :
+    kappaEvenFactor (R := ℤ) 1 1 1 2 3 1 = -288 := by
+  unfold kappaEvenFactor
+  norm_num
+
 end QOU.StandardModel.CkmPhaseSignOrientationField
