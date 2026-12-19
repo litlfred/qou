@@ -2,9 +2,9 @@ In braided monoidal terms the parameter $q$ is not a new kind of object. It is a
 
 Start from the closed loop. Its value $d$ lies in $E_0$, and by the [loop-lift proposition](#prop:loop-parameter-lift) the parameter $q$ is a root of
 $$
-t^2 + d\,t + 1 = 0 .
+t^2 - d\,t + 1 = 0 .
 $$
-Any root $q$ is a unit of $E_0$, and its inverse is the other root, with $q + q^{-1} = -d$. Conversely every unit $q$ is a root of this quadratic for $d = -(q + q^{-1})$. Reversing the braiding (the mirror) swaps the two roots, $q \leftrightarrow q^{-1}$, and leaves $d$ unchanged. So $d$ is the part of the parameter that the mirror cannot see, and $q$ is $d$ together with a choice of chirality.
+Any root $q$ is a unit of $E_0$, and its inverse is the other root, with $q + q^{-1} = d$. Conversely every unit $q$ is a root of this quadratic for $d = q + q^{-1}$. Reversing the braiding (the mirror) swaps the two roots, $q \leftrightarrow q^{-1}$, and leaves $d$ unchanged. So $d$ is the part of the parameter that the mirror cannot see, and $q$ is $d$ together with a choice of chirality.
 
 Only the ratio of the two crossing eigenvalues matters. The crossing has eigenvalues $q$ and $-q^{-1}$. Rescaling the braiding by a central unit $c$ multiplies both eigenvalues by $c$ and leaves their ratio $-q^2$ unchanged. So $q$ up to the mirror does not depend on how the braiding is normalised \cite{kassel1995, turaev1994}.
 
