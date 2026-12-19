@@ -5,7 +5,7 @@ export default proposition({
   title: "The cup eigenspace is the line Rη at every rank, and the vacuum algebra is the quantum symmetric algebra",
   proofs: ["prf:cup-eigenspace-vacuum-algebra"],
   lean: {
-    ref: "qou:CupEigenspace.mem_cupEigen_iff",
+    ref: "qou:CupEigenspace.cup_eigenspace_vacuum_algebra",
     validation: "leanok",
   },
   uses: [
