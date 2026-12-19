@@ -30,7 +30,3 @@ PR 12883 is merged, so no draft files to avoid. Slice taken: the four global `mp
 ## 2026-12-19 — chi transfer slice (thread "Run gap backups…")
 
 PR 15889 (canonical_trm_reference) merged. Next slice: the five `if mp.mp.dps < dps: mp.mp.dps = dps` idioms in `chi_atom_transfer` (2), `chi_monotone_transfer`, `chi_window_transfer`, `chi_general_word` now use a `dps_floor` decorator (`computations/_dps_floor.py`, `mp.workdps(max(current, dps))`). Values identical (checked nucleon χ to 40 digits); the only change is that the caller's global dps is no longer left raised. Ratchet −12 lines. Mirror under qou-mass/_internal still waits on the owner. Remaining in this bean: hecke-engine f64.
-
-## 2026-12-19 — chi transfer slice (thread "Run gap backups…")
-
-PR 15889 (canonical_trm_reference) merged. Next slice: the five `if mp.mp.dps < dps: mp.mp.dps = dps` idioms in `chi_atom_transfer` (2), `chi_monotone_transfer`, `chi_window_transfer`, `chi_general_word` now use a `dps_floor` decorator (`computations/_dps_floor.py`, `mp.workdps(max(current, dps))`). Values identical (nucleon χ checked to 40 digits); the only change is that the caller's global dps is no longer left raised. Ratchet −12 lines. qou-mass mirror still waits on the owner. Remaining in this bean: hecke-engine f64.
