@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ross-serna2008",
+  "type": "article",
+  "title": "Unification and fermion mass structure",
+  "author": [
+    {
+      "family": "Ross",
+      "given": "Graham G."
+    },
+    {
+      "family": "Serna",
+      "given": "Mario"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0704.1248",
+  "note": "arXiv:0704.1248. v2 dated 11 Jun 2008, read 2026-12-18 (T6-lit). Tests b-tau, GJ and determinant relations at M_X; journal UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}
