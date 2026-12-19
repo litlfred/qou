@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:39:42Z
-updated_at: 2026-12-19T11:17:08Z
+updated_at: 2026-12-19T11:18:58Z
 parent: qou-5vkl
 ---
 
@@ -104,3 +104,5 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 ## 2026-12-19 11:30Z — item 3 done (PR 15791 commit bc9579f2c9)
 tools/pyhecke/tests/conftest.py: STRUCTURAL SKIP terminal section (count + build commands) and PYHECKE_REQUIRE_NATIVE=1 to fail instead; computations/substrate on sys.path. Verified 44 skipped + notice without binaries, 47/47 with. All four 'What to do' items now addressed; close when PR 15791 merges.
 Side finding: 10 failures in tools/pyhecke/tests in this container, the same with or without the conftest (test_lp_dual_provenance x7, test_gram_transfer_borromean x2, test_accel_gap1b mass table x1). Not investigated.
+
+Follow-up: those 10 failures were all a missing scipy in this container; with scipy installed, 31/31 pass in those three files.
