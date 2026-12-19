@@ -26,3 +26,6 @@ Weights are explicit at every z (above), but the gap here is the Frobenius–Hop
 
 ## Claim 2026-12-19 15:10Z (thread "Finish flavour mass PRs")
 Claimed as backup after qou-694w. First step: re-measure which OPEN items are still open on main (MassAmplitudeCharacterisation, MarkovQuotientCounit, rho(beta) onto the Hecke carrier), then pick one item.
+
+## 2026-12-19 15:55Z: rho(beta) onto the Hecke carrier is now proved (branch claude/braid-trace-wtrace-2026-12-19)
+BraidKnotOctonion/BraidTraceWtrace.lean, sorry-free, standard axioms, lean-direct exit 0, strangler clean. braidTrace_eq_jimboTraceOf (any CommRing, q*qi=1, Ring.inverse(1+q^2)): braidTrace at Jimbo weight (1,q^2) = jimboTraceOf of heckeImageOf beta (skeinCoxAEquivOf.symm of heckeRep beta). braidTrace_eq_wtrace and abs_braidTrace_eq_singleLevelMass over R (generic q). Remaining OPEN: why mass is the modulus of a linear link-invariant amplitude (M1-M5 reading); modulus=bar-even excision consent. Math PR waits on an owner card. Keep open.
