@@ -2,7 +2,7 @@
 # qou-lx8f
 $schema: bean/1.0.0
 title: 'Bring lifting obstruction: coefficient group (Z vs Z/2 vs O^x) and the Bring-specific vanishing claim'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-10-12T19:14:41Z
@@ -124,3 +124,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-19 — re-check (thread "Prove the N26 Borromean rank step", session_0151ZZJwGerTVrgnHNfDw8kT)
 Offered as a backup task. No change on main 0022de51d: the band is still defined nowhere, so the coefficient group stays an owner definition. Not claimed. Stays open.
+
+## 2026-12-19 17:14Z — claimed (thread "Prove the N26 Borromean rank step", session_0151ZZJwGerTVrgnHNfDw8kT)
+Scope: to-do 2 as cohomology, not integer arithmetic. It uses PR 16031's `TriSurface` (deg : Ȟ²(nerve, A) ≅ A, natural in A) on `bring`. Statement: an integer cocycle of degree −6 is not a coboundary, and its mod-2 image is a coboundary. That makes both readings precise. The band choice stays the owner's, and the bean stays open.
