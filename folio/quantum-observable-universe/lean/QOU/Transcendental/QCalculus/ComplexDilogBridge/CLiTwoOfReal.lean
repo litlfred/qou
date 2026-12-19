@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
+import QOU.Transcendental.QCalculus.ComplexDilogarithm.CLiTwoExtOneIm
 import QOU.Transcendental.MathlibExt.DilogReflection
 
 /-!
