@@ -440,3 +440,5 @@ Re-measured: 215 witnesses with allPassed false or a failed assertion (was 111 o
 
 ## 2026-12-19 follow-up (PR 15767: edc888efbf, 757472fffe, 13125cf518, 7915735ae1)
 Precision pinned in 4 producers; mirror-split -0.23% claim corrected to live -81%; qbeta-symbolic-chain-alpha-b now green (hardcoded C alpha replaced by N3 witness read). Diagnoses: a4 tau_L4 is C-vs-D (re-measured under D = 1.000128431 = exact pipeline; refresh touches 4 Lean tauL4Measured defs, owner Q); per-block Sigma y chi target -0.14207293 is C (D gives -0.158016), needs independent D tau_M; q* S(q) shifted +0.309 at both pins (shared input, root cause untraced; q* now -544% muon-ward); vol-density gate tests retired lambda_A identity. Owner questions in /mnt/project-files/ad4t-triage-2026-12-19/regen-18/report.md.
+
+- 2026-12-19: q* +0.309 shift traced to the CODATA-2022 Q_beta switch (8bebfd5ad); targets re-pinned, witness green (cee6cca9a9, PR 15767).
