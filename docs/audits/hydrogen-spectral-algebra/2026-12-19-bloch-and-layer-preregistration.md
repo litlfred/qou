@@ -16,3 +16,8 @@ Input: ln k₀(1S) to 68 digits and ln k₀(2S) to 48 digits, from `bethe_log_so
 - **L3 (2S, both bases, plus ln k₀(1S) as a basis element).** H = 1e3, so the floor is about 44 digits, run at 47. **Prediction: no relation.**
 
 A reported relation counts only if it survives at the next precision step: its residual must fall by the full gain in digits.
+
+## Addendum (04:58Z, before the n = 4 run): the rational constant of the nS series
+
+Write N·(ln k₀(NS) + 2 ln N) = 4N ln 2 + r_N + Σ_k (2N/k − I_k^{(N)}). Measured so far: r_1 = 2, r_2 = 7, and r_3 = 13 (to 15 digits; the residual 3e-16 is exactly the error of the old 3S value). The guess r_N = (N² + 7N − 4)/2 fits three points, so by itself it says nothing.
+**Prediction for N = 4: r_4 = 20.** Any other value, including a non-integer such as one involving a harmonic number, refutes the guess.
