@@ -1,7 +1,7 @@
 ---
 # qou-rmn7
 title: Witness the recomputed-low-isotope-mass-table table2/3 literals (20) from the tr-m-q-hecke-seminormal producer
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - witness
     - unstaffed
 created_at: 2026-12-10T20:00:00Z
-updated_at: 2026-12-19T11:18:14Z
+updated_at: 2026-12-19T11:58:56Z
 parent: qou-10v9
 ---
 
@@ -39,3 +39,7 @@ Left todo.
 
 ## 2026-12-19 table2 witnessed (PR 15771, commit 04f058cca4)
 New producer computations/low_isotope_lo_constituent_table.py (CODATA 2022 via qou_substrate.codata) emits computations/low-isotope-lo-constituent-table.witness.json; table2 block cites it. Moved: masses 1-6 keV (2018 -> 2022); 4He CODATA 3727.379378 -> 3727.379412 (old literal matched no edition); 4He binding 28.295 -> 28.296. Delta / rel err unchanged. table3 still open: needs which E0 the table means (order-zero 4.186 vs current).
+
+
+## 2026-12-19 table3 witnessed (PR 15771, commit ac44870bfc)
+The E0 question was settled by the corpus: rem:recomputed-low-isotope-mass-table defines 'the order-zero scale E0 = m_e/(q0(q0-1))'. New producer computations/low_isotope_np_channel_table.py (proton q0, CODATA 2022 m_e, mpmath) emits computations/low-isotope-np-channel-table.witness.json; every cell matches the table at displayed precision, no value moves. Both tables now witnessed and cited.
