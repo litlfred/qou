@@ -183,6 +183,63 @@ sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound` only.
 With this, route B of lead 9 is formalised at T0: the internal end is a monoid (§3) and an
 `L`-comodule monoid. What stays after `τ` is the identification of `E` with `S²_{q,c}`.
 
+### 3c. Preregistered 2026-12-19 17:05Z, before any proof: identifying `E` with `S²_{q,c}` after τ
+
+**Literature (read first).**
+
+* **De Commer–Yamashita I, arXiv:1211.6552** (abstract checked 2026-12-19). For a compact quantum
+  group `G`, quantum homogeneous spaces up to equivariant Morita equivalence correspond one-to-one
+  to indecomposable module C*-categories over `Rep G`. The algebra is recovered from the module
+  category and a generating object.
+* **De Commer–Yamashita II, arXiv:1212.3413** (abstract checked 2026-12-19). For `SU_q(2)`, the
+  quantum homogeneous spaces are classified by weighted oriented graphs. For `|q|` close to 1, all
+  of them are realised by coideals. The Podleś spheres are among these.
+* **Ostrik, math/0111139**, and **EGNO 2015**, ch. 7 (`etingof-gelaki-nikshych-ostrik2015-tensor-categories`).
+  These give the algebraic form. For a module category `M` and an object `m`, `M` is equivalent to
+  the category of right `End_M(m)`-modules in `C` when `m` generates. In the other direction, for a
+  monoid `B` in `C`, the internal end of `B` in `Mod_C(B)` is `B` itself. That second fact is the
+  free-module adjunction `Hom_{Mod B}(X ⊗ B, B) ≅ Hom_C(X, B)`.
+* **Takeuchi (relative Hopf modules) and Müller–Schneider (Israel J. Math. 111, 1999)**, *Quantum
+  homogeneous spaces with faithfully flat module structures*. For a coideal subalgebra `B ⊂ H` over
+  which `H` is faithfully flat, `B`-modules in `H`-comodules are equivalent to comodules over the
+  quotient coalgebra. Müller–Schneider show that the Podleś spheres satisfy this. This is cited from
+  the journal record only: the paper is not on arXiv and is not in the library.
+* **Kolb, arXiv:1705.04238** (§1 above). This describes the same module category from the K-matrix
+  side.
+
+**What the identification is.** After τ, `C = Comod O_q(SL₂)` at generic `q`. Let
+`B_c = O(S²_{q,c}) ⊂ O_q(SL₂)` be the Podleś coideal subalgebra. It is a left `O_q(SL₂)`-comodule
+algebra, so it is a monoid in `C`. Take `M_c = Mod_C(B_c)`, with `C` acting by `X ⊙ N = X ⊗ N`,
+and take `m = B_c`.
+
+**Predictions.**
+
+* **P1 (T0, category only).** For any monoid `B` in a monoidal category `C`, the free module `B`
+  has internal end `B` in `Mod_C(B)`. The universal action map is the multiplication. Then the
+  monoid structure from §3 (`mul`, `one`) is that of `B`. Expected: holds as stated.
+* **P2 (T0, braided).** Under P1, the `L`-coaction of §3b on `E` is the canonical coaction of `L` on
+  `B` as an object of `C`. This follows from `coact_natural` applied to the identification.
+  Expected: holds, with no further hypothesis.
+* **P3 (after τ, literature plus a finite check).** With `B = B_c`, `E ≅ O(S²_{q,c})` as an
+  `O_q(SL₂)`-comodule algebra, for every `c`. Hence `Hom_{M_c}(V_k ⊙ m, m) = Hom_C(V_k, B_c)` has
+  dimension 1 for even `k` and 0 for odd `k`. This is Podleś's decomposition of `S²_{q,c}` into the
+  spin-`n` subcomodules, each appearing once. Falsifier: any `k` with a different dimension, or
+  any `c > 0` at which `M_c` is decomposable.
+* **P4 (after τ, not a theorem here).** Kolb's K-matrix module category for `c` is equivalent to
+  `M_c`. This needs the Takeuchi equivalence and Müller–Schneider's flatness, so it is cited, not
+  proved.
+
+**Honest scope.** P1 and P2 are nearly formal once `B` is given. All of the `c`-dependence enters
+through `B_c`, and `B_c` is defined from `τ(V)`. This matches §2(b): the Podleś parameter is post-τ.
+What the pull-back adds is that the coaction, the monoid structure and the comodule-algebra
+compatibility are all T0 facts about any such `B`. Only the choice of `B` needs τ.
+
+**Lean plan.** P1 and P2 in Lean, if the pinned Mathlib's module-object API (`Mod_`) gives right
+modules with a left `C`-action at reasonable cost. Building a `MonoidalLeftAction` on `Mod_C(B)`
+needs the pentagon and unit coherence fields. If the cost is too high, record P1 as the cited
+EGNO/Ostrik fact and report that. P3's dimension count is a finite symbolic check, done in exact
+arithmetic over `ℚ(q, c)` if done at all. P4 stays a citation.
+
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
 
