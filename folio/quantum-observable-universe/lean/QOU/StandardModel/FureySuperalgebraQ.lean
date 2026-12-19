@@ -11,13 +11,13 @@ import Mathlib.Algebra.BigOperators.Fin
 /-!
 # Furey superalgebra (2505.07923), part 1: operator products and the five cleared idempotents
 
-See `T2FureySuperalgebra` for the overview.
+See `FureySuperalgebra` for the overview.
 -/
 
 set_option autoImplicit false
 set_option maxRecDepth 4000
 
-namespace QOU.PreTranscription.T2FureySuperalgebra
+namespace QOU.StandardModel.FureySuperalgebra
 
 open QOU.PreTranscription.T2FureyRoadmapCore
 open QOU.PreTranscription.T2FureySuperalgebraPeirce
@@ -315,4 +315,4 @@ theorem grading_zero_iff (x : Module.End R (V R)) :
 
 end Grading
 
-end QOU.PreTranscription.T2FureySuperalgebra
+end QOU.StandardModel.FureySuperalgebra

@@ -254,7 +254,7 @@ theorem not_sum_outer_neg_one (n : ℕ) (l : List (Fin (n + 1) → ℂ)) :
 
 /-- Furey's five idempotents have ranks `(2,6,4,2,2)` on the 16-dimensional complex module
 (numerically: complex traces `(4,12,8,4,4)` on `A`, which is two copies; the trace values on
-`A` are proved in `T2FureySuperalgebra`). Peirce block counts: diagonal `Σ r² = 64`,
+`A` are proved in `FureySuperalgebra`). Peirce block counts: diagonal `Σ r² = 64`,
 off-diagonal `192`, total `256 = 16²`. -/
 theorem block_counts :
     let r : List ℕ := [2, 6, 4, 2, 2]
