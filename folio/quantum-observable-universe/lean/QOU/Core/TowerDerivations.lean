@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Core.TwistedFrobeniusTower
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Deriving the tower maps from the trace, and twist compatibility
@@ -109,9 +110,11 @@ theorem commuting_op_same_eigenvalue {M : Type*} [AddCommGroup M] [Module R M]
     T (F v) = c • F v := by
   rw [hTF, hv, map_smul]
 
-/-- A normalized ratio is unchanged by rescaling the form by a unit. -/
-theorem normalized_ratio_rescale {K : Type*} [Field K] (c a b : K) (hc : c ≠ 0) :
-    (c * a) / (c * b) = a / b := by
-  rw [mul_div_mul_left a b hc]
+/-- A normalized ratio is unchanged by rescaling the form by a unit (`x / y` read as
+`x * Ring.inverse y`, which is `x / y` over a field). -/
+theorem normalized_ratio_rescale {K : Type*} [CommRing K] (c a b : K) (hc : IsUnit c) :
+    (c * a) * Ring.inverse (c * b) = a * Ring.inverse b := by
+  rw [Ring.mul_inverse_rev]
+  linear_combination a * Ring.inverse b * Ring.mul_inverse_cancel c hc
 
 end QOU.QuantumObservableUniverse.TowerDerivations

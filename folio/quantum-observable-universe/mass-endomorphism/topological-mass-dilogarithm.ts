@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:topological-mass-dilogarithm",
+  proofs: ["prf:topological-mass-dilogarithm-sketch"],
   renamedFrom: ["lem:topological-mass-dilogarithm"],
   tracking: ["qou-8p6w", "qou-3mzf"],
   lean: { ref: "qou:QOU.LiftingDescent.tm_dilogarithm_evaluation",

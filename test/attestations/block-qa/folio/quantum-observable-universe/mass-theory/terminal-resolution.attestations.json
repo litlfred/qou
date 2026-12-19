@@ -480,7 +480,7 @@
         },
         "reviewed_at": "2026-12-09T23:34:47.423Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
-        "notes": "1-to-1 match verified: statement (terminal-resolution.md), narrative proof (observations/terminal-resolution-proof.md), and terminal-resolution.lean (neutron_sub_proton, proton_linear, neutron_linear, det_eq, kappaD_ne_zero, up_eq, down_eq, injective, surjective, terminal_resolution) prove the exact same splitting and bijection over a generic field K of char != 3."
+        "notes": "1-to-1 match verified: statement (terminal-resolution.md), narrative proof (mass-theory/terminal-resolution-proof.md), and terminal-resolution.lean (neutron_sub_proton, proton_linear, neutron_linear, det_eq, kappaD_ne_zero, up_eq, down_eq, injective, surjective, terminal_resolution) prove the exact same splitting and bijection over a generic field K of char != 3."
       }
     ],
     "proof-rater-strategy-clarity": [
