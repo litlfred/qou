@@ -1279,9 +1279,10 @@ commutative ring `R`, with `q · q⁻¹ = 1`, `q > 1` (so `0 < q⁻¹` is derive
 1. `0 < a_q`, `0 < Λ^{2k} ≤ (Λ² + Δ_lat)^k` for every `k`, and `1 - q < 0`, `1 - q² < 0`;
 2. for every cleared lattice resolvent jet `G` (any `c_lat`), any jet `G'` for other
    `(c'_lat, ℓ₀', q'⁻¹)` and the continuum jet `G_c`: `M₂ = 6k Λ⁻²`, `M₂(G') = M₂(G)`,
-   `M₄ - M₄,cont = 120 k c_lat ℓ₀² ħ_q² Λ⁻²`, `3k M₄,cont = 5(k+1) M₂²` (and the jet exists);
-3. the Helmholtz pole ladder `𝓓 F₂ = 2 F₁`, `𝓓 F₃ = 4 F₂` with uniqueness of the origin-regular
-   step, and minimal cusp-free origin regularity at `k = 3`
+   `M₄ - M₄,cont = 120 k c_lat ℓ₀² ħ_q² Λ⁻²`, `3k M₄,cont = 5(k+1) M₂²` (and the jet exists), and the
+   explicit jet `J_k (1 + Λ⁻² Δ̂_lat)^k = 2 + u³ Q_k`;
+3. the Helmholtz pole ladder `𝓓 F₂ = 2 F₁`, `𝓓 F₃ = 4 F₂`, `𝓓 F₄ = 6 F₃` with uniqueness of the
+   origin-regular step, and minimal cusp-free origin regularity at `k = 3`
    (`minimal_cusp_free_pole_order_eq_three`);
 4. the values `f_{(1)}²..f_{(5)}²`, descent `f_{(k+1)}² < f_{(k)}²` for every `k ≥ 1` of the
    defined sequence, the cleared chain `1/12 < 27/125 < 1/4 < f_{(5)}² < … < f_{(1)}²`, and the
@@ -1306,7 +1307,15 @@ theorem yukawa_resolvent_formfactor_a3_coulomb_shape_statement {R : Type*}
           120 * k * cLat * ell0 ^ 2 * (1 - qInv) ^ 2 * LamInv ^ 2 ∧
         3 * k * jetFourthMoment Gc = 5 * ((k : R) + 1) * (jetSecondMoment G) ^ 2) ∧
     (∀ k : ℕ, ∃ G : QuadJet R, IsClearedResolventJet Lam cLat ell0 qInv k G) ∧
+    (∀ (k : ℕ) (u : R),
+      yukawaJet2 k (LamInv ^ 2) (cLat * ((1 - qInv) * ell0) ^ 2 * LamInv ^ 2) u *
+          (1 + LamInv ^ 2 * u - cLat * ((1 - qInv) * ell0) ^ 2 * LamInv ^ 2 * u ^ 2) ^ k =
+        2 + u ^ 3 * yukawaJetRem k (LamInv ^ 2) (cLat * ((1 - qInv) * ell0) ^ 2 * LamInv ^ 2) u) ∧
     -- Item 3
+    (helmholtzShiftedStep (radialStepPolyK4 R) = smulPoly5 6 (radialStepPolyK3 R) ∧
+      ∀ (F : Poly5 R) (c : R), F.a0 = 0 →
+        helmholtzShiftedStep F = smulPoly5 c (radialStepPolyK3 R) →
+        smulPoly5 6 F = smulPoly5 c (radialStepPolyK4 R)) ∧
     (helmholtzShiftedStep (yukawaPoleProfileK2 R) = smulPoly5 2 (yukawaPoleProfileK1 R) ∧
       helmholtzShiftedStep (yukawaPoleProfileK3 R) = smulPoly5 4 (yukawaPoleProfileK2 R) ∧
       (∀ (μ : R) (F : Poly5 R),
@@ -1357,7 +1366,10 @@ theorem yukawa_resolvent_formfactor_a3_coulomb_shape_statement {R : Type*}
     minimal_cusp_free_pole_order_eq_three (R := R)
   obtain ⟨-, -, -, -, -, v1, v2, v3, v4, v5, r3, -, -⟩ :=
     yukawa_resolvent_exact_shape_squares_k1_to_k5
-  refine ⟨⟨haq, hbs1, hbs2, fun k _ => ?_⟩, ?_, ?_, ⟨l2, l3, luniq, h3a, h3b, h3c, h3d, h3e, h3f⟩,
+  obtain ⟨-, -, -, -, -, r4, -, -, r4u, -, -, -⟩ :=
+    radial_envelope_jets_from_helmholtz_stepdown (R := R)
+  refine ⟨⟨haq, hbs1, hbs2, fun k _ => ?_⟩, ?_, ?_,
+    fun k u => yukawaJet2_mul_resolvent_pow k _ _ u, ⟨r4, r4u⟩, ⟨l2, l3, luniq, h3a, h3b, h3c, h3d, h3e, h3f⟩,
     ⟨v1, v2, v3, v4, v5, r3, fun k hk => yukawa_shape_sq_defined_strict_descent k hk,
       ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
         by norm_num⟩, fun x => ?_⟩⟩
