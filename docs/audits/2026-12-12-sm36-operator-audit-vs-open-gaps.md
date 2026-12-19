@@ -248,3 +248,24 @@ Findings (scope a, nothing wired):
 - The signed (Goeritz) arm is exactly invariant under the relabelling average: every value equals the single-word value at the same A (e.g. 8.666 and 6.750 for the bond average). That is the expected behaviour of a conjugation-invariant quantity, and it means the owner's braid-average point changes nothing for the signed network. It also means the signed arm is already "averaged".
 - The unit-conductance arm is not conjugation invariant (conjugating adds 18·ℓ(v) crossings), so its relabelled values rise with A and mostly measure the added words, not the nucleon word. It cannot be compared with the A ≥ 17 single-word values and I would not read a trend from it.
 - Not run: the cable arm, A > 5, and the Tait-edge weights from jet / GS-filtration orders. So the pairing cell remains negative on every network I have tried (§15, §15c, §15d), and the averaged variant adds no positive.
+
+## 16e. Jet / GS-filtration weighting of the Tait edges (arm J; preregistered in Addendum 2, committed before the run)
+
+Probe `computations/probes/sm36_tait_pair_conductance/probe_jet.py`, output `probe_jet.out.txt`, arb 200 bits. Corpus basis: the GS normal form grades by bridge count with binomial C(A-1,k) and the bridges σ_{3i} far-commute (`2026-06-10-binding-gs-filtration-multiplicative-suppression.md`). Rule: bridge letters (generator mod 3 = 2) have conductance ε (jet order 1), every other letter 1; ε = h and h/10.
+
+| A | G_mid(ε = h) | κ_mid = G/ε | G_avg(ε = h) | κ_avg | G_avg(h/10) |
+|---|---|---|---|---|---|
+| 4 | 0.20906 | 1.0000 | 1.7667 | 8.450 | 1.7039 |
+| 8 | 0.20906 | 1.0000 | 1.5441 | 7.386 | 1.4635 |
+| 17 | 0.20906 | 1.0000 | 1.3773 | 6.588 | 1.2832 |
+| 24 | 0.20906 | 1.0000 | 1.4280 | 6.831 | 1.3381 |
+| 56 | 0.20906 | 1.0000 | 1.3985 | 6.689 | 1.3061 |
+| 57 | 0.20906 | 1.0000 | 1.3773 | 6.588 | 1.2832 |
+
+- PJ1 holds for the middle bond only because it is trivial: for A ≥ 4 the terminals sit across a single bridge, so G_mid = ε exactly (κ = 1.0000). That is locality, not a pairing law. κ_avg is not constant (7.39 at A = 8, 6.59 at A = 17), so PJ1 fails for the bond average.
+- PJ2 holds: G·A grows linearly (bond average: 23.4 at A = 17, 78.3 at A = 56, ratio 3.3; middle bond: ratio 3.35). The weighting adds no 1/A.
+- PJ3 fails: G_avg(h)/G_avg(h/10) is about 1.07, not 10. Bonds whose terminal pair is not separated by a bridge conduct through the core at order 0, so the first jet order does not dominate the average.
+- Reading: with the bridge as the jet parameter the pair conductance is ε times a local geometric factor, which is what the multiplicative per-bond suppression of the GS filtration predicts. That structure gives a per-bond factor, not a 1/A.
+- Not tested: signed edges with jet weights, the cable arm, A > 57, and the level, bump and bin swing. Scope (a), nothing wired, no fit.
+
+Net for the pairing cell: FCC (ratio 1.37), Bratteli (2.45), Tait unit/signed (3.3), Tait relabelled (§16d), Tait jet-weighted (3.3) all fail "G ∝ 1/A". Every network I can build from the corpus gives a local per-bond conductance; a 1/A would need a normalisation of the pair state (the contact-interaction argument), which is a separate premise and not something these networks supply.
