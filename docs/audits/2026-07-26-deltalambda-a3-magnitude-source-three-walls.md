@@ -1,5 +1,7 @@
 # Δ_λ A=3 magnitude source — three independent 0-fit routes, three honest walls
 
+> **Re-run under convention D (2026-12-19, owner card).** The figures below are convention C. Under convention D the H₉ cluster is `0.192` MeV `= 0.41× μ₃` and the `W_λ` keystone gives `c₃ = 1.503` MeV (`3.19×`), not `0.297` and `+15.63` MeV. See the notes in the borromean-lift and s5so3 audits.
+
 **Date:** 2026-07-26
 **Branch:** `claude/deltalambda-a3-magnitude-source-walls-2026-07-26`
 **Supersedes the tangle:** consolidates the three route branches
