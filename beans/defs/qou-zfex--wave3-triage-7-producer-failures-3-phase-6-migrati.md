@@ -113,3 +113,8 @@ Measured on main at 342af87df4: 106 `mpf(repr(` lines in computations/ (155 in A
 - The rest wrap local floats, snappy volumes, perf_counter timers or comments.
 Verdict: no live site reads a string-valued field, so the crash class seen in wave 3 has no remaining instance. Spot run: h1_exponent_location_probe exits 0 (its allPassed false is the committed state too). Item ticked; no code change. Remaining items: re-run the ~25 unreached producers, the long-budget runs.
 - [x] follow-up: audit the `mpf(repr(` sites against string-valued fields
+
+## 2026-12-19 — mass_at_3A_proper float64 removed (thread "Run zero-fit benchmarks", PR 15791 commit d5faf3e4a)
+- --E0 parsed as mpf; M_total = A * M_P_MEV_VALIDATION without float(). Ran --max-A 2, exit 0.
+- Found: qou-mass/_internal mirror is out of sync with computations/ on main (sync-qou-mass-vendor.py --check fails; --apply touches 21 modules and 125 witnesses and adds hecke_exact.py, named_inputs.py). Pre-existing; needs its own PR.
+- Still open: re-run the unreached producers; long-budget runs of _habiro_coefficient_extract and extend_even_a_mirror_pair_test.
