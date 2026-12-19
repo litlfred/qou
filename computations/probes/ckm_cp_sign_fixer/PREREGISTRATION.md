@@ -51,3 +51,20 @@ F1–F4 distinguishes the two, that candidate is the result.
 
 Scope: this is a statement about the premise as stated; it does not test whether the premise
 holds, and does not touch the magnitude of the Jarlskog invariant.
+
+## Addendum 2026-12-19 (before the second Lean step): reducing κ
+
+Coordinator follow-on: work toward the value of `κ = sign(J_CKM)·sign(Y)`, or narrow what fixes it.
+
+Planned test, written before any computation:
+
+1. Expand the plaquette of `ckmTwoSectorNumer (i a_u, i c_u) (a_d, c_d)` exactly. Expected: an
+   overall factor `D_u D_d` times a polynomial whose lowest-degree (quartic) part factors. Prove the
+   exact identity in Lean, with the higher-order remainder written out (no truncation claim
+   without a stated remainder).
+2. Substitute the premise's hops (`a_u = r c^u₁₂ φ`, `c_u = r c^u₂₃ φ`, `a_d = y^d₁₂ φ`,
+   `c_d = y^d₂₃ φ`) and record which data the sign of the quartic part depends on.
+3. Record which of those data are orientation-odd. Prediction: exactly one, `sign(r)`, so
+   `κ = (sign(r)·sign(Y)) × (orientation-even Clebsch signs)` at leading order. The first factor
+   needs a map from isometries of Bring to maps of `τ(V)` (open step 1 of the block). No value is
+   chosen for it, and no Clebsch or `r` is fitted.
