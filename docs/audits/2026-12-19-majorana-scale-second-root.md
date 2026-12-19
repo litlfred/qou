@@ -39,3 +39,18 @@ On `n` strands the full twist acts on the block `λ` by `q^{2c(λ)}`, where `c(�
 Verdict: scope (a). No twist on the five strands of the `V`, `W` sector supplies the seesaw hierarchy. The cause is that `q₀` is close to 1: a hierarchy needs an exponent of order 100, and nothing in this sector is that large. Unlike route (i) of the 2026-12-18 audit, this argument does not use `k = 14`.
 
 Follow-up: put the bound "total content ≤ n(n−1)/2" into Lean.
+
+## Route 2: the framing anomaly (literature first, 2026-12-19)
+
+**Corpus.** `BraidKnotOctonion/KeystoneModularTwist.lean` already identifies the framing anomaly on a simple object with the twist: `θ_λ = q^{c(λ)}`, where `c(λ)` is the content sum (`theta`; `two_mul_contentSum_single_row`). The full twist on `n` strands acts on the block `λ` by `θ_λ² = q^{2c(λ)}`. So the *local* framing anomaly is the same number as the full-twist eigenvalue, and the size bound above applies to it unchanged: the exponent is at most `n(n−1)/2`, which is of order one for the `V`, `W` sector.
+
+**The global part.** In Witten's Chern–Simons theory, a change of 2-framing multiplies `Z(M)` by `exp(2πi·c/24)` per unit, where `c = k·dim G/(k + h^∨)` (Witten, CMP 121 (1989) 351). That needs a level `k`, so `q` must be a root of unity. At the real `q₀` of this paper there is no level and no `c`, so the global factor is not defined. Even at a level, `c < dim G` (below 3 for SU(2), below 8 for SU(3)), so `exp(2πi c/24)` is a phase of modulus 1 and cannot be a scale.
+
+**Literature searched.** No source ties a Majorana or seesaw scale to the framing anomaly. Nearby work:
+- J. Wang, arXiv:2312.14928 (`c₋ ≡ 0 mod 24` constrains the number of generations, not a scale; already recorded in the 2026-12-07 audit);
+- Dvali–Funcke, arXiv:1602.03191 (small neutrino masses from a gravitational θ-term: a topological mechanism, but a condensate scale set by gravity, not by framing);
+- Elias–Hogancamp arXiv:1801.00191 (full-twist eigenvalues).
+
+**Verdict: scope (a), before any computation.** The local framing anomaly is the twist, so it is bounded as above. The global framing anomaly is a phase that needs a root of unity, which the real `q₀` is not. Neither can carry a hierarchy of order `10⁹`. Under these rulings, `M_R` cannot come from `H₂`, from the five strands of the `V`, `W` sector, from the framing anomaly, or from the second root of the vev equation. The one lead found in the literature that is not excluded is the Dvali–Funcke gravitational θ-term. It is a different mechanism, in which the neutrino mass comes from a topological condensate set by the gravity scale rather than from a type-I seesaw.
+
+No Lean was added for route 2. The identification `θ_λ = q^{c(λ)}` is already in the corpus, and the global factor does not exist at real `q`.
