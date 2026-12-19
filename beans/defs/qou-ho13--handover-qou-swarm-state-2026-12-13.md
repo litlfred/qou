@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T12:00:26Z
+updated_at: 2026-12-19T12:07:22Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T12:00:26Z
+- none pushed within 30 min as of 2026-12-19T12:07:22Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -42,6 +42,15 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 > don't stop working.  keep siblings active.
 >
 > land all green and ready
+
+**2026-12-19 12:00Z, owner (msg cmsg_011bkBLBMGfXd4kzKFRJBWKu8VVy1QN83NwfroRujX4o3f), verbatim:** *"Later today, another swarm manager starting in a few hours.  You have the merge manager"*. What this means:
+- A second swarm manager starts later today. It must create its own work item under milestone qou-swrm and push it at least every 30 minutes.
+- The merge thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) stays the merge manager for both swarms. The second swarm hands it ready heads and does not merge on its own.
+- Merge delegation is renewed to about 23:10Z on 2026-12-19, per the coordinator.
+
+**2026-12-19 12:01Z, owner (msg cmsg_011bkBLBMGfXd4kzKFRJBWKu37ZxWthXY3JreNqCeE6o7g), verbatim:** *"All new mathlib infra is auto merge. What requires approval from your swarm or other swarm is stuff that changes axioms/compute"*. Applies to both swarms:
+- New Mathlib infrastructure PRs merge automatically once they are green.
+- PRs that change axioms or compute need approval from either swarm before they merge.
 
 ## 0a. Open owner questions and cards (running list, refreshed every heartbeat)
 
@@ -1017,3 +1026,8 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T11:27:39Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T11:44:37Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T12:00:26Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T12:00:59Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T12:01:10Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T12:01:20Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T12:03:04Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T12:07:22Z keeper: heartbeat (0 live peer(s) under qou-swrm).
