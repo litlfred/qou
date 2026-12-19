@@ -16,5 +16,7 @@ export default remark({
     "def:crossing-energy",
     "conj:hecke-mass-trace",
     "def:frobenius-pairing",
+    "def:coulomb-charge",
+    "def:vertex-operator",
   ],
 });

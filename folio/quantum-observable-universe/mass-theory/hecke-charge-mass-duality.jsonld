@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/conj-hecke-mass-trace",
-    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/def-vertex-operator"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-hecke-mass-trace",
   "tags": [

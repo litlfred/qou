@@ -8,6 +8,7 @@ export default prose({
     "prop:x5-bring-weight-identification",
     "conj:canonical-knot-id-sdp",
     "def:archimedean-realization-functor",
+    "prop:gb-spectral-sequence",
   ],
   tags: [
     "derivation-chain",
