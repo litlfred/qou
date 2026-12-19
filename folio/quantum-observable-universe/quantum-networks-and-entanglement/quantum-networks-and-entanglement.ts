@@ -118,8 +118,6 @@ export default chapter({
         "quantum-networks-complements-intro",
         "facet-stellar-area-split-reading",
         "electrical-network-bridge",
-        "tetrahedral-electrical-stokes-binding-benchmark",
-        "tetrahedron-loop-routing-numerical-comparison",
         "huygens-q-geodesic-caustic-and-belt-folding-remark",
         "pachner-2-3-regge-cocycle-and-aw3-remark",
       ],

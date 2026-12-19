@@ -37,7 +37,7 @@ polynomial is monic in $z$ with two distinct roots for each $h$, so $V$ divides 
 This explains the coefficient $m(1 - z^2)$ of the first nonzero order $h^6$: $1 - z^2$ is $V$ at
 $h = 0$. The divisibility and the leading term $m\,h^6\,\mathrm{free}(0)^{|S|}$ of $X/V$ were
 checked exactly in $\mathbb{Q}[h, z]$ at $A = 3$ (all orders) and at $A = 4$ (orders
-$ppnn$ and $pnpn$). Here $m$ is the number of pairs of bonds that share a receiving nucleon.
+$ppnn$ and $pnpn$). Here $m$ is the number of pairs of bonds that share a receiving block.
 
 At the two-row Markov parameter $z = q^3/(q^2+1)$, the variance is
 
@@ -46,7 +46,7 @@ V\bigl(q^3/(q^2+1)\bigr) = \frac{q^4 + q^2 + 1}{(q^2+1)^2} = \frac{[3]_q}{[2]_q^
 $$
 
 which is positive for every real $q$. So the defect is never killed by the trace itself. The
-only states carried between nucleons beyond the one-dimensional channel enter through this
+only states carried between blocks beyond the one-dimensional channel enter through this
 factor.
 
 What is not established: a bound on the quotient $X/V$ at all orders in $h$. The statement

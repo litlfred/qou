@@ -25,23 +25,32 @@
  * Like `run-validate-references.ts`, the registry must be configured BEFORE the
  * platform module is imported: `export-bibtex.ts` does its work at module scope.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { configureReferenceRegistry } from "../cat-harness-tools/pipeline/references-registry-di";
 
 const ROOT = resolve(import.meta.dir, "..");
+// The platform layers: mounted at the root (index.lock.json), else behind the
+// folio-assistant/ link that scripts/setup-folio-assistant.sh makes, which is
+// what a CI runner has (scripts/lib/platform-root.sh, same order). A static
+// `../cat-harness-tools/...` import made this exit 2 on every runner.
+const PLAT = existsSync(join(ROOT, "cat-harness-tools/package.json"))
+  ? ROOT
+  : join(ROOT, "folio-assistant");
 const committed = join(ROOT, "references.bib");
 const write = process.argv.includes("--write");
 
 let generated: string;
 try {
+  const { configureReferenceRegistry } = await import(
+    join(PLAT, "cat-harness-tools/pipeline/references-registry-di")
+  );
   const bib = await import("../folio/schema/references");
   configureReferenceRegistry({
     references: bib.references,
     referenceMap: bib.referenceMap,
     CSLEntrySchema: bib.CSLEntrySchema,
   });
-  const { buildBibtex } = await import("../cat-harness-tools/pipeline/export-bibtex");
+  const { buildBibtex } = await import(join(PLAT, "cat-harness-tools/pipeline/export-bibtex"));
   generated = buildBibtex(bib.references, ROOT);
 } catch (e) {
   console.error(`? could not regenerate references.bib: ${(e as Error).message}`);

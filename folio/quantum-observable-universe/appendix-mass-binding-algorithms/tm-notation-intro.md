@@ -2,4 +2,4 @@ The [algorithm chain](#sec:mba-canonical-chain) computes a nucleus by sweeping i
 
 The [notation](#tm-notation) comes first: the [symbol glossary](#tbl:tm-notation-table1-data) (the :refterm[aether parameter]{#aether-parameter} $q$, the generators $\sigma_i$, the Markov parameter $z(q)$), the [reference knots](#tbl:tm-notation-table2-data), their [particle assignments](#tbl:tm-notation-table3-data), and the [nucleon compositions](#tbl:tm-notation-table4-data), together with the rule that composes per-crossing matrices into the nuclear skein polynomial. The [general form](#tm-general-form) then shows that every transfer matrix is one member $T(c, d)$ of a two-parameter family, so a knot pair is determined by its crossing coefficients. This is what makes the [catalogue of knot pairs](#tm-knot-pairs) finite: it lists the matrices for the proton, neutron and mixed pairs and sorts every nucleon crossing into [three types](#tbl:tm-knot-pairs-table4-data).
 
-Throughout, entries lie in $\mathbb{Z}[q^{\pm 1/2}]$ and all statements are exact in $q$.
+Throughout, entries lie in $\mathbb{Z}[s^{\pm 1}]$ (with $s^2 = q$) and all statements are exact in $q$.

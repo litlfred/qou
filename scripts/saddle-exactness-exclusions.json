@@ -28,6 +28,12 @@
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean": {
    "doc:numeric": "doc paragraphs about probes and numerical checks sit in the same comment block as the word saddle after the S1 split moved declarations to Core/FiveTwoSaddleSumRule.lean; the location is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1 and the sum rule is proved."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Core/FourOneEpsJet.lean": {
+   "doc:numeric": "'truncat' here is the optimal truncation of the divergent series in h, not a saddle location; the saddle is exact: x0 = 5/6, cot = -sqrt3, critical equation 4 sin^2(pi x0) = 1 proved in Core/FourOneEpsJet (saddle_cscSq_eq_four)"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevEpsJetCut.lean": {
+   "doc:numeric": "'truncat' here is the optimal truncation of the divergent series in h, not a saddle location; the saddle is exact: x0 = 5/6, cot = -sqrt3, critical equation 4 sin^2(pi x0) = 1 proved in Core/FourOneEpsJet (saddle_cscSq_eq_four)"
   }
  }
 }
