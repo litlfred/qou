@@ -2,7 +2,7 @@
 # qou-jmwy
 $schema: bean/1.0.0
 title: "Drain the 21 temporary strangler admits from #14117"
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - pre-transcription
     - matrix-use
 created_at: 2026-12-18T23:59:00Z
-updated_at: 2026-12-18T23:59:00Z
+updated_at: 2026-12-19T01:40:00Z
 parent: qou-pt00
 ---
 
@@ -22,32 +22,32 @@ Measured with `python3 scripts/strangler-ratchet-diff.py` on the merged head of 
 
 ## pre-transcription (17; all `post-transcription`, i.e. T3/T4 material outside a post-transcription module)
 
-- [ ] QOU/BringsSurface/BringQuadric.lean (0 -> 4)
-- [ ] QOU/Core/TLBraidingQuadratic.lean (0 -> 3)
-- [ ] QOU/Core/VacuumLoopExtension.lean (0 -> 3)
-- [ ] QOU/MathlibExt/Antipode.lean (0 -> 3)
-- [ ] QOU/MathlibExt/Comodule.lean (0 -> 3)
-- [ ] QOU/MathlibExt/ConvolutionDual.lean (0 -> 3)
-- [ ] QOU/MathlibExt/EndComodule.lean (0 -> 3)
-- [ ] QOU/VariationalBicomplex/CentralCharge.lean (0 -> 3)
-- [ ] QOU/VariationalBicomplex/CoactionBicommutant.lean (0 -> 3)
-- [ ] QOU/VariationalBicomplex/EndComoduleAction.lean (0 -> 3)
-- [ ] QOU/VariationalBicomplex/HelmholtzDegreeTwo.lean (0 -> 4)
-- [ ] QOU/VariationalBicomplex/HelmholtzFromComplement.lean (0 -> 3)
-- [ ] QOU/VariationalBicomplex/HelmholtzSkewDerivations.lean (0 -> 3)
-- [ ] QOU/VariationalBicomplex/NormalisedInvariantTrace.lean (0 -> 4)
-- [ ] QOU/VariationalBicomplex/ObservabilityDualityH1.lean (0 -> 3)
-- [ ] QOU/VariationalBicomplex/PointDerivationLeibniz.lean (0 -> 3)
-- [ ] QOU/VariationalBicomplex/WeylAveraging.lean (0 -> 3)
+- [x] QOU/BringsSurface/BringQuadric.lean (0 -> 4) — drained
+- [x] QOU/Core/TLBraidingQuadratic.lean (0 -> 3) — drained
+- [x] QOU/Core/VacuumLoopExtension.lean (0 -> 3) — drained
+- [x] QOU/MathlibExt/Antipode.lean (0 -> 3) — permanent T3 (owner card 2026-12-19, PR #15717)
+- [x] QOU/MathlibExt/Comodule.lean (0 -> 3) — permanent T3 (owner card 2026-12-19, PR #15717)
+- [x] QOU/MathlibExt/ConvolutionDual.lean (0 -> 3) — permanent T3 (owner card 2026-12-19, PR #15717)
+- [x] QOU/MathlibExt/EndComodule.lean (0 -> 3) — permanent T3 (owner card 2026-12-19, PR #15717)
+- [x] QOU/VariationalBicomplex/CentralCharge.lean (0 -> 3) — drained
+- [x] QOU/VariationalBicomplex/CoactionBicommutant.lean (0 -> 3) — permanent T3 (owner card 2026-12-19, PR #15717)
+- [x] QOU/VariationalBicomplex/EndComoduleAction.lean (0 -> 3) — permanent T3 (owner card 2026-12-19, PR #15717)
+- [x] QOU/VariationalBicomplex/HelmholtzDegreeTwo.lean (0 -> 4) — drained
+- [x] QOU/VariationalBicomplex/HelmholtzFromComplement.lean (0 -> 3) — drained
+- [x] QOU/VariationalBicomplex/HelmholtzSkewDerivations.lean (0 -> 3) — drained
+- [x] QOU/VariationalBicomplex/NormalisedInvariantTrace.lean (0 -> 4) — drained
+- [x] QOU/VariationalBicomplex/ObservabilityDualityH1.lean (0 -> 3) — drained
+- [x] QOU/VariationalBicomplex/PointDerivationLeibniz.lean (0 -> 3) — permanent T3 (owner card 2026-12-19, PR #15717)
+- [x] QOU/VariationalBicomplex/WeylAveraging.lean (0 -> 3) — permanent T3 (owner card 2026-12-19, PR #15717)
 
 PR body line: `Strangler-admit: pre-transcription 17 — new T3/T4 linear-algebra modules (Module/TensorProduct/Matrix)`.
 
 ## matrix-use (4 crossings in 3 files)
 
-- [ ] QOU/BringsSurface/BringQuadric.lean, `type` (0 -> 2) — 4×4 Gram determinant
-- [ ] QOU/VariationalBicomplex/HelmholtzDegreeTwo.lean, `literal` (0 -> 3) — sl₂ entries
-- [ ] QOU/VariationalBicomplex/HelmholtzDegreeTwo.lean, `type` (0 -> 14)
-- [ ] QOU/VariationalBicomplex/NormalisedInvariantTrace.lean, `type` (0 -> 7) — trace on n×n matrices
+- [x] QOU/BringsSurface/BringQuadric.lean, `type` (0 -> 2) — 4×4 Gram determinant — drained
+- [x] QOU/VariationalBicomplex/HelmholtzDegreeTwo.lean, `literal` (0 -> 3) — sl₂ entries — drained
+- [x] QOU/VariationalBicomplex/HelmholtzDegreeTwo.lean, `type` (0 -> 14) — drained
+- [x] QOU/VariationalBicomplex/NormalisedInvariantTrace.lean, `type` (0 -> 7) — trace on n×n matrices — drained
 
 PR body line: `Strangler-admit: matrix-use 4 — coordinate statements in BringQuadric (4×4 Gram det), HelmholtzDegreeTwo (sl₂ entries), NormalisedInvariantTrace (trace on n×n matrices), matrix-to-end cases 3/4`.
 
@@ -61,3 +61,7 @@ PR body line: `Strangler-admit: matrix-use 4 — coordinate statements in BringQ
 ## Done when
 
 `python3 scripts/strangler-ratchet-diff.py` against a merge base before #14117 no longer lists any of the 21, and the pre-transcription and matrix-use baselines carry none of these entries.
+
+## Closed 2026-12-19
+
+All 21 crossings are resolved. 13 were drained (9 `pre-transcription`, 4 `matrix-use`) in PRs #15692, #15699 and #15708. The last 8 `pre-transcription` files (the MathlibExt `Antipode`, `Comodule`, `ConvolutionDual` and `EndComodule`, and the VariationalBicomplex `CoactionBicommutant`, `PointDerivationLeibniz`, `EndComoduleAction` and `WeylAveraging`) stay at T3 permanently. The owner chose *"Permanent T3 for these 8"* on card `cmsg_01CLiYvjTLE97k3bqmy2GDQMB2rX4Ztq4GR8fqxMezSPdu` (2026-12-19 01:10Z): coactions into `A ⊗ M` have no tensor-free form over arbitrary modules, and `WeylAveraging` would otherwise need choice. PR #15717 (branch `claude/permanent-t3-14117-2026-12-19`) adds these 8 to `docs/audits/pre-transcription-baseline.json` at `stage: 3` and records the ruling in `docs/coordination/owner-rulings.md` (row 2026-12-19). That overrides the "carry none of these entries" clause in *Done when* for these 8 files.
