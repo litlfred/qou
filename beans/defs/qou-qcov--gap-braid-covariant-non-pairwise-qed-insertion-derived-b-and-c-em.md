@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-20T08:45:45Z
-updated_at: 2026-12-19T16:40:00Z
+updated_at: 2026-12-19T17:20:00Z
 parent: qou-7xl8
 ---
 
@@ -63,3 +63,6 @@ Model choice is with the owner. Bean stays open.
 ## 2026-12-19T16:40Z — spin route stage 2 (owner card 15:59Z "gl4, insertion picks states"), PR #16001 head 1b5e5a097d
 gl₄ Hecke model; covariant part e·H·e of H = Σ QᵢQⱼ(2X_ij − 1) on the rank-2 q-symmetric isotype. q=1: eigenvalues 0, 4/3 (Δ⁺, p) and −1/3, 1 (Δ⁰, n) = classical DGG. Generic q: n − p = (7q²+4q+7)/(9(q²+1)) − 2(q²+4q+1+√D)/(9(q²+1)), D = 13q⁴−16q³+42q²−16q+13; ≈ −0.33213 at q₀ (−1/3 at q=1). Probe: computations/qcov/qcov_spin_route_gl4_magnetic_probe.py.
 Open: magnetic scale (c_em); q-deformed spin exchange untested; flavour-space b not defined in this model; no Lean yet.
+
+## 2026-12-19T17:20Z — stage 3 (coordinator 16:07Z order: q-exchange, Lean q=1, scale)
+q-deformed spin exchange (q⁻¹·U_q(gl₂) Hecke on spin factors): q=1 limit = DGG; real eigenvalues at q₀; n−p (J=1/2 branch) ≈ −0.335098 vs −0.332133 classical swap. Two exchange choices, none selected by the model; choosing by data = fit. Probe computations/qcov/qcov_spin_route_gl4_qexchange_probe.py. Next: Lean for q=1 values (Matrix ratchet question to owner), then scale.
