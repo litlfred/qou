@@ -4,7 +4,8 @@ title: 'Conjecture: rank-2 fibre forces colour as a Deligne factor (flavour ⊠ 
 status: todo
 type: task
 created_at: 2026-12-18T19:23:54Z
-updated_at: 2026-12-18T19:23:54Z
+updated_at: 2026-12-19T03:40:00Z
+parent: qou-nt12
 ---
 
 

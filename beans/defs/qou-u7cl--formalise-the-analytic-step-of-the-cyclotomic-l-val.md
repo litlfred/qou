@@ -10,7 +10,8 @@ tags:
     - result-completeness
     - analytic-number-theory-bridge
 created_at: 2026-12-18T15:34:34Z
-updated_at: 2026-12-18T15:34:34Z
+updated_at: 2026-12-19T03:40:00Z
+parent: qou-pcit
 ---
 
 Restale fix f1 (2026-12-18, owner decision "Fix all 14 (standing rule)", 15:24Z). The re-review (restale rs1) found `prop:cyclotomic-l-value-decomposition` had no proof block and a `lean.ref` (`beta_3_from_jonquiere`) that proves only a scalar identity.

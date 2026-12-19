@@ -8,8 +8,9 @@ priority: normal
 tags:
     - source-slip
 created_at: 2026-12-11T20:35:00Z
-updated_at: 2026-12-11T20:35:00Z
+updated_at: 2026-12-19T03:40:00Z
 related: [qou-sz0i, qou-4jgs]
+parent: qou-q4oa
 ---
 
 The Vol 0 translation refresh (qou PR #13638) found that the introduction labels one ladder with two named choices. The owner chose to file this for the author rather than repoint every mention (decision card, 2026-12-11 20:33Z).

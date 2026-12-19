@@ -8,7 +8,8 @@ priority: normal
 tags:
     - braid-pullback-t3
 created_at: 2026-12-15T20:30:00Z
-updated_at: 2026-12-15T20:30:00Z
+updated_at: 2026-12-19T03:40:00Z
+parent: qou-v2om
 ---
 
 conj:bond-order-eq-jet-degree now has a defined left side, the cluster n-body terms V_n of def:cluster-n-body-term (Mobius inversion of the Markov traces of the sub-braids). The right side gr_n needs the jet-prefix filtration fixed by card 13 (Wedderburn block idempotents, conj:jet-prefix-gb-filtration).
