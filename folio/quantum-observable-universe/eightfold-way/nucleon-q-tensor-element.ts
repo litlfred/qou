@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:nucleon-q-tensor-element",
   proofs: ["prf:nucleon-q-tensor-element"],
-  lean: { ref: "qou:QOU.StandardModel.NucleonQTensorElement" },
+  lean: { ref: "qou:QOU.StandardModel.NucleonQTensorElement.nucleon_block_rank_one" },
   title: "The rank-(1,1) $q$-tensor element on the nucleon is one number",
   uses: ["def:constituent-magnetic-moment"],
   tags: ["magnetic-moment", "axial-coupling", "nucleon", "q-tensor-operator", "wigner-eckart"],
