@@ -805,6 +805,7 @@ import QOU.Chemistry.CoulsonBentRow2Hybridization
 import QOU.Confinement.AtomWord
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
 import QOU.Confinement.AtomicityFormInvariance
+import QOU.Confinement.AtomicityBridgeFromSelfDuality
 import QOU.Confinement.AtomicityFromSelfDuality
 import QOU.Confinement.AtomicityGroupRank
 import QOU.Confinement.AtomicityLieChain
