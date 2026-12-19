@@ -299,6 +299,24 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: q real, not a root of unity, q² + 1 ≠ 0, tr_M a Markov trace at z = q³/(q²+1); the eigenbasis amplitude Σ_λ w_λ tr_{S_λ}(x), w_λ the Ocneanu weight, equals tr_M(x). Lean markov_identification_of_markovTrace (hq21, hgen : (q²)^i ≠ 1 for i > 0, T : MarkovTraceFamily at that z) proves amplitudeEigenbasis (ocneanuWeight …) (seminormalRep … .trace) = T.tr n x. The narrative's uniqueness argument (the weighted sum is a Markov trace at z, and Markov traces at z are unique) is the route the Lean takes through markovTrace_eq_weighted_sum.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "648e17f8ec2d",
+          "ts": "1c3a89e78302",
+          "lean": "af8caf9bd70c",
+          "lean_statement": "56b9f0c2cc34"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-bra-ket-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:56:02.000Z",
+        "reviewed_sha": "2ed43414a0eda0d7e49c74b1ad8db10dd0170487",
+        "evidence": "md: for q real, not a root of unity, q^2+1!=0, tr_M a Markov trace at z=q^3/(q^2+1) and x in H_n(R,q), A_eig(x) := sum_lambda w_lambda tr_{S_lambda}(x) (w_lambda Ocneanu weight at z, tr_{S_lambda} seminormal trace) equals tr_M(x); additionally w_lambda vanishes for >=3 rows and equals [lambda1-lambda2+1]_q/[2]_q^n on two-row lambda. Lean markov_identification_of_markovTrace: for q!=0, NotRootOfUnity q, q^2+1!=0, q^2 not a root of unity, T : MarkovTraceFamily R q q^-1 (q^3/(q^2+1)), x : Hecke R q q^-1 n, amplitudeEigenbasis over all diagrams of size n+1 with ocneanuWeight weights and seminormalRep traces = T.tr n x. The core identity agrees (index shift n vs n+1 and real base ring are notation; hgen follows from q real not a root of unity; q!=0 is left implicit in md, presupposed by q^-1 in the Hecke algebra). Warn: the three-row vanishing and the closed q-dimension formula for w_lambda are not in the cited declaration; they are true (vanishing is ocneanuWeight_conventionD_eq_zero_of_three_rows, used in markovTrace_eq_two_row_sum; closed form hand-checked from the ocneanuWeight definition at sizes 1 and 2) but are extra claims relative to the cited ref.",
+        "notes": "Independent statement/Lean agreement review on PR 15707 head; the reviewer did not write the block."
       }
     ],
     "proof-rater-strategy-clarity": [
