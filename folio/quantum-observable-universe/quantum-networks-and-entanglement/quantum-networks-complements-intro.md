@@ -1,0 +1,1 @@
+These notes surround networks and folding. They read recursive facet subdivision as sharing energy by area, and place ladders, the colour tower and Bring's graph as Kron reductions. They give the physical mechanism of Huygens $q$-geodesics and belt folding, and the Pachner $2 \leftrightarrow 3$ Regge remainders. Two empirical comparisons are recorded here for Volume III.

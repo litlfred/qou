@@ -1,0 +1,1 @@
+These notes surround the birthday grading and the surreal blow-up. They collect the remarks that tie the birthday of a surreal parameter to the brane-tower level, and they explain how the blow-up at $q = 1$ looks in surreal coordinates.
