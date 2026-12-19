@@ -76,3 +76,26 @@ p and n?
 
 **What it cannot do.** The overall magnetic scale (`⟨1/(m_im_j r³)⟩` in DGG) is not supplied by this
 model, so `c_em` stays open whatever the outcome.
+
+## Spin route: result, stage 1 (negative for the product model; a model choice is needed)
+
+Probe: `computations/qcov/qcov_spin_route_symmetric_dims_probe.py` (exact, sympy).
+
+**Test (1) fails for the product braiding.** On the 9-dimensional proton weight space, the common
+eigenspace of `A₁ ⊗ A₁`, `A₂ ⊗ A₂` at the symmetric eigenvalue has dimension **2 at `q = 1`** (Δ⁺ and
+p, as in SU(6)) and **1 at generic `q`** (checked symbolically and at `q = 2`). The surviving vector is
+Δ⁺ = trivial ⊗ trivial. So under the Deligne-product braiding there is **no spin-flavour symmetric
+proton for `q ≠ 1`**: the proton is not a state of that model, and tests (2) and (3) cannot be run
+there. A first draft of the probe gave values for p and n. Those came from a non-idempotent
+projector (index offset in `N`) applied to Δ⁺, so they are discarded and not reported.
+
+**The gl₄ Hecke model keeps both states.** If `V ⊗ S = C⁴` carries its own Hecke R-matrix
+(U_q(gl₄)), the q-symmetric part of the same weight space has dimension 2 at generic `q`. But then
+spin is not a quantum-group symmetry of the braiding. `C² ⊗ C²` sits in `gl₄` through the tensor
+embedding `gl₂ ⊕ gl₂ → gl₄`, which has no Hopf counterpart for U_q. So there is no covariant
+`J = 1/2` projector to separate p from Δ⁺. Any choice of one is a modelling input, not a
+derivation.
+
+**Status.** In this model the spin route needs a decision about how spin and flavour are braided
+together. It goes back to the owner. Scope (a): this is the outcome of these two models only, and
+it does not exclude a spin–flavour magnetic term.
