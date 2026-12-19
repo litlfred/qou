@@ -339,3 +339,15 @@ Updated 2026-12-19 02:09Z. DONE, thread resolved.
 
 ### Settle the deuteron reading and sign bits — update 02:22Z
 - PRs: #15667 open unknown; #15730 open unknown; waiting on merge steward. Next: watch. Blockers: none.
+
+### Finish the Mechanics, Elements, Empirics reorg (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu33uuwZryXTX6QMAVLBsX2u, project chan_011bkBLBMGfXd4kzKFRJBWKu) — 2026-12-19T04:50Z
+- All six steps of the owner-approved reorg plan were already on main (title, Vol I closing chapter, particles-defined, 48 cited derivations out of Vol III, 71 comparisons into Vol III, Vol III opening over R).
+- PR https://github.com/litlfred/qou/pull/15797 (issue 15796): last Vol I particle names out of Mechanics (9 blocks moved to Vol II, the rest reworded; labels unchanged; also fixes a stray Russian "Задачи" section title). Ratchet clean, KG PASS. Handed to the merge steward. Branch claude/project-thread-hxygs8.
+- Draft move of 50 uncited Vol III derivation blocks (+33 proofs) to Vol II: local branch claude/vol3-derivations-to-vol2 (3 commits on main c8987eabc), patches and scripts in /mnt/project-files/handoff/vol3-derivations-to-vol2/. Guard checks clean. Not pushed: this session may push only claude/project-thread-hxygs8, so it opens there as a draft once 15797 merges.
+- Citation map of the 27 blocks that stay: /mnt/project-files/handoff/vol3-derivations-to-vol2/citation-map.md.
+- Next: cut the remaining 98 forward edges and 19 quarantine edges; move transport-material-boundary and the measurement paragraphs in mass-endomorphism-conjecture / markov-trace-axiomatic-closed-form-interpretation to Vol III.
+
+#### Owner questions
+1. Vol III still holds 77 derivation blocks. Move the 50 that have no outside citer and no Vol III dependency to Vol II (draft ready; recommended)? Card cmsg_011bkBLBMGfXd4kzKFRJBWKuEqyKmaiPStMrtKjshgLsPP in thread cmsg_011bkBLBMGfXd4kzKFRJBWKu33uuwZryXTX6QMAVLBsX2u (the card says 66; 16 of those turned out to depend on Vol III conjectures/remarks and must stay unless those move too).
+2. Of the 11 cited from outside Vol III: 7 are cited only by front-matter intro tables and could also move; 4 are cited by Vol I/II blocks (shell-structure-eigenvalues, alpha-em-shift-multiplicative-chain, alpha-em-categorical-trace-ratio, optimal-normal-form-valley) and are forward edges today. Move them too?
+3. The 16 that depend on Vol III conjectures: move the conjectures with them, or leave both in Vol III?
