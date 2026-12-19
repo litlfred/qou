@@ -2631,6 +2631,7 @@ import QOU.Observations.QCltMarkovFourthMoment
 import QOU.Observations.QCltMarkovSecondMoment
 import QOU.Observations.QCltTouchardRiordanMarkovTower
 import QOU.Observations.RydbergContentLadder
+import QOU.Observations.RydbergNuclearCharge
 import QOU.Observations.RydbergPressureGreen
 import QOU.Observations.RydbergScaleDegrees
 import QOU.Observations.SDPRegimeSwitch

@@ -19,7 +19,7 @@ export default proposition({
     {
       kind: "note",
       date: "2026-12-19",
-      body: "Owner card 2026-12-19 (\"Add the paragraph\"): the nuclear-charge paragraph derives the Z^2 scaling of hydrogen-like ions from the PressureGreenCoulomb hypothesis plus def:coulomb-charge (charge additivity, cross term linear in the source, point nucleus). This retires 'kappa proportional to Z' as a separate input of the zf2a benchmark (bean qou-zfm0). No numbers change. A Lean twin, QOU.Observations.RydbergNuclearCharge (sorry-free), waits on its own owner card.",
+      body: "Owner card 2026-12-19 (\"Add the paragraph\"): the nuclear-charge paragraph derives the Z^2 scaling of hydrogen-like ions from the PressureGreenCoulomb hypothesis plus def:coulomb-charge (charge additivity, cross term linear in the source, point nucleus). This retires 'kappa proportional to Z' as a separate input of the zf2a benchmark (bean qou-zfm0). No numbers change. Lean twin QOU.Observations.RydbergNuclearCharge (owner card 2026-12-19 \"Open the Lean PR\"): nucleus_threeCharge, kappa_nucleus, min_scale; sorry-free, axioms propext/Classical.choice/Quot.sound only.",
     },
     {
       kind: "status",
