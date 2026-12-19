@@ -121,6 +121,12 @@ The first row reproduces the block's 125.230 / 125.208 GeV. Two consequences, sc
   This constrains the remaining factors (6/5, C_loop, the P-ratio) and does not exclude the T(2,8) carrier: a missing
   factor of D⁻³ (or an equivalent) would restore it, and none is derived.
 
+- **The C_loop question no longer discriminates.** The three C_loop candidates span 125.03–125.23 GeV under the
+  fitted exponent ([2026-12-13-higgs-braided-properties.md](2026-12-13-higgs-braided-properties.md)); times D³ they
+  span 127.08–127.29 GeV, all at least +1.50 % from PDG. The `6/5 = dim H₃ / dim Z(H₄)` reading
+  ([2026-11-28 audit](2026-11-28-higgs-algebraic-invariants-oqsu2-audit.md)) is unchanged by this; it is the product
+  of 6/5, C_loop and D⁴ that misses.
+
 No production number changes; nothing here is wired.
 
 ## Files
