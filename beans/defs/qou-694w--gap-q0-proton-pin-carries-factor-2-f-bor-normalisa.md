@@ -2,7 +2,7 @@
 # qou-694w
 $schema: bean/1.0.0
 title: 'GAP: q0 proton pin carries factor 2, F_Bor normalisation and fitted -12'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -31,3 +31,6 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 2026-12-08 (same thread, owner "Check vertex operators and associator"): KZ associator in the charge insertion, preregistered. Phi_KZ exact (matched Frobenius series, 45 digits). With the associator the adjacent insertion cancels exactly (tr(Phi^-1 Q23 Phi V^3) = -tr(Q12 V^3) in the KZ picture); no hit. Charge insertions are picture-dependent (Jimbo vs KZ). Lean QOU/MassTheory/AssociatorChargeReflection.lean (reversal identity). PR #13044 commit 35c1134db.
 
 2026-12-08 00:50Z (owner "Go"): K1 = 0 proved in Lean (trace_adjacent_associator_insertion_eq_zero): in the KZ picture V^3 + V^-3 = 2E + (tau^3 - 3 tau)(1 - E), so traceless charges orthogonal to the spin-3/2 line cancel. Jimbo picture breaks VE = E. Commit ab01317e0.
+
+## Claim 2026-12-19 14:45Z (thread "Finish flavour mass PRs")
+Claimed on sibling relay. Time-boxed angle: test, preregistered and in exact arithmetic, whether the [3]_q!/q^3 normaliser (= Schur element c_sign of the sign block, which has Markov weight y_(1^3)=0 under convention D) arises from comparing tr_M with the symmetrising trace tau = sum chi/c_chi on beta_Bor, with no k chosen. Any result that moves q0 goes to the owner on a card; no q0 change without the owner's tap.
