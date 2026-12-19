@@ -26,7 +26,8 @@ exact rationals; all radial algebra is in arb ball arithmetic (python-flint).
 No float64 anywhere. The script is checked against brute_third_order.py (plain
 Slater-Condon determinants) on small bases before it is used.
 
-Usage: python3 li_third_order.py --val 2s|2p|he --N 4 --L 2 --rates 1,1/2,2
+Usage: python3 li_third_order.py --val 2s|2p|3s|he --N 4 --L 2 --rates 1,1/2,2 [--core 1s2|ne]
+(--core ne: closed 1s^2 2s^2 2p^6 core, the sodium sequence; --val he means core only.)
 """
 import sys, time
 from collections import defaultdict
@@ -102,10 +103,13 @@ def ks(P, Q, R, S):
 
 
 class Engine:
-    def __init__(self, val, N, L, rates):
+    def __init__(self, val, N, L, rates, core="1s2"):
         self.B = B = Basis(N, L, rates)
-        r1s = B.find(0, mpm.mpf(-1) / 2)
-        self.occ = [(0, r1s, 0, 0), (0, r1s, 0, 1)]  # (l, radial, m, spin)
+        shells = [(1, 0)] if core == "1s2" else [(1, 0), (2, 0), (2, 1)]
+        self.occ = []  # (l, radial, m, spin)
+        for n, l in shells:
+            r = B.find(l, mpm.mpf(-1) / (2 * n * n))
+            self.occ += [(l, r, m, s) for m in range(-l, l + 1) for s in (0, 1)]
         if val is not None:
             n, l = val
             self.occ.append((l, B.find(l, mpm.mpf(-1) / (2 * n * n)), 0, 0))
@@ -647,9 +651,10 @@ if __name__ == "__main__":
     N = int(a[a.index("--N") + 1]) if "--N" in a else 2
     L = int(a[a.index("--L") + 1]) if "--L" in a else 1
     rates = tuple(Fr(x) for x in (a[a.index("--rates") + 1] if "--rates" in a else "1,1/2,2").split(","))
-    eng = Engine(val, N, L, rates)
+    core = a[a.index("--core") + 1] if "--core" in a else "1s2"
+    eng = Engine(val, N, L, rates, core)
     E1, E2, E3, terms, byl = eng.energies()
-    print(v, "N", N, "L", L, "rates", ",".join(map(str, rates)))
+    print(v, "core", core, "N", N, "L", L, "rates", ",".join(map(str, rates)))
     print("E1", E1.str(25))
     print("E2", E2.str(25))
     print("E3", E3.str(25))
