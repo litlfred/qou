@@ -198,7 +198,6 @@
     "computations/canonical-tr-m-helium4.witness.json",
     "computations/canonical-tr-m-three-path-comparison.witness.json",
     "computations/canonical-tr-m-via-rust.witness.json",
-    "computations/canonical-with-proper-tower.witness.json",
     "computations/cap-free-trm-prototype.witness.json",
     "computations/charge-symmetric-coulomb-binding.witness.json",
     "computations/charm-composite-volume.witness.json",
