@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T01:24:08.378Z",
+  "generated": "2026-12-19T01:35:29.144Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -1302,7 +1302,7 @@
       "slug": "delta-q-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:delta-q-decoration",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.delta_q"
@@ -3903,7 +3903,7 @@
       "slug": "q-dimension-layer",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:q-dimension-layer",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.qDimensionLayer"
@@ -5271,7 +5271,7 @@
       "slug": "torus-knot-top-channel-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:torus-knot-top-channel-decoration",
       "kind": "definition",
       "lean": "qou:QOU.TorusKnotTopChannel.topChannelDecoration"
