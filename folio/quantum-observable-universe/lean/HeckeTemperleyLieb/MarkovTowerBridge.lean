@@ -228,7 +228,7 @@ to a general element. -/
 theorem towerE_eq_of_spanning
     (ιlow : Hlow →ₐ[R] Hn) (εlow : Hn →ₗ[R] Hlow) (n : ℕ) (z : R)
     (instCE : HeckeConditionalExpectation R q rank Hlow Hn σn ιlow εlow)
-    (instMk : @HeckeMarkovExpectation R _ q rank Hlow Hn _ _ _ _ σn _
+    (instMk : @HeckeMarkovExpectation R _ _ q rank Hlow Hn _ _ _ _ σn _
       ιlow εlow instCE n z)
     (a : Hlow) (s : Finset ℕ) (b c : ℕ → Hlow) :
     ιlow (εlow (ιlow a + ∑ i ∈ s, ιlow (b i) * σn n * ιlow (c i)))
@@ -250,7 +250,7 @@ of which has an instance. -/
 theorem gwg_trace_towerE_of_spanning
     (ιlow : Hlow →ₐ[R] Hn) (εlow : Hn →ₗ[R] Hlow) (n : ℕ) (z hbar : R)
     (instCE : HeckeConditionalExpectation R q rank Hlow Hn σn ιlow εlow)
-    (instMk : @HeckeMarkovExpectation R _ q rank Hlow Hn _ _ _ _ σn _
+    (instMk : @HeckeMarkovExpectation R _ _ q rank Hlow Hn _ _ _ _ σn _
       ιlow εlow instCE n z)
     (instSp : HeckeCosetSpanning R q rank Hlow Hn σn ιlow n)
     (tr : Hn → R) (g : Hn)
