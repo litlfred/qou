@@ -422,7 +422,8 @@ theorem range_jimbo_eq_commutant [LinearOrder L] [IsStrictOrderedRing L] [NeZero
     (q : L) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
     LinearMap.range (jimbo d q hq m).toLinearMap = commutant (uqGens q m) :=
   range_jimbo_eq_commutant_of_hstar q hq hq2 m
-    (hstar_occWeights q hq (sub_inv_ne_zero_of_notRootOfUnity hq hq2) hq2 m)
+    (le_of_eq_of_le (Finset.sum_congr rfl fun μ _ => by rw [hwSpaceOf_inv_eq])
+      (hstar_occWeights (d := d) q hq (sub_inv_ne_zero_of_notRootOfUnity hq hq2) hq2 m))
 
 end Bound
 

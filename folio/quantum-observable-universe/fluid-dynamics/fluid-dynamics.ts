@@ -20,6 +20,7 @@ export default chapter({
       label: "sec:q-hydrodynamics",
       blocks: [
         "fluid-dynamics-intro",
+        "fluid-dynamics-chapter-thread",
         "brane-fluid",
         "quantum-volume-interpretation",
         "equatorial-polar-kinetic-and-simplicial-hodge",
@@ -29,7 +30,6 @@ export default chapter({
         "three-strand-port-cap",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
-        "equatorial-polar-kinetic-and-simplicial-hodge-benchmark",
         "half-twist-dihedral-framing-and-pion-sphere-ladder",
         "pauli-ladder-fermi-spacing",
         "half-twist-dihedral-framing-and-pion-sphere-ladder-proof",
@@ -37,7 +37,6 @@ export default chapter({
         "decay-energy-scale",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
-        "half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark",
       ],
     }),
 
@@ -69,93 +68,34 @@ export default chapter({
     }),
 
     section({
-      title: "Turbulence and acoustics",
+      title: "Turbulence and the $q$-cascade",
       label: "sec:turbulence-acoustics",
       blocks: [
         "turbulence-acoustics-intro",
         "q-turbulence-spectrum",
         "q-turbulence-prediction",
         "berry-vortex-moduli",
-        "acoustic-horizon-conditions",
-        "acoustic-horizon-thermodynamics",
-        "acoustic-gravitational-emergence",
       ],
     }),
 
-    section({
-      title: "Global regularity for $q > 1$",
-      label: "sec:q-ns-regularity",
-      blocks: [
-        "q-ns-regularity-intro",
-        "q-ns-wellposedness",
-        "q-ns-proof-strategy",
-        "p1-spectral-sobolev",
-        "quantum-peter-weyl",
-        "quantum-peter-weyl-proof",
-        "quantum-peter-weyl-casimir",
-        "p1-spectral-sobolev-proof",
-        "quantum-peter-weyl-interpretation",
-        "p1-nonlinear-uniqueness",
-        "q-ns-proof-details",
-        "q-bkm-criterion",
-        "q-bkm-criterion-interpretation",
-      ],
-    }),
 
-    section({
-      title: "Levi vorticity twist and NS-regular observability",
-      label: "sec:ns-obstruction-statement",
-      blocks: [
-        "ns-obstruction-intro",
-        "ns-regular-qou",
-        "observability-in-fluid-context",
-        "observability-independent-motivation",
-        "observability-independent-motivation-table-data",
-      ],
-    }),
 
     section({
       title: "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
       label: "sec:aether-line-bundle-ns-euler-class",
       blocks: [
-        "aether-line-bundle-ns-euler-intro",
-        "substrate-gm-torsion",
-        "ns-obstruction",
+        "aether-line-bundle-ns-euler-class-intro",
         "ns-obstruction-spectral-gap",
-        "ns-classical-formulation",
-        "blowup-regularity-as-lifting",
-        "blowup-local-cohomology-origin",
         "blowup-topological-selection",
       ],
     }),
 
-    section({
-      title: "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows",
-      label: "sec:ns-obstruction-tower-mtc",
-      blocks: [
-        "intro-ns-obstruction-tower-mtc",
-        "ns-obstruction-tower",
-        "ns-obstruction-tower-summary",
-        "ns-obstruction-computation",
-        "ns-obstruction-computation-asymptotic",
-        "ns-obstruction-computation-interpretation",
-        "ns-kummer-specialisation",
-        "ns-kummer-specialisation-consequence",
-        "ns-singularity-descartes",
-        "ns-singularity-descartes-proof",
-        "ns-singularity-descartes-interpretation",
-        "torus-ns-regular",
-        "torus-ns-regular-table-data",
-        "reeb-beltrami-regular-flow",
-        "reeb-beltrami-regular-flow-proof",
-        "reeb-beltrami-regular-flow-scope",
-      ],
-    }),
 
     section({
       title: "Observable modular tensor categories and non-symmetric braiding at roots of unity",
       label: "sec:observable-mtc-root-of-unity-braiding",
       blocks: [
+        "intro-ns-obstruction-tower-mtc",
         "observable-mtc-braiding-intro",
         "observable-mtc",
         "observable-mtc-remark",
@@ -166,7 +106,7 @@ export default chapter({
     }),
 
     section({
-      title: "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
+      title: "Regularity breakdown and critical-exponent universality",
       label: "sec:ns-approaches",
       blocks: [
         "ns-approaches-intro",
