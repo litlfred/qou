@@ -292,6 +292,7 @@ import HeckeTemperleyLieb.MarkovTraceClassicalLimit
 import HeckeTemperleyLieb.MarkovTraceOnHecke
 import HeckeTemperleyLieb.MarkovTraceOnHeckeInstances
 import HeckeTemperleyLieb.MarkovTraceQuotient
+import HeckeTemperleyLieb.MarkovTraceUniqueness
 import HeckeTemperleyLieb.MatRepEquiv
 import HeckeTemperleyLieb.Mathas37TranspositionSelectionRule
 import HeckeTemperleyLieb.Mathlib.StandardYoungTableau
@@ -2666,6 +2667,8 @@ import QOU.PreTranscription.T2N12BidoubletConjugation
 import QOU.StandardModel.OnShellHiggsMechanism
 import QOU.PreTranscription.T2ChebyshevKineticErrorOrder
 import QOU.PreTranscription.T2SlotLevelShiftDual
+import QOU.PreTranscription.T2CoactionDefect
+import QOU.PreTranscription.T2DqVaryingParameter
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
 import QOU.QBeta.ClaspTrace
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper

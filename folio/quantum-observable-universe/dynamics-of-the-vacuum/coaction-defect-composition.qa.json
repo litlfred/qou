@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c5ed8d5e6c1b",
+          "ts": "fda07748f616",
+          "lean": "acc20ce91e20",
+          "lean_statement": "c2d31fba4f60"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:28:08.276Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Items 1, 2, 3 (three factors) match coaction_defect_composition exactly after translating f≫g = g∘f and A◁g = 1_A⊗g. Drift: the statement also claims 'in a longer chain each factor contributes its own defect, with the factors after it whiskered by 1_A and the factors before it unchanged' for chains of any length; Lean proves only the three-factor case (defect_comp₃), and the narrative proof does not prove the general case (an induction on chain length). Either state the general chain as a remark or prove it (List-indexed composite) in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "3c59ca95f7c0",
+          "ts": "fda07748f616",
+          "lean": "acc20ce91e20",
+          "lean_statement": "c2d31fba4f60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:29:58.574Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Arbitrary-length chain claim removed; item 3 is now the three-factor telescoping, matching defect_comp3. Order translation checked: Def(f)>>(A<|g) + f>>Def(g) = (1_A x g)Def(f) + Def(g)f; item 2 colinear-left/right and colinear_comp match; Def(1)=0 matches defect_id. Lean uses only Preadditive + MonoidalCategory, no coaction axioms, as the remark says. Closing remark (one non-colinear factor carried through) is iterated item 2, informal and harmless. Proof explains insert-and-remove mechanism. Lean compiles."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:29:58.574Z"
+}
