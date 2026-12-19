@@ -99,3 +99,41 @@ derivation.
 **Status.** In this model the spin route needs a decision about how spin and flavour are braided
 together. It goes back to the owner. Scope (a): this is the outcome of these two models only, and
 it does not exclude a spin–flavour magnetic term.
+
+## Spin route, stage 2: the gl₄ model, states picked by the insertion
+
+Owner card 15:59Z: "gl4, insertion picks states". Probe:
+`computations/qcov/qcov_spin_route_gl4_magnetic_probe.py` (exact, sympy). Preregistered tests (2) and
+(3) above, now run in the gl₄ model.
+
+**Method.** `H = Σ_{i<j} Q_iQ_j (2X_ij − 1)`, where `X_ij` is the spin swap, on the proton and neutron
+weight spaces (spin two up, one down). The covariant part on the q-symmetric isotype is `e H e`, with
+`e` the central idempotent of the trivial Hecke character (rank 2 on each weight space). The two
+states are the eigenvectors of that 2 × 2 block. No input is added.
+
+**Result.**
+
+| | state 1 | state 2 |
+|---|---|---|
+| proton weight | `2(q² + 4q + 1 − √D)/(9(q² + 1))` | `2(q² + 4q + 1 + √D)/(9(q² + 1))` |
+| neutron weight | `−1/3` | `(7q² + 4q + 7)/(9(q² + 1))` |
+
+Here `D = 13q⁴ − 16q³ + 42q² − 16q + 13`.
+
+- **Test (2) passes.** At `q = 1` the eigenvalues are `0, 4/3` (proton side) and `−1/3, 1` (neutron
+  side). Those are exactly the classical De Rújula–Georgi–Glashow values `Σ QᵢQⱼ⟨σᵢ·σⱼ⟩` for Δ⁺, p,
+  Δ⁰ and n. At `q = 1` the insertion does pick the spin states.
+- **Test (3).** At generic `q` the p − n magnetic splitting is nonzero:
+  `(7q² + 4q + 7)/(9(q² + 1)) − 2(q² + 4q + 1 + √D)/(9(q² + 1))`. It is algebraic in `q`, not
+  rational, because the proton block has a square root. At the proton pin `q₀` it is ≈ −0.33213,
+  against −1/3 at `q = 1`. The neutron Δ⁰ eigenvalue stays exactly `−1/3`.
+
+**What this does and does not settle.**
+- Derived, with no input: the shape of the covariant magnetic n − p term, and its `q`-dependence
+  relative to the classical value.
+- Not derived: the overall magnetic scale (`⟨1/(mᵢmⱼ r³)⟩` in DGG), so `c_em` stays open.
+- The insertion uses the classical spin swap `X_ij`. A q-deformed exchange is another choice, and
+  it was not tested here.
+- The bean's `b` lives on the flavour-only weight space. Here the `M`-type term is realised through
+  spin, so the flavour `b` is not computed in this model.
+- No Lean yet. This is a probe result, labelled as one. The bean stays open.
