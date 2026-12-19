@@ -989,7 +989,7 @@ No. `SlotStatisticSwap.exclusion_neg_eq_bosonic` shows that the slot depends on 
 factor ℓ (exclusion ln(1 + y) or bosonic −ln(1 − y)) and the sign of the level ladder
 (±q^{−(2m+1)}, type 1 or type −1 Verma module). Only their product is visible, since
 (exclusion, −ladder) = (bosonic, +ladder). The ladder sign is already fixed by the definitions: the
-levels are the de-framing by θ = +q² (`FramingLevels.theta_plus`, `level_weight_eq_deframing`), and
+levels are the de-framing by θ = +q² (`FramingLevels.theta_plus_field`, `level_weight_eq_deframing`), and
 the calibration's root clause fixes q > 1. Neither fixes ℓ. N18 does not fix ℓ either:
 `SlotLogUniqueness` forces the cost to be the logarithm of the joint factor, but whether a level's own
 factor is 1 + y (exterior Fock trace) or (1 − y)⁻¹ (symmetric) comes before that. So N20 stays as one
