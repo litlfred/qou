@@ -1,5 +1,5 @@
 import QOU.Core.CategoricalFoundations
-import QOU.Core.VacuumAlgebra
+import MathlibExt.VacuumAlgebra
 import QOU.Core.FreeFinRigid
 import Mathlib.CategoryTheory.Action.Monoidal
 import Mathlib.CategoryTheory.Action.Limits
@@ -694,9 +694,9 @@ lemma coformA_snake_right :
 
 /-- the transcribed coform is the determinant coform of `R²` -/
 lemma transcribedCoform_eq :
-    QOU.VacuumAlgebra.transcribedCoform
+    MathlibExt.VacuumAlgebra.transcribedCoform
         (Action.forget (FreeFinModuleCat R) G ⋙ (isFreeFin R).ι) (coformA (R := R)) =
-      QOU.VacuumAlgebra.detCoform R := by
+      MathlibExt.VacuumAlgebra.detCoform R := by
   change coformL (R := R) (1 : R) = _
   rw [coformL_apply, one_smul]
   rfl
@@ -755,11 +755,11 @@ noncomputable def z2QOU [Nontrivial R] [IsNoetherianRing R] (h2 : IsUnit (2 : R)
   coform_snake_left := coformA_snake_left
   coform_snake_right := coformA_snake_right
   vacuumNoetherian := by
-    change QOU.VacuumAlgebra.IsNoetherianAlg (QOU.VacuumAlgebra.Vac R
-      (QOU.VacuumAlgebra.transcribedCoform
+    change MathlibExt.VacuumAlgebra.IsNoetherianAlg (MathlibExt.VacuumAlgebra.Vac R
+      (MathlibExt.VacuumAlgebra.transcribedCoform
         (Action.forget (FreeFinModuleCat R) G ⋙ (isFreeFin R).ι) (coformA (R := R))))
     rw [transcribedCoform_eq]
-    exact QOU.VacuumAlgebra.isNoetherianAlg_det R
+    exact MathlibExt.VacuumAlgebra.isNoetherianAlg_det R
 
 /-- Companion `SemisimpleBlockData` witness for `z2QOU` (`qou-ig2d`). -/
 noncomputable def z2SemisimpleBlockData [Nontrivial R] [IsNoetherianRing R] (h2 : IsUnit (2 : R)) :

@@ -39,7 +39,7 @@ Ring-first: no field, no `q`, no real numbers, no empirical input.
 
 set_option autoImplicit false
 
-namespace QOU.VacuumAlgebra
+namespace MathlibExt.VacuumAlgebra
 
 open TensorProduct
 
@@ -208,11 +208,11 @@ lemma quantumPlane_comm (a b : R) (ha : IsUnit a) :
 
 end det
 
-end QOU.VacuumAlgebra
+end MathlibExt.VacuumAlgebra
 
 /-! ### Transcribing a coform -/
 
-namespace QOU.VacuumAlgebra
+namespace MathlibExt.VacuumAlgebra
 
 open CategoryTheory MonoidalCategory TensorProduct
 
@@ -225,4 +225,4 @@ noncomputable def transcribedCoform {R : Type w} [CommRing R] {C : Type u'} [Cat
     (η : 𝟙_ C ⟶ V ⊗ V) : (τ.obj V) ⊗[R] (τ.obj V) :=
   (Functor.LaxMonoidal.ε τ ≫ τ.map η ≫ Functor.OplaxMonoidal.δ τ V V).hom (1 : R)
 
-end QOU.VacuumAlgebra
+end MathlibExt.VacuumAlgebra

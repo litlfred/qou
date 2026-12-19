@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-snake-identity",
     "papers/quantum-observable-universe/blocks/def-categorical-trace",
-    "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/ex-universal-temperley-lieb-vacuum-ring"
   ],
   "proofs": [
