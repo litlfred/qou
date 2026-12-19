@@ -1,29 +1,22 @@
-**Scope.** This proof assumes [the Borromean quark model](#def:borromean-quark), which supplies the two single-wrap net coefficients $\mathrm{net}(p) = 1 - \tfrac h2$ and $\mathrm{net}(n) = 1 - \tfrac{3h}{2} + \tfrac{h^2}{2}$, and it takes the $Q$-value in the form $\mathfrak{Q}_\beta = |\mathrm{net}(n) - \mathrm{net}(p)|\,\mathfrak{E}_0$ with $\mathfrak{E}_0 = m_e/(q(q-1))$, as in the statement. Both are inputs, not results proved here. Granted them, the identity is exact; it holds for every value of $\Delta\mathrm{tr}$ and says nothing about whether the dressed functional matches the deuteron's binding energy.
+**Scope.** This proof assumes [the Borromean quark model](#def:borromean-quark), which supplies the single-wrap elements $p$ and $n$. Granted them, every step is an identity in $\mathbb{Z}[q, q^{-1}]$ and needs no order and no division except by $q^2 + 1$ in the Markov weights.
 
-The idea is that the neutron and proton net coefficients differ by a multiple of the proton coefficient itself: $\mathrm{net}(n) - \mathrm{net}(p) = -h\,\mathrm{net}(p)$. The $Q$-value is built from that difference, so it is $h$ times the proton coefficient times the energy scale. The binding dressing is the proton coefficient times the same energy scale. The two therefore differ by exactly one factor of $h$, and dividing by $h$ turns one into the other.
+The idea is that characters are linear, so it suffices to evaluate each character on the difference $n - p = \tfrac{h^2}{2}\gamma - \tfrac h2\sigma_0 - \tfrac h2\sigma_1$, whose $L_+$ parts have cancelled.
 
-**Step 1: the net difference factors through $\mathrm{net}(p)$.** Subtracting the two coefficients,
-$$
-\mathrm{net}(n) - \mathrm{net}(p) = \Bigl(1 - \tfrac{3h}{2} + \tfrac{h^2}{2}\Bigr) - \Bigl(1 - \tfrac h2\Bigr) = -h + \tfrac{h^2}{2} = -h\Bigl(1 - \tfrac h2\Bigr) = -h\,\mathrm{net}(p).
-$$
-This is a polynomial identity in $h$: it uses no division and no sign information, so it holds over any commutative ring containing $h$. It is the structural core of the proposition: the change in net coefficient from proton to neutron is proportional to the proton's own coefficient.
+**Step 1: the two-dimensional channel.** On $\gamma, \sigma_0, \sigma_1$ the character $\chi_{(2,1)}$ takes the values $2, h, h$, so $\chi_{(2,1)}(n - p) = h^2 - \tfrac h2 h - \tfrac h2 h = 0$. The two nucleons have the same two-dimensional character.
 
-**Step 2: removing the absolute value.** The $Q$-value uses $|\mathrm{net}(n) - \mathrm{net}(p)|$, so the sign of $-h\,\mathrm{net}(p)$ is needed. In the aether regime $q > 1$ one has $0 < h < 2$. Then $h > 0$, and $\mathrm{net}(p) = 1 - \tfrac h2 > 0$ because $h < 2$. Hence $-h\,\mathrm{net}(p) < 0$ and
+**Step 2: the trivial channel.** With $\chi_{(3)}(T_w) = q^{\ell(w)}$,
 $$
-|\mathrm{net}(n) - \mathrm{net}(p)| = h\,\mathrm{net}(p).
+\chi_{(3)}(n - p) = \tfrac{h^2}{2} - hq = -\frac hq\Bigl(q^2 - \tfrac{hq}{2}\Bigr) = -\frac hq\,\chi_{(3)}(p),
 $$
-This is the one place where the order on the real numbers is used; without $0 < h < 2$ the absolute value could not be resolved and the statement would need a sign.
+using $\chi_{(3)}(p) = q^2 - \tfrac h2 q$ and $h^2/2 = (h/q)(hq/2)$.
 
-**Step 3: the $Q$-value.** Substituting Step 2 into the $Q$-value gives
+**Step 3: the sign channel.** With $\chi_{(1,1,1)}(T_w) = (-q^{-1})^{\ell(w)}$,
 $$
-\mathfrak{Q}_\beta = \mathfrak{E}_0\,h\,\mathrm{net}(p).
+\chi_{(1,1,1)}(n - p) = \tfrac{h^2}{2} + \frac hq = hq\Bigl(q^{-2} + \frac{h}{2q}\Bigr) = hq\,\chi_{(1,1,1)}(p).
 $$
-This agrees with the closed form $\mathfrak{Q}_\beta = m_e(2-h)h/(2q(q-1))$ of [the symbolic $Q$-value](#prop:neutron-qvalue-symbolic), since $h\,\mathrm{net}(p) = h(2-h)/2$.
 
-**Step 4: the binding dressing.** Since $h > 0$, Step 3 may be divided by $h$, giving $\mathfrak{E}_0\,\mathrm{net}(p) = \mathfrak{Q}_\beta/h$. Here $\mathfrak{E}_0$ is well defined because $q > 1$ makes $q(q-1) \neq 0$. Multiplying by an arbitrary $\Delta\mathrm{tr}$ gives
-$$
-\mathfrak{E}_0\cdot\mathrm{net}(p)\cdot\Delta\mathrm{tr} = \mathfrak{Q}_\beta\cdot\frac{\Delta\mathrm{tr}}{h},
-$$
-which is the claim. The dressing factor $1 - \tfrac h2$ in the deuteron functional is therefore not a new parameter. It is the proton coefficient that already appears in the $Q$-value.
+**Step 4: the trace.** At $z = q^3/(q^2+1)$ the Markov trace is $\mathrm{tr}_M = y_{(3)}\chi_{(3)} + y_{(2,1)}\chi_{(2,1)}$ with $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$ and no sign term. This is checked on the six basis words: for example on $\sigma_0\sigma_1\sigma_0$ both sides give $hz^2 + z$, because $(q^2+1)^2(hz^2 + z) = q^7 + q^3 = (q^4+1)q^3$. Applying it to $n - p$ and using Steps 1 and 2 gives $\mathrm{tr}_M(n - p) = -\tfrac hq\,y_{(3)}\chi_{(3)}(p)$.
 
-**Bar parity.** The [bar involution](#def:bar-involution) $q \mapsto q^{-1}$ sends $h$ to $-h$. So $\mathrm{net}(p) = 1 - \tfrac h2$ goes to $1 + \tfrac h2$ and has no definite parity, and the two sides of the identity are related by the odd factor $h$, not split into even and odd parts. ∎
+**Step 5: the $Q$-value.** For $q > 1$ we have $h > 0$ and $\chi_{(3)}(p) = q(q - \tfrac h2) = \tfrac{q^2 + 1}{2} > 0$, so $|\mathrm{tr}_M(n-p)| = \tfrac hq\,y_{(3)}\chi_{(3)}(p)$, and multiplying by $E_0$ gives the stated form of $\mathfrak{Q}_\beta$. ∎
+
+The Lean proofs state the nucleons doubled, $2p$ and $2n$, so that no $\tfrac12$ appears, and work over any commutative ring with $q\,q^{-1} = 1$ and $w\,(q^2+1) = 1$ (`QOU.MassTheory.NucleonCharacterChannels`).

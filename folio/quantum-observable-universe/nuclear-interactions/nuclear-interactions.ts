@@ -304,7 +304,6 @@ export default chapter({
         "deuteron-binding-dressing-proton-net-proof",
         "qbeta-counit-closed-form",
         "qbeta-counit-closed-form-proof",
-        "qbeta-counit-transition",
         "qbeta-trace-counit-convergence",
         "delta-pre-archimedean",
         "delta-pre-archimedean-proof",
@@ -312,15 +311,12 @@ export default chapter({
     }),
 
     section({
-      title: "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability",
+      title: "Deeper Brane-Tower Terms and Deficit Observability",
       label: "sec:qbeta-spectral-bridge-silver-null",
       blocks: [
         "transfer-beta-decay-q-beta-spectral-intro",
         "archimedean-remainder-exponential-decay",
         "q-beta-form-a-n1-symbolic-table-data",
-        "silver-ratio-beta-decay-null",
-        "silver-ratio-beta-decay-null-proof",
-        "silver-ratio-beta-decay-null-interpretation",
         "q-value-transition",
         "beta-decay-interpretation",
         "nucleon-nf-observability",

@@ -78,7 +78,7 @@ def main():
                 row.update({"eps_W_at_q0": str(sp.N(eps.subs(q, Q0), 12)), "Q_MeV_at_q0": str(Qv),
                             "Q_vs_codata_pct": str(sp.N((Qv / QB_CODATA - 1) * 100, 6))})
             rows.append(row)
-    res = {"producer": "computations/probes/word_level_epsilon_probe.py", "bean": "qou-99qc",
+    res = {"scriptFile": "computations/probes/word_level_epsilon_probe.py", "bean": "qou-99qc",
            "arithmetic": "exact (sympy over Q(q)); q0 and m_e only for display",
            "q0_anchor": "proton (display only)",
            "q0Anchor": "proton", "q0Value": Q0_STR,

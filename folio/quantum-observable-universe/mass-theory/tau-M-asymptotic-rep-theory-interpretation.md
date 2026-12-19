@@ -1,6 +1,6 @@
 **Representation-theoretic structure of the rung coefficients**
 
-**1. Kashiwara crystal graph (the load-bearing anchor)**
+**1. Kashiwara crystal graph (the main anchor)**
 
 For each irreducible representation $V_\lambda$ of $U_q(\mathfrak{sl}_n)$ (and hence $H_n(q)$), the Kashiwara crystal $B(\lambda)$ contains $\dim V_\lambda$ vertices (one per standard Young tableau) and edges given by the $\tilde f_i$ operators. For $V_{(2,1)}$:
 
