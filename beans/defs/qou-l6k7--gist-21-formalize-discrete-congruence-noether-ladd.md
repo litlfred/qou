@@ -18,3 +18,12 @@ From Gist `35e9fe5c41880fc549b66e553a6bc00b` §2.1. Generalize Hattori–Takesue
 
 ## 2026-12-15 — literature check (PR #14568)
 The DOI given above for Hattori-Takesue, 10.1016/0167-2789(91)90130-2, resolves on Crossref to a different paper (Cenys, Lasiene, Pyragas, Physica D 52, 332-337). The correct citation is Physica D 49 (1991) 295-322, added as `hattori-takesue1991` without a DOI. `boykett2003` was added too.
+
+## 2026-12-19 proved (thread "Close Lean backing gaps and formalise gists")
+
+`QOU/Core/IdealizerNoetherLadder.lean` (local commit 4aac05fdbb; PR after #15878 merges). Over any ring `A` (not necessarily commutative), `T ∈ A`, two-sided ideal `I`:
+- `idealizer I T = {J : TJ − JT ∈ I}` is a `Subring` (closed under products); `commutator_mem` (closed under brackets); `le_idealizer` (contains I).
+- `mem_idealizer_iff_commute`: J ∈ N(I;T) iff [J] commutes with [T] in `A ⧸ I` (ring congruence quotient), so N(I;T)/I is the centraliser of [T] in A/I.
+- `idealizer_mono`: I ≤ I' ⇒ N(I;T) ≤ N(I';T), the emergent-invariant maps across the ladder; `mem_idealizer_bot`: at ⊥ it is the commutant.
+- `dual_commute_iff`: in first-order pairs a + εb (ε² = 0), exact conservation is [t₀,j₀] = 0 plus the first-order Noether condition [t₀,j₁] + [t₁,j₀] = 0.
+lean-direct exit 0; axioms ⊆ {propext, Quot.sound}. Not done: the dual-number pairs are a bare multiplication, not linked to a `DualNumber` ring instance with ideal (ε) inside the idealizer API (would need T3 Module tokens). Stays open until merged.
