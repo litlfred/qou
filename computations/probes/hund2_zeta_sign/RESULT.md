@@ -31,7 +31,7 @@ kernel alone, for every radial function:
 
 At the worst case, F^4 = F^2, the difference is still (20/147) F^2 > 0, so the
 inequality has room to spare. As a check, hydrogenic 3d orbitals give
-F^4/F^2 = 0.652 and a difference of 143/16128 hartree.
+F^4/F^2 = 15/23 ≈ 0.652 and a difference of 143/16128 hartree.
 
 So for every p and d shell, the largest-L term is the lowest of the largest-S terms.
 The assumptions are only:
