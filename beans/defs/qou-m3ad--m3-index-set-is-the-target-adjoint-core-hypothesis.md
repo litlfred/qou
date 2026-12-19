@@ -1,8 +1,7 @@
 ---
 # qou-m3ad
-$schema: bean/1.0.0
 title: 'M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -10,7 +9,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-19T18:59:00Z
 parent: b9cj
 ---
 
@@ -254,3 +253,7 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+
+## 2026-12-19 — claimed by thread 'Build the q-Clifford spin lift on SU_q(2)'
+Coordinator assignment (backup qou-r8nu). Session https://claude.ai/code/session_0151ZZK1AQgPjHBPvrXKF3Ma. Starting from Part 11's missing input: the region matrices M_R(x;q) for the six certified (-2,3,7) blocks (qou-x3iv Part 18/19).
