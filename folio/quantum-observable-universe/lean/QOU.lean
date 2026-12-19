@@ -1464,6 +1464,7 @@ import QOU.EightfoldWay.FlavourEvenPartLevel
 import QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover
 import QOU.EightfoldWay.FlavourColourDiscriminator
 import QOU.EightfoldWay.FlavourFundamentalMultiplets
+import QOU.EightfoldWay.FlavourLocalModuleSU3LevelOne
 import QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan
 import QOU.EightfoldWay.GaloisOrbitTransport
 import QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow

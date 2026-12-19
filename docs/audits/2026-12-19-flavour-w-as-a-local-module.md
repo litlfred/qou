@@ -68,3 +68,23 @@ Scope (a) throughout. W stays an axiom datum until (i) and (ii) are addressed.
 `hypercharge-glue-witt-class` (SU(3)₁ as a named level-one choice), `FlavourLevelSelection`
 (PSL(2,7) level-7 lead), `OctonionColourActionBaseModule` (colour SU(3) from 𝕆). None derives
 SU(3)₁ from SU(2)₄ or tests self-duality of local modules.
+
+## 4. Lean
+
+`QOU/EightfoldWay/FlavourLocalModuleSU3LevelOne.lean`, over a generic `[CommRing R]` with
+`ω² + ω + 1 = 0` and `3r² = 1` (no `Matrix`, no `Field`):
+
+- `resolved_entries`: the fixed-point entries `(S_ff ± x)/2`, where `S_ff = -r` from the
+  SU(2)₄ data and `x = r(2ω + 1)`, equal `rω` and `rω²`.
+- `phase_sq`: `x² = -1`.
+- `S_sq_eq_C`: `S² = C`, the swap of `f₊` and `f₋` (non-self-dual).
+- `S_mul_Sbar`: unitarity.
+- `ST_cube`: `(ST)³ = x·S²` with `T = diag(1, ω, ω)`.
+- Verlinde fusion `fusion_11_c`, `fusion_12_c`: `f₊ ⊗ f₊ = f₋` and `f₊ ⊗ f₋ = 𝟙`.
+- `flavour_condition`: `Hom(𝟙, f₊ ⊗ f₊) = 0`.
+
+Lean-direct exit 0. `#print axioms` gives propext, Classical.choice and Quot.sound only. No
+sorry and no native_decide.
+
+The file checks the k = 4 data. It does not derive the level, and it does not place the data
+at q₀.
