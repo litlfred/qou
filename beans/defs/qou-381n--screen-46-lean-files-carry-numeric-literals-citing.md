@@ -561,3 +561,17 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 ## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
 The one confirmed defect (JetOrderIndependence matrix) is already fixed on main (-11/4). The 19 env-blocked candidates can now run in a container with mpmath + pyhecke_native; option-B decision still with owner.
+
+## 2026-12-19 — option A run to completion: 30 of 34 current, no Lean literal moved (PR #15847)
+
+The environment blocker from 2026-09-14 is gone. This run used mpmath 1.3.0 (the version most of these witnesses record), built `pyhecke_native` 0.9.0 from `crates/pyhecke-native`, and installed SnapPy 3.3.2. The screen has grown to 85 stage-1 candidates, 34 of them stage-2.
+
+Every stage-2 producer was re-run. **30 of 34 are current**: a second run confirmed each one rewrote its witness with the live scriptHash, and every Lean literal it shares with the stale witness still comes out. The other four:
+- `qbeta_decay_sdp_extended_ck` refuses by design; it is a convention-C extractor (qou-cds1);
+- `nuclear_binding_triangulation_stokes_probe` needs the Rust `qou-gg-cli` binary;
+- `delta_lambda_imme_triplet` runs over 20 minutes;
+- `knot_volumes.py` is a library module and writes no witness.
+
+No Lean file changes. Ledger: `docs/audits/lean-literal-provenance-ledger.json`; write-up: `docs/audits/2026-12-19-lean-literal-provenance-triage.md`.
+
+Still open: whether to wire the screen into a gate (option B) or leave it unwired (option C). That is the owner's call. The evidence now favours C, since every pair that could be run was a false alarm (30 of 30).
