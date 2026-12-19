@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/bb4c2dab0ebc743b80384c0520ae11a97df8c61e}{\texttt{bb4c2dab0}})}
+\date{2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/c5f28a9a2a012da9d996dc476d8209d8759f0def}{\texttt{c5f28a9a2}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/bb4c2dab0ebc743b80384c0520ae11a97df8c61e}{\texttt{bb4c2dab0}})}
+{\large 2026-12-18 (commit \href{https://github.com/litlfred/qou/commit/c5f28a9a2a012da9d996dc476d8209d8759f0def}{\texttt{c5f28a9a2}})}
 \end{center}
 
 \vspace{0.8em}
@@ -6326,7 +6326,7 @@ The mirror $q \mapsto q^{-1}$ is not the map that swaps the two Hecke eigenvalue
   \label{prf:vacuum-loop-extension}
   \blockannot[drafted]{prf:vacuum-loop-extension}{}{quantum-observable-universe/quantum-observable-universes/vacuum-loop-extension-proof.md}
   \uses{prop:vacuum-loop-extension}
-Everything follows from the single relation $q^2 + \delta q + 1 = 0$. Rewriting it as $q(-q - \delta) = 1$ shows that $q$ is a unit with the stated inverse, and $\delta = -(q + q^{-1})$ is the same equation divided by $q$. The polynomial $X^2 + \delta X + 1$ is monic of degree $2$, so the quotient is free on $1, q$.
+Everything follows from the single relation $q^2 + \delta q + 1 = 0$. Rewriting it as $q(-q - \delta) = 1$ shows that $q$ is a unit with the stated inverse, and $\delta = -(q + q^{-1})$ is the same equation divided by $q$. The polynomial $X^2 + \delta X + 1$ is monic of degree $2$, so the quotient is free on $1, q$: dividing any polynomial by it leaves a remainder $c_0 + c_1 X$, which gives every element of $S$ as $c_0 + c_1 q$, and the pair $c_0, c_1$ is unique because a non-zero polynomial of degree at most $1$ is never a multiple of a monic polynomial of degree $2$.
 
 The mirror exists because $q^{-1}$ is another root of the same polynomial: $(q^{-1})^2 +\allowbreak{} \delta q^{-1} +\allowbreak{} 1 =\allowbreak{} q^{-2}(1 +\allowbreak{} \delta q +\allowbreak{} q^2) =\allowbreak{} 0$. So $X \mapsto q^{-1}$ defines an algebra map $S \to S$; applied twice it sends $q$ to $(q^{-1})^{-1} = q$, so it is an involution.
 
@@ -6336,9 +6336,9 @@ The identity $h = (q+1)(1 - q^{-1})$ expands to $q - q^{-1} + 1 - 1$. The mirror
 
 For the idempotent, $e^2 = (r^2 + 2rh + h^2)/(4r^2)$, and $h^2 = \delta^2 - 4 = r^2$ turns the numerator into $2r(r + h)$, so $e^2 = e$. The mirror sends $r + h$ to $r - h$, and $(r - h)/(2r) = 1 - e$.
 
-Finally, with $A^2 = -q$, the element $-A q^{-1}$ is an inverse of $A$ because $A \cdot (-A q^{-1}) = q q^{-1} = 1$. Then $A^{-2} = A^2 q^{-2} = -q^{-1}$, so $-A^2 -\allowbreak{} A^{-2} =\allowbreak{} q +\allowbreak{} q^{-1} =\allowbreak{} -\delta$. The polynomial $X^2 + q$ is again monic of degree $2$, now over $S$, so the same power-basis argument makes $S[A]/(A^2 + q)$ free over $S$ on $1, A$: this is the one quadratic step. It needs $S$ nontrivial, which holds because $1$ is a basis vector of $S$ over the nontrivial ring $R$.
+Finally, with $A^2 = -q$, the element $-A q^{-1}$ is an inverse of $A$ because $A \cdot (-A q^{-1}) = q q^{-1} = 1$. Then $A^{-2} = A^2 q^{-2} = -q^{-1}$, so $-A^2 -\allowbreak{} A^{-2} =\allowbreak{} q +\allowbreak{} q^{-1} =\allowbreak{} -\delta$. The polynomial $X^2 + q$ is again monic of degree $2$, now over $S$, so the same division argument makes $S[A]/(A^2 + q)$ free over $S$ on $1, A$: this is the one quadratic step. It needs $S$ nontrivial, which holds because $1$ and $0$ have different coordinates $(1, 0)$ and $(0, 0)$ over the nontrivial ring $R$.
 
-The Lean theorem \texttt{vacuum\_\allowbreak{}loop\_\allowbreak{}extension} states the seven items together. The identities are ring identities, checked in Lean (mostly by \texttt{linear\_\allowbreak{}combination} from the defining relation; the basis comes from the power basis of a monic quadratic); no step uses an ordering, a square root in $\mathbb{R}$, or a measured value.
+The Lean theorem \texttt{vacuum\_\allowbreak{}loop\_\allowbreak{}extension} states the seven items together. The identities are ring identities, checked in Lean (mostly by \texttt{linear\_\allowbreak{}combination} from the defining relation; the basis comes from division with remainder by a monic quadratic, stated as existence and uniqueness of the coordinates); no step uses an ordering, a square root in $\mathbb{R}$, or a measured value.
 \end{proof}
 
 \begin{proposition}[{Braidings on Temperley–Lieb as roots of the loop quadratic}]
@@ -6366,7 +6366,7 @@ Item 5 is a statement about the real evaluation only: the discriminant is positi
   \uses{prop:tl-braiding-quadratic}
 Expand both triple products using $e_i^2 = \delta e_i$ and $e_i e_j e_i = e_i$. Terms with at most one $e$, and the terms $e_1e_2$, $e_2e_1$, appear symmetrically and cancel. What remains on the left is $(\alpha^2\beta +\allowbreak{} \delta\alpha\beta^2 +\allowbreak{} \beta^3)e_1$ and on the right the same coefficient times $e_2$, which is item 1. In Lean this is a \texttt{simp} normalisation followed by \texttt{module}.
 
-For item 2, the braid relation says the scalar $\beta(\alpha^2 +\allowbreak{} \delta\alpha\beta +\allowbreak{} \beta^2)$ kills $e_1 - e_2$. Under the no-torsion hypothesis that scalar is $0$, and since $\beta$ is a unit, $\alpha^2 +\allowbreak{} \delta\alpha\beta +\allowbreak{} \beta^2 =\allowbreak{} 0$; dividing by $\beta^2$ gives the quadratic in $u$. Conversely, a root $u = \alpha/\beta$ gives $\alpha^2 +\allowbreak{} \delta\alpha\beta +\allowbreak{} \beta^2 =\allowbreak{} \beta^2(u^2 +\allowbreak{} \delta u +\allowbreak{} 1) =\allowbreak{} 0$ (\texttt{quadratic\_\allowbreak{}of\_\allowbreak{}root}), and substituting this into item 1 gives the braid relation. In the standard representation $e_1 - e_2$ has an entry equal to $1$, so a scalar killing it is zero.
+For item 2, the braid relation says the scalar $\beta(\alpha^2 +\allowbreak{} \delta\alpha\beta +\allowbreak{} \beta^2)$ kills $e_1 - e_2$. Under the no-torsion hypothesis that scalar is $0$, and since $\beta$ is a unit, $\alpha^2 +\allowbreak{} \delta\alpha\beta +\allowbreak{} \beta^2 =\allowbreak{} 0$; dividing by $\beta^2$ gives the quadratic in $u$. Conversely, a root $u = \alpha/\beta$ gives $\alpha^2 +\allowbreak{} \delta\alpha\beta +\allowbreak{} \beta^2 =\allowbreak{} \beta^2(u^2 +\allowbreak{} \delta u +\allowbreak{} 1) =\allowbreak{} 0$ (\texttt{quadratic\_\allowbreak{}of\_\allowbreak{}root}), and substituting this into item 1 gives the braid relation. In the standard representation $e_1 - e_2$ has an entry equal to $1$, so a scalar killing it is zero. In Lean the $2 \times 2$ matrices are written ring-first as the algebra with basis $1, i, j, k$ and $i^2 = i$, $j^2 = 1$, $ij = k$, $ji = j - k$, through $E_{11} = i$, $E_{12} = k$, $E_{21} = j - k$, $E_{22} = 1 - i$, and there $e_1 - e_2$ has $j$-coordinate $-1$, which plays the same role.
 
 For item 3, $(u +\allowbreak{} e)(u^{-1} +\allowbreak{} e) =\allowbreak{} 1 +\allowbreak{} (u +\allowbreak{} u^{-1} +\allowbreak{} \delta)e$, and $u + u^{-1} = -\delta$ because $u$ is a root. Then $\sigma - \sigma^{-1} = u - u^{-1}$, and $(u -\allowbreak{} u^{-1})^2 =\allowbreak{} (u +\allowbreak{} u^{-1})^2 -\allowbreak{} 4 =\allowbreak{} \delta^2 -\allowbreak{} 4$.
 
@@ -34143,6 +34143,9 @@ construction after a particle is a convention inside the model, and the
 history above motivates the choice of objects without entering any
 definition or proof.
 
+\phantomsection\label{prose:knots-particles-confinement-chapter-thread}
+The chapter builds the dictionary between knots and particles and shows why some composites are confined. It starts from pairwise interactions and derives the nucleon from pair production. The hadron algebra, skein generation and the prime-knot dictionary under Schur--Weyl duality follow. Then come the electroweak carriers and the lepton ladder, Borromean baryons with Reidemeister invariance, and the confinement level with its cemetery group. The lepton--meson parallel and the electroweak content of the torus-link triplet come next, with charge--spin assignments and vacuum idempotents. Confined particles, the confinement category and shell-dressed atoms lead to atom and isotope words, magic shells and the categorical neutron and meson. Exercises and notes close the chapter.
+
 \phantomsection\label{sec:interactions-are-pairwise-intro}
 With the \refterm{hecke-algebra}{Iwahori–Hecke algebra} $H_n(q)$ (\hyperref[chap:path-integrals-braiding]{\emph{Braids and Knots}}) and the genus-four Bring surface $\Sigma_4$ (\hyperref[chap:brings-surface]{\emph{Bring's Surface}}) established, this chapter constructs the particle and confinement dictionary of the \refterm{quantum-observable-universe}{quantum observable universe}. A particle state is represented by a closed braid configuration on $\Sigma_4$, and an interaction is represented by a braid operator in $H_n(q)$.
 
@@ -38178,6 +38181,9 @@ On $H_3(q)$ the three blocks $(3)$, $(2,1)$, $(1,1,1)$ have twist scalars $q^6$,
 \section{Задачи: Hecke elements and normal form of the proton and neutron}
 \label{sec:kpc-zadachi}
 \sectionannot{sec:kpc-zadachi}
+\phantomsection\label{prose:kpc-zadachi-intro}
+Three exercises compute the Hecke elements of the proton and neutron, reduce the nucleon to its six-term normal form, and exhibit the proton as a Borromean hadron.
+
 \begin{example}[{Proton and neutron Hecke elements}]
   \label{ex:nucleon-hecke-element-examples}
   \blockannot[drafted]{ex:nucleon-hecke-element-examples}{}{quantum-observable-universe/knots-particles-confinement/nucleon-hecke-element-examples.md}
@@ -38217,6 +38223,9 @@ where $h_{\mathrm{A}} = q - q^{-1}$.
 \phantomsection\label{ex:nucleon-hecke-element-normal-form}\phantomsection\label{ex:hadron-proton}\section{Notes et remarques: quarks, hadrons and binding knots}
 \label{sec:kpc-complements}
 \sectionannot{sec:kpc-complements}
+\phantomsection\label{prose:kpc-complements-intro}
+These notes surround the knot--particle dictionary. They explain why pairwise interactions suffice, and they record the crossing properties of the up and down quarks and the step-by-step reduction of quark--antiquark production. They then treat hadrons: stability, operations, factorisation through tensor powers of $V$, and their place in the fibre. Next come boson links and skein operations, the typed crossing operator, and the invariants that separate the nucleons. The last notes cover the confinement level and the cemetery group, two exhaustive census theorems for leptons, bosons and Borromean words, and the transport of crystal-limit results to the generic fibre.
+
 \phantomsection\label{rem:two-particle-sufficiency}\phantomsection\label{rem:up-quark-properties}\phantomsection\label{rem:down-quark-properties}\begin{definition}[{Breit--Wheeler pair production (categorical)}]
   \label{def:breit-wheeler-pair-production}
   \blockannot[compiled]{def:breit-wheeler-pair-production}{QOU.MassTheory.BreitWheelerPairProduction}{quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.md}
@@ -38461,6 +38470,9 @@ dictionary against that classification, one derived entry ($I_3$ on the
 nucleon doublet), and a sharpened statement of what is missing.  The
 consolidated ledger is
 \hyperref[sec:eightfold-open-problems]{the open-problems section}.
+
+\phantomsection\label{prose:eightfold-way-chapter-thread}
+The chapter derives flavour structure from three-strand braiding. It obtains the $A_2$ root system and its $q$-deformed weight lattice, then splits $\mathbf{3} \otimes \bar{\mathbf{3}}$ into the meson octet. Colour follows from stabilising an octonion unit. Quantum Schur--Weyl duality then gives the Borromean decuplet and the baryon octet. Magnetic moments, the axial coupling and nonet mixing come next, and the chapter closes with the flavour--force dictionary and its open problems.
 
 \section{$q$-Deformed Weight Lattice and Flavor Charge Assignments}
 \label{sec:q-deformed-eightfold}
@@ -40653,6 +40665,9 @@ Multiplying $4 M_q^4 \Delta m_{\mathrm{HF}} =\allowbreak{} -2\mathcal{C}\,M_q\,\
 \section{Transfer Matrix and Topological Mass}
 \label{sec:transfer-matrix-mass}
 \sectionannot{sec:transfer-matrix-mass}
+\phantomsection\label{prose:mass-theory-chapter-thread}
+The chapter turns the mass endomorphism of Volume I into masses and binding energies. It moves in four arcs. The algebraic arc builds the transfer matrix and the Hecke normal form of the mass, then counts Wedderburn traces, splits energy by bar parity, and proves the transfer identities. It adds the Markov--Gram duality, Wenzl weights, Hoefsmit convergence and Gröbner--Shirshov backing, and the $\mathfrak{Q}_\beta$ gates, crystal bridge and spectral sequence. The geometric arc places vertex operators on the exceptional divisor. It then works through ideal tetrahedra and shape fields, Rogers--Abel identities and state integrals, and cyclotomic polylogarithms up to depth three. The binding arc sets up aether binding, the LP-dual and Jucys--Murphy machinery, Plancherel closure and the Littlewood--Richardson bridge, and ends in a derivation synthesis. The last arc applies all this: parity classification, the six-term formula, meson ratios and the atomic mass atlas. Open problems and seven sets of notes close the chapter.
+
 \phantomsection\label{sec:transfer-matrix-mass-intro}
 The categorical mass endomorphism assigns an algebraic invariant to each braid closure, yet a physical mass spectrum requires an operator that propagates local crossing weights along a closed worldline and extracts a level-independent trace. Within the five-step categorical pipeline—from the \refterm{braided-monoidal-category}{braided monoidal category} through the \refterm{hecke-algebra}{Iwahori–Hecke algebra} $H_n(q)$, the Bring-surface geometry, and the archimedean period realization $\tau_{\mathrm{arch}}$ to physical spectra—this chapter constructs the mass functional and traces its four mathematical faces:
 
@@ -65701,6 +65716,9 @@ The subsequent chapters apply this machinery to the many-body nuclear interactio
 \section{Compléments sur les matrices de transfert: Complements on Mass Traces}
 \label{sec:mass-complements-transfer}
 \sectionannot{sec:mass-complements-transfer}
+\phantomsection\label{prose:mass-complements-transfer-intro}
+These notes surround the mass trace. They record the Hecke-valuedness of the mass element, the skein decomposition and the topological ansatz. They then give arguments, marked as such, for the nuclear word classification, the Borromean--Catalan binding scale and the six-term weights, with comparisons to measurement kept apart. The section closes with chirality as the unique odd channel, the mirror-isobar split, the crystal weight and the Frobenius-antipode closure of the neutron tower.
+
 \phantomsection\label{rem:hecke-mass-element-remark}\begin{proof}[{Proof (sketch; Lean verified): Hecke mass trace conjecture}]
   \label{prf:hecke-mass-trace-sketch}
   \blockannot[drafted]{prf:hecke-mass-trace-sketch}{}{quantum-observable-universe/mass-theory/hecke-mass-trace-proof.md}
@@ -65824,6 +65842,9 @@ $\square$
 \phantomsection\label{rem:staircase-partition-remark}\phantomsection\label{rem:staircase-corner-hook-comparison}\phantomsection\label{rem:binding-scale-catalan-argument}\phantomsection\label{rem:commutative-chirality-vanishes-interpretation}\phantomsection\label{rem:level-zero-discards-braid-noncommutativity}\phantomsection\label{rem:beta-decay-transfer-matrix-comparison}\phantomsection\label{rem:transfer-matrix-operator-properties}\phantomsection\label{rem:lie-transfer-integrated}\phantomsection\label{rem:ground-state-ordering-derivation}\phantomsection\label{rem:flavor-split-aether-interpretation}\phantomsection\label{rem:mass-ordering-corrected}\phantomsection\label{rem:borromean-colored-jones-habiro-prior-art}\phantomsection\label{rem:borromean-markov-trace-closed-form-mass-layers}\phantomsection\label{rem:markov-trace-frobenius-selection-witness-table}\phantomsection\label{rem:borromean-markov-trace-closed-form-nuclear-braids}\phantomsection\label{rem:unit-modulus-eigenvalue-borromean-sign}\phantomsection\label{rem:markov-gram-bilinear-vs-star}\phantomsection\label{rem:interface-knot-markov-z-numerical}\phantomsection\label{rem:curvature-rank-gb-stratification-interpretation}\phantomsection\label{rem:archimedean-realization-functor-interpretation}\phantomsection\label{rem:two-filtration-bridge-general-argument}\section{Compléments sur l'anneau de Habiro: Complements on the Habiro Ring}
 \label{sec:mass-complements-habiro}
 \sectionannot{sec:mass-complements-habiro}
+\phantomsection\label{prose:mass-complements-habiro-intro}
+These notes surround the Habiro ring and the selection programmes. They motivate the adelic and motivic base rings, then read the LP dual variables and the SDP degeneracy at metallic coincidences. Next come the Hecke convergence bound, the volume perturbation, the $z$-Habiro ring and the two-row projection. A run of prior-art notes places the results against nuclear EFT, Springer's correspondence, Bring's $W(E_8)$, Milnor linking and $q$-difference connection theory. The notes close with the $\alpha$-cluster model, the coordination multiplicity, the electron period and the Wenzl operator.
+
 \phantomsection\label{rem:adelic-base-ring-integration}\phantomsection\label{rem:motivic-base-ring-canonicity}\phantomsection\label{rem:q-clt-jsj-mass-scaling}\phantomsection\label{rem:waist-pairing-bridge}\phantomsection\label{rem:operator-selection-lp-interpretation}\phantomsection\label{rem:borromean-hopf-energy-crossover}\begin{conjecture}[{Color superconductivity as Borromean-to-Hopf topological reconfiguration}]
   \label{conj:color-superconductivity-borromean}
   \blockannot[spec]{conj:color-superconductivity-borromean}{QOU.Archimedean.first_order_transition}{quantum-observable-universe/mass-theory/color-superconductivity-borromean.md}
@@ -65993,6 +66014,9 @@ of $(m_e, q_0)$. Total $2 + 1 = 3$.
 \phantomsection\label{rem:wenzl-A-operator-remark}\section{Compléments sur les pièces du dilogarithme: Complements on Dilogarithms}
 \label{sec:mass-complements-dilogarithm}
 \sectionannot{sec:mass-complements-dilogarithm}
+\phantomsection\label{prose:mass-complements-dilogarithm-intro}
+These notes surround the dilogarithm pieces and the $c_k$ ladder. They read the bar-parity split as $\sinh$ and $\cosh$, and extract $c_k$ from algebraic reduction rules and multi-link Jones values. They then treat the Habiro $q$-difference recursion, the odd-channel cubic and the convergence and direction gates of $\mathfrak{Q}_\beta$. The middle notes return to the Reeb field on the exceptional divisor, vertex operators and charge--mass duality. The section closes with the Markov-chain validation, its fluctuations, the classical limit, and the $(q,z)$-bicompletion.
+
 \phantomsection\label{rem:phi-b-bar-parity-interpretation}\phantomsection\label{rem:ck-extraction-from-algebraic-rules}\phantomsection\label{rem:multi-link-jones-q1-extension}\phantomsection\label{rem:typed-b3-sub-braid-extraction}\phantomsection\label{rem:q-beta-c-k-recursion-from-habiro-q-difference-comparison}\phantomsection\label{rem:q-beta-c-k-recursion-from-habiro-q-difference-interpretation}\phantomsection\label{rem:hahn-exton-connection-prior-art}\phantomsection\label{rem:qbeta-odd-carrier-hopf-cubic}\phantomsection\label{rem:q-beta-radius-of-convergence-gate-evidence}\phantomsection\label{rem:q-beta-direction-sanity-gate-argument}\phantomsection\label{rem:q-beta-c-k-leading-bias-correction-identity-comparison}\phantomsection\label{rem:reeb-exceptional-divisor}\phantomsection\label{rem:vertex-operator-remark}\phantomsection\label{rem:hecke-charge-mass-duality}\phantomsection\label{rem:q-reeb-flow-on-color-coords-remark}\phantomsection\label{rem:breit-wheeler-vertex-literature}\phantomsection\label{rem:categorical-transfer-matrix-properties}\phantomsection\label{rem:hecke-markov-interpretation}\begin{table}[htbp]
   \centering
   \caption{Correspondence between Iwahori–Hecke algebraic objects and Markov transition operators}
@@ -66020,6 +66044,9 @@ Markov trace weights $w_\lambda$ & Probability measure on irreducible representa
 \phantomsection\label{rem:markov-lambda-knot-operations}\phantomsection\label{rem:q-gaussian-obstruction-at-q0-comparison}\phantomsection\label{rem:markov-chain-fluctuations}\phantomsection\label{rem:feynman-classical-limit-interpretation}\phantomsection\label{rem:kashiwara-jones-alternation-interpretation}\phantomsection\label{rem:rigid-monoidal-structural-gap-invariance-comparison}\phantomsection\label{rem:phi-q-categorical-truncation-interpretation}\phantomsection\label{rem:qz-bicompletion-properties}\phantomsection\label{rem:q-pochhammer-partial-product-remark}\section{Compléments sur la filtration de Vassiliev: Complements on Mass Towers}
 \label{sec:mass-complements-vassiliev}
 \sectionannot{sec:mass-complements-vassiliev}
+\phantomsection\label{prose:mass-complements-vassiliev-intro}
+These notes surround the mass tower. They evaluate the $q$-Rogers pentagon and tabulate what the archimedean realisation does to each structure. They then sketch the conjectured tower, its exact traces and its motivic rationale, and place the volume conjecture as the depth-two case. Next come the roles of the tower and the inputs it does not yet derive, positivity of volumes and their prior-art limits, and a mutant test of volume injectivity. The section closes with Jones faithfulness, the Pieri shift, the Kontsevich--Soibelman shortcut, the Vassiliev reading of the $h$-expansion and the Hecke quandle.
+
 \phantomsection\label{rem:q-rogers-pentagon-archimedean-comparison}\phantomsection\label{rem:archimedean-image-table}\begin{table}[htbp]
   \centering
   \caption{HOMFLYPT specialisations $(a, z)$ at $q_0$ and associated physical channels}
@@ -66100,6 +66127,9 @@ identically zero, $c = 1$. $\square$
 \phantomsection\label{rem:degree-two-baryon-weight-comparison}\phantomsection\label{rem:ks-multiplicativity-via-markov}\phantomsection\label{rem:vassiliev-filtration-mass-tower}\phantomsection\label{rem:hecke-quandle}\phantomsection\label{rem:knot-operator-bring-action}\section{Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals}
 \label{sec:mass-complements-jucys-murphy}
 \sectionannot{sec:mass-complements-jucys-murphy}
+\phantomsection\label{prose:mass-complements-jucys-murphy-intro}
+These notes surround the LP duals and the Jucys--Murphy elements. They show how $\Phi_q$ resums the trace series and what the recursive ascent costs. They then treat the $\beta$-decay sector, the bar parity of the Ohtsuki tower, and the residue sum read as braid holonomy and as a Strutinsky shell correction. Next come the many-body notes: binding density, per-partition corrections and three- and four-body correlations. The section closes with the cyclotomic orbit sums, the provenance of the light-isotope formula, the decay phase, the iterative LP-dual correction and the factorisation of the canonical trace over a chain.
+
 \phantomsection\label{rem:phi-q-resums-trace-series}\begin{table}[htbp]
   \centering
   \caption{Markov-trace and Plancherel power-sum representations of the mass-tower terms}
@@ -66502,6 +66532,9 @@ channels miss.  $\square$
 \phantomsection\label{rem:unstable-atom-decay-phase}\phantomsection\label{rem:unified-iterative-correction}\phantomsection\label{rem:frobenius-self-duality-forces-lp-dual-extraction-interpretation}\phantomsection\label{rem:body-number-expansion-classical-floor}\phantomsection\label{rem:canonical-trace-factorises-over-chain}\section{Compléments sur la mesure de Plancherel: Complements on Spectral Bounds}
 \label{sec:mass-complements-plancherel}
 \sectionannot{sec:mass-complements-plancherel}
+\phantomsection\label{prose:mass-complements-plancherel-intro}
+These notes surround the spectral bounds. They embed torus-chain pages on Bring's surface, note that Frenet framing is not an invariant, and read the bond constants as free energies. They then interpret the Jucys--Murphy and spin-involution results and the isospin grading. Next come scope notes on chirality, the Kontsevich--Soibelman finiteness shortcut, the $q$-dimension layer and the $A \ge 3$ binding extension. The section closes with the Plancherel weights, the curvature-rank strata, the Gram matrix and the spectral pattern of the knot factors.
+
 \phantomsection\label{rem:torus-chain-pages-on-bring}\phantomsection\label{rem:frenet-framing-is-not-an-invariant}\phantomsection\label{rem:pn-bond-cannot-be-extremal}\phantomsection\label{rem:bond-log-ratio-is-a-free-energy}\phantomsection\label{rem:jucys-murphy-central-elements-qou-comparison}\phantomsection\label{rem:jucys-murphy-central-elements-qou-interpretation}\phantomsection\label{rem:spin-involution-lp-dual-invariance-comparison}\phantomsection\label{rem:spin-involution-lp-dual-invariance-interpretation}\phantomsection\label{rem:lp-dual-scaling-conjecture}\phantomsection\label{rem:wigner-2-coefficient-interpretation}\phantomsection\label{rem:chirality-from-frobenius-self-pairing-scope}\phantomsection\label{rem:ks-finiteness-via-diamond-lemma}\phantomsection\label{rem:q-dimension-layer-remark}\phantomsection\label{rem:torus-knot-top-channel-decoration-remark}\phantomsection\label{rem:binding-alpha-shift-extension}\phantomsection\label{rem:binding-alpha-shift-extension-context}\phantomsection\label{rem:bound-state-frobenius-self-dual-channel}\phantomsection\label{rem:exterior-square-borromean-comparison}\phantomsection\label{rem:phi-q-categorical-truncation-argument}\phantomsection\label{rem:plancherel-weight-boundedness-comparison}\phantomsection\label{rem:plancherel-weight-boundedness-interpretation}\phantomsection\label{rem:spectral-sequence-collapse-strata}\phantomsection\label{rem:plancherel-term-7-formulation-comparison}\phantomsection\label{rem:confinement-curvature-rank}\phantomsection\label{rem:chirality-residue-mass-term-interpretation}\begin{proof}[{Proof (sketch; Lean verified): Sketch towards the unified curvature-rank mass formula}]
   \label{prf:unified-curvature-rank-mass-formula-sketch}
   \blockannot[drafted]{prf:unified-curvature-rank-mass-formula-sketch}{}{quantum-observable-universe/mass-theory/unified-curvature-rank-mass-formula-proof.md}
@@ -66606,6 +66639,9 @@ then, for $q$ not a root of unity, its kernel is exactly the locus $c_\lambda = 
 \section{Compléments sur les bases cristallines: Complements on Crystal Bases}
 \label{sec:mass-complements-crystal}
 \sectionannot{sec:mass-complements-crystal}
+\phantomsection\label{prose:mass-complements-crystal-intro}
+These notes surround crystal bases and parity. They compare the chirality residue with binding data, explain the antiquark ledger, and read the block-local correction as shell structure. They then show that classical characters cannot tell proton from neutron while the Hecke $q$-character can, and record a refuted co-Casimir ansatz. The section closes with the piecewise geometric invariant, the aether information cost and the box-content dictionary for Bethe--Weizsäcker scaling.
+
 \phantomsection\label{rem:chirality-residue-mass-term-comparison}\phantomsection\label{rem:antiquark-channel-ledger}\begin{proof}[{Proof (sketch; Lean verified): Proof sketch: the end-to-end mass derivation $B = m_e \cdot \nu_{\mathrm{SDP}} \cdot \mathrm{tr}_M(T_w)|_{q_0}$}]
   \label{prf:atom-word-mass-derivation-sketch}
   \blockannot[drafted]{prf:atom-word-mass-derivation-sketch}{}{quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.md}
@@ -67265,6 +67301,9 @@ Two further points keep the claims apart. First, the sign change in Table 2 at $
 \section{The Gröbner–Shirshov Reduction Engine}
 \label{sec:groebner-engine}
 \sectionannot{sec:groebner-engine}
+\phantomsection\label{prose:nuclear-interactions-chapter-thread}
+The chapter derives nuclear binding from the braid algebra. It first builds the Gröbner--Shirshov reduction engine. It then selects confinement operators by linear and semidefinite programming, with phase chambers and LP duality, and adds primality and Markov bar parity. The two-nucleon isospin channel, Wigner supermultiplets and the Jucys--Murphy cusps follow, with Kirchhoff--Tellegen port reduction for few-body binding. Binding regimes and magic numbers, derived light atoms and the Gram-weighted $Q$-value lead to $\beta$ decay through transfer matrices, Gamow--Teller selection and shape factors. The atomic braid mass, per-nucleon channels, $\alpha$ preformation and halo geometry come next. Pair production, the binding Lagrangian, colour-tube channels and a varying Euler characteristic close the chapter.
+
 \phantomsection\label{sec:particle-interactions-intro}
 Given the single-particle knot assignments and the algebraic mass functional of the preceding chapters, a theory of nuclear structure must explain how individual nucleon braids bind into composite nuclei $\mathcal{N}(Z, N)$, why specific \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} counts $(Z, N)$ form magic closed shells, and what governs the energy release of $\beta$-decay transitions. Within the five-step categorical pipeline—from the \refterm{braided-monoidal-category}{braided monoidal category} through the \refterm{hecke-algebra}{Iwahori–Hecke algebra} $H_A(q)$, the Bring-surface geometry, and the archimedean period realization $\tau_{\mathrm{arch}}$ to physical spectra—this chapter develops the computational many-body nuclear engine in six stages:
 
@@ -74523,6 +74562,9 @@ The next two chapters carry these algebraic invariants across the archimedean re
 \section{The molecular Hecke algebra}
 \label{sec:molecular-hecke-algebra}
 \sectionannot{sec:molecular-hecke-algebra}
+\phantomsection\label{prose:molecular-construction-chapter-thread}
+The chapter assembles molecules from nucleon braids. It first defines the molecular Hecke algebra and assembly projectors from symmetry. It then fixes bonding capacity through electron shells and quotient-atom normal forms. A sequence of worked molecules follows: hydrogen, carbon monoxide, carbon dioxide, methane and water, with VSEPR angles and ice entropy. Benzene brings delocalisation through threading links, and iterated confinement layers give chemical stoichiometry.
+
 \phantomsection\label{sec:molecular-hecke-algebra-intro}
 This section extends the atomic constructor to multi-atom systems. The \refterm{benzene-molecular-braid}{molecular braid} joins pre-computed atomic braids inside a single \refterm{hecke-algebra}{Hecke algebra}. Inter-atomic \refterm{chebyshev-torus-coefficients}{crossing coefficients} record how strands from different nuclei interact. Two atoms share a single \refterm{electron-knot}{electron} trefoil to form a \refterm{covalent-bond-types}{covalent bond}. The ILP characterisation of the covalent bond identifies that shared trefoil as the inverse trefoil $T_{2,3}^{-1}$, the minimum-crossing knot operator with positive binding energy. With these four objects in hand, molecules are computed by Hopf-linking atoms. Unlike synthetic topological stereochemistry — where macroscopic molecular backbones are themselves tied into trefoil knots and catenanes in three-dimensional space, beginning with the synthetic molecular trefoil knot of Christiane O. Dietrich-Buchecker and Jean-Pierre Sauvage \cite{dietrich-buchecker-sauvage1989} and classified via spatial graph chirality by Erica Flapan \cite{flapan2000} — the braids here live in the internal \refterm{hecke-algebra}{Iwahori--Hecke algebra} $H_n(q)$ of the constituent nucleons and shared electrons, modelling ordinary covalent bonds rather than mechanically interlocked macrocycles.
 
@@ -75872,6 +75914,9 @@ The next chapter (organic chemistry) extends the construction to the full Hopf-c
 \section{Covalent bonding as shared sub-Hopf links}
 \label{sec:covalent-bonding}
 \sectionannot{sec:covalent-bonding}
+\phantomsection\label{prose:organic-chemistry-chapter-thread}
+The chapter reads organic chemistry as chains of Hopf links. Covalent bonds are shared sub-Hopf links, and molecules are Hopf chains and rings. At six carbons the chapter compares the linear chain with benzene and computes the cyclisation barrier. It closes by sorting the standard organic classes with a four-strand confinement toolbox.
+
 \phantomsection\label{sec:covalent-bonding-intro}
 Where metallic bonding shares residual sub-links across an entire lattice, molecular chemistry localises the sharing between two atoms. This is made precise as a \textbf{\refterm{covalent-bond-types}{covalent bond}} of order $k$: a shared sub-Hopf link of $k$ trefoils simultaneously linked to one open site in each partner. Single, double, and triple bonds are read off as $k = 1, 2, 3$. Each increment in bond order adds one shared trefoil, so higher bond order registers as additional rigidity. The explicit crossing-energy formula is stated in the covalent-bond definition.
 
@@ -76192,6 +76237,9 @@ This chapter collects what the QOU framework says about gravity and spacetime, a
 
 The chapter first positions the framework against canonical quantum-gravity programmes. It then states the open problem as \hyperref[conj:gravitational-coupling-fefferman]{a conjecture on the gravitational coupling} and records which routes towards it are open and which look likely (\hyperref[rem:gravitational-coupling-routes]{routes to a gravitational coupling}).
 
+\phantomsection\label{prose:gravity-spacetime-chapter-thread}
+The mechanics of gravity, from the gravitational constant to the trace field equation and horizons, is in \hyperref[sec:aether-gravity]{Mechanics of the Aether}. This chapter places that mechanics against the canonical quantum-gravity programmes and then surveys the routes to a gravitational coupling.
+
 \phantomsection\label{prose:intro-gravity-spacetime-lqg-comparison}
 Loop quantum gravity (LQG), the ADM canonical decomposition, and Ashtekar's connection-variable formulation are the three established programmes nearest to the QOU construction on the spacetime side. This section compares the QOU \refterm{aether} against those programmes. The comparison identifies where each carries non-trivial categorical structure, where the QOU aether supplies a structural extension, and where the assumptions diverge.
 
@@ -76339,6 +76387,9 @@ so the coupling is uniform in $s$ for $q > 1$ and unbounded in $s$ at $q = 1$. T
 \textbf{What is hard open.} Existence of a classical blowup solution (Part B of the regularity-breakdown conjecture), the anti-parallel vortex counterexample, the vorticity lower bound, the Levi-degeneracy criterion, sufficiency of the obstruction-tower criterion, and the identification of the standard part of the surreal $q$-flow with a Leray--Hopf solution are each at least as hard as the classical problem. They are recorded as conjectures. The invariant $\mathrm{NS}(A) = e(\xi) = -6$ of Section \textbf{The \refterm{ns-obstruction}{NS obstruction}} is a surface Euler class; its restriction to any one-dimensional collision locus vanishes, so it is not by itself a blowup criterion.
 
 The first three sections build the hydrodynamic framework: the $q$-NS equation from the Reeb derivation on the \refterm{frobenius-hopf-aether}{Frobenius--Hopf} algebra, the vortex spectrum and helicity, and the turbulence theory. The fourth section states the conditional regularity theorem for $q > 1$, the fifth and sixth define the NS obstruction and its tower, and the last collects the open approaches to the degeneration at $q = 1$.
+
+\phantomsection\label{prose:fluid-dynamics-chapter-thread}
+The mechanics of the aether fluid, from quantum pressure through the Navier--Stokes obstruction, is in \hyperref[chap:mechanics-of-the-aether]{Mechanics of the Aether}. This chapter applies it to the brane as a fluid. It sets up $q$-hydrodynamics and the $q$-Navier--Stokes channels, then the vortex spectrum and helicity, and turbulence and acoustics. A short section reads the obstruction algebraically, and observable modular categories bring braiding at roots of unity. The classical regularity programmes and the collision of anti-parallel filaments close the chapter.
 
 \phantomsection\label{sec:brane-fluid}
 The \refterm{brane} of a \hyperref[def:quantum-observable-universe]{quantum observable universe} carries a natural fluid dynamics. The \hyperref[def:aether-parameter]{aether parameter} $q$ sets the effective brane thickness. At $q = 1$, the brane is infinitely thin (classical vacuum). At $q > 1$, it acquires a finite transverse extent governed by the $q$-deformed contact geometry. The resulting dynamics inherits three features absent from classical Navier--Stokes theory:
@@ -76727,7 +76778,13 @@ This gap halts the spontaneous onset of turbulence below a rigid threshold energ
 \end{enumerate}
 \end{conjecture}
 
-\phantomsection\label{rem:q-turbulence-prediction}\phantomsection\label{rem:berry-vortex-moduli}\phantomsection\label{sec:aether-line-bundle-ns-euler-class}\phantomsection\label{rem:ns-obstruction-spectral-gap}\phantomsection\label{rem:blowup-topological-selection}\section{Observable modular tensor categories and non-symmetric braiding at roots of unity}
+\phantomsection\label{rem:q-turbulence-prediction}\phantomsection\label{rem:berry-vortex-moduli}\section{The $\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting}
+\label{sec:aether-line-bundle-ns-euler-class}
+\sectionannot{sec:aether-line-bundle-ns-euler-class}
+\phantomsection\label{prose:aether-line-bundle-ns-euler-class-intro}
+Two remarks remain here after the Navier--Stokes obstruction moved to Volume I (\hyperref[sec:aether-ns-obstruction]{the obstruction}). One reads that obstruction as the closing of a Hecke spectral gap. The other gives a topological selection rule on the obstructions to vortex reconnection.
+
+\phantomsection\label{rem:ns-obstruction-spectral-gap}\phantomsection\label{rem:blowup-topological-selection}\section{Observable modular tensor categories and non-symmetric braiding at roots of unity}
 \label{sec:observable-mtc-root-of-unity-braiding}
 \sectionannot{sec:observable-mtc-root-of-unity-braiding}
 \phantomsection\label{prose:intro-ns-obstruction-tower-mtc}
@@ -77136,44 +77193,15 @@ This chapter develops the stochastic-mechanics interpretation of the QOU framewo
 
 In the \refterm{classical-limit-functor}{classical limit} $q \to 1$, this dynamics recovers Brownian motion on the \refterm{brane}. At $q = q_0$, it produces the Nelson-style stochastic mechanics underlying the wave-particle duality and the Madelung representation of the brane fluid.
 
-\section{Markov braid-closure axioms and polynomial bar-involution tables}
-\label{sec:markov-axioms-braid-link}
-\sectionannot{sec:markov-axioms-braid-link}
-\begin{table}[htbp]
-  \centering
-  \caption{Bar-skew skein parameters and crossing differences}
-  \label{tbl:bar-involution-table3-data}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}}
-\toprule
-Symbol & Reads & Where it appears \\
-\midrule
-$h = q - q^{-1} = h_{1/2}/z$ & Hecke skein parameter & every Hecke skein relation \\
-$h_{1/2} = q^{1/2} - q^{-1/2}$ & half-step Hecke skein & \refterm{quantum-su2}{quantum group} $\mathrm{SU}_q(2)$ \\
-$\sigma - \sigma^{-1}$ & anti-symmetric crossing pair & skein difference \\
-$q^n - q^{-n}$ & anti-symmetric q-monomial & $[n]_q$'s anti-sym numerator \\
-$\Phi_q(z)$ alone (compact q-Pochhammer) & compact q-dilog & $-737$ MeV mirror-nucleus pathology if used alone \\
-$\sin(\alpha)$ alone & phase odd-component & discarded at $N{=}1$ \\
-$\sinh(h)$ & hyperbolic-sine of skein & discarded at per-Z gain \\
-Writhe $w(K) = \sum_c \mathrm{sign}(c)$ & signed crossing sum & chirality / orientation \\
-Signed linking $\mathrm{lk}(K_1, K_2)$ & signed Hopf-link invariant & knot factor \\
-Self-linking $\mathrm{SL}(K)$ & framed self-linking & ribbon structure \\
-Reeb field $R$ (vector) & contact flow direction & \hyperref[def:categorical-q-reeb-flow]{categorical $q$-Reeb flow} \\
-Reeb 1-form $\alpha$ & contact 1-form & (orientation 1-form) \\
-Curvature 2-form $d\alpha$ & contact curvature & Reeb-bundle \\
-Chern–Simons 3-form $\mathrm{CS}(A)$ (mod $\mathbb{Z}$) & CS Lagrangian & topological mass \\
-\refterm{categorical-instanton}{Instanton} number $n =\allowbreak{} \tfrac{1}{8\pi^2}\int \mathrm{tr}(F\wedge F)$ & second Pontryagin & topological charge \\
-Hopf invariant & $S^3 \to S^2$ winding & bundle classification \\
-Helicity (right- vs left-handed) & chirality direction & parity-violating amplitudes \\
-Chirality residue & residue at chirality pole & \hyperref[conj:chirality-residue-mass-term]{chirality-residue mass term} \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
+\phantomsection\label{prose:stochastic-mechanics-chapter-thread}
+The classical limit itself is in \hyperref[sec:aether-classical-limit]{Mechanics of the Aether}. This chapter keeps the stochastic reading. It opens with the Markov-kernel interpretation, then gives the $c_5$ decomposition, the Markov closure map and $c_k$ extraction, and the bar--braid commutation on the figure-eight cell. It closes with the Lusztig canonical basis, the AJ correspondence and the reverse limit.
 
 \section{Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks}
 \label{sec:bar-leibniz-c5-bratteli-walks}
 \sectionannot{sec:bar-leibniz-c5-bratteli-walks}
+\phantomsection\label{prose:c5-leibniz-decomposition-intro}
+This section decomposes the ladder coefficient $c_5$ by the Leibniz rule for the bar involution. It reads the two parts as the two categorical sectors of $c_k$, gives a falsifiable prediction for $c_5$, and compares the decomposition with the fitted ladder coefficient. The bar-involution table it relies on is reproduced here.
+
 \begin{proposition}[{Decomposition quantity $c_5^{\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2$}]
   \label{prop:c5-involution-leibniz-decomposition}
   \blockannot[compiled]{prop:c5-involution-leibniz-decomposition}{QOU.BraidKnot.c5_decomposition_via_quantum_two}{quantum-observable-universe/stochastic-mechanics/c5-involution-leibniz-decomposition.md}
@@ -77224,7 +77252,39 @@ Since $[2]_q^2 = h^2 + 4$ with $h = q - q^{-1}$, the closed form is also $-\tfra
 Nothing here identifies $c_5^{\mathrm{dec}}$ with the ladder coefficient $c_5$; the statement does not claim it.
 \end{proof}
 
-\phantomsection\label{rem:c5-involution-leibniz-decomposition-comparison}\phantomsection\label{rem:c5-involution-leibniz-decomposition-interpretation}\section{The Markov closure map and $c_k$ extraction}
+\phantomsection\label{rem:c5-involution-leibniz-decomposition-comparison}\phantomsection\label{rem:c5-involution-leibniz-decomposition-interpretation}\begin{table}[htbp]
+  \centering
+  \caption{Bar-skew skein parameters and crossing differences}
+  \label{tbl:bar-involution-table3-data}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}}
+\toprule
+Symbol & Reads & Where it appears \\
+\midrule
+$h = q - q^{-1} = h_{1/2}/z$ & Hecke skein parameter & every Hecke skein relation \\
+$h_{1/2} = q^{1/2} - q^{-1/2}$ & half-step Hecke skein & \refterm{quantum-su2}{quantum group} $\mathrm{SU}_q(2)$ \\
+$\sigma - \sigma^{-1}$ & anti-symmetric crossing pair & skein difference \\
+$q^n - q^{-n}$ & anti-symmetric q-monomial & $[n]_q$'s anti-sym numerator \\
+$\Phi_q(z)$ alone (compact q-Pochhammer) & compact q-dilog & $-737$ MeV mirror-nucleus pathology if used alone \\
+$\sin(\alpha)$ alone & phase odd-component & discarded at $N{=}1$ \\
+$\sinh(h)$ & hyperbolic-sine of skein & discarded at per-Z gain \\
+Writhe $w(K) = \sum_c \mathrm{sign}(c)$ & signed crossing sum & chirality / orientation \\
+Signed linking $\mathrm{lk}(K_1, K_2)$ & signed Hopf-link invariant & knot factor \\
+Self-linking $\mathrm{SL}(K)$ & framed self-linking & ribbon structure \\
+Reeb field $R$ (vector) & contact flow direction & \hyperref[def:categorical-q-reeb-flow]{categorical $q$-Reeb flow} \\
+Reeb 1-form $\alpha$ & contact 1-form & (orientation 1-form) \\
+Curvature 2-form $d\alpha$ & contact curvature & Reeb-bundle \\
+Chern–Simons 3-form $\mathrm{CS}(A)$ (mod $\mathbb{Z}$) & CS Lagrangian & topological mass \\
+\refterm{categorical-instanton}{Instanton} number $n =\allowbreak{} \tfrac{1}{8\pi^2}\int \mathrm{tr}(F\wedge F)$ & second Pontryagin & topological charge \\
+Hopf invariant & $S^3 \to S^2$ winding & bundle classification \\
+Helicity (right- vs left-handed) & chirality direction & parity-violating amplitudes \\
+Chirality residue & residue at chirality pole & \hyperref[conj:chirality-residue-mass-term]{chirality-residue mass term} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{The Markov closure map and $c_k$ extraction}
 \label{sec:markov-axioms-braid-link-markov-closure-map}
 \sectionannot{sec:markov-axioms-braid-link-markov-closure-map}
 \phantomsection\label{prose:markov-closure-ck-extraction-intro}
@@ -77293,6 +77353,9 @@ $\geq 5$ & $0$ & open R\&D (see \hyperref[rem:categorical-chain-convergence-mech
 \section{The Reeb infinitesimal and motivic-Galois braid commutation}
 \label{sec:reeb-infinitesimal-galois-braid-commutation}
 \sectionannot{sec:reeb-infinitesimal-galois-braid-commutation}
+\phantomsection\label{prose:reeb-infinitesimal-galois-braid-commutation-intro}
+This section checks on the figure-eight cell that the bar involution intertwines the braid action with its barred action. It then reads bar as a semilinear intertwiner, which is the form the motivic-Galois commutation takes in the classical limit.
+
 \begin{proposition}[{Bar intertwines the braid action on the figure-8 cell with its barred braid action}]
   \label{prop:joint-galois-braid-figure-8-verified}
   \blockannot[compiled]{prop:joint-galois-braid-figure-8-verified}{QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant}{quantum-observable-universe/stochastic-mechanics/joint-galois-braid-figure-8-verified.md}
@@ -77334,44 +77397,7 @@ The reason it works is that $*$ exchanges the two eigenvalues of $S$ with those 
 The same three steps apply on the cells $(3,1)$ and $(2,1,1)$. There the inverse $(q^4+q^2+1)^{-1}$ also appears, and $*$ sends it to $q^4 (q^4+q^2+1)^{-1}$. $\square$
 \end{proof}
 
-\phantomsection\label{rem:joint-galois-braid-figure-8-verified-interpretation}\section{Classical limit: implications}
-\label{sec:classical-limit-implications}
-\sectionannot{sec:classical-limit-implications}
-\begin{conjecture}[{Graded Baer-* on $\mathcal{H}_q$ across the depth filtration}]
-  \label{conj:graded-baer-star-Hq}
-  \blockannot[spec]{conj:graded-baer-star-Hq}{BraidKnotOctonion.GradedBaerStarHq}{quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.md}
-  \uses{def:frobenius-hopf-aether, conj:gb-depth-period-correspondence, prop:hecke-baer-star-generic}
-\emph{Let $\mathcal{H}_q$ be the \refterm{aether} convolution Hopf algebra (\hyperref[def:frobenius-hopf-aether]{Frobenius–Hopf aether}), filtered by iterated-integral depth:}
-
-\[
-  G^{(0)}(\mathcal{H}_q) \;\subseteq\; G^{(1)}(\mathcal{H}_q)
-  \;\subseteq\; G^{(2)}(\mathcal{H}_q) \;\subseteq\; \cdots.
-\]
-
-\emph{Each filtration piece $G^{(n)}(\mathcal{H}_q)$ is a Baer-}-ring under the \refterm{bar-involution}{bar involution}, and the inclusions $G^{(n)} \hookrightarrow G^{(n+1)}$ are \textbf{Baer-*-morphisms}: they send projections to projections and preserve the annihilator-generation property. Equivalently, $\mathcal{H}_q$ admits a system of orthogonal projections $\{p_n^{(i)}\}_{n,i}$ indexed by depth $n$ and intra-depth label $i$, with*
-
-\begin{itemize}
-  \item \emph{each $p_n^{(i)}$ self-adjoint under $* \colon q \mapsto q^{-1}$,}
-  \item \emph{$p_n^{(i)} p_m^{(j)} = 0$ when $(n, i) \neq (m, j)$,}
-  \item \emph{$\sum_{i} p_n^{(i)} \cdot \mathrm{id}_{G^{(n)}} =\allowbreak{} \mathrm{id}_{G^{(n)}}$.}
-\end{itemize}
-
-\textbf{Structural justification}
-
-Three free consequences follow if discharged:
-
-\begin{enumerate}
-  \item \textbf{Explicit Goncharov-period witnesses.} Each projection $p_n^{(i)} \cdot \mathrm{Li}_n^q(z)$ under $\tau_{\mathrm{arch}}$ generates a specific element of $\mathcal{P}_n / \mathcal{P}_{n-1}$.
-  \item \textbf{Graded Mikusiński localisation.} The field-of-fractions tower $\mathcal{M}_q^{(n)}$ inherits a graded Baer-* structure.
-  \item \textbf{Bar-involution-equivariant period theory.} Self-adjoint $p_n^{(i)}$ generate real periods; bar-swapped pairs generate chirality-twisted periods.
-\end{enumerate}
-
-\textbf{Reduction to known structure}
-
-At depth 0: Baer-* is trivial, $G^{(0)}$ is a field. At depth 1: corresponds to the linear independence of logarithms of multiplicatively independent algebraics (Baker). At depth 2: reduces to the Hecke algebra Baer-* result (\hyperref[prop:hecke-baer-star-generic]{Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$}). At depth $\geq 3$: open.
-\end{conjecture}
-
-\section{Lusztig canonical basis, the AJ correspondence, and the reverse limit}
+\phantomsection\label{rem:joint-galois-braid-figure-8-verified-interpretation}\section{Lusztig canonical basis, the AJ correspondence, and the reverse limit}
 \label{sec:canonical-basis-reverse-limits}
 \sectionannot{sec:canonical-basis-reverse-limits}
 \phantomsection\label{prose:canonical-basis-reverse-limits-intro}
@@ -77498,6 +77524,40 @@ If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), anti
 \end{itemize}
 \end{conjecture}
 
+\begin{conjecture}[{Graded Baer-* on $\mathcal{H}_q$ across the depth filtration}]
+  \label{conj:graded-baer-star-Hq}
+  \blockannot[spec]{conj:graded-baer-star-Hq}{BraidKnotOctonion.GradedBaerStarHq}{quantum-observable-universe/stochastic-mechanics/graded-baer-star-Hq.md}
+  \uses{def:frobenius-hopf-aether, conj:gb-depth-period-correspondence, prop:hecke-baer-star-generic}
+\emph{Let $\mathcal{H}_q$ be the \refterm{aether} convolution Hopf algebra (\hyperref[def:frobenius-hopf-aether]{Frobenius–Hopf aether}), filtered by iterated-integral depth:}
+
+\[
+  G^{(0)}(\mathcal{H}_q) \;\subseteq\; G^{(1)}(\mathcal{H}_q)
+  \;\subseteq\; G^{(2)}(\mathcal{H}_q) \;\subseteq\; \cdots.
+\]
+
+\emph{Each filtration piece $G^{(n)}(\mathcal{H}_q)$ is a Baer-}-ring under the \refterm{bar-involution}{bar involution}, and the inclusions $G^{(n)} \hookrightarrow G^{(n+1)}$ are \textbf{Baer-*-morphisms}: they send projections to projections and preserve the annihilator-generation property. Equivalently, $\mathcal{H}_q$ admits a system of orthogonal projections $\{p_n^{(i)}\}_{n,i}$ indexed by depth $n$ and intra-depth label $i$, with*
+
+\begin{itemize}
+  \item \emph{each $p_n^{(i)}$ self-adjoint under $* \colon q \mapsto q^{-1}$,}
+  \item \emph{$p_n^{(i)} p_m^{(j)} = 0$ when $(n, i) \neq (m, j)$,}
+  \item \emph{$\sum_{i} p_n^{(i)} \cdot \mathrm{id}_{G^{(n)}} =\allowbreak{} \mathrm{id}_{G^{(n)}}$.}
+\end{itemize}
+
+\textbf{Structural justification}
+
+Three free consequences follow if discharged:
+
+\begin{enumerate}
+  \item \textbf{Explicit Goncharov-period witnesses.} Each projection $p_n^{(i)} \cdot \mathrm{Li}_n^q(z)$ under $\tau_{\mathrm{arch}}$ generates a specific element of $\mathcal{P}_n / \mathcal{P}_{n-1}$.
+  \item \textbf{Graded Mikusiński localisation.} The field-of-fractions tower $\mathcal{M}_q^{(n)}$ inherits a graded Baer-* structure.
+  \item \textbf{Bar-involution-equivariant period theory.} Self-adjoint $p_n^{(i)}$ generate real periods; bar-swapped pairs generate chirality-twisted periods.
+\end{enumerate}
+
+\textbf{Reduction to known structure}
+
+At depth 0: Baer-* is trivial, $G^{(0)}$ is a field. At depth 1: corresponds to the linear independence of logarithms of multiplicatively independent algebraics (Baker). At depth 2: reduces to the Hecke algebra Baer-* result (\hyperref[prop:hecke-baer-star-generic]{Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$}). At depth $\geq 3$: open.
+\end{conjecture}
+
 \phantomsection\label{prose:outro-stochastic-mechanics}
 This closes the stochastic-mechanics chapter. The Markov closure map, the classical-limit functor and its adelic arithmetic consequences, the $\Phi_q$ / $A_J$ machinery, the Lusztig canonical basis at $q = 1$, and the reverse limit $q \to \infty$ assemble the Markov-trace stochastic dynamics on the \refterm{aether}.
 
@@ -77520,6 +77580,9 @@ Every computation and every observation inside a quantum observable universe adv
 The first five sections form the logical and computational spine: causal acyclicity and Lawvere diagonalisation separate decoupled outer verification from embedded inner counter-actuation, replacing fixed-stage Gödelian undecidability with a projectively coherent accuracy tower in which stage $N + 1$ syntactically proves the consistency sentence $\mathrm{Con}_N$ of stage $N$. On that foundation follow the discrete Reeb clock $t_P(q) = q/(q - 1) = \hbar_q^{-1}$ and causal bandwidth bound, linear-programming cone stability of the rational two-row Markov $q$-Toffoli transfer gate alongside three-dimensional contact Reeb Turing completeness at $q = 1$, Wedderburn block rigidity separating real-$q$ algebraic invertibility from unit-circle quantum universality on irreducible Jones--Wenzl summands, and the Hochschild cocenter and transseries grade theorems that divide bounded-width polynomial trace evaluation from unbounded-width counting and decision walls.
 
 The middle sections develop the thermodynamic tier—the $q$-heat kernel, multi-site quantum entropy $S_q = -\partial F_q/\partial T$, Landauer--KMS ground-state passivity, braid-partition ideal gases, and phase boundaries—before closing with information-geometric couplings, one-dimensional optical channels, and jet-horizon conformal cyclic boundaries where local patches satisfy $q(x) \to 1^+$.
+
+\phantomsection\label{prose:information-theory-chapter-thread}
+Clock, heat, computation and gravity are developed in \hyperref[chap:mechanics-of-the-aether]{Mechanics of the Aether}. This chapter takes the information-theoretic view of the same aether. It begins with causal acyclicity and graded completeness, Toffoli cone stability and Reeb computation, root-of-unity universality, and the obstruction hierarchy of skein traces. Thermodynamics follows: Landauer--KMS passivity, the braid-partition ideal gas, phase transitions, and golden-ratio Julia dynamics. Next come mass--energy equivalence, the gravitational coupling from information geometry, and optical fibres as one-dimensional channels. Jet horizons, aeons, horizon functors and swampland correspondences close the main line, followed by notes.
 
 \phantomsection\label{sec:incompleteness-horizon-intro}
 When one tick is one crossing application, any state monoid equipped with a writhe homomorphism to $\mathbb{Z}$—in particular the braid group $B_n$—is well-founded and admits no closed causal chains (\hyperref[lem:crossing-application-chains]{crossing-application chains}, \hyperref[rem:no-goedel-closed-chains]{no closed causal chains}). Causal well-foundedness forbids self-referential Gödelian or liar feedback loops within a single fixed accuracy stage: whenever an embedded inner observer both predicts and actuates a fixed-point-free counter-action on its own stage, Lawvere's diagonal theorem \cite{lawvere1969} obstructs surjectivity, whereas delaying feedback by one causal tick along a projective tower of observational stages $\pi_N \colon \mathrm{Stage}_{N+1} \twoheadrightarrow \mathrm{Stage}_N$ produces a unique contradiction-free guarded jet fixed point and lifts consistency verification $\mathrm{Con}_N$ from stage $N$ to stage $N + 1$ \cite{goedel1930,goedel1931}.
@@ -78345,7 +78408,17 @@ The proposition demarcates what the skein filtration proves unconditionally—su
 \textbf{Clause 4 (Refutation of single-verdict coupling).} Suppose $(V_C \leftrightarrow V_{\mathrm{NS}}) \wedge (V_C \leftrightarrow V_R)$ held while $V_C$ is true (as $2 \mid -6$ kills the level-$2$ Kummer reduction) and $\neg V_R$ holds (as $-6 \neq 0$ at any non-torsion real $q > 1$, locally $q_0$ in the ambient patch). Applying the second equivalence transports $V_C$ to $V_R$, contradicting $\neg V_R$. Hence sharing a one-dimensional Hochschild source class transfers no truth value across distinct evaluation maps (nor across the all-rank Temperley--Lieb Schur multiplicity drop separating generic Hecke blocks from the quotient locus \cite{mulmuleysohoni2001}). $\square$
 \end{proof}
 
-\phantomsection\label{rem:incompleteness-horizon}\phantomsection\label{sec:stat-mech}\phantomsection\label{rem:landauer-kms-duality-and-tier1-refutation}\section{Braid-partition ideal gas law and atomic partition sums}
+\phantomsection\label{rem:incompleteness-horizon}\section{Thermodynamic quantum entropy and Landauer--KMS passivity}
+\label{sec:stat-mech}
+\sectionannot{sec:stat-mech}
+\phantomsection\label{sec:stat-mech-intro}
+The statistical mechanical structure of the QOU acts not as an analogy, but as the exact mechanism by which continuous physics emerges from discrete Reeb dynamics. The \refterm{planck-time}{Planck time} $t_P(q) = q/(q-1)$ functions strictly as the inverse temperature $\beta$. It counts the number of microscopic operations (Julia set iterations on the \refterm{exceptional-divisor}{exceptional divisor}) comprising each macroscopic time unit.
+
+The thermodynamic limit $\beta \to \infty$ ($q \to 1$) coincides with the \refterm{classical-limit-functor}{classical limit}. Infinitely many discrete operations average into smooth Reeb flow, precisely as infinitely many molecular collisions average into thermodynamic equilibrium. The subsequent continuous-approximation corrections are $O(1/\beta) = O(\hbar_q)$. Consequently, quantum-gravitational effects are finite-size corrections to the thermodynamic limit of time.
+
+This section derives the partition function, entropy, and free energy of the Reeb dynamics. These quantities establish the statistical mechanical framework underlying \refterm{information-theoretic-time}{information-theoretic time}.
+
+\phantomsection\label{rem:landauer-kms-duality-and-tier1-refutation}\section{Braid-partition ideal gas law and atomic partition sums}
 \label{sec:quantum-ideal-gas-partition-thermodynamics}
 \sectionannot{sec:quantum-ideal-gas-partition-thermodynamics}
 \phantomsection\label{prose:quantum-ideal-gas-partition-intro}
@@ -79195,6 +79268,9 @@ None of the three is settled here. This section states the programme and fixes i
 \section{Notes et remarques: Planck time and the computational horizon}
 \label{sec:info-complements}
 \sectionannot{sec:info-complements}
+\phantomsection\label{prose:info-complements-intro}
+These notes surround Planck time and the computational horizon. They read Planck time as a Reeb circuit and give the Reeb time coordinate with its three regimes and the arrow of time. They then treat golden-ratio transport, operational entropy, and finite-field and $p$-adic Planck dynamics. Next come the particle spectrum per Planck step, and the computational horizon with P as a sub-horizon funnel. Last come statistical mechanics as the polynomial observable subcategory and the information paradox as a theorem of arithmetic. The comparison remarks here are recorded for Volume III.
+
 \phantomsection\label{rem:planck-time-interpretation}\phantomsection\label{rem:reeb-operations-per-planck-comparison}\phantomsection\label{rem:reeb-operations-per-planck-physical}\phantomsection\label{rem:information-theoretic-time-properties}\phantomsection\label{rem:statistical-mechanical-time}\begin{table}[htbp]
   \centering
   \caption{Correspondence between statistical-mechanical ensembles and Reeb-flow time}
@@ -79249,6 +79325,9 @@ Horizon ideal $\mathfrak{h}_c$ & Critical singularity (non-analyticity of $F_q$)
 This chapter develops the categorical account of quantum measurement within the QOU framework. Consider the most familiar measurement instance: an observer projects a quantum state and reads off a single definite outcome. The fibre functor $\tau : \mathbf{C} \to\allowbreak{} \mathrm{Vect}_{\mathbb{C}}$ is exactly that operation. It extracts a complex vector space from the categorical state, against which observation projects.
 
 Decoherence, the projective collapse postulate, the Born rule, and the von Neumann measurement model are consequences of how $\tau$ interacts with the rigid-braided \refterm{aether}. This chapter derives each from categorical statements rather than additional postulates.
+
+\phantomsection\label{prose:measurement-observation-chapter-thread}
+The chapter gives a categorical account of measurement in two steps. It first sets initial conditions on the state bundle and defines projective observation. It then treats intention and the energetic cost of an observation.
 
 \phantomsection\label{sec:bundle-observation-intro}
 The knot-particle dictionary assigns a particle to each knot composite but leaves the carrier untouched. The carrier is now made explicit. A \refterm{bundle-initial-conditions}{bundle initial condition} fixes the data over the \refterm{brane}, the observation map factors through a braid, and the resulting sorting deposits energy $q + q^{-1}$ per crossing in the colour fibre.
@@ -88987,6 +89066,9 @@ This section holds the nuclear benchmarks of two fluid-dynamics theorems. They a
 \section{Pre-Archimedean braid and Hecke operator dictionary}
 \label{sec:hecke-operations}
 \sectionannot{sec:hecke-operations}
+\phantomsection\label{prose:appendix-knot-periodic-table-chapter-thread}
+The appendix tabulates the dictionary. It lists the braid and Hecke operators, draws the particle dictionary, and gives the calibration protocol with error propagation and the master tables. The nuclide registry for $Z = 0, \ldots, 118$ and a knot-centric periodic table close it.
+
 \phantomsection\label{prose:intro-hecke-operations}
 Three-strand braid words project onto the six-dimensional \refterm{hecke-algebra}{Iwahori--Hecke algebra} $H_3(q)$, where the quadratic skein relation collapses arbitrary crossing sequences into a finite Laurent normal form. Recording that normal-form basis alongside the iterated Borromean generator $(\sigma_0\sigma_1^{-1})^k$ isolates the algebraic invariants that persist before any real parameter value is chosen.
 
@@ -89203,6 +89285,9 @@ $T_{2,4}^{(3)}$ & $(\sigma_0\sigma_1)^2\sigma_0$ & \textbf{36/36} & \textbf{Yes}
 \section{The particle dictionary, drawn}
 \label{sec:particle-dictionary-atlas}
 \sectionannot{sec:particle-dictionary-atlas}
+\phantomsection\label{prose:particle-dictionary-atlas-intro}
+One figure draws the whole particle dictionary: each particle of \hyperref[chap:particles-defined]{Particles} beside its braid word and closure.
+
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/particle-dictionary/annex-grid.pdf}
@@ -89817,6 +89902,9 @@ volumes is in
 The pre-Archimedean derivation chain (\hyperref[prose:pre-archimedean-derivation-chain]{Pre-Archimedean derivation chain}) reduces physical observables to algebraic invariants of braid closures, Temperley--Lieb trace quotients, and hyperbolic periods on the genus-four Bring surface $\Sigma_4$ ($\chi(\Sigma_4) = -6$). This annex specifies the non-standard computational and machine-certification procedures that evaluate those invariants across the five discrete confinement layers $\mathcal{L}_0 \to \mathcal{L}_4$: three-strand quark--gluon normal forms in $H_3(q)$ ($\mathcal{L}_0$), nucleon braids, radical shadow prices, and Archimedean lepton/baryon resolvents ($\mathcal{L}_1$), multi-nucleon monotone Bratteli transfer sweeps, physical cluster-chamber reductions, and three-dimensional $\Lambda_{\mathrm{FCC}}$ $q$-tetrahedral simplicial binding in $H_{3A}(q)$ ($\mathcal{L}_2$), capacitated atomic shell promotions ($\mathcal{L}_3$), and molecular toric stoichiometry ($\mathcal{L}_4$).
 
 Throughout this annex, standard external algorithms—completed Coxeter/Hecke Gröbner--Shirshov reduction, Young--Hoefsmit seminormal matrix representations, toric binomial Gröbner/Graver bases, and primal--dual interior-point conic solvers—are cited directly from the literature together with their exact parameter pins in this model: unimodular skein parameter $h = q - q^{-1}$ ($\sigma_i^2 = h\sigma_i + 1$) and Markov trace weight $z = q^3/(q^2+1)$ on the faithful Temperley--Lieb quotient $TL_n(q) =\allowbreak{} H_n(q)/\mathrm{rad}\,\tau_q$. Symbolic stages operate exactly over $\mathbb{Q}(q)$ or linearly ordered commutative rings, while every Archimedean evaluation past the comparison boundary is executed in 80-decimal-place arbitrary-precision arithmetic (truncation bound $\le 10^{-60}$, with zero IEEE-754 binary64 intermediates) from the three physical calibration observables $(m_e, \mathfrak{D}_\beta, m_\pi)$ (\hyperref[def:three-calibration-discipline]{Three-calibration discipline}).
+
+\phantomsection\label{prose:appendix-mass-binding-algorithms-chapter-thread}
+The appendix collects the algorithms behind the mass and binding computations. It gives the $\mathcal{L}_0$--$\mathcal{L}_4$ chain with dual certificates, the transfer-matrix notation and interaction matrices, and worked light- and heavy-nucleus examples. Exact identities and certificates for the $5_2$ knot close it.
 
 \begin{algorithmblock}[{Completed Hecke Gröbner–Shirshov Reduction and Monotone Fine-Bratteli Transfer Sweep ($\mathcal{L}_0\text{--}\mathcal{L}_2$)}]
   \label{alg:hecke-gs-monotone-transfer}
@@ -92471,6 +92559,9 @@ The route has four stages. First, the gauge symmetry itself is defined as an \em
 \textbf{Calibration convention.} Wherever this appendix requires a dimensional scale, it uses the ideal \emph{mathematical} calibration triple of the framework: the leptonic mass scale $m_e$ (the dimensional unit), the \refterm{categorical-neutron}{neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ (whose numerical proxy $m_\mu/m_e \approx\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^2$ pins the \refterm{aether} modulus $q_0$), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$). The proton-anchor precision substitution belongs to the physical-observations layer and is not adopted here; it is referenced only where a precision statement must quote the $\mu$–$p$ aether tension. All scale-bearing statements in the parameter sections below are to be read against this triple.
 
 The epistemic status of each stage is stated where it appears, and the appendix closes with a consolidated ledger of open problems (\hyperref[sec:sm-open-problems]{Open problems}). The tiers used are: \emph{proved} (with complete proof), \emph{derived} (obtained from framework structure without fitted parameters, machine-verified numerically), \emph{conjectural} (stated precisely as a hypothesis, with no proof), and \emph{open} (a precisely identified missing object). In particular: the groupoid formalism and its basic lemmas are proved; the fibre gauge group $\mathrm{SU}(2)$ is an established theorem of the framework; the \refterm{coulomb-charge}{Coulomb charge} $Q = w/2$ and the writhe-to-isospin map are derived; the Hecke realization, the Standard-Model truncation, and the electroweak torus-link identifications are conjectural; the hypercharge assignment and the $\mathrm{SU}(3)$ colour factor are open. No stage of this appendix is a derivation of the Standard Model; the appendix records how far the derivation currently reaches and exactly what is missing.
+
+\phantomsection\label{prose:appendix-standard-model-chapter-thread}
+The appendix sets the Standard Model against the framework. It states the gauge symmetry categorically, realises it in the Hecke algebra with the hypercharge invariant, and counts how much matter a five-strand Bring braid can carry. Hypercharge orientation, the seesaw and PMNS mixing follow. The twenty-six parameters are then taken group by group, and the appendix closes with the results surface and open problems.
 
 \phantomsection\label{rem:sm-lagrangian-selection-rules}\section{Hecke realization and hypercharge invariant}
 \label{sec:sm-hecke-realization}
