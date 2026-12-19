@@ -25,3 +25,17 @@ The 2026-12-19 vev σ = +1 audit first said this root was "about 1/h" (4.78). Th
 **Verdict: negative, scope (a).** The candidate fails the preregistered rule (`M_R < 10¹⁰ GeV`). The second root of the vev equation, read through the same coupling-to-scale map as the vev, is not the condensate scale. No alternative map was tried.
 
 **Flag, not a claim.** `k*` lands within 0.004 of the integer 7, which is half the fitted 14. A near-integer exponent after the fact is exactly the kind of coincidence the no-fitting rule warns about. It is recorded only so that no later session rediscovers it as a result.
+
+## Five strands: V ⊕ W and V ⊗ W (owner question 2026-12-19 13:56Z)
+
+The question was why only two strands, and not all five of `V ⊕ W` (2 + 3), or `V ⊗ W`.
+
+On `n` strands the full twist acts on the block `λ` by `q^{2c(λ)}`, where `c(λ)` is the total content (Elias–Hogancamp arXiv:1801.00191; the corpus has `prop:full-twist-twists`). The total content is at most `n(n−1)/2`, and it reaches that bound on the one-row shape. The corpus value for the one-row shape is `contentSum_single_row`, in `BraidKnotOctonion/KeystoneModularTwist.lean`. The upper bound itself is standard combinatorics (Macdonald, *Symmetric Functions*, I.1), and it is not yet in Lean.
+
+- For `n = 5`, `|c(λ)| ≤ 10`, so every twist eigenvalue lies in `[q₀⁻²⁰, q₀²⁰] ≈ [0.124, 8.06]`.
+- A type-I seesaw with `m_D = m_τ` and `m_ν ≈ 0.05 eV` needs `M_R/M_Z ≈ 7·10⁸`. This number is used only as a labelled comparison and enters no proof. As a twist eigenvalue it would need `c ≈ 98`, which first fits at `n = 15` strands.
+- `V ⊗ W` as one object has twist `θ_V θ_W · c_{W,V} c_{V,W}`. On its irreducible pieces that is `q` raised to a small Casimir power, again of order one.
+
+Verdict: scope (a). No twist on the five strands of the `V`, `W` sector supplies the seesaw hierarchy. The cause is that `q₀` is close to 1: a hierarchy needs an exponent of order 100, and nothing in this sector is that large. Unlike route (i) of the 2026-12-18 audit, this argument does not use `k = 14`.
+
+Follow-up: put the bound "total content ≤ n(n−1)/2" into Lean.
