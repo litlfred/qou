@@ -1,0 +1,1 @@
+The chapter reads organic chemistry as chains of Hopf links. Covalent bonds are shared sub-Hopf links, and molecules are Hopf chains and rings. At six carbons the chapter compares the linear chain with benzene and computes the cyclisation barrier. It closes by sorting the standard organic classes with a four-strand confinement toolbox.

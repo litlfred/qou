@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "cites": [
+    "references/zhang1998",
     "references/greenberg1964",
     "references/dubois-violette2007-multilinear",
     "references/stephenson-zhang1997",
