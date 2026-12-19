@@ -1,3 +1,7 @@
 import { prose } from "../../schema/builders";
 
-export default prose({ label: "sec:stat-mech-intro" });
+/** Opening narrative (owner 2026-12-18: every chapter and section opens with an intro giving the thread of results). */
+export default prose({
+  label: "prose:stat-mech-intro",
+  title: "Thermodynamic quantum entropy and Landauer--KMS passivity",
+});

@@ -12,11 +12,10 @@
   ],
   "label": "fundamental-knots-operator-basis",
   "kind": "prose",
+  "title": "Fundamental knots and the operator basis",
   "tags": [
-    "knot-particle-dictionary",
     "hecke-algebra",
     "operator-basis",
-    "photon",
     "reference-table"
   ],
   "text": "fundamental-knots-operator-basis.md",
