@@ -117,6 +117,10 @@ class Engine:
         self.oeps = [B.e[o[0]][o[1]] for o in self.occ]
         self.vlab = [(l, m, s) for l in range(L + 1) for m in range(-l, l + 1) for s in (0, 1)]
         self.cache = {}
+        # occupied spin-orbitals whose mean field enters f_pq. With the bare H0
+        # this is every occupied one; a screened H0 = h + U (U the mean field of
+        # a subset S) sets it to the complement, since f - U = sum over the rest.
+        self.mf = list(range(len(self.occ)))
 
     # ------------------------------------------------------------------ masks
     def mask(self, lab):
@@ -271,7 +275,8 @@ class Engine:
         v = arb_mat(self.B.M[A[0]], 1)
         hit = False
         oi = self.olab[i]
-        for j, oj in enumerate(self.olab):
+        for j in self.mf:
+            oj = self.olab[j]
             for k in ks(A, oj, oi, oj):
                 w = ang(k, A, oj, oi, oj)
                 if w is not None:
@@ -313,7 +318,8 @@ class Engine:
         if key in self.cache:
             return self.cache[key]
         out = None
-        for j, oj in enumerate(self.olab):
+        for j in self.mf:
+            oj = self.olab[j]
             for k in ks(Bl, oj, C, oj):
                 w = ang(k, Bl, oj, C, oj)
                 if w is not None:
@@ -342,7 +348,7 @@ class Engine:
         return v
 
     def f_oo(self, k_, j):
-        return sum((self.g_occ(k_, m, j, m) for m in range(len(self.occ))), arb(0))
+        return sum((self.g_occ(k_, m, j, m) for m in self.mf), arb(0))
 
     # --------------------------------------------------------- convolution
     def conv(self, Y1, la, lb, Y2, lc, ld, k):
@@ -516,7 +522,8 @@ class Engine:
                         continue
                     # f_kC = sum_j <k j||C j>
                     fv = None
-                    for j, oj in enumerate(self.olab):
+                    for j in self.mf:
+                        oj = self.olab[j]
                         for kk in ks(ok, oj, C, oj):
                             w = ang(kk, ok, oj, C, oj)
                             if w is not None:
