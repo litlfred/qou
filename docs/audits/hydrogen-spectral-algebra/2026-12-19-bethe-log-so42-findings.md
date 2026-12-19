@@ -209,11 +209,20 @@ Quot.sound): `beta_coeff` (C(n,m)·m!·(n−1−m)!·(n−m) = n!, the step to H
 `rClosed`, and `rClosed_one..four` = 2, 7, 13, 59/3. The two analytic steps (the small-y limit
 and the beta integrals over [0,∞)) are not in Lean.
 
-**Still open (Lean): summing term by term.** The series identity needs the exchange
-∫ Σ_k = Σ_k ∫ and the small-y cut at ε → 0. A route: bound |f_k(y)| on [0,1] away from y = k/N
-by C·e^{−cky}·poly(k y), which gives a summable majorant after the 2N/k subtraction; then
-`integral_tsum` / `MeasureTheory.integral_tsum_of_summable_integral_norm`. Not attempted yet:
-the principal-value terms (k < N) need their own handling, and the majorant has not been derived.
+**Summing term by term: the part away from y = 0 is proved; the y → 0 limit is open.**
+For 1S, f_k(y)/y = 16k(1−y²)(1−y)^{2k−4}(y²−2ky+1)/((1+y)^{2k+4}(k−y)) (checked against the closed
+form for k = 2..6). On [ε, 1] each term with k = n+2 is bounded by 32(2n+6)ρⁿ, ρ = ((1−ε)/(1+ε))²,
+using (1−y)/(1+y) ≤ (1−ε)/(1+ε), |y² − 2ky + 1| ≤ 2k + 2 and k/(k−y) ≤ 2. That majorant is
+summable, so on [ε, 1] the sum and the integral may be exchanged. In Lean: `f1S_bound`,
+`bound_summable` and `termwise_on_eps` (via Mathlib's
+`intervalIntegral.hasSum_integral_of_dominated_convergence`), sorry-free.
+
+What is still open in Lean is the ε → 0 limit. Near y = 0 the series is not absolutely integrable
+(Σ_k f_k/y ~ 1/y), and the constant 2 + 4 ln 2 comes from the scaling f_k(y)/y ≈ k·g(ky),
+g(t) = 16e^{−4t}(1−2t), through the Riemann sum Σ_k (2 − G(kε))/k → −2 ln(4ε) − 2. A proof needs
+(i) an error bound |f_k(y)/y − k g(ky)| ≤ C·k·(ky)²·e^{−cky}/k-type, uniform for ky bounded, and
+(ii) the Riemann-sum lemma for G. Neither is derived to Lean standard yet. For N ≥ 2 the
+principal-value terms k < N need separate handling as well.
 
 ### r_N for every N in Lean (proved)
 
