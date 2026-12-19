@@ -48,3 +48,10 @@ Both pieces this bean named as missing are now on main, sorry-free:
 - (i) local real lifts: `QOU/Transcendental/MathlibExt/CechChernGoodCoverLift.lean` (`exists_isRealLift_of_goodOverlapCover`; exactness `principalCircleChernCechH2Hom_eq_zero_iff`: a U(1) class lifts to ℝ iff its Chern class in H²(U, ℤ) vanishes). This is the ℤ → ℝ → U(1) lifting problem with κ₀ = c₁ as its obstruction.
 - (ii) deg c₁(T) = χ: `QOU/Transcendental/BraidKnotOctonion/CechGenus4PoincareHopf.lean` (`deg_chern_tangentCocycle_genus4 = −6`, discrete Gauss–Bonnet on a 19-vertex, 75-edge, 50-face genus-4 triangulation; combinatorics in `QOU/Core/Cech/Genus4GaussBonnet.lean`), plus `genus4_tangent_nthRoot_exists_iff` (n-th root iff n ∣ 6).
 What is still not in Lean: (a) the surface `Genus4.Surf` is a genus-4 triangulation, not Bring's curve, and homeomorphism invariance of the Čech degree is not formalised; (b) the paper's `kappa_zero_euler` in `lifting-and-descent/quantum-characteristic-classes.lean` is still a structure field, not wired to these theorems. Asked the owner whether this counts as derived.
+
+## 2026-12-19 — stub wired (session_0151ZZJwdUk9m2ohQg7sXVGm)
+Coordinator: keep open; wire the stub, then handle the Bring gap. Done on branch
+`claude/n2aa-kappa0-euler-2026-12-19`: `Genus4KappaZeroIsEuler.lean` defines `kappaZeroModel`
+and proves it is V − E + F = 2 − 2·4; the paper stub `quantum-characteristic-classes.lean` no
+longer has the `kappa_zero_euler` field and cites the theorems. The Bring step is the premise
+class `BringKappaZeroAgreesWithModel`, fix bean `qou-mlo7`. Stays open on that premise.
