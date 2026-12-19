@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-21T21:41:08Z
-updated_at: 2026-12-19T05:40:00Z
+updated_at: 2026-12-19T05:49:03Z
 parent: qou-trd0
 ---
 
@@ -61,3 +61,6 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 **I-cal-input (calibration over-count):** the queue's "49 over-count" is stale. `canonical_script_input_audit.py` now audits 7109 scripts: 80 three-input canonical (1 via substrate-splitting), **9 use both m_p and m_n**, 22 use Vol_hyp, 6998 use no hadronic input. The committed witness (2026-12-16) already says the same apart from 289 newer no-hadronic scripts. The 9: binding_mass_rung_derivation_probe, branching-qvalue-chain, experimental_constants_codata2022_crosscheck_probe, gap_a4_L1_light_series_probe_perknot_rerun, gap_a4_S_K_additive_probe_perknot_rerun, gap_a4_T4_schur_weyl_icosahedral_probe_perknot_rerun, qbeta_d_frame_factor_above_one_probe, wedderburn_Mi_constructor_test, wedderburn_table_binding_recast. All are probes or tests; whether each m_p+m_n use is a comparison or a real over-count is a per-file call and changes numbers, so it waits on the owner (ask-owner rule).
 **The four I9 hardcoded-CODATA items folded in here are resolved on main:** compound_binding_via_differences.py no longer exists; mass_table_l1_full_crosscheck.py, mass_table_ppb.py and tower_isotope_absolute.py all import from codata_constants (registry), with no literals left.
 Remaining work in this bean: triage of the 9 over-count scripts only.
+
+## 2026-12-19 triage of the 9 (read-only)
+All 9 scripts that use both m_p and m_n do so on the measured side: comparison targets, measured Q_obs, round-trip checks, an empirical inversion, and the registry cross-check. None is an over-count. The I14 drain continues under qou-7aum (PR 15831, 168 → 126).
