@@ -17,3 +17,4 @@ Found by an independent proof-narrative-lean-equiv review on PR #15487 (2026-12-
 Also in scope (item 2, cited to chetyrkin-kniehl-steinhauser1997): the MS-bar decoupling relation at μ = m̄_Q(m̄_Q) — the one-loop threshold jump vanishes and the two-loop coefficient is 11/72 (α_s^(N_f) = α_s^(N_f−1)(1 + (11/72)(α_s^(N_f−1)/π)²)). Lean currently takes this as hypothesis `hmatch` in `cks_two_loop_upward_matching_diff` and only rearranges it.
 
 - 2026-12-19 05:25Z: claimed by Write proof sketches thread (bean qou-skf0 session).
+- 2026-12-19 05:40Z: PR 15836 (head 6d26f46650). FTC integrated identity, Lambert implicit inversion with W-1 branch and uniqueness, sorry-free. Item 2 (11/72 decoupling) stays cited. lean.ref repoint waits on owner.
