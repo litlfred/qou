@@ -138,6 +138,7 @@ theorem gPhys_strict_cost_decrease_of_chamber
   intro r
   fin_cases r <;>
     simp only [ipObj, clusterReducedCost, gPhys, Fin.sum_univ_six,
+      Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.coe_ofNat_eq_mod, Nat.reduceMod,
       zero_zsmul, one_zsmul, neg_one_zsmul, zsmul_zero, add_zero, zero_add, neg_neg]
   · exact hBd
   · have : 0 < Bh - Bd := sub_pos.mpr hBh
@@ -152,15 +153,15 @@ theorem gPhys_strict_cost_decrease_of_chamber
     rwa [sub_eq_add_neg, add_comm] at this
   · have h2d_lt_Ba : Bd + Bd < Ba := lt_trans (add_lt_add hBt hBt) h2t
     have hcalc : (2 : ℤ) • (-Bd) + Ba = Ba - (Bd + Bd) := by abel
-    rw [hcalc]
+    erw [hcalc]
     exact sub_pos.mpr h2d_lt_Ba
-  · have hsum : Bd + Bt < Ba := lt_trans (add_lt_add_right hBt Bt) h2t
+  · have hsum : Bd + Bt < Ba := lt_trans (add_lt_add_left hBt Bt) h2t
     have hcalc : -Bd + -Bt + Ba = Ba - (Bd + Bt) := by abel
-    rw [hcalc]
+    erw [hcalc]
     exact sub_pos.mpr hsum
-  · have hsum : Bd + Bh < Ba := lt_trans (add_lt_add_right hBh Bh) h2h
+  · have hsum : Bd + Bh < Ba := lt_trans (add_lt_add_left hBh Bh) h2h
     have hcalc : -Bd + -Bh + Ba = Ba - (Bd + Bh) := by abel
-    rw [hcalc]
+    erw [hcalc]
     exact sub_pos.mpr hsum
   · have hpos1 : 0 < Ba - (Bt + Bt) := sub_pos.mpr h2t
     have hpos2 : 0 < Ba - (Bh + Bh) := sub_pos.mpr h2h
@@ -175,10 +176,10 @@ theorem gPhys_strict_cost_decrease_of_chamber
     have hcalc : Bd + -Bt + -Bh + Ba = Bd + (Ba - Bt - Bh) := by abel
     rwa [hcalc]
   · have hcalc : (2 : ℤ) • (-Bt) + Ba = Ba - (Bt + Bt) := by abel
-    rw [hcalc]
+    erw [hcalc]
     exact sub_pos.mpr h2t
   · have hcalc : (2 : ℤ) • (-Bh) + Ba = Ba - (Bh + Bh) := by abel
-    rw [hcalc]
+    erw [hcalc]
     exact sub_pos.mpr h2h
 
 /-! ## §2. Executable `ChamberGS` Reduction, `⁵He` Drip Monomer, and Odd–Even Staggering -/
@@ -376,7 +377,8 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
       exact sq_eq_one_iff.mp hc2
     · rintro (rfl | rfl) <;>
       (ext i j; fin_cases i <;> fin_cases j <;>
-        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two] <;>
+        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue, Fin.val_zero,
+          Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod] <;>
         field_simp <;> ring)
   · constructor
     · rintro ⟨hidem, hpos⟩
@@ -390,7 +392,8 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
     · rintro rfl
       refine ⟨?_, by norm_num⟩
       ext i j; fin_cases i <;> fin_cases j <;>
-        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two] <;>
+        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue, Fin.val_zero,
+          Fin.val_one, Fin.coe_ofNat_eq_mod, Nat.reduceMod] <;>
         field_simp <;> ring
 
 /-- **Exact Convention-D Axial Cross-Weight Identity (`wsymD_mul_gACross_eq_one`).**
