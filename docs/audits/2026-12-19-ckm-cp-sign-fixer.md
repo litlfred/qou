@@ -1,0 +1,67 @@
+# What fixes the sign of the CKM CP phase on Bring's surface? (2026-12-19)
+
+**Result (negative, scope (b) for the listed candidates).** Nothing inside the vacuum algebra, the
+`S₅` action, the deck `q ↦ q⁻¹` or the deformation parameter fixes the sign of the CKM phase. Under
+`VacuumMirrorCouplingPremise` (`conj:ckm-hodge-dual-coupling`) the sign enters through exactly one
+field, `oriented_nonzero : 0 < r·c^u₁₂`: the orientation-reversed coupling satisfies every other
+field and has the opposite Jarlskog plaquette. That field is a convention of the same kind as the
+orientation bit `C` of Bring's surface. The only sign that is not a convention is the relative sign
+`κ = sign(J_CKM)·sign(Y)` already named in the block; its value stays open.
+
+Preregistration: [`computations/probes/ckm_cp_sign_fixer/PREREGISTRATION.md`](../../computations/probes/ckm_cp_sign_fixer/PREREGISTRATION.md)
+(committed before the Lean). Lean: `QOU/StandardModel/CkmPhaseSignOrientationField.lean`,
+lean-direct exit 0 with `-DautoImplicit=false -s 65536`, axioms `propext`, `Classical.choice`,
+`Quot.sound`; no `sorry`, no `native_decide`.
+
+## Literature first
+
+- Dine, Leigh, MacIntire 1992 (`dine-leigh-macintire1992`) and Choi, Kaplan, Nelson 1993
+  (`choi-kaplan-nelson1993`): when CP is a symmetry of the compactification geometry it cannot be
+  broken explicitly; CP violation is spontaneous, the two CP-conjugate vacua are degenerate, and the
+  sign of the phase is which vacuum is chosen.
+- Novichkov, Penedo, Petcov, Titov 2019 (`novichkov-penedo-petcov-titov2019-gcp`): generalised CP
+  acts on the modulus as `τ ↦ −τ̄`; a CP-fixed modulus conserves CP, and conjugate moduli give
+  opposite phases.
+- Chen et al. 2014 (`chen-fallbacher-mahanthappa-ratz-trautner2014`): `A₅` has a CP with real
+  Clebsch–Gordan coefficients, so the finite group alone does not violate CP.
+
+Bring's curve is defined over `ℚ`, so its complex conjugation `σ` is an antiholomorphic automorphism
+commuting with `S₅`: the curve sits on the CP-fixed locus. The literature predicts the outcome below.
+
+## Candidates (as preregistered)
+
+| id | candidate | outcome | Lean |
+|---|---|---|---|
+| F1 | deck `q ↦ q⁻¹` (bit `χ`, N5) | blind: sees `r` only through `r²` | `pullback_multJ_eq`, `pullback_multJ_neg`; PR #15733 `deck_blind_to_orientation` |
+| F2 | `S₅` (scalars on the multiplicity plane) | blind | `scalar_comm_multJ` |
+| F3 | `0 < s ≠ 1` | blind (`-r² E_sᵀ`) | `pullback_multJ_eq` |
+| F4 | Hodge star `J` | blind | `hodgeJ_comm_multJ` |
+| F5 | real structure `σ` (bit `C`) | sends `rJ` to `−rJ`: it is the swap | `reflection_conj_multJ` |
+| F6 | hypercharge orientation | flips with `σ`; fixes only `κ` | `hodge_image_coefficient_is_orientation` |
+| F7 | field `oriented_nonzero` | fixes it, by convention | `reversed_coupling_data` |
+
+`reversed_coupling_data`: if the premise holds for `X = rJ`, then `X' = σXσ = −rJ` with conjugated
+up hops is holomorphic, carries `E_s` to a multiple of `E_sᵀ`, reproduces the up hops from the same
+Clebsches, has `X'.e21·c^u₁₂ < 0`, and has the negated plaquette. The remaining fields do not mention
+`X`. So `oriented_nonzero` is independent of the rest of the premise.
+
+F6 in words: if `J v = λ w` then `λ·det(v, w) = |v|²`. Reading the coupling against an eigenbasis
+`(v₊, v₋)` of `σ` (the copies `[2,1,1,1]^±`) gives the sign of `r` relative to the orientation of
+that basis, which is the orientation of the surface. So the hypercharge sign and the CKM sign move
+together, and only their product `κ` is orientation-independent.
+
+Integer check (`plaquette_witness_int`): at the consistency point of
+`vacuumMirrorCouplingPremise_consistent_int` (`w = (i, i)`, `z = (2, 3)`) the plaquette is `−96768`;
+for the reversed data it is `+96768`. Note the sign at this point is negative although `a_u > 0`:
+outside the hierarchical regime of `jarlskog_strict_max_at_orthogonal_complex_structure`
+(`a_u² < 1`, `c_u = 0`) the sign also depends on the magnitudes, as the block says.
+
+## What this changes and what it does not
+
+- No block, number or row changes. `conj:ckm-hodge-dual-coupling` already states that the sign of
+  CP violation is the orientation bit and that `κ` is open; this PR proves that the bit is not
+  supplied by any of F1–F4 and that the premise's orientation field is where it enters.
+- The ruling of 2026-12-18 (sign-bit ledger, one bit) records `C` as a convention (N37) and `χ` as
+  the deck bit. This result puts the CKM sign on `C`, not on `χ`.
+- Open, unchanged: the value of `κ`, which needs a map from isometries of Bring to maps of `τ(V)`
+  (open step 1 of the block), and the magnitudes.
