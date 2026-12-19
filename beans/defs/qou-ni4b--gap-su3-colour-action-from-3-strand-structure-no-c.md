@@ -145,3 +145,11 @@ N34 not discharged. Bean stays open.
 
 ## 2026-12-16 — Closed in PR #15273 (main @ 3d60f559bc8e)
 Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15273` under owner Option-1 approval.
+
+## 2026-12-19 — the (d)/(f) sign argument is now Lean (branch claude/colour-transport-sign-twist-2026-12-19, da883f16c, no PR yet: offered to owner)
+`QOU/EightfoldWay/ColourTransportSignTwist.lean`, `[CommRing R]` with `q * qi = 1`, kernels with explicit product, no sorry, axioms propext/Classical.choice/Quot.sound, strangler gate clean (14 ratchets).
+- `transported_swap_on_singlet` (q = 1): on an alternating colour factor the transported swap is minus the flavour swap.
+- `jimbo_hecke`, `jimbo_twist_inverse`: Jimbo Ř on R²⊗R² and its sign twist h − Ř = −Ř⁻¹.
+- `trace_flavour_sub_twist`: σ₁-traces on (R²)^⊗3 differ by 4(q + q⁻¹) (2(3q − q⁻¹) vs 2(q − 3q⁻¹), the probe's numbers).
+- `not_conj_flavour_twist`: if 4(q + q⁻¹) ≠ 0, no invertible change of basis carries one to the other.
+Still cited (not Lean): the generic-q rigidity step (Tits deformation; Geck–Pfeiffer §7.4) that a transported sl₃⊗1 colour's singlet sector IS the sign twist at generic q. Open as before: whether test (d) is the right test (owner), and the SU(3) action itself. This bean was marked completed in PR #15273; the colour action is still open.
