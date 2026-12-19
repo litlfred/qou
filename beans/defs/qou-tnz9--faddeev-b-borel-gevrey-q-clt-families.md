@@ -2,7 +2,7 @@
 # qou-tnz9
 $schema: bean/1.0.0
 title: 'Faddeev Φ_b, Borel / Gevrey, q-CLT, θ families'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -24,3 +24,8 @@ Verdict: **APPLIES, unaffected.** This is a strangler refactor of Lean families 
 
 ## 2026-12-19 claim
 Claimed by thread "Test Hahn-Exton Morita connection" (relay from the owner's sibling-restart). Plan: rank shards with scripts/strangler-rank.py transcendental-per-theorem, pick one small theta/Gauss-sum module, one step; PR with the three audit outputs.
+
+## 2026-12-19 scoping result (thread "Test Hahn-Exton Morita connection"), claim released
+- Name-matching the families (theta, Gauss, Pochhammer, Faddeev, Borel, Gevrey, q-CLT) over transcendental-per-theorem-audit.py --json gives 0 modules outside QOU/Transcendental/, so the "move to Transcendental/" step has already happened by path. What remains is per-theorem debt inside them (mixed modules).
+- scripts/strangler-rank.py supports only the matrix and classical ratchets, so this ratchet cannot be ranked by the owner's rule (2026-12-12) without extending the tool.
+- No safe one-step module was identified in this pass; bean returned to todo.
