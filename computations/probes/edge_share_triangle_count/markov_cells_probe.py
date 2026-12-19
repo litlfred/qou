@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cell-count variants for the share exponent (PREREGISTRATION_MARKOV_CELLS.md). Needs evaluator /tmp/ev (== main)."""
+"""Cell-count variants for the share exponent (PREREGISTRATION_MARKOV_CELLS.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 from qou_substrate.witness import q0_stamped
 import statistics, json
 from common import *

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weighted / face / response-matrix network readouts (PREREGISTRATION_NETWORK_{W,F,C}.md). Needs PR 12115 evaluator in /tmp/ev."""
+"""Weighted / face / response-matrix network readouts (PREREGISTRATION_NETWORK_{W,F,C}.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 from qou_substrate.witness import q0_stamped
 import statistics, json
 from common import *
