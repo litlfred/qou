@@ -27,7 +27,7 @@
     "eigenspace",
     "noetherian"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.CupEigenspace.mem_cupEigen_iff",
+  "leanRef": "qou:CupEigenspace.mem_cupEigen_iff",
   "text": "cup-eigenspace-vacuum-algebra.md",
   "provenance": "authored"
 }
