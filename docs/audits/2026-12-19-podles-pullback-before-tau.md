@@ -109,8 +109,8 @@ the universal coaction forward along any `φ : L ⟶ A` gives the coaction whose
 is `ι ≫ φ` (`coeff_coact_comp`). Stage T0, `lean`-direct exit 0, sorry-free; axioms `propext`,
 `Classical.choice`, `Quot.sound` only.
 
-Still open in route B: the comodule-algebra form on `End_M(m)` (`δ_{E⊗E}` through
-`δ_E ⊗ δ_E` and the braided product of `L`), which needs a braiding.
+The tensor-product form (`δ_{X⊗Y}` through `δ_X ⊗ δ_Y` and the braided product of `L`), which
+needs a braiding, is §3a. Still open in route B: the same form on `End_M(m)`.
 
 ### 3a. Preregistered 2026-12-19 16:35Z, before any proof: the tensor-product form
 
@@ -137,6 +137,15 @@ coaction built from `ι₂` and the unit `𝟙 ⟶ (ᘁY ⊗ ᘁX) ⊗ (X ⊗ Y)
 
 Not covered: the same statement for `End_M(m)` under a module-category action, which needs the
 action to be braided-compatible.
+
+**Result (2026-12-19, after the preregistration was pushed in b7c92cab60).** The prediction holds
+as stated: `coact₂_eq` in `QOU/PreTranscription/T0CoendCoactionBraided.lean`, with `β.hom` in both
+the hypothesis and the claim, no change to either. The proof follows the preregistered route:
+naturality of `β_{X,-}` moves `ι_Y` past the braiding, the hypothesis replaces `(ι_X ⊗ ι_Y) ≫ μ`,
+the hexagon merges the two braidings into `β_{ᘁX ⊗ X, Y ⊗ ᘁY}`, naturality in the first argument
+slides `η_X` through, and `β_{𝟙,-}` is the unitors. Stage T0, `lean`-direct exit 0, sorry-free;
+axioms `propext`, `Classical.choice`, `Quot.sound` only. Still not covered: the `End_M(m)` form,
+which needs a braided-compatible module action.
 
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).

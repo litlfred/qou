@@ -19,9 +19,9 @@ This file proves, with no ground ring, no braiding and no fibre functor:
   `δ_X ≫ (Δ ▷ X) ≫ α = δ_X ≫ (L ◁ δ_X)`. The hypothesis is the formula on one component only;
   it does not assume `L` is a coend or that `Δ` is coassociative.
 
-Compatibility with the matrix-coefficient map is proved in `T0CoendCoactionCoeff`. Not proved
-here, and still open: the comodule-algebra form (`δ_{X ⊗ Y}` through `δ_X`, `δ_Y` and the braided
-product of `L`), which needs a braiding.
+Compatibility with the matrix-coefficient map is proved in `T0CoendCoactionCoeff`, and the
+coaction on `X ⊗ Y` as the braided product of the coactions (which needs a braiding) in
+`T0CoendCoactionBraided`.
 -/
 
 namespace QOU.PreTranscription.T0CoendCoaction
