@@ -200,6 +200,34 @@ theorem sq_eq_pow_of_highest (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
 
 end Sl2
 
+/-! ## Over a field at `qi = q⁻¹`: the bridges from `Module.End` to the coordinate stack -/
+
+section FieldBridge
+
+variable {d : ℕ}
+
+/-- **At `qi = q⁻¹` the ring action is the coordinate Jimbo action, read as operators.** -/
+theorem rhoGL_inv_eq (q : 𝕜) (hq : q ≠ 0) (m : ℕ) (x : QOU.SchurWeyl.Hecke 𝕜 q q⁻¹ m) :
+    rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m x
+      = endOf 𝕜 d (m + 1) (QOU.SchurWeyl.JimboGL.jimbo d q hq m x) := by
+  have h : rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m
+      = (endOf 𝕜 d (m + 1)).toAlgHom.comp (QOU.SchurWeyl.JimboGL.jimbo d q hq m) := by
+    refine AlgHom.ext_of_adjoin_eq_top (QOU.SchurWeyl.HeckeInclusion.adjoin_range_σ_eq_top 𝕜 q q⁻¹ m) ?_
+    rintro _ ⟨a, rfl⟩
+    rw [QOU.SchurWeyl.QuantumGLRing.rhoGL_σ, AlgHom.comp_apply, QOU.SchurWeyl.JimboGL.jimbo_σ]
+    rfl
+  rw [h]; rfl
+
+/-- **At `qi = q⁻¹` the ring highest-weight space is the coordinate one.** -/
+theorem hwSpaceOf_inv_eq (q : 𝕜) (m : ℕ) (μ : Fin d → ℕ) :
+    hwSpaceOf q q⁻¹ m μ = hwSpace q m μ := by
+  ext v
+  show (weightEnd μ v = v ∧ _) ↔ _
+  rw [← endOf_weightProj]
+  rfl
+
+end FieldBridge
+
 /-! ## Dominance for `gl_d` -/
 
 section Dominance

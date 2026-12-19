@@ -179,7 +179,7 @@ theorem isDom_of_ne_bot (q : K) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     (h : hwSpace q m μ ≠ ⊥) : IsDom μ := by
   obtain ⟨v, hv, hv0⟩ := (Submodule.ne_bot_iff _).mp h
   exact fun i j hij => le_of_mem_hwSpaceOf q hq hq2 hgen m μ
-    (by rwa [QOU.SchurWeyl.QuantumGLRing.hwSpaceOf_inv_eq]) hv0 hij
+    (by rwa [hwSpaceOf_inv_eq]) hv0 hij
 
 /-- On one site a highest-weight space has dimension at most `1`. -/
 theorem finrank_hwSpace_zero_le_one (q : K) (μ : Fin d → ℕ) :

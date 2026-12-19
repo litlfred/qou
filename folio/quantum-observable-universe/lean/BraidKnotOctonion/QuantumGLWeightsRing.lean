@@ -273,32 +273,5 @@ theorem weightEnd_mul_raiseEnd_mul_weightEnd (q qi : R) {n : ℕ} {i j : Fin d}
   have := congrArg (endOf R d n) (weightProj_mul_raiseOp_mul_weightProj (n := n) q qi hij h)
   rwa [map_mul, map_mul, endOf_weightProj, endOf_weightProj, map_zero] at this
 
-/-! ### 5. Over a field at `qi = q⁻¹`: the bridges to the coordinate stack -/
-
-section FieldBridge
-
-variable {K : Type*} [Field K]
-
-/-- **At `qi = q⁻¹` the ring action is the coordinate Jimbo action, read as operators.** -/
-theorem rhoGL_inv_eq (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q⁻¹ m) :
-    rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m x
-      = endOf K d (m + 1) (QOU.SchurWeyl.JimboGL.jimbo d q hq m x) := by
-  have h : rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m
-      = (endOf K d (m + 1)).toAlgHom.comp (QOU.SchurWeyl.JimboGL.jimbo d q hq m) := by
-    refine AlgHom.ext_of_adjoin_eq_top (adjoin_range_σ_eq_top K q q⁻¹ m) ?_
-    rintro _ ⟨a, rfl⟩
-    rw [rhoGL_σ, AlgHom.comp_apply, QOU.SchurWeyl.JimboGL.jimbo_σ]
-    rfl
-  rw [h]; rfl
-
-/-- **At `qi = q⁻¹` the ring highest-weight space is the coordinate one.** -/
-theorem hwSpaceOf_inv_eq (q : K) (m : ℕ) (μ : Fin d → ℕ) :
-    hwSpaceOf q q⁻¹ m μ = hwSpace q m μ := by
-  ext v
-  show (weightEnd μ v = v ∧ _) ↔ _
-  rw [← endOf_weightProj]
-  rfl
-
-end FieldBridge
 
 end QOU.SchurWeyl.QuantumGLRing
