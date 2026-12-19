@@ -22,3 +22,9 @@ The Dalgarno-Lewis polarizability of hydrogen is an exact finite rational comput
 
 ## Owner questions
 Should the next step be (a) the general so(4,2) dipole table (closes zf1b's blocker for hydrogenic ions, a larger build), or (b) stop here, since a second atom's polarizability is not derivable in the corpus? Default if unanswered: zf5a rests with H-H only and the bean stays open.
+
+## Addendum: attempt to find the Gordon transcription error (same day)
+Bethe-Salpeter section 63 is not in the library, so the printed form could not be checked against its source (searched `library/*/sections` for Gordon and the radial-integral wording; no hit). Diagnostic against the exact integrals, not a fit:
+- When the second hypergeometric term vanishes (n' = l, i.e. n' = l and the n-l-1 or n'-l factor zero: cases (2,1,1), (3,1,1), (3,2,2)) the exact value divided by my prefactor times F equals 1 - ((n-n')/(n+n'))^2 = 4nn'/(n+n')^2 in all three cases. So the prefactor as I wrote it is too large by exactly that factor, a power-counting slip in (4nn')^(l+1) and (n+n')^(n+n').
+- With that factor included, the off-diagonal cases (3,1,2) and (4,2,3) still disagree: the second term would need coefficients 1/35 and 1/70 where my transcription gives 0.005 and 0.00085. I did not search for a coefficient that fits; the second-term arguments or coefficient are mis-transcribed and need the printed source.
+Status: D1 stays FAIL. Next step is to derive the elements from the Sturmian ladder (no closed form needed) rather than transcribe.
