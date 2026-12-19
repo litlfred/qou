@@ -103,7 +103,7 @@ theorem card_cellsOfRowLens (w : List ℕ) :
 
 /-- `#cells (ofRowLens w hw) = ∑w`. -/
 theorem card_cells_ofRowLens (w : List ℕ) (hw : List.Sorted (· ≥ ·) w) :
-    (YoungDiagram.ofRowLens w hw).cells.card = w.sum :=
+    (YoungDiagram.ofRowLens w (List.Pairwise.sortedGE hw)).cells.card = w.sum :=
   card_cellsOfRowLens w
 
 end QOU.Mathlib.SYTEnum
