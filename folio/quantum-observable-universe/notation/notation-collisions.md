@@ -329,7 +329,7 @@ When the object being graded lies in the algebra, use both halves.
 **QCD vocabulary: five words that mean something else here**
 
 Every collision above is **internal** — two objects inside this framework
-wearing one glyph. This section records a different hazard: five terms that
+wearing one glyph. A different hazard is five terms that
 carry a standard meaning in QCD and a *different*, unrelated meaning in this
 paper. The risk is not that two of the paper's own objects are confused, but
 that a reader encountering a standard QCD noun misreads it in its continuum-scattering sense.
