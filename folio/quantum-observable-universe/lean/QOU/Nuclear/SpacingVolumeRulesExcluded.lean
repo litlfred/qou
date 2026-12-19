@@ -18,8 +18,10 @@ radius set equal to a mean radius (P4, P5). Each reduces to `den·d³ = num·√
 `ne_three_of_volume_rule` (proved, any commutative ring, division-free): with `s² = 2`, `π` a
 constant whose square is not a ratio of integers, `num ≠ 0`, `den ≠ 0` and `a` regular, the rule
 `den·d³ = num·s·π·a³` forces `d ≠ 3a`. That `π²` is irrational is Legendre's theorem (1794); it is
-a hypothesis here because Mathlib proves only `Irrational π`. So no rule of this shape singles out
-the mean reading. Scope (b) for the shape, under that cited hypothesis. No measured number appears.
+a hypothesis here (keeping this file ring-first); it is proved in
+`QOU.Transcendental.PiSqIrrational.irrational_pi_sq` and discharged at `ℝ` in
+`QOU.Transcendental.SpacingVolumeRulesReal.ne_three_of_volume_rule_real`. So no rule of this
+shape singles out the mean reading. Scope (b) for the shape. No measured number appears.
 -/
 
 namespace QOU.Nuclear.SpacingVolumeRulesExcluded
