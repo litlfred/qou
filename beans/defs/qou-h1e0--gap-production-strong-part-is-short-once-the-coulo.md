@@ -45,3 +45,11 @@ Still open; do not close (rule 13a).
 ## Filed 2026-12-15
 
 Filed under milestone qou-mfx1 (Fix the mass formula) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## 2026-12-19: unbonded-contact Jones weight (Lead 10)
+Derived and proved (sorry-free, generic algebra; `QOU/Nuclear/UnbondedContactJonesWeight.lean`): under port rule P1
+an unbonded contact between two saturated bonds carries 1/[2]² of a bond (0.2473 at q0, 1/4 at q = 1); the R-matrix
+on V^⊗4 gives the same ratio for crossed contacts. Scored (preregistered, `computations/probes/unbonded_contact_jones/`):
+mean |err| 6.375 % vs R-b 6.252 %, heavy -4.5 %, so the bar fails, scope (a). Shape result: a_s/a_v = 0.964 vs AME 0.929
+(production 0.80, R-b 1.20) with no fit. Light nuclei overbind +28.8 %. Nothing wired. Audit
+docs/audits/2026-12-19-unbonded-contact-jones-weight.md. Open: the level (a_v 3.3 % short) and the light-band asymmetry.
