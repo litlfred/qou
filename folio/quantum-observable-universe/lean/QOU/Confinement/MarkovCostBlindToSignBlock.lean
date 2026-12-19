@@ -97,7 +97,6 @@ def braidCostRight (tr : A → R) (w : A) (b : Fin d → A) : Fin d → R :=
 theorem tr_sum (tr : A → R) (hadd : ∀ x y, tr (x + y) = tr x + tr y)
     (hzero : tr 0 = 0) (f : Fin d → A) :
     tr (Finset.univ.sum f) = Finset.univ.sum fun j => tr (f j) := by
-  classical
   induction (Finset.univ : Finset (Fin d)) using Finset.induction_on with
   | empty => simpa using hzero
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, hadd, ih]
