@@ -54,3 +54,5 @@ Full `precision-gates.sh` run after batches 1-4: 12 red down to 3, then 2 of tho
 Ratchets now green: mixed mpf/f64 serializer (22 to 0), reference-literal (0 NEW), witness-value copy (14 to 0), raw-float64 (2 to 0), scriptFile provenance, q0 consistency.
 
 2026-12-19: Owner card "Use h² everywhere" implemented on PR 15798 (commit 364642bd5a, merged main at e2ed2583bf). EM Form-B α cubic uses h² in all 18 former ħ_q² producers; witnesses regenerated; 1/α = 137.03599912695. EW α_v cubic left on ħ_q²; separate owner card.
+
+2026-12-19: EW α_v cubic switched to h² too (owner card 11:53Z), PR 15798 commit 8dc7705f57.
