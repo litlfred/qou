@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-qou-complements-axioms-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:qou-complements-axioms-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur le flot de Reeb: Complements on the Reeb Flow",
+  "text": "qou-complements-axioms-intro.md",
+  "provenance": "authored"
+}
