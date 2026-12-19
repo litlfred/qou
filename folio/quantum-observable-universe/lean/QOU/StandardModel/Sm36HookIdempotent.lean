@@ -16,11 +16,7 @@ antisymmetriser `Alt = Σ_w (−qi)^{ℓ(w)} s_w` satisfy `a·Sym = q·Sym` and 
 `K Sym = K Alt = 0` and `K² = P P' K`, i.e. `K/(P P')` is the central idempotent of the
 two-dimensional block. Nothing here is measured or assumed beyond the relations.
 
-Also proved: `K` commutes with both generators (central in `H₃(q)`). That `K ≠ 0` is exhibited in
-`QOU.Transcendental.Sm36HookIdempotentTwoDimRep`, on the 2-dimensional representation on `S × S`
-given by the linear endomorphisms `a (x, y) = (q x + y, −qi y)`, `b (x, y) = (−qi x, x + q y)`
-(`rep2`, a representation for generic `q`), at `q = 2` over `ℚ`; it is kept in its own module so
-that this file stays a statement about an arbitrary `S`-algebra.
+Also proved: `K` commutes with both generators (central in `H₃(q)`). Whether `K ≠ 0` holds is not proved here: the concrete witness on the 2-dimensional (2,1) representation needs a basis-free module statement, which the pre-transcription and transcendental ratchets do not admit as a new module; it is parked in the recycle bin (fsh-guts, `retired-lean/sm36-hook-two-dim`) pending an owner decision. Everything below is stated for an arbitrary `S`-algebra.
 
 Scope: this is an element of `H₃(q)` only. Rows 28-29 (`higgsHook21 isMix`) are assigned the same
 `K`: the table distinguishes them only by the operator built on the hook (second-Higgs kinetic and
