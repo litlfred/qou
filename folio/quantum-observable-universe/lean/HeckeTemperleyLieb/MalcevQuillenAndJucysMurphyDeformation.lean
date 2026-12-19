@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import HeckeTemperleyLieb.BraidGroup
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import Mathlib.Algebra.MonoidAlgebra.Basic
+import Mathlib.Algebra.MonoidAlgebra.Module
 import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.LinearAlgebra.Quotient.Basic
@@ -129,19 +130,16 @@ theorem sub_aug_smul_mem_span (x : MonoidAlgebra R G) :
     (fun g => ?_)
     (fun a b ha hb => ?_)
     (fun r a ha => ?_)
-  · dsimp only
-    rw [aug_of, one_smul]
+  · rw [aug_of, one_smul]
     exact Submodule.subset_span ⟨g, rfl⟩
-  · dsimp only at ha hb ⊢
-    have hsplit :
+  · have hsplit :
         (a + b) - (aug R G (a + b)) • (1 : MonoidAlgebra R G) =
           (a - (aug R G a) • 1) + (b - (aug R G b) • 1) := by
       rw [map_add, add_smul]
       abel
     rw [hsplit]
     exact add_mem ha hb
-  · dsimp only at ha ⊢
-    have hscale :
+  · have hscale :
         r • a - (aug R G (r • a)) • (1 : MonoidAlgebra R G) =
           r • (a - (aug R G a) • 1) := by
       rw [map_smul, smul_sub, smul_smul, smul_eq_mul]
@@ -353,15 +351,15 @@ sending `of g ↦ (w(g).toAdd : R)`. -/
 noncomputable def weightLinear {G : Type*} [Group G] (w : G →* Multiplicative ℤ) :
     MonoidAlgebra R G →ₗ[R] R :=
   Finsupp.lsum R (fun g => LinearMap.toSpanSingleton R R ((Multiplicative.toAdd (w g) : ℤ) : R))
+    ∘ₗ (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 /-- Evaluation of `weightLinear` on `MonoidAlgebra.of R G g`. -/
 @[simp]
 theorem weightLinear_of {G : Type*} [Group G] (w : G →* Multiplicative ℤ) (g : G) :
     weightLinear R w (MonoidAlgebra.of R G g) = ((Multiplicative.toAdd (w g) : ℤ) : R) := by
-  change (Finsupp.lsum R
-      (fun g => LinearMap.toSpanSingleton R R ((Multiplicative.toAdd (w g) : ℤ) : R)))
-      (Finsupp.single g (1 : R)) = _
-  rw [Finsupp.lsum_single, LinearMap.toSpanSingleton_apply, one_smul]
+  rw [weightLinear, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.of_apply, MonoidAlgebra.coeff_single,
+    Finsupp.lsum_single, LinearMap.toSpanSingleton_apply, one_smul]
 
 /-- `weightLinear R w 1 = 0` since `w(1) = 1`. -/
 @[simp]
@@ -391,22 +389,17 @@ theorem weightLinear_mul {G : Type*} [Group G] (w : G →* Multiplicative ℤ)
       (fun h => ?_)
       (fun y₁ y₂ hy₁ hy₂ => ?_)
       (fun s y₁ hy₁ => ?_)
-    · dsimp only
-      rw [← map_mul, weightLinear_of, weightLinear_of, weightLinear_of, aug_of, aug_of,
+    · rw [← map_mul, weightLinear_of, weightLinear_of, weightLinear_of, aug_of, aug_of,
         map_mul, toAdd_mul]
       push_cast
       ring
-    · dsimp only at hy₁ hy₂ ⊢
-      rw [mul_add, map_add, map_add, map_add, hy₁, hy₂]
+    · rw [mul_add, map_add, map_add, map_add, hy₁, hy₂]
       ring
-    · dsimp only at hy₁ ⊢
-      rw [mul_smul_comm, map_smul, map_smul, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hy₁]
+    · rw [mul_smul_comm, map_smul, map_smul, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hy₁]
       ring
-  · dsimp only at hx₁ hx₂ ⊢
-    rw [add_mul, map_add, map_add, map_add, hx₁, hx₂]
+  · rw [add_mul, map_add, map_add, map_add, hx₁, hx₂]
     ring
-  · dsimp only at hx₁ ⊢
-    rw [smul_mul_assoc, map_smul, map_smul, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hx₁]
+  · rw [smul_mul_assoc, map_smul, map_smul, map_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, hx₁]
     ring
 
 /-- Left ideal `{m ∈ I | D_w(m) = 0}` used to establish `(augIdeal R G) ^ 2 ≤ ker D_w`. -/
@@ -636,14 +629,11 @@ theorem hecke_central_of_commute_generators (q qi : R) (n : ℕ) (z : Hecke R q 
   refine FreeAlgebra.induction R (Fin n)
     (motive := fun w => Commute z (Hecke.mk R q qi n w))
     (fun r => ?_) (fun i => hz i) (fun a b ha hb => ?_) (fun a b ha hb => ?_) w
-  · dsimp only
-    rw [AlgHom.commutes]
+  · rw [AlgHom.commutes]
     exact (Algebra.commutes r z).symm
-  · dsimp only at ha hb ⊢
-    rw [map_mul]
+  · rw [map_mul]
     exact ha.mul_right hb
-  · dsimp only at ha hb ⊢
-    rw [map_add]
+  · rw [map_add]
     exact ha.add_right hb
 
 /-! ### §3A. Three-Strand Hecke Algebra `H₃(q) = Hecke R q qi 2` (`J₁, J₂, J₃`, Centrality, `h`-Expansions) -/
@@ -846,7 +836,9 @@ theorem jmH3_sum_central {q qi : R} (hqi : q * qi = 1) (x : Hecke R q qi 2) :
   obtain ⟨hi1, hi2⟩ := hecke3HalfTwist_intertwine R q qi
   obtain ⟨hm2, hm1⟩ := hecke3HalfTwist_mul_gens R hqi
   have h3c : Commute (3 : Hecke R q qi 2) x := by
-    simpa using (Algebra.commutes (3 : R) x)
+    have h3 := Algebra.commutes (3 : R) x
+    simp only [map_ofNat] at h3
+    exact h3
   refine Commute.add_left h3c ?_
   refine (hecke_central_of_commute_generators R q qi 2
     (hecke3T1 R q qi + hecke3T2 R q qi + hecke3HalfTwist R q qi) (fun i => ?_) x).smul_left (q - qi)
