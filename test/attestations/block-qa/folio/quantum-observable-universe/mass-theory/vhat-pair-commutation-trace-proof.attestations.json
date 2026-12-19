@@ -255,6 +255,21 @@
         "reviewed_at": "2026-06-28T22:28:44.336Z",
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
         "notes": "Evaluated successfully."
+      },
+      {
+        "field_hash": {
+          "md": "cd94fbaec962",
+          "ts": "fec0a12a4f37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:11:04.000Z",
+        "reviewed_sha": "c0fe20c5774bbae3c7a18feec1a1be8eccea7e8f",
+        "notes": "Terminology only: tau_n = l_n o d_{n+1} is called the descent projection, matching def:descent-involution (idempotent); the argument is unchanged."
       }
     ],
     "da-empirical-fragility": [

@@ -58,8 +58,8 @@ _COMP = _HERE.parent
 for _p in (str(_COMP), str(_HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from _li_2_q_util import load_q_50dps  # noqa: E402
-from substrate._precision import set_compute_dps  # noqa: E402
+from substrate.q_parameter import q_at  # noqa: E402
+from substrate._precision import set_compute_dps, fmt  # noqa: E402
 from substrate.experimental_constants import M_E_MEV  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import (
@@ -68,7 +68,7 @@ from codata_constants import (
 )
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 
-set_compute_dps()
+set_compute_dps(85)
 COMP = str(_COMP)
 
 # ── Derived-elsewhere inputs (consumed, NOT recomputed, NOT fitted) ──────────
@@ -123,7 +123,8 @@ def det_term_mev(iso, m, E0):
 
 def main() -> int:
     t0 = time.monotonic()
-    q, qi, z = load_q_50dps()
+    q = q_at(85)
+    z = q ** 3 / (q ** 2 + 1)
     m_e = mp.mpf(str(M_E_MEV))
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
     E0 = _qbeta_e0.order_zero_scaled(m_e, q)                       # substrate energy unit (MeV)
@@ -178,7 +179,7 @@ def main() -> int:
             const_match = False
             mirror_ratio = None
         per_candidate[name] = {
-            "magnitude": mp.nstr(m, 18),
+            "magnitude": fmt(m),
             "below_ceiling_1/sqrt5": bool(m < ceiling),
             "physical_all_four": physical_all,
             "rows": rows,
@@ -212,11 +213,11 @@ def main() -> int:
         "gate": ("the ONE remaining gated Delta_lambda scalar = per-pair bond magnitude m; "
                  "locality/sign/ceiling already DERIVED (#3924)"),
         "constants": {
-            "q0": mp.nstr(q, 12),
-            "E0_MeV_m_e/(q(q-1))": mp.nstr(E0, 8),
-            "z_naive_1/[2]_v": mp.nstr(z_naive, 12),
-            "g_reeb_1/sqrt(5+(q0-1)^2/q0)": mp.nstr(g_reeb, 12),
-            "ceiling_1/sqrt5": mp.nstr(ceiling, 12),
+            "q0": fmt(q),
+            "E0_MeV_m_e/(q(q-1))": fmt(E0),
+            "z_naive_1/[2]_v": fmt(z_naive),
+            "g_reeb_1/sqrt(5+(q0-1)^2/q0)": fmt(g_reeb),
+            "ceiling_1/sqrt5": fmt(ceiling),
         },
         "derived_inputs_not_fitted": {
             "B_dim_MeV_single_trace": {k: mp.nstr(v, 8) for k, v in B_DIM.items()},

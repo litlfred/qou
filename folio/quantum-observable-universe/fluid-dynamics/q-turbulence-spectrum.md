@@ -1,6 +1,6 @@
-In the :refterm[brane]{#brane} fluid defined by [aether parameter](#def:aether-parameter) $q > 1$ and [Planck--Reynolds number](#rem:planck-reynolds) $\mathrm{Re}_q = 2/(q-1)$, the energy spectrum of a turbulent vortex tangle obeys a $q$-deformed Kolmogorov law.
+In the :refterm[brane]{#brane} fluid defined by [aether parameter](#def:aether-parameter) $q > 1$ and a flow spanning $N \geq 1$ grains, with [Planck--Reynolds number](#rem:planck-reynolds) $\mathrm{Re}(N) = 2N$, the energy spectrum of a turbulent vortex tangle obeys a $q$-deformed Kolmogorov law.
 
-1. **$q$-deformed energy spectrum.** Let $E(k)$ denote the energy per unit wavenumber. In the inertial range $1 \ll k \ll k_{\max}$, where $k_{\max}$ denotes the viscous cutoff imposed by $\mathrm{Re}_q$, the spectrum evaluates to
+1. **$q$-deformed energy spectrum.** Let $E(k)$ denote the energy per unit wavenumber. In the inertial range $1 \ll k \ll k_{\max}$, where $k_{\max}$ denotes the viscous cutoff imposed by $\mathrm{Re}(N)$, the spectrum evaluates to
 
    $$
      E_q(k)
@@ -28,15 +28,15 @@ In the :refterm[brane]{#brane} fluid defined by [aether parameter](#def:aether-p
    $$
      N_{\mathrm{modes}}
       \leq 
-     \bigl\lfloor \log_q(\mathrm{Re}_q^{3/4}) \bigr\rfloor
+     \bigl\lfloor \log_q(\mathrm{Re}(N)^{3/4}) \bigr\rfloor
      = 
      \biggl\lfloor
        \frac{3}{4}
-       \frac{\ln(2/(q-1))}{\ln q}
+       \frac{\ln(2N)}{\ln q}
      \biggr\rfloor.
    $$
 
-   The bound is the logarithmic form of the dissipation-scale cutoff $q^{N_{\mathrm{modes}}} \leq \mathrm{Re}_q^{3/4}$ (every active mode lies below the Kolmogorov scale), which is the modeling hypothesis of the derivation; the passage from the cutoff to the stated bound is elementary. At the physical anchor $q \approx 1.110$, $N_{\mathrm{modes}} \approx 21$. (This accounts for all modes spanning the cascade; the [Planck--Reynolds](#rem:planck-reynolds) bound $k_{\max} \approx 4$ measures only those modes carrying significant amplitude.)
+   The bound is the logarithmic form of the dissipation-scale cutoff $q^{N_{\mathrm{modes}}} \leq \mathrm{Re}(N)^{3/4}$ (every active mode lies below the Kolmogorov scale), which is the modeling hypothesis of the derivation; the passage from the cutoff to the stated bound is elementary. The Reynolds number depends on the flow scale $N$ and not on $q$; the aether parameter enters the depth only through $\log_q$, so the depth grows like $1/\ln q$ as $q \to 1$ at a fixed scale.
 
 4. **Spectral gap.** Below the fundamental mode $k = 1$, a **spectral gap** isolates the ground state (laminar flow) from the first excited mode:
 

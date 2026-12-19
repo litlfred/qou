@@ -82,10 +82,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from witness_base import WitnessBuilder  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 
-ISOTOPES = [(2, 2, "4He"), (3, 3, "6Li"), (4, 4, "8Be"), (5, 5, "10B")]
+ISOTOPES = [(*_nuclide(_lab).zn, _lab) for _lab in ("4He", "6Li", "8Be", "10B")]
 
 # Sampled word positions per isotope. The insertion point matters -- braid letters
 # do not commute, so appending is not representative and testing only the end

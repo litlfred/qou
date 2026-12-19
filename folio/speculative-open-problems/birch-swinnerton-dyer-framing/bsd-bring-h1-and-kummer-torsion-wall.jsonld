@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-bsd-bring-h1-and-kummer-torsion-wall",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bsd-bring-h1-and-kummer-torsion-wall",
+  "kind": "remark",
+  "title": "Division-free commutative-ring rank-zero collapse and Kummer torsion blindness to free Mordell--Weil rank",
+  "uses": [
+    "papers/speculative-open-problems/blocks/sec-bsd-framing-intro",
+    "papers/speculative-open-problems/blocks/rem-rh-cech-patching",
+    "papers/quantum-observable-universe/blocks/def-categorical-mordell-weil",
+    "papers/quantum-observable-universe/blocks/prop-bring-frobenius-traces"
+  ],
+  "cites": [
+    "references/tate1974"
+  ],
+  "tags": [
+    "birch-swinnerton-dyer",
+    "kummer-obstruction",
+    "commring",
+    "brings-surface",
+    "rung-2b"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.KummerObstruction.not_detects_kummer",
+  "text": "bsd-bring-h1-and-kummer-torsion-wall.md",
+  "provenance": "authored"
+}

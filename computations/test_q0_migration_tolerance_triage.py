@@ -13,6 +13,8 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import _path_bridge  # noqa: F401, E402
+from q_parameter import Q_MUON_50_DIGIT_STR  # noqa: E402
 
 from q0_migration_tolerance_triage import (  # noqa: E402
     ANCHOR_IMPACT,
@@ -64,8 +66,8 @@ def test_the_anchor_pinned_assertion_is_caught():
     1e-18 tolerance on a quantity about to shift 1.15e-8.
     """
     a = {"name": "lambda_plus_eq_q", "tolerance": 1e-18,
-         "computed": 1.1099785955573347199,
-         "expected": 1.1099785955573347199}
+         "computed": float(Q_MUON_50_DIGIT_STR),
+         "expected": float(Q_MUON_50_DIGIT_STR)}
     assert carries_the_anchor(a)
     assert slack_of(a) < ANCHOR_IMPACT
 

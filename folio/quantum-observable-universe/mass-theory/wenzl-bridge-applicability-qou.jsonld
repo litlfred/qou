@@ -14,7 +14,11 @@
   "kind": "conjecture",
   "title": "Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
+    "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge",
+    "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-jimbo-model"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wenzl-bridge-applicability-qou-sketch"
   ],
   "cites": [
     "references/chlouveraki2016",

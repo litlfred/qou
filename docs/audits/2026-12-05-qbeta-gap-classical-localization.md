@@ -102,9 +102,33 @@ well. One consequence can be checked inside the corpus: at `q = −1` the canoni
 class unit at order zero, and is correct there. It does not hold for the canonical tower-summed scale. No
 content edit is proposed; this note records the scope.
 
+## 4e. The trace definition at q = 1 is settled (owner ruling, Dec 15)
+
+Owner card tap 2026-12-15 12:17Z, option A "Keep the Markov [2]^3 normalisation". The neutron trace keeps
+the forced Markov normalisation `[2]³` and the derived unit residue `g(1) = 1`. With `P(1) = −3` a theorem
+(§2), nothing in the definition of the trace at `q = 1` is open, so **the ×2.236 gap is not in the trace
+definition**. The two alternatives were compared exactly at the proton pin
+`q₀ = 1.10997858275138080759…`, with `m_e = 0.51099895069 MeV`. In the table, `m_n` is `m_p + Δ_pn`, with
+the measured `m_p` used for comparison only:
+
+| Choice | factor on the reading | `Q_β` (MeV) | vs 0.78233 | `Δ_pn` | `m_n` |
+|---|---|---|---|---|---|
+| Markov `[2]³`, `g(1) = 1` (kept) | 1 | 0.349879 | −55.28 % | 0.860878 | 939.132967 |
+| per-state, divide by `dim W = 3` | `(q₀²+1)³/3 = 3.706738` | 1.296910 | +65.78 % | 1.807909 | 940.079998 |
+| closure residue `g(1) = 1/2` | 2 | 0.699758 | −10.55 % | 1.210757 | 939.482846 |
+
+The per-state normalisation is not the Markov trace, and it overshoots. The residue `1/2` was read off after
+the fact, which makes it a fit. Neither one is adopted. The scored rows (reading R2,
+`Q_β = |ε|·Λ − m_e`) are a separate route and do not move.
+
+The open item is now the **reading step D1**, `Q_β = |ε_flavour(V³)|·E₀` (owner ruling D1 = A,
+2026-11-20, conditional on C1–C3). That is a ruling, not a theorem, and it is where the remaining factor
+has to be explained.
+
 ## 5. Next leads
 
-* Count and normalisation: closed by §4a (both fixed by proved results).
+* Count, normalisation and unit residue: closed by §4a and §4e (the count and the normalisation are fixed by
+  proved results, and the residue by the 2026-12-15 ruling).
 * Reading step: test C1–C3 (`QOU.QBeta.DecayConjectures`) for a structural reason that `Q_β` is read
   through the electron's unit at all. Front G (PR 11622) found that the sector-resolved reading makes E₀
   the unit of that channel, which is a different unit from the mass channel's. That belongs to M6 and front

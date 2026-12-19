@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-weak-amplitude-weight-trace",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:weak-amplitude-weight-trace",
+  "kind": "conjecture",
+  "title": "The weak amplitude is the weight-trace functional on the selected $V^3$ elements",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-decay-functional-weight-trace",
+    "papers/quantum-observable-universe/blocks/def-nucleon-elements-gamma-gamma-base",
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
+  ],
+  "cites": [
+    "references/wick-wightman-wigner1952",
+    "references/itoh2015-q-schur-weyl",
+    "references/mathas-soriano2006",
+    "references/bichon-derijdt-vaes2006"
+  ],
+  "tags": [
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.WeakAmplitude.WeakAmplitudeIsWeightTrace",
+  "text": "weak-amplitude-weight-trace.md",
+  "provenance": "authored"
+}

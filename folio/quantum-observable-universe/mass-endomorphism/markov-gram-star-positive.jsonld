@@ -25,7 +25,7 @@
     "gram-matrix",
     "star-pairing",
     "hecke-algebra",
-    "convention-d",
+    "two-row-markov-trace",
     "trace-convention"
   ],
   "leanRef": "qou:QOU.MassTheory.Backing.MarkovGramStarPositive.markov_gram_star_positive",

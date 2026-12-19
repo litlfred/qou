@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tl-braiding-quadratic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tl-braiding-quadratic",
+  "kind": "proof",
+  "title": "Proof: Braidings on Temperley–Lieb as roots of the loop quadratic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tl-braiding-quadratic"
+  ],
+  "text": "tl-braiding-quadratic-proof.md",
+  "provenance": "authored"
+}
