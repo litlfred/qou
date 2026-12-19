@@ -103,3 +103,33 @@ Clebsch or coupling line per sector). If any step fails, report which, and the s
 Disclosure: before writing this addendum I ran one sympy expansion of the plaquette with
 `c^u = λ y^d` (scratch, not committed) and saw the factor `(y₁₂ − y₂₃)(y₁₂ + y₂₃)`. Steps 1–2 were
 not computed before this text.
+
+## Addendum 3 (2026-12-19, before the Lean for it): what could break the equal hops
+
+Question (coordinator, 04:48Z): does anything the corpus already distinguishes between the up and
+down sectors break the equal-hop symmetry, and what is the second ingredient?
+
+Candidates.
+- U1 hypercharge (`s_u = 4`, `s_d = −2` in `heavy-quark-pendleton-ross-georgi-jarlskog`);
+- U2 the weak-doublet weight line `K = q^{±1}` (`quark-word-mass-determinant`: up and down share
+  the generation word and differ only by this weight);
+- U3 Higgs versus conjugate Higgs (spurion charge `d` versus `−d`);
+- U4 the coupling's `A₅` representation differing between sectors. The charge-`d` part of `W ⊗ W`
+  is three-dimensional: the `4` (Bring's cubic), the `5` (rest of `Sym² W`) and one of `3, 3'`
+  (`Λ² W`). Literature: in modular `A₅` flavour models the Yukawas are modular-form multiplets, and
+  the representation they carry depends on the weight (novichkov-penedo-petcov-titov2019-modular-a5,
+  feruglio2017-modular-neutrinos), so different weights in the two sectors give different
+  representations.
+
+Test. U1–U3 are generation-blind sector scalars, so they keep `c^u ∝ y^d` and `J = 0` by
+`plaquette_zero_on_bring_clebsches`. For U4, compute the hop pair `(hop₁₂, hop₂₃)` of each
+representation in the `C₅` basis, then `A` for a mixed coupling `4 + t·5` in each sector.
+
+Prediction. Hop pairs `4: (1, 1)`, `5: (2, −1)`, `3/3': (0, 1)`. For `4 + t·5` the pair is
+`(1 + 2t, 1 − t)`, and `A ∝ 3 (t_u − t_d)`: the equal-hop symmetry breaks exactly when the two
+sectors carry different `5`-content. Decision rule: confirm in Lean (exact factor and a non-zero
+integer witness for `4` versus `5`), or report which step fails.
+
+Disclosure: before this text I ran a 40-digit mpmath check of the `4` and `5` projections
+(scratch) that gave `(1,1,1)/3` and `(2,−1,−1)/3`. The `A` factor and the plaquette witness were
+not computed.
