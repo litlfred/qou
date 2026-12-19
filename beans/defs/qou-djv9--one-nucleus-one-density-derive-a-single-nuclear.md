@@ -2,7 +2,7 @@
 # qou-djv9
 $schema: bean/1.0.0
 title: 'One nucleus, one density: derive a single nuclear length'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -23,3 +23,6 @@ Progress not recorded here before: PR #13222 merged 2026-12-11 (Lean QOU/Nuclear
 
 ## 2026-12-19 — claimed (thread "Derive the unbonded-contact binding weight", session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ)
 Attempt: is the mean-separation Reading (`SpacingIsPairDensityMean`, d = 3a) forced by any principle that does not already name the mean? Preregistered candidate principles first (`computations/probes/spacing_principles/`), then exact probe and Lean exclusions. Production unchanged.
+
+## 2026-12-19 — result (PR #15928, audit docs/audits/2026-12-19-spacing-principles.md)
+Seven preregistered principles for the site spacing from the one density. Only the control (mean separation, `SpacingIsPairDensityMean`) gives d = 3a. Cell-volume / Wigner–Seitz rules reduce to den·d³ = num·√2·π·a³ and are excluded by `QOU.Nuclear.SpacingVolumeRulesExcluded.ne_three_of_volume_rule` (commutative ring, Legendre π² ∉ ℚ as cited hypothesis); touching balls give 4a; site-sum energy has no stationary point. Scope (a) list / (b) shape. The spacing stays a Reading; one density not derived. Stays in-progress → todo for the next attempt (a moment-type principle is the only shape left).
