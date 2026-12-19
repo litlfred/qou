@@ -110,3 +110,10 @@ already had it. What was open was arbitrary z; closed in PR #8689 (see qou-uer7)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 Progress update (post-merge): General-n, general-d Ocneanu-Turaev Markov trace tower over CommRing landed in PR #10252 (c2f722fef89); remaining M4 Plancherel-CLT & uninstantiated carriers stay open.
+
+## 2026-12-19 — re-measured; slice PR #16052 (thread "Show Wenzl weights equal y_λ")
+The build-plan tables above are stale (files moved, several axioms deleted). Live state:
+- **Done on main:** T_w basis of H_n(q) over any CommRing (`TwBasisField.basisTwOfField`, rank (n+1)!); general-n seminormal reps (`SeminormalRep`); `heckeIncl_injective` at generic q; colimit H_∞ with `ofLim_injective` and strict filtration (`HeckeColimitFaithful`); general-n Ocneanu Markov tower (PR 10252); first non-toy `QDimension` (PR 8541); `IsMarkovTrace` inhabited (`trWord_isMarkovTrace`); `SkewStandardYoungTableau` has instances.
+- **This slice (PR 16052):** `LiftingDescent.DirectLimitAlgebra` now has an inhabitant (the Hecke tower).
+- **Still open:** `HasQPlancherelCLT` (Féray–Méliot). Its fields are now class data, so a trivial instance (constant f) would be vacuous; a real one needs the CLT. `trLim` faithfulness: see `HeckeColimitNotFaithful`. Uninhabited carriers `HoefsmitGen`, `HeckeMassElement`, `TopologicalMassDecomposition`, `Torsion.DirectLimitAlgebra` (BraneTower, gauge/Haar data) are model carriers, not Hecke infra.
+Status stays todo: the CLT item is real open mathematics.
