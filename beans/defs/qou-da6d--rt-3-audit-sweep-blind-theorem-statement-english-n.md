@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-19T18:22:26Z
+updated_at: 2026-12-19T18:32:44Z
 parent: qou-ncxf
 ---
 
@@ -77,4 +77,9 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 ## 2026-12-19 pass 8
 - 20 blocks (167 of 849 total), PR #16061, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass8.md.
 - Verified: prop:aether-radial-coordinate self-assuming class-field projection; prop:symmetric-block-domain-weight reflexive conjuncts; prop:deuteron-fusion-frame bond slope = sqrt(q)/(q+1) (convention-C value); thm:grothendieck-period-proton-pin-bridge quantifies over free reals.
+- Bean stays open.
+
+## 2026-12-19 pass 9
+- 20 blocks (187 of 849 total), PR #16063, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass9.md. Classes 11G 1A 1T 7W.
+- Verified: prop:baryon-octet-decomposition vacuous (rfl on zero-weight hypotheses); thm:bring-s5-isotropy-and-lattice-greens-pole last conjunct restates a hypothesis. Photon and convention-C screens clean.
 - Bean stays open.
