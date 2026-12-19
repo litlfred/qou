@@ -13,11 +13,12 @@ import QOU.Transcendental.MathlibExt.DirichletL
 
 Compiled formalisation of
 `prop:cyclotomic-l-value-decomposition` from
-`folio/quantum-observable-universe/q-geometric-langlands/cyclotomic-l-value-decomposition.md`.
+`folio/speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.md`.
 
 Scope. The `lean.ref` URI
-`qou:QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum`
-points to the finite Gauss-sum core of the decomposition: for a multiplicative character `χ`
+`qou:QOU.BraidKnot.CyclotomicLValueDecomposition.charPolylog_eq_zeta_add_gauss`
+points to the inversion formula (below). Its finite core is
+`twisted_char_sum_eq_inv_mul_gaussSum`: for a multiplicative character `χ`
 and an additive character `ψ` of a finite commutative ring, the twisted character sum
 `∑ₐ χ(a) ψ(u a)` equals `χ⁻¹(u) · G(χ, ψ)` for every unit `u`, and vanishes at `u = 0` when
 `χ ≠ 1`. Summing this coefficient identity against `m⁻ⁿ` over `m ≥ 1` (the polylogarithm and
