@@ -137,3 +137,18 @@ Here `D = 13q⁴ − 16q³ + 42q² − 16q + 13`.
 - The bean's `b` lives on the flavour-only weight space. Here the `M`-type term is realised through
   spin, so the flavour `b` is not computed in this model.
 - No Lean yet. This is a probe result, labelled as one. The bean stays open.
+
+## Spin route, stage 3: preregistration of the q-deformed spin exchange (written before computing)
+
+Coordinator request at 16:07Z: next the q-deformed spin exchange, then Lean for the q = 1 values,
+then the scale.
+
+**Change from stage 2.** Same gl₄ model, same compression by `e`. The classical spin swap `X_ij` is
+replaced by the spin-only Hecke exchange: the U_q(gl₂) R-matrix `σ^S` acting on the spin factors of
+strands `i, j` (flavour untouched), rescaled to `q⁻¹σ^S` so that it tends to the swap at `q = 1`.
+For the pair (1,3) it is `σ^S₂ σ^S₁ (σ^S₂)⁻¹`, which equals `(σ^S₁)⁻¹ σ^S₂ σ^S₁` by the braid relation,
+so the choice is unique.
+
+**Tests.** (a) At `q = 1` the values must reduce to the stage-2 values (0, 4/3; −1/3, 1).
+(b) Is the 2 × 2 covariant block still diagonalisable with real eigenvalues at `q₀`? (c) Does n − p
+move away from the stage-2 value, and by how much? Nothing is tuned. The scale stays open.
