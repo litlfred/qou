@@ -118,7 +118,10 @@ def main() -> int:
     for n in (2, 3, 4, 5, 6, 9, 12):
         tab: dict[str, str] = {}
         sum_sq = 0
+        n_parts = n_match = 0
         for lam in partitions(n):
+            n_parts += 1
+            n_match += abs(delta_lambda(lam)) == dim_irrep(lam)
             d = dim_irrep(lam)
             sum_sq += d * d
             # internal cross-check: |Δ_λ| = dim V_λ  (abs_deltaLambda_eq_dim)
@@ -127,6 +130,11 @@ def main() -> int:
         # completeness: Σ_λ (dim V_λ)^2 = n!  (Wedderburn)
         if sum_sq != factorial(n):
             completeness_ok = False
+        # recorded as assertions so allPassed is not true over nothing (qou-vfy1)
+        w.add_assertion(f"Wedderburn completeness sum dim^2 = n! at n={n}",
+                        str(sum_sq), str(factorial(n)))
+        w.add_assertion(f"partitions of n={n} with |Delta_lambda| = dim V_lambda",
+                        str(n_match), str(n_parts))
         by_partition[str(n)] = tab
     w.add_parameter("dim_completeness_check_ok", completeness_ok)
     assert completeness_ok, "Wedderburn completeness Σ (dim)^2 = n! failed"
