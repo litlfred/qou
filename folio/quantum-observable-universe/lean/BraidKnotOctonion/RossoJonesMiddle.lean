@@ -96,7 +96,6 @@ theorem S_last_apply (q : R) {n : ℕ} (v : Fin (n + 2) → Fin 2) (c : Fin n �
     S q (n + 1) n v (Fin.snoc (Fin.snoc c y) x)
       = (if v = Fin.snoc (Fin.snoc c y) x then dg q y x else 0)
         + (if y ≠ x ∧ v = Fin.snoc (Fin.snoc c x) y then 1 else 0) := by
-  classical
   obtain ⟨c', y', x', rfl⟩ : ∃ c' y' x', v = Fin.snoc (Fin.snoc c' y') x' :=
     ⟨Fin.init (Fin.init v), Fin.init v (Fin.last n), v (Fin.last (n + 1)), by
       rw [Fin.snoc_init_self, Fin.snoc_init_self]⟩
@@ -135,7 +134,6 @@ theorem extS_apply (q : R) {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n
     (extendSiteHom (R := R) (m := n) X * S q (n + 1) n) a (Fin.snoc (Fin.snoc c y) x)
       = (if a (Fin.last (n + 1)) = x then dg q y x * X (Fin.init a) (Fin.snoc c y) else 0)
         + (if y ≠ x ∧ a (Fin.last (n + 1)) = y then X (Fin.init a) (Fin.snoc c x) else 0) := by
-  classical
   rw [Matrix.mul_apply]
   simp_rw [S_last_apply, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero, mul_one]
   rw [Finset.sum_ite_eq' Finset.univ _ (fun v => extendSiteHom (R := R) (m := n) X a v * dg q y x)]
@@ -194,7 +192,6 @@ theorem gam_eq_G (q : R) : ∀ n, gam q n = G q n
         snoc_eq_cons_one]
       simp
   | n + 1 => by
-    classical
     ext a b
     obtain ⟨c, y, x, rfl⟩ : ∃ (c : Fin n → Fin 2) (y x : Fin 2),
         b = Fin.snoc (Fin.snoc c y) x :=
@@ -224,7 +221,6 @@ theorem prod_qz_mul_ki (hq : q ≠ 0) {n : ℕ} (c : Fin n → Fin 2) :
 
 theorem prod_qz_mul_phi (hq : q ≠ 0) {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0) :
     (∏ i, qz q (c i)) * ∏ i, (if j < i then ki q (c i) else 1) = q * ∏ i, cJ q j c i := by
-  classical
   rw [← Finset.prod_mul_distrib,
     ← Finset.mul_prod_erase Finset.univ
       (fun i => qz q (c i) * (if j < i then ki q (c i) else 1)) (Finset.mem_univ j),
@@ -242,7 +238,6 @@ theorem prod_qz_mul_phi (hq : q ≠ 0) {n : ℕ} (c : Fin n → Fin 2) (j : Fin 
 
 theorem prod_update_one (f : Fin 2 → R) {n : ℕ} (c : Fin n → Fin 2) (j : Fin n) (hj : c j = 0) :
     (∏ i, f (Function.update c j 1 i)) * f 0 = (∏ i, f (c i)) * f 1 := by
-  classical
   rw [← Finset.mul_prod_erase Finset.univ (fun i => f (Function.update c j 1 i))
       (Finset.mem_univ j),
     ← Finset.mul_prod_erase Finset.univ (fun i => f (c i)) (Finset.mem_univ j)]
@@ -351,7 +346,6 @@ theorem Em_cons (q : R) {n : ℕ} (a : Fin (n + 1) → Fin 2) (c : Fin n → Fin
 theorem mul_Em_apply (q : R) {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R)
     (a b : Fin (n + 1) → Fin 2) :
     (X * Em q n) a b = ∑ k, if b k = 0 then X a (Function.update b k 1) * phi q k b else 0 := by
-  classical
   rw [Matrix.mul_apply]
   simp only [Em, Matrix.of_apply, Finset.mul_sum]
   rw [Finset.sum_comm]
@@ -376,7 +370,6 @@ theorem mul_Em_snoc (q : R) {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (
 theorem mul_rotMat_apply {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R)
     (f : (Fin (n + 1) → Fin 2) → R) (a b : Fin (n + 1) → Fin 2) :
     (X * rotMat f) a b = X a (rot b) * f b := by
-  classical
   rw [Matrix.mul_apply]
   simp only [rotMat, Matrix.of_apply, mul_ite, mul_zero]
   rw [Finset.sum_ite_eq' Finset.univ, if_pos (Finset.mem_univ _)]
@@ -388,7 +381,6 @@ theorem rotMat_apply {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) (a b : Fin (n
 
 /-- **`γ = ρ + E K`.** -/
 theorem gam_eq_rho_add (hq : q ≠ 0) (n : ℕ) : gam q n = rho q n + Em q n * Km q n := by
-  classical
   rw [gam_eq_G]
   ext a b
   obtain ⟨c, x, rfl⟩ : ∃ (c : Fin n → Fin 2) (x : Fin 2), b = Fin.snoc c x :=
@@ -445,7 +437,6 @@ theorem Km_apply_snoc (q : R) {n : ℕ} (a : Fin (n + 1) → Fin 2) (c : Fin n �
 
 /-- **`ρ E = E ρ'`.** -/
 theorem rho_mul_Em (hq : q ≠ 0) (n : ℕ) : rho q n * Em q n = Em q n * rho' q n := by
-  classical
   ext a b
   obtain ⟨c, x, rfl⟩ : ∃ (c : Fin n → Fin 2) (x : Fin 2), b = Fin.snoc c x :=
     ⟨Fin.init b, b (Fin.last n), (Fin.snoc_init_self b).symm⟩
@@ -475,7 +466,6 @@ theorem rho_mul_Em (hq : q ≠ 0) (n : ℕ) : rho q n * Em q n = Em q n * rho' q
 
 /-- **`K E = γ − ρ'`.** -/
 theorem Km_mul_Em (hq : q ≠ 0) (n : ℕ) : Km q n * Em q n = gam q n - rho' q n := by
-  classical
   rw [gam_eq_G]
   ext a b
   obtain ⟨c, x, rfl⟩ : ∃ (c : Fin n → Fin 2) (x : Fin 2), b = Fin.snoc c x :=
@@ -539,7 +529,6 @@ theorem T_sub {n : ℕ} (X Y : Matrix (Fin n → Fin 2) (Fin n → Fin 2) R) (m 
 
 theorem ones_update {n : ℕ} (b : Fin n → Fin 2) (k : Fin n) (hk : b k = 0) :
     ones (Function.update b k 1) = ones b + 1 := by
-  classical
   unfold ones
   have : Finset.univ.filter (fun l => Function.update b k 1 l = 1)
       = insert k (Finset.univ.filter (fun l => b l = 1)) := by
@@ -553,7 +542,6 @@ theorem ones_update {n : ℕ} (b : Fin n → Fin 2) (k : Fin n) (hk : b k = 0) :
 /-- `E` raises the weight by one. -/
 theorem Em_weight (q : R) {n : ℕ} (a b : Fin (n + 1) → Fin 2) (h : Em q n a b ≠ 0) :
     ones a = ones b + 1 := by
-  classical
   simp only [Em, Matrix.of_apply] at h
   obtain ⟨k, -, hk⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
   by_cases hb : b k = 0
@@ -566,7 +554,6 @@ theorem Em_weight (q : R) {n : ℕ} (a b : Fin (n + 1) → Fin 2) (h : Em q n a 
 /-- **The weight-space trace moves across `E`.** -/
 theorem T_Em_mul (q : R) {n : ℕ} (X : Matrix (Fin (n + 1) → Fin 2) (Fin (n + 1) → Fin 2) R)
     (m : ℕ) : T (Em q n * X) (m + 1) = T (X * Em q n) m := by
-  classical
   have key : ∀ a v : Fin (n + 1) → Fin 2,
       (if ones a = m + 1 then Em q n a v * X v a else 0)
         = (if ones v = m then Em q n a v * X v a else 0) := by
@@ -688,7 +675,6 @@ theorem rot_const {n : ℕ} (c : Fin 2) : rot (fun _ : Fin (n + 1) => c) = fun _
 
 theorem T_rotMat_pow_zero {n : ℕ} (f : (Fin (n + 1) → Fin 2) → R) (p : ℕ) :
     T (rotMat f ^ p) 0 = f (fun _ => 0) ^ p := by
-  classical
   have hfix : ∀ k, rot^[k] (fun _ : Fin (n + 1) => (0 : Fin 2)) = fun _ => 0 :=
     fun k => Function.iterate_fixed (rot_const 0) k
   rw [T, Finset.sum_eq_single (fun _ => 0)]

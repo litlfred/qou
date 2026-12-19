@@ -245,7 +245,6 @@ theorem sum_collapse {i j : Fin n} (hij : i ≠ j) (a : Fin n → Fin d)
     (hF : ∀ c, ¬(∀ k, k ≠ i → k ≠ j → a k = c k) → F c = 0) :
     ∑ c, F c
       = ∑ x : Fin d × Fin d, F (Function.update (Function.update a i x.1) j x.2) := by
-  classical
   rw [← Finset.sum_filter_of_ne (p := fun c => ∀ k, k ≠ i → k ≠ j → a k = c k)
         (fun c _ hc => by by_contra h; exact hc (hF c h))]
   rw [Finset.sum_subtype _ (fun c => by simp)
@@ -290,7 +289,6 @@ theorem embedPair_update_apply (hij : i ≠ j) (N : Matrix (Fin d × Fin d) (Fin
 four assignments to the two sites, which is exactly the matrix product on the window. -/
 theorem embedPair_mul (hij : i ≠ j) (M N : Matrix (Fin d × Fin d) (Fin d × Fin d) R) :
     embedPair i j M * embedPair i j N = embedPair i j (M * N) := by
-  classical
   ext a b
   rw [Matrix.mul_apply]
   rw [sum_collapse hij a (fun c => embedPair i j M a c * embedPair i j N c b)
@@ -303,7 +301,6 @@ theorem embedPair_mul (hij : i ≠ j) (M N : Matrix (Fin d × Fin d) (Fin d × F
 
 @[simp] theorem embedPair_one (hij : i ≠ j) :
     embedPair i j (1 : Matrix (Fin d × Fin d) (Fin d × Fin d) R) = 1 := by
-  classical
   ext a b
   rw [embedPair_apply, Matrix.one_apply, Matrix.one_apply]
   by_cases hab : ∀ k, k ≠ i → k ≠ j → a k = b k
@@ -408,7 +405,6 @@ private theorem embedPair_mul_apply_of_disjoint (hij : i ≠ j) (hki : k ≠ i) 
     (embedPair i j M * embedPair k l N) a b
       = if (∀ m, m ≠ i → m ≠ j → m ≠ k → m ≠ l → a m = b m)
         then M (a i, a j) (b i, b j) * N (a k, a l) (b k, b l) else 0 := by
-  classical
   rw [Matrix.mul_apply,
     sum_collapse hij a (fun c => embedPair i j M a c * embedPair k l N c b)
       (fun c hc => by dsimp only; rw [embedPair_apply, if_neg hc, zero_mul])]
@@ -510,7 +506,6 @@ theorem sum_collapse3 (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (a : Fin n
     ∑ c, F c
       = ∑ x : Fin d × Fin d × Fin d,
           F (Function.update (Function.update (Function.update a i x.1) j x.2.1) k x.2.2) := by
-  classical
   rw [← Finset.sum_filter_of_ne (p := fun c => ∀ m, m ≠ i → m ≠ j → m ≠ k → a m = c m)
         (fun c _ hc => by by_contra h; exact hc (hF c h))]
   rw [Finset.sum_subtype _ (fun c => by simp)
@@ -561,7 +556,6 @@ theorem embedTriple_update_apply (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
 theorem embedTriple_mul (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
     (M N : Matrix (Fin d × Fin d × Fin d) (Fin d × Fin d × Fin d) R) :
     embedTriple i j k M * embedTriple i j k N = embedTriple i j k (M * N) := by
-  classical
   ext a b
   rw [Matrix.mul_apply,
     sum_collapse3 hij hik hjk a (fun c => embedTriple i j k M a c * embedTriple i j k N c b)
@@ -581,7 +575,6 @@ theorem embedPair_eq_embedTriple_left (hik : i ≠ k) (hjk : j ≠ k)
       = embedTriple i j k
           (Matrix.of fun u v => M (u.1, u.2.1) (v.1, v.2.1)
             * (if u.2.2 = v.2.2 then 1 else 0)) := by
-  classical
   ext a b
   rw [embedPair_apply, embedTriple_apply]
   by_cases hk : a k = b k
@@ -604,7 +597,6 @@ theorem embedPair_eq_embedTriple_right (hij : i ≠ j) (hik : i ≠ k)
       = embedTriple i j k
           (Matrix.of fun u v => (if u.1 = v.1 then 1 else 0)
             * N (u.2.1, u.2.2) (v.2.1, v.2.2)) := by
-  classical
   ext a b
   rw [embedPair_apply, embedTriple_apply]
   by_cases hi : a i = b i

@@ -64,7 +64,6 @@ product's diagonal is supported at `i`, where it reads `M i j`. -/
 theorem exists_trace_mul_ne_zero {ι : Type*} [Fintype ι] [DecidableEq ι]
     {R : Type*} [CommRing R] {M : Matrix ι ι R} (hM : M ≠ 0) :
     ∃ N : Matrix ι ι R, (M * N).trace ≠ 0 := by
-  classical
   obtain ⟨i, j, hij⟩ : ∃ i j, M i j ≠ 0 := by
     by_contra h
     push_neg at h
@@ -95,7 +94,6 @@ theorem notMem_rad_of_twoRow_block_ne_zero {q : ℝ} (hq0 : q ≠ 0)
     (x : Hecke ℝ q q⁻¹ n) (d : YoungDiagram) (hd : d.cells.card = n + 1)
     (hrow : d.rowLen 2 = 0) (hne : seminormalRep q hq0 hq2 n hd x ≠ 0) :
     ∃ b : Hecke ℝ q q⁻¹ n, wtrace q hq0 hq2 n (x * b) ≠ 0 := by
-  classical
   obtain ⟨lam₀, hlam₀⟩ := exists_partitionShape_eq d hd
   -- `subst` rather than transport: `d` is a variable, so the diagram becomes
   -- `partitionShape lam₀` everywhere and no `HEq` is ever created.
