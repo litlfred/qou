@@ -2,13 +2,13 @@
 # qou-zymu
 $schema: bean/1.0.0
 title: Re-run the 507 li_2_q-reachable witness producers after the max_k truncation fix
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:03:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T17:20:00Z
 parent: qou-5vkl
 ---
 
@@ -81,3 +81,14 @@ Measured on origin/main of 2026-12-19, in a throwaway worktree with `li_2_q` ins
 - **Still open: 10 producers timed out at 300 s,** so for them the 0 is not established:
   delta_lambda_imme_quartet, delta_lambda_imme_triplet, deltalambda/helium4_mu4_cluster_moment_probe, gs_filtration_binding_components, habiro/habiro_witness_convention_adjudication_probe, orbit_trace_identity_proof, probe_4c_li6_large_d_scan, probe_4f_h3_sigma_avg_asymmetry, probes/bn_minus_bp_brane_tower_parity_probe, probes/gram_qtrace_hutchinson_probe.
   The bean stays open for these 10.
+
+## 2026-12-19 closed: the 10 timeouts are settled
+
+- **delta_lambda_imme_quartet** re-ran to completion with a 25-minute budget (rc 0, 430 s). It made 0 `li_2_q` calls.
+- **The other 9** could not be re-run to completion: the long background runs are stopped when the session goes idle. They are settled by static call-path analysis instead:
+  - In each producer's import cone, the only callers of `li_2_q` are reached through `mass_from_tower_safe`, `binding_3A_tower` and `_tower_spec` (in `mass_at_3A_proper`), through `canonical_tower_mass` (in `canonical_tower`), or through `borromean_binding`.
+  - None of the 9, and no module in their cones, references `mass_from_tower_safe`, `binding_3A_tower`, `_tower_spec` or `borromean_binding`. The one cone module that references `tower_term_li2q` is `canonical_tower`.
+  - The cones import only `atom_braid_word_3A` from `mass_at_3A_proper` and only `eigen_multiplicities` (integers) from `canonical_tower`, via `ocneanu_weights`. `flavor_split_leading` does not call `li_2_q`. The gram probe reaches `mass_binding_dashboard` only for `_ame_table` and `_constants`.
+  - The 9 producers: delta_lambda_imme_triplet, helium4_mu4_cluster_moment_probe, gs_filtration_binding_components, habiro_witness_convention_adjudication_probe, orbit_trace_identity_proof, probe_4c_li6_large_d_scan, probe_4f_h3_sigma_avg_asymmetry, bn_minus_bp_brane_tower_parity_probe, gram_qtrace_hutchinson_probe.
+- **Result:** all 109 witnesses computed before the fix come from producers that cannot reach `li_2_q` at runtime, so the max_k truncation never touched them. Every witness of a real `li_2_q` caller was regenerated after the fix. Nothing is left to re-run for this bean.
+- **Scope note:** this checks only `li_2_q` exposure. 61 of these producers move payload fields on re-run for other reasons; that drift is not tracked here.
