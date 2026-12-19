@@ -271,37 +271,43 @@ theorem isNoetherianRing_of_vac (η : V ⊗[R] V) [IsNoetherianRing (VacAlg η)]
     IsNoetherianRing R :=
   isNoetherianRing_of_augmentation (aug η).toRingHom (aug_surjective η)
 
-/-- **The proposition, items 1–5 together.** -/
+/-- **The proposition, items 1–5 together.** Only items 2 and 3 assume `δ` is a unit; items 1, 4
+and 5 hold without it. Item 5 states the general fact (a left-Noetherian ring surjecting onto `R`)
+and its instance at the augmentation of `Vac(V)`. -/
 theorem cup_eigenspace_vacuum_algebra (η : V ⊗[R] V) (ε : V ⊗[R] V →ₗ[R] R) (a b : R) {δ : R}
-    (hδ : ε η = δ) (hu : IsUnit δ) :
+    (hδ : ε η = δ) :
     -- item 1
     (eOp η ε ∘ₗ eOp η ε = δ • eOp η ε ∧ sigma η ε a b η = (a + b * δ) • η ∧
       ∀ x, ε x = 0 → sigma η ε a b x = a • x) ∧
-    -- item 2
-    (IsSMulRegular (V ⊗[R] V) b →
-      (∀ x, sigma η ε a b x = (a + b * δ) • x ↔ x ∈ (R ∙ η)) ∧
-      (∀ x, sigma η ε a b x = a • x ↔ ε x = 0)) ∧
-    IsCompl (R ∙ η) (LinearMap.ker ε) ∧ Function.Injective (fun r : R => r • η) ∧
-    (∀ (n : ℕ) (_ : (V ⊗[R] V) ≃ₗ[R] (Fin (n ^ 2) → R)) (_ : Nontrivial R)
-      (_ : Module.Free R (LinearMap.ker ε)), Module.finrank R (LinearMap.ker ε) = n ^ 2 - 1) ∧
+    -- item 2 (needs `δ` a unit)
+    (IsUnit δ →
+      (IsSMulRegular (V ⊗[R] V) b →
+        (∀ x, sigma η ε a b x = (a + b * δ) • x ↔ x ∈ (R ∙ η)) ∧
+        (∀ x, sigma η ε a b x = a • x ↔ ε x = 0)) ∧
+      IsCompl (R ∙ η) (LinearMap.ker ε) ∧ Function.Injective (fun r : R => r • η) ∧
+      (∀ (n : ℕ) (_ : (V ⊗[R] V) ≃ₗ[R] (Fin (n ^ 2) → R)) (_ : Nontrivial R)
+        (_ : Module.Free R (LinearMap.ker ε)), Module.finrank R (LinearMap.ker ε) = n ^ 2 - 1)) ∧
     (∀ n : ℕ, n ^ 2 - 1 = 3 ↔ n = 2) ∧
-    -- item 3
-    (IsUnit b → LinearMap.range (sigma η ε a b - a • LinearMap.id) = (R ∙ η) ∧
+    -- item 3 (needs `δ` a unit)
+    (IsUnit δ → IsUnit b → LinearMap.range (sigma η ε a b - a • LinearMap.id) = (R ∙ η) ∧
       TwoSidedIdeal.span (cupMap '' (LinearMap.range (sigma η ε a b - a • LinearMap.id) :
         Set (V ⊗[R] V))) = TwoSidedIdeal.span {cupMap η}) ∧
     -- item 4
     (∀ n : ℕ, n.choose 2 = 1 ↔ n = 2) ∧ (∀ n : ℕ, 3 ≤ n → 1 < n.choose 2) ∧
     -- item 5
+    (∀ (A : Type*) [Ring A] [IsNoetherianRing A] (f : A →+* R), Function.Surjective f →
+      IsNoetherianRing R) ∧
     (IsNoetherianRing (VacAlg η) → IsNoetherianRing R) := by
   refine ⟨⟨eOp_comp_eOp η ε hδ, sigma_eta η ε a b hδ, fun x hx => sigma_of_ker η ε a b hx⟩,
-    fun hb => ⟨mem_cupEigen_iff η ε a b hδ hu hb, mem_otherEigen_iff η ε a b hδ hu hb⟩,
-    isCompl_span_ker η ε hδ hu, smul_eta_injective η ε hδ hu, ?_, multiplicity_three_one_iff,
-    fun hb => ⟨range_sigma_sub_eq_span η ε a b hδ hu hb,
+    fun hu => ⟨fun hb => ⟨mem_cupEigen_iff η ε a b hδ hu hb, mem_otherEigen_iff η ε a b hδ hu hb⟩,
+      isCompl_span_ker η ε hδ hu, smul_eta_injective η ε hδ hu,
+      fun n e _ _ => finrank_ker_eq η ε hδ hu e⟩,
+    multiplicity_three_one_iff,
+    fun hu hb => ⟨range_sigma_sub_eq_span η ε a b hδ hu hb,
       twoSidedIdeal_span_range_eq η ε a b hδ hu hb cupMap⟩,
     choose_two_eq_one_iff, fun n hn => one_lt_choose_two hn,
+    fun A _ _ f hf => isNoetherianRing_of_augmentation f hf,
     fun h => isNoetherianRing_of_vac η⟩
-  intro n e _ _
-  exact finrank_ker_eq η ε hδ hu e
 
 end Vac
 
