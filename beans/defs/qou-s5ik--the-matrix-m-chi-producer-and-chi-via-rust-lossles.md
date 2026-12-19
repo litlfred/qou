@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T03:43:16Z
-updated_at: 2026-12-19T03:55:22Z
+updated_at: 2026-12-19T04:01:57Z
 parent: qou-5vkl
 ---
 
@@ -75,3 +75,6 @@ Tried step 3 as a static audit: AST-scan every `computations/**/*.py` for witnes
 
 ## 2026-12-19 (thread Drain witness hygiene beans, PR #15771)
 Steps 1-2 done in PR #15771: computations/_witness_owner.py makes the two chi producer families refuse each other's witness file (caches are already partitioned by atom, no rename). Step 3 (orphan-audit guard) not done.
+
+
+Step 3 as a static orphan audit was already shown unusable above (~1,250 read/write pairs); the route this bean itself named, a write-time check in the chi writers, is what _witness_owner.py does. Complete on merge of #15771.

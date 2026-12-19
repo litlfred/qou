@@ -1,14 +1,13 @@
 ---
 # qou-kfeg
-$schema: bean/1.0.0
 title: 'GAP: delta-lambda-full-variance-phase5e-1 committed witness is not reproducible (~1e-8), cause unidentified'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T09:10:24Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T04:03:37Z
 parent: qou-9nnz
 ---
 
@@ -169,3 +168,11 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+
+## 2026-12-19 re-measured on main (thread Drain witness hygiene beans)
+Both instances now reproduce. Main regenerated both witnesses in 8bebfd5ad (2026-12-18), so the old ~1e-8 values are no longer on main and their provenance question is moot.
+- delta-lambda-full-variance-phase5e-1: a re-run here gives a byte-identical payload (B_dim D 0.578850843209...).
+- paper-six-term-isotope-sweep: a re-run takes 36 s; max relative change 4.3e-50 (60-dps serialisation noise).
+Both witnesses were left as committed. Closing.
