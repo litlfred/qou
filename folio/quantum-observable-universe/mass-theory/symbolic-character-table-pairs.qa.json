@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3bd5c033bc23",
+          "ts": "a796bcb15043",
+          "lean": "f1cfb33fbfd4",
+          "lean_statement": "a9bdd6275fbc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T01:42:25.423Z",
+        "reviewed_sha": "3ecb56c673f822ba09957e5cbeb87398b32651e5",
+        "evidence": "Narrative Steps 1-4 match QOU.SchurWeyl.ProductTrace (comp_swap_ne, comp_sw_sw_ne, comp_sw_sw_sw_ne; trace_pair, trace_triple) and QOU.SchurWeyl.ThreeOneOneTraces (card_syt, ax02..ax123 by kernel evaluation; a_neg, a_two, a_three, a_four; trace_far, trace_adjacent, trace_triple_adjacent; pair_triple_characters). Generic CommRing, no Matrix, no classical, sorry-free on Lean v4.24.0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T01:42:25.423Z"
+}
