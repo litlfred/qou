@@ -2,7 +2,7 @@
 # qou-by33
 $schema: bean/1.0.0
 title: 'Issue #10979: Magnetic and axial operators on the whole Hecke tower (n = 3, 4, 5)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -33,3 +33,6 @@ The issue was already checked against its merged PRs in the 2026-12-05 triage (c
 
 ## 2026-12-19T17:35Z — claimed (thread "Finish mixing and electroweak PRs")
 Coordinator sent a spare slot. Plan: read #10951/#10977 for the rank-one magnetic and axial operators at n = 3, then preregister the n = 4, 5 test (three nucleon strands inside n strands) before running. Backup qou-bn8e.
+
+## 2026-12-19T17:45Z — completed
+The n = 4, 5 test HAD run. PREREGISTRATION_C_whole_tower.md, tower_moment_probe.py and result_C.txt were merged in #10977: 192/192 identities at n = 4 and n = 5, FINDINGS §10, negative (scope a). Moments and the 5.2% gap are unchanged. The 2026-12-05 triage line "has not run" was wrong. Issue #10979 is closed with a comment. The shared-G gap stays open in its own beans (qou-serz / qou-jbnv); this bean tracked the test only.
