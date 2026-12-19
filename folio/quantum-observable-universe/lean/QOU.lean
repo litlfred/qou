@@ -921,6 +921,7 @@ import QOU.Core.BondRuleGeneralN
 import QOU.Core.BoostCovarianceRigidity
 import QOU.Core.BoostShareIdentity
 import QOU.Core.BorromeanFidelityAlgebra
+import QOU.Core.BoxBallTwoSoliton
 import QOU.Core.Braid.Eigenpair
 import QOU.Core.Braid.StokesBoundary
 import QOU.Core.BraidHomotopyPositions
