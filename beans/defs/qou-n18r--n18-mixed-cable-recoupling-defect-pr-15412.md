@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-17T17:47:49Z
-updated_at: 2026-12-17T17:47:49Z
+updated_at: 2026-12-19T13:05:00Z
 parent: qou-swm2
 ---
 
@@ -19,8 +19,19 @@ generator site fails; reaction-coefficient form; δ²-2 = Q(Q+4)+2 = h²+2. Row 
 Use-site census (grep): no load-bearing mixed-cable use site found.
 
 Open:
-- [ ] Bridge lemma to MathlibExt.QuantumSixJ.SpinHalfHook (hookF, IsTLPair.mul_compl_mul), on main since PR 15415.
-- [ ] Is the reaction coefficient β the corpus frame coaction δ_X / act_X? Definitions not read.
+- [x] Bridge lemma to MathlibExt.QuantumSixJ.SpinHalfHook (hookF, IsTLPair.mul_compl_mul), on main since PR 15415.
+- [x] Is the reaction coefficient β the corpus frame coaction δ_X / act_X? Definitions not read.
 - [ ] Census gaps: eightfold octet baryon masses, lepton generation rows, T1/T2 coupler brief.
-- [ ] Reconcile "sl₂ cables carry only one-row pieces" with the uncoloured three-strand hook block.
+- [x] Reconcile "sl₂ cables carry only one-row pieces" with the uncoloured three-strand hook block.
 - [ ] translations/introduction.pot/.po not refreshed for the N18 row.
+
+## 2026-12-19 (session_0151ZZJzzBmrxzJFkLCriZmQ, PR 15918, branch claude/n18-followups-2026-12-19)
+
+- Bridge done: isTLPair_recoupling_weights, recoupling_eq_hookF_gauge (F = hookF up to sign gauge),
+  trace_piece_mul_eq_gluedTrace / mixed_cable_defect_trace (genuine traces on the hook module),
+  defect_coefficient_qInt_four (δ(δ²−2) = [4]). lean-direct OK, 0 sorry, standard axioms.
+- Frame coaction: NO. hook_commutant_scalar + commuting_piece_no_defect: natural pieces (act_X) are
+  scalar on the hook, zero defect; β commutes with one generator only. Naturality step is prose.
+- Wording: CableOctetCut docstring fixed (simples are one-row JW colours; uncoloured 3-strand cable is
+  S3 ⊕ S1 ⊕ S1, hook block = Mat₂ of repeated S1). Audit docs/audits/2026-12-19-n18-followups-bridge-and-frame.md.
+- Still open: census gaps; .pot/.po refresh. Bean stays in-progress.
