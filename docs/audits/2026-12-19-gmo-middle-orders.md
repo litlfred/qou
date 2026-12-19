@@ -41,7 +41,7 @@ Closed forms, ratios to Ξ − N (all q > 1):
 - Σ⁰ − Λ, middle orders: ∓(q²−1)(q⁴+1)(q⁴+4q²+1)/(2q²(q²+1)(q⁴+q²+1)) · δ (− forward, + reversed).
 
 Findings (prereg outcome classes):
-1. (A) for u<s<d: the lock "GMO > 0 ⇔ Λ > Σ⁰" of signs_of_orientation FAILS in both
+1. (A) for u<s<d, and also for the adjacent order s<u<d (see the table): the lock "GMO > 0 ⇔ Λ > Σ⁰" of signs_of_orientation FAILS in both
    orientations (it reverses: GMO > 0 ⇔ Σ⁰ > Λ). (B) for d<s<u: reversed, the lock holds for every q > 1; forward, it holds for
    1 < q² < 2+√6 (which contains q₀) and fails above, where the forward GMO turns negative.
 2. In all eight cells the Λ–Σ⁰ order is fixed by the orientation alone, for every q > 1:
@@ -63,11 +63,15 @@ projectors for `u<s<d` and `d<s<u`, then derives the closed forms above as theor
   puts Σ⁰ above Λ, in both middle orders;
 - `gmo_lock_fails_USD`: in `u<s<d` the lock "GMO > 0 ↔ Λ above Σ⁰" is false in both
   orientations;
-- `gmo_lock_DSU_rev`: in `d<s<u`, reversed, GMO < 0 and Σ⁰ above Λ.
+- `gmo_lock_DSU_rev`: in `d<s<u`, reversed, GMO < 0 and Σ⁰ above Λ;
+- `gmo_lock_fails_SUD`: the order `s<u<d` (isospin a simple root) is also proved: there
+  forward gives GMO < 0 with Λ above Σ⁰ and reversed gives GMO > 0 with Σ⁰ above Λ, so the
+  lock fails in both orientations. Closed forms: GMO = ∓q⁴δ(q²−1)²(q²+1)·{3q⁴+q²+1 | 3q²+2},
+  Σ⁰ − Λ = −q⁴δ(q²−1)(q²+1)²(q⁴+q²+1) forward, +3q⁶δ(q²−1)(q²+1)² reversed.
 
 ## For the owner
 The merged lemma `gmo_sign_iff_lambda_above_sigma0` (`MurphyOctetQDeformedGmo.lean`) is
-stated for the order `u<d<s` and is correct there. For the order `u<s<d` the same lock
-runs the other way. Whether to restate the lock in the paper as order-dependent, or to
+stated for the order `u<d<s` and is correct there. For the orders `u<s<d` and `s<u<d` the same lock
+runs the other way; only the orientation fixes the Λ–Σ⁰ order in every order. Whether to restate the lock in the paper as order-dependent, or to
 prove the order-independent Λ–Σ⁰ statement in Lean, is a separate step for the owner;
 this PR changes no content block and adds one new Lean file.

@@ -4,7 +4,8 @@ import QOU.EightfoldWay.MurphyOctetQDeformedGmo
 # Operator GMO for the flavour orders with `s` between `u` and `d` (Stage `T2`, `[CommRing R]`)
 
 Companion of `MurphyOctetQDeformedGmo.lean`, which treats the flavour order `u < d < s`.
-Here the order is `u < s < d` (tag `USD`) or `d < s < u` (tag `DSU`). Then `u` and `d` are
+Here the order is `u < s < d` (tag `USD`) or `d < s < u` (tag `DSU`), and also `s < u < d`
+(tag `SUD`, where `u`, `d` are adjacent and isospin is a simple root). In the first two `u` and `d` are
 not adjacent, and isospin is the root `sl₂` of `U_q(sl₃)` for the non-simple root joining
 them: `E_θ = E₁E₂ − q⁻¹E₂E₁`, `F_θ = F₂F₁ − qF₁F₂` (Lusztig's root vectors, Jantzen,
 *Lectures on Quantum Groups* ch. 8), acting on `V^{⊗3}` through the `U_q(sl₃)` coproduct.
@@ -24,7 +25,7 @@ Masses are `tr(Q M)/tr(Q)` cleared by the common factor `2 q⁶ (q² + 1)(q⁴ +
 * `gmoUSD`, `gmoRevUSD`, `gmoDSU`, `gmoRevDSU`: the closed forms of the GMO combination.
 * `gmo_lock_fails_USD`: in the order `u < s < d` the statement "GMO > 0 ↔ Λ above Σ⁰"
   (`gmo_sign_iff_lambda_above_sigma0`, proved there for `u < d < s`) is false in both
-  orientations. `gmo_lock_DSU_rev`: in `d < s < u`, reversed, GMO < 0 and `Σ⁰` above `Λ`.
+  orientations; `gmo_lock_fails_SUD`: the same in `s < u < d`. `gmo_lock_DSU_rev`: in `d < s < u`, reversed, GMO < 0 and `Σ⁰` above `Λ`.
 
 No measured value enters. Probe and preregistration:
 `computations/eightfold_way/gmo_middle_orders_root_sl2_probe.py`,
@@ -908,6 +909,406 @@ theorem sigma0_minus_lambdaRevDSU (q a δ : R) :
   simp only [massNRevDSU_eq, massXiRevDSU_eq, massLambdaRevDSU_eq, massSigRevDSU_eq, massSigma0RevDSU_eq]
   ring
 
+/-! ## Order tag `SUD` -/
+
+/-- `q σ₁` on `uds` (order SUD). -/
+def blk6S1SUD (q : R) : Tab 6 6 R :=
+  mk6 (0, 0, q, 0, 0, 0)
+      (0, q ^ 2 - 1, 0, 0, q, 0)
+      (q, 0, q ^ 2 - 1, 0, 0, 0)
+      (0, 0, 0, q ^ 2 - 1, 0, q)
+      (0, q, 0, 0, 0, 0)
+      (0, 0, 0, q, 0, 0)
+
+/-- `q σ₂` on `uds` (order SUD). -/
+def blk6S2SUD (q : R) : Tab 6 6 R :=
+  mk6 (q ^ 2 - 1, q, 0, 0, 0, 0)
+      (q, 0, 0, 0, 0, 0)
+      (0, 0, q ^ 2 - 1, q, 0, 0)
+      (0, 0, q, 0, 0, 0)
+      (0, 0, 0, 0, 0, q)
+      (0, 0, 0, 0, q, q ^ 2 - 1)
+
+/-- `q σ₁` on `uus` (`uus, usu, suu`, order SUD). -/
+def uusS1SUD (q : R) : Tab 3 3 R :=
+  mk3 (q ^ 2, 0, 0) (0, q ^ 2 - 1, q) (0, q, 0)
+
+/-- `q σ₂` on `uus` (order SUD). -/
+def uusS2SUD (q : R) : Tab 3 3 R :=
+  mk3 (q ^ 2 - 1, q, 0) (q, 0, 0) (0, 0, q ^ 2)
+
+/-- Root-`sl₂` raising operator `q · Δ(E_θ) : uds → uus` (order SUD). -/
+def isoESUD (q : R) : Tab 3 6 R :=
+  fun i j =>
+  match i.val, j.val with
+  | 0, 0 => q
+  | 0, 2 => q ^ 2
+  | 1, 1 => q
+  | 1, 3 => q ^ 2
+  | 2, 4 => q
+  | 2, 5 => q ^ 2
+  | _, _ => 0
+
+/-- Root-`sl₂` lowering operator `q² · Δ(F_θ) : uus → uds` (order SUD). -/
+def isoFSUD (q : R) : Tab 6 3 R :=
+  fun i j =>
+  match i.val, j.val with
+  | 0, 0 => q
+  | 1, 1 => q
+  | 2, 0 => q ^ 2
+  | 3, 1 => q ^ 2
+  | 4, 2 => q
+  | 5, 2 => q ^ 2
+  | _, _ => 0
+
+/-- Reduced (`(q⁴ + q² + 1) ×`) octet projector on `uds` (order SUD). -/
+def octetProj6SUD (q : R) : Tab 6 6 R :=
+  mk6 (q ^ 4 + 1, 0, -q ^ 3 + q, -q ^ 2, -q ^ 2, 0)
+      (0, q ^ 4 + 1, -q ^ 2, 0, q ^ 3 - q, -q ^ 2)
+      (-q ^ 3 + q, -q ^ 2, 2*q ^ 2, -q ^ 3 + q, 0, -q ^ 2)
+      (-q ^ 2, 0, -q ^ 3 + q, q ^ 4 + 1, -q ^ 2, 0)
+      (-q ^ 2, q ^ 3 - q, 0, -q ^ 2, 2*q ^ 2, q ^ 3 - q)
+      (0, -q ^ 2, -q ^ 2, 0, q ^ 3 - q, q ^ 4 + 1)
+
+def singlet6SUD (q : R) : Tab 6 6 R :=
+  subTab (smulTab (q ^ 2 * (q ^ 2 + 1)) id6) (mul636 (isoFSUD q) (isoESUD q))
+
+def triplet6SUD (q : R) : Tab 6 6 R := mul636 (isoFSUD q) (isoESUD q)
+
+private lemma blk6S12SUD_eq (q : R) :
+    mul6 (blk6S1SUD q) (blk6S2SUD q) =
+      mk6 (0, 0, q ^ 3 - q, q ^ 2, 0, 0)
+      (q ^ 3 - q, 0, 0, 0, 0, q ^ 2)
+      (q ^ 3 - q, q ^ 2, q ^ 4 - 2*q ^ 2 + 1, q ^ 3 - q, 0, 0)
+      (0, 0, q ^ 3 - q, 0, q ^ 2, q ^ 3 - q)
+      (q ^ 2, 0, 0, 0, 0, 0)
+      (0, 0, q ^ 2, 0, 0, 0) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+private lemma blk6S21SUD_eq (q : R) :
+    mul6 (blk6S2SUD q) (blk6S1SUD q) =
+      mk6 (0, q ^ 3 - q, q ^ 3 - q, 0, q ^ 2, 0)
+      (0, 0, q ^ 2, 0, 0, 0)
+      (q ^ 3 - q, 0, q ^ 4 - 2*q ^ 2 + 1, q ^ 3 - q, 0, q ^ 2)
+      (q ^ 2, 0, q ^ 3 - q, 0, 0, 0)
+      (0, 0, 0, q ^ 2, 0, 0)
+      (0, q ^ 2, 0, q ^ 3 - q, 0, 0) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+/-- The braid relation on the block, in left-bracketed form. -/
+theorem braid6SUD (q : R) :
+    mul6 (mul6 (blk6S1SUD q) (blk6S2SUD q)) (blk6S1SUD q) =
+      mul6 (mul6 (blk6S2SUD q) (blk6S1SUD q)) (blk6S2SUD q) := by
+  rw [blk6S12SUD_eq, blk6S21SUD_eq]
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+private lemma blk6S121SUD_eq (q : R) :
+    mul6 (mul6 (blk6S1SUD q) (blk6S2SUD q)) (blk6S1SUD q) =
+      mk6 (q ^ 4 - q ^ 2, 0, q ^ 5 - 2*q ^ 3 + q, q ^ 4 - q ^ 2, 0, q ^ 3)
+      (0, 0, q ^ 4 - q ^ 2, q ^ 3, 0, 0)
+      (q ^ 5 - 2*q ^ 3 + q, q ^ 4 - q ^ 2, q ^ 6 - 2*q ^ 4 + 2*q ^ 2 - 1, q ^ 5 - 2*q ^ 3 + q, q ^ 3, q ^ 4 - q ^ 2)
+      (q ^ 4 - q ^ 2, q ^ 3, q ^ 5 - 2*q ^ 3 + q, q ^ 4 - q ^ 2, 0, 0)
+      (0, 0, q ^ 3, 0, 0, 0)
+      (q ^ 3, 0, q ^ 4 - q ^ 2, 0, 0, 0) := by
+  rw [blk6S12SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+theorem octetProj6SUD_hecke (q : R) :
+    smulTab (q ^ 2 + 1) (octetProj6SUD q) = heckeFull6 q (blk6S1SUD q) (blk6S2SUD q) := by
+  unfold heckeFull6
+  rw [blk6S121SUD_eq, blk6S12SUD_eq, blk6S21SUD_eq]
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [smulTab, octetProj6SUD, heckeNorm, blk6S1SUD, blk6S2SUD, mk6, id6, addTab, subTab] <;> ring
+
+theorem octetProj6SUD_idem (q : R) :
+    mul6 (octetProj6SUD q) (octetProj6SUD q) = smulTab (q ^ 4 + q ^ 2 + 1) (octetProj6SUD q) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, octetProj6SUD, mk6] <;> ring
+
+theorem octetProj6SUD_comm_s1 (q : R) :
+    mul6 (octetProj6SUD q) (blk6S1SUD q) = mul6 (blk6S1SUD q) (octetProj6SUD q) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6SUD, blk6S1SUD, mk6] <;> ring
+
+theorem isoESUD_intertwines_s1 (q : R) :
+    mul366 (isoESUD q) (blk6S1SUD q) = mul336 (uusS1SUD q) (isoESUD q) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul366, mul336, isoESUD, blk6S1SUD, uusS1SUD, mk6, mk3] <;> ring
+
+theorem isoFSUD_intertwines_s1 (q : R) :
+    mul663 (blk6S1SUD q) (isoFSUD q) = mul633 (isoFSUD q) (uusS1SUD q) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul663, mul633, isoFSUD, blk6S1SUD, uusS1SUD, mk6, mk3] <;> ring
+
+theorem octetProj6SUD_comm_s2 (q : R) :
+    mul6 (octetProj6SUD q) (blk6S2SUD q) = mul6 (blk6S2SUD q) (octetProj6SUD q) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6SUD, blk6S2SUD, mk6] <;> ring
+
+theorem isoESUD_intertwines_s2 (q : R) :
+    mul366 (isoESUD q) (blk6S2SUD q) = mul336 (uusS2SUD q) (isoESUD q) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul366, mul336, isoESUD, blk6S2SUD, uusS2SUD, mk6, mk3] <;> ring
+
+theorem isoFSUD_intertwines_s2 (q : R) :
+    mul663 (blk6S2SUD q) (isoFSUD q) = mul633 (isoFSUD q) (uusS2SUD q) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul663, mul633, isoFSUD, blk6S2SUD, uusS2SUD, mk6, mk3] <;> ring
+
+private lemma octetSing6SUD_eq (q : R) :
+    mul6 (octetProj6SUD q) (singlet6SUD q) =
+      mk6 (q ^ 8 + q ^ 6, q ^ 5, -q ^ 7 - q ^ 5, -q ^ 4, -q ^ 6, q ^ 5)
+      (q ^ 5, q ^ 8 + q ^ 4, -q ^ 4, -q ^ 7 - q ^ 3, q ^ 7, -q ^ 6)
+      (-q ^ 7 - q ^ 5, -q ^ 4, q ^ 6 + q ^ 4, q ^ 3, q ^ 5, -q ^ 4)
+      (-q ^ 4, -q ^ 7 - q ^ 3, q ^ 3, q ^ 6 + q ^ 2, -q ^ 6, q ^ 5)
+      (-q ^ 6, q ^ 7, q ^ 5, -q ^ 6, q ^ 6 + q ^ 4, -q ^ 5 - q ^ 3)
+      (q ^ 5, -q ^ 6, -q ^ 4, q ^ 5, -q ^ 5 - q ^ 3, q ^ 4 + q ^ 2) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6SUD, singlet6SUD, subTab, smulTab, id6, mul636, isoFSUD, isoESUD, mk6] <;> ring
+
+theorem octetSing6SUD_idem (q : R) :
+    mul6 (mul6 (octetProj6SUD q) (singlet6SUD q)) (mul6 (octetProj6SUD q) (singlet6SUD q)) =
+      smulTab (q ^ 2*(q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) (mul6 (octetProj6SUD q) (singlet6SUD q)) := by
+  rw [octetSing6SUD_eq]
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, mk6] <;> ring
+
+private lemma octetTrip6SUD_eq (q : R) :
+    mul6 (octetProj6SUD q) (triplet6SUD q) =
+      mk6 (q ^ 4 + q ^ 2, -q ^ 5, q ^ 5 + q ^ 3, -q ^ 6, -q ^ 4, -q ^ 5)
+      (-q ^ 5, q ^ 6 + q ^ 2, -q ^ 6, q ^ 7 + q ^ 3, -q ^ 3, -q ^ 4)
+      (q ^ 5 + q ^ 3, -q ^ 6, q ^ 6 + q ^ 4, -q ^ 7, -q ^ 5, -q ^ 6)
+      (-q ^ 6, q ^ 7 + q ^ 3, -q ^ 7, q ^ 8 + q ^ 4, -q ^ 4, -q ^ 5)
+      (-q ^ 4, -q ^ 3, -q ^ 5, -q ^ 4, q ^ 6 + q ^ 4, q ^ 7 + q ^ 5)
+      (-q ^ 5, -q ^ 4, -q ^ 6, -q ^ 5, q ^ 7 + q ^ 5, q ^ 8 + q ^ 6) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6SUD, triplet6SUD, subTab, smulTab, id6, mul636, isoFSUD, isoESUD, mk6] <;> ring
+
+theorem octetTrip6SUD_idem (q : R) :
+    mul6 (mul6 (octetProj6SUD q) (triplet6SUD q)) (mul6 (octetProj6SUD q) (triplet6SUD q)) =
+      smulTab (q ^ 2*(q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) (mul6 (octetProj6SUD q) (triplet6SUD q)) := by
+  rw [octetTrip6SUD_eq]
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, mk6] <;> ring
+
+private lemma m11SUD_eq (q : R) :
+    mul6 (blk6S1SUD q) (blk6S1SUD q) =
+      mk6 (q ^ 2, 0, q ^ 3 - q, 0, 0, 0)
+      (0, q ^ 4 - q ^ 2 + 1, 0, 0, q ^ 3 - q, 0)
+      (q ^ 3 - q, 0, q ^ 4 - q ^ 2 + 1, 0, 0, 0)
+      (0, 0, 0, q ^ 4 - q ^ 2 + 1, 0, q ^ 3 - q)
+      (0, q ^ 3 - q, 0, 0, q ^ 2, 0)
+      (0, 0, 0, q ^ 3 - q, 0, q ^ 2) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+private lemma m211SUD_eq (q : R) :
+    mul6 (blk6S2SUD q) (mul6 (blk6S1SUD q) (blk6S1SUD q)) =
+      mk6 (q ^ 4 - q ^ 2, q ^ 5 - q ^ 3 + q, q ^ 5 - 2*q ^ 3 + q, 0, q ^ 4 - q ^ 2, 0)
+      (q ^ 3, 0, q ^ 4 - q ^ 2, 0, 0, 0)
+      (q ^ 5 - 2*q ^ 3 + q, 0, q ^ 6 - 2*q ^ 4 + 2*q ^ 2 - 1, q ^ 5 - q ^ 3 + q, 0, q ^ 4 - q ^ 2)
+      (q ^ 4 - q ^ 2, 0, q ^ 5 - q ^ 3 + q, 0, 0, 0)
+      (0, 0, 0, q ^ 4 - q ^ 2, 0, q ^ 3)
+      (0, q ^ 4 - q ^ 2, 0, q ^ 5 - 2*q ^ 3 + q, q ^ 3, q ^ 4 - q ^ 2) := by
+  rw [m11SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+private lemma mL3SUD_eq (q : R) :
+    mul6 (mul6 (blk6S2SUD q) (mul6 (blk6S1SUD q) (blk6S1SUD q))) (blk6S2SUD q) =
+      mk6 (2*q ^ 6 - 3*q ^ 4 + 2*q ^ 2, q ^ 5 - q ^ 3, q ^ 7 - 3*q ^ 5 + 3*q ^ 3 - q, q ^ 6 - 2*q ^ 4 + q ^ 2, 0, q ^ 5 - q ^ 3)
+      (q ^ 5 - q ^ 3, q ^ 4, q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 5 - q ^ 3, 0, 0)
+      (q ^ 7 - 3*q ^ 5 + 3*q ^ 3 - q, q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 8 - 2*q ^ 6 + 3*q ^ 4 - 2*q ^ 2 + 1, q ^ 7 - 2*q ^ 5 + 2*q ^ 3 - q, q ^ 5 - q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2)
+      (q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 5 - q ^ 3, q ^ 7 - 2*q ^ 5 + 2*q ^ 3 - q, q ^ 6 - q ^ 4 + q ^ 2, 0, 0)
+      (0, 0, q ^ 5 - q ^ 3, 0, q ^ 4, q ^ 5 - q ^ 3)
+      (q ^ 5 - q ^ 3, 0, q ^ 6 - 2*q ^ 4 + q ^ 2, 0, q ^ 5 - q ^ 3, q ^ 6 - q ^ 4 + q ^ 2) := by
+  rw [m211SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+/-- Cleared `Lambda` mass (order SUD). -/
+def massLambdaSUD (q wu wd ws : R) : R :=
+  trace6 (mul6 (mul6 (octetProj6SUD q) (singlet6SUD q)) (murphy6Of q (blk6S1SUD q) (blk6S2SUD q) wu wd ws))
+
+theorem massLambdaSUD_eq (q wu wd ws : R) :
+    massLambdaSUD q wu wd ws = 2*q ^ 14*ws + 3*q ^ 12*ws + 3*q ^ 12*wu + 6*q ^ 10*wd + 3*q ^ 10*ws + q ^ 10*wu + 3*q ^ 8*wd + 2*q ^ 8*ws + 5*q ^ 8*wu + 3*q ^ 6*wd + q ^ 6*ws + 2*q ^ 6*wu + q ^ 4*ws + q ^ 4*wu := by
+  unfold massLambdaSUD murphy6Of
+  rw [octetSing6SUD_eq, mL3SUD_eq, m11SUD_eq]
+  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  ring
+
+/-- Cleared `Sigma0` mass (order SUD). -/
+def massSigma0SUD (q wu wd ws : R) : R :=
+  trace6 (mul6 (mul6 (octetProj6SUD q) (triplet6SUD q)) (murphy6Of q (blk6S1SUD q) (blk6S2SUD q) wu wd ws))
+
+theorem massSigma0SUD_eq (q wu wd ws : R) :
+    massSigma0SUD q wu wd ws = q ^ 14*ws + q ^ 14*wu + 3*q ^ 12*wd + q ^ 12*ws + 2*q ^ 12*wu + 3*q ^ 10*wd + 2*q ^ 10*ws + 5*q ^ 10*wu + 6*q ^ 8*wd + 3*q ^ 8*ws + q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*ws := by
+  unfold massSigma0SUD murphy6Of
+  rw [octetTrip6SUD_eq, mL3SUD_eq, m11SUD_eq]
+  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  ring
+
+def s1NSUD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, 0, q) (0, q, q ^ 2 - 1)
+
+def s2NSUD (q : R) : Tab 3 3 R := mk3 (0, q, 0) (q, q ^ 2 - 1, 0) (0, 0, q ^ 2)
+
+def octetProj3NSUD (q : R) : Tab 3 3 R := mk3 (q ^ 4 + q ^ 2, -q, -q ^ 2) (-q, q ^ 4 + 1, -q ^ 3) (-q ^ 2, -q ^ 3, q ^ 2 + 1)
+
+theorem octetProj3NSUD_hecke (q : R) :
+    smulTab (q ^ 2 + 1) (octetProj3NSUD q) = heckeFull3 q (s1NSUD q) (s2NSUD q) := by
+  unfold heckeFull3
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [smulTab, octetProj3NSUD, heckeNorm, s1NSUD, s2NSUD, mk3, id3, addTab, subTab, mul3] <;> ring
+
+def massNSUD (q wu wd ws : R) : R :=
+  q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3NSUD q) (murphy3Of q (s1NSUD q) (s2NSUD q) wu wd))
+
+theorem massNSUD_eq (q wu wd ws : R) :
+    massNSUD q wu wd ws = 2*q ^ 14*wu + 6*q ^ 12*wu + 3*q ^ 10*wd + 7*q ^ 10*wu + 6*q ^ 8*wd + 4*q ^ 8*wu + 3*q ^ 6*wd + 3*q ^ 6*wu + 2*q ^ 4*wu := by
+  unfold massNSUD murphy3Of
+  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NSUD, s1NSUD, s2NSUD]
+  ring
+
+def s1SigSUD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, q ^ 2 - 1, q) (0, q, 0)
+
+def s2SigSUD (q : R) : Tab 3 3 R := mk3 (q ^ 2 - 1, q, 0) (q, 0, 0) (0, 0, q ^ 2)
+
+def octetProj3SigSUD (q : R) : Tab 3 3 R := mk3 (q ^ 2 + 1, -q ^ 3, -q ^ 2) (-q ^ 3, q ^ 4 + 1, -q) (-q ^ 2, -q, q ^ 4 + q ^ 2)
+
+theorem octetProj3SigSUD_hecke (q : R) :
+    smulTab (q ^ 2 + 1) (octetProj3SigSUD q) = heckeFull3 q (s1SigSUD q) (s2SigSUD q) := by
+  unfold heckeFull3
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [smulTab, octetProj3SigSUD, heckeNorm, s1SigSUD, s2SigSUD, mk3, id3, addTab, subTab, mul3] <;> ring
+
+def massSigSUD (q wu wd ws : R) : R :=
+  q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3SigSUD q) (murphy3Of q (s1SigSUD q) (s2SigSUD q) wu ws))
+
+theorem massSigSUD_eq (q wu wd ws : R) :
+    massSigSUD q wu wd ws = q ^ 14*ws + q ^ 14*wu + q ^ 12*ws + 5*q ^ 12*wu + 2*q ^ 10*ws + 8*q ^ 10*wu + 3*q ^ 8*ws + 7*q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*ws := by
+  unfold massSigSUD murphy3Of
+  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigSUD, s1SigSUD, s2SigSUD]
+  ring
+
+def s1XiSUD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, 0, q) (0, q, q ^ 2 - 1)
+
+def s2XiSUD (q : R) : Tab 3 3 R := mk3 (0, q, 0) (q, q ^ 2 - 1, 0) (0, 0, q ^ 2)
+
+def octetProj3XiSUD (q : R) : Tab 3 3 R := mk3 (q ^ 4 + q ^ 2, -q, -q ^ 2) (-q, q ^ 4 + 1, -q ^ 3) (-q ^ 2, -q ^ 3, q ^ 2 + 1)
+
+theorem octetProj3XiSUD_hecke (q : R) :
+    smulTab (q ^ 2 + 1) (octetProj3XiSUD q) = heckeFull3 q (s1XiSUD q) (s2XiSUD q) := by
+  unfold heckeFull3
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [smulTab, octetProj3XiSUD, heckeNorm, s1XiSUD, s2XiSUD, mk3, id3, addTab, subTab, mul3] <;> ring
+
+def massXiSUD (q wu wd ws : R) : R :=
+  q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3XiSUD q) (murphy3Of q (s1XiSUD q) (s2XiSUD q) ws wu))
+
+theorem massXiSUD_eq (q wu wd ws : R) :
+    massXiSUD q wu wd ws = 2*q ^ 14*ws + 6*q ^ 12*ws + 7*q ^ 10*ws + 3*q ^ 10*wu + 4*q ^ 8*ws + 6*q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*ws := by
+  unfold massXiSUD murphy3Of
+  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiSUD, s1XiSUD, s2XiSUD]
+  ring
+
+theorem xi_minus_nSUD (q a δ : R) :
+    massXiSUD q a a (a + δ) - massNSUD q a a (a + δ) =
+      q ^ 4*δ*(q ^ 2 + 1)*(2*q ^ 8 + 4*q ^ 6 + 3*q ^ 4 + q ^ 2 + 2) := by
+  simp only [massNSUD_eq, massXiSUD_eq, massLambdaSUD_eq, massSigSUD_eq, massSigma0SUD_eq]
+  ring
+
+theorem gmoSUD (q a δ : R) :
+    2 * (massNSUD q a a (a + δ) + massXiSUD q a a (a + δ)) - 3 * massLambdaSUD q a a (a + δ) - massSigSUD q a a (a + δ) =
+      -q ^ 4*δ*(q - 1) ^ 2*(q + 1) ^ 2*(q ^ 2 + 1)*(3*q ^ 4 + q ^ 2 + 1) := by
+  simp only [massNSUD_eq, massXiSUD_eq, massLambdaSUD_eq, massSigSUD_eq, massSigma0SUD_eq]
+  ring
+
+theorem sigma0_minus_lambdaSUD (q a δ : R) :
+    massSigma0SUD q a a (a + δ) - massLambdaSUD q a a (a + δ) =
+      -q ^ 4*δ*(q - 1)*(q + 1)*(q ^ 2 + 1) ^ 2*(q ^ 2 - q + 1)*(q ^ 2 + q + 1) := by
+  simp only [massNSUD_eq, massXiSUD_eq, massLambdaSUD_eq, massSigSUD_eq, massSigma0SUD_eq]
+  ring
+
+private lemma m11RevSUD_eq (q : R) :
+    mul6 (inv6 q (blk6S1SUD q)) (inv6 q (blk6S1SUD q)) =
+      mk6 (q ^ 4 - q ^ 2 + 1, 0, -q ^ 3 + q, 0, 0, 0)
+      (0, q ^ 2, 0, 0, -q ^ 3 + q, 0)
+      (-q ^ 3 + q, 0, q ^ 2, 0, 0, 0)
+      (0, 0, 0, q ^ 2, 0, -q ^ 3 + q)
+      (0, -q ^ 3 + q, 0, 0, q ^ 4 - q ^ 2 + 1, 0)
+      (0, 0, 0, -q ^ 3 + q, 0, q ^ 4 - q ^ 2 + 1) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+private lemma m211RevSUD_eq (q : R) :
+    mul6 (inv6 q (blk6S2SUD q)) (mul6 (inv6 q (blk6S1SUD q)) (inv6 q (blk6S1SUD q))) =
+      mk6 (0, q ^ 3, 0, 0, -q ^ 4 + q ^ 2, 0)
+      (q ^ 5 - q ^ 3 + q, -q ^ 4 + q ^ 2, -q ^ 4 + q ^ 2, 0, q ^ 5 - 2*q ^ 3 + q, 0)
+      (0, 0, 0, q ^ 3, 0, -q ^ 4 + q ^ 2)
+      (-q ^ 4 + q ^ 2, 0, q ^ 3, -q ^ 4 + q ^ 2, 0, q ^ 5 - 2*q ^ 3 + q)
+      (0, q ^ 5 - 2*q ^ 3 + q, 0, -q ^ 4 + q ^ 2, -q ^ 6 + 2*q ^ 4 - 2*q ^ 2 + 1, q ^ 5 - q ^ 3 + q)
+      (0, -q ^ 4 + q ^ 2, 0, 0, q ^ 5 - q ^ 3 + q, 0) := by
+  rw [m11RevSUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+private lemma mL3RevSUD_eq (q : R) :
+    mul6 (mul6 (inv6 q (blk6S2SUD q)) (mul6 (inv6 q (blk6S1SUD q)) (inv6 q (blk6S1SUD q)))) (inv6 q (blk6S2SUD q)) =
+      mk6 (q ^ 4, -q ^ 5 + q ^ 3, 0, 0, q ^ 6 - 2*q ^ 4 + q ^ 2, -q ^ 5 + q ^ 3)
+      (-q ^ 5 + q ^ 3, 2*q ^ 6 - 3*q ^ 4 + 2*q ^ 2, 0, -q ^ 5 + q ^ 3, -q ^ 7 + 3*q ^ 5 - 3*q ^ 3 + q, q ^ 6 - 2*q ^ 4 + q ^ 2)
+      (0, 0, q ^ 4, -q ^ 5 + q ^ 3, -q ^ 5 + q ^ 3, 0)
+      (0, -q ^ 5 + q ^ 3, -q ^ 5 + q ^ 3, q ^ 6 - q ^ 4 + q ^ 2, q ^ 6 - 2*q ^ 4 + q ^ 2, 0)
+      (q ^ 6 - 2*q ^ 4 + q ^ 2, -q ^ 7 + 3*q ^ 5 - 3*q ^ 3 + q, -q ^ 5 + q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 8 - 2*q ^ 6 + 3*q ^ 4 - 2*q ^ 2 + 1, -q ^ 7 + 2*q ^ 5 - 2*q ^ 3 + q)
+      (-q ^ 5 + q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2, 0, 0, -q ^ 7 + 2*q ^ 5 - 2*q ^ 3 + q, q ^ 6 - q ^ 4 + q ^ 2) := by
+  rw [m211RevSUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+
+/-- Cleared `Lambda` mass (order SUD, reversed). -/
+def massLambdaRevSUD (q wu wd ws : R) : R :=
+  trace6 (mul6 (mul6 (octetProj6SUD q) (singlet6SUD q)) (murphy6Of q (inv6 q (blk6S1SUD q)) (inv6 q (blk6S2SUD q)) wu wd ws))
+
+theorem massLambdaRevSUD_eq (q wu wd ws : R) :
+    massLambdaRevSUD q wu wd ws = 2*q ^ 14*wd + 2*q ^ 12*wd + 4*q ^ 12*wu + 3*q ^ 10*wd + 3*q ^ 10*ws + 4*q ^ 10*wu + 2*q ^ 8*wd + 6*q ^ 8*ws + 2*q ^ 8*wu + 2*q ^ 6*wd + 3*q ^ 6*ws + q ^ 6*wu + q ^ 4*wd + q ^ 4*wu := by
+  unfold massLambdaRevSUD murphy6Of
+  rw [octetSing6SUD_eq, mL3RevSUD_eq, m11RevSUD_eq]
+  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  ring
+
+/-- Cleared `Sigma0` mass (order SUD, reversed). -/
+def massSigma0RevSUD (q wu wd ws : R) : R :=
+  trace6 (mul6 (mul6 (octetProj6SUD q) (triplet6SUD q)) (murphy6Of q (inv6 q (blk6S1SUD q)) (inv6 q (blk6S2SUD q)) wu wd ws))
+
+theorem massSigma0RevSUD_eq (q wu wd ws : R) :
+    massSigma0RevSUD q wu wd ws = q ^ 14*wd + q ^ 14*wu + 2*q ^ 12*wd + 3*q ^ 12*ws + q ^ 12*wu + 2*q ^ 10*wd + 6*q ^ 10*ws + 2*q ^ 10*wu + 3*q ^ 8*wd + 3*q ^ 8*ws + 4*q ^ 8*wu + 2*q ^ 6*wd + 4*q ^ 6*wu + 2*q ^ 4*wd := by
+  unfold massSigma0RevSUD murphy6Of
+  rw [octetTrip6SUD_eq, mL3RevSUD_eq, m11RevSUD_eq]
+  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  ring
+
+def massNRevSUD (q wu wd ws : R) : R :=
+  q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3NSUD q) (murphy3Of q (inv3 q (s1NSUD q)) (inv3 q (s2NSUD q)) wu wd))
+
+theorem massNRevSUD_eq (q wu wd ws : R) :
+    massNRevSUD q wu wd ws = 2*q ^ 14*wd + 3*q ^ 12*wd + 3*q ^ 12*wu + 3*q ^ 10*wd + 7*q ^ 10*wu + 2*q ^ 8*wd + 8*q ^ 8*wu + q ^ 6*wd + 5*q ^ 6*wu + q ^ 4*wd + q ^ 4*wu := by
+  unfold massNRevSUD murphy3Of
+  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NSUD, s1NSUD, s2NSUD]
+  ring
+
+def massSigRevSUD (q wu wd ws : R) : R :=
+  q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3SigSUD q) (murphy3Of q (inv3 q (s1SigSUD q)) (inv3 q (s2SigSUD q)) wu ws))
+
+theorem massSigRevSUD_eq (q wu wd ws : R) :
+    massSigRevSUD q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*ws + 3*q ^ 12*wu + 6*q ^ 10*ws + 4*q ^ 10*wu + 3*q ^ 8*ws + 7*q ^ 8*wu + 6*q ^ 6*wu + 2*q ^ 4*wu := by
+  unfold massSigRevSUD murphy3Of
+  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigSUD, s1SigSUD, s2SigSUD]
+  ring
+
+def massXiRevSUD (q wu wd ws : R) : R :=
+  q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3XiSUD q) (murphy3Of q (inv3 q (s1XiSUD q)) (inv3 q (s2XiSUD q)) ws wu))
+
+theorem massXiRevSUD_eq (q wu wd ws : R) :
+    massXiRevSUD q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*ws + 3*q ^ 12*wu + 7*q ^ 10*ws + 3*q ^ 10*wu + 8*q ^ 8*ws + 2*q ^ 8*wu + 5*q ^ 6*ws + q ^ 6*wu + q ^ 4*ws + q ^ 4*wu := by
+  unfold massXiRevSUD murphy3Of
+  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiSUD, s1XiSUD, s2XiSUD]
+  ring
+
+theorem xi_minus_nRevSUD (q a δ : R) :
+    massXiRevSUD q a a (a + δ) - massNRevSUD q a a (a + δ) =
+      q ^ 4*δ*(q ^ 2 + 1)*(3*q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1) := by
+  simp only [massNRevSUD_eq, massXiRevSUD_eq, massLambdaRevSUD_eq, massSigRevSUD_eq, massSigma0RevSUD_eq]
+  ring
+
+theorem gmoRevSUD (q a δ : R) :
+    2 * (massNRevSUD q a a (a + δ) + massXiRevSUD q a a (a + δ)) - 3 * massLambdaRevSUD q a a (a + δ) - massSigRevSUD q a a (a + δ) =
+      q ^ 4*δ*(q - 1) ^ 2*(q + 1) ^ 2*(q ^ 2 + 1)*(3*q ^ 2 + 2) := by
+  simp only [massNRevSUD_eq, massXiRevSUD_eq, massLambdaRevSUD_eq, massSigRevSUD_eq, massSigma0RevSUD_eq]
+  ring
+
+theorem sigma0_minus_lambdaRevSUD (q a δ : R) :
+    massSigma0RevSUD q a a (a + δ) - massLambdaRevSUD q a a (a + δ) =
+      3*q ^ 6*δ*(q - 1)*(q + 1)*(q ^ 2 + 1) ^ 2 := by
+  simp only [massNRevSUD_eq, massXiRevSUD_eq, massLambdaRevSUD_eq, massSigRevSUD_eq, massSigma0RevSUD_eq]
+  ring
+
 end Generic
 
 /-! ## Signs over strictly ordered commutative rings -/
@@ -992,6 +1393,39 @@ theorem gmo_lock_DSU_rev (q a δ : R) (hq : 1 < q) (hδ : 0 < δ) :
       -(q ^ 4 * δ * (q ^ 2 - 1) ^ 2 * (4 * q ^ 2 + 1)) := by rw [gmoRevDSU]; ring
   have p : 0 < q ^ 4 * δ * (q ^ 2 - 1) ^ 2 * (4 * q ^ 2 + 1) := by positivity
   exact ⟨by rw [g]; linarith, (lambda_order_of_orientation q a δ hq hδ).2.2.2⟩
+
+/-- In the order `s < u < d` (isospin a simple root) the orientation also fixes the order of
+`Λ` and `Σ⁰`, and the lock "GMO > 0 ↔ `Λ` above `Σ⁰`" is false in both orientations:
+forward gives GMO < 0 with `Λ` above `Σ⁰`, reversed gives GMO > 0 with `Σ⁰` above `Λ`. -/
+theorem gmo_lock_fails_SUD (q a δ : R) (hq : 1 < q) (hδ : 0 < δ) :
+    massSigma0SUD q a a (a + δ) < massLambdaSUD q a a (a + δ) ∧
+    massLambdaRevSUD q a a (a + δ) < massSigma0RevSUD q a a (a + δ) ∧
+    2 * (massNSUD q a a (a + δ) + massXiSUD q a a (a + δ)) -
+        3 * massLambdaSUD q a a (a + δ) - massSigSUD q a a (a + δ) < 0 ∧
+    0 < 2 * (massNRevSUD q a a (a + δ) + massXiRevSUD q a a (a + δ)) -
+        3 * massLambdaRevSUD q a a (a + δ) - massSigRevSUD q a a (a + δ) := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hq2m1 : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq (by norm_num))
+  have e1 : massSigma0SUD q a a (a + δ) - massLambdaSUD q a a (a + δ) =
+      -(q ^ 4 * δ * (q ^ 2 - 1) * (q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1)) := by
+    rw [sigma0_minus_lambdaSUD]; ring
+  have e2 : massSigma0RevSUD q a a (a + δ) - massLambdaRevSUD q a a (a + δ) =
+      3 * q ^ 6 * δ * (q ^ 2 - 1) * (q ^ 2 + 1) ^ 2 := by
+    rw [sigma0_minus_lambdaRevSUD]; ring
+  have g1 : 2 * (massNSUD q a a (a + δ) + massXiSUD q a a (a + δ)) -
+        3 * massLambdaSUD q a a (a + δ) - massSigSUD q a a (a + δ) =
+      -(q ^ 4 * δ * (q ^ 2 - 1) ^ 2 * (q ^ 2 + 1) * (3 * q ^ 4 + q ^ 2 + 1)) := by
+    rw [gmoSUD]; ring
+  have g2 : 2 * (massNRevSUD q a a (a + δ) + massXiRevSUD q a a (a + δ)) -
+        3 * massLambdaRevSUD q a a (a + δ) - massSigRevSUD q a a (a + δ) =
+      q ^ 4 * δ * (q ^ 2 - 1) ^ 2 * (q ^ 2 + 1) * (3 * q ^ 2 + 2) := by
+    rw [gmoRevSUD]; ring
+  have p1 : 0 < q ^ 4 * δ * (q ^ 2 - 1) * (q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) := by positivity
+  have p2 : 0 < 3 * q ^ 6 * δ * (q ^ 2 - 1) * (q ^ 2 + 1) ^ 2 := by positivity
+  have p3 : 0 < q ^ 4 * δ * (q ^ 2 - 1) ^ 2 * (q ^ 2 + 1) * (3 * q ^ 4 + q ^ 2 + 1) := by
+    positivity
+  have p4 : 0 < q ^ 4 * δ * (q ^ 2 - 1) ^ 2 * (q ^ 2 + 1) * (3 * q ^ 2 + 2) := by positivity
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
 end OrderedCommRing
 
