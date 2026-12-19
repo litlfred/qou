@@ -152,6 +152,23 @@ Scope (a): 6/5 is not a per-carrier invariant on the slot ladder under this map.
 acts only on the gauge → scalar step (spin 1 → spin 0), which is how `higgs-t28` uses it, and a derivation has
 to come from that step. Nothing is wired.
 
+## 6. Can 6/5 come from the gauge → scalar step? (follow-on, 2026-12-19 11:45Z)
+
+Literature: at tree level m_W = g v/2 and m_H² = 2λv² (PDG electroweak review), so m_H/m_W carries the free
+quartic λ and no rational spin-counting factor. Preregistered (project folder `mh-six-fifths-gauge-scalar/`):
+on the 2-strand carrier the only object that separates spin 1 from spin 0 is the channel split of V⊗V in
+H₂(q), symmetric (2) and antisymmetric (1,1). Each channel-weight ratio was scored in both orientations.
+
+| Reading | ratio | inverse |
+|---|---|---|
+| S1 quantum dimension dim_q(1,1)/dim_q(2) = 1/[3] | 0.3285 (−73 %) | 3.044 (+154 %) |
+| S2 Markov weight y_(1,1)/y_(2) at z_D | 0.3285 (−73 %) | 3.044 (+154 %) |
+| S3 Molien weight (quick script; weights sum to 1.016, convention unverified) | 1.518 (+26 %) | 0.659 (−45 %) |
+
+S1 and S2 coincide: at z_D the Markov weights on H₂ are the quantum dimensions. Scope (a): no spin-channel
+weight of the 2-strand carrier is 6/5. The corpus's only proposed source, |S₃|/p(4), lives in the 3- and 4-strand
+algebras, which T(2,2k) carriers do not reach. 6/5 stays underived. Nothing is wired.
+
 ## Files
 
 Agent outputs (preregistrations, scripts, exact outputs) are in the project folder `ew-vev-attack-2026-12-18/{BETA,DBL,N12T}/`.
