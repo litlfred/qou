@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "heinemeyer-mondragon-tracas-zoupanos2019",
+  "type": "article",
+  "title": "Reduction of Couplings and its application in Particle Physics",
+  "author": [
+    {
+      "family": "Heinemeyer",
+      "given": "S."
+    },
+    {
+      "family": "Mondragón",
+      "given": "M."
+    },
+    {
+      "family": "Tracas",
+      "given": "N."
+    },
+    {
+      "family": "Zoupanos",
+      "given": "G."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1904.00410",
+  "note": "arXiv:1904.00410. Review; read 2026-12-18 (T6-lit). Records that SM-only reduction gives m_t ~ 81-99 GeV (excluded). Venue (PoS) not verified. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}
