@@ -1,11 +1,14 @@
 """Score IP_third + alpha^2 (R0 Z^4 - R1c Z^3) against NIST for the lithium-like and
 sodium-like sequences. Stage 1: R1c is the Dirac-Coulomb part only (Breit not
 included). alpha: CODATA 2022 1/alpha, a measured input (owner card 2026-12-19).
-Arithmetic in exact rationals from the witnesses' decimal strings."""
+Arithmetic exact: rationals, plus the closed form of R1c in ln 2, ln 3, ln 5
+(sympy); only the printed percentages are rounded for display."""
 import json
 import os
 import sys
 from fractions import Fraction as F
+
+import sympy as sp
 from qou_substrate.codata import value_str
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,7 +24,7 @@ SEQ = {"lithium_like": ("third_order_1overz/lithium-third-order.witness.json", 2
 
 
 def pct(x):
-    return "%.4g" % float(x)
+    return str(sp.N(x, 4))
 
 
 out = {"alpha": "CODATA 2022 1/alpha = " + value_str("inverse fine-structure constant") + " (measured input)",
@@ -33,7 +36,7 @@ for seq, (path, n) in SEQ.items():
         Z = F(r["Z"])
         obs, ip3 = F(r["IP_obs"]), F(r["IP_third_order"])
         rel0 = ALPHA ** 2 * r0(n, l) * Z ** 4
-        rel1 = -ALPHA ** 2 * F(R1[seq][lv]["R1_coulomb"]) * Z ** 3
+        rel1 = -sp.Rational(ALPHA ** 2 * Z ** 3) * sp.sympify(R1[seq][lv]["R1_coulomb"])
         e3 = (ip3 - obs) / obs * 100
         eR0 = (ip3 + rel0 - obs) / obs * 100
         relc = -ALPHA ** 2 * F(RC[seq][lv]) * Z ** 3

@@ -14,12 +14,22 @@ IP = IP_third + alpha^2 [ R0 Z^4 - (R1c + C) Z^3 ].
   Dirac energy for n = 2, 3, 4 and every l. Li-like 2s 5/128, 2p 7/384;
   Na-like 3s 1/72, 3p 5/648, 3d 1/360.
 - **R1c** ([`r1_dirac_coulomb.py`](r1_dirac_coulomb.py)): the alpha^2 Z^3 part of
-  the core-valence Coulomb interaction, from exact hydrogenic Dirac orbitals
-  (solved from the Dirac recursion) and closed-form Slater integrals; the x^2
-  coefficient is taken by Richardson extrapolation at x = 1e-4, 2e-4
-  (agreement with the crude estimate to 1e-9). Check: at x -> 0 it reproduces the
-  first-order coefficient DeltaE1 exactly (Li 2s 0.397805..., Na 3s 0.865071...).
-  Values: Li 2s 0.175451, 2p 0.130793; Na 3s 0.272665, 3p 0.209952, 3d 0.121838.
+  the core-valence Coulomb interaction, from hydrogenic Dirac orbitals, in exact
+  arithmetic (owner card 2026-12-19, "Make it exact first"). Each orbital is
+  solved from the Dirac recursion as a closed-form function of x = alpha Z and
+  expanded to second order; the shift of the exponent gamma = sqrt(kappa^2 - x^2)
+  is handled by differentiating the closed-form Slater integrals in their
+  exponents. Euler's constant and a dilogarithm cancel (asserted), and each
+  coefficient is a rational combination of 1, ln 2, ln 3, ln 5. At x = 0 it
+  reproduces the first-order coefficient DeltaE1 exactly (Li 2s 290/729, Na 3s
+  276822787043/320000000000). Exact values:
+  - Li 2s: 2050/2187 + (1168/729) ln 2 - (2485/1458) ln 3 = 0.175450578...
+  - Li 2p: 4492/6561 + (32704/19683) ln 2 - (30557/19683) ln 3 = 0.130792546...
+  - Na 3s, 3p, 3d: closed forms in [`r1_coulomb.witness.json`](r1_coulomb.witness.json)
+    (they also carry ln 5, from the 2s/2p core exponent sums), equal to
+    0.272664894..., 0.209951784..., 0.121838284...
+  These agree with the earlier fixed-precision Richardson values to 17 or more
+  digits, so no score below changed.
 - **C** ([`r1_contact.py`](r1_contact.py)): the Breit-Pauli contact terms
   (two-body Darwin plus Fermi spin-spin contact), exact rationals: Li 2s 1/81,
   2p 1/243.
