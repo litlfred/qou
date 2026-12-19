@@ -19,3 +19,10 @@ From Gist `35e9fe5c41880fc549b66e553a6bc00b` §6.2 & §7. (1) Formalize Kenyon (
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math: gist formalisation. Verdict: open; math, goes on theme card G. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 part (1) proved, part (2) already on main (thread "Close Lean backing gaps and formalise gists")
+
+- Part (1): `QOU/Core/KenyonDiracLaplacian.lean` (local commit 91a51f8909, not yet pushed; PR on owner card). Kenyon 2002 Lemma 6.1 over any commutative `*`-ring: `D̄*D̄` restricted to vertices is the standard weighted Laplacian (proved equal to the incidence form), restricted to faces is the dual Laplacian with conductances `c'`, and the vertex–face block is `ι · (signed corner count)`, hence zero under the named hypothesis `CornerBalanced` (planar corner property). `isoradial_entries`: `u = α s`, `t = ι α s'` with `α, ι` unitary, `s, s'` self-adjoint, `s s' = 1` gives conductances `s²`, `s'²` with product 1 (Kenyon's `tan θ`, `1/tan θ`). Triangle example proves `CornerBalanced` is satisfiable; a single-edge example shows it is not vacuous. No `Real`, `Matrix` or `classical`; axioms propext, Classical.choice, Quot.sound only.
+- Not done: deriving `CornerBalanced` from a rotation-system model of a planar map (stays a hypothesis); the FCC `(111)` belt specialisation.
+- Part (2): `kenyon2002`, `joyce1998`, `brio-wu1988` are already in `folio/references/`. Note: this bean's Kenyon DOI `10.1007/s002220200208` differs from the reference file's `10.1007/s00222-002-0249-4`; the latter is the one Springer uses for Invent. Math. 150, 409–439.
+- Stays open until the PR merges (and the rotation-system derivation is a follow-on).
