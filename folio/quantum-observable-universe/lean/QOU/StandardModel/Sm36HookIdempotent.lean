@@ -17,7 +17,7 @@ antisymmetriser `Alt = Σ_w (−qi)^{ℓ(w)} s_w` satisfy `a·Sym = q·Sym` and 
 two-dimensional block. Nothing here is measured or assumed beyond the relations.
 
 Also proved: `K` commutes with both generators (central in `H₃(q)`). That `K ≠ 0` is exhibited in
-`QOU.StandardModel.Sm36HookIdempotent.TwoDimRep`, on the 2-dimensional representation on `S × S`
+`QOU.Transcendental.Sm36HookIdempotentTwoDimRep`, on the 2-dimensional representation on `S × S`
 given by the linear endomorphisms `a (x, y) = (q x + y, −qi y)`, `b (x, y) = (−qi x, x + q y)`
 (`rep2`, a representation for generic `q`), at `q = 2` over `ℚ`; it is kept in its own module so
 that this file stays a statement about an arbitrary `S`-algebra.
