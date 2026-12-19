@@ -557,9 +557,6 @@
   "BraidKnotOctonion/QuantumGLWeights.lean": {
    "field-class": 1
   },
-  "BraidKnotOctonion/QuantumSl2Fundamental.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/RamifiedShiftCalculus.lean": {
    "field-class": 1
   },
