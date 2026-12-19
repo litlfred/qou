@@ -16,6 +16,7 @@ and the three-walls audit closed every LEVEL/WIDTH route:
 * the one alternate level rule `n★ = ℓ·n₀+k` (`conj:brane-level-selection`) is a
   refuted overshoot (10⁵–10⁷ %).
 
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 So the missing `r* = μ₃ / 0.297 = 1.585×` is **not** any derived LEVEL.  This file
 attacks the LAST un-excluded reading (GAP-A-4): the **coordination-graph edge
 structure** (the inter-nucleon bond set), NOT the tower level.

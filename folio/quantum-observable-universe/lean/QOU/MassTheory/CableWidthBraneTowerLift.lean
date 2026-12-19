@@ -168,6 +168,7 @@ If the derived width gives magnitude `0.297` at coefficient `κ₉` and a level 
 coefficient `κ★` closes (`= μ₃`), then `κ★ / κ₉ = μ₃ / 0.297 > 1` (the shared
 `E₀·h⁴` cancels).  So any closing level has a **strictly larger** `h⁴`-coefficient
 than the derived (color) level — its width is not the derived width.  This
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 *quantifies* the missing `~1.585×` coefficient without inverting `μ₃` to set it. -/
 theorem closing_needs_larger_coefficient {E0 h κ₉ κc : ℝ}
     (hE : E0 ≠ 0) (hh : h ≠ 0)

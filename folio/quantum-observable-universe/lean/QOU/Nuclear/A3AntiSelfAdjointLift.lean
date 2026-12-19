@@ -10,6 +10,7 @@ import Mathlib.Tactic
 `QOU.QBeta.A3OffBlockDerivation` (ROUTE 2-b, merged 2026-08-02): that file *derived*
 the self-adjoint branching off-blocks `B = C = (a−b)/2` and proved (scope-(b),
 invariant `sq_nonneg`) that the resulting even-face factor is
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 `1 − ((a−b)/(a+b))² ≤ 1` — a **reduction**, so the observed lift `r* = μ₃/c₃ ≈ 1.585
 > 1` is UNREACHABLE by the self-adjoint branching Schur complement.  It named the
 ONLY door left open: an **anti-self-adjoint** off-block (`C ≠ −σB`, an amplitude the

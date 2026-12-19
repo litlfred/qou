@@ -8,6 +8,7 @@ combiner supplies **zero** additional magnitude over the scalar Markov trace
 
 ## The A=3 magnitude question (ROUTE 1)
 
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 The A=3 triton `Δ_λ` magnitude factor `r* = μ₃/c₃ ≈ 1.585` (μ₃ = +0.4708 the
 target simplex moment; c₃ = 0.297 = E₀·(1 − τ_Borr) the *derived* single
 Markov-trace near-miss) is bracketed out of every single-Markov-trace
