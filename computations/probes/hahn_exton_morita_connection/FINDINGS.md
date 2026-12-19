@@ -29,5 +29,5 @@ they are dimensionless and reduce to a nu-free function at the single-mode point
 Backup status: the Hahn-Exton/Morita route is now TESTED (scope (a)), not untested.
 
 
-Lean: QOU/Transcendental/MassTheory/MoritaConnection.lean states the Sec 2.3 residue-sum form for 0<|p|<1, one sorry with Ref, no downstream use.
+Lean: the state-only statement (QOU/Transcendental/MassTheory/MoritaConnection.lean, one sorry) was retired to the fsh-guts Recycle Bin on the owner's tap 2026-12-19, because it added 2 new coev-routing crossings (theta, phi11 via tprod) and has no downstream use. Bean qou-dhdn stays open with no Lean statement.
 Checked with lean-direct (exit 0, only the expected sorry warning) against four narrow Mathlib imports; the full `import Mathlib` was not usable in the restored cache.
