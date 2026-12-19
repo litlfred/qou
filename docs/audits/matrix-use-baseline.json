@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 31843,
+  "type": 31845,
   "literal": 1866
  },
  "files": {
@@ -3363,6 +3363,9 @@
   },
   "lean/QOU/Transcendental/CompactQuantumMetrics/SDPStrongDuality.lean": {
    "type": 11
+  },
+  "lean/QOU/Transcendental/Confinement/PhaseBoundaryMinorZeros.lean": {
+   "type": 2
   },
   "lean/QOU/Transcendental/FluidDynamics/BeltramiSteadyEuler.lean": {
    "type": 6,

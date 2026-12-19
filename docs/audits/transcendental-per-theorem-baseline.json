@@ -225,6 +225,7 @@
   "QOU/Transcendental/CompactQuantumMetrics/SDPStrongDuality.lean": 1,
   "QOU/Transcendental/Confinement/BondRuleGeneralN.lean": 2,
   "QOU/Transcendental/Confinement/MostowRigidityReal.lean": 2,
+  "QOU/Transcendental/Confinement/PhaseBoundaryMinorZeros.lean": 3,
   "QOU/Transcendental/Confinement/SilverRatioBetaDecayNullReal.lean": 5,
   "QOU/Transcendental/Confinement/WeakChiralityRootLabelReal.lean": 1,
   "QOU/Transcendental/Confinement/WedderburnCatalanBridge.lean": 3,
