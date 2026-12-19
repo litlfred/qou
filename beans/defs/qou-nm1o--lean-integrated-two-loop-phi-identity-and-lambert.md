@@ -4,7 +4,8 @@ title: 'Lean: integrated two-loop Phi identity and Lambert W inversion'
 status: todo
 type: task
 created_at: 2026-12-18T18:51:10Z
-updated_at: 2026-12-18T18:51:10Z
+updated_at: 2026-12-19T03:40:00Z
+parent: qou-pcit
 ---
 
 

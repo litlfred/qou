@@ -9,7 +9,8 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-15T17:45:00Z
+updated_at: 2026-12-19T03:40:00Z
+parent: qou-pcit
 ---
 
 prop:colour-tube-monodromy-quantum-weyl cites Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1 (arXiv math/0009181): for sl_n, the monodromy of the Casimir connection, with h formal, is equivalent to the quantum Weyl group action of B_n, with ħ = 2πih.

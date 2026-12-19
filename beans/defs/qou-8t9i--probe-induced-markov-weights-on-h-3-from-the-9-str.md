@@ -6,7 +6,8 @@ status: draft
 type: task
 priority: normal
 created_at: 2026-12-03T13:02:43Z
-updated_at: 2026-12-03T13:11:46Z
+updated_at: 2026-12-19T04:30:00Z
+parent: qou-wxhi
 ---
 
 From the 2026-12-03 review (thread 'Vet nine-gap closure proposals').

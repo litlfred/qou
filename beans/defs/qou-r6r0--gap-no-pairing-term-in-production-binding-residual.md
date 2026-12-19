@@ -5,7 +5,8 @@ title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-05T10:25:00Z
+updated_at: 2026-12-19T04:30:00Z
+parent: qou-v2om
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).

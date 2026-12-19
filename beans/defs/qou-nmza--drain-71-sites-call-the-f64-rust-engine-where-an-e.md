@@ -2,14 +2,14 @@
 # qou-nmza
 $schema: bean/1.0.0
 title: 'DRAIN: 71 sites call the f64 Rust engine where an exact MPFR sibling exists'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-24T13:16:05Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T04:20:00Z
 parent: qou-9nnz
 ---
 
@@ -378,3 +378,20 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-19 re-measure: drained (thread "Re-home orphan beans")
+
+`python3 computations/f64_into_mpmath_audit.py --tier F64_ENGINE_ENTRY` on main `0301dad66`:
+
+    F64_ENGINE_ENTRY: 25 file(s), 35 site(s) corpus-wide (was 71 sites / 46 files)
+      deliberate    6 file(s)   9 site(s)
+      harmless     19 file(s)  26 site(s)
+      actionable    0 file(s)   0 site(s)   (was 18 sites / 13 files)
+
+The bean's done-state is "no site serialises wide from an f64 value", and the
+audit's own actionable bucket is now 0, so this is marked completed. The audit is
+static (AST), so the result does not depend on pyhecke_native being installed.
+Caveat kept from the bean: the proxy keys on `fmt(` / `nstr(x, N>=18)`, so a
+site serialising another way still reads as harmless. The HALF-FIX warning on
+`mass_at_3A_proper.dim_q` / `qfac` (f64 floats) is still printed by the audit and
+is a separate question, not this bean's.

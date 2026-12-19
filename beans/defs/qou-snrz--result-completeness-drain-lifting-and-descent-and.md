@@ -7,7 +7,8 @@ type: epic
 tags:
     - result-completeness
 created_at: 2026-12-07T23:30:13Z
-updated_at: 2026-12-07T23:30:13Z
+updated_at: 2026-12-19T04:30:00Z
+parent: qou-lpep
 ---
 
 Drain the 37 open result-completeness findings (baseline docs/audits/result-completeness-baseline.json) in folio/quantum-observable-universe/{lifting-and-descent,climax-volume-mass}. Claimed by branch claude/project-thread-l94mr9 (QOU project thread 'Drain lifting and climax-volume proofs'), 2026-12-07. Per item: independent narrative/Lean agreement review; fix where they disagree or the Lean is vacuous; agreement verdicts on our own fixes come from an independent pass.

@@ -8,7 +8,8 @@ priority: normal
 tags:
     - braid-pullback-t3
 created_at: 2026-12-15T21:10:00Z
-updated_at: 2026-12-15T21:10:00Z
+updated_at: 2026-12-19T03:40:00Z
+parent: qou-wxhi
 ---
 
 Owner card 20 chose "Define canonical ladder": define the c_k expansion at z = q^3/(q^2+1) (expansion variable and base point fixed first, from the series itself, with no matching to measured values) and recompute the coefficients in exact arithmetic. The closed forms c_4..c_7 of conj:qbeta-c-k-closed-forms were matched to extracted values at the auxiliary parameter z_aux = sqrt(q)/(q+1) and may not survive.

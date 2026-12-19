@@ -41,6 +41,40 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 
 precision-gates.sh on main 1292118838: RED in 4 ratchets (q0-anchor refill 26 NEW, import-time dps 1, reference-literal 3, mpf json encoder 32), all from probes merged since 12-04. PR #14630 clears the last three at the producers; the q0-anchor refill needs the owning producers re-run with a q0 stamp.
 
+## 2026-12-19 re-measure (thread "Re-home orphan beans")
+
+`bash scripts/precision-gates.sh` (full, not `--changed`) on main `0301dad66`,
+container with mpmath, sympy, numpy, scipy and `-e tools/qou-substrate`, but
+WITHOUT pyhecke_native. Exit 1. RED (12):
+
+  q0-anchor flip, q0-anchor refill ratchet, import-time dps ratchet,
+  never-raises-dps ratchet, module-const precision, raw-float64 ratchet,
+  reference-literal ratchet, witness-value copy ratchet, witness shape guard,
+  mpf json encoder ratchet, mixed mpf/f64 -> serializer,
+  witness scriptFile provenance
+
+That is up from the 4 reds recorded on 2026-12-04. Not yet separated: how many
+are caused by this container. At least one is: the witness shape guard flagged
+`codata-truncation-audit.witness.json` as collapsed (1,053 -> 195 leaves) because
+the run itself regenerated it here. A clean comparison needs a run with
+pyhecke_native built (`maturin build --release` in tools/pyhecke-native) and each
+red read against its baseline. Raw-float64 headline: 759 witnesses, 14,683 fields.
+q0-anchor flip headline: Q0_OK 2460, Q0_ANCHOR_MISSING 1319. Stays open.
+
+### Same day, re-run WITH pyhecke_native (built from crates/pyhecke-native)
+
+The same 12 gates are still RED, so none of them comes from pyhecke_native being
+missing. Two of the reds are new work landing without the guard, not old debt:
+
+- mpf json encoder ratchet: 45 NEW files vs a 5-file baseline. Each is a recent
+  probe that writes its witness with a bare `json.dump` (e.g.
+  probes/diatomic_*, probes/framed_trace_low_nuclides/*, probes/deuteron_cupcap_weight/*).
+- q0-anchor refill ratchet: 43 NEW witnesses with no q0 anchor, 186 drained
+  since the baseline of 1462.
+
+Advisory, also growing: vacuous-green witnesses 65 NEW vs baseline 22.
+The witness shape guard red is caused by the run itself (it regenerates the
+audit witnesses it then compares), so it is not evidence about main.
 ## 2026-12-19 drain (qou-5vkl thread)
 
 Full `bash scripts/precision-gates.sh` on main (branch 0 behind, deps installed with `pip install mpmath -e tools/qou-substrate -e tools/pyhecke`): EXIT 1, **12 blocking reds** (was 11): q0-anchor flip (0 FLIP, 1 ANCHOR_UNRECOGNISED), q0-anchor refill ratchet (43 NEW), import-time dps, never-raises-dps, module-const precision, raw-float64 (top: probes/cable_cut_rank 30, probes/large-a-trace-network-extension 13, deltalambda/rev-excess-scaling-exponent 11), reference-literal, witness-value copy (65 NEW), witness shape guard (one payload collapsed 3,034 -> 1,942 leaves, a partial write: re-run that producer), mpf json encoder (45 NEW bare json.dump sites, mostly computations/probes/), mixed mpf/f64 serializer, witness scriptFile provenance. Each needs a producer-level fix; not drained in this pass. Audit witnesses reverted with `git checkout -- computations/`.

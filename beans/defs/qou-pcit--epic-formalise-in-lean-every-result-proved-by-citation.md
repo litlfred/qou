@@ -12,6 +12,7 @@ tags:
 created_at: 2026-12-11T14:40:00Z
 updated_at: 2026-12-11T14:40:00Z
 related: [qou-h0v1, qou-rbib]
+parent: qou-rtxm
 ---
 
 Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean" (rule landed in #13421).
