@@ -1,7 +1,7 @@
 ---
 # qou-sm5m
 title: 'Tranche 6 (SM-27 Braid-Pullback Synthesis): Strangle SM-27 hub wrappers & formalize Five Master Theorems unifying all 27 SM rows'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - vacuum-ring
     - pre-transcription
 created_at: 2026-12-17T12:29:16Z
-updated_at: 2026-12-17T12:29:16Z
+updated_at: 2026-12-19T18:58:00Z
 parent: qou-dq3c
 ---
 
@@ -33,3 +33,6 @@ Owner directive (litlfred, 2026-12-17, verbatim):
    Restrict `QOU` (`Def. 3.1.1`) strictly to rigidity CPT (`N32`), Prop. 3.9.3 Haar modular shift (`FSC-4` `q^-2n` sunset, `Gamma_p = 0` triality passivity), `Ad(A_R)` simplicity (`N68`), and `Lambda^2 V ~= 1_R`.
 5. **Master Theorem V (Irreducible Post-`tau` `R-Mod` Boundary — Only 3 Entry Points in SM-27):**
    Strangle `KoideQVersion.lean`, `KoideSingletDoubletEquipartition.lean`, `KoideIdempotentRankProtectionAndWhiteheadBridge.lean`, `KoideFibreGenerationWeight.lean`, `S3CirculantKoideTraceIdentity.lean` from `3x3 Matrix` + `Ring.inverse 3` to division-free `R[Z/3Z]` weight balance `3 * normSq3 u * ws = S^2 * (ws + wm)` in `V1`, isolating `tau` across all of SM-27 strictly to: (i) `N46` `U_* = E^-TE` -> `n = 2`, (ii) untwisted `tr_R` (`ws = wm => 3||u||^2 = 2 S^2`, `m_tau/m_e`) vs pivotal `3(delta^2-2)||u||^2 = delta^2 S^2`, and (iii) `rank_R Lambda^even = 16`.
+
+## 2026-12-19 18:58Z claim
+Claimed by thread 'Finish eightfold SU(3) and GMO' (cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu), coordinator assignment. Backup qou-pt02. First slice: Master Theorem I (NeutralLeptonFixesCharges + Su3Su2U1Z6GroupAndCommutant), measured against the strangler ratchets, then restated division-free.
