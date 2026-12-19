@@ -2966,7 +2966,6 @@ import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut.AbsTwoPiLogBorrome
 import QOU.Transcendental.BraidKnotOctonion.BorromeanMomentScalingExclusion
 import QOU.Transcendental.BraidKnotOctonion.BorromeanSharpBand
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
-import QOU.Transcendental.BraidKnotOctonion.BraidTraceWtrace
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginarySineSeries
 import QOU.Transcendental.BraidKnotOctonion.BringTrilogImaginaryTateRational
