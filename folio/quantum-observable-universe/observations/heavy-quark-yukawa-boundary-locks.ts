@@ -11,6 +11,7 @@ export default conjecture({
   lean: {
     ref: "qou:QOU.StandardModel.QuarkMassConditionalConjectures.HeavyQuarkYukawaBoundaryLocks",
   },
+  tracking: ["qou-8jld"],
   uses: [
     "prop:heavy-quark-pendleton-ross-georgi-jarlskog",
     "rem:heavy-quark-pendleton-ross-georgi-jarlskog-comparison",
