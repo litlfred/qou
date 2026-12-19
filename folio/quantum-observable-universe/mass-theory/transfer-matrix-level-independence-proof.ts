@@ -1,9 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:transfer-matrix-level-independence-argument",
-  renamedFrom: ["prf:transfer-matrix-level-independence"],
-  interprets: "conj:transfer-matrix-level-independence",
+export default proof({
+  label: "prf:transfer-matrix-level-independence-sketch",
+  sketch: true,
+  of: "conj:transfer-matrix-level-independence",
+  renamedFrom: ["prf:transfer-matrix-level-independence", "rem:transfer-matrix-level-independence-argument"],
   uses: [
     "conj:transfer-matrix-level-independence",
     "lem:tmli-constituent-composite-agreement",
