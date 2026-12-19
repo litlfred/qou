@@ -14,4 +14,4 @@ $$
   96 m^3 + 320 m^2 + 351 m + 126 \;>\; 0,
 $$
 
-which is strictly positive for all $m \in \mathbb{N}$ in $R$; since $B_k \ge 1$, $B_k^2 > 0$ and hence $f_{(k+1)}^2 < f_{(k)}^2$. Finally, applying $\mathcal{D}(F) = 2F' - F''$ twice to the degree-$5$ and degree-$3$ polynomials $P_{[6]}$ and $P_{[4]}$ and once to $P_{[2]}$ reduces by coefficient arithmetic over $R$ to $\mathcal{D}^2(P_{[6]}) = 80 P_{[4]}$, $\mathcal{D}^2(P_{[4]}) = 24 P_{[2]}$, and $\mathcal{D}(P_{[2]}) = 2$.
+which is strictly positive for all $m \in \mathbb{N}$ in $R$; since $B_k \ge 1$, $B_k^2 > 0$ and hence $f_{(k+1)}^2 < f_{(k)}^2$. Because the denominators satisfy $2^{8(k+1) - 2} = 256 \cdot 2^{8k - 2}$, the same inequality reads $f_{(k+1)}^2 < f_{(k)}^2$ for the rational numbers themselves. Finally, applying $\mathcal{D}(F) = 2F' - F''$ twice to the degree-$5$ and degree-$3$ polynomials $P_{[6]}$ and $P_{[4]}$ and once to $P_{[2]}$ reduces by coefficient arithmetic over $R$ to $\mathcal{D}^2(P_{[6]}) = 80 P_{[4]}$, $\mathcal{D}^2(P_{[4]}) = 24 P_{[2]}$, and $\mathcal{D}(P_{[2]}) = 2$.
