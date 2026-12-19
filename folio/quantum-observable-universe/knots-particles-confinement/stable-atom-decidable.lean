@@ -1,6 +1,7 @@
 import QOU.Confinement.AtomWord
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.Core.HeckeNormalFormBasis
+import QOU.Core.HeckeWedderburnData
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -52,8 +53,11 @@ What is proved:
   the coordinates of the word in the standard basis, and `ofWord_congr` shows the datum, hence
   the verdict, depends only on the element of `H_{n+1}(q)` and not on the word chosen for it
   (`QOU.Core.HeckeNormalFormBasis.nf_eq_iff`: the standard elements are a basis for every `n`).
-  The Wedderburn data `toPrim`, `energy`, `gram` are still inputs; computing them from `H_n(q)`
-  is not done here.
+  For `H_3(q)` and `H_4(q)` at `q = 2` over `ℚ` the Wedderburn data are computed
+  (`QOU.Core.HeckeWedderburnData`): `datum3`, `datum4` build the datum of a braid word with
+  computed change of basis, energies and convention-D Gram matrix, and `datum3_coeff`,
+  `datum4_coeff` prove that its coordinates are the seminormal diagonal entries `(ρ_λ T_w)_{T,T}`.
+  For general `n` the data remain inputs.
 -/
 
 namespace QOU.BraidKnot.StableAtomDecidable
@@ -294,5 +298,51 @@ def h2Datum (l : List (Fin 1)) : StabilityDatum ℚ (Fin 2) (Equiv.Perm (Fin 2))
 /-- info: false -/
 #guard_msgs in
 #eval (h2Datum [0, 0]).decideStable
+
+/-! ## Steps 2–4 on computed data: `H_3(q)` and `H_4(q)` at `q = 2` -/
+
+section Computed
+
+open QOU.Core.HeckeNormalForm QOU.Core.HeckeWedderburnData
+open QOU.BraidKnot.SeminormalGeneral (ratData vec)
+
+/-- The stability datum of a braid word in `H_3(2)`, with computed Wedderburn data. -/
+def datum3 (knot : AtomWord) (l : List (Fin 2)) : StabilityDatum ℚ Prim3 (Equiv.Perm (Fin 3)) :=
+  ofWord knot ratData.q ratData.qi l toPrim3 energy3 gram3
+
+/-- The stability datum of a braid word in `H_4(2)`, with computed Wedderburn data. -/
+def datum4 (knot : AtomWord) (l : List (Fin 3)) : StabilityDatum ℚ Prim4 (Equiv.Perm (Fin 4)) :=
+  ofWord knot ratData.q ratData.qi l toPrim4 energy4 gram4
+
+/-- The coordinate of `T_w` on the primitive operator `(λ, T)` is the seminormal diagonal
+    entry `(ρ_λ T_w)_{T,T}`. -/
+theorem datum3_coeff (knot : AtomWord) (l : List (Fin 2)) (p : Prim3) :
+    (datum3 knot l).coeff p = genWord ratData (shapes3 p.1) 2 l (vec ℚ p.2) p.2 :=
+  toPrim_spec ratData (shapes3 p.1) 2 3 redWord_ok3 l p.2
+
+theorem datum4_coeff (knot : AtomWord) (l : List (Fin 3)) (p : Prim4) :
+    (datum4 knot l).coeff p = genWord ratData (shapes4 p.1) 3 l (vec ℚ p.2) p.2 :=
+  toPrim_spec ratData (shapes4 p.1) 3 6 redWord_ok4 l p.2
+
+/-- A placeholder atom-word label for the examples (the check reads only the Hecke data). -/
+def exampleKnot : AtomWord :=
+  { Z := 1, N := 0, protonBlock := [], neutronBlock := [], interBlock := [] }
+
+-- The identity of `H_3(2)`: every coordinate `1`, stable.
+/-- info: true -/
+#guard_msgs in
+#eval (datum3 exampleKnot []).decideStable
+
+-- `σ₀σ₁σ₀` in `H_3(2)`: the coordinate on `(1,1,1)` is `−q⁻³ = −1/8`, unstable.
+/-- info: false -/
+#guard_msgs in
+#eval (datum3 exampleKnot [0, 1, 0]).decideStable
+
+-- `σ₀²σ₂²` in `H_4(2)`: coordinates `q^a·q^{−b}` with `a + b = 4`, not all integers, unstable.
+/-- info: false -/
+#guard_msgs in
+#eval (datum4 exampleKnot [0, 0, 2, 2]).decideStable
+
+end Computed
 
 end QOU.BraidKnot.StableAtomDecidable
