@@ -14,7 +14,12 @@
   * `tlHom_eq_catalan`: the representation-theoretic count is `catalan`;
   * `tl_FPdim_rep`: `FPdimData 2 2 tlHom`, the FPdim of `V` is 2, from the representation;
   * `tl_coamenable_iff_eq_two_rep`: N46 as co-amenability on the representation-theoretic
-    counts: a rank-`n` fibre functor (`n ≥ 2`) is co-amenable iff `n = 2`.
+    counts: a rank-`n` fibre functor (`n ≥ 2`) is co-amenable iff `n = 2`;
+  * `coamenable_iff_gkFinite`: given the Hilbert identity of the cup algebra (`CupHilbert`, the
+    named Koszulity hypothesis), co-amenability of a rank-`n` fibre functor is equivalent to finite
+    Gelfand–Kirillov dimension of its vacuum ring. So the Kesten/FPdim principle
+    (`conj:fibre-preserves-fpdim`) is not a separate premise: it is equivalent to the
+    vacuum-ring condition 3(b) of the quantum observable universe, through `n = 2`.
 
   Co-amenability itself is still a premise, as in `FibreCoamenabilityBraided`.
   -- Ref: [goodman-delaharpe-jones1989] Coxeter graphs and towers of algebras, §2.8.
@@ -22,10 +27,12 @@
 -/
 import QOU.BraidsAndKnots.FibreCoamenabilityBraided
 import MathlibExt.UqSl2TensorInvariants
+import QOU.BraidsAndKnots.VacuumRingCupHilbert
 
 namespace QOU.BraidsAndKnots.FibreCoamenabilityTL
 
-open QOU.BraidsAndKnots.FibreCoamenabilityBraided UqSl2Mod.TensorInvariants Module
+open QOU.BraidsAndKnots.FibreCoamenabilityBraided QOU.BraidsAndKnots.VacuumRingCupHilbert
+  UqSl2Mod.TensorInvariants Module
 
 variable {t s : ℝ} (hts : t * s = 1) (ht : 0 < t)
 
@@ -57,5 +64,15 @@ theorem tl_coamenable_iff_eq_two_rep {n : ℕ} (hn : 2 ≤ n) :
     Coamenable 2 n (tlHom hts ht) ↔ n = 2 :=
   coamenable_iff_eq_FPdim (by norm_num) (tl_FPdim_rep hts ht ht1)
     (tl_invariantsFit_rep hts ht ht1 hn)
+
+include ht1 in
+/-- **The Kesten/FPdim principle is the vacuum-ring condition.** For a rank-`n` fibre functor
+(`n ≥ 2`) whose vacuum ring satisfies the cup Hilbert identity with ranks `a`, co-amenability on
+the `U_q(sl₂)` invariant counts holds iff the vacuum ring has finite GK dimension. Both sides are
+`n = 2`. -/
+theorem coamenable_iff_gkFinite {n : ℕ} (hn : 2 ≤ n) {a : ℕ → ℤ} (h : CupHilbert (n : ℤ) a)
+    (ha : ∀ k, 0 ≤ a k) : Coamenable 2 n (tlHom hts ht) ↔ GKFinite a := by
+  rw [tl_coamenable_iff_eq_two_rep hts ht ht1 hn, gkFinite_iff_eq_two h ha]
+  omega
 
 end QOU.BraidsAndKnots.FibreCoamenabilityTL
