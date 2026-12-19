@@ -153,6 +153,7 @@ export default chapter({
         "qu-zadachi-intro",
         "higher-forms-su2",
         "fundamental-object-su2",
+        "vacuum-algebra-quantum-plane",
         "tannaka-dual-su2",
         "frobenius-relation-su2",
         "involutive-structure-example",

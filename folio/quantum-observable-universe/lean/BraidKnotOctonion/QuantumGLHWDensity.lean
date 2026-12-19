@@ -21,7 +21,7 @@ This file does not prove which Specht module `HW_μ` is, i.e. `HW_μ ≅ S_{λ(�
 
 ## Base ring (§7c)
 
-A linearly ordered field, inherited from `range_jimbo_eq_commutant`.
+A linearly ordered field, inherited from `range_rhoGL_eq_commutant`.
 -/
 
 namespace QOU.SchurWeyl.QuantumGL

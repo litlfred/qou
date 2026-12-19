@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T01:24:08.378Z",
+  "generated": "2026-12-19T02:46:31.960Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -1302,7 +1302,7 @@
       "slug": "delta-q-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:delta-q-decoration",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.delta_q"
@@ -3903,7 +3903,7 @@
       "slug": "q-dimension-layer",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:q-dimension-layer",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.qDimensionLayer"
@@ -5271,7 +5271,7 @@
       "slug": "torus-knot-top-channel-decoration",
       "chapter": "mass-theory",
       "chapterTitle": "Mass Analysis",
-      "section": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+      "section": "The $q$-dimension decoration of torus knots",
       "block": "def:torus-knot-top-channel-decoration",
       "kind": "definition",
       "lean": "qou:QOU.TorusKnotTopChannel.topChannelDecoration"
@@ -5376,6 +5376,15 @@
       "lean": "qou:QOU.StandardModel.Particles.upQuark"
     },
     {
+      "slug": "vacuum-algebra",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
+      "block": "def:fundamental-object",
+      "kind": "definition",
+      "lean": "qou:QOU.FundamentalObject"
+    },
+    {
       "slug": "vacuum-monoid",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -5392,15 +5401,6 @@
       "block": "rem:glossary-vacuum-monoid",
       "kind": "remark",
       "lean": null
-    },
-    {
-      "slug": "vacuum-ring",
-      "chapter": "quantum-universes",
-      "chapterTitle": "Quantum Universes",
-      "section": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
-      "block": "def:fundamental-object",
-      "kind": "definition",
-      "lean": "qou:QOU.FundamentalObject"
     },
     {
       "slug": "valuation",
@@ -5636,10 +5636,6 @@
     "row-tau-n-outer": [
       "prose:accuracy-dashboard",
       "prose:accuracy-dashboard"
-    ],
-    "vacuum-ring": [
-      "rem:glossary-vacuum-monoid",
-      "def:fundamental-object"
     ]
   }
 }
