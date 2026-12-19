@@ -42,9 +42,8 @@ Hypothesis `hg : ∀ k, IsUnit (qint δ (k + 1))`. Ring-first: `K` a commutative
 
 ## Not proved here
 
-* Vanishing of the Hochschild cohomology `HH²(TL_{n+1}(δ))` (rigidity of the algebra under
-  deformation). Over a field it follows from separability of a split semisimple algebra, which
-  needs the enveloping algebra `A ⊗ Aᵒᵖ`; that is not formalised here.
+* Vanishing of the Hochschild cohomology `HH¹`, `HH²` (rigidity): proved in
+  `KaroubiTLRigidity`, from a separability family carried along `tlWedderburn`.
 * Over a commutative ring that is not semisimple, `Ext¹` between arbitrary modules need not
   vanish (`End_K(K^m)` has the module category of `K`), hence the hypothesis on `K`. The ring
   isomorphism `tlWedderburn` holds over every commutative ring.
