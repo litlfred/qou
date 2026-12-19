@@ -76,7 +76,7 @@ theorem single_self_mem_of_separating_of_isUnit (A : Subalgebra R (Matrix ι ι 
   have hprod_mem : ∀ s : Finset ι, Matrix.diagonal (∏ j ∈ s, (fun U => g j U)) ∈ A := by
     intro s
     refine Finset.induction_on s ?_ ?_
-    · simpa only [Finset.prod_empty, Matrix.diagonal_one] using one_mem A
+    · rw [Finset.prod_empty]; convert one_mem A; exact Matrix.diagonal_one
     · intro j t hj ih
       rw [Finset.prod_insert hj]
       have hmul : Matrix.diagonal ((fun U => g j U) * ∏ k ∈ t, (fun U => g k U))
