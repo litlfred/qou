@@ -294,11 +294,11 @@ theorem charPolylog_eq_sum_characters (ψ : AddChar (ZMod K) ℂ) (n : ℕ) {b :
     Nat.totient_prime (Fact.out : K.Prime)]
   rw [Nat.cast_sub (Fact.out : K.Prime).one_le, Nat.cast_one]
 
-open Classical in
 /-- **Corollary: the explicit Clausen-value formula.** Combining the inversion with the two
 twisted-sum evaluations, for primitive `ψ`, `n ≥ 2` and a unit `b`:
 `(K - 1) Li_n(ψ(b)) = (K^{1-n} - 1) ζ(n) + Σ_{χ ≠ 1} χ(b⁻¹) G(χ, ψ) L(χ⁻¹, n)`. -/
-theorem charPolylog_eq_zeta_add_gauss (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ}
+theorem charPolylog_eq_zeta_add_gauss [DecidableEq (DirichletCharacter ℂ K)]
+    (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ}
     (hn : 2 ≤ n) {b : ZMod K} (hb : IsUnit b) :
     ((K : ℂ) - 1) * charPolylog ψ n b =
       ((K : ℂ) / (K : ℂ) ^ n - 1) * zetaNat n +
@@ -318,14 +318,15 @@ theorem char_neg_inv (χ : DirichletCharacter ℂ K) (b : ZMod K) :
     χ (-b)⁻¹ = χ (-1) * χ b⁻¹ := by
   rw [inv_neg, neg_eq_neg_one_mul, map_mul]
 
-open Classical in
 /-- **Parity-restricted inversion, even part.** Adding the inversion at `b` and `-b`, the
 character `χ` enters with weight `1 + χ(-1)`, which is `2` for even `χ` and `0` for odd `χ`:
 `(K - 1)(Li_n(ψ(b)) + Li_n(ψ(-b))) = 2(K^{1-n} - 1) ζ(n) + 2 Σ_{χ ≠ 1 even} χ(b⁻¹) G(χ, ψ) L(χ⁻¹, n)`.
 Since `Li_n(ψ(-b))` is the conjugate of `Li_n(ψ(b))` (`charPolylog_neg`), the left side is
 `2(K - 1) Re Li_n(ψ(b))`; for `ψ(x) = e^{2πix/K}` this is the cosine sum, the Clausen value at
 odd `n`. -/
-theorem charPolylog_add_neg_eq_even (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ}
+theorem charPolylog_add_neg_eq_even [DecidableEq (DirichletCharacter ℂ K)]
+    [∀ χ : DirichletCharacter ℂ K, Decidable (χ (-1) = 1)]
+    (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ}
     (hn : 2 ≤ n) {b : ZMod K} (hb : IsUnit b) :
     ((K : ℂ) - 1) * (charPolylog ψ n b + charPolylog ψ n (-b)) =
       2 * (((K : ℂ) / (K : ℂ) ^ n - 1) * zetaNat n) +
@@ -348,12 +349,13 @@ theorem charPolylog_add_neg_eq_even (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrim
   rw [← Finset.sum_congr rfl this, Finset.sum_add_distrib]
   ring
 
-open Classical in
 /-- **Parity-restricted inversion, odd part.** Subtracting, `χ` enters with weight
 `1 - χ(-1)`: only odd characters survive and the trivial-character `ζ(n)` term cancels.
 The left side is `2i(K - 1) Im Li_n(ψ(b))`, the sine sum, which is the Clausen value at even
 `n`. -/
-theorem charPolylog_sub_neg_eq_odd (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ}
+theorem charPolylog_sub_neg_eq_odd [DecidableEq (DirichletCharacter ℂ K)]
+    [∀ χ : DirichletCharacter ℂ K, Decidable (χ (-1) = -1)]
+    (ψ : AddChar (ZMod K) ℂ) (hψ : ψ.IsPrimitive) {n : ℕ}
     (hn : 2 ≤ n) {b : ZMod K} (hb : IsUnit b) :
     ((K : ℂ) - 1) * (charPolylog ψ n b - charPolylog ψ n (-b)) =
       2 * ∑ χ ∈ (Finset.univ.erase (1 : DirichletCharacter ℂ K)).filter (fun χ => χ (-1) = -1),
