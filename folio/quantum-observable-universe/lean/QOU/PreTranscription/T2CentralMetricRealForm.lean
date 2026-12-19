@@ -91,7 +91,7 @@ theorem diag_block_det :
 end
 
 section ordered
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 theorem compact_lorentzian_theta_timelike (q α : F) (hq : 0 < q) (hα : 0 < α) :
     0 < Hform (sC : Fin 2 → F) q α (-(q ^ 4) * α) (th q) (th q) ∧
