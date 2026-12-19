@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T20:22:55Z
-updated_at: 2026-12-19T12:44:08Z
+updated_at: 2026-12-19T12:53:21Z
 parent: qou-9nnz
 ---
 
@@ -90,3 +90,6 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 
 2026-12-19 batch 5 (888d3128de): Vol(8_11) / Vol(Borromean) typed copies in 7 producers -> substrate/knot_volumes. Only em_linking_invariant_probe moved (8-digit 8_11). Remaining: CODATA copies (e.g. 0.51099895069 in ~20 probes; equal to CODATA 2022, zero-move, provenance only).
+
+
+2026-12-19 batch 6 (7821049c34): m_e typed copies -> codata_constants.M_E_MEV in 135 producers; 50 witnesses refreshed (provenance only); 31 restored because re-run moved values for unrelated upstream reasons (stale witnesses, owners' arcs); 8 producers exited non-zero on re-run (pre-existing, logs /tmp only).
