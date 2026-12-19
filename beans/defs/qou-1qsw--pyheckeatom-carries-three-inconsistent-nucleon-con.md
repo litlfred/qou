@@ -1094,3 +1094,9 @@ Measured on the tree at PR 15798 head 42cf7cfc3c (main merged 2026-12-19 ~12:00Z
 - **Item 1 (which construction is canonical) is now the γγ-selection question.** Owner 2026-11-15: the γγ rule covers nuclear words, and the scored element `nuc11_interleaved` fails the reading-3 confinement SDP on (2,1). Its replacement is the open owner decision in qou-99qc. No separate card is raised here, to avoid duplicating that decision.
 
 Next step, which needs no owner call (exemption 1, a precision increase): route `build_nucleon_nf` through `hm_exact` or the mpf word path and measure what moves among its 154 consumers. Not started here.
+
+### Same day, follow-up on the 4.8e-5 gap: it is not float64 and not letter order
+
+- Feeding `nucleon_word_letters(['u','u','d'])` (the alternating default) through the same float `hm` reproduces `build_nucleon_nf` to the last digit: 0.6293586128742817 vs 0.6293586128742816. So the two builders make the same word, and float rounding cannot explain a 4.8e-5 gap.
+- The 0.629328402202921918 figure comes from `_exact_trace_engine.trM` (probe `the_intra_ordering_moves_absolute_traces_not_the_bond_model_probe`). The two trace routes weight the blocks differently. `pyhecke.atom.nf_channel_exact` uses y_sym = (q⁴+1)/(q²+1)², y_std = q²/(q²+1)². `_exact_trace_engine.weights` uses Wenzl r=2 weights [n−2k+1]_q / Z. Their q sources also differ: `pyhecke.gram.q` vs `Q_50_DIGIT_STR`. These are the remaining candidates. I could not separate them in this container because `gmpy2` is not installed, so the engine cannot run here.
+- Corrected framing: the "next step" above (route `build_nucleon_nf` through exact arithmetic) is still a valid precision fix, but it will not close this gap. Two Markov-trace normalisations live side by side for one proton. Which one convention D intends is a corpus question; check the registry `docs/coordination/trace-convention-registry.json` before changing either.
