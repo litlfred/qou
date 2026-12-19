@@ -26,3 +26,7 @@ Head `ab3d97c2c71c`. (1) Typed AME/CODATA comparison literals in `mass_at_3A_pro
 ## 2026-12-13 — slice: y_lambda_su_n global mp.dps assignments (thread "Run gap backups…")
 
 PR 12883 is merged, so no draft files to avoid. Slice taken: the four global `mp.mp.dps = N` assignments in `computations/y_lambda_su_n.py` (self-test and CLI) now run under `mp.workdps`; same 43/43 self-test, same CLI output; ratchet entry for that file drained 4 → 0. Not done: the `qou-mass/_internal/y_lambda_su_n.py` mirror (running `sync-qou-mass-vendor.py --apply` rewrites 14 unrelated mirror files and 100+ data witnesses, so it is left to its own owner), and `y_lambda_wenzl_bridge`, `q_parameter`, `canonical_trm_reference`, chi transfer modules, hecke-engine f64 remain open.
+
+## 2026-12-19 — chi transfer slice (thread "Run gap backups…")
+
+PR 15889 (canonical_trm_reference) merged. Next slice: the five `if mp.mp.dps < dps: mp.mp.dps = dps` idioms in `chi_atom_transfer` (2), `chi_monotone_transfer`, `chi_window_transfer`, `chi_general_word` now use a `dps_floor` decorator (`computations/_dps_floor.py`, `mp.workdps(max(current, dps))`). Values identical (checked nucleon χ to 40 digits); the only change is that the caller's global dps is no longer left raised. Ratchet −12 lines. Mirror under qou-mass/_internal still waits on the owner. Remaining in this bean: hecke-engine f64.
