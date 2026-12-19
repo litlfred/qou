@@ -7,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:31:07Z
-updated_at: 2026-12-19T17:52:00Z
+updated_at: 2026-12-19T18:08:00Z
 parent: qou-m6dn
 ---
 
@@ -103,3 +103,5 @@ No physics premise in this bean is affected by the rulings in docs/coordination/
 Verdict: APPLIES. beta-Plancherel concentration; pure combinatorics, no premise touched.
 
 2026-12-19 17:55Z claimed by thread 'Run zero-fit benchmarks' (session_0151ZZK1CwUEdEf66ZhhyGdW).
+
+2026-12-19 (PR 16056, issue 16055): route elimination, scope a. theta_k(mu) = sum (f^lambda)^2 chi^lambda(mu) is NOT non-positive on all even non-identity classes (5-cycle at k=5 gives +6; (4,2) positive for all 6<=k<=16; 196 positive even pairs by k=16). So a class-uniform property of theta_k cannot prove the kernel; a proof must use the 3-cycle specifically. Kernel reproduced vs Lean kernelValue k=3..14, untouched. Stable-negative classes in range: (3),(2,2),(3,3),(4,4),(2^4). Open conjecture stays open.
