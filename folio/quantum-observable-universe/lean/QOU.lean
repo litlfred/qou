@@ -2786,8 +2786,11 @@ import QOU.StandardModel.FormLadderAnchorDominanceChecks
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
 import QOU.StandardModel.FramingIsAChoice
 import QOU.StandardModel.FreezeOutMuegerCentre
-import QOU.StandardModel.GaugeCommutantGl2
-import QOU.StandardModel.GaugeCommutantGl3
+import QOU.StandardModel.GaugeCommutantHighestWeight
+import QOU.StandardModel.GaugeCommutantHighestWeightGl3
+import QOU.StandardModel.GaugeCommutantHighestWeightGl3Model
+import QOU.StandardModel.GaugeCommutantHighestWeightModel
+import QOU.StandardModel.GaugeCommutantOperatorTensor
 import QOU.StandardModel.GaugeCommutantTensor
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
