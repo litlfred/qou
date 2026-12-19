@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-19T18:32:44Z
+updated_at: 2026-12-19T18:42:18Z
 parent: qou-ncxf
 ---
 
@@ -82,4 +82,9 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 ## 2026-12-19 pass 9
 - 20 blocks (187 of 849 total), PR #16063, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass9.md. Classes 11G 1A 1T 7W.
 - Verified: prop:baryon-octet-decomposition vacuous (rfl on zero-weight hypotheses); thm:bring-s5-isotropy-and-lattice-greens-pole last conjunct restates a hypothesis. Photon and convention-C screens clean.
+- Bean stays open.
+
+## 2026-12-19 pass 10
+- 20 blocks (207 of 849 total), PR #16065, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass10.md. Classes 18G 0A 1T 1W.
+- Verified: P12 qbeta-delta-tau q2-1 factor is existential over R (empty for q != 1); thm:aether-parameter-unique is root selection; quantum-ideal-gas-law anomaly constant drops out; proton-muon-stokes takes measured ratios as premises; neutron-qvalue-symbolic writes comparison numbers with =.
 - Bean stays open.
