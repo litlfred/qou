@@ -608,7 +608,8 @@ def main() -> int:
     mmu_me_exp = mp.mpf("206.7682827")
     mmu_me_err = mp.mpf("0.0000046")
 
-    m_e_mev = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e_mev = +_CODATA_M_E
     m_p_exp_mev = mp.mpf(str(M_P_MEV_VALIDATION))  # CODATA 2022, codata_constants
     m_n_exp_mev = mp.mpf(str(M_N_MEV_VALIDATION))  # (these two previously carried CODATA 2018 literals)
     dm_np_exp_mev = m_n_exp_mev - m_p_exp_mev  # 1.29333236 MeV (or 1.29333378 from mass difference)
