@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-07T18:26:48Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T16:45:00Z
 parent: qou-v2om
 ---
 
@@ -42,3 +42,7 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+
+## 2026-12-19 — cup-cap Q readout: corpus isospin terms on ⁶He → ⁶Li (PR https://github.com/litlfred/qou/pull/16029, issue #16028)
+Preregistered test, scope (a). On the order-free cup-cap readout (PR 15997), Q(⁶He → ⁶Li) is −0.39 to −0.77 MeV vs 3.505. Added as they stand: continuous −a_kin(N−Z)²/A overshoots (+5.35 at sphere, +7.78 at FCC density); the wired Pauli ladder points the WRONG way (−7.78), because the odd-odd SU(4) label charges the T = 0 daughter ⁶Li a |N−Z| = 2 cost; ladder without label 0; like-pair bonus another −1.28. All cancel on ³H → ³He. Missing object: T = 0 pn pair binding. Same rule hits every T = 1 → odd-odd N = Z β⁻ decay (¹⁴C → ¹⁴N, §3x +1503 %); link untested. Thread "Finish Δm_np and β-decay readout PRs", session https://claude.ai/code/session_0151ZZJx171GJbSGxQdtUrzy

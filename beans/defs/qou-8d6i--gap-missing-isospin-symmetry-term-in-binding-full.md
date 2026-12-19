@@ -9,7 +9,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-15T12:21:26Z
+updated_at: 2026-12-19T16:45:00Z
 parent: qou-2tzh
 ---
 
@@ -195,3 +195,7 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 ## 2026-12-15 — bond theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
 RE-SCOPED, stays open: the missing symmetry term is letter-independent. The binding error stands (median 0.556% with production's j-parity split), and V(2)³'s own isospin gap is order h³, far too small to supply (N−Z)²/A. Still the single tracker for the symmetry term.
 Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.com/litlfred/qou/pull/14511 (V(2)³ isospin gap is order h³); bond-switch check, draft PR https://github.com/litlfred/qou/pull/14588 (production already uses V(2)³; the spin reading made binding worse, median 0.556% → 3.37%, so production keeps its j-parity split; this corrects the 'read on spin' wording of the earlier note). Session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+## 2026-12-19 — cup-cap Q readout: corpus isospin terms on ⁶He → ⁶Li (PR https://github.com/litlfred/qou/pull/16029, issue #16028)
+Preregistered test, scope (a). On the order-free cup-cap readout (PR 15997), Q(⁶He → ⁶Li) is −0.39 to −0.77 MeV vs 3.505. Added as they stand: continuous −a_kin(N−Z)²/A overshoots (+5.35 at sphere, +7.78 at FCC density); the wired Pauli ladder points the WRONG way (−7.78), because the odd-odd SU(4) label charges the T = 0 daughter ⁶Li a |N−Z| = 2 cost; ladder without label 0; like-pair bonus another −1.28. All cancel on ³H → ³He. Missing object: T = 0 pn pair binding. Same rule hits every T = 1 → odd-odd N = Z β⁻ decay (¹⁴C → ¹⁴N, §3x +1503 %); link untested. Thread "Finish Δm_np and β-decay readout PRs", session https://claude.ai/code/session_0151ZZJx171GJbSGxQdtUrzy
