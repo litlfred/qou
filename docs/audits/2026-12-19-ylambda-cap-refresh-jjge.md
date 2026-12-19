@@ -80,3 +80,54 @@ and the convention-C y_λ gives the same `borromean` row.
 Whether the probe should pin `intra_order="grouped"` as a historical record or
 be re-scored on β_Bor is a question about which word is canonical. That word is
 ruled, so the decision is the owner's. Nothing is changed here.
+
+## Sweep: which older witnesses depend on the intra word
+
+Run 2026-12-19 11:55–13:31Z. Population: the 86 witnesses computed before 2026-09-05 whose
+producer reaches `atom_canonical_crossings` (call-graph scan). Each producer ran twice on this
+branch, once with `intra_order` forced to `"grouped"` and once on the current default
+`"borromean"`, 120 s cap per run. Fields compared after masking timestamps, timings, hashes and
+environment. The tree was restored after every run. No witness is regenerated here.
+
+| outcome | count |
+|---|---|
+| both runs exit 0, output depends on the word | 19 |
+| both runs exit 0, output identical | 30 |
+| at least one run failed or timed out | 37 |
+
+Word-sensitive witnesses (fields differing grouped vs borromean; fields where each run differs from
+the committed witness; `allPassed` under each word):
+
+| witness | fields changed by the word | committed vs grouped | committed vs borromean | allPassed grouped / borromean |
+|---|---|---|---|---|
+| `probe-4b-li6-non-rectangular-scan.witness.json` | 64 | 65 | 65 | pass / pass |
+| `atom-nf-symbolic-D.witness.json` | 61 | 12 | 58 | — / — |
+| `probes/mixed-sign-cyclic-square-does-reopen-milnor.witness.json` | 57 | 2 | 59 | pass / fail |
+| `reeb-rotation-pn-test-reeb.witness.json` | 51 | 32 | 57 | fail / fail |
+| `gram-transfer-quadratic.witness.json` | 37 | 939 | 925 | fail / pass |
+| `derive-binding-chain-cooperative.witness.json` | 21 | 0 | 21 | pass / pass |
+| `bn-minus-bp-winding-iterate.witness.json` | 18 | 9 | 18 | — / — |
+| `meson/satellite-cable-escapes-the-bound.witness.json` | 16 | 9 | 21 | pass / fail |
+| `chi-content-single-mode.witness.json` | 15 | 0 | 15 | — / — |
+| `binding-perblock-bond-type-a3.witness.json` | 14 | 7 | 19 | pass / fail |
+| `probes/pn-pair-two-sector-split.witness.json` | 12 | 29 | 40 | pass / pass |
+| `probes/colour-weighting-trace-magnitude.witness.json` | 12 | 18 | 28 | pass / fail |
+| `probes/aoperator_a5_crosscheck.witness.json` | 11 | 5 | 12 | pass / fail |
+| `probes/binding-color-vs-charge-tn3he-perknot-rerun.witness.json` | 9 | 20 | 20 | fail / fail |
+| `kite-tail-reconciliation.witness.json` | 6 | 44 | 44 | fail / fail |
+| `probes/homflypt-operator-valued-probe.witness.json` | 6 | 7 | 7 | pass / pass |
+| `he3-pairknot-clambda-coulomb-probe.witness.json` | 4 | 12 | 16 | pass / pass |
+| `chi-content-eigenbasis.witness.json` | 3 | 1 | 4 | — / — |
+| `ocneanu-cancellation-derivation.witness.json` | 1 | 1 | 2 | fail / fail |
+
+What this shows:
+
+* **5 probes pass their own assertions on the old grouped word and fail on β_Bor:** `mixed-sign-cyclic-square-does-reopen-milnor`, `satellite-cable-escapes-the-bound`, `binding-perblock-bond-type-a3`, `colour-weighting-trace-magnitude`, `aoperator_a5_crosscheck`. Their recorded conclusions were reached on the pre-2026-09-05 word.
+* `gram-transfer-quadratic` goes the other way: it fails on grouped and passes on β_Bor.
+* `derive-binding-chain-cooperative` and `chi-content-single-mode` reproduce their committed witness exactly on grouped (0 fields) and move on β_Bor. (`binding-perblock-bond-type-a3` shows the same word dependence, plus 7 fields that drift for another reason.)
+* A nonzero "committed vs grouped" count means the witness has also drifted for a reason other than the word.
+* Of the 37 failed runs, 23 exit 1 under both words (broken independently of the word) and 11 hit the 120 s cap; these are undecided, not word-invariant.
+
+Same open question as the bisect above: pin `grouped` as a historical record or re-score on β_Bor. The
+word is ruled, so that choice is the owner's. Raw per-witness data: `/tmp/jjge/intra_run.json` (copied to
+`/mnt/project-files/handoff/jjge-intra-word-sweep-2026-12-19.json`).
