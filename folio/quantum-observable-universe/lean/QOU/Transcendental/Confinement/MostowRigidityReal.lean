@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Confinement.MostowRigidity
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import QOU.Transcendental.BraidKnotOctonion.ClausenValueBounds
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeChord
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerPositive
