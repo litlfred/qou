@@ -108,3 +108,29 @@ Tests (hand computation done before writing, so not blind):
   imaginary momentum, the pair `z -> -z^{-1}` preserving `z - z^{-1} = h`. So H1-H2 locate the
   overlap sign on the transfer (extra) direction, which is where N66's domain wall already puts it;
   they do not supply the hopping part `sum g_mu s_mu` or a spacetime g5.
+
+## Addendum 2 (2026-12-19, before any work on it): does the corpus supply γ5?
+
+Coordinator chip: check whether the corpus Clifford/quaternion structure supplies γ5;
+if not, state the narrowing as a gap. Corpus read first: `BringCone.lean`
+(`chiralGamma = L_i ∘ M_i`, an involution, coordinates `diag(−1,−1,1,1)`),
+`QuaternionConjugationOrientation.lean` (conjugation swaps sides, the orientation bit),
+`QuaternionSidedSymmetry.lean`, `BringConeSplitChirality.lean`, `CliffordTraces.lean`
+(Cl(1,3) adopted as a premise, γ⁵ its volume element), `DiscreteLichnerowicz.lean`
+(states that no spinor Dirac operator or Clifford action is built).
+
+Tests, stated before they are run:
+
+- **G1 (one cone, negative expected).** On a single quaternion `ℍ ≅ K⁴` (K an ordered
+  field) graded by the cone chirality `Γ = diag(±1,±1,∓1,∓1)`, there are NOT three
+  pairwise anticommuting involutions that each anticommute with `Γ`. Invariant to cite if
+  it holds: two anticommuting complex structures cannot act on `K²` over an ordered field.
+  So one cone cannot carry the hopping of even three lattice directions with `Γ` as γ5.
+- **G2 (two cones, positive expected).** On `ℍ ⊕ ℍ`, `γ(e) = [[0, e],[ē, 0]]` (quaternion
+  multiplication) and `γ5 = diag(1, −1)` give `γ5² = 1`, `γ5 γ(e) = −γ(e) γ5` and
+  `γ(e)² = |e|²`, over any commutative ring.
+- **G3 (gap, expected).** The corpus does not establish (i) that the fermion field is a
+  pair of cones `ℍ ⊕ ℍ`, or (ii) a map from the lattice hopping directions (four axes, or
+  the five A₄* vectors) into `ℍ`. If both are absent, the narrowing is written as a gap.
+
+Fit nothing; no measured value enters.
