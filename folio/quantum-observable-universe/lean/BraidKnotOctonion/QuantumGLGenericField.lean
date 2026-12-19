@@ -261,6 +261,25 @@ theorem image_endOf_uqGensCartan (q : K) (m : ℕ) :
     · exact ⟨_, Or.inl ⟨i, j, hij, Or.inr rfl⟩, rfl⟩
     · exact ⟨_, Or.inr ⟨c, rfl⟩, QuantumGLRing.endOf_cartan c⟩
 
+/-- The finite family as operators: `E_i`, `F_i` on each Chevalley pair and `K_x`. -/
+noncomputable def _root_.QOU.SchurWeyl.QuantumGLRing.gensEnd {R : Type*} [CommRing R] (q qi : R)
+    (m : ℕ) (k : GenIdx d) : Module.End R (QuantumGLRing.Tensor R d (m + 1)) :=
+  QuantumGLRing.endOf R d (m + 1) (gensR q qi m k)
+
+/-- At generic `q` the finite family generates the same algebra as `E_i`, `F_i` and all Cartan
+elements, on operators. -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.adjoin_uqGensCartan_eq_gensEnd (q : K) (hq : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
+    Algebra.adjoin K (QuantumGLRing.uqGensCartan (d := d) q q⁻¹ m)
+      = Algebra.adjoin K (Set.range (QuantumGLRing.gensEnd (d := d) q q⁻¹ m)) := by
+  have hr : Set.range (QuantumGLRing.gensEnd (d := d) q q⁻¹ m)
+      = (QuantumGLRing.endOf K d (m + 1)).toAlgHom '' Set.range (gens (d := d) q m) := by
+    rw [← Set.range_comp]; rfl
+  rw [← image_endOf_uqGensCartan, hr, show (QuantumGLRing.endOf K d (m + 1)) ''
+      uqGensCartan (d := d) q m = (QuantumGLRing.endOf K d (m + 1)).toAlgHom ''
+      uqGensCartan (d := d) q m from rfl, ← AlgHom.map_adjoin, ← AlgHom.map_adjoin,
+    adjoin_uqGensCartan_eq q hq hq2 m]
+
 /-- The commutant of a finite family is the kernel of the commutator map. -/
 theorem commutant_range_eq_ker {ι κ : Type*} [Fintype ι] [DecidableEq ι] (G : κ → Matrix ι ι K) :
     commutant (Set.range G) = LinearMap.ker (commMap K G) := by
@@ -406,6 +425,105 @@ theorem isSemisimpleModule_of_transpose [LinearOrder L] [IsStrictOrderedRing L]
     obtain ⟨w, hw, p, hp, rfl⟩ := Submodule.mem_sup.1 hv
     exact Submodule.mem_sup.2 ⟨w, hw, p, hp, rfl⟩
 
+omit [DecidableEq ι] in
+/-- **Complete reducibility over an ordered field, on operators.** An adjoint-closed algebra
+of operators on `ι → L`, `L` linearly ordered, acts semisimply: the dot-product complement of an
+invariant subspace is invariant. -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.isSemisimpleModule_of_adjClosed [LinearOrder L]
+    [IsStrictOrderedRing L] (B : Subalgebra L (Module.End L (ι → L)))
+    (hB : QuantumGLRing.AdjClosed (B : Set (Module.End L (ι → L)))) :
+    IsSemisimpleModule B (ι → L) := by
+  refine { exists_isCompl := fun W => ?_ }
+  let WL : Submodule L (ι → L) := W.restrictScalars L
+  have hWinv : QuantumGLRing.Invariant (B : Set (Module.End L (ι → L))) WL :=
+    fun X hX v hv => W.smul_mem (⟨X, hX⟩ : B) hv
+  have hPinv := QuantumGLRing.invariant_dotPerp hB hWinv
+  let P : Submodule B (ι → L) :=
+    { carrier := QuantumGLRing.dotPerp WL
+      add_mem' := fun ha hb => (QuantumGLRing.dotPerp WL).add_mem ha hb
+      zero_mem' := (QuantumGLRing.dotPerp WL).zero_mem
+      smul_mem' := fun b v hv => hPinv b.1 b.2 v hv }
+  have hc := QuantumGLRing.isCompl_dotPerp WL
+  refine ⟨P, ?_, ?_⟩
+  · rw [Submodule.disjoint_def]
+    intro v hv hv'
+    exact (Submodule.disjoint_def.1 hc.disjoint) v hv hv'
+  · rw [codisjoint_iff, Submodule.eq_top_iff']
+    intro v
+    have hv : v ∈ WL ⊔ QuantumGLRing.dotPerp WL := by rw [hc.sup_eq_top]; exact Submodule.mem_top
+    obtain ⟨w, hw, p, hp, rfl⟩ := Submodule.mem_sup.1 hv
+    exact Submodule.mem_sup.2 ⟨w, hw, p, hp, rfl⟩
+
+omit [DecidableEq ι] in
+/-- **Bicommutant for an adjoint-closed algebra of operators over an ordered field.** -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.centralizer_centralizer_of_adjClosed [LinearOrder L]
+    [IsStrictOrderedRing L] (B : Subalgebra L (Module.End L (ι → L)))
+    (hB : QuantumGLRing.AdjClosed (B : Set (Module.End L (ι → L)))) :
+    Subalgebra.centralizer L
+      (Subalgebra.centralizer L (B : Set (Module.End L (ι → L))) : Set (Module.End L (ι → L)))
+      = B := by
+  haveI := QuantumGLRing.isSemisimpleModule_of_adjClosed B hB
+  exact QOU.MathlibExt.Bicommutant.centralizer_centralizer_eq B
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- The centraliser of a set is the centraliser of the algebra it generates. -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.mem_commutant_iff_centralizer_adjoin
+    {S : Set (Module.End L (ι → L))} {Y : Module.End L (ι → L)} :
+    Y ∈ QuantumGLRing.commutant S
+      ↔ Y ∈ Subalgebra.centralizer L (Algebra.adjoin L S : Set (Module.End L (ι → L))) := by
+  rw [QuantumGLRing.mem_commutant_iff_centralizer]
+  constructor
+  · intro hY
+    have hle : Algebra.adjoin L S
+        ≤ Subalgebra.centralizer L (Subalgebra.centralizer L S : Set (Module.End L (ι → L))) :=
+      Algebra.adjoin_le fun X hX => by
+        rw [SetLike.mem_coe, Subalgebra.mem_centralizer_iff]
+        intro Z hZ
+        exact ((Subalgebra.mem_centralizer_iff L).1 hZ X hX).symm
+    rw [Subalgebra.mem_centralizer_iff]
+    intro X hX
+    exact ((Subalgebra.mem_centralizer_iff L).1 (hle hX) Y hY).symm
+  · intro hY
+    rw [Subalgebra.mem_centralizer_iff] at hY ⊢
+    exact fun X hX => hY X (Algebra.subset_adjoin hX)
+
+omit [Fintype ι] [DecidableEq ι] in
+/-- **Quantum Schur–Weyl, `U_q` side, over an ordered field, on operators.** The operators
+commuting with every braiding `Ř_a` form the algebra generated by `E_i`, `F_i` and the Cartan
+elements. From `A = B'` (`range_rhoGL_eq_commutant_cartan`) and the bicommutant theorem for the
+adjoint-closed algebra `B`. -/
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.commutant_braidEnd_eq_adjoin_ordered [LinearOrder L]
+    [IsStrictOrderedRing L] {d : ℕ} [NeZero d] (q : L) (hq : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
+    QuantumGLRing.commutant (Set.range (QuantumGLRing.braidEnd (d := d) (m := m) q q⁻¹))
+      = Subalgebra.toSubmodule (Algebra.adjoin L (QuantumGLRing.uqGensCartan q q⁻¹ m)) := by
+  set B := Algebra.adjoin L (QuantumGLRing.uqGensCartan (d := d) q q⁻¹ m)
+  have hB : QuantumGLRing.AdjClosed (B : Set (Module.End L (QuantumGLRing.Tensor L d (m + 1)))) :=
+    QuantumGLRing.adjClosed_adjoin (QuantumGLRing.adjClosed_uqGensCartan q q⁻¹ m)
+  have hA : ∀ Y : Module.End L (QuantumGLRing.Tensor L d (m + 1)),
+      Y ∈ QuantumGLRing.commutant (Set.range (QuantumGLRing.braidEnd (d := d) (m := m) q q⁻¹))
+        ↔ Y ∈ Subalgebra.centralizer L
+          (LinearMap.range (QuantumGLRing.rhoGL (d := d) q q⁻¹ (mul_inv_cancel₀ hq) m).toLinearMap
+            : Set (Module.End L (QuantumGLRing.Tensor L d (m + 1)))) := by
+    intro Y
+    rw [Subalgebra.mem_centralizer_iff]
+    constructor
+    · rintro hY _ ⟨x, rfl⟩
+      exact QuantumGLRing.rhoGL_commute_of q q⁻¹ _ m Y
+        (fun a => (hY _ ⟨a, rfl⟩).symm) x
+    · rintro hY _ ⟨a, rfl⟩
+      have := hY _ ⟨Hecke.σ L q q⁻¹ m a, rfl⟩
+      simp only [AlgHom.toLinearMap_apply, QuantumGLRing.rhoGL_σ] at this
+      exact this.symm
+  ext Y
+  rw [hA, QuantumGLRing.range_rhoGL_eq_commutant_cartan q hq hq2 m, Subalgebra.mem_toSubmodule]
+  have hset : (QuantumGLRing.commutant (QuantumGLRing.uqGensCartan (d := d) q q⁻¹ m) :
+      Set (Module.End L (QuantumGLRing.Tensor L d (m + 1))))
+      = Subalgebra.centralizer L (B : Set (Module.End L (QuantumGLRing.Tensor L d (m + 1)))) := by
+    ext Z
+    exact QuantumGLRing.mem_commutant_iff_centralizer_adjoin
+  rw [hset, QuantumGLRing.centralizer_centralizer_of_adjClosed B hB]
+
 /-- **Bicommutant for a transpose-closed matrix algebra over an ordered field.** -/
 theorem centralizer_centralizer_of_transpose [LinearOrder L] [IsStrictOrderedRing L]
     (B : Subalgebra L (Matrix ι ι L)) (hB : ∀ X ∈ B, Xᵀ ∈ B) :
@@ -422,6 +540,21 @@ theorem centralizer_centralizer_of_transpose [LinearOrder L] [IsStrictOrderedRin
     ext y; simp
   rw [h2, ← centralizer_map_algEquiv] at h
   exact (Subalgebra.map_injective (f := e.toAlgHom) e.injective) (h.trans rfl)
+
+omit [Fintype ι] [DecidableEq ι] in
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.commutant_eq_centralizer
+    (S : Set (Module.End L (ι → L))) :
+    QuantumGLRing.commutant S = Subalgebra.toSubmodule (Subalgebra.centralizer L S) := by
+  ext Y
+  exact QuantumGLRing.mem_commutant_iff_centralizer
+
+omit [Fintype ι] [DecidableEq ι] in
+theorem _root_.QOU.SchurWeyl.QuantumGLRing.commutant_eq_of_adjoin_eq
+    {S T : Set (Module.End L (ι → L))} (h : Algebra.adjoin L S = Algebra.adjoin L T) :
+    QuantumGLRing.commutant S = QuantumGLRing.commutant T := by
+  ext Y
+  rw [QuantumGLRing.mem_commutant_iff_centralizer_adjoin,
+    QuantumGLRing.mem_commutant_iff_centralizer_adjoin, h]
 
 end Semisimple
 
