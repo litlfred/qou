@@ -64,3 +64,9 @@ Probe (preregistered, `computations/probes/sm36_pair_norm_divided_power/`): 1/[A
 max/min over A=17,56,57 is 1259 (arm 2, 1/[A]_q: 19.9). Prediction confirmed: the q-divided-power norm decays exponentially and
 cannot be the 1/A. Scope (a) negative for the divided power as the pair-state norm; the classical-count reading (q -> 1) is untested here.
 Lead that survives: fixed dimensionless g = G*L with L = level count, which asks for the corpus level count L(A) as a premise.
+
+## Addendum 2 (2026-12-19): level count and the qou-tcl1 own-length arms
+
+Level-count test (preregistered, `PREREGISTRATION_level_count.md`): open-shell pair slots L1/A drifts x3.78 and L3/A x3.24 over A=17..300; only the tautological L=A/2 is flat. Scope (a) negative: shell closures supply no level count proportional to A.
+
+Bean qou-tcl1 (`computations/probes/np_em_own_scale/`): candidate nucleon lengths 1/2, 1/[2]_q, 1/sqrt3 of the H-cell length give EM(n-p) = -0.912, -0.917, -0.790 MeV, all inside the literature band -0.58..-1.30, so the band does not discriminate and nothing is adopted (each arm is one named free choice; selection hazard). The preregistered O2 value had an arithmetic slip, noted in the output.

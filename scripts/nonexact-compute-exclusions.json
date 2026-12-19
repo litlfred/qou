@@ -260,6 +260,18 @@
   },
   "computations/probes/fourone_eps_jet/trunc3.py": {
    "precision": "Exploratory probe: evaluates the real Kashaev sum and the exact jets at h = 2pi/N to measure the optimal-truncation remainder; it feeds no proof (KashaevOptimalTruncation41 keeps C as a free parameter) and the jets it uses are exact"
+  },
+  "computations/probes/np_em_own_scale/probe.py": {
+   "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
+  },
+  "computations/probes/sm36_pair_norm_divided_power/probe.py": {
+   "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
+  },
+  "computations/probes/sm36_tait_pair_conductance/probe.py": {
+   "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
+  },
+  "computations/probes/sm36_tower_pair_conductance/probe.py": {
+   "precision": "Scope-(a) numerical probe at the comparison boundary (mpmath, 50-60 dps, preregistered); feeds an audit doc only, no paper block or Lean use. Exact forms exist for the Lean-side statements. Listed for owner review."
   }
  },
  "rust": {
