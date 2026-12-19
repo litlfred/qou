@@ -209,3 +209,31 @@ grows); a trend that depends on A only predicts kappa_A ~ 0.
 - VOLUME-LIKE (not Coulomb) iff |mean kappa| < 0.05.
 - Otherwise UNDECIDED.
 Diagnostics only; nothing is wired. Scope (a): a correlation test of one shape, not a derivation.
+
+## Addendum 9 (2026-12-19, before running): does the corpus kinetic Pauli term supply the missing asymmetry?
+
+Addendum 8 found, inside isobars, a missing energy of about -16 to -23 MeV x (N - Z)^2/A (G arm). The
+readout B = S - E_C + shell has no Pauli kinetic term. The corpus already has one, derived and wired as a
+Conditional row: computations/pauli_ladder_conditional.py, `ladder_shift`, B_cond = B - [E(N) + E(Z) -
+2 E_even(A/4)] with d = 8 eps_F/(3A) and the SU(4) odd-odd N = Z label (Lean PauliLadderSymmetry.lean,
+PauliKineticSymmetryShape.lean; the radius law is a Reading). eps_F is the corpus value at the FCC
+density, eps_F = (9 pi/8)^(2/3) (hbar c)^2 / (2 m_N r0_FCC^2), m_N the model nucleon mean; computed
+before running as 35.0231 MeV, so a_kin = eps_F/3 = 11.6744 MeV. Nothing new is chosen or fitted: the
+term, its constant and its sign are copied from the corpus.
+
+Run: B9 = B - ladder_shift(N, Z), applied after the shell term as the corpus applies it.
+1. Isobar regression of Addendum 8 repeated on B9 (both arms). For large A the ladder is
+   a_kin (N - Z)^2/A plus odd-even pieces, so the asymmetry coefficient must move up by about a_kin.
+   P1 (arithmetic check): G-arm mean asymmetry coefficient moves by +11.7 +/- 2 MeV. A miss means the
+   term does not enter as the corpus states, and the rest is not read.
+2. The real question, residual G-arm mean asymmetry coefficient c9:
+   - CLOSES if |c9| <= 5 MeV;
+   - PARTLY CLOSES if 5 < |c9| <= 15 MeV (the corpus's other half, labelled Reading (virial), would be
+     the named candidate for the rest; it is not added here);
+   - DOES NOT CLOSE otherwise.
+   The E_C coefficient kappa is reported again (diagnostic).
+3. Band errors on the 28 Addendum-3/IP-best nuclides (B_best from
+   ground-state-exact-maximum-rescore.witness.json): mean |B9 - AME|/AME and signed mean per band,
+   before and after. Reported, not scored; the term lowers every B, so the heavy band (a shortfall of
+   size about -0.3 % signed) is expected to get worse in level even if its shape improves.
+Scope (a): this tests one corpus term added to one readout. A fail does not exclude a kinetic term.
