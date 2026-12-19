@@ -1,0 +1,351 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-physics-0406015v1",
+ "source": {
+  "file": "physics-0406015v1.pdf",
+  "sha256": "af132b6f673eb9bf90f42ea1ed97e577cfea0f491d307331171835877cc35b38",
+  "bytes": 212996,
+  "pages": 8,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-19T03:38:32Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "physics/0406015",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "3 Jun 2004"
+  },
+  "doi": null,
+  "title": "Relativistic and Radiative Energy Shifts for Rydberg State s",
+  "authors_raw": "Ulrich D. Jentschura, 1, 2 Eric-Olivier Le Bigot, 3 J\u00f6rg Evers,2 Peter J. Mohr, 4 and Christoph H. Keitel 1, 2",
+  "title_lines": [
+   "Relativistic and Radiative Energy Shifts for Rydberg State s"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20220622175627-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "Relativistic and Radiative Energy Shifts for Rydberg State s",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "Relativistic and Radiative Energy Shifts for Rydberg State s",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Relativistic and Radiative Effects",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Relativistic corrections",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Self Energy and Radiative Lifetime",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Radiative Lifetime: Asymptotics for Rydberg States",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Self--Energy",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "Conclusions",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgments",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "numbers n = 10 and l = 9, but di\ufb00erent magnetic quantum numbers. Figure (a) displays the density of the states with |m| = 9, in the plane of constant polar angle \u03b8 = \u03c0/2. In space, the probability density of the electron in this maximum-|m| state describes a circular shape, which is why circular sta",
+   "page": 2,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "(color online.) Relative di\ufb00erence between the Bethe logarithm values presented in Tab. I and the asymptotic formula (9), for circular Rydberg states (l = n \u2212 1) in the range 20 < n \u2264 60. Since zero is contained in all the error bars, the Bethe logarithms in Tab. I are fully consistent with the appr",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "4"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1790,
+   "n_words": 269,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 6911,
+   "n_words": 1147,
+   "label_start": null,
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-relativistic-and-radiative-effects",
+   "number": null,
+   "title": "Relativistic and Radiative Effects",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-relativistic-corrections",
+   "number": null,
+   "title": "Relativistic corrections",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 1007,
+   "n_words": 178,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-003-self-energy-and-radiative-lifetime",
+   "number": null,
+   "title": "Self Energy and Radiative Lifetime",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 1532,
+   "n_words": 279,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-004-radiative-lifetime-asymptotics-for-rydberg-state",
+   "number": null,
+   "title": "Radiative Lifetime: Asymptotics for Rydberg States",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 6,
+   "n_chars": 10281,
+   "n_words": 1964,
+   "label_start": "3",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-005-conclusions",
+   "number": null,
+   "title": "Conclusions",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 3784,
+   "n_words": 639,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-006-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 4564,
+   "n_words": 847,
+   "label_start": "7",
+   "label_end": "8"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 9,
+  "toc_inferred_entries": 0,
+  "figure_entries": 2,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 8,
+  "chars_total": 29869,
+  "furniture_lines_stripped": 7
+ }
+}

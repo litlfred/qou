@@ -1,0 +1,169 @@
+---
+doc_id: arxiv-2305.18229v1
+doc_title: "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts"
+section_id: sec-045-some-group-theoretical-results
+section_title: "Some Group Theoretical Results"
+section_number: null
+pages: 53-55
+source_pdf: 2305.18229v1.pdf
+source_sha256: 5436037262882357
+toc_source: outline
+doc_brief: "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts — Understanding the hydrogen atom"
+---
+In this section we derive the transformation properties of the generators of SO(4,2) and then a
+novel contraction formula that will prove useful for situations in which we want to employ perturbation
+theory, for example, in our calculation of the radiative shift for the hydrogen atom in Section 8. We will
+work primarily with the SO(4,2) generators expressed as the combination of the SO(4,1) generators
+SAB and the five-vector Γ, with gAB = (−1, 1, 1, 1, 1), where A, B = 0, 1, 2, 3, 4.
+Transformation Properties of the Generators
+We can evaluate quantities like
+AB ΓB(θ)≡ eiSAB θΓBe−iSAB θ no sum over A or B (240)
+by expanding the exponentials in an infinite series and then using the commutation relations Eqs. 212
+and 213 of the generators SAB and ΓA, ΓB repeatedly. However it is easier to solve the differential
+equations satisfied by AB ΓB and to use the appropriate boundary conditions. Differentiating Eq. 240
+and using the commutation relations, we obtain the equations
+d
+dθ
+AB ΓB =−gBB AB ΓA
+d2
+dθ2
+AB ΓB =−gAA gBB AB ΓB (241)
+which have the solution
+AB ΓB = ΓB cos√gAA gBB θ + gBB√gAA gBB
+ΓA sin√gAA gBB θ. (242)
+Using a similar procedure we find
+eiΓAθSABe−iΓAθ = SAB cosh√gAA θ +√gAA ΓB sinh√gAA θ (243)
+eiΓAθΓBe−iΓAθ = ΓB cosh√gAA θ + 1√gAA
+SAB sinh√gAA θ (244)
+where no summation over A or B is implied.
+These formulae, Eq. 242-244, give the SO(4,2) transformation properties of the SO(4,2) generators.
+The Contraction Formula
+If we multiply Eq. 244 from the right by eiΓAθ and then contract from the left with ΓB we obtain
+∑
+B
+ΓBeiΓAθΓB =
+
+(1− gAA Γ2
+A) cosh√gAA θ + 2iΓA√gAA
+sinh√gAA θ
+
+eiΓAθ + gAA Γ2
+AeiΓAθ (245)
+Symmetry 2023, 00, 0 54 of 68
+where we have used Γ2 = 1 and Eq. 231. Expanding the hyperbolic functions in terms of exponentials
+and collecting terms gives
+∑
+B
+ΓBeiΓAθΓB = 1
+2 (1 + iΓA√gAA
+)2ei(ΓA−i√gAA )θ + 1
+2 (1− iΓA√gAA
+)2ei(ΓA+i√gAA )θ + gAA Γ2
+AeiΓAθ. (246)
+A Fourier decomposition of a function ΓA may be written
+f (ΓA) = 1
+2π
+Z
+dθ h(θ)eiΓAθ. (247)
+Consequently we have
+∑
+B
+ΓB f (ΓA)ΓB = 1
+2 (1 + iΓA√gAA
+)2 f (ΓA− i√gAA ) + 1
+2 (1− iΓA√gAA
+)2 f (ΓA + i√gAA ) + gAA Γ2
+A f (ΓA).
+(248)
+By performing a suitable rotation we can generalize this formula from functions of ΓA to functions of
+ΓAnA where nAnA =±1. For n2 =−1 we start with ΓA = Γ0 and rotate to obtain a very general result
+∑
+B
+ΓB f (nΓ)ΓB = 1
+2 (nΓ + 1)2 f (nΓ + 1) + 1
+2 (nΓ− 1)2 f (nΓ− 1)− (nΓ)2 f (nΓ). (249)
+We will have occasion to apply this formula for the special case
+f (nΓ) = 1
+Γn− ν . (250)
+Using the representation
+1
+Γn− ν =
+Z ∞
+0
+dseνse−Γns (251)
+we obtain the result
+ΓA
+1
+Γn− ν ΓA =−2ν
+Z ∞
+0
+ds eνs d
+ds (sinh2 s
+2 e−Γn s) (252)
+which is in a form convenient for perturbation calculations.
+Derivation of the ΓA in terms of the Canonical Variables
+For our basis states we shall use eigenstates of (Zα)−1 convenient for configuration space
+calculations (ρ = na/r). We choose these states rather than those convenient for momentum space
+calculations because they lead to simpler expressions for the ΓA in terms of the canonical variables,
+although the expression for a is slightly more complicated. Thus our states obey Eq. 115
+ 1
+K1(a)− n
+
+|nlm ) = 0. (253)
+We know that K−1
+1 must commute with the generators of the SO(4) symmetry group (a)i = Si4 and
+Sij = ϵijk Lk. This suggests that we choose
+Γ0 = [K1(a)]−1 =√
+ar p2 + a2
+2a2
+√
+ar = 1
+2
+√rp 2√r
+a + ar
+
+(254)
+so that
+(Γ0− n)|nlm ) = 0. (255)
+This last equation is the Schrodinger equation expressed in our language of SO(4,2): our states|nlm )
+are eigenstates of Γ0 with eigenvalue n.
+Symmetry 2023, 00, 0 55 of 68
+To find Γ4, we calculate Γ4 =−i[S, Γ0], using Eq. 209 for S,
+Γ4 =√
+ar p2− a2
+2a2
+√
+ar = 1
+2
+√rp 2√r
+a − ar
+
+. (256)
+Sometimes it is convenient to use the linear combinations
+Γ0− Γ4 = ar Γ0 + Γ4 =
+√rp 2√r
+a (257)
+which can be used to express the dipole transition operator [ 33]. We can find Γi from Eq. 216,
+Γi =−i[Bi, Γ0]
+Γi =√
+rp i
+√
+r (258)
+which we might have guessed initially since [rp i, rp j]∼ Lk. Every component of ΓA is Hermitean,
+consequently the generators SAB given by the commutators Eq. 213 are also Hermitian. We may
+verify explicitly that these expressions for ΓA lead to a consistent representation of all generators in the
+SO(4,2) Lie algebra.
+Under a scale change generated by S, Γi is invariant and Γ4 and Γ0 transform in the same manner
+as a and B (Eq. 210): they retain their form but a is transformed into eλa:
+eiλS
+ Γ0
+Γ4
+
+e−iλS = 1
+2
+√rp 2√r
+eλa ± eλar
+
+(259)
+The scale change generates an inner automorphism of SO(4,2) characterized by a different value
+of the parameter a.
