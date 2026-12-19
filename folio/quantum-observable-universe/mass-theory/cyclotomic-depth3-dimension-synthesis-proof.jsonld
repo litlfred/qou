@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-cyclotomic-depth3-dimension-synthesis"
   ],
+  "proofSketch": true,
   "text": "cyclotomic-depth3-dimension-synthesis-proof.md",
   "provenance": "authored"
 }

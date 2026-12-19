@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-categorical-instanton"
   ],
   "leanRef": "qou:QOU.categorical_self_duality",
+  "leanVerified": true,
   "text": "categorical-self-duality-proof.md",
   "leanSource": "categorical-self-duality-proof.lean",
   "provenance": "authored"
