@@ -2232,6 +2232,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Same collaboration — the Pontryagin/Milnor integral paper ──
   { id: "dgkmsv2013" },
+  { id: "dgkmnsv2013-part2" },
 
   // ── Komendarczyk — third-order helicity ───────────────────────
   { id: "komendarczyk2008" },
