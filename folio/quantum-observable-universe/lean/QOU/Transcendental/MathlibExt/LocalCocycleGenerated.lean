@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport
+import QOU.Transcendental.MathlibExt.LocalCocycleTransport.GaugeLocal
 import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 
 /-!
