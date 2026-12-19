@@ -2025,7 +2025,6 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Colour vacuum ring (clause 4 of the flavoured universe) ───
   { id: "dubois-violette2007-multilinear" },
   { id: "stephenson-zhang1997" },
-  { id: "zhang1998" },
   { id: "artin-tate-vandenbergh1991" },
   { id: "bichon-dubois-violette2013" },
 
