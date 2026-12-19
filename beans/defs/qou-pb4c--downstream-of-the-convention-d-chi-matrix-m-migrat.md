@@ -1,14 +1,13 @@
 ---
 # qou-pb4c
-$schema: bean/1.0.0
 title: 'Downstream of the convention-D chi-matrix-m migration: 23 consumers, 14 witnesses, tr_M moved 15.4%'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T14:18:01Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T11:28:46Z
 parent: qou-cdx1
 ---
 
@@ -117,3 +116,11 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+## 2026-12-19 drained (thread Drain witness hygiene beans, PR 15771 commit 096e331a3f)
+Migration landed 2026-08-14 (qou-lt8x re-baseline). Measured on main:
+- Upstream: all 22 chi-*-by_partition caches (incl. the 8 matrix-m ones) pass the convention-D test that every partition with >= 3 rows has y_lambda = 0: 924 such partitions, 0 nonzero. So no self-cached C value survives (the --fresh flag now exists in chi_via_rust_lossless for exactly this).
+- Downstream: of the 14 witnesses listed above, 13 were recomputed after 2026-08-14 (2026-08-26 .. 2026-12-16) and none contains the old proton C literals (tr_M 1.6331535901, y_(111) 0.0227449425).
+- The one pre-migration witness, atom-vhyp-closure-matrix-m (2026-06-29), was stale (1 row; D/T/3He/4He 'missing from transfer witness'). Producer moved to mpf, its hard-coded 'mild O(1-10)' conclusion now stated from the numbers, q0Anchor proton declared; re-run solves 6 nuclei, 6Li tr_M 0.00789 -> 0.000831, Delta_bar spread 1.0 -> 16823 (28.6 .. 481935). No paper block reads it. Baselines shrank (raw-float64 -1 file/-10 fields, q0-anchor-missing -1).
+Caveat: post-migration recompute + D upstream rules out C, not every other kind of staleness in those 13.
