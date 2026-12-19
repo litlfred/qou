@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "snodgrass2026-periods-e-operators",
+  "type": "article",
+  "title": "Periods of E-operators",
+  "author": [
+    {
+      "family": "Snodgrass",
+      "given": "Ben"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2608.06005",
+  "note": "ACCESS: arXiv open access; ingested to library/arxiv-2608.06005v2/. Relevance: enlarges exponential periods to integrals of E-functions (E-periods); the Sommerfeld factor and Lerch integrand of the Bethe log are candidates for this class."
+}

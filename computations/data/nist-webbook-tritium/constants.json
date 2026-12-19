@@ -1,0 +1,13 @@
+{
+ "source": "NIST Chemistry WebBook, Tritium (T2) diatomic constants, X 1Sigma_g+, PDF uploaded by the owner 2026-12-13. NIST note 19: calculated by Cashion (1966) from the Kolos-Wolniewicz (1965) potential, v=0..3 only; experimental values not available. THEORY input, not measurement.",
+ "state": "X 1Sigma_g+",
+ "units": "cm-1",
+ "omega_e": "2546.47",
+ "omega_e_x_e": "41.23",
+ "B_e": "20.335",
+ "alpha_e": "0.5887",
+ "D_e": null,
+ "r_e_angstrom": "0.74142",
+ "HT": "NIST WebBook: no reference data available",
+ "DT": "NIST WebBook: no reference data available"
+}

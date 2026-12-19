@@ -1,0 +1,447 @@
+{
+ "I1": {
+  "n": 64,
+  "max_abs_dev": "1.7788e-9",
+  "held": true,
+  "max_by_flag": {
+   "theory": "5.71842e-10",
+   "interpolated": "1.7788e-9",
+   "experimental": "6.06014e-10"
+  },
+  "rows": [
+   {
+    "level": "2p3/2",
+    "flag": "experimental",
+    "dev": "-9.005e-11"
+   },
+   {
+    "level": "2s1/2",
+    "flag": "experimental",
+    "dev": "3.294e-10"
+   },
+   {
+    "level": "3p1/2",
+    "flag": "experimental",
+    "dev": "4.429e-10"
+   },
+   {
+    "level": "3p3/2",
+    "flag": "experimental",
+    "dev": "3.984e-10"
+   },
+   {
+    "level": "3s1/2",
+    "flag": "experimental",
+    "dev": "5.416e-10"
+   },
+   {
+    "level": "3d3/2",
+    "flag": "experimental",
+    "dev": "-3.902e-10"
+   },
+   {
+    "level": "3d5/2",
+    "flag": "experimental",
+    "dev": "-4.538e-10"
+   },
+   {
+    "level": "4p1/2",
+    "flag": "experimental",
+    "dev": "3.883e-10"
+   },
+   {
+    "level": "4p3/2",
+    "flag": "experimental",
+    "dev": "4.696e-10"
+   },
+   {
+    "level": "4s1/2",
+    "flag": "experimental",
+    "dev": "5.244e-10"
+   },
+   {
+    "level": "4d3/2",
+    "flag": "interpolated",
+    "dev": "4.93e-10"
+   },
+   {
+    "level": "4d5/2",
+    "flag": "experimental",
+    "dev": "4.989e-10"
+   },
+   {
+    "level": "4f5/2",
+    "flag": "theory",
+    "dev": "5.07e-10"
+   },
+   {
+    "level": "4f7/2",
+    "flag": "theory",
+    "dev": "5.069e-10"
+   },
+   {
+    "level": "5p1/2",
+    "flag": "interpolated",
+    "dev": "-5.817e-10"
+   },
+   {
+    "level": "5p3/2",
+    "flag": "interpolated",
+    "dev": "-5.179e-10"
+   },
+   {
+    "level": "5s1/2",
+    "flag": "interpolated",
+    "dev": "-4.497e-10"
+   },
+   {
+    "level": "5d3/2",
+    "flag": "interpolated",
+    "dev": "1.756e-9"
+   },
+   {
+    "level": "5d5/2",
+    "flag": "interpolated",
+    "dev": "1.779e-9"
+   },
+   {
+    "level": "5f5/2",
+    "flag": "theory",
+    "dev": "5.498e-10"
+   },
+   {
+    "level": "5f7/2",
+    "flag": "theory",
+    "dev": "5.497e-10"
+   },
+   {
+    "level": "5g7/2",
+    "flag": "theory",
+    "dev": "5.457e-10"
+   },
+   {
+    "level": "5g9/2",
+    "flag": "theory",
+    "dev": "5.459e-10"
+   },
+   {
+    "level": "6p1/2",
+    "flag": "interpolated",
+    "dev": "-1.518e-10"
+   },
+   {
+    "level": "6p3/2",
+    "flag": "interpolated",
+    "dev": "-1.061e-10"
+   },
+   {
+    "level": "6s1/2",
+    "flag": "interpolated",
+    "dev": "-1.315e-10"
+   },
+   {
+    "level": "6d3/2",
+    "flag": "interpolated",
+    "dev": "1.047e-9"
+   },
+   {
+    "level": "6d5/2",
+    "flag": "interpolated",
+    "dev": "1.063e-9"
+   },
+   {
+    "level": "6f5/2",
+    "flag": "theory",
+    "dev": "5.718e-10"
+   },
+   {
+    "level": "6f7/2",
+    "flag": "theory",
+    "dev": "5.718e-10"
+   },
+   {
+    "level": "6g7/2",
+    "flag": "theory",
+    "dev": "5.694e-10"
+   },
+   {
+    "level": "6g9/2",
+    "flag": "theory",
+    "dev": "5.694e-10"
+   },
+   {
+    "level": "6h9/2",
+    "flag": "theory",
+    "dev": "5.685e-10"
+   },
+   {
+    "level": "6h11/2",
+    "flag": "theory",
+    "dev": "5.687e-10"
+   },
+   {
+    "level": "7p1/2",
+    "flag": "interpolated",
+    "dev": "3.624e-10"
+   },
+   {
+    "level": "7p3/2",
+    "flag": "interpolated",
+    "dev": "3.05e-10"
+   },
+   {
+    "level": "7s1/2",
+    "flag": "interpolated",
+    "dev": "3.61e-10"
+   },
+   {
+    "level": "7d3/2",
+    "flag": "interpolated",
+    "dev": "6.262e-10"
+   },
+   {
+    "level": "7d5/2",
+    "flag": "interpolated",
+    "dev": "6.696e-10"
+   },
+   {
+    "level": "8p1/2",
+    "flag": "interpolated",
+    "dev": "5.713e-10"
+   },
+   {
+    "level": "8p3/2",
+    "flag": "interpolated",
+    "dev": "5.809e-10"
+   },
+   {
+    "level": "8s1/2",
+    "flag": "experimental",
+    "dev": "5.964e-10"
+   },
+   {
+    "level": "8d3/2",
+    "flag": "experimental",
+    "dev": "5.921e-10"
+   },
+   {
+    "level": "8d5/2",
+    "flag": "experimental",
+    "dev": "5.927e-10"
+   },
+   {
+    "level": "9p1/2",
+    "flag": "interpolated",
+    "dev": "8.837e-10"
+   },
+   {
+    "level": "9p3/2",
+    "flag": "interpolated",
+    "dev": "9.176e-10"
+   },
+   {
+    "level": "9s1/2",
+    "flag": "interpolated",
+    "dev": "8.775e-10"
+   },
+   {
+    "level": "9d3/2",
+    "flag": "interpolated",
+    "dev": "6.116e-10"
+   },
+   {
+    "level": "9d5/2",
+    "flag": "interpolated",
+    "dev": "5.309e-10"
+   },
+   {
+    "level": "10p1/2",
+    "flag": "interpolated",
+    "dev": "7.84e-10"
+   },
+   {
+    "level": "10p3/2",
+    "flag": "interpolated",
+    "dev": "8.034e-10"
+   },
+   {
+    "level": "10s1/2",
+    "flag": "interpolated",
+    "dev": "7.399e-10"
+   },
+   {
+    "level": "10d3/2",
+    "flag": "interpolated",
+    "dev": "5.97e-10"
+   },
+   {
+    "level": "10d5/2",
+    "flag": "experimental",
+    "dev": "5.975e-10"
+   },
+   {
+    "level": "11p1/2",
+    "flag": "interpolated",
+    "dev": "6.624e-10"
+   },
+   {
+    "level": "11p3/2",
+    "flag": "interpolated",
+    "dev": "6.644e-10"
+   },
+   {
+    "level": "11s1/2",
+    "flag": "interpolated",
+    "dev": "7.178e-10"
+   },
+   {
+    "level": "11d3/2",
+    "flag": "interpolated",
+    "dev": "6.07e-10"
+   },
+   {
+    "level": "11d5/2",
+    "flag": "interpolated",
+    "dev": "5.772e-10"
+   },
+   {
+    "level": "12p1/2",
+    "flag": "interpolated",
+    "dev": "9.504e-10"
+   },
+   {
+    "level": "12p3/2",
+    "flag": "interpolated",
+    "dev": "1.002e-9"
+   },
+   {
+    "level": "12s1/2",
+    "flag": "interpolated",
+    "dev": "9.98e-10"
+   },
+   {
+    "level": "12d3/2",
+    "flag": "experimental",
+    "dev": "5.695e-10"
+   },
+   {
+    "level": "12d5/2",
+    "flag": "experimental",
+    "dev": "6.06e-10"
+   }
+  ]
+ },
+ "I2": {
+  "n": 64,
+  "max_abs": "3.30299e-9",
+  "held": true,
+  "rows": {
+   "2p3/2": "-7.237e-11",
+   "2s1/2": "4.644e-10",
+   "3p1/2": "1.352e-9",
+   "3p3/2": "1.316e-9",
+   "3s1/2": "1.508e-9",
+   "3d3/2": "5.273e-10",
+   "3d5/2": "4.983e-10",
+   "4p1/2": "1.3e-9",
+   "4p3/2": "1.393e-9",
+   "4s1/2": "1.453e-9",
+   "4d3/2": "1.329e-9",
+   "4d5/2": "1.413e-9",
+   "4f5/2": "1.12e-9",
+   "4f7/2": "1.329e-9",
+   "5p1/2": "4.02e-10",
+   "5p3/2": "4.365e-10",
+   "5s1/2": "5.861e-10",
+   "5d3/2": "3.257e-9",
+   "5d5/2": "3.303e-9",
+   "5f5/2": "1.566e-9",
+   "5f7/2": "1.923e-9",
+   "5g7/2": "1.566e-9",
+   "5g9/2": "1.565e-9",
+   "6p1/2": "9.817e-10",
+   "6p3/2": "1.028e-9",
+   "6s1/2": "1.003e-9",
+   "6d3/2": "2.172e-9",
+   "6d5/2": "2.197e-9",
+   "6f5/2": "1.645e-9",
+   "6f7/2": "1.645e-9",
+   "6g7/2": "1.645e-9",
+   "6g9/2": "1.645e-9",
+   "6h9/2": "1.645e-9",
+   "6h11/2": "1.645e-9",
+   "7p1/2": "1.493e-9",
+   "7p3/2": "1.471e-9",
+   "7s1/2": "1.491e-9",
+   "7d3/2": "1.732e-9",
+   "7d5/2": "1.781e-9",
+   "8p1/2": "1.707e-9",
+   "8p3/2": "1.716e-9",
+   "8s1/2": "1.731e-9",
+   "8d3/2": "1.723e-9",
+   "8d5/2": "1.723e-9",
+   "9p1/2": "1.988e-9",
+   "9p3/2": "1.977e-9",
+   "9s1/2": "1.987e-9",
+   "9d3/2": "1.774e-9",
+   "9d5/2": "1.688e-9",
+   "10p1/2": "1.882e-9",
+   "10p3/2": "1.875e-9",
+   "10s1/2": "1.789e-9",
+   "10d3/2": "1.76e-9",
+   "10d5/2": "1.759e-9",
+   "11p1/2": "1.761e-9",
+   "11p3/2": "1.756e-9",
+   "11s1/2": "1.761e-9",
+   "11d3/2": "1.793e-9",
+   "11d5/2": "1.754e-9",
+   "12p1/2": "2.01e-9",
+   "12p3/2": "2.098e-9",
+   "12s1/2": "2.102e-9",
+   "12d3/2": "1.743e-9",
+   "12d5/2": "1.778e-9"
+  }
+ },
+ "I3": {
+  "dev": "-8.14716e-9",
+  "held": true
+ },
+ "I4": {
+  "3p1/2-2s1/2": {
+   "dev": "-6.72998e-9",
+   "held": true
+  },
+  "3p3/2-2s1/2": {
+   "dev": "-4.78184e-9",
+   "held": true
+  }
+ },
+ "I5": {
+  "3p1/2-2s1/2": {
+   "R_iso": "3.0067874",
+   "mass_value": "3.0066524",
+   "minus_mass": "0.000135012",
+   "minus_3": "0.00678738",
+   "approx_sigma_R": "0.000154162",
+   "minus_mass_in_sigma": "0.875784",
+   "minus_3_in_sigma": "44.0276",
+   "held": true
+  },
+  "3p3/2-2s1/2": {
+   "R_iso": "3.0067125",
+   "mass_value": "3.0066524",
+   "minus_mass": "6.01252e-5",
+   "minus_3": "0.0067125",
+   "approx_sigma_R": "0.000154153",
+   "minus_mass_in_sigma": "0.390036",
+   "minus_3_in_sigma": "43.5443",
+   "held": true
+  }
+ },
+ "I6": {
+  "dev": "-4.22478e-10",
+  "rel_unc": "6.56224e-9",
+  "in_sigma": "-0.0643801",
+  "held": true
+ }
+}
