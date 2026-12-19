@@ -272,6 +272,9 @@
   },
   "computations/nuclear/dn2m_stage8_species_d_scored_probe.py": {
    "truncation": "Strutinsky truncation certificate (convergence in keV at the lightest nucleus), not a series cut chosen against data. Owner card tap 2026-12-19 11:39:48Z \"Retire old stages, keep c1bP ones\", PR #13543: kept because the stage-8 c1bP accuracy row reads it; the superseded stages are in fsh-guts (retired-probes/dn2m-deformed-oscillator)."
+  },
+  "computations/probes/kl_basis_conditioning/probe.py": {
+   "precision": "Conditioning probe: deliberately runs a 15-digit working context against an 80-digit truth to measure digits lost in the T_w and C_w bases; computes no paper value and no Lean or paper block uses it (bean qou-3y4s, PR 15936)."
   }
  },
  "rust": {

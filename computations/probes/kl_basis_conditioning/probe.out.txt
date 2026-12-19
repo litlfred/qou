@@ -1,0 +1,3 @@
+n=4 negative entries in C-basis generator matrices: 39
+n=4 L=40 mixed=False (min,mean digits kept): {'T': (14.887329869435614, 14.901766864796226), 'C': (11.615509433904219, 12.188770471503096)}
+n=4 L=40 mixed=True (min,mean digits kept): {'T': (12.620035483744406, 13.411282141829446), 'C': (11.703763163515232, 12.581727873544889)}
