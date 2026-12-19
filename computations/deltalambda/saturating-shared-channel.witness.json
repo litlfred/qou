@@ -2,7 +2,7 @@
  "computation": "saturating-shared-channel-derive-or-refute",
  "description": "R9 derive-or-refute of a saturating/sub-additive/sign-changing shared-channel closure for the mixed multi-bond interface, on the t-ladder 7Li/11B/15N/19F (fixed light cluster = triton). Formalize-first interior-maximum invariant prunes the additive cone (P1) and the monotone-saturating 1-prod class (P2). Pre-registered candidates (a) 1-prod idempotent [excluded by P2], (c) resonance at k=A_light [reproduces peak + rising branch out-of-sample, fails the asymmetric fall], (b) parity/bar-graded [indicated missing term]. Closed-six regression: disjoint support, residuals unchanged. Scale V FITTED; b + deficits from committed witnesses; nothing recomputed, nothing wired.",
  "audit_only": true,
- "computedAt": "2026-08-19T13:33:44.265609+00:00",
+ "computedAt": "2026-12-19T07:11:04.574421+00:00",
  "engine": "mpmath (witness-fed; no new tr_M compute)",
  "inputs": {
   "model_G_source": "alpha-activation-brunnian.witness.json (committed; misses reproduced)",
@@ -16,18 +16,18 @@
  },
  "t_ladder_miss_MeV": {
   "7Li": 0.121852650000002,
-  "11B": 6.440395399999994,
-  "15N": 8.048504400000002,
-  "19F": 2.679224500000003
+  "11B": 6.440395400000004,
+  "15N": 8.048504400000013,
+  "19F": 2.679224500000023
  },
- "t_ladder_cross_check_dev_MeV": 1.7763568394002505e-15,
+ "t_ladder_cross_check_dev_MeV": 1.9539925233402755e-14,
  "interior_maximum_invariant": {
   "shape": "0 = M(1) < M(2) < M(3) > M(4)",
   "values": [
    0.121852650000002,
-   6.440395399999994,
-   8.048504400000002,
-   2.679224500000003
+   6.440395400000004,
+   8.048504400000013,
+   2.679224500000023
   ],
   "strict_interior_max_at_k": 3,
   "peak_equals_A_light": true,
@@ -38,32 +38,32 @@
  "candidate_a_1prod": {
   "rows": {
    "f=0.500": {
-    "V_fit_MeV": 12.880790799999987,
+    "V_fit_MeV": 12.880790800000009,
     "pred": {
      "7Li": 0.0,
-     "11B": 6.440395399999994,
-     "15N": 11.27069194999999,
-     "19F": 12.679528443749987
+     "11B": 6.440395400000004,
+     "15N": 11.270691950000007,
+     "19F": 12.679528443750009
     },
     "monotone_nondecreasing": true
    },
    "f=0.300": {
-    "V_fit_MeV": 21.467984666666645,
+    "V_fit_MeV": 21.46798466666668,
     "pred": {
      "7Li": 0.0,
-     "11B": 6.440395399999994,
-     "15N": 14.104465925999987,
-     "19F": 18.94229773861798
+     "11B": 6.440395400000004,
+     "15N": 14.104465926000008,
+     "19F": 18.942297738618013
     },
     "monotone_nondecreasing": true
    },
    "f=0.333": {
-    "V_fit_MeV": 19.321186199999982,
+    "V_fit_MeV": 19.32118620000001,
     "pred": {
      "7Li": 0.0,
-     "11B": 6.440395399999994,
-     "15N": 13.596390288888877,
-     "19F": 17.62495037448558
+     "11B": 6.440395400000004,
+     "15N": 13.596390288888898,
+     "19F": 17.624950374485607
     },
     "monotone_nondecreasing": true
    }
@@ -74,29 +74,29 @@
  },
  "candidate_c_resonance": {
   "shape": "V*(k-1)*(2*A_light-1-k)  [peak k=A_light=3, zeros k=1,5]",
-  "V_fit_MeV": 2.146798466666665,
+  "V_fit_MeV": 2.146798466666668,
   "pred_MeV": {
    "7Li": 0.0,
-   "11B": 6.440395399999994,
-   "15N": 8.58719386666666,
-   "19F": 6.440395399999994
+   "11B": 6.440395400000004,
+   "15N": 8.587193866666672,
+   "19F": 6.440395400000004
   },
   "out_of_sample_rel_err": {
-   "15N": 0.06693038108628678,
-   "19F": 1.403828197301117
+   "15N": 0.06693038108628711,
+   "19F": 1.4038281973011029
   },
   "peak_at_A_light": true,
   "verdict": "PARTIAL \u2014 peak location + rising branch reproduced parameter-free, 15N out-of-sample +6.7%; 19F over-predicted +140% (symmetric parabola too shallow on the descending side); scale V FITTED"
  },
  "candidate_b_parity": {
   "even_sublattice_MeV": {
-   "11B_k2": 6.440395399999994,
-   "19F_k4": 2.679224500000003
+   "11B_k2": 6.440395400000004,
+   "19F_k4": 2.679224500000023
   },
   "even_decays": true,
-  "even_ratio_k4_over_k2": 0.4160031075110707,
-  "odd_k3_MeV": 8.048504400000002,
-  "odd_enhancement_over_even_mean_MeV": 3.488694450000004,
+  "even_ratio_k4_over_k2": 0.4160031075110732,
+  "odd_k3_MeV": 8.048504400000013,
+  "odd_enhancement_over_even_mean_MeV": 3.4886944499999997,
   "odd_peak_above_even": true,
   "verdict": "INDICATED \u2014 even sublattice is a decaying sub-additive channel; odd k=3 enhanced above it; a bar-parity grading supplies the asymmetric fall (c) misses; not closed with one constant"
  },
@@ -108,8 +108,8 @@
     "m_alpha_contacts": 1,
     "shared_channel_applies": false,
     "shared_channel_MeV": 0.0,
-    "resid_over_B_AME_committed": 0.002815769708128239,
-    "resid_over_B_AME_after_rule": 0.002815769708128239
+    "resid_over_B_AME_committed": 0.0028157697081281135,
+    "resid_over_B_AME_after_rule": 0.0028157697081281135
    },
    "7Li": {
     "A_light": 3,
@@ -195,5 +195,12 @@
    "passed": true
   }
  ],
- "allPassed": true
+ "allPassed": true,
+ "scriptFile": "saturating_shared_channel_probe.py",
+ "scriptHash": "3035aab96a7a",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "2d538c3f2bb2ed90f668b58f8c3015da235019fa",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
