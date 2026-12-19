@@ -1,14 +1,13 @@
 ---
 # qou-vn63
-$schema: bean/1.0.0
 title: Re-run and drain the genuinely-stale B-population producers
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T07:26:22Z
 parent: qou-5vkl
 ---
 
@@ -31,3 +30,17 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-19 handoff from thread "Finish library ingests and translations" (PR 15831, qou-7aum)
 These witnesses are stale: a re-run moves recorded values, so each refresh needs a numbers check before it is committed. charm-mass-tower, me-additive-term-structure, takata-fig8-recurrence-hunt (Nmax 60 to 26), whitehead-c-sigma-hiprec, em-linking-invariant-scoping, option-e-v8-hecke-involution-isospin-mirror, option-e-v9-all-symmetries, borromean-kashaev-positive-sum-probe, deltalambda/saturating-shared-channel, ground-state-ordering-argmin-sweep, nv-pslq-extended-basis, sublemma-2-1-deuteron-branching, probes: bpp-higher-a-sparse, count-channel-carrier-locus, gswz_psi_section_division, gt-matrix-pslq-probe, pair-locality-shortfall. Note: nv-pslq-extended-basis and gt-matrix-pslq-probe also appear on qou-6irj batch-1 leftovers.
+
+## 2026-12-19 re-run of the handed-over stale list (PR 15771, commit 1f539a0a4a; thread "Drain witness hygiene beans", session https://claude.ai/code/session_0151ZZK1QTmAWw1e9irdJJ2H)
+Committed (no value moved): charm-mass-tower, borromean-kashaev-positive-sum-probe, gswz_psi_section_division, deltalambda/saturating-shared-channel. Fixed the gt_matrix_pslq_probe print crash (abs_err is a string now).
+Left, because the re-run moves values (needs the owner of each to accept):
+- me-additive-term-structure: q3 best-fit coefficient 6.00000124 -> 5.999999997 (deviation from 6: 1.24e-6 -> -2.6e-9); q2_separation_ratio 806420 -> 381947825; residual_vs_codata_ppm moves about 2e-7 relative.
+- takata-fig8-recurrence-hunt: producer default Nmax 26 vs witness 60; four grid cells CERTIFIED/no-recurrence -> insufficient-N. Needs a run at Nmax 60, not a refresh.
+- whitehead-c-sigma-hiprec: default N grid smaller than recorded; best_match_digits 20 -> 16. Same: needs the original run parameters.
+- option-e-v8-hecke-involution-isospin-mirror: best_mirror_err -75.5 -> -36.8; best formula changes (mu0 M_asym -> m_pi M_sym).
+- option-e-v9-all-symmetries: base quantities move by 10-99% (dim M_asym 67.7 -> 0.477).
+- ground-state-ordering-argmin-sweep: closed_form and corpus both move about 27-30% (e.g. -0.9294 -> -0.6770); still agree with each other.
+- count-channel-carrier-locus: n_pair 1483044 -> 55614155, n_triple 5399947 -> 202497969 (x36.5).
+- nv-pslq-extended-basis: CODATA inputs move about 4e-8 (G_F 1.1663788e-11 -> 1.1663787e-11); the re-run also drops a hand-added auditOnly.
+- pair-locality-shortfall: exits 1; assertion 5 now fails on -2.25e-72 (a sign test on a zero at working precision).
+Not re-run: sublemma-2-1-deuteron-branching (no producer writes that file name; sublemma_2_1_alpha_shift_extract writes a different witness), bpp-higher-a-sparse (resumable long driver).
