@@ -4,6 +4,7 @@ import Mathlib.Algebra.Ring.Pi
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.Group.Units.Defs
 

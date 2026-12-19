@@ -451,9 +451,7 @@ theorem eta_eq_one_of_isRightInversion {w t : W}
     rw [harg, h0, add_zero, eta_isReflection_self cs h.1] at this
     exact this
   obtain ⟨ω, hlen, hw⟩ := cs.exists_reduced_word (w * t)
-  have hred : cs.IsReduced ω := by
-    unfold CoxeterSystem.IsReduced
-    rw [← hw, hlen]
+  have hred : cs.IsReduced ω := hlen
   have hlt : ℓ (π ω * t) < ℓ (π ω) := by
     apply length_mul_lt_of_eta_eq_one cs hred
     rw [← hw]
