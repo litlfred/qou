@@ -60,7 +60,7 @@ The loop sign is now a ruled convention (`ewLoopSign`), not a derived quantity.
 - `ewLoopSign : K := 1` and `ewLoopSign_cases` in `ElectroweakBringSchwingerBridge.lean`;
   the generic and real fixed-point predicates and cubics carry it.
 - **Second root.** With σ = +1 the cubic `−cHα³ + Hα² + Tα − 1` has a second positive root of
-  size about `1/h`, far outside the physical range. Uniqueness is now stated on the window
+  size about `1/(h²H)` (285.61 at the proton pin; an earlier draft said `1/h`, which was wrong), far outside the physical range. Uniqueness is now stated on the window
   `[0, 2/T]` under `12cH + 4HT < T³` (`ewShape_factor_pos`, `ewShapeCubic_existsUnique_root`,
   `ew_vev_unique_in_window`, `ew_fixed_point_unique_in_window`), which holds for both signs.
   The former global `ew_fixed_point_unique` was a σ = −1 statement and is replaced.
