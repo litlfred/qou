@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:39:42Z
-updated_at: 2026-12-19T06:30:44Z
+updated_at: 2026-12-19T11:17:08Z
 parent: qou-5vkl
 ---
 
@@ -99,3 +99,8 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 - Items 1-2 are on main: test_rust_gram.py already has 3 unconditional schema/struct/Python-mirror contract tests (3 pass with no binary).
 - Built hecke-gram/hecke (cargo, 2m14s) and the pyhecke_native wheel (maturin) here and ran all three modules for the first time: 46/47 passed. The failure was test_native_build_atom_nf_matches_python[20-20]: absolute 1e-12 bound on f64 entries ~4e15 (diff 12.0, relative ~3e-15). Not a Rust/Python divergence. Bound made relative; 47/47 pass.
 - Item 3 (make a structural skip visible) is still open: without the wheel, 44 tests still skip silently. Needs PYTHONPATH including computations/ for the hecke_core cross-checks.
+
+
+## 2026-12-19 11:30Z — item 3 done (PR 15791 commit bc9579f2c9)
+tools/pyhecke/tests/conftest.py: STRUCTURAL SKIP terminal section (count + build commands) and PYHECKE_REQUIRE_NATIVE=1 to fail instead; computations/substrate on sys.path. Verified 44 skipped + notice without binaries, 47/47 with. All four 'What to do' items now addressed; close when PR 15791 merges.
+Side finding: 10 failures in tools/pyhecke/tests in this container, the same with or without the conftest (test_lp_dual_provenance x7, test_gram_transfer_borromean x2, test_accel_gap1b mass table x1). Not investigated.
