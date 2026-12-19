@@ -31,46 +31,41 @@ residual of the ordered 4↔4 identification (it is NOT zero → no forced ident
 (4) state the #2364 obstruction. The deliverable is a structural sharpening of the
 open object, not a closure.
 
-Float64 is sufficient: W_λ ~ O(0.1), compared to the canonical table at 5 sig figs.
+Precision (bean qou-bake, 2026-12-19): the four WRT colour components are now
+COMPUTED here, by `psi_component` from `keystone_wrt_color_schurweyl_probe.py`
+at 1/q_0, instead of being typed in from the #2603 witness. That witness had no
+producer that wrote it and was retired to fsh-guts on 2026-12-15 (qou-q0dr).
+With its input live, this probe moves to the canonical proton pin like its
+siblings (it was frozen at the CODATA-2018 muon value only because its inputs
+were transcribed at that pin). All arithmetic is mpmath at the compute
+precision; the witness is written by `WitnessBuilder`, so it carries
+scriptFile, scriptHash and q0Anchor.
 """
-import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
-_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
-from named_inputs import NI as _NI  # noqa: E402
-import json
-import os
+import sys
+from pathlib import Path
 
-# 🛑 DELIBERATELY NOT MIGRATED, and the comment that stood here was WRONG.
-#
-# It read "substrate q_0 (proton-anchored re-pin; matches #2603 witness)".
-# 1.1099785955541805 is B, the CODATA-2018 MUON derivation -- 11.54 ppb from
-# the proton pin, which is 1.1099785827513808. The label named the wrong
-# anchor; only the "#2603 witness" half was right, and that is exactly why the
-# value must stay.
-#
-# WRT and CANON_W below are hardcoded numbers READ OFF the #2603 witness
-# (computations/keystone-wrt-color-schurweyl.witness.json), computed at this
-# q_0. Migrating Q0 alone would leave a proton-pinned q_0 beside B-pinned
-# reference constants -- the layer straddle AGENTS.md forbids, and the same
-# shape as the he_nu_sdp defect this tranche just fixed (PR #6200). The two
-# move together or not at all, and moving them needs the #2603 producer re-run
-# at the new pin.
-#
-# The sibling probes in this directory carry no frozen companions and WERE
-# migrated in this commit. Tracked as bean `qou-tekx`; see also `qou-2whe` for
-# why nothing flagged any of them (docs/audits/scripts/ is outside the
-# hardcoded-literal audit's scan root).
-Q0 = _NI.Q0_MUON_PIN_CODATA2018  # B (CODATA-2018 muon); pinned to the #2603 witness's
-                         # frame -- see the block above before changing it
+from mpmath import mp, mpf
 
-# WRT false-theta colour components Ψ̃₃₀^(a)(1/q₀), from #2603 witness
-# (computations/keystone-wrt-color-schurweyl.witness.json, 50 dps; 14 sig figs here).
-WRT = {1: 0.98999965222313, 11: 0.78861465023608, 19: 0.50299993214087, 29: 0.04796281223285}
-WRT_SUM_REF = 2.32957704683293  # = bare Ψ(1/q₀)
+_ROOT = Path(__file__).resolve().parents[3]
+for _p in (_ROOT / "computations", _ROOT / "computations" / "substrate", Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from _precision import fmt as _fmt, set_compute_dps  # noqa: E402
 
-# Canonical W_λ at q₀ from the Plancherel target-clarification doc (2026-06-16), for cross-check.
+set_compute_dps()
+from q_parameter import Q_50_DIGIT_STR as _Q0S  # noqa: E402  (proton pin, read not typed)
+from witness_base import WitnessBuilder  # noqa: E402
+from keystone_wrt_color_schurweyl_probe import RESIDUES, psi_component  # noqa: E402
+
+Q0 = mpf(_Q0S)
+
+# Canonical W_lambda at q_0, 5 significant figures, from the Plancherel
+# target-clarification doc (2026-06-16). A cross-check only (tolerance 5e-5);
+# no value below is derived from it.
 CANON_W = {
-    (5,): 0.00762, (4, 1): 0.12862, (3, 2): 0.20754, (3, 1, 1): 0.29467,
-    (2, 2, 1): 0.20754, (2, 1, 1, 1): 0.12862, (1, 1, 1, 1, 1): 0.00762,
+    (5,): mpf("0.00762"), (4, 1): mpf("0.12862"), (3, 2): mpf("0.20754"),
+    (3, 1, 1): mpf("0.29467"), (2, 2, 1): mpf("0.20754"),
+    (2, 1, 1, 1): mpf("0.12862"), (1, 1, 1, 1, 1): mpf("0.00762"),
 }
 
 PARTITIONS_5 = [(5,), (4, 1), (3, 2), (3, 1, 1), (2, 2, 1), (2, 1, 1, 1), (1, 1, 1, 1, 1)]
@@ -82,7 +77,7 @@ def q_int(k, q):
 
 
 def q_factorial(n, q):
-    p = 1.0
+    p = mpf(1)
     for k in range(1, n + 1):
         p *= q_int(k, q)
     return p
@@ -109,7 +104,7 @@ def hook_lengths(lam):
 def q_dim(lam, q):
     """q-hook-length quantum dimension d_q(λ) = [n]_q! / ∏_cells [h(c)]_q."""
     n = sum(lam)
-    denom = 1.0
+    denom = mpf(1)
     for h in hook_lengths(lam):
         denom *= q_int(h, q)
     return q_factorial(n, q) / denom
@@ -118,12 +113,16 @@ def q_dim(lam, q):
 def main():
     q = Q0
     n = 5
+    tight = mpf(10) ** (-(mp.dps - 10))  # equality at working precision
+    # The four false-theta colour components of the bare Sigma(2,3,5) invariant
+    # at 1/q_0, computed (not transcribed): see the module docstring.
+    WRT = {a: psi_component(a, 1 / q) for a in RESIDUES}
     fact = q_factorial(n, q)
     print(f"q_0 = {q}   [5]_q! = {fact:.6f}   (balanced q-integers)\n")
 
     print("q-Plancherel measure  W_λ = d_q(λ)²/[5]_q!  (cross-check vs canonical table):")
     W = {}
-    max_err = 0.0
+    max_err = mpf(0)
     for lam in PARTITIONS_5:
         d = q_dim(lam, q)
         w = d * d / fact
@@ -133,16 +132,19 @@ def main():
         print(f"  λ={str(lam):<16} d_q={d:8.5f}  W_λ={w:.6f}  (canon {CANON_W[lam]:.5f}, |Δ|={err:.2e})")
     print(f"  → max |Δ vs canonical table| = {max_err:.2e}  "
           f"({'CROSS-CHECK OK' if max_err < 5e-5 else 'MISMATCH — convention wrong'})")
-    plancherel_total = sum(W.values())
+    plancherel_total = mp.fsum(W.values())
     print(f"  Σ_λ W_λ = {plancherel_total:.6f}  (sub-normalized Plancherel total Z; mass-defect 1−Z = {1-plancherel_total:.5f})\n")
 
     print("Conjugation symmetry  W_λ = W_{λ'}  (Plancherel hallmark) ⇒ distinct-value collapse:")
-    sym_ok = all(abs(W[lam] - W[conjugate(lam)]) < 1e-12 for lam in PARTITIONS_5)
+    sym_ok = all(abs(W[lam] - W[conjugate(lam)]) < tight for lam in PARTITIONS_5)
     pairs = [((5,), (1, 1, 1, 1, 1)), ((4, 1), (2, 1, 1, 1)), ((3, 2), (2, 2, 1))]
     for a, b in pairs:
-        print(f"  W_{a} = {W[a]:.6f} = W_{b} = {W[b]:.6f}   ({'✓' if abs(W[a]-W[b])<1e-12 else '✗'})")
+        print(f"  W_{a} = {W[a]:.6f} = W_{b} = {W[b]:.6f}   ({'✓' if abs(W[a]-W[b]) < tight else '✗'})")
     print(f"  (3,1,1) self-conjugate: W = {W[(3,1,1)]:.6f}  (PEAK)")
-    distinct = sorted({round(w, 9) for w in W.values()}, reverse=True)
+    distinct = []
+    for w in sorted(W.values(), reverse=True):
+        if not distinct or abs(distinct[-1] - w) > tight:
+            distinct.append(w)
     print(f"  → conjugation symmetry holds: {sym_ok};  distinct W_λ values: {len(distinct)} = {[f'{d:.5f}' for d in distinct]}\n")
 
     print("The count comparison, corrected:")
@@ -153,10 +155,10 @@ def main():
 
     print("HONEST numerical test of the ordered 4↔4 identification (NO fit):")
     wrt_sorted = sorted(WRT.values(), reverse=True)
-    wrt_sum = sum(wrt_sorted)
-    print(f"  WRT sum = {wrt_sum:.6f}  (ref {WRT_SUM_REF}, |Δ|={abs(wrt_sum-WRT_SUM_REF):.1e})")
+    wrt_sum = mp.fsum(wrt_sorted)
+    print(f"  WRT sum = {wrt_sum:.6f}  (= bare Ψ(1/q_0))")
     wrt_norm = [v / wrt_sum for v in wrt_sorted]
-    dist_sum = sum(distinct)
+    dist_sum = mp.fsum(distinct)
     w_norm = [v / dist_sum for v in distinct]
     print(f"  rank | WRT_norm  | Wλ_norm   | abs Δ    | rel Δ")
     residuals = []
@@ -182,22 +184,22 @@ def main():
                        "(B) the ordered 4<->4 identification is NOT a numerical identity (no fit); "
                        "(C) the #2364 SU(2) Schur-Weyl row-bound annihilates the (3,1,1) peak block. No fit; nothing wired.",
         "computation": "docs/audits/scripts/keystone_wrt_schurweyl_plancherel_4count_probe.py",
-        "q0_frozen_codata2018_muon": repr(Q0),  # deliberate frozen pin (see Q0 above); the key says so for q0_value_drift_audit
         "convention": "balanced q-integers [k]=(q^k-q^-k)/(q-q^-1); W_lambda=d_q(lambda)^2/[5]_q!",
-        "W_lambda": {str(lam): W[lam] for lam in PARTITIONS_5},
-        "W_lambda_cross_check_max_abs_err_vs_canonical": max_err,
-        "plancherel_total_Z": plancherel_total,
+        "W_lambda": {str(lam): _fmt(W[lam]) for lam in PARTITIONS_5},
+        "W_lambda_cross_check_max_abs_err_vs_canonical": _fmt(max_err),
+        "plancherel_total_Z": _fmt(plancherel_total),
         "conjugation_symmetry_holds": sym_ok,
-        "distinct_W_lambda_values": distinct,
+        "distinct_W_lambda_values": [_fmt(v) for v in distinct],
         "n_distinct_W_lambda": len(distinct),
-        "wrt_colour_components": WRT,
+        "wrt_colour_components": {str(a): _fmt(v) for a, v in WRT.items()},
         "n_wrt_components": len(WRT),
         "count_match_4_to_4": len(distinct) == len(WRT),
         "ordered_identification_normalized": {
-            "wrt_norm": wrt_norm, "W_norm": w_norm, "rel_residuals": residuals,
-            "max_abs_rel_residual": max_rel,
+            "wrt_norm": [_fmt(v) for v in wrt_norm], "W_norm": [_fmt(v) for v in w_norm],
+            "rel_residuals": [_fmt(v) for v in residuals],
+            "max_abs_rel_residual": _fmt(max_rel),
         },
-        "numerical_identity": max_rel < 1e-3,
+        "numerical_identity": bool(max_rel < mpf("1e-3")),
         "schur_weyl_2364_obstruction": {
             "rule": "(C^d)^{x5} hosts H5(q)-block lambda iff rows(lambda)<=d",
             "su2_fundamental_hosts": ["(5)", "(4,1)", "(3,2)"],
@@ -214,12 +216,36 @@ def main():
                    "derived higher-Wilson-line / colour-C^3 Schur-Weyl weighting (or the route is underdetermined).",
         "discipline": "No fit; no component=W_lambda match asserted; c_k/Delta_lambda cal-anchored. Owner closes (bean s5bb section 4a).",
     }
-    out = os.path.join(os.path.dirname(__file__), "..", "..", "..", "computations",
-                       "keystone-wrt-schurweyl-plancherel-4count.witness.json")
-    with open(os.path.abspath(out), "w") as f:
-        json.dump(witness, f, indent=2)
-        f.write("\n")
-    print(f"\nwitness → {os.path.relpath(os.path.abspath(out))}")
+    wb = WitnessBuilder.wrap_legacy(
+        "keystone-wrt-schurweyl-plancherel-4count",
+        witness,
+        script_path=__file__,
+        engine="mpmath",
+        output_dir=_ROOT / "computations",
+    )
+    wb.add_assertion(
+        "W_lambda_matches_canonical_table",
+        computed=_fmt(max_err),
+        expected="0",
+        tolerance="5e-5",
+        source="q-hook W_lambda vs the 5-figure Plancherel table (2026-06-16 target-clarification doc)",
+    )
+    wb.add_assertion(
+        "W_lambda_conjugation_symmetric",
+        computed=_fmt(max(abs(W[lam] - W[conjugate(lam)]) for lam in PARTITIONS_5)),
+        expected="0",
+        tolerance=_fmt(tight),
+        source="d_q(lambda) = d_q(lambda') (hook multiset is transpose-invariant)",
+    )
+    wb.add_assertion(
+        "four_distinct_W_lambda_values",
+        computed=str(len(distinct)),
+        expected=str(len(WRT)),
+        tolerance="0",
+        source="conjugation symmetry collapses 7 partitions of 5 to 4 values; 4 WRT colour components",
+    )
+    saved = wb.save({"q0Anchor": "proton", "q0Value": _Q0S})
+    print(f"\nwitness -> {saved}")
     print("SCHUR-WEYL / PLANCHEREL 4-COUNT PROBE COMPLETE")
     return 0
 
