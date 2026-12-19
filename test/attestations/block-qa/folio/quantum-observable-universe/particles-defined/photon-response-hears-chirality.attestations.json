@@ -1,0 +1,83 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/photon-response-hears-chirality",
+    "path": "folio/quantum-observable-universe/particles-defined/photon-response-hears-chirality"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "62287ad44570",
+          "ts": "cb8014ce3125",
+          "lean": "0d6521fa817e",
+          "lean_statement": "eb42a94a60bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:08:02.171Z",
+        "reviewed_sha": "40c6047ed0f80a463c3ca2be7dc911982d9f9647",
+        "evidence": "response_hears_bar takes q a root of x²−δx+1, zδ=q², z'δ=(δ−q)² (=q⁻², since q⁻¹=δ−q), and equal responses at (δ,q,z) and (δ,δ−q,z'), where h at δ−q is δ−2q=−h; it concludes 2(2q−δ)=0 ∧ (2q−δ)δ=0, i.e. 2h=0 and hδ=0, as stated, via the narrative's steps (z=z', 2hz=0, z unit, hz'−hz). Observation, not drift: δ is always a unit here (z·δ(δ−q)²=1), so hδ=0 already forces h=0; the 'whenever 2 or δ is a unit' hedge is unnecessary in both views."
+      },
+      {
+        "field_hash": {
+          "md": "927a25f3b9b1",
+          "ts": "cb8014ce3125",
+          "lean": "bf483a1e34aa",
+          "lean_statement": "40e84077c193"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:13:17.466Z",
+        "reviewed_sha": "a2e8bdb65cf01873d2e8081cd5eea111236f32c5",
+        "evidence": "response_hears_bar takes q²−δq+1=0, zδ=q², z'δ=(δ−q)² (=q⁻²) and equal responses at (δ,q,z) and (δ,δ−q,z'), and concludes 2q−δ=0 ∧ q=δ−q, i.e. h=0 and q=q⁻¹, exactly the new .md conclusion. Steps match: φ₀ coefficient gives z=z', hz'−hz gives hδ=0, and δ is cancelled by its inverse z(δ−q)² (z_isUnit), as the narrative says."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "62287ad44570",
+          "ts": "cb8014ce3125",
+          "lean": "0d6521fa817e",
+          "lean_statement": "eb42a94a60bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:08:06.285Z",
+        "reviewed_sha": "40c6047ed0f80a463c3ca2be7dc911982d9f9647",
+        "evidence": "This is a genuine implication with no sorry, axiom or trivial body; the hypotheses are satisfiable (q=1, δ=2, z=z'=1/2 over ℚ), and the conclusion is derived from coefficient comparison plus the unit z. It is not true by rfl or by construction."
+      },
+      {
+        "field_hash": {
+          "md": "927a25f3b9b1",
+          "ts": "cb8014ce3125",
+          "lean": "bf483a1e34aa",
+          "lean_statement": "40e84077c193"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:13:21.640Z",
+        "reviewed_sha": "a2e8bdb65cf01873d2e8081cd5eea111236f32c5",
+        "evidence": "A genuine sorry-free implication with a strictly stronger conclusion than before (h=0 rather than 2h=0 ∧ hδ=0); the hypotheses are satisfiable exactly at self-dual points (q=1, δ=2, z=z'=1/2 over ℚ), so it is not vacuous, and it is not true by rfl or by construction."
+      }
+    ]
+  }
+}

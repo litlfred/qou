@@ -344,7 +344,8 @@ theorem sixJ_hook₂₂ (δ : R) :
     ring
 
 /-- **The Kauffman–Lins `6j` symbols of three spin-`1/2` strands are the hook associator.**  The
-Kauffman–Lins loop value is `-[2]`, so the comparison is with `hookF (-δ)`: the diagonal symbols
+Kauffman–Lins loop value is `-[2]` (Kauffman's sign; the vacuum loop `d = [2] = −δ` is the loop of
+the sign-twisted cup, `TLRectFibre.loop_val_twisted`), so the comparison is with `hookF (-δ)`: the diagonal symbols
 are `hookF (-δ) i i / (-δ)`, and the product of the two off-diagonal symbols is
 `hookF (-δ) 0 1 * hookF (-δ) 1 0 / (-δ) ^ 2`.  (The off-diagonal symbols themselves depend on the
 normalisation of the basis vectors; their product does not.) -/

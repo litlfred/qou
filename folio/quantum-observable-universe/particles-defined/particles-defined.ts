@@ -17,7 +17,19 @@ export default chapter({
     section({
       title: "How to read this chapter",
       label: "sec:particles-defined-reading",
-      blocks: ["particles-defined-intro"],
+      blocks: [
+        "particles-defined-intro",
+        "particle-knot-notation",
+        "knot-notation-convention-table1-data",
+        "particle-knot-catalogue",
+      ],
+    }),
+    // Moved from the introduction's "For physicists" section (Carl's card
+    // tap 2026-12-19): bra-ket notation first appears here, in Vol II.
+    section({
+      title: "Notation for physical states",
+      label: "sec:particles-defined-state-notation",
+      blocks: ["intro-physics-notation-translation"],
     }),
     section({
       title: "Antiparticles",
@@ -28,6 +40,45 @@ export default chapter({
       title: "The photon",
       label: "sec:particles-defined-photon",
       blocks: ["pd-photon-guide", "photon"],
+    }),
+    section({
+      title: "The photon in the Hecke algebra",
+      label: "sec:particles-defined-photon-hecke",
+      blocks: [
+        "pd-photon-hecke-intro",
+        "photon-structure-ladder",
+        "photon-cartan-split",
+        "photon-cartan-split-proof",
+        "photon-cartan-split-interpretation",
+        "photon-vertex-class",
+        "photon-vertex-class-proof",
+        "photon-gauge-blind-readout",
+        "photon-augmentation-jet",
+        "photon-lie-closure",
+        "photon-lie-closure-trace-kernel",
+        "photons-cannot-hear-tl-kernel",
+        "photon-response-determines-q",
+        "photon-response-hears-chirality",
+        "bar-involution-geometric-kac-sunada",
+        "photon-filtration-depth-bounds",
+        "photon-stopping-depth-upper-bound",
+        "photon-wavefront-example",
+      ],
+    }),
+    // Moved from brings-surface (reorg step 5b, Carl 2026-12-18 21:29Z).
+    section({
+      title: "Two-photon Hecke normal-form channels and colour content",
+      label: "sec:two-photon-hecke-colour-channels",
+      blocks: [
+        "two-photon-hecke-colour-channels-intro",
+        "trivial-knot-photon-interpretation-table5-data",
+        "knot-basis-color-content",
+        "trivial-knot-photon-interpretation",
+        "trivial-knot-photon-interpretation-table4-data",
+        "trivial-knot-photon-interpretation-table3-data",
+        "trivial-knot-photon-interpretation-table2-data",
+        "trivial-knot-photon-interpretation-table1-data",
+      ],
     }),
     section({
       title: "Pilot waves",
@@ -43,6 +94,7 @@ export default chapter({
         "pd-electron-guide",
         "electron-knot",
         "positron-knot",
+        "antiparticle-mass-readout",
         "pd-muon-tau-guide",
         "muon",
         "tau-lepton",
@@ -50,6 +102,10 @@ export default chapter({
         "neutrino-knot",
         "antineutrino-knot",
         "beta-decay-skein",
+        "sector-labelled-mass",
+        "electron-anomalous-moment-sum-rule",
+        "archimedean-leptons",
+        "labelled-mass-trace",
       ],
     }),
     section({
@@ -85,6 +141,7 @@ export default chapter({
         "hadron",
         "pd-mesons-guide",
         "categorical-meson",
+        "annular-particle-label",
         "pion",
         "kaon",
         "pd-baryons-guide",
