@@ -2,7 +2,7 @@
 # qou-djv9
 $schema: bean/1.0.0
 title: 'One nucleus, one density: derive a single nuclear length'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -20,3 +20,6 @@ Source: structural gap audit 2026-12-07 (thread "Audit QOU for remaining structu
 
 ## 2026-12-14 — reconciled (milestone drain batch E, session https://claude.ai/code/session_01Qmmkt5DCoqzswwWafzPcYV)
 Progress not recorded here before: PR #13222 merged 2026-12-11 (Lean QOU/Nuclear/OneDensityOneLength.lean; probe; audit docs/audits/2026-12-07-one-density-one-length.md). m_π is a named length (N47). Owner card 2026-12-07 02:12Z kept production on three coefficients with a one-density Conditional column. Open: one density derived and shared in production. Stays todo.
+
+## 2026-12-19 — claimed (thread "Derive the unbonded-contact binding weight", session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ)
+Attempt: is the mean-separation Reading (`SpacingIsPairDensityMean`, d = 3a) forced by any principle that does not already name the mean? Preregistered candidate principles first (`computations/probes/spacing_principles/`), then exact probe and Lean exclusions. Production unchanged.
