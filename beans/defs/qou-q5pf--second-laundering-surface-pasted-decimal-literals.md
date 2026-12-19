@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T20:22:55Z
-updated_at: 2026-12-19T12:36:44Z
+updated_at: 2026-12-19T12:42:11Z
 parent: qou-9nnz
 ---
 
@@ -84,3 +84,6 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 
 2026-12-19 batch 3 (727ee2499d, PR #15771): input_alignment_round2 reads 1.15231061899392 from strand_level_audit; C1_BAND read from qbeta-borel-conformal-pade A_range in qbeta_dkappa_bridge and qmobius probes. Found: qmobius_contact_tower_borel_action_probe fails on main (KeyError '3', conformal-pade witness carries kappa 5,6 only).
+
+
+2026-12-19 batch 4 (73e7b2f19d, PR #15771): truncated Vol(4_1) (11-18 digits) replaced by 2*clsin(2,pi/3) in 6 producers. Only proton_brane_tower_correction_probe moved: R-1 1.2425e-11 -> 2.8518e-12 (the 11-digit Vol dominated it). Measured surface 2026-12-19: 610 mpf("x.{11+ digits}") literals in computations/, 162 distinct values also present in some witness JSON (CODATA copies, q0 pins incl. retired 1.1099785955573347, Vol constants, Borromean 7.3277...). Still undrained.
