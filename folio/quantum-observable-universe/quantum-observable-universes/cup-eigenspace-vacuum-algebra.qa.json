@@ -1,0 +1,57 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bafffae782a3",
+          "ts": "5c1552387c80"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-cup-eigenspace-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:22:51.952Z",
+        "reviewed_sha": "c05483905d92bc29e7348c4d923f44a38dec7fc4",
+        "severity": "major",
+        "evidence": "Independent review at PR 15597 head c05483905d. Lean MathlibExt/CupEigenspace.lean compiles (lean-direct, LEAN_PATH rev-mainreds), no sorry/axiom/native_decide; #print axioms of all 13 decls within {propext, Classical.choice, Quot.sound}. Non-vacuous: scratch harness instantiates mem_cupEigen_iff / mem_otherEigen_iff / range_sigma_sub_eq_span at n=2 (M=Q^4, eta=e0+e3, eps=x0+x3, delta=2, a=b=1) and derives that every cup eigenvector has x1=x2=0, x0=x3. No measured values. FAIL (Class B scope mismatch): lean.ref qou:CupEigenspace.mem_cupEigen_iff states only the first clause of item 2 (cup eigenspace = R.eta under delta unit, b regular); the narrative statement asserts five items and the referenced theorem carries none of items 1, 3, 4, 5 nor the rest of item 2. Across the module, two asserted claims have no Lean at all: (i) item 2's rank count (R != 0, M free of rank n^2, ker eps free => multiplicities (n^2-1, 1)); only the arithmetic n^2-1=3 <-> n=2 is proved; (ii) item 5's step that the augmentation of T(V)/(eta) onto degree zero is a surjective ring map (Lean docstring: 'built in the prose proof, not here'), so 'condition 3(b) makes R Noetherian' is not formalised. Secondary: the narrative proof has no opening paragraph naming the mechanism (eps(eta)=delta a unit splits M = R.eta + ker eps, on which sigma acts by a+b.delta and a), and reads as per-item computations.",
+        "notes": "Fix: bundle all five items into one theorem (conjunction) named by lean.ref, add the free-rank count (e.g. Module.finrank / rank of ker eps from isCompl_span_ker + smul_eta_injective) and the degree-zero augmentation of a graded quotient, or narrow the statement to what the Lean proves (owner card needed for statement changes); add a one-paragraph mechanism opening to the proof. Hypotheses that are present match: delta unit and b regular (item 2), delta and b units (item 3), left-Noetherian source (item 5)."
+      },
+      {
+        "field_hash": {
+          "md": "4c5d1f305e07",
+          "ts": "3120aad28817"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer2-cup-eigenspace-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:41:20.044Z",
+        "reviewed_sha": "45c6d039c046ce5023dfc39984d8de11add970a3",
+        "severity": "minor",
+        "evidence": "Independent review at PR 15597 head 45c6d039c0; lean.ref qou:CupEigenspace.cup_eigenspace_vacuum_algebra (bundle of items 1-5). Lean: MathlibExt/CupEigenspace.lean compiles with lean-direct (LEAN_PATH rev-mainreds, -DautoImplicit=false), no sorry/axiom/native_decide; #print axioms of the bundle, finrank_ker_eq, isNoetherianRing_of_vac = {propext, Classical.choice, Quot.sound}. Non-vacuous: scratch harness at n=2 over Q (V=Fin 2->Q, eta=e0(x)e0+e1(x)e1, eps=contraction, delta=2, a=b=1) derives from the bundle that e0(x)e1 is in the a-eigenspace and NOT a cup eigenvector, that eta is a cup eigenvector, finrank ker eps = 3 (item 2 rank count, via an equiv V(x)V = Fin(2^2)->Q), range(sigma-1)=Q.eta (item 3), and Noetherian(VacAlg eta) -> Noetherian Q (item 5); harness axioms clean. Prior FAIL fixed: rank count (finrank_ker_eq: R nontrivial, M = Fin(n^2)->R, ker eps free => finrank ker eps = n^2-1; R.eta rank one via injectivity of r->r.eta) and item 5 augmentation (aug := lift of TensorAlgebra.algebraMapInv, the degree-zero projection, a ring map on Vac = RingQuot(cupMap eta ~ 0), surjective, giving isNoetherianRing_of_vac) are now in the bundle. Items 2 and 3 match exactly (delta unit + b regular; delta, b units; ideal equality in T(V)). Narrative proof opens with the mechanism paragraph (M = R.eta + ker eps, sigma acts by a+b.delta and a) and explains each step; not a Lean list. No measured values. FAIL (Class C hypothesis drift, minor): the bundle takes hu : IsUnit delta as a global hypothesis (line 276), so items 1, 4 and 5 (and n^2-1=3 <-> n=2) are proved only under delta a unit, while the narrative states them unconditionally (items 2 and 3 say 'If delta is a unit', items 1, 4, 5 do not), and the component lemmas eOp_comp_eOp, sigma_eta, sigma_of_ker, choose_two_*, isNoetherianRing_of_vac do not use it. Also item 5's first sentence (any left Noetherian ring surjecting onto R) is only in the separate lemma isNoetherianRing_of_augmentation, not in the bundle.",
+        "notes": "Fix (Lean only, no statement change): drop hu from the bundle's binders and put it inside the clauses that need it, e.g. (IsUnit delta -> item-2 block incl. IsCompl, injectivity, finrank) and (IsUnit delta -> IsUnit b -> item 3); add a conjunct (forall A [Ring A] [IsNoetherianRing A] (f : A ->+* R), Surjective f -> IsNoetherianRing R) for item 5's general sentence. Alternatively add 'delta a unit' to the preamble (statement change: owner card)."
+      },
+      {
+        "field_hash": {
+          "md": "4c5d1f305e07",
+          "ts": "3120aad28817"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer3-cup-eigenspace-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:55:07.802Z",
+        "reviewed_sha": "18172c2cd0de4148eee64bc7de992e888ef6c9eb",
+        "evidence": "Independent review at PR 15597 head 18172c2cd0; lean.ref qou:CupEigenspace.cup_eigenspace_vacuum_algebra (MathlibExt/CupEigenspace.lean). Hypothesis placement matches the narrative: the bundle's only global hypothesis is hdelta : eps eta = delta (the definition of delta); IsUnit delta appears only in the item-2 and item-3 conjuncts, IsUnit b only in item 3, IsSMulRegular b only on the item-2 eigenspace iffs; items 1, 4, 5 and n^2-1=3<->n=2 carry no unit hypothesis. Conclusions match with nothing missing: item 1 (e.e = delta e, sigma eta = (a+b delta) eta, sigma = a on ker eps); item 2 (cup eigenspace = R.eta, a-eigenspace = ker eps, IsCompl R.eta ker eps, r -> r.eta injective i.e. R.eta free of rank one, finrank ker eps = n^2-1 for R nontrivial, M = Fin(n^2)->R, ker eps free); item 3 (range(sigma - a) = R.eta and TwoSidedIdeal.span in T(V) of its image = span{eta}); item 4 (C(n,2)=1<->n=2, n>=3 -> 1<C(n,2)); item 5 general sentence (forall A Ring, IsNoetherianRing A, f : A ->+* R surjective -> IsNoetherianRing R) and the Vac(V) augmentation conjunct (IsNoetherianRing (VacAlg eta) -> IsNoetherianRing R, via aug = lift of TensorAlgebra.algebraMapInv, surjective). Lean is slightly stronger than the narrative only in proving IsCompl/injectivity/rank without b regular (implies the narrative; not a mismatch). Narrative proof opens with the mechanism paragraph (M = R.eta + ker eps, sigma acts by a+b delta and a) and explains each item (solving the eigen-equations, splitting x, rank comparison, degree-zero projection is a split ring map); not a Lean list. Compiles: lean-direct (scripts/lean-direct-env.sh, LEAN_PATH /tmp/claude-0/rev-mainreds/lp, -DautoImplicit=false -s 65536) rc=0, no sorry/axiom/native_decide; #print axioms of the bundle = {propext, Classical.choice, Quot.sound}. Non-vacuous: scratch harness at n=2 over Q (V = Fin 2 -> Q, eta = e0(x)e0 + e1(x)e1, eps = contraction, delta=2, a=b=1) derives from the bundle that eta is a cup eigenvector, e0(x)e1 is NOT a cup eigenvector but is in the a-eigenspace, finrank ker eps = 3, range(sigma-1) = Q.eta, and Noetherian(VacAlg eta) -> Noetherian Q; all harness theorems axiom-clean. No measured values. Prior FAILs (c05483905d scope; 45c6d039c0 global hu and missing item-5 general conjunct) are fixed. Minor exposition nit, not blocking: the proof's opening says every item unpacks the splitting, though items 4 and 5 do not use it."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:55:07.802Z"
+}

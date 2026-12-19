@@ -512,7 +512,7 @@
    "detail": "Prop-valued definition",
    "file": "folio/quantum-observable-universe/lean/QOU/Archimedean/borromean_hopf_energy_crossover.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/observations/borromean-hopf-energy-crossover.ts"
+   "stmt_ts": "folio/quantum-observable-universe/mass-theory/borromean-hopf-energy-crossover.ts"
   },
   {
    "label": "prop:wigner-coefficient-derivation",
@@ -972,7 +972,7 @@
    "detail": "Prop-valued definition",
    "file": "folio/quantum-observable-universe/lean/QOU/Experimental/local_substrate_q.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/observations/local-substrate-q.ts"
+   "stmt_ts": "folio/quantum-observable-universe/information-theory/local-substrate-q.ts"
   },
   {
    "label": "prop:q-turbulence-spectrum",
@@ -1232,7 +1232,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Knot/FigureEightSelfDuality.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-volume.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.ts"
   },
   {
    "label": "prop:skein-crossing-asymmetry",
@@ -1240,9 +1240,9 @@
    "lean_ref": "QOU.Braiding.skein_crossing_asymmetry",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.ts"
   },
   {
    "label": "prop:y-lambda-cyclotomic-factorization",
@@ -1492,7 +1492,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Eightfold/Sym2AdjointSpinTwo.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/quantum-observable-universes/sym2-adjoint-traceless-spin-two.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/sym2-adjoint-traceless-spin-two.ts"
   },
   {
    "label": "prop:demand-stability",
@@ -2210,9 +2210,9 @@
    "lean_ref": "QOU.Archimedean.sequential_build_always_normal_form",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.ts"
+   "stmt_ts": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form.ts"
   },
   {
    "label": "prop:incompleteness-implies-horizon",
@@ -2380,9 +2380,9 @@
    "lean_ref": "QOU.Archimedean.gauge_coupling_uniqueness",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.ts"
+   "stmt_ts": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.ts"
   },
   {
    "label": "thm:observability-q-independent",
@@ -2872,7 +2872,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Archimedean/skein_finiteness_bound.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound.ts"
+   "stmt_ts": "folio/quantum-observable-universe/mass-theory/skein-finiteness-bound.ts"
   },
   {
    "label": "prop:categorical-chain-convergence-mechanisms",
@@ -3360,9 +3360,9 @@
    "lean_ref": "QOU.Archimedean.BarSelfDualConfBand.bar_self_dual_confinement_band",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band.ts"
+   "stmt_ts": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.ts"
   },
   {
    "label": "prop:vol-through-tau",
@@ -3840,9 +3840,9 @@
    "lean_ref": "QOU.Braiding.coulomb_strong_ratio_q_rational",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.ts"
   },
   {
    "label": "prop:categorical-reeb-unique",
@@ -4170,9 +4170,9 @@
    "lean_ref": "QOU.Observations.gravity_spectral_prefactor",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/observations/gravity-spectral-prefactor.lean",
+   "file": "folio/quantum-observable-universe/information-theory/gravity-spectral-prefactor.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/observations/gravity-spectral-prefactor.ts"
+   "stmt_ts": "folio/quantum-observable-universe/information-theory/gravity-spectral-prefactor.ts"
   },
   {
    "label": "prop:q-casimir-exists",
@@ -4382,7 +4382,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Observations/strangelet_crossing_energy.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/observations/strangelet-crossing-energy.ts"
+   "stmt_ts": "folio/quantum-observable-universe/nuclear-interactions/strangelet-crossing-energy.ts"
   },
   {
    "label": "prop:confinement-level-exists",
@@ -4742,7 +4742,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Archimedean/metallic_character_knot.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/metallic-character-knot.ts"
+   "stmt_ts": "folio/quantum-observable-universe/organic-chemistry/metallic-character-knot.ts"
   },
   {
    "label": "prop:fivetwo-discriminant-vanishes",
@@ -5222,7 +5222,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Archimedean/nuclear_spin_parity.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/nuclear-spin-parity.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.ts"
   },
   {
    "label": "cor:mass-identity-C",
@@ -5372,7 +5372,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Archimedean/ForceCarrierBringUniqueness.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/force-carrier-bring-uniqueness.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/force-carrier-bring-uniqueness.ts"
   },
   {
    "label": "prop:tannaka-krein-reconstruction",
@@ -5430,9 +5430,9 @@
    "lean_ref": "QOU.Archimedean.golden_skew_dual_node",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/golden-skew-dual-node.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.ts"
+   "stmt_ts": "folio/quantum-observable-universe/mass-theory/golden-skew-dual-node.ts"
   },
   {
    "label": "prop:stable-atom-decidable",
@@ -5640,9 +5640,9 @@
    "lean_ref": "QOU.Archimedean.quantum_dilogarithm_volume",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.ts"
+   "stmt_ts": "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.ts"
   },
   {
    "label": "prop:qbeta-counit-closed-form",
@@ -5902,7 +5902,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Torsion/antiparticle_crossing_reversal.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.ts"
   },
   {
    "label": "prop:habiro-residue-sum-equivalence",
@@ -6242,7 +6242,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Archimedean/TorusKnotGenusFourUnique.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/torus-knot-genus-four-unique.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-genus-four-unique.ts"
   },
   {
    "label": "prop:sdp-regime-switch",
@@ -6650,9 +6650,9 @@
    "lean_ref": "QOU.BraidKnot.ConfinementLocalConstancy",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+   "file": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
    "has_proof_block": false,
-   "stmt_ts": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.ts"
+   "stmt_ts": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.ts"
   },
   {
    "label": "prop:cs-evaluation-faithfulness",
@@ -6720,9 +6720,9 @@
    "lean_ref": "QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_substrate",
    "names": "theorem",
    "detail": "",
-   "file": "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.lean",
+   "file": "folio/quantum-observable-universe/mass-theory/bar-t-duality-substrate.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.ts"
+   "stmt_ts": "folio/quantum-observable-universe/mass-theory/bar-t-duality-substrate.ts"
   },
   {
    "label": "lem:piece-a-specht-character-trace",
@@ -7052,7 +7052,7 @@
    "detail": "",
    "file": "folio/quantum-observable-universe/lean/QOU/Archimedean/noble_gas_characterization.lean",
    "has_proof_block": true,
-   "stmt_ts": "folio/quantum-observable-universe/predicted-spectra/noble-gas-characterization.ts"
+   "stmt_ts": "folio/quantum-observable-universe/information-theory/noble-gas-characterization.ts"
   },
   {
    "label": "prop:categorical-hodge-star-exists",
