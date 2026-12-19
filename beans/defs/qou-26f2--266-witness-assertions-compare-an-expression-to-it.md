@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T23:58:15Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T02:32:48Z
 parent: qou-5vkl
 ---
 
@@ -564,3 +564,6 @@ Re-measured on main 2026-12-15 with scripts/tautological-assertion-census.py: 7,
 
 ## R3-C re-measure 2026-12-15
 Re-measured on main: 38 tautological assertions of 6,444 (was 266). Not closed.
+
+## 2026-12-19 — progress (thread "Drain work items on epics")
+Batch 1, PR #15745 (merged 02:26Z): Todd recurrence probe, 2 sites, ratchet 38 -> 36. Batch 2, PR #15747 (open): w10 EM probe, 3 sites, ratchet 36 -> 33. Left for later: gg_four_strand_j4 (a re-run here drops the pyhecke_native provenance), q_plancherel_vs_y_lambda (7 sites), status-flag sites (mobius TOPOLOGY_NOT_VERIFIED, a4 magnitude_closed_by_this_probe), and the witness_reproducibility_check self-test fixture, which stays by design. Re-run producers with QOU_OUTPUT_DPS set to the committed witness's output_dps.
