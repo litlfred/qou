@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T04:02:27Z
+updated_at: 2026-12-19T04:08:01Z
 parent: qou-zfe2
 ---
 
@@ -22,3 +22,6 @@ Observable, pass bar and the missing input are fixed in computations/benchmarks/
 
 ## Run 2026-12-19 (branch claude/project-thread-847z3v)
 Preregistered route M+H1 (Madelung order as Selected input, Hund 1 Conditional on conj:shell-filling-pairing-gap). Ground 2S+1 matches NIST ASD for 35/36 atoms Z=1..36 (miss Cr), configurations 34/36 (Cr, Cu). Paired-first control gives 20/36. L and J have no route. RESULT_ground_multiplicity_zf2b.md. Stays open: the two Phi_1 comparisons are not derived.
+
+## Cr miss narrowed 2026-12-19 (commit 827f81c2b)
+Cr: +5 same-spin exchange pairs for 3d5 4s1 over 3d4 4s2, so the miss is one inequality between the Madelung gap and the pairing gap across nearly degenerate subshells (Slater 1960; Vanquickenborne et al. J. Chem. Educ. 71, 469 (1994); Melrose and Scerri J. Chem. Educ. 73, 498 (1996)). Cu: 0 pair change, so it needs the Z-dependence of the 4s/3d gap instead. Not derived.
