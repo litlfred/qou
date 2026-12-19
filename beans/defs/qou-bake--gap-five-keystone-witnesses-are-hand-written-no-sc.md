@@ -2,13 +2,13 @@
 # qou-bake
 $schema: bean/1.0.0
 title: 'GAP: five keystone witnesses are hand-written — no script emits them, and probes read them as inputs'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:36:18Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T05:05:00Z
 parent: qou-5vkl
 ---
 
@@ -96,3 +96,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## 2026-12-19 — claimed and finished in PR https://github.com/litlfred/qou/pull/15816 (session https://claude.ai/code/session_0151ZZJxXqwNyFCdQEmYHcSo)
+On main the premise is mostly overtaken. qdeform-projector-shift emits via WitnessBuilder (PR 8226). The other four witnesses were retired as orphans to fsh-guts on 2026-12-15 (647d6e5, qou-q0dr), and no live script reads them. The remaining defect was the plancherel 4-count probe: it hardcoded the WRT components from the retired witness at the frozen CODATA-2018 muon pin, in float64. PR 15816 computes those components live via psi_component, moves the probe to the proton pin, carries mpmath end to end and writes through WitnessBuilder. At the old pin the components reproduce the transcribed values to 2e-14, so there was no transcription error. At the proton pin they move by about 2e-8, and the verdict is unchanged. Complete this bean when 15816 merges.
