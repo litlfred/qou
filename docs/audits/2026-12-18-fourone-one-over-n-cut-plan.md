@@ -33,6 +33,13 @@ Estimate: stage 1 is a few hours; stages 2–4 are a multi-session formalisation
     for p = X^m this is a^{2−m/2}·K, two orders of a below the moment.
   - `integral_pow_add_two_mul_exp_neg_mul_sq`, `integral_mul_exp_neg_mul_sq`: exact interval moment recursion.
   - The m = 0 moment with a linear tilt already has the theta bound (`abs_sum_Icc_tilted_sub_le`).
-- Stage 3, part 2 (next): window moments = (2i−1)!!/(2a)^i · (window ∫ e^{−ax²}) + explicit endpoint brackets;
-  window ∫ vs √(π/a) by the Gaussian tail bound.
-- Stage 4: assembly.
+- Stage 3, part 2: done. `abs_sum_sub_integral_gaussPoly_le` (window sum vs window integral, endpoint terms
+  with half the Gaussian decay), `abs_gauss_window_sub_sqrt_le`, `abs_window_moment_sub_le` (every order, by
+  the recursion), `abs_window_gaussPoly_sub_le` (linearity).
+- Stage 4a: done. `abs_log_kashaevProd_sub_quartic_at` (any base angle) and
+  `abs_log_kashaevProd_sub_saddle_quartic` (exact saddle 5π/6: tilt vanishes, model = stage-1 polynomial).
+- Stage 4b, part 1: done. `abs_window_fourOneModel_sub_le`: p = 1 + R₁ + R₂ + R₁²/2 (degree 6), and
+  ∫_ℝ p e^{−√3ε d²} = √(π/a)(1 + (11√3/108)ε) exactly, proved from the Gaussian moments.
+- Stage 4b, part 2 (next): per-term |e^{R+E} − p(d)| ≤ e^{R}|e^{E}−1| + |R|³e^{|R|}/6 + |R²−R₁²|/2, with
+  |R| bounded by a nonnegative polynomial in |d|; summed against e^{−ad²} with abs_pow_mul_exp_le.
+- Stage 4c: tails and the below-secant region reused from KashaevFullSum (kashaev_split); final cut.

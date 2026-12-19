@@ -2947,6 +2947,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevRatioQuartic
 import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticAt
 import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticSaddle
+import QOU.Transcendental.BraidKnotOctonion.FourOneModelWindow
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour.HasDerivAtInvSinSq
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorFour.HasDerivAtNegTwoCosDivSinCube
