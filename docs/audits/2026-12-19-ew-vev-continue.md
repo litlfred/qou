@@ -115,7 +115,7 @@ m_W = 80.3692, m_Z = 91.1880 GeV as in the block):
 
 The first row reproduces the block's 125.230 / 125.208 GeV. Two consequences, scope (a):
 
-- **The W–Z anchor agreement survives the derived dressing** (the two anchors still differ by 174.7 ppm), because
+- **The W–Z anchor agreement survives the derived dressing** (the two anchors keep the same relative gap, 170 ppm in this recomputation), because
   H/W and H/Z both move by D³. The agreement tests the W → Z step, which was already derived (D²), not the Higgs exponent.
 - **The derived exponent alone overshoots m_H by +1.67 %.** The match to the PDG window rests on the fitted exponent 1.
   This constrains the remaining factors (6/5, C_loop, the P-ratio) and does not exclude the T(2,8) carrier: a missing
