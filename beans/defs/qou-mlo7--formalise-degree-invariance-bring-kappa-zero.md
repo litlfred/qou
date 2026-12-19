@@ -14,8 +14,9 @@ Fix bean for the named premise class `CentralExtension.Cech.Genus4.BringKappaZer
 in `QOU/Transcendental/BraidKnotOctonion/Genus4KappaZeroIsEuler.lean` (no instance).
 
 `kappaZeroModel_eq_euler` proves κ₀ = V − E + F = −6 for the tangent cocycle of the 19-vertex,
-75-edge, 50-face genus-4 triangulation `Genus4.Surf`. This triangulation is not one of Bring's
-curve (its vertex degrees 6, 10, 18 with a single degree-18 vertex do not carry an S₅ symmetry).
+75-edge, 50-face genus-4 triangulation `Genus4.Surf`. This triangulation is not S₅-invariant (it has a
+single degree-18 vertex, and point stabilisers of Bring's S₅ action are cyclic), so it is not the
+natural triangulation of Bring's curve; nothing in Lean identifies the two surfaces.
 What carries the value to Bring's surface is that the degree of the tangent Chern class
 depends only on the homeomorphism type of a closed oriented surface.
 
