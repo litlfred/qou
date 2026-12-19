@@ -1,4 +1,7 @@
 import QOU.MassTheory.GramDetRatioCongruence
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Archimedean.csGramDetRatio
@@ -27,7 +30,11 @@ def csGramDetRatio {K : Type*} [Field K] (Gcl Gq : Matrix n n K) : K :=
 invertible change of basis. -/
 theorem csGramDetRatio_congr {K : Type*} [Field K]
     (B Gcl Gq : Matrix n n K) (hB : B.det ≠ 0) :
-    csGramDetRatio (Bᵀ * Gcl * B) (Bᵀ * Gq * B) = csGramDetRatio Gcl Gq :=
-  gramDetRatio_congr_invariant B Gcl Gq hB
+    csGramDetRatio (Bᵀ * Gcl * B) (Bᵀ * Gq * B) = csGramDetRatio Gcl Gq := by
+  unfold csGramDetRatio
+  simp only [Matrix.det_mul, Matrix.det_transpose]
+  by_cases hG : Gq.det = 0
+  · simp [hG]
+  · field_simp
 
 end QOU.Archimedean

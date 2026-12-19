@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.SeminormalDiagonalPoleOrder
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 
 /-!
 # prop:crystal-r-matrix-sub-lemma — pole order of the seminormal diagonal entry

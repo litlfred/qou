@@ -60,7 +60,7 @@ definitionally, so the consolidation is this equation. -/
 theorem qInteger_eq_canonical (k : ℕ) (q : ℝ) :
     qInteger k q = QOU.QInteger.qIntBal q k := by
   simp [qInteger, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal,
-    zpow_neg, zpow_natCast, inv_pow]
+    zpow_neg, zpow_natCast, inv_pow, div_eq_mul_inv]
 
 /-- **Step (1) base lemma**: `[k]_{q^{-1}} = [k]_q` for `q > 0, q ≠ 1`.
 

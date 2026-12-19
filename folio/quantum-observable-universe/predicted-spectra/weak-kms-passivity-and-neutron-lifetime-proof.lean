@@ -32,9 +32,10 @@ theorem weak_kms_passivity_and_neutron_lifetime_proof_steps
       WeakAxialAndCabibboCayleyClass ℚ q gANum gADen vUdSqVal vUsSqVal) := by
   exact ⟨⟨four_qThreeUnit_sub_three_qTwoUnit_sq qU,
       cabibboCayleyDen_eq_five_hSkein_sq_add_four qU⟩,
-    ⟨gAZero_eq_five_thirds_qThree_div_qTwo_sq qF hq2,
+    ⟨by simpa [Ring.inverse_eq_inv', div_eq_mul_inv] using
+        gAZero_eq_five_thirds_qThree_div_qTwo_sq qF (isUnit_iff_ne_zero.mpr hq2),
       gAZero_inv_eq qF,
-      (cabibbo_cayley_unitarity qF hden hq2).2.2⟩,
+      (cabibbo_cayley_unitarity qF (isUnit_iff_ne_zero.mpr hden) (isUnit_iff_ne_zero.mpr hq2)).2.2⟩,
     trivialModelWeakAxialAndCabibbo⟩
 
 end QOU.PredictedSpectra
