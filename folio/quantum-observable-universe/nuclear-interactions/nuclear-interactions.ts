@@ -20,6 +20,7 @@ export default chapter({
       title: "The Gröbner–Shirshov Reduction Engine",
       label: "sec:groebner-engine",
       blocks: [
+        "nuclear-interactions-chapter-thread",
         "particle-interactions-intro",
         "nuclear-groebner-reduction",
         "crossing-energy-categorical-origin",

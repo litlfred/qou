@@ -1,0 +1,1 @@
+The appendix tabulates the dictionary. It lists the braid and Hecke operators, draws the particle dictionary, and gives the calibration protocol with error propagation and the master tables. The nuclide registry for $Z = 0, \ldots, 118$ and a knot-centric periodic table close it.
