@@ -61,7 +61,7 @@ and shows `—` for a chapter that has not been published.
 
 <!-- folio:toc:begin -->
 
-### The Mechanics and Elements of Quantum Observable Universes
+### The Mechanics, Elements, and Empirics of Quantum Observable Universes
 
 [`folio/quantum-observable-universe/`](folio/quantum-observable-universe/) · [full PDF](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf)
 
@@ -180,7 +180,7 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics and Elements of Quantum Observable Universes | Provable claims | 893 | 876 | **876 sorry-free (98.1%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 893 | 876 | **876 sorry-free (98.1%)** |
 | | Conjectures (open) | 291 | 268 | **214 class-axiomatised (73.5%)** |
 | | Definitions | 310 | 310 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 1 | **1 sorry-free (20%)** |
@@ -205,7 +205,7 @@ by Lean modulo a single, named, axiomatised input.
 
 <!-- folio:lean-modules:begin -->
 
-**The Mechanics and Elements of Quantum Observable Universes**
+**The Mechanics, Elements, and Empirics of Quantum Observable Universes**
 
 | Module | Source |
 |--------|--------|

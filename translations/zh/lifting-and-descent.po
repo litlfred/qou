@@ -178,6 +178,10 @@ msgstr "3. Kummer 带 $\\mu_n$（$n$ 次根的持续性）。沿 $1 \\to \\mu_n 
 msgid "A <a0>localized knot</a0> $(p, K)$ formally designates \"the knot $K$ localized at the point $p$ on the base manifold $\\mathbb{P}(V)$.\""
 msgstr "<a0>局域化纽结</a0> $(p, K)$ 在形式上表示“在底流形 $\\mathbb{P}(V)$ 上的点 $p$ 处局域化的纽结 $K$”。"
 
+#: folio/quantum-observable-universe/lifting-and-descent/localized-knot-intro.md:3
+msgid "A <a0>localized knot</a0> is a pair $(p, K)$ of a :refterm[categorical point]{#categorical-point} $p$ of the projective line object $\\mathbb{P}(V)$ and a knot type $K$. A finite collection of such pairs models a physical state at an initial moment, a particle being a knot localised at a point; the definition makes no claim about how the positions evolve."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md:161
 msgid "A benchmark of the pair counts on the Hecke tower is recorded separately, in the <a0>benchmark remark</a0>; it is a measurement and is not part of this definition."
 msgstr "Hecke 塔上配对计数的基准测试另行记录于<a0>基准测试注记</a0>中；它是一项测量，不属于本定义的一部分。"
@@ -197,6 +201,10 @@ msgstr "在特征零中，平方为零的本原元为零。对本原元 $y$，�
 #: folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction-properties.md:9
 msgid "A property $\\mathcal{P}(q)$ persists through $q = 1$ if and only if its obstruction class $[\\mathcal{P}] \\in HH^2(\\mathrm{Ad})$ vanishes."
 msgstr "性质 $\\mathcal{P}(q)$ 越过 $q = 1$ 而持续，当且仅当其障碍类 $[\\mathcal{P}] \\in HH^2(\\mathrm{Ad})$ 为零。"
+
+#: folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-intro.md:1
+msgid "A quantum observable universe $(\\mathbf{C}, A, \\tau)$ describes one level of structure. This chapter asks how it extends to a hierarchy of levels, each carrying the first-order data of the one below, and what can be lifted up or brought down that hierarchy. The levels are built by jet prolongation, and every later construction of the chapter (lifting, descent, the direct limit and the mass estimates) is a statement about this tower."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md:5
 msgid "a real number $q - 1$ at which everything is evaluated"
@@ -589,6 +597,10 @@ msgstr "已下降本征空间。$\\mathfrak{A}^{\\mathrm{desc}}$ 是 $3$ 维的�
 #: folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md:15
 msgid "Descended/transient splitting. The descent projection $\\hat{\\tau}_n$ classifies each relation in $\\Sigma_{n+1}$ as descended (inherited from level $n$) or transient (new at level $n+1$).  Descended $S$-polynomials are already resolved."
 msgstr "已下降/瞬态分裂。下降投影 $\\hat{\\tau}_n$ 将 $\\Sigma_{n+1}$ 中的每个关系分类为已下降的（继承自层级 $n$）或瞬态的（在层级 $n+1$ 新出现）。已下降的 $S$-多项式已经得到消解。"
+
+#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md:1
+msgid "Descent always exists, because each level retracts onto the one below. Ascent does not: whether a level of the brane tower lifts to the next is an obstruction problem, and this section sets up the obstruction theory and draws its main consequence. The framework is Yekutieli's theory of central extensions of gerbes."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/brane-boundary-structure.md:8
 msgid "Descent projection. The :refterm[descent projection]{#descent-involution} $\\hat{\\tau}_{n-1} = \\ell_{n-1} \\circ \\mathfrak{d}_{n}$ (<a0>descent projection</a0>) is an idempotent endomorphism of $\\mathrm{End}_{\\mathbf{C}}(A_{n})$. Its fixed part is its image, the descended subalgebra of endomorphisms that factor through level $n-1$."
@@ -1030,6 +1042,10 @@ msgstr "其次数 $\\le 1$ 的截断为 $J^1(A) = A \\oplus \\Omega^1_{A/R}$。�
 msgid "Jet prolongation emerges as an intrinsic consequence of the Frobenius–Hopf structure within a :refterm[rigid monoidal category]{#rigid-monoidal-category}. It requires no geometric input beyond the categorical data $(\\mathbf{C}, A, \\tau)$. Concretely:"
 msgstr "射流延拓作为:refterm[刚性幺半范畴]{#rigid-monoidal-category}内 Frobenius–Hopf 结构的内在推论而出现。除范畴数据 $(\\mathbf{C}, A, \\tau)$ 外，它不需要任何几何输入。具体而言："
 
+#: folio/quantum-observable-universe/lifting-and-descent/sdescent-prelim-intro.md:1
+msgid "Jet prolongation gives each level of the brane tower a retraction onto the level below. This section turns that retraction into the tools for moving structure down the tower. The <a0>descent lemma</a0> is the central result: the restriction $r_n \\colon A_n \\to A_{n-1}$ is split by the ascent $\\ell_n$, both are Hopf maps when $A = \\mathcal{O}(G)$, and compressing an endomorphism by $r_n$ and $\\ell_n$ defines the descent map $\\mathfrak{d}_n$ on endomorphism algebras, a surjective algebra homomorphism on the subalgebra commuting with $e_n = \\ell_n \\circ r_n$ that intertwines the gauge actions. The full quantum observable universe structure is recovered only at the base, $n = 1$; at higher levels descent recovers the Hopf structure, and the lemma does not claim that $(\\mathbf{C}, A_{n-1}, \\tau)$ is a quantum observable universe. Composing ascent with descent gives the <a1>descent projection</a1> $\\hat{\\tau}_n = \\ell_n \\circ \\mathfrak{d}_{n+1}$, an idempotent on $\\mathrm{End}_{\\mathbf{C}}(A_{n+1})$ whose image is the subalgebra of endomorphisms that factor through level $n$. The lifting obstructions and the descent eigenspaces of later sections both use this projection."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/direct-limit-algebra-su2.md:12
 msgid "Jet prolongation maps $\\ell_n \\colon \\mathrm{End}(J^n\\mathcal{O}(\\mathrm{SU}(2))) \\hookrightarrow \\mathrm{End}(J^{n+1}\\mathcal{O}(\\mathrm{SU}(2)))$ connect the levels. At level $n$, the algebra is $(3 + 3n)$-dimensional: $3$ dimensions from $\\mathfrak{su}(2)$ and $3n$ dimensions from the $n$-th order cotangent directions."
 msgstr "射流延拓映射 $\\ell_n \\colon \\mathrm{End}(J^n\\mathcal{O}(\\mathrm{SU}(2))) \\hookrightarrow \\mathrm{End}(J^{n+1}\\mathcal{O}(\\mathrm{SU}(2)))$ 连接各层级。在层级 $n$，该代数是 $(3 + 3n)$ 维的：$3$ 维来自 $\\mathfrak{su}(2)$，$3n$ 维来自 $n$ 阶余切方向。"
@@ -1134,13 +1150,13 @@ msgstr "设 $(\\mathbf{C}, A, \\tau)$ 是一个量子可观测宇宙，在 $A$ �
 msgid "Let $(\\mathbf{C}, A, \\tau)$ be an archimedean :refterm[quantum observable universe]{#quantum-observable-universe} over $\\mathbb{R}$ with :refterm[aether parameter]{#aether-parameter} $q > 1$ and causal-cone speed $c_q = q^{-1}/\\hbar_q = 1/(q-1)$ (<a0>speed of light</a0>). For a relativistic worldline of kinematic inertia $m_{\\mathrm{in}} \\in \\mathbb{R}$ moving at sub-cone velocity $|v| < c_q$ with Lagrangian $L(v) = -m_{\\mathrm{in}}\\,c_q\\sqrt{c_q^2 - v^2}$ and conjugate momentum $p(v) = \\partial L/\\partial v = m_{\\mathrm{in}}\\,c_q\\,v / \\sqrt{c_q^2 - v^2}$, the Legendre transform (<a1>categorical Hamiltonian</a1>) gives"
 msgstr "设 $(\\mathbf{C}, A, \\tau)$ 是 $\\mathbb{R}$ 上的一个阿基米德:refterm[量子可观测宇宙]{#quantum-observable-universe}，具有:refterm[以太参数]{#aether-parameter} $q > 1$ 与因果锥速度 $c_q = q^{-1}/\\hbar_q = 1/(q-1)$（<a0>光速</a0>）。对于运动学惯性为 $m_{\\mathrm{in}} \\in \\mathbb{R}$、以锥内速度 $|v| < c_q$ 运动、拉格朗日量为 $L(v) = -m_{\\mathrm{in}}\\,c_q\\sqrt{c_q^2 - v^2}$ 且共轭动量为 $p(v) = \\partial L/\\partial v = m_{\\mathrm{in}}\\,c_q\\,v / \\sqrt{c_q^2 - v^2}$ 的相对论性世界线，Legendre 变换（<a1>范畴哈密顿量</a1>）给出"
 
+#: folio/quantum-observable-universe/lifting-and-descent/categorical-jet-prolongation.md:1
+msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is abelian with biadditive $\\otimes$ (so that $\\ker m$, its square $I^2$ and the quotient $(A \\otimes A)/I^2$ exist), and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with $A$ commutative; let $I = \\ker(m \\colon A \\otimes A \\to A)$, and let $J^1(A) = (A \\otimes A)/I^2$ be the <a1>jet object</a1>. The section $\\ell \\colon A \\to J^1(A)$, $a \\mapsto [a \\otimes 1]$, and the jet evaluation $j^1 \\colon J^1(A) \\to A$ induced by $m$ are algebra maps with $j^1 \\circ \\ell = \\mathrm{id}_A$, so $A$ is a direct summand of $J^1(A)$ (<a2>jet object splitting</a2>). The jet object does not in general inherit the Frobenius–Hopf structure of $A$: over a field $k$ of characteristic zero and for $A = k[X]$ with $X$ primitive, no multiplicative comultiplication on $J^1(A)$ is compatible with both jet sections $a \\mapsto [a \\otimes 1]$ and $a \\mapsto [1 \\otimes a]$. The prolongation object of the :refterm[brane]{#brane} tower is therefore the tangent algebra $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$, of which $J^1(A)$ is the degree-$\\le 1$ part (<a3>jet prolongation</a3>)."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction.md:1
 msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring assumed Noetherian, with :refterm[aether parameter]{#aether-parameter} $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ (<a1>classical limit functor</a1>). The :defterm[classical limit obstruction]{#classical-limit-obstruction} of the quantum universe is the Hochschild cohomology group"
 msgstr "设 $(\\mathbf{C}, A)$ 是一个<a0>量子宇宙</a0>，其范畴 $\\mathbf{C}$ 是预加性的且 $\\otimes$ 双加性，令 $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$，这是一个假定为 Noether 的交换环，并设其具有:refterm[以太参数]{#aether-parameter} $q$ 与经典极限函子 $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$（<a1>经典极限函子</a1>）。该量子宇宙的:defterm[经典极限障碍]{#classical-limit-obstruction}是 Hochschild 上同调群"
-
-#: folio/quantum-observable-universe/lifting-and-descent/categorical-jet-prolongation.md:1
-msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with $A$ commutative; let $I = \\ker(m \\colon A \\otimes A \\to A)$, and let $J^1(A) = (A \\otimes A)/I^2$ be the <a1>jet object</a1>. The section $\\ell \\colon A \\to J^1(A)$, $a \\mapsto [a \\otimes 1]$, and the jet evaluation $j^1 \\colon J^1(A) \\to A$ induced by $m$ are algebra maps with $j^1 \\circ \\ell = \\mathrm{id}_A$, so $A$ is a direct summand of $J^1(A)$ (<a2>jet object splitting</a2>). The jet object does not in general inherit the Frobenius–Hopf structure of $A$: over a field $k$ of characteristic zero and for $A = k[X]$ with $X$ primitive, no multiplicative comultiplication on $J^1(A)$ is compatible with both jet sections $a \\mapsto [a \\otimes 1]$ and $a \\mapsto [1 \\otimes a]$. The prolongation object of the :refterm[brane]{#brane} tower is therefore the tangent algebra $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$, of which $J^1(A)$ is the degree-$\\le 1$ part (<a3>jet prolongation</a3>)."
-msgstr "设 $(\\mathbf{C}, A)$ 是一个<a0>量子宇宙</a0>，其范畴 $\\mathbf{C}$ 是预加性的且 $\\otimes$ 双加性，令 $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$，这是一个交换环，且 $A$ 是交换的；令 $I = \\ker(m \\colon A \\otimes A \\to A)$，并令 $J^1(A) = (A \\otimes A)/I^2$ 为<a1>射流对象</a1>。截面 $\\ell \\colon A \\to J^1(A)$，$a \\mapsto [a \\otimes 1]$，以及由 $m$ 诱导的射流求值 $j^1 \\colon J^1(A) \\to A$ 都是代数映射，满足 $j^1 \\circ \\ell = \\mathrm{id}_A$，所以 $A$ 是 $J^1(A)$ 的直和项（<a2>射流对象分裂</a2>）。射流对象一般不继承 $A$ 的 Frobenius–Hopf 结构：在特征零的域 $k$ 上，对 $A = k[X]$（$X$ 为本原元），$J^1(A)$ 上不存在同时与两个射流截面 $a \\mapsto [a \\otimes 1]$ 和 $a \\mapsto [1 \\otimes a]$ 相容的乘性余乘法。因此:refterm[膜]{#brane}塔的延拓对象是切代数 $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$，$J^1(A)$ 是其次数 $\\le 1$ 部分（<a3>射流延拓</a3>）。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli.md:3
 msgid "Let $\\{A_n\\}_{n \\geq 0}$ be the <a0>recursive brane tower</a0> with jet prolongations $A_n \\hookrightarrow A_{n+1}$, and assume, as in <a1>quantum lifting</a1>, that it produces a sequence of central extensions of gerbes"
@@ -1241,6 +1257,14 @@ msgstr "层级 1。$A_1 = J^1(A_0) = A_0 \\otimes \\Omega^1(A_0)$。由于 $\\Om
 #: folio/quantum-observable-universe/lifting-and-descent/recursive-brane-tower-su2.md:11
 msgid "Level 2. $A_2 = J^1(A_1) \\cong \\Gamma(J^2(\\mathrm{SU}(2)))$, the sections of the second jet bundle. Each representation factor gains another tensor with $V_1$, yielding summands of the form $(V_j \\otimes V_1 \\otimes V_1) \\otimes V_j^*$. The Clebsch–Gordan decomposition $V_1 \\otimes V_1 \\cong V_0 \\oplus V_1 \\oplus V_2$ bounds the spin growth: at level $2$, no irreducible summand exceeds spin $j + 2$."
 msgstr "层级 2。$A_2 = J^1(A_1) \\cong \\Gamma(J^2(\\mathrm{SU}(2)))$，即二阶射流丛的截面。每个表示因子再与 $V_1$ 作一次张量积，得到形如 $(V_j \\otimes V_1 \\otimes V_1) \\otimes V_j^*$ 的直和项。Clebsch–Gordan 分解 $V_1 \\otimes V_1 \\cong V_0 \\oplus V_1 \\oplus V_2$ 限制了自旋的增长：在层级 $2$，没有任何不可约直和项的自旋超过 $j + 2$。"
+
+#: folio/quantum-observable-universe/lifting-and-descent/cosimplicial-intro.md:1
+msgid "Lifting and descent have so far been treated one level at a time. This section asks whether all transitions of the :refterm[recursive brane tower]{#recursive-brane-tower} fit into one higher-categorical object, a cosimplicial crossed groupoid whose cofaces are jet prolongations and whose codegeneracies are descents. Yekutieli's theory of central extensions of gerbes \\cite{yekutieli2010} supplies the data."
+msgstr ""
+
+#: folio/quantum-observable-universe/lifting-and-descent/direct-limit-intro.md:1
+msgid "Lifting and descent move structure between adjacent levels; the levels taken together form a single algebra. This section passes to the colimit and establishes the structure on it that later sections need. The <a0>direct limit algebra</a0> is $\\mathcal{A}_\\infty = \\varinjlim_n \\mathrm{End}_{\\mathbf{C}}(A_n)$; in the smooth model a remark reads it as acting on the jet shell $J^\\infty E$."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/qu-to-qou.md:11
 msgid "Lifting criterion. Suppose a level transition is presented as a central extension $1 \\to \\mathcal{B} \\to \\mathcal{E} \\to \\mathcal{G} \\to 1$ of presheaves of groups, and suppose the level-$n$ torsor lifts locally on the overlaps of a cover. Then it lifts to an $\\mathcal{E}$-torsor if and only if its obstruction class in $\\check{H}^2(\\mathcal{B})$ is trivial."
@@ -1358,9 +1382,9 @@ msgstr "对于乘积，借助 Woronowicz--Peter--Weyl 正交性计算 Haar 态�
 msgid "On the Čech data of a fixed cover, with the gerbes modelled by group-valued transition data, the cocycle step reads: for lifts $\\xi$ through a homomorphism with central kernel of a cocycle $g$, the defect lies in the kernel and satisfies the $2$-cocycle identity. The passage from gerbes to this Čech model and the lifting theorem are cited inputs. $\\square$"
 msgstr "在固定覆盖的 Čech 数据上，gerbe 由群值转移数据建模，此时上闭链步骤表述为：对于上闭链 $g$ 经由具有中心核的同态的提升 $\\xi$，缺陷位于核中并满足 $2$-上闭链恒等式。从 gerbe 到这一 Čech 模型的过渡以及提升定理是引用的输入。$\\square$"
 
-#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md:1
-msgid "One builds the :refterm[brane]{#brane} tower level by level. The existence of each level depends on the vanishing of a :refterm[cohomological]{#cohomology} obstruction (a class in a second cohomology group that must vanish for the next level to exist). One measures this obstruction, identifies it as a quantum characteristic class, and uses it to upgrade a :refterm[quantum universe]{#quantum-universe} to a :refterm[quantum observable universe]{#quantum-observable-universe}. One uses Yekutieli's framework for central extensions of gerbes."
-msgstr "我们逐层构建:refterm[膜]{#brane}塔。每一层的存在性取决于某个:refterm[上同调]{#cohomology}障碍（第二上同调群中的一个类，必须消失才能存在下一层）的消失。我们度量这一障碍，将其识别为一个量子示性类，并用它把:refterm[量子宇宙]{#quantum-universe}升级为:refterm[量子可观测宇宙]{#quantum-observable-universe}。我们使用 Yekutieli 关于 gerbe 中心扩张的框架。"
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-complements-intro.md:3
+msgid "On the tower and its arithmetic: prolongation read from the <a0>Frobenius--Hopf structure</a0>, the tower as a <a1>jet-scheme tower</a1>, Reeb primes as <a2>orbits</a2>, and which of <a3>Yekutieli's hypotheses</a3> the axioms provide. On the obstruction and its Hochschild side: the <a4>Kummer filtration</a4> and its <a5>motivic-Galois reading</a5>, the <a6>motivic Galois character</a6>, what the <a7>HKR theorem</a7> does and does not say at $q \\neq 1$, and the <a8>circle action</a8> on Hochschild homology. On the direct limit: its <a9>archimedean realisation</a9>, the <a10>Lusztig integral form</a10>, its <a11>stack-like structure</a11>, the <a12>global vacuum</a12>, <a13>time</a13> through the jet tower, and the <a14>physical reading</a14> of the fermion--boson filter with <a15>fermionic twisted sectors</a15>. On descent: the <a16>archimedean boundary</a16>, reduction in dimensions <a17>zero</a17>, <a18>one</a18>, <a19>two</a19> and <a20>three</a20>, the <a21>fixed-point mechanism</a21>, and jet prolongation as <a22>formal descent</a22>. On the cosimplicial structure and its applications: the <a23>lifting triple</a23>, a <a24>reduction of the cosimplicial identities</a24>, blowup as a finite obstruction level, stated as a <a25>heuristic</a25> with its <a26>cohomological address</a26>, the <a27>knot sheaf</a27>, and the <a28>archimedean band</a28> of the gerbe extension."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/quantum-characteristic-classes-su2.md:1
 msgid "One computes the <a0>quantum characteristic classes</a0> for $G = \\mathrm{SU}(2)$ from the <a1>brane tower for SU(2)</a1>, separating the holomorphic/smooth unit band $\\mathcal{O}^{\\times}_{\\mathbb{CP}^1}$ from the discrete and Kummer bands $\\mathbb{Z}$ and $\\mu_n$."
@@ -1374,18 +1398,6 @@ msgstr "我们为 $A_1 = J^1\\mathcal{O}(\\mathrm{SU}(2))$（<a1>SU(2) 的射流
 msgid "One constructs the <a0>direct limit algebra</a0> $A_\\infty$ for $G = \\mathrm{SU}(2)$ from the <a1>brane tower for SU(2)</a1>."
 msgstr "我们由 <a1>SU(2) 的膜塔</a1>为 $G = \\mathrm{SU}(2)$ 构造<a0>正向极限代数</a0> $A_\\infty$。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/direct-limit-intro.md:3
-msgid "One defines the :refterm[direct limit algebra]{#direct-limit-algebra} $\\mathcal{A}_\\infty = \\varinjlim_n \\mathrm{End}_{\\mathbf{C}}(A_n)$. In the smooth case, this recovers $\\varinjlim \\Gamma(J^1\\mathcal{S}_n, \\mathrm{SU}_{q_n}(2))$. One interprets this colimit through three lenses: Lusztig's integral form, the profinite jet shell, and Yekutieli's twisted-deformation stack. One then identifies the unique $G_q$-invariant vacuum state functional on $\\mathcal{A}_\\infty$. Twisted quantization glues the local algebras globally across the tower via the obstruction class. The admissible Gröbner-style ordering (an order on words compatible with multiplication, as used for :refterm[Gröbner–Shirshov bases]{#groebner-shirshov-basis}) lifts to the colimit, providing the well-founded order essential for downstream sections."
-msgstr "我们定义:refterm[正向极限代数]{#direct-limit-algebra} $\\mathcal{A}_\\infty = \\varinjlim_n \\mathrm{End}_{\\mathbf{C}}(A_n)$。在光滑情形下，它重新得到 $\\varinjlim \\Gamma(J^1\\mathcal{S}_n, \\mathrm{SU}_{q_n}(2))$。我们从三个视角诠释这一余极限：Lusztig 整形式、射影有限射流壳，以及 Yekutieli 的扭形变叠。随后我们确定 $\\mathcal{A}_\\infty$ 上唯一的 $G_q$-不变真空态泛函。扭量子化借助障碍类将局部代数沿塔整体地粘合起来。容许的 Gröbner 式序（与乘法相容的词上的序，如用于:refterm[Gröbner–Shirshov 基]{#groebner-shirshov-basis}者）提升到余极限，提供后续各节所必需的良基序。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/sdescent-prelim-intro.md:1
-msgid "One describes how structure restricts from $A_{n+1}$ to $A_n$ in the :refterm[brane]{#brane} tower. One shows the restriction map $r_n \\colon A_n \\to A_{n-1}$ induces a surjective algebra homomorphism $\\mathfrak{d}_n$ on the endomorphism algebras. This map intertwines the $G_q$-actions. Each descending level inherits the complete :refterm[quantum observable universe]{#quantum-observable-universe} (QOU) structure. One composes ascent and descent to form the idempotent :refterm[descent projection]{#descent-involution} $\\hat{\\tau}_n = \\ell_n \\circ \\mathfrak{d}_{n+1}$. Its image isolates the descended subalgebra within $\\mathrm{End}_{\\mathbf{C}}(A_{n+1})$. One computes both mechanisms in the $\\mathrm{SU}(2)$ archimedean model. The lifting obstruction calculus requires both the descent projection and the surjectivity of $\\mathfrak{d}_n$."
-msgstr "我们描述结构如何在:refterm[膜]{#brane}塔中从 $A_{n+1}$ 限制到 $A_n$。我们证明限制映射 $r_n \\colon A_n \\to A_{n-1}$ 在自同态代数上诱导一个满的代数同态 $\\mathfrak{d}_n$。该映射与 $G_q$-作用相交织。每个下降层级都继承完整的:refterm[量子可观测宇宙]{#quantum-observable-universe}（QOU）结构。我们将上升与下降复合，构成幂等的:refterm[下降投影]{#descent-involution} $\\hat{\\tau}_n = \\ell_n \\circ \\mathfrak{d}_{n+1}$。其像在 $\\mathrm{End}_{\\mathbf{C}}(A_{n+1})$ 中分离出下降子代数。我们在 $\\mathrm{SU}(2)$ 阿基米德模型中计算这两种机制。提升障碍演算同时需要下降投影与 $\\mathfrak{d}_n$ 的满射性。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/mass-brane-intro.md:3
-msgid "One establishes that mass arises as a non-commutativity invariant of the direct-limit algebra. One proves that the categorical Euler characteristic $\\chi(A_n)$ is constant along the tower. This supplies the topological invariant for the :refterm[mass identity]{#mass-identity}. One constructs the mass as a categorical trace. One verifies this trace passes through the :refterm[brane]{#brane} tower and is the unique compatible :refterm[Frobenius pairing]{#frobenius-pairing}. One conjectures the specific form of homological shell condensation: the BB-stratified $E_\\infty^{p,>0}(n) = 0$ at the magic values of $n$."
-msgstr "我们确立：质量作为正向极限代数的一个非交换性不变量而产生。我们证明范畴 Euler 示性数 $\\chi(A_n)$ 沿塔保持不变。这为:refterm[质量恒等式]{#mass-identity}提供了拓扑不变量。我们将质量构造为一个范畴迹。我们验证该迹穿过:refterm[膜]{#brane}塔，并且是唯一相容的:refterm[Frobenius 配对]{#frobenius-pairing}。我们猜想同调壳凝聚的具体形式：在 $n$ 的幻数值处的 BB-分层 $E_\\infty^{p,>0}(n) = 0$。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/motivic-perpetual-obstruction-euler.md:1
 msgid "One expects the Kummer-tower perpetuity result (<a0>Kummer tower</a0>) to lift to a single algebraic statement at the level of the <a1>motivic Galois character</a1>. The <a2>motivic perpetual obstruction theorem</a2> proves the almost-everywhere form under a trace-growth hypothesis; the form below, with the exceptional places identified as the divisors of $\\chi(A)$, is conjectural."
 msgstr "我们预期 Kummer 塔永久性结果（<a0>Kummer 塔</a0>）可以提升为 <a1>motivic Galois 特征标</a1>层面上的单一代数陈述。<a2>motivic 永久障碍定理</a2>在一个迹增长假设下证明了几乎处处形式；下面的形式（其中例外位被确定为 $\\chi(A)$ 的因子）是猜想性的。"
@@ -1398,29 +1410,9 @@ msgstr "我们为 $\\mathrm{SU}(2)$ 的<a1>正向极限代数</a1>显式构造<a
 msgid "One explicitly realises the algebra $\\mathcal{A}_\\infty$ (<a0>direct limit algebra</a0>) as the Lusztig integral form of the quantised enveloping algebra $\\mathcal{U}_q(\\mathfrak{su}(2))$ \\cite{lusztig1993}. At each level $n$, one obtains the fibre algebra $\\mathrm{SU}_{q_n}(2)$ by specialising the $\\mathbb{Z}[q,q^{-1}]$-form $\\mathcal{U}^{\\mathbb{Z}}_q(\\mathfrak{su}(2))$ (<a1>aether parameter</a1>) along $q \\mapsto q_n \\in k^{\\times}$. The direct limit inherits the divided power basis $(E^{(m)}, F^{(m)}, K^{\\pm 1})$ from the integral form. The $q$-deformed scaling function $\\exp_q(r) - 1$ (equation <a2>eq:q-exp</a2>) regulates the transition between the divided power bases of the space-like and time-like resolvents."
 msgstr "我们将代数 $\\mathcal{A}_\\infty$（<a0>正向极限代数</a0>）显式实现为量子化包络代数 $\\mathcal{U}_q(\\mathfrak{su}(2))$ 的 Lusztig 整形式 \\cite{lusztig1993}。在每个层级 $n$，通过沿 $q \\mapsto q_n \\in k^{\\times}$ 特殊化 $\\mathbb{Z}[q,q^{-1}]$-形式 $\\mathcal{U}^{\\mathbb{Z}}_q(\\mathfrak{su}(2))$（<a1>以太参数</a1>）得到纤维代数 $\\mathrm{SU}_{q_n}(2)$。正向极限从整形式继承除幂基 $(E^{(m)}, F^{(m)}, K^{\\pm 1})$。$q$-形变标度函数 $\\exp_q(r) - 1$（方程 <a2>eq:q-exp</a2>）调节类空预解式与类时预解式的除幂基之间的过渡。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-intro.md:3
-msgid "One first establishes that the tangent algebra $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$, whose degree-$\\le 1$ part is the :refterm[jet object]{#categorical-jet} $J^1(A)$, carries a Hopf structure and fibre functor for which $A \\to T(A) \\to A$ are Hopf maps. No Frobenius form (:refterm[Frobenius pairing]{#frobenius-pairing}) is required at the levels above $A$. Iterating this procedure algebraically generates the :refterm[recursive brane tower]{#recursive-brane-tower} $\\{A_n\\}_{n \\geq 0}$. One then examines the smooth geometric model $J^1\\mathcal{S}_n$ and defines the :refterm[arc space]{#arc-space} $\\mathcal{L}(X)$, which assembles the levels into a single ind-scheme. This tower provides the formal carrier for defining torsion and transport."
-msgstr "我们首先确立：切代数 $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$（其 $\\le 1$ 次部分为:refterm[射流对象]{#categorical-jet} $J^1(A)$）带有 Hopf 结构与纤维函子，使得 $A \\to T(A) \\to A$ 为 Hopf 映射。在 $A$ 以上的层级不需要 Frobenius 形式（:refterm[Frobenius 配对]{#frobenius-pairing}）。以代数方式迭代这一过程，生成:refterm[递归膜塔]{#recursive-brane-tower} $\\{A_n\\}_{n \\geq 0}$。随后我们考察光滑几何模型 $J^1\\mathcal{S}_n$，并定义:refterm[弧空间]{#arc-space} $\\mathcal{L}(X)$，它把各层级汇集成单个 ind-概形。该塔为定义挠与输运提供了形式载体。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/p3-blowup-yekutieli-intro.md:1
 msgid "One identifies finite-time Navier-Stokes (NS) blowup with a finite obstruction level $n^*$ in the :refterm[brane]{#brane} tower. At this level, a velocity field ceases to lift. One encodes a counter-example by the :refterm[cohomological]{#cohomology} address $(v_0, T^*, \\Sigma, n^*, \\kappa_{n^*})$: initial data, blowup time, singular set, obstruction level, and the nonzero cohomology class $\\kappa_{n^*}$ that prevents the lift."
 msgstr "我们将有限时间 Navier-Stokes（NS）爆破等同于:refterm[膜]{#brane}塔中的一个有限障碍层级 $n^*$。在该层级，速度场不再能提升。我们用:refterm[上同调]{#cohomology}地址 $(v_0, T^*, \\Sigma, n^*, \\kappa_{n^*})$ 编码一个反例：初始数据、爆破时间、奇异集、障碍层级，以及阻止提升的非零上同调类 $\\kappa_{n^*}$。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-kummer-motivic-intro.md:1
-msgid "One incorporates the motivic enrichment of the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition}. The Kummer-filtration obstruction identifies the fermionic-twisted lifts. The Kummer tower organises this filtration. The Hochschild–Kummer connection (a comparison from the Kummer filtration to the Hochschild :refterm[cohomology]{#cohomology} of the aether algebra; compare :refterm[Hochschild homology]{#hochschild-homology}) interfaces with cyclic-homology data. One defines the <a0>adelic base ring</a0>, the :refterm[motivic base ring]{#motivic-base-ring} over it and its Galois character, and then the <a1>classical limit</a1> $q \\to 1$ together with its <a2>obstruction group</a2>. One establishes the motivic-perpetual-obstruction (proved via Route A: prime-ideal collapse, $C = a_0(-1) + 2 \\cdot a_1(-1)$)."
-msgstr "我们纳入:refterm[量子提升条件]{#yekutieli-lifting-condition}的 motivic 充实。Kummer 滤过障碍识别出费米子扭提升。Kummer 塔组织这一滤过。Hochschild–Kummer 联系（从 Kummer 滤过到以太代数的 Hochschild :refterm[上同调]{#cohomology}的比较；参见:refterm[Hochschild 同调]{#hochschild-homology}）与循环同调数据相衔接。我们定义<a0>阿代尔基环</a0>、其上的:refterm[motivic 基环]{#motivic-base-ring}及其 Galois 特征标，然后定义<a1>经典极限</a1> $q \\to 1$ 及其<a2>障碍群</a2>。我们确立 motivic 永久障碍（经由路径 A：素理想坍缩 $C = a_0(-1) + 2 \\cdot a_1(-1)$ 证明）。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md:3
-msgid "One introduces the categorical lifting condition. This abstracts the gerbe-theoretic content: an $R$-linear :refterm[rigid monoidal category]{#rigid-monoidal-category} $\\mathbf{C}$ satisfies the condition with respect to a central extension $1 \\to \\mathcal{B} \\to \\mathfrak{G}' \\to \\mathfrak{G} \\to 1$ when each object $x \\in \\mathfrak{G}$ carries a unique cohomology class $\\kappa(x) \\in H^2(\\mathcal{S}, \\mathcal{B})$ obstructing its lift. One identifies this obstruction in the brane-tower setting as a quantum characteristic class. One proves this class exists and is unique. The gerbe sequence arising from jet prolongation satisfies the :refterm[quantum lifting condition]{#yekutieli-lifting-condition}. The level-$n$ to level-$(n+1)$ lift exists if and only if $\\kappa_n = 0$."
-msgstr "我们引入范畴提升条件。它抽象出 gerbe 理论的内容：一个 $R$-线性:refterm[刚性幺半范畴]{#rigid-monoidal-category} $\\mathbf{C}$ 关于中心扩张 $1 \\to \\mathcal{B} \\to \\mathfrak{G}' \\to \\mathfrak{G} \\to 1$ 满足该条件，是指每个对象 $x \\in \\mathfrak{G}$ 带有唯一一个阻碍其提升的上同调类 $\\kappa(x) \\in H^2(\\mathcal{S}, \\mathcal{B})$。我们在膜塔情形中将这一障碍识别为一个量子示性类。我们证明该类存在且唯一。由射流延拓产生的 gerbe 序列满足:refterm[量子提升条件]{#yekutieli-lifting-condition}。从层级 $n$ 到层级 $(n+1)$ 的提升存在，当且仅当 $\\kappa_n = 0$。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/cosimplicial-intro.md:3
-msgid "One proceeds in three stages. First, one proposes a cosimplicial crossed groupoid structure on the :refterm[brane]{#brane} tower; that it satisfies the :refterm[cosimplicial identities]{#ccg-cosimplicial-identities} is <a0>conjectured</a0>, not yet proved. Second, assuming these identities, one translates them into the Yekutieli cocycle conditions, providing the obstruction theory for lifting morphisms from $A_n$ to $A_{n+1}$. Third, one assembles the cocycle data into the central-extension class governing the tower. This class reappears in fluid dynamics as the obstruction class $\\kappa_n$ controlling the $q$-Navier–Stokes degeneration."
-msgstr "我们分三个阶段进行。第一，在:refterm[膜]{#brane}塔上提出一个上单纯交叉群胚结构；它满足:refterm[上单纯恒等式]{#ccg-cosimplicial-identities}这一点是<a0>猜想</a0>，尚未证明。第二，假定这些恒等式成立，将其转化为 Yekutieli 上闭链条件，从而为将态射从 $A_n$ 提升到 $A_{n+1}$ 提供障碍理论。第三，将上闭链数据汇集为支配该塔的中心扩张类。该类在流体动力学中重新出现，作为控制 $q$-Navier–Stokes 退化的障碍类 $\\kappa_n$。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md:5
-msgid "One proves that a quantum universe equipped with observability and a categorical lift is a quantum observable universe. One interprets the obstruction class physically and connects it to the Kummer filtration. One introduces the :refterm[motivic Galois character]{#motivic-galois-character} $\\chi^{\\mathrm{mot}}_A$ to record the motivic refinement. It is conjectured that $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$."
-msgstr "我们证明：配备可观测性与范畴提升的量子宇宙是量子可观测宇宙。我们从物理上诠释障碍类，并将其与 Kummer 滤过联系起来。我们引入:refterm[motivic Galois 特征标]{#motivic-galois-character} $\\chi^{\\mathrm{mot}}_A$ 以记录 motivic 精化。猜想：当 $\\chi(A) \\neq 0$ 时，$\\chi^{\\mathrm{mot}}_A$ 在几乎每个有限位处非平凡。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md:9
 msgid "one statement of the cosimplicial Lie algebra and its Maurer–Cartan equation, whose solution set is the descent condition already present"
@@ -1429,10 +1421,6 @@ msgstr "关于上单纯 Lie 代数及其 Maurer–Cartan 方程的一个陈述�
 #: folio/quantum-observable-universe/lifting-and-descent/weak-equiv-invariance-proof.md:5
 msgid "One step. The restriction $a|_n$ of an observable to level $n$ is obtained from its restriction to level $n+1$ by the <a0>descent</a0> homomorphism, $a|_n = \\mathfrak{d}_{n+1}(a|_{n+1})$. Then"
 msgstr "一步情形。可观测量在层级 $n$ 上的限制 $a|_n$，由其在层级 $n+1$ 上的限制经<a0>下降</a0>同态 $a|_n = \\mathfrak{d}_{n+1}(a|_{n+1})$ 得到。于是"
-
-#: folio/quantum-observable-universe/lifting-and-descent/direct-limit-intro.md:5
-msgid "One uses this vacuum state and global gluing to define categorical mass in the Mass in the Brane Tower section."
-msgstr "我们在“膜塔中的质量”一节中利用该真空态与整体粘合来定义范畴质量。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-su2.md:1
 msgid "One verifies that the <a0>Quantum lifting condition</a0> holds in the :refterm[brane]{#brane} tower for $G = \\mathrm{SU}(2)$, extending <a1>quantum characteristic classes for SU(2)</a1>."
@@ -1593,10 +1581,6 @@ msgstr "规则"
 #: folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md:156
 msgid "S-poly pairs per level"
 msgstr "每层级的 S-多项式配对"
-
-#: folio/quantum-observable-universe/lifting-and-descent/cosimplicial-intro.md:5
-msgid "Scope note: The cosimplicial structure naturally hosts the :refterm[descent projection]{#descent-involution}. Readers comfortable with the explicit level-by-level arguments may treat this section as an abstract reformulation, extracting the explicit cocycle conditions only when required downstream."
-msgstr "范围说明：上单纯结构自然地容纳:refterm[下降投影]{#descent-involution}。熟悉显式逐层论证的读者可将本节视为一种抽象的重新表述，仅在后续需要时提取显式的上闭链条件。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md:69
 msgid "Set $r := 0$, $h := f$."
@@ -1810,10 +1794,6 @@ msgstr ":refterm[以太参数]{#aether-parameter} $q$ 处的:defterm[光速]{#in
 msgid "The :refterm[brane]{#brane} relation makes the structure recursive: each jet object $A_n$ is the base object — the brane — of $A_{n+1}$, and the comultiplication $\\Delta_n$ on $A_n$ encodes the $n$-th level connection. For $A = \\mathcal{O}(G)$ one has $A_n = \\mathcal{O}(T^n G)$ and $\\Delta_n$ is the comultiplication of the iterated tangent group; a Frobenius form on $A_n$, $n \\ge 1$, is not required."
 msgstr ":refterm[膜]{#brane}关系使该结构成为递归的：每个射流对象 $A_n$ 都是 $A_{n+1}$ 的基对象——即膜，而 $A_n$ 上的余乘法 $\\Delta_n$ 编码第 $n$ 层级的联络。对 $A = \\mathcal{O}(G)$，有 $A_n = \\mathcal{O}(T^n G)$，且 $\\Delta_n$ 是迭代切群的余乘法；不要求 $A_n$ 上有 Frobenius 形式 $n \\ge 1$。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/direct-limit-intro.md:1
-msgid "The :refterm[brane]{#brane} tower carries a coherent QOU structure at every level. The categorical lifting machinery ensures these levels assemble coherently. One now passes to the colimit and studies the emergent algebra."
-msgstr ":refterm[膜]{#brane}塔在每一层级都带有融贯的 QOU 结构。范畴提升机制确保这些层级融贯地组装起来。我们现在过渡到余极限，并研究涌现出的代数。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/classical-limit-functor-remark.md:1
 msgid "The :refterm[classical limit functor]{#classical-limit-functor} $\\mathcal{L}$ is exact but not full: quantum information is lost in the limit."
 msgstr ":refterm[经典极限函子]{#classical-limit-functor} $\\mathcal{L}$ 是正合的但不是满的：量子信息在极限中丢失。"
@@ -1826,10 +1806,6 @@ msgstr ":refterm[下降投影]{#descent-involution} $\\hat{\\tau}_n$（<a0>下�
 msgid "The :refterm[descent]{#descent} continues to a $1$-dimensional base ([:refterm[descent]{#descent} reduction](#rem:descent-reduction)), where the remaining two directions collapse to the longitudinal $\\mathrm{U}(1)$ backbone."
 msgstr ":refterm[下降]{#descent}继续到 $1$ 维的底（[:refterm[下降]{#descent}约化](#rem:descent-reduction)），在那里其余两个方向坍缩为纵向 $\\mathrm{U}(1)$ 骨架。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/descent-intro.md:1
-msgid "The :refterm[descent]{#descent} machinery connects the infinite :refterm[brane]{#brane} tower to finite-dimensional geometry. Given a :refterm[quantum observable universe]{#quantum-observable-universe} $(\\mathbf{C}, A, \\tau)$ with brane tower $\\{A_n\\}_{n \\geq 0}$ (<a0>recursive brane tower</a0>), the :refterm[descent]{#descent} lemma ([:refterm[descent]{#descent} lemma](#lem:descent)) shows that restriction down the tower is split by the ascent and, for $A = \\mathcal{O}(G)$, is a Hopf map, and that the induced descent map on endomorphisms is a surjective, equivariant algebra homomorphism on the block-diagonal subalgebra. Only the base level $A_0 = A$ carries the full QOU structure. The :refterm[descent projection]{#descent-involution} (<a1>descent projection</a1>) then splits each $A_n$ into eigenspaces whose direct limit recovers the physical algebra. One now develops this :refterm[descent projection]{#descent-involution}, its eigenspace decomposition, and the resulting mass-decomposition formula."
-msgstr ":refterm[下降]{#descent}机制将无穷的:refterm[膜]{#brane}塔与有限维几何联系起来。给定一个:refterm[量子可观测宇宙]{#quantum-observable-universe} $(\\mathbf{C}, A, \\tau)$ 及其膜塔 $\\{A_n\\}_{n \\geq 0}$（<a0>递归膜塔</a0>），:refterm[下降]{#descent}引理（[:refterm[下降]{#descent}引理](#lem:descent)）表明：沿塔向下的限制被上升分裂，并且对 $A = \\mathcal{O}(G)$ 是 Hopf 映射；而在自同态上诱导的下降映射是分块对角子代数上满的、等变的代数同态。只有基础层级 $A_0 = A$ 带有完整的 QOU 结构。:refterm[下降投影]{#descent-involution}（<a1>下降投影</a1>）随后将每个 $A_n$ 分裂为本征空间，其正向极限重新得到物理代数。我们现在发展这一:refterm[下降投影]{#descent-involution}、其本征空间分解，以及由此得到的质量分解公式。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/descent-reduction.md:7
 msgid "The :refterm[descent]{#descent} need not terminate here; a further step carries $M_k$ to a zero-dimensional base ([:refterm[descent]{#descent} reduction to zero](#rem:descent-reduction-zero))."
 msgstr ":refterm[下降]{#descent}不必在此终止；再进一步可将 $M_k$ 带到零维的底（[:refterm[下降]{#descent}约化到零维](#rem:descent-reduction-zero)）。"
@@ -1838,9 +1814,9 @@ msgstr ":refterm[下降]{#descent}不必在此终止；再进一步可将 $M_k$ 
 msgid "The :refterm[jet object]{#categorical-jet} $J^1(A) = (A \\otimes A)/I^2$, $I = \\ker m$, contains $A$ as a direct summand with complement the Kähler differentials $\\Omega^1_{A/R} = I/I^2$."
 msgstr ":refterm[射流对象]{#categorical-jet} $J^1(A) = (A \\otimes A)/I^2$（$I = \\ker m$）包含 $A$ 作为直和项，其补为 Kähler 微分 $\\Omega^1_{A/R} = I/I^2$。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/cosimplicial-intro.md:1
-msgid "The :refterm[recursive brane tower]{#recursive-brane-tower} carries a higher-categorical structure organising the transitions between levels into a cosimplicial crossed groupoid. Yekutieli's framework for central extensions of gerbes \\cite{yekutieli2010} supplies exactly the triples $(x, g, a)$ required to define the face and degeneracy maps."
-msgstr ":refterm[递归膜塔]{#recursive-brane-tower}带有一个高阶范畴结构，将层级之间的转移组织成一个上单纯交叉群胚。Yekutieli 关于 gerbe 中心扩张的框架 \\cite{yekutieli2010} 恰好提供了定义面映射与退化映射所需的三元组 $(x, g, a)$。"
+#: folio/quantum-observable-universe/lifting-and-descent/betti-harmonic-intro.md:3
+msgid "The <a0>Betti numbers</a0> of the levels $\\mathcal{S}_n$ are computed from the Leray--Serre spectral sequence of each frame-bundle fibration. The <a1>$q$-harmonic basis</a1> consists of adjoint-valued harmonic $1$-forms satisfying a self-duality condition, and its <a2>weight-space decomposition</a2> splits it into longitudinal modes along the $\\mathrm{U}(1)$ backbone and ladder modes. The central definition is the <a3>fermion--boson classification</a3>: a basis form $\\alpha$ is fermionic when its commutator with the curvature $[F_A, \\alpha]$ is nonzero and bosonic when it vanishes; a <a4>remark</a4> interprets the two classes as matter and radiation. Summing the basis over all levels gives the <a5>distributional connection</a5> at the limit, which the descent and cosimplicial sections use."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction-properties.md:1
 msgid "The <a0>classical limit obstruction</a0> sits in a Hochschild tower whose vanishing controls flatness of the $q \\to 1$ deformation."
@@ -1849,6 +1825,10 @@ msgstr "<a0>经典极限障碍</a0>位于一个 Hochschild 塔中，该塔的消
 #: folio/quantum-observable-universe/lifting-and-descent/euler-char-stability-proof.md:3
 msgid "The <a0>jet prolongation</a0> gives, at each level, the splitting $r_{n+1} \\circ \\ell_{n+1} = \\mathrm{id}_{A_n}$, which exhibits $A_n$ as a direct summand of $A_{n+1}$, $A_{n+1} \\cong A_n \\oplus C_n$. It gives nothing more about the rigidity data: $\\mathrm{ev}_{n+1}$ and $\\mathrm{ev}_n$ are morphisms out of different objects, and no Frobenius form on $A_{n+1}$ is supplied that could relate them. Additivity is therefore the only link between consecutive levels, and it yields"
 msgstr "<a0>射流延拓</a0>在每一层级给出分裂 $r_{n+1} \\circ \\ell_{n+1} = \\mathrm{id}_{A_n}$，它将 $A_n$ 展示为 $A_{n+1}$ 的直和项，$A_{n+1} \\cong A_n \\oplus C_n$。关于刚性数据它没有给出更多信息：$\\mathrm{ev}_{n+1}$ 与 $\\mathrm{ev}_n$ 是从不同对象出发的态射，且没有提供 $A_{n+1}$ 上能将二者联系起来的 Frobenius 形式。因此可加性是相邻层级之间的唯一联系，它给出"
+
+#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-kummer-motivic-intro.md:3
+msgid "The <a0>Kummer tower</a0> stacks the Kummer sequences for all $n$ and explains why the obstruction persists at all but finitely many levels when $\\chi \\neq 0$. To state this over all places at once the section defines the <a1>adelic base ring</a1>, the <a2>motivic base ring</a2> and the <a3>motivic Galois character</a3> of the aether; a remark relates the Kummer filtration to Hochschild cohomology. The central arithmetic result is the <a4>motivic perpetual obstruction</a4>: under a growth bound on the Frobenius trace, the local character is non-trivial at every finite place outside a finite set. The sharper form, with the exceptional places identified as divisors of $\\chi(A)$, is a <a5>conjecture</a5>."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md:6
 msgid "the <a0>lifting condition</a0> and the <a1>quantum characteristic classes</a1> cite only the Čech-theoretic classification of central extensions of gerbes, which needs no nilpotence"
@@ -1862,9 +1842,21 @@ msgstr "<a0>提升命题</a0>援引 Yekutieli 关于 gerbe 中心扩张与扭形
 msgid "The <a0>quantum characteristic class</a0> $\\kappa_n$ is defined as this obstruction for the transition from level $n$ to level $n+1$. So the extensions satisfy the <a1>Quantum lifting condition</a1>, and the Hopf lift over $T(A)$ exists if and only if $\\kappa_n = 0$."
 msgstr "<a0>量子示性类</a0> $\\kappa_n$ 被定义为从层级 $n$ 到层级 $n+1$ 的转移的这一障碍。因此这些扩张满足<a1>量子提升条件</a1>，且 $T(A)$ 上的 Hopf 提升存在当且仅当 $\\kappa_n = 0$。"
 
+#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md:3
+msgid "The <a0>quantum lifting condition</a0> abstracts the gerbe-theoretic content: for a central extension $1 \\to \\mathcal{B} \\to \\mathfrak{G}' \\to \\mathfrak{G} \\to 1$ banded by an abelian sheaf, each object carries a class in $H^2(\\mathcal{S}, \\mathcal{B})$ obstructing its lift. In the tower this class is the <a1>quantum characteristic class</a1> $\\kappa_n$, which <a2>exists</a2> and is <a3>unique</a3> as a cohomology class. <a4>Lifting in the brane tower</a4> then states, under the hypothesis that the stacks of Hopf lifts are gerbes forming central extensions, that the lift from level $n$ to level $n+1$ exists exactly when $\\kappa_n = 0$."
+msgstr ""
+
+#: folio/quantum-observable-universe/lifting-and-descent/mass-brane-intro.md:3
+msgid "The <a0>stability proposition</a0> separates two stable quantities. The categorical trace of the identity is constant along the tower when every new complement has quantum dimension zero, and is otherwise additive in those dimensions; the Euler characteristic of the base curve is unchanged because prolongation alters only the bundle data over it. A second proof treats the archimedean realisation. The growth result is the <a1>lower bound on the branched brane-tower weight</a1>: the weight vanishes below three levels, which is forced since no smaller Young diagram contains $(2,1)$, and is at least $\\tfrac{1}{30}(\\sqrt{2})^k$ from $k = 3$ on, as a weaker form of a proved super-exponential square bound. Its consequence is that <a2>linear level selection is excluded</a2>: an exponentially growing weight cannot be bounded by an extensive, linear binding, so a selected jet level can grow at most logarithmically."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/global-gluing-interpretation.md:1
 msgid "The <a0>vacuum state</a0> is well-defined globally despite local non-commutativity. In the archimedean realisation, this manifests as the global gluing of the local algebras $\\mathcal{O}_{q(p)}(\\mathrm{SU}(2))$ over the manifold $M$."
 msgstr "尽管存在局部非交换性，<a0>真空态</a0>在整体上是良定义的。在阿基米德实现中，这表现为局部代数 $\\mathcal{O}_{q(p)}(\\mathrm{SU}(2))$ 在流形 $M$ 上的整体粘合。"
+
+#: folio/quantum-observable-universe/lifting-and-descent/causal-cone-energy-momentum-intro.md:1
+msgid "The $q$-connection weighs its spatial part by $q^{-1}$ and its temporal part by $\\hbar_q = 1 - q^{-1}$; their ratio is a speed fixed by the aether parameter alone. This section defines that ratio as the <a0>speed of light</a0> $c_q = 1/(q-1)$, read as a Lieb--Robinson velocity, and derives the kinematics it forces. Over any aether algebra in which $q - 1$ is a unit, the <a1>energy--momentum relation</a1> $E^2 - p^2 c_q^2 = (m\\,c_q^2)^2$ is an algebraic identity once $E$ and $p$ are defined from a Lorentz factor for $c_q$. In an archimedean quantum observable universe with $q > 1$, the Legendre transform of the relativistic worldline Lagrangian realises the same relation, with <a2>rest energy</a2> $E = m\\,c_q^2$. The first statement needs no analysis; the second uses the real structure only to write the Lagrangian and its Legendre transform."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/reeb-primes-as-orbits.md:3
 msgid "The $q$-deformation replaces this static counting with a continuous dynamical system. The derivation $\\xi_q$ generates a continuous flow on the :refterm[aether]{#aether} algebra $A$. The closed orbits of this flow—the periodic trajectories of $\\phi_t^q$—map to the prime ideals of the underlying geometry. A prime ceases to be a discrete point; it forms a closed orbit winding through the :refterm[brane]{#brane} tower (<a0>recursive brane tower</a0>)."
@@ -1918,10 +1910,6 @@ msgstr "带层为 $\\mathcal{B} = \\mathcal{O}^{\\times}_{\\mathbb{CP}^1}$。"
 msgid "The base is stable because it is never modified. By the construction of the <a0>recursive brane tower</a0>, the passage from level $n$ to level $n+1$ replaces the bundle data over $M_0$ (the fibre and its structure group) and leaves $M_0$ itself unchanged. So $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g(M_0)$ is the same at every level, which is part (2)."
 msgstr "底是稳定的，因为它从未被修改。按照<a0>递归膜塔</a0>的构造，从层级 $n$ 到层级 $n+1$ 的过渡替换 $M_0$ 上的丛数据（纤维及其结构群），而 $M_0$ 本身保持不变。故 $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g(M_0)$ 在每一层级都相同，这就是第 (2) 部分。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/betti-harmonic-intro.md:3
-msgid "The Betti numbers of the :refterm[brane]{#brane} tower track the dimensions $b_k(A_n)$ packaged by the Euler characteristic. The $q$-harmonic basis chooses representatives compatible with the :refterm[aether parameter]{#aether-parameter}, splitting by $\\mathrm{SU}(2)$ weight. The algebraic filter $[\\text{--}, F]$ then classifies this basis into commuting (bosonic) and anti-commuting (fermionic) sectors. The distributional connection at the limit prepares the geometry for descent."
-msgstr ":refterm[膜]{#brane}塔的 Betti 数追踪由 Euler 示性数打包的维数 $b_k(A_n)$。$q$-调和基选取与:refterm[以太参数]{#aether-parameter}相容的代表元，按 $\\mathrm{SU}(2)$ 权分裂。代数滤子 $[\\text{--}, F]$ 随后将该基分类为交换（玻色）扇区与反交换（费米）扇区。极限处的分布联络为下降准备好几何。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof.md:11
 msgid "The boundary lands in the centre. The boundary sends a unit $a$ to the scalar $\\partial(a) = a \\cdot \\mathbf{1}$. Scalars multiply as their coefficients do, $(ab)\\cdot\\mathbf{1} = (a\\cdot\\mathbf{1})(b\\cdot\\mathbf{1})$, so $\\partial$ is a homomorphism, and a scalar commutes with every element, so the image of $\\partial$ is central in $G$. For this to make sense, $G$ must contain the scalars $a \\cdot \\mathbf{1}$, $a \\in \\mathcal{O}_M^{\\times}$. The statement takes $G$ to be the group of invertible sections of the level-$n$ algebra $\\mathrm{SU}_{q_n}(2)$ and assumes it contains these scalars. The assumption does not hold for the compact matrix group $\\mathrm{SU}(2)$ itself, whose only scalars are $\\pm \\mathbf{1}$; there the same argument applies to the restriction of $\\partial$ to the units with values in $\\{\\pm 1\\}$."
 msgstr "边界映射落在中心中。边界映射将单位 $a$ 送到标量 $\\partial(a) = a \\cdot \\mathbf{1}$。标量按其系数相乘，即 $(ab)\\cdot\\mathbf{1} = (a\\cdot\\mathbf{1})(b\\cdot\\mathbf{1})$，故 $\\partial$ 是同态；而标量与每个元素交换，故 $\\partial$ 的像在 $G$ 中是中心的。为使此有意义，$G$ 必须包含标量 $a \\cdot \\mathbf{1}$，$a \\in \\mathcal{O}_M^{\\times}$。陈述将 $G$ 取为层级 $n$ 代数 $\\mathrm{SU}_{q_n}(2)$ 的可逆截面群，并假设它包含这些标量。该假设对紧矩阵群 $\\mathrm{SU}(2)$ 本身不成立，其标量仅有 $\\pm \\mathbf{1}$；此时同一论证适用于 $\\partial$ 在取值于 $\\{\\pm 1\\}$ 的单位上的限制。"
@@ -1933,10 +1921,6 @@ msgstr "分支膜塔权重 $w_{\\mathrm{std}}(k) = \\mathbb{E}_{\\mathrm{Planch}
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md:7
 msgid "the categorical condition is that $\\Omega^{1}(A)$ be a dualisable object of constant rank — Kähler differentials finitely generated projective, which for a finitely generated algebra is formal smoothness \\cite{hartshorne-1977}; it is the hypothesis the Hochschild–Kostant–Rosenberg theorem needs as well \\cite{hkr-1962}"
 msgstr "范畴条件是 $\\Omega^{1}(A)$ 为常秩的可对偶化对象——Kähler 微分是有限生成投射的，这对有限生成代数而言即为形式光滑性 \\cite{hartshorne-1977}；这也是 Hochschild–Kostant–Rosenberg 定理所需的假设 \\cite{hkr-1962}"
-
-#: folio/quantum-observable-universe/lifting-and-descent/lifting-intro.md:1
-msgid "The categorical jet object $J^1(A)$ (<a0>categorical jet</a0>) exactly encodes the first-order deformations of the :refterm[Frobenius–Hopf]{#frobenius-hopf-aether} object. This section develops the lifting programme: formally promoting a :refterm[quantum observable universe]{#quantum-observable-universe} on $A$ to one on $J^1(A)$, and recursively iterating to construct the :refterm[brane]{#brane} tower."
-msgstr "范畴射流对象 $J^1(A)$（<a0>范畴射流</a0>）恰好编码:refterm[Frobenius–Hopf]{#frobenius-hopf-aether} 对象的一阶形变。本节发展提升纲领：将 $A$ 上的:refterm[量子可观测宇宙]{#quantum-observable-universe}形式地提升为 $J^1(A)$ 上的量子可观测宇宙，并递归迭代以构造:refterm[膜]{#brane}塔。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/euler-char-stability.md:3
 msgid "The categorical trace. Write $A_{n+1} \\cong A_n \\oplus C_n$ for the splitting supplied by the <a0>jet prolongation</a0>. If each complement $C_n$ is dualisable with quantum dimension $\\dim_q(C_n) = 0$, then $\\mathrm{tr}(\\mathrm{id}_{A_{n+1}}) = \\mathrm{tr}(\\mathrm{id}_{A_n})$ in $\\mathrm{End}(\\mathbf{1}) \\cong R$, and hence $\\mathrm{tr}(\\mathrm{id}_{A_n}) = \\mathrm{tr}(\\mathrm{id}_{A_0})$ for all $n \\geq 0$. Without that hypothesis the trace is only additive: $\\mathrm{tr}(\\mathrm{id}_{A_{n+1}}) = \\mathrm{tr}(\\mathrm{id}_{A_n}) + \\dim_q(C_n)$."
@@ -1957,6 +1941,14 @@ msgstr "Čech–de Rham 双复形及其 Lie 代数"
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-su2.md:3
 msgid "The central extensions. The brane tower for $\\mathrm{SU}(2)$ produces a central extension of gerbes on $\\mathcal{S} = \\mathbb{CP}^1$ at each level:"
 msgstr "中心扩张。$\\mathrm{SU}(2)$ 的膜塔在每一层级上于 $\\mathcal{S} = \\mathbb{CP}^1$ 上产生一个 gerbe 的中心扩张："
+
+#: folio/quantum-observable-universe/lifting-and-descent/descent-intro.md:3
+msgid "The central result is the <a0>eigenspace decomposition</a0>: the descent projection splits $\\mathrm{End}_{\\mathbf{C}}(A_{n+1})$ into the descended subalgebra, its image, of endomorphisms that factor through level $n$, and the transient complement, its kernel, of endomorphisms new at level $n+1$. The fermion--boson filter refines the splitting: longitudinal (bosonic) modes lie in the descended part, while ladder (fermionic) modes divide between the two. The second half locates the new part geometrically. The <a1>defining boundary</a1> of a level consists of the subobjects on which restriction has a nonzero kernel, and its <a2>structure</a2> is proved: it is non-empty whenever the level below has nonzero differentials, it has real codimension at least two under an analytic assumption in the archimedean realisation, and the descent projection acts on it as an idempotent. That each degeneration locus carries an exceptional simple object and that the fixed subobjects match the monodromy of the quantum characteristic classes is a <a3>conjecture</a3>. A closing remark reads the boundary at the first level as a chirality interface."
+msgstr ""
+
+#: folio/quantum-observable-universe/lifting-and-descent/direct-limit-intro.md:3
+msgid "The central result is the <a0>vacuum state</a0>. When $\\mathrm{End}_{\\mathbf{C}}(A_0)$ is spanned by the identity and ascent and retraction preserve units and counits, there is a unique normalised functional on $\\mathcal{A}_\\infty$ compatible with the descent maps of every level, and it is invariant under the quantum gauge group. The proof uses the descent lemma at each level, which is why the descent preliminaries come first. In the smooth archimedean realisation, <a1>global gluing</a1> shows, assuming the local deformations form a twisted associative deformation in Yekutieli's sense, that they glue to a global sheaf unique up to gauge equivalence; a remark records the twisted-quantization theorem it relies on. Finally the braiding-induced ordering <a2>extends through the jet tower</a2>: it is admissible and well-founded at each level and on the union, so Gröbner--Shirshov reduction terminates there. The <a3>jet-stratified reduction</a3> organises that reduction by level, and a closing remark records a computational benchmark of it, which is a measurement and not a mathematical statement."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/s1-action-and-loop-space.md:3
 msgid "The circle on the loop space. Let $X$ be a space with trivial fundamental group and $LX = \\mathrm{Map}(S^{1}, X)$ its free loop space, on which the circle acts by rotating loops. Jones's theorem identifies the Hochschild homology of the singular cochain algebra of $X$ with the cohomology of $LX$, $HH_{\\bullet}(C^{\\bullet}(X)) \\cong H^{\\bullet}(LX)$, and identifies the circle-equivariant cohomology of $LX$ with the negative cyclic homology of the same algebra \\cite{jones1987-cyclic}. For the algebra of functions on a smooth manifold the <a0>Hochschild–Kostant–Rosenberg theorem</a0> gives instead $HH_{\\bullet}(C^{\\infty}(X)) \\cong \\Omega^{\\bullet}(X)$, the differential forms; the two statements are the two sides of the same picture, one for the topology of $X$ and one for its smooth structure \\cite{loday-1998}."
@@ -2038,9 +2030,17 @@ msgstr "交叉结构由 $1$-态射 $g_{ij}^{(n)}$ 经由 $\\mathrm{SU}_{q_n}(2)$
 msgid "The deformation-theoretic obstruction (Hochschild) and the gerbe-theoretic obstruction (Yekutieli) present two views of the same class. The Kummer filtration pulls back to a filtration on $HH^2$ measuring the $n$-divisibility of deformation obstructions \\cite{yekutieli2010}."
 msgstr "形变理论障碍（Hochschild）与 gerbe 理论障碍（Yekutieli）呈现同一个类的两种视角。Kummer 滤过拉回为 $HH^2$ 上的一个滤过，度量形变障碍的 $n$-可除性 \\cite{yekutieli2010}。"
 
+#: folio/quantum-observable-universe/lifting-and-descent/localized-knot-intro.md:1
+msgid "The descent and lifting results of the chapter are algebraic, stated over a general ring. This section collects two things that need more: a definition that places a knot at a point, and the archimedean arguments that some of the chapter's results rely on."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/descent-lemma-su2.md:3
 msgid "The descent map. The descent $\\mathfrak{d}_1 \\colon \\mathrm{End}(J^1\\mathcal{O}(\\mathrm{SU}(2))) \\to \\mathrm{End}(\\mathcal{O}(\\mathrm{SU}(2)))$ sends a jet-level endomorphism to its base-level shadow by averaging over the cotangent fibre directions."
 msgstr "下降映射。下降 $\\mathfrak{d}_1 \\colon \\mathrm{End}(J^1\\mathcal{O}(\\mathrm{SU}(2))) \\to \\mathrm{End}(\\mathcal{O}(\\mathrm{SU}(2)))$ 通过在余切纤维方向上取平均，将射流层级的自同态送到其基础层级的影子。"
+
+#: folio/quantum-observable-universe/lifting-and-descent/descent-intro.md:1
+msgid "The descent projection of the preliminaries is an idempotent; the harmonic basis of the previous section sorts modes into bosonic and fermionic. This section combines the two to say which part of each level is inherited from below and which is new, and where in a level the new part lives."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/descent-condition.md:4
 msgid "the deviations satisfy the twisted $2$-cocycle condition"
@@ -2054,6 +2054,10 @@ msgstr "微分分次 Lie 代数这一半（形式性、$L_\\infty$ 机制）\\ci
 msgid "The direct limit algebra $\\mathcal{A}_\\infty$ (<a0>direct limit algebra</a0>) is a global \"stack-like\" version of the local $\\mathrm{SU}_q(2)$ deformations. At each point $p \\in M$, the fibre algebra $\\mathcal{O}_{q(p)}(\\mathrm{SU}(2))$ defines a local twisted deformation \\cite{yekutieli2008}. The direct limit assembles these into a global object on the jet shell $J^\\infty E$ (<a1>jet shell</a1>)."
 msgstr "正向极限代数 $\\mathcal{A}_\\infty$（<a0>正向极限代数</a0>）是局部 $\\mathrm{SU}_q(2)$ 形变的整体“类叠”版本。在每个点 $p \\in M$ 处，纤维代数 $\\mathcal{O}_{q(p)}(\\mathrm{SU}(2))$ 定义一个局部扭形变 \\cite{yekutieli2008}。正向极限将这些组装为射流壳 $J^\\infty E$（<a1>射流壳</a1>）上的整体对象。"
 
+#: folio/quantum-observable-universe/lifting-and-descent/mass-brane-intro.md:1
+msgid "The direct limit gathers all levels of the tower; before mass can be read from it, one needs to know which quantities survive prolongation and how fast the tower grows. This section answers both questions. The categorical definition of mass and its identity are developed in <a0>Mass Analysis</a0>; the results here are the invariants and growth bounds that it uses."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/direct-limit-algebra-su2.md:14
 msgid "The direct limit. The direct limit algebra is:"
 msgstr "正向极限。正向极限代数为："
@@ -2061,10 +2065,6 @@ msgstr "正向极限。正向极限代数为："
 #: folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces-proof.md:3
 msgid "The direct sum. The <a0>descent lemma</a0> gives $\\mathfrak{d}_{n+1} \\circ \\ell_n = \\mathrm{id}$, so $\\hat{\\tau}_n^2 = \\ell_n \\circ (\\mathfrak{d}_{n+1} \\circ \\ell_n) \\circ \\mathfrak{d}_{n+1} = \\hat{\\tau}_n$. Write any $\\alpha \\in \\mathrm{End}_{\\mathbf{C}}(A_{n+1})$ as"
 msgstr "直和。<a0>下降引理</a0>给出 $\\mathfrak{d}_{n+1} \\circ \\ell_n = \\mathrm{id}$，故 $\\hat{\\tau}_n^2 = \\ell_n \\circ (\\mathfrak{d}_{n+1} \\circ \\ell_n) \\circ \\mathfrak{d}_{n+1} = \\hat{\\tau}_n$。将任意 $\\alpha \\in \\mathrm{End}_{\\mathbf{C}}(A_{n+1})$ 写为"
-
-#: folio/quantum-observable-universe/lifting-and-descent/mass-brane-intro.md:1
-msgid "The direct-limit algebra provides the arena for a categorical notion of mass. One defines mass as a Frobenius trace. One shows it is well-defined and unique. One connects it to the obstruction class through Euler-characteristic stability, and the section closes by bounding the <a0>growth of the branched brane-tower weight</a0> from below."
-msgstr "正向极限代数为范畴化的质量概念提供了舞台。我们将质量定义为 Frobenius 迹。我们证明它是良定义且唯一的。我们通过 Euler 示性数稳定性将它与障碍类联系起来，本节最后从下方界定<a0>分支膜塔权重的增长</a0>。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/quantum-gap-collapse-serre-remark.md:13
 msgid "The duality. For the section ring of $L = \\omega$, the graded canonical module is $\\omega_R = \\bigoplus_{n} H^0(\\mathcal{B}_{\\mathrm{cl}}, \\omega \\otimes \\omega^{\\otimes n}) = R(1)$, cited \\cite{goto-watanabe-1978}. The shift $1$ is the $a$-invariant $2 + 3 - 4$ of the complete intersection. Degree by degree, $\\omega_R \\cong R(1)$ is Serre duality $H^1(\\mathcal{B}_{\\mathrm{cl}}, L) \\cong H^0(\\mathcal{B}_{\\mathrm{cl}}, \\omega \\otimes L^{-1})^\\vee$ for $L = \\omega^{\\otimes k}$, cited \\cite{hartshorne-1977}."
@@ -2078,13 +2078,13 @@ msgstr "自同态代数。空间 $A_1 \\cong \\mathcal{O}(\\mathrm{SU}(2)) \\oti
 msgid "The Euler characteristic of the base. $\\chi_{\\mathrm{eu}}(M_0)$ is unchanged, because prolongation alters the bundle data over $M_0$ and never $M_0$ itself."
 msgstr "底的 Euler 示性数。$\\chi_{\\mathrm{eu}}(M_0)$ 保持不变，因为延拓改变的是 $M_0$ 上的丛数据，而从不改变 $M_0$ 本身。"
 
+#: folio/quantum-observable-universe/lifting-and-descent/betti-harmonic-intro.md:1
+msgid "The Euler characteristic of the previous section is an alternating sum; to use the tower's cohomology mode by mode, one needs its individual Betti numbers and a basis of harmonic forms. This section supplies both in the archimedean realisation and sorts the basis by how it interacts with curvature. Apart from one definition, its blocks are remarks: they describe structure rather than prove new statements."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/euler-char-stability.md:6
 msgid "The Euler characteristic of the total space $\\mathcal{S}_n$ is not stable: for the projectivised frame bundle $S^2 \\hookrightarrow \\mathcal{S}_{n+1} \\to \\mathcal{S}_n$, multiplicativity gives $\\chi_{\\mathrm{eu}}(\\mathcal{S}_{n+1}) = 2\\,\\chi_{\\mathrm{eu}}(\\mathcal{S}_n)$."
 msgstr "全空间的 Euler 示性数 $\\mathcal{S}_n$ 不稳定：对射影化标架丛 $S^2 \\hookrightarrow \\mathcal{S}_{n+1} \\to \\mathcal{S}_n$，乘性给出 $\\chi_{\\mathrm{eu}}(\\mathcal{S}_{n+1}) = 2\\,\\chi_{\\mathrm{eu}}(\\mathcal{S}_n)$。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/betti-harmonic-intro.md:1
-msgid "The Euler characteristic stabilizes along the tower, aggregating Hodge-theoretic data. One now refines this aggregate into Betti numbers, fixes a $q$-harmonic basis, and filters the basis into fermionic and bosonic sectors via the curvature commutator."
-msgstr "Euler 示性数沿塔稳定，汇总了 Hodge 理论数据。我们现在将这一汇总细化为 Betti 数，固定一个 $q$-调和基，并借助曲率交换子将该基滤分为费米扇区与玻色扇区。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/kummer-tower.md:9
 msgid "The Euler class and divisibility. Item 2 of the <a0>QU-to-QOU theorem</a0> identifies the first obstruction of the :refterm[Reeb bundle]{#reeb-bundle} with its Euler class, $\\kappa_0 = c_1(\\xi) = e(\\xi) = \\chi(\\mathcal{S})$. Item 3 identifies its image at Kummer level $n$:"
@@ -2101,6 +2101,10 @@ msgstr "因子 $\\delta a^{(n)}$ 是 $1$-上链 $a^{(n)}$ 的 Čech 上边缘，
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md:8
 msgid "the finite-field and $p$-adic models of an earlier chapter"
 msgstr "前面一章中的有限域模型与 $p$-进模型"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-zadachi-intro.md:3
+msgid "The first group builds the tower: the <a0>jet prolongation</a0> of $\\mathcal{O}(\\mathrm{SU}(2))$ with its free left-invariant Kähler differentials, the resulting <a1>brane tower</a1>, and an <a2>archimedean picture</a2> of its levels. The second group moves along it: the <a3>descent lemma</a3> and the <a4>descent projection</a4> on these levels, then the <a5>lifting condition</a5>, the <a6>quantum characteristic classes</a6> and the <a7>lift</a7>, which meet no obstruction here because the obstruction class in $H^2(\\mathbb{CP}^1, \\mathcal{O}^{\\times})$ is zero. The third group checks the global statements: the <a8>passage from a quantum universe to a QOU</a8>, the <a9>direct limit algebra</a9> and its <a10>vacuum state</a10>, the <a11>descent eigenspaces</a11> and the <a12>brane boundary</a12>."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces-proof.md:7
 msgid "The first term lies in $\\mathrm{im}\\,\\hat{\\tau}_n$, and idempotence gives $\\hat{\\tau}_n(\\alpha - \\hat{\\tau}_n(\\alpha)) = \\hat{\\tau}_n(\\alpha) - \\hat{\\tau}_n(\\alpha) = 0$, so the second lies in $\\ker\\hat{\\tau}_n$. The two pieces meet only in $0$: if $\\alpha = \\hat{\\tau}_n(\\beta)$ and $\\hat{\\tau}_n(\\alpha) = 0$, then $\\alpha = \\hat{\\tau}_n(\\beta) = \\hat{\\tau}_n^2(\\beta) = \\hat{\\tau}_n(\\alpha) = 0$. So $\\mathrm{End}_{\\mathbf{C}}(A_{n+1}) = \\mathcal{A}^{\\mathrm{desc}}_{n+1} \\oplus \\mathcal{A}^{\\mathrm{trans}}_{n+1}$. If $\\mathrm{End}_{\\mathbf{C}}(A_{n+1})$ carries a $*$-involution with $\\hat{\\tau}_n(\\alpha^*) = \\hat{\\tau}_n(\\alpha)^*$, both summands are closed under $*$."
@@ -2234,6 +2238,10 @@ msgstr "该引理是一个一般而初等的事实的实例：从阿贝尔群到
 msgid "the Lie-algebra half is developed over $\\mathbb{Q}$-algebras; the finite-field models receive the Čech half only"
 msgstr "Lie 代数这一半是在 $\\mathbb{Q}$-代数上发展的；有限域模型仅获得 Čech 这一半"
 
+#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-kummer-motivic-intro.md:1
+msgid "The lifting theorem shows that the first obstruction is an Euler class and that its $n$-th roots are controlled by divisibility of the Euler characteristic. This section follows that arithmetic in two directions: upward through all roots of unity and the motivic Galois action, and toward the classical point $q = 1$."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/global-gluing.md:3
 msgid "the local deformations glue to a global sheaf of deformation algebras on $M$: the twisted deformation has a global object;"
 msgstr "局部形变粘合为 $M$ 上形变代数的整体层：扭形变具有一个整体对象；"
@@ -2261,14 +2269,6 @@ msgstr "motivic 基环是公理化地采用的：环 $K_0(\\mathrm{Var}_k)$、Le
 #: folio/quantum-observable-universe/lifting-and-descent/motivic-galois-character-remark.md:1
 msgid "The motivic-Galois layer on the obstruction $\\kappa_n \\in H^2(\\mathcal{S}, \\mathbb{G}_m)$ acts via a single character of the cyclotomic Galois group: the <a0>motivic Galois character</a0> of the Frobenius–Hopf :refterm[aether]{#aether}. The obstruction $\\kappa_n$ (<a1>quantum characteristic classes</a1>) is the image of $\\chi^{\\mathrm{mot}}_A$ under the <a2>HKR comparison</a2> to $H^2(\\mathcal{S}, \\mathbb{G}_m)$."
 msgstr "障碍 $\\kappa_n \\in H^2(\\mathcal{S}, \\mathbb{G}_m)$ 上的 motivic-Galois 层经由分圆 Galois 群的单个特征标作用：即 Frobenius–Hopf :refterm[以太]{#aether}的 <a0>motivic Galois 特征标</a0>。障碍 $\\kappa_n$（<a1>量子示性类</a1>）是 $\\chi^{\\mathrm{mot}}_A$ 在到 $H^2(\\mathcal{S}, \\mathbb{G}_m)$ 的 <a2>HKR 比较</a2>下的像。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/betti-harmonic-intro.md:5
-msgid "The next section projects the brane tower onto its physically realised stratum using this fermion--boson filter and eigenspace data."
-msgstr "下一节利用这一费米子--玻色子滤子与本征空间数据，将膜塔投影到其物理实现的层上。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/mass-brane-intro.md:5
-msgid "The next section, Betti Numbers and Harmonic Basis, uses the Euler-characteristic stability and categorical mass to refine the theory with Hodge-theoretic data."
-msgstr "下一节“Betti 数与调和基”利用 Euler 示性数稳定性与范畴质量，以 Hodge 理论数据细化该理论。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/kummer-tower.md:20
 msgid "The obstruction $\\kappa_0 = \\chi(\\mathcal{S})$ is non-trivial."
@@ -2302,13 +2302,13 @@ msgstr "作为圆周的算子。在任意代数 $A$ 的 Hochschild 复形上存�
 msgid "the polynomial algebra over $A$ in the three left-invariant forms. It is the coordinate algebra $\\mathcal{O}(T\\,\\mathrm{SU}(2))$ of the tangent group $T\\,\\mathrm{SU}(2) \\cong \\mathrm{SU}(2) \\ltimes \\mathfrak{su}(2)$. The structure map $A \\to T(A)$ and the augmentation $T(A) \\to A$, $\\omega_a \\mapsto 0$, satisfy $r \\circ \\ell = \\mathrm{id}_A$. The part of degree at most $1$ in the $\\omega_a$ is the jet object $J^1(A) = A \\oplus \\Omega^1_A$ of <a0>the categorical jet</a0>, a free $A$-module of rank $1 + 3 = 4$."
 msgstr "$A$ 上以三个左不变形式为变元的多项式代数。它是切群 $T\\,\\mathrm{SU}(2) \\cong \\mathrm{SU}(2) \\ltimes \\mathfrak{su}(2)$ 的坐标代数 $\\mathcal{O}(T\\,\\mathrm{SU}(2))$。结构映射 $A \\to T(A)$ 与增广 $T(A) \\to A$（$\\omega_a \\mapsto 0$）满足 $r \\circ \\ell = \\mathrm{id}_A$。$\\omega_a$ 中次数至多为 $1$ 的部分就是<a0>范畴射流</a0>的射流对象 $J^1(A) = A \\oplus \\Omega^1_A$，它是秩为 $1 + 3 = 4$ 的自由 $A$-模。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/localized-knot-intro.md:1
-msgid "The preceding sections established $q$-torsion as a geometric invariant of the :refterm[brane]{#brane} tower and showed that the descent-eigenspace mass decomposition encodes particle identity as a knot type. One now positions this within the categorical framework. A particle at a point is a knot localized at a :refterm[categorical point]{#categorical-point} of the projective line $\\mathbb{P}(V)$. A bundle (the physical state at the initial moment) is a finite collection of such localized knots."
-msgstr "前面各节确立了 $q$-挠作为:refterm[膜]{#brane}塔的几何不变量，并表明下降本征空间质量分解将粒子身份编码为纽结类型。我们现在将此置于范畴框架之中。处于某点的粒子是局域化于射影直线 $\\mathbb{P}(V)$ 的某个:refterm[范畴点]{#categorical-point}处的纽结。一个丛（初始时刻的物理态）是这类局域化纽结的有限集合。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/archimedean-lifting-intro.md:1
 msgid "The preceding sections established lifting, descent, and mass over a generic ring $R$. This section restricts to $R = \\mathbb{R}$. The :refterm[brane]{#brane} tower geometrically realizes a sequence of smooth jet bundles $J^1 \\mathcal{S}_n$, reducing the categorical :refterm[mass identity]{#mass-identity} to a nonabelian multiplicative integral."
 msgstr "前面各节在一般环 $R$ 上确立了提升、下降与质量。本节限制到 $R = \\mathbb{R}$。:refterm[膜]{#brane}塔以几何方式实现一列光滑射流丛 $J^1 \\mathcal{S}_n$，将范畴:refterm[质量恒等式]{#mass-identity}约化为一个非阿贝尔乘性积分。"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent-chapter-thread.md:1
+msgid "The problem of this chapter is to extend one quantum observable universe to a tower of jet levels and to control what moves between levels. Its main results are <a0>jet prolongation</a0>, the <a1>descent lemma</a1>, the <a2>lifting criterion</a2> that a level lifts exactly when its quantum characteristic class vanishes, the <a3>passage from a quantum universe to a QOU</a3>, and the unique descent-compatible <a4>vacuum state</a4> on the direct limit."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-proof.md:1
 msgid "The proposition is an application of Yekutieli's lifting theorem for central extensions of gerbes \\cite[Theorem 4.17]{yekutieli2010}. The work lies in seeing why the obstruction sits in $H^2$ and how the class decides the lift. The <a0>jet prolongation</a0> gives, at each level, the Hopf algebra $T(A)$ with its splitting $r \\circ \\ell = \\mathrm{id}_A$; the statement assumes in addition that the stack $\\mathfrak{G}_n$ of Hopf lifts over it is a gerbe banded by $\\mathcal{B}$, with $\\mathfrak{G}_{n+1} \\to \\mathfrak{G}_n$ a central extension, and that is exactly the input Yekutieli's theorem needs. The band $\\mathcal{B} = \\mathcal{O}_M^{\\times}$ in the archimedean realisation is the choice made there."
@@ -2326,10 +2326,6 @@ msgstr "此处记录该递推，但不推导它；<a0>随后的计算</a0>表明
 msgid "The recursion of the <a0>cocycle deviation remark</a0> holds whenever passing from level $n$ to level $n+1$ multiplies each transition function by the $2$-morphism data, $g_{ij}^{(n+1)} = a_{ij}^{(n)} \\cdot g_{ij}^{(n)}$, with all factors in the abelian sheaf $\\mathcal{O}_M^{\\times}$, and the deviation is defined by $g_{ijk}^{(n)} := g_{ij}^{(n)} g_{jk}^{(n)} (g_{ik}^{(n)})^{-1}$. Then, on $U_i \\cap U_j \\cap U_k$,"
 msgstr "只要从层级 $n$ 到层级 $n+1$ 的过渡将每个转移函数乘以 $2$-态射数据 $g_{ij}^{(n+1)} = a_{ij}^{(n)} \\cdot g_{ij}^{(n)}$（所有因子都位于阿贝尔层 $\\mathcal{O}_M^{\\times}$ 中），且偏差由 $g_{ijk}^{(n)} := g_{ij}^{(n)} g_{jk}^{(n)} (g_{ik}^{(n)})^{-1}$ 定义，<a0>上闭链偏差注记</a0>中的递推就成立。于是在 $U_i \\cap U_j \\cap U_k$ 上，"
 
-#: folio/quantum-observable-universe/lifting-and-descent/causal-cone-energy-momentum-intro.md:1
-msgid "The Reeb flow of the categorical Dirac operator propagates inside a causal cone whose speed $c_q = 1/(q-1)$ is fixed by the aether parameter alone. Over any commutative ring this cone speed already determines the energy–momentum relation $E^2 - p^2 c_q^2 = (m\\,c_q^2)^2$, and in the archimedean model the Legendre transform of a worldline realises it, with rest energy $E = m\\,c_q^2$."
-msgstr "范畴 Dirac 算子的 Reeb 流在一个因果锥内传播，其速度 $c_q = 1/(q-1)$ 仅由以太参数确定。在任意交换环上，该锥速度已经决定了能量–动量关系 $E^2 - p^2 c_q^2 = (m\\,c_q^2)^2$，而在阿基米德模型中，世界线的 Legendre 变换实现了它，静止能量为 $E = m\\,c_q^2$。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/s1-action-and-loop-space.md:7
 msgid "The Reeb generator. The <a0>categorical Reeb derivation</a0> $\\xi$ of a :refterm[quantum observable universe]{#quantum-observable-universe} is the generator of the :refterm[maximal torus]{#maximal-torus} action, normalised by $\\iota_{\\xi}\\varTheta_{A} = \\mathrm{id}$ and $\\iota_{\\xi}d\\varTheta_{A} = 0$ against the contact form. It comes with the same three operators — contraction $\\iota_{\\xi}$, Lie derivative $L_{\\xi}$, and $d$ — satisfying the Cartan formula, so it is a circle action on the differential calculus of $A$ in exactly the sense in which $B$ is one on Hochschild homology. The two circles are related in the commutative case: for $A = C^{\\infty}(X)$ the flow of a vector field on $X$ induces a map of $LX$ to itself commuting with loop rotation, and the corresponding operators on $\\Omega^{\\bullet}(X) = HH_{\\bullet}(A)$ are $L_{\\xi}$ and $B = d$."
 msgstr "Reeb 生成元。:refterm[量子可观测宇宙]{#quantum-observable-universe}的<a0>范畴 Reeb 导子</a0> $\\xi$ 是:refterm[极大环面]{#maximal-torus}作用的生成元，相对于切触形式由 $\\iota_{\\xi}\\varTheta_{A} = \\mathrm{id}$ 与 $\\iota_{\\xi}d\\varTheta_{A} = 0$ 归一化。它带有同样的三个算子——缩并 $\\iota_{\\xi}$、Lie 导数 $L_{\\xi}$ 以及 $d$——满足 Cartan 公式，因此它是 $A$ 的微分演算上的圆周作用，其意义恰如 $B$ 是 Hochschild 同调上的圆周作用。在交换情形下，这两个圆周相互关联：对 $A = C^{\\infty}(X)$，$X$ 上向量场的流诱导 $LX$ 到自身的与环路旋转交换的映射，而 $\\Omega^{\\bullet}(X) = HH_{\\bullet}(A)$ 上相应的算子为 $L_{\\xi}$ 与 $B = d$。"
@@ -2341,6 +2337,22 @@ msgstr "阿基米德完备化 $\\mathbb{R}$ 与所有 $p$-进完备化 $\\mathbb
 #: folio/quantum-observable-universe/lifting-and-descent/level-selection-not-linear-proof.md:24
 msgid "The restriction of extensivity to $A \\ge 1$ does no work in the contradiction. Steps 2 and 3 only use $A \\ge 3$, where the tower bound applies, and $w(0) = 0$ is never evaluated. ∎"
 msgstr "在该矛盾的推导中，将广延性限制于 $A \\ge 1$ 不起任何作用。第 2 步与第 3 步仅使用 $A \\ge 3$（塔界在此范围内适用），且从未对 $w(0) = 0$ 求值。∎"
+
+#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-kummer-motivic-intro.md:5
+msgid "The second half concerns the <a0>classical limit functor</a0> $q \\to 1$. The <a1>collapse of the quantum gap</a1> proves four simultaneous degenerations: $\\hbar_q \\to 0$, $d_q \\to d$, the braiding becomes symmetric, and the Reeb period diverges. That the limit of the aether algebra is the canonical ring of Bring's curve is stated in a remark as expected, not proved. The <a2>classical limit obstruction</a2> is a Hochschild group $HH^2$ whose elements obstruct extending deformations across $q = 1$."
+msgstr ""
+
+#: folio/quantum-observable-universe/lifting-and-descent/localized-knot-intro.md:5
+msgid "The second part restricts to $R = \\mathbb{R}$ and the smooth jet bundles $J^1\\mathcal{S}_n$. Its main statement is the <a0>archimedean realisation of jet prolongation</a0>: an instanton connection on the state bundle, together with the Levi-Civita connection of the base, induces a metric connection on the first jet bundle and hence a connection on its orthonormal frame bundle; that this next level satisfies the analytic conditions of an archimedean quantum observable universe is not asserted. The section also carries the proofs of the <a1>passage from a quantum universe to a QOU</a1> and of the <a2>structure of the defining boundary</a2>, whose statements appear earlier in the chapter, and the chapter's closing summary."
+msgstr ""
+
+#: folio/quantum-observable-universe/lifting-and-descent/cosimplicial-intro.md:3
+msgid "The section first fixes the <a0>lifting triples</a0> $(x, g, a)$ at each level and the <a1>cosimplicial identities</a1> the face and degeneracy maps should satisfy. That the tower carries such a structure is the <a2>cosimplicial crossed groupoid conjecture</a2>; a partial argument supplies the crossed structure at each level, proved separately as a <a3>crossed module</a3>, and one of the identities, and it names the identities still missing. The <a4>descent condition</a4> does not depend on the conjecture: the cocycle deviations at each level are Čech $2$-cocycles representing the obstruction class $\\kappa_n$, and passing up a level changes them by a coboundary. The recursion for the deviation is taken as a hypothesis, with a remark stating when it holds."
+msgstr ""
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent-chapter-thread.md:3
+msgid "The sections build on each other as follows. <a0>Jet prolongation</a0> constructs the tower, and <a1>categorical lifting</a1> shows that the jet object splits but does not inherit the Hopf structure, which is why the tower uses the tangent algebra. Moving down needs a retraction, so the <a2>descent preliminaries</a2> turn the splitting into a descent homomorphism and a descent projection. Moving up needs an obstruction theory: <a3>quantum characteristic classes</a3> measure when the next level exists, and the theorem that observability together with the lifting condition gives a QOU rests on that criterion. The <a4>Kummer and motivic layer</a4> refines the obstruction arithmetically and studies the classical limit $q \\to 1$. With lifting and descent in hand, the levels assemble into the <a5>direct limit algebra</a5>, whose vacuum state uses descent compatibility. The <a6>mass section</a6> records what is stable along the tower and how fast the branched weight grows, and the <a7>Betti numbers</a7> give the harmonic basis that the <a8>descent eigenspaces</a8> split into descended and transient parts. The <a9>cosimplicial structure</a9>, conjectural in its identities, organises all transitions at once. The chapter ends with <a10>localised knots and archimedean proofs</a10> and the <a11>causal cone</a11>, followed by exercises and notes."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/recursive-brane-tower-su2.md:9
 msgid "the sections of the frame bundle. Each Peter–Weyl summand $V_j \\otimes V_j^*$ in $A_0$ contributes $(V_j \\otimes V_1) \\otimes V_j^*$ in $A_1$, a $3$-fold multiplicity increase."
@@ -2426,6 +2438,10 @@ msgstr "全空间不稳定。该构造使 $\\mathcal{S}_{n+1}$ 成为一阶射�
 msgid "The tower bound does not force $w(0) \\geq c > 0$: $w_{\\mathrm{std}}(0) = 0$, because no diagram of fewer than three cells contains $(2,1)$. Stated for every $k$, the growth hypothesis would be false at $k = 0$, so the $A = 0$ case is a falsity in the antecedent rather than a boundary effect in the conclusion. This is why the growth bound of <a0>Brane-tower growth above the containment threshold (GAP-A-3)</a0> is stated for $k \\geq 3$ only, and why the proposition needs no further hypothesis."
 msgstr "塔界并不迫使 $w(0) \\geq c > 0$：$w_{\\mathrm{std}}(0) = 0$，因为少于三个格子的图都不包含 $(2,1)$。若对每个 $k$ 陈述，增长假设在 $k = 0$ 处将为假，故 $A = 0$ 的情形是前件中的假，而非结论中的边界效应。这就是为何<a0>包含阈值以上的膜塔增长（GAP-A-3）</a0>中的增长界仅对 $k \\geq 3$ 陈述，也是为何该命题无需任何进一步的假设。"
 
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-intro.md:1
+msgid "The tower of the previous section is built from the tangent algebra rather than from the jet object $J^1(A)$ itself. This short section explains why, and adds the flow along which lifted structure is transported. The <a0>jet object splitting</a0> shows that in an abelian quantum universe with commutative $A$, the section $a \\mapsto [a \\otimes 1]$ and the jet evaluation make $A$ a direct summand of $J^1(A)$, but that $J^1(A)$ does not in general inherit the Frobenius--Hopf structure: already for $A = k[X]$ with $X$ primitive, no multiplicative comultiplication on $J^1(A)$ is compatible with both jet sections. So the jet object cannot itself serve as the next level of a quantum observable universe. The section then defines the <a1>$q$-Reeb flow</a1>, the one-parameter family of automorphisms generated by the $q$-deformed Reeb derivation $\\xi_q = q^{-1}\\xi + (1 - q^{-1})[\\xi, X_{(\\cdot)}]_q$; it is the transport used when structure is carried between levels."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/direct-limit-algebra-su2.md:3
 msgid "The tower. The :refterm[recursive brane tower]{#recursive-brane-tower} yields a sequence of jet-level endomorphism algebras:"
 msgstr "塔。:refterm[递归膜塔]{#recursive-brane-tower}给出一列射流层级的自同态代数："
@@ -2474,6 +2490,14 @@ msgstr "则对每个素数 $p \\geq N$，$F_p$ 都不是 $\\widehat{\\mathcal{M}
 msgid "Then these extensions satisfy the <a0>Quantum lifting condition</a0>, and the Hopf lift over $T(A)$ from level $n$ to level $n{+}1$ exists if and only if the <a1>quantum characteristic class</a1> obstruction $\\kappa_n \\in H^2(M, \\mathcal{B})$ vanishes. In the archimedean realisation the band is taken to be $\\mathcal{B} = \\mathcal{O}_M^{\\times}$."
 msgstr "则这些扩张满足<a0>量子提升条件</a0>，且在 $T(A)$ 上从层级 $n$ 到层级 $n{+}1$ 的 Hopf 提升存在，当且仅当<a1>量子示性类</a1>障碍 $\\kappa_n \\in H^2(M, \\mathcal{B})$ 为零。在阿基米德实现中，取带为 $\\mathcal{B} = \\mathcal{O}_M^{\\times}$。"
 
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-zadachi-intro.md:1
+msgid "These exercises run the whole chapter on the guiding example $A = \\mathcal{O}(\\mathrm{SU}(2))$, where every construction can be written down explicitly. They follow the logical order of the chapter, so that each exercise uses the previous ones."
+msgstr ""
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-complements-intro.md:1
+msgid "These notes surround the chapter's constructions and record what the axioms do and do not supply to them. They are grouped by the part of the chapter they accompany."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/motivic-perpetual-obstruction-euler.md:18
 msgid "These would all reduce to corollaries of it."
 msgstr "这些都将归结为它的推论。"
@@ -2481,14 +2505,6 @@ msgstr "这些都将归结为它的推论。"
 #: folio/quantum-observable-universe/lifting-and-descent/ccg-cosimplicial-identities.md:9
 msgid "They also satisfy the mixed identities."
 msgstr "它们也满足混合恒等式。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/descent-intro.md:3
-msgid "This arc proceeds in three steps. One first verifies the existence and uniqueness of the descent projection at each tower level; the fixed point of the brane recursion forces this idempotent splitting. One then exhibits the eigenspace decomposition $A_n = A_n^+ \\oplus A_n^-$ and identifies the $+$-eigenspace as the physical part of the algebra, the part that survives the :refterm[classical limit]{#classical-limit-functor} and feeds the mass observables. Finally, one assembles these per-level decompositions into the mass-decomposition formula. The next section's cosimplicial machinery promotes this formula into a genuine higher-categorical structure."
-msgstr "这一主线分三步进行。首先验证在每个塔层级上下降投影的存在唯一性；膜递归的不动点迫使出现这一幂等分裂。其次给出本征空间分解 $A_n = A_n^+ \\oplus A_n^-$，并将 $+$-本征空间认定为代数的物理部分，即在:refterm[经典极限]{#classical-limit-functor}下保留下来并为质量可观测量提供输入的部分。最后，将这些逐层级的分解组装为质量分解公式。下一节的上单纯机制将这一公式提升为真正的高阶范畴结构。"
-
-#: folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-intro.md:1
-msgid "This chapter extends the :refterm[quantum observable universe]{#quantum-observable-universe} $(\\mathbf{C}, A, \\tau)$ into a recursive hierarchy. Each level $A_n$ of this tower forms the jet prolongation of the previous one. The subsequent mechanisms of lifting, descent, and mass decomposition rely on this tower; this section constructs it."
-msgstr "本章将:refterm[量子可观测宇宙]{#quantum-observable-universe} $(\\mathbf{C}, A, \\tau)$ 扩展为一个递归层级结构。该塔的每个层级 $A_n$ 构成前一层级的射流延拓。后续的提升、下降与质量分解机制均依赖于这一塔；本节对其进行构造。"
 
 #: folio/quantum-observable-universe/lifting-and-descent/quantum-characteristic-classes-su2.md:26
 msgid "This class vanishes for $n \\mid 2$ ($n \\in \\{1, 2\\}$, where the Hopf bundle $\\mathrm{SU}(2) \\to \\mathbb{CP}^1$ with $c_1 = \\pm 1$ supplies the spin square root of $\\xi$) and is non-zero for every $n \\geq 3$."
@@ -2506,10 +2522,6 @@ msgstr "这一动力学转变迫使出现三个后果："
 msgid "This embedding realizes $\\mathbb{CP}^1 \\cong S^2$ as the unit sphere in $\\mathfrak{su}(2) \\cong \\mathbb{R}^3$. At the north pole $p = 0$, the involution acts as $\\sigma(v) = e_3 v e_3^{-1}$. This is the identity on $\\mathrm{U}(1)$-invariant sections and negation on off-diagonal components. The fiber data at $p = \\infty$ is conjugate via the Weyl group element $w \\colon e_3 \\mapsto -e_3$."
 msgstr "该嵌入将 $\\mathbb{CP}^1 \\cong S^2$ 实现为 $\\mathfrak{su}(2) \\cong \\mathbb{R}^3$ 中的单位球面。在北极 $p = 0$ 处，该对合作用为 $\\sigma(v) = e_3 v e_3^{-1}$。它在 $\\mathrm{U}(1)$-不变截面上为恒等，在非对角分量上为取负。$p = \\infty$ 处的纤维数据经由 Weyl 群元素 $w \\colon e_3 \\mapsto -e_3$ 共轭。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/localized-knot-intro.md:3
-msgid "This formalizes the operational bundle scenario: an initial state comprises a finite set of pairs $(p_i, K_i)$ where $p_i \\in \\mathbb{P}(V)$ and $K_i$ is a knot type. The $q$-torsion drives the evolution of these positions across $\\mathbb{P}(V) \\cong \\mathbb{CP}^1$, dictating the mechanical trajectories."
-msgstr "这将操作性丛情形形式化：初始态由有限个对 $(p_i, K_i)$ 构成，其中 $p_i \\in \\mathbb{P}(V)$ 且 $K_i$ 为纽结类型。$q$-挠率驱动这些位置在 $\\mathbb{P}(V) \\cong \\mathbb{CP}^1$ 上的演化，决定其力学轨迹。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-condition.md:14
 msgid "This is the categorical form of the gerbe central-extension obstruction of Yekutieli \\cite{yekutieli2010}; one adopts the name Quantum Lifting Condition to emphasise its role in specialising the categorical :refterm[aether]{#aether}."
 msgstr "这是 Yekutieli 的 gerbe 中心扩张障碍的范畴形式 \\cite{yekutieli2010}；采用\"量子提升条件\"这一名称，是为了强调它在特化范畴:refterm[以太]{#aether}中的作用。"
@@ -2526,10 +2538,6 @@ msgstr "这是 Yekutieli 定理 4.17 \\cite{yekutieli2010} 的群层级（单对
 msgid "This is the Riemann--Hurwitz formula \\cite[Thm. 17.14]{forster1981}, written with $\\chi = 2 - 2g$. For $Y$ the Riemann sphere, $\\chi(Y) = 2$ and $R_{\\mathrm{tot}} = 2d - \\chi(S)$."
 msgstr "这就是 Riemann--Hurwitz 公式 \\cite[Thm. 17.14]{forster1981}，以 $\\chi = 2 - 2g$ 写出。当 $Y$ 为 Riemann 球面时，$\\chi(Y) = 2$ 且 $R_{\\mathrm{tot}} = 2d - \\chi(S)$。"
 
-#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-kummer-motivic-intro.md:3
-msgid "This motivic-enriched Yekutieli machinery serves as the native Galois :refterm[aether]{#aether} for the $q$-geometric-Langlands chapter. The spectral side of the Langlands functor pairs against the Galois character. The motivic perpetual obstruction theorem supplies the structural obstacle that the spectral pairing navigates. Readers focused on the aether level may treat the obstruction class as a black box. One defers its archimedean specialisation to the Descartes-universe chapter."
-msgstr "这一经 motivic 充实的 Yekutieli 机制充当 $q$-几何 Langlands 一章的原生 Galois :refterm[以太]{#aether}。Langlands 函子的谱侧与 Galois 特征标配对。motivic 永久障碍定理提供了谱配对所要绕行的结构性障碍。关注以太层级的读者可将障碍类视为黑箱。其阿基米德特化推迟到 Descartes 宇宙一章。"
-
 #: folio/quantum-observable-universe/lifting-and-descent/kummer-filtration-obstruction.md:31
 msgid "This reduction measures whether $\\kappa$ is $n$-divisible in the obstruction group."
 msgstr "这一约化衡量 $\\kappa$ 在障碍群中是否可被 $n$ 整除。"
@@ -2538,6 +2546,10 @@ msgstr "这一约化衡量 $\\kappa$ 在障碍群中是否可被 $n$ 整除。"
 msgid "This remark records a measurement made on the <a0>jet-stratified reduction</a0>; it is not a mathematical statement, and nothing in the definition or in any proof depends on it."
 msgstr "本注记记录的是在<a0>射流分层约化</a0>上所作的一次测量；它不是数学陈述，定义及任何证明均不依赖于它。"
 
+#: folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-intro.md:3
+msgid "This section constructs it. For commutative $A$, the central result is <a0>jet prolongation</a0>: the tangent algebra $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$, whose degree-$\\le 1$ part is the :refterm[jet object]{#categorical-jet} $J^1(A)$, comes with maps $A \\to T(A) \\to A$ composing to the identity, and for a coordinate Hopf algebra $A = \\mathcal{O}(G)$ these are Hopf maps of the tangent group. A <a1>lemma</a1> supplies the splitting of $A$ off $J^1(A)$, and a <a2>remark</a2> explains why the Hopf structure cannot simply be restricted to the Kähler differentials, which is why the tangent algebra is used. No Frobenius form is required above the base level. Iterating gives the :refterm[recursive brane tower]{#recursive-brane-tower} $A_{n+1} = T(A_n)$, and the :refterm[arc space]{#arc-space} assembles the jet schemes of a variety into one inverse limit."
+msgstr ""
+
 #: folio/quantum-observable-universe/lifting-and-descent/global-gluing.md:4
 msgid "this sheaf is unique up to gauge equivalence: sending an associative $R$-deformation of $\\mathcal{O}_M$ to the twisted deformation it generates is a bijection from gauge-equivalence classes of deformations to twisted gauge-equivalence classes of twisted deformations;"
 msgstr "该层在规范等价意义下唯一：将 $\\mathcal{O}_M$ 的结合 $R$-形变送到它所生成的扭形变，是从形变的规范等价类到扭形变的扭规范等价类的双射；"
@@ -2545,6 +2557,10 @@ msgstr "该层在规范等价意义下唯一：将 $\\mathcal{O}_M$ 的结合 $R
 #: folio/quantum-observable-universe/lifting-and-descent/arc-space-brane-tower.md:10
 msgid "Through this arc-space identification, the brane tower natively inherits motivic integration."
 msgstr "通过这一弧空间的认同，膜塔原生地继承了 motivic 积分。"
+
+#: folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-intro.md:5
+msgid "Throughout the chapter $A$ is commutative, $\\ell_n$ denotes the ascent from level $n-1$ to level $n$, and $r_n$ the restriction back."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/tower-geometric-lower-bound-proof.md:3
 msgid "Throughout, $k$ is fixed, sums run over $\\lambda \\vdash k$, $f^\\lambda$ is the number of standard Young tableaux of shape $\\lambda$, and"
@@ -2727,6 +2743,12 @@ msgstr "射流/下降面映射与退化映射的上单纯恒等式"
 msgctxt "title"
 msgid "Crossed-module structure on $(\\mathrm{SU}_{q_n}(2), \\mathcal{O}_M^{\\times})$"
 msgstr "$(\\mathrm{SU}_{q_n}(2), \\mathcal{O}_M^{\\times})$ 上的交叉模结构"
+
+#. Title of prose block "prose:lifting-zadachi-intro"
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-zadachi-intro.ts:6
+msgctxt "title"
+msgid "ÐÐ°Ð´Ð°ÑÐ¸: descent and lifting for $\\mathrm{SU}(2)$"
+msgstr ""
 
 #. Title of definition block "def:brane-boundary"
 #: folio/quantum-observable-universe/lifting-and-descent/brane-boundary.ts:8
@@ -3268,6 +3290,12 @@ msgctxt "title"
 msgid "The base object is a direct summand of the jet object $J^1(S)$"
 msgstr "基对象是射流对象 $J^1(S)$ 的直和项"
 
+#. Title of prose block "prose:lifting-complements-intro"
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-complements-intro.ts:6
+msgctxt "title"
+msgid "The brane tower and the direct limit algebra"
+msgstr ""
+
 #. Title of note block "rem:arc-space-brane-tower"
 #: folio/quantum-observable-universe/lifting-and-descent/arc-space-brane-tower.ts:5
 msgctxt "title"
@@ -3376,6 +3404,12 @@ msgctxt "title"
 msgid "The temporal ordering through the jet tower"
 msgstr "贯穿射流塔的时间序"
 
+#. Title of prose block "prose:lifting-and-descent-chapter-thread"
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent-chapter-thread.ts:6
+msgctxt "title"
+msgid "The thread of this chapter"
+msgstr ""
+
 #. Title of caveat block "prop:quantum-characteristic-classes-unique"
 #: folio/quantum-observable-universe/lifting-and-descent/quantum-characteristic-classes-unique.ts:5
 msgctxt "title"
@@ -3411,6 +3445,14 @@ msgstr "转移回 $\\widehat{\\mathcal{M}}$。假设 $F_p$ 是单位，其逆为
 #: folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces-su2.md:14
 msgid "Transient eigenspace. $\\mathfrak{A}^{\\mathrm{trans}}$ is $3$-dimensional, isomorphic to the cotangent complement $\\Omega^1(\\mathrm{SU}(2)/\\mathrm{U}(1)) \\cong \\Omega^1(\\mathbb{CP}^1) \\oplus \\mathbb{C}$. Explicitly, $\\mathfrak{A}^{\\mathrm{trans}}$ is spanned by endomorphisms that act non-trivially on the fibre directions $\\omega_1, \\omega_2, \\omega_3$ but vanish under $\\mathrm{U}(1)$-averaging."
 msgstr "瞬态本征空间。$\\mathfrak{A}^{\\mathrm{trans}}$ 是 $3$ 维的，同构于余切补 $\\Omega^1(\\mathrm{SU}(2)/\\mathrm{U}(1)) \\cong \\Omega^1(\\mathbb{CP}^1) \\oplus \\mathbb{C}$。具体地，$\\mathfrak{A}^{\\mathrm{trans}}$ 由这样的自同态张成：它们在纤维方向 $\\omega_1, \\omega_2, \\omega_3$ 上非平凡地作用，但在 $\\mathrm{U}(1)$-平均下为零。"
+
+#: folio/quantum-observable-universe/lifting-and-descent/cosimplicial-intro.md:5
+msgid "Two applications follow. Finite-time Navier--Stokes blowup is encoded as a <a0>finite obstruction level</a0> of the tower, a definition that connects it with <a1>Fluid Dynamics of the Brane</a1>. <a2>Weak-equivalence invariance</a2> shows that vacuum expectation values agree across levels joined by cofaces and codegeneracies; it assumes the conjectured structure and a compatibility hypothesis on observables, so it is conditional. A table closes the section by matching the structures of the tower with Yekutieli's results."
+msgstr ""
+
+#: folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md:5
+msgid "Two classical lemmas, the Euler number of a tangent bundle and the Riemann--Hurwitz formula, are recorded for use in the central theorem: a <a0>quantum universe with observability and the lifting condition is a quantum observable universe</a0>. The theorem also shows that descent terminates under a strict drop in Krull dimension, that the first obstruction is the Euler class, that $n$-th roots of the Reeb bundle exist exactly when $n$ divides the Euler characteristic, that branching is counted by Riemann--Hurwitz, and that a locally liftable level lifts exactly when its Čech obstruction class is trivial. Two remarks describe the fibre data left at the end of descent and the splitting of the holomorphic jet tower on Bring's surface."
+msgstr ""
 
 #: folio/quantum-observable-universe/lifting-and-descent/archimedean-lifting-intro.md:5
 msgid "Two structural lemmas support the mass programme. The smooth Euler characteristic stability verifies the $\\chi(A_n)$ proposition. The :refterm[defining boundary]{#brane-boundary} structure isolates the codimension and chirality data of the :refterm[brane boundary]{#brane-boundary}."
@@ -3715,6 +3757,87 @@ msgstr "Notes et remarques: 膜塔与正向极限代数"
 
 #~ msgid "Yekutieli's criterion. The lifting condition for a central extension of gerbes on a smooth projective variety $S$ banded by $\\mathcal{B}$ holds whenever $H^2(S, \\mathcal{B})$ classifies gerbes faithfully. A lift from level $n$ to level $n{+}1$ exists if and only if the obstruction class $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ vanishes."
 #~ msgstr "Yekutieli 判据。对于光滑射影簇 $S$ 上以 $\\mathcal{B}$ 为带的 gerbe 中心扩张，只要 $H^2(S, \\mathcal{B})$ 忠实地分类 gerbe，提升条件即成立。从层级 $n$ 到层级 $n{+}1$ 的提升存在当且仅当障碍类 $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ 为零。"
+
+#~ msgid "Let $(\\mathbf{C}, A)$ be a <a0>quantum universe</a0> whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, and let $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$, a commutative ring, with $A$ commutative; let $I = \\ker(m \\colon A \\otimes A \\to A)$, and let $J^1(A) = (A \\otimes A)/I^2$ be the <a1>jet object</a1>. The section $\\ell \\colon A \\to J^1(A)$, $a \\mapsto [a \\otimes 1]$, and the jet evaluation $j^1 \\colon J^1(A) \\to A$ induced by $m$ are algebra maps with $j^1 \\circ \\ell = \\mathrm{id}_A$, so $A$ is a direct summand of $J^1(A)$ (<a2>jet object splitting</a2>). The jet object does not in general inherit the Frobenius–Hopf structure of $A$: over a field $k$ of characteristic zero and for $A = k[X]$ with $X$ primitive, no multiplicative comultiplication on $J^1(A)$ is compatible with both jet sections $a \\mapsto [a \\otimes 1]$ and $a \\mapsto [1 \\otimes a]$. The prolongation object of the :refterm[brane]{#brane} tower is therefore the tangent algebra $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$, of which $J^1(A)$ is the degree-$\\le 1$ part (<a3>jet prolongation</a3>)."
+#~ msgstr "设 $(\\mathbf{C}, A)$ 是一个<a0>量子宇宙</a0>，其范畴 $\\mathbf{C}$ 是预加性的且 $\\otimes$ 双加性，令 $R := \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$，这是一个交换环，且 $A$ 是交换的；令 $I = \\ker(m \\colon A \\otimes A \\to A)$，并令 $J^1(A) = (A \\otimes A)/I^2$ 为<a1>射流对象</a1>。截面 $\\ell \\colon A \\to J^1(A)$，$a \\mapsto [a \\otimes 1]$，以及由 $m$ 诱导的射流求值 $j^1 \\colon J^1(A) \\to A$ 都是代数映射，满足 $j^1 \\circ \\ell = \\mathrm{id}_A$，所以 $A$ 是 $J^1(A)$ 的直和项（<a2>射流对象分裂</a2>）。射流对象一般不继承 $A$ 的 Frobenius–Hopf 结构：在特征零的域 $k$ 上，对 $A = k[X]$（$X$ 为本原元），$J^1(A)$ 上不存在同时与两个射流截面 $a \\mapsto [a \\otimes 1]$ 和 $a \\mapsto [1 \\otimes a]$ 相容的乘性余乘法。因此:refterm[膜]{#brane}塔的延拓对象是切代数 $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$，$J^1(A)$ 是其次数 $\\le 1$ 部分（<a3>射流延拓</a3>）。"
+
+#~ msgid "One builds the :refterm[brane]{#brane} tower level by level. The existence of each level depends on the vanishing of a :refterm[cohomological]{#cohomology} obstruction (a class in a second cohomology group that must vanish for the next level to exist). One measures this obstruction, identifies it as a quantum characteristic class, and uses it to upgrade a :refterm[quantum universe]{#quantum-universe} to a :refterm[quantum observable universe]{#quantum-observable-universe}. One uses Yekutieli's framework for central extensions of gerbes."
+#~ msgstr "我们逐层构建:refterm[膜]{#brane}塔。每一层的存在性取决于某个:refterm[上同调]{#cohomology}障碍（第二上同调群中的一个类，必须消失才能存在下一层）的消失。我们度量这一障碍，将其识别为一个量子示性类，并用它把:refterm[量子宇宙]{#quantum-universe}升级为:refterm[量子可观测宇宙]{#quantum-observable-universe}。我们使用 Yekutieli 关于 gerbe 中心扩张的框架。"
+
+#~ msgid "One defines the :refterm[direct limit algebra]{#direct-limit-algebra} $\\mathcal{A}_\\infty = \\varinjlim_n \\mathrm{End}_{\\mathbf{C}}(A_n)$. In the smooth case, this recovers $\\varinjlim \\Gamma(J^1\\mathcal{S}_n, \\mathrm{SU}_{q_n}(2))$. One interprets this colimit through three lenses: Lusztig's integral form, the profinite jet shell, and Yekutieli's twisted-deformation stack. One then identifies the unique $G_q$-invariant vacuum state functional on $\\mathcal{A}_\\infty$. Twisted quantization glues the local algebras globally across the tower via the obstruction class. The admissible Gröbner-style ordering (an order on words compatible with multiplication, as used for :refterm[Gröbner–Shirshov bases]{#groebner-shirshov-basis}) lifts to the colimit, providing the well-founded order essential for downstream sections."
+#~ msgstr "我们定义:refterm[正向极限代数]{#direct-limit-algebra} $\\mathcal{A}_\\infty = \\varinjlim_n \\mathrm{End}_{\\mathbf{C}}(A_n)$。在光滑情形下，它重新得到 $\\varinjlim \\Gamma(J^1\\mathcal{S}_n, \\mathrm{SU}_{q_n}(2))$。我们从三个视角诠释这一余极限：Lusztig 整形式、射影有限射流壳，以及 Yekutieli 的扭形变叠。随后我们确定 $\\mathcal{A}_\\infty$ 上唯一的 $G_q$-不变真空态泛函。扭量子化借助障碍类将局部代数沿塔整体地粘合起来。容许的 Gröbner 式序（与乘法相容的词上的序，如用于:refterm[Gröbner–Shirshov 基]{#groebner-shirshov-basis}者）提升到余极限，提供后续各节所必需的良基序。"
+
+#~ msgid "One describes how structure restricts from $A_{n+1}$ to $A_n$ in the :refterm[brane]{#brane} tower. One shows the restriction map $r_n \\colon A_n \\to A_{n-1}$ induces a surjective algebra homomorphism $\\mathfrak{d}_n$ on the endomorphism algebras. This map intertwines the $G_q$-actions. Each descending level inherits the complete :refterm[quantum observable universe]{#quantum-observable-universe} (QOU) structure. One composes ascent and descent to form the idempotent :refterm[descent projection]{#descent-involution} $\\hat{\\tau}_n = \\ell_n \\circ \\mathfrak{d}_{n+1}$. Its image isolates the descended subalgebra within $\\mathrm{End}_{\\mathbf{C}}(A_{n+1})$. One computes both mechanisms in the $\\mathrm{SU}(2)$ archimedean model. The lifting obstruction calculus requires both the descent projection and the surjectivity of $\\mathfrak{d}_n$."
+#~ msgstr "我们描述结构如何在:refterm[膜]{#brane}塔中从 $A_{n+1}$ 限制到 $A_n$。我们证明限制映射 $r_n \\colon A_n \\to A_{n-1}$ 在自同态代数上诱导一个满的代数同态 $\\mathfrak{d}_n$。该映射与 $G_q$-作用相交织。每个下降层级都继承完整的:refterm[量子可观测宇宙]{#quantum-observable-universe}（QOU）结构。我们将上升与下降复合，构成幂等的:refterm[下降投影]{#descent-involution} $\\hat{\\tau}_n = \\ell_n \\circ \\mathfrak{d}_{n+1}$。其像在 $\\mathrm{End}_{\\mathbf{C}}(A_{n+1})$ 中分离出下降子代数。我们在 $\\mathrm{SU}(2)$ 阿基米德模型中计算这两种机制。提升障碍演算同时需要下降投影与 $\\mathfrak{d}_n$ 的满射性。"
+
+#~ msgid "One establishes that mass arises as a non-commutativity invariant of the direct-limit algebra. One proves that the categorical Euler characteristic $\\chi(A_n)$ is constant along the tower. This supplies the topological invariant for the :refterm[mass identity]{#mass-identity}. One constructs the mass as a categorical trace. One verifies this trace passes through the :refterm[brane]{#brane} tower and is the unique compatible :refterm[Frobenius pairing]{#frobenius-pairing}. One conjectures the specific form of homological shell condensation: the BB-stratified $E_\\infty^{p,>0}(n) = 0$ at the magic values of $n$."
+#~ msgstr "我们确立：质量作为正向极限代数的一个非交换性不变量而产生。我们证明范畴 Euler 示性数 $\\chi(A_n)$ 沿塔保持不变。这为:refterm[质量恒等式]{#mass-identity}提供了拓扑不变量。我们将质量构造为一个范畴迹。我们验证该迹穿过:refterm[膜]{#brane}塔，并且是唯一相容的:refterm[Frobenius 配对]{#frobenius-pairing}。我们猜想同调壳凝聚的具体形式：在 $n$ 的幻数值处的 BB-分层 $E_\\infty^{p,>0}(n) = 0$。"
+
+#~ msgid "One first establishes that the tangent algebra $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$, whose degree-$\\le 1$ part is the :refterm[jet object]{#categorical-jet} $J^1(A)$, carries a Hopf structure and fibre functor for which $A \\to T(A) \\to A$ are Hopf maps. No Frobenius form (:refterm[Frobenius pairing]{#frobenius-pairing}) is required at the levels above $A$. Iterating this procedure algebraically generates the :refterm[recursive brane tower]{#recursive-brane-tower} $\\{A_n\\}_{n \\geq 0}$. One then examines the smooth geometric model $J^1\\mathcal{S}_n$ and defines the :refterm[arc space]{#arc-space} $\\mathcal{L}(X)$, which assembles the levels into a single ind-scheme. This tower provides the formal carrier for defining torsion and transport."
+#~ msgstr "我们首先确立：切代数 $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$（其 $\\le 1$ 次部分为:refterm[射流对象]{#categorical-jet} $J^1(A)$）带有 Hopf 结构与纤维函子，使得 $A \\to T(A) \\to A$ 为 Hopf 映射。在 $A$ 以上的层级不需要 Frobenius 形式（:refterm[Frobenius 配对]{#frobenius-pairing}）。以代数方式迭代这一过程，生成:refterm[递归膜塔]{#recursive-brane-tower} $\\{A_n\\}_{n \\geq 0}$。随后我们考察光滑几何模型 $J^1\\mathcal{S}_n$，并定义:refterm[弧空间]{#arc-space} $\\mathcal{L}(X)$，它把各层级汇集成单个 ind-概形。该塔为定义挠与输运提供了形式载体。"
+
+#~ msgid "One incorporates the motivic enrichment of the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition}. The Kummer-filtration obstruction identifies the fermionic-twisted lifts. The Kummer tower organises this filtration. The Hochschild–Kummer connection (a comparison from the Kummer filtration to the Hochschild :refterm[cohomology]{#cohomology} of the aether algebra; compare :refterm[Hochschild homology]{#hochschild-homology}) interfaces with cyclic-homology data. One defines the <a0>adelic base ring</a0>, the :refterm[motivic base ring]{#motivic-base-ring} over it and its Galois character, and then the <a1>classical limit</a1> $q \\to 1$ together with its <a2>obstruction group</a2>. One establishes the motivic-perpetual-obstruction (proved via Route A: prime-ideal collapse, $C = a_0(-1) + 2 \\cdot a_1(-1)$)."
+#~ msgstr "我们纳入:refterm[量子提升条件]{#yekutieli-lifting-condition}的 motivic 充实。Kummer 滤过障碍识别出费米子扭提升。Kummer 塔组织这一滤过。Hochschild–Kummer 联系（从 Kummer 滤过到以太代数的 Hochschild :refterm[上同调]{#cohomology}的比较；参见:refterm[Hochschild 同调]{#hochschild-homology}）与循环同调数据相衔接。我们定义<a0>阿代尔基环</a0>、其上的:refterm[motivic 基环]{#motivic-base-ring}及其 Galois 特征标，然后定义<a1>经典极限</a1> $q \\to 1$ 及其<a2>障碍群</a2>。我们确立 motivic 永久障碍（经由路径 A：素理想坍缩 $C = a_0(-1) + 2 \\cdot a_1(-1)$ 证明）。"
+
+#~ msgid "One introduces the categorical lifting condition. This abstracts the gerbe-theoretic content: an $R$-linear :refterm[rigid monoidal category]{#rigid-monoidal-category} $\\mathbf{C}$ satisfies the condition with respect to a central extension $1 \\to \\mathcal{B} \\to \\mathfrak{G}' \\to \\mathfrak{G} \\to 1$ when each object $x \\in \\mathfrak{G}$ carries a unique cohomology class $\\kappa(x) \\in H^2(\\mathcal{S}, \\mathcal{B})$ obstructing its lift. One identifies this obstruction in the brane-tower setting as a quantum characteristic class. One proves this class exists and is unique. The gerbe sequence arising from jet prolongation satisfies the :refterm[quantum lifting condition]{#yekutieli-lifting-condition}. The level-$n$ to level-$(n+1)$ lift exists if and only if $\\kappa_n = 0$."
+#~ msgstr "我们引入范畴提升条件。它抽象出 gerbe 理论的内容：一个 $R$-线性:refterm[刚性幺半范畴]{#rigid-monoidal-category} $\\mathbf{C}$ 关于中心扩张 $1 \\to \\mathcal{B} \\to \\mathfrak{G}' \\to \\mathfrak{G} \\to 1$ 满足该条件，是指每个对象 $x \\in \\mathfrak{G}$ 带有唯一一个阻碍其提升的上同调类 $\\kappa(x) \\in H^2(\\mathcal{S}, \\mathcal{B})$。我们在膜塔情形中将这一障碍识别为一个量子示性类。我们证明该类存在且唯一。由射流延拓产生的 gerbe 序列满足:refterm[量子提升条件]{#yekutieli-lifting-condition}。从层级 $n$ 到层级 $(n+1)$ 的提升存在，当且仅当 $\\kappa_n = 0$。"
+
+#~ msgid "One proceeds in three stages. First, one proposes a cosimplicial crossed groupoid structure on the :refterm[brane]{#brane} tower; that it satisfies the :refterm[cosimplicial identities]{#ccg-cosimplicial-identities} is <a0>conjectured</a0>, not yet proved. Second, assuming these identities, one translates them into the Yekutieli cocycle conditions, providing the obstruction theory for lifting morphisms from $A_n$ to $A_{n+1}$. Third, one assembles the cocycle data into the central-extension class governing the tower. This class reappears in fluid dynamics as the obstruction class $\\kappa_n$ controlling the $q$-Navier–Stokes degeneration."
+#~ msgstr "我们分三个阶段进行。第一，在:refterm[膜]{#brane}塔上提出一个上单纯交叉群胚结构；它满足:refterm[上单纯恒等式]{#ccg-cosimplicial-identities}这一点是<a0>猜想</a0>，尚未证明。第二，假定这些恒等式成立，将其转化为 Yekutieli 上闭链条件，从而为将态射从 $A_n$ 提升到 $A_{n+1}$ 提供障碍理论。第三，将上闭链数据汇集为支配该塔的中心扩张类。该类在流体动力学中重新出现，作为控制 $q$-Navier–Stokes 退化的障碍类 $\\kappa_n$。"
+
+#~ msgid "One proves that a quantum universe equipped with observability and a categorical lift is a quantum observable universe. One interprets the obstruction class physically and connects it to the Kummer filtration. One introduces the :refterm[motivic Galois character]{#motivic-galois-character} $\\chi^{\\mathrm{mot}}_A$ to record the motivic refinement. It is conjectured that $\\chi^{\\mathrm{mot}}_A$ is non-trivial at almost every finite place when $\\chi(A) \\neq 0$."
+#~ msgstr "我们证明：配备可观测性与范畴提升的量子宇宙是量子可观测宇宙。我们从物理上诠释障碍类，并将其与 Kummer 滤过联系起来。我们引入:refterm[motivic Galois 特征标]{#motivic-galois-character} $\\chi^{\\mathrm{mot}}_A$ 以记录 motivic 精化。猜想：当 $\\chi(A) \\neq 0$ 时，$\\chi^{\\mathrm{mot}}_A$ 在几乎每个有限位处非平凡。"
+
+#~ msgid "One uses this vacuum state and global gluing to define categorical mass in the Mass in the Brane Tower section."
+#~ msgstr "我们在“膜塔中的质量”一节中利用该真空态与整体粘合来定义范畴质量。"
+
+#~ msgid "Scope note: The cosimplicial structure naturally hosts the :refterm[descent projection]{#descent-involution}. Readers comfortable with the explicit level-by-level arguments may treat this section as an abstract reformulation, extracting the explicit cocycle conditions only when required downstream."
+#~ msgstr "范围说明：上单纯结构自然地容纳:refterm[下降投影]{#descent-involution}。熟悉显式逐层论证的读者可将本节视为一种抽象的重新表述，仅在后续需要时提取显式的上闭链条件。"
+
+#~ msgid "The :refterm[brane]{#brane} tower carries a coherent QOU structure at every level. The categorical lifting machinery ensures these levels assemble coherently. One now passes to the colimit and studies the emergent algebra."
+#~ msgstr ":refterm[膜]{#brane}塔在每一层级都带有融贯的 QOU 结构。范畴提升机制确保这些层级融贯地组装起来。我们现在过渡到余极限，并研究涌现出的代数。"
+
+#~ msgid "The :refterm[descent]{#descent} machinery connects the infinite :refterm[brane]{#brane} tower to finite-dimensional geometry. Given a :refterm[quantum observable universe]{#quantum-observable-universe} $(\\mathbf{C}, A, \\tau)$ with brane tower $\\{A_n\\}_{n \\geq 0}$ (<a0>recursive brane tower</a0>), the :refterm[descent]{#descent} lemma ([:refterm[descent]{#descent} lemma](#lem:descent)) shows that restriction down the tower is split by the ascent and, for $A = \\mathcal{O}(G)$, is a Hopf map, and that the induced descent map on endomorphisms is a surjective, equivariant algebra homomorphism on the block-diagonal subalgebra. Only the base level $A_0 = A$ carries the full QOU structure. The :refterm[descent projection]{#descent-involution} (<a1>descent projection</a1>) then splits each $A_n$ into eigenspaces whose direct limit recovers the physical algebra. One now develops this :refterm[descent projection]{#descent-involution}, its eigenspace decomposition, and the resulting mass-decomposition formula."
+#~ msgstr ":refterm[下降]{#descent}机制将无穷的:refterm[膜]{#brane}塔与有限维几何联系起来。给定一个:refterm[量子可观测宇宙]{#quantum-observable-universe} $(\\mathbf{C}, A, \\tau)$ 及其膜塔 $\\{A_n\\}_{n \\geq 0}$（<a0>递归膜塔</a0>），:refterm[下降]{#descent}引理（[:refterm[下降]{#descent}引理](#lem:descent)）表明：沿塔向下的限制被上升分裂，并且对 $A = \\mathcal{O}(G)$ 是 Hopf 映射；而在自同态上诱导的下降映射是分块对角子代数上满的、等变的代数同态。只有基础层级 $A_0 = A$ 带有完整的 QOU 结构。:refterm[下降投影]{#descent-involution}（<a1>下降投影</a1>）随后将每个 $A_n$ 分裂为本征空间，其正向极限重新得到物理代数。我们现在发展这一:refterm[下降投影]{#descent-involution}、其本征空间分解，以及由此得到的质量分解公式。"
+
+#~ msgid "The :refterm[recursive brane tower]{#recursive-brane-tower} carries a higher-categorical structure organising the transitions between levels into a cosimplicial crossed groupoid. Yekutieli's framework for central extensions of gerbes \\cite{yekutieli2010} supplies exactly the triples $(x, g, a)$ required to define the face and degeneracy maps."
+#~ msgstr ":refterm[递归膜塔]{#recursive-brane-tower}带有一个高阶范畴结构，将层级之间的转移组织成一个上单纯交叉群胚。Yekutieli 关于 gerbe 中心扩张的框架 \\cite{yekutieli2010} 恰好提供了定义面映射与退化映射所需的三元组 $(x, g, a)$。"
+
+#~ msgid "The Betti numbers of the :refterm[brane]{#brane} tower track the dimensions $b_k(A_n)$ packaged by the Euler characteristic. The $q$-harmonic basis chooses representatives compatible with the :refterm[aether parameter]{#aether-parameter}, splitting by $\\mathrm{SU}(2)$ weight. The algebraic filter $[\\text{--}, F]$ then classifies this basis into commuting (bosonic) and anti-commuting (fermionic) sectors. The distributional connection at the limit prepares the geometry for descent."
+#~ msgstr ":refterm[膜]{#brane}塔的 Betti 数追踪由 Euler 示性数打包的维数 $b_k(A_n)$。$q$-调和基选取与:refterm[以太参数]{#aether-parameter}相容的代表元，按 $\\mathrm{SU}(2)$ 权分裂。代数滤子 $[\\text{--}, F]$ 随后将该基分类为交换（玻色）扇区与反交换（费米）扇区。极限处的分布联络为下降准备好几何。"
+
+#~ msgid "The categorical jet object $J^1(A)$ (<a0>categorical jet</a0>) exactly encodes the first-order deformations of the :refterm[Frobenius–Hopf]{#frobenius-hopf-aether} object. This section develops the lifting programme: formally promoting a :refterm[quantum observable universe]{#quantum-observable-universe} on $A$ to one on $J^1(A)$, and recursively iterating to construct the :refterm[brane]{#brane} tower."
+#~ msgstr "范畴射流对象 $J^1(A)$（<a0>范畴射流</a0>）恰好编码:refterm[Frobenius–Hopf]{#frobenius-hopf-aether} 对象的一阶形变。本节发展提升纲领：将 $A$ 上的:refterm[量子可观测宇宙]{#quantum-observable-universe}形式地提升为 $J^1(A)$ 上的量子可观测宇宙，并递归迭代以构造:refterm[膜]{#brane}塔。"
+
+#~ msgid "The direct-limit algebra provides the arena for a categorical notion of mass. One defines mass as a Frobenius trace. One shows it is well-defined and unique. One connects it to the obstruction class through Euler-characteristic stability, and the section closes by bounding the <a0>growth of the branched brane-tower weight</a0> from below."
+#~ msgstr "正向极限代数为范畴化的质量概念提供了舞台。我们将质量定义为 Frobenius 迹。我们证明它是良定义且唯一的。我们通过 Euler 示性数稳定性将它与障碍类联系起来，本节最后从下方界定<a0>分支膜塔权重的增长</a0>。"
+
+#~ msgid "The Euler characteristic stabilizes along the tower, aggregating Hodge-theoretic data. One now refines this aggregate into Betti numbers, fixes a $q$-harmonic basis, and filters the basis into fermionic and bosonic sectors via the curvature commutator."
+#~ msgstr "Euler 示性数沿塔稳定，汇总了 Hodge 理论数据。我们现在将这一汇总细化为 Betti 数，固定一个 $q$-调和基，并借助曲率交换子将该基滤分为费米扇区与玻色扇区。"
+
+#~ msgid "The next section projects the brane tower onto its physically realised stratum using this fermion--boson filter and eigenspace data."
+#~ msgstr "下一节利用这一费米子--玻色子滤子与本征空间数据，将膜塔投影到其物理实现的层上。"
+
+#~ msgid "The next section, Betti Numbers and Harmonic Basis, uses the Euler-characteristic stability and categorical mass to refine the theory with Hodge-theoretic data."
+#~ msgstr "下一节“Betti 数与调和基”利用 Euler 示性数稳定性与范畴质量，以 Hodge 理论数据细化该理论。"
+
+#~ msgid "The preceding sections established $q$-torsion as a geometric invariant of the :refterm[brane]{#brane} tower and showed that the descent-eigenspace mass decomposition encodes particle identity as a knot type. One now positions this within the categorical framework. A particle at a point is a knot localized at a :refterm[categorical point]{#categorical-point} of the projective line $\\mathbb{P}(V)$. A bundle (the physical state at the initial moment) is a finite collection of such localized knots."
+#~ msgstr "前面各节确立了 $q$-挠作为:refterm[膜]{#brane}塔的几何不变量，并表明下降本征空间质量分解将粒子身份编码为纽结类型。我们现在将此置于范畴框架之中。处于某点的粒子是局域化于射影直线 $\\mathbb{P}(V)$ 的某个:refterm[范畴点]{#categorical-point}处的纽结。一个丛（初始时刻的物理态）是这类局域化纽结的有限集合。"
+
+#~ msgid "The Reeb flow of the categorical Dirac operator propagates inside a causal cone whose speed $c_q = 1/(q-1)$ is fixed by the aether parameter alone. Over any commutative ring this cone speed already determines the energy–momentum relation $E^2 - p^2 c_q^2 = (m\\,c_q^2)^2$, and in the archimedean model the Legendre transform of a worldline realises it, with rest energy $E = m\\,c_q^2$."
+#~ msgstr "范畴 Dirac 算子的 Reeb 流在一个因果锥内传播，其速度 $c_q = 1/(q-1)$ 仅由以太参数确定。在任意交换环上，该锥速度已经决定了能量–动量关系 $E^2 - p^2 c_q^2 = (m\\,c_q^2)^2$，而在阿基米德模型中，世界线的 Legendre 变换实现了它，静止能量为 $E = m\\,c_q^2$。"
+
+#~ msgid "This arc proceeds in three steps. One first verifies the existence and uniqueness of the descent projection at each tower level; the fixed point of the brane recursion forces this idempotent splitting. One then exhibits the eigenspace decomposition $A_n = A_n^+ \\oplus A_n^-$ and identifies the $+$-eigenspace as the physical part of the algebra, the part that survives the :refterm[classical limit]{#classical-limit-functor} and feeds the mass observables. Finally, one assembles these per-level decompositions into the mass-decomposition formula. The next section's cosimplicial machinery promotes this formula into a genuine higher-categorical structure."
+#~ msgstr "这一主线分三步进行。首先验证在每个塔层级上下降投影的存在唯一性；膜递归的不动点迫使出现这一幂等分裂。其次给出本征空间分解 $A_n = A_n^+ \\oplus A_n^-$，并将 $+$-本征空间认定为代数的物理部分，即在:refterm[经典极限]{#classical-limit-functor}下保留下来并为质量可观测量提供输入的部分。最后，将这些逐层级的分解组装为质量分解公式。下一节的上单纯机制将这一公式提升为真正的高阶范畴结构。"
+
+#~ msgid "This chapter extends the :refterm[quantum observable universe]{#quantum-observable-universe} $(\\mathbf{C}, A, \\tau)$ into a recursive hierarchy. Each level $A_n$ of this tower forms the jet prolongation of the previous one. The subsequent mechanisms of lifting, descent, and mass decomposition rely on this tower; this section constructs it."
+#~ msgstr "本章将:refterm[量子可观测宇宙]{#quantum-observable-universe} $(\\mathbf{C}, A, \\tau)$ 扩展为一个递归层级结构。该塔的每个层级 $A_n$ 构成前一层级的射流延拓。后续的提升、下降与质量分解机制均依赖于这一塔；本节对其进行构造。"
+
+#~ msgid "This formalizes the operational bundle scenario: an initial state comprises a finite set of pairs $(p_i, K_i)$ where $p_i \\in \\mathbb{P}(V)$ and $K_i$ is a knot type. The $q$-torsion drives the evolution of these positions across $\\mathbb{P}(V) \\cong \\mathbb{CP}^1$, dictating the mechanical trajectories."
+#~ msgstr "这将操作性丛情形形式化：初始态由有限个对 $(p_i, K_i)$ 构成，其中 $p_i \\in \\mathbb{P}(V)$ 且 $K_i$ 为纽结类型。$q$-挠率驱动这些位置在 $\\mathbb{P}(V) \\cong \\mathbb{CP}^1$ 上的演化，决定其力学轨迹。"
+
+#~ msgid "This motivic-enriched Yekutieli machinery serves as the native Galois :refterm[aether]{#aether} for the $q$-geometric-Langlands chapter. The spectral side of the Langlands functor pairs against the Galois character. The motivic perpetual obstruction theorem supplies the structural obstacle that the spectral pairing navigates. Readers focused on the aether level may treat the obstruction class as a black box. One defers its archimedean specialisation to the Descartes-universe chapter."
+#~ msgstr "这一经 motivic 充实的 Yekutieli 机制充当 $q$-几何 Langlands 一章的原生 Galois :refterm[以太]{#aether}。Langlands 函子的谱侧与 Galois 特征标配对。motivic 永久障碍定理提供了谱配对所要绕行的结构性障碍。关注以太层级的读者可将障碍类视为黑箱。其阿基米德特化推迟到 Descartes 宇宙一章。"
 
 #~ msgctxt "title"
 #~ msgid "Localized Knots"

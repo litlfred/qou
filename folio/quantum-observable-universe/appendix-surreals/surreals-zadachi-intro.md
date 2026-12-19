@@ -1,0 +1,1 @@
+One exercise tests the birthday grading on the quantities the main text uses most: it computes the birthdays of the aether parameters $c_q$, $\hbar_q$ and $d_H(q)$ at $q = 1 + \varepsilon$ from their sign sequences.
