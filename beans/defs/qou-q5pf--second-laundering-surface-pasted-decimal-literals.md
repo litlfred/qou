@@ -1,6 +1,5 @@
 ---
 # qou-q5pf
-$schema: bean/1.0.0
 title: 'Second laundering surface: pasted decimal literals in high-dps files (153 candidate files, defect rate UNMEASURED)'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T20:22:55Z
-updated_at: 2026-12-19T12:34:06Z
+updated_at: 2026-12-19T12:36:44Z
 parent: qou-9nnz
 ---
 
@@ -82,3 +81,6 @@ Not re-measured this round (needs its own detector run or a full re-run); stays 
 
 
 2026-12-19 (thread Drain witness hygiene, PR #15771, commits 37ff4247b3 + 922374b254): E0 derived via qbeta_e0.tower_summed() in 7 probes; LT1 read from witness in light_end_orbit_entropy; Q_beta, |tau_DG(5_2)| and a_D(n) derived in mirror_pair / takata / mixed_cluster_count (dps 30 -> 70). Moves: R3 0.88219662->0.88219732; mixed_cluster B 31.192867->31.192408 MeV. OPEN: S_TARGET {muon 0.00968298, proton -0.03945936} in qbeta_dladder_ecalle_phib_resummation.py and qbeta_c3_barodd_determined_solve_probe.py is c3+Vol(4_1) on RETIRED c3 values (live 0.3189 / 0.2694); not changed because it alters meaning, route to c_3 thread. light-end-orbit-entropy witness stale (re-run moves B 7.5 %), not regenerated. Remaining candidates: network_conductance targets, input_alignment 1.15231061899392, qmobius C1_BAND.
+
+
+2026-12-19 batch 3 (727ee2499d, PR #15771): input_alignment_round2 reads 1.15231061899392 from strand_level_audit; C1_BAND read from qbeta-borel-conformal-pade A_range in qbeta_dkappa_bridge and qmobius probes. Found: qmobius_contact_tower_borel_action_probe fails on main (KeyError '3', conformal-pade witness carries kappa 5,6 only).
