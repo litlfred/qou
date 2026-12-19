@@ -145,3 +145,28 @@ The Addendum-4 run stopped after 17 of 28 nuclides (session idle, 2026-12-14). O
 300 s HiGHS limit, same exact re-scoring). The only change: each nuclide's row is appended to a
 checkpoint file as it finishes and is reused on restart, so the run can be resumed. All 28 rows are
 recomputed from scratch in this rerun (the partial log is not reused).
+
+## Addendum 6 (2026-12-19, before running): does the boundary share track the shortfall above A = 16?
+
+Question (owner 2026-12-19 "Where source of error?"; coordinator relay asked for this probe): above A = 16
+the ground-state readout sits below AME by 7.1 %, 5.7 % and 0.3 % (signed) in the three bands. One
+reading is that cells touching the surface are under-weighted. This tests that reading; it fits nothing.
+
+Definitions, fixed now:
+- A site is a surface site if its edge-degree in the occupied FCC complex (`complex_for_a(A)` edge_caps) is
+  below 12, the bulk FCC coordination.
+- A cell (edge, face, tetrahedron, hinge) is a surface cell if any of its sites is a surface site.
+- S_surf = sum of cell values over surface cells; S_bulk = S - S_surf. sigma = S_surf / S.
+- Missing energy dB = B_AME - B (B as in Addendum 3: S - E_C + shell).
+
+Arrangements: (P) production's placement with B_prod; (G) the Addendum-3 swap-ascent ground state with
+B_gs. The integer-program arrangements were not stored, so they are not used. Sample: the same 28 A > 16
+nuclides. The 67 light nuclides (A <= 16) are reported in arm P only, descriptively, with no hypothesis
+(that band is over-bound, so the reading does not apply to it).
+
+Test, per arm. k_X = dB / S_X for X in {surf, bulk, total}. The reading is SUPPORTED iff, over the 28,
+(i) every dB > 0, (ii) the coefficient of variation CV(k_surf) < 0.25, and (iii) CV(k_surf) is below both
+CV(k_bulk) and CV(k_total). Otherwise it is NOT SUPPORTED, and the failing conditions are reported.
+Reported alongside, not part of the verdict: CV(dB / A^(2/3)) as the classical surface-shape reference,
+and the Pearson correlation of sigma with the signed relative error. Scope: a scope-(a) test of this one
+surface definition; a fail does not exclude boundary effects under another definition.
