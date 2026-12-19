@@ -200,3 +200,24 @@ The `S₂` row reproduces `H^{1,0} = W`, which calibrates the method.
      stated in addendum 2).
    - Default if unanswered: the block stays as it is, and this audit carries the result.
    - Recommendation (judgement): amend, so the block does not imply CP violation on Bring's point.
+
+2. **Assign modular weights to the quark fields?** Addendum 4 shows that Bring's own modular
+   structure (`H/H₄(5)`) allows the two sectors to carry different `5` content. Weight-2
+   Eisenstein forms carry two `5`s, and weight-4 cusp forms carry three. That would make `A`, and
+   so `J_CKM`, non-zero. No block gives the quarks modular weights, so this cannot happen without
+   a new premise.
+   - Means: a new premise (a definition or conjecture block) that gives the up and down Yukawas
+     different modular weights on `H/H₄(5)`, in the Feruglio style. With equal weights, `A = 0`
+     stays.
+   - Costs: one new premise block plus a Lean carrier class. The sign of `t_u − t_d` then becomes
+     a ratio of form values at the modulus, which is a new computation.
+   - Risks: it adds a structure the corpus does not yet use. If the weights are picked to get a
+     non-zero phase, that is selection against the target, so the weights would need a derived
+     reason.
+   - Commits to: reading the quark couplings as modular forms at a point of Bring's
+     uniformisation, and to finding the modulus.
+   - Default if unanswered: no weights. The CKM sign stays "permitted, not fixed", and the PR adds
+     no premise.
+   - Recommendation (judgement): leave it unassigned until the corpus gives a derived reason for
+     the weights (for example, from the hypercharge or weak weight). Without one, the assignment
+     would be a fit.
