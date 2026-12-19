@@ -1,5 +1,7 @@
 # Δ_λ: the Borromean 3-body MAGNITUDE lift — H₉ joint-trace, scope-(a) NEAR-MISS LEAD (2026-07-26)
 
+> **Re-run under convention D (2026-12-19, owner card).** This record was computed with the convention-C Markov weights. `y_lambda_at` moved to convention D on 2026-08-09, and a re-run of `borromean_h9_magnitude_lift_probe.py` gives an atom-dressed H₉ cluster of `c₃ = 0.192` MeV `= 0.41× μ₃` (2.46× short), not `0.297` MeV `= 0.63× μ₃` (1.59× short). The witness now classifies the result as WALL rather than NEAR-MISS LEAD. Its hard-coded `scope` text still describes the old 0.297 figure. The `1.585×` factor quoted downstream is the convention-C value.
+
 **Branch.** `claude/deltalambda-borromean-magnitude-lift-2026-07-26` (PR #4364).
 **Predecessors (proved, merged).** #4360 (`BorromeanThreeBodyCluster`, sorry-free)
 — Borromean cluster **sign** `c₃^Borr = E₀·(1−τ_Borr) > 0` supplies μ₃=+0.4708>0;
