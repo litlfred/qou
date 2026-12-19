@@ -13,7 +13,7 @@ G3.4b (bean `qou-gl342`).
 
 ## The `U_q(sl₂)` lemma (any representation)
 
-For `ρ : Rep q ι` and a vector `v` with `ρ.E v = 0` and `ρ.Kp v = x v`:
+For `ρ : RepIn q q⁻¹ (Matrix ι ι 𝕜)` and a vector `v` with `ρ.E v = 0` and `ρ.Kp v = x v`:
 
 * `Kp_Fpow` — `F^k v` is a `Kp`-eigenvector with eigenvalue `x q^{-2k}`;
 * `E_Fpow_succ` — `E F^{k+1} v = C(k+1) F^k v` with
@@ -46,13 +46,13 @@ attribute [local instance high] Module.Free.self Module.Finite.self
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.Mass.QuantumSl2 Matrix
+open QOU.Mass.QuantumSl2.Alg Matrix
 
 variable {𝕜 : Type*} [Field 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 section Sl2
 
-variable {q : 𝕜} (ρ : Rep q ι)
+variable {q : 𝕜} (ρ : RepIn q q⁻¹ (Matrix ι ι 𝕜))
 
 theorem Km_mulVec_of_Kp (hq : q ≠ 0) {x : 𝕜} (hx : x ≠ 0) {w : ι → 𝕜}
     (hw : ρ.Kp *ᵥ w = x • w) : ρ.Km *ᵥ w = x⁻¹ • w := by
@@ -65,10 +65,10 @@ theorem Km_mulVec_of_Kp (hq : q ≠ 0) {x : 𝕜} (hx : x ≠ 0) {w : ι → �
 theorem Kp_F_mulVec (w : ι → 𝕜) : ρ.Kp *ᵥ (ρ.F *ᵥ w) = q⁻¹ ^ 2 • (ρ.F *ᵥ (ρ.Kp *ᵥ w)) := by
   rw [mulVec_mulVec, ρ.Kp_F, Matrix.smul_mulVec, ← mulVec_mulVec]
 
-theorem E_F_mulVec (w : ι → 𝕜) :
+theorem E_F_mulVec (hq2 : q - q⁻¹ ≠ 0) (w : ι → 𝕜) :
     ρ.E *ᵥ (ρ.F *ᵥ w) = ρ.F *ᵥ (ρ.E *ᵥ w) + (q - q⁻¹)⁻¹ • (ρ.Kp *ᵥ w - ρ.Km *ᵥ w) := by
   have hEF : ρ.E * ρ.F = ρ.F * ρ.E + (q - q⁻¹)⁻¹ • (ρ.Kp - ρ.Km) := by
-    rw [← ρ.EF]; abel
+    rw [← ρ.EF, smul_smul, inv_mul_cancel₀ hq2, one_smul]; abel
   rw [mulVec_mulVec, hEF, add_mulVec, Matrix.smul_mulVec, sub_mulVec, ← mulVec_mulVec]
 
 /-- `F^k v` is a `Kp`-eigenvector with eigenvalue `x q^{-2k}`. -/
@@ -110,11 +110,11 @@ theorem E_Fpow_succ (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0) {x : 𝕜} (hx : x �
     (hv : ρ.Kp *ᵥ v = x • v) (hE : ρ.E *ᵥ v = 0) :
     ∀ k : ℕ, ρ.E *ᵥ ((ρ.F ^ (k + 1)) *ᵥ v) = coefC q x (k + 1) • ((ρ.F ^ k) *ᵥ v)
   | 0 => by
-      rw [pow_one, pow_zero, one_mulVec, E_F_mulVec, hE, mulVec_zero, zero_add, hv,
+      rw [pow_one, pow_zero, one_mulVec, E_F_mulVec ρ hq2, hE, mulVec_zero, zero_add, hv,
         Km_mulVec_of_Kp ρ hq hx hv, ← sub_smul, smul_smul, coefC_one hq hq2 x hx]
   | k + 1 => by
       have hxk : x * q⁻¹ ^ (2 * (k + 1)) ≠ 0 := mul_ne_zero hx (pow_ne_zero _ (inv_ne_zero hq))
-      rw [pow_succ' ρ.F (k + 1), ← mulVec_mulVec, E_F_mulVec, E_Fpow_succ hq hq2 hx hv hE k,
+      rw [pow_succ' ρ.F (k + 1), ← mulVec_mulVec, E_F_mulVec ρ hq2, E_Fpow_succ hq hq2 hx hv hE k,
         mulVec_smul, mulVec_mulVec, ← pow_succ', Kp_Fpow ρ hv (k + 1),
         Km_mulVec_of_Kp ρ hq hxk (Kp_Fpow ρ hv (k + 1)), ← sub_smul, smul_smul, ← add_smul,
         coefC_succ hq hq2 x hx k]
@@ -134,7 +134,7 @@ theorem pow_injective_of_notRoot {q : 𝕜} (hq : q ≠ 0) (hgen : GenericParame
       mul_one]
     exact mul_left_cancel₀ (pow_ne_zero _ hq) this
 
-variable {q : 𝕜} (ρ : Rep q ι)
+variable {q : 𝕜} (ρ : RepIn q q⁻¹ (Matrix ι ι 𝕜))
 
 /-- **`F` is eventually zero on a `Kp`-eigenvector**: its iterates would otherwise give infinitely
 many eigenvalues `x q^{-2k}` of `Kp`. -/
@@ -218,7 +218,7 @@ theorem le_of_mem_hwSpace (q : 𝕜) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     {v : (Fin (m + 1) → Fin d) → 𝕜} (hv : v ∈ hwSpace q m μ) (hv0 : v ≠ 0)
     {i j : Fin d} (hij : (j : ℕ) = i + 1) : μ i ≤ μ j := by
   have hne : i ≠ j := fun h => by rw [h] at hij; omega
-  set ρ := powRep q hq hq2 hne (m + 1)
+  set ρ := powRep q q⁻¹ (mul_inv_cancel₀ hq) hne (m + 1)
   have hE : ρ.E *ᵥ v = 0 := by rw [powRep_E]; exact hv.2 i j hij
   set x : 𝕜 := q ^ μ j * q⁻¹ ^ μ i with hxdef
   have hx : x ≠ 0 := mul_ne_zero (pow_ne_zero _ hq) (pow_ne_zero _ (inv_ne_zero hq))
