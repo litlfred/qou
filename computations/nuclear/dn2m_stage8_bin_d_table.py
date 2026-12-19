@@ -3,7 +3,7 @@
 """dn2m stage 8 step 1 (qou-dn2m): bin D table (D_p, D_n) from the stage 6''' well.
 
 Preregistered in PREREGISTRATION_dn2m_stage8_species_d_scored.md. Missing levels are left out of the projection. Reads no AME value.
-Run from computations/: python3 nuclear/dn2m_stage6_well_depth_probe.py
+Run from computations/: python3 nuclear/dn2m_stage8_bin_d_table.py
 """
 import json
 import sys
