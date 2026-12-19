@@ -4,6 +4,9 @@ import HeckeTemperleyLieb.OcneanuWeightMarkov3
 import HeckeTemperleyLieb.OcneanuWeightTwoRowPositive
 import BraidKnotOctonion.MarkovNormalisation
 import QOU.Core.HeckeWedderburnData
+import HeckeTemperleyLieb.OcneanuWeightBranching
+import HeckeTemperleyLieb.TemperleyLiebTower
+import Mathlib.Algebra.Ring.GeomSum
 
 /-!
 # The propagation's abstract `y` is the framework's Wedderburn weight (bean `qou-7gei`, item 6)
@@ -210,5 +213,70 @@ theorem gram_threeRow_vanishing (q : ℚ) (hq : 0 < q) (hq1 : q ≠ 1)
       l.val : ℚ) : ℝ) = 0 := by
     rw [ocneanuQ_cast]; exact h
   exact_mod_cast h'
+
+/-! ## The two-row closed form
+
+On the shapes that survive, the framework's weight is the Temperley–Lieb closed form `yw`. With
+`framework_threeRow_vanishing` (or the direct cell-factor lemma) this identifies every weight at
+`z_D`: `yw` on two-row shapes, `0` on the rest. -/
+
+/-- `[d+1]_q = (1 + q² + ⋯ + q^{2d}) / q^d`, for real `q > 0`, `q ≠ 1`. -/
+theorem qint_succ_eq (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) (d : ℕ) :
+    QOU.QBeta.TemperleyLiebTower.qint q (d + 1)
+      = (∑ i ∈ Finset.range (d + 1), (q ^ 2) ^ i) / q ^ d := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have hq21 : q ^ 2 - 1 ≠ 0 := by
+    intro h
+    have : (q - 1) * (q + 1) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp this with h3 | h3
+    · exact hq1 (by linarith)
+    · linarith
+  have hgeo : (∑ i ∈ Finset.range (d + 1), (q ^ 2) ^ i) * (q ^ 2 - 1) = (q ^ 2) ^ (d + 1) - 1 :=
+    geom_sum_mul _ _
+  have hsub : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
+  have hpd : q ^ d ≠ 0 := pow_ne_zero _ hq0
+  have hS : ∑ i ∈ Finset.range (d + 1), (q ^ 2) ^ i = ((q ^ 2) ^ (d + 1) - 1) / (q ^ 2 - 1) := by
+    rw [← hgeo, mul_div_cancel_right₀ _ hq21]
+  unfold QOU.QBeta.TemperleyLiebTower.qint
+  rw [hS, hsub, inv_pow, div_div, div_div_eq_mul_div]
+  rw [div_eq_div_iff (by positivity) (mul_ne_zero hq21 hpd)]
+  have hpd1 : q ^ (d + 1) ≠ 0 := pow_ne_zero _ hq0
+  field_simp
+  ring
+
+/-- **The framework's two-row weight is the Temperley–Lieb closed form.** At `z_D`, the Ocneanu
+weight of the two-row shape `(m, k)` is `yw q (m+k) (m−k+1) = [m−k+1]_q / [2]_q^{m+k}`, the
+closed form `TemperleyLiebTower.yw` that `yw_pos`, `yw_nonneg` and `yw_branching` are stated for.
+This is the indexing half of bean `qou-7gei` item 3: those lemmas are now statements about the
+framework's own weights on two-row shapes. Proof: the Wenzl bridge
+(`ocneanuWeight_conventionD_eq_schurPrincipal`), the telescoped two-row principal specialisation
+(`schurPrincipal_twoRow`), and a geometric sum. -/
+theorem ocneanuWeight_twoRow_eq_yw (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) (m k : ℕ) (h : k ≤ m) :
+    ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (QOU.SchurWeyl.twoRow m k h)
+      = QOU.QBeta.TemperleyLiebTower.yw q (m + k) (m - k + 1) := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have hq21 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hgen : ∀ i : ℕ, 0 < i → (q ^ 2) ^ i ≠ 1 := by
+    intro i hi hc
+    rw [← pow_mul] at hc
+    exact hq1 ((pow_eq_one_iff_of_nonneg hq.le (by omega)).mp hc)
+  rw [QOU.SchurWeyl.ocneanuWeight_conventionD_eq_schurPrincipal q hq0 hq21, QOU.SchurWeyl.schurPrincipal_twoRow (q ^ 2) hgen h,
+    QOU.SchurWeyl.card_twoRow h]
+  obtain ⟨d, rfl⟩ : ∃ d, m = k + d := ⟨m - k, by omega⟩
+  have hd : k + d - k + 1 = d + 1 := by omega
+  have hd' : k + d - k = d := by omega
+  rw [hd', QOU.QBeta.TemperleyLiebTower.yw, qint_succ_eq q hq hq1 d]
+  have hadd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  rw [hadd, div_pow]
+  have hpd : q ^ d ≠ 0 := pow_ne_zero _ hq0
+  field_simp
+  ring
+
+/-- The same identity for `yFw`, the weight family the main theorem is stated for. -/
+theorem yFw_twoRow_eq_yw (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) (m k : ℕ) (h : k ≤ m)
+    (hcard : (QOU.SchurWeyl.twoRow m k h).cells.card = m + k) :
+    yFw q (m + k) ⟨QOU.SchurWeyl.twoRow m k h, hcard⟩
+      = QOU.QBeta.TemperleyLiebTower.yw q (m + k) (m - k + 1) :=
+  ocneanuWeight_twoRow_eq_yw q hq hq1 m k h
 
 end QOU.Core.WenzlWeightsAreYLambda
