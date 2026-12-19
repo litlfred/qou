@@ -1,5 +1,7 @@
-Whereas neutron-star cores test the categorical topological transitions at extreme baryon density, high-precision laboratory measurements test the $q$-deformed gauge and braid structure at ordinary density and part-per-billion accuracy. This section confronts three precision sectors with experiment:
+Neutron-star cores test the model at extreme density. Laboratory measurements test it at ordinary density and with far higher accuracy. This section collects three such tests.
 
-1. **Photonic quantum Hall plateaux and the fine-structure constant:** Comparing $q$-deformed braiding amplitudes against photonic quantum Hall conductance measurements and comparing the Chern–Simons resummed fine-structure constant $\alpha_{\mathrm{EM}}^{-1}(q_0) = 137.0359351$ against the CODATA 2022 \cite{codata2022} value $137.035999177(21)$ ($-0.468\;\mathrm{ppm}$).
-2. **Colour confinement and :refterm[curvature rank]{#curvature-rank}:** Formulating colour confinement as $q$-chromatic positivity and :refterm[curvature-rank]{#curvature-rank} stratification, paired with the complete dictionary between Standard Model observables and categorical knot operations.
-3. **Lepton magnetic-moment and mass anomalies:** Evaluating the :refterm[electron]{#electron-knot}–muon anomalous magnetic moment and mass-ratio residuals at $q_0$.
+The first is the fine-structure constant. [The photonic Hall data](#sec:photonic-hall-data) list Chern-insulator and kagome measurements. [The fine-structure comparison](#rem:fine-structure-observation) evaluates $\alpha_{\mathrm{EM}}$ from [the EM coupling projection](#prop:em-coupling-projection) at $q_0$ and compares it with CODATA 2022 ([data sets](#sec:fine-structure-data)).
+
+The second is colour. [Confinement as chromatic positivity](#rem:color-confinement-observation) starts from Feynman's remark that three positive primaries cannot reach every visible colour, and compares the three colour tubes with the CIE colour space. [The dictionary of physics names](#rem:physics-names-knot-operations) lists which Hecke structure each named physical object is, and which entries depend on $q_0$.
+
+The third is the lepton sector. [The lepton discrepancies](#rem:lepton-discrepancies) separate the generations by two structural criteria and look at $g-2$ and lepton-flavour-universality data ([data sets](#sec:lepton-anomalies-data)).

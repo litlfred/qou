@@ -187,7 +187,9 @@ def _baseline_key_candidates(k: str) -> list[str]:
         return [f"folio/quantum-observable-universe/lean/{k}", k]
     if k.startswith("lean/"):
         return [f"folio/quantum-observable-universe/{k}", k]
-    return [k]
+    # Paper-relative keys (e.g. local-classical-baseline.json:
+    # "<chapter>/<stem>.lean") name files under the paper folder.
+    return [k, f"folio/quantum-observable-universe/{k}"]
 
 
 def _git_renamed_from(k: str, dropped: set[str]) -> str | None:

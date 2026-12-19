@@ -2023,6 +2023,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chirvasitu-walton-wang2019" },
 
   // ── Colour vacuum ring (clause 4 of the flavoured universe) ───
+  { id: "acharya-narayanaswamy-1997" },
   { id: "dubois-violette2007-multilinear" },
   { id: "stephenson-zhang1997" },
   { id: "artin-tate-vandenbergh1991" },
@@ -2550,6 +2551,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "sambataro-sandulescu2015-four-body" },
   { id: "xu-et-al2015-po212" },
   { id: "qi2016-alpha-probe" },
+  { id: "bruno2017-qcd-lambda3" },
   { id: "riane-david2017-sierpinski" },
   { id: "yang-et-al2019-alpha-doubly-magic" },
   { id: "qi-liotta-wyss2020-single-particle-unit" },
@@ -3047,6 +3049,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "macdonald1971" },
 
   { id: "lusztig1989" },
+  { id: "lusztig1989-affine-hecke-graded" },
 
   { id: "feigin-hashizume2009" },
 
@@ -3466,6 +3469,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hayen2018" },
   { id: "dashen-jenkins-manohar1994" },
   { id: "cabibbo1963" },
+  { id: "beg-lee-pais1964" },
+  { id: "brodsky-schlumpf1994" },
+  { id: "gatto-sartori-tonin1968" },
+  { id: "wilczek-zee1977" },
+  { id: "blum-hagedorn-hohenegger2008" },
+  { id: "gavrilik-kachurik2003" },
+  { id: "gavrilik2004-cabibbo" },
+  { id: "seng2022-first-row" },
   { id: "kobayashi-maskawa1973" },
   { id: "chen-chew2017" },
   { id: "stern-tong-desbrun-marsden2007" },
@@ -4045,6 +4056,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kaad-senior2011" },
   // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
   { id: "kraehmer2004" },
+  { id: "heckenberger-schmudgen1997" },
+  { id: "heckenberger-schmudgen1998" },
   { id: "heckenberger-kolb2003" },
   { id: "kustermans-murphy-tuset2001" },
   { id: "lim2020" },
@@ -4212,6 +4225,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cusachs1965" },
   // 2026-12-09: Two-loop QCD beta function & MS-bar heavy-quark flavor-threshold decoupling (qou-w6s2).
   { id: "caswell1974" },
+  { id: "grosswilczek1973" },
   { id: "chetyrkin-kniehl-steinhauser1997" },
   // 2026-12-18: alpha_s prior art (thread 'Attack the alpha_s conditional').
   { id: "gross-wilczek1973" },
@@ -4348,11 +4362,26 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  { id: "lam2008-horizontal-symmetry" },
+  { id: "king2012-tbc" },
+  { id: "antusch-maurer2011" },
+  { id: "antusch-king2005-charged-lepton" },
+  { id: "albright-rodejohann2009" },
+  { id: "ma-rajasekaran2001" },
+  { id: "elias-hogancamp-full-twists" },
+  { id: "arrieta-diaz2026-a5cp-hecke-seesaw" },
+  { id: "grimus-joshipura-lavoura-tanimoto2004" },
+  { id: "branco-emmanuel-costa-simoes2010" },
+  { id: "branco-lavoura-mota1989" },
+  { id: "lu-liu-ding2020-modular-texture-zeros" },
+  { id: "yao-liu-ding2021-a5-double-cover" },
+  { id: "ding-king-liu2019-a5-modular" },
+  { id: "ludl-grimus2015-quark-texture-zeros" },
+  { id: "chen-fallbacher-mahanthappa-ratz-trautner2014" },
   // 2026-12-18: electroweak-vev attack prior art, entries verified against the arXiv listing
   // (docs/audits/2026-12-18-ew-vev-attack.md). Unverified fields are named in each note.
   // Hand-added to references.bib in fc175bcc0f1, dropped by a --write regeneration in
   // 3c572585b22, restored here.
-  { id: "acharya-narayanaswamy-1997" },
   { id: "quigg-shrock-2009" },
   { id: "lopezcastro-pestieau-2007" },
   { id: "lopezcastro-pestieau-2013" },
@@ -4368,11 +4397,18 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "klute2020-mit-8701" },
   { id: "pdg2026-quark-model" },
   { id: "susskind2010-sm-lectures" },
-  // 2026-12-18: cited by condition 3(b) of def:quantum-observable-universe (405c1ae00a5, 6b7e07d43b5);
-  // the file was added without an ORDER line.
   { id: "zhang1998" },
-  // 2026-12-18: file added without an ORDER line.
   { id: "wess-zumino1991" },
+  { id: "vakil-foag2023" },
+  { id: "hilbert1890" },
+  { id: "furey-hughes2024trialities" },
+  { id: "furey2026nested" },
+  { id: "furey2025superalgebra" },
+  { id: "bachu2023onshell" },
+  { id: "abu-ajamieh2021higgs" },
+  { id: "furey2024roadmapI" },
+  { id: "furey2024roadmapII" },
+  { id: "furey2024roadmapIII" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
