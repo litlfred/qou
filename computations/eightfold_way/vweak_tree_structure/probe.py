@@ -1,43 +1,85 @@
-"""Tree-structure selection probe for v_weak (qou-vewd). See PREREGISTRATION.md. Exact mpmath."""
-from itertools import combinations
-from mpmath import mp, mpf, pi, sqrt, cbrt, cos, acos
-mp.dps = 60
+"""Tree-structure selection probe for v_weak (qou-vewd). See PREREGISTRATION.md.
 
-def real_roots(b, c, d):
-    """Real roots of x^3 + b x^2 + c x + d, closed form (Cardano / trigonometric)."""
-    sh = b/3
-    P = c - b*b/3
-    Q = 2*b**3/27 - b*c/3 + d
-    disc = (Q/2)**2 + (P/3)**3
-    if disc > 0:
-        w = sqrt(disc)
-        return [cbrt(-Q/2 + w) + cbrt(-Q/2 - w) - sh]
-    if P == 0:
-        return [-sh]
-    m = 2*sqrt(-P/3)
-    th = acos(3*Q/(P*m))/3
-    return [m*cos(th - 2*pi*k/3) - sh for k in range(3)]
-q = mpf("1.10997858275138080759")
+Exact symbolic arithmetic (sympy): q is the rational proton-pin decimal and pi stays
+symbolic. No radicals and no precision setting: roots of the cubic are never computed;
+"how many roots lie in (lo, hi)" is a Sturm-sequence count at the rational endpoints, and
+every sign is decided by sympy certified evaluation. The one deviation printed for the hit
+is bracketed by exact bisection on the sign of the cubic.
+"""
+from itertools import combinations
+from sympy import Rational, pi, sqrt, N, S as SYM
+
+def _ev(cs, x):
+    v = SYM(0)
+    for c in cs: v = v*x + c
+    return v
+
+def _rem(u, v):
+    """Remainder of u by v (coefficient lists, highest degree first)."""
+    u = list(u)
+    while len(u) >= len(v):
+        k = u[0]/v[0]
+        for i in range(len(v)): u[i] -= k*v[i]
+        u.pop(0)
+    return u
+
+def sturm(b, c, d):
+    """Sturm sequence of the monic cubic x^3 + b x^2 + c x + d (no radicals)."""
+    s0 = [SYM(1), b, c, d]
+    s1 = [3*SYM(1), 2*b, c]
+    s2 = [-t for t in _rem(s0, s1)]
+    s3 = [-t for t in _rem(s1, s2)]
+    return [s0, s1, s2, s3]
+
+def _sign_changes(seq, x):
+    sg = [1 if _ev(cs, x) > 0 else -1 for cs in seq if _ev(cs, x) != 0]
+    return sum(1 for u, v in zip(sg, sg[1:]) if u != v)
+
+def count_roots(f, b, c, lo, hi):
+    """Number of distinct real roots of the cubic in (lo, hi], by a Sturm sequence
+    evaluated at the rational endpoints. d is recovered from f."""
+    d = f(SYM(0))
+    seq = sturm(b, c, d)
+    return _sign_changes(seq, lo) - _sign_changes(seq, hi)
+
+def bisect_root(f, lo, hi, tol=Rational(1, 10**15)):
+    """Exact-sign bisection of the single root of f in (lo, hi)."""
+    while hi - lo > tol*hi:
+        mid = (lo + hi)/2
+        if f(lo)*f(mid) <= 0: hi = mid
+        else: lo = mid
+    return (lo + hi)/2
+q = Rational("1.10997858275138080759")
 def qi(n): return (q**n - q**(-n)) / (q - 1/q)
 hb = 1 - 1/q
-meas = mpf("246.21965")/mpf("0.938272088")
-SIG = mpf("267e-9")
+meas = Rational("246.21965")/Rational("0.938272088")
+SIG = Rational("267e-9")
 P = 1/pi; H = qi(2)/(8*pi); s = -1
 rows = []
+def has_root_between(cf, lo, hi):
+    f, b, c = cf
+    return count_roots(f, b, c, lo, hi) > 0
 for a in (0,1,2):
   for r in (2,3,4):
     for S in combinations((2,4,6,8,10,12), r):
-      for dn, D in (("1", mpf(1)), ("[2]/2", qi(2)/2)):
+      for dn, D in (("1", SYM(1)), ("[2]/2", qi(2)/2)):
         T = q**a
         for k in S: T *= qi(k)
         C = T*D + P
-        pos = [x for x in real_roots(-C, -s*H, s*H*hb**2) if x > 0]
-        if pos:
-          b = min(pos, key=lambda x: abs(x/meas-1)); rows.append((a,S,dn,b))
+        b_, c_, d_ = -C, -s*H, s*H*hb**2
+        f = lambda x, b_=b_, c_=c_, d_=d_: ((x + b_)*x + c_)*x + d_
+        bound = 1 + max(abs(b_), abs(c_), abs(d_))
+        if count_roots(f, b_, c_, SYM(0), bound) > 0: rows.append((a, S, dn, (f, b_, c_)))
+def near(row, tol):
+    f, b_, c_ = row[3]
+    return count_roots(f, b_, c_, meas*(1 - tol), meas*(1 + tol)) > 0
+def dev(row):
+    f, b_, c_ = row[3]
+    return N(bisect_root(f, meas*(1 - SIG), meas*(1 + SIG))/meas - 1, 4)
 print("variants", len(rows))
-for tol,name in ((SIG,"1 sigma"),(mpf("1e-4"),"1e-4")):
-    hits=[x for x in rows if abs(x[3]/meas-1)<tol]
+for tol,name in ((SIG,"1 sigma"),(Rational("1e-4"),"1e-4")):
+    hits=[x for x in rows if near(x, tol)]
     print(f"within {name}: {len(hits)}")
-    for x in hits: print("  a,S,D =", x[:3], mp.nstr(x[3]/meas-1,4))
-for tol in (mpf("0.1"), mpf("1e-2"), mpf("1e-3")):
-    print("within", tol, sum(1 for x in rows if abs(x[3]/meas-1)<tol))
+    for x in hits: print("  a,S,D =", x[:3], dev(x))
+for tol in (Rational("0.1"), Rational("1e-2"), Rational("1e-3")):
+    print("within", N(tol, 3), sum(1 for x in rows if near(x, tol)))
