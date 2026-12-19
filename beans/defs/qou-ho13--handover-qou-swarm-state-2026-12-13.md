@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T05:03:56Z
+updated_at: 2026-12-19T05:20:30Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T05:03:56Z
+- none pushed within 30 min as of 2026-12-19T05:20:30Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T05:03:56Z from live section files._
+_Generated 2026-12-19T05:20:30Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -93,6 +93,11 @@ _Generated 2026-12-19T05:03:56Z from live section files._
   - Narrowed: the change is additive (six new files plus six imports, and one wiring section in stable-atom-decidable.lean).
 - How should HeckeNormalFormBasis.lean (and HeckeWedderburnData.lean, same case) pass the strangler check? (card cmsg_011bkBLBMGfXd4kzKFRJBWKu2p9mBzpYcpmytNRLeRKp8q, recommended: admit as T3 with a Strangler-admit line.)
   - Work-around: the file stays on the branch; nothing merges until answered.
+- 2026-12-19: commit 1a20b90c3 on claude/project-thread-byavpu proves the word certificate for
+- every n (`redWord_ok`), weights sum to 1 (`gram3_trace`, `gram4_trace`, `sum_weights` for every n),
+- and three-row weights vanish at convention D (`w111`, `w211`, `w1111`). Strangler: same two T3
+- files; owner cards (T3 admit; open PR) still unanswered.
+- 2026-12-19: BoxBallTwoSoliton general phase shift proved (qou-zb3v, branch commit 26858cd02); ja3t remaining-items note written.
 
 **Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)** — from `section-length-from-cal-pressure.md` (owner-questions block)
 - The pure number 4 in r_p = 4 hbar/(M_p c) (new PR, Borromean cell invariants; PR 15789 for the volume map)
@@ -168,6 +173,7 @@ _Generated 2026-12-19T05:03:56Z from live section files._
 - D: PRs 15764/15767). Group E checked against main: qou-8vil completed (re-kind applied, 1bed4be78);
 - qou-9y6i kept open (now tracks conj:fermion-boson-weight). The rest of E (3egm, 4b23, ja3t step 1,
 - gist formalisations) are real math/Lean work, none done on main.
+- **Should a block that quotes only q0 fail the witness-substitution audit?** (bean qou-a28x, PR https://github.com/litlfred/qou/pull/15828) 133 blocks quote nothing but shared constants such as q0 or 8G, and they fail as "no witness declared". What it means: either (A) keep failing them, so each must declare a witness, which would be the q0-pinning witness, or (B) treat the pinned q0 as a calibration input, sourced by definition, so those blocks pass. Cost: (A) is about 133 mechanical declarations; (B) is a small change to the audit. Risk: (B) could hide a block that quotes a stale q0 value, such as the old muon pin. Default if unanswered: (A), nothing changes. Recommendation: (B), but accept only the live proton and muon pin values, so stale pins still fail.
 
 **SM operator count by Hilbert series (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp)) — from `section-sm-operator-count.md`
 - Done; waiting on owner merge tap. The Hochster (Cohen–Macaulay) citation is replaced by a Lean proof.
@@ -334,7 +340,7 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 - **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
 
-<!-- file:section-hydrogen-spectral-algebra.md (modified 2026-12-19 04:38Z) -->
+<!-- file:section-hydrogen-spectral-algebra.md (modified 2026-12-19 05:07Z) -->
 #### Hydrogen spectral algebra / Bethe log — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuE8a3oG7pebPpuHyijZRjgb
 Branch claude/project-thread-x9nkjb, PR litlfred/qou#14119 (issue #14118), open, waiting for the owner's merge tap.
 Done 2026-12-19:
@@ -361,9 +367,9 @@ Next: A3 slope test with the computed S values for n = 2..12; findings doc; 70-d
   - Narrowed: QOU's α moves hydrogen level ratios by under 1e-14 (F3 = 3.25e-15, Form B vs CODATA). The remaining 4.3e-10 is higher-order QED, so a row would test QED. Recommended: no row.
 - **Is ln k0(1S) a period, and is the series identity a theorem?** (2026-12-19, 04:50Z)
   - Work-around: proved the algebraic parts in Lean (BetheLogSeries.lean); the probes carry the 90-digit value.
-  - Narrowed: ln k0(1S) = 2 + 4 ln 2 + sum_k (2/k - I_k), with I_k in closed form in Q(a) + Q(a) ln(2k/(k-1)), a = (k-1)/(k+1). Same shape as gamma. Agrees with the corrected so(4,2) integral to 32 digits. Open: derive the constant 2 + 4 ln 2 (small-y regularisation) and justify the termwise interchange. Possible shared Sturmian machinery with PR 15815 (polarizability 9/2).
+  - Narrowed: ln k0(1S) = 2 + 4 ln 2 + sum_k (2/k - I_k), with I_k in closed form in Q(a) + Q(a) ln(2k/(k-1)), a = (k-1)/(k+1). Same shape as gamma. Agrees with the corrected so(4,2) integral to 32 digits. The constant 2 + 4 ln 2 is now derived. The same series holds for every nS, with a derived rational constant r_N = 2, 7, 13, 59/3, 161/6, 172/5, checked for n = 1..4 (commit 715536db8a). Open: justify the termwise interchange in Lean, and whether the sum is an exponential period. Possible shared Sturmian machinery with PR 15815 (polarizability 9/2).
 
-<!-- file:section-lean-backing-gists.md (modified 2026-12-19 04:55Z) -->
+<!-- file:section-lean-backing-gists.md (modified 2026-12-19 05:15Z) -->
 #### Section: Lean backing gaps and gist formalisation (19 beans, triage group E)
 
 Thread: [Close Lean backing gaps and formalise gists](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)
@@ -388,6 +394,12 @@ Updated: 2026-12-19 09:00Z
   - Narrowed: the change is additive (six new files plus six imports, and one wiring section in stable-atom-decidable.lean).
 - How should HeckeNormalFormBasis.lean (and HeckeWedderburnData.lean, same case) pass the strangler check? (card cmsg_011bkBLBMGfXd4kzKFRJBWKu2p9mBzpYcpmytNRLeRKp8q, recommended: admit as T3 with a Strangler-admit line.)
   - Work-around: the file stays on the branch; nothing merges until answered.
+
+- 2026-12-19: commit 1a20b90c3 on claude/project-thread-byavpu proves the word certificate for
+  every n (`redWord_ok`), weights sum to 1 (`gram3_trace`, `gram4_trace`, `sum_weights` for every n),
+  and three-row weights vanish at convention D (`w111`, `w211`, `w1111`). Strangler: same two T3
+  files; owner cards (T3 admit; open PR) still unanswered.
+- 2026-12-19: BoxBallTwoSoliton general phase shift proved (qou-zb3v, branch commit 26858cd02); ja3t remaining-items note written.
 
 <!-- file:section-lean-verify-helper.md (modified 2026-12-19 04:25Z) -->
 #### Lean verification helper (parallel to merge steward)
@@ -680,7 +692,7 @@ Updated: 2026-12-19 04:40Z
   - Work-around: the audit records both facts. No content block is touched.
   - Narrowed: only the choice of the depth notion is open. Under the length reading, the graded-piece statement of curvature-rank-gb-stratification is proved at q = 1.
 
-<!-- file:section-rehome-orphan-beans.md (modified 2026-12-19 04:05Z) -->
+<!-- file:section-rehome-orphan-beans.md (modified 2026-12-19 05:06Z) -->
 #### Section: Re-home orphan beans (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAiZu3NLDBWBmCaPrW59RsC)
 
 Status 2026-12-19 04:40Z
@@ -696,6 +708,7 @@ Update 05:00Z: leftover sweep. Groups A-D of leftovers.md are already owned by o
 D: PRs 15764/15767). Group E checked against main: qou-8vil completed (re-kind applied, 1bed4be78);
 qou-9y6i kept open (now tracks conj:fermion-boson-weight). The rest of E (3egm, 4b23, ja3t step 1,
 gist formalisations) are real math/Lean work, none done on main.
+- **Should a block that quotes only q0 fail the witness-substitution audit?** (bean qou-a28x, PR https://github.com/litlfred/qou/pull/15828) 133 blocks quote nothing but shared constants such as q0 or 8G, and they fail as "no witness declared". What it means: either (A) keep failing them, so each must declare a witness, which would be the q0-pinning witness, or (B) treat the pinned q0 as a calibration input, sourced by definition, so those blocks pass. Cost: (A) is about 133 mechanical declarations; (B) is a small change to the audit. Risk: (B) could hide a block that quotes a stale q0 value, such as the old muon pin. Default if unanswered: (A), nothing changes. Recommendation: (B), but accept only the live proton and muon pin values, so stale pins still fail.
 
 <!-- file:section-sm-operator-count.md (modified 2026-12-19 01:01Z) -->
 #### SM operator count by Hilbert series (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp
@@ -938,3 +951,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T04:29:28Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T04:47:35Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T05:03:56Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T05:20:30Z keeper: heartbeat (0 live peer(s) under qou-swrm).
