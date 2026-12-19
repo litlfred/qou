@@ -227,30 +227,111 @@ theorem kauffman_loop :
 theorem kauffmanPoly_monic : (kauffmanPoly d).Monic := by
   unfold kauffmanPoly; monicity!
 
+/-! ### Coordinates in a quotient by a monic quadratic
+
+For `f` monic of degree `2` over a commutative ring `A`, every element of `A[X]/(f)` is
+`c₀ + c₁·root` for exactly one pair `c₀, c₁ ∈ A`: the remainder of division by `f` gives the
+pair, and a non-zero polynomial of degree `≤ 1` is not divisible by a monic polynomial of
+degree `2`. So `1, root` is a basis and `A[X]/(f)` is free of rank `2` over `A`; the
+statements below say this ring-first, as existence and uniqueness of the coordinates. -/
+
+section Coords
+
+variable {A : Type*} [CommRing A] {f : A[X]}
+
+/-- The element with coordinates `c₀, c₁` is the class of `c₁ X + c₀`. -/
+theorem sum_coords_eq (c : Fin 2 → A) :
+    ∑ i, c i • AdjoinRoot.root f ^ (i : ℕ) = AdjoinRoot.mk f (C (c 1) * X + C (c 0)) := by
+  simp [Fin.sum_univ_two, Algebra.smul_def, AdjoinRoot.algebraMap_eq, AdjoinRoot.mk_X, add_comm]
+
+/-- `b X + a` vanishes in `A[X]/(f)` only when `a = b = 0`. -/
+theorem coords_eq_zero (hf : f.Monic) (h2 : f.natDegree = 2) {a b : A}
+    (h : AdjoinRoot.mk f (C b * X + C a) = 0) : a = 0 ∧ b = 0 := by
+  have hdvd := AdjoinRoot.mk_eq_zero.mp h
+  have hp : C b * X + C a = 0 := by
+    by_contra hne
+    refine hf.not_dvd_of_natDegree_lt hne ?_ hdvd
+    rw [h2]
+    exact lt_of_le_of_lt natDegree_linear_le (by norm_num)
+  have h0 := congrArg (coeff · 0) hp
+  have h1 := congrArg (coeff · 1) hp
+  simp at h0 h1
+  exact ⟨h0, h1⟩
+
+/-- Two linear classes agree only when their coefficients agree. -/
+theorem coords_eq (hf : f.Monic) (h2 : f.natDegree = 2) {a b a' b' : A}
+    (h : AdjoinRoot.mk f (C b * X + C a) = AdjoinRoot.mk f (C b' * X + C a')) :
+    a = a' ∧ b = b' := by
+  rw [← sub_eq_zero, ← map_sub] at h
+  have hz := coords_eq_zero (a := a - a') (b := b - b') hf h2
+    (by rw [← h]; congr 1; simp only [C_sub]; ring)
+  exact ⟨sub_eq_zero.mp hz.1, sub_eq_zero.mp hz.2⟩
+
+/-- **`1, root` is a basis of `A[X]/(f)`:** every element has exactly one coordinate pair. -/
+theorem coords_unique (hf : f.Monic) (h2 : f.natDegree = 2) (x : AdjoinRoot f) :
+    ∃! c : Fin 2 → A, ∑ i, c i • AdjoinRoot.root f ^ (i : ℕ) = x := by
+  induction x using AdjoinRoot.induction_on with
+  | ih p =>
+  have hf1 : f ≠ 1 := by rintro rfl; simp at h2
+  have hdeg : (p %ₘ f).natDegree ≤ 1 := by
+    by_cases hr0 : p %ₘ f = 0
+    · simp [hr0]
+    have := natDegree_modByMonic_lt p hf hf1
+    omega
+  have hmk : AdjoinRoot.mk f p =
+      AdjoinRoot.mk f (C ((p %ₘ f).coeff 1) * X + C ((p %ₘ f).coeff 0)) := by
+    refine AdjoinRoot.mk_eq_mk.mpr ⟨p /ₘ f, ?_⟩
+    have e1 := eq_X_add_C_of_natDegree_le_one hdeg
+    have e2 := modByMonic_add_div p hf
+    linear_combination e1 - e2
+  refine ⟨fun i => (p %ₘ f).coeff i, ?_, ?_⟩
+  · beta_reduce
+    rw [sum_coords_eq, hmk]
+    rfl
+  · intro c hc
+    rw [sum_coords_eq, hmk] at hc
+    have hz := coords_eq hf h2 hc
+    funext i
+    fin_cases i
+    · exact hz.1
+    · exact hz.2
+
+end Coords
+
 variable [Nontrivial R]
 
-/-- `S` is free over `R` with basis `{1, q}`. -/
-noncomputable def basis : Module.Basis (Fin 2) R (Ext d) :=
-  ((AdjoinRoot.powerBasis' (loopPoly_monic d)).basis).reindex
-    (finCongr (loopPoly_natDegree d))
+/-- The basis `{1, q}` of `S` over `R`: `basis d i = qⁱ`. -/
+noncomputable def basis : Fin 2 → Ext d := fun i => q d ^ (i : ℕ)
 
-theorem basis_apply (i : Fin 2) : basis d i = q d ^ (i : ℕ) := by
-  simp only [basis, Module.Basis.reindex_apply, finCongr_symm, finCongr_apply,
-    PowerBasis.basis_eq_pow, AdjoinRoot.powerBasis'_gen]
-  rfl
+omit [Nontrivial R] in
+theorem basis_apply (i : Fin 2) : basis d i = q d ^ (i : ℕ) := rfl
 
+omit [Nontrivial R] in
 theorem basis_zero : basis d 0 = 1 := by simp [basis_apply]
 
+omit [Nontrivial R] in
 theorem basis_one : basis d 1 = q d := by simp [basis_apply]
 
-theorem coord_one_one : (basis d).coord 1 1 = 0 := by
-  conv_lhs => rw [← basis_zero d]
-  simp only [Module.Basis.coord_apply, Module.Basis.repr_self]
-  exact Finsupp.single_eq_of_ne (by decide)
+/-- **`S` is free over `R` with basis `{1, q}`:** every element of `S` is `c₀ + c₁ q` for
+exactly one pair `c₀, c₁ ∈ R`. -/
+theorem basis_unique (x : Ext d) : ∃! c : Fin 2 → R, ∑ i, c i • basis d i = x :=
+  coords_unique (loopPoly_monic d) (loopPoly_natDegree d) x
 
-theorem coord_one_q : (basis d).coord 1 (q d) = 1 := by
-  conv_lhs => rw [← basis_one d]
-  simp only [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_eq_same]
+/-- The `q`-coordinate of `1` is `0`. -/
+theorem coord_one_one (c : Fin 2 → R) (hc : ∑ i, c i • basis d i = 1) : c 1 = 0 := by
+  have hs : ∑ i, c i • AdjoinRoot.root (loopPoly d) ^ (i : ℕ) = 1 := hc
+  have hc' : AdjoinRoot.mk (loopPoly d) (C (c 1) * X + C (c 0)) =
+      AdjoinRoot.mk (loopPoly d) (C 0 * X + C 1) := by
+    rw [← sum_coords_eq, hs]; simp
+  exact (coords_eq (loopPoly_monic d) (loopPoly_natDegree d) hc').2
+
+/-- The `q`-coordinate of `q` is `1`. -/
+theorem coord_one_q (c : Fin 2 → R) (hc : ∑ i, c i • basis d i = q d) : c 1 = 1 := by
+  have hs : ∑ i, c i • AdjoinRoot.root (loopPoly d) ^ (i : ℕ) = AdjoinRoot.root (loopPoly d) := hc
+  have hc' : AdjoinRoot.mk (loopPoly d) (C (c 1) * X + C (c 0)) =
+      AdjoinRoot.mk (loopPoly d) (C 1 * X + C 0) := by
+    rw [← sum_coords_eq, hs]; simp [AdjoinRoot.mk_X]
+  exact (coords_eq (loopPoly_monic d) (loopPoly_natDegree d) hc').2
 
 /-- **Adjoining `h` gives all of `S` exactly when `2` is invertible.** The root
 `q` is an `R`-combination of `1` and `h = q − q⁻¹` if and only if `2` has an
@@ -261,13 +342,13 @@ theorem q_mem_span_one_h_iff :
   · rintro ⟨a, b, hab⟩
     refine ⟨b, ?_⟩
     have hd : AdjoinRoot.of (loopPoly d) d = algebraMap R (Ext d) d := rfl
-    have e : algebraMap R (Ext d) a + b • h d = (a + b * d) • (1 : Ext d) + (2 * b) • q d := by
+    have e : algebraMap R (Ext d) a + b • h d =
+        ∑ i, (fun i : Fin 2 => if (i : ℕ) = 0 then a + b * d else 2 * b) i • basis d i := by
       rw [h_eq, hd]
-      simp only [Algebra.smul_def, map_add, map_mul, map_ofNat, mul_one]
+      simp only [Fin.sum_univ_two, basis_zero, basis_one, Fin.val_zero, Fin.val_one,
+        if_true, one_ne_zero, if_false, Algebra.smul_def, map_add, map_mul, map_ofNat, mul_one]
       ring
-    have := congrArg ((basis d).coord 1) (e.symm.trans hab)
-    rw [map_add, map_smul, map_smul, coord_one_one, coord_one_q] at this
-    simpa using this
+    exact coord_one_q d _ (e.symm.trans hab)
   · rintro ⟨c, hc⟩
     refine ⟨-(c * d), c, ?_⟩
     rw [h_eq, Algebra.smul_def, map_neg, map_mul]
@@ -282,24 +363,31 @@ theorem q_mem_span_one_h_iff :
 `A² + q` is monic of degree 2 over `S`, so `S[A]/(A² + q)` is free over `S` with basis
 `{1, A}`, by the same power-basis argument as for `S` over `R`. -/
 
-/-- `S` is nontrivial when `R` is: the basis vector `1` is non-zero. -/
-instance : Nontrivial (Ext d) := nontrivial_of_ne _ _ ((basis d).ne_zero 0)
+/-- `S` is nontrivial when `R` is: the coordinates of `1` and `0` differ. -/
+instance : Nontrivial (Ext d) := by
+  refine nontrivial_of_ne (1 : Ext d) 0 fun h10 => one_ne_zero (α := R) ?_
+  have h' : AdjoinRoot.mk (loopPoly d) (C 0 * X + C 1) =
+      AdjoinRoot.mk (loopPoly d) (C 0 * X + C 0) := by simpa using h10
+  exact (coords_eq (loopPoly_monic d) (loopPoly_natDegree d) h').1
 
 theorem kauffmanPoly_natDegree : (kauffmanPoly d).natDegree = 2 := by
   unfold kauffmanPoly; exact natDegree_X_pow_add_C
 
-/-- `S[A]/(A² + q)` is free over `S` with basis `{1, A}`. -/
-noncomputable def kBasis : Module.Basis (Fin 2) (Ext d) (KExt d) :=
-  ((AdjoinRoot.powerBasis' (kauffmanPoly_monic d)).basis).reindex
-    (finCongr (kauffmanPoly_natDegree d))
+/-- The basis `{1, A}` of `S[A]/(A² + q)` over `S`: `kBasis d i = Aⁱ`. -/
+noncomputable def kBasis : Fin 2 → KExt d := fun i => kA d ^ (i : ℕ)
 
-theorem kBasis_apply (i : Fin 2) : kBasis d i = kA d ^ (i : ℕ) := by
-  simp only [kBasis, Module.Basis.reindex_apply, finCongr_symm, finCongr_apply,
-    PowerBasis.basis_eq_pow, AdjoinRoot.powerBasis'_gen]
-  rfl
+omit [Nontrivial R] in
+theorem kBasis_apply (i : Fin 2) : kBasis d i = kA d ^ (i : ℕ) := rfl
 
+/-- **`S[A]/(A² + q)` is free over `S` with basis `{1, A}`:** every element is `c₀ + c₁ A`
+for exactly one pair `c₀, c₁ ∈ S`. -/
+theorem kBasis_unique (x : KExt d) : ∃! c : Fin 2 → Ext d, ∑ i, c i • kBasis d i = x :=
+  coords_unique (kauffmanPoly_monic d) (kauffmanPoly_natDegree d) x
+
+omit [Nontrivial R] in
 theorem kBasis_zero : kBasis d 0 = 1 := by simp [kBasis_apply]
 
+omit [Nontrivial R] in
 theorem kBasis_one : kBasis d 1 = kA d := by simp [kBasis_apply]
 
 /-- **Prop. `vacuum-loop-extension`, all seven items.** For a nontrivial commutative ring
@@ -317,7 +405,7 @@ theorem kBasis_one : kBasis d 1 = kA d := by simp [kBasis_apply]
 theorem vacuum_loop_extension :
     -- 1
     ((basis d 0 = 1 ∧ basis d 1 = q d) ∧
-      Module.Free R (Ext d) ∧ Module.finrank R (Ext d) = 2 ∧
+      (∀ x : Ext d, ∃! c : Fin 2 → R, ∑ i, c i • basis d i = x) ∧
       IsUnit (q d) ∧ q d * (-q d - AdjoinRoot.of (loopPoly d) d) = 1 ∧
       qInv d = -q d - AdjoinRoot.of (loopPoly d) d ∧
       AdjoinRoot.of (loopPoly d) d = -(q d + qInv d)) ∧
@@ -343,8 +431,8 @@ theorem vacuum_loop_extension :
     (kA d ^ 2 = -ι d (q d) ∧ kA d * kAInv d = 1 ∧ kAInv d = -(kA d * ι d (qInv d)) ∧
       -(kA d ^ 2) - kAInv d ^ 2 = -ι d (AdjoinRoot.of (loopPoly d) d) ∧
       (kBasis d 0 = 1 ∧ kBasis d 1 = kA d) ∧
-      Module.Free (Ext d) (KExt d) ∧ Module.finrank (Ext d) (KExt d) = 2) := by
-  refine ⟨⟨⟨basis_zero d, basis_one d⟩, Module.Free.of_basis (basis d), ?_, isUnit_q d,
+      (∀ x : KExt d, ∃! c : Fin 2 → Ext d, ∑ i, c i • kBasis d i = x)) := by
+  refine ⟨⟨⟨basis_zero d, basis_one d⟩, basis_unique d, isUnit_q d,
       q_mul_qInv d, rfl, by rw [q_add_qInv, neg_neg]⟩,
     ⟨mirror_q d, mirror_mirror d⟩,
     ⟨h_eq d, rfl, h_sq d, mirror_h d⟩,
@@ -352,13 +440,11 @@ theorem vacuum_loop_extension :
     ⟨rfl, h_eq_succ_mul_hbar d, mirror_hbar_eq d⟩,
     fun r u hr hu => ?_,
     ⟨kA_sq d, kA_mul_kAInv d, rfl, kauffman_loop d, ⟨kBasis_zero d, kBasis_one d⟩,
-      Module.Free.of_basis (kBasis d), ?_⟩⟩
-  · rw [Module.finrank_eq_card_basis (basis d), Fintype.card_fin]
+      kBasis_unique d⟩⟩
   · have he := splitIdem_sq d r u hr hu
     have hm := mirror_splitIdem d r u hu
     refine ⟨rfl, he, ?_, splitIdem_mul_one_sub d r u hr hu, hm, ?_⟩
     · linear_combination he
     · rw [map_sub, map_one, hm, sub_sub_cancel]
-  · rw [Module.finrank_eq_card_basis (kBasis d), Fintype.card_fin]
 
 end QOU.Core.VacuumLoopExtension

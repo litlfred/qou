@@ -29,6 +29,6 @@ dictionary. The named-choice count is unchanged (14).
 
 ## Not covered
 
-- The colour sl₃ Markov trace: mirror compatibility not checked.
+- The colour sl₃ Markov trace: checked 2026-12-19 for every sl_N (`slN_param_deck`: q^N/[N] ↦ q^{−N}/[N]) and for the two-channel product trace (`product_param_deck`).
 - N28's Heckenberger–Schmüdgen ζ is the centre twist u ↦ −1, not the deck
   (pull-back thread, n28-n44-followup.md); the classical limit forces ζ = 1.

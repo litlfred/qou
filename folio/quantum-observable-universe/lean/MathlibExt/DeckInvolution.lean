@@ -123,6 +123,51 @@ theorem jones_param_deck (q : Rˣ) (z : R) (hz : z * dq q = (q : R) ^ 2) :
   rw [dq_inv]; simp only [hq, dq] at hz ⊢
   linear_combination hz
 
+/-- Quantum integer `[n]` by the loop recursion `[n+2] = δ [n+1] − [n]`. -/
+def qnum (q : Rˣ) : ℕ → R
+  | 0 => 0
+  | 1 => 1
+  | (n + 2) => dq q * qnum q (n + 1) - qnum q n
+
+theorem qnum_mul_hq (q : Rˣ) : ∀ n, qnum q n * hq q = (q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n
+  | 0 => by simp [qnum]
+  | 1 => by simp [qnum, hq]
+  | (n + 2) => by
+    have h1 : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+    have e1 := qnum_mul_hq q (n + 1)
+    have e0 := qnum_mul_hq q n
+    simp only [qnum]
+    simp only [dq, hq] at e1 e0 ⊢
+    linear_combination ((q : R) + ((q⁻¹ : Rˣ) : R)) * e1 - e0 +
+      (((q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n)) * h1
+
+/-- `[n]` is deck-invariant. -/
+theorem qnum_inv (q : Rˣ) : ∀ n, qnum q⁻¹ n = qnum q n
+  | 0 => rfl
+  | 1 => rfl
+  | (n + 2) => by simp only [qnum, dq_inv, qnum_inv q (n + 1), qnum_inv q n]
+
+/-- **The `sl_N` Markov trace is mirror-compatible, for every `N`.** Its parameter is
+`z = q^N / [N]`. The mirror shifts it to `z − h`, which is `q^{−N} / [N]`, its value at `q⁻¹`.
+So a mirror word read at `q` is the word read at `q⁻¹` for the `sl_N` trace (colour: `N = 3`). -/
+theorem slN_param_deck (q : Rˣ) (N : ℕ) (z : R) (hz : z * qnum q N = (q : R) ^ N) :
+    (z - hq q) * qnum q⁻¹ N = ((q⁻¹ : Rˣ) : R) ^ N := by
+  rw [qnum_inv]
+  linear_combination hz - qnum_mul_hq q N
+
+/-- The colour case `N = 3`: `z₃ = q³ / [3]` maps to `q⁻³ / [3]`. -/
+theorem sl3_param_deck (q : Rˣ) (z : R) (hz : z * qnum q 3 = (q : R) ^ 3) :
+    (z - hq q) * qnum q⁻¹ 3 = ((q⁻¹ : Rˣ) : R) ^ 3 :=
+  slN_param_deck q 3 z hz
+
+/-- A product (two-channel) Markov parameter `z₁ z₂` on `W ⊠ V`: the mirror acts on each channel,
+and each factor moves to its value at `q⁻¹`, so the product moves to the product at `q⁻¹`. -/
+theorem product_param_deck (q : Rˣ) (N₁ N₂ : ℕ) (z₁ z₂ : R)
+    (h₁ : z₁ * qnum q N₁ = (q : R) ^ N₁) (h₂ : z₂ * qnum q N₂ = (q : R) ^ N₂) :
+    ((z₁ - hq q) * (z₂ - hq q)) * (qnum q⁻¹ N₁ * qnum q⁻¹ N₂) =
+      ((q⁻¹ : Rˣ) : R) ^ N₁ * ((q⁻¹ : Rˣ) : R) ^ N₂ := by
+  rw [← slN_param_deck q N₁ z₁ h₁, ← slN_param_deck q N₂ z₂ h₂]; ring
+
 /-! ### N66: root-weighted hopping
 
 Symbol `S(q, z) = q z − q⁻¹ z⁻¹` (the hopping is `−i S`). -/

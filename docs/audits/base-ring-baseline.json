@@ -560,9 +560,6 @@
   "BraidKnotOctonion/QuantumSl2Fundamental.lean": {
    "field-class": 1
   },
-  "BraidKnotOctonion/QuantumSl2Irrep.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/RamifiedShiftCalculus.lean": {
    "field-class": 1
   },
