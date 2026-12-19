@@ -1,6 +1,5 @@
 ---
 # qou-ng5n
-$schema: bean/1.0.0
 title: qou-9ugp remaining surface is 83 COMPUTE candidates, not the 48 reported — 35 in computations/ top level are counted nowhere
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T04:05:58Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T11:21:12Z
 parent: qou-trd0
 ---
 
@@ -86,3 +85,16 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed o
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## Re-measured 2026-12-19 on main 95c4efb43b (Run zero-fit benchmarks thread)
+
+Same tool, same scope (computations tools scripts), --selftest 8/8:
+
+    files containing the string : 164
+    ...with it in LIVE CODE     :  45
+      COMPUTE    15   (audits 8, computations 5, markov 1, qou_substrate 1)
+      UNCLEAR     2   (markov_identity_symbolic_probe.py, qbeta_d_n1_factor_bar_midpoint_probe.py)
+      REFERENCE  28
+
+COMPUTE went 83 -> 29 (earlier note) -> 15. The migration is still draining. Do NOT change any value until each of the 15 has been checked against docs/coordination/owner-rulings.md: the audits/ hits may be deliberate comparisons (E1), and a retired c3 or pin value may be load-bearing for a ruling. Next: a per-site triage table, then ask the owner before editing. Stays todo.
