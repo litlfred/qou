@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/def-positron-knot",
-    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
+    "papers/quantum-observable-universe/blocks/sec-particle-knot-notation"
   ],
   "cites": [
     "references/kazhdan-lusztig1979"

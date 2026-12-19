@@ -66,4 +66,11 @@ theorem murphyBasisT_apply (q : K) [Invertible q] (x : MurphyIndex (n + 1)) :
           (QOU.BraidKnot.MurphyBasis.murphyBasis (n := n) K q x) := by
   simp [murphyBasisT]
 
+/-- **The Murphy elements form a basis** of the canonical T-form `IwahoriHeckeOfSn K q (n + 1)`:
+they are linearly independent and span. -/
+theorem murphyBasisT_isBasis (q : K) [Invertible q] :
+    LinearIndependent K (murphyBasisT (n := n) K q) ∧
+      Submodule.span K (Set.range (murphyBasisT (n := n) K q)) = ⊤ :=
+  ⟨(murphyBasisT K q).linearIndependent, (murphyBasisT K q).span_eq⟩
+
 end QOU.BraidKnot.MurphyBasisCanonical

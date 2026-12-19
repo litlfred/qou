@@ -42,7 +42,7 @@ The scored evaluation applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)
 
 *Light nuclei (from multi-body Skein).* 
 
-All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The FULL multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../mass-endomorphism/recomputed-low-isotope-mass-table.md)).
+All rows below come from the LO $\rho_K$ assembly using CODATA $m_p, m_n$ inputs. The $\Delta$ column equals the CODATA binding energy by construction. The FULL multi-body unified knot mass formula at $H_{3A}$ remains intractable beyond $A = 1$. Binding-energy predictions require resolving the open $\Delta_\lambda$ research question (see [Recomputed low-isotope mass table](../observations/recomputed-low-isotope-mass-table.md)).
 
 See [Table 3](#tbl:mass-comparison-table-table3-data).
 
@@ -58,5 +58,5 @@ The hecke-engine provides exact Skein polynomial evaluations at $q_0$ for 47 iso
 
 See [Table 4](#tbl:mass-comparison-table-table4-data).
 
-The $F_{\mathrm{Pauli}}$ factor remains $O(1)$ across all isotopes and encodes the Pauli exclusion statistical weight. The $\ln|P|$ column records the transfer matrix Skein polynomial evaluated at $q_0$. Neither field maps linearly to $B/A$ or mass in MeV.
+The $F_{\mathrm{Pauli}}$ column is the ratio $\chi_{(1^A)}/\chi_{(A)}$ of the two one-dimensional characters on the nucleus element, $(-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}$: it is $\pm 1$ when $Z = N$ and a power of $q$ otherwise. The $\ln|P|$ column records the transfer matrix Skein polynomial evaluated at $q_0$. Neither field maps linearly to $B/A$ or mass in MeV.
 

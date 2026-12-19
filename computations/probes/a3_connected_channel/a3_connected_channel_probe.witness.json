@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/a3_connected_channel/a3_connected_channel_probe.py",
+ "scriptFile": "computations/probes/a3_connected_channel/a3_connected_channel_probe.py",
  "computation": "a3-connected-channel",
  "audit_only": true,
  "free_parameters": 0,
