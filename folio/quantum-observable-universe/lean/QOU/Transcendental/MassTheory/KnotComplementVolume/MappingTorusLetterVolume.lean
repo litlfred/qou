@@ -47,13 +47,18 @@ class MappingTorusLetterFundamentalDomain : Prop where
 instance [hF : MappingTorusLetterFundamentalDomain] : MappingTorusLetterCover ΓVℂ := by
   obtain ⟨hι, hR⟩ := mappingTorusLetter_groups
   obtain ⟨h₁, h₂, hpm', hpm, hneg, hc₁, hc₂⟩ := cover_data ιC hι
-  haveI : Countable Eis := (QuadraticAlgebra.equivProd (-1 : ℤ) (-1)).injective.countable
-  haveI : Countable (Matrix (Fin 2) (Fin 2) Eis) := inferInstanceAs (Countable (Fin 2 → Fin 2 → Eis))
-  haveI : Countable (Matrix.SpecialLinearGroup (Fin 2) Eis) := Subtype.countable
   refine ⟨?_, ?_⟩
-  · have : Countable ((φK ιC) '' (ΓV : Set _)) := (Set.countable_range _ |>.mono
-      (Set.image_subset_range _ _)).to_subtype
-    exact this
+  · -- `ΓVℂ ⊆ ±Γ₄₁ · φ(g₂ i)`: the image of `Γ₄₁ × Fin 2 × Bool`, and `Γ₄₁` is countable
+    -- as the image of the finitely presented knot group.
+    let F : rileyGroup₄₁ × Fin 2 × Bool → SL2C := fun x =>
+      (if x.2.2 then -(x.1 : SL2C) else x.1) * φK ιC (g₂ x.2.1)
+    have hsub : (ΓVℂ : Set SL2C) ⊆ Set.range F := by
+      intro γ hγ
+      obtain ⟨i, hi, -⟩ := hc₂ γ hγ
+      rcases hpm' _ hi with h | h
+      · exact ⟨(⟨_, hR ▸ h₁ h⟩, i, false), by simp [F]⟩
+      · exact ⟨(⟨_, hR ▸ h₁ h⟩, i, true), by simp [F]⟩
+    exact ((Set.countable_range F).mono hsub).to_subtype
   · obtain ⟨D, hD⟩ := hF.exists_fd
     have hmem₁ : ∀ i, φK ιC (g₁ i) ∈ rileyGroup₄₁ := fun i => by
       rw [hR]; exact Subgroup.mem_map_of_mem _ (g₁ i).2

@@ -245,11 +245,15 @@ noncomputable def poincareExt (g : Matrix (Fin 2) (Fin 2) C) (p : Fin 3 → R) :
 theorem poincareExt_one (p : Fin 3 → R) : E.poincareExt 1 p = p := by
   rw [poincareExt, Matrix.map_one _ (map_zero E.ι) (map_one E.ι), mob_one, coords_emb]
 
-/-- `-g` acts as `g`. -/
-theorem poincareExt_neg (g : Matrix (Fin 2) (Fin 2) C) (p : Fin 3 → R) :
-    E.poincareExt (-g) p = E.poincareExt g p := by
-  have hm : (-g).map E.ι = -(g.map E.ι) := Matrix.ext fun i j => by simp [map_neg]
-  rw [poincareExt, poincareExt, hm, mob_neg]
+/-- **The central scalar `-1` acts trivially** (`mob_neg`: a central unit leaves the
+fraction unchanged). -/
+theorem poincareExt_neg_one (p : Fin 3 → R) : E.poincareExt (-1) p = p := by
+  have h := E.poincareExt_one p
+  rw [poincareExt] at h ⊢
+  rw [← mob_neg] at h
+  convert h using 3
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [map_neg]
 
 theorem poincareExt_translation (s : C) :
     E.poincareExt (translation s) = fun p => E.horiz s + p := by
@@ -483,13 +487,17 @@ attribute [local instance] mobiusAction
 
 theorem smul_def (g : SL2C) (p : Fin 3 → ℝ) : g • p = mobiusSMul g p := rfl
 
-/-- **`-I` acts trivially:** `(-g) • p = g • p`. -/
-theorem neg_smul_eq (g : SL2C) (p : Fin 3 → ℝ) : (-g) • p = g • p := by
-  rw [smul_def, smul_def]
+/-- **The central element `-1` acts trivially.** -/
+theorem neg_one_smul_eq (p : Fin 3 → ℝ) : (-1 : SL2C) • p = p := by
+  rw [smul_def]
   by_cases hp : p ∈ upperHalf
-  · rw [mobiusSMul_of_mem hp, mobiusSMul_of_mem hp, Matrix.SpecialLinearGroup.coe_neg]
-    exact cqEmb.poincareExt_neg _ p
-  · rw [mobiusSMul_of_not_mem hp, mobiusSMul_of_not_mem hp]
+  · rw [mobiusSMul_of_mem hp]
+    simpa using cqEmb.poincareExt_neg_one p
+  · exact mobiusSMul_of_not_mem hp
+
+/-- **`-g` acts as `g`:** `-g = (-1) g` and `-1` is central and acts trivially. -/
+theorem neg_smul_eq (g : SL2C) (p : Fin 3 → ℝ) : (-g) • p = g • p := by
+  rw [← neg_one_mul g, mul_smul, neg_one_smul_eq]
 
 open scoped Pointwise in
 /-- `g • A ∩ H³ = poincareExt g '' (A ∩ H³)`. -/
