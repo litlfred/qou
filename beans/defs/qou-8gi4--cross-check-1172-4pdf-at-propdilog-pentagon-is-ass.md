@@ -37,3 +37,6 @@ Category: citation/library. Verdict: open; citation or cross-check queue; each c
 
 ## 2026-12-19T03:31:52Z — done, PR https://github.com/litlfred/qou/pull/15767
 The premise 'both documents seeded as faddeev_kashaev1994 are by a different author' is stale: the key now points at hep-th/9310070, Faddeev–Kashaev's own paper. The DOI lines at tm_dilogarithm_evaluation.lean:71/:84 no longer exist (the file was rewritten; no DOI is carried there). Cross-check of [1172-4] (Hikami): §4 eq. (4.10) S23 S12 = S12 S13 S23 and §6 eq. (6.7) the 2-3 tetrahedral reading; verdict SUPPORTING, not load-bearing for the descent. Found on the way: the block attributed 'the shuffle–associator identification' to faddeev_kashaev1994, which that paper does not make (no associator or shuffle in it). Fixed in the PR; descent kept as the open step (conjecture bean qou-61dc stays open).
+
+## 2026-12-19 — independent confirmation (thread "Finish library ingests and translations", qou-nr6r)
+Re-checked on origin/main: `faddeev_kashaev1994` links `library/arxiv-hep-th-9310070v1/`, its attestation confirms identity, and `git grep` finds the old DOI `10.1142/S0217732394002446` in no `.lean` file. Agrees with the PR 15767 close above; no further change.
