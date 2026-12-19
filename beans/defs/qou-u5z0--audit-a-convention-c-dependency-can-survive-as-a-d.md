@@ -2,13 +2,13 @@
 # qou-u5z0
 $schema: bean/1.0.0
 title: 'AUDIT: a convention-C dependency can survive as a derived IDENTITY — invisible to every detector class'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T17:24:15Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T12:05:00Z
 parent: qou-cdx1
 ---
 
@@ -289,3 +289,15 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## 2026-12-19 — re-checked on main (thread "Finish mixing and electroweak PRs"), closed
+
+Checked each open item on origin/main (worktree at the fetched head, 2026-12-19 ~12:05Z):
+
+1. **Original instance: fixed.** `computations/qbeta/toroidal_harmonics.py` now carries the convention-D identification. `w = z·z₋ = 1/[2]_q²`, so `x = 1/(2w) − 1 = cosh 2η`, checked symbolically in `check_D_identification()`. That function also asserts that the C identity `w = z²`, `x = cosh η` fails under D. The change of variables `x_w = 1/(2w) − 1` is now documented as convention-neutral.
+2. **Part (C) `demazure-markov-trace` witness: re-run.** `computedAt` is 2026-11-24 and `scriptHash` is `8d0d59d32896`. It contains no `sqrt(q)` string, so the C-frame payload is gone.
+3. **Hyperbolic shape on main:** the reproduce grep `1/(2*cosh` finds only the detector's own self-test (`scripts/convention-c-triage.py`, `HYPERBOLIC_Z` with positive and negative cases) and the harmonic normaliser in `pm_qm_pythagorean_identity.py` (no half-argument, a different quantity). There are no live C sites.
+4. **C-string witnesses:** 4 files. Three are the part (A) records (`cal4-disguise-hunt`, `h4-markov-weights-closed-form`, `gram-mp-path-convention-d-migration`). The fourth is `constit-factor-and-volhyp`, where the string is a search-basis label, the part (C) "not a defect" item.
+5. **Left as it is, on purpose:** the comment `# = 1/z` at `computations/constit_factor_and_volhyp_test.py:101` is wrong under D (`1/z_D = (q²+1)/q³`). It is a comment only. Editing it would drift the producer's whole-file `scriptHash` without changing any number, so it waits until the file is next touched.
+
+The class detector this bean asked for exists (`HYPERBOLIC_Z` in `scripts/convention-c-triage.py`). Residue counts live on `qou-wgta`. Nothing in this bean remains open, so it is completed. No conjecture is involved.
