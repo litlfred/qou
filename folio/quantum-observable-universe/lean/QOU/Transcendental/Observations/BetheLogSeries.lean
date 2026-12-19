@@ -817,4 +817,181 @@ theorem riemann_sum_limit_T :
     Real.log_mul (by norm_num) hε0.ne']
   ring
 
+/-! ### The 1S series identity
+
+Splitting `∫₀¹ g_k = ∫₀^ε g_k + ∫_ε^1 g_k` and comparing with `ψ_k` on `[0, ε]`:
+`2/k − I_k = (2/k − ∫₀^ε ψ_k) − ∫₀^ε (g_k − ψ_k) − ∫_ε^1 g_k`. The first sums to the Riemann sum at
+`T(ε)`, the second to the comparison error, and the third is the cut-off tail. Letting `ε → 0⁺`
+gives `Σ_k (2/k − I_k) = −2 − lim (Σ_k ∫_ε^1 g_k + 2 ln(4ε))`, i.e.
+`2 + 4 ln 2 + Σ_k (2/k − I_k) = lim_{ε→0⁺} (−Σ_k ∫_ε^1 g_k − 2 ln ε)`. -/
+
+lemma T_pos {y : ℝ} (h0 : 0 < y) (h1 : y < 1) : 0 < T y := by
+  unfold T
+  have := Real.log_lt_log (by linarith) (show 1 - y < 1 + y by linarith)
+  linarith
+
+lemma gq_succ_succ_eq (n : ℕ) {y : ℝ} (h0 : 0 ≤ y) (h1 : y < 1) : gq (n + 2) y = f1S n y := by
+  have a : 0 < 1 + y := by linarith
+  have b : 0 < 1 - y := by linarith
+  have c : (n : ℝ) + 2 - y ≠ 0 := by have := (Nat.cast_nonneg n : (0:ℝ) ≤ n); linarith
+  have d : 1 - y ^ 2 ≠ 0 := by nlinarith
+  unfold gq f1S qq
+  simp only [div_pow, ← pow_mul]
+  push_cast
+  field_simp
+  ring
+
+lemma gq_one_eq {y : ℝ} (h0 : 0 ≤ y) (h1 : y < 1) : gq 1 y = 16 / (1 + y) ^ 5 := by
+  have a : 0 < 1 + y := by linarith
+  have b : 0 < 1 - y := by linarith
+  have d : 1 - y ^ 2 ≠ 0 := by nlinarith
+  unfold gq qq
+  push_cast
+  field_simp
+  ring
+
+lemma ae_ne_one : ∀ᵐ x : ℝ, x ≠ 1 := by
+  rw [MeasureTheory.ae_iff]; simp
+
+lemma gq_intervalIntegrable_left (n : ℕ) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1 / 2) :
+    IntervalIntegrable (gq (n + 1)) MeasureTheory.volume 0 ε := by
+  refine ContinuousOn.intervalIntegrable ?_
+  intro y hy
+  rw [Set.uIcc_of_le h0] at hy
+  have h4 : (1 - y ^ 2) ^ 3 * (((n + 1 : ℕ) : ℝ) - y) ≠ 0 := by
+    have h3 : 1 - y ^ 2 ≠ 0 := by nlinarith [hy.1, hy.2]
+    apply mul_ne_zero (pow_ne_zero _ h3)
+    push_cast; linarith [hy.2, (Nat.cast_nonneg n : (0:ℝ) ≤ n)]
+  have h1' : 0 < 1 + y := by linarith [hy.1]
+  apply ContinuousAt.continuousWithinAt
+  unfold gq qq
+  fun_prop (disch := first | exact h1'.ne' | exact h4)
+
+lemma psi_intervalIntegrable (k : ℝ) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε < 1) :
+    IntervalIntegrable (psi k) MeasureTheory.volume 0 ε := by
+  refine ContinuousOn.intervalIntegrable ?_
+  intro y hy
+  rw [Set.uIcc_of_le h0] at hy
+  have a : 0 < 1 + y := by linarith [hy.1]
+  have b : 0 < 1 - y := by linarith [hy.2]
+  have c : 1 - y ^ 2 ≠ 0 := by nlinarith [hy.1, hy.2]
+  apply ContinuousAt.continuousWithinAt
+  unfold psi T
+  fun_prop (disch := first | exact a.ne' | exact b.ne' | exact c)
+
+lemma gq_intervalIntegrable_right (n : ℕ) {ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1) :
+    IntervalIntegrable (gq (n + 1)) MeasureTheory.volume ε 1 := by
+  have hae : ∀ {g : ℝ → ℝ}, (∀ y, ε ≤ y → y < 1 → gq (n + 1) y = g y) →
+      IntervalIntegrable g MeasureTheory.volume ε 1 →
+      IntervalIntegrable (gq (n + 1)) MeasureTheory.volume ε 1 := by
+    intro g hg hgi
+    refine hgi.congr_ae ?_
+    rw [Filter.EventuallyEq, MeasureTheory.ae_restrict_iff' measurableSet_uIoc]
+    filter_upwards [ae_ne_one] with x hx hxI
+    rw [Set.uIoc_of_le h1] at hxI
+    exact (hg x hxI.1.le (lt_of_le_of_ne hxI.2 hx)).symm
+  rcases n with _ | m
+  · refine hae (g := fun y => 16 / (1 + y) ^ 5) (fun y hy0 hy1 => gq_one_eq (by linarith) hy1) ?_
+    refine ContinuousOn.intervalIntegrable ?_
+    intro y hy
+    rw [Set.uIcc_of_le h1] at hy
+    have : 0 < 1 + y := by linarith [hy.1]
+    apply ContinuousAt.continuousWithinAt
+    fun_prop (disch := exact (pow_pos this 5).ne')
+  · refine hae (g := f1S m) (fun y hy0 hy1 => gq_succ_succ_eq m (by linarith) hy1) ?_
+    refine ContinuousOn.intervalIntegrable ?_
+    intro y hy
+    rw [Set.uIcc_of_le h1] at hy
+    have a : 0 < 1 + y := by linarith [hy.1]
+    have c : (m : ℝ) + 2 - y ≠ 0 := by have := (Nat.cast_nonneg m : (0:ℝ) ≤ m); linarith [hy.2]
+    apply ContinuousAt.continuousWithinAt
+    unfold f1S
+    fun_prop (disch := first | exact a.ne' | exact c | exact (pow_pos a 8).ne')
+
+/-- The tail on `[ε, 1]`: `Σ_{k≥1} ∫_ε^1 g_k = ∫_ε^1 g_1 + ∫_ε^1 Σ_{k≥2} g_k`. -/
+theorem hasSum_tail {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    HasSum (fun n : ℕ => ∫ y in ε..1, gq (n + 1) y)
+      ((∫ y in ε..1, gq 1 y) + ∫ y in ε..1, ∑' n, f1S n y) := by
+  have e : ∀ n : ℕ, ∫ y in ε..1, gq (n + 1 + 1) y = ∫ y in ε..1, f1S n y := by
+    intro n
+    refine integral_congr_ae ?_
+    filter_upwards [ae_ne_one] with x hx hxI
+    rw [Set.uIoc_of_le hε1] at hxI
+    exact gq_succ_succ_eq n (by linarith [hxI.1]) (lt_of_le_of_ne hxI.2 hx)
+  refine (hasSum_nat_add_iff' 1).mp ?_
+  have h1 : ((∫ y in ε..1, gq 1 y) + ∫ y in ε..1, ∑' n, f1S n y)
+      - ∑ i ∈ range 1, ∫ y in ε..1, gq (i + 1) y = ∫ y in ε..1, ∑' n, f1S n y := by simp
+  rw [h1]
+  convert termwise_on_eps hε hε1 using 1
+  funext n; exact e n
+
+/-- The comparison error is summable on `[0, ε]`, `ε ≤ 1/2`. -/
+theorem error_summable {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1 / 2) :
+    Summable fun n : ℕ => ∫ y in (0:ℝ)..ε, (gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y) := by
+  have hnn : ∀ n : ℕ, 0 ≤ ∫ y in (0:ℝ)..ε, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y| :=
+    fun n => integral_nonneg h0 (fun y _ => abs_nonneg _)
+  have hs := summable_of_sum_range_le hnn (sum_integral_le h0 h1)
+  refine Summable.of_norm_bounded hs (fun n => ?_)
+  rw [Real.norm_eq_abs]; exact abs_integral_le_integral_abs h0
+
+/-- The Riemann sum at the scale `T(ε)`, read as `Σ_k (2/k − ∫₀^ε ψ_k)`. -/
+theorem hasSum_riemann_psi {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) :
+    HasSum (fun n : ℕ => 2 / ((n : ℝ) + 1) - ∫ y in (0:ℝ)..ε, psi ((n + 1 : ℕ) : ℝ) y)
+      (-2 * log (1 - exp (-4 * T ε)) - 8 * T ε * (exp (-4 * T ε) / (1 - exp (-4 * T ε)))) := by
+  convert riemann_sum_closed (T_pos h0 h1) using 1
+  funext n
+  rw [integral_psi (by positivity) h0.le h1]
+  push_cast
+  ring
+
+/-- The termwise decomposition of the 1S series at a cut-off `ε ∈ (0, 1/2]`. -/
+theorem hasSum_decomp {ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1 / 2) :
+    HasSum (fun n : ℕ => 2 / ((n : ℝ) + 1) - ∫ y in (0:ℝ)..1, gq (n + 1) y)
+      ((-2 * log (1 - exp (-4 * T ε)) - 8 * T ε * (exp (-4 * T ε) / (1 - exp (-4 * T ε))))
+        - (∑' n : ℕ, ∫ y in (0:ℝ)..ε, (gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y))
+        - ∑' n : ℕ, ∫ y in ε..1, gq (n + 1) y) := by
+  have hR := hasSum_riemann_psi h0 (by linarith)
+  have hE := (error_summable h0.le h1).hasSum
+  have hW := (hasSum_tail h0 (by linarith)).summable.hasSum
+  convert (hR.sub hE).sub hW using 1
+  funext n
+  have hl := gq_intervalIntegrable_left n h0.le h1
+  have hr := gq_intervalIntegrable_right n h0 (by linarith)
+  rw [← integral_add_adjacent_intervals hl hr,
+    integral_sub hl (psi_intervalIntegrable _ h0.le (by linarith))]
+  ring
+
+/-- `Σ_{k≥1} (2/k − I_k)` converges, `I_k = ∫₀¹ g_k`. -/
+theorem series_summable :
+    Summable fun n : ℕ => 2 / ((n : ℝ) + 1) - ∫ y in (0:ℝ)..1, gq (n + 1) y :=
+  (hasSum_decomp (ε := 1 / 4) (by norm_num) (by norm_num)).summable
+
+open Filter Topology in
+/-- **The 1S series identity.** With `g_k` the 1S terms and `I_k = ∫₀¹ g_k`,
+`lim_{ε→0⁺} (−Σ_{k≥1} ∫_ε^1 g_k − 2 ln ε) = 2 + 4 ln 2 + Σ_{k≥1} (2/k − I_k)`.
+This is the regularisation that produces the constant `2 + 4 ln 2`. -/
+theorem one_s_series_identity :
+    Tendsto (fun ε : ℝ => -(∑' n : ℕ, ∫ y in ε..1, gq (n + 1) y) - 2 * log ε) (𝓝[>] 0)
+      (𝓝 (2 + 4 * log 2 + ∑' n : ℕ, (2 / ((n : ℝ) + 1) - ∫ y in (0:ℝ)..1, gq (n + 1) y))) := by
+  set S := ∑' n : ℕ, (2 / ((n : ℝ) + 1) - ∫ y in (0:ℝ)..1, gq (n + 1) y)
+  have hlim := (riemann_sum_limit_T.sub error_tendsto_zero).sub (tendsto_const_nhds (x := S))
+  have hlim' := hlim.neg.add (tendsto_const_nhds (x := 4 * log 2))
+  have hval : -((-2 : ℝ) - 0 - S) + 4 * log 2 = 2 + 4 * log 2 + S := by ring
+  rw [hval] at hlim'
+  refine hlim'.congr' ?_
+  filter_upwards [Ioo_mem_nhdsGT (show (0:ℝ) < 1 / 2 by norm_num)] with ε hε
+  have h0 : 0 < ε := hε.1
+  have hS := (hasSum_decomp h0 hε.2.le).tsum_eq
+  have h4 : log (4:ℝ) = 2 * log 2 := by
+    rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; push_cast; ring
+  rw [show S = _ from hS, Real.log_mul (by norm_num) h0.ne', h4]
+  ring
+
+/-- The same identity with the tail written as one integral of the `k ≥ 2` series:
+`Σ_{k≥1} ∫_ε^1 g_k = ∫_ε^1 g_1 + ∫_ε^1 Σ_{k≥2} g_k`, and `g_1 = 16/(1+y)⁵` on `[0, 1)`. -/
+theorem tail_eq {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
+    ∑' n : ℕ, ∫ y in ε..1, gq (n + 1) y
+      = (∫ y in ε..1, gq 1 y) + ∫ y in ε..1, ∑' n, f1S n y :=
+  (hasSum_tail hε hε1).tsum_eq
+
 end QOU.Observations.BetheLogSeries
