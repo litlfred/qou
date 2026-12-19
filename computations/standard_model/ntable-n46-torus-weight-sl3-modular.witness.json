@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T06:15:09.974141+00:00",
-  "commitSha": "d56e126c88e0e80174906b3ed59959252d72c902",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-19T12:32:15.280560+00:00",
+  "commitSha": "26f05be49395afd0b55047eb489ef27e72ad8ec8",
   "assertions": [
     {
       "name": "maximal_torus_weight_completeness_iff_rank_two",
@@ -78,7 +78,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 10,
   "computation": "ntable-n46-torus-weight-sl3-modular",
   "scriptFile": "ntable_n46_torus_weight_sl3_modular_probe.py",
   "scriptHash": "662e57ba3703",
@@ -90,15 +90,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

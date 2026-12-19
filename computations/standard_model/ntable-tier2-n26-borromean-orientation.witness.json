@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T07:19:08.512264+00:00",
-  "commitSha": "01f995adb18fcb0842ff3d1eec75ed9a26374c4a",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-19T12:32:16.311840+00:00",
+  "commitSha": "26f05be49395afd0b55047eb489ef27e72ad8ec8",
   "assertions": [
     {
       "name": "freely_reduced_b3_words_le_6_total_1457",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 10,
   "computation": "ntable-tier2-n26-borromean-orientation",
   "scriptFile": "ntable_tier2_n26_borromean_orientation_probe.py",
   "scriptHash": "752ebffc2aef",
@@ -66,15 +66,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

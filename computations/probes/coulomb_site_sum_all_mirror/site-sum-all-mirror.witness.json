@@ -753,10 +753,11 @@
   "H5_B_fcc_overshoots_5_to_40pct": true
  },
  "allPassed": true,
+ "computedAt": "2026-12-19T12:32:39.454601+00:00",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
  "scriptFile": "site_sum_all_mirror_probe.py",
- "scriptHash": "c4274743e324",
- "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+ "scriptHash": "ecc95b6a4b8d",
+ "commitSha": "26f05be49395afd0b55047eb489ef27e72ad8ec8"
 }
