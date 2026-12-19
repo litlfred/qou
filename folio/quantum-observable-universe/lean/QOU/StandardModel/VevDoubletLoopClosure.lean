@@ -49,8 +49,8 @@ theorem eps_cap_cup_snake (q qi : R) (hq : q * qi = 1) :
     capEps q ∘ cupEps qi = id ∧ cupEps qi ∘ capEps q = id := by
   constructor <;>
   · funext v i
-    fin_cases i <;> simp [capEps, cupEps] <;>
-      first | linear_combination (v 0) * hq | linear_combination (v 1) * hq
+    fin_cases i <;> simp [capEps, cupEps]
+    all_goals first | linear_combination (v 0) * hq | linear_combination (v 1) * hq
 
 /-- Entry `(i, j)` of an operator on `V`, read off on the basis vector `e_j`. -/
 def entry (f : V R → V R) (i j : Fin 2) : R := f (Pi.single j 1) i
