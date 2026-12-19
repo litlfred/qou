@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-19T18:46:41Z
+updated_at: 2026-12-19T18:55:42Z
 parent: qou-ncxf
 ---
 
@@ -92,4 +92,9 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 ## 2026-12-19 pass 11
 - 20 blocks (227 of 849 total), PR #16066, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass11.md. Classes 16G 1A 2T 1W.
 - Verified: brane-tower-q-laplacian-decay bound is a class field; prop:qou-is-ccc proves quotient-group facts only; lem:skein-mass-from-linking is linearity over hypotheses; borromean-markov-trace-closed-form remark conflicts with convention D (Ocneanu y_(1^3)=0).
+- Bean stays open.
+
+## 2026-12-19 pass 12
+- 20 blocks (247 of 849 total), PR #16071, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass12.md. Classes 18G 1A 1T 0W.
+- Verified: prop:electron-period-base is a field projection; prop:fcc-gamow-teller-selection magic-number rule reproduces the observed list; prop:exterior-square-borromean proof carries an alpha_EM interpretation; prop:content-keyed-interface-refuted is a one-line no-go.
 - Bean stays open.
