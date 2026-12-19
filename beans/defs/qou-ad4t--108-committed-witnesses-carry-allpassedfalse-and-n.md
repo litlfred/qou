@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-19T04:22:08Z
+updated_at: 2026-12-19T04:24:10Z
 parent: qou-5vkl
 ---
 
@@ -423,3 +423,14 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
 
 2026-12-19: claimed by thread 'Drain citation and exposition beans' (session_0151ZZJyjnZMK9NuavehPVTU), coordinator assignment: triage into retire / regenerate / investigate.
+
+## 2026-12-19 triage (thread Drain citation and exposition beans)
+
+Re-measured: 215 witnesses with allPassed false or a failed assertion (was 111 on 2026-08-21; the ratchet baseline is 107). Full table: /mnt/project-files/ad4t-triage-2026-12-19/triage.md. Method: a reader is a non-generic file (not a baseline, ledger, audit script, script-qa sidecar or other witness) naming the witness stem; same test for the producer stem.
+
+- retire, 8: witness and producer both unread, computed before November: cap-free-trm-prototype, casimir-mode-indexed-derivation, habiro-to-precision-ladder-verification, mass-sweep-bar-sym-h2-coefficient, qbeta-l1-ceiling-is-one-point-of-a-family, qbeta-phib-fibre-heat-boundary, qbeta-sp2-n2-fractional-part, y-lambda-q-schur-lean-verify. Each witness goes to fsh-guts with its producer (12-06 ruling). Queued until PR 15767 merges, so the retirement is its own PR.
+- kept out of retire, 4: the three aomega-m3 2026-09-14 preregistered negatives (their failure is the finding, sibling probes are cited in audits), and gap-a4-T2-per-knot-vol-probe-perknot-rerun (PR 15771 regenerates it).
+- investigate, 18: read by a content block.
+- regenerate or fix, 78: read by code or docs.
+- investigate, 47: witness unread but producer cited by audit docs or code.
+- investigate, 60: computed in Nov/Dec, mostly recent preregistered negatives that should not use allPassed.
