@@ -14,7 +14,7 @@ The constant 2 + 4 ln 2 was read off at 4 digits from the partial sums. The chec
 so(4,2) double integral (a different route, with the phi cutoff fixed), which agrees to 29 digits.
 Not proved; the regularisation that produces 2 + 4 ln 2 is not yet derived.
 
-CLOSED FORM for I_k (derived; algebraic steps in Lean, QOU/Observations/BetheLogSeries.lean):
+CLOSED FORM for I_k (derived; algebraic steps in Lean, QOU/Transcendental/Observations/BetheLogSeries.lean):
 with w = (1-y)/(1+y) and a = (k-1)/(k+1),
   I_k = k * int_0^1 w^{2k-3} (1+w)^3 (w^2 - a)/(w + a) dw
       = k * sum_j C(3,j) [ 1/(2k-1+j) - a/(2k-2+j) + a(a-1) J_{2k-3+j}(a) ],

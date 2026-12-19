@@ -4224,6 +4224,7 @@ import QOU.Transcendental.Nuclear.V23GapOrder
 import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
 import QOU.Transcendental.Nuclear.WeylLevelLaw
 import QOU.Transcendental.Nuclear.WindingGFTransform
+import QOU.Transcendental.Observations.BetheLogSeries
 import QOU.Transcendental.Observations.BetheLogSpectralChart
 import QOU.Transcendental.Observations.BraneTowerResolvent
 import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal

@@ -121,7 +121,7 @@ J_n(a) = Σ_{i=1}^{n} (−a)^{n−i}/i + (−a)^n ln(2k/(k−1)).
 
 At k = 1 (a = 0) this gives I₁ = ∫(1 + w)³ = 15/4. The closed form matches the quadrature to 1e-91 for k = 1..400, and the series built from it reproduces the 90-digit value in 2 s. The weights (−a)^{2k} = ((k−1)/(k+1))^{2k} → e^{−4} show where e enters.
 
-Lean, `QOU/Observations/BetheLogSeries.lean` (generic field, sorry-free; axioms propext, Classical.choice, Quot.sound):
+Lean, `QOU/Transcendental/Observations/BetheLogSeries.lean` (generic field, sorry-free; axioms propext, Classical.choice, Quot.sound):
 - `term_substitution`: the integrand identity under y = (1 − w)/(1 + w), for every n with k = n + 2;
 - `division_step`: (w² − a)/(w + a) = (w − a) + a(a − 1)/(w + a);
 - `power_over_linear`: w^m = (w + a)·Σ_{i<m} w^i(−a)^{m−1−i} + (−a)^m, which makes ∫ w^m/(w + a) a polynomial in a plus (−a)^m ln((1 + a)/a).
@@ -179,7 +179,7 @@ ln k₀(4S) = 2.74981184045405742214077976487 (φ cutoff fixed).
 (rationals and logs of rationals) plus a rational constant. Whether the sum is itself a period
 (or an exponential period, like γ) is open. The analytic steps (change of variables, the
 exchange of sum and integral, the remainder bound) are not in Lean; the algebraic substitution
-and division steps are (QOU/Observations/BetheLogSeries.lean).
+and division steps are (QOU/Transcendental/Observations/BetheLogSeries.lean).
 
 Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_series_nS_probe.py`.
 
@@ -204,7 +204,7 @@ r_7..r_12 = 423/10, 1767/35, 8249/140, 8515/126, 96311/1260, 98726/1155. The har
 2N·H_{2N−1} is the "harmonic-like" growth the differences showed; the correction sum has no
 simpler form found (it is not a combination a·H_{N−1} + b·H_{2N−1} for small rationals).
 
-**Lean** (QOU/Observations/BetheLogSeries.lean, sorry-free; axioms propext, Classical.choice,
+**Lean** (QOU/Transcendental/Observations/BetheLogSeries.lean, sorry-free; axioms propext, Classical.choice,
 Quot.sound): `beta_coeff` (C(n,m)·m!·(n−1−m)!·(n−m) = n!, the step to H_{2N−1}), the definition
 `rClosed`, and `rClosed_one..four` = 2, 7, 13, 59/3. The two analytic steps (the small-y limit
 and the beta integrals over [0,∞)) are not in Lean.
