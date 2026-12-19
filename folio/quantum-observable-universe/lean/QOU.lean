@@ -810,12 +810,8 @@ import QOU.Confinement.LieRankEquiv
 import QOU.Confinement.LieRankSlEnd
 import QOU.Confinement.SkewAdjointRankEnd
 import QOU.Confinement.SkewAdjointRankHyperbolic
-import QOU.Confinement.AtomicityRankGroupLie
+import QOU.Confinement.RankGroupLieEnd
 import QOU.Confinement.CommutantDimension
-import QOU.Confinement.DiagonalTorusMaximal
-import QOU.Confinement.LieRankSl
-import QOU.Confinement.LieRankSp
-import QOU.Confinement.LieRankSoD
 import QOU.Confinement.AtomicityFromSelfDuality
 import QOU.Confinement.AtomicityGroupRank
 import QOU.Confinement.AtomicityLieChain
