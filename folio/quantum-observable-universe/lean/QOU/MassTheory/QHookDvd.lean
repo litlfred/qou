@@ -93,8 +93,8 @@ theorem mem_beadGaps {d : ℕ} {B : Finset ℕ} {p : ℕ × ℕ} :
 /-- `ℓ` distinct naturals sum to at least `C(ℓ, 2)`. -/
 theorem choose_two_le_sum (B : Finset ℕ) : B.card.choose 2 ≤ ∑ b ∈ B, b := by
   induction B using Finset.induction_on_max with
-  | h0 => simp
-  | step a s ha ih =>
+  | empty => simp
+  | insert a s ha ih =>
     have has : a ∉ s := fun h => lt_irrefl a (ha a h)
     rw [card_insert_of_notMem has, sum_insert has, show (s.card + 1).choose 2 = s.card.choose 1 + s.card.choose 2 from
       Nat.choose_succ_succ _ 1, Nat.choose_one_right]

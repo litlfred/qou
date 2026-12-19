@@ -502,8 +502,8 @@ theorem exists_ambientIsotopy_of_delta (Q : (unitInterval → E ≃ₜ E) → Pr
         rw [hx] at hlt ⊢
         have h0 : (0 : Fin (P.n + 1 + 1)) = (0 : Fin (P.n + 1)).castSucc := rfl
         rw [(P.subdivideLast c).param_piece_unit _ (by linarith) (by linarith) hlt,
-          Polygon.subdivideLast_v_last, Polygon.subdivideLast_next_last, h0,
-          Polygon.subdivideLast_v_castSucc]
+          Polygon.subdivideLast_v_last, Polygon.subdivideLast_next_last]
+        erw [h0, Polygon.subdivideLast_v_castSucc (P := P) (c := c) 0]
         module
     | cast k =>
       have hk : (k : ℝ) + 1 ≤ P.n := by exact_mod_cast k.isLt

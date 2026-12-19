@@ -178,7 +178,7 @@ noncomputable def partitionEquivYoungIndex (n : ℕ) :
   toFun p :=
     -- Ref: [sagan2001] (a partition λ ⊢ n is the same data as a Young diagram with
     -- n cells, via its row lengths)
-    ⟨YoungDiagram.ofRowLens (p.parts.sort (· ≥ ·)) (Multiset.sort_sorted _ _), by
+    ⟨YoungDiagram.ofRowLens (p.parts.sort (· ≥ ·)) (List.Pairwise.sortedGE (Multiset.pairwise_sort _ _)), by
       show (YoungDiagram.ofRowLens _ _).card = n
       rw [card_eq_rowLens_sum, YoungDiagram.rowLens_ofRowLens_eq_self (sorted_parts_pos n p),
         ← Multiset.sum_coe, Multiset.sort_eq, p.parts_sum]⟩
@@ -805,7 +805,7 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
   obtain ⟨w, hw⟩ := exists_ne (0 : W)
   -- … and finite-dimensional: it is a quotient of the group algebra
   haveI hAfin : Module.Finite k (MonoidAlgebra k (Perm (Fin n))) := by
-    unfold MonoidAlgebra; infer_instance
+    exact Module.Finite.equiv (MonoidAlgebra.coeffLinearEquiv _).symm
   haveI hWfin : Module.Finite k W := by
     refine Module.Finite.of_surjective
       ((LinearMap.applyₗ w).comp ρ.asAlgebraHom.toLinearMap) ?_

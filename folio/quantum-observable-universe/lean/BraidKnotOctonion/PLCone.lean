@@ -6,6 +6,7 @@ import BraidKnotOctonion.PLTriangulation
 import Mathlib.Analysis.Convex.Join
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Linarith
+import MathlibExt.SimplicialComplexOld
 
 set_option autoImplicit false
 
@@ -152,10 +153,6 @@ variable [DecidableEq E]
 noncomputable def coneComplex (K : SimplicialComplex 𝕜 E) (p : E) (hp : p ∉ K.space)
     (hray : RaysMeetOnce 𝕜 p K.space) : SimplicialComplex 𝕜 E where
   faces := K.faces ∪ {s | ∃ σ, (σ ∈ K.faces ∨ σ = ∅) ∧ s = insert p σ}
-  empty_notMem := by
-    rintro (h | ⟨σ, -, h⟩)
-    · exact K.empty_notMem h
-    · exact Finset.insert_ne_empty p σ h.symm
   indep := by
     rintro s (hs | ⟨σ, hσ, rfl⟩)
     · exact K.indep hs
@@ -168,27 +165,32 @@ noncomputable def coneComplex (K : SimplicialComplex 𝕜 E) (p : E) (hp : p ∉
         · exact K.indep hσ
         · exact affineIndependent_of_subsingleton 𝕜 _
       exact affineIndependent_insert hσi (notMem_affineSpan_of_rays hray hp hhull)
-  down_closed := by
-    rintro s t (hs | ⟨σ, hσ, rfl⟩) hts ht
-    · exact Or.inl (K.down_closed hs hts ht)
-    have hsub : ∀ x ∈ t, x ≠ p → x ∈ σ := fun x hx hne =>
-      (Finset.mem_insert.mp (hts hx)).resolve_left hne
-    by_cases hpt : p ∈ t
-    · refine Or.inr ⟨t.erase p, ?_, (Finset.insert_erase hpt).symm⟩
-      by_cases he : t.erase p = ∅
-      · exact Or.inr he
-      obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.mpr he
-      rw [Finset.mem_erase] at hx
-      rcases hσ with hσ | rfl
-      · refine Or.inl (K.down_closed hσ (fun y hy => ?_) he)
-        rw [Finset.mem_erase] at hy
-        exact hsub y hy.2 hy.1
-      · exact absurd (hsub x hx.2 hx.1) (Finset.notMem_empty x)
-    · obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.mpr ht
-      have hxp : x ≠ p := fun h => hpt (h ▸ hx)
-      rcases hσ with hσ | rfl
-      · exact Or.inl (K.down_closed hσ (fun y hy => hsub y hy fun (h : y = p) => hpt (h ▸ hy)) ht)
-      · exact absurd (hsub x hx hxp) (Finset.notMem_empty x)
+  isRelLowerSet_faces := Geometry.SimplicialComplex.isRelLowerSet_of_old
+    (by
+      rintro (h | ⟨σ, -, h⟩)
+      · exact K.empty_notMem h
+      · exact Finset.insert_ne_empty p σ h.symm)
+    (by
+      rintro s t (hs | ⟨σ, hσ, rfl⟩) hts ht
+      · exact Or.inl (K.down_closed_ne hs hts ht)
+      have hsub : ∀ x ∈ t, x ≠ p → x ∈ σ := fun x hx hne =>
+        (Finset.mem_insert.mp (hts hx)).resolve_left hne
+      by_cases hpt : p ∈ t
+      · refine Or.inr ⟨t.erase p, ?_, (Finset.insert_erase hpt).symm⟩
+        by_cases he : t.erase p = ∅
+        · exact Or.inr he
+        obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.mpr he
+        rw [Finset.mem_erase] at hx
+        rcases hσ with hσ | rfl
+        · refine Or.inl (K.down_closed_ne hσ (fun y hy => ?_) he)
+          rw [Finset.mem_erase] at hy
+          exact hsub y hy.2 hy.1
+        · exact absurd (hsub x hx.2 hx.1) (Finset.notMem_empty x)
+      · obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.mpr ht
+        have hxp : x ≠ p := fun h => hpt (h ▸ hx)
+        rcases hσ with hσ | rfl
+        · exact Or.inl (K.down_closed_ne hσ (fun y hy => hsub y hy fun (h : y = p) => hpt (h ▸ hy)) ht)
+        · exact absurd (hsub x hx hxp) (Finset.notMem_empty x))
   inter_subset_convexHull := by
     have hKA : ∀ {s τ : Finset E}, s ∈ K.faces → (τ ∈ K.faces ∨ τ = ∅) →
         convexHull 𝕜 ↑s ∩ convexHull 𝕜 ↑(insert p τ) ⊆

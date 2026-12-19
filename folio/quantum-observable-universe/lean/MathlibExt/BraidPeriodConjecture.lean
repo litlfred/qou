@@ -94,7 +94,7 @@ abbrev PeriodAlg (rel : Set (MvPolynomial W ℚ)) : Type _ :=
   MvPolynomial W ℚ ⧸ Ideal.span rel
 
 /-- The class of a polynomial in the formal period algebra. -/
-abbrev cls (rel : Set (MvPolynomial W ℚ)) : MvPolynomial W ℚ →ₐ[ℚ] PeriodAlg rel :=
+noncomputable abbrev cls (rel : Set (MvPolynomial W ℚ)) : MvPolynomial W ℚ →ₐ[ℚ] PeriodAlg rel :=
   Ideal.Quotient.mkₐ ℚ (Ideal.span rel)
 
 theorem Realises.span_le_ker {rel : Set (MvPolynomial W ℚ)} {v : W → A} (hv : Realises rel v) :
@@ -155,7 +155,7 @@ theorem PeriodConjecture.algebraicIndependent_of_comp {rel : Set (MvPolynomial W
   have h1 : AlgebraicIndependent ℚ fun i => cls rel (p i) :=
     AlgebraicIndependent.of_comp (x := fun i => cls rel (p i)) φ hB
   have h2 := h1.map' ((periodConjecture_iff_injective hv).mp h)
-  convert h2 using 1
+  convert h2 using 1 <;> first | rfl | (funext i; simp [realise_cls])
 
 /-- **Linear-independence transfer**, the same argument one degree down. -/
 theorem PeriodConjecture.linearIndependent_of_comp {rel : Set (MvPolynomial W ℚ)} {v : W → A}
@@ -167,7 +167,7 @@ theorem PeriodConjecture.linearIndependent_of_comp {rel : Set (MvPolynomial W �
     LinearIndependent.of_comp (v := fun i => cls rel (p i)) φ.toLinearMap hB
   have hinj := (periodConjecture_iff_injective hv).mp h
   have h2 := h1.map' (realise rel v hv).toLinearMap (LinearMap.ker_eq_bot.mpr hinj)
-  convert h2 using 1
+  convert h2 using 1 <;> first | rfl | (funext i; simp [realise_cls])
 
 end Generic
 

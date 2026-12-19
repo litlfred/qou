@@ -18,6 +18,7 @@ type-class hypotheses use the current names (`Std.Total`, `Std.Antisymm`,
 -/
 import Mathlib.Data.List.Sort
 import Mathlib.Data.List.Pairwise
+import Mathlib.Data.Finset.Sort
 
 namespace List
 
@@ -122,3 +123,21 @@ theorem sorted_insertionSort (r : α → α → Prop) [DecidableRel r] [Std.Tota
 end Sorted
 
 end List
+
+namespace Multiset
+
+/-- The old `Multiset.sort_sorted r s`, with the relation before the multiset. -/
+theorem sort_sorted {α : Type*} (r : α → α → Prop) [DecidableRel r] [IsTrans α r]
+    [Std.Antisymm r] [Std.Total r] (s : Multiset α) : List.Sorted r (s.sort r) :=
+  pairwise_sort s r
+
+end Multiset
+
+namespace Finset
+
+/-- The old `Finset.sort_sorted r s`, with the relation before the finset. -/
+theorem sort_sorted {α : Type*} (r : α → α → Prop) [DecidableRel r] [IsTrans α r]
+    [Std.Antisymm r] [Std.Total r] (s : Finset α) : List.Sorted r (s.sort r) :=
+  pairwise_sort s r
+
+end Finset

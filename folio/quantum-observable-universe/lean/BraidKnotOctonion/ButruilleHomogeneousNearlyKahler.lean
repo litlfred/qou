@@ -103,7 +103,7 @@ theorem offDiag_mul {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R]
 abbrev SU (n : ℕ) := Matrix.specialUnitaryGroup (Fin n) ℂ
 
 /-- `Sp(2)`: the compact symplectic group of `2 × 2` quaternionic unitary matrices. -/
-abbrev Sp2 := unitary (Matrix (Fin 2) (Fin 2) ℍ[ℝ])
+noncomputable abbrev Sp2 := unitary (Matrix (Fin 2) (Fin 2) ℍ[ℝ])
 
 /-- `U(1)Sp(1) = SU(2)U(1) ⊂ Sp(2)`: diagonal, with complex `(0,0)` entry. -/
 def U1Sp1 : Subgroup Sp2 where
@@ -117,8 +117,8 @@ def U1Sp1 : Subgroup Sp2 where
       simp [a3, a4, b3, b4]
   inv_mem' := by
     rintro A ⟨a1, a2, a3, a4⟩
-    rw [← unitary.star_eq_inv]
-    simp only [Set.mem_setOf_eq, unitary.coe_star, Matrix.star_apply, a1, a2, star_zero]
+    rw [← Unitary.star_eq_inv]
+    simp only [Set.mem_setOf_eq, Unitary.coe_star, Matrix.star_apply, a1, a2, star_zero]
     exact ⟨trivial, trivial, by simp [a3], by simp [a4]⟩
 
 /-- The diagonal maximal torus `U(1) × U(1) ⊂ SU(3)`. -/

@@ -2,6 +2,7 @@ import BraidKnotOctonion.SYTHookGNW
 import BraidKnotOctonion.SYTEnumerationFintype
 import HeckeTemperleyLieb.RSKBurnsideTarget
 import BraidKnotOctonion.IdentityIContentDecomposition
+import MathlibExt.ListSorted
 
 /-!
 # QOU.Mathlib.IdentityIHLFBridge — the hook-length bridge `dimSYT = dimHLF ∘ toList` (proved)

@@ -52,10 +52,12 @@ def pv (e : σ.Slot) : σ.Slot := ⟨e.1, (finRotate _).symm e.2⟩
 @[simp] lemma pv_fst (e : σ.Slot) : (pv e).1 = e.1 := rfl
 
 @[simp] lemma nx_pv (e : σ.Slot) : nx (pv e) = e := by
-  simp [nx, pv]
+  obtain ⟨i, j⟩ := e
+  exact Sigma.ext rfl (heq_of_eq ((finRotate _).apply_symm_apply j))
 
 @[simp] lemma pv_nx (e : σ.Slot) : pv (nx e) = e := by
-  simp [nx, pv]
+  obtain ⟨i, j⟩ := e
+  exact Sigma.ext rfl (heq_of_eq ((finRotate _).symm_apply_apply j))
 
 lemma nx_injective : Function.Injective (nx (σ := σ)) := fun e f h => by
   rw [← pv_nx e, h, pv_nx]

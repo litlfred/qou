@@ -123,8 +123,8 @@ rest of `S` lies in `range a`, so `|S| - 1 ≤ a` and `c a ≤ c (|S| - 1)`. -/
 theorem sum_le_sum_initial_segment {c : ℕ → ℝ} (hc : Antitone c) (S : Finset ℕ) :
     ∑ j ∈ S, c j ≤ ∑ i ∈ range S.card, c i := by
   induction S using Finset.induction_on_max with
-  | h0 => simp
-  | step a s hlt ih =>
+  | empty => simp
+  | insert a s hlt ih =>
     have ha : a ∉ s := fun h => lt_irrefl a (hlt a h)
     -- every element of `s` is below `a`, so `s ⊆ range a` and `card s ≤ a`
     have hsub : s ⊆ range a := fun x hx => Finset.mem_range.mpr (hlt x hx)

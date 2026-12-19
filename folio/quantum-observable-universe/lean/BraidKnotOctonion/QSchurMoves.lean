@@ -100,8 +100,8 @@ theorem hq_succ (a b : R) (r : ℕ) : hq a b (r + 1) = a ^ r + b * hq a b r := b
 theorem sum_pow_card_lt_gt (a b : R) (S : Finset (Fin n)) :
     ∑ s ∈ S, a ^ (S.filter (· < s)).card * b ^ (S.filter (s < ·)).card = hq a b S.card := by
   induction S using Finset.induction_on_max with
-  | h0 => simp [hq]
-  | step m T hlt ih =>
+  | empty => simp [hq]
+  | insert m T hlt ih =>
     have hmT : m ∉ T := fun h => lt_irrefl m (hlt m h)
     rw [sum_insert hmT, card_insert_of_notMem hmT, hq_succ]
     have h1 : ((insert m T).filter (· < m)).card = T.card := by
