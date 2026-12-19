@@ -1124,6 +1124,7 @@ import QOU.Core.HeckeBlockTLHecke33
 import QOU.Core.HeckeBlockTLHecke41
 import QOU.Core.HeckeBlockTLHecke51
 import QOU.Core.HeckeDiracCovarianceObstructions
+import QOU.Core.HeckeDirectLimitAlgebra
 import QOU.Core.HeckeGoldmanIwahori
 import QOU.Core.HeckeGoldmanIwahoriEquiv
 import QOU.Core.HeckeNormalForm
@@ -3339,6 +3340,7 @@ import QOU.Transcendental.Information.SingleKnotPressure
 import QOU.Transcendental.InformationTheory.ComputationalHorizonReal
 import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
 import QOU.Transcendental.InformationTheory.QCollatz
+import QOU.Transcendental.LiftingDescent.HeckeDirectLimitAlgebraGeneric
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
 import QOU.Transcendental.LiftingDescent.tm_dilogarithm_evaluation
 import QOU.Transcendental.MassTheory.MobiusMutualChannel.FourPiAbsLkLeEnergy
