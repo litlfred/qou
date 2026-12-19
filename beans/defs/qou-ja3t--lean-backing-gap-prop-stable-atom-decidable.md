@@ -63,3 +63,12 @@ Still open:
 3. **Gram = δ · w_λ.** `gram3/4` are *defined* diagonal with entries w_λ(z_D); that tr_M(E_T E_T') equals
    this (orthogonality of the E_T plus tr_M = Σ w_λ χ_λ) is stated in the docstring, not proved here.
 Bean stays open until 1–3 are done or the owner rules them out of scope.
+
+## 2026-12-19 — items 1 and 3 (commit c3c0000de, `QOU/Core/HeckeWedderburnSymbolic.lean`)
+Item 1 done: over ℚ(q) at q = X, `toPrimSym_spec` (every n), `sum_weights_sym`, `three_rows_sym`,
+q-hook `qdimSym` / signed `energySym` (absolute value only after evaluation, `energyQ_eq_abs`).
+Item 3 done modulo item 2: `trW_mul_prim` proves tr(E_l E_l') = δ·w_{λ(l)} from tr = Σ w_i χ_i, for any
+E_l acting as the primitive idempotent of l on every seminormal rep (`IsPrimIdem`). Non-vacuous:
+H_2(2) instances `isPrimIdem_row`, `isPrimIdem_col` (decide +kernel).
+Still open: item 2, existence of E_T in H_{n+1}(q) for every tableau (Hoefsmit/Ram, via Jucys–Murphy
+products). Strangler: this file is a third new T3 file of the same kind as the two on the pending card.
