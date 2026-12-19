@@ -250,6 +250,62 @@ theorem bondL_strictMono {L : K → K} (hL : IsLogCut L) {q : K}
   unfold bondL
   nlinarith [hgap]
 
+/-- **The gap hypothesis is derivable.** For any `IsLogCut L` and any `q` with `0 < h < 1`,
+`0 < z_D` and `z_D + h < 1`, and weights `0 ≤ t₁ < t₂` with `f(q,t₂) > 0`,
+`(t₂ − t₁)·(−L(1 − h)) < L f(q,t₁) − L f(q,t₂)`.  Only the tangent bound `L x ≤ x − 1` is used,
+applied to `f₂/f₁` and to `1/(1 − h)`: `L f₁ − L f₂ ≥ (f₁ − f₂)/f₁ ≥ h(t₂−t₁)/z_D` and
+`−L(1 − h) ≤ h/(1 − h) < h/z_D`.  At the substrate `z_D + h ≈ 0.822 < 1`. -/
+theorem bondL_gap {L : K → K} (hL : IsLogCut L) {q : K}
+    (hh0 : 0 < hq q) (hh1 : hq q < 1) (hz0 : 0 < zD q) (hz : zD q + hq q < 1)
+    {t₁ t₂ : K} (ht1 : 0 ≤ t₁) (hlt : t₁ < t₂) (hpos : 0 < interfaceFactor q t₂) :
+    (t₂ - t₁) * (-L (1 - hq q)) < L (interfaceFactor q t₁) - L (interfaceFactor q t₂) := by
+  have hd : interfaceFactor q t₁ - interfaceFactor q t₂ = hq q * (t₂ - t₁) := by
+    unfold interfaceFactor; ring
+  have hf2lt : interfaceFactor q t₂ < interfaceFactor q t₁ := by
+    have : 0 < hq q * (t₂ - t₁) := mul_pos hh0 (by linarith)
+    linarith
+  have hf1pos : 0 < interfaceFactor q t₁ := lt_trans hpos hf2lt
+  have hf1le : interfaceFactor q t₁ ≤ zD q := by
+    unfold interfaceFactor; nlinarith [mul_nonneg hh0.le ht1]
+  -- step 1: L f₁ − L f₂ ≥ (f₁ − f₂)/f₁
+  have hq2 : 0 < interfaceFactor q t₂ / interfaceFactor q t₁ := div_pos hpos hf1pos
+  have e1 : L (interfaceFactor q t₂) =
+      L (interfaceFactor q t₁) + L (interfaceFactor q t₂ / interfaceFactor q t₁) := by
+    rw [← hL.map_mul_pos hf1pos hq2]
+    congr 1
+    field_simp
+  have b1 : L (interfaceFactor q t₂ / interfaceFactor q t₁)
+      ≤ interfaceFactor q t₂ / interfaceFactor q t₁ - 1 := hL.le_sub_one hq2
+  have hA : (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁
+      ≤ L (interfaceFactor q t₁) - L (interfaceFactor q t₂) := by
+    have : (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁
+        = 1 - interfaceFactor q t₂ / interfaceFactor q t₁ := by field_simp
+    rw [this]; linarith
+  have hB : (interfaceFactor q t₁ - interfaceFactor q t₂) / zD q
+      ≤ (interfaceFactor q t₁ - interfaceFactor q t₂) / interfaceFactor q t₁ :=
+    div_le_div_of_nonneg_left (by linarith) hf1pos hf1le
+  -- step 2: −L(1 − h) ≤ h/(1 − h)
+  have h1h : 0 < 1 - hq q := by linarith
+  have hinv : 0 < 1 / (1 - hq q) := by positivity
+  have e2 : L 1 = L (1 - hq q) + L (1 / (1 - hq q)) := by
+    rw [← hL.map_mul_pos h1h hinv]; congr 1; field_simp
+  have b2 : L (1 / (1 - hq q)) ≤ 1 / (1 - hq q) - 1 := hL.le_sub_one hinv
+  have hC : -L (1 - hq q) ≤ hq q / (1 - hq q) := by
+    have : 1 / (1 - hq q) - 1 = hq q / (1 - hq q) := by field_simp; ring
+    rw [hL.map_one] at e2
+    linarith
+  have hD : hq q / (1 - hq q) < hq q / zD q :=
+    div_lt_div_of_pos_left hh0 hz0 (by linarith)
+  have htpos : 0 < t₂ - t₁ := by linarith
+  have hE : (t₂ - t₁) * (-L (1 - hq q)) < (interfaceFactor q t₁ - interfaceFactor q t₂) / zD q := by
+    rw [hd]
+    have : hq q * (t₂ - t₁) / zD q = (t₂ - t₁) * (hq q / zD q) := by field_simp
+    rw [this]
+    calc (t₂ - t₁) * (-L (1 - hq q)) ≤ (t₂ - t₁) * (hq q / (1 - hq q)) :=
+          mul_le_mul_of_nonneg_left hC htpos.le
+      _ < (t₂ - t₁) * (hq q / zD q) := mul_lt_mul_of_pos_left hD htpos
+  linarith
+
 /-! ## §5. The overshoot (evaluation, not Lean)
 
 The numerical overshoot `E₀·L(q₀,t) > 1.25 · B_AME(²H)` for `t ∈ [0.499, ½]`, and its converse
