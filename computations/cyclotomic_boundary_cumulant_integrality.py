@@ -113,7 +113,7 @@ def main() -> int:
               + f"  12k2={vals['12k2']}")
     path = Path(__file__).with_name("cyclotomic-boundary-cumulant-integrality.witness.json")
     path.write_text(json.dumps({
-        "producer": Path(__file__).name,
+        "scriptFile": Path(__file__).name,
         "block": "conj:cyclotomic-boundary-at-keystone",
         "source": "Billey-Swanson arXiv:2305.07620 Cor. 43",
         "q0Anchor": "independent",
