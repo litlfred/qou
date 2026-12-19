@@ -609,3 +609,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 re-measure on main (Re-home orphan beans thread)
+
+- Contradicted: 0 of the original 8 (drained under qou-bm4i). The one remaining disagreement, prop:deuteron-binding-dressing-proton-net (failed, witness all-passes), is deliberate and documented in its author note.
+- Vacuous (verified, zero-assertion witness): 9 blocks, listed by scripts/check-computation-status.py.
+- Verified with no witness cited: 6 blocks. Producer runs: asep_hecke_probe ALL PASS; tl_is_the_xxz_chain_probe 17/17 (writes no witness); genus_completeness_rank_probe exit 1, 5/22 fail on other blocks, rank checks pass; mass_binding_dashboard and toroidal_harmonics exit 0 (toroidal verdict says the Δλ anchor fails); magnetic_moment_definition witness is vacuous.
+- Tooling: PR 15830 makes the checker list the no-witness class (report only).
+- Open for the owner: should these 15 blocks drop to experimental? No status changed.
