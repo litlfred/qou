@@ -588,6 +588,7 @@ import QOU.BraidsAndKnots.FibreCoamenabilityTL
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.BraidsAndKnots.CupChangeOfGenerators
+import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import QOU.BraidsAndKnots.FigureEightSelfDuality

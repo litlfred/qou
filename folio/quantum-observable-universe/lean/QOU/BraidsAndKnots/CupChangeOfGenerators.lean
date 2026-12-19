@@ -370,11 +370,10 @@ theorem exists_normal [IsAlgClosed k] (E F : Matrix (Fin (m + 2)) (Fin (m + 2)) 
     obtain ⟨E', hd, h0, h1'⟩ := step_offdiag _ _ h1 hE1
     exact ⟨E', fun d => (hd d).trans (hilb_congr _ _ E hP d), h0, h1'⟩
 
-open Classical in
 /-- **Zhang's Hilbert series, over an algebraically closed field.** For every invertible
 `E ∈ GLₙ(k)`, `n ≥ 2`, the cup algebra `A_E = k⟨x₁,…,xₙ⟩ / (Σ E_ij x_i x_j)` has graded ranks
 satisfying the recursion of `1/(1 − n t + t²)` (Zhang 1998, Thm 0.1; Dubois-Violette–Launer). -/
-theorem cupHilbert_hilb [IsAlgClosed k] (E F : Matrix (Fin (m + 2)) (Fin (m + 2)) k)
+theorem cupHilbert_hilb [IsAlgClosed k] [DecidableEq k] (E F : Matrix (Fin (m + 2)) (Fin (m + 2)) k)
     (hEF : E * F = 1) : CupHilbert ((m + 2 : ℕ) : ℤ) (fun d => (hilb E d : ℤ)) := by
   obtain ⟨E', hd, h0, h1⟩ := exists_normal E F hEF
   let rank : Fin (m + 2) → ℕ := fun i => m + 2 - i.val
