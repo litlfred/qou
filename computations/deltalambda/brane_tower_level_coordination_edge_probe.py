@@ -271,7 +271,7 @@ def main() -> int:
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/brane_tower_level_coordination_edge_probe.py",
+        "scriptFile": "computations/deltalambda/brane_tower_level_coordination_edge_probe.py",
         "computation": "brane-tower-level-coordination-edge",
         "description": (
             "GAP-A-4 DERIVE-OR-WALL for the A=3 Δ_λ 3-body magnitude from the "
