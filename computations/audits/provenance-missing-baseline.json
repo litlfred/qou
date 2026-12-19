@@ -11,7 +11,6 @@
   "chi-proton-h3.witness.json",
   "chi-tritium-h9.witness.json",
   "codata-2022-validation-masses.witness.json",
-  "cyclotomic-boundary-certificates.witness.json",
   "deltalambda/m1-edge-ratio-decomposition.witness.json",
   "deltalambda/m1-kappa-large-n-sampler.witness.json",
   "deltalambda/m1-kappa-n-exact.witness.json",
@@ -69,7 +68,6 @@
   "rev-sqrt-n-upper-bound.witness.json",
   "sigma-f-electron-shell-chain.witness.json",
   "sublemma-2-1-deuteron-branching.witness.json",
-  "takata-fig8-recurrence-hunt.witness.json",
   "witness-staleness-triage.witness.json"
  ]
 }
