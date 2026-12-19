@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vanritbergen-vermaseren-larin1997",
+  "type": "article-journal",
+  "title": "The four-loop beta-function in Quantum Chromodynamics",
+  "author": [
+    {
+      "family": "van Ritbergen",
+      "given": "T."
+    },
+    {
+      "family": "Vermaseren",
+      "given": "J. A. M."
+    },
+    {
+      "family": "Larin",
+      "given": "S. A."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "volume": "400",
+  "page": "379-384",
+  "DOI": "10.1016/S0370-2693(97)00370-5",
+  "URL": "https://doi.org/10.1016/S0370-2693(97)00370-5",
+  "note": "arXiv:hep-ph/9701390"
+}

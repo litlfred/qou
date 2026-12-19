@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
@@ -31,7 +32,6 @@ msgid "The Perron–Frobenius theorem. A nonnegative irreducible matrix has a si
 msgstr "El teorema de Perron–Frobenius. Toda matriz irreducible no negativa posee un valor propio positivo simple de módulo máximo con un vector propio positivo \\cite{horn-johnson-2013}. Sustenta el respaldo numérico para el núcleo del calor (<a0>respaldo computacional</a0>), la obstrucción gaussiana en $q_0$ (<a1>obstrucción gaussiana</a1>) y el análisis de fluctuaciones de la cadena de Márkov (<a2>fluctuaciones de Márkov</a2>)."
 
 #. Title of prose block "prose:classical-results-background"
-#: folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts:14
 #: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts:5
 msgctxt "title"
 msgid "Background theorems cited, not restated"

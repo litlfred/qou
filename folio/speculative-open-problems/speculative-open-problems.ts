@@ -5,7 +5,7 @@ import { paper, chapterRef } from "../schema/builders";
  *
  * Companion document recording the six-rung relational obstruction hierarchy,
  * interpretive dictionary identifications, and classical bridge walls connecting
- * the proved algebra of The Mechanics and Elements of Quantum Observable Universes
+ * the proved algebra of The Mechanics, Elements, and Empirics of Quantum Observable Universes
  * to the Collatz, P versus NP, Riemann, Birch--Swinnerton-Dyer, figure-eight
  * transcendence, q-geometric Langlands, Yang--Mills, and Navier--Stokes problems.
  */

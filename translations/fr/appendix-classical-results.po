@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
@@ -31,7 +32,6 @@ msgid "The Perron–Frobenius theorem. A nonnegative irreducible matrix has a si
 msgstr "Le théorème de Perron–Frobenius. Une matrice irréductible à coefficients positifs ou nuls possède une valeur propre strictement positive simple de plus grand module, associée à un vecteur propre strictement positif \\cite{horn-johnson-2013}. Il sous-tend le repli numérique pour le noyau de la chaleur (<a0>repli calculatoire</a0>), l'obstruction gaussienne en $q_0$ (<a1>obstruction gaussienne</a1>) et l'analyse des fluctuations de la chaîne de Markov (<a2>fluctuations de Markov</a2>)."
 
 #. Title of prose block "prose:classical-results-background"
-#: folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts:14
 #: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts:5
 msgctxt "title"
 msgid "Background theorems cited, not restated"
