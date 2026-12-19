@@ -2,13 +2,13 @@
 # qou-7aum
 $schema: bean/1.0.0
 title: 'Unrun audit: witness provenance COMPLETENESS (computations/audits/) is red at 55 and is in no gate array'
-status: scrapped
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-10-04T15:14:18Z
+updated_at: 2026-12-19T05:40:00Z
 ---
 
 ## Which audit (the trap — read first)
@@ -78,3 +78,7 @@ Plus **1 PROV_PARSE_ERROR** (in none of the above): bean `qou-2ht2`.
 
 Duplicate of `qou-2r42` (work-plan reorganisation 2026-10-04). Evidence: [M] same audit: witness provenance completeness red at 55, in no gate array, same day
 Content is untouched; only this work item is closed.
+
+## Reopened 2026-12-19 (bean e4cz re-run)
+This bean and `qou-2r42` were each scrapped as a duplicate of the OTHER on 2026-10-04 (`qou-w9s3` also points here), so the I14 drain had no live tracker. Reopened as the one carrier; `qou-2r42` and `qou-w9s3` stay scrapped as its duplicates.
+Re-run on origin/main c8987eabca, 2026-12-19, `computations/audits/witness_provenance_audit.py`: total scanned 4638, PROV_OK 3648, AUDIT_EXEMPT 105, EXEMPT_NO_READER 717, ACKNOWLEDGED 0, **PROV_MISSING 168** (was 52 in August, 160 in the committed witness of 2026-12-06), PARSE_ERROR 0, completeness ratio 0.964. The class keeps growing because the audit is still in no gate array. The refreshed witness was NOT committed: this container lacks scipy and pyhecke_native, so its environment block would be weaker than the one on disk.
