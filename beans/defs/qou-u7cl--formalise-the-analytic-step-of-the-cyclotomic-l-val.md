@@ -33,3 +33,5 @@ the character-orthogonality inversion with the (K^(1-n) - 1) zeta(n) term. Needs
 - 2026-12-19: PR 15837 (head a6128b4c99): LValueDecomposition discharged over R (instance lValueDecomposition_real, from DirichletL.beta3IsLChi4_3_holds). Only the lean.ref repoint remains, waiting on owner.
 
 - 2026-12-19 11:5xZ: lean.ref repointed to charPolylog_eq_zeta_add_gauss on owner OK (PR 15837, head 8eed45f2e0). Done-when item 2 (agreement review proof-narrative-lean-equiv) still open.
+
+- 2026-12-19 12:4xZ: PR 15837 (head b07acfa645): parity-restricted Clausen inversion proved (charPolylog_add_neg_eq_even / _sub_neg_eq_odd / _add_neg_eq_re). Author-side proof-to-Lean map posted on the PR; every analytic step has a Lean theorem. Not in Lean: F_{K,n} field claims, K=5 numeric instance. An independent agreement review is still owed (done-when 2).
