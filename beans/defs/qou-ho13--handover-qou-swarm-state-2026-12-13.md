@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T17:18:31Z
+updated_at: 2026-12-19T17:34:33Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T17:18:31Z
+- none pushed within 30 min as of 2026-12-19T17:34:33Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -61,7 +61,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T17:18:31Z from live section files._
+_Generated 2026-12-19T17:34:33Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -799,7 +799,7 @@ Done; waiting on owner merge tap. The Hochster (Cohen–Macaulay) citation is re
 #### Next step
 - Owner merge tap on PR 14083 (rebase-merge). Optional follow-up: extend the count beyond massless scalars (fermions, field strengths) on the same pattern.
 
-<!-- file:section-sm36-operators.md (modified 2026-12-19 03:27Z) -->
+<!-- file:section-sm36-operators.md (modified 2026-12-19 17:32Z) -->
 #### Handoff section: SM-36 real operators and second doublet (thread "Wire SM-36 rows to real operators")
 Thread id cmsg_011bkBLBMGfXd4kzKFRJBWKuPvi5qfCvLafU9oXy1Vj3T4. Updated 2026-12-13 23:00Z. Issue #14066. Session https://claude.ai/code/session_0151ZZK1EjsxsfvJ5kncY1e4
 
@@ -827,6 +827,10 @@ Rows wired as Conditional Readings (Lean, sorry-free, lean-direct; no instances)
 - Merged on main: 14069, 14094, 14096, 14100, 14104, 14109, 14111, 14204.
 - Open: 15714 (rows 30-31, head dba6edb02b, includes ledger refresh docs/audits/2026-12-19-sm-ledger-refresh.md); 14113 (rows 28-29); 14103 (row 4); 14106 (links).
 - Next: confirm 15714 vs merged 15220 has no duplicate declarations; steward to merge on green.
+
+#### Update 2026-12-19 (late)
+- Open: 15714 (rows 30-31 Kron contacts + ledger refresh, head 7238ab0df6), 14113 (rows 28-29 hook idempotent, head 0476536640; K≠0 witness retired to fsh-guts), 16048 (Li₂ derivative lemma, qou-trns first piece, issue 16046). 14103/14106 colour sibling / unchecked.
+- qou-trns claimed; next: envelope theorem (differentiate Li₂ along the arc, implicit function theorem).
 
 <!-- file:section-structural-gaps-synthesis.md (modified 2026-12-19 01:01Z) -->
 #### Section: structural-gaps-synthesis
@@ -1076,3 +1080,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T16:46:39Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T17:02:38Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T17:18:31Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T17:34:33Z keeper: heartbeat (0 live peer(s) under qou-swrm).
