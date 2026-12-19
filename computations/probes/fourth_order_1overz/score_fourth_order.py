@@ -91,7 +91,9 @@ def main():
                              if k[0] == val and k[1:3] == (r, N) and ("he",) + k[1:] in e4})
             if d:
                 out["delta_E4"].setdefault(val, {})[tag] = entry(d)
-    he_k, he_v, he_sp = best(out["he_E4"])
+    # gate F2 uses the core-tight rates 1,2,4 (the third-order He gate's choice) when run
+    he_sets = {k: v for k, v in out["he_E4"].items() if k.startswith("r1_2_4_")} or out["he_E4"]
+    he_k, he_v, he_sp = best(he_sets)
     out["F2"] = {"from": he_k, "value": mp.nstr(he_v, 10), "Baker1990": mp.nstr(BAKER_E4, 14),
                  "miss": mp.nstr(he_v - BAKER_E4, 3),
                  "spread": mp.nstr(he_sp, 3) if he_sp is not None else "single setting",
