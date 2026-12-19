@@ -121,3 +121,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-19 — re-check (thread "Prove the N26 Borromean rank step", session_0151ZZJwGerTVrgnHNfDw8kT)
+Offered as a backup task. No change on main 0022de51d: the band is still defined nowhere, so the coefficient group stays an owner definition. Not claimed. Stays open.

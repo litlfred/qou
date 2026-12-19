@@ -2,13 +2,13 @@
 # qou-qhcr
 $schema: bean/1.0.0
 title: 'GAP: derive the branch-point count 6 from the five QOU axioms (the ONE missing step in the chi = -6 chain)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T06:16:39Z
-updated_at: 2026-12-19T14:45:00Z
+updated_at: 2026-12-19T15:05:00Z
 parent: qou-6qbv
 ---
 
@@ -603,3 +603,4 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-19 — claimed (thread "Prove the N26 Borromean rank step", session_0151ZZJwGerTVrgnHNfDw8kT)
 Claimed at a sibling thread's request. Reading the open items (G2 qou-khmu, map extremality, qou-gu23) to pick one that does not depend on an owner-named choice.
+Released the same hour, no new work. Re-read on main 0022de51d: every remaining item is an owner-named choice (G2 qou-khmu: why the base carries S5; why QOU selects the Bring map, no axiom gives the extremality) or Mathlib-scale foundations (qou-0nr6 Radó triangulation, qou-gu23 monodromy half of Riemann existence), both demoted to backup by the 2026-11-27 map-first ruling. Backup bean qou-lx8f is in the same state: the band is defined nowhere, so the coefficient group is an owner definition. Nothing here is closable without the owner; picking an extremality or a band because it gives 6 would be fitting. Stays open (13a).
