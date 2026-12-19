@@ -32,7 +32,7 @@ theorem csGramDetRatio_congr {K : Type*} [Field K]
     (B Gcl Gq : Matrix n n K) (hB : B.det ≠ 0) :
     csGramDetRatio (Bᵀ * Gcl * B) (Bᵀ * Gq * B) = csGramDetRatio Gcl Gq := by
   unfold csGramDetRatio
-  simp only [Matrix.det_mul, Matrix.det_transpose]
+  simp only [det_mul, det_transpose]
   by_cases hG : Gq.det = 0
   · simp [hG]
   · field_simp
