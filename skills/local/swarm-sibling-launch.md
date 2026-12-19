@@ -177,7 +177,7 @@ The owner's words: *"Are all siblings active. Check every 20 minutes. They shoul
    - its last activity.
 
    On each sweep, re-ping the waitlisted threads first, oldest first, as slots free up. Remove a thread from the list once it shows activity again. Before a long run, a finished thread should be resolved so that its slot is freed.
-4. **Budget cross-thread messages.** The cap is 60 an hour per thread, and the tool tells you when the hour resets. Combine messages: one message can carry the follow-on work, the backlog bean and the merge-check reminder together. When the budget runs out, keep the waitlist, and right after the reset spend the first messages on waitlisted and cap-stalled threads.
+4. **Budget cross-thread messages.** There are two caps, and the tool reports both. One is 60 messages an hour per thread. The other is **120 in 24 hours**. A sweeper that nudges 15 threads every 20 minutes uses up the daily cap in about three hours, and that happened on 2026-12-19. So plan the day's budget at the start. Re-ping only threads that are idle and have no pending assignment. Hand the sweep to the coordinator, or to a second sweeper, before your own budget runs out. Combine messages: one message can carry the follow-on work, the backlog bean and the merge-check reminder together. When the budget runs out, keep the waitlist, and right after the reset spend the first messages on waitlisted and cap-stalled threads.
 5. **Every nudge carries the merge checks.** Before the thread hands its PR to the merge steward, it runs three checks on its own head and pastes the clean result into the PR body:
    - `python3 scripts/strangler-ratchet-diff.py --base origin/main`
    - `python3 scripts/nonexact-compute-audit.py --check`
