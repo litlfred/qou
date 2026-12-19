@@ -13,7 +13,8 @@ The obstruction at level 0 is not a field here. It is computed, not assumed: the
 obstruction to lifting a `U(1)` class through `ℤ → ℝ → U(1)` is its first Chern class
 (`CechChernGoodCoverLift.principalCircleChernCechH2Hom_eq_zero_iff`), and for the tangent
 bundle of the genus-4 model surface its degree is `V − E + F = 2 − 2·4`
-(`CentralExtension.Cech.Genus4.kappaZeroModel_eq_euler`). Carrying that to Bring's surface
+(`CentralExtension.Cech.Genus4.deg_chern_tangentCocycle_genus4`, named
+`CentralExtension.Cech.Genus4.kappaZeroModel`). Carrying that to Bring's surface
 uses the named premise `CentralExtension.Cech.Genus4.BringKappaZeroAgreesWithModel`
 (bean `qou-mlo7`).
 

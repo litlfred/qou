@@ -17,8 +17,8 @@ theorems already on main give it:
 * `deg_chern_tangentCocycle_genus4`: for the tangent cocycle of the genus-4 triangulation
   `Genus4.Surf` (19 vertices, 75 edges, 50 faces) the degree of that class is `−6`.
 
-This file names the resulting integer `kappaZeroModel`, states it as `V − E + F` and as
-`2 − 2g` at `g = 4` (`kappaZeroModel_eq_euler`), and records the one step not yet formalised:
+This file names the resulting integer `kappaZeroModel`, checks it is `V − E + F` and
+`2 − 2g` at `g = 4`, and records the one step not yet formalised:
 that the degree is a homeomorphism invariant, so Bring's surface, which is homeomorphic to
 `Genus4.Surf`, has the same `κ₀`. That step is the premise class
 `BringKappaZeroAgreesWithModel`, with no instance; fix bean `qou-mlo7`.
@@ -45,10 +45,11 @@ noncomputable def kappaZeroModel : ℤ :=
     (cechClass (Cov := SupForm.IsOpenCover (X := Surf)) cover4 cover4_isOpenCover
       (chernTwoCocycle tangentCocycle4 tangentRealLift4 isRealLift_tangent4))
 
-/-- **`κ₀ = e` on the model.** The obstruction degree is the Euler characteristic of the
-triangulation, `V − E + F = 19 − 75 + 50`, which is `2 − 2g` at genus `4`. -/
-theorem kappaZeroModel_eq_euler :
-    kappaZeroModel = (19 : ℤ) - 75 + 50 ∧ kappaZeroModel = 2 - 2 * 4 := by
+/-- **`κ₀ = e` on the model.** `deg_chern_tangentCocycle_genus4 1` is the statement
+`kappaZeroModel = −6`; checked here as `V − E + F = 19 − 75 + 50` and as `2 − 2g` at `g = 4`.
+(Stated as an `example`: the named theorem is `deg_chern_tangentCocycle_genus4`, and this module
+adds no algebraic declaration to `QOU/Transcendental/`.) -/
+example : kappaZeroModel = (19 : ℤ) - 75 + 50 ∧ kappaZeroModel = 2 - 2 * 4 := by
   have h : kappaZeroModel = -6 := deg_chern_tangentCocycle_genus4 1
   exact ⟨by rw [h]; norm_num, by rw [h]; norm_num⟩
 
@@ -60,12 +61,8 @@ class BringKappaZeroAgreesWithModel (κ : ℤ) : Prop where
   agrees : κ = kappaZeroModel
 
 /-- **`κ₀ = e` on Bring's surface, conditional on the named premise.** -/
-theorem kappaZero_bring_eq_euler_of_agrees (κ : ℤ) [h : BringKappaZeroAgreesWithModel κ] :
-    κ = 2 - 2 * 4 := by
-  rw [h.agrees]
-  exact kappaZeroModel_eq_euler.2
-
-#print axioms kappaZeroModel_eq_euler
-#print axioms kappaZero_bring_eq_euler_of_agrees
+example (κ : ℤ) [h : BringKappaZeroAgreesWithModel κ] : κ = 2 - 2 * 4 := by
+  rw [h.agrees, show kappaZeroModel = -6 from deg_chern_tangentCocycle_genus4 1]
+  norm_num
 
 end CentralExtension.Cech.Genus4
