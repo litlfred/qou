@@ -2,11 +2,11 @@
 # qou-nr6r
 $schema: bean/1.0.0
 title: 'Issues-Cluster-2: Library Ingestion, Bibliography/Attestations & Exposition/Citation Drains (16 Open GitHub Issues)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T15:20:00Z
 parent: qou-xip2
 ---
 
@@ -63,3 +63,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg or QA drain under its own owner card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — claimed by thread "Finish library ingests and translations"
+
+Triage: #9154, #8806, #8802 closed; #8814 children all completed. qou-1qhv open children: qou-mukd, qou-ou7a, qou-pdrm, qou-vva9, qou-wtgy, qou-y8p4, qou-ysb7. #9094 (prior art in intro) is content, owner-scoped. Worked qou-ou7a first: PR #15982 (three arXiv dilog-salvage sources). Backup bean qou-zfe2.
