@@ -194,3 +194,22 @@ readout is undefined. The cell term is therefore not a small local correction in
 attach, and premise 2 is NOT established at A = 5. Nothing wired, no row changes.
 Not run: A = 6 (K3,3), which needs the compute thread's sparse trace (PR 13807, 330-364 s per word).
 `kg-update-check.sh` and `precision-gates.sh` were not run (platform mount missing).
+
+## Addendum 11: re-score with the merged bond readings (2026-12-19, scope a)
+
+Merged since 2026-12-14: PR 15449 (every ruled bond's trace share is 1/[2]), PR 15454 and the consistency audit
+`2026-12-18-bond-word-readings-consistency.md` (two consistent readings: E + R1 gives share 1/[2], P0 = E/[2] + R1
+gives share 1/[2]^2). Deuteron bare value E0 ln[2]_q = 2.9532 MeV (n = 1 bond, tower unit); AME 2.2246 MeV.
+
+| factor on the bare value | value | B (MeV) | error vs AME |
+|---|---|---|---|
+| none (ruled bond e) | 1 | 2.953 | +32.8 % |
+| share 1/[2] (E + R1) | 0.4973 | 1.469 | -33.98 % |
+| share 1/[2]^2 = tr P0 (P0 + R1) | 0.2473 | 0.730 | -67.17 % |
+| 1 - tr P0 = [3]/[2]^2 | 0.7527 | 2.2229 | -0.074 % |
+
+Neither merged share multiplies the bond reading into agreement. One identity is new: tr P0 = 1/[2]^2 = y_(1,1) and
+y_(2) + y_(1,1) = 1, so the earlier y_(2) weight (the only one within 0.1 %) is the trace of 1 - P0, the complement
+of the normalised bond idempotent, i.e. the weight of the sector the cup-cap annihilates. Why a bond's binding sees the
+complement 1 - P0 and not P0 is not derived (the same spin-versus-isospin question, G5). Reading, scope (a); nothing
+wired, rows unchanged. Comparisons belong in Vol III Empirics; no measured value enters Vol I.
