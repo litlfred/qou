@@ -118,4 +118,83 @@ theorem coeff_eq_zero {vec φ : ι → E} {Y : E} [DecidableEq ι]
 
 end Kernel
 
+/-! ### Two commuting Hecke algebras: flavour `V` at `q`, colour `W` at `p` -/
+
+/-- Flavour and colour generators in one `R`-algebra, commuting with each other. -/
+structure HeckePair (q p : R) (E : Type*) [Ring E] [Algebra R E] where
+  V : HeckeThree q E
+  W : HeckeThree p E
+  comm : ∀ i j, Commute (V.g i) (W.g j)
+
+namespace HeckePair
+
+variable {q p : R} (P : HeckePair q p E)
+
+theorem comm_v (j a : Fin 2) : Commute (P.W.g j) (P.V.vv a) := by
+  have h := fun i => (P.comm i j).symm
+  fin_cases a <;> simp only [HeckeThree.vv, HeckeThree.v1, HeckeThree.v2, Fin.isValue] <;>
+    apply_rules [Commute.add_right, Commute.smul_right, Commute.mul_right, Commute.one_right]
+
+theorem comm_idem_v (β i a : Fin 2) : Commute (idem p (P.W.g i) β) (P.V.vv a) := by
+  fin_cases β <;> simp [idem, Commute.add_left, Commute.sub_left, Commute.smul_left,
+    Commute.one_left, P.comm_v]
+
+theorem comm_ff_v (d a : Fin 2) : Commute (P.W.ff d) (P.V.vv a) := by
+  fin_cases d <;> simp only [HeckeThree.ff, HeckeThree.f1, HeckeThree.f2, Fin.isValue] <;>
+    apply_rules [Commute.add_left, Commute.smul_left, Commute.mul_left, Commute.one_left,
+      Commute.neg_left, P.comm_v]
+
+/-- Product Specht family on `(2,1) ⊗ (2,1)`. -/
+def vec (ab : Fin 2 × Fin 2) : E := P.V.vv ab.1 * P.W.vv ab.2
+/-- Dual product family. -/
+def dual (cd : Fin 2 × Fin 2) : E := P.V.ff cd.1 * P.W.ff cd.2
+
+theorem dual_vec (cd ab : Fin 2 × Fin 2) :
+    P.dual cd * P.vec ab = if cd = ab then P.V.y * P.W.y else 0 := by
+  have : P.dual cd * P.vec ab = (P.V.ff cd.1 * P.V.vv ab.1) * (P.W.ff cd.2 * P.W.vv ab.2) := by
+    simp only [dual, vec, mul_assoc]
+    rw [← mul_assoc (P.W.ff cd.2), (P.comm_ff_v cd.2 ab.1).eq, mul_assoc]
+  rw [this, HeckeThree.ff_vv, HeckeThree.ff_vv]
+  obtain ⟨c, d⟩ := cd; obtain ⟨a, b⟩ := ab
+  by_cases h1 : c = a <;> by_cases h2 : d = b <;> simp [h1, h2]
+
+/-- The crossing `Σ t_{αβ} E_α(g_i) E_β(h_i)`. -/
+def cross (t : Fin 2 → Fin 2 → R) (i : Fin 2) : E :=
+  ∑ α, ∑ β, t α β • (idem q (P.V.g i) α * idem p (P.W.g i) β)
+
+end HeckePair
+
+/-- The kernel of `HeckePair.cross` on the product family. -/
+def kern (q p : R) (t : Fin 2 → Fin 2 → R) (i : Fin 2) (cd ab : Fin 2 × Fin 2) : R :=
+  ∑ α, ∑ β, t α β * eps q α i cd.1 ab.1 * eps p β i cd.2 ab.2
+
+namespace HeckePair
+
+variable {q p : R} (P : HeckePair q p E)
+
+theorem cross_vec (t : Fin 2 → Fin 2 → R) (i : Fin 2) (ab : Fin 2 × Fin 2) :
+    P.cross t i * P.vec ab = ∑ cd, kern q p t i cd ab • P.vec cd := by
+  have key : ∀ α β, idem q (P.V.g i) α * idem p (P.W.g i) β * P.vec ab =
+      ∑ cd, (eps q α i cd.1 ab.1 * eps p β i cd.2 ab.2) • P.vec cd := by
+    intro α β
+    have : idem q (P.V.g i) α * idem p (P.W.g i) β * P.vec ab =
+        (idem q (P.V.g i) α * P.V.vv ab.1) * (idem p (P.W.g i) β * P.W.vv ab.2) := by
+      simp only [vec, mul_assoc]
+      rw [← mul_assoc (idem p (P.W.g i) β), (P.comm_idem_v β i ab.1).eq, mul_assoc]
+    rw [this, P.V.idem_vv, P.W.idem_vv, Finset.sum_mul_sum, Fintype.sum_prod_type]
+    simp only [vec, smul_mul_smul_comm]
+  have rhs : ∀ cd : Fin 2 × Fin 2, kern q p t i cd ab • P.vec cd =
+      ∑ α, ∑ β, (t α β * (eps q α i cd.1 ab.1 * eps p β i cd.2 ab.2)) • P.vec cd := by
+    intro cd
+    rw [kern, Finset.sum_smul]
+    refine Finset.sum_congr rfl fun α _ => ?_
+    rw [Finset.sum_smul]
+    simp only [mul_assoc]
+  simp only [cross, Finset.sum_mul, smul_mul_assoc, key, Finset.smul_sum, smul_smul, rhs]
+  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin 2 × Fin 2)))]
+  refine Finset.sum_congr rfl fun α _ => ?_
+  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin 2 × Fin 2)))]
+
+end HeckePair
+
 end QOU.StandardModel.RankTwoColourJunction.BlockAlgebra
