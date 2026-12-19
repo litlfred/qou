@@ -51,6 +51,12 @@ robustness check), exactly one unordered pair satisfies `q·T·O = 1` and `0 < T
 decided, so N44 shrinks from one real number to a binary choice inside this class, `κ ≈ 0.932` or
 `1.073` at `q₀`, and link-locality is excluded from it. The class itself is an assumption.
 
+## Result 5 (negative, preregistered T5): the classical limit does not orient the pair
+`1 − [2]²/[4]` vanishes to second order at `q = 1`, `1 − [4]/(q[2]²)` to first order
+(`pair_first_numerator`, `pair_second_numerator`). So one cell type is invisible at first order
+under the pair, and a classical rule where both lower the share at first order is incompatible with
+it in both orientations. The orientation stays open.
+
 ## What is not derived
 The energy reading (binding proportional to a trace weight). Why the cell factors should be single trace weights; which of the two T4 orientations N44 takes. A Turaev–Viro cell
 amplitude with mixed bonded and unbonded labels. Nothing is wired; no measured value is used.

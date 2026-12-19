@@ -81,3 +81,19 @@ choice: which factor is the tetrahedron's. The two orientations give the splits
 is not among them. This is a selection within a class chosen in advance, not a derivation: why the
 cell factors should be single trace weights of this form is not shown, and the orientation is still
 a choice. No energy, AME value or error was used, and no spin was matched to a number.
+
+## T5 (preregistered addendum): does `q → 1` orient the pair?
+
+| test | prediction | result |
+|---|---|---|
+| T5 order of vanishing of `1 − T`, `1 − O` at `q = 1` | one factor second order, the other first order; the classical premise fails in both orientations | **held**: `1 − [2]²/[4] = (q−1)²(q²+q+1)/(q⁴+1)` (order 2), `1 − [4]/(q[2]²) = (q−1)(q+1)/(q²(q²+1))` (order 1) (`classical-limit.json`; Lean `pair_first_numerator`, `pair_second_numerator`) |
+
+Reading: the limit does not decide the orientation. It says that under the T4 pair one cell type
+does not lower the share at first order in `q − 1`, so a classical rule in which both cell types do
+(dihedral-angle weights, for instance) is incompatible with the pair either way round. Whether that
+is a defect of the class or a property of N44 is not settled here.
+
+## Still open after T1–T5
+1. Which factor is the tetrahedron's. Neither the window nor the classical limit decides it.
+2. Why the cell factors should be single trace weights at all (the class of T3/T4 is an assumption).
+3. The energy reading: why binding should be proportional to a trace weight.

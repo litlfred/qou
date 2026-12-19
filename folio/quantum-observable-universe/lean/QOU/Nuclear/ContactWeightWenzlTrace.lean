@@ -323,4 +323,26 @@ theorem coefficient_pair_below_one {q : K} (hq : 1 < q) :
 
 end CoefficientPair
 
+section ClassicalLimit
+
+/-! ### The classical limit does not orient the pair
+
+`1 − [2]²/[4] = (q−1)²(q²+q+1)/(q⁴+1)` vanishes to second order at `q = 1`, while
+`1 − [4]/(q[2]²) = (q−1)(q+1)/(q²(q²+1))` vanishes to first order. So whichever cell takes
+`[2]²/[4]` does not lower the share at first order in `q − 1`, and any rule in which both cell types
+lower it at first order (for example dihedral-angle weights) is incompatible with the pair in both
+orientations. Stated as the two numerator identities. -/
+
+variable {R : Type*} [CommRing R]
+
+/-- Numerator of `1 − [2]²/[4]`: `(q⁴+1) − q(q²+1) = (q−1)²(q²+q+1)`. -/
+theorem pair_first_numerator (q : R) :
+    (q ^ 4 + 1) - q * (q ^ 2 + 1) = (q - 1) ^ 2 * (q ^ 2 + q + 1) := by ring
+
+/-- Numerator of `1 − [4]/(q[2]²)`: `q · q(q²+1) − (q⁴+1) = (q−1)(q+1)`. -/
+theorem pair_second_numerator (q : R) :
+    q * (q * (q ^ 2 + 1)) - (q ^ 4 + 1) = (q - 1) * (q + 1) := by ring
+
+end ClassicalLimit
+
 end QOU.Nuclear.ContactWeightWenzlTrace
