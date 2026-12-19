@@ -26,6 +26,9 @@ for p in (ROOT / "tools" / "qou-substrate" / "python", ROOT / "computations", RO
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()  # display-only mpf below, but keep the module off the dps=15 default
 
 P = 640                 # interval endpoints are integers / 2^P, rounded OUTWARD (proved bounds)
 ONE = 1 << P
