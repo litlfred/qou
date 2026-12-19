@@ -77,6 +77,7 @@ theorem zeta_sub_bound_of_one_lt {w : ℂ} (hw : 1 < w.re) :
   have hint1' : IntegrableOn (fun t : ℝ => (t : ℂ) * (t : ℂ) ^ (-(w + 1))) (Ioi 1) := by
     refine hint1.congr_fun (fun t ht => ?_) measurableSet_Ioi
     have ht0 : (t : ℂ) ≠ 0 := ofReal_ne_zero.mpr (by have : (1:ℝ) < t := ht; linarith)
+    beta_reduce
     rw [show -w = -(w + 1) + 1 by ring, cpow_add _ _ ht0, cpow_one, mul_comm]
   -- the difference integrand
   set g : ℝ → ℂ := fun t => (((⌊t⌋₊ : ℕ) : ℂ) - t) * (t : ℂ) ^ (-(w + 1)) with hg

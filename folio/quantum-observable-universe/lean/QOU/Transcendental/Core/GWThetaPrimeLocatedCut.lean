@@ -112,7 +112,7 @@ theorem thetaPrime_convergesTo {x q : ℂ} (hx : x ≠ 0) (hq0 : q ≠ 0) (hq : 
     (g := fun k => ga k + gb k) (K₀ := K₀)
     (fun k => (norm_add_le _ _).trans (add_le_add (hna k) (hnb k)))
     (fun k hk => by
-      have := hga2 k hk; have := hgb2 k hk; simp only; linarith)
+      have := hga2 k hk; have := hgb2 k hk; (try simp only); linarith)
   have hθ : thetaPrime x q = ∑' k, (a k + b k) := by
     have e := tsum_of_nat_of_neg_add_one (f := fun n : ℤ => (n : ℂ) * T n) hA.2.2.2 hB.2.2.2
     change ∑' n : ℤ, (n : ℂ) * T n = _

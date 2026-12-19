@@ -192,7 +192,7 @@ theorem fourRow_hook_shiftedPart_identity {M : Type*} [CommMonoid M] {n : ℕ}
   have hr4 : List.range 4 = [0, 1, 2, 3] := rfl
   simp only [FourRowPartition.toList, List.length_cons, List.length_nil] at h
   rw [hr4] at h
-  simpa [betaNum, Finset.prod_range_succ, mul_assoc] using h
+  simpa [betaNum, Finset.prod_range_succ, mul_assoc, FourRowPartition.toList] using h
 
 /-! ## §3. 4×4 Vandermonde & Column/Row Scaling Determinant Lemmas (`[CommRing R]`) -/
 

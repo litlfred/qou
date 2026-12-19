@@ -496,13 +496,14 @@ theorem hecke_conjugate_duality_and_pauli_invariance
       -(η i * η j * X i j * heckeConjDual h η X i j) = pauliProjMat h X i j := by
     intro i j
     unfold heckeConjDual pauliProjMat
-    simp only [neg_apply, diagonal_mul, mul_diagonal, transpose_apply, of_apply]
+    simp only [neg_apply (A := diagonal η * (heckeInv h X)ᵀ * diagonal η), diagonal_mul, mul_diagonal, transpose_apply, of_apply]
     calc -(η i * η j * X i j * -(η i * heckeInv h X j i * η j))
         = (η i ^ 2) * (η j ^ 2) * (X i j * heckeInv h X j i) := by ring
       _ = X i j * heckeInv h X j i := by rw [hη i, hη j]; ring
   have hsym : (pauliProjMat h X).transpose = pauliProjMat h X := by
     ext i j
-    simp only [pauliProjMat, transpose_apply, of_apply, heckeInv, sub_apply, smul_apply,
+    simp only [pauliProjMat, transpose_apply, of_apply, heckeInv, sub_apply (A := _) (B := _),
+      smul_apply (r := _) (A := _),
       smul_eq_mul]
     by_cases hij : i = j
     · subst hij; rfl

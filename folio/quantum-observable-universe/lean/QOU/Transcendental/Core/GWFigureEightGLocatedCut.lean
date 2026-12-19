@@ -85,7 +85,7 @@ theorem gwG_convergesTo {z τ : ℂ} (hq : ‖e τ‖ < 1) :
   -- `g^{(0,0)}`
   have h00 := convergesTo_re_im_tsum_of_halving_majorant (f := h) (g := fun k => ‖h k‖)
     (K₀ := K₀) (fun k => le_rfl) (fun k hk => by
-      have := hquarter k hk; have := norm_nonneg (h k); simp only; linarith)
+      have := hquarter k hk; have := norm_nonneg (h k); (try simp only); linarith)
   -- `g^{(0,1)}`: the harmonic bound
   have hharm : ∀ k, ‖harm q k‖ ≤ 2 * k / δ := by
     intro k

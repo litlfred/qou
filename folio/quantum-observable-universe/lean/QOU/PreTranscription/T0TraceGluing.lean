@@ -217,7 +217,9 @@ variable {C : Type w} [Category.{v} C] [MonoidalCategory C]
 /-- `End(𝟙)` is a commutative monoid (Eckmann–Hilton). -/
 instance endUnitCommMonoid : CommMonoid (End (𝟙_ C)) :=
   { (inferInstance : Monoid (End (𝟙_ C))) with
-    mul_comm := fun s t => QOU.PreTranscription.T0CentreWeights.endUnit_comm t s }
+    mul_comm := fun s t => End.ext (by
+      simp only [End.mul_asHom]
+      exact QOU.PreTranscription.T0CentreWeights.endUnit_comm t.asHom s.asHom) }
 
 omit [(a : Set E) → (x : E) → Decidable (x ∈ a)] in
 /-- **A word and any rearrangement of it give the same scalar.** -/

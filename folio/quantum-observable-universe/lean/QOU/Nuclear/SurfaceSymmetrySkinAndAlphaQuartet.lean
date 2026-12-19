@@ -213,8 +213,8 @@ theorem strutinsky_two_harmonic_orthogonality_and_spherical_limit
       strutinskyAntideriv12 (1 : R) - strutinskyAntideriv12 (0 : R) = 0 ∧
       S1 * (1 : R) + S2 * (1 : R) = S1 + S2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    dsimp only [strutinskyP1, strutinskyP2,
-      strutinskyAntideriv1, strutinskyAntideriv2, strutinskyAntideriv12] <;>
+    (try dsimp only [strutinskyP1, strutinskyP2,
+      strutinskyAntideriv1, strutinskyAntideriv2, strutinskyAntideriv12]) <;>
     ring
 
 /-- Quadratic variational deformation functional `E(S, C, b_eq, b) = S + 2 C b_eq b - C b²` with
