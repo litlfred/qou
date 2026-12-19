@@ -83,6 +83,7 @@ theorem qPlancherelZ_eq_on (q : R) (k : ℕ) :
     qPartitionFunctionOn (Λ' := Partitions) (R' := R) (levelSet k) = qPlancherelZ q k := by
   letI := partitionQDimension q
   simp [qPartitionFunctionOn, levelSet, qPlancherelZ, partitionQDimension]
+  rfl
 
 end Generic
 

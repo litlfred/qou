@@ -92,8 +92,8 @@ theorem induction {C : P → Prop} (x : P) (h0 : ∀ r : R, C (algebraMap R P r)
 theorem algHom_ext {B : Type*} [Ring B] [Algebra R B] {f g : P →ₐ[R] B} (hu : f u = g u)
     (hv : f v = g v) : f = g :=
   AlgHom.ext fun x => induction (C := fun x => f x = g x) x (fun r => by simp only [AlgHom.commutes]) hu hv
-    (fun a b ha hb => by dsimp only at ha hb ⊢; rw [map_add, map_add, ha, hb])
-    (fun a b ha hb => by dsimp only at ha hb ⊢; rw [map_mul, map_mul, ha, hb])
+    (fun a b ha hb => by (try dsimp only at ha hb ⊢); rw [map_add, map_add, ha, hb])
+    (fun a b ha hb => by (try dsimp only at ha hb ⊢); rw [map_mul, map_mul, ha, hb])
 
 /-- **Uniqueness of twisted derivations**: if `D(xy) = D(x) σ(y) + τ(x) D(y)` and `D` kills
 `u` and `v`, then `D = 0`. -/
@@ -106,11 +106,11 @@ theorem twisted_eq_zero (D : P →ₗ[R] P) (σ τ : P →ₐ[R] P)
   refine LinearMap.ext fun x => ?_
   refine induction (C := fun x => D x = (0 : P →ₗ[R] P) x) x (fun r => ?_) hu hv
     (fun a b ha hb => ?_) (fun a b ha hb => ?_)
-  · dsimp only
+  · try dsimp only
     rw [Algebra.algebraMap_eq_smul_one, LinearMap.map_smul, h1, smul_zero, LinearMap.zero_apply]
-  · dsimp only at ha hb ⊢
+  · try dsimp only at ha hb ⊢
     rw [LinearMap.zero_apply] at ha hb ⊢; rw [LinearMap.map_add, ha, hb, add_zero]
-  · dsimp only at ha hb ⊢
+  · try dsimp only at ha hb ⊢
     rw [LinearMap.zero_apply] at ha hb ⊢; rw [hD, ha, hb, zero_mul, mul_zero, add_zero]
 
 variable (hqi : q * qi = 1)

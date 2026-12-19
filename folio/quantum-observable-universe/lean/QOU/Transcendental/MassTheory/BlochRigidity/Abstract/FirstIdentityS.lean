@@ -45,7 +45,8 @@ theorem first_identityS (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => 
     have := (hasDerivAt_const y (1 - x)).div ((hasDerivAt_const y (1 : ℂ)).sub (hasDerivAt_id y))
       h1y
     convert this using 1
-    simp
+    all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply]) <;> first | rfl | ring1)
+    try simp
   have d4 : HasDerivAt (fun y => y / x * ((1 - x) / (1 - y)))
       ((1 - x) / (x * (1 - y) ^ 2)) y := by
     convert d1.mul d5 using 1

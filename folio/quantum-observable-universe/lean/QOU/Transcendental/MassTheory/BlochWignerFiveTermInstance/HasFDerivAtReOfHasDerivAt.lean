@@ -17,8 +17,10 @@ theorem hasFDerivAt_re_of_hasDerivAt {g : ℂ → ℂ} {d z : ℂ} (h : HasDeriv
       (Complex.reCLM.comp ((ContinuousLinearMap.mul ℝ ℂ) d)) z := by
   have h1 := (h.hasFDerivAt.restrictScalars ℝ)
   have := Complex.reCLM.hasFDerivAt.comp z h1
-  convert this using 1
-  ext v
-  simp [mul_comm]
+  have heq : (ContinuousLinearMap.mul ℝ ℂ) d =
+      ContinuousLinearMap.restrictScalars ℝ (ContinuousLinearMap.toSpanSingleton ℂ d) := by
+    ext v; simp [mul_comm]
+  rw [heq]
+  exact this
 
 end QOU.Archimedean.FiveTermProof

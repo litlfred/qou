@@ -77,7 +77,7 @@ noncomputable def toPair (hd : d < N) (T : Cell μ → Fin N)
   let x := (stdEquivSigma μ).symm ⟨fun c => (T c : ℕ), hT.1⟩
   (x.1, fun k => ⟨x.2.1 k, by
     have := part_le_sum x k
-    rw [Equiv.apply_symm_apply] at this
+    erw [Equiv.apply_symm_apply] at this
     have h := hT.2
     dsimp only at this
     omega⟩)
@@ -107,7 +107,7 @@ theorem toPair_mem (hd : d < N) (T : Cell μ → Fin N) (hT : IsBT T ∧ d = ∑
     Antitone (fun k => ((toPair hd T hT).2 k : ℕ)) ∧
       d = (toPair hd T hT).1.maj + ∑ k, ((toPair hd T hT).2 k : ℕ) := by
   have hs := sum_stdEquivSigma ((stdEquivSigma μ).symm ⟨fun c => (T c : ℕ), hT.1⟩)
-  rw [Equiv.apply_symm_apply] at hs
+  erw [Equiv.apply_symm_apply] at hs
   refine ⟨((stdEquivSigma μ).symm ⟨fun c => (T c : ℕ), hT.1⟩).2.2, ?_⟩
   have h := hT.2
   unfold toPair

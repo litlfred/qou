@@ -25,8 +25,8 @@ variable {m : ℕ}
 lemma mem_region_of_reSorted {z : Fin (m + 1) → ℂ} {σ : Equiv.Perm (Fin (m + 1))}
     (h : ReSorted z σ) (j : Fin m) :
     z ∈ region σ j ∧ z ∈ region (σ * Equiv.swap j.castSucc j.succ) j := by
-  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
-  have hlt : (z (σ j.castSucc)).re < (z (σ j.succ)).re := h (Fin.castSucc_lt_succ j)
+  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
+  have hlt : (z (σ j.castSucc)).re < (z (σ j.succ)).re := h (Fin.castSucc_lt_succ (i := j))
   refine ⟨⟨fun k l hkl _ => h hkl, fun hs => ?_⟩, ⟨fun k l hkl hns => ?_, fun hs => ?_⟩⟩
   · have := hs.1; rw [sub_re] at this; linarith
   · simp only [Equiv.Perm.coe_mul, Function.comp_apply]

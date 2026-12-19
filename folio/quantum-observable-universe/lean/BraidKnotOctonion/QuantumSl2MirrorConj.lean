@@ -1,5 +1,8 @@
 import BraidKnotOctonion.QuantumSl2BeltTensor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The inverse monodromy as a twisted copy of the monodromy at `s⁻¹`
 
@@ -91,7 +94,7 @@ theorem conjM_pow (hq : q ≠ 0) (Y : Matrix (Fin (m + 1) × Fin (m + 1)) (Fin (
 
 theorem conjM_smul (c : 𝕜) (Y : Matrix (Fin (m + 1) × Fin (m + 1)) (Fin (m + 1) × Fin (m + 1)) 𝕜) :
     conjM q m (c • Y) = c • conjM q m Y := by
-  ext x y; simp only [conjM, smul_apply, smul_eq_mul]; ring
+  ext x y; simp only [conjM, smul_apply (r := _) (A := _), smul_eq_mul]; ring
 
 theorem conjM_mulVec (hq : q ≠ 0)
     (Y : Matrix (Fin (m + 1) × Fin (m + 1)) (Fin (m + 1) × Fin (m + 1)) 𝕜)
@@ -119,10 +122,10 @@ theorem kp_inv_eq_zpow (hq : q ≠ 0) {p : ℕ} (hp : p ≤ m) :
 theorem conjM_deltaE (hq : q ≠ 0) :
     conjM q m (deltaE q⁻¹ m m) = q ^ (-(m : ℤ)) • deltaE q m m := by
   ext ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ ⟨⟨c, hc⟩, ⟨e, he⟩⟩
-  simp only [conjM, dw, deltaE, Prod.swap, add_apply, kroneckerMap_apply, irrepE_inv,
-    smul_apply, smul_eq_mul, irrepKp, diagonal_apply, one_apply, Fin.mk.injEq]
+  simp only [conjM, dw, deltaE, Prod.swap, add_apply (A := _), kroneckerMap_apply, irrepE_inv,
+    smul_apply (r := _) (A := _), smul_eq_mul, irrepKp, diagonal_apply, one_apply, Fin.mk.injEq]
   rw [kp_inv_eq_zpow m hq (show a ≤ m by omega)]
-  simp only [irrepE]
+  unfold irrepE
   by_cases h1 : b + 1 = e <;> by_cases h2 : a = c <;> by_cases h3 : a + 1 = c <;>
     by_cases h4 : b = e <;> simp only [h1, h2, h3, h4, if_true, if_false] <;>
     first | omega | (subst_vars; simp)
@@ -143,9 +146,9 @@ theorem conjM_deltaE (hq : q ≠ 0) :
 theorem conjM_deltaF (hq : q ≠ 0) :
     conjM q m (deltaF q⁻¹ m m) = q ^ (m : ℤ) • deltaF q m m := by
   ext ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ ⟨⟨c, hc⟩, ⟨e, he⟩⟩
-  simp only [conjM, dw, deltaF, Prod.swap, add_apply, kroneckerMap_apply, irrepF_inv,
-    smul_apply, smul_eq_mul, irrepKm, diagonal_apply, one_apply, Fin.mk.injEq, inv_inv]
-  simp only [irrepF]
+  simp only [conjM, dw, deltaF, Prod.swap, add_apply (A := _), kroneckerMap_apply, irrepF_inv,
+    smul_apply (r := _) (A := _), smul_eq_mul, irrepKm, diagonal_apply, one_apply, Fin.mk.injEq, inv_inv]
+  unfold irrepF
   by_cases h1 : b = e + 1 <;> by_cases h2 : a = c <;> by_cases h3 : a = c + 1 <;>
     by_cases h4 : b = e <;> simp only [h1, h2, h3, h4, if_true, if_false] <;>
     first | omega | (subst_vars; simp)

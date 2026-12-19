@@ -71,7 +71,7 @@ abbrev PolygonalLinkType (E : Type*) [NormedAddCommGroup E] [InnerProductSpace �
   Quotient (deltaSetoid (𝕜 := ℝ) (E := E))
 
 /-- The link type of a polygonal link. -/
-abbrev PolygonalLink.linkType (L : PolygonalLink ℝ E) : PolygonalLinkType E :=
+noncomputable abbrev PolygonalLink.linkType (L : PolygonalLink ℝ E) : PolygonalLinkType E :=
   Quotient.mk _ L
 
 theorem PolygonalLink.linkType_eq_iff {L L' : PolygonalLink ℝ E} :

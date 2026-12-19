@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.TLRectBridge
 import Mathlib.CategoryTheory.Idempotents.Karoubi
 import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The strand-adding functor on the Temperley–Lieb category (milestone M4b-lite)
 
@@ -550,7 +553,7 @@ theorem addStrand_Uh {N i : ℕ} (h : i + 1 < N) :
 adding a strand is the inclusion `ι : TL_{n+1} → TL_{n+2}`, `eᵢ ↦ eᵢ`: both are algebra maps
 that agree on generators (`addStrand_Uh`). -/
 theorem addStrand_toEnd (n : ℕ) (x : TLFin K δ n) :
-    (addStrand K δ).map (toEnd δ n x) = toEnd δ (n + 1) (incl δ n x) := by
+    (addStrand K δ).map (toEnd δ n x).asHom = (toEnd δ (n + 1) (incl δ n x)).asHom := by
   induction mem_adjoin_e x using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
@@ -563,9 +566,10 @@ theorem addStrand_toEnd (n : ℕ) (x : TLFin K δ n) :
     rw [addStrand_map_smul, CategoryTheory.Functor.map_id]
     rfl
   | add y z _ _ hy hz =>
-    rw [map_add, map_add, map_add, CategoryTheory.Functor.map_add, hy, hz]
+    rw [map_add, toEnd_add_asHom, CategoryTheory.Functor.map_add, hy, hz, map_add, map_add,
+      toEnd_add_asHom]
   | mul y z _ _ hy hz =>
-    rw [toEnd_mul, map_mul, toEnd_mul, CategoryTheory.Functor.map_comp, hy, hz]
+    rw [toEnd_mul, CategoryTheory.Functor.map_comp, hy, hz, map_mul, toEnd_mul]
 
 variable (K δ) in
 /-- **The strand-adding functor on the Karoubi envelope**: `(X, e) ↦ (X + 1, e ⊔ |)`, the

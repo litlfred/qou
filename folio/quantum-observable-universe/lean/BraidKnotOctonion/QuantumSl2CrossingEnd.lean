@@ -730,7 +730,7 @@ theorem eq_zero_of_FK_comm (hqq : q * qi = 1) (hu : IsUnit (q - qi))
     (hgF : g ∘ₗ irrepF q qi m = irrepF q qi m ∘ₗ g)
     (hgK : g ∘ₗ irrepKm q qi m = irrepKm q qi m ∘ₗ g) (j : Fin (m + 1)) (hj : g (vb m j) = 0) :
     g = 0 := by
-  have hqi : IsUnit qi := isUnit_of_mul_eq_one_right q qi hqq
+  have hqi : IsUnit qi := IsUnit.of_mul_eq_one_right (b := qi) q hqq
   -- the components of `g v₀` off `v₀` vanish
   have h0 : ∀ k : Fin (m + 1), k ≠ 0 → g (vb m 0) k = 0 := by
     intro k hk
@@ -794,7 +794,7 @@ theorem rCheck_vb0 (k : Fin (m + 1)) :
   have hS : emb m m (rSum s si (irrepE (s ^ 2) (si ^ 2) m) (irrepF (s ^ 2) (si ^ 2) m) m)
       (vb m 0 ⊗ₜ vb m k) = vb m 0 ⊗ₜ vb m k := by
     unfold rSum
-    rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply, Finset.sum_eq_single 0]
+    rw [map_sum, LinearMap.coe_sum, Finset.sum_apply, Finset.sum_eq_single 0]
     · rw [rcoefOf_zero, one_smul, pow_zero, pow_zero, emb_tmul_apply, Module.End.one_apply,
         Module.End.one_apply]
     · intro n _ hn
@@ -1014,7 +1014,7 @@ theorem rCheck_vbLast (k : Fin (m + 1)) :
   have hS : emb m m (rSum s si (irrepE (s ^ 2) (si ^ 2) m) (irrepF (s ^ 2) (si ^ 2) m) m)
       (vb m k ⊗ₜ vb m (Fin.last m)) = vb m k ⊗ₜ vb m (Fin.last m) := by
     unfold rSum
-    rw [map_sum, LinearMap.coeFn_sum, Finset.sum_apply, Finset.sum_eq_single 0]
+    rw [map_sum, LinearMap.coe_sum, Finset.sum_apply, Finset.sum_eq_single 0]
     · rw [rcoefOf_zero, one_smul, pow_zero, pow_zero, emb_tmul_apply, Module.End.one_apply,
         Module.End.one_apply]
     · intro n _ hn

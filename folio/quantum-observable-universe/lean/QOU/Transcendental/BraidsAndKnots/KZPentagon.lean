@@ -25,6 +25,10 @@ open Set Filter Topology QOU.KZ.FuchsianFormal QOU.KZ.FuchsianAnalytic QOU.KZ.KZ
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
+/-- `NormedSpace.exp` needs a `ℚ`-algebra structure; restrict scalars from `ℂ`. -/
+noncomputable local instance (priority := 10) normedAlgebraRatOfC2 : NormedAlgebra ℚ R :=
+  NormedAlgebra.restrictScalars ℚ ℂ R
+
 /-! ### Helpers -/
 
 omit [CompleteSpace R] in
@@ -275,7 +279,7 @@ theorem corner_step {X Y P' A' B' Q A B : R} (hX : NonResonant X) (hY : NonReson
   · intro α β hα hαδ hβ hβδ
     have hαδ' : α < δ' := hαδ.trans_le (min_le_left _ _)
     have hβ1 : β < 1 := (hβδ.trans_le (min_le_right _ _)).trans hδ1
-    simp only
+    try simp only
     rw [← hψ α β hα (hαδ'.trans hδ'1) hβ hβ1, h' (1 - β) ⟨by linarith, by linarith⟩ α ⟨hα, hαδ'⟩]
     simp only [KZComplex.G₁]
     push_cast
@@ -286,7 +290,7 @@ theorem corner_step {X Y P' A' B' Q A B : R} (hX : NonResonant X) (hY : NonReson
     have hαβ : α * β < 1 := by nlinarith
     have hσ : α * (1 - β) / (1 - α * β) ∈ Ioo (0 : ℝ) 1 :=
       ⟨div_pos (by nlinarith) (by linarith), by rw [div_lt_one (by linarith)]; nlinarith⟩
-    simp only
+    try simp only
     rw [h _ hσ β ⟨hβ, hβδ'⟩]
     simp only [KZComplex.G₀, σc]
     push_cast

@@ -28,7 +28,7 @@ open Complex
 /-- `Li_s` is analytic at every point of the open unit disc. -/
 theorem analyticAt_polylog (s : ℕ) {z : ℂ} (hz : ‖z‖ < 1) : AnalyticAt ℂ (polylog s) z :=
   analyticOnNhd_polylog s z (by
-    rw [mem_emetric_ball_zero_iff, ← ofReal_norm_eq_enorm]
+    rw [mem_eball_zero_iff, ← ofReal_norm_eq_enorm]
     exact_mod_cast (ENNReal.ofReal_lt_one).mpr hz)
 
 end Polylog

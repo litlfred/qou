@@ -6,6 +6,9 @@ import QOU.Transcendental.BraidKnotOctonion.LinkingInvariant
 import BraidKnotOctonion.Topology.PL.TriangleComplex
 import BraidKnotOctonion.Topology.Surface.SeifertMatrix
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -110,8 +113,8 @@ theorem lk_setV (i : Fin (P.n + 1)) (z : E3) (h : Disjoint P.carrier Q.carrier)
         simp only [Polygon.setV, Function.update_self]
         exact (dt none).trans_le hη2
       · rw [Function.update_of_ne (by simpa using hk)]
-        simpa [Polygon.setV, Function.update_of_ne hk] using
-          (dt (some (some (.inl k)))).trans_le hη2
+        simp only [Polygon.setV, Function.update_of_ne hk]
+        exact (dt (some (some (.inl k)))).trans_le hη2
     · rw [eg, Function.update_of_ne (by simp)]
       exact (dt (some (some (.inr j)))).trans_le hη2
   rw [s1 cP hcP nP, s2 _ hcP' nP']

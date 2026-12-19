@@ -54,7 +54,7 @@ omit [IsDomain K] in
 theorem segre_monomial (d : Fin 4 →₀ ℕ) (c : K) :
     segre (monomial d c) = monomial (Finsupp.weight segreExp d) c := by
   rw [← single_eq_monomial, ← single_eq_monomial]
-  exact Finsupp.mapDomain_single
+  exact AddMonoidAlgebra.mapDomain_single
 
 omit [IsDomain K] in
 theorem segre_box : segre (transSq : MvPolynomial (Fin 4) K) = 0 := by
@@ -82,7 +82,7 @@ theorem segre_weight_injOn :
   obtain ⟨b0, b1, b2, b3⟩ := segre_weight_apply d'
   have e0 := congrArg (· 0) h; have e1 := congrArg (· 1) h
   have e2 := congrArg (· 2) h
-  simp only at e0 e1 e2
+  try simp only at e0 e1 e2
   ext i; fin_cases i <;> simp <;> omega
 
 omit [IsDomain K] in
@@ -90,14 +90,14 @@ omit [IsDomain K] in
 theorem segre_eq_zero_of_not_mem_vars {r : MvPolynomial (Fin 4) K} (hr : (0 : Fin 4) ∉ r.vars)
     (h : segre r = 0) : r = 0 := by
   ext d
-  rw [coeff_zero]
+  change r.coeff d = 0
   by_cases hd : d 0 = 0
   · have key := Finsupp.mapDomain_apply' {d : Fin 4 →₀ ℕ | d 0 = 0}
-      (f := Finsupp.weight segreExp) r ?_ segre_weight_injOn hd
-    · calc coeff d r = Finsupp.mapDomain (Finsupp.weight segreExp) r
+      (f := Finsupp.weight segreExp) r.coeff ?_ segre_weight_injOn hd
+    · calc r.coeff d = Finsupp.mapDomain (Finsupp.weight segreExp) r.coeff
               (Finsupp.weight segreExp d) := key.symm
-        _ = coeff (Finsupp.weight segreExp d) (segre r) := rfl
-        _ = 0 := by rw [h, coeff_zero]
+        _ = (segre r).coeff (Finsupp.weight segreExp d) := rfl
+        _ = 0 := by rw [h]; rfl
     · intro e he
       by_contra hne
       exact hr ((mem_vars 0).2 ⟨e, he, Finsupp.mem_support_iff.2 hne⟩)

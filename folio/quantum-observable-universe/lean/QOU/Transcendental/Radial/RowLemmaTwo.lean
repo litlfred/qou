@@ -48,7 +48,9 @@ theorem row_em2 (R c s ε : ℝ) (hc : 0 < c) (hcR : c < R) (hs : 0 < s) :
       rw [hqdef]
       have := (((hasDerivAt_id w).const_mul s).add_const ε).pow 2
       have h2 := this.const_add (c ^ 2)
-      convert h2 using 1; simp; ring
+      convert h2 using 1
+      all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply]) <;> first | rfl | ring1)
+      all_goals (try simp) <;> ring
     have hsd : ∀ w, HasDerivAt (fun w => Real.sqrt (Q w)) (s * (s * w + ε) / Real.sqrt (Q w)) w :=
       fun w => by
         have := (hqd w).sqrt (hq w).ne'
@@ -60,7 +62,9 @@ theorem row_em2 (R c s ε : ℝ) (hc : 0 < c) (hcR : c < R) (hs : 0 < s) :
       convert this using 1; ring
     · have hn : HasDerivAt (fun w => -(s * (s * w + ε))) (-(s * s)) w := by
         have := (((hasDerivAt_id w).const_mul s).add_const ε).const_mul s
-        convert this.neg using 1; simp
+        convert this.neg using 1
+        all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply]) <;> first | rfl | ring1)
+        all_goals try simp
       have := hn.div (hsd w) (hsq w).ne'
       convert this using 1
       have hpos := hsq w
@@ -93,10 +97,10 @@ theorem row_em2 (R c s ε : ℝ) (hc : 0 < c) (hcR : c < R) (hs : 0 < s) :
   have ii_Pk_mul : ∀ (k : ℕ) (G : ℝ → ℝ) (hc : Continuous G) (a b : ℝ), IntervalIntegrable (fun x => Pk k x * G x) volume a b := by
     intro k G hc a b
     obtain ⟨C, hC⟩ := abs_Pk_le k
-    have hb : ∃ C, ∀ x, ‖Pk k x‖ ≤ C := ⟨C, fun x => by rw [Real.norm_eq_abs]; exact hC x⟩
+    have hb : ∀ x, ‖Pk k x‖ ≤ C := fun x => by rw [Real.norm_eq_abs]; exact hC x
     have h := hc.intervalIntegrable (μ := volume) a b
-    exact ⟨h.1.bdd_mul (measurable_Pk k).aestronglyMeasurable hb,
-      h.2.bdd_mul (measurable_Pk k).aestronglyMeasurable hb⟩
+    exact ⟨h.1.bdd_mul (measurable_Pk k).aestronglyMeasurable (Filter.Eventually.of_forall hb),
+      h.2.bdd_mul (measurable_Pk k).aestronglyMeasurable (Filter.Eventually.of_forall hb)⟩
   set X := Real.sqrt (R ^ 2 - c ^ 2) with hX
   have hR : 0 < R := hc.trans hcR
   have hX0 : 0 ≤ X := Real.sqrt_nonneg _

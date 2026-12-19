@@ -61,7 +61,7 @@ theorem zpow_eq_one_of_step_periodic [NoZeroSMulDivisors R A] (u : Rˣ) {n : ℤ
   rw [step_iterate, step_apply, stepMap_of_mem 𝒜 _ ha] at hper
   have h : (((((u ^ Ω) ^ n : Rˣ)) : R) - 1) • a = 0 := by
     rw [sub_smul, one_smul, hper, sub_self]
-  rcases smul_eq_zero.mp h with h | h
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h ha0
 

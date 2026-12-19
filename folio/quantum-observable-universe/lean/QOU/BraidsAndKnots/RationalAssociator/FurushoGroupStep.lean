@@ -1,5 +1,8 @@
 import QOU.BraidsAndKnots.RationalAssociator.PentagonObstruction
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The group-level Furusho step: from any `K`-associator tower, and unconditionally for `E = 1`
 
@@ -136,8 +139,9 @@ theorem assocK_one (N : ℕ) : AssocK K N 1 (1 : K ⊗[ℚ] F2) where
 
 theorem GLK_one (m : ℕ) : GLK K m (1 : K ⊗[ℚ] F2) := by
   unfold GLK
-  rw [copK_one, i1K_one, i2K_one, one_mul, sub_self]
-  exact zero_mem _
+  rw [copK_one, i1K_one, i2K_one]
+  convert zero_mem (FF2K K m)
+  exact sub_eq_zero.mpr (one_mul (M := K ⊗[ℚ] (F2 ⊗[ℚ] F2)) 1).symm
 
 /-- **For `E = 1` the `K`-associator tower is inhabited**, by the constant `1`, over any field
 `K ⊇ ℚ` (the constant family `fun _ => 1`). -/

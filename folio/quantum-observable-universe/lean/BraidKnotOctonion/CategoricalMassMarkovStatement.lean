@@ -63,14 +63,15 @@ theorem _root_.QOU.SchurWeyl.MarkovQuotientCounit.no_algHom_eq_quotTrace {q : K}
 
 /-- The hook shape `(m+1, 1, 1)`. -/
 def hookThree (m : ℕ) : YoungDiagram :=
-  YoungDiagram.ofRowLens [m + 1, 1, 1] (by simp [List.Pairwise])
+  YoungDiagram.ofRowLens [m + 1, 1, 1] (List.Pairwise.sortedGE (by simp [List.Pairwise]))
 
 theorem hookThree_card (m : ℕ) : (hookThree m).cells.card = m + 2 + 1 := by
   rw [hookThree, card_cells_ofRowLens]; simp
 
 theorem hookThree_rowLen_two (m : ℕ) : 0 < (hookThree m).rowLen 2 := by
   rw [hookThree, QOU.MathlibExt.WenzlSchurElementBridge.rowLen_ofRowLens_getD]
-  norm_num
+  · norm_num
+  · simp
 
 /-- **For `n ≥ 3` strands the Markov trace form is degenerate on `H_n(q)` itself**: over any
 field, at generic `q`, there is a nonzero `x ∈ H_{m+3}(q)` with `∫ x b = 0` for every `b`. -/

@@ -256,7 +256,7 @@ theorem exists_tube_subdivision {Y : Type*} [TopologicalSpace Y]
     calc dist q t ≤ dist q p + dist p t := dist_triangle q p t
       _ = dist p q + dist p t := by rw [dist_comm q p]
       _ < δ + ε t / 2 := add_lt_add hpq_lt hpt
-      _ ≤ ε t / 2 + ε t / 2 := add_le_add_right hδ_le _
+      _ ≤ ε t / 2 + ε t / 2 := add_le_add_left hδ_le _
       _ = ε t := add_halves (ε t)
   have hpt' : p ∈ Metric.ball t (ε t) :=
     Metric.ball_subset_ball (by linarith [hε t]) hpt
@@ -376,8 +376,8 @@ theorem exists_continuous_realLift_of_homotopic_const {Y : Type*} [TopologicalSp
     rw [continuous_iff_continuousAt]
     intro y₀
     refine ContinuousOn.continuousAt ?_ ((hWo y₀).mem_nhds (hyW y₀))
-    rw [continuousOn_iff_continuous_restrict]
-    have hres : Set.restrict (W y₀) Ffun = fun z : W y₀ => Φ y₀ (1, z) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have hres : Set.domRestrict (W y₀) Ffun = fun z : W y₀ => Φ y₀ (1, z) := by
       funext z
       exact hΦ_agree z.1 y₀ z.1 (hyW z.1) z.2 1
     rw [hres]
@@ -592,8 +592,8 @@ def contMultIntEquivLocConst (V : Opens X) :
       obtain ⟨W, hxW, hW⟩ := g.isLocConst x
       have hV : IsOpen { y : V | y.1 ∈ W } := W.isOpen.preimage continuous_subtype_val
       refine ContinuousOn.continuousAt ?_ (hV.mem_nhds hxW)
-      rw [continuousOn_iff_continuous_restrict]
-      have hconst : Set.restrict { y : V | y.1 ∈ W } (fun y : V => Multiplicative.ofAdd (g y)) =
+      rw [continuousOn_iff_continuous_domRestrict]
+      have hconst : Set.domRestrict { y : V | y.1 ∈ W } (fun y : V => Multiplicative.ofAdd (g y)) =
           fun _ => Multiplicative.ofAdd (g x) := by
         funext z
         exact congrArg Multiplicative.ofAdd (hW z.1 z.2)

@@ -52,9 +52,9 @@ theorem pathLenH_concat {γ δ : ℝ → E} {x y z : E}
           have h1 : 0 ≤ 1 - 2*t := by linarith [ht.2]
           have h2 : (0:ℝ) ≤ 2*t := by linarith [ht.1]
           positivity))
-      (by simp only []; rw [show (2:ℝ)*0 = 0 by ring, sprof_zero])
-      (by simp only []; rw [show (2:ℝ)*(1/2) = 1 by norm_num, sprof_one])
-    simpa only [concatL] using this
+      (by (try beta_reduce); rw [show (2:ℝ)*0 = 0 by ring, sprof_zero])
+      (by (try beta_reduce); rw [show (2:ℝ)*(1/2) = 1 by norm_num, sprof_one])
+    exact this
   -- right segment reparam
   have hRightIcc : ∫⁻ t in Set.Icc (1/2:ℝ) 1,
       ENNReal.ofReal (‖deriv (concatR δ) t‖ / (concatR δ t) 2) = pathLenH δ 0 1 := by
@@ -71,9 +71,9 @@ theorem pathLenH_concat {γ δ : ℝ → E} {x y z : E}
           have h1 : 0 ≤ 1 - (2*t-1) := by linarith [ht.2]
           have h2 : (0:ℝ) ≤ 2*t-1 := by linarith [ht.1]
           positivity))
-      (by simp only []; rw [show (2:ℝ)*(1/2) - 1 = 0 by norm_num, sprof_zero])
-      (by simp only []; rw [show (2:ℝ)*1 - 1 = 1 by norm_num, sprof_one])
-    simpa only [concatR] using this
+      (by (try beta_reduce); rw [show (2:ℝ)*(1/2) - 1 = 0 by norm_num, sprof_zero])
+      (by (try beta_reduce); rw [show (2:ℝ)*1 - 1 = 1 by norm_num, sprof_one])
+    exact this
   -- assemble
   rw [pathLenH, hsplit, lintegral_union measurableSet_Ioc hdisj]
   congr 1

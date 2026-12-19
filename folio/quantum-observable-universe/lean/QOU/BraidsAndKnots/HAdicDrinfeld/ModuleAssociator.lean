@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.ModuleCategory
 import QOU.BraidsAndKnots.HAdicDrinfeld.QuasiBialgebra
 import Mathlib.CategoryTheory.Iso
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The associator on modules over a Casimir datum
 
@@ -86,7 +89,7 @@ theorem tensor_tensor_ρ' (X Y Z : Rep.{u, w, v} D) (a : A) :
 /-- The linear associator intertwines the two actions. -/
 theorem assoc_action3 (X Y Z : Rep.{u, w, v} D) (x : T3 k A) :
     (TensorProduct.assoc k X.V Y.V Z.V).toLinearMap ∘ₗ action3 X Y Z x =
-      action3' X Y Z (Algebra.TensorProduct.assoc k k A A A x) ∘ₗ
+      action3' X Y Z (Algebra.TensorProduct.assoc k k k A A A x) ∘ₗ
         (TensorProduct.assoc k X.V Y.V Z.V).toLinearMap := by
   induction x using TensorProduct.induction_on with
   | zero => simp

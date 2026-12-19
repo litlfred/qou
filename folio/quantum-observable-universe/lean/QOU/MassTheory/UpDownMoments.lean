@@ -143,9 +143,18 @@ theorem up_moments (B : Finset ℕ) (h0 : 0 ∈ B) :
       = size B ^ 2 / 2 + size B / 2 + 3 * contentPow 2 B := by
   have m0 := up_moment_pw B h0 0 (by norm_num)
   have m1 := up_moment_pw B h0 1 (by norm_num)
-  have m2 := up_moment_pw B h0 2 (by norm_num)
-  have m3 := up_moment_pw B h0 3 (by norm_num)
-  have m4 := up_moment_pw B h0 4 (by norm_num)
+  have m2 : ∑ b ∈ B, wUp (cS B) b * ((b : ℚ) - B.card + 1) ^ 2 =
+      (-(B.card : ℚ) ^ 2 + B.card + 2 * pw 1 B) / 2 :=
+    up_moment_pw B h0 2 (by norm_num)
+  have m3 : ∑ b ∈ B, wUp (cS B) b * ((b : ℚ) - B.card + 1) ^ 3 =
+      -(-2 * (B.card : ℚ) ^ 3 + 3 * B.card ^ 2 + 6 * B.card * pw 1 B - B.card
+               - 3 * pw 1 B - 3 * pw 2 B) / 3 :=
+    up_moment_pw B h0 3 (by norm_num)
+  have m4 : ∑ b ∈ B, wUp (cS B) b * ((b : ℚ) - B.card + 1) ^ 4 =
+      (-5 * (B.card : ℚ) ^ 4 + 10 * B.card ^ 3 + 20 * B.card ^ 2 * pw 1 B
+               - 7 * B.card ^ 2 - 20 * B.card * pw 1 B - 24 * B.card * pw 2 B + 2 * B.card
+               + 4 * pw 1 B ^ 2 + 8 * pw 1 B + 12 * pw 2 B + 8 * pw 3 B) / 8 :=
+    up_moment_pw B h0 4 (by norm_num)
   simp only [pow_zero, mul_one, pow_one] at m0 m1
   refine ⟨m0, m1, ?_, ?_, ?_⟩
   · rw [m2, size_pw]; ring
@@ -212,7 +221,7 @@ theorem telescope (B : Finset ℕ) (h0 : 0 ∈ B) (g : ℚ → ℚ) :
     · intro a ha; simp only [A1, A2, mem_filter] at ha ⊢
       exact ⟨ha.2.2, by rw [Nat.sub_add_cancel ha.2.1]; exact ha.1⟩
     · intro a _; simp
-    · intro a ha; simp only [A2, mem_filter] at ha; dsimp only; omega
+    · intro a ha; simp only [A2, mem_filter] at ha; (try dsimp only); omega
     · intro a _; push_cast; ring_nf
   rw [hadd, hrem, hbij, sum_sub_distrib]; ring
 
@@ -233,11 +242,11 @@ theorem interlace_moments (B : Finset ℕ) (h0 : 0 ∈ B) :
   have t4 := telescope B h0 (fun c => c ^ 4)
   simp only [sum_const, nsmul_eq_mul, mul_one, sub_self, mul_zero, zero_add] at t0
   refine ⟨t0, ?_, ?_, ?_, ?_⟩
-  · simp only at t1
+  · (try simp only at t1)
     rw [t1]; simp
-  · simp only at t2; rw [t2, tel_pw_2, size_pw]; ring
-  · simp only at t3; rw [t3, tel_pw_3, C1_pw]; ring
-  · simp only at t4; rw [t4, tel_pw_4, size_pw, C2_pw, sumA3_2, sumA4_2]; ring
+  · (try simp only at t2); rw [t2, tel_pw_2, size_pw]; ring
+  · (try simp only at t3); rw [t3, tel_pw_3, C1_pw]; ring
+  · (try simp only at t4); rw [t4, tel_pw_4, size_pw, C2_pw, sumA3_2, sumA4_2]; ring
 
 lemma wUp_eq_zero (S : Finset ℚ) {b : ℚ} (hb : b + 1 ∈ S) : wUp S b = 0 := by
   unfold wUp

@@ -113,7 +113,7 @@ theorem far_field {ι : Type*} (J : Finset ι) (D ρ0 : ℝ) (hD : 0 < D) (hρ0 
       rw [Real.norm_eq_abs, abs_of_nonneg k0]; exact k1
     have hFK : Integrable (fun p : E3 × E3 => f p.1 * g p.2 * kAvg D ‖p.1 - p.2‖) (volume.prod volume) :=
       by
-        have := hF.bdd_mul' hKm.aestronglyMeasurable (Filter.Eventually.of_forall hKb)
+        have := MeasureTheory.Integrable.bdd_mul hF hKm.aestronglyMeasurable (Filter.Eventually.of_forall hKb)
         refine this.congr (Filter.Eventually.of_forall fun p => ?_)
         simp only; ring
     refine ⟨hFK, ?_⟩

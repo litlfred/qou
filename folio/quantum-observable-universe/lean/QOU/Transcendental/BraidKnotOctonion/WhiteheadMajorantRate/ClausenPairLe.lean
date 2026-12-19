@@ -40,6 +40,7 @@ theorem clausen_pair_le {c v : ℝ} (hcπ : c ≤ π) (hv0 : 0 ≤ v) (hvc : v �
       (by linarith [ht.2]) (by linarith [ht.1])).comp t hlin
     have hcomb := hd1.add (by simpa using hd2)
     convert hcomb using 1
+    all_goals try (funext xx; (try simp only [Pi.div_apply, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.mul_apply, id_eq, Function.comp_apply, hGdef]) <;> first | rfl | ring1)
   have hmono : MonotoneOn G (Set.Icc 0 (c / 2)) := by
     refine monotoneOn_of_deriv_nonneg (convex_Icc _ _) hcont.continuousOn ?_ ?_
     · rw [interior_Icc]

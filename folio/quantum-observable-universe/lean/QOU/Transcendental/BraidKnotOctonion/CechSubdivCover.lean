@@ -1,6 +1,9 @@
 import QOU.Transcendental.BraidKnotOctonion.CechEdgeSubdiv
 import QOU.Transcendental.BraidKnotOctonion.CechSameNerve
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Subdividing an edge keeps Čech `H²` of the star cover (route R3, step S3c)
 

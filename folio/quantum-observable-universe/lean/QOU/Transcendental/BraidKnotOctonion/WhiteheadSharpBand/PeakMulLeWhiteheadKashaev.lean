@@ -33,7 +33,7 @@ theorem peak_mul_le_whiteheadKashaev {M W : ℕ} (hW : whPeak M + W ≤ M)
       congr 1
       exact QOU.Core.WhiteheadBand.prod_Icc_reflect
         (fun j : ℕ => (2 * Real.sin ((j : ℝ) * (π / ((2 * M + 1 : ℕ) : ℝ)))) ^ 2) hk
-        (fun j hj => by dsimp only; rw [sin_reflect hj]))
+        (fun j hj => by (try dsimp only); rw [sin_reflect hj]))
     (fun k hk => whiteheadTerm_pos (N := 2 * M + 1) (M := M) (k := k) (by omega))
     (fun m hm => whiteheadTerm_peak_add_le (M := M) (m := m) hm)
   have hE2 : E ≤ 2 * whiteheadTerm (2 * M + 1) M (whPeak M) := hE2raw
