@@ -3,6 +3,7 @@ import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Tactic.Group
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
 
 /-!
 # N26: `γ₂F₂/γ₃F₂ ≅ ℤ`, the length-6 census, and the sign of `μ̄(123)`
@@ -35,9 +36,13 @@ This file removes the census and the quoted Witt count from the Borromean step o
   `μ̄(123) = -1`. Reversing every strand orientation reverses the word and flips the sign
   (`cube_conj_s0` / `cubes_milnorBar` in the parent file), as `μ̄(ijk)` must.
 
-Scope of Part F: the equality is checked word by word, not proved as an identity of
-homomorphisms on `P₃`; both sides are invariants, so this fixes the sign but does not by
-itself prove the Wirtinger reading is a homomorphism.
+* **Part G (sign, for every word).** The check of Part F holds for every word, not only up
+  to length 6 (`milnorBar_eq_milnor123`). The images in `Heis` of the Wirtinger arc labels and
+  of the third longitude are explicit polynomials in the Heisenberg machine state (crossing
+  counts and central coordinate), with a shape fixed by the permutation (`Good`). One crossing
+  preserves this in all `6 × 4` cases (`good_step`), so it holds after every word. At a pure
+  braid with zero linking it reads `z = 4·μ(123)`. Since `μ̄(123)` is a link invariant, this also
+  shows directly that `z/4` is one; Part F remains as an independent finite check.
 -/
 
 set_option autoImplicit false
@@ -348,6 +353,152 @@ theorem milnor123_values :
     milnor123 cubeD = 1 := by
   decide +kernel
 
+/-! ## Part G: the sign for every word
+
+The word-by-word check of Part F becomes a theorem. Push every Wirtinger label and the
+third longitude into `Heis` by `phi = f2ToHeis ∘ drop2`. Along any word, those images are
+determined by the Heisenberg machine state of Part C: each is an explicit polynomial in the
+crossing counts `c₀₁, c₀₂, c₁₂` and the central coordinate `z`, with a shape fixed by the
+permutation. The table below is that invariant, cleared of denominators by a factor `8`.
+One crossing preserves it in each of the `6 × 4` cases, so it holds after every word. At a
+pure braid with zero linking numbers the last row reads `8·μ(123) = 2z`, that is
+`μ̄(123) = z/4`. -/
+
+/-- The free group on the three meridians, mapped to `Heis` with the third meridian killed. -/
+def phi : F3 →* Heis := f2ToHeis.comp drop2
+
+@[simp] theorem phi_of0 : phi (FreeGroup.of 0) = ⟨1, 0, 0⟩ := rfl
+@[simp] theorem phi_of1 : phi (FreeGroup.of 1) = ⟨0, 1, 0⟩ := rfl
+@[simp] theorem phi_of2 : phi (FreeGroup.of 2) = 1 := rfl
+
+/-- The invariant linking a Heisenberg machine state `s` with a Wirtinger state `t`. -/
+def Good (s : BState) (t : WState) : Prop :=
+  t.perm = s.perm ∧
+  match s.perm with
+  | .p012 =>
+      (phi t.l0).x = 1 ∧
+      (phi t.l0).y = 0 ∧
+      8 * (phi t.l0).z = 4 * s.c01 ∧
+      (phi t.l1).x = 0 ∧
+      (phi t.l1).y = 1 ∧
+      8 * (phi t.l1).z = -4 * s.c01 ∧
+      (phi t.l2).x = 0 ∧
+      (phi t.l2).y = 0 ∧
+      8 * (phi t.l2).z = 0 ∧
+      8 * (phi t.lam2).x = 4 * s.c02 ∧
+      8 * (phi t.lam2).y = 4 * s.c12 ∧
+      8 * (phi t.lam2).z = 2 * s.c02 + s.c02 * s.c02 + 2 * s.z
+  | .p102 =>
+      (phi t.l0).x = 0 ∧
+      (phi t.l0).y = 1 ∧
+      8 * (phi t.l0).z = 4 - 4 * s.c01 ∧
+      (phi t.l1).x = 1 ∧
+      (phi t.l1).y = 0 ∧
+      8 * (phi t.l1).z = 4 + 4 * s.c01 ∧
+      (phi t.l2).x = 0 ∧
+      (phi t.l2).y = 0 ∧
+      8 * (phi t.l2).z = 0 ∧
+      8 * (phi t.lam2).x = 4 * s.c02 ∧
+      8 * (phi t.lam2).y = 4 * s.c12 ∧
+      8 * (phi t.lam2).z = 2 * s.c02 + s.c02 * s.c02 + 2 * s.z
+  | .p021 =>
+      (phi t.l0).x = 1 ∧
+      (phi t.l0).y = 0 ∧
+      8 * (phi t.l0).z = 4 * s.c01 ∧
+      (phi t.l1).x = 0 ∧
+      (phi t.l1).y = 0 ∧
+      8 * (phi t.l1).z = 0 ∧
+      (phi t.l2).x = 0 ∧
+      (phi t.l2).y = 1 ∧
+      8 * (phi t.l2).z = -4 * s.c01 ∧
+      8 * (phi t.lam2).x = 4 * s.c02 ∧
+      8 * (phi t.lam2).y = -4 + 4 * s.c12 ∧
+      8 * (phi t.lam2).z = -2 + 2 * s.c01 + s.c02 * s.c02 + 2 * s.z
+  | .p120 =>
+      (phi t.l0).x = 0 ∧
+      (phi t.l0).y = 1 ∧
+      8 * (phi t.l0).z = 4 - 4 * s.c01 ∧
+      (phi t.l1).x = 0 ∧
+      (phi t.l1).y = 0 ∧
+      8 * (phi t.l1).z = 0 ∧
+      (phi t.l2).x = 1 ∧
+      (phi t.l2).y = 0 ∧
+      8 * (phi t.l2).z = 4 + 4 * s.c01 ∧
+      8 * (phi t.lam2).x = -4 + 4 * s.c02 ∧
+      8 * (phi t.lam2).y = 4 * s.c12 ∧
+      8 * (phi t.lam2).z = -1 - 2 * s.c01 + 2 * s.c02 + s.c02 * s.c02 + 2 * s.z
+  | .p201 =>
+      (phi t.l0).x = 0 ∧
+      (phi t.l0).y = 0 ∧
+      8 * (phi t.l0).z = 0 ∧
+      (phi t.l1).x = 1 ∧
+      (phi t.l1).y = 0 ∧
+      8 * (phi t.l1).z = 4 * s.c01 ∧
+      (phi t.l2).x = 0 ∧
+      (phi t.l2).y = 1 ∧
+      8 * (phi t.l2).z = -4 * s.c01 ∧
+      8 * (phi t.lam2).x = -4 + 4 * s.c02 ∧
+      8 * (phi t.lam2).y = -4 + 4 * s.c12 ∧
+      8 * (phi t.lam2).z = -1 + s.c02 * s.c02 + 2 * s.z
+  | .p210 =>
+      (phi t.l0).x = 0 ∧
+      (phi t.l0).y = 0 ∧
+      8 * (phi t.l0).z = 0 ∧
+      (phi t.l1).x = 0 ∧
+      (phi t.l1).y = 1 ∧
+      8 * (phi t.l1).z = 4 - 4 * s.c01 ∧
+      (phi t.l2).x = 1 ∧
+      (phi t.l2).y = 0 ∧
+      8 * (phi t.l2).z = 4 + 4 * s.c01 ∧
+      8 * (phi t.lam2).x = -4 + 4 * s.c02 ∧
+      8 * (phi t.lam2).y = -4 + 4 * s.c12 ∧
+      8 * (phi t.lam2).z = -1 + s.c02 * s.c02 + 2 * s.z
+
+theorem good_init : Good init wInit := by
+  refine ⟨rfl, ?_⟩
+  simp [init, base, wInit]
+
+theorem good_step (s : BState) (t : WState) (a : B3Letter) (h : Good s t) :
+    Good (s.step a) (t.step a) := by
+  obtain ⟨hp, h⟩ := h
+  rcases s with ⟨pm, c01, c02, c12, z⟩
+  rcases t with ⟨l0, l1, l2, pm', lam0, lam1, lam2⟩
+  simp only at hp
+  subst hp
+  cases pm' <;> cases a <;>
+    simp only [Good, BState.step, WState.step, crossing, WState.addLam, B3Letter.gen,
+      B3Letter.sgn, permSlot, Perm3.pair, Perm3.swap, Perm3.beta, Pair3.Y] at h ⊢ <;>
+    simp only [map_mul, map_inv, Heis.mul_x, Heis.mul_y, Heis.mul_z, Heis.inv_x, Heis.inv_y,
+      Heis.inv_z, if_true, if_false, reduceCtorEq, true_and] at h ⊢ <;>
+    norm_num at h ⊢ <;>
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩ := h <;>
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    (try simp only [h1, h2, h4, h5, h7, h8]) <;>
+    first | trivial | linarith
+
+theorem good_foldl (w : List B3Letter) :
+    ∀ (s : BState) (t : WState), Good s t → Good (run s w) (w.foldl WState.step t) := by
+  induction w with
+  | nil => intro s t h; exact h
+  | cons a w ih => intro s t h; exact ih _ _ (good_step s t a h)
+
+/-- **Sign, for every word.** On every pure braid word with zero linking numbers, the
+central coordinate of the Heisenberg machine is `4·μ(123)`, so `μ̄(123) = z/4`. -/
+theorem milnorZ_eq_four_mul_milnor123 {w : List B3Letter} (hp : IsPure w) (h0 : ZeroLinking w) :
+    milnorZ w = 4 * milnor123 w := by
+  obtain ⟨-, hg⟩ := good_foldl w init wInit good_init
+  unfold IsPure at hp
+  simp only [hp] at hg
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hz⟩ := hg
+  rw [h0.2.1] at hz
+  show (run init w).z = 4 * (phi (List.foldl WState.step wInit w).lam2).z
+  omega
+
+theorem milnorBar_eq_milnor123 {w : List B3Letter} (hp : IsPure w) (h0 : ZeroLinking w) :
+    milnorBar w = milnor123 w := by
+  rw [milnorBar, milnorZ_eq_four_mul_milnor123 hp h0]
+  omega
+
 end QOU.PreTranscription.T2BorromeanLowerCentralRank
 
 open QOU.PreTranscription.T2BorromeanLowerCentralRank in
@@ -360,3 +511,5 @@ open QOU.PreTranscription.T2BorromeanLowerCentralRank in
 #print axioms milnorBar_eq_milnor_le_six
 open QOU.PreTranscription.T2BorromeanLowerCentralRank in
 #print axioms milnor123_values
+open QOU.PreTranscription.T2BorromeanLowerCentralRank in
+#print axioms milnorBar_eq_milnor123
