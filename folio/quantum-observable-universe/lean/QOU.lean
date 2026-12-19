@@ -3979,6 +3979,8 @@ import QOU.Transcendental.MathlibExt.GaussPoly.AbsGaussWindowSubSqrtLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsHalfGaussWindowSubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsPowMulExpLe
 import QOU.Transcendental.MathlibExt.GaussPoly.AbsSumSubIntegralGaussPolyLe
+import QOU.Transcendental.MathlibExt.GaussPoly.AbsWindowGaussPolySubLe
+import QOU.Transcendental.MathlibExt.GaussPoly.AbsWindowMomentSubLe
 import QOU.Transcendental.MathlibExt.GaussPoly.CompositeGaussPoly
 import QOU.Transcendental.MathlibExt.GaussPoly.HasDerivAtGaussPoly
 import QOU.Transcendental.MathlibExt.GaussPoly.IntegralMulExpNegMulSq
