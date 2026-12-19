@@ -1,7 +1,7 @@
 ---
 # qou-8vvq
 title: 'RECHECK: aoperator A=5 crosscheck — combiner vs transfer disagree by 28.8 (rel) on β_Bor'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-19T14:06:49Z
 updated_at: 2026-12-19T14:06:49Z
