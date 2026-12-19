@@ -190,3 +190,22 @@ Test, per arm, with Pearson correlations over the 14:
 Reported alongside: the least-squares slope of dB on E_C, read as the fractional Coulomb change that
 would absorb the trend (diagnostic only; not a fit to wire). Scope (a): a fail rejects this one shape,
 not a Coulomb contribution in general; a pass is a correlation, not a derivation.
+
+## Addendum 8 (2026-12-19, before running): isobar test, Coulomb shape vs a volume-like trend
+
+Addendum 7 could not separate a Coulomb shape from a plain rise with A, because along its sample E_C, A
+and A^(2/3) all rise together. At fixed A they come apart: E_C changes with Z, while A and A^(2/3) do not.
+Asymmetry (N - Z)^2/A also changes with Z, so it is carried as a second regressor.
+
+Sample: every scored nuclide (the Addendum-3 set: mtc.ISOTOPES with AME2020 binding > 0) whose A is one of
+160, 180, 200, 220, 240, 260, 280. Isobars with fewer than 5 members are dropped. Two arms: P (production
+placement, B_prod) and G (swap ascent from production, B_gs), with B as in Addendum 3 (S - E_C + shell).
+
+Per isobar and arm, ordinary least squares of dB = B_AME - B on [1, E_C, (N - Z)^2/A]; kappa_A is the
+E_C coefficient. A Coulomb deficit predicts kappa_A < 0 (more missing energy, more negative dB, as E_C
+grows); a trend that depends on A only predicts kappa_A ~ 0.
+- COULOMB SUPPORTED iff kappa_A < 0 in every isobar used, |mean kappa| >= 0.08 (half the Addendum-7
+  diagnostic of about 0.17), and CV(kappa) < 0.5.
+- VOLUME-LIKE (not Coulomb) iff |mean kappa| < 0.05.
+- Otherwise UNDECIDED.
+Diagnostics only; nothing is wired. Scope (a): a correlation test of one shape, not a derivation.
