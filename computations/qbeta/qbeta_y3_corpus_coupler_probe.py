@@ -31,7 +31,8 @@ def nuc(kind):
     ls+=[L(0,0),L(0,0)]
     return word(ls)
 K["K3 nuc11 p"]=nuc("p"); K["K3 nuc11 n"]=nuc("n")
-mp.mp.dps=40; qq=mp.mpf(str(q_at())); me=mp.mpf("0.51099895069"); Qc=mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+mp.mp.dps=40; qq=mp.mpf(str(q_at())); me=+_CODATA_M_E; Qc=mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 pref=(qq-1/qq)*(qq+1/qq)/2; E00=me/(qq*(qq-1)); E0t=E00/(1-(1-1/qq)**2)
 checks = []
 def check(name, ok):

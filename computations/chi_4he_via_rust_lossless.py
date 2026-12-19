@@ -132,6 +132,8 @@ def main() -> int:
         "by_partition": per_partition,
     }
     out = HERE / f"chi-{atom}-h{n}-at-q0-50dps-matrix-m.witness.json"
+    from _witness_owner import check_witness_owner  # noqa: E402
+    check_witness_owner(out, __file__)  # bean qou-s5ik
     WitnessBuilder.stamp_staleness_metadata(
         payload, script_path=__file__, engine="mpmath+rust"
     )
