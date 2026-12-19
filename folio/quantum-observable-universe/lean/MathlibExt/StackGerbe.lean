@@ -88,15 +88,11 @@ theorem isSheaf_equivariantHom (J : GrothendieckTopology C)
   have nat := fun (x : P.obj (op Y.left)) =>
     ConcreteCategory.congr_hom (φ.naturality (Over.homMk k : Over.mk (k ≫ Y.hom) ⟶ Y).op) x
   simp only [types_comp_apply] at nat
-  calc Q.map k.op (φ.app (op Y) (αP.smul _ a p))
-      = φ.app (op (Over.mk (k ≫ Y.hom))) (P.map k.op (αP.smul _ a p)) := (nat _).symm
-    _ = φ.app (op (Over.mk (k ≫ Y.hom))) (αP.smul _ (A.map k.op a) (P.map k.op p)) := by
-        rw [αP.map_smul]; rfl
-    _ = αQ.smul _ (A.map k.op a) (φ.app (op (Over.mk (k ≫ Y.hom))) (P.map k.op p)) := by
-        exact heq
-    _ = αQ.smul _ (A.map k.op a) (Q.map k.op (φ.app (op Y) p)) :=
-        congrArg (αQ.smul _ (A.map k.op a)) (nat p)
-    _ = Q.map k.op (αQ.smul _ a (φ.app (op Y) p)) := (αQ.map_smul _ _ _).symm
+  refine (nat _).symm.trans ?_
+  refine (congrArg (φ.app (op (Over.mk (k ≫ Y.hom)))) (αP.map_smul _ _ _)).trans ?_
+  refine heq.trans ?_
+  refine (congrArg (αQ.smul _ (A.map k.op a)) (nat p)).trans ?_
+  exact (αQ.map_smul _ _ _).symm
 
 /-! ### Milestone 2: `Hom = Iso` on `A`-torsors -/
 
@@ -343,7 +339,7 @@ def trivialTorsorEndEquiv (A : Cᵒᵖ ⥤ Type w) [∀ U : Cᵒᵖ, Group (A.ob
     (equivariantHom (regularAction A hA) (regularAction A hA)).obj (op X) ≃ A.obj (op X) where
   toFun φ := φ.1.app (op (Over.mk (𝟙 X))) (1 : A.obj (op X))
   invFun g :=
-    ⟨{ app := fun Y p =>
+    ⟨{ app := fun Y => TypeCat.ofHom fun p =>
          (regularAction A hA).smul (op Y.unop.left) p (A.map Y.unop.hom.op g)
        naturality := fun Y₁ Y₂ k => by
          ext (p : A.obj (op Y₁.unop.left))
@@ -362,7 +358,8 @@ def trivialTorsorEndEquiv (A : Cᵒᵖ ⥤ Type w) [∀ U : Cᵒᵖ, Group (A.ob
   left_inv φ := by
     apply Subtype.ext
     apply NatTrans.ext
-    funext ⟨Y⟩ (p : A.obj (op Y.left))
+    funext ⟨Y⟩
+    ext (p : A.obj (op Y.left))
     have hw : (Y.hom : Y.left ⟶ X) ≫ (Over.mk (𝟙 X)).hom = Y.hom := Category.comp_id Y.hom
     have nat := ConcreteCategory.congr_hom (φ.1.naturality
       (Over.homMk Y.hom hw : Y ⟶ Over.mk (𝟙 X)).op) (1 : A.obj (op X))
@@ -390,14 +387,15 @@ noncomputable def equivariantHom_of_sections [∀ U : Cᵒᵖ, Group (A.obj U)]
     (hP : αP.IsPseudoTorsor) (hPm : αP.IsMulAction) (hQm : αQ.IsMulAction)
     {V : C} (p₀ : P.obj (op V)) (q₀ : Q.obj (op V)) :
     (equivariantHom αP αQ).obj (op V) :=
-  ⟨{ app := fun Y p =>
+  ⟨{ app := fun Y => TypeCat.ofHom fun p =>
        αQ.smul (op Y.unop.left)
          (hP (op Y.unop.left) (P.map Y.unop.hom.op p₀) p).choose
          (Q.map Y.unop.hom.op q₀)
      naturality := fun Y₁ Y₂ k => by
        ext p
        simp only [Functor.comp_obj, Opposite.unop_op, Functor.op_obj, Over.forget_obj,
-         Functor.comp_map, Functor.op_map, Over.forget_map, types_comp_apply]
+         Functor.comp_map, Functor.op_map, Over.forget_map, TypeCat.Fun.toFun_apply, types_comp_apply,
+         TypeCat.ofHom_apply]
        set a := (hP (op Y₁.unop.left) (P.map Y₁.unop.hom.op p₀) p).choose
        have ha : αP.smul (op Y₁.unop.left) a (P.map Y₁.unop.hom.op p₀) = p :=
          (hP (op Y₁.unop.left) (P.map Y₁.unop.hom.op p₀) p).choose_spec.1
@@ -411,6 +409,9 @@ noncomputable def equivariantHom_of_sections [∀ U : Cᵒᵖ, Group (A.obj U)]
        have hchoose_eq : (hP (op Y₂.unop.left) (P.map Y₂.unop.hom.op p₀)
            (P.map k.unop.left.op p)).choose = A.map k.unop.left.op a :=
          (huniq (A.map k.unop.left.op a) ha_map).symm
+       change αQ.smul (op Y₂.unop.left) (hP (op Y₂.unop.left) (P.map Y₂.unop.hom.op p₀)
+           (P.map k.unop.left.op p)).choose (Q.map Y₂.unop.hom.op q₀) =
+         Q.map k.unop.left.op (αQ.smul (op Y₁.unop.left) a (Q.map Y₁.unop.hom.op q₀))
        rw [hchoose_eq, αQ.map_smul, ← FunctorToTypes.map_comp_apply, ← op_comp, Over.w k.unop] },
    fun Y b p => by
      set a := (hP (op Y.unop.left) (P.map Y.unop.hom.op p₀) p).choose
@@ -517,7 +518,7 @@ theorem torsorPullback_id (J : GrothendieckTopology C) (A : Cᵒᵖ ⥤ Type w)
     torsorPullback J A (𝟙 X) = 𝟭 (TorsorFibre J A X) := by
   refine CategoryTheory.Functor.ext (fun _ => rfl) (fun T₁ T₂ φ => ?_)
   simp only [Functor.id_map]
-  exact congr_fun
+  exact ConcreteCategory.congr_hom
     ((equivariantHom T₁.torsor.action T₂.torsor.action).toFunctor.map_id (op X)) φ
 
 /-- Base-change along a composite `f ≫ g` equals the composite of the base-change functors. -/
@@ -526,7 +527,7 @@ theorem torsorPullback_comp (J : GrothendieckTopology C) (A : Cᵒᵖ ⥤ Type w
     torsorPullback J A (f ≫ g) = torsorPullback J A g ⋙ torsorPullback J A f := by
   refine CategoryTheory.Functor.ext (fun _ => rfl) (fun T₁ T₂ φ => ?_)
   simp only [Functor.comp_map]
-  exact congr_fun
+  exact ConcreteCategory.congr_hom
     ((equivariantHom T₁.torsor.action T₂.torsor.action).toFunctor.map_comp g.op f.op) φ
 
 /-- Genuine Grothendieck-topology **gerbe data** (`SiteGerbeData J A`) banded by a
