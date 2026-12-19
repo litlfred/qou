@@ -1,5 +1,6 @@
 import QOU.Transcendental.QCalculus.HadamardMinimumModulus
 import QOU.Transcendental.QCalculus.HadamardQuotient
+import QOU.Transcendental.QCalculus.HadamardQuotient.HadamardOfQuotientOrder
 
 /-!
 # Hadamard's factorisation theorem, assembled
