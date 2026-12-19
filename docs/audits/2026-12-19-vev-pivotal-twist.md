@@ -42,6 +42,25 @@ Let `ζ = −id` on `V`, the action of the central element `−1` of the doublet
   twisted by the centre `−1` of the doublet group". It is equivalent in value to `EwLoopClosedThroughEps` and,
   unlike it, consistent with `y_H ≠ 0`.
 
+## Can the twist be scoped to the Higgs? (second pass, same day)
+
+Asked: can the twist be restricted so the N13 trace on `V` keeps `+[2]`, by scoping it to the Higgs sector or using
+another central element? Lean, same file:
+
+- `natural_twist_same_object`: a pivotal twist is natural, so it acts by one scalar on each object. A twist
+  cannot be scoped to a "sector" of one object.
+- `hypercharge_twist_sign`, `hypercharge_twist_keeps_even`, `hypercharge_twist_odd`: a twist by a hypercharge
+  element gives an object of hypercharge `m·y_H` the sign `(−1)^m` once it gives the Higgs `−1`. It spares the N13
+  strand only if that strand's hypercharge is an even multiple of `y_H` (including `0`).
+- `corpus_yH_eq_yV`: with the corpus relations `2y_V + 3y_W = 0` (inner-γW box block) and `y_H = 3y_Q`,
+  `y_Q = y_V + y_W` (N12), `y_H = y_V`. The Higgs and the bare doublet `V` are both doublets of the same
+  hypercharge, so every central element of the doublet-times-hypercharge group acts on them alike.
+
+**Scope (b), invariant: naturality of `Aut_⊗(id)` plus `y_H = y_V`.** If the N13 strand is the bare `V` (hypercharge
+`y_V`), no pivotal structure gives the vev loop `−[2]` and the N13 trace on `V` `+[2]`. Escapes, none in the corpus:
+the N13 strand carries hypercharge `0` or an even multiple of `y_H` (it is not the bare `V`), or the vev loop is not
+the Higgs doublet (the hypercharge-blind content the 2026-12-19 DBL agent already found missing).
+
 ## Open
 
 Whether the corpus traces that use `+[2]` (N13, the Hecke e-loop) and the vev loop can share one pivotal
