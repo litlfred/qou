@@ -2,11 +2,11 @@
 # qou-qcov
 $schema: bean/1.0.0
 title: 'GAP: braid-covariant non-pairwise QED insertion with derived M-coefficient b and scale c_em'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-20T08:45:45Z
-updated_at: 2026-12-15T12:20:00Z
+updated_at: 2026-12-19T14:41:00Z
 parent: qou-7xl8
 ---
 
@@ -46,3 +46,6 @@ Measured status for the q_2t pin: NOT derived. The +220 eV is the adjacent-pair 
 ## 2026-12-15 — reconciled and narrowed (milestone drain round 2, theme T3 option A, manager call; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Settled on main: Commutant of the crossing action on W_p, W_n is {a·1 + b·M}; all-pairs Coulomb projects to b = 0; adjacent insertion is not covariant (NucleonQEDCovariance, PR #8552). Strand-labelled candidate negative in its class (PR #8557).
 Still open: A covariant insertion with derived b ≠ 0, and the scale c_em without the Witten-κ sorry.
+
+## 2026-12-19T14:41Z — claimed (thread "Finish mixing and electroweak PRs", https://claude.ai/code/session_0151ZZJze7GbKE84N9QASMQ6)
+Plan: literature first; then test second-order covariant candidates (charge-weighted Jucys–Murphy, full-twist-dressed charge, μ̄-type) for a derived b ≠ 0 on W_p/W_n; Lean first.
