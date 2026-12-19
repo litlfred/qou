@@ -255,6 +255,9 @@
   "computations/probes/fourone_eps_jet/rich.py": {
    "precision": "Exploratory probe: reads the exact Q(sqrt3) jet coefficients (jet60.txt from jetfast.py, exact Fractions) and checks their large-order growth against 3/(2pi) numerically; the coefficients themselves are exact (Lean: Core/FourOneEpsJet), and no proof uses the digits"
   },
+  "computations/probes/fourone_eps_jet/oneovern_budget.py": {
+   "precision": "Diagnostic probe: evaluates the closed-form error of the proved 1/N cut (abs_kashaev_sub_oneOverN_le) at sample N, W to see from which N the 1/N term is resolved; the Lean statement keeps the error as a closed form and no proof uses these digits"
+  },
   "computations/probes/fourone_eps_jet/trunc3.py": {
    "precision": "Exploratory probe: evaluates the real Kashaev sum and the exact jets at h = 2pi/N to measure the optimal-truncation remainder; it feeds no proof (KashaevOptimalTruncation41 keeps C as a free parameter) and the jets it uses are exact"
   }

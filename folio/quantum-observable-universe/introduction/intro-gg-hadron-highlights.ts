@@ -16,7 +16,6 @@ export default table({
   uses: [
     "prop:gamma-gamma-generates-particles",
     "def:borromean-baryon",
-    "rem:meson-to-proton-via-borromean",
     "prose:master-atlas-calibration-jacobian",
     "tbl:master-atlas-hadrons",
     "app:knot-periodic-table",
