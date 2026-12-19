@@ -106,7 +106,7 @@ variable {K : Type*} [Field K] {d : ℕ} [NeZero d]
 noncomputable def hwAct (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) :
     Hecke K q q⁻¹ m →ₐ[K] Module.End K (hwSpace q m μ) where
   toFun z := (Matrix.mulVecLin (jimbo d q hq m z)).restrict fun _ hv =>
-    mulVec_mem_hwSpace (jimbo_mem_commutant q hq m z) hv
+    endOf_jimbo_mem_hwSpace q hq m z hv
   map_one' := LinearMap.ext fun v => Subtype.ext (by simp)
   map_mul' x y := LinearMap.ext fun v => Subtype.ext (by simp [Matrix.mulVec_mulVec])
   map_zero' := LinearMap.ext fun v => Subtype.ext (by simp)
