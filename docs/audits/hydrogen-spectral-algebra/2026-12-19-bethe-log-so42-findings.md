@@ -245,3 +245,10 @@ At n = 2k−3, a = (k−1)/(k+1) this is I_k/k, so every term of the 1S series i
 rational multiple of ln(2k/(k−1)), now proved. The substitution y = (1−w)/(1+w) that brings I_k
 to this form is the algebraic `term_substitution`; the change of variables in the integral is not
 in Lean.
+
+**Change of variables now in Lean too.** `g1S_cov` proves ∫₀¹ f_k(y) dy/y = k·∫₀¹ w^{2k−3}(1+w)³(w²−a)/(w+a) dw
+(Mathlib `integral_comp_mul_deriv'` with y = (1−w)/(1+w)), and `I1S_closed` combines it with
+`Ik_integral`. So for 1S, every series term I_k is proved, from its definition as an integral, to be
+an explicit rational plus a rational multiple of ln(2k/(k−1)). Sorry-free. What remains open in Lean
+for the 1S identity is only the ε → 0 limit (the constant 2 + 4 ln 2) and the link from the so(4,2)
+double integral to Σ_k f_k.
