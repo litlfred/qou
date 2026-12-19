@@ -15,7 +15,7 @@ which is the relation `(H0 - E0) S_n = (n - 1) S_n / r` used for n = 2, 3 in `Hy
 No measured value enters. Scope (a), bean qou-zf5a.
 -/
 
-namespace QOU.Molecular.SturmianDiagonalStep
+namespace QOU.Transcendental.Molecular.SturmianDiagonalStep
 
 open Real
 
@@ -71,4 +71,4 @@ theorem step_n2 (r : ℝ) (hr : 0 < r) : Hmin 1 0 r = g 1 0 r / r := by
 theorem step_n3 (r : ℝ) (hr : 0 < r) : Hmin 4 (-2) r = 2 * g 4 (-2) r / r := by
   rw [sturmian_step 4 (-2) r hr]; simp only [g]; field_simp; ring
 
-end QOU.Molecular.SturmianDiagonalStep
+end QOU.Transcendental.Molecular.SturmianDiagonalStep
