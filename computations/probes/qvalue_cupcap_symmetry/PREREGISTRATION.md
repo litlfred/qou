@@ -53,3 +53,14 @@ like-pair bonus P = −U₁ ln μ₊. One new arm, by direct analogy, and labell
 While writing this I estimated P0 by hand at about 6 MeV, so the arm is not blind to its rough
 size. Predicted, from that estimate: Q(⁶He → ⁶Li) near 4.4 MeV on the over/primary rows, i.e.
 the arm overshoots by about 1 MeV and fails S4. S1 still holds (no odd-odd N = Z nucleus at A = 3).
+
+## Amendment 2 (2026-12-19, before this check was run): the odd-odd label on wired Q rows
+
+The first run found that the wired odd-odd SU(4) label charges a T = 0 odd-odd N = Z daughter a
+|N − Z| = 2 cost. Check where that reaches scored rows: the composite Q_β⁻ rows of
+`pauli_ladder_conditional.py` ("conditional" and "conditional_pair"), for every measured β⁻
+transition whose daughter is odd-odd N = Z (in AME2020 with Q > 10 keV: ⁶He, ¹⁰Be, ¹⁴C as
+parents). For each, report the wired Q, the same Q without the label (which raises it by
+ε_F · 4/(3A)), and with the label replaced by the singlet pair bonus P0. Measurement only:
+nothing in production changes. No outcome is predicted beyond the size of the label shift
+(7.78, 4.67, 3.34 MeV at A = 6, 10, 14).
