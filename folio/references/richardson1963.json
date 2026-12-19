@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "richardson1963",
+  "type": "article-journal",
+  "title": "A restricted class of exact eigenstates of the pairing-force Hamiltonian",
+  "author": [
+    {
+      "family": "Richardson",
+      "given": "R. W."
+    }
+  ],
+  "container-title": "Physics Letters",
+  "volume": "3",
+  "issue": "6",
+  "page": "277-279",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "DOI": "10.1016/0031-9163(63)90259-2",
+  "note": "Exact Bethe-ansatz eigenstates of the reduced BCS pairing Hamiltonian. ACCESS: Elsevier article. A free-to-read PDF is deposited in University of Michigan Deep Blue (https://deepblue.lib.umich.edu/items/e5c75f09-a1a4-4ff6-a688-823085d50c2e); that page states no licence for the article, so it is not treated as open-licensed. Citation, volume, pages and DOI from the Deep Blue record, 2026-12-19. No full text held; light ingest (owner 2026-12-04)."
+}
