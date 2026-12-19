@@ -25,7 +25,25 @@ export default definition({
       kind: "status",
       date: "2026-12-18",
       body:
-        "Condition 3(b) added on the owner's instruction (thread 'Find what is tractable in the N table', 2026-12-18 18:47Z, verbatim: \"Add that as the axiom. that is PERFECT!! the vacuum ring R⟨τ(V)⟩/(τ(coev)) is Noetherian.\"; 18:48Z: \"thats an observaibility axiom\"). It retires named choice N46 as derived. Lean: QOU.BraidsAndKnots.VacuumRingCupHilbert (finite GK dimension iff n = 2, given the Koszul Hilbert identity as a named hypothesis); Noetherian iff n = 2 is cited (Zhang 1998; Walton–Wang 2016), not formalised. The Lean structure QuantumObservableUniverse does not yet carry the field.",
+        "Condition 3(b) added on the owner's instruction (thread 'Find what is tractable in the N table', 2026-12-18 18:47Z, verbatim: \"Add that as the axiom. that is PERFECT!! the vacuum ring R⟨τ(V)⟩/(τ(coev)) is Noetherian.\"; 18:48Z: \"thats an observaibility axiom\"). It retires named choice N46 as derived. Lean: QOU.BraidsAndKnots.VacuumRingCupHilbert (finite GK dimension iff n = 2, given the Koszul Hilbert identity as a named hypothesis); Noetherian iff n = 2 is cited (Zhang 1998; Walton–Wang 2016), not formalised. ",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card 2026-12-18 19:15Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK, option 'Vacuum algebra Vac(V)'): T(V)/(η) is called the vacuum algebra, since 'vacuum ring' already names End(𝟙). The Lean structure QuantumObservableUniverse now carries condition 3(b) as the fields coform, coform_snake_left, coform_snake_right and vacuumNoetherian (MathlibExt.VacuumAlgebra); both witnesses (ℤ/2 and q-faithful) satisfy it over a Noetherian R, where the transcribed vacuum algebra is R[x, y].",
+    },
+    {
+      kind: "note",
+      date: "2026-12-13",
+      body:
+        "Condition 6 moved off this definition the same day (owner card \"QU site, QU-model axioms\"; owner 19:03Z \"pullback as far as you can on each.  lean prove all\"): the causal vacuum presheaf is axiom (4) of def:quantum-universe and chirality descent is condition (3) on its models; this definition inherits both. Lean: QOU/PreTranscription/T0ChiralityPullback.lean. PR 14117.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-13",
+      body:
+        "Condition 6 (causal chirality descent) added on the owner's instruction 2026-12-13 18:54Z, verbatim: \"do small QOU axiom change...  presheaf and roots on overlap\". Lean: (R) is the structure `QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf`, (G) the class `VacuumPresheaf.ChiralityDescent`; the torsor facts are `partner_ne`, `eq_or_partner`, `partner_res`. The core structure `QuantumObservableUniverse` carries no prefix lattice, so condition 6 is stated over a chosen vacuum presheaf and is not yet a field of that structure. PR 14117.",
     },
     {
       kind: "note",
