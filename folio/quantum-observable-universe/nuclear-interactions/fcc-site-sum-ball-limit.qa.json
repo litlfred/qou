@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "de5d2b5486e7",
+          "ts": "1dc77d281d5e",
+          "lean": "70b0ba3260f0",
+          "lean_statement": "d6c9b0e6bfe9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T11:56:07.323Z",
+        "reviewed_sha": "ec9c327887e0058b5264bd3ea8f2a290a41f60f5",
+        "evidence": "Re-review after the Vol III split (author of the split, not independent). Statement unchanged: the O(A) bound and the c_E -> c_fcc limit with O(A^{-2/3}) rate, which fccSiteSumBall_limit and the FccBallSiteSumBound instance prove (lean and lean_statement hashes unchanged). The only .md change removes the paragraph reading the limit against conj:uniform-sphere-fcc-charge / conj:site-packed-charge, which entered no proof; it now lives in rem:fcc-site-sum-ball-limit-conjectures. uses[] lost conj:uniform-sphere-fcc-charge only. The Madelung paragraph stays and is still marked not proved."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T11:56:07.323Z"
+}
