@@ -1,0 +1,65 @@
+/-
+The bilinear trace form `(x, y) ↦ τ(x y)` on Temperley–Lieb is not positive
+definite (bean qou-skf0; sketch `prf:frobenius-self-duality-forces-lp-dual-extraction`).
+
+Take two Temperley–Lieb generators `e₁, e₂` with
+  `e₁² = δ e₁`, `e₂² = δ e₂`, `e₁ e₂ e₁ = e₁`, `e₂ e₁ e₂ = e₂`,
+and a linear functional `τ` with the Markov-trace values
+  `τ(e₁) = τ(e₂) = 1/δ`, `τ(e₁e₂) = τ(e₂e₁) = 1/δ²`.
+For the commutator `x = e₁e₂ − e₂e₁` one has `x² = e₁e₂ + e₂e₁ − δ(e₁ + e₂)`,
+so `τ(x²) = 2/δ² − 2`, which is negative for `δ > 1`.
+
+So the strong-duality argument cannot use `τ(xy)` as an inner product on
+`TL_n` for `n ≥ 3`. It does not need to: `dual_of_lowerBound_functional` in
+`OperatorSelectionStrongDuality` works for functionals on any
+finite-dimensional real space. Jones positivity of `τ(x x*)` for `δ ≥ 2`
+concerns the `*`-form, a different form, and is not used.
+-/
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+namespace QOU.MassTheory.TLTraceFormIndefinite
+
+variable {A : Type*} [Ring A] [Algebra ℝ A]
+
+/-- The square of the commutator of two Temperley–Lieb generators. -/
+theorem commutator_sq (δ : ℝ) (e₁ e₂ : A)
+    (h₁ : e₁ * e₁ = δ • e₁) (h₂ : e₂ * e₂ = δ • e₂)
+    (h₁₂₁ : e₁ * e₂ * e₁ = e₁) (h₂₁₂ : e₂ * e₁ * e₂ = e₂) :
+    (e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁) =
+      e₁ * e₂ + e₂ * e₁ - δ • e₁ - δ • e₂ := by
+  have expand : (e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁) =
+      (e₁ * e₂ * e₁) * e₂ - e₁ * (e₂ * e₂) * e₁ - e₂ * (e₁ * e₁) * e₂ +
+        (e₂ * e₁ * e₂) * e₁ := by noncomm_ring
+  rw [expand, h₁₂₁, h₂₁₂, h₁, h₂, mul_smul_comm, smul_mul_assoc, h₁₂₁,
+    mul_smul_comm, smul_mul_assoc, h₂₁₂]
+  abel
+
+/-- **The trace form is indefinite.** With the Markov-trace values above and
+`δ > 1`, the commutator `x = e₁e₂ − e₂e₁` has `τ(x x) < 0`. -/
+theorem trace_commutator_sq_neg (δ : ℝ) (hδ : 1 < δ) (e₁ e₂ : A) (τ : A →ₗ[ℝ] ℝ)
+    (h₁ : e₁ * e₁ = δ • e₁) (h₂ : e₂ * e₂ = δ • e₂)
+    (h₁₂₁ : e₁ * e₂ * e₁ = e₁) (h₂₁₂ : e₂ * e₁ * e₂ = e₂)
+    (t₁ : τ e₁ = 1 / δ) (t₂ : τ e₂ = 1 / δ)
+    (t₁₂ : τ (e₁ * e₂) = 1 / δ ^ 2) (t₂₁ : τ (e₂ * e₁) = 1 / δ ^ 2) :
+    τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) = 2 / δ ^ 2 - 2 ∧
+      τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) < 0 := by
+  have hval : τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) = 2 / δ ^ 2 - 2 := by
+    rw [commutator_sq δ e₁ e₂ h₁ h₂ h₁₂₁ h₂₁₂]
+    simp only [map_sub, map_add, map_smul, smul_eq_mul, t₁, t₂, t₁₂, t₂₁]
+    have : δ ≠ 0 := by linarith
+    field_simp
+    ring
+  refine ⟨hval, ?_⟩
+  rw [hval]
+  have hδ2 : 1 < δ ^ 2 := by nlinarith
+  have : 2 / δ ^ 2 < 2 := by
+    rw [div_lt_iff₀ (by linarith)]; linarith
+  linarith
+
+end QOU.MassTheory.TLTraceFormIndefinite
