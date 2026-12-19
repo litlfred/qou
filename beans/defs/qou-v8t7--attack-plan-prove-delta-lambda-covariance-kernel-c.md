@@ -2,13 +2,13 @@
 # qou-v8t7
 $schema: bean/1.0.0
 title: 'ATTACK PLAN: prove Delta_lambda covariance kernel Cov(f,Sc2)<=0'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:29:34Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-19T19:00:00Z
 parent: b9cj
 ---
 
@@ -50,3 +50,6 @@ Verdict: RESCOPE. The target is x631 and still applies. The plan's child A5 (Sni
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
+
+## 2026-12-19 19:00Z — claimed (thread "Finish Δm_np and β-decay readout PRs", session https://claude.ai/code/session_0151ZZJx171GJbSGxQdtUrzy)
+Coordinator assignment; backup qou-085a. Coordinating with the zero-fit thread (holds qou-r91v on the same kernel). Plan: read the 2026-11-27 square-law audit and legs A2 (qou-ogrk) / A3 (qou-4wl1) / A1 DPP (qou-g0n2), then preregister one bounded-s attack before any compute.
