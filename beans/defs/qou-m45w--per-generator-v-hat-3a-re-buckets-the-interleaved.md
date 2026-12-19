@@ -2,7 +2,7 @@
 # qou-m45w
 $schema: bean/1.0.0
 title: per_generator_V_hat_3A re-buckets the interleaved nucleon word by generator; v_p = V0·V1 is the grouped-word trace
-status: todo
+status: in-progress
 type: bug
 priority: high
 tags:
@@ -56,3 +56,6 @@ Still open: T2/T3 read per-generator V̂ under weight_scheme="normalized_planche
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-19 — claimed (thread "Write contact weight as a Turaev–Viro trace", branch claude/project-thread-vzhv64)
+Step: measure how far T2/T3 move when the per-generator V̂ under normalized_plancherel is replaced by the convention-D Markov trace of the block word (same trace as T1). Measure first; no production change without an owner card.
