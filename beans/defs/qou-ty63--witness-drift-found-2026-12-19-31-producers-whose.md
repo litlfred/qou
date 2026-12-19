@@ -94,3 +94,10 @@ On the current Borromean word, probe-full-theta-binding's |dtheta.im| component 
 | c_knot_cancellation_conditioning_probe | assertion kappa(4He) < 0.01 was already false when the witness was committed (kappa = 0.788) | headline claim false on current data; owner call |
 
 Not regenerated (other arcs): the qou-k54t downstream four, beta-stability-line, ring-mass-alpha-beta.
+
+## 2026-12-19 regeneration (thread "Regenerate drifted witnesses from bisect", PR 15947)
+
+- Regenerated: probe-full-theta-binding, probe-theta-carry-binding, option-e-kl-betti-contributive-deuteron, option-e-v8-hecke-involution-isospin-mirror (qou-k54t downstream), probes/beta-stability-line, probes/ring-mass-alpha-beta. All exit 0.
+- KL-Betti verdict FLIPS on current caches: CONTRIBUTIVE -> anti-contributive (sum_betti -1.026 -> +0.504). The 2026-06-24 audit doc and docs/coordination/option-e.md still say contributive; not edited.
+- probe_theta_carry_binding now serialises with fmt (raw float64 9 -> 0).
+- Still failing, owner call raised in the thread: composite_beta_sign_decomposition and isospin_twist_term (455 rows now exothermic vs preregistered none), isospin_weight_multiplicity (median 92.68 -> 84.86), isospin_twist_writhe_scaling (315.8 -> 327.8), qbeta_extensivity_is_the_failure (Delta_tr/A spread 1.24, premise "flat to 6.7%" gone), c_knot_cancellation_conditioning (kappa(4He) 0.788; C_knot spread now 3.52x not 59x, so the "one ill-conditioned denominator" headline is false on current data).
