@@ -42,7 +42,8 @@ Closed forms, ratios to Ξ − N (all q > 1):
 
 Findings (prereg outcome classes):
 1. (A) for u<s<d: the lock "GMO > 0 ⇔ Λ > Σ⁰" of signs_of_orientation FAILS in both
-   orientations (it reverses: GMO > 0 ⇔ Σ⁰ > Λ). (B) for d<s<u: the lock holds.
+   orientations (it reverses: GMO > 0 ⇔ Σ⁰ > Λ). (B) for d<s<u: reversed, the lock holds for every q > 1; forward, it holds for
+   1 < q² < 2+√6 (which contains q₀) and fails above, where the forward GMO turns negative.
 2. In all eight cells the Λ–Σ⁰ order is fixed by the orientation alone, for every q > 1:
    forward ⇒ Λ above Σ⁰, reversed ⇒ Σ⁰ above Λ. The flavour order never moves it.
    So the bit χ is exactly the Λ–Σ⁰ bit; the GMO sign is χ combined with the order.
@@ -50,9 +51,23 @@ Findings (prereg outcome classes):
    (≥ 3.7× short), (Σ⁰−Λ)/(Ξ−N) ≤ 0.111 against 0.203 (≥ 1.8× short).
 No order or orientation is chosen here. Scope (a): this operator, first-level weights.
 
+## Lean
+[`QOU/EightfoldWay/MurphyOctetMiddleOrders.lean`](../../folio/quantum-observable-universe/lean/QOU/EightfoldWay/MurphyOctetMiddleOrders.lean)
+(Stage T2: `[CommRing R]` tables, no `Matrix`, no `Field`; sorry-free, axioms `propext`,
+`Classical.choice`, `Quot.sound`; checked with `lean -DautoImplicit=false -s 65536`).
+It builds the braiding blocks, the octet projectors (Hecke identity and idempotence), the
+root-`sl₂` isospin tables (checked to commute with the braiding) and the singlet/triplet
+projectors for `u<s<d` and `d<s<u`, then derives the closed forms above as theorems
+(`xi_minus_n*`, `gmo*`, `sigma0_minus_lambda*`). Over any strictly ordered commutative ring:
+- `lambda_order_of_orientation`: for `1 < q`, `0 < δ`, forward puts Λ above Σ⁰ and reversed
+  puts Σ⁰ above Λ, in both middle orders;
+- `gmo_lock_fails_USD`: in `u<s<d` the lock "GMO > 0 ↔ Λ above Σ⁰" is false in both
+  orientations;
+- `gmo_lock_DSU_rev`: in `d<s<u`, reversed, GMO < 0 and Σ⁰ above Λ.
+
 ## For the owner
 The merged lemma `gmo_sign_iff_lambda_above_sigma0` (`MurphyOctetQDeformedGmo.lean`) is
 stated for the order `u<d<s` and is correct there. For the order `u<s<d` the same lock
 runs the other way. Whether to restate the lock in the paper as order-dependent, or to
 prove the order-independent Λ–Σ⁰ statement in Lean, is a separate step for the owner;
-this note changes no content block and no Lean file.
+this PR changes no content block and adds one new Lean file.
