@@ -270,10 +270,12 @@ def scan():
         ref = m.group(1) if m else ""
         sib = ts.with_suffix(".lean")
         name = ref.split(":", 1)[-1]
-        if name in tree.mod_file:
+        ds = tree.resolve(ref, sib if sib.exists() else None)
+        if name in tree.mod_file and not any(d.fqn == name for d in ds):
+            # A name that is both a module and a declaration (a theorem `equivalence` in the
+            # module `...IsotopeWord.equivalence`) names the declaration.
             found[key] = "ref-is-module"
             continue
-        ds = tree.resolve(ref, sib if sib.exists() else None)
         if not ds:
             # result-completeness accepted it via the sibling file alone
             found[key] = "ref-unresolved-decl"
