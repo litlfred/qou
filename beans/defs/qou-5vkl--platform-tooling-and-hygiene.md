@@ -52,3 +52,12 @@ Owner-approved Wave-6 Standard Model Full 27-Monomial `L_SM` Closure Rollout (20
 - [x] `qou-w6s6` (completed in `#13305` @ `092a8a177b3f`): Sector V Op `#27` — Sub-eV neutrino splittings `(Δm²₃₁, Δm²₂₁)` & `U_PMNS` (`θ₁₂, θ₂₃, θ₁₃, δ_CP`) locking Majorana `M_R` strictly to `qou-w5e5`'s Weinberg `B - L` scale `M_R(q₀)` + `A₄ ⊂ Aut(Σ₄)` TBM frame dressed by `U_e†` (`QOU/StandardModel/BringA4SeesawPMNS.lean`).
 
 - 2026-12-09T13:49Z (merge-steward): Landed Batch 1 leaf uplift (`22` modules `Stage T4 -> Stage T2`, `pre-transcription-baseline.json` `1,559 -> 1,532` [`-27`], `base-ring-baseline.json` `1,264 -> 1,238` [`-26`]) and landed on `origin/main` via PR #13311 (`95b3d446bb59b1b5e82941ca73a23250f0376ca4` -> `d3815e3b75a2f3f5dec1d6329349155dfcee4aa8`).
+
+
+2026-12-19 (owner, 09:58Z: "Full t2 rewrite"): the three files are rewritten at stage T2 on branch
+claude/project-thread-byavpu (commits 291f6f3dd and the follow-up). New Core/HeckeWordAction.lean builds
+the right and left actions of a presented algebra from words, with no endomorphism algebra.
+HeckeNormalFormBasis: explicit combinations instead of Submodule; faithfulness without Orzech, since each
+Jones word evaluates to one basis vector T_{pi(c)} with pi injective (ev_fam, permC_injective).
+HeckeWedderburnData/Symbolic: seminormal action from words. No T3 tokens remain; standard axioms only.
+No Strangler-admit line is needed. Item 2 (existence of E_T) is still open.

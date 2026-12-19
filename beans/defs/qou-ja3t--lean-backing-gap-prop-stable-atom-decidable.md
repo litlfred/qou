@@ -72,3 +72,12 @@ E_l acting as the primitive idempotent of l on every seminormal rep (`IsPrimIdem
 H_2(2) instances `isPrimIdem_row`, `isPrimIdem_col` (decide +kernel).
 Still open: item 2, existence of E_T in H_{n+1}(q) for every tableau (Hoefsmit/Ram, via Jucys–Murphy
 products). Strangler: this file is a third new T3 file of the same kind as the two on the pending card.
+
+
+2026-12-19 (owner, 09:58Z: "Full t2 rewrite"): the three files are rewritten at stage T2 on branch
+claude/project-thread-byavpu (commits 291f6f3dd and the follow-up). New Core/HeckeWordAction.lean builds
+the right and left actions of a presented algebra from words, with no endomorphism algebra.
+HeckeNormalFormBasis: explicit combinations instead of Submodule; faithfulness without Orzech, since each
+Jones word evaluates to one basis vector T_{pi(c)} with pi injective (ev_fam, permC_injective).
+HeckeWedderburnData/Symbolic: seminormal action from words. No T3 tokens remain; standard axioms only.
+No Strangler-admit line is needed. Item 2 (existence of E_T) is still open.
