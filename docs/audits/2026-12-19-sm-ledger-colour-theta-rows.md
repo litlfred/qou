@@ -53,6 +53,35 @@ hops are proportional (`c^u = λ y^d`, `y₁₂ = y₂₃`). The Jarlskog plaque
   (`A₅`-equivariant, odd under odd permutations). The one route still open is up and down spurions in different
   `A₅` representations (for example 4 and 5), which gives `J ≠ 0`; the CKM thread is testing it.
 
+## Row 11-13, the α_s value
+
+**It reproduces on current main, unchanged.** `computations/standard_model/strong_coupling_upward_rg_probe.py`,
+re-run on main `c8987eabc` (7/7 assertions), rewrites its witness with no change to any number: the diff is only
+`durationMs` and the environment block. So nothing merged since 2026-12-16 moves the row. PR 15714 touches only the
+ledger, `QOU.lean` and `Sm36KronContacts.lean`, none of which the producer reads. The values stay
+`Λ^(3) = (q₀²+2) m_p / [3]²_{q₀} = 327.342 MeV` (lattice `332 ± 17`, `−0.27σ`) and `α_s(M_Z(q₀)) = 0.11730` (two loops)
+and `0.11859` (four loops).
+
+**Status: Selected, and it should stay Selected.** The block
+[`sm-params-strong-coupling`](../../folio/quantum-observable-universe/appendix-standard-model/sm-params-strong-coupling.md)
+names four reasons, and each one is a real input, not wording:
+
+1. The reading of `μ_cell = m_p / [3]_{q₀}`, and of the reflection factor `(1 − q₀⁻²)/[3]_{q₀}`, as the continuum
+   three-flavour MS-bar scale. The `1/[3]_q` weight of the reflection factor is not derived anywhere in the corpus.
+2. Of the two anchors, the dressed one is shown. They differ by 6.2 %, which the upward running shrinks to about
+   1.3 % at `M_Z`.
+3. The value shown is the midpoint of the two-loop and four-loop results.
+4. Measured charm and bottom masses enter as thresholds (a `4×10⁻⁵` effect on `α_s(M_Z)`).
+
+A scheme change moves `Λ` by a factor 1.5 to 2.2, much more than the 1.062 ratio between the anchors, so any claim
+of the form `Λ / m_p ∈ ℚ(q₀)` has to name its scheme first. That is why reason 1 is the one that matters.
+
+**What would move the row.** Only reason 1, by a derivation of the `1/[3]_q` weight together with a scheme in which
+`μ_cell` is the scale. That needs the SU(3) action on the colour fibre (bean `qou-ni4b`), which is the same missing
+piece as the colour-current row. The live tracker is bean `qou-fejz` (todo). Bean `qou-5iaz`, which carried the
+"derive α_s like α_EM" goal, is marked completed (PR 15302) although the derivation is still open. It is flagged here
+rather than reopened, because it was closed under an owner option.
+
 ## Not checked
 
 The Lean of PRs 14103 and 15655 was checked by lean-direct (exit 0, standard axioms) in this thread. 15670 and 15808
