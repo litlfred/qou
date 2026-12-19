@@ -173,6 +173,7 @@ export default chapter({
         "decay-functional-weight-trace",
         "nucleon-elements-gamma-gamma-base",
         "np-split-galois-pairing",
+        "np-bound-electron-linking",
         "weak-amplitude-weight-trace",
         "em-insertion-adds-to-qbeta",
         "one-sided-vertex-normalisation",
@@ -503,7 +504,6 @@ export default chapter({
       blocks: [
         "breit-wheeler-pair-creation-intro",
         "pair-creation-energy",
-        "breit-wheeler-observation",
       ],
     }),
 
