@@ -121,7 +121,15 @@ def resolve(cand: str, paths: set[str], names: set[str]) -> bool:
     return c in paths or Path(c).name in names
 
 
-_WRITE = re.compile(r"WitnessBuilder|json\.dump|write_text|\.save\(|write_witness")
+_WRITE = re.compile(r"WitnessBuilder|json\.dump|write_text|\.save\(|write_witness"
+                    r"|atomic_write_json|open\([^)]*[\"']w[\"']")
+# Producers that are not Python. Measured 2026-12-19 (qou-cdvx): two Sage
+# scripts and one Rust example write live witnesses, and a .py-only index
+# reported all three as ORPHAN.
+_OTHER_LANGS = ("*.sage", "*.rs")
+# A Rust/other producer that prints its witness names its id in the
+# `computation` field of the JSON it emits (escaped inside a format string).
+_EMITS_ID = re.compile(r'computation\\?"\s*:\s*\\?"([\w.-]+)')
 
 
 def index_scripts(root: Path):
@@ -158,6 +166,21 @@ def index_scripts(root: Path):
         if _WRITE.search(txt):
             for wid in set(re.findall(r"""["']([\w.-]+)\.witness\.json["']""", txt)):
                 producers[wid].append(rel)
+    for pat in _OTHER_LANGS:
+        for p in root.rglob(pat):
+            if any(part in (".git", ".claude", "node_modules", ".lake", "target")
+                   for part in p.parts):
+                continue
+            try:
+                txt = p.read_text(errors="ignore")
+            except OSError:
+                continue
+            rel = p.relative_to(root).as_posix()
+            ids = set(re.findall(r"""["']?([\w.-]+)\.witness\.json""", txt))
+            ids |= set(_EMITS_ID.findall(txt))
+            if ids and (_WRITE.search(txt) or "println!" in txt or "print(" in txt):
+                for wid in ids:
+                    producers[wid].append(rel)
     return producers, basenames
 
 
@@ -271,6 +294,16 @@ def selftest(root: Path) -> int:
     v, _ = classify({"witness": {"scriptFile": "witness_provenance_audit.py"}},
                     paths, names)
     chk("nested witness.scriptFile is read", v == "RESOLVED")
+    # non-Python and atomic_write_json producers are found (qou-cdvx)
+    producers, _ = index_scripts(root)
+    chk("a Sage producer is found",
+        "lever1-bring-period-trB" in producers)
+    chk("an atomic_write_json producer is found",
+        "m1-area-symmetry" in producers)
+    chk("a Rust producer that prints its id is found",
+        "dense-permutahedron-sweep" in producers)
+    chk("an audit that only READS a witness still does not rescue it",
+        "4he-binding-full-pipeline" not in producers)
     return 1 if fails else 0
 
 
