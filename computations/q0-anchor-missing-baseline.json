@@ -3,7 +3,7 @@
   "enforced_rule": "An unstamped witness NOT listed here fails --strict. This list DRAINS ONLY: --rebaseline refuses to write a larger file. Never add an entry to silence a red gate. Fix it at the producer \u2014 declare the stem in q0_anchor_manifest.json (only effective if the producer uses WitnessBuilder), or record q0Anchor independent/ambiguous with a q0AnchorReason via save(extra=...).",
   "generated_from_rev": "origin/main (b5f5f6bd8f92f88c6532d78513db772b50af553c); drain-only: baseline minus entries measured absent from the unstamped set",
   "drain_owner": "bean qou-y98b (refill gate); qou-1c4y (muon migration)",
-  "files_count": 1444,
+  "files_count": 1440,
   "files": [
     "computations/4he-binding-full-pipeline.witness.json",
     "computations/a3-mirror-residual-reconciliation.witness.json",
@@ -106,7 +106,6 @@
     "computations/atom-mass-full-hecke.witness.json",
     "computations/atom-nf-symbolic-D.witness.json",
     "computations/atom-vhyp-bar-trace-test.witness.json",
-    "computations/atom-vhyp-closure-matrix-m.witness.json",
     "computations/atom-word-braid-letter-census.witness.json",
     "computations/atomic-braid-gb-filtration-extension.witness.json",
     "computations/audit-lean-uniqueness-ref-wiring.witness.json",
