@@ -34,3 +34,23 @@ The bean's open item is "one density derived and shared by Coulomb, shell and la
 ## Verdict (by the preregistered rule)
 
 No candidate other than P7 gives d = 3a. The mean-separation Reading stays a Reading: the spacing is not derived, and this list gives no principle that forces it. Any future principle that does must avoid comparing a cell or ball volume with a volume read off the density (excluded in scope b, unconditionally at ℝ); a moment equation like P7 is the only shape left that can give a rational d/a. The bean stays open.
+
+## Round 2 (owner: "Also d=3a")
+
+Preregistered in `computations/probes/spacing_principles_round2/PREREGISTRATION.md` before any code ran.
+Three new principles; none derives d = 3a from corpus premises.
+
+| id | principle | result | status |
+|---|---|---|---|
+| R1 | harmonic bond rest length over ρ₂ | d = 3a | same equation as the mean Reading; needs a harmonic bond premise the corpus does not state, so a second Reading |
+| R2 | mean separation of nucleons smeared about sites d apart equals d | no solution: excess a·e^{−x}(4(eˣ−1)−x)/x > 0 | excluded, scope (b), invariant eˣ ≥ 1 + x |
+| R3 | cell volume = entropy volume of ρ₂ | (d/a)³ = 8√2πe³, d ≈ 8.94a | excluded by 8√2πe³ > 27 |
+
+R2 says something about the existing Reading: ⟨r⟩₂ = 3a is the mean separation of two nucleons smeared about
+the same point. For sites d apart the mean separation is larger than d at every d, so the Reading cannot be
+read as "the spacing equals the nucleons' mean separation". Literature: the EXAFS apparent-bond-length
+effect (mean distance exceeds distance between mean positions; Fornasini et al. 2001).
+
+Lean (sorry-free; axioms propext, Classical.choice, Quot.sound): `QOU/Nuclear/SpacingRoundTwo.lean`,
+`QOU/Transcendental/Nuclear/SpacingRoundTwoReal/{MeanSeparationExcess,EntropyCell}.lean`.
+d = 3a stays a Reading; bean qou-djv9 stays open.
