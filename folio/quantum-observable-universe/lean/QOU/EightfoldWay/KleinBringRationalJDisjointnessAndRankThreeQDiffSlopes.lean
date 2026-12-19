@@ -1118,6 +1118,8 @@ theorem klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement :
       (jonesCompanion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi jonesProfile.A2)
           (LaurentTerms.eval q qi jonesProfile.A1) (LaurentTerms.eval q qi jonesProfile.A0) ∧
         LaurentTerms.eval q qi jonesProfile.A3 = 1 ∧
+        (∀ lam : R, Wall6End3.det3 (Wall6End3.sub (Wall6End3.scalar3 lam) (jonesCompanion3 q qi)) =
+          (lam - 1) * (lam ^ 2 - (q + qi) * lam + 1)) ∧
         jonesProfile.HasValuationQuad (palindromicCompanionValuations 1)) ∧
       (gluonCompanion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi gluonProfile.A2)
           (LaurentTerms.eval q qi gluonProfile.A1) (LaurentTerms.eval q qi gluonProfile.A0) ∧
@@ -1128,6 +1130,8 @@ theorem klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement :
       (fig8Companion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi fig8Profile.A2)
           (LaurentTerms.eval q qi fig8Profile.A1) (LaurentTerms.eval q qi fig8Profile.A0) ∧
         LaurentTerms.eval q qi fig8Profile.A3 = 1 ∧
+        (∀ lam : R, Wall6End3.det3 (Wall6End3.sub (Wall6End3.scalar3 lam) (fig8Companion3 q qi)) =
+          (lam - 1) * (lam ^ 2 - ((1 - q ^ 2 - qi ^ 2) ^ 2 - 2) * lam + 1)) ∧
         fig8Profile.HasValuationQuad (palindromicCompanionValuations 4))) ∧
     (∀ (R : Type) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q qi : R),
       q * qi = 1 → 1 < q → ∀ (alpha beta gamma : R) (m : Nat),
@@ -1161,8 +1165,10 @@ theorem klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement :
   · intro R _ q qi hq
     obtain ⟨⟨j1, j2, -, j4, -⟩, ⟨g1, g2, -, g4, -⟩, ⟨f1, f2, -, f4, -⟩⟩ :=
       palindromic_companion_slope_realizations_r1_r2_r4 hq (0 : R)
-    refine ⟨⟨j1, j2, j4⟩, ⟨g1, g2, fun lam => ?_, g4⟩, ⟨f1, f2, f4⟩⟩
-    exact (palindromic_companion_slope_realizations_r1_r2_r4 hq lam).2.1.2.2.1
+    refine ⟨⟨j1, j2, fun lam => ?_, j4⟩, ⟨g1, g2, fun lam => ?_, g4⟩, ⟨f1, f2, fun lam => ?_, f4⟩⟩
+    · exact (palindromic_companion_slope_realizations_r1_r2_r4 hq lam).1.2.2.1
+    · exact (palindromic_companion_slope_realizations_r1_r2_r4 hq lam).2.1.2.2.1
+    · exact (palindromic_companion_slope_realizations_r1_r2_r4 hq lam).2.2.2.2.1
   · intro R _ _ _ q qi hq hq1 alpha beta gamma m
     exact (gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy hq hq1 alpha beta gamma 0
       m).2.2.2.2.2.2.2
