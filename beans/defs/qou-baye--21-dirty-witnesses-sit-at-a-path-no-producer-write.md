@@ -1,14 +1,13 @@
 ---
 # qou-baye
-$schema: bean/1.0.0
 title: 21 dirty witnesses sit at a path NO producer writes — 1550 baseline fields undrainable, and the paper cites two of them
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T17:37:47Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T05:01:38Z
 parent: qou-5vkl
 ---
 
@@ -233,3 +232,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+2026-12-19 (thread Derive N26 one strand per constituent): re-measured. 7 of the 21 orphans were already gone from main. Retired the 13 with a live twin to fsh-guts (bin d92a7cc2de3, retired-witnesses/root-orphans) and dropped their rows: raw-float64 baseline 15118 -> 14253 fields, q0-anchor-missing baseline 13 rows. Local commit 21fa364542d on claude/orphan-witness-retire-2026-12-19, to be carried onto the thread branch after PR 14243 merges. Left: he4-sdp-compositional-probe (cited by he4-channel-active-set; PR 13401 retires it). Ratchets give the same result as main.
