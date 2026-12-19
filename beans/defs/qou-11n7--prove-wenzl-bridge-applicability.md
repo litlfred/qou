@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-19T04:50:00Z
+updated_at: 2026-12-19T10:40:00Z
 ---
 
 Restated from prop:wenzl-bridge-applicability-qou under the result-completeness standing rule (1) (owner 2026-12-11). The Lean only re-applies the unique field of an assumed class MarkovTraceFamilyOneDim; SchurWeylSetup and FibreFunctorMarkovTrace have no instance. Argument: rem:wenzl-bridge-applicability-qou-argument (Schur–Weyl surjection H_n → End_H(V^⊗n), Tannaka–Krein, uniqueness of a Markov trace with given parameter, Wenzl's formula). Dependents that list it in uses: cor:lr-tensor-character-bridge, prop:hecke-branching-trace-decomposition (their text does not use it).
@@ -30,3 +30,9 @@ Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-re
 ## 2026-12-19 finding (thread "Fill in Lean W1-W4, C and D2")
 
 Steps 1-2 are proved on main for the concrete aether V = K^2 with Jimbo's R-matrix (the U_q(gl2) fundamental): `QOU.SchurWeyl.JimboActionKernel.jimboMarkov` (the weighted quantum trace Tr(K^{⊗(n+1)} ρ(x))/(1+q^2)^{n+1} is a MarkovTraceFamily at z = q^3/(q^2+1)) and `jimboTrace_eq_wtrace` (it equals the Ocneanu/Wenzl trace), plus the level-d version `JimboGL.jimboMarkov` / `jimboTrace_eq_wenzl`. Open: the general aether (every aether with a self-dual 2-dim fundamental gives this trace; a Kazhdan-Wenzl-type classification). Owner card posted proposing to split the block into a proved Jimbo-model proposition plus a narrowed conjecture.
+
+## 2026-12-19 split done (owner card "Split: prove Jimbo case")
+PR #15862, branch claude/wenzl-bridge-jimbo-split-2026-12-19: new prop:wenzl-bridge-jimbo-model
+(Lean wenzl_bridge_jimbo_model, sorry-free) proves uniqueness + Wenzl identification for the
+Jimbo model V = K^d. conj:wenzl-bridge-applicability-qou narrowed to: the aether's fibre-functor
+trace pulled back to H_n is the Jimbo trace (Tannaka–Krein step). This bean stays open for that.
