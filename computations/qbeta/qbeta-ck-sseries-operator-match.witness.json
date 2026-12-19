@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:58:48.531789+00:00",
-  "commitSha": "e318402e04f5793259c3c8849028c7b3bcce9a34",
+  "computedAt": "2026-12-19T04:38:19.369296+00:00",
+  "commitSha": "2f7d6356623cb46bdcc499c5a348e95f9d16dea5",
   "assertions": [
     {
       "name": "validate_object_at_q0",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 12,
+  "durationMs": 11,
   "computation": "qbeta-ck-sseries-operator-match",
   "scriptFile": "qbeta_ck_sseries_operator_match_probe.py",
-  "scriptHash": "7578d4a53d87",
-  "scriptCommitSha": "0237002adba7c33612121c21f570507cc114ae35",
+  "scriptHash": "278923a5616c",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,7 +41,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -54,7 +54,7 @@
   "data": {
     "delta_net_q_symbolic": "(q**14 + 2*q**13 - 5*q**12 - 10*q**11 + 10*q**10 + 24*q**9 - 16*q**8 - 32*q**7 + 16*q**6 + 24*q**5 - 10*q**4 - 10*q**3 + 5*q**2 + 2*q - 1)/(4*q**7)",
     "validate_delta_net_at_q0": "-0.188290601471382770441737220126450658416765383271213177277108",
-    "validate_Qbeta_at_q0_MeV": "0.788180948642715698663029962778120969510386692656731717425988",
+    "validate_Qbeta_at_q0_MeV": "0.788180948642715698663029962778120969510386692656731717425989",
     "R_at_q1": "1.00000000000000000000000000000000000000000000000000000000000",
     "c2_gate_pass": false,
     "extracted_quadratic_is_a_named_c2_variant": false,
