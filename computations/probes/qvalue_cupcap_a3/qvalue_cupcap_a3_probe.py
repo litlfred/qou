@@ -21,12 +21,13 @@ import bond_word_cupcap_probe as B  # noqa: E402
 import codata_constants as _cc  # noqa: E402
 import canonical_mass  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate import constants as C  # noqa: E402
 import coulomb_energy as ce  # noqa: E402
 import lattice_strand_sum_probe as LS  # noqa: E402
 
 flint.ctx.prec = 200
-mp.mp.dps = 60
+set_compute_dps(60)
 q = B.q; two = q + 1 / q; E0 = B.E0T
 PORTS = list(itertools.product((0, 1), (7, 8)))
 
