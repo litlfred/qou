@@ -362,8 +362,8 @@ theorem deltaEquiv (I : C1AmbientIsotopy L L') : DeltaEquiv L L' := by
   have hκ0 : 0 < c / (N0 * Lm) := by positivity
   have hρ : 0 < min c D0 := lt_min hc0 hD00
   have ht : Tendsto (fun ε : ℝ => M * ε) (𝓝[>] 0) (𝓝 0) := by
-    have := (continuous_const.mul continuous_id : Continuous fun ε : ℝ => M * ε).tendsto 0
-    rw [mul_zero] at this
+    have : Tendsto (fun ε : ℝ => M * ε) (𝓝 0) (𝓝 0) := by
+      simpa using (tendsto_id (x := 𝓝 (0 : ℝ))).const_mul M
     exact this.mono_left nhdsWithin_le_nhds
   have he1 := ht.eventually (gt_mem_nhds hκ0)
   have he2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 12 * N0 * Lm * (M * ε) < min c D0 := by

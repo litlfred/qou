@@ -873,6 +873,7 @@ theorem value_embed [Fintype E] [DecidableEq E] [Fintype F] [DecidableEq F]
         rw [occurs_map]
         exact ⟨fun ⟨e', h, he'⟩ => f.injective he' ▸ h, fun h => ⟨e, h, rfl⟩⟩
       simp only [uf, this, Function.comp_apply]
+      congr
     have h2 : ∏ y ∈ univ.filter (fun y => ¬ y ∈ Set.range f), uf M (D.map f) y L =
         ∏ y : { y // y ∉ Set.range f }, if L y.1 = M.base then 1 else 0 := by
       rw [Finset.prod_subtype (p := fun y => y ∉ Set.range f) _ (fun y => by simp)]

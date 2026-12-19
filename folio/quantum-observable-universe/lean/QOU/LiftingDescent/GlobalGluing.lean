@@ -22,15 +22,17 @@ LaTeX label: `prop:global-gluing`
 - [leitner2026] §3-lifting-of-quantum-torsion/global-gluing
 -/
 
+universe u v w x
+
 namespace QOU.Torsion
 
 /-- **Local deformation algebra**: at each point p, the algebra
     `𝒪_{q(p)}(G)` of functions on the quantum group deformed by
     the local substrate parameter `q(p)`. -/
 -- Ref: [yekutieli2008] §2
-structure LocalDeformation (R : Type*) [CommRing R] where
+structure LocalDeformation (R : Type u) [CommRing R] where
   numPatches : ℕ
-  localAlgebra : Fin numPatches → Type*
+  localAlgebra : Fin numPatches → Type v
   [instRing : ∀ i, Ring (localAlgebra i)]
   [instModule : ∀ i, Module R (localAlgebra i)]
 
@@ -39,9 +41,9 @@ attribute [instance] LocalDeformation.instRing LocalDeformation.instModule
 /-- **Twisted quantization map**: Yekutieli's construction that
     produces a global algebra from compatible local deformations. -/
 -- Ref: [yekutieli2008] §4, [yekutieli2015-twisted-dq] Theorem 0.10.1
-structure TwistedQuantizationMap (R : Type*) [CommRing R] where
-  localData : LocalDeformation R
-  GlobalAlgebra : Type*
+structure TwistedQuantizationMap (R : Type u) [CommRing R] where
+  localData : LocalDeformation.{u, v} R
+  GlobalAlgebra : Type w
   [instGlobalRing : Ring GlobalAlgebra]
   localToGlobal : ∀ i, localData.localAlgebra i →+* GlobalAlgebra
   -- Each local-to-global map embeds the local algebra; Yekutieli's
@@ -57,19 +59,19 @@ attribute [instance] TwistedQuantizationMap.instGlobalRing
     map produces a well-defined global algebra, and the vacuum state
     τ is globally consistent. -/
 -- Ref: [yekutieli2008] Main Theorem, [leitner2026] §3
-structure GlobalGluing (R : Type*) [CommRing R] where
-  tqm : TwistedQuantizationMap R
+structure GlobalGluing (R : Type u) [CommRing R] where
+  tqm : TwistedQuantizationMap.{u, v, w} R
   -- Ref: [yekutieli2008] Main Theorem
   unique_patches : tqm.localData.numPatches > 0
-  VacuumWellDefined : Type*
+  VacuumWellDefined : Type x
   [instVac : Nonempty VacuumWellDefined]
 
 attribute [instance] GlobalGluing.instVac
 
 /-- The global algebra inherits a ring structure from the local data. -/
 -- Ref: [yekutieli2010] §4
-instance global_gluing {R : Type*} [CommRing R]
-    (gg : GlobalGluing R) : Ring gg.tqm.GlobalAlgebra :=
+instance global_gluing {R : Type u} [CommRing R]
+    (gg : GlobalGluing.{u, v, w, x} R) : Ring gg.tqm.GlobalAlgebra :=
   gg.tqm.instGlobalRing
 
 end QOU.Torsion
