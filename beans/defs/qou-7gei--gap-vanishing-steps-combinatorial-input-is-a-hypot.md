@@ -415,3 +415,9 @@ Unchanged. Items 1-5 are done on main. Item 6 (y = Markov-trace Wedderburn weigh
 
 - PR #15917 (issue #15916), branch claude/project-thread-0sld46: QOU/Core/WenzlWeightsAreYLambda.lean, lean-direct cone exit 0, axioms [propext, Classical.choice, Quot.sound], no sorry. `framework_threeRow_vanishing` (ℝ) and `gram_threeRow_vanishing` (T2 `ocneanuQ` over ℚ): y_λ = 0 on every ≥3-row shape at z_D, for all n ≥ 3. Base pin from the n=3 moment equations; dom from branching.
 - CORRECTION to item 4: `yw_nonneg` covers only two-row shapes. Nonnegativity on ≥3-row shapes is NOT derivable cell-wise (the z_D cell factor is negative at (3,0), zero at (2,0)), so it stays the named hypothesis `hpos3` (trace positivity). This bean stays open on that.
+
+## 2026-12-19 hpos3 follow-up (PR #15917, commit 18b70c0b21)
+
+- Correction to the note above: hpos3 IS provable cell-wise, through the zero factor at (2,0). But that proves the vanishing first, so it is not an independent input.
+- Literature: Wenzl 1988 Thm 3.6(a)(β), p. 379, proves positivity on diagrams with more than |k| rows the same way, by the zero factor at box (k+1,1). Temperley–Lieb (Jones–Wenzl) positivity needs the trace to factor through TL, which is again the vanishing. A row-by-row product has the same zero factor.
+- So no route is known that proves hpos3 without the conclusion. It stays a hypothesis of the moment-equation route; the unconditional vanishing remains `ocneanuWeight_conventionD_eq_zero_of_three_rows`. The only independent source would be a direct proof of tr(x x*) ≥ 0 at z_D on H_n(q), which no reference here gives.
