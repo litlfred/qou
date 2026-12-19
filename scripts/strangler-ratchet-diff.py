@@ -218,10 +218,26 @@ def _git_renamed_from(k: str, dropped: set[str]) -> str | None:
     return None
 
 
-def _entry_growth(rel: str, k: str, hv, bv) -> list[str]:
+def _entry_growth(rel: str, k: str, hv, bv, rename_lookup=None) -> list[str]:
     if isinstance(hv, dict) and isinstance(bv, dict):
-        return [f"{rel}: {k} {c} raised {bv.get(c, 0)} -> {n}"
-                for c, n in hv.items() if isinstance(n, int) and n > bv.get(c, 0)]
+        # A scoped baseline ({"paper": {path: n}, ...}) nests path keys one
+        # level down: follow a git rename there too, or a moved file's
+        # re-keyed entry reads as growth from 0.
+        dropped = set(bv) - set(hv)
+        out = []
+        for c, n in hv.items():
+            if not isinstance(n, int):
+                continue
+            prev = bv.get(c)
+            if prev is None and rename_lookup is not None:
+                old_c = rename_lookup(c, dropped)
+                if old_c is not None:
+                    dropped.remove(old_c)
+                    prev = bv[old_c]
+            prev = prev if isinstance(prev, int) else 0
+            if n > prev:
+                out.append(f"{rel}: {k} {c} raised {prev} -> {n}")
+        return out
     if isinstance(hv, int) and isinstance(bv, int) and hv > bv:
         return [f"{rel}: {k} raised {bv} -> {hv}"]
     return []
@@ -248,11 +264,11 @@ def baseline_growth(base_root: Path, rel: str, rename_lookup=_git_renamed_from) 
             old_k = rename_lookup(k, dropped)
             if old_k is not None:
                 dropped.remove(old_k)
-                out += _entry_growth(rel, k, he[k], be[old_k])
+                out += _entry_growth(rel, k, he[k], be[old_k], rename_lookup)
             else:
                 out.append(f"{rel}: baseline gained {k}")
         for k in sorted(set(he) & set(be)):
-            out += _entry_growth(rel, k, he[k], be[k])
+            out += _entry_growth(rel, k, he[k], be[k], rename_lookup)
         return out
     if isinstance(he, list) and isinstance(be, list):
         return [f"{rel}: baseline gained {k}" for k in sorted(set(map(str, he)) - set(map(str, be)))]
