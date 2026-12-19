@@ -404,3 +404,15 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+## 2026-12-19 — pole count proved (thread "Show the N44 split is free")
+
+Clause (1) now counts `n` tetrahedra, so the algebraic side must be a set of
+exactly `n` points. Proved over any integral domain with `q` a unit, sorry-free:
+`QOU/Core/QPochhammerPoleCount.lean` (`qDenom_roots_ncard`: exactly `n` roots
+when `q^d ≠ 1` for `0 < d < n`; `qDenom_roots_ncard_lt_of_root_of_unity`: fewer
+when some such `q^d = 1`). Audit `docs/audits/2026-12-19-qpochhammer-pole-count.md`.
+Local branch `claude/mfdq-pole-count-2026-12-19` (commit f0a3342dce6), not pushed:
+a math PR waits on the owner's card. All 14 strangler ratchets, nonexact and KG
+checks clean. Still open (do not close): the geometric half (existence of the
+`n`-tetrahedron triangulation, shapes seeded by the roots) and what `n` is.
