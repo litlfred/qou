@@ -13,10 +13,10 @@ there is a dual point `u₀, u ≥ 0` with `c = u₀ • e + Σ u i • g i` and
 `n u₀ = ⟪c, x⟫`. The proof homogenises the LP in `V × ℝ` and applies Mathlib's
 `ProperCone.hyperplane_separation_point`.
 
-The one input Mathlib does not have at this pin is that a finitely generated
-cone is closed. The main theorems take it as an explicit hypothesis, and
-`genCone_isClosed` states it with a citation (Weyl's theorem). The corollary
-`strong_duality` therefore depends on that one cited `sorry`.
+Mathlib at this pin does not have that a finitely generated cone is closed, so
+it is proved here (`genCone_isClosed`) via conic Carathéodory
+(`exists_linearIndepOn_rep`): the cone is a finite union of injective linear
+images of closed orthants. Everything is sorry-free.
 -/
 import Mathlib.Analysis.Convex.Cone.Dual
 import Mathlib.Analysis.InnerProductSpace.ProdL2
@@ -45,11 +45,106 @@ theorem mem_genCone {a : ι → E} {c : E} :
   · rintro ⟨u, hu, rfl⟩
     exact ⟨fun i => ⟨u i, hu i⟩, rfl⟩
 
-/-- **Weyl's theorem** (finitely generated cones are polyhedral, hence closed). -/
+omit [Fintype ι] in
+/-- **Conic Carathéodory.** A nonnegative combination over a finite set can be
+rewritten as a nonnegative combination over a linearly independent subset. -/
+theorem exists_linearIndepOn_rep [DecidableEq ι] (a : ι → E) (x : E) (T : Finset ι) :
+    ∀ u : ι → ℝ, (∀ i, 0 ≤ u i) → x = ∑ i ∈ T, u i • a i →
+      ∃ S : Finset ι, LinearIndepOn ℝ a (S : Set ι) ∧
+        ∃ v : ι → ℝ, (∀ i, 0 ≤ v i) ∧ x = ∑ i ∈ S, v i • a i := by
+  induction T using Finset.strongInduction with
+  | H T ih =>
+  intro u hu hx
+  by_cases hli : LinearIndepOn ℝ a (T : Set ι)
+  · exact ⟨T, hli, u, hu, hx⟩
+  rw [linearIndepOn_finset_iff] at hli
+  push_neg at hli
+  obtain ⟨μ, hμ, j, hjT, hj⟩ := hli
+  -- a dependency with a positive coefficient
+  obtain ⟨ν, hν, hjpos⟩ : ∃ ν : ι → ℝ, ∑ i ∈ T, ν i • a i = 0 ∧ 0 < ν j := by
+    rcases hj.lt_or_gt with h | h
+    · refine ⟨-μ, ?_, by simpa using h⟩
+      simp [neg_smul, Finset.sum_neg_distrib, hμ]
+    · exact ⟨μ, hμ, h⟩
+  set P := T.filter (fun i => 0 < ν i)
+  have hP : P.Nonempty := ⟨j, Finset.mem_filter.mpr ⟨hjT, hjpos⟩⟩
+  obtain ⟨i₀, hi₀, hmin⟩ := P.exists_min_image (fun i => u i / ν i) hP
+  obtain ⟨hi₀T, hi₀pos⟩ := Finset.mem_filter.mp hi₀
+  set θ := u i₀ / ν i₀
+  have hθ : 0 ≤ θ := div_nonneg (hu i₀) hi₀pos.le
+  set u' : ι → ℝ := fun i => if i ∈ T then u i - θ * ν i else u i
+  have hu' : ∀ i, 0 ≤ u' i := by
+    intro i
+    by_cases hiT : i ∈ T
+    · simp only [u', if_pos hiT]
+      by_cases hpos : 0 < ν i
+      · have := hmin i (Finset.mem_filter.mpr ⟨hiT, hpos⟩)
+        have := (le_div_iff₀ hpos).mp this
+        linarith
+      · have : θ * ν i ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hθ (not_lt.mp hpos)
+        linarith [hu i]
+    · simp only [u', if_neg hiT]; exact hu i
+  have hu'0 : u' i₀ = 0 := by
+    simp only [u', if_pos hi₀T, θ]
+    field_simp
+    ring
+  have hx' : x = ∑ i ∈ T.erase i₀, u' i • a i := by
+    rw [Finset.sum_erase _ (by rw [hu'0, zero_smul])]
+    have hsum : ∑ i ∈ T, u' i • a i = ∑ i ∈ T, (u i • a i - θ • (ν i • a i)) :=
+      Finset.sum_congr rfl fun i hi => by
+        simp only [u', if_pos hi, sub_smul, mul_smul]
+    rw [hsum, Finset.sum_sub_distrib, ← Finset.smul_sum, hν, smul_zero, sub_zero, hx]
+  exact ih _ (Finset.erase_ssubset hi₀T) u' hu' hx'
+
+/-- The cone over a finite set `S`, as the image of the nonnegative orthant. -/
+theorem isClosed_orthant_image [FiniteDimensional ℝ E] (a : ι → E) (S : Finset ι)
+    (hS : LinearIndepOn ℝ a (S : Set ι)) :
+    IsClosed ((Fintype.linearCombination ℝ (fun i : S => a i)) '' {v | ∀ i, 0 ≤ v i}) := by
+  have hker : LinearMap.ker (Fintype.linearCombination ℝ (fun i : S => a i)) = ⊥ := by
+    rw [LinearMap.ker_eq_bot']
+    intro m hm
+    have := (Fintype.linearIndependent_iff.mp hS) m (by simpa [Fintype.linearCombination_apply]
+      using hm)
+    exact funext this
+  have hcl : IsClosed {v : S → ℝ | ∀ i, 0 ≤ v i} := by
+    simp only [Set.setOf_forall]
+    exact isClosed_iInter fun i => isClosed_le continuous_const (continuous_apply i)
+  exact (LinearMap.isClosedEmbedding_of_injective hker).isClosedMap _ hcl
+
+/-- **Finitely generated cones are closed** (in finite dimension). Proof: by
+conic Carathéodory the cone is the finite union, over linearly independent
+subsets, of injective linear images of closed orthants. -/
 theorem genCone_isClosed [FiniteDimensional ℝ E] (a : ι → E) :
     IsClosed (genCone a : Set E) := by
-  -- Ref: [schrijver1986theory] Ch. 7 (Farkas–Minkowski–Weyl theorem): a finitely generated cone is polyhedral, hence closed.
-  sorry
+  classical
+  have heq : (genCone a : Set E) = ⋃ S : Finset ι,
+      if LinearIndepOn ℝ a (S : Set ι) then
+        (Fintype.linearCombination ℝ (fun i : S => a i)) '' {v | ∀ i, 0 ≤ v i}
+      else ∅ := by
+    ext c
+    simp only [SetLike.mem_coe, Set.mem_iUnion]
+    constructor
+    · intro hc
+      obtain ⟨u, hu, rfl⟩ := mem_genCone.mp hc
+      obtain ⟨S, hS, v, hv, hx⟩ :=
+        exists_linearIndepOn_rep a (∑ i, u i • a i) Finset.univ u hu rfl
+      refine ⟨S, ?_⟩
+      rw [if_pos hS]
+      refine ⟨fun i => v i, fun i => hv i, ?_⟩
+      rw [Fintype.linearCombination_apply, hx]
+      exact Finset.sum_coe_sort S (fun i => v i • a i)
+    · rintro ⟨S, hS⟩
+      split_ifs at hS with h
+      · obtain ⟨v, hv, rfl⟩ := hS
+        rw [Fintype.linearCombination_apply]
+        exact Submodule.sum_mem _ fun i _ =>
+          (genCone a).smul_mem (hv i) (Submodule.subset_span ⟨(i : ι), rfl⟩)
+      · exact absurd hS (Set.notMem_empty c)
+  rw [heq]
+  refine isClosed_iUnion_of_finite fun S => ?_
+  split_ifs with h
+  · exact isClosed_orthant_image a S h
+  · exact isClosed_empty
 
 /-- **Homogeneous Farkas lemma**, given closedness of the generated cone. -/
 theorem farkas_of_isClosed [FiniteDimensional ℝ E] (a : ι → E) (c : E)
@@ -144,8 +239,7 @@ theorem strong_duality_of_closed [FiniteDimensional ℝ V] (c e : V) (g : ι →
   · rw [hfst, sub_smul]; abel
   · simp only [u₀]; linarith
 
-/-- **Strong duality** for the operator-selection LP. Depends on the cited
-`genCone_isClosed`. -/
+/-- **Strong duality** for the operator-selection LP. -/
 theorem strong_duality [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n : ℝ)
     (x : V) (hx1 : ⟪e, x⟫_ℝ = n) (hxg : ∀ i, 0 ≤ ⟪g i, x⟫_ℝ)
     (hopt : ∀ y, ⟪e, y⟫_ℝ = n → (∀ i, 0 ≤ ⟪g i, y⟫_ℝ) → ⟪c, x⟫_ℝ ≤ ⟪c, y⟫_ℝ) :
