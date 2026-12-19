@@ -2,7 +2,7 @@
 # qou-694w
 $schema: bean/1.0.0
 title: 'GAP: q0 proton pin carries factor 2, F_Bor normalisation and fitted -12'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -34,3 +34,6 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 
 ## Claim 2026-12-19 14:45Z (thread "Finish flavour mass PRs")
 Claimed on sibling relay. Time-boxed angle: test, preregistered and in exact arithmetic, whether the [3]_q!/q^3 normaliser (= Schur element c_sign of the sign block, which has Markov weight y_(1^3)=0 under convention D) arises from comparing tr_M with the symmetrising trace tau = sum chi/c_chi on beta_Bor, with no k chosen. Any result that moves q0 goes to the owner on a card; no q0 change without the owner's tap.
+
+## Result 2026-12-19 15:05Z — symmetrising-trace angle, scope (a) negative
+Preregistered (b5206e757e) and run (fe57012457) on branch claude/q0-pin-symmetrising-trace-2026-12-19; audit docs/audits/2026-12-19-q0-pin-normaliser-symmetrising-trace.md. Exact sympy over Q(q). F_Bor = |tr_M(beta_Bor)|[3]_q!/q^3 is NOT +-q^m times tau(beta), tau_TL(beta) (TL quotient), or any block share chi_lambda(beta)/c_lambda: 0 of 5. Reason: F_Bor carries the irreducible P(q)=q^12-3q^10+2q^8-4q^6+2q^4-3q^2+1 (q-form of 4+h^2-3h^4-h^6), dividing none of the candidates. Normaliser stays asserted; pin unchanged. PR waits on owner card (math PR rule). Bean stays open: a, k, c remain underived. Claim released after this angle.
