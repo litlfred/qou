@@ -49,9 +49,14 @@ def main():
     lam = ce.LAMBDA_BAR_PI_FM
     r0_fcc = (3 / (4 * mp.pi * mp.sqrt(2))) ** (mp.mpf(1) / 3) * mp.mpf(3) / 2 * lam
     ef_fcc, ef_sph = eps_f(r0_fcc, m_nuc), eps_f(lam, m_nuc)
-    pair = mp.mpf(cc.nstr(t1_pair_bonus()["P_MeV"], 13))
+    t1 = t1_pair_bonus()
+    pair = mp.mpf(cc.nstr(t1["P_MeV"], 13))
+    # Amendment 1: singlet scalar of prop:isospin-singlet-binds-more, same q0 and U1 as t1_pair_bonus
+    q_r = t1["q0"]
+    mu_minus = (q_r - q_r ** 3 / (q_r ** 2 + 1)) / (q_r + 1 / q_r)  # exact rational at the pinned q0
+    pair0 = -mp.mpf(cc.nstr(t1["U1_MeV"], 13)) * mp.log(mp.mpf(mu_minus.numerator) / mu_minus.denominator)
     consts = {"eps_F_FCC": ef_fcc, "a_kin_FCC": ef_fcc / 3, "eps_F_sphere": ef_sph,
-              "a_kin_sphere": ef_sph / 3, "pair_bonus_P": pair}
+              "a_kin_sphere": ef_sph / 3, "pair_bonus_P": pair, "singlet_pair_bonus_P0": pair0}
     print({k: mp.nstr(v, 12) for k, v in consts.items()})
 
     def dB_arm(arm, parent, daughter):
@@ -69,10 +74,14 @@ def main():
             if arm == "L+P":
                 c = ladder_coeff(n_n, z, True)
                 return -ef_fcc * mp.mpf(c.numerator) / c.denominator + pair * (n_n // 2 + z // 2)
+            if arm == "L0+P+P0":
+                c = ladder_coeff(n_n, z, False)
+                oo = 1 if (n_n == z and z % 2) else 0
+                return -ef_fcc * mp.mpf(c.numerator) / c.denominator + pair * (n_n // 2 + z // 2) + pair0 * oo
             raise ValueError(arm)
         return b(daughter) - b(parent)
 
-    arms = ["K-FCC", "K-sphere", "L", "L0", "L+P"]
+    arms = ["K-FCC", "K-sphere", "L", "L0", "L+P", "L0+P+P0"]
     nuc = {"A3": ((2, 1), (1, 2)), "A6": ((4, 2), (3, 3))}
     out = {"constants": {k: mp.nstr(v, 20) for k, v in consts.items()}, "shift_dB": {}, "rows": {}}
     for key, (par, dau) in nuc.items():

@@ -55,3 +55,22 @@ Constants (corpus formulas, m_N from `canonical_mass`): ε_F(FCC) 35.0231, a_kin
 
 Scope (a): this tests whether existing corpus terms close the gap as they stand. It does not
 show that no derivation can.
+
+## Amendment 1 result: singlet pair arm L0 + P + P0
+
+P0 = −U₁ ln μ₋ = 6.2878 MeV (μ₋ from prop:isospin-singlet-binds-more, same U₁ and q₀ as the
+like-pair bonus P = 1.2785). Shift in B(⁶Li) − B(⁶He): 0 (ladder) − 1.2785 (one fewer like pair)
++ 6.2878 (one singlet pair) = +5.0093 MeV. Cancels on A = 3.
+
+| lift, Coulomb basis | Q, L0 + P + P0 |
+|---|---|
+| positive, site sum | 4.345 |
+| positive, production q₀² | 4.241 |
+| negative, site sum | 4.365 |
+| negative, production q₀² | 4.261 |
+
+As predicted, it overshoots, by 0.74–0.86 MeV, and fails S4. It is the nearest of the six arms
+and the only one that names the T = 0 pair the first run found missing. One check against it:
+P0 = 6.29 MeV is almost three times the deuteron binding (2.22 MeV), so read as a per-pair
+binding it is too large on its own. It is a Reading by analogy with conj:t1-interface-pairing,
+with no Lean class, and is not wired anywhere.
