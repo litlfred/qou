@@ -4,7 +4,7 @@ Date: 2026-12-19. Branch `claude/condensed-flavour-w-2026-12-19`.
 Preregistration: `computations/eightfold_way/PREREGISTRATION_condensed_flavour_w.md`
 (commit fc1eeb8909, before the first run).
 Probe: `computations/eightfold_way/condensed_flavour_w_local_modules_probe.py`;
-witness `condensed-flavour-w-local-modules.witness.json` (mpmath 50 dps, no measured input,
+witness `condensed-flavour-w-local-modules.witness.json` (exact arithmetic in Q(ζ_L), L = 8(k+2), square roots via Gauss sums; no measured input,
 `fitted_parameters = 0`).
 
 ## 0. Answer
