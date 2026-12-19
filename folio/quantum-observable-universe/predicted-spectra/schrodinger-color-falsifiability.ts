@@ -32,4 +32,10 @@ export default remark({
         "(correcting a prior `ln(q_0)` conflation `0.1043` / `9.59`).",
     },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/schrodinger_color_bujack_q0_probe.py",
+    witness: "computations/probes/schrodinger-color-bujack-q0.witness.json",
+    status: "experimental",
+  },
 });

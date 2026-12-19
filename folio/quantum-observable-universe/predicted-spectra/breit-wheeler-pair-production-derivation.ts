@@ -46,4 +46,10 @@ export default remark({
         "longer presents closing the 1.6 % gap as evidence.",
     },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/photon_chiral/photon_chiral_ports_probe.py",
+    witness: "computations/probes/photon_chiral/photon-chiral-ports.witness.json",
+    status: "experimental",
+  },
 });
