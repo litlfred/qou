@@ -57,3 +57,6 @@ The comparison was not run, because its input is superseded.
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-19 result (PR #15905)
+Digitised the [platter2005tjon] Fig. 2 band from tjonalpha2.ps (two lines, slopes 3.817 and 3.961; the axis check against the experiment cross passes). All four Fujita–Miyazawa arms (B_t 8.57–8.65, B_α 28.32–28.51 MeV) lie INSIDE the band. The unspliced 3D pair (9.132, 27.063) lies outside the plotted B_t range and below the extended lower line. The probe was preregistered and the outcome matched. Scope (a): consistent with the band, not derived from it. Probe computations/deltalambda/tjon_band_position_probe.py. Done when PR #15905 merges.
