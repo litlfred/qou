@@ -1,15 +1,14 @@
 ---
 # qou-agvb
-$schema: bean/1.0.0
 title: Witness provenance is spelled THREE ways (scriptFile / computation / producer) — 139 live witnesses carry none; every orphan count so far keyed on one field
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T04:18:51Z
 parent: qou-5vkl
 ---
 
@@ -125,3 +124,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+2026-12-19: claimed by thread 'Drain citation and exposition beans' (session_0151ZZJyjnZMK9NuavehPVTU). First step: measure which provenance key the tooling reads.
