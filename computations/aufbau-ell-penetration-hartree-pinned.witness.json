@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T04:39:29.528737+00:00",
-  "commitSha": "c8987eabca67062b9b72d6d34eef051108bfbc46",
+  "computedAt": "2026-12-19T05:15:25.459429+00:00",
+  "commitSha": "984f049d416ec34d29cf8077ed76a253ba809057",
   "assertions": [
     {
       "name": "markov_weight_rises_with_ell",
@@ -23,7 +23,7 @@
   "durationMs": 6,
   "computation": "aufbau-ell-penetration-hartree-pinned",
   "scriptFile": "aufbau_ell_penetration_hartree_pinned.py",
-  "scriptHash": "064e943fc091",
+  "scriptHash": "0ab66d050f14",
   "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
@@ -49,8 +49,8 @@
   "description": "Grades the e-e screening by the bar-even (involution-symmetric) Markov weight [2l+1]_q and pins its coupling to the derived Hartree scale (eps=E_Hartree, eps/Ry=2, no fit). Sign is correct (penetration), but at the physical Hartree coupling a FLAT [2l+1]_q screening overshoots; the noble-gas window sits far below the Hartree scale, localizing the remaining input as the radial core-overlap envelope (~1/n^3).",
   "parameters": {
     "q0": "1.10997858275138080759166909561",
-    "E_HARTREE_EV": "27.211411695916652",
-    "Ry_eV": "13.605705847958326",
+    "E_HARTREE_EV": "27.211411695916652269",
+    "Ry_eV": "13.605705847958326134",
     "eps_pinned_over_Ry": "2.0"
   },
   "data": {
