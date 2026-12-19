@@ -152,3 +152,28 @@ so the choice is unique.
 **Tests.** (a) At `q = 1` the values must reduce to the stage-2 values (0, 4/3; −1/3, 1).
 (b) Is the 2 × 2 covariant block still diagonalisable with real eigenvalues at `q₀`? (c) Does n − p
 move away from the stage-2 value, and by how much? Nothing is tuned. The scale stays open.
+
+## Spin route, stage 3: result
+
+Probe: `computations/qcov/qcov_spin_route_gl4_qexchange_probe.py`. It uses exact fractions at rational `q`
+and mpmath at `q₀`. The same code with the classical swap reproduces stage 2 (n − p ≈ −0.332133 at
+`q₀`), which is the cross-check.
+
+| `q` | proton block: trace, det | neutron block: trace, det |
+|---|---|---|
+| 1 | 4/3, 0 | 2/3, −1/3 |
+| 3/2 | 139640/140049, 4669568/167638653 | 44978/140049, −14125/75411 |
+| 2 | 862/945, 376/11907 | 44/189, −1357/8505 |
+
+- **(a) passes.** At `q = 1` the eigenvalues are 0 and 4/3 (proton side) and −1/3 and 1 (neutron
+  side), the same as stage 2 and DGG.
+- **(b) passes.** Both blocks have real eigenvalues at `q₀`: proton ≈ 0.0035472 and 1.2071399,
+  neutron ≈ −0.3290912 and 0.8720423.
+- **(c)** n − p on the branch that tends to the `J = 1/2` states is ≈ **−0.335098** at `q₀`, against
+  −0.332133 with the classical swap and −1/3 at `q = 1`. So the deformation of the exchange moves
+  it by about 0.9 %, in the opposite direction from the deformation of the braiding. Unlike in
+  stage 2, the Δ⁰ value is no longer exactly −1/3 at generic `q`.
+
+The two exchange choices (classical swap, Hecke exchange) give different numbers at `q₀`. Nothing in
+the model picks one of them. Both stay recorded, and choosing between them by comparison with data
+would be a fit. The scale is still open.
