@@ -81,23 +81,31 @@ theorem sub_inv_ne_zero (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) : q - q⁻¹ 
 /-- `[2]_q = q + q⁻¹` — the convention-fixing case (AGENTS.md §7aa). -/
 theorem qb_two_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     qb q 2 = q + q⁻¹ := by
-  rw [qb, div_eq_iff (sub_inv_ne_zero q hq hq2)]; field_simp; ring
+  rw [qb, div_eq_iff (sub_inv_ne_zero q hq hq2)]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- `[3]_q = q² + 1 + q⁻²`. This is the quantity the whole comparison reduces
 to, so it is worth having in expanded form. -/
 theorem qb_three_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     qb q 3 = q ^ 2 + 1 + (q ^ 2)⁻¹ := by
-  rw [qb, div_eq_iff (sub_inv_ne_zero q hq hq2)]; field_simp; ring
+  rw [qb, div_eq_iff (sub_inv_ne_zero q hq hq2)]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- `[4]_q = q³ + q + q⁻¹ + q⁻³`. -/
 theorem qb_four_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     qb q 4 = q ^ 3 + q + q⁻¹ + (q ^ 3)⁻¹ := by
-  rw [qb, div_eq_iff (sub_inv_ne_zero q hq hq2)]; field_simp; ring
+  rw [qb, div_eq_iff (sub_inv_ne_zero q hq hq2)]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q - q⁻¹)*(q + q⁻¹)) * (mul_inv_cancel₀ hq)
 
 /-- `[5]_q = q⁴ + q² + 1 + q⁻² + q⁻⁴`. -/
 theorem qb_five_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     qb q 5 = q ^ 4 + q ^ 2 + 1 + (q ^ 2)⁻¹ + (q ^ 4)⁻¹ := by
-  rw [qb, div_eq_iff (sub_inv_ne_zero q hq hq2)]; field_simp; ring
+  rw [qb, div_eq_iff (sub_inv_ne_zero q hq hq2)]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q - q⁻¹)*(q^2 + q*q⁻¹ + q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **The general shift identity.** `[n+1]_q [n+3]_q − [n]_q [n+4]_q = [3]_q`
 for **every** `n` — the right-hand side does not depend on `n`.
@@ -110,14 +118,11 @@ always by the same amount. -/
 theorem qb_shift_identity (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (n : ℕ) :
     qb q (n + 1) * qb q (n + 3) - qb q n * qb q (n + 4) = qb q 3 := by
   have hd : q - q⁻¹ ≠ 0 := sub_inv_ne_zero q hq hq2
-  have hpn : q ^ n ≠ 0 := pow_ne_zero _ hq
-  have e1 : q ^ (n + 1) = q ^ n * q ^ 1 := pow_add q n 1
-  have e3 : q ^ (n + 3) = q ^ n * q ^ 3 := pow_add q n 3
-  have e4 : q ^ (n + 4) = q ^ n * q ^ 4 := pow_add q n 4
-  simp only [qb, e1, e3, e4, div_mul_div_comm, div_sub_div_same]
-  rw [div_eq_div_iff (mul_ne_zero hd hd) hd]
-  field_simp
-  ring
+  have ed : (q - q⁻¹) * (q - q⁻¹)⁻¹ = 1 := mul_inv_cancel₀ hd
+  have eX : q ^ n * q⁻¹ ^ n = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
+  simp only [qb, div_eq_mul_inv, ← inv_pow, pow_add]
+  linear_combination (q ^ 3 - q⁻¹ ^ 3) * (q - q⁻¹)⁻¹ * (q ^ n * q⁻¹ ^ n) * ed
+    + (q ^ 3 - q⁻¹ ^ 3) * (q - q⁻¹)⁻¹ * eX
 
 /-- **The identity.** `[2]_q [4]_q − [1]_q [5]_q = [3]_q`.
 

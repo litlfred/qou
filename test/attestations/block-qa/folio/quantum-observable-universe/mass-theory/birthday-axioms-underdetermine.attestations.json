@@ -25,6 +25,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine.birthday_axioms_underdetermine proves the two-valued beta on R* satisfies all six birthday axioms (zero, one, negation, sum bound, average bound, reals <= omega) and is not Conway's: beta 2 = 1 and omega (above every natural) has beta < omega. The old ref proved the average bound only. The limit-transfer discussion in the statement is commentary, not part of the italic claim."
+      },
+      {
+        "field_hash": {
+          "md": "15f2ded5af2b",
+          "ts": "0bfcb6c2361a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:11:32.184Z (md hash 159eba54789e) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:11:32.184Z",
+          "md": "159eba54789e"
+        }
       }
     ]
   }

@@ -20,11 +20,12 @@ identities and predictions formalized in
    - Bring Seifert-Hodge zero-mode for `{T(2,4), T(2,6), T(2,8)}` (`g_W+g_Z+g_H = 1+2+3 = 6`):
      `2(g_W + g_Z + g_H) / Area(Σ₄) = 12 / (12π) = 1 / π = (3/2) · (2/(3π)) = 0.318309886...`
    - 1-loop Schwinger/Habiro self-consistency fixed-point equation (`α_v = 1/N_v = m_p/v`):
-     `1 / α_v = T_EW(q₀) - α_v · H · (1 - ℏ_q² · α_v)`, `H = [2]_{q₀}/(8π)`.
+     `1 / α_v = T_EW(q₀) - α_v · H · (1 - h² · α_v)`, `H = [2]_{q₀}/(8π)`, `h = q₀ - q₀⁻¹`
+     (corpus skein contraction; owner ruling 2026-12-18, the former `ℏ_q²` is excluded).
    - Solution at proton-pinned `q₀`:
-     `N_v = 262.418168819...` (vs `v_exp / m_p = 262.418176527...`, `-29.37 ppb`, `-0.114 σ`),
-     `v   = 246.219643562... GeV` (vs `246.219650794(63) GeV`, `-29.37 ppb`, `-0.114 σ`),
-     `G_F = 1.1663787685... × 10^{-5} GeV^{-2}` (vs `1.1663787(6) × 10^{-5} GeV^{-2}`, `+58.74 ppb`, `+0.114 σ`).
+     `N_v = 262.418168859...` (vs `v_exp / m_p = 262.418176527...`, `-29.22 ppb`, `-0.114 σ`),
+     `v   = 246.219643599... GeV` (vs `246.219650794(63) GeV`, `-29.22 ppb`, `-0.114 σ`),
+     `G_F = 1.1663787682... × 10^{-5} GeV^{-2}` (vs `1.1663787(6) × 10^{-5} GeV^{-2}`, `+58.44 ppb`, `+0.114 σ`).
 
 3. **Reconciliation of `W`-Anchor and `Z`-Anchor Higgs Mass Predictions & `m_Z / m_W` Ratio**:
    - Dressing the `W → Z` genus step by `([2]_{q₀}/2)² = 1 + h₀²/4` gives
@@ -154,7 +155,8 @@ def main() -> None:
         source="ElectroweakBringSchwingerBridge.ewBringZeroMode_eq_three_halves_bringZeroMode",
     )
 
-    # 3. Electroweak VEV fixed-point cubic: 1/alpha_v = T_EW - alpha_v * H * (1 - hbar_q^2 * alpha_v)
+    # 3. Electroweak VEV fixed-point cubic: 1/alpha_v = T_EW - alpha_v * H * (1 - h^2 * alpha_v),
+    #    h = q - 1/q (owner ruling 2026-12-18: c = h^2, the corpus skein contraction)
     N_v_exp = v_exp / m_p_gev
     N_v_bare = q0 * q4 * q6 * q8
     N_v_dressed_tree = N_v_bare * (q2 / mpf(2))
@@ -163,7 +165,7 @@ def main() -> None:
 
     def ew_cubic(alpha_v: mpf) -> mpf:
         return (
-            (hbar_q ** 2) * H_hab * (alpha_v ** 3)
+            (h0 ** 2) * H_hab * (alpha_v ** 3)
             - H_hab * (alpha_v ** 2)
             + T_EW * alpha_v
             - mpf(1)
@@ -172,15 +174,15 @@ def main() -> None:
     import sys as _sx; from pathlib import Path as _Px  # noqa: E401
     _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
     from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
-    # 1/a = T_EW - a H (1 - hbar^2 a): s = -1
-    alpha_v_root = schwinger_branch(T_EW, H_hab, hbar_q ** 2, s=-1)
+    # 1/a = T_EW - a H (1 - h^2 a): s = -1
+    alpha_v_root = schwinger_branch(T_EW, H_hab, h0 ** 2, s=-1)
     N_v_pred = mpf(1) / alpha_v_root
     v_pred_gev = N_v_pred * m_p_gev
     G_F_pred = mpf(1) / (mp.sqrt(mpf(2)) * (v_pred_gev ** 2))
 
     # Fixed-point equivalence check
     fp_lhs = mpf(1) / alpha_v_root
-    fp_rhs = T_EW - alpha_v_root * H_hab * (mpf(1) - (hbar_q ** 2) * alpha_v_root)
+    fp_rhs = T_EW - alpha_v_root * H_hab * (mpf(1) - (h0 ** 2) * alpha_v_root)
     wb.add_assertion(
         name="ewFixedPoint_iff_cubic_residual",
         computed=fmt(fp_lhs),
