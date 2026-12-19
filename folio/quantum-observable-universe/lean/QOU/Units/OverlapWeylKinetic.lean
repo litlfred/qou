@@ -10,7 +10,9 @@ satisfied by the overlap operator (Neuberger, hep-lat/9707022), and the chiral p
 turn the one surviving Dirac species into one Weyl species (Luscher 1998). Preregistration:
 `computations/probes/doubler_free_weyl/PREREGISTRATION.md` (tests W1-W6).
 
-No measured value enters. The overlap is a **premise** (a named choice that replaces
+No measured value enters. The overlap is a **premise** (the held N66; see
+`QOU.StandardModel.ReebDomainWallGinspargWilsonChiralN66N32`, which already proves W3-W4 for any two
+involutions; this file adds W2, W5, all-d W1/W6 and H1-H2) (a named choice that replaces
 `{D, γ5} = 0` by the Ginsparg-Wilson relation), not a consequence of the Hecke/Bring algebra; its
 locality (exponential, Hernandez-Jansen-Luscher 1999) is cited, not proved here.
 
@@ -286,5 +288,52 @@ theorem cornerOverlap_doubler (r m : K) (hm : 0 < m) (hmr : m < 2 * r) (n : ℕ)
   unfold cornerOverlap sgn; rw [if_pos this]; norm_num
 
 end Corners
+
+/-! ## H1, H2: the Hecke channel sign is the overlap sign of the Wilson kernel on one generator
+
+Addendum to the preregistration. `σ^2 = hσ + 1` with `h = q - q⁻¹`, `c = q + q⁻¹`, and the channel
+sign `E = 2σ - h` (`E^2 = c^2`, held in `ElectroweakCarrierBarParts`). The eigenvalues of `σ` are
+`q` and `-q⁻¹`, real, so this is the transfer (extra) direction, not the Brillouin torus. -/
+
+section HeckeSign
+
+variable {R : Type*} [CommRing R]
+
+/-- **H1a.** The Wilson symbol on `σ` (`σ⁻¹ = σ - h`) is `2 - E`. -/
+theorem hecke_wilson_symbol (σ q qi : R) :
+    2 - σ - (σ - (q - qi)) = 2 - (2 * σ - (q - qi)) := by ring
+
+/-- **H1b.** `(W - m)(-E) = (c + m - 2)(σ + q⁻¹) + (c - m + 2)(q - σ)` on the Hecke quadratic: the
+kernel times the channel sign is a positive combination of the two (scaled) eigenprojections
+exactly when `2 - c < m < 2 + c`. -/
+theorem hecke_wilson_times_sign (σ q qi m : R) (hq : q * qi = 1)
+    (hσ : σ ^ 2 = (q - qi) * σ + 1) :
+    (2 - (2 * σ - (q - qi)) - m) * (-(2 * σ - (q - qi)))
+      = ((q + qi) + m - 2) * (σ + qi) + ((q + qi) - m + 2) * (q - σ) := by
+  linear_combination (4 : R) * hσ + (-(4 : R)) * hq
+
+/-- The scaled eigenprojections: `(σ + q⁻¹)(q - σ) = 0`, `(σ + q⁻¹)^2 = c(σ + q⁻¹)`,
+`(q - σ)^2 = c(q - σ)`, and they sum to `c`. -/
+theorem hecke_projections (σ q qi : R) (hq : q * qi = 1) (hσ : σ ^ 2 = (q - qi) * σ + 1) :
+    (σ + qi) * (q - σ) = 0 ∧ (σ + qi) ^ 2 = (q + qi) * (σ + qi) ∧
+      (q - σ) ^ 2 = (q + qi) * (q - σ) ∧ (σ + qi) + (q - σ) = q + qi := by
+  refine ⟨?_, ?_, ?_, by ring⟩
+  · linear_combination (-1 : R) * hσ + hq
+  · linear_combination hσ + (-1 : R) * hq
+  · linear_combination hσ + (-1 : R) * hq
+
+/-- **H2.** The one-generator Hecke overlap with scalar chirality, `D = c - E = 2(q - σ)`, kills
+the `q` branch and is `2c` times the projector on the `-q⁻¹` branch: `D(σ + q⁻¹) = 0`,
+`D^2 = 2c D`. -/
+theorem hecke_overlap (σ q qi : R) (hq : q * qi = 1) (hσ : σ ^ 2 = (q - qi) * σ + 1) :
+    (q + qi) - (2 * σ - (q - qi)) = 2 * (q - σ) ∧
+      2 * (q - σ) * (σ + qi) = 0 ∧
+      (2 * (q - σ)) ^ 2 = 2 * (q + qi) * (2 * (q - σ)) := by
+  obtain ⟨h1, -, h3, -⟩ := hecke_projections σ q qi hq hσ
+  refine ⟨by ring, ?_, ?_⟩
+  · linear_combination (2 : R) * h1
+  · linear_combination (4 : R) * h3
+
+end HeckeSign
 
 end QOU.Units.OverlapWeylKinetic
