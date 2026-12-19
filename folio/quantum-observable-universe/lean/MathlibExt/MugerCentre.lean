@@ -248,7 +248,7 @@ descends to the trace monoid. -/
 def TraceMonoid.lift {M : Type*} [Monoid M] (φ : α → M)
     (hφ : ∀ a b, I a b → φ a * φ b = φ b * φ a) : TraceMonoid I →* M :=
   (conGen (commRel I)).lift (FreeMonoid.lift φ) (by
-    apply Con.conGen_le
+    refine Con.conGen_le.2 ?_
     rintro x y ⟨a, b, hab, rfl, rfl⟩
     simp [Con.ker_rel, hφ a b hab])
 
