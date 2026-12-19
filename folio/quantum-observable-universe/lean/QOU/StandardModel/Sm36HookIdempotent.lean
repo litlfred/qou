@@ -72,7 +72,7 @@ theorem a_sym : D.a * sym D = D.q • sym D := by
   have h1 := D.rela; have h2 := D.relb; have hb := D.braid
   unfold sym
   have e1 : D.a * (D.a * D.b) = D.b + (D.q - D.qi) • (D.a * D.b) := by
-    rw [← mul_assoc, h1]; simp [add_mul, smul_mul_assoc]
+    rw [← mul_assoc, h1]; simp [add_mul]
   have e2 : D.a * (D.b * D.a) = D.a * D.b * D.a := by rw [mul_assoc]
   have e3 : D.a * (D.a * D.b * D.a) = D.b * D.a + (D.q - D.qi) • (D.a * D.b * D.a) := by
     rw [← mul_assoc, ← mul_assoc, h1]; simp [add_mul, smul_mul_assoc, mul_assoc]

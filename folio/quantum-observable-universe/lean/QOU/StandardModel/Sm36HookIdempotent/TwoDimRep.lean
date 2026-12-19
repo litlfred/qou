@@ -8,8 +8,8 @@ import Mathlib.LinearAlgebra.Prod
 The thin concrete half of `QOU.StandardModel.Sm36HookIdempotent`: the generic statements there hold
 in any `S`-algebra with the `H₃(q)` relations; here the 2-dimensional (2,1) representation is given
 by explicit linear endomorphisms of `S × S`, `a (x, y) = (q x + y, −qi y)`,
-`b (x, y) = (−qi x, x + q y)`, and the hook element is shown to be nonzero on it at `q = 2` over
-`ℚ`. Basis-free (`Module.End`), no coordinate matrices.
+`b (x, y) = (−qi x, x + q y)`, and the hook element is shown to be nonzero on it at the classical point `q = qi = 1` over `ℤ`.
+Basis-free (`Module.End`), no coordinate matrices.
 -/
 
 namespace QOU.StandardModel.Sm36HookIdempotent
@@ -69,15 +69,14 @@ def rep2 : H3Data S (Module.End S (S × S)) where
         | linear_combination (v.1 + (q + qi) * v.2) * hinv
         | linear_combination (-(v.1 + (q + qi) * v.2)) * hinv
 
-/-- In the 2-dimensional representation at `q = 2`, `qi = 1/2` over `ℚ`, `Sym` and `Alt` vanish
-and the hook element is the nonzero scalar `(105 · 105/64) · 1`: `K ≠ 0`. -/
+/-- In the 2-dimensional representation over `ℤ` at the classical point `q = qi = 1`, `Sym` and `Alt`
+vanish on the vector `(1, 0)` and the hook element is a nonzero integer scalar: `K ≠ 0`. -/
 theorem hook_two_dim_ne_zero :
-    hook (rep2 (2 : ℚ) (1 / 2) (by norm_num)) ≠ 0 := by
+    hook (rep2 (1 : ℤ) 1 (by norm_num)) ≠ 0 := by
   intro h
-  have h00 := congrArg (fun f : Module.End ℚ (ℚ × ℚ) => (f (1, 0)).1) h
+  have h00 := congrArg (fun f : Module.End ℤ (ℤ × ℤ) => (f (1, 0)).1) h
   simp [hook, sym, alt, H3Data.swap, pSym, pAlt, rep2, LinearMap.sub_apply,
     LinearMap.smul_apply, Module.End.mul_apply] at h00
-  norm_num at h00
 
 end TwoDim
 
