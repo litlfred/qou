@@ -34,3 +34,9 @@ equivariant commutant). Ref: [kuperberg1996spiders].
 **Next honest step:** prove `product_form` from the commutant decomposition
 End_{Gf×Gc}(U⊗U) = End_{Gf}(V⊗V) ⊗ End_{Gc}(W⊗W) plus Yang–Baxter (rank-one-tensor argument), at least
 for W = R³ with the U_p(gl3) generators; or find a counterexample (a sum of two product terms solving YB).
+
+## 2026-12-19 progress (thread "Finish colour SU(3) and strong CP")
+- Reduction proved symbolically (branch `claude/rank2-deligne-product-form-2026-12-19`, commit 25fe93746; preregistered probe `computations/probes/rank2_deligne_product_form/`, audit `docs/audits/2026-12-19-rank2-deligne-product-form-reduction.md`).
+- Assuming the gauge commutant on U ⊗ U is span{1,g} ⊗ span{1,h}: every invertible braided S = a + bg + ch + dgh has ad = bc (product form) whenever pq(q²−1)(q²+1)(p²+1)(p⁴+p²+1) ≠ 0. 18/18 non-product ratio patterns give the unit ideal.
+- Exceptions only at q = ±1 or [3]_p = 0. p = q is NOT exceptional.
+- Still open (do not complete): the commutant input (quantum Schur–Weyl, 2 factors) and a Lean statement. Next: ring-first Lean of the 18-case split.
