@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T00:36:18.740Z",
+  "generated": "2026-12-19T01:06:54.392Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -3343,6 +3343,15 @@
     },
     {
       "slug": "named-choice-n68",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n69",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
       "section": "For physicists",
