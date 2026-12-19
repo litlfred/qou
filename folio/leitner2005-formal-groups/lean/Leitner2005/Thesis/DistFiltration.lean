@@ -312,13 +312,13 @@ variable {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
 omit [CommRing R] in
 lemma pairIdx_apply_zero (d e : ι →₀ ℕ) (i : ι) : pairIdx d e (0, i) = d i := by
   simp only [pairIdx, Finsupp.add_apply]
-  rw [show ((0 : Fin 2), i) = blk 0 i from rfl, Finsupp.mapDomain_apply (blk_injective 0),
+  rw [show ((0 : Fin 2), i) = blk 0 i from rfl, Finsupp.mapDomain_apply_of_injective (blk_injective 0),
     Finsupp.mapDomain_notin_range _ _ (by rintro ⟨x, hx⟩; simp [blk] at hx), add_zero]
 
 omit [CommRing R] in
 lemma pairIdx_apply_one (d e : ι →₀ ℕ) (i : ι) : pairIdx d e (1, i) = e i := by
   simp only [pairIdx, Finsupp.add_apply]
-  rw [show ((1 : Fin 2), i) = blk 1 i from rfl, Finsupp.mapDomain_apply (blk_injective 1),
+  rw [show ((1 : Fin 2), i) = blk 1 i from rfl, Finsupp.mapDomain_apply_of_injective (blk_injective 1),
     Finsupp.mapDomain_notin_range _ _ (by rintro ⟨x, hx⟩; simp [blk] at hx), zero_add]
 
 omit [CommRing R] [Finite ι] in

@@ -19,6 +19,9 @@ import QOU.Observations.ClassicalLimitStpart
 import QOU.Observations.ShellClosureNfTermCount
 import ToricConicOpt.LpDualityHypothesisClass
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Constructive Algebraic & Rational-Certificate Bridge Discharges (`qou-6f4w` Slice 1)
 
@@ -313,7 +316,8 @@ def qIntegerClassicalLimitModel (n : ℕ) : QOU.AppendixSurreals.ClassicalLimitS
 /-- At $q = 1$, `qIntegerClassicalLimitModel n` evaluates to the classical dimension $n$. -/
 theorem qIntegerClassicalLimitModel_at_one (n : ℕ) :
     (qIntegerClassicalLimitModel n).cl_value 1 = (n : ℝ) := by
-  simp [qIntegerClassicalLimitModel]
+  show ∑ k ∈ Finset.range n, (1 : ℝ) ^ k = (n : ℝ)
+  simp
 
 end ShellAndClassicalLimitModels
 
@@ -391,7 +395,7 @@ instance instHasStrictComplementarityHeckeTwo :
         QOU.BraidKnot.OperatorSelectionLP.tight,
         QOU.BraidKnot.OperatorSelectionLP.Gx,
         instHasFiniteLPDualityHeckeTwo, heckeTwoFrobeniusLP, heckeTwoGram,
-        Fin.sum_univ_two]
+        Fin.sum_univ_two, QOU.BraidKnot.HasFiniteLPDuality.x, QOU.BraidKnot.HasFiniteLPDuality.y]
     all_goals norm_num
 
 /-- Certified `QOU.Shared.OperatorSelectionLPContext` witness populated by the same exact rational
@@ -454,7 +458,7 @@ theorem h2ConfinementSDP_zero_excluded :
   · intro h
     exact h.1 rfl
   · intro h
-    have h02 : (0 : QOU.Archimedean.R_q) = 2 := by simpa [h2ConfinementSDPData] using h
+    have h02 : (0 : QOU.Archimedean.R_q) = 2 := h
     have hpoly : (0 : Polynomial ℤ) = 2 :=
       Polynomial.toLaurent_injective (by simp only [map_zero, map_ofNat]; exact h02)
     norm_num at hpoly

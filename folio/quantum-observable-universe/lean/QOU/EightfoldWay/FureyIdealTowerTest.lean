@@ -961,6 +961,9 @@ theorem psi_mem_slEnd (D : ↥(su3 stdIm)) : psi i D ∈ slEnd K := by
   rw [trace_kerEnd]
   exact tripK_trace D.2
 
+-- Lean v4.35 port: Mathlib now enables the commutator Lie ring of an associative ring locally.
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 variable (i) in
 /-- The `K`-Lie span of the triplet action. -/
 noncomputable def colourSpan : LieSubalgebra K (Module.End K (Fin 3 → K)) :=

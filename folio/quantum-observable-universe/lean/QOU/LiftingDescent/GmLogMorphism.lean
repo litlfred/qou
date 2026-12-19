@@ -131,6 +131,7 @@ theorem constantCoeff_subst_of_zero {h : K⟦X⟧} (h0 : constantCoeff h = 0) {f
 /-- **`L ∘ h = log (1 + h)`.** -/
 theorem logSeries_subst {h : K⟦X⟧} (h0 : constantCoeff h = 0) :
     (logSeries K).subst h = formalLog (1 + h) := by
+  have : HasUniqueDiv K := .of_module_rat K
   apply derivative.ext
   · rw [derivative_subst h0, logSeries, derivative_formalLog, derivative_formalLog, map_add,
       Derivation.map_one_eq_zero, zero_add, derivative_X, one_mul, subst_inv_one_add_X h0,

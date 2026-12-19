@@ -6,6 +6,7 @@ import Mathlib.Tactic.Positivity
 import QOU.MassTheory.B3ExtensiveCellSumCarrier
 import QOU.MassTheory.NucleusBondValence
 
+
 /-!
 # Exploratory Alpha-Quartet `K_4` Closure, FCC `(111)` Face Contacts & Isobaric Valley Concavity
 
@@ -135,7 +136,7 @@ theorem quartetClosed_he3_eq {φ : Nat → R} (h0 : φ 0 = 0) (b4Quartet : R) :
 theorem quartetClosed_he4_eq (φ : Nat → R) (b4Quartet : R) :
     pauliWignerCellSum (quartetClosedKernel φ b4Quartet) 2 2 = b4Quartet := by
   rw [pauliWignerCellSum_he4 (quartetClosedKernel_zero φ b4Quartet)]
-  unfold quartetClosedKernel
+  simp only [quartetClosedKernel]
   ring
 
 /-- Connected 3-body cumulant `b₃` is preserved identically under `K₄` quartet closure:
@@ -155,7 +156,7 @@ theorem quartetClosed_b4_eq (φ : Nat → R) (b4Quartet : R) :
       (pauliWignerCellSum (quartetClosedKernel φ b4Quartet) 2 2) =
       b4Quartet - 4 * φ 2 + 2 * φ 1 := by
   rw [pauliWigner_b4_eq (quartetClosedKernel_zero φ b4Quartet)]
-  unfold quartetClosedKernel
+  simp only [quartetClosedKernel]
   ring
 
 /-- Exact 4-body cumulant enhancement relative to the bare intra-shell kernel `φ`:
@@ -177,7 +178,7 @@ theorem quartetClosed_alpha_plus_excessPairs (φ : Nat → R) (b4Quartet : R) (m
     pauliWignerCellSum (quartetClosedKernel φ b4Quartet) (2 * m) (2 * m + 2 * k) =
       (m : R) * b4Quartet + (k : R) * φ 1 := by
   rw [pauliWignerCellSum_alpha_plus_excessPairs (quartetClosedKernel_zero φ b4Quartet) m k]
-  unfold quartetClosedKernel
+  simp only [quartetClosedKernel]
   ring
 
 /-- Exact linear α-conjugate extensivity `S(2m, 2m) = m * b4Quartet`. -/

@@ -234,7 +234,7 @@ end Ordered
 
 /-- `Ring.inverse a = b` when `a * b = 1`. -/
 private theorem inverse_eq_of_mul_eq_one' {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  simpa using Ring.inverse_unit (Units.mkOfMulEqOne a b h)
+  exact Ring.inverse_unit (Units.mkOfMulEqOne a b h)
 
 /-- **In the mass chart E₀ is the value of the weight `ℏ_q/q²`, not the unit.** -/
 theorem e0_eq_massUnit_mul [LT R] {me : R} {Λ : R → R}
