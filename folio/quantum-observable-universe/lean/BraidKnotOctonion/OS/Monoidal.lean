@@ -243,7 +243,8 @@ theorem comp_whiskerRight' {X Y Z : OSCat q qi t δ} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 /-- Normalise a goal about whiskered representatives in the path algebra. -/
 macro "pa_simp" : tactic =>
-  `(tactic| simp only [whiskS_apply, mulS_apply, LinearMap.comp_apply, Submodule.coe_subtype,
+  `(tactic| (repeat (first | erw [whiskS_apply] | erw [mulS_apply])) <;>
+    simp only [whiskS_apply, mulS_apply, LinearMap.comp_apply, Submodule.coe_subtype,
       LinearMap.codRestrict_apply, tensorObj_w, tensorUnit_w, whiskA_mul, whiskA_whiskA, whiskA_one, whiskA_nil, List.append_nil,
       List.nil_append, List.append_assoc, mul_one, one_mul, mul_assoc])
 
