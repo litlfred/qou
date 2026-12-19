@@ -2,7 +2,7 @@
 # qou-t3cf
 $schema: bean/1.0.0
 title: Formalise the cited confinement-phase results (Tarski-Seidenberg boundary count, analytic stability index)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -17,3 +17,5 @@ prop:confinement-phase-boundaries-semialgebraic cites Bochnak-Coste-Roy (Tarski-
 Done when: (1) item 1 is a Lean theorem for the confinement SDP with rational-in-q data, or the missing Mathlib piece (Tarski-Seidenberg over R) is named; (2) item 2 is a Lean theorem under the stated non-degeneracy hypothesis, or the gap is named; (3) conj:confinement-phase-boundaries keeps items 2, 4 and 5 open with this work item linked.
 
 Issue #14939; owner card tap 17:28:42Z 2026-12-15.
+
+- 2026-12-19 07:20Z: PR 15844 (head c62377b6ab): item 1 partial. PhaseBoundaryMinorZeros.lean proves a principal minor of a Laurent Gram matrix that is not identically zero has finitely many zeros on q > 1. Named gaps: loss of strict feasibility exactly on these sets (no Lean SDP definition); Tarski-Seidenberg missing from Mathlib. Item 2 (strict complementarity / implicit function theorem) not started.
