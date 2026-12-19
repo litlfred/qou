@@ -1494,6 +1494,7 @@ import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
 import QOU.EightfoldWay.FlavourLevelSelection
 import QOU.EightfoldWay.FlavourEvenPartLevel
+import QOU.EightfoldWay.FlavourLevelFourConformal
 import QOU.EightfoldWay.FlavourCartanWignerRowCapAndSpinorDoubleCover
 import QOU.EightfoldWay.FlavourColourDiscriminator
 import QOU.EightfoldWay.FlavourFundamentalMultiplets
