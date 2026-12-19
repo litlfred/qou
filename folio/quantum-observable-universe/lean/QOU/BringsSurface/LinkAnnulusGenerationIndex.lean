@@ -5,7 +5,7 @@ import QOU.BringsSurface.EssentialSeparatingLinkCount
 
 Companion to `QOU.BringsSurface.EssentialSeparatingLinkCount` (PR #10129), which
 gives the genus of the three ladder links in both relative orientations:
-`e ↦ (0,0)`, `μ ↦ (1,0)`, `τ ↦ (1,1)` (`orientation_profiles`).
+`e ↦ (0,0)`, `μ ↦ (1,0)`, `C0 ↦ (1,1)` (`orientation_profiles`).
 
 ## The index
 
@@ -62,7 +62,7 @@ closure).  By the link table (Rolfsen, Appendix C) the prime two-component
 links of at most five crossings are `2²₁`, `4²₁`, `5²₁`, so the least-crossing
 member of each class is
 
-    gen 0 : Hopf = e,     gen 1 : T(2,4) = μ,     gen 2 : Whitehead = τ,
+    gen 0 : Hopf = e,     gen 1 : T(2,4) = μ,     gen 2 : Whitehead = C0,
 
 which is the owner's ladder of 2026-11-28, fixed earlier by crossing number
 alone.  Every further closure (`6²₁ = T(2,6)` in class 1; `6²₂`, `6²₃`, the
@@ -77,7 +77,7 @@ non-hyperbolic ones are composite (Hopf # trefoil, Hopf # `5₁`,
 ## Results here (sorry-free, core Lean only, no empirical input)
 
 * `genIndex_le_two`, `genIndex_values`: the index is three-valued.
-* `ladder_genIndex`: `e, μ, τ ↦ 0, 1, 2`, computed from the Alexander
+* `ladder_genIndex`: `e, μ, C0 ↦ 0, 1, 2`, computed from the Alexander
   profiles of the companion file, and `ladder_genIndex_injective`: the ladder
   meets each class exactly once.
 * `torus_profiles`, `torus_genIndex`: for `T(2,2k)`, `k = 1, 2, 3`, the
@@ -93,7 +93,7 @@ non-hyperbolic ones are composite (Hopf # trefoil, Hopf # `5₁`,
     `ladder_lift_components` = `1, 1, 3`.
   - `ladder_psl25_orders`: through `B₃ → SL(2,ℤ)` (Burau at `t = −1`) and
     reduction mod 5 (`S₅ ≅ PGL(2,5)` fixes the prime from `Aut(Σ₄)`), the
-    images have projective orders `2, 3, 2`: `e` and `τ` collide, so this
+    images have projective orders `2, 3, 2`: `e` and `C0` collide, so this
     route does not separate the ladder.
 
 ## What is not established
@@ -147,11 +147,11 @@ def alexProfile (Δ : Poly2) : Profile := (orientedGenus 1 Δ, orientedGenus (-1
 theorem ladder_genIndex :
     genIndex (alexProfile deltaE) = 0 ∧
     genIndex (alexProfile deltaMu) = 1 ∧
-    genIndex (alexProfile deltaTau) = 2 := by decide
+    genIndex (alexProfile deltaC0) = 2 := by decide
 
 /-- The ladder meets each class exactly once. -/
 theorem ladder_genIndex_injective :
-    [deltaE, deltaMu, deltaTau].map (fun Δ => genIndex (alexProfile Δ)) = [0, 1, 2] := by
+    [deltaE, deltaMu, deltaC0].map (fun Δ => genIndex (alexProfile Δ)) = [0, 1, 2] := by
   decide
 
 /-! ## 3. The torus family `T(2,2k)` -/
@@ -194,7 +194,7 @@ theorem torus_two_routes_agree :
 def linking (w : Word) : Int := linkingTwice w / 2
 
 theorem ladder_lk_mod_three :
-    linking eWord % 3 = 1 ∧ linking muWord % 3 = 2 ∧ linking tauWord % 3 = 0 := by decide
+    linking eWord % 3 = 1 ∧ linking muWord % 3 = 2 ∧ linking c0Word % 3 = 0 := by decide
 
 /-- Components of the preimage of `K₂` in the 3-fold cyclic cover branched
 along the unknotted `K₁`: `gcd(lk, 3)` (cited).  Orientation-free, and only
@@ -203,7 +203,7 @@ def liftComponents (lk : Int) : Nat := if lk % 3 = 0 then 3 else 1
 
 theorem ladder_lift_components :
     liftComponents (linking eWord) = 1 ∧ liftComponents (linking muWord) = 1 ∧
-    liftComponents (linking tauWord) = 3 := by decide
+    liftComponents (linking c0Word) = 3 := by decide
 
 /-! ## 5. Alternative B: image in `PSL(2,5)` -/
 
@@ -233,18 +233,18 @@ def pslOrder (m : M2) : Nat :=
 
 theorem ladder_psl25_orders :
     pslOrder (img5 eWord) = 2 ∧ pslOrder (img5 muWord) = 3 ∧
-    pslOrder (img5 tauWord) = 2 := by decide
+    pslOrder (img5 c0Word) = 2 := by decide
 
 /-- The composite word `σ₀³σ₁²` (Hopf link # trefoil) also closes to two
 components. Its knotted component bounds no annulus, so it has index 2 with
-five crossings, tying the Whitehead link; the least-crossing selection of `τ`
+five crossings, tying the Whitehead link; the least-crossing selection of `C0`
 therefore needs primality. -/
 def hopfTrefoilWord : Word := [1, 1, 1, 2, 2]
 
 theorem hopfTrefoil_two_components : components hopfTrefoilWord = 2 := by decide
 
-/-- So the `PSL(2,5)` order does not separate `e` from `τ`. -/
-theorem psl25_collides_e_tau : pslOrder (img5 eWord) = pslOrder (img5 tauWord) := by decide
+/-- So the `PSL(2,5)` order does not separate `e` from `C0`. -/
+theorem psl25_collides_e_c0 : pslOrder (img5 eWord) = pslOrder (img5 c0Word) := by decide
 
 /-! ## Named unproved hypotheses (owner ruling 2026-11-28: no citation in place of a proof)
 
@@ -327,16 +327,16 @@ class LadderSpanHypothesis (Link : Type) where
   seifertProfile : Link → Profile
   e : Link
   mu : Link
-  tau : Link
+  c0 : Link
   span_e : seifertProfile e = alexProfile deltaE
   span_mu : seifertProfile mu = alexProfile deltaMu
-  span_tau : seifertProfile tau = alexProfile deltaTau
+  span_c0 : seifertProfile c0 = alexProfile deltaC0
 
 /-- The ladder evaluation, conditional on H4. -/
 theorem ladder_genIndex_of_span {Link : Type} [h : LadderSpanHypothesis Link] :
     genIndex (h.seifertProfile h.e) = 0 ∧ genIndex (h.seifertProfile h.mu) = 1 ∧
-      genIndex (h.seifertProfile h.tau) = 2 := by
-  rw [h.span_e, h.span_mu, h.span_tau]
+      genIndex (h.seifertProfile h.c0) = 2 := by
+  rw [h.span_e, h.span_mu, h.span_c0]
   exact ladder_genIndex
 
 end QOU.BringsSurface.LinkAnnulusGenerationIndex
