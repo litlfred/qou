@@ -2,13 +2,13 @@
 # qou-wucl
 $schema: bean/1.0.0
 title: Cross-check 2209.06973v1.pdf at computations/habiro_borromean_colored_jones.py
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:36:50Z
-updated_at: 2026-10-04T15:18:20Z
+updated_at: 2026-12-19T15:45:00Z
 parent: qou-mukd
 ---
 
@@ -29,3 +29,11 @@ STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `refere
   On the geometry of two state models for the colored Jones polynomial
 
 The library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [arxiv-2209.06973v1] as the citation key when you do it.
+
+## 2026-12-19 — done: the two methods agree (thread "Finish library ingests and translations", under qou-nr6r)
+I evaluated the R-matrix state model of [arxiv-2209.06973v1] §5 (Kirby–Melvin crossing weights f_±, eqs. for positive and negative crossings; quantum-trace weights v^(−n+2b)) as an exact sympy transfer matrix on the 3-braid (σ1 σ2⁻¹)³. I divided by the unknot value [n+1] and compared with `habiro_borromean` from computations/habiro_borromean_colored_jones.py, with v = s.
+- Sanity checks: R₊·R₋ = 1 and the braid relation hold at n = 1, 2. The closure of σ1σ2⁻¹ divided by [n+1] gives 1.
+- Result: exact agreement (difference simplifies to 0) at colour dimensions 2, 3, 4, 5 and 6. It also agrees with v → 1/v, consistent with amphichirality.
+- The witness's own independent check (A3) covered n = 2 only. This extends independent agreement to n ≤ 6 with no shared formula.
+- Scripts and log, kept outside the repo: /mnt/project-files/qou-wucl-2026-12-19/ (rstate.py, closure.py, run-colours-5-6.log). The n = 5, 6 run took 14 min.
+- No corpus change was made. Adding this as a committed cross-check is a compute PR, and needs the owner's go.
