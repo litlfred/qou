@@ -9,7 +9,7 @@ Preregistered in `PREREGISTRATION.md` (commit fcd2d69370, before the run). Exact
 | T2 | bare W at `z = q` | `((q²+1)/(2q²))ᵏ` | yes, k = 1..4 |
 | T3 | solve the k=1 equation for `z` | only `z = q` | — |
 
-The singlet Markov weight at `z_D` is `y₋ = 1/(q²+1)²`; at `z = q` it is 0.
+The singlet Markov weight at `z_D` is `y₋ = q²/(q²+1)²`; at `z = q` it is 0.
 
 **Verdict (by the preregistered rule): EQUIVALENT, not carried at `z_D`.** On the W word the factor
 `(1+o)⁻ᵏ` holds exactly iff the W is evaluated on the triplet channel, and on `H₂` that is the same
