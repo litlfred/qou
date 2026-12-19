@@ -78,3 +78,7 @@ All sorry-free with standard axioms, lean-direct exit 0. They are not in a PR ye
 Still open:
 - the global voltage map (gluing the local monodromies with the regular-locus covering monodromy);
 - Riemann–Hurwitz, conditional on Radó (separate thread, qou-0nr6; the owner asked for RH on top of it).
+
+## 2026-12-19 late: Riemann–Hurwitz counting step (combinatorial core)
+- `MathlibExt/RiemannHurwitzCount.lean` (sorry-free, standard axioms, lean-direct exit 0): `euler_count` gives V−E+F = |G|·χ(quotient cells) − Σ over vertex orbits (|G| − |orbit|), for G acting freely on edges and faces. `euler_count_signature_2_4_5`: 120·2 − (60+90+96) = −6, genus 4.
+- Still open: the topological bridge (lift a Radó triangulation of M/G through the branched cover), waiting on the Radó thread interface. Copy in /mnt/project-files/handoff/qou-gu23/.
