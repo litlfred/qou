@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.RingTheory.Complex
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
@@ -88,7 +89,7 @@ theorem integral_comp_inv_one_sub_mul {c : ℂ} (hc : c ≠ 0) (F : ℂ → ℝ)
       have h0 : HasDerivAt (fun t => 1 - c * t) (-c) y := by
         simpa using ((hasDerivAt_id y).const_mul c).const_sub 1
       have h1 := h0.inv (hS1 y hy)
-      convert h1 using 1; field_simp)
+      convert h1 using 1 <;> first | rfl | field_simp)
     (fun a ha b hb hab => by
       have := inv_inj.1 hab
       exact mul_left_cancel₀ hc (by linear_combination -this)) F

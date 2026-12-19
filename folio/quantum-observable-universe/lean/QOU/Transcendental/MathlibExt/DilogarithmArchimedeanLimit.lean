@@ -214,7 +214,7 @@ theorem LiTwo_neg_one : LiTwo (-1) = -Real.pi ^ 2 / 12 := by
   -- half of it, the odd-reindexed value
   have hhalf : HasSum (fun k : ℕ => (1 / 2 : ℝ) * (1 / ((k : ℝ) + 1) ^ 2))
       (Real.pi ^ 2 / 12) := by
-    have := hone.mul_left (1 / 2 : ℝ); convert this using 1; ring
+    have := hone.mul_left (1 / 2 : ℝ); convert this using 1 <;> first | rfl | ring
   -- the combined summand g sums to π²/12 via the odd reindex
   have hinj : Function.Injective (fun k : ℕ => 2 * k + 1) := by
     intro a b hab; dsimp only at hab; omega
@@ -284,7 +284,7 @@ theorem partialProduct_log_eq (q x : ℝ) (n : ℕ)
       = ∑ k ∈ Finset.range n, -Real.log (1 - x * q ^ k) := by
   unfold partialProductLocal
   rw [Real.log_inv, denomPolyLocal_eq_prod,
-      Real.log_prod _ _ (fun k hk => (hpos k hk).ne')]
+      Real.log_prod (fun k hk => (hpos k hk).ne')]
   simp
 
 /-- **Second Part-A reduction:** each per-factor log becomes the `Li`-type power

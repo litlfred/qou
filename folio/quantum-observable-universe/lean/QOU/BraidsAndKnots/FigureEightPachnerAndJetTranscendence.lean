@@ -246,9 +246,8 @@ theorem dilogTrunc_duplication_tail (M : ℕ) (z : ℚ) :
           (∑ k ∈ Finset.Icc (m + 1) (2 * m), f k) - f (m + 1) + f (2 * m + 1) + f (2 * m + 2) := fun f => by
       have hbot : ∑ k ∈ Finset.Icc (m + 1) (2 * m + 1), f k =
           f (m + 1) + ∑ k ∈ Finset.Icc (m + 2) (2 * m + 1), f k := by
-        have hlt : m + 1 < 2 * m + 2 := by omega
-        have hb := Finset.sum_eq_sum_Ico_succ_bot hlt f
-        simpa [Finset.Ico_succ_right_eq_Icc] using hb
+        rw [Finset.Icc_eq_cons_Ioc (by omega : m + 1 ≤ 2 * m + 1), Finset.sum_cons,
+          ← Finset.Icc_add_one_left_eq_Ioc] <;> rfl
       have htop1 : ∑ k ∈ Finset.Icc (m + 1) (2 * m + 1), f k =
           (∑ k ∈ Finset.Icc (m + 1) (2 * m), f k) + f (2 * m + 1) :=
         Finset.sum_Icc_succ_top (by omega) f
