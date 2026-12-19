@@ -2,11 +2,11 @@
 # qou-spr1
 $schema: bean/1.0.0
 title: "Sprint cycles: swarm manager, merge train, handover and a near-final build per sprint"
-status: todo
+status: in-progress
 type: feature
 priority: high
 created_at: 2026-11-29T19:40:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T14:42:00Z
 parent: qou-nu9d
 related: [qou-s028]
 ---
@@ -36,3 +36,7 @@ Parent `(none)` -> `qou-nu9d`. It was an orphan; sprint cycles, merge train and 
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 14:42Z — claimed (thread "Document swarm-manager handover process", session_0151ZZJzbmdazchNP463E3mJ)
+
+Claimed on the swarm manager's idle sweep. Plan: author a `sprint-cycle` BPMN in cat-harness `sdlc/processes/` whose four phases call the existing subprocesses (swarm-work-item-open, merge-train, swarm-work-item-heartbeat) and add a close phase (one re-pin, one build from that main, verified). Rides on cat-harness PR 1518 (branch claude/project-thread-cr5dow). Cross-links qou PR 15961 (swarm-sibling-launch §5). Note: the qou GitHub Pages site is deprecated (AGENTS.md "Build output"); the close-phase build check will name the PDF build artifact, not gh-pages.
