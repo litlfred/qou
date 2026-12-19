@@ -22,6 +22,7 @@ export default chapter({
       label: "sec:rigid-monoidal",
       blocks: [
         "quantum-universes-intro",
+        "quantum-universes-chapter-thread",
         "scheme-notation",
         "rigid-monoidal-intro",
         "snake-identity",
@@ -149,6 +150,7 @@ export default chapter({
       title: "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$",
       label: "sec:qu-zadachi",
       blocks: [
+        "qu-zadachi-intro",
         "higher-forms-su2",
         "fundamental-object-su2",
         "tannaka-dual-su2",
@@ -164,6 +166,7 @@ export default chapter({
       title: "Notes et remarques: the axioms and Tannaka--Krein duality",
       label: "sec:qu-complements",
       blocks: [
+        "qu-complements-intro",
         "monoidal-justification",
         "frobenius-hopf-two-coproducts",
         "quantum-universe-axiom-motivation",
