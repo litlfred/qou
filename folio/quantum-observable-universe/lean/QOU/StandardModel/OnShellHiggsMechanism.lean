@@ -6,7 +6,6 @@ import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
@@ -193,13 +192,13 @@ section Matching
 variable {R A ι : Type*} [CommRing R] [Ring A] [Algebra R A] [Fintype ι] [DecidableEq ι]
 
 /-- **(4.37)–(4.44), ring-first.** `A` is the (noncommutative) algebra of operators on
-the scalar space, `φ(x) = vᵀ x v` the vacuum expectation, `σ` the transpose
+the scalar space, `φ(x) = vᵀ x v` the vacuum expectation (additive and `R`-homogeneous), `σ` the transpose
 (an anti-automorphism with `φ ∘ σ = φ`), `Xₐ` antisymmetric (`σ Xₐ = -Xₐ`)
 IR generators closing with totally antisymmetric `h`, and the IR masses defined by
 `φ(Xₐ X_b) = -mₐ² δₐ_b` (i.e. `(Xₐv)·(X_bv) = mₐ² δₐ_b`, eq. (4.35)). Then
 `(Xₐv)ᵀ X_c (X_b v) = ½ h_{abc}(m_c² - mₐ² - m_b²)`, stated without the `½`. -/
-theorem mass_coupling_relation (X : ι → A) (h : ι → ι → ι → R) (φ : A →ₗ[R] R) (σ : A → A)
-    (m2 : ι → R)
+theorem mass_coupling_relation (X : ι → A) (h : ι → ι → ι → R) (φ : A →+ R) (σ : A → A)
+    (m2 : ι → R) (hφsmul : ∀ (r : R) (x : A), φ (r • x) = r * φ x)
     (hσmul : ∀ x y, σ (x * y) = σ y * σ x) (hσX : ∀ a, σ (X a) = - X a)
     (hφσ : ∀ x, φ (σ x) = φ x)
     (hcomm : ∀ a b, X a * X b - X b * X a = ∑ d, h a b d • X d)
@@ -218,7 +217,7 @@ theorem mass_coupling_relation (X : ι → A) (h : ι → ι → ι → R) (φ :
       = - h b c a * m2 a - h b a c * m2 c - h c a b * m2 b := by
     rw [← map_sub, hid, hcomm, hcomm, hcomm, map_add, map_add,
       Finset.sum_mul, Finset.mul_sum, Finset.sum_mul, map_sum, map_sum, map_sum]
-    simp only [smul_mul_assoc, mul_smul_comm, LinearMap.map_smul, hgram, smul_eq_mul]
+    simp only [smul_mul_assoc, mul_smul_comm, hφsmul, hgram]
     simp [mul_ite, Finset.sum_ite_eq', Finset.sum_ite_eq]
     ring
   have e1 : h b c a = h a b c := by rw [hh2 b a c, hh1 a b c, neg_neg]
@@ -231,21 +230,22 @@ theorem mass_coupling_relation (X : ι → A) (h : ι → ι → ι → R) (φ :
 `φ(Xₐ y) = φ(X_b y) = 0` for all `y`) then `h_{abc} m_c² = 0` for every `c`:
 massless generators close on a subalgebra, and a massive vector does not couple to
 two massless ones. -/
-theorem unbroken_subalgebra (X : ι → A) (h : ι → ι → ι → R) (φ : A →ₗ[R] R) (m2 : ι → R)
+theorem unbroken_subalgebra (X : ι → A) (h : ι → ι → ι → R) (φ : A →+ R) (m2 : ι → R)
+    (hφsmul : ∀ (r : R) (x : A), φ (r • x) = r * φ x)
     (hcomm : ∀ a b, X a * X b - X b * X a = ∑ d, h a b d • X d)
     (hgram : ∀ a b, φ (X a * X b) = - (if a = b then m2 a else 0))
     (a b : ι) (ha : ∀ y, φ (X a * y) = 0) (hb : ∀ y, φ (X b * y) = 0) (c : ι) :
     h a b c * m2 c = 0 := by
   have := congrArg (fun x => φ (x * X c)) (hcomm a b)
   simp only [sub_mul, map_sub, mul_assoc, ha, hb, sub_zero, Finset.sum_mul, map_sum,
-    smul_mul_assoc, LinearMap.map_smul, hgram, smul_eq_mul] at this
+    smul_mul_assoc, hφsmul, hgram] at this
   simp [mul_ite, Finset.sum_ite_eq'] at this
   exact this
 
 /-- **(4.55)–(4.56).** For an unbroken `a`, `h_{abc}(m_c² - m_b²) = 0`: states connected
 by an unbroken generator are degenerate (`m_{W⁺} = m_{W⁻}`). -/
-theorem unbroken_degenerate (X : ι → A) (h : ι → ι → ι → R) (φ : A →ₗ[R] R) (σ : A → A)
-    (m2 : ι → R)
+theorem unbroken_degenerate (X : ι → A) (h : ι → ι → ι → R) (φ : A →+ R) (σ : A → A)
+    (m2 : ι → R) (hφsmul : ∀ (r : R) (x : A), φ (r • x) = r * φ x)
     (hσmul : ∀ x y, σ (x * y) = σ y * σ x) (hσX : ∀ a, σ (X a) = - X a)
     (hφσ : ∀ x, φ (σ x) = φ x)
     (hcomm : ∀ a b, X a * X b - X b * X a = ∑ d, h a b d • X d)
@@ -253,7 +253,7 @@ theorem unbroken_degenerate (X : ι → A) (h : ι → ι → ι → R) (φ : A 
     (hgram : ∀ a b, φ (X a * X b) = - (if a = b then m2 a else 0))
     (a b c : ι) (ha : ∀ y, φ (X a * y) = 0) :
     h a b c * (m2 c - m2 b) = 0 := by
-  have hrel := mass_coupling_relation X h φ σ m2 hσmul hσX hφσ hcomm hh1 hh2 hgram a b c
+  have hrel := mass_coupling_relation X h φ σ m2 hφsmul hσmul hσX hφσ hcomm hh1 hh2 hgram a b c
   have hm : m2 a = 0 := by
     have := hgram a a; rw [ha, if_pos rfl] at this; linear_combination this
   have h0 : φ (X a * X c * X b) = 0 := by rw [mul_assoc]; exact ha _
@@ -424,108 +424,147 @@ theorem goldstone_radial_expansion {R : Type*} [CommRing R] (u G2 : R) :
 /-- (2.14)–(2.15): `δL = κ (vh + h²/2)³` (unitary gauge, `H†H - v²/2 = vh + h²/2`) has no
 `h`, `h²` terms (mass and vev unchanged) and reproduces
 `δ₃ = -2κv⁴/m_h², δ₄ = 6δ₃, c₅ = c₆ = 45δ₃` in the normalisation of (1.1). The printed
-`δ₃ = 2v⁴/(M²m_h²)` corresponds to `κ = -1/M²`. -/
-theorem smeft_dim6_potential {K : Type*} [Field K] [CharZero K] (κ v mh h : K) (hv : v ≠ 0) (hm : mh ≠ 0) :
-    let d3 := -2 * κ * v^4 / mh^2
-    κ * (v * h + h^2 / 2)^3 = -(d3 * mh^2 / (2 * v)) * h^3 - ((6 * d3) * mh^2 / (8 * v^2)) * h^4
-      - ((45 * d3) * mh^2 / (120 * v^3)) * h^5 - ((45 * d3) * mh^2 / (720 * v^4)) * h^6 := by
-  intro d3
-  simp only [d3]
-  field_simp
-  ring
+`δ₃ = 2v⁴/(M²m_h²)` corresponds to `κ = -1/M²`.
+
+Ring-first: `δ₃` is given by `δ₃ m_h² = -2κv⁴`, and the coefficients
+`c₃ = -δ₃m_h²/(2v)`, `c₄ = -6δ₃m_h²/(8v²)`, `c₅ = -45δ₃m_h²/(120v³)`, `c₆ = -45δ₃m_h²/(720v⁴)`
+of `h³,…,h⁶` by their cleared defining equations; with `v` and `720` units,
+`8κ(vh + h²/2)³ = κ(2vh + h²)³ = 8(c₃h³ + c₄h⁴ + c₅h⁵ + c₆h⁶)`. -/
+theorem smeft_dim6_potential {K : Type*} [CommRing K] (κ v mh h d3 c3 c4 c5 c6 : K)
+    (hv : IsUnit v) (h720 : IsUnit (720 : K)) (hd3 : d3 * mh^2 = -2 * κ * v^4)
+    (h3 : 2 * v * c3 = -(d3 * mh^2)) (h4 : 8 * v^2 * c4 = -((6 * d3) * mh^2))
+    (h5 : 120 * v^3 * c5 = -((45 * d3) * mh^2)) (h6 : 720 * v^4 * c6 = -((45 * d3) * mh^2)) :
+    κ * (2 * v * h + h^2)^3 = 8 * (c3 * h^3 + c4 * h^4 + c5 * h^5 + c6 * h^6) := by
+  refine (h720.mul (hv.pow 4)).mul_left_cancel ?_
+  linear_combination (-2880 * v^3 * h^3) * h3 + (-720 * v^2 * h^4) * h4 + (-48 * v * h^5) * h5
+    + (-8 * h^6) * h6
+    + (8 * (360 * v^3 * h^3 + 540 * v^2 * h^4 + 270 * v * h^5 + 45 * h^6)) * hd3
 
 /-- (2.17): series of `X` at `h = 0` in `y = G²`: `X = a₁y + a₂y² + a₃y³ + …` with
 `a₁ = 1/(2v), a₂ = -1/(8v³), a₃ = 1/(16v⁵)` (`(v + X)² = v² + y + O(y⁴)`); the `G⁸`
 coefficient of `-κ₃X³ - κ₄X⁴` (`κ₃ = δ₃m_h²/(2v)`, `κ₄ = δ₄m_h²/(8v²)`) is
-`m_h²(6δ₃ - δ₄)/(128v⁶)`: it vanishes iff `δ₄ = 6δ₃`. The `G⁶` coefficient of `X³` is
-`a₁³ ≠ 0`, so `δ₃ ≠ 0` alone already gives a six-Goldstone contact term (2.5). -/
-theorem goldstone_octic_coefficient {K : Type*} [Field K] [CharZero K] (v mh d3 d4 y : K) (hv : v ≠ 0) :
-    let a1 := 1 / (2 * v); let a2 := -1 / (8 * v^3); let a3 := 1 / (16 * v^5)
+`c₈ = m_h²(6δ₃ - δ₄)/(128v⁶)`: it vanishes iff `δ₄ = 6δ₃`. The `G⁶` coefficient of `X³` is
+`a₁³ = 1/(8v³) ≠ 0`, so `δ₃ ≠ 0` alone already gives a six-Goldstone contact term (2.5).
+
+Ring-first: every quotient is given by its cleared defining equation (`2va₁ = 1` already
+makes `v` and `2` units). -/
+theorem goldstone_octic_coefficient {K : Type*} [CommRing K] (v mh d3 d4 y a1 a2 a3 k3 k4 c8 : K)
+    (h1 : 2 * v * a1 = 1) (h2 : 8 * v^3 * a2 = -1) (h3 : 16 * v^5 * a3 = 1)
+    (hk3 : 2 * v * k3 = d3 * mh^2) (hk4 : 8 * v^2 * k4 = d4 * mh^2)
+    (hc8 : 128 * v^6 * c8 = mh^2 * (6 * d3 - d4)) :
     (∃ r : K, (v + a1 * y + a2 * y^2 + a3 * y^3)^2 = v^2 + y + y^4 * r) ∧
-    -(d3 * mh^2 / (2 * v)) * (3 * a1^2 * a2) - (d4 * mh^2 / (8 * v^2)) * a1^4
-      = mh^2 * (6 * d3 - d4) / (128 * v^6) ∧ a1^3 = 1 / (8 * v^3) := by
-  intro a1 a2 a3
+    -k3 * (3 * a1^2 * a2) - k4 * a1^4 = c8 ∧ 8 * v^3 * a1^3 = 1 := by
+  have f2 : a1^2 + 2 * v * a2 = 0 := by
+    linear_combination (-a1^2 - 2 * v * a2 * (4 * v^2 * a1^2 + 2 * v * a1 + 1)) * h1
+      + (2 * v * a1^3) * h2
+  have f3 : 2 * v * a3 + 2 * a1 * a2 = 0 := by
+    linear_combination (2 * v * (-a3 * (1 + 2 * v * a1 + (2 * v * a1)^2 + (2 * v * a1)^3
+        + (2 * v * a1)^4)) + 2 * a1 * (-a2 * (4 * v^2 * a1^2 + 2 * v * a1 + 1)) + 2 * a1^4) * h1
+      + (2 * a1^4) * h2 + (4 * v * a1^5) * h3
+  have h7 : 128 * v^6 * (v * a1^7) = 1 := by
+    linear_combination (1 + 2 * v * a1 + (2 * v * a1)^2 + (2 * v * a1)^3 + (2 * v * a1)^4
+      + (2 * v * a1)^5 + (2 * v * a1)^6) * h1
+  have hu : IsUnit (128 * v^6) := isUnit_of_mul_eq_one _ _ h7
   refine ⟨⟨(2 * a1 * a3 + a2^2) + (2 * a2 * a3) * y + a3^2 * y^2, ?_⟩, ?_, ?_⟩
-  · simp only [a1, a2, a3]; field_simp; ring
-  · simp only [a1, a2]; field_simp; ring
-  · simp only [a1]; field_simp; ring
+  · linear_combination y * h1 + y^2 * f2 + y^3 * f3
+  · refine hu.mul_left_cancel ?_
+    have e1 : 128 * v^6 * (k3 * (3 * a1^2 * a2))
+        = 6 * (2 * v * k3) * (2 * v * a1)^2 * (8 * v^3 * a2) := by ring
+    have e2 : 128 * v^6 * (k4 * a1^4) = (8 * v^2 * k4) * (2 * v * a1)^4 := by ring
+    rw [hk3, h1, h2] at e1
+    rw [hk4, h1] at e2
+    linear_combination -e1 - e2 - hc8
+  · linear_combination (4 * v^2 * a1^2 + 2 * v * a1 + 1) * h1
 
 /-- (3.10)–(3.11), first order in `ε = v²/M²`, jet form. Unitary gauge:
 `(1/2)(∂h)²(1 + ε k(u))` and `m_V² V² ((1+u)² + ε F₁(u))` with `u = h/v`,
 `k(u) = u + u²/2`, `F₁ = (1+u)²k`. The redefinition `u = w + ε f(w)`,
 `f = -(w²/4 + w³/12)`, `f' = g = -(w/2 + w²/4)`, makes the kinetic term canonical
 (`2g + k = 0`) and turns the `V²` coefficient into `(1+w)² + ε(w + 2w² + 4w³/3 + w⁴/3)`:
-`δ_{V1} = ε/2, δ_{V2} = 4δ_{V1}, c_{V3} = c_{V4} = 8δ_{V1}, c_{Vn≥5} = 0`. -/
-theorem smeft_dim6_hVV {K : Type*} [Field K] [CharZero K] (w d ε : K) :
-    let f := fun x : K => -(x^2 / 4 + x^3 / 12)
-    let g := fun x : K => -(x / 2 + x^2 / 4)
-    let k := fun x : K => x + x^2 / 2
-    (f (w + d) = f w + d * g w + d^2 * (-(1/4) - w/4 - d/12)) ∧
-    2 * g w + k w = 0 ∧
-    (let d1 := ε / 2
-     ε * ((1 + w)^2 * k w + 2 * (1 + w) * f w)
-      = 2 * d1 * w + (4 * d1) * w^2 + 2 * (8 * d1) / 6 * w^3 + 2 * (8 * d1) / 24 * w^4) := by
-  intro f g k
-  refine ⟨by simp only [f, g]; ring, by simp only [g, k]; ring, by simp only [f, k]; ring⟩
+`δ_{V1} = ε/2, δ_{V2} = 4δ_{V1}, c_{V3} = c_{V4} = 8δ_{V1}, c_{Vn≥5} = 0`.
+
+Ring-first, denominators cleared: `F = 12f`, `G = 4g`, `Kk = 2k`, `2δ_{V1} = ε`, and the
+`V²` identity `ε((1+w)²k + 2(1+w)f) = 2δ_{V1}w + 4δ_{V1}w² + 2(8δ_{V1})w³/6 + 2(8δ_{V1})w⁴/24`
+multiplied by `12`. -/
+theorem smeft_dim6_hVV {K : Type*} [CommRing K] (w d ε d1 : K) (hd1 : 2 * d1 = ε) :
+    let F := fun x : K => -(3 * x^2 + x^3)
+    let G := fun x : K => -(2 * x + x^2)
+    let Kk := fun x : K => 2 * x + x^2
+    (F (w + d) = F w + 3 * d * G w + d^2 * (-3 - 3 * w - d)) ∧
+    G w + Kk w = 0 ∧
+    ε * (6 * (1 + w)^2 * Kk w + 2 * (1 + w) * F w)
+      = 24 * d1 * w + 12 * (4 * d1) * w^2 + 4 * (8 * d1) * w^3 + (8 * d1) * w^4 := by
+  intro F G Kk
+  refine ⟨by simp only [F, G]; ring, by simp only [G, Kk]; ring, ?_⟩
+  simp only [F, Kk]
+  linear_combination (-(12 * w + 24 * w^2 + 16 * w^3 + 4 * w^4)) * hd1
 
 /-- (3.14)–(3.15), dimension 8, `η = v⁴/M⁴`, jet form. `|H†DH|²` in unitary gauge is
 `(1+u)²(∂h)²v²/4 + m_Z²(1+u)⁴Z²v²/4`, so the operator adds `ε k(u)` to the kinetic factor with
 `k = (u + u²/2)(1+u)²/2` and `(η/2)(u + u²/2)(1+u)⁴` to the `Z²` factor only. The
 canonical redefinition `f' = g = -k/2` gives the `Z` and `W` first-order polynomials;
 in the normalisation of (1.1): `δ_{Z1} = η/4, δ_{W1} = 0, δ_{Z2} = 8δ_{Z1}, δ_{W2} = -δ_{Z1},
-c_{Z3,4,5,6} = (40,136,288,288)δ_{Z1}, c_{W3,4,5,6} = (-8,-32,-72,-72)δ_{Z1}`. -/
-theorem smeft_dim8_hZZ {K : Type*} [Field K] [CharZero K] (w d η : K) :
-    let k := fun x : K => (x + x^2 / 2) * (1 + x)^2 / 2
-    let g := fun x : K => -(x^4 / 8 + x^3 / 2 + 5 * x^2 / 8 + x / 4)
-    let f := fun x : K => -(x^5 / 40 + x^4 / 8 + 5 * x^3 / 24 + x^2 / 8)
-    let dZ := η / 4
-    (f (w + d) = f w + d * g w + d^2 * (-d^3/40 - d^2*w/8 - d^2/8 - d*w^2/4 - d*w/2 - 5*d/24
-        - w^3/4 - 3*w^2/4 - 5*w/8 - 1/8)) ∧
-    2 * g w + k w = 0 ∧
-    η * ((w + w^2 / 2) * (1 + w)^4 / 2 + 2 * (1 + w) * f w)
-      = 2 * dZ * w + (8 * dZ) * w^2 + 2 * (40 * dZ) / 6 * w^3 + 2 * (136 * dZ) / 24 * w^4
-        + 2 * (288 * dZ) / 120 * w^5 + 2 * (288 * dZ) / 720 * w^6 ∧
-    η * (2 * (1 + w) * f w)
-      = 2 * 0 * w + (-dZ) * w^2 + 2 * (-8 * dZ) / 6 * w^3 + 2 * (-32 * dZ) / 24 * w^4
-        + 2 * (-72 * dZ) / 120 * w^5 + 2 * (-72 * dZ) / 720 * w^6 := by
-  intro k g f dZ
-  refine ⟨by simp only [f, g]; ring, by simp only [g, k]; ring, by simp only [f, dZ]; ring,
-    by simp only [f, dZ]; ring⟩
+c_{Z3,4,5,6} = (40,136,288,288)δ_{Z1}, c_{W3,4,5,6} = (-8,-32,-72,-72)δ_{Z1}`.
+
+Ring-first, denominators cleared: `Kk = 4k`, `G = 8g`, `F = 120f`
+(`f = -(x⁵/40 + x⁴/8 + 5x³/24 + x²/8)`), `4δ_{Z1} = η`; the `Z` and `W` identities are
+multiplied by `360` (the `wⁿ` coefficient `2c_n/n!` becomes `720c_n/n!`). -/
+theorem smeft_dim8_hZZ {K : Type*} [CommRing K] (w d η dZ : K) (hdZ : 4 * dZ = η) :
+    let Kk := fun x : K => (2 * x + x^2) * (1 + x)^2
+    let G := fun x : K => -(x^4 + 4 * x^3 + 5 * x^2 + 2 * x)
+    let F := fun x : K => -(3 * x^5 + 15 * x^4 + 25 * x^3 + 15 * x^2)
+    (F (w + d) = F w + 15 * d * G w + d^2 * (-3*d^3 - 15*d^2*w - 15*d^2 - 30*d*w^2 - 60*d*w
+        - 25*d - 30*w^3 - 90*w^2 - 75*w - 15)) ∧
+    G w + Kk w = 0 ∧
+    η * (90 * (2 * w + w^2) * (1 + w)^4 + 6 * (1 + w) * F w)
+      = 720 * dZ * w + 360 * (8 * dZ) * w^2 + 120 * (40 * dZ) * w^3 + 30 * (136 * dZ) * w^4
+        + 6 * (288 * dZ) * w^5 + (288 * dZ) * w^6 ∧
+    η * (6 * (1 + w) * F w)
+      = 720 * 0 * w + 360 * (-dZ) * w^2 + 120 * (-8 * dZ) * w^3 + 30 * (-32 * dZ) * w^4
+        + 6 * (-72 * dZ) * w^5 + (-72 * dZ) * w^6 := by
+  intro Kk G F
+  refine ⟨by simp only [F, G]; ring, by simp only [G, Kk]; ring, ?_, ?_⟩
+  · simp only [F]
+    linear_combination (-(180 * w + 720 * w^2 + 1200 * w^3 + 1020 * w^4 + 432 * w^5 + 72 * w^6)) * hdZ
+  · simp only [F]
+    linear_combination (-(-90 * w^2 - 240 * w^3 - 240 * w^4 - 108 * w^5 - 18 * w^6)) * hdZ
 
 /-- (4.7)–(4.8): `δL = (y_t/M²)(vh + h²/2)(Q̄H̃t_R + h.c.)` is, in unitary gauge,
 `ε m_t (1+u)(u + u²/2) t̄t` (`m_t = y_t v/√2`, `ε = v²/M²`). Against
 `-m_t(δ_{t1} u + c_{t2}u²/2 + c_{t3}u³/6) t̄t` this is `δ_{t1} = -ε, c_{t2} = c_{t3} = 3δ_{t1}`,
-`c_{tn≥4} = 0`. -/
-theorem smeft_dim6_top {K : Type*} [Field K] [CharZero K] (ε u : K) :
+`c_{tn≥4} = 0`. Ring-first: the identity multiplied by `6`. -/
+theorem smeft_dim6_top {K : Type*} [CommRing K] (ε u : K) :
     let dt1 := -ε
-    ε * ((1 + u) * (u + u^2 / 2)) = -(dt1 * u + (3 * dt1) * u^2 / 2 + (3 * dt1) * u^3 / 6) := by
+    3 * ε * ((1 + u) * (2 * u + u^2)) = -(6 * dt1 * u + 3 * (3 * dt1) * u^2 + (3 * dt1) * u^3) := by
   intro dt1; simp only [dt1]; ring
 
 
 /-- (5.3)–(5.4): `(1/M⁴)(H†H - v²/2)² |DH|²`, `η = v⁴/M⁴`: kinetic factor `1 + η k`,
 `k = (u + u²/2)²`, `V²` factor `(1+u)²(1 + η k)`. Redefinition `f' = -k/2` gives
-`δ_{V1} = 0, δ_{V2} = η, c_{V3,4,5,6} = (8, 32, 72, 72)δ_{V2}`, `c_{Vn≥7} = 0`. -/
-theorem smeft_dim8_hhVV {K : Type*} [Field K] [CharZero K] (w d η : K) :
-    let k := fun x : K => (x + x^2 / 2)^2
-    let g := fun x : K => -(x^4 / 8 + x^3 / 2 + x^2 / 2)
-    let f := fun x : K => -(x^5 / 40 + x^4 / 8 + x^3 / 6)
+`δ_{V1} = 0, δ_{V2} = η, c_{V3,4,5,6} = (8, 32, 72, 72)δ_{V2}`, `c_{Vn≥7} = 0`.
+Ring-first, denominators cleared: `Kk = 4k`, `G = 8g`, `F = 120f`
+(`f = -(x⁵/40 + x⁴/8 + x³/6)`); the `V²` identity is multiplied by `360`. -/
+theorem smeft_dim8_hhVV {K : Type*} [CommRing K] (w d η : K) :
+    let Kk := fun x : K => (2 * x + x^2)^2
+    let G := fun x : K => -(x^4 + 4 * x^3 + 4 * x^2)
+    let F := fun x : K => -(3 * x^5 + 15 * x^4 + 20 * x^3)
     let dV2 := η
-    (f (w + d) = f w + d * g w + d^2 * (-d^3/40 - d^2*w/8 - d^2/8 - d*w^2/4 - d*w/2 - d/6
-        - w^3/4 - 3*w^2/4 - w/2)) ∧
-    2 * g w + k w = 0 ∧
-    η * ((1 + w)^2 * k w + 2 * (1 + w) * f w)
-      = 2 * 0 * w + dV2 * w^2 + 2 * (8 * dV2) / 6 * w^3 + 2 * (32 * dV2) / 24 * w^4
-        + 2 * (72 * dV2) / 120 * w^5 + 2 * (72 * dV2) / 720 * w^6 := by
-  intro k g f dV2
-  refine ⟨by simp only [f, g]; ring, by simp only [g, k]; ring, by simp only [f, k, dV2]; ring⟩
+    (F (w + d) = F w + 15 * d * G w + d^2 * (-3*d^3 - 15*d^2*w - 15*d^2 - 30*d*w^2 - 60*d*w
+        - 20*d - 30*w^3 - 90*w^2 - 60*w)) ∧
+    G w + Kk w = 0 ∧
+    η * (90 * (1 + w)^2 * Kk w + 6 * (1 + w) * F w)
+      = 720 * 0 * w + 360 * dV2 * w^2 + 120 * (8 * dV2) * w^3 + 30 * (32 * dV2) * w^4
+        + 6 * (72 * dV2) * w^5 + (72 * dV2) * w^6 := by
+  intro Kk G F dV2
+  refine ⟨by simp only [F, G]; ring, by simp only [G, Kk]; ring, by simp only [F, Kk, dV2]; ring⟩
 
 /-- (5.8)–(5.9): `(y_t/M⁴)(H†H - v²/2)²(Q̄H̃t_R + h.c.)` gives `η m_t(1+u)(u + u²/2)² t̄t`:
-`δ_{t1} = 0, c_{t2} = -2η, c_{t3} = 6c_{t2}, c_{t4} = c_{t5} = 15c_{t2}`, `c_{tn≥6} = 0`. -/
-theorem smeft_dim8_top {K : Type*} [Field K] [CharZero K] (η u : K) :
+`δ_{t1} = 0, c_{t2} = -2η, c_{t3} = 6c_{t2}, c_{t4} = c_{t5} = 15c_{t2}`, `c_{tn≥6} = 0`.
+Ring-first: the identity multiplied by `8`. -/
+theorem smeft_dim8_top {K : Type*} [CommRing K] (η u : K) :
     let ct2 := -2 * η
-    η * ((1 + u) * (u + u^2 / 2)^2)
-      = -(0 * u + ct2 * u^2 / 2 + (6 * ct2) * u^3 / 6 + (15 * ct2) * u^4 / 24
-          + (15 * ct2) * u^5 / 120) := by
+    2 * η * ((1 + u) * (2 * u + u^2)^2)
+      = -(8 * 0 * u + 4 * ct2 * u^2 + 8 * ct2 * u^3 + 5 * ct2 * u^4 + ct2 * u^5) := by
   intro ct2; simp only [ct2]; ring
 
 /-! ### Energy growth and its cancellation (equivalence-theorem σ-model; textbook input,
@@ -534,11 +573,14 @@ not derived in the paper, which quotes the scalings (3.8), (4.5), (5.1)) -/
 /-- `W_L W_L → Z_L Z_L` (`π⁺π⁻ → π⁰π⁰`) at tree level in the chiral Lagrangian with
 `(v²/4)Tr|∂U|²(1 + 2a h/v + …)`: contact `s/v²` plus Higgs exchange `-a²s²/(v²(s - m_h²))`
 equals `(1 - a²)s/v² - a²m_h²/v² - a²m_h⁴/(v²(s - m_h²))`. The `E²`-growing part is
-`(1 - a²)s/v²`; it cancels iff `a² = 1`, i.e. `g_{hWW}² = (g m_W)²`. -/
-theorem wlwl_growth {K : Type*} [Field K] (s v m a : K) (hv : v ≠ 0) (hs : s - m^2 ≠ 0) :
-    s / v^2 - a^2 * s^2 / (v^2 * (s - m^2))
-      = (1 - a^2) * s / v^2 - a^2 * m^2 / v^2 - a^2 * m^4 / (v^2 * (s - m^2)) := by
-  field_simp; ring
+`(1 - a²)s/v²`; it cancels iff `a² = 1`, i.e. `g_{hWW}² = (g m_W)²`.
+
+Ring-first: with `D = 1/(v²(s - m_h²))` (so `1/v² = (s - m_h²)D`) the identity holds for
+every `D` in any commutative ring. -/
+theorem wlwl_growth {K : Type*} [CommRing K] (s m a D : K) :
+    s * ((s - m^2) * D) - a^2 * s^2 * D
+      = (1 - a^2) * s * ((s - m^2) * D) - a^2 * m^2 * ((s - m^2) * D) - a^2 * m^4 * D := by
+  ring
 
 /-- Linearisations matching the paper's quoted combinations, with
 `a = 1 + δ_{V1}`, `b = 1 + δ_{V2}`, `c = 1 + δ_{t1}`:
