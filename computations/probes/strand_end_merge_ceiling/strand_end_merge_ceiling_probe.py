@@ -103,7 +103,7 @@ def main() -> int:
         table.append({"A": A, "minus_ln_r": mp.nstr(m, 20), "B_MeV_tower": mp.nstr(E0 * m, 15),
                       "B_per_A_MeV": mp.nstr(E0 * m / A, 12)})
     out = {
-        "producer": "computations/probes/strand_end_merge_ceiling/strand_end_merge_ceiling_probe.py",
+        "scriptFile": "computations/probes/strand_end_merge_ceiling/strand_end_merge_ceiling_probe.py",
         "q0Anchor": "proton", "q0Value": mp.nstr(Q, 40),
         "q0AnchorReason": "q0 enters through cf.Q (binding_ceiling_q0 helpers, proton pin)",
         "parameters": {"E0_tower_MeV": mp.nstr(E0, 20)},

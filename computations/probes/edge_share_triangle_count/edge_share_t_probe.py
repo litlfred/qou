@@ -31,4 +31,4 @@ for (Z,N),v in hold.items(): byA.setdefault(Z+N,[]).append(v)
 perA={A:{r:mp.nstr(statistics.median([x[r] for x in vs]),3) for r in ("R0","R1","E1","E2","E3")}|{"n":len(vs)} for A,vs in sorted(byA.items())}
 out={"light":light,"all_A5_40":stats(big),"holdout_Z_ne_N":stats(hold),"sample_Z_eq_N":stats(sample),"per_A_holdout_median_signed":perA}
 print(json.dumps(out,indent=1))
-(HERE/"edge-share-t.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/edge_share_t_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","reads_measured_values":"comparison column and population cut only","result":out},indent=1)+"\n")
+(HERE/"edge-share-t.witness.json").write_text(json.dumps({"schema":"witness/v1","scriptFile":"computations/probes/edge_share_triangle_count/edge_share_t_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","reads_measured_values":"comparison column and population cut only","result":out},indent=1)+"\n")

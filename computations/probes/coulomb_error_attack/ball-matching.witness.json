@@ -1,6 +1,6 @@
 {
  "schema": "qou-probe-witness",
- "producer": "ball_matching_probe.py",
+ "scriptFile": "ball_matching_probe.py",
  "issue": 10973,
  "pr_conjecture": 11013,
  "dps": 25,
