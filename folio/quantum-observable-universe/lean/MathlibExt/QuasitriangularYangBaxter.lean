@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Quasitriangular algebras satisfy the Yang–Baxter equation

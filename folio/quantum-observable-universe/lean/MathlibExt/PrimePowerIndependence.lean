@@ -31,8 +31,8 @@ theorem padicValRat_prime_zpow (q p : ℕ) [Fact q.Prime] (hp : p.Prime) (a : �
       rw [padicValRat.of_nat, padicValNat_primes (Ne.symm h)]; rfl
   rcases a with n | n
   · simp only [Int.ofNat_eq_coe, zpow_natCast]
-    rw [padicValRat.pow hp0, hv]; split_ifs <;> simp
-  · rw [zpow_negSucc, padicValRat.inv, padicValRat.pow hp0, hv]
+    rw [padicValRat.pow (p : ℚ), hv]; split_ifs <;> simp
+  · rw [zpow_negSucc, padicValRat.inv, padicValRat.pow (p : ℚ), hv]
     split_ifs <;> simp [Int.negSucc_eq]
 
 /-- The `q`-adic valuation of a finite product of prime powers is the sum of the exponents of
