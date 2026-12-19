@@ -14,5 +14,5 @@ export default proposition({
     },
   ],
   tags: ["inner-automorphism", "outer-automorphism", "derivation", "Wedderburn"],
-  uses: ["sec:skein-trace-bandwidth-intro"],
+  uses: [],
 });
