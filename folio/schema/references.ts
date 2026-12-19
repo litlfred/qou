@@ -3475,6 +3475,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gatto-sartori-tonin1968" },
   { id: "wilczek-zee1977" },
   { id: "blum-hagedorn-hohenegger2008" },
+  { id: "diiura-hagedorn-meloni2015" },
   { id: "gavrilik-kachurik2003" },
   { id: "gavrilik2004-cabibbo" },
   { id: "seng2022-first-row" },
@@ -4415,6 +4416,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ding-king-liu2019-a5-modular" },
   { id: "ludl-grimus2015-quark-texture-zeros" },
   { id: "chen-fallbacher-mahanthappa-ratz-trautner2014" },
+  { id: "dine-leigh-macintire1992" },
+  { id: "choi-kaplan-nelson1993" },
+  { id: "novichkov-penedo-petcov-titov2019-gcp" },
   // 2026-12-18: electroweak-vev attack prior art, entries verified against the arXiv listing
   // (docs/audits/2026-12-18-ew-vev-attack.md). Unverified fields are named in each note.
   // Hand-added to references.bib in fc175bcc0f1, dropped by a --write regeneration in
