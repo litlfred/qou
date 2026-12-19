@@ -421,3 +421,7 @@ Unchanged. Items 1-5 are done on main. Item 6 (y = Markov-trace Wedderburn weigh
 - Correction to the note above: hpos3 IS provable cell-wise, through the zero factor at (2,0). But that proves the vanishing first, so it is not an independent input.
 - Literature: Wenzl 1988 Thm 3.6(a)(β), p. 379, proves positivity on diagrams with more than |k| rows the same way, by the zero factor at box (k+1,1). Temperley–Lieb (Jones–Wenzl) positivity needs the trace to factor through TL, which is again the vanishing. A row-by-row product has the same zero factor.
 - So no route is known that proves hpos3 without the conclusion. It stays a hypothesis of the moment-equation route; the unconditional vanishing remains `ocneanuWeight_conventionD_eq_zero_of_three_rows`. The only independent source would be a direct proof of tr(x x*) ≥ 0 at z_D on H_n(q), which no reference here gives.
+
+## 2026-12-19 item 3 indexing half DONE (PR #15917, commit 74a14eca92)
+
+`QOU.Core.WenzlWeightsAreYLambda.ocneanuWeight_twoRow_eq_yw`: at z_D, ocneanuWeight of `twoRow m k` = `TemperleyLiebTower.yw q (m+k) (m-k+1)`. So yw_pos / yw_nonneg / yw_branching are now about the framework's own two-row weights. Every weight at z_D is identified: yw on two rows, 0 on three or more. Open: hpos3 as an independent input (see note above).
