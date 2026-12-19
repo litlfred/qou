@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # QOU.Braiding.skein_crossing_asymmetry — crossing asymmetry ⇒ Coulomb repulsion
 
-**Proposition** ([`prop:skein-crossing-asymmetry`](../../../quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.md)).
+**Proposition** ([`prop:skein-crossing-asymmetry`](../../../quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.md)).
 
 The `R`-matrix braiding weights positive crossings by `q` and negative
 crossings by `q⁻¹`, so the Skein relation
@@ -26,7 +26,7 @@ the `R`-matrix eigenvalue structure; the asymmetry/positivity is
 conclusion.
 
 NOTE: the content block `prop:skein-crossing-asymmetry` resolves to its
-sibling `climax-volume-mass/skein-crossing-asymmetry-prop.lean`, which
+sibling `knots-particles-confinement/skein-crossing-asymmetry-prop.lean`, which
 carries the same (sorry-free) development; this library copy is kept in
 sync.
 -/
@@ -65,7 +65,7 @@ baseline `½(q + q⁻¹)`).  All three conjuncts are *derived* from `q > 1`
 (no unused hypothesis: the weight asymmetry, the correction identity,
 and the positivity each follow from the single premise). -/
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
--- Ref: [leitner2026] quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.md
+-- Ref: [leitner2026] quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.md
 theorem skein_crossing_asymmetry (q : ℝ) (hq : 1 < q) :
     q⁻¹ < q ∧
     q - (1 / 2) * (q + q⁻¹) = coulombCorrection q ∧

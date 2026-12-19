@@ -67,3 +67,13 @@ The 2026-12-13 Higgs audit (`docs/audits/2026-12-13-higgs-braided-properties.md`
 ## What changes
 
 One sentence in the N12 row of `intro-named-choices.md`. No value, status or count changes.
+
+## Addendum (2026-12-19): what main derived since
+
+Three later PRs changed the picture. #15493 is N12 attack round 1. #15700 shows that bar parity is δ-parity. #15701 derives the H-even / B-odd split. The current N12 row, `intro-named-choices.md`, now says three things:
+
+- **The bar split is derived, not chosen.** This holds given N32, the antiparticle read as the bar image at `q⁻¹`, and a bar-compatible trace. A coupling that is equal on particle and antiparticle forces the bar-even half, so the Higgs sits on `A₊`. A coupling that flips sign forces the bar-odd half, so `B` sits on `A₋`. Lean: `BarParityCoupling.not_odd_of_cpt_equal`, `not_even_of_cp_flip`. This answers the circularity found under route B above, because the split no longer rests on `conj:weinberg-angle-categorical`.
+- **The `H`/`Z` order is not a separate reading.** At tree level `4(m_H² − m_Z²) = v²(8λ − g² − g'²)`. Under the quartic premise `6m_H = [3]_q v` the condition becomes `[3]_q² > 9(g² + g'²)`. Lean: `HiggsZOrdering.four_mul_sub`, `quartic_premise`, `lt_iff`.
+- **What remains chosen** is that quartic premise and the `T(3,5)` force-table reading.
+
+The swap ledger above still holds for the results it lists. Those results are invariant under `Z ↔ H`, and the row now says so ("ungraded two-slot set invariants are invariant under `Z ↔ H` swap"). The slot is fixed by the bar-parity argument together with the quartic premise, not by any of the results in the ledger.

@@ -90,6 +90,22 @@
         "reviewed_at": "2026-12-11T20:55:40.047Z",
         "reviewed_sha": "b1eede7b84ac7b4241f37615bab5c089fb8c8baa",
         "evidence": "R1: folio/quantum-observable-universe/lean/QOU/MassTheory/MarkovTracePoleStructure.lean:848 habiro_residue_sum_equivalence compiled, standard axioms. One existential tuple (N,e,M,a,P,A,B) with u^e(u^4+1)^m tr=N(u), N=sum_{k<M} a_k (u;u)_k with deg a_k<=k (habiro_expansion :574, finite sequential division), deg A<e, deg B<4m, tr = ui^e w^m sum a_k(u)(u;u)_k and tr = P + A ui^e + B w^m: exactly the .md (D=u^e(u^4+1)^(n-1), c=1, same e), evaluation at u0>0 being the K=R instance. Embedding Z[u]->Habiro is toHabiro_injective :628. -proof.md Steps 1-3 explain clearing, division with degree descent, and the two substitutions. The numerical table is a labelled non-premise cross-check (pre-existing). Issue elsewhere: rem:habiro-residue-sum-equivalence-interpretation still calls the residue path analytic (Phi_q, complex residues) and the object 'in the Habiro ring', which contradicts the reworded statement and item 3 of prop:full-pole-structure-mass-trace; recorded fail there."
+      },
+      {
+        "field_hash": {
+          "md": "968d40c8c3db",
+          "ts": "3ecab9ff74b9",
+          "lean": "d9a5d09cee1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.715697Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on QOU/MassTheory/MarkovTracePoleStructure.lean; habiro_residue_sum_equivalence axioms [propext, Classical.choice, Quot.sound]. Over CommRing K with u*ui=1, (u^4+1)w=1, (u^4+1)z=u^6 (=z=q^3/(q^2+1), q=u^2), x in adjoin of generators of H_{m+1} (m=n-1): gives N∈Z[u] with u^e(u^4+1)^m tr = N(u), Habiro expansion N=Σ a_k (u;u)_k with natDegree a_k<=k, partial fractions deg A<e, deg B<4m, and both evaluations = tr — matches md items 1,2 and the displayed agreement (K=R at u0=sqrt q0>0 gives the units). Habiro-ring embedding clause is toHabiro/toHabiro_injective in the same file. Numerical table is labelled a non-premise cross-check. prf block explains the cleared numerator, sequential division by 1-u^(m+1), and evaluation."
       }
     ],
     "proof-statement-integrity": [
