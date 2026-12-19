@@ -100,6 +100,44 @@ What H1 adds is that, once that direction is the Hecke transfer direction, the s
 not a further choice: it is the held channel sign, and the wall mass `1 - q⁻¹` sits inside its
 window.
 
+## Does the corpus Clifford or quaternion structure supply γ5? (G1-G3)
+
+Preregistered as addendum 2 before any work. Corpus read first: `BringCone.lean` (the cone
+chirality `chiralGamma = L_i ∘ M_i`, `diag(-1,-1,1,1)` in coordinates),
+`QuaternionConjugationOrientation.lean` (conjugation swaps the two sides and reverses
+orientation), `QuaternionSidedSymmetry.lean`, `BringConeSplitChirality.lean`,
+`CliffordTraces.lean` (adopts `Cl(1,3)` as a premise, with `γ⁵` its volume element),
+`DiscreteLichnerowicz.lean` (states that no spinor Dirac operator or Clifford action is built),
+and the Furey `ℂ ⊗ ℍ ⊗ 𝕆` and spinor-helicity files (continuum structures, no lattice).
+
+Answer: **the quaternion cone supplies the right shape for γ5, but only on two cones, and the
+corpus has one.**
+
+- **G1 (Derived, scope-(b) negative).** On one quaternion cone `K⁴ = K² ⊕ K²` (K an ordered
+  field), graded by the cone chirality, there are no three pairwise anticommuting involutions that
+  are each odd under it (`one_cone_no_three_odd`). The invariant: three such hopping generators
+  give two anticommuting complex structures on a 2-dimensional half (`even_complex_pair`, any
+  ring), and `K²` carries none (`no_anticommuting_complex_pair`; the proof is that the two would
+  be orthogonal timelike vectors for `a² + bc`, of signature (2,1)). So the cone chirality cannot
+  be γ5 for a 4-dimensional (or even 3-dimensional) lattice on one cone. This is the lattice form
+  of the textbook fact that a Weyl spinor is half a Dirac spinor.
+- **G2 (Derived).** On two cones `ℍ ⊕ ℍ`, `γ(e) = [[0, e], [ē, 0]]` and `γ5 = diag(1, -1)` give
+  `γ5² = 1`, `γ5 γ(e) = -γ(e) γ5` and `γ(e)² = |e|²`, over any commutative ring (`coneHop_sq`,
+  `twoConeGamma5_anticomm`, `twoConeGamma5_sq`). This is the standard Weyl-basis Clifford module
+  (Lawson-Michelsohn I.4). Swapping the two cones and conjugating `e` flips γ5, which is the
+  orientation bit of `QuaternionConjugationOrientation`, so γ5 is fixed up to that one bit.
+- **G3 (gap).** The corpus does not establish either input G2 needs: (i) that the lattice fermion
+  field is a pair of cones `ℍ ⊕ ℍ` rather than one, and (ii) which quaternion each lattice
+  direction hops along (four axes, or the five `A₄*` vectors of N64, with `Σ e_a = 0`). Searched:
+  `ℍ ⊕ ℍ`, `ℍ × ℍ`, `bispinor`, `Dirac spinor`, `two cones`, and hopping or lattice-direction
+  text near `Quaternion` / `BringCone`; the only hits are continuum (spinor helicity, Furey).
+
+**Gap statement.** γ5 is supplied, up to the orientation bit, once two things are adopted: a
+doubled cone `ℍ ⊕ ℍ` as the fermion field, and an embedding of the hopping directions into `ℍ`.
+One cone provably cannot do it (G1). Neither input is derived in the corpus, so the Clifford-valued
+hopping is the open premise, alongside N66's extra direction. This is a narrowing, not a new named
+choice: nothing here is wired, and no N-table row is proposed.
+
 ## Owner questions
 
 1. **N66 wording.** Should N66 record H1 (the overlap sign on the transfer direction is the Hecke
