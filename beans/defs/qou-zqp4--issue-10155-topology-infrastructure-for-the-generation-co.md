@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T04:20:00Z
+updated_at: 2026-12-19T06:30:00Z
 parent: qou-5vkl
 ---
 
@@ -47,3 +47,6 @@ Session: https://claude.ai/code/session_01Qmmkt4r7oBhhK3M8e97KeS
 
 ## 2026-12-15 — re-checked against merged PRs (milestone drain, batch D)
 The issue was already checked against its merged PRs in the 2026-12-05 triage (comment on the issue), and its open items still stand. No PR merged since then settles them. Stays todo; the issue stays open.
+
+## 2026-12-19 relevance changed by the tau ruling (thread "Finish flavour mass PRs")
+With tau = sigma0^6 sigma1^-1 (closure T(2,6), owner card 2026-12-18) the three-valued index no longer separates mu from tau: every T(2,2k), k >= 2, has index 1 (`torus_genIndex`). The classification stages B-E would now prove a split e | {mu, tau} | hyperbolic, not three generations. Narrowing note and decide checks on branch claude/tau-generation-index-narrowing-2026-12-19 (docs/audits/2026-12-19-tau-generation-index-narrowing.md). Weigh this before investing in stages B-E.
