@@ -98,7 +98,11 @@ for r in r5_rows:
 mirror_r5 = {"c": mp.nstr(C5, 30), "pairs": r5_rows, "ratio_mean": mp.nstr(r5_mean, 30),
              "ratio_rms_scatter": mp.nstr(r5_rms, 30), "mean_abs_rel_err": mp.nstr(r5_mad, 30),
              "status": "Conditional on CellFibreSteps (two meridian steps in the divisor; no instance)"}
-checks.append(("R5 3H ratio equals c=1 ratio times q0^2", abs(mp.mpf(r5_rows[0]["ratio_split_over_model"]) - mp.mpf(mir[0]["ratio"]) * C5) < mp.mpf("1e-12")))
+# The mirror-systematics producer evaluates at the production cell c = q0^2
+# (mirror_nuclei_coulomb_systematics.py, cell="q0sq", since 3d48ea3c73), so its
+# "ratio" is already the R5 ratio; multiplying it by q0^2 again double-counted
+# the cell and failed on main (bean qou-ty63).
+checks.append(("R5 3H ratio equals the production mirror ratio (cell c = q0^2)", abs(mp.mpf(r5_rows[0]["ratio_split_over_model"]) - mp.mpf(mir[0]["ratio"])) < mp.mpf("1e-12")))
 KAPPA_WIT = mp.mpf(json.loads((COMP / "probes" / "ring-mass-alpha-beta.witness.json").read_text(), parse_float=str)["data"]["kappa_MeV"])
 checks.append(("kappa reproduces ring-mass-alpha-beta witness kappa_MeV", abs(KAPPA - KAPPA_WIT) < mp.mpf("1e-11")))
 checks.append(("R1 c matches pre-registered 1.780 to 3 digits", abs(routes["R1 lattice unit = lambda_bar_pi"] - mp.mpf("1.780")) < mp.mpf("0.002")))
