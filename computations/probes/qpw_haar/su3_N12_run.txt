@@ -2,3 +2,23 @@ P8 Delta(D)=D(x)D: True
 monomials 293930
 P8 Delta(D)=D(x)D: True
 monomials 293930
+ideal pivots 48620
+weight-0 unknowns 6842
+x 200 deg 6 rank 1958 / 6842 1s
+x 400 deg 7 rank 2148 / 6842 3s
+x 600 deg 8 rank 2282 / 6842 7s
+x 800 deg 8 rank 2553 / 6842 15s
+x 1000 deg 8 rank 2617 / 6842 26s
+x 1200 deg 9 rank 2948 / 6842 38s
+P8 Delta(D)=D(x)D: True
+monomials 293930
+loaded ideal ckpt
+ideal pivots 48620
+weight-0 unknowns 6842
+x 200 deg 6 rank 1958 / 6842 1s
+x 400 deg 7 rank 2148 / 6842 3s
+x 600 deg 8 rank 2282 / 6842 8s
+x 800 deg 8 rank 2553 / 6842 16s
+x 1000 deg 8 rank 2617 / 6842 27s
+x 1200 deg 9 rank 2948 / 6842 37s
+x 1400 deg 9 rank 3084 / 6842 67s
