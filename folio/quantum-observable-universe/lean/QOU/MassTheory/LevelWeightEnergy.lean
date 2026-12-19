@@ -74,7 +74,7 @@ theorem energy_hbar (D : Derivation k F F) {q : F} (hD : D q = 1) (hq0 : IsUnit 
     have h : (1 - Ring.inverse q) * (q * Ring.inverse (q - 1)) = 1 := by
       linear_combination e1 - Ring.inverse (q - 1) * e
     have := Ring.inverse_mul_cancel_left (1 - Ring.inverse q) (q * Ring.inverse (q - 1))
-      (isUnit_of_mul_eq_one _ _ h)
+      (IsUnit.of_mul_eq_one _ h)
     rwa [h, mul_one] at this
   unfold energy hbarQ QStep.stepBwd
   rw [map_sub, Derivation.map_one_eq_zero, hDi, hD, smul_eq_mul, hinv]

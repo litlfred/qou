@@ -89,7 +89,7 @@ theorem qInv_mul_q : qInv d * q d = 1 := by
   rw [mul_comm, q_mul_qInv]
 
 /-- `q` is a unit of the loop extension. -/
-theorem isUnit_q : IsUnit (q d) := isUnit_of_mul_eq_one _ _ (q_mul_qInv d)
+theorem isUnit_q : IsUnit (q d) := IsUnit.of_mul_eq_one _ (q_mul_qInv d)
 
 /-- `q + q⁻¹ = −d`. -/
 theorem q_add_qInv : q d + qInv d = -AdjoinRoot.of (loopPoly d) d := by

@@ -635,7 +635,7 @@ theorem tauQ_ext {N : ℕ} (φ : Q T N) : ∀ k,
       δ ^ (N + 1) * tauQ T N φ
   | 0 => by rw [show N + 2 * 0 = N by omega, ext_self]
   | k + 1 => by
-    have h1 : δ * Ring.inverse δ = 1 := Ring.mul_inverse_cancel δ (isUnit_of_mul_eq_one δ ε hε)
+    have h1 : δ * Ring.inverse δ = 1 := Ring.mul_inverse_cancel δ (IsUnit.of_mul_eq_one ε hε)
     rw [show N + 2 * (k + 1) = N + 2 * k + 1 + 1 by omega, ext_succ_succ T hε φ (by omega),
       tauQ_capQ, ← tauQ_ext φ k]
     set t := tauQ T (N + 2 * k) (ext T hε N φ (N + 2 * k))

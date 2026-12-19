@@ -252,7 +252,7 @@ theorem tl_braiding_quadratic {δ : R} {e₁ e₂ : E} (T : TLPair δ e₁ e₂)
     ?_, real_disc_pos⟩
   · -- 2: the iff in the u-form
     intro b hb htor
-    have hβ : IsUnit β := isUnit_of_mul_eq_one _ _ hb
+    have hβ : IsUnit β := IsUnit.of_mul_eq_one _ hb
     constructor
     · intro hbr
       have hq := quadratic_of_braid T htor hβ hbr
@@ -263,7 +263,7 @@ theorem tl_braiding_quadratic {δ : R} {e₁ e₂ : E} (T : TLPair δ e₁ e₂)
   · -- 3: σ = u + e is invertible with inverse u⁻¹ + e
     intro u hq e he
     obtain ⟨h1, h2, hu⟩ := inverse_of_quadratic (hsq e he) hq
-    refine ⟨isUnit_of_mul_eq_one _ _ hu, fun v huv => ?_⟩
+    refine ⟨IsUnit.of_mul_eq_one _ hu, fun v huv => ?_⟩
     obtain rfl := inv_eq_of_quadratic hq huv
     exact ⟨h1, h2, sigma_sub_sigmaInv δ u e, h_sq δ u hq⟩
   · -- 4: faithful algebra, σ = σ⁻¹ → δ² = 4

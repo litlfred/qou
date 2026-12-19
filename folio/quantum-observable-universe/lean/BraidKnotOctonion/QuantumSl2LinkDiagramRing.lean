@@ -146,7 +146,7 @@ theorem isUnit_qpow_sub (hg : GenericUnits s) (k : ℕ) (hk : 0 < k) :
     linear_combination (-s ^ (2 * k)) * hs
   rw [e]
   refine IsUnit.mul ?_ h
-  exact ((isUnit_of_mul_eq_one_right s si hsi).pow 2 |>.pow k).neg
+  exact ((IsUnit.of_mul_eq_one_right s hsi).pow 2 |>.pow k).neg
 
 include hsi in
 /-- `GenericUnits s` gives `s² − s⁻² ` a unit. -/

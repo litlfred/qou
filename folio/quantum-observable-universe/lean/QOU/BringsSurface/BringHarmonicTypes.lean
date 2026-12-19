@@ -274,7 +274,7 @@ theorem quotient_matrix_inverse' : quotientMatrix * recoveryMatrix = 1 := by
 theorem det_unit_of_left_inverse {n : ℕ} (R Q : Matrix (Fin n) (Fin n) ℤ) (h : R * Q = 1) :
     Q.det = 1 ∨ Q.det = -1 := by
   have h' : R.det * Q.det = 1 := by rw [← Matrix.det_mul, h, Matrix.det_one]
-  exact Int.isUnit_iff.mp (isUnit_of_mul_eq_one_right _ _ h')
+  exact Int.isUnit_iff.mp (IsUnit.of_mul_eq_one_right _ h')
 
 theorem quotient_matrix_det : quotientMatrix.det = 1 ∨ quotientMatrix.det = -1 :=
   det_unit_of_left_inverse _ _ quotient_matrix_inverse

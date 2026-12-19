@@ -83,7 +83,7 @@ theorem exp_mul_oneSubExpNeg {a : A} (ha : a ∈ I) : hI.exp a * oneSubExpNeg hI
 theorem mul_oneSubExpNeg_sq_eq_iff {a : A} (ha : a ∈ I) (V M : A) :
     C M * oneSubExpNeg hI a ^ 2 = C V ↔ C M * (hI.exp a - 1) ^ 2 = C V * hI.exp a ^ 2 := by
   have hu : IsUnit (hI.exp a ^ 2) :=
-    (isUnit_of_mul_eq_one _ _ (exp_mul_exp_neg hI ha)).pow 2
+    (IsUnit.of_mul_eq_one _ (exp_mul_exp_neg hI ha)).pow 2
   have key : (hI.exp a - 1) ^ 2 = hI.exp a ^ 2 * oneSubExpNeg hI a ^ 2 := by
     rw [← exp_mul_oneSubExpNeg hI ha]; ring
   rw [key]

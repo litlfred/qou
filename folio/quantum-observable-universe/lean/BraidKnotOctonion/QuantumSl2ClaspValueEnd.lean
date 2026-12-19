@@ -570,8 +570,8 @@ variable {s si : R} (hsi : s * si = 1) (m : ℕ)
 include hsi hu hfact
 
 theorem isUnit_hwB_last (j : ℕ) (hj : j ≤ m) : IsUnit (hwB (s ^ 2) (si ^ 2) m j j) := by
-  have hs : IsUnit s := isUnit_of_mul_eq_one s si hsi
-  have hsi' : IsUnit si := isUnit_of_mul_eq_one si s (by rw [mul_comm]; exact hsi)
+  have hs : IsUnit s := IsUnit.of_mul_eq_one si hsi
+  have hsi' : IsUnit si := IsUnit.of_mul_eq_one s (by rw [mul_comm]; exact hsi)
   rw [hwB_last _ _ m j hj]
   refine ((isUnit_neg_one.pow j).mul (isUnit_hwB_zero _ _ m j (hint_hw m hu hfact j hj))).mul ?_
   exact IsUnit.prod_iff.mpr fun i _ => ((hsi'.pow 2).pow _).mul ((hs.pow 2).pow _)

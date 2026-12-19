@@ -134,7 +134,7 @@ theorem exists_primitive_part (p : MvPolynomial σ ℤ) (hp : p ≠ 0) :
       rw [mul_one]
       conv_lhs => rw [hk]
       ring
-    exact isUnit_of_mul_eq_one n k (mul_left_cancel₀ hc heq).symm
+    exact IsUnit.of_mul_eq_one k (mul_left_cancel₀ hc heq).symm
 
 /-- **A rational polynomial has a primitive integral scaling.** -/
 theorem exists_primitive_scaling (U : MvPolynomial σ ℚ) (hU : U ≠ 0) :

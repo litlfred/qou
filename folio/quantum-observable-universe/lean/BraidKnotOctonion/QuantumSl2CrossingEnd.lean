@@ -730,7 +730,7 @@ theorem eq_zero_of_FK_comm (hqq : q * qi = 1) (hu : IsUnit (q - qi))
     (hgF : g ∘ₗ irrepF q qi m = irrepF q qi m ∘ₗ g)
     (hgK : g ∘ₗ irrepKm q qi m = irrepKm q qi m ∘ₗ g) (j : Fin (m + 1)) (hj : g (vb m j) = 0) :
     g = 0 := by
-  have hqi : IsUnit qi := isUnit_of_mul_eq_one_right q qi hqq
+  have hqi : IsUnit qi := IsUnit.of_mul_eq_one_right q hqq
   -- the components of `g v₀` off `v₀` vanish
   have h0 : ∀ k : Fin (m + 1), k ≠ 0 → g (vb m 0) k = 0 := by
     intro k hk

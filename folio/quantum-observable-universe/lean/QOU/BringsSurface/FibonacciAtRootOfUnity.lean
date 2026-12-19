@@ -116,7 +116,7 @@ variable {K : Type*} [CommRing K] [IsDomain K]
 private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b := by
   calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
     _ = (Ring.inverse a * a) * b := by ring
-    _ = b := by rw [Ring.inverse_mul_cancel _ (isUnit_of_mul_eq_one _ _ h), one_mul]
+    _ = b := by rw [Ring.inverse_mul_cancel _ (IsUnit.of_mul_eq_one _ h), one_mul]
 
 /-- Quantum dimension of spin `1`, `[3]_q = q⁻² + 1 + q²`, written in `ζ = q²`. -/
 noncomputable def qdim3 (ζ : K) : K := Ring.inverse ζ + 1 + ζ

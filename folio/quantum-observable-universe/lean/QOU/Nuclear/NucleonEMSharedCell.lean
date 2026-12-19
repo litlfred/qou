@@ -56,7 +56,7 @@ local notation "inv" => Ring.inverse
 
 /-- `s` is a unit once `3` is (`s · (s² / 3) = 1`). -/
 theorem s_isUnit [h : SharedCellCoulomb R] (h3 : IsUnit (3 : R)) : IsUnit h.s := by
-  refine isUnit_of_mul_eq_one _ (h.s ^ 2 * inv 3) ?_
+  refine IsUnit.of_mul_eq_one (h.s ^ 2 * inv 3) ?_
   have e3 := Ring.mul_inverse_cancel _ h3
   linear_combination inv 3 * h.s_cube + e3
 

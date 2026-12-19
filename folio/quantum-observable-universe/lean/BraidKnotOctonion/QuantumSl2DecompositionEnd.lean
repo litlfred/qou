@@ -308,7 +308,7 @@ theorem hw_zero_above (hqi : q * qi = 1) (hint : ∀ k, 1 ≤ k → k ≤ m → 
   rcases lt_or_ge (2 * m) g with hg | hg
   · exact gv_zero_of_gt m c g hg
   have hkap : ∀ r, IsUnit (kap q qi m r) := fun r =>
-    isUnit_of_mul_eq_one _ _ (kap_mul_kapInv q qi m hqi r)
+    IsUnit.of_mul_eq_one _ (kap_mul_kapInv q qi m hqi r)
   have key : ∀ k, g - m + k ≤ m → c (g - m + k) = 0 := by
     intro k
     induction k with
