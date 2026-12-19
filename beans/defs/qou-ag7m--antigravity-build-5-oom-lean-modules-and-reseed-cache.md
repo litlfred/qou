@@ -8,7 +8,7 @@ priority: normal
 owner: Antigravity
 parent: qou-ahxm
 created_at: 2026-11-21T05:45:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T08:30:00Z
 ---
 
 Owner instruction (2026-11-21 04:42 Copenhagen): put things that fail because of a
@@ -97,3 +97,16 @@ Session epic `qou-c20n` (coordinator 2026-11-20) is being closed. Steps 1-2 are 
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 run at main c8987eabca (thread "Fill in Lean W1-W4, C and D2")
+- `lake build HeckeTemperleyLieb.HeckeH4Semisimple`: green, all 15 H4 modules with Lake traces
+  (WedderburnMulA/B/C ~5.7 GB each, Semisimple ~25 min). The old five-module list is stale:
+  those QOU.* names no longer exist; the heavy cone is now HeckeTemperleyLieb.HeckeH4*.
+- Library build (MathlibExt … QOU UGB Leitner2005 FothLeitner2003): reached 5319/5426 jobs, no
+  source errors, then hit the 2 h session limit. NEW memory hogs: four files in
+  BraidKnotOctonion/BondChiralitySixStrand (CaseGRight, CaseGpLeft, CaseGpRight, CaseGLeft), each
+  > 50 min and 3–5 GB; CaseGRight and CaseGpLeft were OOM-killed (exit 137) when four ran in parallel.
+  Not shown red. Next: build each alone, then the remaining ~100 jobs, then reseed.
+- Container note: a detached background build does not survive between turns here (the
+  container restarted twice); keep the build inside one turn.
+- Reseed NOT done.
