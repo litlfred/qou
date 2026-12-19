@@ -119,3 +119,4 @@ Since qou PR #15556 (with folio-assistant-sci #324, cat-harness-tools #2693) a p
 
 - 2026-12-19 04:40Z: PR 15802 head 2ce8cb6ee6. LP dual attains primal infimum (no attainment assumed); duality for functionals on any f.d. real V; TL_3 trace form tau(xy) indefinite (tau(x^2)=2/d^2-2<0). Sketch Step 4 closed; Step 5 (shadow-price reading) open.
 - 2026-12-19 04:45Z: PR 15802 head acc26a5b22. shadow_prices proves Step 5 (dual value = primal inf, u is a subgradient of the value function, complementary slackness). Corollary "every tau-extracted coefficient is a shadow price" holds only for LP dual variables. Audit notes Jones positivity is tau(x* x), not tau(x^2).
+- 2026-12-19 04:55Z: PR 15802 head ddf13cf4ef. Length strata = graded pieces (q=1). Rank-one idempotents both depth 1; n=3 block depths 3,2,3 (hand). Q5 (corollary wording), Q6 (depth notion vs sum range) added to handoff owner questions.
