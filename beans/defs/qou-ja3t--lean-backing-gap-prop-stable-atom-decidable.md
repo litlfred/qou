@@ -83,3 +83,12 @@ HeckeWedderburnData/Symbolic: seminormal action from words. No T3 tokens remain;
 No Strangler-admit line is needed. Item 2 (existence of E_T) is still open.
 
 - 2026-12-19: PR https://github.com/litlfred/qou/pull/15865 opened (owner tap); with merge steward.
+
+## 2026-12-19 — item 2 done (`QOU/Core/HeckeIdempotentExistence.lean`, branch claude/project-thread-byavpu)
+Existence of E_T, every n, sorry-free, stage T2 (no Module/LinearMap). Jucys–Murphy elements
+jm 0 = 1, jm (k+1) = σ_k jm k σ_k act on every seminormal rep as e(c_T(k)) (`seminormal_jm`, from the
+proved step `gen_wt_gen`). Contents determine shape and tableau (`cells_eq_of_cont_eq`,
+`sigma_eq_of_cont_eq`). `primIdem l` = product of Lagrange factors (jm k − e_{l'}(k))/(e_l(k) − e_{l'}(k))
+over l' ≠ l and k (Ring.inverse, any CommRing); `primIdem_isPrimIdem` (hypotheses: distinct weights differ by a unit, shapes distinct). At q = X ∈ ℚ(q)
+e is injective (`ratData_e_injective`), so `gram_ratData`: tr(E_l E_l') = δ w_{λ(l)} unconditionally.
+Axioms: propext, Classical.choice, Quot.sound only. Items 1–3 now done; awaiting owner card for the PR.
