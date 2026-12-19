@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-19T05:10:00Z
+updated_at: 2026-12-19T06:40:00Z
 ---
 
 prop:colour-tube-monodromy-quantum-weyl cites Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1 (arXiv math/0009181): for sl_n, the monodromy of the Casimir connection, with h formal, is equivalent to the quantum Weyl group action of B_n, with ħ = 2πih.
@@ -31,3 +31,10 @@ Still open for done-when (1): the one-form half (Arnold relations), the connecti
 monodromy; (2) the Toledano Laredo theorem itself; (3) the conjecture-block update.
 Toledano Laredo 2002 and Millson–Toledano Laredo 2005 are not in folio/references/ (ingest needs arxiv).
 PR not opened: math PR waits on the owner's approval in the thread.
+
+## 2026-12-19 — step 2 done (commits 17186c410, 50d9a1cf6, same branch)
+- Core file is now ring-first; the U(gl_n) witness (basis-free e_ij) moved to `CasimirConnectionFlatnessUgl.lean`.
+- `omega_sq_eq_zero`: Kohno's lemma on three strands, Ω∧Ω = 0 from Arnold + A2 relations (generic ring).
+- `casimirOmega_sq_eq_zero`: realised pointwise in Λ(R³) ⊗ U(gl₃) with ω_ij = (z_i−z_j)⁻¹(dz_i−dz_j).
+Remaining: dω = 0, assembly for n > 3, the connection over configuration space, monodromy / Toledano Laredo.
+Strangler: one crossing, Ugl file pre-transcription 0→3 (admit line in the PR body; owner card pending).
