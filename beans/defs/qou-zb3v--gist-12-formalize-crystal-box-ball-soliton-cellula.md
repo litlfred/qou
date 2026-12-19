@@ -2,7 +2,7 @@
 # qou-zb3v
 $schema: bean/1.0.0
 title: 'Gist §1.2: Formalize crystal Box-Ball soliton cellular automaton deterministic two-soliton phase delay'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -29,3 +29,14 @@ Still open: the general phase-shift theorem ±2·min(ℓ₁, ℓ₂) for arbitra
 
 Added to `QOU/Core/BoxBallTwoSoliton.lean`, for all lengths: `carrier_balls`, `carrier_zero_empty`, `carrier_empty` (k ≥ c empty boxes empty the carrier) and `one_soliton_step`: a soliton of length ℓ with at least ℓ empty boxes ahead moves exactly ℓ cells in one step, for every a, ℓ, b. These carrier lemmas also give free motion of any number of well-separated solitons.
 Still open: the collision itself, i.e. the general ±2·min(ℓ₁, ℓ₂) phase shift. It needs a conserved quantity through the interaction steps (Takahashi–Satsuma's invariants, or the KKR / rigged-configuration bijection of Hatayama et al. or Kuniba–Takagi–Takenouchi). Not in library/; ingesting one of them is the next honest step.
+
+## 2026-12-19 — general phase shift proved (commit on `claude/project-thread-byavpu`, not merged)
+`QOU/Core/BoxBallTwoSoliton.lean`, no conserved-quantity machinery needed: a two-block configuration
+stays two blocks under one carrier step (`step_free` if gap ≥ first length, `step_collide` otherwise).
+`approach` (n free steps closing the gap by L − s each), `collide_one` (entry gap = s, one step),
+`collide_two` (s < entry gap < L, two steps), and `two_soliton_phase_shift_general`: for all L > s,
+all a, and starting gap e + n(L − s) with s ≤ e < L, after T steps the short soliton leads, delayed by
+2s against free motion, and the long one is advanced by 2s. Axioms: propext, Quot.sound.
+`phase_shift_instance` ties it to the earlier 8-step check.
+Remaining: merge (owner PR card pending); equal lengths L = s never collide and are not covered.
+The interpretive bridge to QOU collision linger steps is prose, not part of this bean's math.
