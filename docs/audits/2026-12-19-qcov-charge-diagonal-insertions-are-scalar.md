@@ -48,3 +48,31 @@ the spin version is not in this model as stated. Two routes remain, and neither 
   not an electromagnetic insertion, though, and the scale `c_em` is still underived.
 
 The bean stays open.
+
+## Spin route: preregistration (written 2026-12-19, before computing)
+
+Owner card 15:17:57Z: "Open PR, then try spin route".
+
+**Model.** Each strand carries flavour ⊗ spin, `V ⊗ S` with `V = S = C²`. The braiding is the
+Deligne-product braiding `c_{V⊗S} = c_V ⊗ c_S`, so on the proton weight space (flavour `uud`, spin
+`J_z = +1/2`, dimension 3 × 3 = 9) the crossings act as `A_i ⊗ A_i` (same 3 × 3 matrices on both
+factors). The neutron uses the `B_i` matrices on flavour.
+
+**Nucleon state.** At `q = 1` the totally symmetric part of this weight space is 2-dimensional
+(Δ⁺ and p). At generic `q`: the common eigenvector of `A₁ ⊗ A₁`, `A₂ ⊗ A₂` with eigenvalue `q²`,
+inside the sector where the spin Casimir picks `J = 1/2` (the spin projector `1 − P_(3)`).
+Its spectral projector `P_ψ` lies in the commutant, so for any insertion `H` the covariant value is
+`tr(P_ψ H)`, with no choice of expectation map.
+
+**Insertions.** `H = Σ_{i<j} Q_iQ_j (2X_ij − 1)`, with `X_ij` the spin exchange taken two ways:
+(i) the classical swap; (ii) the Hecke exchange, rescaled to `(q⁻¹ σ)` on adjacent pairs and
+conjugated for the pair (1,3).
+
+**What is tested, nothing tuned.**
+(1) Does `P_ψ` exist and have rank 1 at generic `q`?
+(2) At `q = 1`, does `tr(P_ψ H)` reproduce the classical De Rújula–Georgi–Glashow magnetic values for
+p and n?
+(3) At generic `q`, is the p − n magnetic splitting nonzero, and is it a rational function of `q`?
+
+**What it cannot do.** The overall magnetic scale (`⟨1/(m_im_j r³)⟩` in DGG) is not supplied by this
+model, so `c_em` stays open whatever the outcome.
