@@ -1,0 +1,42 @@
+# Preregistration: the unbonded-contact weight and the N44 shares as trace weights (2026-12-19)
+
+Bean `qou-h1e0`. Builds on PR 15917 (z_D Wenzl weights: `[n−2k+1]_q/[2]_q^n` on the two-row shape
+`(n−k, k)`, 0 on shapes with three or more rows) and PR 15928 (lead 10: an unbonded contact weighs
+`1/[2]²` of a bond). Written and committed **before** any computation below is run.
+
+## Literature read first
+- Turaev–Viro (Topology 31, 1992): edge weight `d_j = [2j+1]_q`, tetrahedron weight a q-6j symbol;
+  admissibility `j₁+j₂+j₃ ∈ ℤ` on every triangle.
+- Kirillov–Reshetikhin (1989): q-6j closed form; quantum dimension `d_j`.
+- Jones (1983), Wenzl (1988): Markov trace at the index point, `τ(f) = [2]^{-2}` for the Jones
+  projection `f = e/[2]`; Wenzl weights of the two-row shapes.
+- Corpus: `2026-12-07-tf-arc-factor.md` (Turaev–Viro does not give per-cell factors; link-locality
+  is a Conditional class `EdgeLinkLocal`), `2026-12-18-bonded-octahedron-edge-label.md` (a bond is
+  label `j = 0`), `2026-12-05-octahedral-turaev-viro-weight.md` (no label `j ≥ 1` is derived),
+  N44 row of `intro-named-choices.md` (`s₀ = z₂`, `s₄ = τ(e) = 1/[2]`, `T·O = q⁻¹` for the
+  tetrahedral and octahedral per-cell factors; the split `κ = T/O` is the chosen number).
+
+## Test T1 (rewrite, no choice of j)
+Claim: the lead-10 weight `1/[2]²` is the z_D Wenzl weight of the singlet shape `(1,1)` at `n = 2`,
+equivalently `d₀/d_{1/2}²`, the Turaev–Viro probability of label `j = 0` in a pair of strands with
+no bond; the label is the channel the cup–cap projects onto, not a choice. On the same `n = 2` trace,
+`τ(σ) = z₂ = s₀`, `τ(e) = 1/[2] = s₄`, `τ(e/[2]) = 1/[2]²`, and the two label weights sum to 1.
+Prediction: all of this holds as ring identities (Lean, generic commutative ring, no division).
+
+## Test T2 (can the N44 split κ = T/O be a trace weight?)
+Structural window (no measured value): `q·T·O = 1`, `0 < T, O < 1` (strict monotonicity
+`s_{(1,0)}, s_{(0,1)} < s₀`), `q > 1` ⇒ `q⁻² < κ < q²`.
+- T2a: the lead-10 reading "a tetrahedral wedge carries an apex contact, an octahedral wedge does
+  not", `κ = 1/[2]²`. Prediction: **excluded for every q > 1** (Lean), because `[2]² > q²`.
+- T2b: finite class K = all ratios `y_λ/y_μ` of z_D Wenzl weights on two-row shapes with
+  `1 ≤ |λ|, |μ| ≤ 4` (four nucleons per wedge, as in lead 10), together with the ratios among
+  `τ(1), τ(σ), τ(σ⁻¹), τ(e), τ(e/[2])` at `n = 2`. Evaluate at the proton pin `q₀` (70 dps, mpmath)
+  and report every member inside the window. Prediction: only `κ ≡ 1` (equal factors, i.e.
+  link-locality) lies inside at `q₀`; the nearest non-trivial members lie outside. A survivor other
+  than 1 would be reported as a candidate, not adopted.
+
+## Bars and what is not done
+- No binding energy, AME value or error is computed or used. No spin `j` is chosen by error.
+- Pass for T1: Lean sorry-free. Pass for T2a: Lean sorry-free. T2b is a report.
+- Not done: a Turaev–Viro cell amplitude with mixed bonded/unbonded labels; the energy reading
+  of a trace weight stays a premise. Nothing is wired.
