@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.LinearAlgebra.Determinant
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
+import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure.IntegralIoiHemisphereStrictMono
 import QOU.Core.UnitSphereInversion
 
 /-!
