@@ -221,7 +221,7 @@ def main() -> int:
         "Measurement only."
     )
     wb.set_content_block("prop:h3-markov-wenzl-weights")
-    log(f"witness -> {wb.save()}")
+    log(f"witness -> {wb.save({'q0Anchor': 'proton'})}")  # Q_50_DIGIT_STR, proton pin (qou-6irj)
     return 0
 
 
