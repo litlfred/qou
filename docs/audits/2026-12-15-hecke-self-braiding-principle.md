@@ -88,3 +88,7 @@ H is a single principle that derives N68 over the real base (Results 1b, 1c), an
 object V. It does not merge N68 and N20: the slot's exclusion on many levels needs, beyond H, that
 every `v_m ⊗ v_m` is a braiding eigenvector, which is I1 itself. No register change is proposed.
 Whether to adopt H in place of N68's idempotent clause is an owner decision.
+
+Update 2026-12-19: main retired N68 on 2026-12-17 (owner-rulings), merging it into the
+hypothesis that τ is faithful on End(V₀⊗V₀). H plus a faithful fibre is therefore an alternative
+route to the simple fundamental object, not a replacement for a counted choice.
