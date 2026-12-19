@@ -524,4 +524,248 @@ theorem integral_psi {k ε : ℝ} (hk : 0 < k) (hε0 : 0 ≤ ε) (hε1 : ε < 1)
   rw [integral_eq_sub_of_hasDerivAt hderiv (hcont.intervalIntegrable), hT0]
   simp [hG0]
 
+/-! ### The comparison error tends to zero
+
+With `q = ((1−y)/(1+y))²`, the 1S term is `g_k = 16 q^k k(1+y²−2ky)/((1−y²)³(k−y))`, and
+`g_k − ψ_k = 16 q^k/(1−y²)·(R + 2k(T−y))` with `|R| ≤ 32(y/k + y² + ky³)` and `|T−y| ≤ 2y³`
+for `0 ≤ y ≤ 1/2`. Since `1 − q ≥ y`, the geometric sums give `Σ_k |g_k − ψ_k| ≤ 2304` there, so
+`Σ_k ∫₀^ε |g_k − ψ_k| ≤ 2304 ε`. -/
+
+open Real Finset intervalIntegral
+
+noncomputable def qq (y : ℝ) : ℝ := ((1 - y) / (1 + y)) ^ 2
+
+theorem exp_T (k : ℕ) {y : ℝ} (h1 : -1 < y) (h2 : y < 1) :
+    exp (-4 * ((k : ℝ) * T y)) = qq y ^ k := by
+  have a : 0 < 1 + y := by linarith
+  have b : 0 < 1 - y := by linarith
+  have e : -4 * ((k : ℝ) * T y) = k * (2 * log ((1 - y) / (1 + y))) := by
+    rw [log_div b.ne' a.ne']; unfold T; ring
+  rw [e, Real.exp_nat_mul, show (2 : ℝ) * log ((1 - y) / (1 + y)) = (2 : ℕ) * log ((1 - y) / (1 + y))
+    by norm_num, Real.exp_nat_mul, exp_log (div_pos b a)]
+  rfl
+
+theorem qq_bounds {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) : 0 ≤ qq y ∧ y ≤ 1 - qq y := by
+  have a : 0 < 1 + y := by linarith
+  refine ⟨by unfold qq; positivity, ?_⟩
+  have : 1 - qq y = 4 * y / (1 + y) ^ 2 := by unfold qq; field_simp; ring
+  rw [this, le_div_iff₀ (by positivity)]
+  have : (1 + y) ^ 2 ≤ 4 := by nlinarith
+  nlinarith
+
+theorem geom_part {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (N : ℕ) :
+    ∑ n ∈ range N, r ^ (n + 1) ≤ 1 / (1 - r) := by
+  have hs : HasSum (fun n : ℕ => r ^ n) (1 - r)⁻¹ := hasSum_geometric_of_lt_one h0 h1
+  calc ∑ n ∈ range N, r ^ (n + 1) ≤ ∑ n ∈ range N, r ^ n := by
+        exact sum_le_sum fun n _ => pow_le_pow_of_le_one h0 h1.le (Nat.le_succ n)
+    _ ≤ (1 - r)⁻¹ := sum_le_hasSum _ (fun i _ => pow_nonneg h0 i) hs
+    _ = 1 / (1 - r) := by rw [one_div]
+
+theorem arith_geom_part {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (N : ℕ) :
+    ∑ n ∈ range N, ((n : ℝ) + 1) * r ^ (n + 1) ≤ 1 / (1 - r) ^ 2 := by
+  have hs : HasSum (fun n : ℕ => (n : ℝ) * r ^ n) (r / (1 - r) ^ 2) :=
+    hasSum_coe_mul_geometric_of_norm_lt_one (by rw [Real.norm_eq_abs, abs_of_nonneg h0]; exact h1)
+  have e : ∑ n ∈ range N, ((n : ℝ) + 1) * r ^ (n + 1) = ∑ m ∈ range (N + 1), (m : ℝ) * r ^ m := by
+    rw [sum_range_succ']; simp
+  rw [e]
+  have hp : 0 < 1 - r := by linarith
+  calc ∑ m ∈ range (N + 1), (m : ℝ) * r ^ m ≤ r / (1 - r) ^ 2 :=
+        sum_le_hasSum _ (fun i _ => mul_nonneg (Nat.cast_nonneg i) (pow_nonneg h0 i)) hs
+    _ ≤ 1 / (1 - r) ^ 2 := by gcongr
+
+theorem weighted_sum_le {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) (N : ℕ) :
+    ∑ n ∈ range N, qq y ^ (n + 1) * (y + y ^ 2 + ((n : ℝ) + 1) * y ^ 3) ≤ 3 := by
+  rcases eq_or_lt_of_le hy0 with h | hy
+  · subst h; simp
+  obtain ⟨q0, hq⟩ := qq_bounds hy0 hy1
+  have q1 : qq y < 1 := by linarith
+  have hp : 0 < 1 - qq y := by linarith
+  have e : ∑ n ∈ range N, qq y ^ (n + 1) * (y + y ^ 2 + ((n : ℝ) + 1) * y ^ 3)
+      = (y + y ^ 2) * ∑ n ∈ range N, qq y ^ (n + 1)
+        + y ^ 3 * ∑ n ∈ range N, ((n : ℝ) + 1) * qq y ^ (n + 1) := by
+    rw [mul_sum, mul_sum, ← sum_add_distrib]; congr 1; ext n; ring
+  rw [e]
+  have s1 := geom_part q0 q1 N
+  have s2 := arith_geom_part q0 q1 N
+  have b1 : 1 / (1 - qq y) ≤ 1 / y := one_div_le_one_div_of_le hy hq
+  have b2 : 1 / (1 - qq y) ^ 2 ≤ 1 / y ^ 2 :=
+    one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ hy0 hq 2)
+  have t1 : (y + y ^ 2) * ∑ n ∈ range N, qq y ^ (n + 1) ≤ (y + y ^ 2) * (1 / y) :=
+    mul_le_mul_of_nonneg_left (s1.trans b1) (by positivity)
+  have t2 : y ^ 3 * ∑ n ∈ range N, ((n : ℝ) + 1) * qq y ^ (n + 1) ≤ y ^ 3 * (1 / y ^ 2) :=
+    mul_le_mul_of_nonneg_left (s2.trans b2) (by positivity)
+  have c1 : (y + y ^ 2) * (1 / y) = 1 + y := by field_simp
+  have c2 : y ^ 3 * (1 / y ^ 2) = y := by field_simp
+  linarith
+theorem num_bound {k y : ℝ} (hk : 1 ≤ k) (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) :
+    |y + k * y ^ 2 - (4 * k ^ 2 + 2) * y ^ 3 + 3 * k * y ^ 4
+    + (2 * k ^ 2 + 1) * y ^ 5 - 2 * k * y ^ 6|
+      ≤ y + k * y ^ 2 + 9 * k ^ 2 * y ^ 3 := by
+  have hk0 : 0 < k := by linarith
+  -- monomial facts
+  have y3 : 0 ≤ y ^ 3 := by positivity
+  have e4 : y ^ 4 ≤ y ^ 3 / 2 := by
+    have : y ^ 4 = y ^ 3 * y := by ring
+    rw [this]; nlinarith
+  have e5 : y ^ 5 ≤ y ^ 3 / 4 := by
+    have : y ^ 5 = y ^ 3 * (y * y) := by ring
+    rw [this]; nlinarith [mul_le_mul hy1 hy1 hy0 (by norm_num : (0:ℝ) ≤ 1/2)]
+  have e6 : y ^ 6 ≤ y ^ 2 / 16 := by
+    have : y ^ 6 = y ^ 2 * (y ^ 2 * y ^ 2) := by ring
+    have h4 : y ^ 2 ≤ 1 / 4 := by nlinarith
+    rw [this]; nlinarith [mul_le_mul h4 h4 (by positivity) (by norm_num : (0:ℝ) ≤ 1/4)]
+  have p4 : 0 ≤ y ^ 4 := by positivity
+  have p5 : 0 ≤ y ^ 5 := by positivity
+  have p6 : 0 ≤ y ^ 6 := by positivity
+  have k2 : 1 ≤ k ^ 2 := by nlinarith
+  rw [abs_le]; constructor
+  · nlinarith [mul_le_mul_of_nonneg_left e6 hk0.le, mul_nonneg hk0.le p4,
+        mul_nonneg (by positivity : (0:ℝ) ≤ 2 * k ^ 2 + 1) p5,
+        mul_nonneg (by nlinarith : (0:ℝ) ≤ 5 * k ^ 2 - 2) y3]
+  · nlinarith [mul_le_mul_of_nonneg_left e4 hk0.le,
+        mul_le_mul_of_nonneg_left e5 (by positivity : (0:ℝ) ≤ 2 * k ^ 2 + 1),
+        mul_nonneg hk0.le p6, mul_nonneg hk0.le y3]
+
+theorem bracket_bound {k y : ℝ} (hk : 1 ≤ k) (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) :
+    |k * (1 + y ^ 2 - 2 * k * y) / ((1 - y ^ 2) ^ 2 * (k - y)) - (1 - 2 * k * y)|
+      ≤ 32 * (y / k + y ^ 2 + k * y ^ 3) := by
+  have hk0 : 0 < k := by linarith
+  have hky : k / 2 ≤ k - y := by linarith
+  have hy2 : 3 / 4 ≤ 1 - y ^ 2 := by nlinarith
+  have hy2' : 9 / 16 ≤ (1 - y ^ 2) ^ 2 := by nlinarith
+  have hd : 9 * k / 32 ≤ (1 - y ^ 2) ^ 2 * (k - y) := by nlinarith
+  have hdpos : 0 < (1 - y ^ 2) ^ 2 * (k - y) := by linarith
+  set num := y + k * y ^ 2 - (4 * k ^ 2 + 2) * y ^ 3 + 3 * k * y ^ 4
+    + (2 * k ^ 2 + 1) * y ^ 5 - 2 * k * y ^ 6 with hnum_def
+  have hR : k * (1 + y ^ 2 - 2 * k * y) / ((1 - y ^ 2) ^ 2 * (k - y)) - (1 - 2 * k * y)
+      = num / ((1 - y ^ 2) ^ 2 * (k - y)) := by
+    rw [eq_div_iff hdpos.ne', sub_mul, div_mul_cancel₀ _ hdpos.ne']
+    rw [hnum_def]; ring
+  have hnum := num_bound hk hy0 hy1
+  have y3 : 0 ≤ y ^ 3 := by positivity
+  rw [hR, abs_div, abs_of_pos hdpos, div_le_iff₀ hdpos]
+  have hb : 0 ≤ y / k + y ^ 2 + k * y ^ 3 := by positivity
+  calc |num| ≤ y + k * y ^ 2 + 9 * k ^ 2 * y ^ 3 := hnum
+    _ ≤ 32 * (y / k + y ^ 2 + k * y ^ 3) * (9 * k / 32) := by
+        have : y = y / k * k := by field_simp
+        nlinarith [mul_nonneg y3 hk0.le, mul_nonneg (mul_nonneg y3 hk0.le) hk0.le,
+          mul_nonneg (div_nonneg hy0 hk0.le) hk0.le, mul_nonneg (div_nonneg hy0 hk0.le) (by linarith : (0:ℝ) ≤ k - 1)]
+    _ ≤ 32 * (y / k + y ^ 2 + k * y ^ 3) * ((1 - y ^ 2) ^ 2 * (k - y)) := by
+        gcongr
+theorem abs_T_sub_le {y : ℝ} (h : |y| < 1) : |T y - y| ≤ |y| ^ 3 / (1 - |y|) := by
+  have a := Real.abs_log_sub_add_sum_range_le h 2
+  have b := Real.abs_log_sub_add_sum_range_le (x := -y) (by rwa [abs_neg]) 2
+  simp only [sum_range_succ, sum_range_zero, abs_neg, sub_neg_eq_add] at a b
+  norm_num at a b
+  have e : T y - y = ((-y + y ^ 2 / 2 + log (1 + y)) - (y + y ^ 2 / 2 + log (1 - y))) / 2 := by
+    unfold T; ring
+  rw [e, abs_div, abs_two]
+  have := abs_sub (-y + y ^ 2 / 2 + log (1 + y)) (y + y ^ 2 / 2 + log (1 - y))
+  have hb : |-y + y ^ 2 / 2 + log (1 + y)| ≤ |y| ^ 3 / (1 - |y|) := by
+    convert b using 2
+  have ha : |y + y ^ 2 / 2 + log (1 - y)| ≤ |y| ^ 3 / (1 - |y|) := by
+    convert a using 2
+  linarith
+noncomputable def gq (k : ℕ) (y : ℝ) : ℝ :=
+  16 * qq y ^ k * k * (1 + y ^ 2 - 2 * k * y) / ((1 - y ^ 2) ^ 3 * (k - y))
+
+theorem diff_bound (n : ℕ) {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) :
+    |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y|
+      ≤ 768 * (qq y ^ (n + 1) * (y + y ^ 2 + ((n : ℝ) + 1) * y ^ 3)) := by
+  set K : ℝ := ((n + 1 : ℕ) : ℝ) with hKdef
+  have hK : 1 ≤ K := by rw [hKdef]; push_cast; linarith [(Nat.cast_nonneg n : (0:ℝ) ≤ n)]
+  have hKn : K = (n : ℝ) + 1 := by rw [hKdef]; push_cast; ring
+  have hy2 : 3 / 4 ≤ 1 - y ^ 2 := by nlinarith
+  have hy2p : 0 < 1 - y ^ 2 := by linarith
+  have hKy : 0 < K - y := by linarith
+  have hq0 : 0 ≤ qq y := (qq_bounds hy0 hy1).1
+  have hpsi : psi K y = 16 * qq y ^ (n + 1) * (1 - 2 * (K * T y)) / (1 - y ^ 2) := by
+    unfold psi; rw [hKdef, exp_T (n + 1) (by linarith) (by linarith)]
+  have hg : gq (n + 1) y = 16 * qq y ^ (n + 1) * K * (1 + y ^ 2 - 2 * K * y)
+      / ((1 - y ^ 2) ^ 3 * (K - y)) := by unfold gq; rw [hKdef]
+  set Rb := K * (1 + y ^ 2 - 2 * K * y) / ((1 - y ^ 2) ^ 2 * (K - y)) - (1 - 2 * K * y) with hRb
+  have hid : gq (n + 1) y - psi K y
+      = 16 * qq y ^ (n + 1) / (1 - y ^ 2) * (Rb + 2 * K * (T y - y)) := by
+    rw [hg, hpsi, hRb]; field_simp; ring
+  have hR := bracket_bound hK hy0 hy1
+  have hT : |T y - y| ≤ 2 * y ^ 3 := by
+    have h := abs_T_sub_le (y := y) (by rw [abs_of_nonneg hy0]; linarith)
+    rw [abs_of_nonneg hy0] at h
+    calc |T y - y| ≤ y ^ 3 / (1 - y) := h
+      _ ≤ y ^ 3 / (1 / 2) := by gcongr; linarith
+      _ = 2 * y ^ 3 := by ring
+  have hinner : |Rb + 2 * K * (T y - y)| ≤ 36 * (y + y ^ 2 + K * y ^ 3) := by
+    have hyK : y / K ≤ y := div_le_self hy0 hK
+    calc |Rb + 2 * K * (T y - y)| ≤ |Rb| + |2 * K * (T y - y)| := abs_add_le _ _
+      _ = |Rb| + 2 * K * |T y - y| := by
+          rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2), abs_of_pos (by linarith : 0 < K)]
+      _ ≤ 32 * (y / K + y ^ 2 + K * y ^ 3) + 2 * K * (2 * y ^ 3) := by
+          gcongr
+      _ ≤ 36 * (y + y ^ 2 + K * y ^ 3) := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ K) (pow_nonneg hy0 3)]
+  have hfac : |16 * qq y ^ (n + 1) / (1 - y ^ 2)| ≤ 16 * qq y ^ (n + 1) * (4 / 3) := by
+    rw [abs_of_nonneg (by positivity), div_le_iff₀ hy2p]
+    have : 0 ≤ 16 * qq y ^ (n + 1) := by positivity
+    nlinarith
+  rw [hid, abs_mul, ← hKn]
+  calc |16 * qq y ^ (n + 1) / (1 - y ^ 2)| * |Rb + 2 * K * (T y - y)|
+      ≤ (16 * qq y ^ (n + 1) * (4 / 3)) * (36 * (y + y ^ 2 + K * y ^ 3)) :=
+        mul_le_mul hfac hinner (abs_nonneg _) (by positivity)
+    _ = 768 * (qq y ^ (n + 1) * (y + y ^ 2 + K * y ^ 3)) := by ring
+
+theorem cont_diff (n : ℕ) {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1 / 2) :
+    ContinuousOn (fun y => |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y|) (Set.uIcc 0 ε) := by
+  intro y hy
+  rw [Set.uIcc_of_le hε0] at hy
+  have h1 : 0 < 1 + y := by linarith [hy.1]
+  have h2 : 0 < 1 - y := by linarith [hy.2]
+  have h3 : 1 - y ^ 2 ≠ 0 := by nlinarith [hy.1, hy.2]
+  have h4 : (1 - y ^ 2) ^ 3 * (((n + 1 : ℕ) : ℝ) - y) ≠ 0 := by
+    apply mul_ne_zero (pow_ne_zero _ h3)
+    push_cast; linarith [hy.2, (Nat.cast_nonneg n : (0:ℝ) ≤ n)]
+  apply ContinuousAt.continuousWithinAt
+  unfold gq psi qq T
+  fun_prop (disch := first | exact h1.ne' | exact h2.ne' | exact h3 | exact h4)
+
+theorem sum_integral_le {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1 / 2) (N : ℕ) :
+    ∑ n ∈ range N, ∫ y in (0:ℝ)..ε, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y| ≤ 2304 * ε := by
+  rw [← integral_finset_sum (fun n _ => (cont_diff n hε0 hε1).intervalIntegrable)]
+  have hc : ContinuousOn (fun y => ∑ n ∈ range N, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y|)
+      (Set.uIcc 0 ε) := continuousOn_finset_sum _ (fun n _ => cont_diff n hε0 hε1)
+  calc ∫ y in (0:ℝ)..ε, ∑ n ∈ range N, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y|
+      ≤ ∫ y in (0:ℝ)..ε, (2304 : ℝ) := by
+        apply integral_mono_on hε0 hc.intervalIntegrable intervalIntegral.intervalIntegrable_const
+        intro y hy
+        calc ∑ n ∈ range N, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y|
+            ≤ ∑ n ∈ range N, 768 * (qq y ^ (n + 1) * (y + y ^ 2 + ((n : ℝ) + 1) * y ^ 3)) :=
+              sum_le_sum fun n _ => diff_bound n hy.1 (hy.2.trans hε1)
+          _ = 768 * ∑ n ∈ range N, qq y ^ (n + 1) * (y + y ^ 2 + ((n : ℝ) + 1) * y ^ 3) := by
+              rw [mul_sum]
+          _ ≤ 768 * 3 := by gcongr; exact weighted_sum_le hy.1 (hy.2.trans hε1) N
+          _ = 2304 := by norm_num
+    _ = 2304 * ε := by simp; ring
+
+open Filter Topology in
+/-- The comparison error `Σ_k ∫₀^ε (g_k − ψ_k)` is summable and tends to `0` as `ε → 0⁺`. -/
+theorem error_tendsto_zero :
+    Tendsto (fun ε => ∑' n : ℕ, ∫ y in (0:ℝ)..ε, (gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y))
+      (𝓝[>] 0) (𝓝 0) := by
+  have hb : ∀ᶠ ε in 𝓝[>] (0:ℝ),
+      ‖∑' n : ℕ, ∫ y in (0:ℝ)..ε, (gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y)‖ ≤ 2304 * ε := by
+    filter_upwards [Ioo_mem_nhdsGT (show (0:ℝ) < 1 / 2 by norm_num)] with ε hε
+    have h0 : 0 ≤ ε := hε.1.le
+    have h1 : ε ≤ 1 / 2 := hε.2.le
+    have hnn : ∀ n : ℕ, 0 ≤ ∫ y in (0:ℝ)..ε, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y| :=
+      fun n => integral_nonneg h0 (fun y _ => abs_nonneg _)
+    have hs := summable_of_sum_range_le hnn (sum_integral_le h0 h1)
+    calc ‖∑' n : ℕ, ∫ y in (0:ℝ)..ε, (gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y)‖
+        ≤ ∑' n : ℕ, ∫ y in (0:ℝ)..ε, |gq (n + 1) y - psi ((n + 1 : ℕ) : ℝ) y| :=
+          tsum_of_norm_bounded hs.hasSum (fun n => by
+            rw [Real.norm_eq_abs]; exact abs_integral_le_integral_abs h0)
+      _ ≤ 2304 * ε := tsum_le_of_sum_range_le hnn (sum_integral_le h0 h1)
+  have ht : Tendsto (fun ε : ℝ => 2304 * ε) (𝓝[>] 0) (𝓝 0) := by
+    have : Tendsto (fun ε : ℝ => 2304 * ε) (𝓝 0) (𝓝 (2304 * 0)) :=
+      (continuous_const.mul continuous_id).tendsto 0
+    simpa using this.mono_left nhdsWithin_le_nhds
+  exact squeeze_zero_norm' hb ht
+
 end QOU.Observations.BetheLogSeries
