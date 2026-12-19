@@ -1,0 +1,51 @@
+{
+  "probe": "p_shell_fs_sign_probe",
+  "bean": "qou-zf1c",
+  "preregistration_commit": "3f8c109ed2",
+  "condition": "zeta > 0 from zeta_sign_dirac, conditional on H1' (PR 15896)",
+  "results": {
+    "C_2p2": {
+      "n_electrons": 2,
+      "determinants_ML1_MS1": 1,
+      "A_over_zeta": "1/2",
+      "E_J_over_zeta": {
+        "0": "-1",
+        "1": "-1/2",
+        "2": "1/2"
+      },
+      "lowest_J": 0,
+      "lande_ratio": "2"
+    },
+    "O_2p4": {
+      "n_electrons": 4,
+      "determinants_ML1_MS1": 1,
+      "A_over_zeta": "-1/2",
+      "E_J_over_zeta": {
+        "0": "1",
+        "1": "1/2",
+        "2": "-1/2"
+      },
+      "lowest_J": 2,
+      "lande_ratio": "2"
+    }
+  },
+  "checks": {
+    "S1_ordering": true,
+    "S2_particle_hole": true,
+    "S3_lande_not_blind": {
+      "C_2p2": {
+        "measured_ratio": "135/82",
+        "measured_ratio_float_display": "1.6463",
+        "relative_residual_display": "+21.48 %",
+        "pass_25pct": true
+      },
+      "O_2p4": {
+        "measured_ratio": "52755/22904",
+        "measured_ratio_float_display": "2.3033",
+        "relative_residual_display": "-13.17 %",
+        "pass_25pct": true
+      }
+    }
+  },
+  "comparison_data": "NIST ASD (SRD 78) C I and O I 2p ground-term levels; comparison only"
+}
