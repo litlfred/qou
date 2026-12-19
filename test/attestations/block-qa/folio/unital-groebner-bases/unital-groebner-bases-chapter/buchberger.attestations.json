@@ -52,6 +52,21 @@
         "reviewed_at": "2026-12-18T14:33:01.135610Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Statement (buchberger.md): for any R-algebra A free over R with an admissible system, G unital: G Groebner basis <-> all S-polynomials reduce to zero. lean.ref Leitner2005.DistPresentation.compositionDiamond_of_unit_lc (Leitner2005/Thesis/DistPresentation.lean:214) is a different statement: free algebra k<G> with a rewriting system, 'Groebner basis' read as 'normal-form monomials are a k-basis of the quotient' (ts meta formalStatus related-different-statement; caveat 2026-12-04 says the general A / admissible-system version and the equivalence with def:groebner-basis are not formalised). Narrative proof (buchberger-proof.md) proves only the <= direction (S-polys reduce to 0 => Groebner representation); the => direction is not argued. Disagreement stands."
+      },
+      {
+        "field_hash": {
+          "md": "942b3041a6d1",
+          "ts": "b61ef177ca38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:57.795869Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Narrowed to the forward direction. lean.ref UGB.UnitalGroebner.Buchberger.buchberger_forward (folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Buchberger.lean:68): unital (unit LC of every nonzero u·g·v) Groebner basis (Def 5.1) => every S-polynomial has a division decomposition S = r + ft (r in span of normal words, ft in (G)) and every such decomposition has r = 0 (remainder_eq_zero_of_isGroebnerBasis :44). Narrative proof (buchberger-proof.md) explains exactly this: division-algorithm remainders are combinations of normal words (unital), r in I, GB representation forces LM(r) to be a leading monomial of some u g v, contradiction. Compiled exit 0 (deps rebuilt), axioms propext/Classical.choice/Quot.sound. Converse moved to conj:buchberger-converse (bean qou-bk8c) and the source argument verbatim to rem:buchberger-converse-source-argument (diff vs a105485cf77 prf: identical). Minor: buchberger_forward carries [Nontrivial R], not in the md; the trivial-ring case is degenerate (A = 0), so a one-clause mention would close it. Lean is more general than md (no admissible-system compatibility needed)."
       }
     ],
     "voice-statement-no-interpretation": [

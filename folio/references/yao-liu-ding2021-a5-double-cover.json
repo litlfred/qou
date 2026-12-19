@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yao-liu-ding2021-a5-double-cover",
+  "type": "article-journal",
+  "title": "Fermion masses and mixing from the double cover and metaplectic cover of the A5 modular group",
+  "author": [
+    {
+      "family": "Yao",
+      "given": "C.-Y."
+    },
+    {
+      "family": "Liu",
+      "given": "X.-G."
+    },
+    {
+      "family": "Ding",
+      "given": "G.-J."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "103",
+  "page": "095013",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevD.103.095013",
+  "URL": "https://arxiv.org/abs/2011.03501",
+  "note": "Metadata verified 2026-12-18 by web fetch (arXiv 2011.03501 (DOI)). Added as prior art for conj:common-scale-skew-cayley-ckm-texture (docs/audits/2026-12-18-sm-conditional-ckm.md); owner tap 2026-12-18 'Open both PRs'."
+}

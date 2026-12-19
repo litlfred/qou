@@ -1,0 +1,5 @@
+T(2,4)=s0^4 in B2 components 2 crossings 4 Alexander -t*(t - 1)*(t**2 + 1)/(t + 1)
+T(3,5)=(s0s1)^5 in B3 components 1 crossings 10 Alexander t**2*(t**8 - t**7 + t**5 - t**4 + t**3 - t + 1)/(t**2 + t + 1)
+T(2,5) components 1 crossings 5 Alexander t*(t**4 - t**3 + t**2 - t + 1)/(t + 1)
+T(3,4) components 1 crossings 8 Alexander t**2*(t**2 - t + 1)*(t**4 - t**2 + 1)/(t**2 + t + 1)
+s0^4 in B3 (+unknot) components 3 crossings 4 Alexander 0

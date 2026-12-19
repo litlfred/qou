@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
   "leanRef": "qou:QOU.Nuclear.SurfaceSymmetrySkinAndAlphaQuartet.surface_symmetry_skin_and_alpha_quartet_package",
+  "leanVerified": true,
   "text": "surface-symmetry-skin-and-alpha-quartet-proof.md",
   "provenance": "authored"
 }
