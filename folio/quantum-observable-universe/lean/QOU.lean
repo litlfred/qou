@@ -2943,6 +2943,7 @@ import QOU.StandardModel.SirlinOnShellMSbarBridge
 import QOU.StandardModel.SixStrandClusterChargeGellMannNishijima
 import QOU.StandardModel.Sl5BrokenRoots
 import QOU.StandardModel.Sm36HiggsChainOrder
+import QOU.StandardModel.Sm36KronContacts
 import QOU.StandardModel.Sm36SecondDoublet
 import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.SpinFlavourAxialCharge
