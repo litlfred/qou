@@ -197,16 +197,14 @@ theorem central_element_higgs_eq_quark_cube (a ω t : R) (ha : a ^ 2 = 1) (hω :
 
 /-- **No summand needed (any commutative `R`).** Over a ring where `2` or `6` (or `[3]_q!`) is not a
 unit, `H` need not be a summand of `Q ⊗ Q ⊗ Q`; only a morphism `f : Q^⊗3 → H` exists (built from
-the `ε` contraction and the determinant contraction `W^⊗3 → R`, both division-free). Naturality
-`c_H · f x = f (c_{Q³} · x)`, with `c_{Q³} = c_Q³` by monoidality and one regular value `f x₀` (the
-determinant contraction hits `1`), forces `c_H = c_Q ^ 3`. -/
-theorem higgs_twist_eq_quark_cube_of_map {M N : Type*} [AddCommGroup M] [Module R M]
-    [AddCommGroup N] [Module R N] (f : M →ₗ[R] N) (cQ cH : R)
-    (hnat : ∀ x, cH • f x = f ((cQ ^ 3) • x)) (x₀ : M)
-    (hreg : ∀ r : R, r • f x₀ = 0 → r = 0) : cH = cQ ^ 3 := by
-  have h := hnat x₀
-  rw [map_smul] at h
-  have : (cH - cQ ^ 3) • f x₀ = 0 := by rw [sub_smul, h, sub_self]
+the `ε` contraction and the determinant contraction `W^⊗3 → R`, both division-free). The determinant
+contraction lands in `R`, so evaluating naturality `c_H · f x = f (c_{Q³} · x)` at one vector `x₀`
+gives the ring equation `c_H · v = c_Q³ · v` for the value `v = f x₀ ∈ R`, with `c_{Q³} = c_Q³` by
+monoidality. If `v` is not a zero divisor (the determinant contraction hits `1`), this forces
+`c_H = c_Q ^ 3`. Stated over the ring, after the evaluation. -/
+theorem higgs_twist_eq_quark_cube_of_map (cQ cH v : R)
+    (hnat : cH * v = cQ ^ 3 * v) (hreg : ∀ r : R, r * v = 0 → r = 0) : cH = cQ ^ 3 := by
+  have : (cH - cQ ^ 3) * v = 0 := by rw [sub_mul, hnat, sub_self]
   exact sub_eq_zero.mp (hreg _ this)
 
 end QOU.StandardModel.VevPivotalTwist
