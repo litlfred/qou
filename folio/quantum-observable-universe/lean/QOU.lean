@@ -1132,6 +1132,7 @@ import QOU.Core.HeckeNormalFormBasis
 import QOU.Core.HeckeWedderburnData
 import QOU.Core.HeckeWedderburnSymbolic
 import QOU.Core.WenzlWeightsAreYLambda
+import QOU.Core.AtomMassFullHeckeWeights
 import QOU.Core.HermFormBoundary
 import QOU.Core.HiggsVacuumResidual
 import QOU.Core.HomogeneousLawvereEudoxusSurreal
