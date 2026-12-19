@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-19T04:24:10Z
+updated_at: 2026-12-19T06:44:32Z
 parent: qou-5vkl
 ---
 
@@ -442,3 +442,6 @@ Re-measured: 215 witnesses with allPassed false or a failed assertion (was 111 o
 Precision pinned in 4 producers; mirror-split -0.23% claim corrected to live -81%; qbeta-symbolic-chain-alpha-b now green (hardcoded C alpha replaced by N3 witness read). Diagnoses: a4 tau_L4 is C-vs-D (re-measured under D = 1.000128431 = exact pipeline; refresh touches 4 Lean tauL4Measured defs, owner Q); per-block Sigma y chi target -0.14207293 is C (D gives -0.158016), needs independent D tau_M; q* S(q) shifted +0.309 at both pins (shared input, root cause untraced; q* now -544% muon-ward); vol-density gate tests retired lambda_A identity. Owner questions in /mnt/project-files/ad4t-triage-2026-12-19/regen-18/report.md.
 
 - 2026-12-19: q* +0.309 shift traced to the CODATA-2022 Q_beta switch (8bebfd5ad); targets re-pinned, witness green (cee6cca9a9, PR 15767).
+
+
+2026-12-19 (78 code/doc-read witnesses): all 78 re-run with full env. ~50 reproduce committed red; 11 are corpus-scan audits (red by design); 4 mechanical producer fixes landed on PR 15767 @49bca46dac (compliance format crash, difference-knot missing import, h1 + keystone float64 leaks). 6 move numbers/verdicts (all-nuclides-v2 turns green, probe-4c-li6 verdict flips, light-band-oes P29/P30 flip, perknot-pn one check passes, difference-knot volumes move, lean-ref new fothleitner2003 prefix finding) -> owner card. 6 hit 10-min cap; 2 refuse by design; e-0-lp-dual-h3 input beta-decay-energy-scale.witness.json is missing with no bin copy (7 readers). Report: /mnt/project-files/ad4t-triage-2026-12-19/regen-78/report.md
