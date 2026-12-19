@@ -101,3 +101,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Both instances are still defs on main. A scan of the qou folio finds 0 `theorem … : Prop :=`. The detector half is still not done.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-19 — detector half done in PR litlfred/qou#15877 (issue #15876)
+Pattern `theorem-returning-prop` (criterion `proof-no-trivial-type-mismatch`) in folio/pipeline/lean-vacuity-axiom-audit.ts, with a calibration test. 0 hits on main. Bean can complete when the PR merges; the class-promotion follow-up for conj:dispersion-suppression-scale stays an owner call.
