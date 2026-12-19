@@ -53,3 +53,9 @@ on V^⊗4 gives the same ratio for crossed contacts. Scored (preregistered, `com
 mean |err| 6.375 % vs R-b 6.252 %, heavy -4.5 %, so the bar fails, scope (a). Shape result: a_s/a_v = 0.964 vs AME 0.929
 (production 0.80, R-b 1.20) with no fit. Light nuclei overbind +28.8 %. Nothing wired. Audit
 docs/audits/2026-12-19-unbonded-contact-jones-weight.md. Open: the level (a_v 3.3 % short) and the light-band asymmetry.
+
+## 2026-12-19 contact weight as a trace weight (thread "Write contact weight as a Turaev–Viro trace", branch claude/project-thread-vzhv64)
+- Positive rewrite (Lean `QOU.Nuclear.ContactWeightWenzlTrace`, sorry-free, generic commutative ring): lead-10 unbonded-contact weight 1/[2]² = y₍₁,₁₎ = d₀/d_{1/2}², the z_D Wenzl singlet weight = τ(e/[2]); N44 lone-edge share s₀ = τ(σ) = z_D, bulk share s₄ = τ(e) = 1/[2], and s₀ = q²s₄. Label j = 0 is forced by e = [2]P₀, not chosen.
+- Negative (scope a): the N44 split κ = T/O is not fixed by trace weights. Monotonicity window q⁻² < κ < q²; the lead-10 reading κ = 1/[2]² is excluded for all q > 1 (`contact_split_excluded`); the preregistered prediction "only κ ≡ 1 among ratios with ≤ 4 strands" FAILED: 7 of 75 inside at q₀, and τ(e)/y₍₃₎ = [2]²/[4] is inside for every q > 1 (`second_trace_ratio_in_window`).
+- Energy reading (binding ∝ trace weight) not derived; nothing wired. Bean stays open.
+- Audit docs/audits/2026-12-19-contact-weight-as-trace-weight.md; probe computations/probes/contact_weight_tv_trace/.
