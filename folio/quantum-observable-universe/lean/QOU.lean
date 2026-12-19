@@ -1536,6 +1536,8 @@ import QOU.EightfoldWay.USpinColemanGlashowLambdaSigma
 import QOU.EightfoldWay.WebTrialityFlux
 import QOU.EightfoldWay.WeylInvarianceQDeformation
 import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
+import QOU.StandardModel.ColourWilsonLoopAreaLaw
+import QOU.StandardModel.ColourScreeningTriality
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
