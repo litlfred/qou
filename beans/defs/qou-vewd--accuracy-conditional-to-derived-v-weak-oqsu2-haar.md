@@ -24,3 +24,6 @@ Status was completed, but the entry of 2026-11-28 itself says it was kept in-pro
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-19 claim and read-through (SM-36 thread, session https://claude.ai/code/session_0151ZZK1EjsxsfvJ5kncY1e4)
+Claimed by the SM-36 thread at the sibling follow-on request, then read against main 07510cc4c6. Not derived. The third-pass audit (docs/audits/2026-12-19-ew-vev-continue.md, merged) already renames the open premises: `VevUnitTwistIsProcessLetter` (beta-minus crossing does not fix chi, negative), `EwLoopClosedThroughEps` (a circular premise equal to sigma = -1, kept by the owner as a named premise 2026-12-19; a Higgs-doublet loop would give sigma = +1, a new tension). So Conditional -> Derived needs a hypercharge-blind loop content or an owner change to the premise, not more compute. Left `todo` (Rule 13a). No PR opened; this is a math-premise decision for the owner.
