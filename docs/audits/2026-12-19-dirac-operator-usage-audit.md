@@ -284,6 +284,18 @@ wrote "All" (read as D1–D4). Recorded in `docs/coordination/owner-rulings.md`.
   connection with `∇g = 0` exists. `dirac_sq` (D1) gives the cross-term weight
   `q⁻¹(1−q⁻¹)`, whose ratio to the kinetic weight is `q − 1`. That is the premise's number,
   but the operator identity `{∇, ι_ξ∇} ∝ l·s` on the radial module is not shown.
+- **D3 update, same day (owner card "Build the q-Clifford spin lift first").** PR 16062
+  (`docs/audits/2026-12-19-q-clifford-spin-lift-hs-levi-civita.md`) builds the lift on the
+  ruled 4D calculus. With Heckenberger's q-Clifford algebra, the Heckenberger–Schmüdgen
+  Levi-Civita connection has exactly one Clifford-compatible spinor connection, the inner
+  one. That fixes `m = 1`, the orbital value, so N43(a) is derived (conditional on PR 16062)
+  and agrees with production. A Clifford algebra built from `σ_∇` is still open. Consequence
+  for D3: the spin lift cannot supply a factor ½, so it is not the source of the ½ from
+  PR 12145. What D3 still lacks is not the multiplier: it is the radial realisation of the
+  Reeb term `ι_ξ∇` as the Dirac-oscillator coupling with the well's length scale, which
+  register N43(b)/(c) records as named choices
+  (`computations/probes/two_field_dirac_ls/PREREGISTRATION.md`). D3 is therefore reduced to
+  those choices and is not closed.
 
 Original options:
 
