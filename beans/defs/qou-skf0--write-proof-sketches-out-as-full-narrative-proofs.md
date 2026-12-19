@@ -1,14 +1,14 @@
 ---
 # qou-skf0
 title: Write proof sketches out as full narrative proofs (45 Proof (sketch) blocks + 25 candidates)
-status: in-progress
+status: todo
 type: epic
 priority: normal
 tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-19T14:50:39Z
+updated_at: 2026-12-19T14:50:59Z
 parent: qou-uisz
 ---
 
@@ -123,3 +123,7 @@ Since qou PR #15556 (with folio-assistant-sci #324, cat-harness-tools #2693) a p
 
 ## Claim 2026-12-19T15:05Z
 Holder: thread "Drain citation and exposition beans" (session_0151ZZJyjnZMK9NuavehPVTU). Starting with the 11 provable sketches. Note for qou-uisz: a fresh scan finds 1 of 1022 results with no proof, and it is the cited prop:coend-ribbon-functional (allowed), so the missing-proof gap is drained.
+
+
+## Release 2026-12-19T15:10Z
+Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open PRs 15802, 15780, 15801; commits through 2026-12-19 04:34Z). Not double-claiming.
