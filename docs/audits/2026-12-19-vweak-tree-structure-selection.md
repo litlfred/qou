@@ -5,7 +5,7 @@ this probe only counts how selective the numeric match is. Preregistered in the 
 
 ## Run
 `computations/eightfold_way/vweak_tree_structure/`: T = q^a * product of [k], a in {0,1,2}, 2 to 4 factors from {2,4,6,8,10,12},
-D in {1,[2]/2}; sign -1, zero mode 1/pi, Habiro term on. 300 variants, exact mpmath, proton pin, measured value only at the end.
+D in {1,[2]/2}; sign -1, zero mode 1/pi, Habiro term on. 300 variants, exact sympy (Sturm-sequence root counts, no radicals), proton pin, measured value only at the end.
 
 ## Results
 - Within 1 sigma (267 ppb): 1 variant, the shipped one (a=1, {4,6,8}, D=[2]/2), deviation -2.767e-8.
