@@ -1,5 +1,7 @@
 # GAP-A-4: A=3 Δ_λ magnitude from the coordination-EDGE structure — the braid-order WALL
 
+> **Re-run under convention D (2026-12-19, owner card).** The `0.297` MeV near-miss and `r* = 1.585×` below are convention-C values. Under convention D the H₉ cluster is `0.192` MeV (`r* = 2.46×`) and the triangle candidate gives `c₃ = −565.6` MeV, not `−189.3` MeV.
+
 **Date:** 2026-08-01
 **Branch:** `claude/deltalambda-gap-a4-brane-tower-level-2026-08-01` (PR #4472)
 **Axis:** per-isotope binding `B(K) = m_e·Σ_λ y_λ χ^λ Δ_λ` — the A=3 3-body **magnitude**.
