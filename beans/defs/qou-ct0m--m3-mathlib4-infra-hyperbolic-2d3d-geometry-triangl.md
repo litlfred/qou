@@ -2,7 +2,7 @@
 # qou-ct0m
 $schema: bean/1.0.0
 title: 'M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -83,3 +83,8 @@ Partly folded: P4/P5 deliver the Poincare polyhedron part (ideal tetrahedral glu
 
 ## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Poincare-polyhedron part delivered: P4h #14921 (fundamental domain), P5 #14934 (instance). Triangle groups, Mostow rigidity and Ohtsuki asymptotics stay open.
+
+## 2026-12-19 claim + result (thread "Write contact weight as a Turaev-Viro trace")
+Claimed (backup qou-eao2). Re-ran the gap audit: AngleStructure (QOU/Observations/AngleStructureFeasibility.lean) is still uninhabited, and its sufficiency carrier `AngleStructureFeasibilityContext` has no consumers.
+Finding: that carrier's field is FALSE as a general statement, so it cannot be Rivin's theorem. Counterexample, sorry-free and lean-direct exit 0 (axioms propext, Classical.choice, Quot.sound): V = Fin 2, E = Fin 5, star 0 = {0,1,2}, star 1 = all five. Hall expansion holds (3>2, 5>2, 5>4, by decide), yet vertex sums force A3 + A4 = 0, contradicting positivity. So `¬ Nonempty (AngleStructureFeasibilityContext (Fin 2) (Fin 5) R starCex pi hpi)` for every ordered ring R. The model lets an edge meet any number of vertices; Rivin's setting (each edge meets two vertices, and the cutset condition rather than Hall expansion) is not what the class states.
+File: /mnt/project-files/handoff/ct0m-rivin-carrier-counterexample-2026-12-19.lean. Math PR waits on owner card.
