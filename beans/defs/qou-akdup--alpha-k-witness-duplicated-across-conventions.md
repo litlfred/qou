@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:30:00Z
-updated_at: 2026-12-19T04:21:27Z
+updated_at: 2026-12-19T04:53:16Z
 parent: qou-5vkl
 ---
 
@@ -138,3 +138,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 Root h3 copy gone, codata_reconciliation reads alpha/...-h3. Root alpha-k-jones-markov-h4 still read by h4_markov_weights_closed_form.py for a deliberate convention-C cross-check (substrate.q_0); retire-to-fsh-guts needs that repoint checked first.
 
 2026-12-19 (thread Drain citation and exposition beans, session_0151ZZJyjnZMK9NuavehPVTU): claimed, coordinator assignment. Agrees with the note above. Owner card posted: move root h4 to alpha/ under a convention-C name and repoint XCHECK_SOURCE (recommended), retire it and drop the C arm, or leave it. Separate open item: alpha-k-h3-{0..3}.derivation.json cite bare alpha-k-jones-markov-h3.witness.json with C-frame leaves (z = 0.49932) while the only h3 witness is the D copy in alpha/; their builder build_alpha_k_h3_chains.py is not in the tree.
+
+
+2026-12-19 (thread Derive N26 one strand per constituent): root alpha-k-jones-markov-h4 is already convention D / proton since #15124 (3c538b5944a); its payload equals the alpha/ copy. That broke h4_markov_weights_closed_form.py cross-check (rel 1.49e-07, exit 1) and consumer_control_arm_audit.py --selftest (its known positive is gone). Cross-check fixed on local branch claude/h4-xcheck-d-record-2026-12-19 commit ac4f82588a3 (unpushed; re-transcribed from the D record, exit 0, worst rel 1.05e-59). The audit selftest still needs a new known positive or a fixture. Told the owning thread.
