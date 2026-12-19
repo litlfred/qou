@@ -63,3 +63,8 @@ Choice: W = 3·⌊√N⌋, w = ⌈2N/3⌉. Pieces, each relative to the leading 
    Decision: use W = ⌊2√(N·log N)⌋-style choice so every tail is ≤ N^{−2}.
 4. Below/left/right tails: e^{−πW²/(√3N)} with W² ≥ 4N log N gives N^{−7}; below region e^{−cN}.
 5. Assemble: error/lead ≤ K·N^{−3/2} for N ≥ N₀, explicit K, N₀.
+   Note: with W = 3√N the endpoint factor is the constant e^{−24.5}, so it stops being O(N^{−3/2}) near N ≈ 10⁹;
+   the asymptotic statement needs W ≍ √(N log N).
+2'. Route for the Euler–Maclaurin constant: scaling. With S q(x) = q(√a x): D_a(S q) = √a·S(D_1 q) and
+   X^i = a^{−i/2} S(X^i), so |gaussPoly a (D_a⁴ X^i) x| = a^{2−i/2} |gaussPoly 1 (D_1⁴ X^i)(√a x)|
+   ≤ a^{2−i/2}·gaussUnifConst 1 (D_1⁴ X^i), a fixed number per i ≤ 6 (Hermite-type polynomials).
