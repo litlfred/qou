@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-19T17:37:28Z
+updated_at: 2026-12-19T17:58:02Z
 parent: qou-ncxf
 ---
 
@@ -60,4 +60,10 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 - 20 more blocks (111 of 849 total), PR #16053, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass5.md.
 - Verified: P14 thm:post-landing-sm-class-discharges restates hypothesis hsub as a conclusion; P20 prop:cpt-d6-d7-d8-closure has an unconstrained unit mu; P08 prop:he4-two-row-dominance conditional on a recorded numerical fingerprint.
 - 8 W, 2 T, 2 A. Sampler defect: statement split at ':=' inside '(F := F)' (P05). The 60-draw is exhausted; next pass needs a new draw.
+- Bean stays open.
+
+## 2026-12-19 pass 6
+- 17 blocks (128 of 849 total), PR #16054, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass6.md. Sampler split/rename defects fixed in the same PR.
+- Verified: prop:spectrahedral-phase-collapse evaluates at z = sqrt(q)/(q+1) (convention C) named "auxiliary"; prop:qou-flat-d4-operator-exhaustion filters hold by definition.
+- 10 G, 7 W. Next draw: offset 90.
 - Bean stays open.
