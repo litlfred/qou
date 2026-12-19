@@ -94,7 +94,9 @@ class Engine:
     def __init__(self, val, N, L, rates, rk_cache=None):
         self.L = L
         self._rk = OrderedDict()
-        self.rk_cache = rk_cache or int(os.environ.get("RK_CACHE", "400"))
+        # cache budget in matrix entries (about 90 bytes each at 300 bits)
+        self.rk_cache = rk_cache or int(Fr(os.environ.get("RK_CACHE_ENTRIES", "15000000")))
+        self._rk_size = 0
         self.ch = [Channel(l, N, rates) for l in range(L + 1)]
         self.M = [c.M for c in self.ch]
         self.C = [[[to_arb(c.C[u, r]) for r in range(c.M)] for u in range(c.M)] for c in self.ch]
@@ -219,8 +221,10 @@ class Engine:
         a = from_mat(R, (dx, dz, dy, dw))
         out = to_mat(np.transpose(a, (0, 2, 1, 3)).reshape(dx * dy, dz * dw))
         self._rk[key] = out
-        if len(self._rk) > self.rk_cache:
-            self._rk.popitem(last=False)
+        self._rk_size += out.nrows() * out.ncols()
+        while self._rk_size > self.rk_cache and len(self._rk) > 1:
+            _, old = self._rk.popitem(last=False)
+            self._rk_size -= old.nrows() * old.ncols()
         return out
 
     @lru_cache(maxsize=1 << 16)
