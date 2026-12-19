@@ -1,4 +1,4 @@
-This remark records predictions of the [structural-gap invariance](#prop:rigid-monoidal-structural-gap-invariance) that can be compared with measured binding energies. It is not part of the proposition or its proof.
+The [structural-gap invariance](#prop:rigid-monoidal-structural-gap-invariance) predicts quantities that can be compared with measured binding energies.
 
 1. **Convention-independence of $\Delta_{\mathrm{cat}}({}^3\mathrm{He})$.**
    Compute $|\tau(\beta_{{}^3\mathrm{He}})|$ via Hoefsmit seminormal
