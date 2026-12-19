@@ -2,7 +2,7 @@
 # qou-z3k1
 $schema: bean/1.0.0
 title: 'GAP: tactic-ladder oracle finds 3 vacuous decls the vacuity audit misses (+2 definitional restatements)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
