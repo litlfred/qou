@@ -8,7 +8,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-
 from mpmath import mp, mpf, sqrt
 from qou_substrate.constants import Q_50_DIGIT_STR
 from qou_substrate.codata import value_str
-mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()  # canonical compute precision, not a typed dps
 # q (proton pin), alpha and a0 come from the corpus constants, not typed literals.
 # a0 is the CODATA 2022 value (metres -> angstrom); the earlier typed 0.529177210903 was CODATA 2018 (7e-10 relative shift).
 q = mpf(Q_50_DIGIT_STR); alpha = 1/mpf(value_str("inverse fine-structure constant")); a0 = mpf(value_str("Bohr radius"))*mpf(10)**10
