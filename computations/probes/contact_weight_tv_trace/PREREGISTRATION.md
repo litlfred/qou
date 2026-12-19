@@ -40,3 +40,19 @@ Structural window (no measured value): `q·T·O = 1`, `0 < T, O < 1` (strict mon
 - Pass for T1: Lean sorry-free. Pass for T2a: Lean sorry-free. T2b is a report.
 - Not done: a Turaev–Viro cell amplitude with mixed bonded/unbonded labels; the energy reading
   of a trace weight stays a premise. Nothing is wired.
+
+## Addendum T3 (preregistered 2026-12-19, before computing, after T1–T2b were reported)
+
+Question: can the two N44 cell factors themselves, not only their ratio, be trace weights?
+
+- Class: the same set K of ratios as T2b (z_D Wenzl weights on two-row shapes with at most 4
+  strands, and the n = 2 traces τ(1), τ(σ), τ(σ⁻¹), τ(e), τ(e/[2])), taken as rational functions
+  of q.
+- Admissible pair: (T, O) in K × K with `q·T·O ≡ 1` identically in q, and `0 < T < 1`, `0 < O < 1`
+  for every q > 1 (checked exactly by real roots, as in T2b).
+- Structural fact stated in advance: link-locality `T = O` forces `T² = 1/q`, and no rational
+  function of q squares to `1/q`. So the pair `T = O` is not in any class of rational trace weights.
+- Prediction: the admissible set is NOT a single pair. Either it is empty (rational trace weights
+  cannot realise N44 at all) or it has at least two members (trace weights do not select the
+  factors). A single admissible pair would be a positive result and would fix κ.
+- No binding energy, AME value or error is used; no spin j is chosen by matching anything.
