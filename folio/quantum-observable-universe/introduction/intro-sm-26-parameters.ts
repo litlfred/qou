@@ -35,6 +35,9 @@ export default table({
     "prop:hypercharge-fermat-cubic",
     "conj:weinberg-angle-categorical",
     "conj:weak-axial-cabibbo-cayley",
+    "conj:heavy-quark-yukawa-boundary-locks",
+    "conj:chiral-light-quark-mass-laws",
+    "conj:baryon-number-superselection",
     "prop:odd-strands-force-chirality",
     "prop:tau-leptonic-universality",
     "prop:em-coupling-fixed-point",
@@ -80,6 +83,8 @@ export default table({
   ],
   cites: [
     "giveon-hall-sarid1991",
+    "lam2008-horizontal-symmetry",
+    "king2012-tbc",
     "codata2022",
     "pdg2024",
     "flag2024",

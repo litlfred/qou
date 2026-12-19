@@ -44,8 +44,7 @@ proves the limit exists and computes it.
 namespace QOU.Knot.FigureEightVolume
 
 open Filter Topology Complex
-open QOU.Mass.QuantumSl2
-open QOU.Mass.QuantumSl2.MarkovTrace
+open QOU.Mass.QuantumSl2.Alg
 open QOU.IwahoriHecke.BraidGroup (BraidGroupN)
 open QOU.Torsion.MassTraceMarkovClass (artinTower)
 open QOU.MathlibExt.MarkovMoves
@@ -162,8 +161,8 @@ the braid `p`, divided by `[N]`, the value on the one-strand unknot. It takes th
 `BraidGeneric m σ` as an argument rather than splitting on it: equality in `ℂ` is not decidable,
 so a case split would be a classical choice, and only generic points are ever used. -/
 noncomputable def braidJonesRT (m : ℕ) (p : Tot BraidGroupN) (σ : ℂ) (h : BraidGeneric m σ) : ℂ :=
-  (qint (σ ^ 2) (m + 1))⁻¹ * normalise artinFraming (thetaU σ h.1 m)⁻¹ 1
-    (qtrace σ h.1 m h.2.1 (hint_le σ m h.2.2)) p
+  (qint (σ ^ 2) (m + 1))⁻¹ * normalise artinFraming (thetaU (sigma_mul_inv h.1) m)⁻¹ 1
+    (qtrace (sigma_mul_inv h.1) m (isUnit_sq_sub h.2.1) (isUnit_qfact h.2.1 h.2.2)) p
 
 /-- The generic points, on which `braidJonesRT m p` is a function. -/
 abbrev GenericPt (m : ℕ) := {σ : ℂ // BraidGeneric m σ}

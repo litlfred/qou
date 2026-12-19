@@ -1,0 +1,70 @@
+{
+  "preregistration": "computations/probes/PREREGISTRATION_weinberg_period_s5_qdim.md",
+  "dim_q_S5_irreps": {
+    "5": {
+      "dim": 1,
+      "dim_q": "1"
+    },
+    "41": {
+      "dim": 4,
+      "dim_q": "(q**2 + 1)*(q**4 + 1)/q**3"
+    },
+    "32": {
+      "dim": 5,
+      "dim_q": "(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/q**4"
+    },
+    "311": {
+      "dim": 6,
+      "dim_q": "(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**4"
+    },
+    "221": {
+      "dim": 5,
+      "dim_q": "(q**4 - q**3 + q**2 - q + 1)*(q**4 + q**3 + q**2 + q + 1)/q**4"
+    },
+    "2111": {
+      "dim": 4,
+      "dim_q": "(q**2 + 1)*(q**4 + 1)/q**3"
+    },
+    "11111": {
+      "dim": 1,
+      "dim_q": "1"
+    }
+  },
+  "dim4_modules_qdims": [
+    "4",
+    "q**3 + q + 1/q + q**(-3)"
+  ],
+  "H10_module": "S^(2,1,1,1) = W (x) sgn",
+  "dim_q_H10": "q**3 + q + 1/q + q**(-3)",
+  "survivors_under_Pgen_Pdim_Pbar": [
+    "Q_quantum_genus"
+  ],
+  "c_of_survivor": {
+    "Q_quantum_genus": "5/2"
+  },
+  "F_equals_qdim_of_some_dim4_S5_module": false,
+  "bar_even_monomial_shifts_q^k[4]": [
+    0
+  ],
+  "sweedler_note": "t_S = 4 ln(1/(q^2-1))/(2 pi) diverges as q -> 1; not pruned here (premise not assumed)",
+  "verdict": "conditional on P-gen, P-dim, P-bar: t = [4]_q (c = 5/2); G is its q=1 shadow, F excluded (F is the q-dimension of no 4-dimensional S5-module). P-gen itself is not derived.",
+  "comparison_only_sin2_MZ_vs_PDG_0.23122": {
+    "G_bring_genus": {
+      "mesonic_2mpi": "0.2327307742",
+      "baryonic_mp_q0": "0.2337822461"
+    },
+    "F_fibre_dressed": {
+      "mesonic_2mpi": "0.2311725052",
+      "baryonic_mp_q0": "0.2322355752"
+    },
+    "Q_quantum_genus": {
+      "mesonic_2mpi": "0.2288200068",
+      "baryonic_mp_q0": "0.2299005919"
+    },
+    "S_sweedler_4hop": {
+      "mesonic_2mpi": "0.3419660610",
+      "baryonic_mp_q0": "0.3422093860"
+    }
+  },
+  "selected": "none (Conditional on P-gen at most)"
+}
