@@ -504,6 +504,7 @@ import MathlibExt.TauRhoHodgeLiftInterface
 import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UqSl2Classification
 import MathlibExt.UqSl2Modules
+import MathlibExt.UqSl2TensorInvariants
 import MathlibExt.WronskianHeight
 import MathlibExt.WronskianIndex
 import MathlibExt.YekutieliIntegration
@@ -583,6 +584,11 @@ import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
 import QOU.BraidsAndKnots.ElectronLevelWord
 import QOU.BraidsAndKnots.ElectronPositronWrithe
 import QOU.BraidsAndKnots.ElectronWordCandidates
+import QOU.BraidsAndKnots.FibreCoamenabilityTL
+import QOU.BraidsAndKnots.CupNormalWordEnum
+import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
+import QOU.BraidsAndKnots.CupChangeOfGenerators
+import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import QOU.BraidsAndKnots.FigureEightSelfDuality
@@ -1620,6 +1626,7 @@ import QOU.GrobnerShirshov.BlockSplayPBW
 import QOU.GrobnerShirshov.ElectricalTL
 import QOU.GrobnerShirshov.FilteredSplayPBW
 import QOU.GrobnerShirshov.FlagPanelQuadratic
+import QOU.GrobnerShirshov.HomogeneousGrading
 import QOU.GrobnerShirshov.Flatness
 import QOU.GrobnerShirshov.LiePBW
 import QOU.GrobnerShirshov.LocalConfluenceRefutation

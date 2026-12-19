@@ -61,6 +61,12 @@
   "QOU/BraidsAndKnots/CrossingReversalParity.lean": {
    "stage": 4
   },
+  "QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/CupChangeOfGenerators.lean": {
+   "stage": 4
+  },
   "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": {
    "stage": 4
   },
@@ -1887,6 +1893,9 @@
   },
   "QOU/GrobnerShirshov/HeckeGS.lean": {
    "stage": 4
+  },
+  "QOU/GrobnerShirshov/HomogeneousGrading.lean": {
+   "stage": 3
   },
   "QOU/GrobnerShirshov/LiePBW.lean": {
    "stage": 3
