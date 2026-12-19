@@ -1,0 +1,71 @@
+# Findings: the Bethe log from so(4,2), the integer-relation test, the Lerch-to-log filter, and the Uehling 1/15
+
+Date 2026-12-19. Preregistration: `2026-12-19-all-four-attacks-preregistration.md` (items A2, A2b, A3, A4, B1; the addendum was committed before these runs). Scope (a) for every number. Nothing is wired, and no measured value enters a proof. mpmath only.
+
+## A2. ln k₀(nS) from the so(4,2) double integral (held)
+
+Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_so42_probe.py`. The route is Maclay 2023 (arXiv 2305.18229, eqs. 297–302) and Alber 2026 (arXiv 2604.06806, eqs. 25–32), in the dipole approximation.
+- The only inputs are the SU(1,1) matrix element of the evolution in boost time and the ladder E_n = −1/(2n²).
+- There is no sum over intermediate states.
+- The ln N regularisation comes from F → 2N, which gives ln k₀ = −(1/N)∫₀^∞ (F − 2N) dφ − 2 ln N.
+
+| n | so(4,2), this probe | CODATA 2022 Table V | rel. dev |
+|---|---|---|---|
+| 1 | 2.98412855576549757677294304768109174513794418… (75-digit run; the 55-digit run agrees to 43 digits) | 2.984128556 | 1e-10 (table rounding) |
+| 2 | 2.81176989312056344724607470127623472365… | 2.811769893 | < 1e-10 |
+| 3 | 2.7676636124918210913 | 2.767663612 | < 1e-10 |
+| 4 | 2.7498118404540572854 | 2.749811840 | < 1e-10 |
+| 5 | 2.7408237278545718387 | 2.740823727 (as recalled; rounds to …728) | 3e-10 |
+| 6 | 2.7356642069351053735 | 2.735664207 | < 1e-10 |
+| 7 | 2.7324291291870921646 | 2.732429129 | < 1e-10 |
+| 8 | 2.7302672606905891824 | 2.730267261 | < 1e-10 |
+| 9 | 2.7287511660386136088 | not compared (beyond the n ≤ 8 table used here) | — |
+
+The prediction was agreement better than 1e-8 at n = 1, 2, 3, 4, 6, 8. It held at all eight n. The n = 9 value extends the table; n = 10, 11 and 12 are running and will be added with the run that produced them.
+
+**The numerical point that mattered.**
+- The first n = 3 run gave 2.79694 instead of 2.76766.
+- The poles at ν = N e^{−φ} = k < N are the radiative decays to lower n, and they are taken as principal values in φ.
+- The subtraction G/(φ − φ₀) has to use φ₀ = ln(N/k) at the working precision of each quadrature node. Near the pole, F needs extra digits.
+- With φ₀ rounded to the outer precision, tanh–sinh nodes 1e-30 from the breakpoint produce an O(1) error.
+- At 2S the only pole (2S → 1S) has zero residue, a dipole selection rule. That is why n = 1 and 2 were right before the fix. At 3S the k = 2 pole (3S → 2P) has residue −0.0119.
+- Alber's remark that the principal-value pole terms matter for excited states is exactly this.
+
+**What A2 shows.** ln k₀(nS) is fixed by the SU(1,1) ⊂ so(4,2) representation (the Sturmian weights) and the integer ladder, with no further input. A2 does not show that the so(4,2) dipole algebra comes from QOU. That stays the open gap.
+
+## A2b. Integer relations for ln k₀(1S), the owner's "Bloch for k₀?" (no relation; prediction held)
+
+The basis was {1, ln 2, ln 3, π², π ln 2, ζ(3), Li₂(1/4), Cl₂(π/3), ln² 2}, as preregistered.
+- **At 45 digits with bound 1e4** (the preregistered run), PSLQ returned a 10-term relation with coefficients near 4e3. At 50 digits its residual is 5e-34, so the relation is spurious. Ten numbers of height 1e4 need about 43 digits before a relation means anything, so the 45-digit run sat at the pigeonhole limit.
+- **The decisive run**, on the 75-digit value at 60 digits, found **no relation with all coefficients ≤ 1e4**.
+- With bound 1e5 PSLQ again returned a spurious relation (residual 1.7e-45 at 70 digits). This is expected, because 10 terms of height 1e5 need about 53 digits.
+
+So ln k₀(1S) is not a small-integer combination of those weight ≤ 3 constants, Clausen/Bloch–Wigner value included. This is evidence, not a proof.
+
+## Stratification of the Lerch function (owner: "can lerch function be rewritten as dilog / transcendental strangulations")
+
+Lean: `QOU/Observations/BetheLogSo42.lean`, sorry-free, standard axioms only.
+
+| layer | content | status |
+|---|---|---|
+| algebraic | Lerch shift and Euler equation, exact at each stage | Lean (12-13) |
+| logs | at rational a = p/m, a root-of-unity filter: m·Σ_{k<S} w^{mk+p}/(mk+p) = Σ_j ω^{j(m−p)} Σ_{i<mS} (ω^j w)^i / i, i.e. finite sums of stages of −ln(1 − ω^j w) | Lean, `lerch_root_filter_stage` (new) |
+| dilogs | one more integration at a **fixed** parameter | not reached by ln k₀ |
+| exponential | the moving parameter (x^{−nt}) and the continuum Sommerfeld factor e^{−4 arctan(k)/k}/(1 − e^{−2π/k}) | ln k₀ lives here |
+
+Literature: Kontsevich–Zagier 2001 (`kontsevich-zagier2001`); Commelin–Habegger–Huber (`commelin-habegger-huber-exponential-periods`, held); Snodgrass (`snodgrass2026-periods-e-operators`, held); Lagarias on γ (`lagarias2013-euler-constant`, held); Fresán–Jossen (reference only). By its shape, ln k₀ is an exponential-period candidate, like γ, and not a classical period. That is a structural reading. No proof exists either way, and none is claimed. It matches the A2b null.
+
+## A4. Lean (QOU/Observations/BetheLogSo42.lean)
+
+- `sturmian_stage` and `sturmian_generating_stage` give the filtration stage K of the 1S Sturmian series with its exact remainder: ((1+C) − X(C−1))² · Σ_{n<K} w_{n+1} X^{n+1} = 4(X − (K+1)T^K X^{K+1} + K T^{K+1} X^{K+2}).
+- `sturmian_weight_closed` and `m10_closed_form` give M₁₀ = (a + bC)^{−2} as a rational identity in y = e^{s/2}.
+- `root_filter`, `lerch_root_filter_stage` and `sum_range_mul_split` give the Lerch-to-logs filter.
+- **Not done:** preregistered item (iii), the SU(1,1) half-angle composition law.
+
+## B1. The Uehling 1/15 (held)
+
+(1/3)∫₄^∞ (1 + 2/t) √(1 − 4/t) dt/t² = 1/15, checked to 45 digits; the integral itself is 1/5. The substitution t = 4/(1 − u²) makes the integrand the polynomial (3u² − u⁴)/4, whose integral over [0,1] is 1/5. Lean: `QOU/Observations/UehlingContactTerm.lean` proves the substitution identity, the formal antiderivative and P(1) − P(0) = 1/5 over a field, sorry-free. The analytic change of variables is not formalised. B2 (a corpus vacuum-loop reading of 1/15) has not been attempted.
+
+## A3. Slope of ln L_n, n = 2..12 (held)
+
+Probe: `bethe_log_slope_probe.py`. The model slope with the so(4,2) S-state values is −2.991015. The measured slope is −2.99111, a difference of 9.5e-5. The prediction band was ±0.0005, so A3 held. The table values give the same slope, because the two sets agree to 1e-9. See the probe output for which n used so(4,2) values.
