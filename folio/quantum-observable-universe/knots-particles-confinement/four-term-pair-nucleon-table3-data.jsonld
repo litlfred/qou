@@ -12,7 +12,7 @@
   ],
   "label": "tbl:four-term-pair-nucleon-table3-data",
   "kind": "table",
-  "title": "Normal-form basis expansion of the neutron state from four-term photon pair production",
+  "title": "Character channels of the neutron normal form at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-four-term-pair-nucleon"
   ],

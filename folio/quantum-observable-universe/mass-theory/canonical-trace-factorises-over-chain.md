@@ -103,7 +103,7 @@ name. One proton: $1.145759692457300870$ grouped, $0.629328402202921918$
 alternating, against $0.998562163836787266$ for the bare six-letter
 $\beta_{\mathrm{Bor}}$ — three distinct objects.
 
-**The factorisation survives this.** The load-bearing step is connected-sum
+**The factorisation survives this.** The key step is connected-sum
 multiplicativity, which is blind to letter order inside a summand, and it is
 measured to survive the reordering exactly:
 $\mathrm{tr}_M(\text{chain}) = \prod_k \mathrm{tr}_M(\text{intra}_k)\prod_i(z+d_i)$.
