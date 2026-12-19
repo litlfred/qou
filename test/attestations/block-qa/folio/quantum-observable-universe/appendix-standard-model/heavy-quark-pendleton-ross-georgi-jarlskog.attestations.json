@@ -23,6 +23,24 @@
         "reviewed_at": "2026-12-09T08:12:00.000Z",
         "reviewed_sha": "349705d66fe944ece93473d1817b66a1777a9e66",
         "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:heavy-quark-pendleton-ross-georgi-jarlskog (and prf:heavy-quark-pendleton-ross-georgi-jarlskog) and the four conjuncts of QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch.heavy_quark_georgi_jarlskog_clebsch_package (plus ordered-ring contraction in pendleton_ross_uv_contraction_and_focusing) over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical)."
+      },
+      {
+        "field_hash": {
+          "md": "1c08fb875ca1",
+          "ts": "0fc58e498f10",
+          "lean": "472ecaebb560",
+          "lean_statement": "a0ddb3124284"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strangler-hub-worker",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:50:36.507Z",
+        "reviewed_sha": "88cc2c3d5a5d02c7ce5d1844f86af5912e7cb0d6",
+        "evidence": "Independent re-review after this PR's restatement (12-fold -> 6-fold clearing of the frozen-electroweak balance; q-Clebsch premise sentence in item 3; closing premises paragraph). Read statement, narrative proof and QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean. Items 1-4 correspond to the four conjuncts of heavy_quark_georgi_jarlskog_clebsch_package: binomial 16 and H = 17, 5, 45; 9Yt-16G3+14G3=0 <-> 9Yt=2G3; 6(9Yt)=6(2G3)+3(9G2)+17GY <-> 54Yt=12G3+27G2+17GY (now matches md, proof and pendleton_ross_electroweak_fixed_point_cleared); 5GY=3G1 and 54Yt=... -> 3(90Yt)=3(20G3+45G2+17G1); F(uIR1-uIR2)=u01-u02; B-L trace zero, det reciprocity, ymu=3ys, yd=3ye -> ymu ye = ys yd and 9 ms me = md mmu; charm lock and Yt elimination. Two md clauses are proved in the same module outside the package: the -24 g1^2 shift (sm_yukawa_hypercharge_cleared_sums, last conjunct) and the ordered-ring contraction (pendleton_ross_uv_contraction_and_focusing, over [LinearOrder R] [IsStrictOrderedRing R]). The new q-Clebsch and physical-premise sentences are stated as not proved, matching the Lean (classical identities only). Narrative now explains where the 6-fold balance comes from (one-loop flows, stationarity of Yt/G3). lean-direct: module and content-block sibling exit 0.",
+        "notes": "Minor, non-blocking: the -24 g1^2 clause of item 1 and the ordered contraction of item 2 are proved by sm_yukawa_hypercharge_cleared_sums and pendleton_ross_uv_contraction_and_focusing, not by conjuncts of the package named in lean.ref."
       }
     ]
   }
