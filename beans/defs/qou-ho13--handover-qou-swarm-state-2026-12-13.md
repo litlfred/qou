@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T03:57:41Z
+updated_at: 2026-12-19T04:13:44Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T03:57:41Z
+- none pushed within 30 min as of 2026-12-19T04:13:44Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T03:57:41Z from live section files._
+_Generated 2026-12-19T04:13:44Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -63,12 +63,31 @@ _Generated 2026-12-19T03:57:41Z from live section files._
 - Whether Yekutieli's surface-ordered correction reduces to the Casimir term: open.
 
 **Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)) — from `section-eightfold-su3-gmo.md` (owner-questions block)
-- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (and possibly the SO group-side instance too)?
-  - Work-around: the branch is pushed, and I'm continuing on the branch with the group-side RankGroupEqRankLie instance for SO, so either answer finds the work ready.
-  - Narrowed: the question is only about opening the PR. The math is proved, and the ratchet admits (base-ring 2, matrix-use 107, pre-transcription 4) are written in the body.
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (option 2 adds the SO group-side instance)?
+  - Work-around: the branch is pushed, and the group-side instances for O(2l+1) and split O(2l) are already done on it (option 2), so the work is ready whichever way the owner answers. The PR body, with the ratchet admits, is at /mnt/project-files/eightfold-t4b/pr-body.md.
+  - Narrowed: the question is now only whether to open the PR (the branch now also carries the Casimir-flatness step for qou-t3cm; it can be split into its own PR if the owner prefers). The math is proved with no sorry, on both the Lie side and the group side, and the ratchet admits (base-ring 9, matrix-use 131, pre-transcription 8, all in the two new files) are written in the body.
 
 **Section: Derive presheaf restriction from Haag duality (E2, gap E)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJU4XgP7)) — from `section-haag-duality-e2.md`
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
+
+**Hydrogen spectral algebra / Bethe log — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuE8a3oG7pebPpuHyijZRjgb** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuE8a3oG7pebPpuHyijZRjgb)) — from `section-hydrogen-spectral-algebra.md` (owner-questions block)
+- PR #14119 merge tap. The PR holds the four attacks, the QED baseline, the g−2 sign test, the Bethe-log engine and the Lean.
+  - Work-around: keep pushing to the same branch and comment on each push.
+  - Narrowed: nothing on the branch changes any number; all of it is scope (a) or proofs.
+- C2: should the per-cup anomaly be read at q = 1 (s = 1) or at q0 (s ≈ 1.011)? The lines cannot separate the two.
+  - Work-around: the D model uses s = 1, as the textbook does.
+  - Narrowed: s = 0, −1/2 and −1 are excluded by more than 10×. Only the q-reading of the per-cup factor is left open.
+- Is ln k0 a period? The literature says nothing either way.
+  - Work-around: treat ln k0 as one transcendental cut symbol (exp∘arctan, from the continuum Sommerfeld factor), following the 2026-11-27 strangler ruling.
+  - Narrowed: the Lerch part reduces to logs at every rational fibre (proved in Lean). The moving parameter is the only obstruction, and it makes ln k0 an exponential-period candidate, not a classical period.
+- **Hydrogen scorecard row?** (card cmsg_011bkBLBMGfXd4kzKFRJBWKuU38bTxb81iCX9eciEqtuPP, 2026-12-19)
+  - Work-around: results stay in the audit doc and probes on PR 14119. Nothing is wired.
+  - Narrowed: QOU's α moves hydrogen level ratios by under 1e-14 (F3 = 3.25e-15, Form B vs CODATA). The remaining 4.3e-10 is higher-order QED, so a row would test QED. Recommended: no row.
+
+**Section: Lean backing gaps and gist formalisation (19 beans, triage group E)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)) — from `section-lean-backing-gists.md` (owner-questions block)
+- Open the math PR for the Lean on claude/project-thread-byavpu? (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR, recommended: open). The card named the first two files; the branch now also carries the edge Madelung identity and the box-ball instance.
+  - Work-around: the commits stay on the branch; the bean notes record each result.
+  - Narrowed: the change is additive (four new files plus four imports), and nothing reads the files yet.
 
 **Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)** — from `section-length-from-cal-pressure.md` (owner-questions block)
 - The pure number 4 in r_p = 4 hbar/(M_p c) (new PR, Borromean cell invariants; PR 15789 for the volume map)
@@ -94,9 +113,33 @@ _Generated 2026-12-19T03:57:41Z from live section files._
 2. σ = −1 for the vev and +[2] for N13 on V cannot share one pivotal structure. Which gives: σ = +1, N13 on odd
 - strands flips sign (Kauffman convention), or the vev loop is not the Higgs doublet? Not yet carded.
 
+**N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)) — from `section-n26-one-strand.md` (owner-questions block)
+- Re-pin of folio-assistant (sci#313) so the KG check runs at the pin (PR #14243; merge steward).
+  - Work-around: run kg-update-check with sci main's schemas/mathpaper-vocabulary.ts overlaid, commit only nodes the change moves, restore the file.
+  - Narrowed: only the `identification` export is missing; no content question.
+- Family 3: demand-stability-beta-scaling (PR #14243). Demand counts are basis-dependent; its producer computations/confinement-operator-selection.py is float64 and emits net. Producers are an owner decision.
+  - Work-around: restate the block's prose in characters without touching the producer; leave the producer for a card.
+  - Narrowed: the only open item is whether to rewrite the producer; the prose restatement is covered by "Restate 1 and 3".
+- mass-formula-validation "MAE is 4.4% across all benchmarks" (PR #14243): the figure is the convention-C z_aux table; the Cs/Bi rows it summarised are removed.
+  - Work-around: left in place; flagged here.
+  - Narrowed: one sentence; a card only if the owner wants it changed.
+
 **Section: n64-long-wavelength** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)) — from `section-n64-long-wavelength.md`
 - None for the user.
 - Register edit for N64 goes to the thread "Close the N-table choices" (cmsg_011bkBLBMGfXd4kzKFRJBWKuPrLjkbkdsKsQrnwTHhThbx).
+
+**Section: proof sketches to full proofs (bean qou-skf0)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3uJ92AgLHXiv83E6wKNsip)) — from `section-proof-sketches.md` (owner-questions block)
+- None open from this thread. The E5.3 card (Theorem 5.7 false at n = 3, rank 12) is answered: Erratum E5.3 with a Lean pair.
+  - Work-around: not needed.
+  - Narrowed: settled. Rank 12 at n = 3 and rank 20 at n = 4 were checked numerically; the Lean witness uses the exact point c = 3/5, s = 4/5.
+
+**Section: Re-home orphan beans (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAiZu3NLDBWBmCaPrW59RsC)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAiZu3NLDBWBmCaPrW59RsC)) — from `section-rehome-orphan-beans.md` (owner-questions block)
+- qou-pcit is two bean files with the same id (`qou-pcit--epic-formalise-in-lean-every-result-proved-by-citation.md`, todo; `qou-pcit--formalise-every-cited-proof-in-lean.md`, in-progress). Same title. Merging them changes bean identity (children cite `parent: qou-pcit`), so it needs a call: keep the in-progress file and retire the todo copy to fsh-guts, or rename one.
+- Update 05:00Z: leftover sweep. Groups A-D of leftovers.md are already owned by open PRs/threads
+- (A: PR 15764 zero-fit; B: PR 15771 "Drain witness hygiene beans"; C: tooling thread, PR 15798 for rlqb;
+- D: PRs 15764/15767). Group E checked against main: qou-8vil completed (re-kind applied, 1bed4be78);
+- qou-9y6i kept open (now tracks conj:fermion-boson-weight). The rest of E (3egm, 4b23, ja3t step 1,
+- gist formalisations) are real math/Lean work, none done on main.
 
 **SM operator count by Hilbert series (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp)) — from `section-sm-operator-count.md`
 - Done; waiting on owner merge tap. The Hochster (Cohen–Macaulay) citation is replaced by a Lean proof.
@@ -231,21 +274,22 @@ Updated: 2026-12-19 01:05Z
 #### Next step
 - Done. Thread resolved; the open items above live in the beans.
 
-<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-19 03:51Z) -->
+<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-19 04:09Z) -->
 #### Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)
 
-Updated 2026-12-19 ~03:55Z.
+Updated 2026-12-19 ~05:10Z.
 
 #### State
 - Adopted from the stalled swarm: PR 15614 (T6 + conductor-7, merged main in) and PR 15656 (T4 SL_n, Sp_2l, SO_2l split; stacked on 15614). Both are Lean-verified and handed to the merge steward. Once 15614 lands, retarget 15656 to main.
 - New: rank so(2l+1) = l (T4 type B), sorry-free, on branch claude/project-thread-jd15qb, stacked on 15656. The PR is NOT open yet: auto mode blocks opening a math PR without the owner's approval. The PR body is ready at /mnt/project-files/eightfold-t4b/pr-body.md.
+- Drained bean qou-t3cm, step 1 (now in-progress): CasimirConnectionFlatness.lean on the same branch (commit 88ea848c0) proves the type-A holonomy relations of the Casimir connection (A1xA1 and A2), sorry-free, and that they hold in U(gl_n). It rides on the same branch, so the owner's PR answer covers it too.
 - Coordinating with thread "Close the eightfold derivations" (it owns E-items: non-trace mass functional, rank-3 generation factor).
 - Beans: qou-atsd-t4, qou-atsd-t6, qou-dm8q.
 
 #### Owner questions
-- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (and possibly the SO group-side instance too)?
-  - Work-around: the branch is pushed, and I'm continuing on the branch with the group-side RankGroupEqRankLie instance for SO, so either answer finds the work ready.
-  - Narrowed: the question is only about opening the PR. The math is proved, and the ratchet admits (base-ring 2, matrix-use 107, pre-transcription 4) are written in the body.
+- Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (option 2 adds the SO group-side instance)?
+  - Work-around: the branch is pushed, and the group-side instances for O(2l+1) and split O(2l) are already done on it (option 2), so the work is ready whichever way the owner answers. The PR body, with the ratchet admits, is at /mnt/project-files/eightfold-t4b/pr-body.md.
+  - Narrowed: the question is now only whether to open the PR (the branch now also carries the Casimir-flatness step for qou-t3cm; it can be split into its own PR if the owner prefers). The math is proved with no sorry, on both the Lie side and the group side, and the ratchet admits (base-ring 9, matrix-use 131, pre-transcription 8, all in the two new files) are written in the body.
 
 <!-- file:section-haag-duality-e2.md (modified 2026-12-19 01:10Z) -->
 #### Section: Derive presheaf restriction from Haag duality (E2, gap E)
@@ -259,7 +303,65 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 - **Open question:** on open objects, restriction would need a choice of centre (gauge-theory electric/magnetic centre, Casini–Huerta–Rosabal 1312.1183) — a new named choice, not a derivation.
 - **Next step:** owner ruled 'Record the negative and stop' (22:56Z, in owner-rulings.md). PR ready for review; merge waits on owner.
 
-<!-- file:section-length-from-cal-pressure.md (modified 2026-12-19 03:55Z) -->
+<!-- file:section-hydrogen-spectral-algebra.md (modified 2026-12-19 04:07Z) -->
+#### Hydrogen spectral algebra / Bethe log — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuE8a3oG7pebPpuHyijZRjgb
+Branch claude/project-thread-x9nkjb, PR litlfred/qou#14119 (issue #14118), open, waiting for the owner's merge tap.
+Done 2026-12-19:
+- D: full CODATA QED baseline on H I levels gives max dev 2.3e-10. The max comes from NIST input at 3S and at 6S/6D. D1 and D2 were not held.
+- C: the per-cup anomaly s = +1 is selected (C1 held). The q0 per-cup reading is undecided (C2).
+- Literature ingested: Maclay 2305.18229, Alber 2604.06806, Jentschura physics/0406015, Lagarias 1303.1856, Commelin–Habegger–Huber 2007.08280, Snodgrass 2608.06005. Fresán–Jossen added as a reference only.
+- A2: so(4,2) Bethe-log engine (bethe_log_so42_probe.py). It matches CODATA Table V at n = 1, 2, 3, 4, 6, and n = 5, 7, 8, 9..12 are running. 1S and 2S are known to 50 digits.
+- A2b: PSLQ at 45 digits on the dilog/Bloch basis found only a spurious relation (its residual at 50 digits is 5e-34). So no relation found, which is the predicted outcome. The test is weak: 10 terms of height 1e4 sit near the pigeonhole limit. A stronger 70-digit run is next.
+- A4: Lean QOU/Observations/BetheLogSo42.lean, sorry-free. It covers the Sturmian filtration stage, the M10 closed form, and the Lerch root-of-unity filter (Lerch to logs).
+Next: A3 slope test with the computed S values for n = 2..12; findings doc; 70-digit PSLQ; a Conditional row for the so(4,2)-derived ln k0 (needs a Lean conjecture class); B (Uehling −4/15); the SU(1,1) composition law in Lean.
+
+#### Owner questions
+- PR #14119 merge tap. The PR holds the four attacks, the QED baseline, the g−2 sign test, the Bethe-log engine and the Lean.
+  - Work-around: keep pushing to the same branch and comment on each push.
+  - Narrowed: nothing on the branch changes any number; all of it is scope (a) or proofs.
+- C2: should the per-cup anomaly be read at q = 1 (s = 1) or at q0 (s ≈ 1.011)? The lines cannot separate the two.
+  - Work-around: the D model uses s = 1, as the textbook does.
+  - Narrowed: s = 0, −1/2 and −1 are excluded by more than 10×. Only the q-reading of the per-cup factor is left open.
+- Is ln k0 a period? The literature says nothing either way.
+  - Work-around: treat ln k0 as one transcendental cut symbol (exp∘arctan, from the continuum Sommerfeld factor), following the 2026-11-27 strangler ruling.
+  - Narrowed: the Lerch part reduces to logs at every rational fibre (proved in Lean). The moving parameter is the only obstruction, and it makes ln k0 an exponential-period candidate, not a classical period.
+- **Hydrogen scorecard row?** (card cmsg_011bkBLBMGfXd4kzKFRJBWKuU38bTxb81iCX9eciEqtuPP, 2026-12-19)
+  - Work-around: results stay in the audit doc and probes on PR 14119. Nothing is wired.
+  - Narrowed: QOU's α moves hydrogen level ratios by under 1e-14 (F3 = 3.25e-15, Form B vs CODATA). The remaining 4.3e-10 is higher-order QED, so a row would test QED. Recommended: no row.
+
+<!-- file:section-lean-backing-gists.md (modified 2026-12-19 04:12Z) -->
+#### Section: Lean backing gaps and gist formalisation (19 beans, triage group E)
+
+Thread: [Close Lean backing gaps and formalise gists](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUoxFbqdoJDBKkmqxinKQMA)
+Updated: 2026-12-19 05:50Z
+
+#### Status
+- Completed (already done on main): qou-4b23, qou-8vil.
+- Branch claude/project-thread-byavpu (no PR until the owner taps), all sorry-free, strangler ratchets clean:
+  - 9b9293b02: HabiroPrimeCyclotomicIdeal.lean (qou-sz2a; the claimed transverse equality is false unless p^r = 2), FiniteAutomatonHeckeInterference.lean (qou-fr1t).
+  - a3139d0b2: FluidDynamics/PolynomialQuantumStress.lean, two-vertex edge Madelung identity (qou-qs4d).
+  - next commit: Core/BoxBallTwoSoliton.lean, decided instance of the ±2·min phase shift (qou-zb3v).
+- Narrowing notes pushed: qou-3egm (Specht trace reduces to one cited LR-restriction theorem; Mathas/Geck–Pfeiffer not in library), qou-qs2b, qou-qs3c, qou-qs4d (mapped to OpenInterfaceClosures theorems already on main).
+- Left open, need owner input, network or content authoring: qou-4xrs, qou-lz3i, qou-q40u (reference verification; crossref not reachable), qou-cs3t, qou-lr2s, qou-ar1m (speculative or content sections, ask-owner), qou-ng5f (GNVW index, large), qou-ja3t (computable Hecke normal form, large), qou-9y6i (conjecture), qou-hysr part 2 (Kuperberg spider).
+
+#### Owner questions
+- Open the math PR for the Lean on claude/project-thread-byavpu? (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGgUJzJaVXdy1FeXYCDk9GR, recommended: open). The card named the first two files; the branch now also carries the edge Madelung identity and the box-ball instance.
+  - Work-around: the commits stay on the branch; the bean notes record each result.
+  - Narrowed: the change is additive (four new files plus four imports), and nothing reads the files yet.
+
+<!-- file:section-lean-verify-helper.md (modified 2026-12-19 04:01Z) -->
+#### Lean verification helper (parallel to merge steward)
+- Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
+- Updated at: 2026-12-19T04:05Z
+- Status: answering merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) requests for lean-direct + #print axioms + KG check per PR head. All green so far, no sorryAx; ratchets not run by me.
+- Latest verified (PR: head): 15758 2ed7ec1c, 15756 29668acd, 15751 d7f3626a, 15740 39967ceb, 15725 6fa468e2, 15670 e9b6219b (Lean only; KG check not runnable here, platform mounts stale vs lock), 14234 561e359d (Classical.choice present in all 7 constants), 14243 c8184e63, 14236 5bf4c750, 14234 d7480c5b, 14230 202e02f6, 14234 e84b2729, 14240 693d506d, 14238 63fa9d72, 14232 4cdc8dd3, 14135 977c9776, 14202 7d3fa81e, 14212 1ddbfb57, 14229 f757aa56, 14204 c3c59811, 14207 7ab2e7d6, 14190 700d30fe (earlier: 14225, 14208, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160). Cache gap fixed locally: Mathlib.Algebra.DirectSum.LinearMap.
+- Own branch: claude/project-thread-8plxkn (audit doc only). Own PR: 14048 (docs-only, A-operator linearity assertion diagnosis), issue 14047.
+- Beans: none claimed (no tracker access from this thread).
+- Open question for owner: apply the proposed fix for the A-operator probe assertion linearity_identity_exact_in_reduced_basis (use weight d_pn/(-H) instead of /2, then regenerate witness)? Diagnosis: not native; canonical bring_color_weighted pn offset differs from colour-blind by h*delta/4 = 7.19e-5.
+- Tooling: scratch /tmp/vpg.sh <pr> <branch> (cone, axiom check, KG check). Long cones need background runs (over 600 s).
+- Next step: keep answering steward verification requests at live heads.
+
+<!-- file:section-length-from-cal-pressure.md (modified 2026-12-19 03:59Z) -->
 #### Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)
 Updated 2026-12-19. Scope (a) throughout, nothing Derived or wired. Bean qou-ln7q.
 
@@ -286,6 +388,8 @@ Updated 2026-12-19. Scope (a) throughout, nothing Derived or wired. Bean qou-ln7
 - Derived crossing-to-volume map and repulsive scale (PRs 13945, 15713)
   - Work-around: report negatives only; nothing wired.
   - Narrowed: single-channel Haar root k* = N/hbar_q is an identity of any decaying channel; Pauli plus pion range has no minimum.
+
+- PR 15795 (neutron charge weights) plus letters test: crossing signs give ratio 0; K-weight x=q gives -0.247 (target -0.163); needed x=q^0.70, no mechanism. Owner question: which weight rule per cusp? Work-around: keep trying cell-shape weights. Narrowed: uniform powers of q excluded.
 
 <!-- file:section-light-nuclei-cluster.md (modified 2026-12-19 01:01Z) -->
 #### Light-nuclei cluster term (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu1T1GPUnPHvMcjU6qY4KPsf)
@@ -355,6 +459,64 @@ Updated 2026-12-19 04:05Z.
 - m_H product: preregistered sewing-rule-only reading gives 106.29 GeV (-15.1 %); 6/5 is load-bearing and not from the sewing rule. Files: /mnt/project-files/mh-sewing-rule/. Audit on #15736 (head 928295ca09).
 - C (CKM CP-phase sign) and D (Weyl kinetic operator) asked of coordinator as sibling threads.
 
+<!-- file:section-n26-one-strand.md (modified 2026-12-19 04:09Z) -->
+#### N26: one strand per constituent (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu29PJVhtEhWmQV8KVy1iA8U)
+
+Updated 2026-12-14 02:34Z. Static until the owner answers the option-3 card; no further timed refreshes until then.
+
+#### Status
+- N26 restated on non-split conjugacy classes of pure braids. The electron is the class of σ₀² in B₂ with lepton labels.
+- Crossing energy rebuilt as 𝔈 = (p − m) cosh λ + d(β) sinh λ, where d is the HOMFLY z-degree + n − 1.
+- Lean (`QOU/StandardModel/MFWBraidedTraceDegree.lean`), for any Hecke tower with a Markov trace:
+  - the bound d ≤ p + m;
+  - equality on positive words;
+  - a concrete Laurent-polynomial filtration instance.
+- Mixed-sign homogeneous equality: cited to Cromwell 1989 AND now proved in Lean for any Markov trace (`MFWHomogeneousColumns.lean`, `homogeneous_top`/`homogeneous_sharp`, sorry-free). Each negative column contributes (−1)^(c−1)(α−β).
+
+#### PRs
+- #14190 (issue #14189) MERGED 2026-12-14 00:33Z. Branch claude/project-thread-z5xvy2 restarted from main (b37aa221f).
+- #14229 (issue #14228) MERGED 01:37Z (branch restarted from main): algebraic Cromwell proof. Also carries MFWScalarModel.lean (one-dimensional consistency model, f757aa569). Ratchet clean, KG PASS; awaiting the merge steward.
+
+#### Branch
+- claude/project-thread-z5xvy2.
+
+#### Beans
+- qou-7lyl: the Lean MFW gap. Algebraic Cromwell proof done (#14229). Open: the concrete Ocneanu trace (existence).
+
+#### Open questions
+- None waiting on the owner.
+- The Cromwell 1989 bibliography metadata is unverified: doi.org is blocked from the sandbox.
+
+#### Next step
+Owner chose option A (full build in stages), card 09:22Z. Finding: the corpus already had stages 1-3 (HeckeTemperleyLieb strong_exchange; SeminormalRep.ocneanuMarkovTraceColimit, the Ocneanu trace at every z). My stage-1 file duplicated strong_exchange and is in the Recycle Bin (fsh-guts 641f43ae5). Stage 4 done: QOU/StandardModel/MFWOcneanuInstance.lean (generic ring) makes the colimit trace of any Markov trace family, hence the Ocneanu trace, a model of the MFW axioms (a = z, delta = 1), sorry-free, ratchet clean. Waiting on the merge steward. PR #14230 (repurposed), branch claude/project-thread-z5xvy2.
+
+Invariant rework started 10:08Z (owner "Go"). Owner card 10:14Z: "A: character channels". Done, committed locally on claude/project-thread-z5xvy2 (held until #14230 merges; patches in /mnt/project-files/n26-invariant-rework/):
+- probe computations/probes/n26_character_channels_probe.py (exact sympy; convention-D y_(3)=(q^4+1)/(q^2+1)^2, y_(21)=q^2/(q^2+1)^2, y_(111)=0). chi_(21)(s0s1s0)=0, so the e- coefficient is not a channel; net = chi_(3) at q=1.
+- six blocks reworked to character values (hydrogen, helium-4, lithium-6, confinement remark, proton and neutron properties); old wording in fsh-guts retired-wording/n26-character-channels (b0801ae68).
+- audit docs/audits/2026-12-14-n26-invariant-rework-plan.md (process slip recorded: probe run before its preregistration section).
+Open owner card (~10:35Z): the other 53 blocks using net (incl. 6 propositions, 4 proofs): Relabel (recommended) / Full rework / Stop at six.
+Then theme-3 card (letter splits, generation index) and the electron naming sweep.
+
+Updated 2026-12-14 ~10:50Z.
+
+#### Update 2026-12-19 ~04:00Z
+PR #14243 (issue #14242), branch claude/project-thread-z5xvy2, head 684052ea3ca.
+- Owner 03:13Z: Q-beta spectral bridge retired (already binned on main, a7c29649eb5); ruling recorded.
+- Owner 03:20Z "Restate 1 and 3, retire 2": family 2 retired (six blocks to fsh-guts retired-blocks/); family 1 done: Pauli witnesses in characters, F_Pauli = (-1)^C(A,2) q^{2(C(N,2)-C(Z,2))}, Lean CharacterRatio.lean + witness siblings, probe computations/probes/pauli_witness_characters/.
+- Owner 03:44Z: four-term pair nucleon: "Restate it, bin only the table" (in progress).
+- KG check: at pin 3c4d9a7 the sci layer lacks the `identification` builder main imports (572073008, needs sci#313 + re-pin). Passes with sci main's mathpaper-vocabulary.ts overlaid. Merge steward told.
+
+#### Owner questions
+- Re-pin of folio-assistant (sci#313) so the KG check runs at the pin (PR #14243; merge steward).
+  - Work-around: run kg-update-check with sci main's schemas/mathpaper-vocabulary.ts overlaid, commit only nodes the change moves, restore the file.
+  - Narrowed: only the `identification` export is missing; no content question.
+- Family 3: demand-stability-beta-scaling (PR #14243). Demand counts are basis-dependent; its producer computations/confinement-operator-selection.py is float64 and emits net. Producers are an owner decision.
+  - Work-around: restate the block's prose in characters without touching the producer; leave the producer for a card.
+  - Narrowed: the only open item is whether to rewrite the producer; the prose restatement is covered by "Restate 1 and 3".
+- mass-formula-validation "MAE is 4.4% across all benchmarks" (PR #14243): the figure is the convention-C z_aux table; the Cs/Bi rows it summarised are removed.
+  - Work-around: left in place; flagged here.
+  - Narrowed: one sentence; a card only if the owner wants it changed.
+
 <!-- file:section-n64-long-wavelength.md (modified 2026-12-19 01:03Z) -->
 #### Section: n64-long-wavelength
 Thread: [Derive N64 long-wavelength effective action](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTYREHrGKcBWpqBmgydLWb5)
@@ -395,6 +557,39 @@ Updated: 2026-12-19T01:03Z
 
 #### Refresh cadence
 - Nothing has changed for 13 hours, so scheduled refreshes have stopped. PR 14183 is subscribed, so the merge or any review or CI event wakes this thread, and this file is updated then.
+
+<!-- file:section-proof-sketches.md (modified 2026-12-19 04:09Z) -->
+#### Section: proof sketches to full proofs (bean qou-skf0)
+
+Thread: [Write proof sketches as full proofs](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3uJ92AgLHXiv83E6wKNsip)
+Updated: 2026-12-19 04:40Z
+
+#### Status
+- PR #15780 (branch claude/skf0-syt-bridge): Lean bridge joining the two tableau counts (SYTBridge.lean). lean-direct exit 0, standard axioms only. Preflight green: ready to merge.
+- PR #15801 (branch claude/skf0-e52-accept): E5.3 erratum as a Lean pair (LeavesErratum.lean) plus E5.2 accepted. lean-direct exit 0, standard axioms for the proved declarations. Waiting on preflight; ready to merge once green.
+- Remaining 43 `sketch: true` blocks are mostly conjecture sketches that already carry missing-step notes (PR 15595). There are no quick conversions left.
+
+#### Owner questions
+- None open from this thread. The E5.3 card (Theorem 5.7 false at n = 3, rank 12) is answered: Erratum E5.3 with a Lean pair.
+  - Work-around: not needed.
+  - Narrowed: settled. Rank 12 at n = 3 and rank 20 at n = 4 were checked numerically; the Lean witness uses the exact point c = 3/5, s = 4/5.
+
+<!-- file:section-rehome-orphan-beans.md (modified 2026-12-19 04:05Z) -->
+#### Section: Re-home orphan beans (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAiZu3NLDBWBmCaPrW59RsC)
+
+Status 2026-12-19 04:40Z
+- PR https://github.com/litlfred/qou/pull/15765 (into cat/cat-harness/beans, branch claude/project-thread-oxpq5p): 42 parentless open beans re-homed, qou-nmza completed, qou-rlqb re-measured. Mergeable, waits on merge steward.
+- Precision-gate diagnosis (45 bare json.dump probes, 43 anchorless witnesses) handed to thread cmsg_011bkBLBMGfXd4kzKFRJBWKu2Un4kQU9tmADTJvxVdsmoT; lists in /mnt/project-files/bean-triage-2026-12-19/rlqb-*.txt.
+- Now: verifying stale leftovers (leftovers.md) against main and closing finished ones with evidence.
+
+#### Owner questions
+- qou-pcit is two bean files with the same id (`qou-pcit--epic-formalise-in-lean-every-result-proved-by-citation.md`, todo; `qou-pcit--formalise-every-cited-proof-in-lean.md`, in-progress). Same title. Merging them changes bean identity (children cite `parent: qou-pcit`), so it needs a call: keep the in-progress file and retire the todo copy to fsh-guts, or rename one.
+
+Update 05:00Z: leftover sweep. Groups A-D of leftovers.md are already owned by open PRs/threads
+(A: PR 15764 zero-fit; B: PR 15771 "Drain witness hygiene beans"; C: tooling thread, PR 15798 for rlqb;
+D: PRs 15764/15767). Group E checked against main: qou-8vil completed (re-kind applied, 1bed4be78);
+qou-9y6i kept open (now tracks conj:fermion-boson-weight). The rest of E (3egm, 4b23, ja3t step 1,
+gist formalisations) are real math/Lean work, none done on main.
 
 <!-- file:section-sm-operator-count.md (modified 2026-12-19 01:01Z) -->
 #### SM operator count by Hilbert series (Opus) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp
@@ -548,7 +743,6 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 | `section-gibbs-vertex-state.md` | 2026-12-06 18:36Z |
 | `section-hasse-padic-strangler.md` | 2026-12-12 01:05Z |
 | `section-ingest-17.md` | 2026-12-06 19:20Z |
-| `section-lean-verify-helper.md` | 2026-12-14 12:08Z |
 | `section-lean-verify-queue.md` | 2026-12-06 18:36Z |
 | `section-mathlib-torsor-h1.md` | 2026-12-13 22:53Z |
 | `section-memory-migration.md` | 2026-12-06 20:06Z |
@@ -556,7 +750,6 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 | `section-muger-centre.md` | 2026-12-13 23:51Z |
 | `section-n-table.md` | 2026-12-13 22:53Z |
 | `section-n18-n20-extensivity.md` | 2026-12-13 22:55Z |
-| `section-n26-one-strand.md` | 2026-12-14 10:39Z |
 | `section-n43-gamma0-grading.md` | 2026-12-14 01:38Z |
 | `section-n46-coamenability.md` | 2026-12-13 23:12Z |
 | `section-neutron-mass-thread.md` | 2026-12-06 18:56Z |
@@ -635,3 +828,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T03:49:40Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:51:46Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T03:57:41Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T04:13:44Z keeper: heartbeat (0 live peer(s) under qou-swrm).
