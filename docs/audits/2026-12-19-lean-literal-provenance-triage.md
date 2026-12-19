@@ -60,9 +60,9 @@ main. One of the 30, `phi_k_weight_family_discriminator`, prints the Lean's
 witness-side finding already routed to qou-oots, not a Lean defect.
 
 Three of the four unresolved pairs share only generic tokens with their witness
-(\`0.9\`, \`1/2\`, \`0.0\`), so they make no numeric claim worth chasing. The fourth,
-\`c5-involution-leibniz-decomposition.lean\`, shares the convention-C triple
-\`343/128 / 49/16 / 7/8\`. Its producer refuses to run on purpose, so that pair
+(`0.9`, `1/2`, `0.0`), so they make no numeric claim worth chasing. The fourth,
+`c5-involution-leibniz-decomposition.lean`, shares the convention-C triple
+`343/128 / 49/16 / 7/8`. Its producer refuses to run on purpose, so that pair
 waits on the convention-D re-derivation (qou-cds1) like the rest of that ladder.
 
 ## What this means for the screen
