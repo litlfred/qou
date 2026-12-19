@@ -20,8 +20,9 @@ idempotent `E_T` in `E_T x E_T` (Ram 1997, §3). It is linear in `x`, so in the 
 it is `x_{μ,T} = Σ_v toPrim μ T v · (coefficient of T_v in x)` with
 `toPrim μ T v = (ρ_μ T_v)_{T,T}`.
 
-* `seminormal`, `seminormal_word`: the algebra map `H_{n+1}(q) → End(K^{SYT μ})`, and its value
-  on a braid word, computed letter by letter (`genWord`).
+* `seminormal`, `seminormal_word`: the action of `H_{n+1}(q)` on `K^{SYT μ}`, built word by
+  word from Hoefsmit's operators (no endomorphism algebra), and its value on a braid word,
+  computed letter by letter (`genWord`).
 * `redWord`, `ascends`: a computable word for each `v ∈ S_{n+1}` (descent-first), with a
   certificate proved for every `n` (`redWord_ok`, with `(n+1)²` steps) and checked by `decide`
   for `n + 1 = 3, 4` (`redWord_ok3`, `redWord_ok4`); then
@@ -59,44 +60,77 @@ variable {K : Type*} [CommRing K] (D : SeminormalData K) (μ : YoungDiagram) (n 
 /-- Coefficient vectors on standard tableaux of shape `μ` with `n + 1` entries. -/
 abbrev W := SYT μ (n + 1) → K
 
-/-- Hoefsmit's operator for `σᵢ` (entries `i, i + 1`). -/
-def genL (i : Fin n) : Module.End K (W (K := K) μ n) where
-  toFun := gen μ D i.castSucc i.succ
-  map_add' f g := gen_add D _ _ f g
-  map_smul' c f := gen_smul D _ _ c f
+/-- Hoefsmit's operator for the generator `σᵢ` (entries `i, i + 1`). -/
+def opS (i : {i : ℕ // i + 1 < n + 1}) (f : W (K := K) μ n) : W (K := K) μ n :=
+  gen μ D (⟨i.1, by have := i.2; omega⟩ : Fin n).castSucc
+    (⟨i.1, by have := i.2; omega⟩ : Fin n).succ f
 
-theorem genL_apply (i : Fin n) (f : W (K := K) μ n) :
-    genL D μ n i f = gen μ D i.castSucc i.succ f := rfl
+theorem opS_add (i : {i : ℕ // i + 1 < n + 1}) (f f' : W (K := K) μ n) :
+    opS D μ n i (f + f') = opS D μ n i f + opS D μ n i f' := gen_add D _ _ f f'
 
-/-- The seminormal representation `ρ_μ : H_{n+1}(q) → End(K^{SYT μ})`, `σᵢ ↦ genL i`. -/
-def seminormal : Hn (n + 1) D.q D.qi →ₐ[K] Module.End K (W (K := K) μ n) :=
-  RingQuot.liftAlgHom K ⟨FreeAlgebra.lift K (fun i => genL D μ n ⟨i.1, by have := i.2; omega⟩), by
-    intro x y hxy
-    cases hxy with
-    | quad i =>
-      simp only [map_mul, map_add, map_smul, map_one, FreeAlgebra.lift_ι_apply]
-      apply LinearMap.ext; intro f
-      simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply,
-        Module.End.one_apply, genL_apply]
-      exact gen_sq D (by simp) f
-    | braid i j hj =>
-      simp only [map_mul, FreeAlgebra.lift_ι_apply]
-      apply LinearMap.ext; intro f
-      simp only [Module.End.mul_apply, genL_apply]
-      have e1 : (⟨j.1, by have := j.2; omega⟩ : Fin n).castSucc =
-          (⟨i.1, by have := i.2; omega⟩ : Fin n).succ := by
-        ext; simpa using hj
-      rw [e1]
-      exact gen_braid D (by simp) (by simp [hj]) f
-    | comm i k hik =>
-      simp only [map_mul, FreeAlgebra.lift_ι_apply]
-      apply LinearMap.ext; intro f
-      simp only [Module.End.mul_apply, genL_apply]
-      exact gen_comm D (by simp) (by simp) (Or.inl (by simpa using hik)) f⟩
+theorem opS_smul (i : {i : ℕ // i + 1 < n + 1}) (c : K) (f : W (K := K) μ n) :
+    opS D μ n i (c • f) = c • opS D μ n i f := gen_smul D _ _ c f
 
-theorem seminormal_g (i : ℕ) (hi : i < n) :
-    seminormal D μ n (g D.q D.qi n i) = genL D μ n ⟨i, hi⟩ := by
-  simp [seminormal, g, Hn.gen, show i + 1 < n + 1 by omega]
+/-- Each defining relation of `H_{n+1}(q)` holds for Hoefsmit's operators on every vector. -/
+theorem opS_rel (a b : FreeAlgebra K {i : ℕ // i + 1 < n + 1})
+    (h : HeckeRelN (n + 1) D.q D.qi a b) (f : W (K := K) μ n) :
+    HeckeWordAction.actFL (opS D μ n) f a = HeckeWordAction.actFL (opS D μ n) f b := by
+  have hA := opS_add D μ n
+  have hS := opS_smul D μ n
+  cases h with
+  | quad i =>
+    simp only [HeckeWordAction.actFL_mul _ hA hS, HeckeWordAction.actFL_ι,
+      HeckeWordAction.actFL_add, HeckeWordAction.actFL_smul, HeckeWordAction.actFL_one, opS]
+    exact gen_sq D (by simp) f
+  | braid i j hj =>
+    simp only [HeckeWordAction.actFL_mul _ hA hS, HeckeWordAction.actFL_ι, opS]
+    have e1 : (⟨j.1, by have := j.2; omega⟩ : Fin n).castSucc =
+        (⟨i.1, by have := i.2; omega⟩ : Fin n).succ := by
+      ext; simpa using hj
+    rw [e1]
+    exact gen_braid D (by simp) (by simp [hj]) f
+  | comm i k hik =>
+    simp only [HeckeWordAction.actFL_mul _ hA hS, HeckeWordAction.actFL_ι, opS]
+    exact gen_comm D (by simp) (by simp) (Or.inl (by simpa using hik)) f
+
+/-- The seminormal representation `ρ_μ` of `H_{n+1}(q)` on `K^{SYT μ}`, built word by word
+from Hoefsmit's operators (`QOU.Core.HeckeWordAction`, no endomorphism algebra):
+`ρ_μ(x) f`. -/
+noncomputable def seminormal (x : Hn (n + 1) D.q D.qi) (f : W (K := K) μ n) : W (K := K) μ n :=
+  HeckeWordAction.actQL (opS D μ n) (opS_add D μ n) (opS_smul D μ n) (HeckeRelN (n + 1) D.q D.qi)
+    (opS_rel D μ n) x f
+
+theorem seminormal_add (x y : Hn (n + 1) D.q D.qi) (f : W (K := K) μ n) :
+    seminormal D μ n (x + y) f = seminormal D μ n x f + seminormal D μ n y f :=
+  HeckeWordAction.actQL_add _ (opS_add D μ n) (opS_smul D μ n) _ (opS_rel D μ n) _ _ _
+
+theorem seminormal_smul (c : K) (x : Hn (n + 1) D.q D.qi) (f : W (K := K) μ n) :
+    seminormal D μ n (c • x) f = c • seminormal D μ n x f :=
+  HeckeWordAction.actQL_smul _ (opS_add D μ n) (opS_smul D μ n) _ (opS_rel D μ n) _ _ _
+
+theorem seminormal_one (f : W (K := K) μ n) : seminormal D μ n 1 f = f :=
+  HeckeWordAction.actQL_one _ (opS_add D μ n) (opS_smul D μ n) _ (opS_rel D μ n) _
+
+theorem seminormal_mul (x y : Hn (n + 1) D.q D.qi) (f : W (K := K) μ n) :
+    seminormal D μ n (x * y) f = seminormal D μ n x (seminormal D μ n y f) :=
+  HeckeWordAction.actQL_mul _ (opS_add D μ n) (opS_smul D μ n) _ (opS_rel D μ n) _ _ _
+
+theorem seminormal_vzero (x : Hn (n + 1) D.q D.qi) : seminormal D μ n x 0 = 0 :=
+  HeckeWordAction.actQL_vzero _ (opS_add D μ n) (opS_smul D μ n) _ (opS_rel D μ n) _
+
+theorem seminormal_sum {α : Type*} (s : Finset α) (g : α → Hn (n + 1) D.q D.qi)
+    (f : W (K := K) μ n) :
+    seminormal D μ n (∑ i ∈ s, g i) f = ∑ i ∈ s, seminormal D μ n (g i) f :=
+  HeckeWordAction.actQL_sum _ (opS_add D μ n) (opS_smul D μ n) _ (opS_rel D μ n) _ _ _
+
+theorem seminormal_g (i : ℕ) (hi : i < n) (f : W (K := K) μ n) :
+    seminormal D μ n (g D.q D.qi n i) f = gen μ D (⟨i, hi⟩ : Fin n).castSucc
+      (⟨i, hi⟩ : Fin n).succ f := by
+  have hg : g D.q D.qi n i = RingQuot.mkAlgHom K (HeckeRelN (n + 1) D.q D.qi)
+      (FreeAlgebra.ι K ⟨i, by omega⟩) := by
+    simp only [g, Hn.gen, dif_pos (show i + 1 < n + 1 by omega)]
+  rw [seminormal, hg, HeckeWordAction.actQL_ι]
+  rfl
 
 /-- A braid word acting on `K^{SYT μ}`, letter by letter: the first letter acts last. -/
 def genWord : List (Fin n) → W (K := K) μ n → W (K := K) μ n
@@ -106,10 +140,10 @@ def genWord : List (Fin n) → W (K := K) μ n → W (K := K) μ n
 theorem seminormal_word (l : List (Fin n)) (f : W (K := K) μ n) :
     seminormal D μ n (word D.q D.qi n l) f = genWord D μ n l f := by
   induction l generalizing f with
-  | nil => simp [word, genWord]
+  | nil => simp [word, genWord, seminormal_one]
   | cons i l ih =>
-    simp only [word, List.map_cons, List.prod_cons, map_mul, Module.End.mul_apply] at ih ⊢
-    rw [ih, seminormal_g D μ n i.val i.isLt]
+    simp only [word, List.map_cons, List.prod_cons] at ih ⊢
+    rw [seminormal_mul, ih, seminormal_g D μ n i.val i.isLt]
     rfl
 
 end Rep
@@ -290,8 +324,8 @@ theorem ev_redWord (v : Equiv.Perm (Fin (n + 1))) :
 theorem expand (x : Hn (n + 1) q qi) :
     x = ∑ v, ev q qi n x v • word q qi n (redWord n fuel v) := by
   apply ev_injective q qi n
-  rw [map_sum]
-  simp only [map_smul, ev_redWord q qi n fuel hok]
+  rw [ev_sum]
+  simp only [ev_smul, ev_redWord q qi n fuel hok]
   funext u
   simp [e, Finset.sum_apply]
 
@@ -313,9 +347,9 @@ theorem toPrim_spec (hok : RedWordOk n fuel) (l : List (Fin n)) (T : SYT μ (n +
     ∑ v, toPrim D μ n fuel T v * nf (D.q - D.qi) l v = genWord D μ n l (vec K T) T := by
   have hx := expand D.q D.qi n fuel hok (word D.q D.qi n l)
   rw [ev_word] at hx
-  rw [← seminormal_word, hx, map_sum, LinearMap.sum_apply, Finset.sum_apply]
+  rw [← seminormal_word, hx, seminormal_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun v _ => ?_
-  rw [map_smul, LinearMap.smul_apply, Pi.smul_apply, smul_eq_mul, mul_comm, toPrim,
+  rw [seminormal_smul, Pi.smul_apply, smul_eq_mul, mul_comm, toPrim,
     seminormal_word]
 
 /-- `toPrim_spec` for every `n`, with the certified fuel `(n+1)²` (`redWord_ok`). -/

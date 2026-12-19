@@ -41,13 +41,13 @@ section Gram
 variable {K : Type*} [CommRing K] (D : SeminormalData K) (n : ℕ)
 
 /-- The character `χ_μ(x) = Σ_T (ρ_μ x)_{T,T}`: the trace of `ρ_μ x` in the basis `v_T`. -/
-def chi (μ : YoungDiagram) (x : Hn (n + 1) D.q D.qi) : K :=
+noncomputable def chi (μ : YoungDiagram) (x : Hn (n + 1) D.q D.qi) : K :=
   ∑ T : SYT μ (n + 1), seminormal D μ n x (vec K T) T
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (sh : ι → YoungDiagram)
 
 /-- The trace `tr(x) = Σ_i w_i χ_{sh i}(x)` with weights `w`. -/
-def trW (w : ι → K) (x : Hn (n + 1) D.q D.qi) : K := ∑ i, w i * chi D n (sh i) x
+noncomputable def trW (w : ι → K) (x : Hn (n + 1) D.q D.qi) : K := ∑ i, w i * chi D n (sh i) x
 
 /-- `E` acts as the primitive idempotent of the tableau `l`: on every basis vector `v_m`
 of every shape `sh i`, `E v_m = v_m` if `m = l` and `0` otherwise. -/
@@ -66,13 +66,13 @@ theorem trW_mul_prim (w : ι → K) (E E' : Hn (n + 1) D.q D.qi) (l l' : Σ i, S
         then 1 else 0 := by
     intro i
     refine Finset.sum_congr rfl fun T _ => ?_
-    rw [map_mul, Module.End.mul_apply, hE' ⟨i, T⟩]
+    rw [seminormal_mul, hE' ⟨i, T⟩]
     by_cases h1 : (⟨i, T⟩ : Σ i, SYT (sh i) (n + 1)) = l'
     · rw [if_pos h1, hE ⟨i, T⟩]
       by_cases h2 : (⟨i, T⟩ : Σ i, SYT (sh i) (n + 1)) = l
       · rw [if_pos h2, if_pos ⟨h1, h2⟩]; simp [vec]
       · rw [if_neg h2, if_neg (fun h => h2 h.2)]; rfl
-    · rw [if_neg h1, if_neg (fun h => h1 h.1), map_zero]; rfl
+    · rw [if_neg h1, if_neg (fun h => h1 h.1), seminormal_vzero]; rfl
   unfold trW
   simp_rw [hchi, Finset.mul_sum]
   rw [← Fintype.sum_sigma (fun m : Σ i, SYT (sh i) (n + 1) =>
@@ -91,7 +91,7 @@ theorem seminormal_word_add_one (μ : YoungDiagram) (c d : K) (l : List (Fin n))
     (f : SYT μ (n + 1) → K) :
     seminormal D μ n (c • QOU.Core.HeckeNormalFormBasis.word D.q D.qi n l + d • 1) f =
       c • genWord D μ n l f + d • f := by
-  simp [map_add, map_smul, seminormal_word]
+  simp [seminormal_add, seminormal_smul, seminormal_one, seminormal_word]
 
 end Gram
 

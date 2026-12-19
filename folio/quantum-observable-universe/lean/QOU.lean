@@ -1126,6 +1126,7 @@ import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.HeckeGoldmanIwahori
 import QOU.Core.HeckeGoldmanIwahoriEquiv
 import QOU.Core.HeckeNormalForm
+import QOU.Core.HeckeWordAction
 import QOU.Core.HeckeNormalFormBasis
 import QOU.Core.HeckeWedderburnData
 import QOU.Core.HeckeWedderburnSymbolic
