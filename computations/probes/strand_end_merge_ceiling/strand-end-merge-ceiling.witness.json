@@ -108,6 +108,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 403,
-  "auditOnly": true
+  "durationMs": 0,
+  "auditOnly": true,
+  "scriptHash": "5c1cf878bbf6",
+  "scriptCommitSha": "37ff4247b39c9ee1bae0eb7f762895039409b608",
+  "commitSha": "6ef4d277d06c1575f41e990798b2a4309906c641",
+  "engine": "python",
+  "computedAt": "2026-12-19T13:22:55.505090+00:00"
 }
