@@ -1,14 +1,13 @@
 ---
 # qou-03fc
-$schema: bean/1.0.0
 title: 'HAZARD: running an audit producer in a sympy-less container silently DEGRADES its witness (two q0 witnesses are also genuinely stale on main)'
-status: todo
+status: completed
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T12:39:42Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-19T04:16:44Z
 parent: qou-5vkl
 ---
 
@@ -217,3 +216,8 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+
+
+## 2026-12-19 (thread Drain witness hygiene beans)
+The hazard now has guards, all on main: qou_substrate/_witness_checks._check_environment_regression warns at write time when a re-run records a weaker environment (bean qou-y0xk); witness.py lets a strictly stronger environment repair a degraded block, where it used to keep the weak one (qou-dc0n); and computations/audits/witness_environment_regression_check.py compares a committed block against git directly, so it does not depend on catching the warning (qou-oiz3). Seen working this session: a knot-volumes regeneration in a container lacking clarabel/pyhecke_native warned, and a re-run with them installed restored the full block. The two audit counts this bean named churn on every gate run and are not a separate defect. Closing.
