@@ -74,3 +74,24 @@ and the only one that names the T = 0 pair the first run found missing. One chec
 P0 = 6.29 MeV is almost three times the deuteron binding (2.22 MeV), so read as a per-pair
 binding it is too large on its own. It is a Reading by analogy with conj:t1-interface-pairing,
 with no Lean class, and is not wired anywhere.
+
+## Amendment 2 result: the odd-odd label on the wired composite Q_β⁻ rows
+
+`odd_odd_label_rows.py` rebuilds the wired rows of `pauli_ladder_conditional.py` for the three
+measured β⁻ transitions into odd-odd N = Z daughters. Q in MeV:
+
+| parent | measured | production | conditional (wired) | no label | conditional + pair (wired) | + pair, no label | + pair, P0 for label |
+|---|---|---|---|---|---|---|---|
+| ⁶He | 3.505 | 4.995 | −2.788 | 4.995 | −4.066 | 3.717 | 10.004 |
+| ¹⁰Be | 0.557 | −1.250 | −5.920 | −1.250 | −7.199 | −2.529 | 3.759 |
+| ¹⁴C | 0.156 | −1.934 | −5.269 | −1.934 | −6.548 | −3.212 | 3.076 |
+
+1. The label lowers Q by ε_F·4/(3A) (7.78, 4.67, 3.34 MeV) and turns all three wired rows
+   endothermic. Without it, ⁶He's conditional-plus-pair row reads 3.72 against 3.505.
+2. ¹⁰Be and ¹⁴C stay endothermic even without the label: the production binding already gets them
+   wrong (−1.25, −1.93), so the label is not the whole of the ¹⁴C miss.
+3. P0 in place of the label overshoots everywhere by 2.9–6.5 MeV.
+
+The label was ruled by the owner (cards 2026-12-07 06:45Z and 08:34Z,
+docs/audits/2026-12-07-odd-odd-nz-sign.md). This is evidence for that ruling's owner; nothing is
+changed here.
