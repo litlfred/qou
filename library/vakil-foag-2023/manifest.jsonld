@@ -11,7 +11,7 @@
   ],
   "title": "The Rising Sea: Foundations of Algebraic Geometry (public draft, July 31, 2023)",
   "contains": [],
-  "provenance": "referenced",
+  "provenance": "ingested",
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "license": "https://math.stanford.edu/~vakil/216blog/",
   "licenceRecord": {
@@ -26,6 +26,6 @@
     "title_from": "referenced.json identity.title",
     "source_file": "FOAGjul3123public.pdf",
     "source_sha256": "70b619f3f434d77bdd187edcf6c25b3ff2b4c61b8911cbce442f8e4f8e9ae3aa",
-    "disposition": "referenced source: exposition exemplar, text withheld except short attributed excerpts"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }

@@ -171,7 +171,6 @@ export default chapter({
         "boltzmann-constant-motivation",
         "q-gaussian-solves-q-heat-interpretation",
         "q-heat-kernel-peter-weyl-interpretation",
-        "q-heat-kernel-computational-fallback",
       ],
     }),
     section({

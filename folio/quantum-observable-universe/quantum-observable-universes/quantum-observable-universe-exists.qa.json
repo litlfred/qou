@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ee805963be20",
+          "ts": "b10be11f9a5c",
+          "lean": "47a25da11612",
+          "lean_statement": "f963906954cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:38.186Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Statement now assumes R Noetherian; Lean exists_instance takes [IsNoetherianRing R] and builds QOU via qFaithfulQOU, whose new vacuumNoetherian field is discharged by isNoetherianAlg_det after transcribedCoformC_eq (coform e1⊗e0 − e0⊗e1, vacuum algebra R[x,y]); the narrative proof's Observability item now explains condition (b) the same way. Other axioms unchanged. Lean-direct v4.24.0, no sorry, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:46:38.186Z"
+}
