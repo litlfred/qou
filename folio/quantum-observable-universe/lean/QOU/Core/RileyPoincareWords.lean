@@ -989,11 +989,9 @@ theorem negτE_mem_Γ₁π : -τE ∈ Γ₁π := by
   refine ⟨?_, ?_⟩ <;> rw [unitary.coe_neg] <;> decide
 
 theorem negτE_mem : -τE ∈ ΓV := by
-  have h := SignTwistCosets.zt_mem_V (fun _ h => conj_mem_Γ₀ h) τE_sq_mem
-    (z := (-1 : SQ)) (hz := neg_one_comm) (hzz := neg_one_sq) (P := Γ₁π)
-    (by rw [neg_one_mul]; exact negτE_mem_Γ₁π)
-  rw [neg_one_mul] at h
-  exact h
+  refine ⟨negτE_mem_Γ₁π, Or.inr ?_⟩
+  rw [mul_neg, inv_mul_cancel]
+  exact Or.inr (by rw [neg_one_mul, neg_neg]; exact Γ₀.one_mem)
 
 /-- Right-coset representatives `1, -τ` of `Γ₀'` in `ΓV`. -/
 def g₂ : Fin 2 → ΓV := ![1, ⟨-τE, negτE_mem⟩]
