@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T06:57:46Z
+updated_at: 2026-12-19T07:13:46Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T06:57:46Z
+- none pushed within 30 min as of 2026-12-19T07:13:46Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T06:57:46Z from live section files._
+_Generated 2026-12-19T07:13:46Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -416,7 +416,7 @@ Updated at: 2026-12-19T05:59:57Z
 - Next step: keep answering steward verification requests at live heads.
 Latest (2026-12-19 chunk 2): 15513 0778e8ee, 15521 4315149d, 15622 d87152d1, 15672 90d16131, 13468 d880c47d, 13690 40879e79, 13692 97375a4c, 15481 cd742b58, 15528 9f180f61, 15486 8b82879b (own delta), 15527 a17cd7d6, 15480 a10aa45e PASS; 15577 inconclusive (stacked); 15812 unverified (deliberate sorry in RankErratumAsPrinted)
 
-<!-- file:section-length-from-cal-pressure.md (modified 2026-12-19 03:59Z) -->
+<!-- file:section-length-from-cal-pressure.md (modified 2026-12-19 06:58Z) -->
 #### Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)
 Updated 2026-12-19. Scope (a) throughout, nothing Derived or wired. Bean qou-ln7q.
 
@@ -445,6 +445,7 @@ Updated 2026-12-19. Scope (a) throughout, nothing Derived or wired. Bean qou-ln7
   - Narrowed: single-channel Haar root k* = N/hbar_q is an identity of any decaying channel; Pauli plus pion range has no minimum.
 
 - PR 15795 (neutron charge weights) plus letters test: crossing signs give ratio 0; K-weight x=q gives -0.247 (target -0.163); needed x=q^0.70, no mechanism. Owner question: which weight rule per cusp? Work-around: keep trying cell-shape weights. Narrowed: uniform powers of q excluded.
+- Owner question (PR 15853, bean qou-nuw5): 40 verified-clean source-ledger rows cite uploads/*.pdf found nowhere. Work-around: re-point 13 rows to qou-private; Narrowed: 18 of 58 resolvable, 40 need re-fetch or downgrade.
 
 <!-- file:section-light-nuclei-cluster.md (modified 2026-12-19 01:01Z) -->
 #### Light-nuclei cluster term (thread cmsg_011bkBLBMGfXd4kzKFRJBWKu1T1GPUnPHvMcjU6qY4KPsf)
@@ -982,3 +983,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T06:24:35Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T06:40:47Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T06:57:46Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T07:13:46Z keeper: heartbeat (0 live peer(s) under qou-swrm).
