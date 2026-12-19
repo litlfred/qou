@@ -40,6 +40,13 @@ Estimate: stage 1 is a few hours; stages 2–4 are a multi-session formalisation
   `abs_log_kashaevProd_sub_saddle_quartic` (exact saddle 5π/6: tilt vanishes, model = stage-1 polynomial).
 - Stage 4b, part 1: done. `abs_window_fourOneModel_sub_le`: p = 1 + R₁ + R₂ + R₁²/2 (degree 6), and
   ∫_ℝ p e^{−√3ε d²} = √(π/a)(1 + (11√3/108)ε) exactly, proved from the Gaussian moments.
-- Stage 4b, part 2 (next): per-term |e^{R+E} − p(d)| ≤ e^{R}|e^{E}−1| + |R|³e^{|R|}/6 + |R²−R₁²|/2, with
-  |R| bounded by a nonnegative polynomial in |d|; summed against e^{−ad²} with abs_pow_mul_exp_le.
-- Stage 4c: tails and the below-secant region reused from KashaevFullSum (kashaev_split); final cut.
+- Stage 4b, part 2: done. `abs_exp_second_order_le`, `abs_kashaevProd_sub_model_term_le`,
+  `abs_window_model_sum_sub_le`, `abs_window_kashaev_sub_oneOverN_le`.
+- Stage 4c: done. `abs_kashaev_sub_oneOverN_le` (whole sum; tails from KashaevBeyondWindow; the below region
+  needed a sharper bound, `sum_kashaevProd_below_le_sharp`, since the old one cost O(N^{-1/2})).
+- Stage 4d: done. `abs_log_kashaevProd_sub_saddle_quartic_window` (constants 1536, 128, 16 on
+  [3π/4, 11π/12]) and the final `abs_kashaev_sub_oneOverN_cut` under closed-form conditions on N, W, w.
+- Size (probe oneovern_budget.py, not a proof): relative error ≈ 450 N^{-3/2} at W ≈ 3√N; the 1/N
+  term is resolved from about N = 10^6.
+- Open follow-up: a Lean statement that the closed-form error is ≤ K·N^{-3/2} for N ≥ N₀ (an
+  asymptotic of explicit elementary expressions), and an instance at a concrete N₀, W(N), w(N).
