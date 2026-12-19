@@ -246,3 +246,36 @@ labelled Reading (virial), not added here. But every band now under-binds: befor
 readout's missing asymmetry was hiding a level shortfall. So the strong part is short twice over: a
 remaining asymmetry of about -8 MeV x (N-Z)^2/A, and a volume-level shortfall of about 6 % at A > 150
 (about 9 % mid, 11 % light) once the kinetic term is in. Scope (a): one corpus term on one readout.
+
+## Addendum 10 result: the cells already carry about the Wigner Lane term; the remaining 8 MeV is something else
+
+Probe `virial_half_probe.py`, witness `virial-half.witness.json`. S_G recomputed for the 79 nuclides; B_G
+reproduces Addendum 8 to 5.1e-9 MeV.
+
+| quantity | MeV |
+|---|---|
+| a_vol (global OLS of S_G, isobars 160-280) | 12.975 |
+| c_cells, the cells' own isovector stiffness (global) | 10.479 (per isobar 8.8 to 11.8) |
+| residual after the kinetic term (Addendum 9) | 8.143 |
+| c_need = c_cells + residual | 18.621 |
+| c_pot = (a_vol + (9/5) a_kin)/3, corpus arm L1 | 11.329 |
+| c_pot - c_need | **-7.29** |
+
+**Preregistered verdict: TOO SOFT.** The Wigner contact-exchange Lane term is 7.3 MeV short of the total
+potential stiffness this readout needs.
+
+Observation, not preregistered: c_cells = 10.48 against c_pot = 11.33, 0.85 MeV apart. The cell budget's
+own pn-versus-like weighting already supplies about the Wigner Lane term. So the virial half is, in effect,
+already in the readout, and the remaining 8.1 MeV x (N-Z)^2/A is a third piece. Its size matches the
+effective-mass part of the Hugenholtz-Van Hove split (bulk_terms_site_geometry RESULTS.md section 16: about 6
+MeV in fitted interactions, m*/m about 0.7). The corpus has no m* < m (section 17 proves the lattice k-mass is at
+least m), so that piece stays open.
+
+Caveat: on isobars 160-280 alone, A and A^(2/3) are nearly collinear, so a_vol (12.98) is poorly separated from
+the surface term; c_pot moves by 1/3 MeV per MeV of a_vol. a_vol = 15.8 (the classical value) would give
+c_pot = 12.27, and the verdict would not change.
+
+Lean: `QOU/Nuclear/WignerContactLaneCoefficient.lean` (sorry-free, generic CommRing, no division) derives
+the arm-L1 coefficient from the contact-force functional: the functional splits into a volume and a delta^2
+part (`contactFunctional_split`), and 15 c = (2x+1)(5 a_vol + 3 eps_F) (`lane_coeff_of_volume'`). The
+contact functional is the hypothesis (cited, Vautherin-Brink 1972), not derived from the strand cells.
