@@ -1532,6 +1532,7 @@ import QOU.EightfoldWay.MesonRatioSelectionStatus
 import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.EightfoldWay.MirrorSwapCompatibility
 import QOU.EightfoldWay.MurphyOctetQDeformedGmo
+import QOU.EightfoldWay.MurphyOctetMiddleOrders
 import QOU.EightfoldWay.NeutralLeptonFixesCharges
 import QOU.EightfoldWay.NonTraceMesonMassCandidates
 import QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge
