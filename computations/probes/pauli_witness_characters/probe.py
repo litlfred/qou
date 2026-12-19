@@ -4,7 +4,7 @@ docs/audits/2026-12-19-pauli-witness-characters-prereg.md).
 
 Builds the hecke-engine nucleus element E(Z,N) exactly in H_A(q) (sympy,
 reduced words), evaluates the one-dimensional characters, and checks the
-closed forms P1-P3. Exact arithmetic throughout; q0 only in the table.
+closed forms P1-P3. Exact arithmetic throughout; no numerical evaluation.
 """
 import json, sys
 from pathlib import Path
@@ -87,24 +87,15 @@ for A in range(2, 7):
         results.append({"Z": Z, "N": N, "P1_P2": bool(good)})
         print(f"A={A} Z={Z} N={N}: {'PASS' if good else 'FAIL'}")
 
-# comparison table at the proton q0 (comparison only)
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from mpmath import mp, mpf
-mp.dps = 40
-try:
-    from qou_substrate.constants import Q_50_DIGIT_STR as QS
-    q0 = mpf(QS)
-except Exception:
-    q0 = None
+# the recorded (projected) witness values beside the exact character ratio
 recorded = {"4He": (2, 2, "0.8116336086"), "8Be": (4, 4, "0.368"), "12C": (6, 6, "0.129")}
 table = []
 for name, (Z, N, rec) in recorded.items():
-    A = Z + N
-    ratio = (-1) ** int(sp.binomial(A, 2)) * q0 ** (2 * (int(sp.binomial(N, 2)) - int(sp.binomial(Z, 2)))) if q0 else None
-    table.append({"nucleus": name, "character_ratio": mp.nstr(ratio, 20) if q0 else None, "recorded_stripped": rec})
-    print(name, "character ratio", ratio, "recorded (stripped)", rec)
+    ratio = sp.simplify(closed(Z, N)[1] / closed(Z, N)[0])
+    table.append({"nucleus": name, "character_ratio": str(ratio), "recorded_projected": rec})
+    print(name, "character ratio", ratio, "recorded (projected)", rec)
 
 out = {"preregistration": "docs/audits/2026-12-19-pauli-witness-characters-prereg.md",
-       "q0_anchor": "proton", "all_pass": bool(ok), "checks": results, "table": table}
+       "all_pass": bool(ok), "checks": results, "table": table}
 Path(__file__).with_name("pauli-witness-characters.witness.json").write_text(json.dumps(out, indent=2) + "\n")
 print("ALL PASS" if ok else "SOME FAIL")

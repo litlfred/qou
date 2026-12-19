@@ -1,6 +1,5 @@
 {
   "preregistration": "docs/audits/2026-12-19-pauli-witness-characters-prereg.md",
-  "q0_anchor": "proton",
   "all_pass": true,
   "checks": [
     {
@@ -132,18 +131,18 @@
   "table": [
     {
       "nucleus": "4He",
-      "character_ratio": "1.0",
-      "recorded_stripped": "0.8116336086"
+      "character_ratio": "1",
+      "recorded_projected": "0.8116336086"
     },
     {
       "nucleus": "8Be",
-      "character_ratio": "1.0",
-      "recorded_stripped": "0.368"
+      "character_ratio": "1",
+      "recorded_projected": "0.368"
     },
     {
       "nucleus": "12C",
-      "character_ratio": "1.0",
-      "recorded_stripped": "0.129"
+      "character_ratio": "1",
+      "recorded_projected": "0.129"
     }
   ]
 }
