@@ -73,11 +73,15 @@ At our local ambient patch benchmark $q_0 = 1.10997858275138080759\dots$ (`q0Anc
 
 ## 5. Honest Epistemic Register & Remaining Premise Boundary
 
-- **Derived Unconditionally (Ring / Ordered-Ring Theorems):**
+- **Derived over every commutative / ordered ring, no premise:**
   1. Exact sum-of-squares factorization $4(q + q^{-1})^2 (X_{\mathrm{uud}} - X_{\mathrm{udd}}) = (q - q^{-1})((q^2 + 1 + q^{-2})^2 + 1)$ and exact Galois negation under $q \leftrightarrow q^{-1}$;
-  2. Strict sub-vacuum fidelity ordering $0 < X_{\mathrm{udd}}(q) < X_{\mathrm{uud}}(q) < 1$ across $1 < q \le 3/2$ and `N24`-passive signed excitation positivity $\Delta m_{\mathrm{vol}}(q) > 0 \iff 1 < q$ (eliminating the unsigned $\lvert\Delta\Phi\rvert$ bar);
-  3. Scale-free, transcendental-free algebraic bound $\Delta m_{\mathrm{vol}}(q) > m_e$ across $10 q \ge 11$ (at $8G \ge 7$);
-  4. Two-channel mirror-branch exclusion ($\Delta m_{\mathrm{vol}}(q) < 0$ and $\Delta E_{\mathrm{EM}}(n - p) \le 0$ for $0 < q < 1$, so $m_n > m_p$ uniquely forces $q > 1$).
+  2. Strict sub-vacuum fidelity ordering $0 < X_{\mathrm{udd}}(q) < X_{\mathrm{uud}}(q) < 1$ across $1 < q \le 3/2$.
+- **Conditional on `N24` (vacuum passivity: excitation energy strictly decreasing in channel fidelity), which is a premise, not derived** (owner card 2026-12-18, see below):
+  3. `N24`-passive signed excitation positivity $\Delta m_{\mathrm{vol}}(q) > 0 \iff 1 < q$ (eliminating the unsigned $\lvert\Delta\Phi\rvert$ bar);
+  4. Scale-free, transcendental-free algebraic bound $\Delta m_{\mathrm{vol}}(q) > m_e$ across $10 q \ge 11$ (at $8G \ge 7$);
+  5. Two-channel mirror-branch exclusion ($\Delta m_{\mathrm{vol}}(q) < 0$ and $\Delta E_{\mathrm{EM}}(n - p) \le 0$ for $0 < q < 1$, so $m_n > m_p$ forces $q > 1$).
+
+  Why `N24` cannot be derived here: vacuum value $0$, multiplicative extensivity and strict monotonicity in *some* direction are all unchanged by $E \mapsto -E$, and that flip negates the n–p split. So neutron $\beta^-$ decay fixes the product of the sign of `N24` and the orientation bit (N5, the $q \leftrightarrow q^{-1}$ deck bit), not the orientation bit alone. Scratch Lean no-go: `/mnt/project-files/sign-bits-deuteron-2026-12-18/followups/PassivityNoGo.lean`, note `passivity.md` there.
 - **Isolated in Zero-Instance Premise Class (`N5TraceOnlyNucleonMassPremise`, `16` Active Choices Untouched):**
   - Hypothesis $(\mathrm{H}_\alpha)$ (that strong nucleon rest-mass splitting is governed by the traced-volume excitation functional without an overriding non-trace strong contribution), together with `N5`'s particle-name Reading and single-component neutrino $\sigma_0^{\pm 1}$ dictionary (`selected = "none"`, `0` global instances, inhabited non-vacuously over $\mathbb{Z}$ at $(11, 10)$ and $(111, 100)$).
 

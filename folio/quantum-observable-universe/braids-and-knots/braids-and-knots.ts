@@ -156,7 +156,6 @@ export default chapter({
         "braid-symmetric-intro",
         "knot-notation-convention",
         "knot-notation-convention-table2-data",
-        "knot-notation-convention-table1-data",
         "fundamental-knots-operator-basis",
         "a2-from-three-strands",
         "a2-from-three-strands-proof",

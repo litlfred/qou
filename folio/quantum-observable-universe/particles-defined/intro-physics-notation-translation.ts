@@ -10,7 +10,7 @@ export default prose({
     "coecke2017",
   ],
   tags: [
-    "introduction",
+    "particles-defined",
     "for-physicists",
     "notation",
     "bra-ket",
