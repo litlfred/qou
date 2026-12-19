@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "elias-hogancamp-full-twists",
+  "type": "article",
+  "title": "Categorical diagonalization of full twists",
+  "author": [
+    { "family": "Elias", "given": "Ben" },
+    { "family": "Hogancamp", "given": "Matthew" }
+  ],
+  "issued": { "date-parts": [[2017]] },
+  "URL": "https://arxiv.org/abs/1801.00191",
+  "_comment": [
+    "arXiv:1801.00191. The full twist is central in the Hecke algebra H_n and acts on the Specht module S^lambda by v^{2 x(lambda)}, x(lambda) the total content (read 2026-12-18 from the arXiv PDF). Journal publication not verified in session 2026-12-18."
+  ]
+}
