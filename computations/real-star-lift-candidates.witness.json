@@ -2701,7 +2701,7 @@
     "mixed_files": [
       "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
       "folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-relations.lean",
-      "folio/quantum-observable-universe/information-theory/gravitational-constant.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean",
       "folio/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor.lean",
       "folio/quantum-observable-universe/lean/BraidKnotOctonion/PresentedHeckeMarkovTrace.lean",
       "folio/quantum-observable-universe/lean/BraidKnotOctonion/TemperleyLiebDimCatalan.lean",

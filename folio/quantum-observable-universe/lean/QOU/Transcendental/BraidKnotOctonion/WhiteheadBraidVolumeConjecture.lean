@@ -44,7 +44,6 @@ proves the limit exists and computes it.
 namespace QOU.Knot.FigureEightVolume
 
 open Filter Topology Complex
-open QOU.Mass.QuantumSl2 (qint)
 open QOU.Mass.QuantumSl2.Alg
 open QOU.IwahoriHecke.BraidGroup (BraidGroupN)
 open QOU.Torsion.MassTraceMarkovClass (artinTower)
