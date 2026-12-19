@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 1836,
+  "total_pages": 1839,
   "outputs": [
     {
       "slug": "introduction",
@@ -187,7 +187,7 @@
       "title": "The Eightfold Way and Flavor Structure",
       "pages": [
         741,
-        772
+        773
       ],
       "path": "eightfold-way.pdf"
     },
@@ -195,8 +195,8 @@
       "slug": "mass-theory",
       "title": "Mass Analysis",
       "pages": [
-        773,
-        1148
+        774,
+        1150
       ],
       "path": "mass-theory.pdf"
     },
@@ -204,7 +204,7 @@
       "slug": "nuclear-interactions",
       "title": "Nuclear Interactions and Binding",
       "pages": [
-        1149,
+        1151,
         1292
       ],
       "path": "nuclear-interactions.pdf"
@@ -313,7 +313,7 @@
       "title": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
       "pages": [
         1610,
-        1670
+        1672
       ],
       "path": "appendix-standard-model.pdf"
     },
@@ -321,8 +321,8 @@
       "slug": "appendix-surreals",
       "title": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "pages": [
-        1671,
-        1743
+        1673,
+        1745
       ],
       "path": "appendix-surreals.pdf"
     },
@@ -330,8 +330,8 @@
       "slug": "appendix-formalisation-notes",
       "title": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
       "pages": [
-        1744,
-        1752
+        1746,
+        1754
       ],
       "path": "appendix-formalisation-notes.pdf"
     },
@@ -339,8 +339,8 @@
       "slug": "notation",
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
-        1753,
-        1772
+        1755,
+        1774
       ],
       "path": "notation.pdf"
     },
@@ -348,8 +348,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        1773,
-        1780
+        1775,
+        1782
       ],
       "path": "glossary.pdf"
     },
@@ -357,8 +357,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, and per-volume notation indices",
       "pages": [
-        1781,
-        1793
+        1783,
+        1795
       ],
       "path": "index-of-definitions.pdf"
     },
@@ -366,8 +366,8 @@
       "slug": "appendix-classical-results",
       "title": "Classical Results Used by Reference",
       "pages": [
-        1794,
-        1836
+        1796,
+        1839
       ],
       "path": "appendix-classical-results.pdf"
     },
