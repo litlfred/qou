@@ -72,3 +72,6 @@ Progress update (post-merge): Pre-registered H12->H6->H3 gamma-gamma two-nucleon
 ## 2026-12-19 — claimed; flavour-sector preregistration
 
 The parity-letter open item is superseded by the 2026-12-03 and 2026-12-18 rulings (flavour = strand weight, K = q^(−2T₃)). Preregistered the ladder read in the q-permutation (weight) sectors for one and two nucleons, H1–H4, before any run: docs/audits/2026-12-19-qou-4f8t-flavour-sector-tower-preregistration.md (PR litlfred/qou#15911, commit f0b42b212). No target, no selection.
+
+## 2026-12-19 run (probe local until PR 15911 merges)
+Prereg f0b42b212, probe run with no amendments. H1: reading 3 holds in every flavour sector (58 one-nucleon words, 32 two-nucleon words, all levels, q = 11/10, 23/20, q0). H2: R-matrix equals the Kostka formula exactly (1276/1276). H3: m = 3 p/n split equals front G exactly. Mirror identity S_(b,a) = q^(2(a-b)) S_(a,b) holds for every word, so the word cannot tell p from n beyond the pivotal factor. H4: the interface V5^3 moves the m = 6 sectors only at h-order 4 (48/48). Files: /mnt/project-files/qou-4f8t-flavour-sector-tower/. Next: fresh PR after 15911 merges; optional bean for a general-n Lean mirror/Kostka identity.
