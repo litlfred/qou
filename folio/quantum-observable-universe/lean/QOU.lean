@@ -1059,6 +1059,7 @@ import QOU.Core.FigureEightGevreyInduction
 import QOU.Core.FigureEightGevreyMajorants
 import QOU.Core.FigureEightGevreyVertices
 import QOU.Core.FillingContraction
+import QOU.Core.FiniteAutomatonHeckeInterference
 import QOU.Core.FiveTwoArgSector
 import QOU.Core.FiveTwoBranchPinnedB
 import QOU.Core.FiveTwoEnvelopeWiring
@@ -1107,6 +1108,7 @@ import QOU.Core.GrothendieckPeriodDischargeAlgebra
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
 import QOU.Core.GrowthExponentTrichotomy
 import QOU.Core.HabiroPochhammerCountingTower
+import QOU.Core.HabiroPrimeCyclotomicIdeal
 import QOU.Core.HalfTwistPositions
 import QOU.Core.HasseDeltaNegNat
 import QOU.Core.HeatKernelDividedPower
