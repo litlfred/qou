@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:50:38Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-19T16:30:00Z
 parent: qou-trd0
 ---
 
@@ -82,3 +82,37 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8411, closed o
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## Re-measured 2026-12-19 (main 07510cc4c, scripts/lean-content-sweep.sh -j 3)
+
+Full sweep: 1080 content-block .lean files, **1060 green, 20 red**. The library cone (1148 modules) rebuilt into the shadow with no failures. Before the run, 139 Mathlib modules that content files import were missing from the local cache; they were built from source with lean-direct (untraced, so a `lake build` would evict them).
+
+Against the 382-entry list (docs/audits/2026-06-28-content-sibling-compile-sweep.genuine.txt, paths content/ -> folio/): **4 are still red**, 378 are green or gone (135 of those files no longer exist). 16 reds are new since that list.
+
+The 20, by class:
+
+- **11 source errors (real):**
+  - `folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition.lean` — 69:48: error: typeclass instance problem is stuck, it is often due to metavariables
+  - `folio/quantum-observable-universe/knots-particles-confinement/colour-factor-nucleon-blind.lean` — 31:23: error: Application type mismatch: The argument
+  - `folio/quantum-observable-universe/knots-particles-confinement/magic-shell-coupling-kappa.lean` — 81:2: error: unsolved goals
+  - `folio/quantum-observable-universe/mass-theory/crystal-r-matrix-sub-lemma.lean` — 80:5: error: unknown tactic
+  - `folio/quantum-observable-universe/mass-theory/unified-iterative-correction.lean` — 54:4: error: Tactic `rfl` failed: The left-hand side
+  - `folio/quantum-observable-universe/mass-theory/wedderburn-bratteli-recursion.lean` — 156:58: error: Application type mismatch: The argument
+  - `folio/quantum-observable-universe/mechanics-of-the-aether/quantum-volume.lean` — 46:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  - `folio/quantum-observable-universe/nuclear-interactions/bar-involution-invariance.lean` — 61:47: error: unsolved goals
+  - `folio/quantum-observable-universe/predicted-spectra/cs-gram-determinant-ratio.lean` — 31:31: error: Application type mismatch: The argument
+  - `folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime-proof.lean` — 35:49: error: Application type mismatch: The argument
+  - `folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.lean` — 59:5: error: Invalid projection: Projections cannot be used on functions
+- **6 unverifiable here — `unknown module prefix 'MassEndomorphism'`:** these import other content blocks as modules (e.g. `import MassEndomorphism.MarkovTraceHeckeFunctional`, the `MassEndomorphism.+` glob library in the paper lakefile). The sweep does not build content-block modules into its shadow, so these cannot be checked by it; not evidence of a source defect.
+  - `folio/quantum-observable-universe/mass-endomorphism/light-nuclei-a2-bond-tail.lean`
+  - `folio/quantum-observable-universe/mass-endomorphism/markov-trace-axiomatic-closed-form.lean`
+  - `folio/quantum-observable-universe/mass-endomorphism/markov-trace-hecke-functional.lean`
+  - `folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.lean`
+  - `folio/quantum-observable-universe/mass-endomorphism/sequential-capture-variance-factor.lean`
+  - `folio/quantum-observable-universe/mass-theory/writhe-normalised-markov-invariance.lean`
+- **3 unverifiable here — UGB olean missing:** the sweep does not build the UGB package.
+  - `folio/unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.lean`
+  - `folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition.lean`
+  - `folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.lean`
+
+Measurement only, no source changed. Status stays todo: the 11 source errors are the live list; the 9 unverifiable need the sweep to build content-block libraries (MassEndomorphism.+) and the UGB package first.
