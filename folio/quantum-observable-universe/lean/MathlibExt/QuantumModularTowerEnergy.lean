@@ -141,9 +141,10 @@ theorem isLimCoboundary_of_finite_group (hs : ∀ n, Function.Surjective (T.p n)
     rw [htop, Submodule.map_top] at hle
     exact hle
   haveI : ∀ n, IsNoetherian ℤ (M n) := fun n => isNoetherian_of_isNoetherianRing_of_finite ℤ (M n)
-  haveI : ∀ n, IsArtinian ℤ (invSubZ T n ⧸ J n) := by
+  have hArt : ∀ n, IsArtinian ℤ (invSubZ T n ⧸ J n) := by
     intro n
-    haveI : Module.Finite ℤ (invSubZ T n ⧸ J n) := inferInstance
+    haveI : Module.Finite ℤ (invSubZ T n) := Module.IsNoetherian.finite ℤ _
+    haveI : Module.Finite ℤ (invSubZ T n ⧸ J n) := Module.Finite.quotient ℤ (J n)
     haveI : _root_.Finite (invSubZ T n ⧸ J n) := by
       apply Module.finite_of_fg_torsion
       intro y
@@ -152,14 +153,15 @@ theorem isLimCoboundary_of_finite_group (hs : ∀ n, Function.Surjective (T.p n)
         refine ⟨⟨(Fintype.card G : ℤ), mem_nonZeroDivisors_of_ne_zero
           (by exact_mod_cast Fintype.card_ne_zero)⟩, ?_⟩
         show (Fintype.card G : ℤ) • (Submodule.Quotient.mk (p := J n) x) = 0
-        rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, ← normZ_of_invariant]
+        erw [← Submodule.Quotient.mk_smul (p := J n)]
+        rw [Submodule.Quotient.mk_eq_zero, ← normZ_of_invariant]
         exact ⟨x.1, rfl⟩
     exact isArtinian_of_finite
   rw [isLimCoboundary_iff T h v hv]
   have hc := mismatch_invariant T h hh v hv
   let c' : ∀ n, invSubZ T n := fun n => ⟨mismatch T v n, hc n⟩
   obtain ⟨a, ha⟩ := TowerML.shift_surjective_of_mittagLeffler (invTransZ T)
-    (TowerML.mittagLeffler_of_sandwich (invTransZ T) J hJ) c'
+    (@TowerML.mittagLeffler_of_sandwich ℤ _ _ _ _ (invTransZ T) J hJ hArt) c'
   refine ⟨fun n => (a n).1, fun n => (a n).2, ?_⟩
   funext n
   have := congrArg Subtype.val (congrFun ha n)

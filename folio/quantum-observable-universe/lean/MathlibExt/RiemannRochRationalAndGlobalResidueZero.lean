@@ -616,7 +616,7 @@ theorem modByMonic_mul_monic (N : Polynomial K) {D Q : Polynomial K}
   have hsub : ((N * Q) - (N %ₘ D) * Q) %ₘ (D * Q) = 0 := by
     rw [Polynomial.modByMonic_eq_zero_iff_dvd hDQ]
     refine ⟨N /ₘ D, ?_⟩
-    have hdiv := Polynomial.modByMonic_add_div N hD
+    have hdiv := Polynomial.modByMonic_add_div N D
     calc N * Q - (N %ₘ D) * Q
         = (N - N %ₘ D) * Q := by ring
       _ = (D * (N /ₘ D)) * Q := by
@@ -911,7 +911,7 @@ theorem div_X_sub_C_pow_mem_polarSubmodule {S : Finset K} {a : K} (ha : a ∈ S)
         have hlt_nat : R.natDegree < 1 := by exact_mod_cast hlt
         omega
     have hN_eq : N = C (R.coeff 0) + (X - C a) * Q := by
-      have hdiv : N = R + (X - C a) * Q := (Polynomial.modByMonic_add_div N hM).symm
+      have hdiv : N = R + (X - C a) * Q := (Polynomial.modByMonic_add_div N (X - C a)).symm
       rwa [hR_eq] at hdiv
     have hlin_ne : algebraMap (Polynomial K) (RatFunc K) (X - C a) ≠ 0 :=
       (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective _ _)).mpr hM.ne_zero
@@ -1019,8 +1019,8 @@ theorem sum_resAt_add_resInfty_eq_zero [DecidableEq K] (S : Finset K)
   rw [← hEval f]
   refine Submodule.span_induction (p := fun g _ => totalRes g = 0)
     (fun g hg => ?_) (map_zero totalRes)
-    (fun g₁ g₂ _ _ h₁ h₂ => by dsimp only; rw [map_add, h₁, h₂, add_zero])
-    (fun c g _ h => by dsimp only; rw [map_smul, h, smul_eq_mul, mul_zero]) hf
+    (fun g₁ g₂ _ _ h₁ h₂ => by rw [map_add, h₁, h₂, add_zero])
+    (fun c g _ h => by rw [map_smul, h, smul_eq_mul, mul_zero]) hf
   rcases hg with ⟨P, rfl⟩ | ⟨a, haS, n, rfl⟩
   · rw [hEval]
     simp [resAt_algebraMap, resInfty_algebraMap]
