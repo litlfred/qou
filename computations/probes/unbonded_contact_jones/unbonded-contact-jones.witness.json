@@ -1,0 +1,61 @@
+{
+  "probe": "unbonded_contact_jones",
+  "beans": [
+    "qou-h1e0"
+  ],
+  "data": {
+    "n_rows": 2548,
+    "J_ratio_at_q0": "0.2472978867480345984062206",
+    "J5_bulk_deg12_share": "0.435473415061026",
+    "J4_he4_J_minus_P_MeV": "0.0",
+    "AME_plus_C_T1": {
+      "a_v": "12.8223",
+      "a_s": "11.9121",
+      "ratio": "0.92901"
+    },
+    "P production (capped)": {
+      "T1_a_v": "10.1003",
+      "T1_a_s": "8.07038",
+      "T1_ratio": "0.79902",
+      "mean_abs_pct": "23.94",
+      "median_abs_pct": "24.45",
+      "signed_pct_2-16": "19.48",
+      "signed_pct_17-56": "-18.5",
+      "signed_pct_57-150": "-23.46",
+      "signed_pct_151-400": "-25.27"
+    },
+    "R-b share 1/2 every contact (Conditional reference)": {
+      "T1_a_v": "13.1982",
+      "T1_a_s": "15.8586",
+      "T1_ratio": "1.2016",
+      "mean_abs_pct": "6.252",
+      "median_abs_pct": "5.098",
+      "signed_pct_2-16": "4.083",
+      "signed_pct_17-56": "-9.877",
+      "signed_pct_57-150": "-6.49",
+      "signed_pct_151-400": "-2.892"
+    },
+    "J bonded cap + unbonded 1/[2]^2": {
+      "T1_a_v": "12.4028",
+      "T1_a_s": "11.96",
+      "T1_ratio": "0.9643",
+      "mean_abs_pct": "6.375",
+      "median_abs_pct": "5.414",
+      "signed_pct_2-16": "28.84",
+      "signed_pct_17-56": "-4.702",
+      "signed_pct_57-150": "-6.022",
+      "signed_pct_151-400": "-4.471"
+    }
+  },
+  "status": "diagnostic; preregistered (PREREGISTRATION.md); nothing wired; AME comparison only",
+  "scriptFile": "score_probe.py",
+  "scriptHash": "519a86010cad",
+  "scriptCommitSha": "unknown",
+  "commitSha": "52f70ffacba5de98ebfe621a85be0231a0d8357a",
+  "engine": "python",
+  "computedAt": "2026-12-19T12:42:34.166108+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluator at q_at(85), proton pin"
+}
