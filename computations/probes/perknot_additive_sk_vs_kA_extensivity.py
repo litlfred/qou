@@ -310,9 +310,12 @@ def main() -> int:
         "per-knot additive S(K)/tr_M structure — regularised on the "
         "canonical base (S/(A m_e) uniform to ×1.73, no sign flip) — "
         "informs the single open Delta_lambda gate gap: the DERIVED "
-        "extensivity multiplier k(A)=mu_ext=B_AME/B_base "
-        "(5.853/4.444/3.292/9.313 for D/T/3He/4He, NON-MONOTONE, 4He max, "
-        "D 2nd). Parameter-free candidates vs mu_ext by rank order, "
+        "extensivity multiplier k(A)=mu_ext=B_AME/B_base ("
+        + "/".join(mp.nstr(mu_target[a], 4) for a in ("D", "T", "3He", "4He"))
+        + f" for D/T/3He/4He, NON-MONOTONE, {mu_order[0]} max, "
+        f"{mu_order[1]} 2nd; computed, not typed: the hardcoded figures "
+        "here went stale when the upstream 4He target moved 31x, bean "
+        "qou-3x8x). Parameter-free candidates vs mu_ext by rank order, "
         "Spearman, and mean-aligned rel-err, calibrated against junk "
         "controls (A, C(A,2)). No fit, no BW, no rescaler-as-closure. "
         "EXPLORATORY, scope-(a).")
