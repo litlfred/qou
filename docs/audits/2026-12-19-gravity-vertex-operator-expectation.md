@@ -38,3 +38,15 @@ Lean, sorry-free, generic over a commutative ring, lean-direct exit 0: [`Gravity
 ## Consequences for the catalogue
 
 The gravity row stays Gap. Its "first test" (decide whether a vertex operator is expected) is answered as above for `A^(H)`. A new first test replaces it: construct the rank-three residual (custodial doublet) and the trace idempotent `P_0`, then check that the traceless symmetric channel has dimension five. Free choices needed: the custodial group identification, which is not constructed in the corpus.
+
+## Addendum: looking for a rank-three residual (owner, 2026-12-19 15:03Z)
+
+**Found: the bidoublet `V (x) V*`, not `A^(H)`.** Its dimension is `[2]^2`, and `[2]^2 - 1 = [3]` exactly (Lean `bidoublet_minus_singlet`, probe P5a). So with the singlet (trace line) as the vacuum, the residual is the adjoint `V_1`, rank three at `q = 1` and of dimension `[3]` for every `q`. This is the same object as the custodial bidoublet `1 + Ad` of Furey and Hughes (held in `library/furey-hughes-2022-plb-831-137186/`; the Lean file `T2N12BidoubletConjugation.lean` proves the `1 + Ad` split) and the weak label `V (x) V*` of the merged PR 15663. Rank-three residual from a single doublet needs no second Higgs doublet, so the open 2026-12-13 question about a second doublet does not block it.
+
+**Two cautions.**
+- The `q`-deformed involutive `1 + Ad` split exists only at `q^2 = 1` (`T2N12`, section 4). The dimension count above is for the fusion decomposition, which holds for all `q`; the conjugation that selects the vacuum direction does not.
+- This is a different object from the corpus Higgs vacuum object `A^(H)` of dimension `[2]`. Taking the bidoublet as the graviton's base object is a choice, not adopted here; it would go to the owner as a card.
+
+**What the channel is.** Traceless `Sym^2 V_1 = V_2`, dimension `[5]` (probe scan, `j = 1`; P5b only restates that scan). So the traceless symmetric channel exists on the bidoublet residual. But it is the gauge spin-two object of `sym2-adjoint-spin-two-gauge-not-lorentz`: the same group theory holds for every SU(2) gauge theory, and in the electroweak SU(2)_L it is a weak-isospin quintet, not a graviton. A vertex operator on it would be a gauge-spin-two vertex until a homomorphism to a Lorentz group and a reason for the metric role are supplied (the two requirements already listed in that remark).
+
+**Updated recommendation (judgement).** The rank-three residual exists, so the gravity cell moves from "no object" to "object exists, identification missing". The next test is the Lorentz identification, not more representation theory.

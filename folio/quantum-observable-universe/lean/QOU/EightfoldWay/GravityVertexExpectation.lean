@@ -62,4 +62,9 @@ theorem spin_one_sub_residual_dim (q qi : R) (h : q * qi = 1) :
     (q ^ 2 + 1 + qi ^ 2) - (q + qi - 1) = (q ^ 2 + 1) * (q ^ 2 - q + 1) * qi ^ 2 := by
   linear_combination (-((q ^ 2 - q + 2) * (1 + q * qi) - qi)) * h
 
+/-- The bidoublet `V ⊗ V*` has dimension `[2]^2`; removing the singlet vacuum leaves `[3]`, the spin-one dimension. -/
+theorem bidoublet_minus_singlet (q qi : R) (h : q * qi = 1) :
+    (q + qi) ^ 2 - 1 = q ^ 2 + 1 + qi ^ 2 := by
+  linear_combination 2 * h
+
 end QOU.EightfoldWay.GravityVertexExpectation
