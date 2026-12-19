@@ -7,7 +7,7 @@ type: task
 parent: qou-mfx1
 priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-19T15:29:34Z
+updated_at: 2026-12-19T15:37:46Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -67,3 +67,6 @@ docs/audits/2026-12-19-unbonded-contact-jones-weight.md. Open: the level (a_v 3.
 
 ## 2026-12-19 gap decomposition (PR 15928 ca4b14324, computations/probes/contact_weight_gap_split/)
 Preregistered, scope (a): 0.675 of the light-band +28.8 % is already in production; unbonded term smallest in the light band (0.49 MeV/A). Level deficit 0.419 MeV with a_v = bonds 3.11 + unbonded 2.30 + cells 6.99 MeV. TL gives 1/[2]² with one adjacent bond too, so no saturation term. Next: the cell route (route average / lift). Still open; do not close.
+
+## 2026-12-19 route average derived (PR 15928 b3760cbf40, computations/probes/route_average_center/)
+The strand-route average is the q = 1 case of the centre expectation E_Z of the cell algebra (exact to 4e-62); E_Z is lift-free, so the lift question is closed. E_Z cells: 4He 8.5036 bonds 25.11 MeV (-11.2 %), 6Li 10.1989 bonds 30.12 MeV (-5.9 %). P2 (between lifts) missed for 6Li by 0.003. Lean RouteAverageCentre (TL3 JW). Open: light-nucleus level, triangle overshoot in the bulk. Do not close.
