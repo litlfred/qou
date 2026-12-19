@@ -329,6 +329,7 @@ import HeckeTemperleyLieb.SchurElementQFactorialProduct
 import HeckeTemperleyLieb.SchurInvariantFormProportional
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import HeckeTemperleyLieb.SelfConjugateRowCap
+import HeckeTemperleyLieb.SeminormalBlockRing
 import HeckeTemperleyLieb.SeminormalEnd
 import HeckeTemperleyLieb.SeminormalHeckeRep
 import HeckeTemperleyLieb.SeminormalBridge
