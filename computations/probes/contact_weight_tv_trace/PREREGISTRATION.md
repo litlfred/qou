@@ -71,3 +71,17 @@ Question: once trace weights may carry a power of q as a coefficient (as N44's o
   select the split. A single admissible pair (up to swapping T and O) would be a positive result.
 - If pairs exist, report each pair's split κ = T/O and whether it lies in the T2 window (it must,
   since T, O < 1 implies the window). No binding energy, AME value or error is used.
+
+## Addendum T5 (preregistered 2026-12-19, before computing, after T4 was reported)
+
+Question: does the classical limit `q → 1` decide which factor of the T4 pair
+`{[2]²/[4], [4]/(q[2]²)}` belongs to the tetrahedron?
+
+- Compute `1 − T` and `1 − O` exactly as rational functions and their order of vanishing at `q = 1`.
+- Classical premise to test (not adopted): each cell type lowers the share already at first order in
+  `q − 1`, with positive weights (for example weights proportional to the dihedral angles
+  `arccos(1/3)` and `π − arccos(1/3)`, both positive).
+- Prediction: one factor of the pair is `1 − O((q−1)²)` and the other `1 − O(q−1)`. Then the
+  classical premise is incompatible with the pair in BOTH orientations, so the limit does not decide
+  the orientation; it only says that, under this pair, one cell type is invisible at first order.
+- No binding energy, AME value or error is used.
