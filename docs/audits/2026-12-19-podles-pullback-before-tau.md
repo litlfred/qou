@@ -240,6 +240,18 @@ needs the pentagon and unit coherence fields. If the cost is too high, record P1
 EGNO/Ostrik fact and report that. P3's dimension count is a finite symbolic check, done in exact
 arithmetic over `ℚ(q, c)` if done at all. P4 stays a citation.
 
+**Result (2026-12-19, after the preregistration).**
+
+* **P1 held as stated.** See [`QOU/PreTranscription/T0FreeModuleInternalEnd.lean`](../../folio/quantum-observable-universe/lean/QOU/PreTranscription/T0FreeModuleInternalEnd.lean). This proves the universal property directly instead of building a `MonoidalLeftAction` on `Mod_C(B)`. That coherence boilerplate would add nothing mathematical.
+  * Maps `c ⟶ B` and right `B`-linear maps `c ⊗ B ⟶ B` are inverse bijections (`freeLift_freeAct`, `freeAct_freeLift`, `freeAct_isRightLinear`, `eq_freeLift`).
+  * The multiplication and unit that the internal end induces are `μ` and `η` (`freeLift_mul`, `freeLift_one`).
+  * Stage T0, `lean`-direct exit 0, sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound` at most.
+* **P2 is immediate once `E = B`.** The coaction on `E` is `coact` on the same object, so there is nothing further to prove.
+* **P3 is confirmed from the literature, not computed here.** Podleś (1987) decomposes `S²_{q,c}` as a comodule into the spin-`n` pieces `V_{2n}`, each once. That gives dimension 1 for even `k` and 0 for odd `k`. No exact finite check was run.
+* **P4 stays a citation.** It rests on Takeuchi, Müller–Schneider and Kolb.
+
+So the identification after τ is: `E` is `B_c` for the free module `B_c` in `Mod_C(B_c)`. Only the choice of `B_c` needs τ.
+
 Route A is small and closes (a)–(b) formally. Route B is the positive pull-back and is larger.
 Route C stays after τ and belongs with the Podleś block in Models (2026-12-18 placement).
 
