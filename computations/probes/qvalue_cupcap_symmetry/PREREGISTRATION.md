@@ -1,0 +1,40 @@
+# Preregistration: do the corpus's own isospin terms close the ⁶He → ⁶Li gap?
+
+Written 2026-12-19, before any number below was computed.
+
+## Why
+
+The order-free cup-cap readout (PR 15997, `qvalue_cupcap_a3/`, `qvalue_cupcap_a6/`) gives
+Q(⁶He → ⁶Li) between −0.39 and −0.77 MeV on the prism graph, against 3.505 MeV measured. The
+A = 3 mirror pair does not show the gap, because |N − Z| = 1 on both sides. The bond network
+carries no T = 1 / T = 0 difference. The corpus already wires isospin terms into production
+binding (bean qou-8d6i §3o, §3x). The question here is only whether one of them, added to the
+cup-cap readout as it stands, closes the A = 6 gap. Nothing is fitted, scanned or selected.
+
+## Arms (each a corpus object, read from the corpus code, no new constant)
+
+- **K-FCC**: continuous kinetic term −a_kin (N − Z)²/A, a_kin = ε_F/3 at the FCC bond-network
+  density, r0 = (3/(4π√2))^(1/3) (3/2) λ̄_π (owner tap 2026-12-04; `pauli_ladder_conditional.py`).
+- **K-sphere**: the same at r0 = λ̄_π, the production light branch (`a_kin_k2`, bean qou-8d6i §3x).
+- **L**: the discrete Pauli ladder of conj:pauli-ladder-fermi-spacing, E(n) = d m(m−1) or d m²,
+  d = 8 ε_F / (3A) at FCC density, with the SU(4) odd-odd N = Z label (+d/2) as wired
+  (`pauli_ladder_conditional.ladder_shift`).
+- **L0**: the same ladder without the odd-odd label.
+- **P**: the T = 1 like-pair bonus −U₁ ln μ₊ per completed like pair (`t1_pair_bonus`), added to L.
+
+ε_F uses m_N = (m_p + m_n)/2 from `canonical_mass`. Each arm is added to every cup-cap row
+(prism; positive and negative lifts; over and under transport; primary and uniform arms) with
+both Coulomb bases.
+
+## Predictions, fixed now
+
+- **S1.** Every arm cancels exactly on ³H → ³He (|N − Z| = 1 on both sides, ladder symmetric).
+- **S2.** The continuous arms move ΔB_s(⁶Li − ⁶He) by +2a_kin/3; with a_kin near 8 and 12 MeV
+  that is roughly +5 and +8 MeV, so they are expected to OVERSHOOT the measured Q.
+- **S3.** The discrete ladder L0 does not move the A = 6 readout (E(4) + E(2) = E(3) + E(3)), and
+  L moves it the wrong way by d/2; P moves it the wrong way by one pair bonus.
+- **S4 (the test).** The gap counts as closed by an arm only if |Q_model − 3.505| < 0.5 MeV on
+  the primary arm, over transport, for both Coulomb bases. Expected: no arm passes.
+
+A T(T+1)/A coefficient that would close the gap is printed as a diagnostic only. It is a number
+read off the data, not a prediction, and is never added to a row.
