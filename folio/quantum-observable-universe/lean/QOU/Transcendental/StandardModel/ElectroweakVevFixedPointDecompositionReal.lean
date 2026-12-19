@@ -70,7 +70,7 @@ theorem loop_sign_both_imp (T G q c α : ℝ) (hα : α ≠ 0) (hH : habiroNorm 
 
 theorem ewFixedPointCubic_eq_shape (q α : ℝ) :
     ewFixedPointCubic q α =
-      ewShapeCubic (ewFixedPointConst q) (ewHabiroNorm q) ((hbarQ q) ^ 2) α := by
+      ewShapeCubic (ewFixedPointConst q) (ewHabiroNorm q) (ewLoopContraction q) α := by
   have hh : ewHabiroNorm q = ewHabiroNormP Real.pi q := by
     unfold ewHabiroNorm ewHabiroNormP
     rw [Ring.inverse_eq_inv', div_eq_mul_inv]
@@ -126,7 +126,7 @@ theorem ew_vev_unique_in_window (q α_v : ℝ) [inst : ElectroweakVevFixedPointC
   have hroot := (ew_vev_is_fixed_point_root q α_v).1
   rw [ewFixedPointCubic_eq_shape] at hroot hPβ
   obtain ⟨γ, _, huniq⟩ :=
-    ewShapeCubic_existsUnique_root hT hH (sq_nonneg (hbarQ q)) hHT
+    ewShapeCubic_existsUnique_root hT hH (ewLoopContraction_nonneg q) hHT
   have e1 := huniq β ⟨hβ, hPβ⟩
   have e2 := huniq α_v ⟨⟨inst.alpha_v_pos, hwin⟩, hroot⟩
   rw [e1, e2]
@@ -138,7 +138,7 @@ class EwVevHypotheses (q Nv treeTerm zeroMode s c αloop : ℝ) : Prop where
   tree : treeTerm = ewDressedTreeComplexity q
   zero_mode : zeroMode = carrierRuleZeroMode (ewSeifertGenusSum : ℝ)
   sign : s = -1
-  c_loop : c = (hbarQ q) ^ 2
+  c_loop : c = ewLoopContraction q
   self_consistency : αloop * Nv = 1
 
 theorem ewVevHypotheses_imp_class (q Nv treeTerm zeroMode s c αloop : ℝ)

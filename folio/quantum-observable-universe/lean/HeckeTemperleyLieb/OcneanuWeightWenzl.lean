@@ -168,8 +168,9 @@ theorem ocneanuNumFactor_conventionD (q : R) (hq2 : q ^ 2 + 1 ≠ 0) (i j : ℕ)
     q ^ (2 * i) * (q ^ 2 - 1 - q * (q ^ 3 / (q ^ 2 + 1)))
         + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1))
       = (q ^ (2 * j + 4) - q ^ (2 * i)) / (q ^ 2 + 1) := by
-  field_simp
-  ring
+  have e : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq2
+  simp only [div_eq_mul_inv]
+  linear_combination (-(q ^ (2 * i) * (q ^ 2 - 1))) * e
 
 /-- The `schurPrincipal` numerator factor of the cell `(i,j)`, with the `Q^{n(λ)}` prefactor
 distributed one power per cell: `Q^i · (1 − Q^{2 + c}) = q^{2i} − q^{2j+4}`. -/
@@ -178,10 +179,9 @@ theorem schurPrincipalNumFactor (q : R) (hq : q ≠ 0) (i j : ℕ) :
   have hq2 : (q ^ 2 : R) ≠ 0 := pow_ne_zero _ hq
   have hc : (2 : ℤ) + content (i, j) = ((j + 2 : ℕ) : ℤ) - ((i : ℕ) : ℤ) := by
     unfold content; push_cast; ring
-  rw [hc, zpow_sub₀ hq2, zpow_natCast, zpow_natCast]
-  field_simp
-  rw [← pow_mul, ← pow_mul]
-  ring
+  rw [hc, zpow_sub₀ hq2, zpow_natCast, zpow_natCast, div_eq_mul_inv]
+  have e : (q ^ 2) ^ i * ((q ^ 2) ^ i)⁻¹ = 1 := mul_inv_cancel₀ (pow_ne_zero _ hq2)
+  linear_combination (-(q ^ 2) ^ (j + 2)) * e
 
 /-- **The bridge.**  The derived general-`n` Ocneanu weight, evaluated at convention D's Markov
 parameter, is the level-2 principal Schur specialisation up to the normalisation `[2]_{q²}^{|μ|}`:

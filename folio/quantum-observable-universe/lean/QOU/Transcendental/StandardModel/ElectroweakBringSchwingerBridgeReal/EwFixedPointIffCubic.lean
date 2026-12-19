@@ -6,7 +6,7 @@ import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal.EwBr
 Split from `QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `ElectroweakBringSchwingerBridgeReal.lean`.
 
-Archimedean step: T1 ewFixedPoint_iff_cubic
+Archimedean step: T3 ewFixedPoint_iff_cubic (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
 
 set_option autoImplicit false
@@ -26,11 +26,11 @@ noncomputable def ewHabiroNorm (q : ℝ) : ℝ :=
 
 /-- Electroweak self-consistency relation on `ℝ` (`p = Real.pi`). -/
 def IsElectroweakVevFixedPoint (q α_v : ℝ) : Prop :=
-  1 / α_v = ewFixedPointConst q - α_v * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * α_v)
+  1 / α_v = ewFixedPointConst q - α_v * ewHabiroNorm q * (1 - ewLoopContraction q * α_v)
 
 /-- Characteristic electroweak cubic on `ℝ` (`p = Real.pi`). -/
 noncomputable def ewFixedPointCubic (q α_v : ℝ) : ℝ :=
-  (hbarQ q) ^ 2 * ewHabiroNorm q * α_v ^ 3 - ewHabiroNorm q * α_v ^ 2
+  ewLoopContraction q * ewHabiroNorm q * α_v ^ 3 - ewHabiroNorm q * α_v ^ 2
     + ewFixedPointConst q * α_v - 1
 
 /-- The `ℝ` objects are the symbolic ones at `p = π` (which read `1 / x` as `Ring.inverse x`,

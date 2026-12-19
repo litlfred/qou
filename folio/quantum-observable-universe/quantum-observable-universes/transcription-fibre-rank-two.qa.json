@@ -1,0 +1,57 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6d86cbbdd996",
+          "ts": "f109feddef44"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:24:39.576Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "lean.ref QOU.Core.FunctorialModels.transcription_fibre_rank_two_statement (QOU/Core/TranscriptionFibreRankTwo.lean, compiles). Items 1 and 2 match: C(n,2)=1 iff n=2 and RankNaturality n s 1 -> n=2 for item 1; item 2 in bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity, as the .ts note says. Item 3 drifts (Class C, mild). The Lean premise is ClebschGordan D V, ranks >= 0, and PolyBounded (fun k => D.rank (V k)), giving rank V1 = 2 and rank V_k = k+1 (rank_two_of_clebschGordan, eq_succ_of_two). The PR rewrote the .md premise to 'Under the Noetherian vacuum ring (condition 3(b)), whose degree-k piece has rank d_k, so that these ranks grow at most polynomially'. That makes 3(b) the hypothesis, and the 3(b) -> polynomial growth step is not in the cited Lean. In Lean it is VacuumRingNoetherianRank.eq_two_of_noetherian, which needs the named hypotheses CupHilbert (Hilbert series 1/(1-nt+t^2), Zhang 1998) and NoetherianSubexp (Stephenson-Zhang), and neither has an instance. The proof .md item 3 still starts from 'polynomial growth forces n = 2' and never argues 3(b) -> growth or names those cited steps. The block cites only bichon2003.",
+        "notes": "Fix: keep polynomial growth as the stated premise of item 3 and say that condition 3(b) supplies it, citing zhang1998 and Stephenson-Zhang (or point to eq_two_of_noetherian and name its two cited hypotheses). Also add one proof sentence: Noetherian => subexponential growth => some d_k < 2^k => n = 2 by the same 2^k bound (exists_lt_two_pow_iff_eq_two). Strictly, Stephenson-Zhang gives subexponential, not polynomial, growth; polynomial follows only after n = 2 is forced. The 'degree-k piece has rank d_k' identification is the CupHilbert hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "2c6b9e21fb3a",
+          "ts": "b471b8b658af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:26:37.319Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "Item 1 matches transcription_fibre_rank_two_statement conjunct 1 (choose 2 = 1 iff n=2; RankNaturality n s 1 -> n=2), with the base-change step correctly marked as hypothesis. Item 2 matches bichon_rank_two_discriminant_identities (all 9 conjuncts) and rank_two_emergent_unitarity (G, H, E_std identities) over an ordered field. Reworded item 3: premise is polynomial growth with Clebsch-Gordan ranks = ClebschGordan + nonneg + PolyBounded -> rank V1 = 2 and rank Vk = k+1 (rank_two_of_clebschGordan, eq_succ_of_two). The Noetherian 3(b) sentence is presented as a cited chain and matches VacuumRingNoetherianRank.eq_two_of_noetherian: Zhang = CupHilbert, Stephenson-Zhang = NoetherianSubexp (named hypotheses with no instances), and the proved count (subexp -> some d_k < 2^k -> n=2). The proof's d_k >= 2^k argument matches exists_lt_two_pow_iff_eq_two. TranscriptionFibreRankTwo.lean, VacuumRingNoetherianRank.lean compile clean.",
+        "notes": "Minor/non-blocking: (a) the .ts 2026-12-08 status authorNote still says item 3 derives from 'named choice N46' and cites polyBounded_iff_eq_two/rank_two_and_emergent_unitarity; update it to the polynomial-growth premise and the cited Noetherian chain. (b) Zhang 1998 and Stephenson-Zhang are stated over a field (SZ also needs locally finite, generated in degree 1); the vacuum ring is over R, so the narrative could say 'over a field / after base change'. (c) stephenson-zhang1997.json says bibliographic data not yet checked against the publisher."
+      },
+      {
+        "field_hash": {
+          "md": "d481bbaf0431",
+          "ts": "b471b8b658af",
+          "lean": "1dff38f9c44f",
+          "lean_statement": "22893bfa3a0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:38.118Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:46:38.118Z"
+}
