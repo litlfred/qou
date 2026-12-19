@@ -118,3 +118,28 @@ choice ("least admissible odd rank") or to assuming $n = 5$. Hecke rank three
 stays the N34 datum. The one honest strengthening is that "least chiral,
 anomaly-free" is now a statement about Hecke rank, through
 `choose_of_one_eq`, rather than about the classical limit only.
+
+## Status after PR 15582 (2026-12-19)
+
+PR 15582 (merged 2026-12-18) adds clause 4 to
+`def:flavoured-quantum-observable-universe`: the colour vacuum ring
+$R\langle\tau(W)\rangle/(\partial w)$ is Noetherian and Koszul. From that
+clause it derives rank $W = 3$ (`ColourVacuumRingGrowth.lean`) and retires
+the rank clause of N34. That makes this audit's N34 rewording redundant, so
+the rewording is dropped from this PR in favour of main's row.
+
+This audit's conclusion, "rank three is not derived", held for the axioms as
+they stood on 2026-12-13. It no longer holds: the rank follows from clause 4,
+which is an axiom the owner adopted.
+
+What this PR still adds is a second route on the Hecke side. It is not used
+by 15582:
+
+- volume form ⇔ Hecke rank three, through the factored exterior series
+  (Hải, Gurevich–Saponov) (`hecke_rank_eq_three_of_volume`);
+- equal ranks give the classical exterior algebra (`Factored.choose_of_one_eq`);
+- polynomial growth of the symmetric ranks forces dimension three
+  (`polyBounded_iff_eq_three`).
+
+This route meets clause 4 at the growth step: Noetherian implies
+subexponential growth, and growth forces three.
