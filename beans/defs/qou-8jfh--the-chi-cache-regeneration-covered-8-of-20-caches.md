@@ -2,7 +2,7 @@
 # qou-8jfh
 $schema: bean/1.0.0
 title: The chi-cache regeneration covered 8 of 20 caches — every bar-image (at-qinv) and every free cache is still on the superseded grouped word
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -249,3 +249,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 reconcile (thread "Move mass producer to mpf end to end")
+Checked on main 446e47e2d6: all 8 at-qinv atom caches (plain + colour-weighted) regenerated 2026-09-07 via chi_at_q_inv_via_native_mpfr.py; 4 free caches (at-q0 and at-qinv, 3He/4He/tritium, deuteron) regenerated 2026-09-07 via bar_pairing_binding_observable.py. atom_braid_word_3A unchanged since (only a default=str edit, 384cc84cd9). Nothing stale; premise "8 of 20" outdated. Residue: the 6 free caches (3He/4He/tritium) carry 1 raw float64 field each; draining needs H9/H12 recompute, not done.
