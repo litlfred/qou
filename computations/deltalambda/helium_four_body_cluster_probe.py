@@ -318,7 +318,7 @@ def main() -> int:
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/helium_four_body_cluster_probe.py",
+        "scriptFile": "computations/deltalambda/helium_four_body_cluster_probe.py",
         "computation": "helium-four-body-cluster",
         "description": (
             "Route-3: does the DERIVED Borromean-cluster recipe (#4360 sign / #4364 "

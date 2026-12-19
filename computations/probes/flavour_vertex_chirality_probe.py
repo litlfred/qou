@@ -83,7 +83,7 @@ def c2_vertex_amplitudes():
 def main():
     ok1, r1 = c1_commutant_dim()
     r2 = c2_vertex_amplitudes()
-    res = {"producer": "computations/probes/flavour_vertex_chirality_probe.py", "bean": "qou-g0jn",
+    res = {"scriptFile": "computations/probes/flavour_vertex_chirality_probe.py", "bean": "qou-g0jn",
            "arithmetic": "exact (sympy over Q(q)); no floats", "q0_anchor": "none (symbolic in q)",
            "q0Anchor": "independent",
            "q0AnchorReason": "exact sympy arithmetic over Q(q) with q a free symbol; no substrate q0 is read or substituted",

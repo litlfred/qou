@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nink-reuter-2013",
+  "type": "article-journal",
+  "title": "On the physical mechanism underlying Asymptotic Safety",
+  "author": [
+    {
+      "family": "Nink",
+      "given": "Andreas"
+    },
+    {
+      "family": "Reuter",
+      "given": "Martin"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "volume": "01",
+  "page": "062",
+  "DOI": "10.1007/JHEP01(2013)062",
+  "URL": "https://arxiv.org/abs/1208.0031",
+  "note": "arXiv:1208.0031; authors, title, DOI VERIFIED from arXiv listing. Ingest: ingest/nink-reuter-2013.md."
+}

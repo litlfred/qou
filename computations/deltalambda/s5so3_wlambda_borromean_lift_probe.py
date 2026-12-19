@@ -221,7 +221,7 @@ def main() -> int:
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/s5so3_wlambda_borromean_lift_probe.py",
+        "scriptFile": "computations/deltalambda/s5so3_wlambda_borromean_lift_probe.py",
         "computation": "s5so3-wlambda-borromean-lift-route1",
         "description": (
             "Route-1 DERIVE-OR-WALL for the A=3 Δ_λ residual 1.6× left by #4364. "
