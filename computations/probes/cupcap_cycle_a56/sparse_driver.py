@@ -52,12 +52,30 @@ rep = TwoRowSparse(3*n, q0)
 lnd = (q0 + 1/q0).log()
 import json, pathlib
 CACHE = pathlib.Path(os.environ.get("A56_CACHE", "/home/user/qou/computations/probes/cupcap_cycle_a56/cache")); CACHE.mkdir(exist_ok=True)
+import multiprocessing as mpr, two_row_sparse as T
+def cached_trace(key, wd, chunk=400):
+    """TwoRowSparse.trace with every row-chunk partial sum saved, so a restart resumes mid-word."""
+    P = T.PREC_BITS; letters = {k: rep._letter(k) for k in "SIAE"}; tot = arb(0)
+    d = CACHE / "chunks"; d.mkdir(exist_ok=True)
+    for bi, (dim, gens, weight) in enumerate(rep.blocks):
+        todo = []; parts = {}
+        for s0 in range(0, dim, chunk):
+            cf = d / f"{key}_b{bi}_{s0}.txt"
+            if cf.exists(): parts[s0] = int(cf.read_text())
+            else: todo.append(s0)
+        if todo:
+            T._JOB = (dim, gens, wd, letters)
+            with mpr.get_context("fork").Pool(procs) as pool:
+                for s0, v in zip(todo, pool.imap(T._run_chunk, [list(range(a, min(a + chunk, dim))) for a in todo])):
+                    parts[s0] = v; (d / f"{key}_b{bi}_{s0}.txt").write_text(str(v))
+        tot += weight * (arb(sum(parts.values())) / arb(2) ** P)
+    return tot
 def tr(bs):
     key = f"{g}_{cells}_{var}_{asg}_" + ("free" if not bs else "-".join(f"{a}.{b}" for _, a, b in bs))
     f = CACHE / (key + ".json")
     if f.exists():  # resume after a container restart
         x = arb(json.loads(f.read_text())["value"]); print(f"  cached {key}", flush=True); return x
-    t = time.time(); x = rep.trace(word(n, cells, bs, over), chunk=800, processes=procs)
+    t = time.time(); x = cached_trace(key, word(n, cells, bs, over))
     f.write_text(json.dumps({"value": x.str(100, radius=True), "seconds": round(time.time()-t)}))
     print(f"  trace {len(bs)} bonds {time.time()-t:.0f}s", flush=True); return x
 free = tr([])
