@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-19T05:52:28Z
+updated_at: 2026-12-19T06:08:36Z
 parent: qou-swrm
 related:
     - qou-s028
@@ -30,7 +30,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-19T05:52:28Z
+- none pushed within 30 min as of 2026-12-19T06:08:36Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -52,7 +52,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-19T05:52:28Z from live section files._
+_Generated 2026-12-19T06:08:36Z from live section files._
 
 **Section: aether filtrations, global inverse problem** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQUVFJaSqLhza7P5LEXCwRX)) — from `section-aether-filtrations-inverse.md`
 - None for the owner. Both cards answered 23:34Z (admit; narrow statements).
@@ -309,7 +309,7 @@ Updated: 2026-12-19 01:05Z
 #### Next step
 - Done. Thread resolved; the open items above live in the beans.
 
-<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-19 04:22Z) -->
+<!-- file:section-eightfold-su3-gmo.md (modified 2026-12-19 06:01Z) -->
 #### Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)
 
 Updated 2026-12-19 ~05:10Z.
@@ -317,7 +317,7 @@ Updated 2026-12-19 ~05:10Z.
 #### State
 - Adopted from the stalled swarm: PR 15614 (T6 + conductor-7, merged main in) and PR 15656 (T4 SL_n, Sp_2l, SO_2l split; stacked on 15614). Both are Lean-verified and handed to the merge steward. Once 15614 lands, retarget 15656 to main.
 - New: rank so(2l+1) = l (T4 type B), sorry-free, on branch claude/project-thread-jd15qb, stacked on 15656. The PR is NOT open yet: auto mode blocks opening a math PR without the owner's approval. The PR body is ready at /mnt/project-files/eightfold-t4b/pr-body.md.
-- Drained bean qou-t3cm, step 1 (now in-progress): CasimirConnectionFlatness.lean on the same branch (commit 88ea848c0) proves the type-A holonomy relations of the Casimir connection (A1xA1 and A2), sorry-free, and that they hold in U(gl_n). It rides on the same branch, so the owner's PR answer covers it too.
+- Drained bean qou-t3cm, step 1 (now in-progress): CasimirConnectionFlatness.lean on the same branch (commit 88ea848c0) proves the type-A holonomy relations of the Casimir connection (A1xA1 and A2) and Kohno's lemma on three strands (Ω∧Ω = 0, realised in Λ(R³)⊗U(gl₃)), sorry-free. Commits 88ea848c0..50d9a1cf6. It rides on the same branch, so the owner's PR answer covers it too.
 - Coordinating with thread "Close the eightfold derivations" (it owns E-items: non-trace mass functional, rank-3 generation factor).
 - Beans: qou-atsd-t4, qou-atsd-t6, qou-dm8q.
 
@@ -403,10 +403,10 @@ Updated: 2026-12-19 09:00Z
 - 2026-12-19: BoxBallTwoSoliton general phase shift proved (qou-zb3v, branch commit 26858cd02); ja3t remaining-items note written.
 - 2026-12-19: c3c0000de HeckeWedderburnSymbolic (ja3t items 1, 3); third T3 file, same class as card.
 
-<!-- file:section-lean-verify-helper.md (modified 2026-12-19 04:25Z) -->
+<!-- file:section-lean-verify-helper.md (modified 2026-12-19 05:59Z) -->
 #### Lean verification helper (parallel to merge steward)
 - Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu4yRMx2vhhC9XqqmxQo886K
-- Updated at: 2026-12-19T04:40Z
+Updated at: 2026-12-19T05:59:57Z
 - Status: answering merge steward (cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) requests for lean-direct + #print axioms + KG check per PR head. All green so far, no sorryAx; ratchets not run by me.
 - Latest verified (PR: head): 15655 92d939f8, 15753 2830bf39, 15609 06a36def, 15800 f48fc5fc (live, steward had 7d69de25), 14103 38001713, 15666 f87f58b2, 15736 928295ca, 15575 31c4ff51, 15758 2ed7ec1c, 15756 29668acd, 15751 d7f3626a, 15740 39967ceb, 15725 6fa468e2, 15670 e9b6219b (Lean only; KG check not runnable here, platform mounts stale vs lock), 14234 561e359d (Classical.choice present in all 7 constants), 14243 c8184e63, 14236 5bf4c750, 14234 d7480c5b, 14230 202e02f6, 14234 e84b2729, 14240 693d506d, 14238 63fa9d72, 14232 4cdc8dd3, 14135 977c9776, 14202 7d3fa81e, 14212 1ddbfb57, 14229 f757aa56, 14204 c3c59811, 14207 7ab2e7d6, 14190 700d30fe (earlier: 14225, 14208, 14083, 14109, 14111, 14193, 14183, 14187, 14214, 14117, 14160). Cache gap fixed locally: Mathlib.Algebra.DirectSum.LinearMap.
 - Own branch: claude/project-thread-8plxkn (audit doc only). Own PR: 14048 (docs-only, A-operator linearity assertion diagnosis), issue 14047.
@@ -414,6 +414,7 @@ Updated: 2026-12-19 09:00Z
 - Open question for owner: apply the proposed fix for the A-operator probe assertion linearity_identity_exact_in_reduced_basis (use weight d_pn/(-H) instead of /2, then regenerate witness)? Diagnosis: not native; canonical bring_color_weighted pn offset differs from colour-blind by h*delta/4 = 7.19e-5.
 - Tooling: scratch /tmp/vpg.sh <pr> <branch> (cone, axiom check, KG check). Long cones need background runs (over 600 s).
 - Next step: keep answering steward verification requests at live heads.
+Latest (2026-12-19 chunk 2): 15513 0778e8ee, 15521 4315149d, 15622 d87152d1, 15672 90d16131, 13468 d880c47d, 13690 40879e79, 13692 97375a4c, 15481 cd742b58, 15528 9f180f61, 15486 8b82879b (own delta), 15527 a17cd7d6, 15480 a10aa45e PASS; 15577 inconclusive (stacked); 15812 unverified (deliberate sorry in RankErratumAsPrinted)
 
 <!-- file:section-length-from-cal-pressure.md (modified 2026-12-19 03:59Z) -->
 #### Section: lengths from CAL, quantum pressure and proton radius (thread "Get length from unit epsilon and pressure", session 0151ZZJzjpZrunfxvGyJDVaY)
@@ -632,7 +633,7 @@ Updated: 2026-12-19T01:03Z
 #### Refresh cadence
 - Nothing has changed for 13 hours, so scheduled refreshes have stopped. PR 14183 is subscribed, so the merge or any review or CI event wakes this thread, and this file is updated then.
 
-<!-- file:section-process-tooling-drain.md (modified 2026-12-19 05:23Z) -->
+<!-- file:section-process-tooling-drain.md (modified 2026-12-19 06:05Z) -->
 #### Section: process and tooling drain (qou-5vkl), rlqb precision gates
 
 Thread: [Drain process and tooling beans](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu2Un4kQU9tmADTJvxVdsmoT)
@@ -644,11 +645,11 @@ Branch: `claude/project-thread-8zx7uz` (litlfred/qou). Bean: `qou-rlqb` (12 red 
 - PR 15798 open (handed to merge steward): batch 1 (import-time dps, never-raises dps, module-const) and batch 2 (mpf JSON encoder, 79 calls in 45 probes). All three gates plus the encoder gate green.
 - Batch 3 pushed (9873e0f8d3): q0-anchor refill 43 NEW to 1 (the q-continuum witness, producer still re-running), unrecognised anchor fixed, scriptFile provenance NOT_A_PRODUCER 2 to 0.
 - Batch 4 pushed: mixed mpf/f64 serializer 22 to 0 (9d5bc9a252), reference-literal 0 NEW (748937efa2), witness-value copy 14 NEW to 0 (ded22c737b; Hartree and helion were CODATA 2018 literals, now read from the 2022 table), raw-float64 2 NEW to 0 (39ec0ee0df).
-- Next: full precision-gates.sh re-run to confirm, then the q-continuum witness.
+- All 12 rlqb gates green on a clean tree (q-continuum witness regenerated, 568492e02d).
 
 #### Findings (not fixed, for whoever owns alpha)
 
-- Two Form-B alpha solvers in the corpus disagree at about 1e-9: `tetrahedral_3d_simplicial_binding.solve_form_b_alpha` gives 1/alpha = 137.03599912695, the inner-gamma probe's closed-form cubic gives 137.0359992713. I avoided the question by reading the upstream witness. Someone should decide which solver is right.
+- Form-B alpha: the two solvers solve two different cubics. One uses h² with h = q − q⁻¹, the other ħ_q² with ħ_q = 1 − q⁻¹. The cause is not precision, the bracket, or convention C/D. Write-up: docs/audits/2026-12-19-form-b-alpha-cubic-h-vs-hbar.md (PR 15798). There is an owner question below.
 
 #### Owner questions
 
@@ -666,6 +667,13 @@ Branch: `claude/project-thread-8zx7uz` (litlfred/qou). Bean: `qou-rlqb` (12 red 
    - B. Whoever has the Borel-Pade producer commits it, and the witness is regenerated from it.
    - C. Leave it as is (UNCONFIRMED, mislabelled).
    Default if unanswered: C, nothing changes.
+
+2. **Which coefficient is canonical in the Form-B α cubic: h² or ħ_q²?**
+   The fine-structure block and the proved bar-invariant Habiro element use h² (66 Python callers).
+   The electroweak table and the τ_n KMS block use ħ_q² (18 Python files, including the inner-gamma witness behind the τ_n chain).
+   They differ by about 1 ppb in 1/α.
+   Recommended: h², because ħ_q² is not bar-invariant.
+   Default if unanswered: nothing changes and both stay.
 
 <!-- file:section-proof-sketches.md (modified 2026-12-19 04:34Z) -->
 #### Section: proof sketches to full proofs (bean qou-skf0)
@@ -970,3 +978,4 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKu5LHMPAoprcqGpKVvXdMnZW. Updated 2026-12-19 
 - 2026-12-19T05:20:30Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T05:36:26Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-19T05:52:28Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-19T06:08:36Z keeper: heartbeat (0 live peer(s) under qou-swrm).
