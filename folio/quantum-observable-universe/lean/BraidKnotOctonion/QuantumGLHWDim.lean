@@ -29,40 +29,44 @@ whose complete-reducibility step uses an anisotropic dot product. The any-field 
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.SchurWeyl.JimboGL QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion YoungDiagram
+open QOU.SchurWeyl.JimboGL QOU.SchurWeyl.QuantumGLRing QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion YoungDiagram
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
 
 /-- **`Σ_μ (dim HW_μ)² = Σ_{λ ⊢ m+1, ℓ(λ) ≤ d} (f^λ)²`.** -/
 theorem sum_sq_finrank_hwSpace_eq (q : L) (hq : q ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) :
-    ∑ μ ∈ occWeights d m, Module.finrank L (hwSpace q m μ) ^ 2
+    ∑ μ ∈ occWeights d m, Module.finrank L (hwSpaceOf q q⁻¹ m μ) ^ 2
       = ∑ lam : RowCapIdx d m,
           Fintype.card (StandardYoungTableau (partitionShape lam.1)) ^ 2 := by
   have hq2 := sub_inv_ne_zero_of_notRootOfUnity hq hgen
   refine le_antisymm (hstar_occWeights q hq hq2 hgen m) ?_
   rw [← finrank_range_jimbo q hq hgen m, range_jimbo_eq_commutant q hq hgen m]
-  exact finrank_commutant_le q m
+  exact (finrank_commutant_le q m).trans_eq
+    (Finset.sum_congr rfl fun μ _ => by rw [hwSpaceOf_inv_eq])
 
 omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
 /-- A highest-weight space of a non-occurring weight is zero. -/
 theorem hwSpace_eq_bot_of_not_mem (q : L) (m : ℕ) {μ : Fin d → ℕ} (hμ : μ ∉ occWeights d m) :
-    hwSpace q m μ = ⊥ := by
+    hwSpaceOf q q⁻¹ m μ = ⊥ := by
   rw [Submodule.eq_bot_iff]
   rintro v ⟨hv, -⟩
-  rw [← hv, weightProj_eq_zero_of_not_mem hμ, Matrix.zero_mulVec]
+  funext a
+  have ha : content a ≠ μ := fun h => hμ (h ▸ Finset.mem_image_of_mem _ (Finset.mem_univ a))
+  rw [← hv, weightEnd_apply, if_neg ha]
+  rfl
 
 /-- **`dim HW_μ = f^μ`** for every dominant weight `μ` of total weight `m + 1`. -/
 theorem finrank_hwSpace_eq_numSYT (q : L) (hq : q ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) (μ₀ : Fin d → ℕ) (hμ₀ : IsDom μ₀)
     (hs₀ : ∑ y, μ₀ y = m + 1) :
-    Module.finrank L (hwSpace q m μ₀) = numStandardYoungTableaux (rowDiagram μ₀ hμ₀) := by
+    Module.finrank L (hwSpaceOf q q⁻¹ m μ₀) = numStandardYoungTableaux (rowDiagram μ₀ hμ₀) := by
   classical
   have hq2 := sub_inv_ne_zero_of_notRootOfUnity hq hgen
   set S := occWeights d m
   set S' := insert μ₀ S
   let P : (Fin d → ℕ) → Prop := fun μ => IsDom μ ∧ ∑ y, μ y = m + 1
-  let a : (Fin d → ℕ) → ℕ := fun μ => Module.finrank L (hwSpace q m μ) ^ 2
+  let a : (Fin d → ℕ) → ℕ := fun μ => Module.finrank L (hwSpaceOf q q⁻¹ m μ) ^ 2
   let b : (Fin d → ℕ) → ℕ := fun μ =>
     if h : P μ then numStandardYoungTableaux (rowDiagram μ h.1) ^ 2 else 0
   -- termwise bound
@@ -72,7 +76,7 @@ theorem finrank_hwSpace_eq_numSYT (q : L) (hq : q ≠ 0)
     · simp only [a, b, dif_pos h]
       exact Nat.pow_le_pow_left (finrank_hwSpace_le_numSYT q hq hq2 hgen m μ h.1) 2
     · simp only [b, dif_neg h]
-      have : hwSpace q m μ = ⊥ := by
+      have : hwSpaceOf q q⁻¹ m μ = ⊥ := by
         by_contra hne
         apply h
         refine ⟨isDom_of_ne_bot q hq hq2 hgen m μ hne, ?_⟩

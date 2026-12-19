@@ -47,7 +47,7 @@ theorem resHW_bijective (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootO
       finrank_range_jimbo q hq hgen m, ← sum_sq_finrank_hwSpace_eq q hq hgen m,
       ← Finset.sum_coe_sort (occWeights d m)]
     refine Finset.sum_congr rfl fun μ _ => ?_
-    rw [Module.finrank_linearMap, sq]
+    rw [Module.finrank_linearMap, sq, QOU.SchurWeyl.QuantumGL.hwSpaceOf_inv_eq]
   exact LinearMap.range_eq_top.mp htop
 
 /-- **Density**: every endomorphism of one highest-weight space is realised by the Hecke action,
