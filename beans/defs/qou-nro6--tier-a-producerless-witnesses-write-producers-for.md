@@ -19,3 +19,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-19 — last of four addressed (Re-home orphan beans thread)
+
+Re-measured on main. Three of four were done by 2026-08-30 (`hecke-core-symbolic-migration` and `whitehead-volume-identification` have producers; `canonical-mass-table-242ppb` is `auditOnly`). The fourth, `4he-binding-full-pipeline`, gets `auditOnly` in PR 15843, following the tier-A audit's own recommendation. No number changed. The paper registry stopped reading it on 2026-08-19, and the Lean cites only its divergence. Close this bean when PR 15843 merges. The mpf recompute of the 4He tower stays optional, for anyone who needs its digits.
