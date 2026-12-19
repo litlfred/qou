@@ -22,4 +22,4 @@ The first eight rungs are
 
 All of them lie in $\mathbb{Z}[1/6]$. The rungs exist because $R(0) \neq 0$: a power series with nonzero constant term factors uniquely as a product $\prod_k (1 + c_k x^k)$, the $k$-th rung being fixed by the coefficient of $x^k$ once the lower rungs are known.
 
-This ladder is a different object from the one in [the closed-form conjectures for $c_4, \dots, c_7$](#conj:qbeta-c-k-closed-forms), which is formulated in the variable $u = b\,\hbar_q^2$ at $z_{\mathrm{aux}} = \sqrt q/(q+1)$. The closed forms there do not hold here, and no rescaling $x \mapsto \lambda x$ maps one sequence to the other: matching $c_3$ needs $\lambda^3 < 0$, while matching $c_7$ needs $\lambda^7 > 0$.
+This ladder is a different object from the one in [the closed-form conjectures for $c_4, \dots, c_7$](#conj:qbeta-c-k-closed-forms), which is formulated in a different variable, $u = b\,\hbar_q^2$, at the auxiliary loop parameter of that conjecture. The closed forms there do not hold here, and no rescaling $x \mapsto \lambda x$ maps one sequence to the other: matching $c_3$ needs $\lambda^3 < 0$, while matching $c_7$ needs $\lambda^7 > 0$.
