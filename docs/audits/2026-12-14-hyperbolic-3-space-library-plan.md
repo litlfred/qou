@@ -97,6 +97,14 @@ reshaped. The proof is general (every `PlacedIdealGluing` satisfying `Conditions
 discharges `D41` and `D52` through the existing wiring at once. A proof for the two domains
 only would still need the global step P4, so it saves little.
 
+**Status 2026-12-19: P1–P5 are done and merged.** `IdealPoincarePolyhedron` has an instance
+(`QOU.Archimedean.IdealPoincareGlobalStep.idealPoincarePolyhedron`), and
+`quotientVolume_figureEight_proved` and `quotientVolume_fiveTwo_proved` are unconditional on
+main. The PRs: P1+P2 #14506; P3 #14569; P4 foundations #14576; P4f #14587; P4g (3D tiling)
+#14801; P4h (fundamental domain) #14921; P5 #14934. Beans qou-5gai, qou-8mtd and qou-b84o are
+closed. The next steps toward C5 (A2, G, H7, H8 below) have not started and need an owner
+card.
+
 | # | Content | Size |
 |---|---|---|
 | **P1** | Face step: a pairing carries its face onto the partner face with the two tetrahedra on opposite sides (from `pair_vertex` and the odd vertex maps), so near an interior face point the two meet only along the face. | 600 |
