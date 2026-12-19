@@ -74,3 +74,6 @@ A grep of folio/ content and Lean for an isospin orientation convention (e₁ = 
 2026-11-15: PR #7966 merged (rebase, b2b349f3607) on owner's tap. Landed: audit §1–§22, H_alpha wording in the block, ScaleHypothesis class, Lean NucleonWeightSpaceSecondOrder. Bean STAYS OPEN: H_alpha (the n-p MeV scale) is an open conjecture; the bridge-B thread is working on the 1/hbar_q^2 hierarchy.
 
 2026-11-21: PR #8886 merged (3a865b37). The n–p block now shows both model values side by side: 1.0541 MeV (−18.5 %, conditional on H_α) and Q_β + m_e = 0.8364 MeV (−35.3 %, ruled Q_β). Neither is selected by residual; sign of the ordering open. H_α derivation still open; bean stays open.
+
+
+2026-12-19: consolidation audit docs/audits/2026-12-19-ud-distinction-along-gamma-gamma-chain.md (PR 15808). Step table: 1 gamma-gamma core no flavour; 2 nucleon-word tail census-selected; 3 level-2 pivotal weight of V = FIRST DERIVED distinction (n/p = q^-+2 every word, NucleonWeightSpaceTraces); 4 orientation ruled (2026-12-05, d on K=q, via beta-minus positive crossing); 5 MeV scale H_alpha open. Flags: OverStrandWeight "Reading" (u=e1) superseded by the label switch; def:neutron-proton-mass-splitting still distinguishes flavour by crossing type (uu->sigma, dd->sigma^-1), against def:down-quark. Owner calls, not edited. Bean stays open.
