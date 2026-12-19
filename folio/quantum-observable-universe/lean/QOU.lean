@@ -3246,6 +3246,7 @@ import QOU.Transcendental.BringsSurface.collatz_contact_boundary
 import QOU.Transcendental.CompactQuantumMetrics.AlgebraicGnsEmbeddingReal
 import QOU.Transcendental.CompactQuantumMetrics.SDPStrongDuality
 import QOU.Transcendental.ConeJacksonLimit
+import QOU.Transcendental.Li2Derivative
 import QOU.Transcendental.Confinement.BondRuleGeneralN
 import QOU.Transcendental.Confinement.FigureEightVolumeBridgeReal
 import QOU.Transcendental.Confinement.MostowRigidityReal
