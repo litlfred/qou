@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Algebra.Defs
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import QOU.Confinement.operator_selection_lp
 
 /-!
@@ -27,9 +27,9 @@ cost `tⱼ = tr(w·bⱼ)` (or `tr(bⱼ·w)`) for the knot's braid `w`.
 ## What is proved here
 
 Let `V = Σⱼ vⱼ·bⱼ` be the element of `A` whose coordinates are the
-radical direction. Suppose there is an `R`-submodule `S` of `A` on which
-the trace functional vanishes and which absorbs `V` under
-multiplication by any element on the left (resp. right). Then for
+radical direction. The trace is any additive, `R`-homogeneous function
+`tr : A → R`. Suppose there is a set `S ⊆ A` on which `tr` vanishes and
+which contains `a·V` (resp. `V·a`) for every `a : A`. Then for
 **every** `w : A` the braid-inserted cost is orthogonal to `v`
 (`braidCost_left_perp`, `braidCost_right_perp`), and hence `y₀ = 0` for
 every such cost (`y_0_eq_zero_of_braidCost_left`,
@@ -44,7 +44,7 @@ as a Lean theorem of this file:
 
 * `v ∼ (−1/q)^{len(wᵢ)}` spans the q-antisymmetriser, the sign block
   `(1³)` of `H₃(q)`, which is a two-sided ideal; take `S` to be that
-  block. It absorbs `V` on both sides.
+  block. It contains `a·V` and `V·a` for every `a`.
 * The Markov trace at convention D, `z = q³/(q²+1)`, gives the
   three-row block weight `0`
   (`QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows`), so
@@ -86,56 +86,75 @@ def combo (b : Fin d → A) (v : Fin d → R) : A :=
   Finset.univ.sum fun j => v j • b j
 
 /-- Braid-inserted cost, braid on the left: `tⱼ = tr(w·bⱼ)`. -/
-def braidCostLeft (tr : A →ₗ[R] R) (w : A) (b : Fin d → A) : Fin d → R :=
+def braidCostLeft (tr : A → R) (w : A) (b : Fin d → A) : Fin d → R :=
   fun j => tr (w * b j)
 
 /-- Braid-inserted cost, braid on the right: `tⱼ = tr(bⱼ·w)`. -/
-def braidCostRight (tr : A →ₗ[R] R) (w : A) (b : Fin d → A) : Fin d → R :=
+def braidCostRight (tr : A → R) (w : A) (b : Fin d → A) : Fin d → R :=
   fun j => tr (b j * w)
 
-/-- Pairing a braid-inserted cost with `v` is the trace of `w·V`. -/
-theorem braidCostLeft_pairing (tr : A →ₗ[R] R) (w : A) (b : Fin d → A)
-    (v : Fin d → R) :
+/-- An additive function sends a finite sum to the sum of its values. -/
+theorem tr_sum (tr : A → R) (hadd : ∀ x y, tr (x + y) = tr x + tr y)
+    (hzero : tr 0 = 0) (f : Fin d → A) :
+    tr (Finset.univ.sum f) = Finset.univ.sum fun j => tr (f j) := by
+  classical
+  induction (Finset.univ : Finset (Fin d)) using Finset.induction_on with
+  | empty => simpa using hzero
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, hadd, ih]
+
+/-- Pairing a left-inserted cost with `v` is the trace of `w·V`. -/
+theorem braidCostLeft_pairing (tr : A → R)
+    (hadd : ∀ x y, tr (x + y) = tr x + tr y) (hzero : tr 0 = 0)
+    (hsmul : ∀ (r : R) x, tr (r • x) = r * tr x)
+    (w : A) (b : Fin d → A) (v : Fin d → R) :
     (Finset.univ.sum fun j => braidCostLeft tr w b j * v j)
       = tr (w * combo b v) := by
   unfold braidCostLeft combo
-  rw [Finset.mul_sum, map_sum]
+  rw [Finset.mul_sum, tr_sum tr hadd hzero]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Algebra.mul_smul_comm, map_smul, smul_eq_mul, mul_comm]
+  rw [Algebra.mul_smul_comm, hsmul, mul_comm]
 
 /-- Pairing a right-inserted cost with `v` is the trace of `V·w`. -/
-theorem braidCostRight_pairing (tr : A →ₗ[R] R) (w : A) (b : Fin d → A)
-    (v : Fin d → R) :
+theorem braidCostRight_pairing (tr : A → R)
+    (hadd : ∀ x y, tr (x + y) = tr x + tr y) (hzero : tr 0 = 0)
+    (hsmul : ∀ (r : R) x, tr (r • x) = r * tr x)
+    (w : A) (b : Fin d → A) (v : Fin d → R) :
     (Finset.univ.sum fun j => braidCostRight tr w b j * v j)
       = tr (combo b v * w) := by
   unfold braidCostRight combo
-  rw [Finset.sum_mul, map_sum]
+  rw [Finset.sum_mul, tr_sum tr hadd hzero]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Algebra.smul_mul_assoc, map_smul, smul_eq_mul, mul_comm]
+  rw [Algebra.smul_mul_assoc, hsmul, mul_comm]
 
 /-- **Every left-inserted cost is orthogonal to the radical direction**,
-whatever the braid `w`, provided the trace vanishes on a submodule `S`
-absorbing `V` on the left. -/
-theorem braidCost_left_perp (tr : A →ₗ[R] R) (S : Submodule R A)
-    (hS : ∀ x ∈ S, tr x = 0) (b : Fin d → A) (v : Fin d → R)
-    (habs : ∀ a : A, a * combo b v ∈ S) (w : A) :
+whatever the braid `w`, provided `tr` vanishes on a set `S` containing
+`a·V` for every `a`. -/
+theorem braidCost_left_perp (tr : A → R)
+    (hadd : ∀ x y, tr (x + y) = tr x + tr y) (hzero : tr 0 = 0)
+    (hsmul : ∀ (r : R) x, tr (r • x) = r * tr x)
+    (S : A → Prop) (hS : ∀ x, S x → tr x = 0) (b : Fin d → A)
+    (v : Fin d → R) (habs : ∀ a : A, S (a * combo b v)) (w : A) :
     (Finset.univ.sum fun j => braidCostLeft tr w b j * v j) = 0 := by
-  rw [braidCostLeft_pairing]
+  rw [braidCostLeft_pairing tr hadd hzero hsmul]
   exact hS _ (habs w)
 
 /-- **Every right-inserted cost is orthogonal to the radical direction.** -/
-theorem braidCost_right_perp (tr : A →ₗ[R] R) (S : Submodule R A)
-    (hS : ∀ x ∈ S, tr x = 0) (b : Fin d → A) (v : Fin d → R)
-    (habs : ∀ a : A, combo b v * a ∈ S) (w : A) :
+theorem braidCost_right_perp (tr : A → R)
+    (hadd : ∀ x y, tr (x + y) = tr x + tr y) (hzero : tr 0 = 0)
+    (hsmul : ∀ (r : R) x, tr (r • x) = r * tr x)
+    (S : A → Prop) (hS : ∀ x, S x → tr x = 0) (b : Fin d → A)
+    (v : Fin d → R) (habs : ∀ a : A, S (combo b v * a)) (w : A) :
     (Finset.univ.sum fun j => braidCostRight tr w b j * v j) = 0 := by
-  rw [braidCostRight_pairing]
+  rw [braidCostRight_pairing tr hadd hzero hsmul]
   exact hS _ (habs w)
 
 /-- **No knot escapes (braid on the left).** For every braid `w`, the LP
 whose cost is `tⱼ = tr(w·bⱼ)` has its dual variable forced to `0`. -/
-theorem y_0_eq_zero_of_braidCost_left [NoZeroDivisors R]
-    (tr : A →ₗ[R] R) (S : Submodule R A) (hS : ∀ x ∈ S, tr x = 0)
-    (b : Fin d → A) (v : Fin d → R) (habs : ∀ a : A, a * combo b v ∈ S)
+theorem y_0_eq_zero_of_braidCost_left [NoZeroDivisors R] (tr : A → R)
+    (hadd : ∀ x y, tr (x + y) = tr x + tr y) (hzero : tr 0 = 0)
+    (hsmul : ∀ (r : R) x, tr (r • x) = r * tr x)
+    (S : A → Prop) (hS : ∀ x, S x → tr x = 0)
+    (b : Fin d → A) (v : Fin d → R) (habs : ∀ a : A, S (a * combo b v))
     {G : Fin d → Fin d → R} {y_0 : R} {s : Fin d → R}
     (hv : ∀ i, (Finset.univ.sum fun j => G i j * v j) = 0)
     (hone : (Finset.univ.sum fun j => v j) ≠ 0) (w : A)
@@ -143,12 +162,14 @@ theorem y_0_eq_zero_of_braidCost_left [NoZeroDivisors R]
       = y_0 + Finset.univ.sum (fun i => s i * G i j)) :
     y_0 = 0 :=
   y_0_eq_zero_of_cost_perp_radical (R := R) hv
-    (braidCost_left_perp tr S hS b v habs w) hone dual
+    (braidCost_left_perp tr hadd hzero hsmul S hS b v habs w) hone dual
 
 /-- **No knot escapes (braid on the right).** -/
-theorem y_0_eq_zero_of_braidCost_right [NoZeroDivisors R]
-    (tr : A →ₗ[R] R) (S : Submodule R A) (hS : ∀ x ∈ S, tr x = 0)
-    (b : Fin d → A) (v : Fin d → R) (habs : ∀ a : A, combo b v * a ∈ S)
+theorem y_0_eq_zero_of_braidCost_right [NoZeroDivisors R] (tr : A → R)
+    (hadd : ∀ x y, tr (x + y) = tr x + tr y) (hzero : tr 0 = 0)
+    (hsmul : ∀ (r : R) x, tr (r • x) = r * tr x)
+    (S : A → Prop) (hS : ∀ x, S x → tr x = 0)
+    (b : Fin d → A) (v : Fin d → R) (habs : ∀ a : A, S (combo b v * a))
     {G : Fin d → Fin d → R} {y_0 : R} {s : Fin d → R}
     (hv : ∀ i, (Finset.univ.sum fun j => G i j * v j) = 0)
     (hone : (Finset.univ.sum fun j => v j) ≠ 0) (w : A)
@@ -156,6 +177,6 @@ theorem y_0_eq_zero_of_braidCost_right [NoZeroDivisors R]
       = y_0 + Finset.univ.sum (fun i => s i * G i j)) :
     y_0 = 0 :=
   y_0_eq_zero_of_cost_perp_radical (R := R) hv
-    (braidCost_right_perp tr S hS b v habs w) hone dual
+    (braidCost_right_perp tr hadd hzero hsmul S hS b v habs w) hone dual
 
 end QOU.Confinement.MarkovCostBlindToSignBlock
