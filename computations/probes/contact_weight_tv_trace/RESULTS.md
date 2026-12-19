@@ -31,3 +31,30 @@ Reading: trace weights do not single out the split. The monotonicity window excl
 contact reading but admits link-locality (`κ = 1`) and at least the two families `[2]²/[4]`,
 `q²[2]²/[4]` (and reciprocals) for every `q > 1`. N44 stays a choice; this is evidence for the
 independence direction of ranking lead 3, not a proof of it. No energy, AME value or error was used.
+
+## T3 (preregistered addendum): can T and O both be trace weights?
+
+| test | prediction | result |
+|---|---|---|
+| T3 admissible pairs `(T, O)` in K with `q·T·O ≡ 1` and `0 < T, O < 1` on `q > 1` | not exactly one pair (empty, or two or more) | **held: empty.** 32 of the 75 ratios lie in `(0, 1)` for every `q > 1`, and no pair of them satisfies `q·T·O = 1` (`cell-factor-pairs.json`) |
+
+The emptiness is structural, not an accident of the class size. Under the bar involution
+`q ↦ q⁻¹` every Wenzl weight `[m]/[2]ⁿ` is fixed and `τ(σ^{±1}) = q^{±2}/[2]` picks up `q^{∓4}`, so
+every ratio `x` in K satisfies `x(q⁻¹) = q^{4k} x(q)` (grades `−8, −4, 0, 4, 8`, checked for all 75).
+Barring `q·T·O = 1` then gives `q^{4m+2} = q^{4n}`, which fails for `q > 1`. Lean:
+`cell_factors_force_odd_power` (ring form) and `cell_factors_not_bar_graded` (for `q > 1`), with
+`barGraded_tau_cupcap` and `barGraded_tau_sigma` for the generators.
+
+Reading: the factor `q` in the N44 normalisation has bar-grade 2, which no product of two bar-graded
+trace weights supplies. Link-locality `T = O = q^{-1/2}` needs a half power for the same reason. So
+the N44 cell factors are not trace weights of this class at all; if they come from a trace, it is a
+trace that carries a half power of `q` (for example the Markov parameter of convention C, which the
+owner retired, or a framing factor). This is scope (a) for the class and a proved invariant (scope
+(b)) for every bar-graded class. Nothing is wired; no measured value is used.
+
+Scope of T3. The class is ratios of traces of the basis elements with no scalar coefficients. A
+trace with a Laurent coefficient, such as `τ(q·e) = q/[2]`, has bar-grade 2, and the grading argument
+does not apply to it. N44's own balanced share `s₁₁ = q/[2]` (fixed by cell gluing) is exactly such
+a trace. So the result says the cell factors are not ratios of coefficient-free trace weights; it
+does not exclude traces of elements with odd powers of `q` as coefficients. That wider class is not
+tested here.

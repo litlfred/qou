@@ -209,4 +209,82 @@ theorem second_trace_ratio_in_window {q : K} (hq : 1 < q) :
 
 end Order
 
+section Grading
+
+/-! ### The N44 cell factors are not trace weights of this class
+
+The bar involution `q ↦ q⁻¹` fixes every Wenzl weight `[m]/[2]ⁿ` and sends `τ(σ^{±1}) = q^{±2}/[2]`
+to `q^{∓4}` times itself, so every ratio of these trace weights `x` satisfies
+`q^{4a} · x̄ = q^{4b} · x` for some `a b : ℕ` (checked for all 75 ratios with at most four strands
+in `computations/probes/contact_weight_tv_trace/cell_factor_pairs_probe.py`). Then the N44
+normalisation `q·T·O = 1` cannot hold with both factors in the class: barring it gives
+`q^{4(a+c)+2} = q^{4(b+d)}`. -/
+
+variable {R : Type*} [CommRing R]
+
+/-- `x` is *bar-graded* for the involution `bar` if `q^{4a} · bar x = q^{4b} · x` for some
+`a b : ℕ`. -/
+def BarGraded (bar : R →+* R) (q x : R) : Prop :=
+  ∃ a b : ℕ, q ^ (4 * a) * bar x = q ^ (4 * b) * x
+
+/-- The involution fixes `bi`, the inverse of `[2]`. -/
+theorem bar_bi (bar : R →+* R) {q qi bi : R} (hbq : bar q = qi) (hbqi : bar qi = q)
+    (hb : qTwo q qi * bi = 1) : bar bi = bi := by
+  have h2 : bar (qTwo q qi) = qTwo q qi := by
+    unfold qTwo; rw [map_add, hbq, hbqi]; ring
+  have hb' : qTwo q qi * bar bi = 1 := by
+    have := congrArg bar hb
+    rwa [map_mul, map_one, h2] at this
+  linear_combination bi * hb' - bar bi * hb
+
+/-- The singlet-sector trace `τ(e) = bi` (the inverse of `[2]`) is bar-graded with grade `0`. -/
+theorem barGraded_tau_cupcap (bar : R →+* R) {q qi bi : R} (hbq : bar q = qi)
+    (hbqi : bar qi = q) (hb : qTwo q qi * bi = 1) : BarGraded bar q bi :=
+  ⟨0, 0, by rw [bar_bi bar hbq hbqi hb]⟩
+
+/-- The lone-edge trace `τ(σ) = q² · bi` is bar-graded: `q⁴ · bar(q² bi) = q² bi`. -/
+theorem barGraded_tau_sigma (bar : R →+* R) {q qi bi : R} (hq : q * qi = 1)
+    (hbq : bar q = qi) (hbqi : bar qi = q) (hb : qTwo q qi * bi = 1) :
+    BarGraded bar q (q ^ 2 * bi) := by
+  refine ⟨1, 0, ?_⟩
+  rw [map_mul, map_pow, hbq, bar_bi bar hbq hbqi hb]
+  linear_combination (q ^ 2 * bi * (q * qi + 1)) * hq
+
+/-- **Ring form of the obstruction.** If `T` and `O` are bar-graded and `q · T · O = 1`, then
+`q^{4m+2} = q^{4n}` for some `m n : ℕ`. -/
+theorem cell_factors_force_odd_power (bar : R →+* R) {q qi T O : R} (hq : q * qi = 1)
+    (hbq : bar q = qi) (hT : BarGraded bar q T) (hO : BarGraded bar q O)
+    (hTO : q * T * O = 1) : ∃ m n : ℕ, q ^ (4 * m + 2) = q ^ (4 * n) := by
+  obtain ⟨a, b, hTg⟩ := hT
+  obtain ⟨c, d, hOg⟩ := hO
+  have hbar : qi * bar T * bar O = 1 := by
+    have := congrArg bar hTO
+    rwa [map_mul, map_mul, map_one, hbq] at this
+  refine ⟨a + c, b + d, ?_⟩
+  have e1 : q ^ (4 * (a + c) + 2) = q ^ (4 * a) * q ^ (4 * c) * q ^ 2 := by ring
+  have e2 : q ^ (4 * (b + d)) = q ^ (4 * b) * q ^ (4 * d) := by ring
+  rw [e1, e2]
+  linear_combination
+    (-(q ^ (4 * a) * q ^ (4 * c) * q ^ 2)) * hbar
+    + (q ^ 2 * qi * q ^ (4 * c) * bar O) * hTg
+    + (q ^ 2 * qi * q ^ (4 * b) * T) * hOg
+    + (q ^ (4 * b) * q ^ (4 * d) * q * qi) * hTO
+    + (q ^ (4 * b) * q ^ (4 * d)) * hq
+
+end Grading
+
+section GradingOrder
+
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **The N44 cell factors are not both trace weights of the bar-graded class** (for `q > 1`). -/
+theorem cell_factors_not_bar_graded (bar : K →+* K) {q qi T O : K} (hq1 : 1 < q)
+    (hq : q * qi = 1) (hbq : bar q = qi) (hT : BarGraded bar q T) (hO : BarGraded bar q O)
+    (hTO : q * T * O = 1) : False := by
+  obtain ⟨m, n, h⟩ := cell_factors_force_odd_power bar hq hbq hT hO hTO
+  have := pow_right_injective₀ (by linarith : (0 : K) < q) (ne_of_gt hq1) h
+  omega
+
+end GradingOrder
+
 end QOU.Nuclear.ContactWeightWenzlTrace

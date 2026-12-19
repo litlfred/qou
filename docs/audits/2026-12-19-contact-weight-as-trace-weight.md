@@ -33,6 +33,15 @@ lie inside for every `q > 1` (`second_trace_ratio_in_window`). The probe is exac
 each ratio on all of `q > 1` by exact roots, and `q₀` enters only as a five-digit rational bracket. So trace weights admit link-locality
 but do not select it. N44 stays a choice.
 
+## Result 3 (negative, proved invariant): the cell factors are not bar-graded trace weights
+Preregistered as T3. Every ratio of the trace weights above satisfies `x(q⁻¹) = q^{4k} x(q)`
+(Wenzl weights are bar-invariant; `τ(σ^{±1}) = q^{±2}/[2]`). Barring `q·T·O = 1` gives
+`q^{4m+2} = q^{4n}`, impossible for `q > 1` (`cell_factors_not_bar_graded`). So no pair of such
+trace weights realises N44; the exact search over the 75 ratios with at most four strands found none.
+The factor `q` in `q·T·O = 1` needs a half power of `q`, as link-locality `T = O = q^{-1/2}` does.
+Scope: coefficient-free traces only. `τ(q·e) = q/[2]`, which is N44's own balanced share `s₁₁`, has
+bar-grade 2, so traces with odd Laurent coefficients are outside the argument and untested.
+
 ## What is not derived
 The energy reading (binding proportional to a trace weight). Which κ N44 takes. A Turaev–Viro cell
 amplitude with mixed bonded and unbonded labels. Nothing is wired; no measured value is used.
