@@ -5,10 +5,13 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-19T14:06:50Z
-updated_at: 2026-12-19T15:04:20Z
+updated_at: 2026-12-19T15:08:47Z
 parent: qou-5vkl
 ---
 
 Re-scored on β_Bor in PR #15964. computations/probes/colour-weighting-trace-magnitude.witness.json True→False: it compares against atomic-tr-m-mpfr, which carries the grouped word. Re-score that reference on β_Bor, then re-run. Cited in docs/audits/2026-12-10-uncited-negative-results-ledger.md. See docs/audits/2026-12-19-intra-word-rescore-on-bbor.md.
 
 2026-12-19 15:05Z claimed by thread 'Run zero-fit benchmarks' (coordinator relay).
+
+## 2026-12-19 result (PR 15991)
+The reference witness was already on beta_Bor (2026-12-16); the probe hardcoded the grouped-word deuteron value. Copy converted to a live read of atomic-tr-m-mpfr-50dps-proton; re-run 5/5 pass. Gap 1.41494661063e-4 unchanged. Side finding: canonical_tr_m_via_rust BIN_CANDIDATES points at tools/hecke-engine/target, binary now builds to target/release.
