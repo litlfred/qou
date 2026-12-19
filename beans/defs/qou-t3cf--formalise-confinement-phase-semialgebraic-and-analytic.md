@@ -19,3 +19,5 @@ Done when: (1) item 1 is a Lean theorem for the confinement SDP with rational-in
 Issue #14939; owner card tap 17:28:42Z 2026-12-15.
 
 - 2026-12-19 07:20Z: PR 15844 (head c62377b6ab): item 1 partial. PhaseBoundaryMinorZeros.lean proves a principal minor of a Laurent Gram matrix that is not identically zero has finitely many zeros on q > 1. Named gaps: loss of strict feasibility exactly on these sets (no Lean SDP definition); Tarski-Seidenberg missing from Mathlib. Item 2 (strict complementarity / implicit function theorem) not started.
+
+- 2026-12-19: item 2 landed on PR 15844 (b90ea7c531): active support constant on a preconnected phase under strict complementarity. Items 3-5 open.
