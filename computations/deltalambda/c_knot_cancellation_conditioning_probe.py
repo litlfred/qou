@@ -105,7 +105,8 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 mp.dps = 50
 
 q0 = Q_MP
-m_e = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+m_e = +_CODATA_M_E
 
 # Wenzl Schur-principal parameters — convention D (z = q³/(q²+1)), identical to the master probe.
 Q = q0 ** 2

@@ -86,7 +86,8 @@ sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 DPS = 30
 mp.mp.dps = DPS
 Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 BA_PLATEAU = mp.mpf("8.5")          # empirical B/A plateau, MeV per nucleon
 SEMF_A_V = mp.mpf("15.8")           # SEMF volume coefficient, MeV
 IMCD_COEFF = mp.mpf("1.2309")       # qou-imcd: 3.log(1+q0^2).m_e

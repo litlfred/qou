@@ -1406,7 +1406,6 @@
     "probe_he4_canonical_tr_m_fingerprint",
     "probe_he4_magic_baryeven_prune",
     "probe_inter_knot_decoupling",
-    "probe_k3_selfnormalized_recheck",
     "probe_k_ud_bring_color_tube_empirical_baseline",
     "probe_k_ud_fractional_and_alt_ansatz",
     "probe_markov_trace_factorization",
