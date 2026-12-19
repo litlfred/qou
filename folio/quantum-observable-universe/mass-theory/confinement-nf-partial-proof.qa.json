@@ -35,8 +35,25 @@
         "reviewed_at": "2026-12-15T20:52:01.258Z",
         "reviewed_sha": "be93d9ff91de53c820bd1c3ce49b00fbd672dbd5",
         "notes": "Re-recorded after merging main (heading-style sweep); only the non-proof remark differs from main, rewritten to 12Z+20N+14."
+      },
+      {
+        "field_hash": {
+          "md": "bf1cff959565",
+          "ts": "5570fd29aee3",
+          "lean": "6e15f4cbcf56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T03:58:28.000Z",
+        "reviewed_sha": "6009e30b60615e61539370bca9984e8fa5773797",
+        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-15T20:52:01.258Z, fresh on main's .md) was pass, so it carries.",
+        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
       }
     ]
   },
-  "updated_at": "2026-12-15T20:52:01.258Z"
+  "updated_at": "2026-12-19T03:58:28.000Z"
 }

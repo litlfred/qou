@@ -3,7 +3,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
-# Uniqueness of the aether parameter
+# Uniqueness of the aether deformation parameter
 
 Content block `thm:aether-parameter-unique`: for real nonzero `q`, exactly one
 of the Hecke eigenvalues `q`, `−q⁻¹` is positive, so asking for `q > 0` leaves
@@ -32,7 +32,7 @@ theorem aether_parameter_unique {K : Type*} [Field K] [LinearOrder K] [IsStrictO
   · rfl
   · exact absurd hpos ((exactly_one_positive hq.ne').mp hq)
 
-/-- **Aether parameter is unique.** Exactly one Hecke eigenvalue is positive,
+/-- **Aether deformation parameter is unique.** Exactly one Hecke eigenvalue is positive,
 and a positive element of `{q, −q⁻¹}` with `q > 0` is `q`. -/
 theorem aether_parameter_unique' {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq : 0 < q) :

@@ -3,7 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:local-aether-q",
   renamedFrom: ["prf:local-substrate-q"],
-  title: "Proof of Local Value of the Aether Parameter",
+  title: "Proof of Local Value of the Aether Deformation Parameter",
   uses: ["prop:local-aether-q", "def:three-calibration-discipline", "rem:knot-volumes-verification"],
   computation: {
     engine: "snappea",

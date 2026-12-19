@@ -12,7 +12,7 @@ $$
   \hbar_{q_0}^{-2} \approx 101.86.
 $$
 
-Evaluating over $\mathbb{C}[z]$ at the proton-pinned :refterm[aether parameter]{#aether-parameter} $z = q_0$ gives the dimensionless charged-lepton mass ratios:
+Evaluating over $\mathbb{C}[z]$ at the proton-pinned :refterm[aether deformation parameter]{#aether-parameter} $z = q_0$ gives the dimensionless charged-lepton mass ratios:
 
 | **Particle** | **Three-strand closure** | $\mathrm{Vol}(K)$ | $\mathfrak{m}/m_e$ |
 |---|---|---|---|

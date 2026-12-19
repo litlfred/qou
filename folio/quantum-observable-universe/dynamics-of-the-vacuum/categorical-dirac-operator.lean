@@ -13,7 +13,7 @@ the odd pair `(∇, (A ◁ ι) ≫ μ)` (`QOU.PreTranscription.T2OddDirac`; the 
 `CategoricalDirac.reebTerm_eq_even_laplacian` in the `-exists` sibling). The defining formula
 is an `R`-linear combination of two endomorphisms, so `C` must be `R`-linear; the `dirac`
 morphism is pinned by `dirac_formula`. No transcription functor, gauge group or dagger is
-used. The aether parameter and the Reeb contraction `ι_ξ` of a quantum observable universe are
+used. The aether deformation parameter and the Reeb contraction `ι_ξ` of a quantum observable universe are
 one choice of `q` and `ι` (`rem:categorical-dirac-operator-remark`).
 
 LaTeX: `\label{def:categorical-dirac-operator}`

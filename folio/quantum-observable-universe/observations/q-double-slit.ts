@@ -4,7 +4,7 @@ import { simulator } from "../../schema/builders";
  * q-Deformed Double Slit — overhead diffraction particle simulator.
  *
  * Visualises individual particle arrivals through a q-deformed double slit,
- * showing how the aether parameter q modifies the interference pattern
+ * showing how the aether deformation parameter q modifies the interference pattern
  * via the Reeb contraction term in the categorical Dirac operator.
  */
 export default simulator({

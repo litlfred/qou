@@ -23,4 +23,4 @@ $$
   \sum_{\lambda \vdash 3} y_\lambda\, \chi_\lambda(\mathfrak{N}),
 $$
 
-with $\mathrm{tr}_M(T_w) = 1, z, z, z^2, z^2, h z^2 + z$ on the six basis words and, under convention D, $z = q^3/(q^2+1)$, $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$, $y_{(1,1,1)} = 0$. It is evaluated at the :refterm[aether parameter]{#aether-parameter} $q_0$.
+with $\mathrm{tr}_M(T_w) = 1, z, z, z^2, z^2, h z^2 + z$ on the six basis words and, under convention D, $z = q^3/(q^2+1)$, $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$, $y_{(1,1,1)} = 0$. It is evaluated at the :refterm[aether deformation parameter]{#aether-parameter} $q_0$.

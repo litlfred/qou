@@ -1,5 +1,5 @@
 Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with
-:refterm[aether parameter]{#aether-parameter} $q$ and Planck-$q$ constant
+:refterm[aether deformation parameter]{#aether-parameter} $q$ and Planck-$q$ constant
 $\hbar_q = (q-1)/q$.  For a vortex $\varrho$ with braid
 representative $\beta \in B_n$, the brane-tower refinement of the
 mass endomorphism

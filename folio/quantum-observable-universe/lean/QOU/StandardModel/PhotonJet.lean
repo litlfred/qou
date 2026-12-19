@@ -139,7 +139,7 @@ section Audible
 
 variable {K : Type*} [Field K]
 
-/-- **The aether parameter is audible.** Under convention D the single-photon response
+/-- **The aether deformation parameter is audible.** Under convention D the single-photon response
 `1 + z(φ₀+φ₁) + z(z−h)φ₀₁` fixes `h` and `z`; these fix `q` up to `q⁴ + 1 = 0`. -/
 theorem audible_q {q p : K} (hq : q ≠ 0) (hp : p ≠ 0)
     (hq2 : q ^ 2 + 1 ≠ 0) (hp2 : p ^ 2 + 1 ≠ 0)

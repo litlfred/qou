@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over a Noetherian ring $R$ with :refterm[aether parameter]{#aether-parameter} $q$, satisfying the observability condition
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over a Noetherian ring $R$ with :refterm[aether deformation parameter]{#aether-parameter} $q$, satisfying the observability condition
 $$
   \mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0
 $$

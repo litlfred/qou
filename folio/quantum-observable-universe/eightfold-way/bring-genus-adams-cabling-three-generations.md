@@ -8,7 +8,7 @@ $$
   \{3, 5, 7, 9\}.
 $$
 
-2. *Chebyshev--Adams trace cabling semigroup over $R[X]$.* Define the normalized Lucas--Chebyshev trace polynomials $V_n(X) \in R[X]$ by $V_0(X) := 2$, $V_1(X) := X$, and $V_{n+2}(X) := X\,V_{n+1}(X) - V_n(X)$. For every invertible :refterm[aether parameter]{#aether-parameter} $q \in R^\times$ ([aether parameter](#def:aether-parameter)), $V_n(q + q^{-1}) = q^n + q^{-n}$; for every $n \ge 1$, $V_n$ is monic of degree $n$; and for all $a, b \in \mathbb{N}$ and $n \le m$, $V_n$ satisfies the product-to-sum and exact cabling composition laws \cite{jones1987}:
+2. *Chebyshev--Adams trace cabling semigroup over $R[X]$.* Define the normalized Lucas--Chebyshev trace polynomials $V_n(X) \in R[X]$ by $V_0(X) := 2$, $V_1(X) := X$, and $V_{n+2}(X) := X\,V_{n+1}(X) - V_n(X)$. For every invertible :refterm[aether deformation parameter]{#aether-parameter} $q \in R^\times$ ([aether deformation parameter](#def:aether-parameter)), $V_n(q + q^{-1}) = q^n + q^{-n}$; for every $n \ge 1$, $V_n$ is monic of degree $n$; and for all $a, b \in \mathbb{N}$ and $n \le m$, $V_n$ satisfies the product-to-sum and exact cabling composition laws \cite{jones1987}:
 
 $$
   V_m(X)\cdot V_n(X) \;=\; V_{m+n}(X) + V_{m-n}(X),

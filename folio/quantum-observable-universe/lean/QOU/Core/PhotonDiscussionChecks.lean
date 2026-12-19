@@ -113,7 +113,7 @@ theorem eosc_eq_e0_div_hbar (q c : Rˣ) (hc : (c : R) = q - 1) (m : R) :
     linear_combination (m * ((c⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)) * hcc
 
 /-- **`ℏ_q = 1 − q⁻¹` is a coordinate of the multiplicative formal group.**
-    Multiplying Aether parameters adds their `ℏ` by the formal group law
+    Multiplying Aether deformation parameters adds their `ℏ` by the formal group law
     `F(s, t) = s + t − s t` of `Ĝ_m`: `ℏ_{q q'} = ℏ_q + ℏ_{q'} − ℏ_q ℏ_{q'}`, for units `q, q'` of
     any commutative ring. -/
 theorem hbar_mul (q q' : Rˣ) :

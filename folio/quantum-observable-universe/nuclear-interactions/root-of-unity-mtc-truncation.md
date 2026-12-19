@@ -6,7 +6,7 @@
 *Conjecture. The simple objects $V_0, \ldots, V_{\ell-2}$ of this category are the aether's non-abelian anyons at the chosen root of unity \cite{kitaev2006, nayak2008}: their fusion is the truncated Clebsch–Gordan rule above, and their braiding is the action of $B_n$ through $H_n(q)$.*
 
 **Algorithmic role.**
-Switching the :refterm[aether parameter]{#aether-parameter} to a root of unity converts the open-ended Hecke evaluation into a finite fusion calculation: the engine enumerates $V_0, \ldots, V_{\ell-2}$ and reads the $F$- and $R$-matrices of the truncated category from the $\sigma_i$ generators at the chosen root.
+Switching the :refterm[aether deformation parameter]{#aether-parameter} to a root of unity converts the open-ended Hecke evaluation into a finite fusion calculation: the engine enumerates $V_0, \ldots, V_{\ell-2}$ and reads the $F$- and $R$-matrices of the truncated category from the $\sigma_i$ generators at the chosen root.
 
 **Conjectural status.**
 Items 1 and 2 are cited theorems. The conjecture is the identification of the simple objects with the aether's anyon spectrum. To falsify it, exhibit a QOU particle at the chosen root of unity whose fusion does not follow the truncated Clebsch–Gordan rule.

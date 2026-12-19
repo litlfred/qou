@@ -24,6 +24,6 @@ Real shapes give a zero sum. The vanishing of the volume of a torus knot complem
 
 The Bloch-Wigner function reaches its maximum at the regular shape $z = e^{i\pi/3}$, yielding the Lobachevsky constant $v_3 \approx 1.01494$. The figure-eight knot $4_1$ comprises exactly two such tetrahedra, so $V(4_1) = 2 v_3 \approx 2.02988$. Among orientable cusped hyperbolic 3-manifolds this is the minimum volume, a theorem of Cao and Meyerhoff.
 
-**Reading.** In the model, the value $V(4_1)$ is used to calibrate the quantum of action $\hbar_q^2$ and so to fix the aether parameter $q_0$. This is a calibration choice, not a consequence of the proposition.
+**Reading.** In the model, the value $V(4_1)$ is used to calibrate the quantum of action $\hbar_q^2$ and so to fix the aether deformation parameter $q_0$. This is a calibration choice, not a consequence of the proposition.
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.

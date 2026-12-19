@@ -131,7 +131,7 @@ theorem crossingEnergy_negHopf {R : Type*} [CommRing R] (q qi : R) :
     List.sum_cons, List.sum_nil]
   ring
 
-/-- **`prop:hadron-exists`.** In any ordered commutative ring in which the aether parameter `q`
+/-- **`prop:hadron-exists`.** In any ordered commutative ring in which the aether deformation parameter `q`
 is positive with inverse `qi`, there is a hadron composite, two left-handed trefoils linked by
 the negative Hopf link, whose linking closure has as many components as constituents, whose
 crossing energy is `-2 qi < 0`, and each of whose constituent words also has negative crossing

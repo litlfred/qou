@@ -125,7 +125,7 @@ theorem boolFluctuationProfile_varies :
 
 /-- **Concrete `ℝ*` Model of `LocalInfinitesimalField` (`cj52`, `def` only — never global `instance`):**
 Instantiates `localInfinitesimalField_omegaInv_model` at `K = ℝ*` (`surrealBaseHyperreal`) for
-any aether parameter `q₀ : ℝ`, certifying non-vacuity of `LocalInfinitesimalField` over a
+any aether deformation parameter `q₀ : ℝ`, certifying non-vacuity of `LocalInfinitesimalField` over a
 genuine Mathlib ordered field with infinitesimals without polluting global typeclass search. -/
 theorem hyperreal_localInfinitesimalField_witness (q₀ : ℝ) :
     LocalInfinitesimalField Bool ℝ*

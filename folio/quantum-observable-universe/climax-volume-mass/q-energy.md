@@ -1,4 +1,4 @@
-The **:defterm[$q$-energy]{#q-energy}** of a particle knot $K$ evaluates the [categorical Hamiltonian](#def:categorical-hamiltonian) in the dimensionless :refterm[aether]{#aether} action/mass chart ($\ell_P = \hbar_q\,t_P = 1$), summing the rotational, translational, and rest-action projections derived from $(\mathbf{C}, A, \tau)$ and the :refterm[aether parameter]{#aether-parameter} $q$.
+The **:defterm[$q$-energy]{#q-energy}** of a particle knot $K$ evaluates the [categorical Hamiltonian](#def:categorical-hamiltonian) in the dimensionless :refterm[aether]{#aether} action/mass chart ($\ell_P = \hbar_q\,t_P = 1$), summing the rotational, translational, and rest-action projections derived from $(\mathbf{C}, A, \tau)$ and the :refterm[aether deformation parameter]{#aether-parameter} $q$.
 
 Let $K = \hat{\beta}$ be a particle knot with braid representative $\beta \in B_n$. The **$q$-energy** is
 

@@ -1,4 +1,4 @@
-Physics names (alpha particle, gluon condensate, valence shell, isospin) are labels for recurring categorical structures in the Hecke algebra $H_n(R, q)$ at the :refterm[aether parameter]{#aether-parameter} $q_0$. The categorical structure is fundamental. The physics naming is a derived mapping that depends on the value of $q_0$.
+Physics names (alpha particle, gluon condensate, valence shell, isospin) are labels for recurring categorical structures in the Hecke algebra $H_n(R, q)$ at the :refterm[aether deformation parameter]{#aether-parameter} $q_0$. The categorical structure is fundamental. The physics naming is a derived mapping that depends on the value of $q_0$.
 
 This table records the current mapping at $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps). At a different :refterm[aether]{#aether} value, the categorical structures persist but their physics interpretations may differ. The recurring sub-blocks identified by the discovery cache acquire different macroscopic meaning when $q_0$ changes.
 

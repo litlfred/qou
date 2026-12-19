@@ -12,7 +12,7 @@
   ],
   "label": "rem:aether-consistency-window",
   "kind": "remark",
-  "title": "Overdetermination of the aether parameter",
+  "title": "Overdetermination of the aether deformation parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-fine-structure-observation",
     "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition"

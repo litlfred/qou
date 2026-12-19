@@ -1,5 +1,5 @@
 /-
-  What of the aether parameter descends to the vacuum ring.
+  What of the aether deformation parameter descends to the vacuum ring.
 
   Owner, 2026-12-14 (issues #14247, follow-up): *"q is (point in) in quadratic extension of
   vacuum ring"*, *"I meant x² − δx+1"*, and the card *"Separate follow-up PR"* on pulling the

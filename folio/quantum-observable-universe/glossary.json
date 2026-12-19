@@ -87,7 +87,7 @@
       "slug": "aether-line-bundle",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding eigenvalues and the aether parameter",
+      "section": "Braiding eigenvalues and the aether deformation parameter",
       "block": "def:aether-line-bundle",
       "kind": "definition",
       "lean": "qou:SubstrateLineBundle"
@@ -4200,7 +4200,7 @@
       "slug": "quantum-su2",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
-      "section": "Braiding eigenvalues and the aether parameter",
+      "section": "Braiding eigenvalues and the aether deformation parameter",
       "block": "def:quantum-su2",
       "kind": "definition",
       "lean": "qou:QOU.QuantumSu2"

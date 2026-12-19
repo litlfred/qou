@@ -1,4 +1,4 @@
-With notation as in [exceptional divisor](#def:exceptional-divisor), fix the aether parameter $q$ ([aether parameter](#def:aether-parameter)) and set $\phi \in [0,\pi]$, $\psi \in [0, 2\pi/3]$. Define the **:defterm[color sector coordinates]{#color-sector-coords}** — the **red**, **green**, and **blue** sector embeddings — by
+With notation as in [exceptional divisor](#def:exceptional-divisor), fix the aether deformation parameter $q$ ([aether deformation parameter](#def:aether-parameter)) and set $\phi \in [0,\pi]$, $\psi \in [0, 2\pi/3]$. Define the **:defterm[color sector coordinates]{#color-sector-coords}** — the **red**, **green**, and **blue** sector embeddings — by
 
 ```tex
 \begin{align*}

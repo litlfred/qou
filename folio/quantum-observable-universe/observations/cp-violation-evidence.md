@@ -15,7 +15,7 @@ Sakharov required C and CP violation for baryogenesis. The Standard Model CKM ph
 
 **QOU interpretation.**
 
-In the [complex chirality rotation](#conj:complex-chirality-rotation) framework the :refterm[aether parameter]{#aether-parameter} is complex, $q = |q|e^{i\theta}$, and the matter-antimatter asymmetry is measured by the discriminant of the two crossing-energy magnitudes,
+In the [complex chirality rotation](#conj:complex-chirality-rotation) framework the :refterm[aether deformation parameter]{#aether-parameter} is complex, $q = |q|e^{i\theta}$, and the matter-antimatter asymmetry is measured by the discriminant of the two crossing-energy magnitudes,
 
 $$
 \delta_{\mathrm{CP}} = \frac{\lVert\mathfrak{E}_+\rVert - \lVert\mathfrak{E}_-\rVert}{\lVert\mathfrak{E}_+\rVert + \lVert\mathfrak{E}_-\rVert}.

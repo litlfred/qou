@@ -1,6 +1,6 @@
 Physical nuclei require integer :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} numbers. Stable hadrons correspond to integer solutions of a quadratic energy minimisation. The continuous optimum $p^*(A)$ defines the beta-stability line.
 
-Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with :refterm[aether parameter]{#aether-parameter} $q$. At a fixed mass number $A = Z + N$, the nuclear binding energy is a strictly convex quadratic in the proton number $p$:
+Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with :refterm[aether deformation parameter]{#aether-parameter} $q$. At a fixed mass number $A = Z + N$, the nuclear binding energy is a strictly convex quadratic in the proton number $p$:
 
 $$
   E(p, A) = 

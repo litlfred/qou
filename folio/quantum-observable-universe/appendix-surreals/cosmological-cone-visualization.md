@@ -9,4 +9,4 @@ At every interior $q$, each cross-section carries a copy of the :refterm[Reeb bu
 
 $\hbar_q$ saturates to $1$ at the Big Bang ($q \to \infty$), and light speed $c_q$ diverges at heat death ($q \to 1^+$), the massless end state that conformal cyclic cosmology identifies with the next aeon's start.
 
-The cone is a schematic mnemonic. It does not introduce a physical metric on the parameter axis, commit to a cosmological-time reading of $q$, or promote the endpoint functors from conjecture to theorem. It provides a unifying picture for the :refterm[aether parameter]{#aether-parameter}, exceptional divisor, Reeb bundle, and color sectors.
+The cone is a schematic mnemonic. It does not introduce a physical metric on the parameter axis, commit to a cosmological-time reading of $q$, or promote the endpoint functors from conjecture to theorem. It provides a unifying picture for the :refterm[aether deformation parameter]{#aether-parameter}, exceptional divisor, Reeb bundle, and color sectors.

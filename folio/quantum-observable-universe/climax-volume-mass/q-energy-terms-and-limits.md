@@ -2,7 +2,7 @@ This remark unpacks the three terms of the [$q$-energy](#def:q-energy) $\mathfra
 
 **The three terms.**
 
-1. **Rotational term** $J_q^2 \cdot \hbar_q$: The $q$-deformed rotational contribution. For a spin-$\frac{1}{2}$ state at the :refterm[aether parameter]{#aether-parameter} $q$, $[1/2]_q [3/2]_q \cdot \hbar_q \approx 0.818 \times 0.0991 \approx 0.0811$. This vanishes at $q = 1$ (where $\hbar_q \to 0$).
+1. **Rotational term** $J_q^2 \cdot \hbar_q$: The $q$-deformed rotational contribution. For a spin-$\frac{1}{2}$ state at the :refterm[aether deformation parameter]{#aether-parameter} $q$, $[1/2]_q [3/2]_q \cdot \hbar_q \approx 0.818 \times 0.0991 \approx 0.0811$. This vanishes at $q = 1$ (where $\hbar_q \to 0$).
 2. **Translational term** $p_q^2 \cdot \hbar_q / (2[n]_q)$: The $q$-deformed writhe kinetic contribution, with denominator $[n]_q$ supplying the $q$-deformed strand inertia.
 3. **Rest-action term** $\mathfrak{S}_q(K)$: The :refterm[categorical action]{#categorical-action} $\mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q)$ evaluated on the static knot ($\mathcal{L}_1 = 0$), which coincides with the rest projection of the [categorical Hamiltonian](#def:categorical-hamiltonian) in the aether mass chart ($\ell_P = \hbar_q\,t_P = 1$):
 

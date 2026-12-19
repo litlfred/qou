@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:aether-parameter-unique",
   renamedFrom: ["thm:substrate-parameter-unique"],
-  title: "Uniqueness of the aether parameter",
+  title: "Uniqueness of the aether deformation parameter",
   lean: {
     ref: "qou:QOU.AetherParameterAlgebra.aether_parameter_unique'",
     validation: "not_checked", // Lean proof is tautological: SameQouOrigin := field equality, then unique returns h_same_qou. Narrative proof is real (3-step spectral argument) but Lean is a stub.

@@ -1,4 +1,4 @@
-The **:defterm[speed of light]{#information-speed-of-light}** at :refterm[aether parameter]{#aether-parameter} $q$ is the ratio of the spatial coupling weight $q^{-1}$ to the temporal coupling weight $\hbar_q = 1 - q^{-1}$ of the [$q$-connection](#ex:q-connection):
+The **:defterm[speed of light]{#information-speed-of-light}** at :refterm[aether deformation parameter]{#aether-parameter} $q$ is the ratio of the spatial coupling weight $q^{-1}$ to the temporal coupling weight $\hbar_q = 1 - q^{-1}$ of the [$q$-connection](#ex:q-connection):
 
 $$
   c_q  :=  \frac{q^{-1}}{\hbar_q}

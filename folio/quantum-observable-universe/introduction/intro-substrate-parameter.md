@@ -32,7 +32,7 @@ Deviations compose in a fixed way: multiplying two parameters gives
 $\hbar_{qq'} = \hbar_q + \hbar_{q'} - \hbar_q\hbar_{q'}$, the group law of
 the multiplicative formal group $\widehat{\mathbb{G}}_m$, with the classical
 point as its identity
-([formal group of the aether parameter](#prop:aether-parameter-formal-group)).
+([formal group of the aether deformation parameter](#prop:aether-parameter-formal-group)).
 
 This changes the shape of the question the paper asks. The constants
 of a physical theory are usually taken as given. Here the categorical

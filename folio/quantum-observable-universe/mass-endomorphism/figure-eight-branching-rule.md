@@ -1,4 +1,4 @@
-*For any partition $\lambda \vdash k$ and :refterm[aether parameter]{#aether-parameter} $q > 1$,
+*For any partition $\lambda \vdash k$ and :refterm[aether deformation parameter]{#aether-parameter} $q > 1$,
 the Frobenius character of the figure-eight braid
 $4_1 = (\sigma_0\sigma_1^{-1})^2$ in the irreducible
 representation $\rho_\lambda$ of $H_k(R, q)$ is determined by three
@@ -28,4 +28,4 @@ in Young's lattice), and $h = q - q^{-1}$.*
 seminormal matrix computation for all 191 partitions at $k = 3$ through
 $k = 11$.*
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether deformation parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
