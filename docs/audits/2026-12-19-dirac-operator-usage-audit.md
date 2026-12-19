@@ -69,9 +69,10 @@ to `oddDirac`, or to the braiding twist. Its one importer is
 The only proved link between the two-term operator and the odd Dirac is
 `CategoricalDirac.reebTerm_eq_even_laplacian`
 (`../dynamics-of-the-vacuum/categorical-dirac-operator-exists.lean:77`): `P` is the even
-Laplacian of the odd pair `(∇, (A ◁ ι) ≫ μ)`. It lives in a content-block sibling, which
-is not importable, and it is about the content-block structure, not the library copy in
-`QDifferentialGeometry.lean`.
+Laplacian of the odd pair `(∇, (A ◁ ι) ≫ μ)`. The `-exists` sibling imports the library
+`QDifferentialGeometry.lean`, so the lemma is about the library structure, but it lives in
+a content-block sibling, which no library file can import. (Corrected 2026-12-19: an
+earlier version of this paragraph said the lemma was about the content-block copy.)
 
 **What that reaches.** `QOU/MassTheory/FramingSpinOrbitDiracScale.lean` imports the
 library copy through `CategoricalLagrangianTwoTermBridge` and reads the spin-orbit weights
@@ -93,7 +94,7 @@ changes. Owner card needed (Lean change).
 |---|---|---|
 | `QOU/Lichnerowicz/DolbeaultDiracSquare.lean:56` `dirac A A'` | odd pair on `V₀ × V₁` as a `LinearMap` | yes: it is `oddDirac` in `ModuleCat` |
 | `QOU/QuantumGroup/PodlesSpinorDirac.lean:231` `dirac` | Dąbrowski–Sitarz odd pair (raise, lower) | yes, as an `oddDirac` instance |
-| `QOU/MassTheory/LagrangianKZIdentification.lean:171` `dirac := reweight q⁻¹ (1−q⁻¹)` | two-term operator | yes: `CategoricalDiracOperator` |
+| `QOU/MassTheory/LagrangianKZIdentification.lean:171` `dirac := reweight q⁻¹ (1−q⁻¹)` | the two weights only, on linear maps `T →ₗ F` (not a ring, no structure) | no: weights only, see §3.4; nothing to tie |
 | `QOU/QuantumGroup/PodlesSpinorModule.lean:79` `corpusDirac` | `q⁻¹ D + c L` on spinors | possible: waits on the spinor lift (q-Levi-Civita) ruling of 2026-12-07 |
 | `QOU/QuantumGroup/PodlesSpinorQReeb.lean:143` `qDirac` | `q⁻¹ dirac + b qchir` | possible, same wait |
 | `QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean:457, 604, 914, 986` | doubled corpus, Berger, q-Kostant, two-q-Levi-Civita 3D Dirac | possible, same wait |
@@ -245,7 +246,29 @@ shell term's `l·s` with an assumed coefficient. Everything else that reaches a 
 row is either comparison-layer physics (correctly classical) or a weight that depends on
 the one unproved Lean link in §3.2.
 
-## 6. Owner decisions (none acted on)
+## 6. Owner decisions
+
+**Ruled 2026-12-19:** the owner chose "D1 + D2: also restate copies" on the card, then
+wrote "All" (read as D1–D4). Recorded in `docs/coordination/owner-rulings.md`.
+
+- **D1 done.** `QOU/Core/CategoricalDiracOddPair.lean` (importable, sorry-free) holds
+  `CategoricalDirac.reebTerm_eq_even_laplacian` (moved from the `-exists` sibling, which
+  now imports it), `CategoricalDiracOperatorWithContraction.reeb_eq_even_laplacian`,
+  `CategoricalDiracOperator.dirac_eq_twoTerm` and `CategoricalDiracOperator.dirac_sq`.
+  So the spin-orbit weights of §3.2 are now proved to be the square of the operator whose
+  Reeb part is the even Laplacian of the odd pair.
+- **D2 done for the mechanical rows.** `QOU/Core/DiracOperatorBridges.lean`
+  (sorry-free): a generic lemma `eq_oddDirac_of_offDiagonal` (an off-diagonal
+  endomorphism of a biproduct is `oddDirac`); Dolbeault `dirac A A'` is `oddDirac` on the
+  product bicone in `ModuleCat`, with `grading = id × (−id)`; Podleś `dirac` and
+  chirality are the same instance, and `corpusDirac` is `twoTerm`; the cone extensions
+  `coneDiracH`, `coneDiracJ` at zero extension are `CategoricalDiracOperator.dirac`; the
+  Kähler lattice `kd` is `oddDirac` for the even/odd form-degree bicone and anticommutes
+  with the grade. Not covered: Woronowicz 3D and the spinor Reeb lift (wait on the
+  spinor-lift ruling), and `LagrangianKZ.dirac` (weights only).
+- D3 and D4: preregistered and run separately; see the PR.
+
+Original options:
 
 - **D0.** Which reading of "twisted" (§1): braiding twist defect (this audit), or twisted
   spectral triple on spinors.

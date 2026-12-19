@@ -1018,6 +1018,7 @@ import QOU.Core.DilogPentagonAssociator
 import QOU.Core.DiprotonResponseClosedForm
 import QOU.Core.DiprotonSecondOrder
 import QOU.Core.DiracHorizontalVerticalWeights
+import QOU.Core.DiracOperatorBridges
 import QOU.Core.DividedPowerGrowth
 import QOU.Core.E0PlanckReading
 import QOU.Core.E0ReductionWordCount
