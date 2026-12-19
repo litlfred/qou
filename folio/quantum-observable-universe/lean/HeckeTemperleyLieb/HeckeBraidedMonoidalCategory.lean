@@ -2554,11 +2554,11 @@ instance (d : ℕ) : (tauJimboFunctor R q d).LaxMonoidal where
   ε := 𝟙 (𝟙_ (JimboSchurWeylCat R q d))
   μ X Y := 𝟙 ((tauJimboFunctor R q d).obj X ⊗ (tauJimboFunctor R q d).obj Y)
   μ_natural_left {X Y} f X' := by
-    rw [Category.comp_id, Category.id_comp]
+    erw [Category.comp_id, Category.id_comp]
     apply jimboCat_hom_ext; intro h
     exact endWhiskerRightAlg_intertwines R q d _ _ _
   μ_natural_right {X Y} X' f := by
-    rw [Category.comp_id, Category.id_comp]
+    erw [Category.comp_id, Category.id_comp]
     apply jimboCat_hom_ext; intro h
     exact endWhiskerLeftAlg_intertwines R q d _ _ _
   associativity X Y Z := by
@@ -2583,11 +2583,11 @@ instance (d : ℕ) : (tauJimboFunctor R q d).OplaxMonoidal where
   η := 𝟙 (𝟙_ (JimboSchurWeylCat R q d))
   δ X Y := 𝟙 ((tauJimboFunctor R q d).obj (X ⊗ Y))
   δ_natural_left {X Y} f X' := by
-    rw [Category.id_comp, Category.comp_id]
+    erw [Category.id_comp, Category.comp_id]
     apply jimboCat_hom_ext; intro h
     exact endWhiskerRightAlg_intertwines R q d _ _ _
   δ_natural_right {X Y} X' f := by
-    rw [Category.id_comp, Category.comp_id]
+    erw [Category.id_comp, Category.comp_id]
     apply jimboCat_hom_ext; intro h
     exact endWhiskerLeftAlg_intertwines R q d _ _ _
   oplax_associativity X Y Z := by
@@ -2620,10 +2620,10 @@ def jimboBraidingIso (d : ℕ) (X Y : JimboSchurWeylCat R q d) : X ⊗ Y ≅ Y �
   hom := (tauJimboFunctor R q d).map (β_ (⟨X.strands⟩ : HeckeCat R q) (⟨Y.strands⟩ : HeckeCat R q)).hom
   inv := (tauJimboFunctor R q d).map (β_ (⟨X.strands⟩ : HeckeCat R q) (⟨Y.strands⟩ : HeckeCat R q)).inv
   hom_inv_id := by
-    rw [← CategoryTheory.Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
+    erw [← CategoryTheory.Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
     rfl
   inv_hom_id := by
-    rw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
+    erw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
     rfl
 
 /-- `BraidedCategory` instance on `JimboSchurWeylCat R q d` induced by the Jimbo `R`-matrix shuffle. -/
@@ -2783,7 +2783,6 @@ theorem braiding_one_one_sq_ne_id (hneq : heckeParam R q ≠ 0) :
   intro hEq
   have h1 := congrArg (fun f => (toH2AAlgHom R q (HeckeHom.toEnd f)).b) hEq
   rw [braiding_one_one_quadratic] at h1
-  dsimp only at h1
   have hadd : HeckeHom.toEnd
       (heckeParam R q • (β_ (⟨1⟩ : HeckeCat R q) (⟨1⟩ : HeckeCat R q)).hom +
         𝟙 ((⟨1⟩ : HeckeCat R q) ⊗ (⟨1⟩ : HeckeCat R q))) =
