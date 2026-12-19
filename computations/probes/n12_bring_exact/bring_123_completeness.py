@@ -49,12 +49,12 @@ def run(name, eqs, p, par=True):
       subprocess.run(['msolve', '-t', '4'] + (['-P', '1'] if (par and p == 0) else []) + ['-f', fn, '-o', f'{W}/{name}.out'], check=True)
     s = open(f'{W}/{name}.out').read()
     if s.strip().startswith('[-1]'):
-        return {'empty': True, 'sec': round(time.time() - t0, 1)}
+        return {'empty': True, 'sec': f'{time.time() - t0:.1f}'}
     if s.strip().startswith('[1,'):
         raise RuntimeError(f'{name}: msolve reports positive dimension')
     d = load(f'{W}/{name}.out')
     body = d[1][5][1]
-    return {'empty': False, 'ideal_degree_with_mult': d[1][2], 'distinct': body[0][0], 'sec': round(time.time() - t0, 1),
+    return {'empty': False, 'ideal_degree_with_mult': d[1][2], 'distinct': body[0][0], 'sec': f'{time.time() - t0:.1f}',
             'names': d[1][3], 'body': body}
 res = {}
 r_all = run('ch1_all_Q', system(*CH1, 'all'), 0)
