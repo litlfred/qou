@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: critical
 created_at: 2026-11-19T16:50:59Z
-updated_at: 2026-12-19T18:42:18Z
+updated_at: 2026-12-19T18:46:41Z
 parent: qou-ncxf
 ---
 
@@ -87,4 +87,9 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 ## 2026-12-19 pass 10
 - 20 blocks (207 of 849 total), PR #16065, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass10.md. Classes 18G 0A 1T 1W.
 - Verified: P12 qbeta-delta-tau q2-1 factor is existential over R (empty for q != 1); thm:aether-parameter-unique is root selection; quantum-ideal-gas-law anomaly constant drops out; proton-muon-stokes takes measured ratios as premises; neutron-qvalue-symbolic writes comparison numbers with =.
+- Bean stays open.
+
+## 2026-12-19 pass 11
+- 20 blocks (227 of 849 total), PR #16066, doc docs/audits/2026-12-19-roundtrip-blind-audit-pass11.md. Classes 16G 1A 2T 1W.
+- Verified: brane-tower-q-laplacian-decay bound is a class field; prop:qou-is-ccc proves quotient-group facts only; lem:skein-mass-from-linking is linearity over hypotheses; borromean-markov-trace-closed-form remark conflicts with convention D (Ocneanu y_(1^3)=0).
 - Bean stays open.
