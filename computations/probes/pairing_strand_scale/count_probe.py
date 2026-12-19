@@ -3,6 +3,7 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'qou-substrate', 'python'))
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 set_compute_dps()
 q = mpf('1.1099785827513808')
 y11 = q**2/(q**2+1)**2; y2 = 1-y11
@@ -16,4 +17,4 @@ res = {'y11': f(y11), 'y2': f(y2),
        'M3': {'v': f(M3), 'vs_y11': f(rel(M3, y11))}}
 res['match_le_2pct'] = {'M1': bool(min(rel(M1, y2), rel(M1, y11)) <= mpf('0.02')), 'M2': bool(rel(M2, y2) <= mpf('0.02')),
                         'M3': bool(rel(M3, y11) <= mpf('0.02'))}
-json.dump(res, open('count.witness.json', 'w'), indent=1); print(res)
+json.dump(res, open('count.witness.json', 'w'), indent=1, default=_mpf_strict_json_default); print(res)

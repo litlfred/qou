@@ -2,6 +2,7 @@ import sys, json, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 q0 = mp.mpf("1.1099785827513808"); bottle = mp.mpf("878.4")
 qn = lambda k, b: (b**k - b**-k)/(b - 1/b)
 def g(arm, b):
@@ -47,4 +48,4 @@ for arm in tauR1:
         ft = Ft0*V2(q0)*(1+dR0)/(V2(b)*(1+dR(arm, b))); out["H2"][f"{arm}_{bn}"] = {"Ft": mp.nstr(ft, 8), "rel": mp.nstr((ft-Ftx)/Ftx, 4), "passes_0.3pct": bool(abs((ft-Ftx)/Ftx) <= mp.mpf("0.003"))}
 for bn, b in (("q0", q0), ("bV", bV)):
     vus = mp.sqrt(1-V2(b)); out["H3"][bn] = {"V_us": mp.nstr(vus, 6), "rel_vs_0.2243": mp.nstr((vus-mp.mpf("0.2243"))/mp.mpf("0.2243"), 4)}
-print(json.dumps(out, indent=1)); json.dump(out, open("heldout.witness.json", "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default)); json.dump(out, open("heldout.witness.json", "w"), indent=1, default=_mpf_strict_json_default)

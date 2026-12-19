@@ -3,6 +3,7 @@ import json, pathlib, itertools
 from mpmath import mp, mpf, pi, log, sqrt
 import qou_substrate.precision as _P; _P.set_compute_dps()
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 HERE = pathlib.Path(__file__).resolve().parent
 r = json.loads((HERE.parent / "two_coupling_scale_g" / "result.json").read_text(), parse_float=str)
 A = r["bands_A"]; g = [mpf(x) for x in r["T1_g_needed_over_E0_at_band"]]
@@ -26,4 +27,4 @@ null = len(vals) * (log(mpf("1.1")) - log(mpf("0.9"))) / sp
 out["R3"] = {"G0": mp.nstr(G0, 6), "core_ratio": mp.nstr(rho_c, 6), "mean_g_over_E0": mp.nstr(tgt, 6), "N": len(vals), "hits": hits,
              "n_hits": len(hits), "null_expected": mp.nstr(null, 5), "null_plus_2sigma": mp.nstr(null + 2 * sqrt(null), 5)}
 out["R2"] = "untried, no run (needs a stated weight family)"
-(HERE / "result.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+(HERE / "result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default)); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

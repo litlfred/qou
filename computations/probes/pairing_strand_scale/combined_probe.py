@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from mpmath import mp, mpf, log
 from qou_substrate.precision import set_compute_dps
 from qou_substrate._constants_masses import M_E_MEV_STR
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 set_compute_dps()
 q = mpf('1.1099785827513808'); z = q**3/(q**2+1)
 mu = (z+1/q)/(q+1/q); f = q**2*(q**2-1)/(q**4+1)
@@ -23,4 +24,4 @@ for n, m in models.items():
     ok = all(mpf('0.8') <= x <= mpf('1.25') for x in r.values()) and mpf('-0.40') <= sl <= mpf('-0.15')
     out[n] = {'ratio': {k: mp.nstr(v, 5) for k, v in r.items()}, 'slope': mp.nstr(sl, 4), 'passes': bool(ok)}
 out['target_slope'] = mp.nstr(log(tgt[ks[2]]/tgt[ks[0]])/log(mpf(191)/38), 4)
-json.dump(out, open('combined.witness.json', 'w'), indent=1); print(json.dumps(out, indent=1))
+json.dump(out, open('combined.witness.json', 'w'), indent=1, default=_mpf_strict_json_default); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
