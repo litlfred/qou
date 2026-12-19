@@ -2,7 +2,7 @@
 # qou-k0tr
 $schema: bean/1.0.0
 title: 'OPEN: is the 1S Bethe-log constant k0 transcendental? (each truncation is, given Baker)'
-status: in-progress
+status: todo
 type: epic
 priority: normal
 tags:
@@ -56,3 +56,8 @@ Audit: docs/audits/hydrogen-spectral-algebra/2026-12-19-k0-transcendence-preregi
 - S to 85 digits: -1.788460166474283626909151395818908302326819971271001011666793898732916825572023533737
 - Remaining next steps: G-function / Siegel-Shidlovskii route for the inner sum in q at fixed s;
   check whether the s-integral of Lerch(s^2,1,-y(s)) reduces (e.g. to Hurwitz-zeta derivatives).
+- 17:45Z assessment of the G-function route: at fixed s the inner sum Σ_k s^(2k)/(k − y(s)) is a
+  Lerch series whose parameter y(s) = (1−s)/(1+s) moves with the integration variable. The
+  Siegel–Shidlovskii (E-functions) and Chudnovsky/André (G-function values) results need fixed
+  algebraic parameters evaluated at algebraic points, so neither applies to the s-integral directly.
+  No near-term route is left in this thread. The bean goes back to todo and stays open.
