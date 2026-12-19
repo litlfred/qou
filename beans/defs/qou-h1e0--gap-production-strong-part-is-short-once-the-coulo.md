@@ -59,3 +59,4 @@ docs/audits/2026-12-19-unbonded-contact-jones-weight.md. Open: the level (a_v 3.
 - Negative (scope a): the N44 split κ = T/O is not fixed by trace weights. Monotonicity window q⁻² < κ < q²; the lead-10 reading κ = 1/[2]² is excluded for all q > 1 (`contact_split_excluded`); the preregistered prediction "only κ ≡ 1 among ratios with ≤ 4 strands" FAILED: 7 of 75 inside at q₀, and τ(e)/y₍₃₎ = [2]²/[4] is inside for every q > 1 (`second_trace_ratio_in_window`).
 - Energy reading (binding ∝ trace weight) not derived; nothing wired. Bean stays open.
 - Audit docs/audits/2026-12-19-contact-weight-as-trace-weight.md; probe computations/probes/contact_weight_tv_trace/.
+- 2026-12-19 T3 (PR 15958): N44 cell factors T, O are not ratios of coefficient-free trace weights: bar grading q^{4k} makes q·T·O = 1 impossible for q > 1 (Lean cell_factors_not_bar_graded). Open: traces with odd Laurent coefficients (τ(q·e) = s₁₁), and the energy reading.
