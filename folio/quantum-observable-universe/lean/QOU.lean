@@ -440,6 +440,7 @@ import MathlibExt.QCharacter
 import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
+import MathlibExt.BarParityCoupling
 import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
