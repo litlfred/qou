@@ -23,7 +23,7 @@ Algebras (Kirillov–Ostrik 2002): D-type A = L₀ ⊕ L_k for 4 | k; E₆ at k 
 E₈ at k = 28. The D-type local modules are the orbits of the simple current L_k
 on even labels, and the fixed point L_{k/2} splits into two (f₊, f₋). Its
 resolved S-entries are solved from unitarity, S symmetric and (ST)³ = S².
-Duality is read off C = S². mpmath at 50 dps; no measured input.
+Duality is read off C = S², no measured input. Method note (added after first run, predictions unchanged): the first implementation used mpmath at 50 dps; the strangler nonexact-compute ratchet flagged it, so the probe was rewritten in exact arithmetic in Q(ζ_L), L = 8(k+2), square roots via Gauss sums.
 
 ## Predictions
 
