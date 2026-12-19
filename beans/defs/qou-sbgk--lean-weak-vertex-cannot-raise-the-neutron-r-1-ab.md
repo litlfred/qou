@@ -2,7 +2,7 @@
 # qou-sbgk
 $schema: bean/1.0.0
 title: 'Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
@@ -19,3 +19,5 @@ Bound and W*-invariance proved in Lean; ACCURACY note added.
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
 Not found in Lean on main: no bound on the neutron R(1) under the weak vertex. Stays open.
+
+## 2026-12-19T18:06Z — claimed (thread "Finish mixing and electroweak PRs")
