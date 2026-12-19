@@ -21,3 +21,7 @@ A reported relation counts only if it survives at the next precision step: its r
 
 Write N·(ln k₀(NS) + 2 ln N) = 4N ln 2 + r_N + Σ_k (2N/k − I_k^{(N)}). Measured so far: r_1 = 2, r_2 = 7, and r_3 = 13 (to 15 digits; the residual 3e-16 is exactly the error of the old 3S value). The guess r_N = (N² + 7N − 4)/2 fits three points, so by itself it says nothing.
 **Prediction for N = 4: r_4 = 20.** Any other value, including a non-integer such as one involving a harmonic number, refutes the guess.
+
+## Addendum 2 (before the n = 4 result is read): a derived prediction
+
+The small-y scaling of the series gives r_N in closed form: r_N = const_N − 4N ln 2, where const_N = −2Nγ + ½ ∫₀^∞ ln v ρ_N(v) dv, and ρ_N is the inverse Laplace transform of lim_{y→0} Q(e^{−σy}, y)/y² (sympy, `rN.py` in the findings). This reproduces r_1 = 2, r_2 = 7 and r_3 = 13, and **predicts r_4 = 59/3**, r_5 = 161/6 and r_6 = 172/5. So the fitted quadratic guess (r_4 = 20) and the derivation now disagree. The n = 4 run decides between them.
