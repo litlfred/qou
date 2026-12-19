@@ -136,7 +136,6 @@ theorem dom (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1)
     (hnn : ∀ μ : YoungDiagram, 0 ≤ ocneanuWeight q (zD q) μ)
     (l : YoungDiagram) (c : ℕ × ℕ) (hc : IsCornerCell l c) :
     ocneanuWeight q (zD q) l ≤ ocneanuWeight q (zD q) (eraseCorner l c hc) := by
-  classical
   have hs := isAddableCell_eraseCorner c hc
   have hl : addCell (eraseCorner l c hc) c hs = l := addCell_eraseCorner c hc hs
   have hsum := ocneanuWeight_addable_sum q hq.ne' (by positivity) (genericity hq hq1)
@@ -216,7 +215,9 @@ theorem gram_threeRow_vanishing (q : ℚ) (hq : 0 < q) (hq1 : q ≠ 1)
 
 /-! ## The two-row closed form
 
-On the shapes that survive, the framework's weight is the Temperley–Lieb closed form `yw`. With
+On the shapes that survive, the framework's weight is the Temperley–Lieb closed form `yw`. The
+closed form was already in the corpus (`TwoRowBratteliWeights.twoRow_weight_eq_y`); this section
+connects it to `TemperleyLiebTower.yw`. With
 `framework_threeRow_vanishing` (or the direct cell-factor lemma) this identifies every weight at
 `z_D`: `yw` on two-row shapes, `0` on the rest. -/
 
@@ -233,22 +234,26 @@ theorem qint_succ_eq (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) (d : ℕ) :
     · linarith
   have hgeo : (∑ i ∈ Finset.range (d + 1), (q ^ 2) ^ i) * (q ^ 2 - 1) = (q ^ 2) ^ (d + 1) - 1 :=
     geom_sum_mul _ _
-  have hsub : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
+  have hqr : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have hqrd : q ^ d * q⁻¹ ^ d = 1 := by rw [← mul_pow, hqr, one_pow]
+  have hden : q - q⁻¹ ≠ 0 := by
+    intro h0
+    apply hq21
+    linear_combination q * h0 + hqr
   have hpd : q ^ d ≠ 0 := pow_ne_zero _ hq0
-  have hS : ∑ i ∈ Finset.range (d + 1), (q ^ 2) ^ i = ((q ^ 2) ^ (d + 1) - 1) / (q ^ 2 - 1) := by
-    rw [← hgeo, mul_div_cancel_right₀ _ hq21]
   unfold QOU.QBeta.TemperleyLiebTower.qint
-  rw [hS, hsub, inv_pow, div_div, div_div_eq_mul_div]
-  rw [div_eq_div_iff (by positivity) (mul_ne_zero hq21 hpd)]
-  have hpd1 : q ^ (d + 1) ≠ 0 := pow_ne_zero _ hq0
-  field_simp
-  ring
+  rw [div_eq_div_iff hden hpd]
+  linear_combination (∑ i ∈ Finset.range (d + 1), (q ^ 2) ^ i) * q * hqr
+    - q ^ (2 * d + 1) * hqr - q⁻¹ * hqrd - q⁻¹ * hgeo
 
 /-- **The framework's two-row weight is the Temperley–Lieb closed form.** At `z_D`, the Ocneanu
 weight of the two-row shape `(m, k)` is `yw q (m+k) (m−k+1) = [m−k+1]_q / [2]_q^{m+k}`, the
 closed form `TemperleyLiebTower.yw` that `yw_pos`, `yw_nonneg` and `yw_branching` are stated for.
-This is the indexing half of bean `qou-7gei` item 3: those lemmas are now statements about the
-framework's own weights on two-row shapes. Proof: the Wenzl bridge
+The closed form itself was already proved, as `QOU.Mass.TwoRowBratteliWeights.twoRow_weight_eq_y`
+(balanced-bracket form `y`, over a ring) and `QOU.BraidsAndKnots.jonesWeightD_eq_ocneanuWeight`.
+What this lemma adds is the bridge to the separately defined `TemperleyLiebTower.yw`, the
+indexing half of bean `qou-7gei` item 3: the `yw` lemmas are now statements about the framework's
+own weights on two-row shapes. Proof: the Wenzl bridge
 (`ocneanuWeight_conventionD_eq_schurPrincipal`), the telescoped two-row principal specialisation
 (`schurPrincipal_twoRow`), and a geometric sum. -/
 theorem ocneanuWeight_twoRow_eq_yw (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) (m k : ℕ) (h : k ≤ m) :
@@ -263,14 +268,16 @@ theorem ocneanuWeight_twoRow_eq_yw (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) (m k :
   rw [QOU.SchurWeyl.ocneanuWeight_conventionD_eq_schurPrincipal q hq0 hq21, QOU.SchurWeyl.schurPrincipal_twoRow (q ^ 2) hgen h,
     QOU.SchurWeyl.card_twoRow h]
   obtain ⟨d, rfl⟩ : ∃ d, m = k + d := ⟨m - k, by omega⟩
-  have hd : k + d - k + 1 = d + 1 := by omega
   have hd' : k + d - k = d := by omega
   rw [hd', QOU.QBeta.TemperleyLiebTower.yw, qint_succ_eq q hq hq1 d]
-  have hadd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  rw [hadd, div_pow]
-  have hpd : q ^ d ≠ 0 := pow_ne_zero _ hq0
-  field_simp
-  ring
+  have hqr : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have hadd : q + q⁻¹ = q⁻¹ * (q ^ 2 + 1) := by linear_combination (-q) * hqr
+  have hn : q ^ (k + d + k) * q⁻¹ ^ (k + d + k) = 1 := by rw [← mul_pow, hqr, one_pow]
+  have hB : (q ^ 2 + 1) ^ (k + d + k) ≠ 0 := pow_ne_zero _ hq21
+  have hinv : q⁻¹ ≠ 0 := inv_ne_zero hq0
+  rw [hadd, mul_pow, div_div,
+    div_eq_div_iff hB (mul_ne_zero (pow_ne_zero _ hq0) (mul_ne_zero (pow_ne_zero _ hinv) hB))]
+  linear_combination (∑ i ∈ Finset.range (d + 1), (q ^ 2) ^ i) * (q ^ 2 + 1) ^ (k + d + k) * hn
 
 /-- The same identity for `yFw`, the weight family the main theorem is stated for. -/
 theorem yFw_twoRow_eq_yw (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) (m k : ℕ) (h : k ≤ m)
