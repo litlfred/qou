@@ -1,13 +1,17 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:categorical-connection-exists-braided",
-  title: "Existence of the universal categorical connection in a braided abelian setting",
-  tracking: ["qou-wsqv"],
+export default proposition({
+  label: "prop:categorical-connection-exists-braided",
+  title: "Existence and universality of the universal first-order calculus",
+  lean: { ref: "qou:QOU.CategoricalConnection.UniversalCalculus.universal_calculus",
+    validation: "not_checked",
+  },
   uses: ["def:categorical-connection", "prop:categorical-connection-exists"],
+  proofs: ["prf:categorical-connection-exists-braided"],
   cites: ["beggs-majid2020"],
   authorNotes: [
     { kind: "status", date: "2026-12-11", body: "Split from prop:categorical-connection-exists (owner standing rule 2026-12-11, rule 1). The old statement claimed every quantum universe admits a categorical connection; its Lean witness (CategoricalConnection.exists: Ω¹ := 𝟙, leibniz := rfl) was vacuous because the QOU.CategoricalConnection structure takes the right side of the Leibniz rule as a free field, and a quantum universe imposes no additive structure in which the Leibniz sum can be written. The proposition keeps the commutative case, proved in Lean. This conjecture carries the braided, non-commutative case, with the additive hypotheses the Leibniz rule needs. Bean qou-wsqv: state the Leibniz triangle in Lean for an algebra object of an abelian monoidal category and construct the universal calculus." },
+    { kind: "status", date: "2026-12-11", body: "Fill-lean (bean qou-wsqv): proved and upgraded from conj: to prop: (label kept, prefix changed). Lean QOU.CategoricalConnection.UniversalCalculus.universal_calculus (categorical-connection-exists-braided.lean), Mathlib MonObj / Bimod / kernels only, axioms propext, Classical.choice, Quot.sound. The statement is proved in more generality than the conjecture asked: C preadditive monoidal with ⊗ additive in each variable (MonoidalPreadditive) and ker μ existing; no braiding, no abelian structure and no exactness of ⊗ is used, so the abelian hypotheses are stated as a sufficient case. The Leibniz triangle is stated in its bimodule form μ ≫ δ = (A ◁ δ) ≫ act_L + (δ ▷ A) ≫ act_R (IsDerivation). The label keeps the word braided for link stability; the title no longer does." },
   ],
-  tags: ["existence", "connection", "universal-calculus", "braided-monoidal-category"],
+  tags: ["existence", "connection", "universal-calculus", "monoidal-category"],
 });

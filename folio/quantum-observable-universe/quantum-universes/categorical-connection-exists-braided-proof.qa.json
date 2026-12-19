@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70d98345d570",
+          "ts": "07ab4616ba00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:18:37.751Z",
+        "reviewed_sha": "09b2f4ff5a67accbe1459cf7d78ee63a714171bb",
+        "evidence": "Proof explains the mechanism (compute in A otimes A, check after composing with the mono iota) and each step maps to the Lean: d lands in ker (dTilde_mul), item 1 (omegaBimod, associativity/unit laws, cancel_mono), item 2 (term_* four-term expansion, abel), retraction a otimes b -> a db = ι_retraction, delta(1)=0 (unit_comp_eq_zero), existence via phi = iota>>(A◁delta)>>actL with right-linearity using the kernel condition (lift.right_act_hom h1/h2), uniqueness via the retraction and left-linearity only (exists_universal), item 4 via r∘iota = id (d_eq_zero_iff). Explanatory, not a Lean copy."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T14:18:37.751Z"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a70e050e9797",
+          "ts": "fc7aa9c7f72a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:18:37.802Z",
+        "reviewed_sha": "09b2f4ff5a67accbe1459cf7d78ee63a714171bb",
+        "evidence": "Proof: Leibniz additive in nabla so differences are derivations and translates are connections; uniqueness of the translate; nonemptiness from both existence props (W1 + main merged text, categorical-connection-unique-proof.md:9). Matches derivation_affine (the subtraction computed via whiskerLeft_sub'/sub_whiskerRight', abel) and the element-level affine_over_derivations. Ad(A) identification honestly left as what it would need."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T14:18:37.802Z"
+}
