@@ -510,6 +510,23 @@
         "reviewed_at": "2026-11-23T11:19:22.345Z",
         "reviewed_sha": "5711c86a1cbcf12581ade51054871dee77743e75",
         "evidence": "Narrative proof (two-row photon, cases b<=n-1 and b=n) matches Lean: case 1 = commute_photon_of_commute, case 2 containment mu ⊃ lam = pieri_one_box_shift (re-export of SeminormalRep.pieri_support, sorry-free, lean-direct exit 0 2026-11-23). Three-row vanishing on V^{⊗(n+1)} is the narrative Schur-Weyl step, not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "5dd0ae25e682",
+          "ts": "f19e7a1e85b2",
+          "lean": "2d744bcbc75c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:blind-review-pieri-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T03:28:13.000Z",
+        "reviewed_sha": "e7cb069245458a08c200dad524c98fcacfbdc6f4",
+        "evidence": "Blind side-by-side read (statement .md, proof -proof.md, .ts, sibling .lean) at e7cb0692454, author reasoning not read. Indexing: Lean `Hecke m` has generators sigma_0..sigma_{m-1}, so it is H_{m+1}(q); the md's n is m+1 and its 1-indexed b is the Lean i+2. Photon: heckePhoton = photon sigma_i (sigma_{i+1} as unit), and photon is 1 + phi0 sigma0 + phi1 sigma1 + phi01 sigma0 sigma1^-1 (StandardModel/Photon.lean:40), the ruled form; arbitrary Colour covers phi01 = 0. Hypotheses q real, q != 0, not a root of unity = hq0, hq2; two-row lambda = lam.rowLen 2 = 0; supp = SupportedOn (seminormal rep vanishes off lambda), which the proof's Formal counterpart paragraph ties to the central idempotents. Case b <= n-1: photon_supportedOn_same_level (i+1 < m, product stays supported on lambda; holds for any lambda). Case b = n, mu contains lambda: photon_pieri_support (zero on every mu |- m+2 not lambda plus a box; stated for every adjacent pair, so the b = n pair is included). Two-row shapes are lambda+box=(l1+1,l2) or lambda-box=(l1,l2+1): photon_pieri_twoRow. Only three-row shape is (l1,l2,1): photon_pieri_threeRow. Three-row block acts by zero on V_{1/2}^{(x)(n+1)}: photon_pieri_tensor, via JimboActionKernel.jimbo_eq_zero_iff_twoRow_blocks_vanish (no sorry in JimboActionKernel or PieriSupport). The a = n case is excluded in both. pieri_one_box_shift and commute_photon_of_commute are the general forms the proof cites. No mismatch found.",
+        "notes": "Reading note, not a mismatch: the displayed containment on the tensor space is encoded as an iff (the action vanishes iff the lambda +/- box blocks vanish), while the containment of the nonzero two-row blocks is photon_pieri_twoRow; together they say what the display says. lean_statement hash omitted (no in-repo producer for it). Reviewer did not re-run lean-direct; compile status rests on the author's verification."
       }
     ],
     "proof-rater-strategy-clarity": [
