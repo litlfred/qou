@@ -7,7 +7,7 @@ priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T03:41:34Z
+updated_at: 2026-12-19T13:53:33Z
 parent: qou-zfe1
 ---
 
@@ -22,3 +22,6 @@ Preregistration rule: see milestone qou-zfm0.
 
 ## Result 2026-12-19 (zfm0 drain, not blind), bean stays open
 RESULT: computations/benchmarks/RESULT_p_shell_ratio_zf1c.md (branch claude/project-thread-847z3v). One configuration: R(C)/R(O) = 1 vs 0.9929 (pass) but R +33 % (fail). Route Z: R within 5 % (pass) but ratio 0.938 (fail). O3 fine-structure ordering has no route. Still blocked on multi-electron Coulomb matrix elements.
+
+## 2026-12-19 O3 route (PR 15791)
+computations/probes/p_shell_fs_sign/: hole sign gives A = +zeta/2 (C) and -zeta/2 (O); with zeta > 0 (zeta_sign_dirac, conditional on H1' of PR 15896) the C term is normal and the O term inverted, matching NIST. Lande ratio 2 vs 1.646 / 2.303 (not blind, inside 25 %). R ratio still blocked on Slater integrals; bean stays open.
