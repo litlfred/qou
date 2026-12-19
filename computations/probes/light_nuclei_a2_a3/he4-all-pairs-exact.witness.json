@@ -996,5 +996,9 @@
   "P8_3He+n:under": true,
   "P8_chain_-0.862_keV": true
  },
- "note": "PROBE, adopts nothing. AME values are comparison fields only."
+ "note": "PROBE, adopts nothing. AME values are comparison fields only.",
+ "engine": "python",
+ "scriptFile": "he4_all_pairs_exact_probe.py",
+ "scriptHash": "d95579f58838",
+ "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }
