@@ -61,10 +61,9 @@ theorem sub_cube_div_six_lt_sin {x : ℝ} (hx : 0 < x) :
       (Real.cos y - 1 + y ^ 2 / 2) y := by
     intro y
     have h3 : HasDerivAt (fun z : ℝ => z ^ 3) (3 * y ^ 2) y := by
-      have h := (hasDerivAt_id y).pow 3; norm_num at h; convert h using 1
+      simpa using hasDerivAt_pow 3 y
     have h := ((Real.hasDerivAt_sin y).sub (hasDerivAt_id y)).add (h3.div_const 6)
-    convert h using 1
-    ring
+    convert h using 1 <;> first | rfl | ring
   have hmono : StrictMonoOn (fun z : ℝ => Real.sin z - z + z ^ 3 / 6)
       (Set.Ici 0) := by
     refine strictMonoOn_of_deriv_pos (convex_Ici 0)
@@ -89,13 +88,12 @@ theorem cos_lt_one_sub_sq_div_two_add_pow_four_div_24 {x : ℝ} (hx : 0 < x) :
       (-y + y ^ 3 / 6 + Real.sin y) y := by
     intro y
     have h2 : HasDerivAt (fun z : ℝ => z ^ 2) (2 * y) y := by
-      have h := (hasDerivAt_id y).pow 2; norm_num at h; convert h using 1
+      simpa using hasDerivAt_pow 2 y
     have h4 : HasDerivAt (fun z : ℝ => z ^ 4) (4 * y ^ 3) y := by
-      have h := (hasDerivAt_id y).pow 4; norm_num at h; convert h using 1
+      simpa using hasDerivAt_pow 4 y
     have h := (((hasDerivAt_const y (1 : ℝ)).sub (h2.div_const 2)).add
       (h4.div_const 24)).sub (Real.hasDerivAt_cos y)
-    convert h using 1
-    ring
+    convert h using 1 <;> first | rfl | ring
   have hmono : StrictMonoOn
       (fun z : ℝ => 1 - z ^ 2 / 2 + z ^ 4 / 24 - Real.cos z) (Set.Ici 0) := by
     refine strictMonoOn_of_deriv_pos (convex_Ici 0)
